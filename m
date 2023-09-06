@@ -1,54 +1,38 @@
-From: "toaru yousei" <52622517+toyo-chi@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] trackma: 0.8.5 -> 0.8.6
-Date: Wed, 06 Sep 2023 12:33:34 +0000
-Message-ID: <253623.patch.fdd91716e4a1@nixpkgs.nixlore.dev>
-In-Reply-To: <253623@nixpkgs.nixlore.dev>
-References: <253623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jabref: disable check update
+Date: Wed, 06 Sep 2023 12:40:01 +0000
+Message-ID: <253624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253623/commits/fdd91716e4a1d37e390bd63aade812700fa2db2b
-X-GitHub-Login: toyo-chi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253624
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch to pyproject:
-https://aur.archlinux.org/packages/trackma-git#comment-902732
-https://github.com/z411/trackma/pull/653
----
- pkgs/tools/misc/trackma/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/trackma/default.nix b/pkgs/tools/misc/trackma/default.nix
-index 41682dcfcaa3..86834e337d8c 100644
---- a/pkgs/tools/misc/trackma/default.nix
-+++ b/pkgs/tools/misc/trackma/default.nix
-@@ -24,23 +24,24 @@ let
- in
- python3.pkgs.buildPythonApplication rec {
-   pname = "trackma";
--  version = "0.8.5";
-+  version = "0.8.6";
-+  format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "z411";
-     repo = "trackma";
-     rev = "v${version}";
--    sha256 = "sha256-BjZw/AYFlTYtgJTDFOALHx1d71ZQsYZ2TXnEUeQVvpw=";
-+    sha256 = "qlkFQSJFjxkGd5WkNGfyAo64ys8VJLep/ZOL6icXQ4c=";
-     fetchSubmodules = true; # for anime-relations submodule
-   };
- 
--  nativeBuildInputs = [ copyDesktopItems ]
-+  nativeBuildInputs = [ copyDesktopItems python3.pkgs.poetry-core ]
-     ++ lib.optionals withGTK [ wrapGAppsHook gobject-introspection ]
-     ++ lib.optionals withQT [ qt5.wrapQtAppsHook ];
- 
-   buildInputs = lib.optionals withGTK [ glib gtk3 ];
- 
--  propagatedBuildInputs = with python3.pkgs; ([ urllib3 ]
-+  propagatedBuildInputs = with python3.pkgs; ([ requests ]
-     ++ lib.optionals withQT [ pyqt5 ]
-     ++ lib.optionals withGTK [ pycairo pygobject3 ]
-     ++ lib.optionals withCurses [ urwid ]
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253624
+base-commit: 7cbc8215fdaa0bee878327f8edebbef2c19e62a9
