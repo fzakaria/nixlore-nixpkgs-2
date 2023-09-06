@@ -1,40 +1,31 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bpftrace: 0.18.0 -> 0.18.1
-Date: Wed, 06 Sep 2023 02:17:44 +0000
-Message-ID: <253559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bpftrace: add mfrw as maintainer
+Date: Wed, 06 Sep 2023 02:17:45 +0000
+Message-ID: <253559.patch.2b278a35db0e@nixpkgs.nixlore.dev>
+In-Reply-To: <253559@nixpkgs.nixlore.dev>
+References: <253559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253559/commits/2b278a35db0e6057020e1f001e048f455ff93525
 X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Drop patch that is already included in the release
-Diff: https://github.com/iovisor/bpftrace/compare/v0.18.0...v0.18.1
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253559
-base-commit: 62e6823ff1aaa7688424fff7bcadcb7b80d9bc42
+ pkgs/os-specific/linux/bpftrace/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/bpftrace/default.nix b/pkgs/os-specific/linux/bpftrace/default.nix
+index 7dca9eee7a0e..7b845e61c73b 100644
+--- a/pkgs/os-specific/linux/bpftrace/default.nix
++++ b/pkgs/os-specific/linux/bpftrace/default.nix
+@@ -68,6 +68,6 @@ stdenv.mkDerivation rec {
+     description = "High-level tracing language for Linux eBPF";
+     homepage    = "https://github.com/iovisor/bpftrace";
+     license     = licenses.asl20;
+-    maintainers = with maintainers; [ rvl thoughtpolice martinetd ];
++    maintainers = with maintainers; [ rvl thoughtpolice martinetd mfrw ];
+   };
+ }
