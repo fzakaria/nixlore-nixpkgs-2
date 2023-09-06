@@ -1,37 +1,40 @@
-From: "blueOkiris" <blueOkiris@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Fightcade
+Subject: [PATCH 0/1] SDL2_ttf: use Harfbuzz from nixpkgs
 Date: Wed, 06 Sep 2023 20:06:24 +0000
-Message-ID: <253698@nixpkgs.nixlore.dev>
+Message-ID: <253699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253698
-X-GitHub-Login: blueOkiris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253699
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## Description of changes
 
-From their website:
+The vendored Harfbuzz fails to build with clang 16. Use the one from nixpkgs, which does.
 
-> Play arcade games online.
->
-> THE BEST WAY TO PLAY RETRO GAMES ONLINE
-> 
-> Fightcade is a matchmaking platform for retro gaming, bundled with different emulators for seamless online play.
+## Things done
 
-It's basically a way to play old fighting games like Street Fighter III: Third Strike with others online with rollback.
-
-**Metadata**
-
-* homepage URL: https://www.fightcade.com/
-* source URL: https://github.com/flathub/com.fightcade.Fightcade
-* license: proprietary
-* platforms: linux
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-It's already packaged as a flatpak, and I think the tar it gives you from their website is self-contained, so it shouldn't be that difficult to package (I just don't know how to do that yet)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/253698
+GitHub: https://github.com/NixOS/nixpkgs/pull/253699
+base-commit: bbaedb1c4cb6f7acac95cb3b9c88857fb623a790
