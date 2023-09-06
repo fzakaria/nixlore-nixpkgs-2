@@ -1,17 +1,15 @@
-From: "tbidne" <tbidne@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package haskellPackages.liquid-fixpoint is marked as broken
-Date: Tue, 05 Sep 2023 21:41:30 +0000
-Message-ID: <215073.c1707346365@nixpkgs.nixlore.dev>
-In-Reply-To: <215073@nixpkgs.nixlore.dev>
-References: <215073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add plenary-nvim as a lua dependency
+Date: Wed, 06 Sep 2023 21:13:52 +0000
+Message-ID: <215183.c1709126773@nixpkgs.nixlore.dev>
+In-Reply-To: <215183@nixpkgs.nixlore.dev>
+References: <215183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215073#issuecomment-1707346365
-X-GitHub-Login: tbidne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215183#issuecomment-1709126773
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI the title of this issue -- `rest-rewrite` -- was fixed by https://github.com/NixOS/nixpkgs/pull/244603.
-
-The reproducer -- `liquid-fixpoint` -- however, is still broken (and requires more work to fix).
+Please reopen if you need help and have questions but this is the wrong approach
