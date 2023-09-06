@@ -1,38 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rstudio: use fetchYarnDeps
-Date: Wed, 06 Sep 2023 20:19:23 +0000
-Message-ID: <253703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rstudio: use fetchYarnDeps
+Date: Wed, 06 Sep 2023 20:19:24 +0000
+Message-ID: <253703.patch.ce4f2d1cbe7d@nixpkgs.nixlore.dev>
+In-Reply-To: <253703@nixpkgs.nixlore.dev>
+References: <253703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253703/commits/ce4f2d1cbe7d426de18ecc8607b7217a5796d911
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253703
-base-commit: 54547c5bc74c459c30d60a72091f71edb81ae9ea
+ pkgs/applications/editors/rstudio/default.nix |   10 +-
+ pkgs/applications/editors/rstudio/yarn.lock   | 4200 --------------
+ .../applications/editors/rstudio/yarndeps.nix | 4829 -----------------
+ 3 files changed, 7 insertions(+), 9032 deletions(-)
+ delete mode 100644 pkgs/applications/editors/rstudio/yarn.lock
+ delete mode 100644 pkgs/applications/editors/rstudio/yarndeps.nix
+
+[nixlore: this patch is 382563 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
+diff --git a/pkgs/applications/editors/rstudio/yarn.lock b/pkgs/applications/editors/rstudio/yarn.lock
+diff --git a/pkgs/applications/editors/rstudio/yarndeps.nix b/pkgs/applications/editors/rstudio/yarndeps.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/ce4f2d1cbe7d426de18ecc8607b7217a5796d911.patch
