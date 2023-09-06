@@ -1,47 +1,45 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] expr: 1.15.0 -> 1.15.1
-Date: Wed, 06 Sep 2023 18:39:33 +0000
-Message-ID: <253680.patch.2b3ba24d353a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] safecloset: 1.3.0 -> 1.3.1
+Date: Wed, 06 Sep 2023 18:39:34 +0000
+Message-ID: <253680.patch.747573d097a0@nixpkgs.nixlore.dev>
 In-Reply-To: <253680@nixpkgs.nixlore.dev>
 References: <253680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253680/commits/2b3ba24d353a22c0d4b7199a79e7c863176b58e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253680/commits/747573d097a0b6cb40a13c1e84ea93cb75aff828
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/antonmedv/expr/compare/v1.15.0...v1.15.1
+Diff: https://github.com/Canop/safecloset/compare/v1.3.0...v1.3.1
 
-Changelog: https://github.com/antonmedv/expr/releases/tag/v1.15.1
+Changelog: https://github.com/Canop/safecloset/blob/v1.3.1/CHANGELOG.md
 ---
- pkgs/development/interpreters/expr/default.nix | 6 +++---
+ pkgs/applications/misc/safecloset/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/expr/default.nix b/pkgs/development/interpreters/expr/default.nix
-index bc9145bf3403..a037d306af13 100644
---- a/pkgs/development/interpreters/expr/default.nix
-+++ b/pkgs/development/interpreters/expr/default.nix
-@@ -5,18 +5,18 @@
+diff --git a/pkgs/applications/misc/safecloset/default.nix b/pkgs/applications/misc/safecloset/default.nix
+index 17be18f6585a..bf3e8866f7a1 100644
+--- a/pkgs/applications/misc/safecloset/default.nix
++++ b/pkgs/applications/misc/safecloset/default.nix
+@@ -8,16 +8,16 @@
  
- buildGoModule rec {
-   pname = "expr";
--  version = "1.15.0";
-+  version = "1.15.1";
+ rustPlatform.buildRustPackage rec {
+   pname = "safecloset";
+-  version = "1.3.0";
++  version = "1.3.1";
  
    src = fetchFromGitHub {
-     owner = "antonmedv";
-     repo = "expr";
+     owner = "Canop";
+     repo = "safecloset";
      rev = "v${version}";
--    hash = "sha256-UZUy2qZQh5vGWVw08ZSJTTy6Obh2dIHkk7p1G+B0du0=";
-+    hash = "sha256-ILa+PG2UU/qgLvcsEoC0rHIeQvKRMUfW60AT6wjApZg=";
+-    hash = "sha256-HY8HaWGsqKUsqNLFpxrGJvAcVD68fqKX2v7xCiEKuDM=";
++    hash = "sha256-ZvJbPbKS7HZ9R4Z9bMrXVjKtIdKE5dkp115dmHv7uJY=";
    };
  
-   sourceRoot = "${src.name}/repl";
+-  cargoHash = "sha256-geZoqfPgYUd4X903EM7+gq/VPvIClAmlC0nkqWriB0M=";
++  cargoHash = "sha256-vyn/rcptkJLjXg8qjAnzc2bDjz2r0LsGa8toyybgdbM=";
  
--  vendorHash = "sha256-RnrM7L1QppUPBi3sJ4xM/UChFHADEpAA36JaURP7Vo4=";
-+  vendorHash = "sha256-jdf3MPix+nDr2X6se4I8SNMUCd/Ndr9PvJZgJEk+cL4=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+   buildInputs = lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk.frameworks.AppKit
