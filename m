@@ -1,30 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.marisa-trie: add changelog to meta
-Date: Wed, 06 Sep 2023 09:29:24 +0000
-Message-ID: <253601.patch.ba4c81544acd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.marisa-trie: add format
+Date: Wed, 06 Sep 2023 09:29:25 +0000
+Message-ID: <253601.patch.04114b5182f3@nixpkgs.nixlore.dev>
 In-Reply-To: <253601@nixpkgs.nixlore.dev>
 References: <253601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253601/commits/ba4c81544acdb2fc64ec23d607ecb4aa6a44d1d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253601/commits/04114b5182f3c53da43e1abfdc38c5f784311dcd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- disable on unsupported Python releases
 ---
- pkgs/development/python-modules/marisa-trie/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/marisa-trie/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/marisa-trie/default.nix b/pkgs/development/python-modules/marisa-trie/default.nix
-index eb5e745edc6f..c912177a967c 100644
+index c912177a967c..34a1a4767e72 100644
 --- a/pkgs/development/python-modules/marisa-trie/default.nix
 +++ b/pkgs/development/python-modules/marisa-trie/default.nix
-@@ -60,6 +60,7 @@ buildPythonPackage rec {
-       This package provides alternative Cython-based pip-installable Python bindings.
-     '';
-     homepage =  "https://github.com/kmike/marisa-trie";
-+    changelog = "https://github.com/pytries/marisa-trie/blob/${version}/CHANGES.rst";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ixxie ];
-   };
+@@ -5,11 +5,15 @@
+ , pytestCheckHook
+ , hypothesis
+ , readme_renderer
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "marisa-trie";
+   version = "1.0.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
