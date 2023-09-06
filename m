@@ -1,18 +1,55 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kyleconroy" <kyleconroy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plausible: 1.4.4 -> 2.0.0
-Date: Wed, 06 Sep 2023 20:39:10 +0000
-Message-ID: <253687.c1709084345@nixpkgs.nixlore.dev>
-In-Reply-To: <253687@nixpkgs.nixlore.dev>
-References: <253687@nixpkgs.nixlore.dev>
+Subject: Build failure: bazel-watcher
+Date: Wed, 06 Sep 2023 20:39:17 +0000
+Message-ID: <253706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253687#issuecomment-1709084345
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253706
+X-GitHub-Login: kyleconroy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this is the last missing piece
-> https://github.com/NixOS/nixpkgs/pull/229201/files#r1317803817
+### Steps To Reproduce
 
-I tried exactly that and got an error. So the diff would be welcome, yes.
+Steps to reproduce the behavior:
+
+1. `nix-build -A bazel-watcher`
+
+### Build log
+
+https://gist.github.com/kyleconroy/ff7de358868ddc33e4803392c8f947d4
+
+### Additional context
+
+The builds are also failing on Hydra
+
+- https://hydra.nixos.org/job/nixpkgs/trunk/bazel-watcher.aarch64-darwin
+- https://hydra.nixos.org/job/nixpkgs/trunk/bazel-watcher.x86_64-darwin
+
+### Notify maintainers
+
+@kalbasit 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+warning: ignoring untrusted substituter 'https://devenv.cachix.org', you are not a trusted user.
+Run `man nix.conf` for more information on the `substituters` configuration option.
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/x51zvbgb5ymr7bmpcc34x3rh7v949f4l-nix-info
+copying path '/nix/store/x51zvbgb5ymr7bmpcc34x3rh7v949f4l-nix-info' from 'https://cache.nixos.org'...
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.6.0, macOS 13.5.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/253706
