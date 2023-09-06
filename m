@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password: 2.19.0 -> 2.20.0
-Date: Wed, 06 Sep 2023 17:58:56 +0000
-Message-ID: <251266.c1708847961@nixpkgs.nixlore.dev>
-In-Reply-To: <251266@nixpkgs.nixlore.dev>
-References: <251266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] team-for-linux: 1.3.2 -> 1.3.8
+Date: Wed, 06 Sep 2023 19:53:26 +0000
+Message-ID: <251137.c1709009006@nixpkgs.nixlore.dev>
+In-Reply-To: <251137@nixpkgs.nixlore.dev>
+References: <251137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251266#issuecomment-1708847961
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251137#issuecomment-1709009006
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #253675
+> testing this doesn't resolve [#249081 (comment)](https://github.com/NixOS/nixpkgs/pull/249081#issuecomment-1707732925). I'm not sure if this is a widespread problem but it breaks teams entirely on my installation.
+
+I _think_ it should merge cleanly with this, if you want to make a separate PR that modifies `electron` to `electron_24` in `pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix` in the mean time
+
+Thank you for bring up that issue!
