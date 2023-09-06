@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cypress: 12.17.4 -> 13.2.0
-Date: Wed, 06 Sep 2023 07:24:22 +0000
-Message-ID: <253588.patch.66cf9f15c128@nixpkgs.nixlore.dev>
-In-Reply-To: <253588@nixpkgs.nixlore.dev>
-References: <253588@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_betterbird_102.14.0-bb39_=E2=86=92_102.15.0-bb4?= =?utf-8?q?0?=
+Date: Wed, 06 Sep 2023 07:27:05 +0000
+Message-ID: <253589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253588/commits/66cf9f15c1282f66774b885b85cfc9a2b54d5ddb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253589
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/cypress/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: betterbird
+- Latest released version: 102.15.0-bb40
 
-diff --git a/pkgs/development/web/cypress/default.nix b/pkgs/development/web/cypress/default.nix
-index 6802f218b523..dedd94230b8c 100644
---- a/pkgs/development/web/cypress/default.nix
-+++ b/pkgs/development/web/cypress/default.nix
-@@ -18,7 +18,7 @@ let
-   availableBinaries = {
-     x86_64-linux = {
-       platform = "linux-x64";
--      checksum = "sha256-9f5Ewd63pLpMbewtQ0u4WsRnZQEn1lfh6b/jZ8yDSMU=";
-+      checksum = "sha256-9o0nprGcJhudS1LNm+T7Vf0Dwd1RBauYKI+w1FBQ3ZM=";
-     };
-     aarch64-linux = {
-       platform = "linux-arm64";
-@@ -30,7 +30,7 @@ let
-   inherit (binary) platform checksum;
- in stdenv.mkDerivation rec {
-   pname = "cypress";
--  version = "12.17.4";
-+  version = "13.2.0";
- 
-   src = fetchzip {
-     url = "https://cdn.cypress.io/desktop/${version}/${platform}/cypress.zip";
+- Current version on the unstable channel: 102.14.0
+- Current version on the stable/release channel: 102.1**2**.0
+
+- [ x ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@SuperSandro2000
+
+-----
+
+Note for maintainers: **Can you please also backport to 23.05?** Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/253589
