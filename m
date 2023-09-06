@@ -1,29 +1,23 @@
-From: "azazak123" <azazak123@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.mu4e: init at 1.10.7
-Date: Wed, 06 Sep 2023 11:59:38 +0000
-Message-ID: <253438.c1708212634@nixpkgs.nixlore.dev>
-In-Reply-To: <253438@nixpkgs.nixlore.dev>
-References: <253438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prismlauncher: support for glfw-wayland at runtime
+Date: Wed, 06 Sep 2023 12:04:24 +0000
+Message-ID: <253218.c1708219209@nixpkgs.nixlore.dev>
+In-Reply-To: <253218@nixpkgs.nixlore.dev>
+References: <253218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253438#issuecomment-1708212634
-X-GitHub-Login: azazak123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253218#issuecomment-1708219209
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello! I am not entirely sure why my review was requested. Unfortunately, I barely have any knowledge of emacs and its packages. However, I have tested PR with nixpkgs-review, and I hope it will be useful.
+> This would seemingly break the game for GNOME Wayland users with NVIDIA hardware https://github.com/NixOS/nixpkgs/pull/243950#issuecomment-1638743704
 
-Result of `nixpkgs-review pr 253438` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+for the record, testing this wrapper with the upstream flake actually works fine now (funny CSD and all), so i wouldn't say this is a major blocker. what i was originally trying to imply was that issues like that aren't exactly uncommon, and thus shouldn't be a default. for people who know this works with their hardware or want to find out, having this as an opt-in thing is pretty cool imo.
 
-  2 packages blacklisted:
+![image](https://github.com/NixOS/nixpkgs/assets/48872998/de7b23cd-30fc-4d90-acb6-6539e3b32b74)
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+> Significant wrapper slowdown
 
-  4 packages built:
-
-- emacsPackages.mu4e
-- lbdb
-- mu
-- mu.mu4e
+i'll reiterate what i said in a previous comment: this is an issue that can't be resolved until there's more progress in https://github.com/NixOS/nixpkgs/issues/172583, but as an opt in side effect from a somewhat niche override, i think it's acceptable. a warning with the override comment i mentioned [here](https://github.com/NixOS/nixpkgs/pull/253218#discussion_r1317158449) would also probably be a good idea
