@@ -1,26 +1,23 @@
-From: "mayl" <mayl@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Build arbitrary Julia package environments in Nixpkgs
-Date: Tue, 05 Sep 2023 22:47:24 +0000
-Message-ID: <225513.c1707408977@nixpkgs.nixlore.dev>
+Date: Wed, 06 Sep 2023 02:22:12 +0000
+Message-ID: <225513.c1707552476@nixpkgs.nixlore.dev>
 In-Reply-To: <225513@nixpkgs.nixlore.dev>
 References: <225513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1707408977
-X-GitHub-Login: mayl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1707552476
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @thomasjm -  I think I may have stumbled into another package which isn't working:
+Hmm, the `julia.withPackages ["TempestSDR"]` failure is because one of its dependencies, `GLMakie`, fails to fetch Nix hashes upstream in https://github.com/codedownio/General. This appears to be because one of the revisions in its `Versions.toml` does not exist in its git repo.
 
-I try to build:
-```
-julia.withPackages ["TempestSDR"]
-```
-and on two different machines I get the following trace:
-```
-       >   File "/nix/store/5sscfa2xlzckf92rnsbkfpd935gx3a6h-python/sources_nix.py", line 57, in <module>
-       >     sha256 = "{version_to_use["nix-sha256"]}";
-       > KeyError: 'nix-sha256'
-```Separately, do you think there is a path to incorporating [artifact overrides](https://pkgdocs.julialang.org/v1/artifacts/#Overriding-artifact-locations) into this work?  I think it would be really powerful and nice to be able to pass in `nix` built substitutes for certain libraries as needed.
+I'll need to make the `registry2nix` tool fail in a more fine-grained way, so that one version can fail while the others still succeed. That way we'll hopefully get a working version of `GLMakie`.
+
+> Separately, do you think there is a path to incorporating [artifact overrides](https://pkgdocs.julialang.org/v1/artifacts/#Overriding-artifact-locations) into this work?
+
+Sure, that should be straightforward. I suppose the best way might be to allow passing in a string with actual `Overrides.toml` file contents. It would be easy to stick these into the depot during the build process.
+
+Alternatively, we could come up with our own API that allows you to pass a map of artifact hash to Nix path, or something. That would have more structure, but it would be more difficult to match the full functionality of an `Overrides.toml` file, which can use artifact hash, or package UUID + artifact name, etc.
