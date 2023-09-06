@@ -1,19 +1,23 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] normcap: init at 0.4.4
-Date: Wed, 06 Sep 2023 15:12:13 +0000
-Message-ID: <253578.c1708572808@nixpkgs.nixlore.dev>
-In-Reply-To: <253578@nixpkgs.nixlore.dev>
-References: <253578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [23.05] nixos/gitlab: use git 2.41 for gitlab 16.3
+Date: Wed, 06 Sep 2023 15:12:40 +0000
+Message-ID: <253629.rc1317447853@nixpkgs.nixlore.dev>
+In-Reply-To: <253629.patch.23dc596670b8@nixpkgs.nixlore.dev>
+References: <253629@nixpkgs.nixlore.dev> <253629.patch.23dc596670b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253578#issuecomment-1708572808
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253629#discussion_r1317447853
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also why is this a draft ? Does the package fail to build ?
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -14,6 +14,20 @@ let
+>                        else
+>                          pkgs.postgresql_13;
+>  
+> +  # gitlab 16.3.0 requires git 2.41.0, but nixos 23.05 is at 2.40.1
+> +  gitPackage = if
 
-It seems to build on ofborg, but I couldn't test locally because cache.nixos.org doesn't seem to have a dependency I needed and building it took an unreasonable amount of time, so I was waiting for it to be cached.
-
-If anyone else can test this locally and report back if it's working I'd mark it ready for review.
+why not use https://gitlab.com/gitlab-org/git/-/tags/v2.41.0.gl1?
