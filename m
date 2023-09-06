@@ -1,40 +1,96 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vencord: 1.4.5 -> 1.4.6
-Date: Wed, 06 Sep 2023 06:32:54 +0000
-Message-ID: <253584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vencord: 1.4.5 -> 1.4.6
+Date: Wed, 06 Sep 2023 06:32:55 +0000
+Message-ID: <253584.patch.42c980d37e8e@nixpkgs.nixlore.dev>
+In-Reply-To: <253584@nixpkgs.nixlore.dev>
+References: <253584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253584/commits/42c980d37e8ede6b45d09d36311f1f990fe49414
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/Vendicated/Vencord/compare/v1.4.5...v1.4.6
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253584
-base-commit: 6485865ec300c7baf9e51ad5d64c30355ee511e7
+ pkgs/misc/vencord/default.nix       | 27 ++++-----------------------
+ pkgs/misc/vencord/package-lock.json |  2 +-
+ 2 files changed, 5 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/misc/vencord/default.nix b/pkgs/misc/vencord/default.nix
+index 73a4b2cf5ea2..4d2c9449bfa9 100644
+--- a/pkgs/misc/vencord/default.nix
++++ b/pkgs/misc/vencord/default.nix
+@@ -1,14 +1,13 @@
+ { buildNpmPackage
+ , fetchFromGitHub
+-, fetchpatch2
+ , lib
+ , esbuild
+ , buildGoModule
+ , buildWebExtension ? false
+ }:
+ let
+-  version = "1.4.5";
+-  gitHash = "98a03c8";
++  version = "1.4.6";
++  gitHash = "9b987d1";
+ in
+ buildNpmPackage rec {
+   pname = "vencord";
+@@ -18,7 +17,7 @@ buildNpmPackage rec {
+     owner = "Vendicated";
+     repo = "Vencord";
+     rev = "v${version}";
+-    sha256 = "sha256-ZoHOCl0j+RBSl2lL9wO2rJ8VR+GNIeWJYe65c3lVoz8=";
++    sha256 = "sha256-LVFCf2BdTdl4t+Fp2oM7jAskzGx/fhSr6tNcaZ1X8xA=";
+   };
+ 
+   ESBUILD_BINARY_PATH = lib.getExe (esbuild.override {
+@@ -37,7 +36,7 @@ buildNpmPackage rec {
+   # Supresses an error about esbuild's version.
+   npmRebuildFlags = [ "|| true" ];
+ 
+-  npmDepsHash = "sha256-51IK95QY9YX0WerGu4GuOrYKoj8Uoo0R1b6WZpC5v4U=";
++  npmDepsHash = "sha256-GoVVOLg20oi0MJGLqevpiqHDM/7yaRJSQnM/tt+AkQ8=";
+   npmFlags = [ "--legacy-peer-deps" ];
+   npmBuildScript = if buildWebExtension then "buildWeb" else "build";
+   npmBuildFlags = [ "--" "--standalone" "--disable-updater" ];
+@@ -46,24 +45,6 @@ buildNpmPackage rec {
+     cp ${./package-lock.json} ./package-lock.json
+   '';
+ 
+-  patches = [
+-    (fetchpatch2 {
+-      name = "allow-git-hash-remote-preset.patch";
+-      url = "https://github.com/Vendicated/Vencord/commit/d9f55664428007199348123b05818f9e08c4f64d.patch";
+-      hash = "sha256-l4PP8nVtyQJYUqtU9xYGT4j1Oayy08DE6TfbwPun0pY=";
+-    })
+-    (fetchpatch2 {
+-      name = "use-source-date-epoch.patch";
+-      url = "https://github.com/Vendicated/Vencord/commit/28247c88a949eeaac75b13a8d6653164d9659f56.patch";
+-      hash = "sha256-mMpsB3GkI9LUiMQ/NFOiRw4z+wVkktmWgUHNTgxUFPU=";
+-    })
+-    (fetchpatch2 {
+-      name = "allow-disabling-updater.patch";
+-      url = "https://github.com/Vendicated/Vencord/commit/bad1fa0c766b2d42cd2eb0e0d1ab2e0c381bab98.patch";
+-      hash = "sha256-yp453kFvVC02QEB3Op8PfopnLt3xGkjp4WfP6kPeIJ0=";
+-    })
+-  ];
+-
+   VENCORD_HASH = gitHash;
+   VENCORD_REMOTE = "${src.owner}/${src.repo}";
+ 
+diff --git a/pkgs/misc/vencord/package-lock.json b/pkgs/misc/vencord/package-lock.json
+index e53695d7098c..e2048c38d7d1 100644
+--- a/pkgs/misc/vencord/package-lock.json
++++ b/pkgs/misc/vencord/package-lock.json
+@@ -1,6 +1,6 @@
+ {
+     "name": "vencord",
+-    "version": "1.4.5",
++    "version": "1.4.6",
+     "lockfileVersion": 3,
+     "requires": true,
+     "packages": {
