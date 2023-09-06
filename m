@@ -1,54 +1,46 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "phlip9" <phlip9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] envoy: 1.26.3 -> 1.26.4
-Date: Wed, 06 Sep 2023 22:56:44 +0000
-Message-ID: <253734.patch.4bfad0691f71@nixpkgs.nixlore.dev>
-In-Reply-To: <253734@nixpkgs.nixlore.dev>
-References: <253734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] azcopy: now working on darwin + apple silicon
+Date: Wed, 06 Sep 2023 22:57:11 +0000
+Message-ID: <253735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253734/commits/4bfad0691f71ace02eb31992c3ad894a76bcc394
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253735
+X-GitHub-Login: phlip9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 571ed5c7a147efbf092c561036cecf1faa3e79cd)
----
- pkgs/servers/http/envoy/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/http/envoy/default.nix b/pkgs/servers/http/envoy/default.nix
-index f9cc5591cc35..f2269e0425e2 100644
---- a/pkgs/servers/http/envoy/default.nix
-+++ b/pkgs/servers/http/envoy/default.nix
-@@ -24,8 +24,8 @@ let
-     # However, the version string is more useful for end-users.
-     # These are contained in a attrset of their own to make it obvious that
-     # people should update both.
--    version = "1.26.3";
--    rev = "ea9d25e93cef74b023c95ca1a3f79449cdf7fa9a";
-+    version = "1.26.4";
-+    rev = "cfa32deca25ac57c2bbecdad72807a9b13493fc1";
-   };
- in
- buildBazelPackage rec {
-@@ -36,7 +36,7 @@ buildBazelPackage rec {
-     owner = "envoyproxy";
-     repo = "envoy";
-     inherit (srcVer) rev;
--    sha256 = "sha256-ZZAVuelcPzFQRqh9SwRxt+odEjF0jTNh/KkLWHKiZ3o=";
-+    hash = "sha256-j5QyqT+9tpChg5JxdSw21rtb9AI036vIiAmzCNzGWGc=";
- 
-     postFetch = ''
-       chmod -R +w $out
-@@ -80,8 +80,8 @@ buildBazelPackage rec {
- 
-   fetchAttrs = {
-     sha256 = {
--      x86_64-linux = "sha256-7CB6mRe+q1LMryh50dEjgR+RWU//tbaedgipuB4B+S4=";
--      aarch64-linux = "sha256-kdc1vMPueONOaT8w0Gbkz7OUOcPMMHHdwQ+ABTIL8xs=";
-+      x86_64-linux = "sha256-uKV6e/OX6/4uplg86QYm1faGCNP6dZrjV4TPCzGowA4=";
-+      aarch64-linux = "sha256-DNLRtayDYwW3I3HhGsekCuayyUR3WwnJajo8wmpZGa4=";
-     }.${stdenv.system} or (throw "unsupported system ${stdenv.system}");
-     dontUseCmakeConfigure = true;
-     dontUseGnConfigure = true;
+The `azcopy` package has had darwin marked broken for a while; this PR removes the `broken` marker.
+
+## Testing
+
+Tested `azcopy` on my M1 mac by uploading a disk image to azure. Seems to work fine.
+
+Coincidentally the recent upstream release notes mention new "Mac M1/M2 Support": <https://github.com/Azure/azure-storage-azcopy/releases/tag/v10.20.0>
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253735
+base-commit: 0e95d29bf36c484f10334369bdb7dce2deb3561c
