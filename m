@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rot8: init at 0.1.5
-Date: Wed, 06 Sep 2023 23:18:49 +0000
-Message-ID: <253177.merged.1694042329@nixpkgs.nixlore.dev>
-In-Reply-To: <253177@nixpkgs.nixlore.dev>
-References: <253177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fusuma: 1.3.0 -> 3.1.0
+Date: Wed, 06 Sep 2023 23:20:35 +0000
+Message-ID: <253277.c1709248176@nixpkgs.nixlore.dev>
+In-Reply-To: <253277@nixpkgs.nixlore.dev>
+References: <253277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253277#issuecomment-1709248176
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59172a07daca834985afdd91cbf9b8d64fd572e3.
+@ofborg build fusuma fusuma.passthru.tests
