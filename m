@@ -1,23 +1,31 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "spikespaz" <spikespaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-telegram: add pysocks dependency
-Date: Wed, 06 Sep 2023 01:21:16 +0000
-Message-ID: <253528.rc1316579875@nixpkgs.nixlore.dev>
-In-Reply-To: <253528.patch.91a60adfb75d@nixpkgs.nixlore.dev>
-References: <253528@nixpkgs.nixlore.dev> <253528.patch.91a60adfb75d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prismlauncher: support for glfw-wayland at runtime
+Date: Wed, 06 Sep 2023 01:32:33 +0000
+Message-ID: <253218.c1707518189@nixpkgs.nixlore.dev>
+In-Reply-To: <253218@nixpkgs.nixlore.dev>
+References: <253218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253528#discussion_r1316579875
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253218#issuecomment-1707518189
+X-GitHub-Login: spikespaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
-> @@ -60,6 +60,8 @@ python.pkgs.buildPythonPackage rec {
->      prometheus-client
->      # sqlite
->      aiosqlite
-> +    # proxy support
-> +    pysocks
+@Scrumplex 
 
-But upstream says `python-socks[asyncio]`? https://github.com/mautrix/telegram/blob/806eea53eb1ad85a33c5e0a1261edc7a294dc251/optional-requirements.txt#L28
+> This would seemingly break the game for GNOME Wayland users with NVIDIA hardware
+
+That's why @getchoo wanted there to be a flag that is disabled by default. It is.
+
+> Significant wrapper slowdown
+
+From the context of milliseconds, sure, it takes longer to start a bash session than it does to launch a binary. Obviously. One is an interpreter, the other is a native instructions.
+
+From the context of using a computer: who cares? 4ms difference? That's 1/4 the time it takes refresh the typical person's display.
+
+Besides, it's opt-in.
+
+---
+
+This PR now includes nothing but the change for the optionals, `waylandSupport` and `shellWrapper`.
