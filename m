@@ -1,40 +1,43 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripes: fix darwin build
-Date: Wed, 06 Sep 2023 21:29:21 +0000
-Message-ID: <253716.rc1317854144@nixpkgs.nixlore.dev>
-In-Reply-To: <253716.patch.2d0ae77dbc48@nixpkgs.nixlore.dev>
-References: <253716@nixpkgs.nixlore.dev> <253716.patch.2d0ae77dbc48@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gossip: init at unstable-2023-09-07 WIP
+Date: Wed, 06 Sep 2023 21:30:37 +0000
+Message-ID: <253717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253716#discussion_r1317854144
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253717
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/ripes/default.nix b/pkgs/applications/emulators/ripes/default.nix
-> @@ -35,16 +36,25 @@ mkDerivation rec {
-> [...]
-> +    cp -r ${src}/appdir/usr/share $out/share
-> +    runHook postInstall
-> +  '' else ''
-> +    runHook preInstall
->      install -D Ripes $out/bin/Ripes
->      cp -r ${src}/appdir/usr/share $out/share
-> +    runHook postInstall
->    '';
+## Description of changes
 
-```suggestion
-  installPhase = ''
-    runHook preInstall
-  '' + lib.optionalString stdenv.isDarwin ''
-    mkdir -p $out/Applications
-    cp -r Ripes.app $out/Applications/
-    makeBinaryWrapper $out/Applications/Ripes.app/Contents/MacOS/Ripes $out/bin/Ripes
-  '' + lib.optionalString stdenv.isLinux ''
-    install -D Ripes $out/bin/Ripes
-  '' + ''
-    cp -r ${src}/appdir/usr/share $out/share
-    runHook postInstall
-  '';
-```
+I tried packaging `gossip`, a nostr desktop client.
+
+I figured out all the necessary dependencies for it to compile, but ran into some issues when building.
+Perhaps someone can help who knows more about packaging Rust applications than I do.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253717
+base-commit: 301aa14f734f80600092e6dbe87ae1131eb27728
