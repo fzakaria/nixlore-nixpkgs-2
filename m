@@ -1,27 +1,15 @@
-From: "takeda" <takeda@users.noreply.github.com>
+From: "h4rldev" <h4rldev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Revert "python3: splice python within python3Packages.callPackage""
-Date: Mon, 04 Sep 2023 05:16:42 +0000
-Message-ID: <247245.c1704624969@nixpkgs.nixlore.dev>
-In-Reply-To: <247245@nixpkgs.nixlore.dev>
-References: <247245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nwg-look: init at v0.2.4
+Date: Wed, 06 Sep 2023 15:00:40 +0000
+Message-ID: <247157.c1708542114@nixpkgs.nixlore.dev>
+In-Reply-To: <247157@nixpkgs.nixlore.dev>
+References: <247157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247245#issuecomment-1704624969
-X-GitHub-Login: takeda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247157#issuecomment-1708542114
+X-GitHub-Login: h4rldev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin so I just tried using cython_3 by adding this override:
-
-```nix
-    overrides = self: super: {
-      pydantic = super.pydantic.overridePythonAttrs (old: {
-        nativeBuildInputs = (builtins.filter (x: (x.pname or "") != "cython") old.nativeBuildInputs) ++ [
-          self.cython_3
-        ];
-      });
-    };
-```
-
-And it worked, but I also observed that no compilation took place. Looks like pydantic fallen back to the interpreted code.
+Waiting for this to be merged still :+1:
