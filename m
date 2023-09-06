@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [23.05] metabase: 0.46.4 -> 0.46.7
-Date: Wed, 06 Sep 2023 14:52:11 +0000
-Message-ID: <253002.merged.1694011931@nixpkgs.nixlore.dev>
-In-Reply-To: <253002@nixpkgs.nixlore.dev>
-References: <253002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Unbreak mailctl
+Date: Wed, 06 Sep 2023 18:05:03 +0000
+Message-ID: <252899.c1708856159@nixpkgs.nixlore.dev>
+In-Reply-To: <252899@nixpkgs.nixlore.dev>
+References: <252899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253002
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252899#issuecomment-1708856159
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as c209ccf77b81a54b5bc2639302508cc9657000eb.
+Well done! In the meantime twean got marked broken on our branch. I will quickly fix that.
