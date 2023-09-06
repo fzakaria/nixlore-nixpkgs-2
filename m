@@ -1,15 +1,15 @@
-From: "dzmitry-lahoda" <dzmitry-lahoda@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: feat(npm): buildNpmPackage to aling with NPM specification and implementations for copying files
-Date: Wed, 06 Sep 2023 09:21:40 +0000
-Message-ID: <219673.c1707982391@nixpkgs.nixlore.dev>
-In-Reply-To: <219673@nixpkgs.nixlore.dev>
-References: <219673@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: nodePackages.prettierd
+Date: Wed, 06 Sep 2023 11:31:15 +0000
+Message-ID: <219761.c1708167151@nixpkgs.nixlore.dev>
+In-Reply-To: <219761@nixpkgs.nixlore.dev>
+References: <219761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219673#issuecomment-1707982391
-X-GitHub-Login: dzmitry-lahoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219761#issuecomment-1708167151
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so real ultimate support of nix when nix will be extended with NPM fetcher which given all deps have SRI, respects that SRI so no need to do deps hash updates all the time
+do you think the project could add a package-lock.json ? this would allow to use buildNpmPackage which is simpler see https://github.com/NixOS/nixpkgs/issues/229475
