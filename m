@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{shiboken,pyside}6: 6.5.0 -> 6.5.2
-Date: Wed, 06 Sep 2023 15:50:13 +0000
-Message-ID: <253534.merged.1694015413@nixpkgs.nixlore.dev>
-In-Reply-To: <253534@nixpkgs.nixlore.dev>
-References: <253534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imhex: 1.29.0 -> 1.30.1
+Date: Wed, 06 Sep 2023 15:55:22 +0000
+Message-ID: <253187.c1708657625@nixpkgs.nixlore.dev>
+In-Reply-To: <253187@nixpkgs.nixlore.dev>
+References: <253187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253534
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253187#issuecomment-1708657625
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07eab2ec1833721e7d5669c19ebe210aef670327.
+Successfully created backport PR for `release-23.05`:
+- #253652
