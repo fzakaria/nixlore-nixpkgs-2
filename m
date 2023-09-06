@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/by-name: Fix minor mistake in README
-Date: Wed, 06 Sep 2023 17:55:21 +0000
-Message-ID: <253668.merged.1694022921@nixpkgs.nixlore.dev>
-In-Reply-To: <253668@nixpkgs.nixlore.dev>
-References: <253668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] listmonk.frontend: use fetchYarnDeps
+Date: Wed, 06 Sep 2023 17:56:56 +0000
+Message-ID: <253657.merged.1694023016@nixpkgs.nixlore.dev>
+In-Reply-To: <253657@nixpkgs.nixlore.dev>
+References: <253657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253668
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253657
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e64f4030a292641929c07dd038be81f23ee6a5f.
+Merged into master as 90cd212aaef863acc2811752d152c8996f633a44.
