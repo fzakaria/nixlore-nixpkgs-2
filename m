@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zammad: use fetchYarnDeps
-Date: Wed, 06 Sep 2023 13:54:47 +0000
-Message-ID: <253576.c1708423505@nixpkgs.nixlore.dev>
-In-Reply-To: <253576@nixpkgs.nixlore.dev>
-References: <253576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] normcap: init at 0.4.4
+Date: Wed, 06 Sep 2023 13:57:02 +0000
+Message-ID: <253578.c1708427467@nixpkgs.nixlore.dev>
+In-Reply-To: <253578@nixpkgs.nixlore.dev>
+References: <253578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253576#issuecomment-1708423505
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253578#issuecomment-1708427467
+X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @garbas removed their request for review
-
-You should remove yourself from `meta.maintainers`.
+Also why is this a draft ? Does the package fail to build ?
