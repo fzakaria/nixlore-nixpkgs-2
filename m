@@ -1,17 +1,15 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "eldritch-cookie" <eldritch-cookie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] staruml: fix src url
-Date: Wed, 06 Sep 2023 10:10:48 +0000
-Message-ID: <252964.r1612981739@nixpkgs.nixlore.dev>
-In-Reply-To: <252964@nixpkgs.nixlore.dev>
-References: <252964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcs: 4.8.0 -> 5.15.0
+Date: Wed, 06 Sep 2023 10:58:04 +0000
+Message-ID: <252772.r1613057713@nixpkgs.nixlore.dev>
+In-Reply-To: <252772@nixpkgs.nixlore.dev>
+References: <252772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252964#pullrequestreview-1612981739
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252772#pullrequestreview-1613057713
+X-GitHub-Login: eldritch-cookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pinpox <pinpox@users.noreply.github.com>
+noted
