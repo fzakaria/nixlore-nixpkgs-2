@@ -1,17 +1,27 @@
-From: "happyalu" <happyalu@users.noreply.github.com>
+From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-gateway: 2.16.2 -> 2.17.1
-Date: Wed, 06 Sep 2023 13:00:17 +0000
-Message-ID: <253619.r1613280252@nixpkgs.nixlore.dev>
-In-Reply-To: <253619@nixpkgs.nixlore.dev>
-References: <253619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zcfan: init at 1.2.1
+Date: Wed, 06 Sep 2023 13:15:04 +0000
+Message-ID: <253579.rc1317266952@nixpkgs.nixlore.dev>
+In-Reply-To: <253579.r1613312071@nixpkgs.nixlore.dev>
+References: <253579@nixpkgs.nixlore.dev> <253579.r1613312071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253619#pullrequestreview-1613280252
-X-GitHub-Login: happyalu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253579#discussion_r1317266952
+X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/system/zcfan/default.nix b/pkgs/tools/system/zcfan/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    repo = "zcfan";
+> +    rev = version;
+> +    hash = "sha256-XngchR06HP2iExKJVe+XKBDgsv98AEYWOkl1a/Hktgs=";
+> +  };
+> +
+> +  doInstallCheck = true;
+> +
+> +  configurePhase = ''
 
-Reviewed-by: happyalu <happyalu@users.noreply.github.com>
+nitpick: shouldn't this go in `postPatch` ?
