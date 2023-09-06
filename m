@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dstengele" <dstengele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] holochain-launcher: bump 0.9 -> beta-2 0.11; fix devtools and TLS
-Date: Wed, 06 Sep 2023 21:56:14 +0000
-Message-ID: <253685.merged.1694037374@nixpkgs.nixlore.dev>
-In-Reply-To: <253685@nixpkgs.nixlore.dev>
-References: <253685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zeronsd: init module and package
+Date: Wed, 06 Sep 2023 21:57:06 +0000
+Message-ID: <253610.rc1317873271@nixpkgs.nixlore.dev>
+In-Reply-To: <253610.rc1317179865@nixpkgs.nixlore.dev>
+References: <253610@nixpkgs.nixlore.dev> <253610.rc1317179865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253685
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253610#discussion_r1317873271
+X-GitHub-Login: dstengele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2be8b505c4dcf0718b1480d9cb4c0bdfdc2d36f1.
+> diff --git a/nixos/modules/services/networking/zeronsd.nix b/nixos/modules/services/networking/zeronsd.nix
+> @@ -0,0 +1,103 @@
+> +{ config, lib, pkgs, ... }:
+> +
+> +with lib;
+
+I removed it now and just added the explicit path to `lib.` in the specific calls.
