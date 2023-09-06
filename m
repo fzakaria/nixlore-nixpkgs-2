@@ -1,21 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: highest rebuild count should NEVER be grayed out
-Date: Wed, 06 Sep 2023 09:59:28 +0000
-Message-ID: <253500.c1708039628@nixpkgs.nixlore.dev>
-In-Reply-To: <253500@nixpkgs.nixlore.dev>
-References: <253500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xandikos: 0.2.8 -> 0.2.10
+Date: Wed, 06 Sep 2023 10:00:46 +0000
+Message-ID: <253523.c1708041548@nixpkgs.nixlore.dev>
+In-Reply-To: <253523@nixpkgs.nixlore.dev>
+References: <253523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253500#issuecomment-1708039628
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253523#issuecomment-1708041548
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This post sounds a lot like a table flipper post, but alright :rofl: 
-
-You make good points.
-
-The 500+ label seems to overlap with the other ones, I'm not sure why it exists.
-
-I will edit the label colors to be more sensible. In terms of mass rebuild what matters is if the PR has the mass-rebuild label or not.
+It was a little more complicated. `dulwich` had to be updated as well and [a bug in xandikos' socket activation](https://github.com/jelmer/xandikos/issues/260) must be patched.
