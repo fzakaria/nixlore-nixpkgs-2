@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typos: 1.16.10 -> 1.16.11
-Date: Wed, 06 Sep 2023 21:58:43 +0000
-Message-ID: <253709.merged.1694037523@nixpkgs.nixlore.dev>
-In-Reply-To: <253709@nixpkgs.nixlore.dev>
-References: <253709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goconst: 1.5.1 -> 1.6.0
+Date: Wed, 06 Sep 2023 21:58:53 +0000
+Message-ID: <253707.r1614281019@nixpkgs.nixlore.dev>
+In-Reply-To: <253707@nixpkgs.nixlore.dev>
+References: <253707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253707#pullrequestreview-1614281019
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4e1866fbb2b6010e2a948f427e6c1ff7cd2ae7e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
