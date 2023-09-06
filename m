@@ -1,29 +1,31 @@
 From: "May" <may@theghostsip.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fix test
-Date: Wed, 06 Sep 2023 08:43:20 +0000
-Message-ID: <253595.patch.d8ee65c18ecc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] set `meta.buildDocsInSandbox = false`
+Date: Wed, 06 Sep 2023 08:43:21 +0000
+Message-ID: <253595.patch.f6e399aec076@nixpkgs.nixlore.dev>
 In-Reply-To: <253595@nixpkgs.nixlore.dev>
 References: <253595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253595/commits/d8ee65c18ecc78b9578cd6216a9db66dde421e9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253595/commits/f6e399aec07614257bbbbe45d6abf75a2a579dae
 X-GitHub-Login: marrobHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+required because description depends on restricted module argument pkgs
 ---
- pkgs/tools/system/auto-cpufreq/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/hardware/auto-cpufreq.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/tools/system/auto-cpufreq/default.nix b/pkgs/tools/system/auto-cpufreq/default.nix
-index ca97cea0930a..4c15908eab19 100644
---- a/pkgs/tools/system/auto-cpufreq/default.nix
-+++ b/pkgs/tools/system/auto-cpufreq/default.nix
-@@ -46,4 +46,4 @@ python3Packages.buildPythonPackage rec {
-     platforms = platforms.linux;
-     maintainers = [ maintainers.Technical27 ];
+diff --git a/nixos/modules/services/hardware/auto-cpufreq.nix b/nixos/modules/services/hardware/auto-cpufreq.nix
+index 6243b322c737..cf27bdd8b6eb 100644
+--- a/nixos/modules/services/hardware/auto-cpufreq.nix
++++ b/nixos/modules/services/hardware/auto-cpufreq.nix
+@@ -42,4 +42,7 @@ in {
+       };
+     };
    };
--}
-\ No newline at end of file
-+}
++
++  # uses attributes of the linked package
++  meta.buildDocsInSandbox = false;
+ }
