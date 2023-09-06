@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlite: 3.42.0 -> 3.43.1
-Date: Wed, 06 Sep 2023 00:19:22 +0000
-Message-ID: <253547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlite, sqlite-analyzer: 3.42.0 -> 3.43.1
+Date: Wed, 06 Sep 2023 00:19:23 +0000
+Message-ID: <253547.patch.e8cc4e54ce3a@nixpkgs.nixlore.dev>
+In-Reply-To: <253547@nixpkgs.nixlore.dev>
+References: <253547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253547/commits/e8cc4e54ce3acd408ef566e2ac4861038e10e874
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,79 @@ Content-Transfer-Encoding: 8bit
 While at it added trivial updater.
 
 Changes: https://sqlite.org/releaselog/3_43_0.html
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changes: https://sqlite.org/releaselog/3_43_1.html
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253547
-base-commit: a91401f3100d41a6fe305294188bfcdf65ffda96
+ pkgs/development/libraries/sqlite/default.nix | 21 ++++++++++++++-----
+ pkgs/development/libraries/sqlite/tools.nix   |  4 ++--
+ 2 files changed, 18 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+index cc26df385a5cc..441dfa99c37a9 100644
+--- a/pkgs/development/libraries/sqlite/default.nix
++++ b/pkgs/development/libraries/sqlite/default.nix
+@@ -7,6 +7,8 @@
+ , interactive ? false
+ # TODO: can be removed since 3.36 since it is the default now.
+ , enableDeserialize ? false
++
++, gitUpdater
+ }:
+ 
+ let
+@@ -15,13 +17,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "sqlite${lib.optionalString interactive "-interactive"}";
+-  version = "3.42.0";
++  version = "3.43.1";
+ 
+   # nixpkgs-update: no auto update
+   # NB! Make sure to update ./tools.nix src (in the same directory).
+   src = fetchurl {
+     url = "https://sqlite.org/2023/sqlite-autoconf-${archiveVersion version}.tar.gz";
+-    hash = "sha256-erz9FhxuJ0LKXGwIldH4U8lA8gMwSgtJ2k4eyl0IjKY=";
++    hash = "sha256-RtsvEPMG4WPkVxuJdNRM03B4quBClbvwiyU2Vd8yZfQ=";
+   };
+ 
+   outputs = [ "bin" "dev" "out" ];
+@@ -87,9 +89,18 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = false; # fails to link against tcl
+ 
+-  passthru.tests = {
+-    inherit (python3Packages) sqlalchemy;
+-    inherit sqldiff sqlite-analyzer tracker;
++  passthru = {
++    tests = {
++      inherit (python3Packages) sqlalchemy;
++      inherit sqldiff sqlite-analyzer tracker;
++    };
++
++    updateScript = gitUpdater {
++      # No nicer place to look for patest version.
++      url = "https://github.com/sqlite/sqlite.git";
++      # Expect tags like "version-3.43.0".
++      rev-prefix = "version-";
++    };
+   };
+ 
+   meta = with lib; {
+diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
+index c30ce8d45d9a2..31207ad9edf9c 100644
+--- a/pkgs/development/libraries/sqlite/tools.nix
++++ b/pkgs/development/libraries/sqlite/tools.nix
+@@ -4,12 +4,12 @@ let
+   archiveVersion = import ./archive-version.nix lib;
+   mkTool = { pname, makeTarget, description, homepage, mainProgram }: stdenv.mkDerivation rec {
+     inherit pname;
+-    version = "3.42.0";
++    version = "3.43.1";
+ 
+     # nixpkgs-update: no auto update
+     src = assert version == sqlite.version; fetchurl {
+       url = "https://sqlite.org/2023/sqlite-src-${archiveVersion version}.zip";
+-      hash = "sha256-OMpWoxe+N/sAvZK8KA2bkgm9QAiyl9SDxB7B9geb+20=";
++      hash = "sha256-IunC70n+b4otvJPE09zgnG1qT1Y95SsKgXGtSajHKRc=";
+     };
+ 
+     nativeBuildInputs = [ unzip ];
