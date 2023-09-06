@@ -1,15 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottles: 51.6 -> 51.9
-Date: Wed, 06 Sep 2023 09:34:16 +0000
-Message-ID: <250946.c1708002156@nixpkgs.nixlore.dev>
-In-Reply-To: <250946@nixpkgs.nixlore.dev>
-References: <250946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mopidy-soundcloud: 3.0.1 -> 3.0.2
+Date: Wed, 06 Sep 2023 11:11:08 +0000
+Message-ID: <250966.merged.1693998668@nixpkgs.nixlore.dev>
+In-Reply-To: <250966@nixpkgs.nixlore.dev>
+References: <250966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250946#issuecomment-1708002156
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250966
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer Sorry to bother you, but could you also check out #248898?
+Merged into master as 0752e5314e57ed3b5de76d6b0d305f340eb077af.
