@@ -1,12 +1,12 @@
 From: "softinio" <softinio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plausible: 1.4.4 -> 1.5.1
-Date: Wed, 06 Sep 2023 20:35:32 +0000
-Message-ID: <229201.rc1317805992@nixpkgs.nixlore.dev>
+Date: Wed, 06 Sep 2023 22:00:23 +0000
+Message-ID: <229201.rc1317875365@nixpkgs.nixlore.dev>
 In-Reply-To: <229201.rc1299650913@nixpkgs.nixlore.dev>
 References: <229201@nixpkgs.nixlore.dev> <229201.rc1299650913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229201#discussion_r1317805992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229201#discussion_r1317875365
 X-GitHub-Login: softinio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >              ${cfg.package}/migrate.sh
 > +            ${cfg.package}/bin/plausible eval '(Plausible.Release.prepare() ; Plausible.Auth.create_user("$ADMIN_USER_NAME", "$ADMIN_USER_EMAIL", "$ADMIN_USER_PWD"))'
 
-> single quotes passed to bash will mean it will not expand variables
-
-Oh got it! You are absolutely right! Forgot about that and this is bash haha Thanks as always.
+all working 🎉
