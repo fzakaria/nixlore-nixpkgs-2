@@ -1,15 +1,15 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] spdlog: 1.11.0 -> 1.12.0
-Date: Wed, 06 Sep 2023 13:51:42 +0000
-Message-ID: <250435.c1708418206@nixpkgs.nixlore.dev>
-In-Reply-To: <250435@nixpkgs.nixlore.dev>
-References: <250435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.ena: 2.8.6 -> 2.8.9
+Date: Wed, 06 Sep 2023 14:22:46 +0000
+Message-ID: <250223.merged.1694010166@nixpkgs.nixlore.dev>
+In-Reply-To: <250223@nixpkgs.nixlore.dev>
+References: <250223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250435#issuecomment-1708418206
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250223
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed irods package into #253632
+Merged into master as 08f28c415bd5aaa9c09faa3a8fa2e7e82be8e6ac.
