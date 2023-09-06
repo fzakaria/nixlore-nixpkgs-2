@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jrnl: 3.3 -> 4.0.1
-Date: Wed, 06 Sep 2023 11:09:27 +0000
-Message-ID: <253311.merged.1693998567@nixpkgs.nixlore.dev>
-In-Reply-To: <253311@nixpkgs.nixlore.dev>
-References: <253311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.mu4e: init at 1.10.7
+Date: Wed, 06 Sep 2023 11:14:33 +0000
+Message-ID: <253438.c1708144564@nixpkgs.nixlore.dev>
+In-Reply-To: <253438@nixpkgs.nixlore.dev>
+References: <253438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253311
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253438#issuecomment-1708144564
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f76b6f4bc3bcb68d146c51afe09cabce49ef6883.
+> Looks very good, but I currently do not have time to check it out. Anyone else to try it out?
+
+I'm planning on it this evening.
