@@ -1,15 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages.bintools-unwrapped: deduplicate
-Date: Wed, 06 Sep 2023 18:15:15 +0000
-Message-ID: <253546.merged.1694024115@nixpkgs.nixlore.dev>
-In-Reply-To: <253546@nixpkgs.nixlore.dev>
-References: <253546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] llvmPackages.lldb: use substituteAll
+Date: Wed, 06 Sep 2023 18:17:13 +0000
+Message-ID: <253533.merged.1694024233@nixpkgs.nixlore.dev>
+In-Reply-To: <253533@nixpkgs.nixlore.dev>
+References: <253533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253533
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 68e618e20c8eeb6598de6208f4209249360ce9c3.
+Merged into staging as 872e54e9e72665421ba81327780313b915272a8b.
