@@ -1,40 +1,84 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meletrix-udev-rules: init at 0-unstable-2023-10-20
-Date: Wed, 06 Sep 2023 17:43:35 +0000
-Message-ID: <253670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zoom65-udev-rules: init at 0-unstable-2023-10-20
+Date: Wed, 06 Sep 2023 17:43:36 +0000
+Message-ID: <253670.patch.7ec346e1c1eb@nixpkgs.nixlore.dev>
+In-Reply-To: <253670@nixpkgs.nixlore.dev>
+References: <253670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253670/commits/7ec346e1c1eb203e5eaf9a18ab23f73b89acfd11
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-These udev rules are helpful for configuring Zoom65 (and other Meletrix) keyboards using utilities like VIA.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253670
-base-commit: e2d8ee16d69bd7c223be8cb4a4beb7e7105d709e
+ .../me/meletrix-udev-rules/meletrix.rules     | 26 +++++++++++++++++++
+ .../me/meletrix-udev-rules/package.nix        | 24 +++++++++++++++++
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/me/meletrix-udev-rules/meletrix.rules
+ create mode 100644 pkgs/by-name/me/meletrix-udev-rules/package.nix
+
+diff --git a/pkgs/by-name/me/meletrix-udev-rules/meletrix.rules b/pkgs/by-name/me/meletrix-udev-rules/meletrix.rules
+new file mode 100644
+index 000000000000..fc7cafd1e563
+--- /dev/null
++++ b/pkgs/by-name/me/meletrix-udev-rules/meletrix.rules
+@@ -0,0 +1,26 @@
++# Download VIA jsons from https://drive.google.com/drive/folders/1ky4kmGxZo1i0WyRZiY9V6FQlGzjegcPk for USB vendor and product ids
++
++# Zoom 65 Olivia Wired
++SUBSYSTEM=="hidraw", ATTRS{idVendor}=="806c", ATTRS{idProduct}=="0005", MODE:="0660", GROUP="input"
++
++# Zoom 65 EE
++SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1ea7", ATTRS{idProduct}=="7777", MODE:="0660", GROUP="input"
++SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1ea7", ATTRS{idProduct}=="cc65", MODE:="0660", GROUP="input"
++
++# Zoom 65 V2
++# also 1ea7:7777
++SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1ea7", ATTRS{idProduct}=="ccbb", MODE:="0660", GROUP="input"
++
++# Zoom 65 V2.5
++SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1ea7", ATTRS{idProduct}=="ccc3", MODE:="0660", GROUP="input"
++
++# Zoom 75 (production unit)
++SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1ea7", ATTRS{idProduct}=="ced3", MODE:="0660", GROUP="input"
++
++# Zoom 75 (prototype)
++SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1ea7", ATTRS{idProduct}=="ce81", MODE:="0660", GROUP="input"
++
++# ZoomTKL
++# also 1ea7:7777
++SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1ea7", ATTRS{idProduct}=="cd87", MODE:="0660", GROUP="input"
++
+diff --git a/pkgs/by-name/me/meletrix-udev-rules/package.nix b/pkgs/by-name/me/meletrix-udev-rules/package.nix
+new file mode 100644
+index 000000000000..43fd2b94cdd5
+--- /dev/null
++++ b/pkgs/by-name/me/meletrix-udev-rules/package.nix
+@@ -0,0 +1,24 @@
++{
++  lib,
++  stdenvNoCC,
++}:
++stdenvNoCC.mkDerivation {
++  pname = "meletrix-udev-rules";
++  version = "0-unstable-2023-10-20";
++
++  src = [./meletrix.rules];
++
++  dontUnpack = true;
++  dontBuild = true;
++
++  installPhase = ''
++    install -Dpm644 $src $out/lib/udev/rules.d/70-meletrix.rules
++  '';
++
++  meta = with lib; {
++    description = "udev rules to configure Meletrix keyboards";
++    license = licenses.cc0;
++    maintainers = with maintainers; [Scrumplex];
++    platforms = platforms.linux;
++  };
++}
