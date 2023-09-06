@@ -1,50 +1,41 @@
-From: =?utf-8?q?Miguel_Madrid-Menc=C3=ADa?= <miguel.madrid-mencia@inserm.fr>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zettlr: 2.3.0 -> 3.0.2
-Date: Wed, 06 Sep 2023 18:13:23 +0000
-Message-ID: <253676.patch.1f14d7626c8b@nixpkgs.nixlore.dev>
-In-Reply-To: <253676@nixpkgs.nixlore.dev>
-References: <253676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mercurial: 6.5.1 -> 6.5.2
+Date: Wed, 06 Sep 2023 18:14:23 +0000
+Message-ID: <253677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253676/commits/1f14d7626c8b4aa2827d3e9b0c32c33722189f25
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253677
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/zettlr/default.nix | 8 ++------
- pkgs/top-level/all-packages.nix           | 2 +-
- 2 files changed, 3 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/misc/zettlr/default.nix b/pkgs/applications/misc/zettlr/default.nix
-index 79d386e349c0..88f3cd5540a0 100644
---- a/pkgs/applications/misc/zettlr/default.nix
-+++ b/pkgs/applications/misc/zettlr/default.nix
-@@ -2,11 +2,7 @@
- 
- builtins.mapAttrs (pname: attrs: callPackage ./generic.nix (attrs // { inherit pname; inherit texlive; })) {
-   zettlr = {
--    version = "2.3.0";
--    hash = "sha256-3p9RO6hpioYF6kdGV+/9guoqxaPCJG73OsrN69SHQHk=";
--  };
--  zettlr-beta = {
--    version = "3.0.0-beta.7";
--    hash = "sha256-zIZaINE27bcjbs8yCGQ3UKAwStFdvhHD3Q1F93LrG4U=";
-+    version = "3.0.2";
-+    hash = "sha256-xwBq+kLmTth15uLiYWJOhi/YSPZVJNO6JTrKFojSDXA=";
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 770cfc6613ae..5cd7d622bd5d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -42093,7 +42093,7 @@ with pkgs;
- 
-   inherit (callPackage ../applications/misc/zettlr {
-     texlive = texlive.combined.scheme-medium;
--  }) zettlr zettlr-beta;
-+  }) zettlr;
- 
-   unpoller = callPackage ../servers/monitoring/unpoller { };
- 
+- mercurial: 6.5.1 -> 6.5.2
+- mercurial: add changelog to meta attrs
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253677
+base-commit: 0d16a6b6a59e490a0b18d3a8a17ceca6267e1b44
