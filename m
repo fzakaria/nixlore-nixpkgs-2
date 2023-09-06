@@ -1,41 +1,46 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mercurial: 6.5.1 -> 6.5.2
-Date: Wed, 06 Sep 2023 18:14:23 +0000
-Message-ID: <253677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mercurial: 6.5.1 -> 6.5.2
+Date: Wed, 06 Sep 2023 18:14:24 +0000
+Message-ID: <253677.patch.a463c1294411@nixpkgs.nixlore.dev>
+In-Reply-To: <253677@nixpkgs.nixlore.dev>
+References: <253677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253677/commits/a463c1294411bc522a9788ed0f6a7ebddd44b15a
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- mercurial: 6.5.1 -> 6.5.2
-- mercurial: add changelog to meta attrs
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://wiki.mercurial-scm.org/Release6.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253677
-base-commit: 0d16a6b6a59e490a0b18d3a8a17ceca6267e1b44
+ pkgs/applications/version-management/mercurial/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
+index f347ed884eff..c6916f00281c 100644
+--- a/pkgs/applications/version-management/mercurial/default.nix
++++ b/pkgs/applications/version-management/mercurial/default.nix
+@@ -21,11 +21,11 @@ let
+ 
+   self = python3Packages.buildPythonApplication rec {
+     pname = "mercurial${lib.optionalString fullBuild "-full"}";
+-    version = "6.5.1";
++    version = "6.5.2";
+ 
+     src = fetchurl {
+       url = "https://mercurial-scm.org/release/mercurial-${version}.tar.gz";
+-      sha256 = "sha256-M/fejYs2B/orQIzeS4cl4RfrCtQZJqeH6qtAnKik/C8=";
++      sha256 = "sha256-r8OdcGeXZZPIMyuOl6Eq/Tk7VQN8X7nDyrGkLHVg9go=";
+     };
+ 
+     format = "other";
+@@ -35,7 +35,7 @@ let
+     cargoDeps = if rustSupport then rustPlatform.fetchCargoTarball {
+       inherit src;
+       name = "mercurial-${version}";
+-      sha256 = "sha256-tPv0UeZOsHDGKzXWeA/fFio7d3EN+KGioDu/1WH1drc=";
++      sha256 = "sha256-dcyHmLkRadNK30Vv0XsCEaZGTIcF/L29lLe58ggB3Lg=";
+       sourceRoot = "mercurial-${version}/rust";
+     } else null;
+     cargoRoot = if rustSupport then "rust" else null;
