@@ -1,15 +1,21 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mypy-boto3-cognito-idp: init at 1.28.36
-Date: Wed, 06 Sep 2023 09:56:40 +0000
-Message-ID: <253315.c1708035557@nixpkgs.nixlore.dev>
-In-Reply-To: <253315@nixpkgs.nixlore.dev>
-References: <253315@nixpkgs.nixlore.dev>
+Subject: Re: highest rebuild count should NEVER be grayed out
+Date: Wed, 06 Sep 2023 09:59:28 +0000
+Message-ID: <253500.c1708039628@nixpkgs.nixlore.dev>
+In-Reply-To: <253500@nixpkgs.nixlore.dev>
+References: <253500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253315#issuecomment-1708035557
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253500#issuecomment-1708039628
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Are you in general ok with the idea that we have `mypy-boto3/default.nix` in which we define all `mypy-boto3-*` packages?
+This post sounds a lot like a table flipper post, but alright :rofl: 
+
+You make good points.
+
+The 500+ label seems to overlap with the other ones, I'm not sure why it exists.
+
+I will edit the label colors to be more sensible. In terms of mass rebuild what matters is if the PR has the mass-rebuild label or not.
