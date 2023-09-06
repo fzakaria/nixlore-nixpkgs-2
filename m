@@ -1,64 +1,38 @@
-From: "renesat" <smol.ivan97@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre-web: fix static environ method in tornado
-Date: Wed, 06 Sep 2023 02:53:43 +0000
-Message-ID: <253564.patch.c53fc9a1e40b@nixpkgs.nixlore.dev>
-In-Reply-To: <253564@nixpkgs.nixlore.dev>
-References: <253564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gotify-server: use fetchYarnDeps
+Date: Wed, 06 Sep 2023 02:54:14 +0000
+Message-ID: <253565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253564/commits/c53fc9a1e40b0b75e2a78497851488fc1d3b6aa7
-X-GitHub-Login: renesat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253565
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/calibre-web/default.nix          |  2 ++
- pkgs/servers/calibre-web/static_environ.patch | 25 +++++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/servers/calibre-web/static_environ.patch
+## Description of changes
 
-diff --git a/pkgs/servers/calibre-web/default.nix b/pkgs/servers/calibre-web/default.nix
-index 607ced4606ff..70f2287c83e7 100644
---- a/pkgs/servers/calibre-web/default.nix
-+++ b/pkgs/servers/calibre-web/default.nix
-@@ -63,6 +63,8 @@ python.pkgs.buildPythonApplication rec {
-     # and exit. This is gonna be used to configure calibre-web declaratively, as most of its configuration parameters
-     # are stored in the DB.
-     ./db-migrations.patch
-+    # environ in tornado.wsgi.WSGIContainer no longer a static method from 6.3 version
-+    ./static_environ.patch
-   ];
- 
-   # calibre-web doesn't follow setuptools directory structure. The following is taken from the script
-diff --git a/pkgs/servers/calibre-web/static_environ.patch b/pkgs/servers/calibre-web/static_environ.patch
-new file mode 100644
-index 000000000000..4f94283a4e66
---- /dev/null
-+++ b/pkgs/servers/calibre-web/static_environ.patch
-@@ -0,0 +1,25 @@
-+diff --git a/cps/tornado_wsgi.py b/cps/tornado_wsgi.py
-+index af93219c..cf302042 100644
-+--- a/cps/tornado_wsgi.py
-++++ b/cps/tornado_wsgi.py
-+@@ -53,7 +53,7 @@ class MyWSGIContainer(WSGIContainer):
-+             return response.append
-+ 
-+         app_response = self.wsgi_application(
-+-            MyWSGIContainer.environ(request), start_response
-++            self.environ(request), start_response
-+         )
-+         try:
-+             response.extend(app_response)
-+@@ -86,9 +86,8 @@ class MyWSGIContainer(WSGIContainer):
-+         request.connection.finish()
-+         self._log(status_code, request)
-+ 
-+-    @staticmethod
-+-    def environ(request: httputil.HTTPServerRequest) -> Dict[Text, Any]:
-+-        environ = WSGIContainer.environ(request)
-++    def environ(self, request: httputil.HTTPServerRequest) -> Dict[Text, Any]:
-++        environ = super().environ(request)
-+         environ['RAW_URI'] = request.path
-+         return environ
-+ 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253565
+base-commit: 05f82739df7cf884907db8ee9b22c76a7efb6edb
