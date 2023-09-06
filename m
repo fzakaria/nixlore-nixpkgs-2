@@ -1,145 +1,40 @@
-From: "Quantenzitrone" <quantenzitrone@protonmail.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rimgo: add module
-Date: Wed, 06 Sep 2023 00:29:18 +0000
-Message-ID: <253548.patch.f857cfd5bee8@nixpkgs.nixlore.dev>
-In-Reply-To: <253548@nixpkgs.nixlore.dev>
-References: <253548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redpanda: mark broken
+Date: Wed, 06 Sep 2023 00:37:30 +0000
+Message-ID: <253549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253548/commits/f857cfd5bee8e5f10f7361cdcb032ba04aee8d54
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253549
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix             |   1 +
- nixos/modules/services/web-apps/rimgo.nix | 107 ++++++++++++++++++++++
- 2 files changed, 108 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/rimgo.nix
+## Description of changes
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index cbd5e6467f821..9826866a9c35d 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1284,6 +1284,7 @@
-   ./services/web-apps/powerdns-admin.nix
-   ./services/web-apps/prosody-filer.nix
-   ./services/web-apps/restya-board.nix
-+  ./services/web-apps/rimgo.nix
-   ./services/web-apps/sftpgo.nix
-   ./services/web-apps/rss-bridge.nix
-   ./services/web-apps/selfoss.nix
-diff --git a/nixos/modules/services/web-apps/rimgo.nix b/nixos/modules/services/web-apps/rimgo.nix
-new file mode 100644
-index 0000000000000..4d35473fda31b
---- /dev/null
-+++ b/nixos/modules/services/web-apps/rimgo.nix
-@@ -0,0 +1,107 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  cfg = config.services.rimgo;
-+  inherit (lib)
-+    mkOption
-+    mkEnableOption
-+    mkPackageOption
-+    mkDefault
-+    mkIf
-+    types
-+    literalExpression
-+    optionalString
-+    getExe
-+    mapAttrs
-+  ;
-+in
-+{
-+  options.services.rimgo = {
-+    enable = mkEnableOption "rimgo";
-+    package = mkPackageOption pkgs "rimgo" { };
-+    settings = mkOption {
-+      type = types.submodule {
-+        freeformType = with types; attrsOf str;
-+        options = {
-+          PORT = mkOption {
-+            type = types.port;
-+            default = 3000;
-+            example = 69420;
-+            description = "The port to use.";
-+          };
-+          ADDRESS = mkOption {
-+            type = types.str;
-+            default = "127.0.0.1";
-+            example = "1.1.1.1";
-+            description = "The address to listen on.";
-+          };
-+        };
-+      };
-+      example = literalExpression ''
-+        {
-+          PORT = 69420;
-+          FORCE_WEBP = "1";
-+        }
-+      '';
-+      description = ''
-+        Settings for rimgo, see [the official documentation](https://rimgo.codeberg.page/docs/usage/configuration/) for supported options.
-+      '';
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    systemd.services.rimgo = {
-+      description = "Rimgo";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network.target" ];
-+      environment = mapAttrs (_: toString) cfg.settings;
-+      serviceConfig = {
-+        ExecStart = getExe cfg.package;
-+        AmbientCapabilities = mkIf (cfg.settings.PORT < 1024) [
-+          "CAP_NET_BIND_SERVICE"
-+        ];
-+        DynamicUser = true;
-+        Restart = "on-failure";
-+        RestartSec = "5s";
-+        CapabilityBoundingSet = [
-+          (optionalString (cfg.settings.PORT < 1024) "CAP_NET_BIND_SERVICE")
-+        ];
-+        DeviceAllow = [ "" ];
-+        LockPersonality = true;
-+        MemoryDenyWriteExecute = true;
-+        PrivateDevices = true;
-+        PrivateUsers = cfg.settings.PORT >= 1024;
-+        ProcSubset = "pid";
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+        ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [
-+          "@system-service"
-+          "~@privileged"
-+        ];
-+        UMask = "0077";
-+      };
-+    };
-+  };
-+
-+  meta = {
-+    maintainers = with lib.maintainers; [ quantenzitrone ];
-+  };
-+}
+redpanda has been broken for a while now, it's time to mark it officially broken until someone has time to fix the build.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253549
+base-commit: 2c9e9de1fe101944a20a5c1ac4e7a9ad8c8f8b6f
