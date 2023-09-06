@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 2.33.0 -> 2.34.0
-Date: Wed, 06 Sep 2023 13:41:17 +0000
-Message-ID: <253617.merged.1694007677@nixpkgs.nixlore.dev>
-In-Reply-To: <253617@nixpkgs.nixlore.dev>
-References: <253617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zammad: use fetchYarnDeps
+Date: Wed, 06 Sep 2023 13:41:30 +0000
+Message-ID: <253576.merged.1694007690@nixpkgs.nixlore.dev>
+In-Reply-To: <253576@nixpkgs.nixlore.dev>
+References: <253576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253576
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 631827ba64c49c3659c014d2321fc2bc93b2aca2.
+Merged into master as 4c87ec61965d5cd6b8e772937a88959d101b8933.
