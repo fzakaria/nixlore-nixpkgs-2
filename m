@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nftables: add redirect for /etc/hosts to checkRuleset
-Date: Mon, 04 Sep 2023 20:23:37 +0000
-Message-ID: <241680.c1705675895@nixpkgs.nixlore.dev>
-In-Reply-To: <241680@nixpkgs.nixlore.dev>
-References: <241680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jack-link: init at latest commit
+Date: Wed, 06 Sep 2023 07:56:11 +0000
+Message-ID: <241830.c1707852756@nixpkgs.nixlore.dev>
+In-Reply-To: <241830@nixpkgs.nixlore.dev>
+References: <241830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241680#issuecomment-1705675895
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241830#issuecomment-1707852756
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you all!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2630
