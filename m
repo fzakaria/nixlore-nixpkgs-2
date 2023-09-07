@@ -1,39 +1,63 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deepin.deepin-reader: 5.10.29 -> 6.0.2
-Date: Thu, 07 Sep 2023 11:59:56 +0000
-Message-ID: <253841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deepin.deepin-reader: 5.10.29 -> 6.0.2
+Date: Thu, 07 Sep 2023 11:59:57 +0000
+Message-ID: <253841.patch.c53ada6cab1e@nixpkgs.nixlore.dev>
+In-Reply-To: <253841@nixpkgs.nixlore.dev>
+References: <253841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253841/commits/c53ada6cab1e5d63a04d9e3336321ef3e3cd0a80
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/linuxdeepin/deepin-reader/compare/5.10.28...6.0.2
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253841
-base-commit: b5ea0c0324df764f7ffd515f7a5dfe8bee2656dd
+ .../deepin/apps/deepin-reader/default.nix         | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/desktops/deepin/apps/deepin-reader/default.nix b/pkgs/desktops/deepin/apps/deepin-reader/default.nix
+index 952a626b9fb7..23891f8ab9c9 100644
+--- a/pkgs/desktops/deepin/apps/deepin-reader/default.nix
++++ b/pkgs/desktops/deepin/apps/deepin-reader/default.nix
+@@ -17,24 +17,26 @@
+ , openjpeg
+ , djvulibre
+ , qtbase
++, gtest
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "deepin-reader";
+-  version = "5.10.29";
++  version = "6.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxdeepin";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-IpgmTmnrPWc9EFZVM+S2nFxdpPjbgXqEWUnK/O9FmUg=";
++    hash = "sha256-69NCxa20wp/tyyGGH/FbHhZ83LECbJWAzaLRo7iYreA=";
+   };
+ 
+-  patches = [ ./use-pkg-config.diff ];
+-
++  # don't use vendored htmltopdf
+   postPatch = ''
+-    substituteInPlace reader/{reader.pro,document/Model.cpp} htmltopdf/htmltopdf.pro 3rdparty/deepin-pdfium/src/src.pro \
+-      --replace "/usr" "$out"
++    substituteInPlace deepin_reader.pro \
++      --replace "SUBDIRS += htmltopdf" " "
++    substituteInPlace reader/document/Model.cpp \
++      --replace "/usr/lib/deepin-reader/htmltopdf" "htmltopdf"
+   '';
+ 
+   nativeBuildInputs = [
+@@ -56,6 +58,7 @@ stdenv.mkDerivation rec {
+     libspectre
+     djvulibre
+     openjpeg
++    gtest
+   ];
+ 
+   qmakeFlags = [
