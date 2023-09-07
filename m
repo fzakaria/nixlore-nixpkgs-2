@@ -1,19 +1,25 @@
-From: "mayl" <mayl@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Build arbitrary Julia package environments in Nixpkgs
-Date: Thu, 07 Sep 2023 02:45:16 +0000
-Message-ID: <225513.c1709397024@nixpkgs.nixlore.dev>
+Date: Thu, 07 Sep 2023 08:15:54 +0000
+Message-ID: <225513.c1709684045@nixpkgs.nixlore.dev>
 In-Reply-To: <225513@nixpkgs.nixlore.dev>
 References: <225513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1709397024
-X-GitHub-Login: mayl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1709684045
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm, the julia.withPackages ["TempestSDR"] failure is because one of its dependencies, GLMakie, fails to fetch Nix hashes upstream in https://github.com/codedownio/General. This appears to be because one of the revisions in its Versions.toml does not exist in its git repo.
+It was actually only a single version, `0.3.4`, of `GLMakie`, that fails due to a missing revision in the repo. `NDTensors` has a number of failures also.
 
-I noticed GLMakie uses the `subdir` field to specify that it exists in a subdirectory of the overall GLMakie monorepo. I found `NDTensors` also uses this feature and seems to fail in the same way.   I was going to suggest that seems like maybe the issue more specifically is that `registry2nix` doesn't currently properly handle the case where `Package.toml` specifies a `subdir`.  However, I've since found many counter examples where a `subdir` appears to be handled correctly so it seems more subtle than just that.  Commenting anyways because perhaps having the second example of `NDTensors` will be helpful for narrowing down the bug. 
+I improved `registry2nix` to work when only some versions fail and updated the registry. Now there is more descriptive failure info: https://github.com/codedownio/General/blob/master/failures.yml
 
-Editing to add that I noticed another commonality - both `GLMakie` and `NDTensors` were at one time in their own repos, and then were added as subdirectories of a larger monorepo.  I don't know how Julia's `pkg` logic works this out, but I suspect versions before a certain point need to be pulled from the previous repo which is archived - and which would explain the 'missing commits'
+The `TempestSDR` example works now! Modulo GTK's DISPLAY issue discussed above, which prevents you from precompiling in the Nix build. So I did:
+
+```
+nix run --impure --expr 'with import ./. {}; ((julia.withPackages.override { precompile = false; }) ["TempestSDR"])'
+```
+
+I still got an error when doing `using TempestSDR`, but it might be due to not having a suitable OpenGL card. Want to see if it works for you @mayl?
