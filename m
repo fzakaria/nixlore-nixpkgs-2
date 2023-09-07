@@ -1,34 +1,60 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "magneticflux-" <magneticflux-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_20: 20.5.1 -> 20.6.0
-Date: Thu, 07 Sep 2023 10:25:56 +0000
-Message-ID: <253829.patch.695d8aa69b64@nixpkgs.nixlore.dev>
-In-Reply-To: <253829@nixpkgs.nixlore.dev>
-References: <253829@nixpkgs.nixlore.dev>
+Subject: `services.jupyter.enable = true;` fails to evaluate with default settings
+Date: Thu, 07 Sep 2023 10:27:44 +0000
+Message-ID: <253830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253829/commits/695d8aa69b64e18e0c9dfb75686350e08ad51de9
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253830
+X-GitHub-Login: magneticflux-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nodejs/node/releases/tag/v20.6.0
----
- pkgs/development/web/nodejs/v20.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Setting `services.jupyter.enable = true;` fails with the message:
+```
+error:
+Failed assertions:
+- users.users.jupyter.group is unset. This used to default to
+nogroup, but this is unsafe. For example you can create a group
+for this user with:
+users.users.jupyter.group = "jupyter";
+users.groups.jupyter = {};
+```
 
-diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
-index 658240e4f1c2..257f440187bf 100644
---- a/pkgs/development/web/nodejs/v20.nix
-+++ b/pkgs/development/web/nodejs/v20.nix
-@@ -8,8 +8,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "20.5.1";
--  sha256 = "sha256-Q5xxqi84woYWV7+lOOmRkaVxJYBmy/1FSFhgScgTQZA=";
-+  version = "20.6.0";
-+  sha256 = "sha256-nvtcunqPSxjTiw19N6mzDe1zOQyE44DPTeianTCn1vo=";
-   patches = [
-     ./revert-arm64-pointer-auth.patch
-     ./disable-darwin-v8-system-instrumentation-node19.patch
+Adding `users.users.jupyter.group = "jupyter";` in the top-level config is a workaround for now.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add `services.jupyter.enable = true;` to your `configuration.nix`
+2. Run `nixos-rebuild switch --show-trace`
+3. Observe error
+
+### Expected behavior
+The group should be set to a sane default instead of `{}`.
+
+### Additional context
+Relevant code is located here: https://github.com/NixOS/nixpkgs/blob/347b5fb808805277b7797529d518a363fd8483e7/nixos/modules/services/development/jupyter/default.nix#L196-L198
+
+This was not changed after #133166 was merged, causing the error. A similar fix to #138315 should be implemented.
+
+### Notify maintainers
+
+@aborsu maintains `jupyter`, @symphorien has fixed `nogroup` issues in the past.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.14, NixOS, 23.11 (Tapir), 23.11pre523196.347b5fb80880`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/253830
