@@ -1,27 +1,23 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zcfan: init at 1.2.1
-Date: Thu, 07 Sep 2023 09:45:38 +0000
-Message-ID: <253579.rc1318361960@nixpkgs.nixlore.dev>
-In-Reply-To: <253579.rc1317270397@nixpkgs.nixlore.dev>
-References: <253579@nixpkgs.nixlore.dev> <253579.rc1317270397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiorecollect: 2023.08.0 -> 2023.09.0
+Date: Thu, 07 Sep 2023 09:49:04 +0000
+Message-ID: <253814.c1709852140@nixpkgs.nixlore.dev>
+In-Reply-To: <253814@nixpkgs.nixlore.dev>
+References: <253814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253579#discussion_r1318361960
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253814#issuecomment-1709852140
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/zcfan/default.nix b/pkgs/tools/system/zcfan/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +      --replace "/usr/local" $out
-> +  '';
-> +
-> +  buildPhase = ''
-> +    make DESTDIR=$out install
-> +  '';
-> +
-> +  installCheckPhase = ''
+Result of `nixpkgs-review pr 253814` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Having another look, it doesn't look like there's anything more that could be done in a pre or post install check
+  5 packages built:
+
+- home-assistant-component-tests.recollect_waste
+- python310Packages.aiorecollect
+- python310Packages.aiorecollect.dist
+- python311Packages.aiorecollect
+- python311Packages.aiorecollect.dist
