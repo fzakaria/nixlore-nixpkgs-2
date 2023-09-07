@@ -1,30 +1,82 @@
-From: "ajs124" <git@ajs124.de>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] unbound: add prometheus exporter test to passthru
-Date: Thu, 07 Sep 2023 12:48:55 +0000
-Message-ID: <253854.patch.d5ef2443ad16@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] fortify-headers: patch wchar.h's include behaviour
+Date: Thu, 07 Sep 2023 12:48:56 +0000
+Message-ID: <253854.patch.36d3eb27cf54@nixpkgs.nixlore.dev>
 In-Reply-To: <253854@nixpkgs.nixlore.dev>
 References: <253854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/d5ef2443ad167e6f3f2f1052761328768c508058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/36d3eb27cf54bb1dedc794a8bacd455067158360
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/unbound/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../libraries/fortify-headers/default.nix     |  4 ++
+ .../fortify-headers/wchar-imports-skip.patch  | 41 +++++++++++++++++++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/libraries/fortify-headers/wchar-imports-skip.patch
 
-diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-index 2276b2fd6e17..1f135aecd851 100644
---- a/pkgs/tools/networking/unbound/default.nix
-+++ b/pkgs/tools/networking/unbound/default.nix
-@@ -152,6 +152,7 @@ stdenv.mkDerivation rec {
-   passthru.tests = {
-     inherit gnutls;
-     nixos-test = nixosTests.unbound;
-+    nixos-test-exporter = nixosTests.prometheus-exporters.unbound;
+diff --git a/pkgs/development/libraries/fortify-headers/default.nix b/pkgs/development/libraries/fortify-headers/default.nix
+index 2c24665456b7..9a728619266f 100644
+--- a/pkgs/development/libraries/fortify-headers/default.nix
++++ b/pkgs/development/libraries/fortify-headers/default.nix
+@@ -15,6 +15,10 @@ stdenv.mkDerivation {
+     hash = "sha256-8A8JcKHIBgXpUuIP4zs3Q1yBs5jCGd5F3H2E8UN/S2g=";
    };
  
-   meta = with lib; {
++  patches = [
++    ./wchar-imports-skip.patch
++  ];
++
+   installPhase = ''
+     runHook preInstall
+ 
+diff --git a/pkgs/development/libraries/fortify-headers/wchar-imports-skip.patch b/pkgs/development/libraries/fortify-headers/wchar-imports-skip.patch
+new file mode 100644
+index 000000000000..255ceba9f099
+--- /dev/null
++++ b/pkgs/development/libraries/fortify-headers/wchar-imports-skip.patch
+@@ -0,0 +1,41 @@
++wchar.h: only include other headers if _FORTIFY_SOURCE is enabled
++
++unexpectedly including other headers can cause problems with
++sensitive/brittle code, particularly with alternative compilers
++(clang) which are already operating on the margins of what's
++supported/expected by some projects.
++
++having a way to almost entirely short-circuit these headers (by
++disabling _FORTIFY_SOURCE) is therefore important.
++
++--- a/include/fortify/wchar.h
+++++ b/include/fortify/wchar.h
++@@ -20,21 +20,23 @@
++ #if !defined(__cplusplus) && !defined(__clang__)
++ __extension__
++ #endif
++-#include_next <limits.h>
+++#include_next <wchar.h>
+++
+++#if defined(_FORTIFY_SOURCE) && _FORTIFY_SOURCE > 0 && defined(__OPTIMIZE__) && __OPTIMIZE__ > 0
+++
++ #if !defined(__cplusplus) && !defined(__clang__)
++ __extension__
++ #endif
++-#include_next <stdlib.h>
+++#include_next <limits.h>
++ #if !defined(__cplusplus) && !defined(__clang__)
++ __extension__
++ #endif
++-#include_next <string.h>
+++#include_next <stdlib.h>
++ #if !defined(__cplusplus) && !defined(__clang__)
++ __extension__
++ #endif
++-#include_next <wchar.h>
+++#include_next <string.h>
++ 
++-#if defined(_FORTIFY_SOURCE) && _FORTIFY_SOURCE > 0 && defined(__OPTIMIZE__) && __OPTIMIZE__ > 0
++ #include "fortify-headers.h"
++ 
++ #ifdef __cplusplus
