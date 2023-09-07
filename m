@@ -1,80 +1,88 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] nixos/terminfo: Add config option not to add extra sudo config
-Date: Thu, 07 Sep 2023 15:36:29 +0000
-Message-ID: <253876.patch.0365b05f13a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] nixos/sudo: Refactor option definitions
+Date: Thu, 07 Sep 2023 15:36:30 +0000
+Message-ID: <253876.patch.f5aadb56bed0@nixpkgs.nixlore.dev>
 In-Reply-To: <253876@nixpkgs.nixlore.dev>
 References: <253876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253876/commits/0365b05f13a4230d75bb63708694ee4692638236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253876/commits/f5aadb56bed0bba1c5ade776ac49cb1d8a56ecf9
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will be necessary for compatibility with `sudo-rs`.
 ---
- .../manual/release-notes/rl-2311.section.md   |  6 +++++
- nixos/modules/config/terminfo.nix             | 25 +++++++++++++------
- 2 files changed, 24 insertions(+), 7 deletions(-)
+ nixos/modules/security/sudo.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index 9b30a20da162..2fd577864c08 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -280,6 +280,12 @@ The module update takes care of the new config syntax and the data itself (user
+diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
+index eeb2f0dda8b2..0c6b665ec59b 100644
+--- a/nixos/modules/security/sudo.nix
++++ b/nixos/modules/security/sudo.nix
+@@ -34,9 +34,9 @@ in
  
- - New `boot.bcache.enable` (default enabled) allows completely removing `bcache` mount support.
+   ###### interface
  
-+- `security.sudo` now provides an extra option, that does not change the
-+  module's default behaviour:
-+  `keepTerminfo` controls whether `TERMINFO` and `TERMINFO_DIRS` are preserved
-+  for `root` and the `wheel` group.
-+
-+
- ## Nixpkgs internals {#sec-release-23.11-nixpkgs-internals}
+-  options = {
++  options.security.sudo = {
  
- - The use of `sourceRoot = "source";`, `sourceRoot = "source/subdir";`, and similar lines in package derivations using the default `unpackPhase` is deprecated as it requires `unpackPhase` to always produce a directory named "source". Use `sourceRoot = src.name`, `sourceRoot = "${src.name}/subdir";`, or `setSourceRoot = "sourceRoot=$(echo */subdir)";` or similar instead.
-diff --git a/nixos/modules/config/terminfo.nix b/nixos/modules/config/terminfo.nix
-index 1ae8e82c471e..ebd1aaea8f04 100644
---- a/nixos/modules/config/terminfo.nix
-+++ b/nixos/modules/config/terminfo.nix
-@@ -6,12 +6,23 @@ with lib;
+-    security.sudo.enable = mkOption {
++    enable = mkOption {
+       type = types.bool;
+       default = true;
+       description =
+@@ -46,7 +46,7 @@ in
+         '';
+     };
  
- {
+-    security.sudo.package = mkOption {
++    package = mkOption {
+       type = types.package;
+       default = pkgs.sudo;
+       defaultText = literalExpression "pkgs.sudo";
+@@ -55,7 +55,7 @@ in
+       '';
+     };
  
--  options.environment.enableAllTerminfo = with lib; mkOption {
--    default = false;
--    type = types.bool;
--    description = lib.mdDoc ''
--      Whether to install all terminfo outputs
--    '';
-+  options = with lib; {
-+    environment.enableAllTerminfo = mkOption {
-+      default = false;
-+      type = types.bool;
-+      description = lib.mdDoc ''
-+        Whether to install all terminfo outputs
-+      '';
-+    };
-+
-+    security.sudo.keepTerminfo = mkOption {
-+      default = true;
-+      type = types.bool;
-+      description = lib.mdDoc ''
-+        Whether to preserve the `TERMINFO` and `TERMINFO_DIRS`
-+        environment variables, for `root` and the `wheel` group.
-+      '';
-+    };
-   };
+-    security.sudo.wheelNeedsPassword = mkOption {
++    wheelNeedsPassword = mkOption {
+       type = types.bool;
+       default = true;
+       description =
+@@ -65,7 +65,7 @@ in
+         '';
+       };
  
-   config = {
-@@ -54,7 +65,7 @@ with lib;
-       export TERM=$TERM
-     '';
+-    security.sudo.execWheelOnly = mkOption {
++    execWheelOnly = mkOption {
+       type = types.bool;
+       default = false;
+       description = lib.mdDoc ''
+@@ -76,7 +76,7 @@ in
+       '';
+     };
  
--    security.sudo.extraConfig = ''
-+    security.sudo.extraConfig = mkIf config.security.sudo.keepTerminfo ''
+-    security.sudo.configFile = mkOption {
++    configFile = mkOption {
+       type = types.lines;
+       # Note: if syntax errors are detected in this file, the NixOS
+       # configuration will fail to build.
+@@ -87,7 +87,7 @@ in
+         '';
+     };
  
-       # Keep terminfo database for root and %wheel.
-       Defaults:root,%wheel env_keep+=TERMINFO_DIRS
+-    security.sudo.extraRules = mkOption {
++    extraRules = mkOption {
+       description = lib.mdDoc ''
+         Define specific rules to be in the {file}`sudoers` file.
+         More specific rules should come after more general ones in order to
+@@ -183,7 +183,7 @@ in
+       });
+     };
+ 
+-    security.sudo.extraConfig = mkOption {
++    extraConfig = mkOption {
+       type = types.lines;
+       default = "";
+       description = lib.mdDoc ''
