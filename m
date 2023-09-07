@@ -1,39 +1,59 @@
-From: "acandoo" <acandoo@users.noreply.github.com>
+From: "arrie78" <arrie78@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] trident-editor: init at 1.0.0
-Date: Thu, 07 Sep 2023 00:51:20 +0000
-Message-ID: <253753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] trident-editor: init at 1.0.0
+Date: Thu, 07 Sep 2023 00:51:21 +0000
+Message-ID: <253753.patch.2db85bb54593@nixpkgs.nixlore.dev>
+In-Reply-To: <253753@nixpkgs.nixlore.dev>
+References: <253753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253753/commits/2db85bb54593ca8425a7a50fad9d056e72109a69
 X-GitHub-Login: acandoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Just a simple c++ terminal text editor that I wanted to port to nixpkgs. Note on functionality: copy-paste hasn't been implemented yet, among other things. https://github.com/LordOfTrident/trident-editor
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253753
-base-commit: b200e0df08f80c32974a6108ce431d8a8a5e6547
+ pkgs/by-name/tr/trident-editor/package.nix | 34 ++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/tr/trident-editor/package.nix
+
+diff --git a/pkgs/by-name/tr/trident-editor/package.nix b/pkgs/by-name/tr/trident-editor/package.nix
+new file mode 100644
+index 000000000000..f85e20df28c4
+--- /dev/null
++++ b/pkgs/by-name/tr/trident-editor/package.nix
+@@ -0,0 +1,34 @@
++{ lib, stdenv, ncurses5, fetchFromGitHub }:
++stdenv.mkDerivation rec {
++  pname = "trident-editor";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "LordOfTrident";
++    repo = "trident-editor";
++    rev = "v${version}";
++    hash = "sha256-fOzBo7oEeOY4ccTClHGNgKIzE48QR+JDYWt3iYaUhl0=";
++  };
++
++  nativeBuildInputs = [ ncurses5 ];
++  buildInputs = [ ncurses5 ];
++
++  buildPhase = ''
++    mkdir -p bin
++    g++ -g src/*.cc -o bin/app -O3 -s -std=c++17 -lstdc++fs -lncursesw
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp bin/app $out/bin/tr-ed
++  '';
++
++  meta = with lib; {
++    description = "A free terminal text editor for Linux";
++    homepage = "https://github.com/LordOfTrident/trident-editor";
++    license = licenses.gpl3Only;
++    mainProgram = "tr-ed";
++    platforms = platforms.linux;
++    maintainers = with lib.maintainers; [ arrie78 ];
++  };
++}
