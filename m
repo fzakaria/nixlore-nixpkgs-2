@@ -1,15 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] Merge staging-next into staging
-Date: Thu, 07 Sep 2023 12:48:29 +0000
-Message-ID: <253854.patch.39d23550bde0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_055/100]_vala=5F0=5F56:_0.56.9_=E2=86=92_0.56.13?=
+Date: Thu, 07 Sep 2023 12:48:30 +0000
+Message-ID: <253854.patch.6796f05e1e2f@nixpkgs.nixlore.dev>
 In-Reply-To: <253854@nixpkgs.nixlore.dev>
 References: <253854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/39d23550bde03f383c6fb21c8eb78159e0df454e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/6796f05e1e2f850e296ad1301fef03ca36208d3e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 39d23550bde03f383c6fb21c8eb78159e0df454e is a merge and has no patch of its own.]
+https://gitlab.gnome.org/GNOME/vala/-/compare/0.56.9...0.56.13
+---
+ pkgs/development/compilers/vala/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+index 9ad5d3b4a340..f16a075a1219 100644
+--- a/pkgs/development/compilers/vala/default.nix
++++ b/pkgs/development/compilers/vala/default.nix
+@@ -101,8 +101,8 @@ in rec {
+   };
+ 
+   vala_0_56 = generic {
+-    version = "0.56.9";
+-    sha256 = "VVeMfE8Ges4CjlQYBq8kD4CEy2/wzFVMqorAjL+Lzi8=";
++    version = "0.56.13";
++    sha256 = "SYgiMDbH4eSHTEdtDei9nL5QDuJe8Zp25WDcC21Wrgc=";
+   };
+ 
+   vala = vala_0_56;
