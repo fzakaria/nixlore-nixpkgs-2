@@ -1,117 +1,40 @@
-From: "GrigorenkoPV" <GrigorenkoPV@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `buildPythonApplication` no longer checks that the dependencies are satisfied for `pyproject`
-Date: Thu, 07 Sep 2023 14:58:35 +0000
-Message-ID: <253872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] v2ray-domain-list-community: 20230902035830 -> 20230905081311
+Date: Thu, 07 Sep 2023 14:59:39 +0000
+Message-ID: <253873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253872
-X-GitHub-Login: GrigorenkoPV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253873
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-1. Have a project like this one:
-  * `default.nix`:
-```nix
-let
-  pkgs = import <nixpkgs> { };
-  python = pkgs.python310;
-in
-{
-  build = python.pkgs.buildPythonApplication {
-    name = "example";
-    format = "pyproject";
-    buildInputs = with python.pkgs; [ setuptools ];
-    propagatedBuildInputs = with python.pkgs; [
-      #emoji
-    ];
-    src = ./.;
-  };
-}
-```
-  * `pyproject.toml`:
-```toml
-[build-system]
-requires = ["setuptools>=61"]
-build-backend = "setuptools.build_meta"
+Diff: https://github.com/v2fly/domain-list-community/compare/20230902035830...20230905081311
 
-[project]
-name = "example"
-description = "Sample Text"
-version = "1.0.0"
-requires-python = "~=3.10"
-dependencies = ["emoji~=2.0"]
+## Description of changes
 
-[tool.setuptools]
-py-modules = ["example"]
+## Things done
 
-[project.scripts]
-example = "example:main"
-```
-  * `example.py`:
-```python
-import emoji
-
-def main():
-    print(emoji.emojize('Python is :thumbs_up:'))
-```
-2. Run `nix-build`
-
-### Expected behavior
-
-It fails to build:
-```
-Successfully built example
-Finished creating a wheel...
-Finished executing pipBuildPhase
-installing
-Executing pipInstallPhase
-/build/test/dist /build/test
-Processing ./example-1.0.0-py3-none-any.whl
-ERROR: Could not find a version that satisfies the requirement emoji~=2.0 (from example) (from versions: none)
-ERROR: No matching distribution found for emoji~=2.0
-
-error: builder for '/nix/store/h5sj5gnr47p030xw4n8s3g8952y3sqfq-example.drv' failed with exit code 1;
-       last 10 log lines:
-       > Successfully built example
-       > Finished creating a wheel...
-       > Finished executing pipBuildPhase
-       > installing
-       > Executing pipInstallPhase
-       > /build/test/dist /build/test
-       > Processing ./example-1.0.0-py3-none-any.whl
-       > ERROR: Could not find a version that satisfies the requirement emoji~=2.0 (from example) (from versions: none)
-       > ERROR: No matching distribution found for emoji~=2.0
-       > 
-       For full logs, run 'nix-store -l /nix/store/h5sj5gnr47p030xw4n8s3g8952y3sqfq-example.drv'.
-```
-### Actual behavior
-It builds successfully. Running the built program reveals missing dependencies:
-```shell
-$ ./result/bin/example
-Traceback (most recent call last):
-  File "/nix/store/60am1awx2jrjpdz9hjdk3vikjvnvzx1x-example/bin/.example-wrapped", line 6, in <module>
-    from example import main
-  File "/nix/store/60am1awx2jrjpdz9hjdk3vikjvnvzx1x-example/lib/python3.10/site-packages/example.py", line 1, in <module>
-    import emoji
-ModuleNotFoundError: No module named 'emoji'
-```
-### Additional context
-
-I've run git bisect.
-
-The first bad commit is e1cafe642a5e7d265d7b1dc55e2ddda81d219377.
-The last good commit is e8cca499a84e06147d5d990dd0ae20ae17b21c66.
-The three commits between those (6c85fff302615c62bf4f632bca661bc48298b0a3, 0d7647889c6701d8a0e6fa784e886012011ca2d8, & 349f57fb426225483f12e082e5ab5da8137eefe8) just cause `nix-build` to go unresponsive and eat more and more RAM indefinitely.
-
-### Notify maintainers
-
-@FRidh
-@mweinelt
-@jonringer
-@tjni
-@fabaff
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/253872
+GitHub: https://github.com/NixOS/nixpkgs/pull/253873
+base-commit: 1d07743667b6ad1e149a539d3d4ead66d31da901
