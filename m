@@ -1,31 +1,41 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] git: added kashw2 maintainer
-Date: Thu, 07 Sep 2023 12:47:44 +0000
-Message-ID: <253854.patch.9124084e5ac5@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] mpfr: 4.2.0 -> 4.2.1
+Date: Thu, 07 Sep 2023 12:47:45 +0000
+Message-ID: <253854.patch.3b9d2b14582f@nixpkgs.nixlore.dev>
 In-Reply-To: <253854@nixpkgs.nixlore.dev>
 References: <253854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/9124084e5ac5a31968e4b6f63e322d6bf2530866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/3b9d2b14582f10b55db96a6834df9f89c85f625f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes: https://www.mpfr.org/mpfr-4.2.1/#fixed
 ---
- pkgs/applications/version-management/git/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/mpfr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git/default.nix b/pkgs/applications/version-management/git/default.nix
-index 6dde8a1b2083..1b92778e65cc 100644
---- a/pkgs/applications/version-management/git/default.nix
-+++ b/pkgs/applications/version-management/git/default.nix
-@@ -396,7 +396,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
+diff --git a/pkgs/development/libraries/mpfr/default.nix b/pkgs/development/libraries/mpfr/default.nix
+index cf5035948cb5..dec33a63d155 100644
+--- a/pkgs/development/libraries/mpfr/default.nix
++++ b/pkgs/development/libraries/mpfr/default.nix
+@@ -11,7 +11,7 @@
+ # files.
  
-     platforms = lib.platforms.all;
--    maintainers = with lib.maintainers; [ primeos wmertens globin ];
-+    maintainers = with lib.maintainers; [ primeos wmertens globin kashw2 ];
-     mainProgram = "git";
+ stdenv.mkDerivation rec {
+-  version = "4.2.0";
++  version = "4.2.1";
+   pname = "mpfr";
+ 
+   src = fetchurl {
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+       "https://www.mpfr.org/${pname}-${version}/${pname}-${version}.tar.xz"
+       "mirror://gnu/mpfr/${pname}-${version}.tar.xz"
+     ];
+-    hash = "sha256-BqN43xNQEkjBsttaqXeiyBJq6Emp2be+JUb7Spwm2ZM=";
++    hash = "sha256-J3gHNTpnJpeJlpRa8T5Sgp46vXqaW3+yeTiU4Y8fy7I=";
    };
- })
+ 
+   outputs = [ "out" "dev" "doc" "info" ];
