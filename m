@@ -1,103 +1,48 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/25] python311Packages.pymodbus: 3.3.2 -> 3.5.0
-Date: Thu, 07 Sep 2023 10:33:03 +0000
-Message-ID: <253832.patch.18a30be86a90@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/25] python311Packages.aiotractive: 0.5.5 -> 0.5.6
+Date: Thu, 07 Sep 2023 10:33:04 +0000
+Message-ID: <253832.patch.f3cf0585eb92@nixpkgs.nixlore.dev>
 In-Reply-To: <253832@nixpkgs.nixlore.dev>
 References: <253832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253832/commits/18a30be86a903cdf73eab74f3679a2c50913b918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253832/commits/f3cf0585eb928af7971cb297f4d1b4eb25310b9f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pymodbus-dev/pymodbus/releases/tag/v3.4.0
-https://github.com/pymodbus-dev/pymodbus/releases/tag/v3.4.1
-https://github.com/pymodbus-dev/pymodbus/releases/tag/v3.5.0
+https://github.com/zhulik/aiotractive/releases/tag/v0.5.6
 ---
- .../python-modules/pymodbus/default.nix       | 43 ++++++++++---------
- 1 file changed, 23 insertions(+), 20 deletions(-)
+ pkgs/development/python-modules/aiotractive/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymodbus/default.nix b/pkgs/development/python-modules/pymodbus/default.nix
-index c1b1b75d284c..d4715c131cea 100644
---- a/pkgs/development/python-modules/pymodbus/default.nix
-+++ b/pkgs/development/python-modules/pymodbus/default.nix
-@@ -7,54 +7,57 @@
- , prompt-toolkit
- , pygments
- , pyserial
--, pyserial-asyncio
- , pytest-asyncio
--, pytest-rerunfailures
- , pytest-xdist
- , pytestCheckHook
- , redis
- , sqlalchemy
--, tornado
- , twisted
-+, typer
- }:
+diff --git a/pkgs/development/python-modules/aiotractive/default.nix b/pkgs/development/python-modules/aiotractive/default.nix
+index a39130c383a3..5891fa703a90 100644
+--- a/pkgs/development/python-modules/aiotractive/default.nix
++++ b/pkgs/development/python-modules/aiotractive/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "pymodbus";
--  version = "3.3.2";
-+  version = "3.5.0";
-   format = "setuptools";
+   pname = "aiotractive";
+-  version = "0.5.5";
++  version = "0.5.6";
+   disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
-     owner = "pymodbus-dev";
+     owner = "zhulik";
      repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-EGJyb0AVLKN7FEoeWF4rVqmJBNbXHent9P+cxc13rQs=";
-+    hash = "sha256-ZoGpMhJng46nW7v/QgjGCsFZV6xV4PSh9/DH1d2dzdg=";
+     rev = "v${version}";
+-    hash = "sha256-VCwIAeSAN4tMwB8TXN/ukrws0qYv/jHHeEu++m56AHA=";
++    hash = "sha256-jJw1L1++Z/r+E12tA6zoyyy4MmTpaaVVzKwfI6xcDBQ=";
    };
  
--  # Twisted asynchronous version is not supported due to a missing dependency
--  propagatedBuildInputs = [
--    aiohttp
--    click
--    prompt-toolkit
--    pygments
--    pyserial
--    pyserial-asyncio
--    tornado
--  ];
-+  passthru.optional-dependencies = {
-+    repl = [
-+      aiohttp
-+      typer
-+      prompt-toolkit
-+      pygments
-+      click
-+    ] ++ typer.optional-dependencies.all;
-+    serial = [
-+      pyserial
-+    ];
-+  };
+   propagatedBuildInputs = [
+@@ -29,6 +29,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "aiotractive" ];
  
-   nativeCheckInputs = [
-     mock
-     pytest-asyncio
--    pytest-rerunfailures
-     pytest-xdist
-     pytestCheckHook
-     redis
-     sqlalchemy
-     twisted
--  ];
-+  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
-+
-+  preCheck = ''
-+    pushd test
-+  '';
- 
--  pytestFlagsArray = [
--    "--reruns" "3" # Racy socket tests
--  ];
-+  postCheck = ''
-+    popd
-+  '';
- 
-   pythonImportsCheck = [ "pymodbus" ];
- 
+   meta = with lib; {
++    changelog = "https://github.com/zhulik/aiotractive/releases/tag/v${version}";
+     description = "Python client for the Tractive REST API";
+     homepage = "https://github.com/zhulik/aiotractive";
+     license = licenses.mit;
