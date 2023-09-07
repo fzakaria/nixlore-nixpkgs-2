@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord: 4.3.0 -> 4.4.0
-Date: Thu, 07 Sep 2023 08:09:29 +0000
-Message-ID: <249454.merged.1694074169@nixpkgs.nixlore.dev>
-In-Reply-To: <249454@nixpkgs.nixlore.dev>
-References: <249454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: migrate to CUDA redist from CUDA Toolkit
+Date: Thu, 07 Sep 2023 14:30:17 +0000
+Message-ID: <249259.c1710258314@nixpkgs.nixlore.dev>
+In-Reply-To: <249259@nixpkgs.nixlore.dev>
+References: <249259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249454
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249259#issuecomment-1710258314
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06a2910a1b100fed1118e2c429c2fa725947505e.
+Split one TODO into a new issue: https://github.com/NixOS/nixpkgs/issues/253867
