@@ -1,15 +1,22 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-loki,promtail: 2.8.4 -> 2.9.0
-Date: Thu, 07 Sep 2023 13:37:27 +0000
-Message-ID: <253840.merged.1694093847@nixpkgs.nixlore.dev>
-In-Reply-To: <253840@nixpkgs.nixlore.dev>
-References: <253840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python311Packages.aioruckus: init at 0.34
+Date: Thu, 07 Sep 2023 13:47:07 +0000
+Message-ID: <253860.c1710184239@nixpkgs.nixlore.dev>
+In-Reply-To: <253860@nixpkgs.nixlore.dev>
+References: <253860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253840
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253860#issuecomment-1710184239
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2ac0a13eebb361208e3123aa5d7ee619d3a970a.
+Result of `nixpkgs-review pr 253860` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.aioruckus
+- python310Packages.aioruckus.dist
+- python311Packages.aioruckus
+- python311Packages.aioruckus.dist
