@@ -1,37 +1,87 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] gpgme: 1.21.0 -> 1.22.0
-Date: Thu, 07 Sep 2023 12:47:49 +0000
-Message-ID: <253854.patch.c52e31c8b896@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python311Packages.trustme: 0.9.0 -> 1.1.0
+Date: Thu, 07 Sep 2023 12:47:50 +0000
+Message-ID: <253854.patch.ceae7b4e0707@nixpkgs.nixlore.dev>
 In-Reply-To: <253854@nixpkgs.nixlore.dev>
 References: <253854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/c52e31c8b8964e0d1122f852b68a662952ce4ac5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/ceae7b4e07070b3ffe67d05ce646766f28800e95
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://dev.gnupg.org/T6668
+Changelog: https://trustme.readthedocs.io/en/latest/#change-history
 ---
- pkgs/development/libraries/gpgme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/trustme/default.nix        | 33 ++++++++++---------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
-index 6af608995c2f..b223f249f83c 100644
---- a/pkgs/development/libraries/gpgme/default.nix
-+++ b/pkgs/development/libraries/gpgme/default.nix
-@@ -26,11 +26,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "gpgme";
--  version = "1.21.0";
-+  version = "1.22.0";
+diff --git a/pkgs/development/python-modules/trustme/default.nix b/pkgs/development/python-modules/trustme/default.nix
+index 4deb72308fdf..4648dd75a26e 100644
+--- a/pkgs/development/python-modules/trustme/default.nix
++++ b/pkgs/development/python-modules/trustme/default.nix
+@@ -1,45 +1,48 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
+-, isPy3k
+ , cryptography
+-, futures ? null
++, fetchPypi
++, idna
+ , pyopenssl
+-, service-identity
+ , pytestCheckHook
+-, idna
++, pythonOlder
++, service-identity
+ }:
  
-   src = fetchurl {
-     url = "mirror://gnupg/gpgme/${pname}-${version}.tar.bz2";
--    hash = "sha256-QW4XThZXNNhIBiU/jJa9opk/0H8ljDqtXwU6bv1GPog=";
-+    hash = "sha256-lVHjcIGtO96BAYoNJPJFw/ggaZBUlZj7Mal6aDgKe3E=";
+ buildPythonPackage rec {
+   pname = "trustme";
+-  version = "0.9.0";
++  version = "1.1.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-XgeyPXDO7WTzuzauS5q8UjVMFsmNRasDe+4rX7/+WGw=";
++    hash = "sha256-U3Wtf7QnB0vslWWS4NTuKkz02miTThukvPQhcSa8ReY=";
    };
  
-   patches = [
++  propagatedBuildInputs = [
++    cryptography
++    idna
++  ];
++
+   nativeCheckInputs = [
+     pyopenssl
+     pytestCheckHook
+     service-identity
+   ];
+ 
+-  propagatedBuildInputs = [
+-    cryptography
+-    idna
+-  ] ++ lib.optionals (!isPy3k) [
+-    futures
+-  ];
+-
+   # Some of the tests use localhost networking.
+   __darwinAllowLocalNetworking = true;
+ 
+-  pythonImportsCheck = [ "trustme" ];
++  pythonImportsCheck = [
++    "trustme"
++  ];
+ 
+   meta = with lib; {
+     description = "High quality TLS certs while you wait, for the discerning tester";
+     homepage = "https://github.com/python-trio/trustme";
++    changelog = "https://trustme.readthedocs.io/en/latest/#change-history";
+     license = with licenses; [ mit asl20 ];
+     maintainers = with maintainers; [ catern ];
+   };
