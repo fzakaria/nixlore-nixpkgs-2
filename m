@@ -1,72 +1,55 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] stdenv: Add hack to fix cmake canExecute cross-compilation
-Date: Thu, 07 Sep 2023 12:47:52 +0000
-Message-ID: <253854.patch.c25f7f894fa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] hotdoc: 0.13.7 -> 0.15
+Date: Thu, 07 Sep 2023 12:47:53 +0000
+Message-ID: <253854.patch.dffc97381155@nixpkgs.nixlore.dev>
 In-Reply-To: <253854@nixpkgs.nixlore.dev>
 References: <253854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/c25f7f894fa6d9018a4b79607dfadef6b4cb7fae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/dffc973811550f2583db87d88c5715cac2ebc53c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes `pkgsCross.musl64.llvmPackages_16.clang.cc` on `x86_64-linux`,
-which used to fail with `/bin/sh: clang-tblgen: not found`.
-
-Same hack is used in other projects:
-https://github.com/search?q=%2FCMAKE_CROSSCOMPILING_EMULATOR.%2B%5C%2Fusr%5C%2Fbin%5C%2Fenv%2F+NOT+is%3Afork&type=code
-
-Comment from https://github.com/vsrinivas/fuchsia/blob/30435a9d0f0b67c94e3c70760b522c9f7fbbd6be/build/cmake/HostLinuxToolchain.cmake#L64
-
-> Required to run host Linux executables during the build itself.
-> An example would be https://gitub.com/KhronosGroup/Vulkan-Loader and
-> its "asm_offset" program.
->
-> NOTE: Alternatives have been tried unsuccessfully, i.e.:
->
->  With $(set CMAKE_CROSSCOMPILING_EMULATOR), the build fails because
->  the CMake ninja/Make script tries to find the executable in the current
->  path, as in:
->
->    [3/16] Generating gen_defines.asm
->    FAILED: loader/gen_defines.asm
->    cd /tmp/cc/build-Vulkan-Loader/loader && asm_offset GAS
->    /bin/sh: asm_offset: command not found
->    ninja: build stopped: subcommand failed.
->
-> With $(set CMAKE_CROSSCOMPILING_EMULATOR ""), the build fails because
-> the shell cannot find the "" program as in:
->
->    [3/16] Generating gen_defines.asm
->    FAILED: loader/gen_defines.asm
->    cd /tmp/cc/build-Vulkan-Loader/loader && "" /tmp/cc/build-Vulkan-Loader/loader/asm_offset GAS
->    /bin/sh: : command not found
->    ninja: build stopped: subcommand failed.
->
-> It seems that the root of the problem comes from how the CMake function
-> cmCustomCommandGenerator::GetArgc0Location() computes the target
-> executable's location. At this point it's unclear whether this is a CMake
-> bug or a feature.
-
-Risicle discovered this hack.
-
-Co-authored-by: Robert Scott <code@humanleg.org.uk>
 ---
- pkgs/stdenv/generic/make-derivation.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/tools/hotdoc/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 7a083660e449..beba687e788a 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -377,6 +377,8 @@ else let
-           "-DCMAKE_HOST_SYSTEM_PROCESSOR=${stdenv.buildPlatform.uname.processor}"
-         ] ++ lib.optionals (stdenv.buildPlatform.uname.release != null) [
-           "-DCMAKE_HOST_SYSTEM_VERSION=${stdenv.buildPlatform.uname.release}"
-+        ] ++ lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+          "-DCMAKE_CROSSCOMPILING_EMULATOR=env"
-         ]);
+diff --git a/pkgs/development/tools/hotdoc/default.nix b/pkgs/development/tools/hotdoc/default.nix
+index 50e2e43a67b3..b649310214fb 100644
+--- a/pkgs/development/tools/hotdoc/default.nix
++++ b/pkgs/development/tools/hotdoc/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , buildPythonApplication
++, fetchpatch
+ , fetchPypi
+ , pytestCheckHook
+ , pkg-config
+@@ -27,13 +28,22 @@
  
-       mesonFlags =
+ buildPythonApplication rec {
+   pname = "hotdoc";
+-  version = "0.13.7";
++  version = "0.15";
++  format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-ESOmWeLJSXLDKBPsMBGR0zPbJHEqg/fj0G3VjUfPAJg=";
++    hash = "sha256-sfQ/iBd1Z+YqnaOg8j32rC2iucdiiK3Tff9NfYFnQyc=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "fix-test-hotdoc.patch";
++      url = "https://github.com/hotdoc/hotdoc/commit/d2415a520e960a7b540742a0695b699be9189540.patch";
++      hash = "sha256-9ORZ91c+/oRqEp2EKXjKkz7u8mLnWCq3uPsc3G4NB9E=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     pkg-config
+     cmake
