@@ -1,35 +1,25 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "wirew0rm" <wirew0rm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ssh-chat: use sri hash
-Date: Thu, 07 Sep 2023 05:47:27 +0000
-Message-ID: <253793.patch.1ec8907cf405@nixpkgs.nixlore.dev>
-In-Reply-To: <253793@nixpkgs.nixlore.dev>
-References: <253793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuradio: add soapysdr plugin dependencies
+Date: Thu, 07 Sep 2023 06:03:17 +0000
+Message-ID: <253708.rc1318121034@nixpkgs.nixlore.dev>
+In-Reply-To: <253708.rc1318081854@nixpkgs.nixlore.dev>
+References: <253708@nixpkgs.nixlore.dev> <253708.rc1318081854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253793/commits/1ec8907cf405aa7253787318fc3ec4ac9552ac52
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253708#discussion_r1318121034
+X-GitHub-Login: wirew0rm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/ssh-chat/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/radio/gnuradio/wrapper.nix b/pkgs/applications/radio/gnuradio/wrapper.nix
+> @@ -84,9 +84,7 @@ let
+>          at-spi2-core
+>        ]}"
+>      ]
+> -    ++ lib.optionals (extraPackages != []) [
+> -      "--prefix" "GRC_BLOCKS_PATH" ":" "${lib.makeSearchPath "share/gnuradio/grc/blocks" extraPackages}"
+> -    ]
+> +    ++ [ "--prefix" "GRC_BLOCKS_PATH" ":" "${lib.makeSearchPath "share/gnuradio/grc/blocks" (extraPackages ++ [ unwrapped ])}" ]
 
-diff --git a/pkgs/applications/networking/instant-messengers/ssh-chat/default.nix b/pkgs/applications/networking/instant-messengers/ssh-chat/default.nix
-index 71693485a1b0..15ff9a9e2b50 100644
---- a/pkgs/applications/networking/instant-messengers/ssh-chat/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/ssh-chat/default.nix
-@@ -8,10 +8,10 @@ buildGoModule rec {
-     owner = "shazow";
-     repo = "ssh-chat";
-     rev = "v${version}";
--    sha256 = "LgrqIuM/tLC0JqDai2TLu6G/edZ5Q7WFXjX5bzc0Bcc=";
-+    hash = "sha256-LgrqIuM/tLC0JqDai2TLu6G/edZ5Q7WFXjX5bzc0Bcc=";
-   };
- 
--  vendorSha256 = "QTUBorUAsWDOpNP3E/Y6ht7ZXZViWBbrMPtLl7lHtgE=";
-+  vendorHash = "sha256-QTUBorUAsWDOpNP3E/Y6ht7ZXZViWBbrMPtLl7lHtgE=";
- 
-   meta = with lib; {
-     description = "Chat over SSH";
+Hm, I was a bit surprised, too, since it worked before without it. But when I launch `gnuradio-companion` from a `nix-shell -p gnuradio` I get the error message above... Might of course be some impurity in my environment. This fixed the issue for me and I don't see drastic downsides to it, but if it only affects me and others cannot reproduce the problem i'll have to investigate some more.
