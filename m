@@ -1,12 +1,12 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] util-linux: 2.39.1 -> 2.39.2
-Date: Thu, 07 Sep 2023 12:47:38 +0000
-Message-ID: <253854.patch.a74411e30990@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] kbd: 2.6.1 -> 2.6.2
+Date: Thu, 07 Sep 2023 12:47:39 +0000
+Message-ID: <253854.patch.e7f7c7ba79ef@nixpkgs.nixlore.dev>
 In-Reply-To: <253854@nixpkgs.nixlore.dev>
 References: <253854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/a74411e309901379ffec5e1aca1949cda9617775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/e7f7c7ba79ef62450a8fe91b91d91746211223af
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,47 +14,64 @@ Content-Transfer-Encoding: 8bit
 
 While at it added trivial updater.
 
-Changes: https://github.com/util-linux/util-linux/compare/v2.39.1...v2.39.2
+Changes: https://github.com/legionus/kbd/releases/tag/v2.6.2
 ---
- pkgs/os-specific/linux/util-linux/default.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kbd/default.nix        | 14 +++++++++++---
+ pkgs/os-specific/linux/kbd/search-paths.patch |  3 +--
+ 2 files changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
-index b9367a68728d..45c0d57cbff4 100644
---- a/pkgs/os-specific/linux/util-linux/default.nix
-+++ b/pkgs/os-specific/linux/util-linux/default.nix
-@@ -15,15 +15,16 @@
- , writeSupport ? stdenv.isLinux
- , shadowSupport ? stdenv.isLinux
- , memstreamHook
+diff --git a/pkgs/os-specific/linux/kbd/default.nix b/pkgs/os-specific/linux/kbd/default.nix
+index c19646ac529a..1c38f4b7f491 100644
+--- a/pkgs/os-specific/linux/kbd/default.nix
++++ b/pkgs/os-specific/linux/kbd/default.nix
+@@ -12,15 +12,16 @@
+ , bzip2
+ , xz
+ , zstd
 +, gitUpdater
  }:
  
  stdenv.mkDerivation rec {
-   pname = "util-linux" + lib.optionalString (!nlsSupport && !ncursesSupport && !systemdSupport) "-minimal";
--  version = "2.39.1";
-+  version = "2.39.2";
+   pname = "kbd";
+-  version = "2.6.1";
++  version = "2.6.2";
  
    src = fetchurl {
-     url = "mirror://kernel/linux/utils/util-linux/v${lib.versions.majorMinor version}/util-linux-${version}.tar.xz";
--    hash = "sha256-iQro/4ECR70Z4nTfdug3HSAs2gGtJ3aBsOqI7qoAKGs=";
-+    hash = "sha256-h6vfqo5JD4vm3el298gLm1/58wHhtn44meHwWlmhUx8=";
+     url = "mirror://kernel/linux/utils/kbd/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-LrbGyXK+lYm6tzMnW/AgvrX2RNX5Q5c3kg5wGvbPNIU=";
++    sha256 = "sha256-M+O7PD9VkzsQ8FOxS19pouJMKFQ+nsdpAkb+R2KN2U8=";
    };
  
-   patches = [
-@@ -111,6 +112,15 @@ stdenv.mkDerivation rec {
-     installShellCompletion --bash bash-completion/*
-   '';
- 
+   # vlock is moved into its own output, since it depends on pam. This
+@@ -79,7 +80,14 @@ stdenv.mkDerivation rec {
+   passthru.tests = {
+     inherit (nixosTests) keymap kbd-setfont-decompress kbd-update-search-paths-patch;
+   };
+-  passthru.gzip = gzip;
 +  passthru = {
++    gzip = gzip;
 +    updateScript = gitUpdater {
-+      # No nicer place to find latest release.
-+      url = "https://git.kernel.org/pub/scm/utils/util-linux/util-linux.git";
-+      rev-prefix = "v";
-+      ignoredVersions = "(-rc).*";
++       # No nicer place to find latest release.
++       url = "https://github.com/legionus/kbd.git";
++       rev-prefix = "v";
 +    };
 +  };
-+
+ 
    meta = with lib; {
-     homepage = "https://www.kernel.org/pub/linux/utils/util-linux/";
-     description = "A set of system utilities for Linux";
+     homepage = "https://kbd-project.org/";
+diff --git a/pkgs/os-specific/linux/kbd/search-paths.patch b/pkgs/os-specific/linux/kbd/search-paths.patch
+index 3b337ca7cc2b..fad33be45bdc 100644
+--- a/pkgs/os-specific/linux/kbd/search-paths.patch
++++ b/pkgs/os-specific/linux/kbd/search-paths.patch
+@@ -52,10 +52,9 @@ Without this patch, kbd will only look inside
+  };
+ --- a/src/loadkeys.c
+ +++ b/src/loadkeys.c
+-@@ -27,6 +27,7 @@
++@@ -27,5 +27,6 @@
+  
+  static const char *const dirpath1[] = {
+- 	"",
+ +	"/etc/kbd/" KEYMAPDIR "/**",
+  	DATADIR "/" KEYMAPDIR "/**",
+  	KERNDIR "/",
