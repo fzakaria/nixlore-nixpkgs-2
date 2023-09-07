@@ -1,44 +1,92 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] passes: init at 0.8
-Date: Thu, 07 Sep 2023 07:48:05 +0000
-Message-ID: <253801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] passes: init at 0.8
+Date: Thu, 07 Sep 2023 07:48:06 +0000
+Message-ID: <253801.patch.19aa8c95bd09@nixpkgs.nixlore.dev>
+In-Reply-To: <253801@nixpkgs.nixlore.dev>
+References: <253801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253801/commits/19aa8c95bd09ade77437835e2ce949ce062d0673
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-motivation: NixCon :D
-
-sample pass:
-
-![2023-09-07-095115_1364x746_scrot](https://github.com/NixOS/nixpkgs/assets/8182846/d9e326f9-e070-4803-9814-662b78fe58a8)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253801
-base-commit: 848113c24f78cd374a7ef29a0d1d7f10364d4473
+ pkgs/by-name/pa/passes/package.nix | 67 ++++++++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+ create mode 100644 pkgs/by-name/pa/passes/package.nix
+
+diff --git a/pkgs/by-name/pa/passes/package.nix b/pkgs/by-name/pa/passes/package.nix
+new file mode 100644
+index 000000000000..35a8a94a9fe1
+--- /dev/null
++++ b/pkgs/by-name/pa/passes/package.nix
+@@ -0,0 +1,67 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, appstream-glib
++, blueprint-compiler
++, desktop-file-utils
++, gettext
++, gtk4
++, libadwaita
++, meson
++, ninja
++, pkg-config
++, python3
++, wrapGAppsHook4
++, zint
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "passes";
++  version = "0.8";
++
++  src = fetchFromGitHub {
++    owner = "pablo-s";
++    repo = "passes";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-SIJLBVWyW9+Hzb6ebfUnBfUuvNmYBm9ojKrnFOS3BGc=";
++  };
++
++  postPatch = ''
++    substituteInPlace src/model/meson.build \
++      --replace /app/lib ${zint}/lib
++    substituteInPlace src/view/window.blp \
++      --replace reveal_flap reveal-flap
++    substituteInPlace build-aux/meson/postinstall.py \
++      --replace gtk-update-icon-cache gtk4-update-icon-cache
++    patchShebangs build-aux/meson/postinstall.py
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    appstream-glib
++    blueprint-compiler
++    desktop-file-utils
++    gettext
++    meson
++    ninja
++    pkg-config
++    (python3.withPackages (pp: [pp.pygobject3]))
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    gtk4
++    libadwaita
++    zint
++  ];
++
++  meta = with lib; {
++    description = "A digital pass manager";
++    homepage = "https://github.com/pablo-s/passes";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ fgaz ];
++    platforms = platforms.all;
++    broken = stdenv.isDarwin; # Crashes
++  };
++})
