@@ -1,41 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/25] python311Packages.zeroconf: 0.99.0 -> 0.102.0
-Date: Thu, 07 Sep 2023 10:33:19 +0000
-Message-ID: <253832.patch.e40439b029cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/25] home-assistant: pin zeroconf at 0.91.1
+Date: Thu, 07 Sep 2023 10:33:20 +0000
+Message-ID: <253832.patch.b3da5e68a18f@nixpkgs.nixlore.dev>
 In-Reply-To: <253832@nixpkgs.nixlore.dev>
 References: <253832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253832/commits/e40439b029cd0ac25aebac8e3d101b5a6a604d0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253832/commits/b3da5e68a18f456ec57d9b1ea16713ba9d041d6c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python-zeroconf/python-zeroconf/releases/tag/0.102.0
 ---
- pkgs/development/python-modules/zeroconf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
-index 73c697c46c3c..a0d3cd2517b0 100644
---- a/pkgs/development/python-modules/zeroconf/default.nix
-+++ b/pkgs/development/python-modules/zeroconf/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index ef81b0d65fc3..26d28053947b 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -282,6 +282,16 @@ let
+         };
+       });
  
- buildPythonPackage rec {
-   pname = "zeroconf";
--  version = "0.99.0";
-+  version = "0.102.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "jstasiak";
-     repo = "python-zeroconf";
-     rev = "refs/tags/${version}";
--    hash = "sha256-T9CDJIK/wMGExk+1Fahbq4gm+t+RRSUxca3SxkHXtJQ=";
-+    hash = "sha256-Z4RswQDA05wXXyg8CeIiuh9I1EXTyXh6Z88r7soGFTo=";
-   };
- 
-   nativeBuildInputs = [
++      zeroconf = super.zeroconf.overridePythonAttrs (oldAttrs: rec {
++        version = "0.91.1";
++        src = fetchFromGitHub {
++          owner = "python-zeroconf";
++          repo = "python-zeroconf";
++          rev = "refs/tags/${version}";
++          hash = "sha256-HHADcxXjfukRJtqRjfKI/spZIqOfDT0Etg4oYzNdXIs=";
++        };
++      });
++
+       # internal python packages only consumed by home-assistant itself
+       home-assistant-frontend = self.callPackage ./frontend.nix { };
+       home-assistant-intents = self.callPackage ./intents.nix { };
