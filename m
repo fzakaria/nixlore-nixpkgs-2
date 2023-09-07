@@ -1,25 +1,32 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: Enable PIE by default
-Date: Thu, 07 Sep 2023 01:22:14 +0000
-Message-ID: <252310.c1709328116@nixpkgs.nixlore.dev>
+Date: Thu, 07 Sep 2023 03:33:49 +0000
+Message-ID: <252310.c1709425791@nixpkgs.nixlore.dev>
 In-Reply-To: <252310@nixpkgs.nixlore.dev>
 References: <252310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252310#issuecomment-1709328116
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252310#issuecomment-1709425791
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In those situations, I advise adding at least the two following group of reviewers:
+You might want to include all runtime `*.o` files from `glibc` (that's what we do for `musl` bootstrap):
+```
+$ ls /nix/store/905gkx2q1pswixwmi1qfhfl6mik3f22l-glibc-2.37-8/lib/*.o |& unnix
+/<<NIX>>/glibc-2.37-8/lib/crt1.o
+/<<NIX>>/glibc-2.37-8/lib/crti.o
+/<<NIX>>/glibc-2.37-8/lib/crtn.o
+/<<NIX>>/glibc-2.37-8/lib/gcrt1.o
+/<<NIX>>/glibc-2.37-8/lib/grcrt1.o
+/<<NIX>>/glibc-2.37-8/lib/Mcrt1.o
+/<<NIX>>/glibc-2.37-8/lib/rcrt1.o
+/<<NIX>>/glibc-2.37-8/lib/Scrt1.o
+```
+- `Scrt` - `PIE`
+- `rcrt` - `static-PIE`
+- `gcrt` - `profile-genrated`
+- `Mcrt` - unused nowadays.
 
-(a) low-level stdenv contributors/developers, e.g. @trofi @Artturin (@amjoseph-nixpkgs does a lot of work in this area those days too and is already included, @Ericson2314 is an historical contributor and is still doing work in those areas AFAIK)
-
-(b) security team, e.g. @risicle who has been driving a lot of hardening enablement (fortify source 3 comes to mind)
-
-(c) bonus, staging people because this one will probably a massive breakage incoming, cc @vcunat @mweinelt @K900 who were recently involved in staging rounds.
-
-In either case, this should definitely get its own Hydra jobset for pre-evaluation of the breakage, and then the classical discussion ensues on how to sort out this and what to do.
-
-For record, I am in favor of this, I just think we need the human resources to opt-out/fix the hardening for broken packages.
+Otherweise we would need to re-cut `bootstrapFiles` again when someone finds that we could use `static-pie` or PGO builds in more contexts.
