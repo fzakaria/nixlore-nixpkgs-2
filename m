@@ -1,43 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.zeroconf: 0.98.0 -> 0.99.0
-Date: Thu, 07 Sep 2023 08:40:36 +0000
-Message-ID: <253819.patch.3c3c37ea901e@nixpkgs.nixlore.dev>
-In-Reply-To: <253819@nixpkgs.nixlore.dev>
-References: <253819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: add pipewire support (8.1 feature)
+Date: Thu, 07 Sep 2023 08:40:57 +0000
+Message-ID: <253660.merged.1694076057@nixpkgs.nixlore.dev>
+In-Reply-To: <253660@nixpkgs.nixlore.dev>
+References: <253660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253819/commits/3c3c37ea901eb27cb789f2db2ddb644762b3ea54
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253660
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jstasiak/python-zeroconf/compare/refs/tags/0.98.0...0.99.0
-
-Changelog: https://github.com/python-zeroconf/python-zeroconf/releases/tag/0.99.0
----
- pkgs/development/python-modules/zeroconf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
-index 7a1b9363db90..73c697c46c3c 100644
---- a/pkgs/development/python-modules/zeroconf/default.nix
-+++ b/pkgs/development/python-modules/zeroconf/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "zeroconf";
--  version = "0.98.0";
-+  version = "0.99.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "jstasiak";
-     repo = "python-zeroconf";
-     rev = "refs/tags/${version}";
--    hash = "sha256-oajSXGQTsJsajRAnS/MkkbSyxTeVvdjvw1eiJaPzZMY=";
-+    hash = "sha256-T9CDJIK/wMGExk+1Fahbq4gm+t+RRSUxca3SxkHXtJQ=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 5b0ed68c106c1cbe3b573f3d1ca8c73eb203e346.
