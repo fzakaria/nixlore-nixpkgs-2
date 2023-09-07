@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
-Date: Tue, 05 Sep 2023 15:04:24 +0000
-Message-ID: <237439.c1706796896@nixpkgs.nixlore.dev>
-In-Reply-To: <237439@nixpkgs.nixlore.dev>
-References: <237439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-airflow: fix passthru overriding
+Date: Thu, 07 Sep 2023 22:12:44 +0000
+Message-ID: <237408.merged.1694124764@nixpkgs.nixlore.dev>
+In-Reply-To: <237408@nixpkgs.nixlore.dev>
+References: <237408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#issuecomment-1706796896
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237408
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport PR, let's make sure this one doesn't have any problems before merging it though: https://github.com/NixOS/nixpkgs/pull/253442
+Merged into master as 1b359ec9f365aab6ea1ba4a6bc2cb43b4755f8b5.
