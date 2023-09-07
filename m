@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] k3s_1_26: 1.26.4+k3s1 -> 1.26.6+k3s1
-Date: Thu, 07 Sep 2023 01:02:51 +0000
-Message-ID: <242293.merged.1694048571@nixpkgs.nixlore.dev>
-In-Reply-To: <242293@nixpkgs.nixlore.dev>
-References: <242293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustdesk: 1.1.9 -> 1.2.2
+Date: Thu, 07 Sep 2023 09:19:53 +0000
+Message-ID: <242484.merged.1694078393@nixpkgs.nixlore.dev>
+In-Reply-To: <242484@nixpkgs.nixlore.dev>
+References: <242484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242293
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242484
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 4f77ea639305f1de0a14d9d41eef83313360638c.
+Merged into staging as 5de630bce1f18ed9c7250a049b3e94f306e4fdbc.
