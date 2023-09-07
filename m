@@ -1,20 +1,19 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "mxmlnkn" <mxmlnkn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cudaPackages.nccl: provide split outputs in the same vein as the rest of cudaPackages
-Date: Thu, 07 Sep 2023 19:37:25 +0000
-Message-ID: <253900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ratarmount: init at 0.14.0
+Date: Thu, 07 Sep 2023 19:44:24 +0000
+Message-ID: <253711.c1710682517@nixpkgs.nixlore.dev>
+In-Reply-To: <253711@nixpkgs.nixlore.dev>
+References: <253711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253900
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253711#issuecomment-1710682517
+X-GitHub-Login: mxmlnkn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> @mxmlnkn Do you have any cachix sources? Build is basically instantaneous for me. Thanks for breaking it up by package though
 
-NCCL does not provide outputs in the same fashion as the rest of `cudaPackages`. For example, `dev` had a dependency on `out` and provides both headers and the static library.
+Probably not? I installed Nix on Ubuntu as a single-user install as documented on https://nixos.org/download and then simply got to work. Then again, with some really quick googling I failed to find instructions to set up an existing cache/repository and only found the statement that a [cache should be used automatically](https://cache.nixos.org/).
 
-This causes slight bloat when used in downstream derivations where it would be beneficial to separate the provided components. For example, PyTorch requires headers and either the dynamic or static library. In https://github.com/NixOS/nixpkgs/pull/249259, PyTorch switches to the `dev` output. While ideally this would pull only the static library and includes into the closure, due to `dev`'s dependency on `out` (the default unless the hook providing multiple outputs is overridden), the dynamic library is also pulled in.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/253900
+Edit: I forgot to rebase onto [nixpkgs-unstable](https://releases.nixos.org/nixpkgs/nixpkgs-23.11pre523160.efd23a1c9ae8/git-revision) because I wanted to keep the force-push changes minimal. And [one](https://github.com/NixOS/nixpkgs/commit/de42a231a4ec05c9c5d28d6db85010f8021e28e9) of the commits since then touched LLVM. That might explain why the cache didn't work for that.
