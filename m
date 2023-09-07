@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrythm: 1.0.0-beta.4.9.1 -> 1.0.0-beta.4.12.5
-Date: Thu, 07 Sep 2023 03:20:18 +0000
-Message-ID: <253765.c1709417767@nixpkgs.nixlore.dev>
-In-Reply-To: <253765@nixpkgs.nixlore.dev>
-References: <253765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Minor contrib docs improvements
+Date: Thu, 07 Sep 2023 03:22:00 +0000
+Message-ID: <253621.merged.1694056920@nixpkgs.nixlore.dev>
+In-Reply-To: <253621@nixpkgs.nixlore.dev>
+References: <253621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253765#issuecomment-1709417767
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253621
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then this update will take some time.
+Merged into master as 5433e5b1e71d8f37cac056a6d5878dc42b87aa66.
