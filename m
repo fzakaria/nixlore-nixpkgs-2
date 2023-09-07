@@ -1,24 +1,27 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pricehist: init at 1.4.6
-Date: Thu, 07 Sep 2023 14:16:37 +0000
-Message-ID: <253302.c1710235944@nixpkgs.nixlore.dev>
-In-Reply-To: <253302@nixpkgs.nixlore.dev>
-References: <253302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs: allow using as shebang on darwin (`#!/... --script`)
+Date: Thu, 07 Sep 2023 15:16:19 +0000
+Message-ID: <253227.rc1318766775@nixpkgs.nixlore.dev>
+In-Reply-To: <253227.rc1318122900@nixpkgs.nixlore.dev>
+References: <253227@nixpkgs.nixlore.dev> <253227.rc1318122900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253302#issuecomment-1710235944
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253227#discussion_r1318766775
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253302` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/build-support/emacs/wrapper.nix b/pkgs/build-support/emacs/wrapper.nix
+> @@ -193,33 +193,40 @@ runCommand
+> [...]
+>          --subst-var prog
+> -      chmod +x $out/bin/$progname
+> +      chmod +x $out/bin/.$progname-wrapped
+> +      # Create a “NOP” binary wrapper for the pure sake of it becoming a
+> +      # non-shebang, actual binary. See the makeBinaryWrapper docs for rationale
+> +      # (summary: it allows you to use emacs as a shebang itself on Darwin,
+> +      # e.g. #!$ {emacs}/bin/emacs --script)
+> +      makeBinaryWrapper $out/bin/.$progname-wrapped $out/bin/$progname
 
-  6 packages built:
-
-- pricehist
-- pricehist.dist
-- python310Packages.curlify
-- python310Packages.curlify.dist
-- python311Packages.curlify
-- python311Packages.curlify.dist
+~Because the -wrapped binary is created by a separate bespoke wrapper script, I think.~ never mind, I see what you mean. Good point, thanks, updated.
