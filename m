@@ -1,40 +1,37 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] libinput: 1.23.0 -> 1.24.0
-Date: Thu, 07 Sep 2023 12:47:48 +0000
-Message-ID: <253854.patch.d664c7a1d48a@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] gpgme: 1.21.0 -> 1.22.0
+Date: Thu, 07 Sep 2023 12:47:49 +0000
+Message-ID: <253854.patch.c52e31c8b896@nixpkgs.nixlore.dev>
 In-Reply-To: <253854@nixpkgs.nixlore.dev>
 References: <253854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/d664c7a1d48ad00849af85ae393aaca6af9b7b0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/c52e31c8b8964e0d1122f852b68a662952ce4ac5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://dev.gnupg.org/T6668
 ---
- pkgs/development/libraries/libinput/default.nix | 4 ++--
+ pkgs/development/libraries/gpgme/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
-index c8e9efdfa770..a159a1fb5f62 100644
---- a/pkgs/development/libraries/libinput/default.nix
-+++ b/pkgs/development/libraries/libinput/default.nix
-@@ -45,7 +45,7 @@ in
- 
+diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
+index 6af608995c2f..b223f249f83c 100644
+--- a/pkgs/development/libraries/gpgme/default.nix
++++ b/pkgs/development/libraries/gpgme/default.nix
+@@ -26,11 +26,11 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "libinput";
--  version = "1.23.0";
-+  version = "1.24.0";
+   pname = "gpgme";
+-  version = "1.21.0";
++  version = "1.22.0";
  
-   outputs = [ "bin" "out" "dev" ];
- 
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-     owner = "libinput";
-     repo = "libinput";
-     rev = version;
--    sha256 = "7Wxriy1fVsfAhcfhOhuvLehhmQYrQ2IgZTK53bt12HI=";
-+    sha256 = "sha256-gTcgEZ7cs4jq8w5Genxtio9nVFy7y3n0nNXJ6SVtYHY=";
+   src = fetchurl {
+     url = "mirror://gnupg/gpgme/${pname}-${version}.tar.bz2";
+-    hash = "sha256-QW4XThZXNNhIBiU/jJa9opk/0H8ljDqtXwU6bv1GPog=";
++    hash = "sha256-lVHjcIGtO96BAYoNJPJFw/ggaZBUlZj7Mal6aDgKe3E=";
    };
  
    patches = [
