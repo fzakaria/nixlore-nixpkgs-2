@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] connman: 1.41 -> 1.42
-Date: Thu, 07 Sep 2023 06:50:55 +0000
-Message-ID: <250222.c1709573730@nixpkgs.nixlore.dev>
-In-Reply-To: <250222@nixpkgs.nixlore.dev>
-References: <250222@nixpkgs.nixlore.dev>
+Date: Thu, 07 Sep 2023 10:58:42 +0000
+Message-ID: <250222.rc1318439081@nixpkgs.nixlore.dev>
+In-Reply-To: <250222.patch.0bb5211e807d@nixpkgs.nixlore.dev>
+References: <250222@nixpkgs.nixlore.dev> <250222.patch.0bb5211e807d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250222#issuecomment-1709573730
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250222#discussion_r1318439081
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/networking/connman/connman/default.nix b/pkgs/tools/networking/connman/connman/default.nix
+> @@ -59,28 +59,21 @@ let inherit (lib) optionals; in
+> [...]
+> -      name = "CVE-2023-28488.patch";
+> -      url = "https://git.kernel.org/pub/scm/network/connman/connman.git/patch/?id=99e2c16ea1cced34a5dc450d76287a1c3e762138";
+> -      sha256 = "sha256-377CmsECji2w/c4bZXR+TxzTB7Lce0yo7KdK1oWfCVY=";
+> -    })
+> -  ] ++ lib.optionals stdenv.hostPlatform.isMusl [
+> +    # simply the middle section of upstream commit a48864a2e5d2a725dfc6eef567108bc13b43857f
+> +    # dist tarball is broken, hence this patch as a workaround
+> +    ./create-libppp-compat.h.patch
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2633
+Is it possible to replace it with fetchpatch?
