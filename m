@@ -1,163 +1,89 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] nixos/sudo: Drop useless `lib.` qualifiers
-Date: Thu, 07 Sep 2023 15:36:32 +0000
-Message-ID: <253876.patch.3a95964fd5ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] nixos/sudo: Handle `root`'s default rule through `extraRules`
+Date: Thu, 07 Sep 2023 15:36:33 +0000
+Message-ID: <253876.patch.b1eab8ca53dc@nixpkgs.nixlore.dev>
 In-Reply-To: <253876@nixpkgs.nixlore.dev>
 References: <253876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253876/commits/3a95964fd5ba6240c4d08ee9a5e76faa94c8934a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253876/commits/b1eab8ca53dca000ffb5dcb7db62685bc2948215
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also normalise indentation for `mdDoc` to what's prevalent in this file.
----
- nixos/modules/security/sudo.nix | 49 ++++++++++++++++-----------------
- 1 file changed, 23 insertions(+), 26 deletions(-)
+This makes things more uniform, and simplifies compatibility with sudo-rs.
 
+Moreover, users can not inject rules before this if they need to.
+---
+ .../manual/release-notes/rl-2311.section.md   |  6 ++++
+ nixos/modules/security/sudo.nix               | 32 ++++++++++++-------
+ 2 files changed, 27 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 2fd577864c08..98c521b1106b 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -200,6 +200,12 @@
+ 
+ - Package `pash` was removed due to being archived upstream. Use `powershell` as an alternative.
+ 
++- `security.sudo.extraRules` now includes `root`'s default rule, with ordering
++  priority 400. This is functionally identical for users not specifying rule
++  order, or relying on `mkBefore` and `mkAfter`, but may impact users calling
++  `mkOrder n` with n ≤ 400.
++
++
+ ## Other Notable Changes {#sec-release-23.11-notable-changes}
+ 
+ - The Cinnamon module now enables XDG desktop integration by default. If you are experiencing collisions related to xdg-desktop-portal-gtk you can safely remove `xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];` from your NixOS configuration.
 diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
-index a7e16c5d6f83..46430c220573 100644
+index 46430c220573..04a8e7194064 100644
 --- a/nixos/modules/security/sudo.nix
 +++ b/nixos/modules/security/sudo.nix
-@@ -41,18 +41,17 @@ in
-     enable = mkOption {
-       type = types.bool;
-       default = true;
--      description =
--        lib.mdDoc ''
--          Whether to enable the {command}`sudo` command, which
--          allows non-root users to execute commands as root.
--        '';
-+      description = mdDoc ''
-+        Whether to enable the {command}`sudo` command, which
-+        allows non-root users to execute commands as root.
-+      '';
-     };
+@@ -200,13 +200,27 @@ in
+         message = "The NixOS `sudo` module does not yet work with other implementations."; }
+     ];
  
-     package = mkOption {
-       type = types.package;
-       default = pkgs.sudo;
-       defaultText = literalExpression "pkgs.sudo";
--      description = lib.mdDoc ''
-+      description = mdDoc ''
-         Which package to use for `sudo`.
-       '';
-     };
-@@ -60,17 +59,16 @@ in
-     wheelNeedsPassword = mkOption {
-       type = types.bool;
-       default = true;
--      description =
--        lib.mdDoc ''
--          Whether users of the `wheel` group must
--          provide a password to run commands as super user via {command}`sudo`.
--        '';
-+      description = mdDoc ''
-+        Whether users of the `wheel` group must
-+        provide a password to run commands as super user via {command}`sudo`.
-+      '';
-       };
+-    # We `mkOrder 600` so that the default rule shows up first, but there is
+-    # still enough room for a user to `mkBefore` it.
+-    security.sudo.extraRules = mkOrder 600 [
+-      { groups = [ "wheel" ];
+-        commands = [ { command = "ALL"; options = (if cfg.wheelNeedsPassword then [ "SETENV" ] else [ "NOPASSWD" "SETENV" ]); } ];
+-      }
+-    ];
++    security.sudo.extraRules =
++      let
++        defaultRule = { users ? [], groups ? [], opts ? [] }: [ {
++          inherit users groups;
++          commands = [ {
++            command = "ALL";
++            options = opts ++ [ "SETENV" ];
++	  } ];
++        } ];
++      in mkMerge [
++        # This is ordered before users' `mkBefore` rules,
++        # so as not to introduce unexpected changes.
++        (mkOrder 400 (defaultRule { users = [ "root" ]; }))
++
++        # This is ordered to show before (most) other rules, but
++        # late-enough for a user to `mkBefore` it.
++        (mkOrder 600 (defaultRule {
++          groups = [ "wheel" ];
++          opts = (optional (!cfg.wheelNeedsPassword) "NOPASSWD");
++        }))
++      ];
  
-     execWheelOnly = mkOption {
-       type = types.bool;
-       default = false;
--      description = lib.mdDoc ''
-+      description = mdDoc ''
-         Only allow members of the `wheel` group to execute sudo by
-         setting the executable's permissions accordingly.
-         This prevents users that are not members of `wheel` from
-@@ -82,15 +80,14 @@ in
-       type = types.lines;
-       # Note: if syntax errors are detected in this file, the NixOS
-       # configuration will fail to build.
--      description =
--        lib.mdDoc ''
--          This string contains the contents of the
--          {file}`sudoers` file.
--        '';
-+      description = mdDoc ''
-+        This string contains the contents of the
-+        {file}`sudoers` file.
-+      '';
-     };
- 
-     extraRules = mkOption {
--      description = lib.mdDoc ''
-+      description = mdDoc ''
-         Define specific rules to be in the {file}`sudoers` file.
-         More specific rules should come after more general ones in order to
-         yield the expected behavior. You can use mkBefore/mkAfter to ensure
-@@ -120,7 +117,7 @@ in
-         options = {
-           users = mkOption {
-             type = with types; listOf (either str int);
--            description = lib.mdDoc ''
-+            description = mdDoc ''
-               The usernames / UIDs this rule should apply for.
-             '';
-             default = [];
-@@ -128,7 +125,7 @@ in
- 
-           groups = mkOption {
-             type = with types; listOf (either str int);
--            description = lib.mdDoc ''
-+            description = mdDoc ''
-               The groups / GIDs this rule should apply for.
-             '';
-             default = [];
-@@ -137,7 +134,7 @@ in
-           host = mkOption {
-             type = types.str;
-             default = "ALL";
--            description = lib.mdDoc ''
-+            description = mdDoc ''
-               For what host this rule should apply.
-             '';
-           };
-@@ -145,7 +142,7 @@ in
-           runAs = mkOption {
-             type = with types; str;
-             default = "ALL:ALL";
--            description = lib.mdDoc ''
-+            description = mdDoc ''
-               Under which user/group the specified command is allowed to run.
- 
-               A user can be specified using just the username: `"foo"`.
-@@ -155,7 +152,7 @@ in
-           };
- 
-           commands = mkOption {
--            description = lib.mdDoc ''
-+            description = mdDoc ''
-               The commands for which the rule should apply.
-             '';
-             type = with types; listOf (either str (submodule {
-@@ -163,7 +160,7 @@ in
-               options = {
-                 command = mkOption {
-                   type = with types; str;
--                  description = lib.mdDoc ''
-+                  description = mdDoc ''
-                     A command being either just a path to a binary to allow any arguments,
-                     the full command with arguments pre-set or with `""` used as the argument,
-                     not allowing arguments to the command at all.
-@@ -172,7 +169,7 @@ in
- 
-                 options = mkOption {
-                   type = with types; listOf (enum [ "NOPASSWD" "PASSWD" "NOEXEC" "EXEC" "SETENV" "NOSETENV" "LOG_INPUT" "NOLOG_INPUT" "LOG_OUTPUT" "NOLOG_OUTPUT" ]);
--                  description = lib.mdDoc ''
-+                  description = mdDoc ''
-                     Options for running the command. Refer to the [sudo manual](https://www.sudo.ws/man/1.7.10/sudoers.man.html).
-                   '';
-                   default = [];
-@@ -188,7 +185,7 @@ in
-     extraConfig = mkOption {
-       type = types.lines;
-       default = "";
--      description = lib.mdDoc ''
-+      description = mdDoc ''
-         Extra configuration text appended to {file}`sudoers`.
-       '';
-     };
+     security.sudo.configFile = concatStringsSep "\n" (filter (s: s != "") [
+       ''
+@@ -217,10 +231,6 @@ in
+         # Keep SSH_AUTH_SOCK so that pam_ssh_agent_auth.so can do its magic.
+         Defaults env_keep+=SSH_AUTH_SOCK
+       '')
+-      ''
+-        # "root" is allowed to do anything.
+-        root        ALL=(ALL:ALL) SETENV: ALL
+-      ''
+       (optionalString (cfg.extraRules != []) ''
+         # extraRules
+         ${concatStringsSep "\n" (
