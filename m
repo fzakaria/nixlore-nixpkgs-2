@@ -1,40 +1,31 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "meshcentral: use fetchYarnDeps"
-Date: Thu, 07 Sep 2023 09:19:57 +0000
-Message-ID: <253825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "meshcentral: use fetchYarnDeps"
+Date: Thu, 07 Sep 2023 09:19:58 +0000
+Message-ID: <253825.patch.30cdffb568eb@nixpkgs.nixlore.dev>
+In-Reply-To: <253825@nixpkgs.nixlore.dev>
+References: <253825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253825/commits/30cdffb568eb581a80a911e129e6e05ec0fa00c2
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit f5abc06ccc382ccadb4a6e8a41dcf187159566d8, which breaks the update script.
+This reverts commit f5abc06ccc382ccadb4a6e8a41dcf187159566d8, which
+breaks the update script.
 
-@wegank, please do not merge substantive changes to packages without giving maintainers time to respond.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+@wegank, please do not merge substantive changes to packages without
+giving maintainers time to respond.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253825
-base-commit: ef14cdd5b929963d9117def6cc888a1444de5541
+ pkgs/tools/admin/meshcentral/default.nix |    14 +-
+ pkgs/tools/admin/meshcentral/yarn.nix    | 11381 +++++++++++++++++++++
+ 2 files changed, 11383 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/tools/admin/meshcentral/yarn.nix
+
+[nixlore: this patch is 512175 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/tools/admin/meshcentral/default.nix b/pkgs/tools/admin/meshcentral/default.nix
+diff --git a/pkgs/tools/admin/meshcentral/yarn.nix b/pkgs/tools/admin/meshcentral/yarn.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/30cdffb568eb581a80a911e129e6e05ec0fa00c2.patch
