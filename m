@@ -1,19 +1,15 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Error probing device: no available RSP devices found
-Date: Thu, 07 Sep 2023 22:50:34 +0000
-Message-ID: <253916.c1710858503@nixpkgs.nixlore.dev>
-In-Reply-To: <253916@nixpkgs.nixlore.dev>
-References: <253916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.python-rtmidi: Fix build on darwin
+Date: Thu, 07 Sep 2023 22:53:17 +0000
+Message-ID: <253772.c1710860387@nixpkgs.nixlore.dev>
+In-Reply-To: <253772@nixpkgs.nixlore.dev>
+References: <253772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253916#issuecomment-1710858503
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253772#issuecomment-1710860387
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue can be fixed by adding the following line to the system configuration:
-
-```
-boot.blacklistedKernelModules = [ "sdr_msi3101" "msi001" "msi2500" ];
-```
+@ofborg build python3.pkgs.python-rtmidi python3.pkgs.python-rtmidi.passthru.tests
