@@ -1,51 +1,17 @@
-From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zcfan: init at 1.2.1
-Date: Thu, 07 Sep 2023 12:39:50 +0000
-Message-ID: <253579.rc1318544774@nixpkgs.nixlore.dev>
-In-Reply-To: <253579.rc1317270397@nixpkgs.nixlore.dev>
-References: <253579@nixpkgs.nixlore.dev> <253579.rc1317270397@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_openutau_0.1.158_=E2=86=92_0.1.201?=
+Date: Thu, 07 Sep 2023 12:40:31 +0000
+Message-ID: <253596.c1710083333@nixpkgs.nixlore.dev>
+In-Reply-To: <253596@nixpkgs.nixlore.dev>
+References: <253596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253579#discussion_r1318544774
-X-GitHub-Login: TheBrainScrambler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253596#issuecomment-1710083333
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/zcfan/default.nix b/pkgs/tools/system/zcfan/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +      --replace "/usr/local" $out
-> +  '';
-> +
-> +  buildPhase = ''
-> +    make DESTDIR=$out install
-> +  '';
-> +
-> +  installCheckPhase = ''
+License isn't an issue for me, but I'll try later to see if I can't make a derivation without the proprietary bits if it's a concern for you
 
-Ah sorry I've just had now the idea just now of grepping nixpkgs for `preInstallCheck` and looks like this hook does exist.
-```
-$ grep -r 'runHook preInstallCheck'
-os-specific/linux/sgx/samples/default.nix:      runHook preInstallCheck
-os-specific/linux/sgx/samples/default.nix:      runHook preInstallCheck
-os-specific/linux/sgx/sdk/default.nix:    runHook preInstallCheck
-os-specific/linux/procdump/default.nix:    runHook preInstallCheck
-applications/science/logic/sharpsat-td/default.nix:    runHook preInstallCheck
-applications/science/electronics/verilog/default.nix:    runHook preInstallCheck
-applications/networking/instant-messengers/mikutter/default.nix:    runHook preInstallCheck
-applications/networking/cluster/tektoncd-cli/default.nix:    runHook preInstallCheck
-applications/networking/cluster/nomad-pack/default.nix:    runHook preInstallCheck
-applications/networking/cluster/atmos/default.nix:    runHook preInstallCheck
-applications/networking/cluster/k3d/default.nix:    runHook preInstallCheck
-applications/networking/cluster/terragrunt/default.nix:    runHook preInstallCheck
-applications/networking/cluster/ktunnel/default.nix:    runHook preInstallCheck
-applications/networking/cluster/nerdctl/default.nix:    runHook preInstallCheck
-applications/networking/cluster/driftctl/default.nix:    runHook preInstallCheck
-applications/networking/cluster/octant/default.nix:    runHook preInstallCheck
-applications/networking/cluster/waypoint/default.nix:    runHook preInstallCheck
-applications/networking/cluster/starboard/default.nix:    runHook preInstallCheck
-^C
-```
-
-And there's also `postInstallCheck` so you can add those 2 hooks to the `installCheckPhase`
+I vaguely recall thinking the code always expects to find the worldline .so, though, so I'll have to double check what that would take later
