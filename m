@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add pipInstallFlags to all pip install invocations in python hooks
-Date: Thu, 07 Sep 2023 08:23:52 +0000
-Message-ID: <244444.closed.1694075032@nixpkgs.nixlore.dev>
-In-Reply-To: <244444@nixpkgs.nixlore.dev>
-References: <244444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security/acme: limit concurrent certificate generations
+Date: Thu, 07 Sep 2023 15:18:27 +0000
+Message-ID: <244511.c1710341046@nixpkgs.nixlore.dev>
+In-Reply-To: <244511@nixpkgs.nixlore.dev>
+References: <244511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244444
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244511#issuecomment-1710341046
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@m1cr0man As agreed in the chat, I added a smoke test <del>shamelessly stolen</del> based on your alternative PR.
+
+I'll happily rebase and squash the PR after review.
