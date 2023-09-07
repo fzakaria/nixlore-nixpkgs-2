@@ -1,59 +1,60 @@
-From: "LeixB" <abone9999@gmail.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] libyuv: add pkg-config .pc file
-Date: Thu, 07 Sep 2023 12:47:37 +0000
-Message-ID: <253854.patch.4f348cd724fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] util-linux: 2.39.1 -> 2.39.2
+Date: Thu, 07 Sep 2023 12:47:38 +0000
+Message-ID: <253854.patch.a74411e30990@nixpkgs.nixlore.dev>
 In-Reply-To: <253854@nixpkgs.nixlore.dev>
 References: <253854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/4f348cd724fe69bab111c6d169b7a1a54bb6b763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/a74411e309901379ffec5e1aca1949cda9617775
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libyuv/default.nix |  9 +++++++++
- pkgs/development/libraries/libyuv/yuv.pc      | 13 +++++++++++++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/libraries/libyuv/yuv.pc
+While at it added trivial updater.
 
-diff --git a/pkgs/development/libraries/libyuv/default.nix b/pkgs/development/libraries/libyuv/default.nix
-index f4415b51f810..cc9f78ccae6f 100644
---- a/pkgs/development/libraries/libyuv/default.nix
-+++ b/pkgs/development/libraries/libyuv/default.nix
-@@ -28,6 +28,15 @@ stdenv.mkDerivation rec {
-     ./link-library-against-libjpeg.patch
-   ];
+Changes: https://github.com/util-linux/util-linux/compare/v2.39.1...v2.39.2
+---
+ pkgs/os-specific/linux/util-linux/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
+index b9367a68728d..45c0d57cbff4 100644
+--- a/pkgs/os-specific/linux/util-linux/default.nix
++++ b/pkgs/os-specific/linux/util-linux/default.nix
+@@ -15,15 +15,16 @@
+ , writeSupport ? stdenv.isLinux
+ , shadowSupport ? stdenv.isLinux
+ , memstreamHook
++, gitUpdater
+ }:
  
-+  postPatch = ''
-+    mkdir -p $out/lib/pkgconfig
-+    cp ${./yuv.pc} $out/lib/pkgconfig/libyuv.pc
-+
-+    substituteInPlace $out/lib/pkgconfig/libyuv.pc \
-+      --replace "@PREFIX@" "$out" \
-+      --replace "@VERSION@" "$version"
-+  '';
+ stdenv.mkDerivation rec {
+   pname = "util-linux" + lib.optionalString (!nlsSupport && !ncursesSupport && !systemdSupport) "-minimal";
+-  version = "2.39.1";
++  version = "2.39.2";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/util-linux/v${lib.versions.majorMinor version}/util-linux-${version}.tar.xz";
+-    hash = "sha256-iQro/4ECR70Z4nTfdug3HSAs2gGtJ3aBsOqI7qoAKGs=";
++    hash = "sha256-h6vfqo5JD4vm3el298gLm1/58wHhtn44meHwWlmhUx8=";
+   };
+ 
+   patches = [
+@@ -111,6 +112,15 @@ stdenv.mkDerivation rec {
+     installShellCompletion --bash bash-completion/*
+   '';
+ 
++  passthru = {
++    updateScript = gitUpdater {
++      # No nicer place to find latest release.
++      url = "https://git.kernel.org/pub/scm/utils/util-linux/util-linux.git";
++      rev-prefix = "v";
++      ignoredVersions = "(-rc).*";
++    };
++  };
 +
    meta = with lib; {
-     homepage = "https://chromium.googlesource.com/libyuv/libyuv";
-     description = "Open source project that includes YUV scaling and conversion functionality";
-diff --git a/pkgs/development/libraries/libyuv/yuv.pc b/pkgs/development/libraries/libyuv/yuv.pc
-new file mode 100644
-index 000000000000..ecce62ed0efd
---- /dev/null
-+++ b/pkgs/development/libraries/libyuv/yuv.pc
-@@ -0,0 +1,13 @@
-+prefix=@PREFIX@
-+exec_prefix=${prefix}
-+libdir=${prefix}/lib
-+includedir=${prefix}/include
-+
-+Name: yuv
-+Description: WebM Project Yuv codec implementation
-+Version: @VERSION@
-+Requires:
-+Conflicts:
-+Libs: -L${libdir} -lyuv -lm
-+Libs.private: -lm -lpthread
-+Cflags: -I${includedir}
+     homepage = "https://www.kernel.org/pub/linux/utils/util-linux/";
+     description = "A set of system utilities for Linux";
