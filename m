@@ -1,38 +1,29 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdv: fix build with clang 16
-Date: Thu, 07 Sep 2023 04:48:03 +0000
-Message-ID: <253782.patch.0823abd6406d@nixpkgs.nixlore.dev>
-In-Reply-To: <253782@nixpkgs.nixlore.dev>
-References: <253782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gotify: refactor, use nix-update
+Date: Thu, 07 Sep 2023 04:49:15 +0000
+Message-ID: <253605.rc1318078691@nixpkgs.nixlore.dev>
+In-Reply-To: <253605.patch.5761b7411e52@nixpkgs.nixlore.dev>
+References: <253605@nixpkgs.nixlore.dev> <253605.patch.5761b7411e52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253782/commits/0823abd6406d8e92516eb0a1773f06603cebb07b
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253605#discussion_r1318078691
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin doesn’t support `sched_setscheduler`, so disable it completely.
----
- pkgs/development/libraries/libdv/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/servers/gotify/ui.nix b/pkgs/servers/gotify/ui.nix
+> @@ -1,67 +1,47 @@
+> [...]
+> +  '';
+>  
+>    buildPhase = ''
+> -    export HOME=$(mktemp -d)
+> -    export WRITABLE_NODE_MODULES="$(pwd)/tmp"
+> -    export NODE_OPTIONS=--openssl-legacy-provider
+> -    mkdir -p "$WRITABLE_NODE_MODULES"
+> +    runHook preConfigure
 
-diff --git a/pkgs/development/libraries/libdv/default.nix b/pkgs/development/libraries/libdv/default.nix
-index 55191fff8999..49c2ab1bdfa7 100644
---- a/pkgs/development/libraries/libdv/default.nix
-+++ b/pkgs/development/libraries/libdv/default.nix
-@@ -9,9 +9,11 @@ stdenv.mkDerivation rec {
-     sha256 = "1fl96f2xh2slkv1i1ix7kqk576a0ak1d33cylm0mbhm96d0761d3";
-   };
- 
--  # This fixes an undefined symbol: _sched_setscheduler error on compile.
--  # See the apple docs: http://cl.ly/2HeF bottom of the "Finding Imported Symbols" section
--  LDFLAGS = lib.optionalString stdenv.isDarwin "-undefined dynamic_lookup";
-+  # Disable priority scheduling on Darwin because it doesn’t support sched_setscheduler.
-+  postPatch = lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace encodedv/dvconnect.c \
-+      --replace '#ifdef _SC_PRIORITY_SCHEDULING' '#if 0'
-+  '';
- 
-   configureFlags = [
-     "--disable-asm"
+```suggestion
+    runHook preBuild
+```
