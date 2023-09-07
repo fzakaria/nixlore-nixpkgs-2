@@ -1,42 +1,98 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/25] home-assistant: 2023.8.4 -> 2023.9.0
-Date: Thu, 07 Sep 2023 10:32:55 +0000
-Message-ID: <253832@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/25] python311Packages.aemet-opendata: 0.2.2 -> 0.4.4 (#251325)
+Date: Thu, 07 Sep 2023 10:32:56 +0000
+Message-ID: <253832.patch.a26de1475363@nixpkgs.nixlore.dev>
+In-Reply-To: <253832@nixpkgs.nixlore.dev>
+References: <253832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253832/commits/a26de14753637e131685fd1913096113bd20d72f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2023.9.0
+* python311Packages.aemet-opendata: add changelog to meta
 
-WIP
+* python311Packages.aemet-opendata: 0.2.2 -> 0.3.0
 
-## Description of changes
+Diff: https://github.com/Noltari/AEMET-OpenData/compare/refs/tags/0.2.2...0.3.0
 
-## Things done
+Changelog: https://github.com/Noltari/AEMET-OpenData/releases/tag/0.3.0
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+* python311Packages.aemet-opendata: 0.3.0 -> 0.4.3
 
+Diff: https://github.com/Noltari/AEMET-OpenData/compare/refs/tags/0.3.0...0.4.3
+
+Changelog: https://github.com/Noltari/AEMET-OpenData/releases/tag/0.4.3
+
+* python311Packages.aemet-opendata: 0.4.3 -> 0.4.4
+
+Diff: https://github.com/Noltari/AEMET-OpenData/compare/refs/tags/0.4.3...0.4.4
+
+Changelog: https://github.com/Noltari/AEMET-OpenData/releases/tag/0.4.4
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253832
-base-commit: de26873baa4b59994d5491f4efa90e5716395aec
+ .../python-modules/aemet-opendata/default.nix | 23 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aemet-opendata/default.nix b/pkgs/development/python-modules/aemet-opendata/default.nix
+index 64e3cfa7b032..90f28265c090 100644
+--- a/pkgs/development/python-modules/aemet-opendata/default.nix
++++ b/pkgs/development/python-modules/aemet-opendata/default.nix
+@@ -1,26 +1,36 @@
+ { lib
++, aiohttp
+ , buildPythonPackage
+-, pythonOlder
+ , fetchFromGitHub
+ , geopy
++, pythonOlder
+ , requests
++, setuptools
+ , urllib3
++, wheel
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aemet-opendata";
+-  version = "0.2.2";
++  version = "0.4.4";
++  format = "pyproject";
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.11";
+ 
+   src = fetchFromGitHub {
+     owner = "Noltari";
+     repo = "AEMET-OpenData";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-3f3hvui00oItu6t9rKecoCquqsD1Eeqz+SEsLBqGt48=";
++    hash = "sha256-Jm7fv1fNavp2GkfKPhZXYGnGuCBy6BdN9iTNYTBIyew=";
+   };
+ 
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ];
++
+   propagatedBuildInputs = [
++    aiohttp
+     geopy
+     requests
+     urllib3
+@@ -29,11 +39,14 @@ buildPythonPackage rec {
+   # no tests implemented
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "aemet_opendata.interface" ];
++  pythonImportsCheck = [
++    "aemet_opendata.interface"
++  ];
+ 
+   meta = with lib; {
+     description = "Python client for AEMET OpenData Rest API";
+     homepage = "https://github.com/Noltari/AEMET-OpenData";
++    changelog = "https://github.com/Noltari/AEMET-OpenData/releases/tag/${version}";
+     license = licenses.gpl2Only;
+     maintainers = with maintainers; [ dotlambda ];
+   };
