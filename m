@@ -1,17 +1,16 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "cyber-murmel" <cyber-murmel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trimmomatic: init at 0.39
-Date: Thu, 07 Sep 2023 23:32:44 +0000
-Message-ID: <253909.r1616364741@nixpkgs.nixlore.dev>
-In-Reply-To: <253909@nixpkgs.nixlore.dev>
-References: <253909@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `pkgsCross.aarch64-multiplatform.klipper` fails when cross compiling on x86_64
+Date: Thu, 07 Sep 2023 23:38:54 +0000
+Message-ID: <253914.c1710890347@nixpkgs.nixlore.dev>
+In-Reply-To: <253914@nixpkgs.nixlore.dev>
+References: <253914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253909#pullrequestreview-1616364741
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253914#issuecomment-1710890347
+X-GitHub-Login: cyber-murmel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Before continuing  do you know how to use git rebase?
+`${stdenv.cc.targetPrefix}` seems to resolve to an empty string.
+looking at the patched sources, I can see that I can change the offending line in the source, but the targetPrefix variable seems empty
