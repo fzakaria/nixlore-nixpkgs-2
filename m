@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkgreet: add support for svg icons
-Date: Thu, 07 Sep 2023 01:00:01 +0000
-Message-ID: <249142.merged.1694048401@nixpkgs.nixlore.dev>
-In-Reply-To: <249142@nixpkgs.nixlore.dev>
-References: <249142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: migrate to CUDA redist from CUDA Toolkit
+Date: Thu, 07 Sep 2023 02:35:17 +0000
+Message-ID: <249259.c1709387362@nixpkgs.nixlore.dev>
+In-Reply-To: <249259@nixpkgs.nixlore.dev>
+References: <249259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249142
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249259#issuecomment-1709387362
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ebe258f75d8da8f8bd4265506a85c969f9d70ce.
+Thanks to @jmillerpdt for pointing out Gloo's NCCL detection being a non-issue because of how limited Gloo/MPI's support for GPUs is! That's also going to save me some headaches on https://github.com/NixOS/nixpkgs/pull/239291.
