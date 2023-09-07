@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] tests.cc-wrapper: run on more compilers
-Date: Thu, 07 Sep 2023 20:39:41 +0000
-Message-ID: <253752.c1710743633@nixpkgs.nixlore.dev>
-In-Reply-To: <253752@nixpkgs.nixlore.dev>
-References: <253752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrysalis: 0.12.0 -> 0.13.2
+Date: Thu, 07 Sep 2023 20:43:34 +0000
+Message-ID: <253883.c1710747975@nixpkgs.nixlore.dev>
+In-Reply-To: <253883@nixpkgs.nixlore.dev>
+References: <253883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253752#issuecomment-1710743633
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253883#issuecomment-1710747975
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build tests.cc-wrapper.supported
+Closed by #247183.
