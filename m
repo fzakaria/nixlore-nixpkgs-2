@@ -1,41 +1,60 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/25] python311Packages.homeassistant-stubs: 2023.8.4 -> 2023.9.0
-Date: Thu, 07 Sep 2023 10:33:16 +0000
-Message-ID: <253832.patch.de5fa879ed6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/25] python310Packages.bimmer-connected: provide test responses
+Date: Thu, 07 Sep 2023 10:33:17 +0000
+Message-ID: <253832.patch.c85eef94d291@nixpkgs.nixlore.dev>
 In-Reply-To: <253832@nixpkgs.nixlore.dev>
 References: <253832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253832/commits/de5fa879ed6fe0869b38fe93d15a87fb12620652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253832/commits/c85eef94d291b29a369d9054c45ea7ef703d902f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2023.9.0
----
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+in the package output, as home-assistant tests rely on them.
 
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index fa2bdee5f89f..b838dabe2dcb 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -8,7 +8,7 @@
+Also enable more tests by providing pytest-asyncio.
+---
+ .../python-modules/bimmer-connected/default.nix      | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/development/python-modules/bimmer-connected/default.nix b/pkgs/development/python-modules/bimmer-connected/default.nix
+index baa4ddacfec5..57eb2dc26845 100644
+--- a/pkgs/development/python-modules/bimmer-connected/default.nix
++++ b/pkgs/development/python-modules/bimmer-connected/default.nix
+@@ -7,9 +7,12 @@
+ , httpx
+ , pycryptodome
+ , pyjwt
++, pytest-asyncio
+ , pytestCheckHook
++, python
+ , respx
+ , time-machine
++, tzdata
+ }:
  
  buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2023.8.4";
-+  version = "2023.9.0";
-   format = "pyproject";
+@@ -39,12 +42,21 @@ buildPythonPackage rec {
+     pyjwt
+   ];
  
-   disabled = python.version != home-assistant.python.version;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Oxge6gZ7m0ZFuJKIy6X9YgmC7aK2/oQWJAYCFTclZ/Y=";
-+    hash = "sha256-7G6IIOrQGRF7zLr+2WlZTvixyyoFqrLJiC/BNqUqx20=";
-   };
++  postInstall = ''
++    cp -R bimmer_connected/tests/responses $out/${python.sitePackages}/bimmer_connected/tests/
++  '';
++
+   nativeCheckInputs = [
++    pytest-asyncio
+     pytestCheckHook
+     respx
+     time-machine
+   ];
  
-   nativeBuildInputs = [
++  preCheck = ''
++    export TZDIR=${tzdata}/${python.sitePackages}/tzdata/zoneinfo
++  '';
++
+   pythonImportsCheck = [
+     "bimmer_connected"
+   ];
