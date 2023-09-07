@@ -1,25 +1,27 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: kitchenowl
-Date: Thu, 07 Sep 2023 10:06:22 +0000
-Message-ID: <253827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] juce: init at 7.0.7
+Date: Thu, 07 Sep 2023 10:07:03 +0000
+Message-ID: <253561.rc1318386806@nixpkgs.nixlore.dev>
+In-Reply-To: <253561.rc1317306732@nixpkgs.nixlore.dev>
+References: <253561@nixpkgs.nixlore.dev> <253561.rc1317306732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253827
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253561#discussion_r1318386806
+X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/development/misc/juce/default.nix b/pkgs/development/misc/juce/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "juce";
+> +  version = "7.0.7";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "juce-framework";
+> +    repo = pname;
 
-KitchenOwl is a self-hosted grocery list and recipe manager. The backend is made with Flask and the frontend with Flutter. Easily add items to your shopping list before you go shopping. You can also create recipes and add items based on what you want to cook.
-
-**Metadata**
-
-* homepage URL: kitchenowl.org
-* source URL: https://github.com/TomBursch/kitchenowl
-* license: AGPL
-* platforms: any
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/253827
+Yes exactly, if someone makes an override of the package and changes the `pname` for some reason, the `src` should not be changed
