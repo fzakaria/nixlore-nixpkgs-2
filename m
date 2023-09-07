@@ -1,23 +1,20 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.scipy: disable failing tests on aarch64-darwin
-Date: Thu, 07 Sep 2023 11:55:57 +0000
-Message-ID: <253531.rc1318496467@nixpkgs.nixlore.dev>
-In-Reply-To: <253531.rc1316844980@nixpkgs.nixlore.dev>
-References: <253531@nixpkgs.nixlore.dev> <253531.rc1316844980@nixpkgs.nixlore.dev>
+Date: Thu, 07 Sep 2023 12:23:40 +0000
+Message-ID: <253531.rc1318526645@nixpkgs.nixlore.dev>
+In-Reply-To: <253531.patch.422ef0420f6f@nixpkgs.nixlore.dev>
+References: <253531@nixpkgs.nixlore.dev> <253531.patch.422ef0420f6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253531#discussion_r1318496467
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253531#discussion_r1318526645
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-> @@ -107,7 +108,18 @@ in buildPythonPackage {
->  
->    __darwinAllowLocalNetworking = true;
->  
-> -  nativeCheckInputs = [ nose pytest pytest-xdist ];
-> +  nativeCheckInputs = [ nose pytest pytest-xdist pytestCheckHook ];
+> @@ -16,6 +16,7 @@
+>  , nose
+>  , pytest
 
-Oh, right. I updated the commit per your suggestion to drop pytest from the `nativeCheckInputs` (since it’s propagated by the hook).
+Remove this one.
