@@ -1,22 +1,54 @@
-From: "wirew0rm" <wirew0rm@users.noreply.github.com>
+From: "tnytown" <tnytown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio: add soapysdr plugin dependencies
-Date: Thu, 07 Sep 2023 18:13:38 +0000
-Message-ID: <253708.c1710583457@nixpkgs.nixlore.dev>
-In-Reply-To: <253708@nixpkgs.nixlore.dev>
-References: <253708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs: use `llvmPackages_14` from `apple_sdk_11_0`
+Date: Thu, 07 Sep 2023 18:17:16 +0000
+Message-ID: <253892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253708#issuecomment-1710583457
-X-GitHub-Login: wirew0rm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253892
+X-GitHub-Login: tnytown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jiegec  oh, this actually looks like what I wanted to do first. I did a quick grep over nixpkgs on soapysdr usages, but basically every other package just uses soapysdr-with-plugins, so I went with that to get things running quickly, but I can look into incorporating your way into the wrapper or if you beat me to, just replace this one.
-To build this right, gr components machinery would probably have to be made aware of adding additional wrapper args if it doesn't already?
+## Description of changes
 
-I'd also vote for including all the available soapysdr plugins by default, since gnuradio will show the blocks no matter what and the error message if you use the blocks without the plugins included is not really obvious.
+Explicitly pull in `llvmPackages_14` from `apple_sdk_11_0` for Emacs. This should pull in the correct `Libsystem` headers and resolve the remaining compilation issues related to the new SDK.
 
-On the darwin failure, I don't really see what the problem might be, it looks like the build is just timing out after 1h?
+Tested:
+- `emacs28-macport.withPackages`
+  - Under a `nix repl` (`nix repl --expr 'import ./.{system="x86_64-darwin";}'`), evaluate `:b emacs28-macport.pkgs.withPackages (epkgs: with epkgs.melpaStablePackages; [ magit ])`
+  - `result/bin/emacs -nw --batch --eval '(print (progn (package-initialize) (magit-version)))'` yields `"3.3.0"`, indicating that Magit has been correctly installed
+- `emacs28-macport`
+  - Builds correctly under Rosetta x86_64, `result/Applications/Emacs.app` contains an `Info.plist`
+  - App bundle opens correctly
 
-I'm actually at GRCon at the moment, so I'll probably only have time for more in-depth nixpkging after that, I just tried to get it working quickly to show people here some of the challanges and oportunities that nix provides for gnuradio and vice versa. If anyone of you is also there, let me know, but probably most nix folks are at Nixcon probably, it's ab bit of an unfortunate timing this year :)
+I've only tested this under Rosetta on an ARM Mac, so I'd appreciate any testing from those on Intel Macs.
+
+Resolves #253502.
+
+CC @sixtysecrun, @knl, @AndersonTorres
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [X] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253892
+base-commit: b8c871475afd0e529f1e2bc6f56763d2b9487f25
