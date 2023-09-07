@@ -1,93 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SEbbaDK" <SEbbaDK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.aiovodafone: init at 0.0.8
-Date: Thu, 07 Sep 2023 11:06:55 +0000
-Message-ID: <253837.patch.60e8f1322d72@nixpkgs.nixlore.dev>
-In-Reply-To: <253837@nixpkgs.nixlore.dev>
-References: <253837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lastpass-cli: 1.3.4 -> 1.3.6
+Date: Thu, 07 Sep 2023 11:07:02 +0000
+Message-ID: <253838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253837/commits/60e8f1322d7205aba197af8a96bba20db6834ce4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253838
+X-GitHub-Login: SEbbaDK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aiovodafone/default.nix    | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiovodafone/default.nix
+## Description of changes
+Update to new version, as the 1.3.4 package currently in the repo is broken because of an old certificate
 
-diff --git a/pkgs/development/python-modules/aiovodafone/default.nix b/pkgs/development/python-modules/aiovodafone/default.nix
-new file mode 100644
-index 000000000000..f0ad237f9208
---- /dev/null
-+++ b/pkgs/development/python-modules/aiovodafone/default.nix
-@@ -0,0 +1,54 @@
-+{ lib
-+, aiohttp
-+, beautifulsoup4
-+, buildPythonPackage
-+, fetchFromGitHub
-+, poetry-core
-+, pytestCheckHook
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "aiovodafone";
-+  version = "0.0.8";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.10";
-+
-+  src = fetchFromGitHub {
-+    owner = "chemelli74";
-+    repo = "aiovodafone";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-o21zaK3dJfURFAt8fPaOd95H7tuqLnFPC01RGHBIz4M=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace " --cov=aiovodafone --cov-report=term-missing:skip-covered" ""
-+  '';
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+    beautifulsoup4
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "aiovodafone"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Library to control Vodafon Station";
-+    homepage = "https://github.com/chemelli74/aiovodafone";
-+    changelog = "https://github.com/chemelli74/aiovodafone/blob/${version}/CHANGELOG.md";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f096bc9503d8..ab7d6eaa9332 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -394,6 +394,8 @@ self: super: with self; {
- 
-   aiovlc = callPackage ../development/python-modules/aiovlc { };
- 
-+  aiovodafone = callPackage ../development/python-modules/aiovodafone { };
-+
-   aiowatttime = callPackage ../development/python-modules/aiowatttime { };
- 
-   aioweenect = callPackage ../development/python-modules/aioweenect { };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253838
+base-commit: 6559511e312129514eecd392cc530fafa858f7b7
