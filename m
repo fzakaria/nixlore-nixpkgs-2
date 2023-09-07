@@ -1,19 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/sudo: Add support for sudo-rs
-Date: Thu, 07 Sep 2023 15:54:46 +0000
-Message-ID: <253876.c1710403626@nixpkgs.nixlore.dev>
-In-Reply-To: <253876@nixpkgs.nixlore.dev>
-References: <253876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] grapejuice: 7.14.4 -> 7.20.11
+Date: Thu, 07 Sep 2023 15:58:46 +0000
+Message-ID: <253785.merged.1694102326@nixpkgs.nixlore.dev>
+In-Reply-To: <253785@nixpkgs.nixlore.dev>
+References: <253785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253876#issuecomment-1710403626
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253785
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, that's due to a merge conflict in `nixos/doc/manual/release-notes/rl-2311.section.md` you will have to fix (by rebasing).
-
-Oh, thanks and sorry for misinterpreting the log.
-
-TBH I didn't look long at it, as I was adding tests and was planning to rebase right after (due to the merge conflict)
+Merged into release-23.05 as fd2de9ac9c6a2294f961b8fb4d57547d2566462e.
