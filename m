@@ -1,10 +1,12 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: update the feature used for tramp-remote-path
-Date: Thu, 07 Sep 2023 04:05:55 +0000
-Message-ID: <253776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: update the feature used for tramp-remote-path
+Date: Thu, 07 Sep 2023 04:05:56 +0000
+Message-ID: <253776.patch.9b6987881656@nixpkgs.nixlore.dev>
+In-Reply-To: <253776@nixpkgs.nixlore.dev>
+References: <253776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253776/commits/9b69878816562041923753557001d8e2760dd942
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,20 @@ Content-Transfer-Encoding: 8bit
 Since Emacs 28[1], tramp-remote-path is defined in tramp.el.
 
 [1]: https://git.savannah.gnu.org/cgit/emacs.git/commit/lisp/net?id=695f6792f1524a446d276bf5c5e53bbb4c200909
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253776
-base-commit: 5433e5b1e71d8f37cac056a6d5878dc42b87aa66
+ pkgs/applications/editors/emacs/site-start.el | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/emacs/site-start.el b/pkgs/applications/editors/emacs/site-start.el
+index b0694a90af0e..4e61777424c1 100644
+--- a/pkgs/applications/editors/emacs/site-start.el
++++ b/pkgs/applications/editors/emacs/site-start.el
+@@ -64,7 +64,7 @@ least specific (the system profile)"
+ 
+ ;;; Make tramp work for remote NixOS machines
+ (defvar tramp-remote-path)
+-(eval-after-load 'tramp-sh
++(eval-after-load 'tramp
+   ;; TODO: We should also add the other `NIX_PROFILES' to this path.
+   ;; However, these are user-specific, so we would need to discover
+   ;; them dynamically after connecting via `tramp'
