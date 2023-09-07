@@ -1,156 +1,40 @@
-From: "cyber-murmel" <cyber-murmel@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: `pkgsCross.aarch64-multiplatform.klipper` fails when cross compiling on x86_64
-Date: Thu, 07 Sep 2023 21:42:48 +0000
-Message-ID: <253914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg: re-enable video4linux2 support
+Date: Thu, 07 Sep 2023 21:45:18 +0000
+Message-ID: <253915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253914
-X-GitHub-Login: cyber-murmel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253915
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-1. Save as `default.nix`
-```nix
-{ pkgs ? import
-    (builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/da5adce.tar.gz")
-    { }
-}:
+This is useful in some application like mpv to view the webcam stream. It was enabled before ffmpeg and ffmpeg-full got merged in #211834.
 
-pkgs.pkgsCross.aarch64-multiplatform.klipper
+## Things done
 
-```
-2. run `nix-build`
-
-### Build log
-
-#### Problem 1
-```
-building '/nix/store/ppyd9cxzg08wh0ybrccpirj4c842zcs7-klipper-aarch64-unknown-linux-gnu-unstable-2023-04-24.drv'...
-unpacking sources
-unpacking source archive /nix/store/xc0cg69yq7r6kj2azwpnnqkqg0g3i0i9-source
-source root is source/klippy
-patching sources
-substituteStream(): WARNING: pattern '/usr/bin/env python2' doesn't match anything in file 'parsedump.py'
-updateAutotoolsGnuConfigScriptsPhase
-configuring
-no configure script, doing nothing
-building
-no Makefile or custom buildPhase, doing nothing
-sh: gcc: not found
-ERROR:root:Unable to build C code module (error=32512)
-Traceback (most recent call last):
-  File "/build/source/klippy/./chelper/__init__.py", line 309, in <module>
-    get_ffi()
-  File "/build/source/klippy/./chelper/__init__.py", line 275, in get_ffi
-    do_build_code(cmd % (destlib, ' '.join(srcfiles)))
-  File "/build/source/klippy/./chelper/__init__.py", line 251, in do_build_code
-    raise Exception(msg)
-Exception: Unable to build C code module (error=32512)
-/nix/store/8s2l5yq2zzqkrx1hd6883rzzl379q68r-stdenv-linux/setup: line 146: pop_var_context: head of shell_variables not a function context
-error: builder for '/nix/store/ppyd9cxzg08wh0ybrccpirj4c842zcs7-klipper-aarch64-unknown-linux-gnu-unstable-2023-04-24.drv' failed with exit code 1;
-       last 10 log lines:
-       > ERROR:root:Unable to build C code module (error=32512)
-       > Traceback (most recent call last):
-       >   File "/build/source/klippy/./chelper/__init__.py", line 309, in <module>
-       >     get_ffi()
-       >   File "/build/source/klippy/./chelper/__init__.py", line 275, in get_ffi
-       >     do_build_code(cmd % (destlib, ' '.join(srcfiles)))
-       >   File "/build/source/klippy/./chelper/__init__.py", line 251, in do_build_code
-       >     raise Exception(msg)
-       > Exception: Unable to build C code module (error=32512)
-       > /nix/store/8s2l5yq2zzqkrx1hd6883rzzl379q68r-stdenv-linux/setup: line 146: pop_var_context: head of shell_variables not a function context
-```
-#### Problem 2
-```
-building '/nix/store/9j37l3b78div5qh009bnv7giif7idvfr-klipper-aarch64-unknown-linux-gnu-unstable-2023-04-24.drv'...
-unpacking sources
-unpacking source archive /nix/store/xc0cg69yq7r6kj2azwpnnqkqg0g3i0i9-source
-source root is source/klippy
-patching sources
-substituteStream(): WARNING: pattern '/usr/bin/env python2' doesn't match anything in file 'parsedump.py'
-updateAutotoolsGnuConfigScriptsPhase
-configuring
-no configure script, doing nothing
-building
-no Makefile or custom buildPhase, doing nothing
-Traceback (most recent call last):
-  File "/build/source/klippy/./chelper/__init__.py", line 309, in <module>
-    get_ffi()
-  File "/build/source/klippy/./chelper/__init__.py", line 279, in get_ffi
-    FFI_lib = FFI_main.dlopen(destlib)
-  File "/nix/store/p4lis1rahl48mvvvkhfm7yn7y0zi73ih-python3-aarch64-unknown-linux-gnu-3.10.12-env/lib/python3.10/site-packages/cffi/api.py", line 150, in dlopen
-    lib, function_cache = _make_ffi_library(self, name, flags)
-  File "/nix/store/p4lis1rahl48mvvvkhfm7yn7y0zi73ih-python3-aarch64-unknown-linux-gnu-3.10.12-env/lib/python3.10/site-packages/cffi/api.py", line 832, in _make_ffi_library
-    backendlib = _load_backend_lib(backend, libname, flags)
-  File "/nix/store/p4lis1rahl48mvvvkhfm7yn7y0zi73ih-python3-aarch64-unknown-linux-gnu-3.10.12-env/lib/python3.10/site-packages/cffi/api.py", line 827, in _load_backend_lib
-    raise OSError(msg)
-OSError: cannot load library '/build/source/klippy/chelper/c_helper.so': /build/source/klippy/chelper/c_helper.so: cannot open shared object file: No such file or directory.  Additionally, ctypes.util.find_library() did not manage to locate a library called '/build/source/klippy/chelper/c_helper.so'
-/nix/store/8s2l5yq2zzqkrx1hd6883rzzl379q68r-stdenv-linux/setup: line 146: pop_var_context: head of shell_variables not a function context
-error: builder for '/nix/store/9j37l3b78div5qh009bnv7giif7idvfr-klipper-aarch64-unknown-linux-gnu-unstable-2023-04-24.drv' failed with exit code 1;
-       last 10 log lines:
-       >   File "/build/source/klippy/./chelper/__init__.py", line 279, in get_ffi
-       >     FFI_lib = FFI_main.dlopen(destlib)
-       >   File "/nix/store/p4lis1rahl48mvvvkhfm7yn7y0zi73ih-python3-aarch64-unknown-linux-gnu-3.10.12-env/lib/python3.10/site-packages/cffi/api.py", line 150, in dlopen
-       >     lib, function_cache = _make_ffi_library(self, name, flags)
-       >   File "/nix/store/p4lis1rahl48mvvvkhfm7yn7y0zi73ih-python3-aarch64-unknown-linux-gnu-3.10.12-env/lib/python3.10/site-packages/cffi/api.py", line 832, in _make_ffi_library
-       >     backendlib = _load_backend_lib(backend, libname, flags)
-       >   File "/nix/store/p4lis1rahl48mvvvkhfm7yn7y0zi73ih-python3-aarch64-unknown-linux-gnu-3.10.12-env/lib/python3.10/site-packages/cffi/api.py", line 827, in _load_backend_lib
-       >     raise OSError(msg)
-       > OSError: cannot load library '/build/source/klippy/chelper/c_helper.so': /build/source/klippy/chelper/c_helper.so: cannot open shared object file: No such file or directory.  Additionally, ctypes.util.find_library() did not manage to locate a library called '/build/source/klippy/chelper/c_helper.so'
-       > /nix/store/8s2l5yq2zzqkrx1hd6883rzzl379q68r-stdenv-linux/setup: line 146: pop_var_context: head of shell_variables not a function context
-```
-### Additional context
-
-The first problem arises due to missing `gcc`.
-This can be fixed by adding `buildPackages.stdenv.cc` to the `nativeBuildInputs`.
-```nix
-...
-
-
-pkgs.pkgsCross.aarch64-multiplatform.klipper.overrideAttrs(old: {
-  nativeBuildInputs = old.nativeBuildInputs ++ (with pkgs; [
-    buildPackages.stdenv.cc
-  ]);
-})
-```
-The second problem - I think - is caused by the binary being compiled for aarch64 and trying to be loaded on the x86 machine.
-
-On workaround it to ignore the failing python script, since this successfully builds the `c_helper.so`, but fails at loading it.
-```nix
-...
-
-pkgs.pkgsCross.aarch64-multiplatform.klipper.overrideAttrs(old: {
-  nativeBuildInputs = old.nativeBuildInputs ++ (with pkgs; [
-    buildPackages.stdenv.cc
-  ]);
-  postBuild = ''
-    python ./chelper/__init__.py || true
-  '';
-})
-```
-A better approach might be to patch away the offending file when cross compiling or something.
-
-### Notify maintainers
-
-@lovesegfault
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.47, NixOS, 23.05 (Stoat), 23.05.3023.74e5bdc5478e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(root): `"nixos-23.05, nixos-unstable"`
- - channels(marble): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/253914
+GitHub: https://github.com/NixOS/nixpkgs/pull/253915
+base-commit: f8994b327f5c9209e2e6087cf75b38726843b0c8
