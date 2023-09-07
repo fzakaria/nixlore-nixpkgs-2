@@ -1,17 +1,31 @@
-From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passes: init at 0.8
-Date: Thu, 07 Sep 2023 10:58:05 +0000
-Message-ID: <253801.r1615170670@nixpkgs.nixlore.dev>
-In-Reply-To: <253801@nixpkgs.nixlore.dev>
-References: <253801@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_gpodder_3.11.1_=E2=86=92_3.11.2?=
+Date: Thu, 07 Sep 2023 11:05:02 +0000
+Message-ID: <253836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253801#pullrequestreview-1615170670
-X-GitHub-Login: TheBrainScrambler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253836
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- Package name: gpodder
+- Latest released version: 3.11.2
+- Current version on the unstable channel: 3.11.1
+- Current version on the stable/release channel: 3.10.21
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-Reviewed-by: TheBrainScrambler <TheBrainScrambler@users.noreply.github.com>
+Changes: https://github.com/gpodder/gpodder/releases/tag/3.11.2
+
+**Notify maintainers**
+
+@svenkeidel  
+@Mic92
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/253836
