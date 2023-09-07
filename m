@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deconz: init at 2.23.00
-Date: Thu, 07 Sep 2023 17:24:06 +0000
-Message-ID: <253885.c1710526529@nixpkgs.nixlore.dev>
-In-Reply-To: <253885@nixpkgs.nixlore.dev>
-References: <253885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] tests.cc-wrapper: run on more compilers
+Date: Thu, 07 Sep 2023 17:41:15 +0000
+Message-ID: <253752.c1710546125@nixpkgs.nixlore.dev>
+In-Reply-To: <253752@nixpkgs.nixlore.dev>
+References: <253752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253885#issuecomment-1710526529
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253752#issuecomment-1710546125
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/issues-packaging-deconz-from-a-deb-package/4446/7
+@ofborg build tests.cc-wrapper
