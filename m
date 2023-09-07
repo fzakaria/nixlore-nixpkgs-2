@@ -1,67 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] SDL2: 2.28.2 -> 2.28.3
-Date: Thu, 07 Sep 2023 12:48:15 +0000
-Message-ID: <253854.patch.083e133f671a@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] Merge pull request #251358 from bobby285271/upd/libxml2
+Date: Thu, 07 Sep 2023 12:48:16 +0000
+Message-ID: <253854.patch.5be1bb1e23f9@nixpkgs.nixlore.dev>
 In-Reply-To: <253854@nixpkgs.nixlore.dev>
 References: <253854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/083e133f671a9b001fd04e0c25b8621df829acfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/5be1bb1e23f9615da8c65ea0d9c42725f0ed85b0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also add update script and switch to fetchFromGitHub (so the update script works)
-
-Diff: https://github.com/libsdl-org/SDL/compare/release-2.28.2...release-2.28.3
-
-Changelog: https://github.com/libsdl-org/SDL/releases/tag/release-2.28.3
----
- pkgs/development/libraries/SDL2/default.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
-index 4c8c7ed8f435..7b741b803de0 100644
---- a/pkgs/development/libraries/SDL2/default.nix
-+++ b/pkgs/development/libraries/SDL2/default.nix
-@@ -1,7 +1,8 @@
- { lib
- , stdenv
- , config
--, fetchurl
-+, fetchFromGitHub
-+, nix-update-script
- , pkg-config
- , libGLSupported ? lib.elem stdenv.hostPlatform.system lib.platforms.mesaPlatforms
- , openglSupport ? libGLSupported
-@@ -55,11 +56,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "SDL2";
--  version = "2.28.2";
-+  version = "2.28.3";
- 
--  src = fetchurl {
--    url = "https://www.libsdl.org/release/${pname}-${version}.tar.gz";
--    hash = "sha256-ZLEQL6Igk1FbAu8z3Yc53uG6V+nbumoJKUK4u+0aHF4=";
-+  src = fetchFromGitHub {
-+    owner = "libsdl-org";
-+    repo = "SDL";
-+    rev = "release-${version}";
-+    hash = "sha256-/kQ2IyvAfmZ+zIUt1WuEIeX0nYPGXDlAQk2qDsQnFFs=";
-   };
-   dontDisableStatic = if withStatic then 1 else 0;
-   outputs = [ "out" "dev" ];
-@@ -165,7 +168,10 @@ stdenv.mkDerivation rec {
- 
-   setupHook = ./setup-hook.sh;
- 
--  passthru = { inherit openglSupport; };
-+  passthru = {
-+    inherit openglSupport;
-+    updateScript = nix-update-script { extraArgs = ["--version-regex" "release-(.*)"]; };
-+  };
- 
-   meta = with lib; {
-     description = "A cross-platform multimedia library";
+[nixlore: commit 5be1bb1e23f9615da8c65ea0d9c42725f0ed85b0 is a merge and has no patch of its own.]
