@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradience: add glib-networking to buildInputs
-Date: Thu, 07 Sep 2023 00:12:09 +0000
-Message-ID: <250529.merged.1694045529@nixpkgs.nixlore.dev>
-In-Reply-To: <250529@nixpkgs.nixlore.dev>
-References: <250529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grapejuice: 7.8.3 -> 7.14.4
+Date: Thu, 07 Sep 2023 03:42:44 +0000
+Message-ID: <250064.c1709430874@nixpkgs.nixlore.dev>
+In-Reply-To: <250064@nixpkgs.nixlore.dev>
+References: <250064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250529
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250064#issuecomment-1709430874
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4405a5d6b21b9076efbfb227f0e57668e24aca31.
+Successfully created backport PR for `release-23.05`:
+- #253774
