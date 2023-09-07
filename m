@@ -1,30 +1,55 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2023-09-07
-Date: Thu, 07 Sep 2023 12:47:35 +0000
-Message-ID: <253854@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] cc-wrapper: fix linking against GCC libs for non-GCC
+Date: Thu, 07 Sep 2023 12:47:36 +0000
+Message-ID: <253854.patch.2946b819c209@nixpkgs.nixlore.dev>
+In-Reply-To: <253854@nixpkgs.nixlore.dev>
+References: <253854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/2946b819c209f4a1a9e87a725fc9e5ed2452c178
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Helpful links
+Currently, clang++ statically links against libstdc++ instead of
+dynamically links, because the -L path included in the cc-wrapper is
+incorrect. The gccForLibs.lib output only contains the architecture
+subdirectory if the target and host platform are not the same. (See
+targetConfig set in gcc/<version>/default.nix and the gcc/builder.nix)
 
-- workflow docs: https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/252332#
-- - - 
-##### Mass breakages
-(will be edited based on progress)
+This fixes the incorrect linking by using the correct path for both the
+cross and native cases. This also matches the cc_solib set above in
+cc-wrapper/default.nix
 
+Tested by compiling a simple cpp binary and noting that it now correctly
+dynamically links against libstdc++, natively on x86_64 and arm64, as
+well as x86_64 -> arm64 cross compilation.
+
+Co-Authored-By: Sebastian Ullrich <sebasti@nullri.ch>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253854
-base-commit: fce23b34d25ae83b83ee95879c51dce4c518b8c2
+ pkgs/build-support/cc-wrapper/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index f8e28c452c33..beb213473b6e 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -70,6 +70,8 @@ let
+     && !(stdenv.targetPlatform.useAndroidPrebuilt or false)
+     && !(stdenv.targetPlatform.isiOS or false)
+     && gccForLibs != null;
++  gccForLibs_solib = getLib gccForLibs
++    + optionalString (targetPlatform != hostPlatform) "/${targetPlatform.config}";
+ 
+   # older compilers (for example bootstrap's GCC 5) fail with -march=too-modern-cpu
+   isGccArchSupported = arch:
+@@ -311,7 +313,7 @@ stdenv.mkDerivation {
+ 
+       echo "-B${gccForLibs}/lib/gcc/${targetPlatform.config}/${gccForLibs.version}" >> $out/nix-support/cc-cflags
+       echo "-L${gccForLibs}/lib/gcc/${targetPlatform.config}/${gccForLibs.version}" >> $out/nix-support/cc-ldflags
+-      echo "-L${gccForLibs.lib}/${targetPlatform.config}/lib" >> $out/nix-support/cc-ldflags
++      echo "-L${gccForLibs_solib}/lib" >> $out/nix-support/cc-ldflags
+     ''
+ 
+     # TODO We would like to connect this to `useGccForLibs`, but we cannot yet
