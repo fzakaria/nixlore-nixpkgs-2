@@ -1,36 +1,53 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nomad_1_4: 1.4.6 -> 1.4.12
-Date: Thu, 07 Sep 2023 20:14:47 +0000
-Message-ID: <253903.patch.050c5381b854@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nomad_1_2, nomad_1_3: mark knownVulnerabilities CVE-2023-3072 & CVE-2023-3300
+Date: Thu, 07 Sep 2023 20:14:48 +0000
+Message-ID: <253903.patch.7caeebc18632@nixpkgs.nixlore.dev>
 In-Reply-To: <253903@nixpkgs.nixlore.dev>
 References: <253903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253903/commits/050c5381b854bd7084236f9ccb129857d2dfb38e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253903/commits/7caeebc18632e792807487fb826f457a1b1ce2a0
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c1db61decda8332a63cb75430960f76813e24a63)
 ---
- pkgs/applications/networking/cluster/nomad/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/cluster/nomad/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
-index 998f7f6069a0..b96cea9b1c53 100644
+index b96cea9b1c53..4de614e14513 100644
 --- a/pkgs/applications/networking/cluster/nomad/default.nix
 +++ b/pkgs/applications/networking/cluster/nomad/default.nix
-@@ -70,9 +70,9 @@ rec {
+@@ -42,7 +42,7 @@ let
+         platforms = platforms.unix;
+         license = licenses.mpl20;
+         maintainers = with maintainers; [ rushmorem pradeepchhetri endocrimes maxeaubrey techknowlogick ];
+-      };
++      } // (attrs'.meta or {});
+     } // attrs');
+ in
+ rec {
+@@ -59,6 +59,10 @@ rec {
+     version = "1.2.16";
+     sha256 = "sha256-fhfUpcG91EgIzJ4mCS7geyIJyTSHS2e8t4yYiI3PqpQ=";
+     vendorSha256 = "sha256-kwCDsGFw+25Mimgt/cTK/Z2H7Qh5n4rjr3kIBvjcPL8=";
++    meta.knownVulnerabilities = [
++      "CVE-2023-3072"
++      "CVE-2023-3300"
++    ];
+   };
+ 
+   nomad_1_3 = generic {
+@@ -66,6 +70,10 @@ rec {
+     version = "1.3.9";
+     sha256 = "sha256-xfoIzLDG/OfqAPQqeLvQZ11uESWFNyOyLP6Imi+S96w=";
+     vendorSha256 = "sha256-kW0goicoM1lM1NEHPTfozg2EKR1daf33UxT/mVabyfY=";
++    meta.knownVulnerabilities = [
++      "CVE-2023-3072"
++      "CVE-2023-3300"
++    ];
+   };
  
    nomad_1_4 = generic {
-     buildGoModule = buildGo120Module;
--    version = "1.4.6";
--    sha256 = "sha256-l4GvQIS5JSSgjBjPivAKAb7gKlVLw4WoZpPR8LxnLNc=";
--    vendorSha256 = "sha256-05BhKF6kx0wbu74cidpTFhUN668R/AxV6qWmchCm/WE=";
-+    version = "1.4.12";
-+    sha256 = "sha256-dO98FOaO5MB5pWzeF705s/aBDTaF0OyWnVxWGB91suI=";
-+    vendorSha256 = "sha256-D5TcTZa64Jr47u4mrTXK4lUIC5gfBQNVgL6QKh1CaQM=";
-     passthru.tests.nomad = nixosTests.nomad;
-   };
- }
