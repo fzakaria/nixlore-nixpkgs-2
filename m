@@ -1,31 +1,21 @@
-From: "dmadisetti" <dmadisetti@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ratarmount: init at 0.14.0
-Date: Thu, 07 Sep 2023 15:37:36 +0000
-Message-ID: <253711.rc1318794212@nixpkgs.nixlore.dev>
-In-Reply-To: <253711.patch.5e6a8a643be8@nixpkgs.nixlore.dev>
-References: <253711@nixpkgs.nixlore.dev> <253711.patch.5e6a8a643be8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos/sudo: Add support for sudo-rs
+Date: Thu, 07 Sep 2023 15:39:47 +0000
+Message-ID: <253876.c1710380365@nixpkgs.nixlore.dev>
+In-Reply-To: <253876@nixpkgs.nixlore.dev>
+References: <253876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253711#discussion_r1318794212
-X-GitHub-Login: dmadisetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253876#issuecomment-1710380365
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ratarmount/default.nix b/pkgs/development/python-modules/ratarmount/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  disabled = !isPy3k;
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "3fea7487e2ae3acba73ec5db470c73021af55dc12a3234311de1e6036f7ea434";
-> +  };
-> +
-> +  propagatedBuildInputs = [ indexed_bzip2 indexed_gzip indexed_zstd fusepy lzmaffi python-xz rapidgzip rarfile ratarmountcore ];
-
-Sorry for the back and forth
-
-```suggestion
-  propagatedBuildInputs = [ rarfile ratarmountcore ];
+~~Apparently the CI just fails on draft PRs:~~
 ```
+$ git -c protocol.version=2 fetch --no-tags --prune --progress --no-recurse-submodules --depth=1 origin +refs/pull/253876/merge:refs/remotes/pull/253876/merge
+  Error: fatal: couldn't find remote ref refs/pull/253876/merge
+  Error: The process '/usr/bin/git' failed with exit code 128
+```
+Edit: Nevermind
