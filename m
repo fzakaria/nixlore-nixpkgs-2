@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustdesk: 1.1.9 -> 1.2.2
-Date: Thu, 07 Sep 2023 09:19:53 +0000
-Message-ID: <242484.merged.1694078393@nixpkgs.nixlore.dev>
-In-Reply-To: <242484@nixpkgs.nixlore.dev>
-References: <242484@nixpkgs.nixlore.dev>
+Subject: Re: Module request: inadyn
+Date: Thu, 07 Sep 2023 21:27:10 +0000
+Message-ID: <242330.c1710790785@nixpkgs.nixlore.dev>
+In-Reply-To: <242330@nixpkgs.nixlore.dev>
+References: <242330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242484
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242330#issuecomment-1710790785
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5de630bce1f18ed9c7250a049b3e94f306e4fdbc.
+I've had some time to poke around this a bit more, and it seems like inadyn cannot read credentials from the environment or a file separate to the config, so all your DDNS credentials will end up world-readable in the store.
