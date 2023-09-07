@@ -1,17 +1,26 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrythm: 1.0.0-beta.4.9.1 -> 1.0.0-beta.4.12.5
-Date: Thu, 07 Sep 2023 14:16:09 +0000
-Message-ID: <253765.c1710235204@nixpkgs.nixlore.dev>
-In-Reply-To: <253765@nixpkgs.nixlore.dev>
-References: <253765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.qbittorrent-api: 2023.7.52 -> 2023.9.53
+Date: Thu, 07 Sep 2023 14:25:25 +0000
+Message-ID: <253861.r1615581476@nixpkgs.nixlore.dev>
+In-Reply-To: <253861@nixpkgs.nixlore.dev>
+References: <253861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253765#issuecomment-1710235204
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253861#pullrequestreview-1615581476
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobby285271 it's probably not worth the risk to break a lot of packages. makes sense to update gnome at once
+Approved.
 
-Be careful not to work too much!
+Result of `nixpkgs-review pr 253861` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.qbittorrent-api
+- python310Packages.qbittorrent-api.dist
+- python311Packages.qbittorrent-api
+- python311Packages.qbittorrent-api.dist
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
