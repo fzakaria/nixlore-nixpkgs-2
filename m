@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_21: 1.21.0 -> 1.21.1
-Date: Thu, 07 Sep 2023 22:43:58 +0000
-Message-ID: <253738.merged.1694126638@nixpkgs.nixlore.dev>
-In-Reply-To: <253738@nixpkgs.nixlore.dev>
-References: <253738@nixpkgs.nixlore.dev>
+Subject: Re: buildNpmPackage: tries to install axios but it's not in the npmDeps causing `ENOTCACHED`
+Date: Thu, 07 Sep 2023 22:44:41 +0000
+Message-ID: <253879.c1710854701@nixpkgs.nixlore.dev>
+In-Reply-To: <253879@nixpkgs.nixlore.dev>
+References: <253879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253738
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253879#issuecomment-1710854701
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e67b7b6ab5e1c8055597d5c02ad6d3c489f0f134.
+Does the issue go away if you delete and regen the lockfile yourself? It looks like while the top-level `axios` dep does have `resolved` and `integrity` fields, the workspace package dep on `axios` from `packages/appium` does not
