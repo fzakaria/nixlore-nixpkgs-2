@@ -1,42 +1,62 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] nixos/sudo: Add support for sudo-rs
-Date: Thu, 07 Sep 2023 15:36:25 +0000
-Message-ID: <253876@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] nixos/sudo: Split up `configFile` into individual sections
+Date: Thu, 07 Sep 2023 15:36:26 +0000
+Message-ID: <253876.patch.409d29ca7373@nixpkgs.nixlore.dev>
+In-Reply-To: <253876@nixpkgs.nixlore.dev>
+References: <253876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253876/commits/409d29ca737309e51e58483aa0ef0a8d4489d9a1
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- nixos/sudo:
-  - [x] Many, many refactors
-  - [x] Check `sudoers`' syntax using the configured package
-  - [x] Added `defaultOptions` config option, that can override behaviour incompatible with sudo-rs
-- [x] nixos/terminfo: Added option not to add extra sudo config which is incompatible with sudo-rs
-- [x] Quickly looked through other NixOS modules for potential incompatibilities with sudo-rs,
-      added an assertion in the only one I found (`x2goserver`)
-- [x] Add NixOS test for `sudo-rs`
-
-See tracking issue #253465
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] (Module updates) Added a release notes entry if the change is significant
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253876
-base-commit: 08c3198f1c6fd89a09f8f0ea09b425028a34de3e
+ nixos/modules/security/sudo.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
+index d225442773c6..adf83c7a045a 100644
+--- a/nixos/modules/security/sudo.nix
++++ b/nixos/modules/security/sudo.nix
+@@ -205,17 +205,20 @@ in
+       }
+     ];
+ 
+-    security.sudo.configFile =
++    security.sudo.configFile = concatStringsSep "\n" [
+       ''
+         # Don't edit this file. Set the NixOS options ‘security.sudo.configFile’
+         # or ‘security.sudo.extraRules’ instead.
+-
++      ''
++      ''
+         # Keep SSH_AUTH_SOCK so that pam_ssh_agent_auth.so can do its magic.
+         Defaults env_keep+=SSH_AUTH_SOCK
+-
++      ''
++      ''
+         # "root" is allowed to do anything.
+         root        ALL=(ALL:ALL) SETENV: ALL
+-
++      ''
++      ''
+         # extraRules
+         ${concatStringsSep "\n" (
+           lists.flatten (
+@@ -227,9 +230,12 @@ in
+             ) cfg.extraRules
+           )
+         )}
+-
++      ''
++      ''
++        # extraConfig
+         ${cfg.extraConfig}
+-      '';
++      ''
++    ];
+ 
+     security.wrappers = let
+       owner = "root";
