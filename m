@@ -1,42 +1,37 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] netcdf: fix build with clang 16 and tests on aarch64-darwin
-Date: Thu, 07 Sep 2023 02:07:35 +0000
-Message-ID: <253762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] netcdf: 4.9.0 -> 4.9.2
+Date: Thu, 07 Sep 2023 02:07:36 +0000
+Message-ID: <253762.patch.a1dfb662ff97@nixpkgs.nixlore.dev>
+In-Reply-To: <253762@nixpkgs.nixlore.dev>
+References: <253762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253762/commits/a1dfb662ff97879183c4ce71c753f33586ead2b7
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updating netcdf allows it to work without needing the compatibility API, which fixes the build with clang 16.
-
-This PR also enables tests on aarch64-darwin (since they now work) and fixes them on Linux after the update.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://docs.unidata.ucar.edu/netcdf-c/4.9.2/RELEASE_NOTES.html
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253762
-base-commit: 3cba01e8ab6de58f0836218b3da0c5930adaed62
+ pkgs/development/libraries/netcdf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/netcdf/default.nix b/pkgs/development/libraries/netcdf/default.nix
+index ed869275c9d2..da9ed836faaa 100644
+--- a/pkgs/development/libraries/netcdf/default.nix
++++ b/pkgs/development/libraries/netcdf/default.nix
+@@ -16,11 +16,11 @@ let
+   inherit (hdf5) mpiSupport mpi;
+ in stdenv.mkDerivation rec {
+   pname = "netcdf" + lib.optionalString mpiSupport "-mpi";
+-  version = "4.9.0";
++  version = "4.9.2";
+ 
+   src = fetchurl {
+     url = "https://downloads.unidata.ucar.edu/netcdf-c/${version}/netcdf-c-${version}.tar.gz";
+-    hash = "sha256-TJVgIrecCOXhTu6N9RsTwo5hIcK35/qtwhs3WUlAC0k=";
++    hash = "sha256-zxG6u725lj8J9VB54LAZ9tA3H1L44SZKW6jp/asabEg=";
+   };
+ 
+   postPatch = ''
