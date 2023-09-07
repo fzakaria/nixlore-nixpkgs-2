@@ -1,15 +1,15 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.4.7-zen1 -> 6.5.2-zen1; linuxKernel.kernels.linux_lqx: 6.4.7-lqx1 -> 6.4.14-lqx1
-Date: Thu, 07 Sep 2023 11:17:50 +0000
-Message-ID: <253719.c1709970577@nixpkgs.nixlore.dev>
-In-Reply-To: <253719@nixpkgs.nixlore.dev>
-References: <253719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdbus-cpp: 1.2.0 -> 1.3.0
+Date: Thu, 07 Sep 2023 11:21:38 +0000
+Message-ID: <253690.merged.1694085698@nixpkgs.nixlore.dev>
+In-Reply-To: <253690@nixpkgs.nixlore.dev>
+References: <253690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253719#issuecomment-1709970577
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253690
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That means everything is good?
+Merged into master as 69b243f50f8ca9bcbe41f2682e31f7518a469c84.
