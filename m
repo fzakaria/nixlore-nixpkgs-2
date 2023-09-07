@@ -1,19 +1,42 @@
-From: "mxmlnkn" <mxmlnkn@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ratarmount: init at 0.14.0
-Date: Thu, 07 Sep 2023 19:44:24 +0000
-Message-ID: <253711.c1710682517@nixpkgs.nixlore.dev>
-In-Reply-To: <253711@nixpkgs.nixlore.dev>
-References: <253711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] biome: 1.1.1 -> 1.1.2
+Date: Thu, 07 Sep 2023 19:48:14 +0000
+Message-ID: <253901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253711#issuecomment-1710682517
-X-GitHub-Login: mxmlnkn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253901
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @mxmlnkn Do you have any cachix sources? Build is basically instantaneous for me. Thanks for breaking it up by package though
+Diff: https://github.com/biomejs/biome/compare/cli/v1.1.1...cli/v1.1.2
 
-Probably not? I installed Nix on Ubuntu as a single-user install as documented on https://nixos.org/download and then simply got to work. Then again, with some really quick googling I failed to find instructions to set up an existing cache/repository and only found the statement that a [cache should be used automatically](https://cache.nixos.org/).
+Changelog: https://github.com/biomejs/biome/blob/cli/v1.1.2/CHANGELOG.md
 
-Edit: I forgot to rebase onto [nixpkgs-unstable](https://releases.nixos.org/nixpkgs/nixpkgs-23.11pre523160.efd23a1c9ae8/git-revision) because I wanted to keep the force-push changes minimal. And [one](https://github.com/NixOS/nixpkgs/commit/de42a231a4ec05c9c5d28d6db85010f8021e28e9) of the commits since then touched LLVM. That might explain why the cache didn't work for that.
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253901
+base-commit: 3a0a6d9cc5de4517f149648f4190650f0b8689fd
