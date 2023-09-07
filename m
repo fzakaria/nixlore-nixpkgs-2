@@ -1,15 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamdeck-ui: 2.0.6 -> 2.0.15
-Date: Thu, 07 Sep 2023 00:03:35 +0000
-Message-ID: <244204.closed.1694045015@nixpkgs.nixlore.dev>
-In-Reply-To: <244204@nixpkgs.nixlore.dev>
-References: <244204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec: Correct versioning flags in build
+Date: Thu, 07 Sep 2023 01:06:18 +0000
+Message-ID: <244077.c1709317015@nixpkgs.nixlore.dev>
+In-Reply-To: <244077@nixpkgs.nixlore.dev>
+References: <244077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244077#issuecomment-1709317015
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 244077` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- crowdsec
