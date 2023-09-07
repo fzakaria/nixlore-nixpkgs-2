@@ -1,24 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Marigold-infrabot" <Marigold-infrabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python311Packages.aiowaqi: init at 1.1.0
-Date: Thu, 07 Sep 2023 13:17:06 +0000
-Message-ID: <253858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] draft: ligo: 0.72.0 -> 0.73.0
+Date: Thu, 07 Sep 2023 13:24:04 +0000
+Message-ID: <253859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253858
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253859
+X-GitHub-Login: Marigold-infrabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Module to interact with the WAQI API
+###### Description of changes 
 
-https://github.com/joostlek/python-waqi
+Update ligo version to latest one 
 
-## Things done
+###### Things done 
 
 - Built on platform(s)
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -30,12 +29,12 @@ https://github.com/joostlek/python-waqi
   - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
 - [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
 - [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
 - [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253858
-base-commit: c6130a4e89cbf0a0d613a3f3e80db1704eb9c764
+GitHub: https://github.com/NixOS/nixpkgs/pull/253859
+base-commit: 319a44b173a6467859b6c8e60d96e2287526f685
