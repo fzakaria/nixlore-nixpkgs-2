@@ -1,15 +1,15 @@
-From: "cyber-murmel" <cyber-murmel@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `pkgsCross.aarch64-multiplatform.klipper` fails when cross compiling on x86_64
-Date: Thu, 07 Sep 2023 21:46:44 +0000
-Message-ID: <253914.c1710808227@nixpkgs.nixlore.dev>
-In-Reply-To: <253914@nixpkgs.nixlore.dev>
-References: <253914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyber: unstable-2023-09-01 -> unstable-2023-09-07
+Date: Thu, 07 Sep 2023 21:48:32 +0000
+Message-ID: <253895.merged.1694123312@nixpkgs.nixlore.dev>
+In-Reply-To: <253895@nixpkgs.nixlore.dev>
+References: <253895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253914#issuecomment-1710808227
-X-GitHub-Login: cyber-murmel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253895
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another approach might be just to build the `c_helper.so` with `gcc` and the same flags as in the `__init__.py`, not running the Python script at all.
+Merged into master as e3d6b82528bea9d4708c9e5d8abfecd1f5faec34.
