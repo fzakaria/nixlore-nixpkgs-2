@@ -1,47 +1,80 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] nixos/sudo: Only keep SSH_AUTH_SOCK if used for authentication
-Date: Thu, 07 Sep 2023 15:36:28 +0000
-Message-ID: <253876.patch.8742134c8053@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] nixos/terminfo: Add config option not to add extra sudo config
+Date: Thu, 07 Sep 2023 15:36:29 +0000
+Message-ID: <253876.patch.0365b05f13a4@nixpkgs.nixlore.dev>
 In-Reply-To: <253876@nixpkgs.nixlore.dev>
 References: <253876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253876/commits/8742134c80539b3f8e9c7c51b13a225a92e97b9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253876/commits/0365b05f13a4230d75bb63708694ee4692638236
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will make compatibility with `sudo-rs` easier.
+This will be necessary for compatibility with `sudo-rs`.
 ---
- nixos/modules/security/sudo.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../manual/release-notes/rl-2311.section.md   |  6 +++++
+ nixos/modules/config/terminfo.nix             | 25 +++++++++++++------
+ 2 files changed, 24 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
-index ad7d43d2682b..eeb2f0dda8b2 100644
---- a/nixos/modules/security/sudo.nix
-+++ b/nixos/modules/security/sudo.nix
-@@ -6,6 +6,10 @@ let
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 9b30a20da162..2fd577864c08 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -280,6 +280,12 @@ The module update takes care of the new config syntax and the data itself (user
  
-   cfg = config.security.sudo;
+ - New `boot.bcache.enable` (default enabled) allows completely removing `bcache` mount support.
  
-+  enableSSHAgentAuth =
-+    with config.security;
-+    pam.enableSSHAgentAuth && pam.sudo.sshAgentAuth;
++- `security.sudo` now provides an extra option, that does not change the
++  module's default behaviour:
++  `keepTerminfo` controls whether `TERMINFO` and `TERMINFO_DIRS` are preserved
++  for `root` and the `wheel` group.
 +
-   inherit (pkgs) sudo;
++
+ ## Nixpkgs internals {#sec-release-23.11-nixpkgs-internals}
  
-   toUserString = user: if (isInt user) then "#${toString user}" else "${user}";
-@@ -210,10 +214,10 @@ in
-         # Don't edit this file. Set the NixOS options ‘security.sudo.configFile’
-         # or ‘security.sudo.extraRules’ instead.
-       ''
--      ''
-+      (optionalString enableSSHAgentAuth ''
-         # Keep SSH_AUTH_SOCK so that pam_ssh_agent_auth.so can do its magic.
-         Defaults env_keep+=SSH_AUTH_SOCK
--      ''
-+      '')
-       ''
-         # "root" is allowed to do anything.
-         root        ALL=(ALL:ALL) SETENV: ALL
+ - The use of `sourceRoot = "source";`, `sourceRoot = "source/subdir";`, and similar lines in package derivations using the default `unpackPhase` is deprecated as it requires `unpackPhase` to always produce a directory named "source". Use `sourceRoot = src.name`, `sourceRoot = "${src.name}/subdir";`, or `setSourceRoot = "sourceRoot=$(echo */subdir)";` or similar instead.
+diff --git a/nixos/modules/config/terminfo.nix b/nixos/modules/config/terminfo.nix
+index 1ae8e82c471e..ebd1aaea8f04 100644
+--- a/nixos/modules/config/terminfo.nix
++++ b/nixos/modules/config/terminfo.nix
+@@ -6,12 +6,23 @@ with lib;
+ 
+ {
+ 
+-  options.environment.enableAllTerminfo = with lib; mkOption {
+-    default = false;
+-    type = types.bool;
+-    description = lib.mdDoc ''
+-      Whether to install all terminfo outputs
+-    '';
++  options = with lib; {
++    environment.enableAllTerminfo = mkOption {
++      default = false;
++      type = types.bool;
++      description = lib.mdDoc ''
++        Whether to install all terminfo outputs
++      '';
++    };
++
++    security.sudo.keepTerminfo = mkOption {
++      default = true;
++      type = types.bool;
++      description = lib.mdDoc ''
++        Whether to preserve the `TERMINFO` and `TERMINFO_DIRS`
++        environment variables, for `root` and the `wheel` group.
++      '';
++    };
+   };
+ 
+   config = {
+@@ -54,7 +65,7 @@ with lib;
+       export TERM=$TERM
+     '';
+ 
+-    security.sudo.extraConfig = ''
++    security.sudo.extraConfig = mkIf config.security.sudo.keepTerminfo ''
+ 
+       # Keep terminfo database for root and %wheel.
+       Defaults:root,%wheel env_keep+=TERMINFO_DIRS
