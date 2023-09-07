@@ -1,15 +1,29 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parrot: init at 1.6.0
-Date: Thu, 07 Sep 2023 08:26:59 +0000
-Message-ID: <250640.merged.1694075219@nixpkgs.nixlore.dev>
-In-Reply-To: <250640@nixpkgs.nixlore.dev>
-References: <250640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] translatelocally: init at unstable-2023-08-25
+Date: Thu, 07 Sep 2023 08:49:00 +0000
+Message-ID: <251051.rc1318293699@nixpkgs.nixlore.dev>
+In-Reply-To: <251051@nixpkgs.nixlore.dev>
+References: <251051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251051#discussion_r1318293699
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79b41ea7faa1f4e8768ff0630236cd2896834600.
+> diff --git a/pkgs/applications/misc/translateLocally/default.nix b/pkgs/applications/misc/translateLocally/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +, cmake, qt6, libarchive, pcre2, protobuf, gperftools, blas
+> +}:
+> +
+> +let
+> +  rev = "f8a2dba0a63989c6b3a7be36f736ed478cad1dd2";
+> +
+> +in stdenv.mkDerivation (finalAttrs: {
+> +  pname = "translateLocally";
+
+```suggestion
+  pname = "translatelocally";
+```
