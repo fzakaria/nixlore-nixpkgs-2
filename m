@@ -1,93 +1,113 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/25] python311Packages.aiovodafone: init at 0.0.8
-Date: Thu, 07 Sep 2023 10:33:09 +0000
-Message-ID: <253832.patch.5646d24e0c5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/25] python311Packages.universal-silabs-flasher: init at 0.0.13
+Date: Thu, 07 Sep 2023 10:33:10 +0000
+Message-ID: <253832.patch.ee9e52a52ea4@nixpkgs.nixlore.dev>
 In-Reply-To: <253832@nixpkgs.nixlore.dev>
 References: <253832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253832/commits/5646d24e0c5df907b8797a49f741861dee6ff3bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253832/commits/ee9e52a52ea4b1987ea03f7217c3e65b6e616c1c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/NabuCasa/universal-silabs-flasher
 ---
- .../python-modules/aiovodafone/default.nix    | 54 +++++++++++++++++++
+ .../universal-silabs-flasher/default.nix      | 73 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiovodafone/default.nix
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/python-modules/universal-silabs-flasher/default.nix
 
-diff --git a/pkgs/development/python-modules/aiovodafone/default.nix b/pkgs/development/python-modules/aiovodafone/default.nix
+diff --git a/pkgs/development/python-modules/universal-silabs-flasher/default.nix b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
 new file mode 100644
-index 000000000000..f0ad237f9208
+index 000000000000..348fa01ffbe1
 --- /dev/null
-+++ b/pkgs/development/python-modules/aiovodafone/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
+@@ -0,0 +1,73 @@
 +{ lib
-+, aiohttp
-+, beautifulsoup4
++, stdenv
 +, buildPythonPackage
 +, fetchFromGitHub
-+, poetry-core
++
++# build-system
++, setuptools
++, setuptools-git-versioning
++, wheel
++
++# dependencies
++, async-timeout
++, bellows
++, click
++, coloredlogs
++, crc
++, libgpiod
++, typing-extensions
++, zigpy
++
++# tests
 +, pytestCheckHook
-+, pythonOlder
++, pytest-asyncio
++, pytest-mock
++, pytest-timeout
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aiovodafone";
-+  version = "0.0.8";
++  pname = "universal-silabs-flasher";
++  version = "0.0.13";
 +  format = "pyproject";
 +
-+  disabled = pythonOlder "3.10";
-+
 +  src = fetchFromGitHub {
-+    owner = "chemelli74";
-+    repo = "aiovodafone";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-o21zaK3dJfURFAt8fPaOd95H7tuqLnFPC01RGHBIz4M=";
++    owner = "NabuCasa";
++    repo = "universal-silabs-flasher";
++    rev = "v${version}";
++    hash = "sha256-qiaDPCnVb6JQ2fZRFK+QF4o8K2UbIWGNKl5oo6MQUW0=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace " --cov=aiovodafone --cov-report=term-missing:skip-covered" ""
-+  '';
-+
 +  nativeBuildInputs = [
-+    poetry-core
++    setuptools
++    setuptools-git-versioning
++    wheel
 +  ];
 +
 +  propagatedBuildInputs = [
-+    aiohttp
-+    beautifulsoup4
++    async-timeout
++    bellows
++    click
++    coloredlogs
++    crc
++    typing-extensions
++    zigpy
++  ] ++ lib.optionals (stdenv.hostPlatform.isLinux) [
++    libgpiod
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
++    pytest-asyncio
++    pytest-mock
++    pytest-timeout
 +  ];
 +
-+  pythonImportsCheck = [
-+    "aiovodafone"
-+  ];
++  pythonImportsCheck = [ "universal_silabs_flasher" ];
 +
 +  meta = with lib; {
-+    description = "Library to control Vodafon Station";
-+    homepage = "https://github.com/chemelli74/aiovodafone";
-+    changelog = "https://github.com/chemelli74/aiovodafone/blob/${version}/CHANGELOG.md";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
++    description = "Flashes Silicon Labs radios running EmberZNet or CPC multi-pan firmware";
++    homepage = "https://github.com/NabuCasa/universal-silabs-flasher";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fc73ac4dd6b0..94b3934988e1 100644
+index 94b3934988e1..120aa81c96ed 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -396,6 +396,8 @@ self: super: with self; {
+@@ -13386,6 +13386,8 @@ self: super: with self; {
  
-   aiovlc = callPackage ../development/python-modules/aiovlc { };
+   universal-pathlib = callPackage ../development/python-modules/universal-pathlib { };
  
-+  aiovodafone = callPackage ../development/python-modules/aiovodafone { };
++  universal-silabs-flasher = callPackage ../development/python-modules/universal-silabs-flasher { };
 +
-   aiowatttime = callPackage ../development/python-modules/aiowatttime { };
+   unpaddedbase64 = callPackage ../development/python-modules/unpaddedbase64 { };
  
-   aioweenect = callPackage ../development/python-modules/aioweenect { };
+   unrardll = callPackage ../development/python-modules/unrardll { };
