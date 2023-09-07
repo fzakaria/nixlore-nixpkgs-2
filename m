@@ -1,19 +1,15 @@
-From: "dr460nf1r3" <dr460nf1r3@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AX200 Bluetooth doesn't work on NixOS
-Date: Tue, 05 Sep 2023 12:10:14 +0000
-Message-ID: <93452.c1706502977@nixpkgs.nixlore.dev>
-In-Reply-To: <93452@nixpkgs.nixlore.dev>
-References: <93452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] puppeteer-cli: init
+Date: Thu, 07 Sep 2023 00:41:39 +0000
+Message-ID: <93321.c1709302269@nixpkgs.nixlore.dev>
+In-Reply-To: <93321@nixpkgs.nixlore.dev>
+References: <93321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93452#issuecomment-1706502977
-X-GitHub-Login: dr460nf1r3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93321#issuecomment-1709302269
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the people finding this: I had to add 
-~~~
-boot.kernelModules = [ "btintel" ];
-~~~
-to make it work.
+@7c6f434c Can you please explain why this was merged without `meta` and properly formatted commit messages?
