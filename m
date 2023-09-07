@@ -1,48 +1,29 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] nixos/sudo: Generate `sudo-i` PAM config for interactive use of `sudo-rs`
-Date: Thu, 07 Sep 2023 15:36:41 +0000
-Message-ID: <253876.patch.d63eb55e81ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] nixos/sudo: Add myself as maintainer
+Date: Thu, 07 Sep 2023 15:36:42 +0000
+Message-ID: <253876.patch.d8d0b8019ff3@nixpkgs.nixlore.dev>
 In-Reply-To: <253876@nixpkgs.nixlore.dev>
 References: <253876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253876/commits/d63eb55e81ad6a87263c0c94f4362fd64d780e50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253876/commits/d8d0b8019ff3db7d06e7654c65f8ec41b3a7b535
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/sudo.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ nixos/modules/security/sudo.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
-index 6c62dd546a1e..f74ccd7ecdc0 100644
+index f74ccd7ecdc0..4bdbe9671e6d 100644
 --- a/nixos/modules/security/sudo.nix
 +++ b/nixos/modules/security/sudo.nix
-@@ -4,7 +4,7 @@ with lib;
+@@ -291,4 +291,6 @@ in
  
- let
+   };
  
--  inherit (pkgs) sudo;
-+  inherit (pkgs) sudo sudo-rs;
- 
-   cfg = config.security.sudo;
- 
-@@ -13,6 +13,7 @@ let
-     pam.enableSSHAgentAuth && pam.sudo.sshAgentAuth;
- 
-   usingMillersSudo = cfg.package.pname == sudo.pname;
-+  usingSudoRs = cfg.package.pname == sudo-rs.pname;
- 
-   toUserString = user: if (isInt user) then "#${toString user}" else "${user}";
-   toGroupString = group: if (isInt group) then "%#${toString group}" else "%${group}";
-@@ -274,6 +275,8 @@ in
-     environment.systemPackages = [ sudo ];
- 
-     security.pam.services.sudo = { sshAgentAuth = true; usshAuth = true; };
-+    security.pam.services.sudo-i = mkIf usingSudoRs
-+      { sshAgentAuth = true; usshAuth = true; };
- 
-     environment.etc.sudoers =
-       { source =
++  meta.maintainers = [ lib.maintainers.nicoo ];
++
+ }
