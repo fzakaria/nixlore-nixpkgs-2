@@ -1,35 +1,72 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python310Packages.cython_3: 3.0.0 -> 3.0.2
-Date: Thu, 07 Sep 2023 12:47:51 +0000
-Message-ID: <253854.patch.82d1d895265d@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] stdenv: Add hack to fix cmake canExecute cross-compilation
+Date: Thu, 07 Sep 2023 12:47:52 +0000
+Message-ID: <253854.patch.c25f7f894fa6@nixpkgs.nixlore.dev>
 In-Reply-To: <253854@nixpkgs.nixlore.dev>
 References: <253854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/82d1d895265d7f1c43633c5160a6736ef1ecf2ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/c25f7f894fa6d9018a4b79607dfadef6b4cb7fae
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes `pkgsCross.musl64.llvmPackages_16.clang.cc` on `x86_64-linux`,
+which used to fail with `/bin/sh: clang-tblgen: not found`.
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 446eccfa1955..d18d0562d563 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2397,10 +2397,10 @@ self: super: with self; {
-   cython = callPackage ../development/python-modules/Cython { };
+Same hack is used in other projects:
+https://github.com/search?q=%2FCMAKE_CROSSCOMPILING_EMULATOR.%2B%5C%2Fusr%5C%2Fbin%5C%2Fenv%2F+NOT+is%3Afork&type=code
+
+Comment from https://github.com/vsrinivas/fuchsia/blob/30435a9d0f0b67c94e3c70760b522c9f7fbbd6be/build/cmake/HostLinuxToolchain.cmake#L64
+
+> Required to run host Linux executables during the build itself.
+> An example would be https://gitub.com/KhronosGroup/Vulkan-Loader and
+> its "asm_offset" program.
+>
+> NOTE: Alternatives have been tried unsuccessfully, i.e.:
+>
+>  With $(set CMAKE_CROSSCOMPILING_EMULATOR), the build fails because
+>  the CMake ninja/Make script tries to find the executable in the current
+>  path, as in:
+>
+>    [3/16] Generating gen_defines.asm
+>    FAILED: loader/gen_defines.asm
+>    cd /tmp/cc/build-Vulkan-Loader/loader && asm_offset GAS
+>    /bin/sh: asm_offset: command not found
+>    ninja: build stopped: subcommand failed.
+>
+> With $(set CMAKE_CROSSCOMPILING_EMULATOR ""), the build fails because
+> the shell cannot find the "" program as in:
+>
+>    [3/16] Generating gen_defines.asm
+>    FAILED: loader/gen_defines.asm
+>    cd /tmp/cc/build-Vulkan-Loader/loader && "" /tmp/cc/build-Vulkan-Loader/loader/asm_offset GAS
+>    /bin/sh: : command not found
+>    ninja: build stopped: subcommand failed.
+>
+> It seems that the root of the problem comes from how the CMake function
+> cmCustomCommandGenerator::GetArgc0Location() computes the target
+> executable's location. At this point it's unclear whether this is a CMake
+> bug or a feature.
+
+Risicle discovered this hack.
+
+Co-authored-by: Robert Scott <code@humanleg.org.uk>
+---
+ pkgs/stdenv/generic/make-derivation.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 7a083660e449..beba687e788a 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -377,6 +377,8 @@ else let
+           "-DCMAKE_HOST_SYSTEM_PROCESSOR=${stdenv.buildPlatform.uname.processor}"
+         ] ++ lib.optionals (stdenv.buildPlatform.uname.release != null) [
+           "-DCMAKE_HOST_SYSTEM_VERSION=${stdenv.buildPlatform.uname.release}"
++        ] ++ lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++          "-DCMAKE_CROSSCOMPILING_EMULATOR=env"
+         ]);
  
-   cython_3 = self.cython.overridePythonAttrs (old: rec {
--    version = "3.0.0";
-+    version = "3.0.2";
-     src = old.src.override {
-       inherit version;
--      hash = "sha256-NQsY+Wc+YxAdu/z3dO4vV8IKxGNtJVdB12ynkBaxvYI=";
-+      hash = "sha256-lZSBjcqLsirmWAxSItorxcwyM0NQvS0pSgDYZpvMYbU=";
-     };
-     patches = [ ];
-   });
+       mesonFlags =
