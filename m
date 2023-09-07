@@ -1,15 +1,15 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxKernel.kernels.linux_zen: 6.4.7-zen1 -> 6.4.11-zen2; linuxKernel.kernels.linux_zen: 6.4.7-lqx1 -> 6.4.12-lqx1
-Date: Wed, 06 Sep 2023 20:56:34 +0000
-Message-ID: <251034.closed.1694033794@nixpkgs.nixlore.dev>
-In-Reply-To: <251034@nixpkgs.nixlore.dev>
-References: <251034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ft2-clone: Apply patch to fix Darwin building
+Date: Thu, 07 Sep 2023 00:13:01 +0000
+Message-ID: <250732.merged.1694045581@nixpkgs.nixlore.dev>
+In-Reply-To: <250732@nixpkgs.nixlore.dev>
+References: <250732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251034
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250732
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 3c6dc50a46407d48df97d50a6bb31e60cb5c309d.
