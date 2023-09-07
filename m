@@ -1,39 +1,91 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] _1password-gui: 8.10.7 -> 8.10.9, _1password-gui-beta: 8.10.7-11 -> 8.10.12-10
-Date: Thu, 07 Sep 2023 12:44:59 +0000
-Message-ID: <253853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] _1password-gui: 8.10.7 -> 8.10.9, _1password-gui-beta: 8.10.7-11 -> 8.10.12-10
+Date: Thu, 07 Sep 2023 12:45:00 +0000
+Message-ID: <253853.patch.146fbc2877c3@nixpkgs.nixlore.dev>
+In-Reply-To: <253853@nixpkgs.nixlore.dev>
+References: <253853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253853/commits/146fbc2877c305ddabcf96cf6e0dc5ca6b00fafc
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Manual backport of PRs: #248555 #243127 #240144
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253853
-base-commit: 61b06445a821ddd10dd457f9835d6a754d585c74
+ .../misc/1password-gui/default.nix            | 21 ++++++++++---------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
+index 780686df556d..cf2ac98bc090 100644
+--- a/pkgs/applications/misc/1password-gui/default.nix
++++ b/pkgs/applications/misc/1password-gui/default.nix
+@@ -9,49 +9,49 @@
+ let
+ 
+   pname = "1password";
+-  version = if channel == "stable" then "8.10.7" else "8.10.7-11.BETA";
++  version = if channel == "stable" then "8.10.9" else "8.10.12-10.BETA";
+ 
+   sources = {
+     stable = {
+       x86_64-linux = {
+         url = "https://downloads.1password.com/linux/tar/stable/x86_64/1password-${version}.x64.tar.gz";
+-        sha256 = "sha256-5KMAzstoPmNgFejp21R8PcdrmUtkX3qxHYX3rV5JqyE=";
++        hash = "sha256-Ef0ee41WVN46IOYbdyF1w8Ud2s7ncR71/5TFnQwOnVU=";
+       };
+       aarch64-linux = {
+         url = "https://downloads.1password.com/linux/tar/stable/aarch64/1password-${version}.arm64.tar.gz";
+-        sha256 = "sha256-Tmof+ma1SJMQRSV1T5flLeXfe6W1a2U2mYzi+MrxvJM=";
++        hash = "sha256-IuRPCphagpx0jynJmhL9ETSzS0JaWCpDaodt0TDm7xs=";
+       };
+       x86_64-darwin = {
+         url = "https://downloads.1password.com/mac/1Password-${version}-x86_64.zip";
+-        sha256 = "sha256-jtqgJJy1ZhyaEUEafT1ywD529aKGDqc0J3mgYSGVTWU=";
++        hash = "sha256-KwMYxe6WpLFXaJ3jyEOc18IYO/pwZ7RiPF/7RN2c5xg=";
+       };
+       aarch64-darwin = {
+         url = "https://downloads.1password.com/mac/1Password-${version}-aarch64.zip";
+-        sha256 = "sha256-qLqK6CZcqDfIGX0FzEnAZP3Rkxw8CNtT6sFy8u0IqwM=";
++        hash = "sha256-MDc2Okc8nZbAPPn0ihoraDe9kNI5xx654DdTe7AlD3E=";
+       };
+     };
+     beta = {
+       x86_64-linux = {
+         url = "https://downloads.1password.com/linux/tar/beta/x86_64/1password-${version}.x64.tar.gz";
+-        sha256 = "sha256-O7dzNRukIk654FoS1HxqHYcB8mLNORvz59p3skRXuYM=";
++        hash = "sha256-SnfFd+ksJc69r7GGFUYCLH0NAwwiSxEDyaIRTrj/VWo=";
+       };
+       aarch64-linux = {
+         url = "https://downloads.1password.com/linux/tar/beta/aarch64/1password-${version}.arm64.tar.gz";
+-        sha256 = "sha256-npEVlGwMmYXH4wW6VvAhPzWNFOZl1LvuCnOgvm94rds=";
++        hash = "sha256-5PDlMe/EZNBkfIrf6se4B5TKVYycSSoqiv0iMEPiIrA=";
+       };
+       x86_64-darwin = {
+         url = "https://downloads.1password.com/mac/1Password-${version}-x86_64.zip";
+-        sha256 = "sha256-Z0IZNEU8ggSF20SZziT5UTEMiWPNdVWY82nhuGyeFVU=";
++        hash = "sha256-nn8lnn52MkKcFRluH9k8IoAu4vZ1C9Uk/+k6TQ6CKFs=";
+       };
+       aarch64-darwin = {
+         url = "https://downloads.1password.com/mac/1Password-${version}-aarch64.zip";
+-        sha256 = "sha256-qy1Vr6nDJo44Qd7mKZYR65+tIaSq0YOjjw84/mg1RgE=";
++        hash = "sha256-ACeFyaDzo1I4w/9CrkQ5iO/JBHYRbxxzMDhTX4oI548=";
+       };
+     };
+   };
+ 
+   src = fetchurl {
+-    inherit (sources.${channel}.${stdenv.system}) url sha256;
++    inherit (sources.${channel}.${stdenv.system}) url hash;
+   };
+ 
+   meta = with lib; {
+@@ -61,6 +61,7 @@ let
+     license = licenses.unfree;
+     maintainers = with maintainers; [ timstott savannidgerinel maxeaubrey sebtm ];
+     platforms = builtins.attrNames sources.${channel};
++    mainProgram = "1password";
+   };
+ 
+ in if stdenv.isDarwin
