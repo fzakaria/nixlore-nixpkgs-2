@@ -1,37 +1,30 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] unbound: 1.17.1 -> 1.18.0
-Date: Thu, 07 Sep 2023 12:48:54 +0000
-Message-ID: <253854.patch.44500c34d490@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] unbound: add prometheus exporter test to passthru
+Date: Thu, 07 Sep 2023 12:48:55 +0000
+Message-ID: <253854.patch.d5ef2443ad16@nixpkgs.nixlore.dev>
 In-Reply-To: <253854@nixpkgs.nixlore.dev>
 References: <253854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/44500c34d49073bd80a13546414ea156ebd72c9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/d5ef2443ad167e6f3f2f1052761328768c508058
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nlnetlabs.nl/news/2023/Aug/30/unbound-1.18.0-released/
 ---
- pkgs/tools/networking/unbound/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/unbound/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-index b6ce17a80cca..2276b2fd6e17 100644
+index 2276b2fd6e17..1f135aecd851 100644
 --- a/pkgs/tools/networking/unbound/default.nix
 +++ b/pkgs/tools/networking/unbound/default.nix
-@@ -48,11 +48,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "unbound";
--  version = "1.17.1";
-+  version = "1.18.0";
- 
-   src = fetchurl {
-     url = "https://nlnetlabs.nl/downloads/unbound/unbound-${version}.tar.gz";
--    hash = "sha256-7kCFzszhJYTmAPPYFKKPqCLfqs7B+UyEv9Z/ilVxpfQ=";
-+    hash = "sha256-PalUkKhc/2Qg8m+uC4Skn1ES3xvxt/w0+HJPAggstxI=";
+@@ -152,6 +152,7 @@ stdenv.mkDerivation rec {
+   passthru.tests = {
+     inherit gnutls;
+     nixos-test = nixosTests.unbound;
++    nixos-test-exporter = nixosTests.prometheus-exporters.unbound;
    };
  
-   outputs = [ "out" "lib" "man" ]; # "dev" would only split ~20 kB
+   meta = with lib; {
