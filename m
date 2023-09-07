@@ -1,46 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "mxmlnkn" <mxmlnkn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] deltachat-desktop: 1.40.1 -> 1.40.2
-Date: Thu, 07 Sep 2023 17:48:50 +0000
-Message-ID: <253888.patch.74cce9287607@nixpkgs.nixlore.dev>
-In-Reply-To: <253888@nixpkgs.nixlore.dev>
-References: <253888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ratarmount: init at 0.14.0
+Date: Thu, 07 Sep 2023 17:56:03 +0000
+Message-ID: <253711.rc1318948013@nixpkgs.nixlore.dev>
+In-Reply-To: <253711.rc1318789202@nixpkgs.nixlore.dev>
+References: <253711@nixpkgs.nixlore.dev> <253711.rc1318789202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253888/commits/74cce92876075a577ea8186e6715765253601b02
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253711#discussion_r1318948013
+X-GitHub-Login: mxmlnkn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/deltachat/deltachat-desktop/compare/v1.40.1...v1.40.2-fixed-tag
+> diff --git a/pkgs/development/python-modules/indexed_gzip/default.nix b/pkgs/development/python-modules/indexed_gzip/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    sha256 = "87d26062af4ac66927691b8c82afb961603cb5468593e95c964a9d3409ebfdc2";
+> +  };
+> +
+> +  nativeBuildInputs = [ cython ];
+> +
+> +  buildInputs = [ zlib ];
+> +
+> +  checkInputs = [ pytest-runner numpy ];
 
-Changelog: https://github.com/deltachat/deltachat-desktop/blob/v1.40.2-fixed-tag/CHANGELOG.md
----
- .../instant-messengers/deltachat-desktop/default.nix      | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-index 4965369ef5f7..a5cdf0fee525 100644
---- a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-@@ -33,16 +33,16 @@ let
- in
- buildNpmPackage rec {
-   pname = "deltachat-desktop";
--  version = "1.40.1";
-+  version = "1.40.2";
- 
-   src = fetchFromGitHub {
-     owner = "deltachat";
-     repo = "deltachat-desktop";
--    rev = "v${version}";
--    hash = "sha256-UmRI1aYPAz8I6Th+L5N1YXbvaIOS6m2jEKFl6MdCUVA=";
-+    rev = "v${version}-fixed-tag";
-+    hash = "sha256-3apr4dCnw+eIJ7PkpQtpgGYWl1jPLV/z/aRuBVbFdHk=";
-   };
- 
--  npmDepsHash = "sha256-zk7Zc/I8uK8CXo0nHMg1CPG28OHRoL1fh1MLOsIr3ao=";
-+  npmDepsHash = "sha256-qOABH0rAQyioYOSEjyJtVoqMmaxFXfXXT1MRDjuo1rI=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+I have added the changes but I was unable to test them. After waiting 2h or so for LLVM and hundreds of other packages to build, it fails in the middle of compiling hundreds of rust packages because of insufficient disk space, where the "disk" seems to refer to my 6 GiB /run/user/1000 tmpfs mount.
