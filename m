@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-semver-checks: 0.22.1 -> 0.23.0
-Date: Thu, 07 Sep 2023 22:29:45 +0000
-Message-ID: <253912.merged.1694125785@nixpkgs.nixlore.dev>
-In-Reply-To: <253912@nixpkgs.nixlore.dev>
-References: <253912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-dataproc: 5.4.3 -> 5.5.0
+Date: Thu, 07 Sep 2023 22:30:23 +0000
+Message-ID: <253828.merged.1694125823@nixpkgs.nixlore.dev>
+In-Reply-To: <253828@nixpkgs.nixlore.dev>
+References: <253828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253912
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253828
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6acfafd9c5efd936889285d2bbbad94aae23baf.
+Merged into master as 7654a4834433a1cf7f8199421bfd46bff0e69db7.
