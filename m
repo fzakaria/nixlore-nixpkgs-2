@@ -1,40 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.mkdocstrings-python: 1.6.0 -> 1.6.2
-Date: Thu, 07 Sep 2023 12:42:59 +0000
-Message-ID: <253851.patch.f13bd8f12d91@nixpkgs.nixlore.dev>
-In-Reply-To: <253851@nixpkgs.nixlore.dev>
-References: <253851@nixpkgs.nixlore.dev>
+Subject: certbot: ModuleNotFoundError: No module named 'pkg_resources'
+Date: Thu, 07 Sep 2023 12:43:18 +0000
+Message-ID: <253852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253851/commits/f13bd8f12d91e274b873d5e1e9381cb3fbf19922
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253852
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mkdocstrings-python/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/mkdocstrings-python/default.nix b/pkgs/development/python-modules/mkdocstrings-python/default.nix
-index df8b47a3e983..b7afeffe9d86 100644
---- a/pkgs/development/python-modules/mkdocstrings-python/default.nix
-+++ b/pkgs/development/python-modules/mkdocstrings-python/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "mkdocstrings-python";
--  version = "1.6.0";
-+  version = "1.6.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "mkdocstrings";
-     repo = "python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-r9zboUvF1IH32d6jQ+nRbzXejlZADt5+YNZ/LdFyULk=";
-+    hash = "sha256-zbF+fqgXb8BAN+Nf2pRV/SeOXnJXLXJBIWZyZ6a9zP4=";
-   };
- 
-   nativeBuildInputs = [
+When I try to request new certificates I get a `ModuleNotFoundError`:
+
+### Steps To Reproduce
+```
+$ certbot certonly --manual -d "*.eicas.nl" -d eicas.nl --agree-tos --manual-public-ip-logging-ok --preferred-challenges dns-01 --server https://acme-v02.api.letsencrypt.org/directory --register-unsafely-without-email --rsa-key-size 4096 --config-dir config/ --work-dir work/ --logs-dir logs/
+Traceback (most recent call last):
+  File "/nix/store/s7apnbzmxsikd8bv3icfj6pkxw58dd4s-python3.11-certbot-2.4.0/bin/.certbot-wrapped", line 6, in <module>
+    from certbot.main import main
+  File "/nix/store/s7apnbzmxsikd8bv3icfj6pkxw58dd4s-python3.11-certbot-2.4.0/lib/python3.11/site-packages/certbot/main.py", line 6, in <module>
+    from certbot._internal import main as internal_main
+  File "/nix/store/s7apnbzmxsikd8bv3icfj6pkxw58dd4s-python3.11-certbot-2.4.0/lib/python3.11/site-packages/certbot/_internal/main.py", line 28, in <module>
+    from certbot import configuration
+  File "/nix/store/s7apnbzmxsikd8bv3icfj6pkxw58dd4s-python3.11-certbot-2.4.0/lib/python3.11/site-packages/certbot/configuration.py", line 11, in <module>
+    from certbot import util
+  File "/nix/store/s7apnbzmxsikd8bv3icfj6pkxw58dd4s-python3.11-certbot-2.4.0/lib/python3.11/site-packages/certbot/util.py", line 26, in <module>
+    from certbot._internal import constants
+  File "/nix/store/s7apnbzmxsikd8bv3icfj6pkxw58dd4s-python3.11-certbot-2.4.0/lib/python3.11/site-packages/certbot/_internal/constants.py", line 6, in <module>
+    import pkg_resources
+ModuleNotFoundError: No module named 'pkg_resources'
+```
+### Expected behavior
+
+New certificates
+
+### Notify maintainers
+
+@domenkozar
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.1, NixOS, 23.11 (Tapir), 23.11.git.e841d8c7d41a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(root): `"nixos-20.03pre194293.2436c27541b"`
+ - nixpkgs: `/home/aengelen/nixpkgs`
+```
+on nixos-unstable 3c15feef7770eb5500a4b8792623e2d6f598c9c1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/253852
