@@ -1,660 +1,41 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] llvmPackages.bintools-unwrapped: deduplicate
-Date: Thu, 07 Sep 2023 12:49:04 +0000
-Message-ID: <253854.patch.91089054d48e@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] llvmPackages.bintools-unwrapped: use targetPrefix for variable name like binutils does
+Date: Thu, 07 Sep 2023 12:49:05 +0000
+Message-ID: <253854.patch.627bb740a9ff@nixpkgs.nixlore.dev>
 In-Reply-To: <253854@nixpkgs.nixlore.dev>
 References: <253854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/91089054d48e54eb2a7eddb90d26303d193fd4f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/627bb740a9ff4ff8d4679eee3474f19aa980be5e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+and run nixpkgs-fmt
 ---
- .../compilers/llvm/10/bintools/default.nix    | 34 --------------
- .../development/compilers/llvm/10/default.nix |  2 +-
- .../compilers/llvm/11/bintools/default.nix    | 34 --------------
- .../development/compilers/llvm/11/default.nix |  2 +-
- .../compilers/llvm/12/bintools/default.nix    | 34 --------------
- .../development/compilers/llvm/12/default.nix |  2 +-
- .../compilers/llvm/13/bintools/default.nix    | 35 ---------------
- .../development/compilers/llvm/13/default.nix |  2 +-
- .../compilers/llvm/14/bintools/default.nix    | 35 ---------------
- .../development/compilers/llvm/14/default.nix |  2 +-
- .../compilers/llvm/15/bintools/default.nix    | 37 ---------------
- .../development/compilers/llvm/15/default.nix |  2 +-
- .../compilers/llvm/16/bintools/default.nix    | 37 ---------------
- .../development/compilers/llvm/16/default.nix |  2 +-
- .../compilers/llvm/7/bintools/default.nix     | 34 --------------
- pkgs/development/compilers/llvm/7/default.nix |  2 +-
- .../compilers/llvm/8/bintools/default.nix     | 34 --------------
- pkgs/development/compilers/llvm/8/default.nix |  2 +-
- .../compilers/llvm/9/bintools/default.nix     | 34 --------------
- pkgs/development/compilers/llvm/9/default.nix |  2 +-
- .../compilers/llvm/common/bintools.nix        | 45 +++++++++++++++++++
- .../compilers/llvm/git/bintools/default.nix   | 37 ---------------
- .../compilers/llvm/git/default.nix            |  2 +-
- 23 files changed, 56 insertions(+), 396 deletions(-)
- delete mode 100644 pkgs/development/compilers/llvm/10/bintools/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/11/bintools/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/12/bintools/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/13/bintools/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/14/bintools/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/15/bintools/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/16/bintools/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/7/bintools/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/8/bintools/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/9/bintools/default.nix
- create mode 100644 pkgs/development/compilers/llvm/common/bintools.nix
- delete mode 100644 pkgs/development/compilers/llvm/git/bintools/default.nix
+ .../compilers/llvm/common/bintools.nix        | 69 ++++++++++---------
+ 1 file changed, 36 insertions(+), 33 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/10/bintools/default.nix b/pkgs/development/compilers/llvm/10/bintools/default.nix
-deleted file mode 100644
-index 38002439c205..000000000000
---- a/pkgs/development/compilers/llvm/10/bintools/default.nix
-+++ /dev/null
-@@ -1,34 +0,0 @@
--{ lib, runCommand, stdenv, llvm, lld, version }:
--
--let
--  prefix = lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform) "${stdenv.targetPlatform.config}-";
--in runCommand "llvm-binutils-${version}" {
--  preferLocalBuild = true;
--  passthru = {
--    isLLVM = true;
--  };
--} ''
--   mkdir -p $out/bin
--   for prog in ${lld}/bin/*; do
--     ln -s $prog $out/bin/${prefix}$(basename $prog)
--   done
--   for prog in ${llvm}/bin/*; do
--     ln -sf $prog $out/bin/${prefix}$(basename $prog)
--   done
--
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
--   ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
--   ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
--   ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}strip
--   ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
--   ln -s ${llvm}/bin/llvm-readobj $out/bin/${prefix}readelf
--   ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
--   ln -s ${llvm}/bin/llvm-strings $out/bin/${prefix}strings
--   ln -s ${llvm}/bin/llvm-symbolizer $out/bin/${prefix}addr2line
--
--   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
--''
-diff --git a/pkgs/development/compilers/llvm/10/default.nix b/pkgs/development/compilers/llvm/10/default.nix
-index 44791f09e384..08fe93802840 100644
---- a/pkgs/development/compilers/llvm/10/default.nix
-+++ b/pkgs/development/compilers/llvm/10/default.nix
-@@ -147,7 +147,7 @@ let
-     # doesn’t support like LLVM. Probably we should move to some other
-     # file.
- 
--    bintools-unwrapped = callPackage ./bintools {};
-+    bintools-unwrapped = callPackage ../common/bintools.nix { };
- 
-     bintoolsNoLibc = wrapBintoolsWith {
-       bintools = tools.bintools-unwrapped;
-diff --git a/pkgs/development/compilers/llvm/11/bintools/default.nix b/pkgs/development/compilers/llvm/11/bintools/default.nix
-deleted file mode 100644
-index 38002439c205..000000000000
---- a/pkgs/development/compilers/llvm/11/bintools/default.nix
-+++ /dev/null
-@@ -1,34 +0,0 @@
--{ lib, runCommand, stdenv, llvm, lld, version }:
--
--let
--  prefix = lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform) "${stdenv.targetPlatform.config}-";
--in runCommand "llvm-binutils-${version}" {
--  preferLocalBuild = true;
--  passthru = {
--    isLLVM = true;
--  };
--} ''
--   mkdir -p $out/bin
--   for prog in ${lld}/bin/*; do
--     ln -s $prog $out/bin/${prefix}$(basename $prog)
--   done
--   for prog in ${llvm}/bin/*; do
--     ln -sf $prog $out/bin/${prefix}$(basename $prog)
--   done
--
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
--   ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
--   ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
--   ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}strip
--   ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
--   ln -s ${llvm}/bin/llvm-readobj $out/bin/${prefix}readelf
--   ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
--   ln -s ${llvm}/bin/llvm-strings $out/bin/${prefix}strings
--   ln -s ${llvm}/bin/llvm-symbolizer $out/bin/${prefix}addr2line
--
--   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
--''
-diff --git a/pkgs/development/compilers/llvm/11/default.nix b/pkgs/development/compilers/llvm/11/default.nix
-index 2fd510942df9..41344619c3f7 100644
---- a/pkgs/development/compilers/llvm/11/default.nix
-+++ b/pkgs/development/compilers/llvm/11/default.nix
-@@ -162,7 +162,7 @@ let
-     # doesn’t support like LLVM. Probably we should move to some other
-     # file.
- 
--    bintools-unwrapped = callPackage ./bintools {};
-+    bintools-unwrapped = callPackage ../common/bintools.nix { };
- 
-     bintoolsNoLibc = wrapBintoolsWith {
-       bintools = tools.bintools-unwrapped;
-diff --git a/pkgs/development/compilers/llvm/12/bintools/default.nix b/pkgs/development/compilers/llvm/12/bintools/default.nix
-deleted file mode 100644
-index 38002439c205..000000000000
---- a/pkgs/development/compilers/llvm/12/bintools/default.nix
-+++ /dev/null
-@@ -1,34 +0,0 @@
--{ lib, runCommand, stdenv, llvm, lld, version }:
--
--let
--  prefix = lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform) "${stdenv.targetPlatform.config}-";
--in runCommand "llvm-binutils-${version}" {
--  preferLocalBuild = true;
--  passthru = {
--    isLLVM = true;
--  };
--} ''
--   mkdir -p $out/bin
--   for prog in ${lld}/bin/*; do
--     ln -s $prog $out/bin/${prefix}$(basename $prog)
--   done
--   for prog in ${llvm}/bin/*; do
--     ln -sf $prog $out/bin/${prefix}$(basename $prog)
--   done
--
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
--   ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
--   ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
--   ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}strip
--   ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
--   ln -s ${llvm}/bin/llvm-readobj $out/bin/${prefix}readelf
--   ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
--   ln -s ${llvm}/bin/llvm-strings $out/bin/${prefix}strings
--   ln -s ${llvm}/bin/llvm-symbolizer $out/bin/${prefix}addr2line
--
--   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
--''
-diff --git a/pkgs/development/compilers/llvm/12/default.nix b/pkgs/development/compilers/llvm/12/default.nix
-index d7fa0517815c..9f8d75061c35 100644
---- a/pkgs/development/compilers/llvm/12/default.nix
-+++ b/pkgs/development/compilers/llvm/12/default.nix
-@@ -161,7 +161,7 @@ let
-     # doesn’t support like LLVM. Probably we should move to some other
-     # file.
- 
--    bintools-unwrapped = callPackage ./bintools {};
-+    bintools-unwrapped = callPackage ../common/bintools.nix { };
- 
-     bintoolsNoLibc = wrapBintoolsWith {
-       bintools = tools.bintools-unwrapped;
-diff --git a/pkgs/development/compilers/llvm/13/bintools/default.nix b/pkgs/development/compilers/llvm/13/bintools/default.nix
-deleted file mode 100644
-index b69f4bd12917..000000000000
---- a/pkgs/development/compilers/llvm/13/bintools/default.nix
-+++ /dev/null
-@@ -1,35 +0,0 @@
--{ lib, runCommand, stdenv, llvm, lld, version }:
--
--let
--  prefix = lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform) "${stdenv.targetPlatform.config}-";
--in runCommand "llvm-binutils-${version}" {
--  preferLocalBuild = true;
--  passthru = {
--    isLLVM = true;
--  };
--} ''
--   mkdir -p $out/bin
--   for prog in ${lld}/bin/*; do
--     ln -s $prog $out/bin/${prefix}$(basename $prog)
--   done
--   for prog in ${llvm}/bin/*; do
--     ln -sf $prog $out/bin/${prefix}$(basename $prog)
--   done
--
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
--   ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
--   ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
--   ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}strip
--   ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
--   ln -s ${llvm}/bin/llvm-rc $out/bin/${prefix}windres
--   ln -s ${llvm}/bin/llvm-readobj $out/bin/${prefix}readelf
--   ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
--   ln -s ${llvm}/bin/llvm-strings $out/bin/${prefix}strings
--   ln -s ${llvm}/bin/llvm-symbolizer $out/bin/${prefix}addr2line
--
--   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
--''
-diff --git a/pkgs/development/compilers/llvm/13/default.nix b/pkgs/development/compilers/llvm/13/default.nix
-index 42dfd2551779..37abf41a3244 100644
---- a/pkgs/development/compilers/llvm/13/default.nix
-+++ b/pkgs/development/compilers/llvm/13/default.nix
-@@ -174,7 +174,7 @@ let
-     # doesn’t support like LLVM. Probably we should move to some other
-     # file.
- 
--    bintools-unwrapped = callPackage ./bintools {};
-+    bintools-unwrapped = callPackage ../common/bintools.nix { };
- 
-     bintoolsNoLibc = wrapBintoolsWith {
-       bintools = tools.bintools-unwrapped;
-diff --git a/pkgs/development/compilers/llvm/14/bintools/default.nix b/pkgs/development/compilers/llvm/14/bintools/default.nix
-deleted file mode 100644
-index b69f4bd12917..000000000000
---- a/pkgs/development/compilers/llvm/14/bintools/default.nix
-+++ /dev/null
-@@ -1,35 +0,0 @@
--{ lib, runCommand, stdenv, llvm, lld, version }:
--
--let
--  prefix = lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform) "${stdenv.targetPlatform.config}-";
--in runCommand "llvm-binutils-${version}" {
--  preferLocalBuild = true;
--  passthru = {
--    isLLVM = true;
--  };
--} ''
--   mkdir -p $out/bin
--   for prog in ${lld}/bin/*; do
--     ln -s $prog $out/bin/${prefix}$(basename $prog)
--   done
--   for prog in ${llvm}/bin/*; do
--     ln -sf $prog $out/bin/${prefix}$(basename $prog)
--   done
--
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
--   ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
--   ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
--   ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}strip
--   ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
--   ln -s ${llvm}/bin/llvm-rc $out/bin/${prefix}windres
--   ln -s ${llvm}/bin/llvm-readobj $out/bin/${prefix}readelf
--   ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
--   ln -s ${llvm}/bin/llvm-strings $out/bin/${prefix}strings
--   ln -s ${llvm}/bin/llvm-symbolizer $out/bin/${prefix}addr2line
--
--   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
--''
-diff --git a/pkgs/development/compilers/llvm/14/default.nix b/pkgs/development/compilers/llvm/14/default.nix
-index 5a7651958027..5a198cbbbbe3 100644
---- a/pkgs/development/compilers/llvm/14/default.nix
-+++ b/pkgs/development/compilers/llvm/14/default.nix
-@@ -175,7 +175,7 @@ let
-     # doesn’t support like LLVM. Probably we should move to some other
-     # file.
- 
--    bintools-unwrapped = callPackage ./bintools {};
-+    bintools-unwrapped = callPackage ../common/bintools.nix { };
- 
-     bintoolsNoLibc = wrapBintoolsWith {
-       bintools = tools.bintools-unwrapped;
-diff --git a/pkgs/development/compilers/llvm/15/bintools/default.nix b/pkgs/development/compilers/llvm/15/bintools/default.nix
-deleted file mode 100644
-index c7b20dd28e23..000000000000
---- a/pkgs/development/compilers/llvm/15/bintools/default.nix
-+++ /dev/null
-@@ -1,37 +0,0 @@
--{ lib, runCommand, stdenv, llvm, lld, version }:
--
--let
--  prefix = lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform) "${stdenv.targetPlatform.config}-";
--in runCommand "llvm-binutils-${version}" {
--  preferLocalBuild = true;
--  passthru = {
--    isLLVM = true;
--  };
--} ''
--   mkdir -p $out/bin
--   for prog in ${lld}/bin/*; do
--     ln -s $prog $out/bin/${prefix}$(basename $prog)
--   done
--   for prog in ${llvm}/bin/*; do
--     ln -sf $prog $out/bin/${prefix}$(basename $prog)
--   done
--
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
--   ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
--   ln -s ${llvm}/bin/llvm-debuginfod $out/bin/${prefix}debuginfod
--   ln -s ${llvm}/bin/llvm-debuginfod-find $out/bin/${prefix}debuginfod-find
--   ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
--   ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}strip
--   ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
--   ln -s ${llvm}/bin/llvm-rc $out/bin/${prefix}windres
--   ln -s ${llvm}/bin/llvm-readobj $out/bin/${prefix}readelf
--   ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
--   ln -s ${llvm}/bin/llvm-strings $out/bin/${prefix}strings
--   ln -s ${llvm}/bin/llvm-symbolizer $out/bin/${prefix}addr2line
--
--   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
--''
-diff --git a/pkgs/development/compilers/llvm/15/default.nix b/pkgs/development/compilers/llvm/15/default.nix
-index a9fee13d12b0..418383d3ce8d 100644
---- a/pkgs/development/compilers/llvm/15/default.nix
-+++ b/pkgs/development/compilers/llvm/15/default.nix
-@@ -223,7 +223,7 @@ in let
-     # doesn’t support like LLVM. Probably we should move to some other
-     # file.
- 
--    bintools-unwrapped = callPackage ./bintools {};
-+    bintools-unwrapped = callPackage ../common/bintools.nix { };
- 
-     bintoolsNoLibc = wrapBintoolsWith {
-       bintools = tools.bintools-unwrapped;
-diff --git a/pkgs/development/compilers/llvm/16/bintools/default.nix b/pkgs/development/compilers/llvm/16/bintools/default.nix
-deleted file mode 100644
-index c7b20dd28e23..000000000000
---- a/pkgs/development/compilers/llvm/16/bintools/default.nix
-+++ /dev/null
-@@ -1,37 +0,0 @@
--{ lib, runCommand, stdenv, llvm, lld, version }:
--
--let
--  prefix = lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform) "${stdenv.targetPlatform.config}-";
--in runCommand "llvm-binutils-${version}" {
--  preferLocalBuild = true;
--  passthru = {
--    isLLVM = true;
--  };
--} ''
--   mkdir -p $out/bin
--   for prog in ${lld}/bin/*; do
--     ln -s $prog $out/bin/${prefix}$(basename $prog)
--   done
--   for prog in ${llvm}/bin/*; do
--     ln -sf $prog $out/bin/${prefix}$(basename $prog)
--   done
--
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
--   ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
--   ln -s ${llvm}/bin/llvm-debuginfod $out/bin/${prefix}debuginfod
--   ln -s ${llvm}/bin/llvm-debuginfod-find $out/bin/${prefix}debuginfod-find
--   ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
--   ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}strip
--   ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
--   ln -s ${llvm}/bin/llvm-rc $out/bin/${prefix}windres
--   ln -s ${llvm}/bin/llvm-readobj $out/bin/${prefix}readelf
--   ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
--   ln -s ${llvm}/bin/llvm-strings $out/bin/${prefix}strings
--   ln -s ${llvm}/bin/llvm-symbolizer $out/bin/${prefix}addr2line
--
--   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
--''
-diff --git a/pkgs/development/compilers/llvm/16/default.nix b/pkgs/development/compilers/llvm/16/default.nix
-index d9a363037a92..b3a73a6fe198 100644
---- a/pkgs/development/compilers/llvm/16/default.nix
-+++ b/pkgs/development/compilers/llvm/16/default.nix
-@@ -228,7 +228,7 @@ in let
-     # doesn’t support like LLVM. Probably we should move to some other
-     # file.
- 
--    bintools-unwrapped = callPackage ./bintools {};
-+    bintools-unwrapped = callPackage ../common/bintools.nix { };
- 
-     bintoolsNoLibc = wrapBintoolsWith {
-       bintools = tools.bintools-unwrapped;
-diff --git a/pkgs/development/compilers/llvm/7/bintools/default.nix b/pkgs/development/compilers/llvm/7/bintools/default.nix
-deleted file mode 100644
-index 38002439c205..000000000000
---- a/pkgs/development/compilers/llvm/7/bintools/default.nix
-+++ /dev/null
-@@ -1,34 +0,0 @@
--{ lib, runCommand, stdenv, llvm, lld, version }:
--
--let
--  prefix = lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform) "${stdenv.targetPlatform.config}-";
--in runCommand "llvm-binutils-${version}" {
--  preferLocalBuild = true;
--  passthru = {
--    isLLVM = true;
--  };
--} ''
--   mkdir -p $out/bin
--   for prog in ${lld}/bin/*; do
--     ln -s $prog $out/bin/${prefix}$(basename $prog)
--   done
--   for prog in ${llvm}/bin/*; do
--     ln -sf $prog $out/bin/${prefix}$(basename $prog)
--   done
--
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
--   ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
--   ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
--   ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}strip
--   ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
--   ln -s ${llvm}/bin/llvm-readobj $out/bin/${prefix}readelf
--   ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
--   ln -s ${llvm}/bin/llvm-strings $out/bin/${prefix}strings
--   ln -s ${llvm}/bin/llvm-symbolizer $out/bin/${prefix}addr2line
--
--   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
--''
-diff --git a/pkgs/development/compilers/llvm/7/default.nix b/pkgs/development/compilers/llvm/7/default.nix
-index b9c167a71444..3a2811d5ae09 100644
---- a/pkgs/development/compilers/llvm/7/default.nix
-+++ b/pkgs/development/compilers/llvm/7/default.nix
-@@ -149,7 +149,7 @@ let
-     # doesn’t support like LLVM. Probably we should move to some other
-     # file.
- 
--    bintools-unwrapped = callPackage ./bintools {};
-+    bintools-unwrapped = callPackage ../common/bintools.nix { };
- 
-     bintoolsNoLibc = wrapBintoolsWith {
-       bintools = tools.bintools-unwrapped;
-diff --git a/pkgs/development/compilers/llvm/8/bintools/default.nix b/pkgs/development/compilers/llvm/8/bintools/default.nix
-deleted file mode 100644
-index 38002439c205..000000000000
---- a/pkgs/development/compilers/llvm/8/bintools/default.nix
-+++ /dev/null
-@@ -1,34 +0,0 @@
--{ lib, runCommand, stdenv, llvm, lld, version }:
--
--let
--  prefix = lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform) "${stdenv.targetPlatform.config}-";
--in runCommand "llvm-binutils-${version}" {
--  preferLocalBuild = true;
--  passthru = {
--    isLLVM = true;
--  };
--} ''
--   mkdir -p $out/bin
--   for prog in ${lld}/bin/*; do
--     ln -s $prog $out/bin/${prefix}$(basename $prog)
--   done
--   for prog in ${llvm}/bin/*; do
--     ln -sf $prog $out/bin/${prefix}$(basename $prog)
--   done
--
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
--   ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
--   ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
--   ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}strip
--   ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
--   ln -s ${llvm}/bin/llvm-readobj $out/bin/${prefix}readelf
--   ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
--   ln -s ${llvm}/bin/llvm-strings $out/bin/${prefix}strings
--   ln -s ${llvm}/bin/llvm-symbolizer $out/bin/${prefix}addr2line
--
--   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
--''
-diff --git a/pkgs/development/compilers/llvm/8/default.nix b/pkgs/development/compilers/llvm/8/default.nix
-index f5bc6c018a80..7fc3261348dd 100644
---- a/pkgs/development/compilers/llvm/8/default.nix
-+++ b/pkgs/development/compilers/llvm/8/default.nix
-@@ -150,7 +150,7 @@ let
-     # doesn’t support like LLVM. Probably we should move to some other
-     # file.
- 
--    bintools-unwrapped = callPackage ./bintools {};
-+    bintools-unwrapped = callPackage ../common/bintools.nix { };
- 
-     bintoolsNoLibc = wrapBintoolsWith {
-       bintools = tools.bintools-unwrapped;
-diff --git a/pkgs/development/compilers/llvm/9/bintools/default.nix b/pkgs/development/compilers/llvm/9/bintools/default.nix
-deleted file mode 100644
-index 38002439c205..000000000000
---- a/pkgs/development/compilers/llvm/9/bintools/default.nix
-+++ /dev/null
-@@ -1,34 +0,0 @@
--{ lib, runCommand, stdenv, llvm, lld, version }:
--
--let
--  prefix = lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform) "${stdenv.targetPlatform.config}-";
--in runCommand "llvm-binutils-${version}" {
--  preferLocalBuild = true;
--  passthru = {
--    isLLVM = true;
--  };
--} ''
--   mkdir -p $out/bin
--   for prog in ${lld}/bin/*; do
--     ln -s $prog $out/bin/${prefix}$(basename $prog)
--   done
--   for prog in ${llvm}/bin/*; do
--     ln -sf $prog $out/bin/${prefix}$(basename $prog)
--   done
--
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
--   ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
--   ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
--   ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}strip
--   ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
--   ln -s ${llvm}/bin/llvm-readobj $out/bin/${prefix}readelf
--   ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
--   ln -s ${llvm}/bin/llvm-strings $out/bin/${prefix}strings
--   ln -s ${llvm}/bin/llvm-symbolizer $out/bin/${prefix}addr2line
--
--   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
--''
-diff --git a/pkgs/development/compilers/llvm/9/default.nix b/pkgs/development/compilers/llvm/9/default.nix
-index dfe1dbeb21d8..188b7914e445 100644
---- a/pkgs/development/compilers/llvm/9/default.nix
-+++ b/pkgs/development/compilers/llvm/9/default.nix
-@@ -150,7 +150,7 @@ let
-     # doesn’t support like LLVM. Probably we should move to some other
-     # file.
- 
--    bintools-unwrapped = callPackage ./bintools {};
-+    bintools-unwrapped = callPackage ../common/bintools.nix { };
- 
-     bintoolsNoLibc = wrapBintoolsWith {
-       bintools = tools.bintools-unwrapped;
 diff --git a/pkgs/development/compilers/llvm/common/bintools.nix b/pkgs/development/compilers/llvm/common/bintools.nix
-new file mode 100644
-index 000000000000..11d9c6ae5e63
---- /dev/null
+index 11d9c6ae5e63..a60060e86891 100644
+--- a/pkgs/development/compilers/llvm/common/bintools.nix
 +++ b/pkgs/development/compilers/llvm/common/bintools.nix
-@@ -0,0 +1,45 @@
-+{ lib, runCommand, stdenv, llvm, lld, version, release_version }:
-+
-+let
-+  prefix = lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform) "${stdenv.targetPlatform.config}-";
-+in runCommand "llvm-binutils-${version}" {
-+  preferLocalBuild = true;
-+  passthru = {
-+    isLLVM = true;
-+  };
-+} (''
-+   mkdir -p $out/bin
-+   for prog in ${lld}/bin/*; do
-+     ln -s $prog $out/bin/${prefix}$(basename $prog)
-+   done
-+   for prog in ${llvm}/bin/*; do
-+     ln -sf $prog $out/bin/${prefix}$(basename $prog)
-+   done
-+
-+   llvmBin="${llvm}/bin"
-+
-+   ln -s $llvmBin/llvm-ar $out/bin/${prefix}ar
-+   ln -s $llvmBin/llvm-ar $out/bin/${prefix}dlltool
-+   ln -s $llvmBin/llvm-ar $out/bin/${prefix}ranlib
-+   ln -s $llvmBin/llvm-cxxfilt $out/bin/${prefix}c++filt
-+   ln -s $llvmBin/llvm-dwp $out/bin/${prefix}dwp
-+   ln -s $llvmBin/llvm-nm $out/bin/${prefix}nm
-+   ln -s $llvmBin/llvm-objcopy $out/bin/${prefix}objcopy
-+   ln -s $llvmBin/llvm-objcopy $out/bin/${prefix}strip
-+   ln -s $llvmBin/llvm-objdump $out/bin/${prefix}objdump
-+   ln -s $llvmBin/llvm-readobj $out/bin/${prefix}readelf
-+   ln -s $llvmBin/llvm-size $out/bin/${prefix}size
-+   ln -s $llvmBin/llvm-strings $out/bin/${prefix}strings
-+   ln -s $llvmBin/llvm-symbolizer $out/bin/${prefix}addr2line
-+
-+   if [ -e "$llvmBin/llvm-debuginfod" ]; then
-+     ln -s $llvmBin/llvm-debuginfod $out/bin/${prefix}debuginfod
-+     ln -s $llvmBin/llvm-debuginfod-find $out/bin/${prefix}debuginfod-find
-+   fi
-+
-+   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
-+
-+   # Only >=13 show GNU windres compatible in help
-+'' + lib.optionalString (lib.versionAtLeast release_version "13") ''
-+   ln -s $llvmBin/llvm-rc $out/bin/${prefix}windres
-+'')
-diff --git a/pkgs/development/compilers/llvm/git/bintools/default.nix b/pkgs/development/compilers/llvm/git/bintools/default.nix
-deleted file mode 100644
-index c7b20dd28e23..000000000000
---- a/pkgs/development/compilers/llvm/git/bintools/default.nix
-+++ /dev/null
-@@ -1,37 +0,0 @@
--{ lib, runCommand, stdenv, llvm, lld, version }:
--
--let
+@@ -1,45 +1,48 @@
+ { lib, runCommand, stdenv, llvm, lld, version, release_version }:
+ 
+ let
 -  prefix = lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform) "${stdenv.targetPlatform.config}-";
 -in runCommand "llvm-binutils-${version}" {
--  preferLocalBuild = true;
--  passthru = {
--    isLLVM = true;
--  };
--} ''
++  targetPrefix = lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform) "${stdenv.targetPlatform.config}-";
++in
++runCommand "llvm-binutils-${version}"
++{
+   preferLocalBuild = true;
+   passthru = {
+     isLLVM = true;
+   };
+-} (''
 -   mkdir -p $out/bin
 -   for prog in ${lld}/bin/*; do
 -     ln -s $prog $out/bin/${prefix}$(basename $prog)
@@ -662,36 +43,63 @@ index c7b20dd28e23..000000000000
 -   for prog in ${llvm}/bin/*; do
 -     ln -sf $prog $out/bin/${prefix}$(basename $prog)
 -   done
--
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
--   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
--   ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
--   ln -s ${llvm}/bin/llvm-debuginfod $out/bin/${prefix}debuginfod
--   ln -s ${llvm}/bin/llvm-debuginfod-find $out/bin/${prefix}debuginfod-find
--   ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
--   ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
--   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}strip
--   ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
--   ln -s ${llvm}/bin/llvm-rc $out/bin/${prefix}windres
--   ln -s ${llvm}/bin/llvm-readobj $out/bin/${prefix}readelf
--   ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
--   ln -s ${llvm}/bin/llvm-strings $out/bin/${prefix}strings
--   ln -s ${llvm}/bin/llvm-symbolizer $out/bin/${prefix}addr2line
--
++}
++  (''
++    mkdir -p $out/bin
++    for prog in ${lld}/bin/*; do
++      ln -s $prog $out/bin/${targetPrefix}$(basename $prog)
++    done
++    for prog in ${llvm}/bin/*; do
++      ln -sf $prog $out/bin/${targetPrefix}$(basename $prog)
++    done
+ 
+-   llvmBin="${llvm}/bin"
++    llvmBin="${llvm}/bin"
+ 
+-   ln -s $llvmBin/llvm-ar $out/bin/${prefix}ar
+-   ln -s $llvmBin/llvm-ar $out/bin/${prefix}dlltool
+-   ln -s $llvmBin/llvm-ar $out/bin/${prefix}ranlib
+-   ln -s $llvmBin/llvm-cxxfilt $out/bin/${prefix}c++filt
+-   ln -s $llvmBin/llvm-dwp $out/bin/${prefix}dwp
+-   ln -s $llvmBin/llvm-nm $out/bin/${prefix}nm
+-   ln -s $llvmBin/llvm-objcopy $out/bin/${prefix}objcopy
+-   ln -s $llvmBin/llvm-objcopy $out/bin/${prefix}strip
+-   ln -s $llvmBin/llvm-objdump $out/bin/${prefix}objdump
+-   ln -s $llvmBin/llvm-readobj $out/bin/${prefix}readelf
+-   ln -s $llvmBin/llvm-size $out/bin/${prefix}size
+-   ln -s $llvmBin/llvm-strings $out/bin/${prefix}strings
+-   ln -s $llvmBin/llvm-symbolizer $out/bin/${prefix}addr2line
++    ln -s $llvmBin/llvm-ar $out/bin/${targetPrefix}ar
++    ln -s $llvmBin/llvm-ar $out/bin/${targetPrefix}dlltool
++    ln -s $llvmBin/llvm-ar $out/bin/${targetPrefix}ranlib
++    ln -s $llvmBin/llvm-cxxfilt $out/bin/${targetPrefix}c++filt
++    ln -s $llvmBin/llvm-dwp $out/bin/${targetPrefix}dwp
++    ln -s $llvmBin/llvm-nm $out/bin/${targetPrefix}nm
++    ln -s $llvmBin/llvm-objcopy $out/bin/${targetPrefix}objcopy
++    ln -s $llvmBin/llvm-objcopy $out/bin/${targetPrefix}strip
++    ln -s $llvmBin/llvm-objdump $out/bin/${targetPrefix}objdump
++    ln -s $llvmBin/llvm-readobj $out/bin/${targetPrefix}readelf
++    ln -s $llvmBin/llvm-size $out/bin/${targetPrefix}size
++    ln -s $llvmBin/llvm-strings $out/bin/${targetPrefix}strings
++    ln -s $llvmBin/llvm-symbolizer $out/bin/${targetPrefix}addr2line
+ 
+-   if [ -e "$llvmBin/llvm-debuginfod" ]; then
+-     ln -s $llvmBin/llvm-debuginfod $out/bin/${prefix}debuginfod
+-     ln -s $llvmBin/llvm-debuginfod-find $out/bin/${prefix}debuginfod-find
+-   fi
++    if [ -e "$llvmBin/llvm-debuginfod" ]; then
++      ln -s $llvmBin/llvm-debuginfod $out/bin/${targetPrefix}debuginfod
++      ln -s $llvmBin/llvm-debuginfod-find $out/bin/${targetPrefix}debuginfod-find
++    fi
+ 
 -   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
--''
-diff --git a/pkgs/development/compilers/llvm/git/default.nix b/pkgs/development/compilers/llvm/git/default.nix
-index 5ec5d35dcec5..1504674da7ef 100644
---- a/pkgs/development/compilers/llvm/git/default.nix
-+++ b/pkgs/development/compilers/llvm/git/default.nix
-@@ -198,7 +198,7 @@ in let
-     # doesn’t support like LLVM. Probably we should move to some other
-     # file.
++    ln -s ${lld}/bin/lld $out/bin/${targetPrefix}ld
  
--    bintools-unwrapped = callPackage ./bintools {};
-+    bintools-unwrapped = callPackage ../common/bintools.nix { };
- 
-     bintoolsNoLibc = wrapBintoolsWith {
-       bintools = tools.bintools-unwrapped;
+-   # Only >=13 show GNU windres compatible in help
+-'' + lib.optionalString (lib.versionAtLeast release_version "13") ''
+-   ln -s $llvmBin/llvm-rc $out/bin/${prefix}windres
+-'')
++    # Only >=13 show GNU windres compatible in help
++  '' + lib.optionalString (lib.versionAtLeast release_version "13") ''
++    ln -s $llvmBin/llvm-rc $out/bin/${targetPrefix}windres
++  '')
