@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-expand: 1.0.67 -> 1.0.68
-Date: Thu, 07 Sep 2023 21:49:45 +0000
-Message-ID: <253904.merged.1694123385@nixpkgs.nixlore.dev>
-In-Reply-To: <253904@nixpkgs.nixlore.dev>
-References: <253904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] tests.cc-wrapper: run on more compilers
+Date: Thu, 07 Sep 2023 21:50:18 +0000
+Message-ID: <253752.c1710811313@nixpkgs.nixlore.dev>
+In-Reply-To: <253752@nixpkgs.nixlore.dev>
+References: <253752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253904
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253752#issuecomment-1710811313
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1aaa2609724c78141a09ca1b77d7a34224e342b.
+@ofborg build tests.cc-wrapper.supported
