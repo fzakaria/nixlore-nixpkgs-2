@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] tests.cc-wrapper: run on more compilers
-Date: Thu, 07 Sep 2023 22:27:28 +0000
-Message-ID: <253752.c1710840015@nixpkgs.nixlore.dev>
-In-Reply-To: <253752@nixpkgs.nixlore.dev>
-References: <253752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ansible-runner: 2.3.3 -> 2.3.4
+Date: Thu, 07 Sep 2023 22:27:45 +0000
+Message-ID: <253870.r1616316850@nixpkgs.nixlore.dev>
+In-Reply-To: <253870@nixpkgs.nixlore.dev>
+References: <253870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253752#issuecomment-1710840015
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253870#pullrequestreview-1616316850
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build tests.cc-wrapper.supported
+Approved.
+
+https://github.com/ansible/ansible-runner/compare/2.3.3...2.3.4 LGTM.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
