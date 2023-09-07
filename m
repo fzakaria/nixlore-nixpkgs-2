@@ -1,19 +1,17 @@
-From: "breakds" <breakds@users.noreply.github.com>
+From: "leonardp" <leonardp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Open3D
-Date: Fri, 14 Jul 2023 15:22:24 +0000
-Message-ID: <115218.c1636017633@nixpkgs.nixlore.dev>
-In-Reply-To: <115218@nixpkgs.nixlore.dev>
-References: <115218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] phppgadmin: init at 7.13.0; nixos/phppgadmin: added phppgadmin module using php-fpm and nginx
+Date: Thu, 07 Sep 2023 10:23:53 +0000
+Message-ID: <115328.c1709901048@nixpkgs.nixlore.dev>
+In-Reply-To: <115328@nixpkgs.nixlore.dev>
+References: <115328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115218#issuecomment-1636017633
-X-GitHub-Login: breakds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115328#issuecomment-1709901048
+X-GitHub-Login: leonardp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ![Screenshot from 2023-07-14 11-37-09](https://user-images.githubusercontent.com/44228513/253538575-db5cad27-5a94-4901-a315-4bf11d88507f.png)
-> 
-> Thanks @breakds , ooks like Open3d is currently unavailable from the ml-pkgs. Can you confirm that the current open3d you have works or it still needs some fine tuning? @breakds
-
-Right, sorry that I left it broken. It should be fixed now in the main branch. However, like @rowanG077 has mentioned there are still some dependencies for patchelf not being found. I tested it just by loading a `.pcd` file which works.
+@drupol @peterhoeg @SuperSandro2000 
+Thanks for taking the time for this pull request but I will not be able to finish this.
+I plan to submit another module in the future, and through the things I've learned I think there will be less friction.
