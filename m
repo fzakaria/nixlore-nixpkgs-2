@@ -1,38 +1,57 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] micro: 2.0.11 -> 2.0.12
-Date: Thu, 07 Sep 2023 05:44:03 +0000
-Message-ID: <253791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] micro: 2.0.11 -> 2.0.12
+Date: Thu, 07 Sep 2023 05:44:04 +0000
+Message-ID: <253791.patch.84e0ab64db49@nixpkgs.nixlore.dev>
+In-Reply-To: <253791@nixpkgs.nixlore.dev>
+References: <253791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253791/commits/84e0ab64db497118126ee7c3c478d3be65598a77
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253791
-base-commit: b200e0df08f80c32974a6108ce431d8a8a5e6547
+ pkgs/applications/editors/micro/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/editors/micro/default.nix b/pkgs/applications/editors/micro/default.nix
+index d4dbb4d97cca..964c81a6c424 100644
+--- a/pkgs/applications/editors/micro/default.nix
++++ b/pkgs/applications/editors/micro/default.nix
+@@ -2,21 +2,21 @@
+ 
+ buildGoModule rec {
+   pname = "micro";
+-  version = "2.0.11";
++  version = "2.0.12";
+ 
+   src = fetchFromGitHub {
+     owner = "zyedidia";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-3Rppi8UcAc4zdXOd81Y+sb5Psezx2TQsNw73WdPVMgE=";
++    hash = "sha256-L8yJE3rjNcx+1gawQ8urZcFfoQdO20E67mJQjWaVwVo=";
+   };
+ 
++  vendorHash = "sha256-h00s+xqepj+odKAgf54s35xMnnj3gtx5LWDOYFx5GY0=";
++
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   subPackages = [ "cmd/micro" ];
+ 
+-  vendorSha256 = "sha256-/bWIn5joZOTOtuAbljOc0NgBfjrFkbFZih+cPNHnS9w=";
+-
+   ldflags = let t = "github.com/zyedidia/micro/v2/internal"; in [
+     "-s"
+     "-w"
+@@ -34,7 +34,7 @@ buildGoModule rec {
+     install -Dm644 assets/micro-logo-mark.svg $out/share/icons/hicolor/scalable/apps/micro.svg
+   '';
+ 
+-  passthru.tests.expect = callPackage ./test-with-expect.nix {};
++  passthru.tests.expect = callPackage ./test-with-expect.nix { };
+ 
+   meta = with lib; {
+     homepage = "https://micro-editor.github.io";
