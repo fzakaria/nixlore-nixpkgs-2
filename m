@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] openexr_3: 3.1.10 -> 3.1.11
-Date: Thu, 07 Sep 2023 12:47:54 +0000
-Message-ID: <253854.patch.cbef76ec1124@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] Merge staging-next into staging
+Date: Thu, 07 Sep 2023 12:47:55 +0000
+Message-ID: <253854.patch.851609c6824f@nixpkgs.nixlore.dev>
 In-Reply-To: <253854@nixpkgs.nixlore.dev>
 References: <253854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/cbef76ec11247fe2d0d412cf2dfdeb0c98f4e70a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/851609c6824fd149704960f169b02b8aa94c59f4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openexr/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/openexr/3.nix b/pkgs/development/libraries/openexr/3.nix
-index 1bd8e63d37f9..8e3dcc7cdb73 100644
---- a/pkgs/development/libraries/openexr/3.nix
-+++ b/pkgs/development/libraries/openexr/3.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openexr";
--  version = "3.1.10";
-+  version = "3.1.11";
- 
-   src = fetchFromGitHub {
-     owner = "AcademySoftwareFoundation";
-     repo = "openexr";
-     rev = "v${version}";
--    sha256 = "sha256-8oV7Himk9AS2e2Z3OREE7KQgFIUysXwATlUN51dDe5M=";
-+    sha256 = "sha256-xW/BmMtEYHiLk8kLZFXYE809jL/uAnCzkINugqJ8Iig=";
-   };
- 
-   outputs = [ "bin" "dev" "out" "doc" ];
+[nixlore: commit 851609c6824fd149704960f169b02b8aa94c59f4 is a merge and has no patch of its own.]
