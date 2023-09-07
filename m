@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Simon-Laux" <Simon-Laux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20230902035830 -> 20230905081311
-Date: Thu, 07 Sep 2023 19:59:04 +0000
-Message-ID: <253873.merged.1694116744@nixpkgs.nixlore.dev>
-In-Reply-To: <253873@nixpkgs.nixlore.dev>
-References: <253873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deltachat-desktop: 1.40.1 -> 1.40.2
+Date: Thu, 07 Sep 2023 20:11:41 +0000
+Message-ID: <253888.c1710712046@nixpkgs.nixlore.dev>
+In-Reply-To: <253888@nixpkgs.nixlore.dev>
+References: <253888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253873
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253888#issuecomment-1710712046
+X-GitHub-Login: Simon-Laux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7d1d1e93250641a551c003177152d9d0d7667ba.
+I messed up the tagging, you should use https://github.com/deltachat/deltachat-desktop/releases/tag/v1.40.2-fixed-tag instead otherwise the app will still show "1.40.1" as it's version.
