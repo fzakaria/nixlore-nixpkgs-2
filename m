@@ -1,22 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] translatelocally: init at unstable-2023-08-25
-Date: Thu, 07 Sep 2023 09:04:35 +0000
-Message-ID: <251051.rc1318313635@nixpkgs.nixlore.dev>
-In-Reply-To: <251051.rc1318294789@nixpkgs.nixlore.dev>
-References: <251051@nixpkgs.nixlore.dev> <251051.rc1318294789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpfr: 4.2.0 -> 4.2.1
+Date: Thu, 07 Sep 2023 12:22:59 +0000
+Message-ID: <250747.merged.1694089379@nixpkgs.nixlore.dev>
+In-Reply-To: <250747@nixpkgs.nixlore.dev>
+References: <250747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251051#discussion_r1318313635
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250747
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13932,6 +13932,8 @@ with pkgs;
->  
->    transifex-cli = callPackage ../applications/misc/transifex-cli { };
->  
-> +  translateLocally = callPackage ../applications/misc/translateLocally { };
-
-Renamed and amended+squashed.
+Merged into staging as 930e7862d3d05702ddf05874c5d8f748d679ef67.
