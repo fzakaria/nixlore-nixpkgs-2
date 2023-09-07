@@ -1,20 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python311Packages.aiowaqi: init at 1.1.0
-Date: Thu, 07 Sep 2023 13:33:53 +0000
-Message-ID: <253858.c1710162996@nixpkgs.nixlore.dev>
-In-Reply-To: <253858@nixpkgs.nixlore.dev>
-References: <253858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-loki,promtail: 2.8.4 -> 2.9.0
+Date: Thu, 07 Sep 2023 13:37:01 +0000
+Message-ID: <253840.r1615458575@nixpkgs.nixlore.dev>
+In-Reply-To: <253840@nixpkgs.nixlore.dev>
+References: <253840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253858#issuecomment-1710162996
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253840#pullrequestreview-1615458575
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253858` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+changelog: https://github.com/grafana/loki/blob/v2.9.0/CHANGELOG.md
+diff: https://github.com/grafana/loki/compare/v2.8.4...v2.9.0
 
-- python311Packages.aiowaqi
-- python311Packages.aiowaqi.dist
+Thanks!
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
