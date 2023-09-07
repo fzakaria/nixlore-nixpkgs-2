@@ -1,30 +1,23 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/attrsets: Add more ways to map over/to attrsets
-Date: Thu, 10 Aug 2023 01:13:09 +0000
-Message-ID: <197004.rc1289414357@nixpkgs.nixlore.dev>
-In-Reply-To: <197004.rc1278591220@nixpkgs.nixlore.dev>
-References: <197004@nixpkgs.nixlore.dev> <197004.rc1278591220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nginx: acme-related improvements migrated from sources linked in PR description.
+Date: Thu, 07 Sep 2023 01:16:43 +0000
+Message-ID: <196939.rc1317971484@nixpkgs.nixlore.dev>
+In-Reply-To: <196939.patch.3d457386bc18@nixpkgs.nixlore.dev>
+References: <196939@nixpkgs.nixlore.dev> <196939.patch.3d457386bc18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197004#discussion_r1289414357
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196939#discussion_r1317971484
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -518,6 +518,27 @@ rec {
-> [...]
-> +  imapAttrs = f: set:
-> +    listToAttrs (imap0 (i: attr: nameValuePair attr (f i attr set.${attr})) (attrNames set));
-> +
-> +  /* Like mapAttrs', but additionally taking a variable that
-> +     will be automatically incremented, starting from 0.
-> +
-> +     Example:
-> +       imapAttrs' (i: name: value: nameValuePair "${name}${toString i}" value + i)
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -275,16 +275,23 @@ let
+>          redirectListen = filter (x: !x.ssl) defaultListen;
+>  
+>          acmeLocation = optionalString (vhost.enableACME || vhost.useACMEHost != null) ''
+> +          # Hide /acme-challenge subdirectory and return 404 on all requests.
+> +          # It is somewhat more secure than letting Nginx return 403.
 
-they apply f in different places, see the examples:
-
-`imapAttrs` has a built in nameValuePair, calling f on just the value, you can't change the names from the input attrset.
-`imapAttrs'` wants a function that provides a nameValuePair, so you can modify both the name and the value of the input attrset.
+Please put the reason for why this is more secure.
