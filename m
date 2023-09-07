@@ -1,40 +1,43 @@
-From: "sebastianblunt" <sebastianblunt@users.noreply.github.com>
+From: "Sebastian Blunt" <nix@sebastianblunt.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geolite-legacy: 20220621 -> 20230901
-Date: Thu, 07 Sep 2023 09:10:51 +0000
-Message-ID: <253824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geolite-legacy: 20220621 -> 20230901
+Date: Thu, 07 Sep 2023 09:10:52 +0000
+Message-ID: <253824.patch.e764124b1191@nixpkgs.nixlore.dev>
+In-Reply-To: <253824@nixpkgs.nixlore.dev>
+References: <253824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253824/commits/e764124b1191fa63999276e0de74cbd4970c4052
 X-GitHub-Login: sebastianblunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates geolite-legacy to the latest version.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253824
-base-commit: d8a8548210a9cbcd7dc6114f039df38f58d280a7
+ pkgs/data/misc/geolite-legacy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/misc/geolite-legacy/default.nix b/pkgs/data/misc/geolite-legacy/default.nix
+index 91b3a61aec32..54b9c6d27e92 100644
+--- a/pkgs/data/misc/geolite-legacy/default.nix
++++ b/pkgs/data/misc/geolite-legacy/default.nix
+@@ -2,17 +2,17 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "geolite-legacy";
+-  version = "20220621";
++  version = "20230901";
+ 
+   # We use Arch Linux package as a snapshot, because upstream database is updated in-place.
+   geoip = fetchurl {
+     url = "https://archive.archlinux.org/packages/g/geoip-database/geoip-database-${version}-1-any.pkg.tar.zst";
+-    sha256 = "sha256-dmj3EtdAYVBcRnmHGNjBVyDQIKtVoubNs07zYVH9HVM=";
++    sha256 = "sha256-H6tv0OEf04TvbhbWsm5vwq+lBj4GSyOezd258VOT8yQ=";
+   };
+ 
+   extra = fetchurl {
+     url = "https://archive.archlinux.org/packages/g/geoip-database-extra/geoip-database-extra-${version}-1-any.pkg.tar.zst";
+-    sha256 = "sha256-jViHQ+w9SEqFCbWf4KtNiTdWXT0RuCTjZ9dus0a3F0k=";
++    sha256 = "sha256-Zb5m5TLJ1vcPKypZ3NliaL9oluz97ukTVGlOehuzyPU=";
+   };
+ 
+   nativeBuildInputs = [ zstd ];
