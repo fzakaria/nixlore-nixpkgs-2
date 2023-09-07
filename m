@@ -1,41 +1,40 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_012/100]_libxml2:_2.11.4_=E2=86=92_2.11.5?=
-Date: Thu, 07 Sep 2023 12:47:47 +0000
-Message-ID: <253854.patch.3a4ca00c848d@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] libinput: 1.23.0 -> 1.24.0
+Date: Thu, 07 Sep 2023 12:47:48 +0000
+Message-ID: <253854.patch.d664c7a1d48a@nixpkgs.nixlore.dev>
 In-Reply-To: <253854@nixpkgs.nixlore.dev>
 References: <253854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/3a4ca00c848d68e5558975f4d0e5c4e347fca623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854/commits/d664c7a1d48ad00849af85ae393aaca6af9b7b0d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libxml2/-/compare/v2.11.4...v2.11.5
 ---
- pkgs/development/libraries/libxml2/default.nix | 4 ++--
+ pkgs/development/libraries/libinput/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index d670f8e96984..77a01951ab70 100644
---- a/pkgs/development/libraries/libxml2/default.nix
-+++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -34,7 +34,7 @@ in
- let
- libxml = stdenv.mkDerivation rec {
-   pname = "libxml2";
--  version = "2.11.4";
-+  version = "2.11.5";
+diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
+index c8e9efdfa770..a159a1fb5f62 100644
+--- a/pkgs/development/libraries/libinput/default.nix
++++ b/pkgs/development/libraries/libinput/default.nix
+@@ -45,7 +45,7 @@ in
  
-   outputs = [ "bin" "dev" "out" "doc" ]
-     ++ lib.optional pythonSupport "py"
-@@ -43,7 +43,7 @@ libxml = stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+   pname = "libinput";
+-  version = "1.23.0";
++  version = "1.24.0";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/libxml2/${lib.versions.majorMinor version}/libxml2-${version}.tar.xz";
--    sha256 = "c34df4qz8TlynKE6JJT9F78w3bS3pCfPM2JSyrV/V/c=";
-+    sha256 = "NyeweMNg7Gn6hp3hS9b3XX7o02mHsHHmko1HIKKN86Y=";
+   outputs = [ "bin" "out" "dev" ];
+ 
+@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
+     owner = "libinput";
+     repo = "libinput";
+     rev = version;
+-    sha256 = "7Wxriy1fVsfAhcfhOhuvLehhmQYrQ2IgZTK53bt12HI=";
++    sha256 = "sha256-gTcgEZ7cs4jq8w5Genxtio9nVFy7y3n0nNXJ6SVtYHY=";
    };
  
-   strictDeps = true;
+   patches = [
