@@ -1,106 +1,100 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/25] python311Packages.aioruckus: init at 0.34
-Date: Thu, 07 Sep 2023 10:33:11 +0000
-Message-ID: <253832.patch.c1985b815f3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/25] python311Packages.aiowaqi: init at 1.1.0
+Date: Thu, 07 Sep 2023 10:33:12 +0000
+Message-ID: <253832.patch.f2e1a4b0cdab@nixpkgs.nixlore.dev>
 In-Reply-To: <253832@nixpkgs.nixlore.dev>
 References: <253832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253832/commits/c1985b815f3ac2cb411567a184beb6fd73ab442f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253832/commits/f2e1a4b0cdab05a2744a3e44ee1675f077167b9c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/joostlek/python-waqi
 ---
- .../python-modules/aioruckus/default.nix      | 67 +++++++++++++++++++
+ .../python-modules/aiowaqi/default.nix        | 60 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/development/python-modules/aioruckus/default.nix
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiowaqi/default.nix
 
-diff --git a/pkgs/development/python-modules/aioruckus/default.nix b/pkgs/development/python-modules/aioruckus/default.nix
+diff --git a/pkgs/development/python-modules/aiowaqi/default.nix b/pkgs/development/python-modules/aiowaqi/default.nix
 new file mode 100644
-index 000000000000..a3d77994f432
+index 000000000000..ba2d16c7e3e9
 --- /dev/null
-+++ b/pkgs/development/python-modules/aioruckus/default.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/development/python-modules/aiowaqi/default.nix
+@@ -0,0 +1,60 @@
 +{ lib
 +, aiohttp
++, aresponses
 +, buildPythonPackage
 +, fetchFromGitHub
++, poetry-core
 +, pytest-asyncio
 +, pytestCheckHook
 +, pythonOlder
-+, setuptools
-+, wheel
-+, xmltodict
++, syrupy
++, yarl
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aioruckus";
-+  version = "0.34";
++  pname = "aiowaqi";
++  version = "1.1.0";
 +  format = "pyproject";
 +
-+  disabled = pythonOlder "3.10";
++  disabled = pythonOlder "3.11";
 +
 +  src = fetchFromGitHub {
-+    owner = "ms264556";
-+    repo = "aioruckus";
++    owner = "joostlek";
++    repo = "python-waqi";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-SPj1w1jAJFBsWj1+N8srAbvlh+yB3ZTT7aDcZTnmUto=";
++    hash = "sha256-CQCF59Tp0VE7PNHPdVzzZegLUNDkslzKapELDjZn1k4=";
 +  };
 +
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
-+      --replace "setuptools>=68.1" "setuptools"
++      --replace "--cov" ""
 +  '';
 +
 +  nativeBuildInputs = [
-+    setuptools
-+    wheel
++    poetry-core
 +  ];
 +
 +  propagatedBuildInputs = [
 +    aiohttp
-+    xmltodict
-+  ];
-+
-+  pythonImportsCheck = [
-+    "aioruckus"
++    yarl
 +  ];
 +
 +  nativeCheckInputs = [
++    aresponses
 +    pytest-asyncio
 +    pytestCheckHook
++    syrupy
 +  ];
 +
-+  disabledTests = [
-+    # these require a local ruckus device
-+    "test_ap_info"
-+    "test_authentication_error"
-+    "test_connect_success"
-+    "test_current_active_clients"
-+    "test_mesh_info"
-+    "test_system_info"
++  pythonImportsCheck = [
++    "aiowaqi"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python client for Ruckus Unleashed and Ruckus ZoneDirector";
-+    homepage = "https://github.com/ms264556/aioruckus";
-+    license = licenses.bsd0;
++    description = "Module to interact with the WAQI API";
++    homepage = "https://github.com/joostlek/python-waqi";
++    changelog = "https://github.com/joostlek/python-waqi/releases/tag/v${version}";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 120aa81c96ed..ce9c0e6a0371 100644
+index ce9c0e6a0371..d944f1c7c959 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -346,6 +346,8 @@ self: super: with self; {
+@@ -402,6 +402,8 @@ self: super: with self; {
  
-   aiortm = callPackage ../development/python-modules/aiortm { };
+   aiowatttime = callPackage ../development/python-modules/aiowatttime { };
  
-+  aioruckus = callPackage ../development/python-modules/aioruckus { };
++  aiowaqi = callPackage ../development/python-modules/aiowaqi { };
 +
-   aiorun = callPackage ../development/python-modules/aiorun { };
+   aioweenect = callPackage ../development/python-modules/aioweenect { };
  
-   aioruuvigateway = callPackage ../development/python-modules/aioruuvigateway { };
+   aiowebostv = callPackage ../development/python-modules/aiowebostv { };
