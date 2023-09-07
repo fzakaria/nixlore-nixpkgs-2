@@ -1,29 +1,26 @@
-From: "e-minguez" <e-minguez@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: jinja2-cli
-Date: Thu, 07 Sep 2023 14:29:43 +0000
-Message-ID: <253866@nixpkgs.nixlore.dev>
+Subject: cudaPackages: no split-output overrides
+Date: Thu, 07 Sep 2023 14:29:53 +0000
+Message-ID: <253867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253866
-X-GitHub-Login: e-minguez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253867
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+### Describe the bug
 
-A CLI interface to Jinja2
+Taking `libcusolver` as an example, which has a dependency on `libcublas` (and from CUDA 12.1 onwards, `libcusparse`):
 
-**Metadata**
+https://github.com/NixOS/nixpkgs/blob/c1ad2e74a2bea3f2a83f1b188d0ac8e9673cb74c/pkgs/development/compilers/cudatoolkit/redist/overrides.nix#L28-L39
 
-* homepage URL: https://github.com/mattrobenolt/jinja2-cli
-* source URL: https://github.com/mattrobenolt/jinja2-cli
-* license: bsd2
-* platforms: unix, linux, darwin
+While the override adds the dependency on the library, it does so in a way that adds the dependency to *every* output. In reality, the dependency should only be injected into the `lib` output (which would propagate to `out`, a dependent of `lib`).
 
-** Other info **
+This creates unnecessary closure bloat.
 
-This was closed https://github.com/NixOS/nixpkgs/pull/178911
+@NixOS/cuda-maintainers
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/253866
+GitHub: https://github.com/NixOS/nixpkgs/issues/253867
