@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "knl" <knl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.reolink-aio: 0.7.8 -> 0.7.9
-Date: Thu, 07 Sep 2023 11:01:04 +0000
-Message-ID: <253486.closed.1694084464@nixpkgs.nixlore.dev>
-In-Reply-To: <253486@nixpkgs.nixlore.dev>
-References: <253486@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: emacs29-macport
+Date: Thu, 07 Sep 2023 11:08:16 +0000
+Message-ID: <253502.c1709957840@nixpkgs.nixlore.dev>
+In-Reply-To: <253502@nixpkgs.nixlore.dev>
+References: <253502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253486
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253502#issuecomment-1709957840
+X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@wegank I think the issue we're concerned about is still not fixed. `Info.plist` is missing and `emacs{28,29}-macport` is incorrectly built.
