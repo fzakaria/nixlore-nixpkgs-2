@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_20: 20.5.1 -> 20.6.0
-Date: Thu, 07 Sep 2023 11:11:54 +0000
-Message-ID: <253829.merged.1694085114@nixpkgs.nixlore.dev>
-In-Reply-To: <253829@nixpkgs.nixlore.dev>
-References: <253829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.4.7-zen1 -> 6.5.2-zen1; linuxKernel.kernels.linux_lqx: 6.4.7-lqx1 -> 6.4.14-lqx1
+Date: Thu, 07 Sep 2023 11:17:50 +0000
+Message-ID: <253719.c1709970577@nixpkgs.nixlore.dev>
+In-Reply-To: <253719@nixpkgs.nixlore.dev>
+References: <253719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253829
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253719#issuecomment-1709970577
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b46d1ee5f43ee220f3381206001f424068465e00.
+That means everything is good?
