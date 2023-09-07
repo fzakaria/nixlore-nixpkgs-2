@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clusterctl: 1.5.0 -> 1.5.1
-Date: Thu, 07 Sep 2023 04:36:13 +0000
-Message-ID: <253781.patch.d168d67027fa@nixpkgs.nixlore.dev>
-In-Reply-To: <253781@nixpkgs.nixlore.dev>
-References: <253781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] tests.cc-wrapper: run on more compilers
+Date: Thu, 07 Sep 2023 04:36:19 +0000
+Message-ID: <253752.rc1318072431@nixpkgs.nixlore.dev>
+In-Reply-To: <253752.patch.2d15039387a2@nixpkgs.nixlore.dev>
+References: <253752@nixpkgs.nixlore.dev> <253752.patch.2d15039387a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253781/commits/d168d67027fae056dfe1b1871281d22fa8635aee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253752#discussion_r1318072431
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/clusterctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
 
-diff --git a/pkgs/applications/networking/cluster/clusterctl/default.nix b/pkgs/applications/networking/cluster/clusterctl/default.nix
-index 9e89ebee618a..2f8e7cf0a7c4 100644
---- a/pkgs/applications/networking/cluster/clusterctl/default.nix
-+++ b/pkgs/applications/networking/cluster/clusterctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "clusterctl";
--  version = "1.5.0";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = "cluster-api";
-     rev = "v${version}";
--    hash = "sha256-rbKPI5hG7R6mRILuvY9BoRDvosw3txFs2q696abrpjY=";
-+    hash = "sha256-yzk2zIk3igi7xlOi8RlGsthxy/M051SsiLi2v0gMWYk=";
-   };
- 
--  vendorHash = "sha256-t494o9orCVva81v7t0HfKkL8H3cr26scyFSeYZQyqcM=";
-+  vendorHash = "sha256-FUimSBMZI4BDtNKnlzmxe2HiL7MGIUh7SFC2dwWYT3I=";
- 
-   subPackages = [ "cmd/clusterctl" ];
- 
+`tests.cc-wrapper.gcc49Stdenv` fails with
+
+```
+cc-wrapper-test-gcc> checking whether sanitizers are fully functional...
+cc-wrapper-test-gcc> In file included from /nix/store/3c3vrabg4yy87y4qx8zsy5x2vdg132j5-sanitizers.c:1:0:
+cc-wrapper-test-gcc> /nix/store/ix23ggz0k9vrhbl6ig7bwqcgf396rwmx-gcc-4.9.4/lib/gcc/x86_64-unknown-linux-gnu/4.9.4/include/sanitizer/asan_interface.h:53:3: error: unknown type name 'bool'
+cc-wrapper-test-gcc>    bool __asan_address_is_poisoned(void const volatile *addr);
+cc-wrapper-test-gcc>    ^
+cc-wrapper-test-gcc> /nix/store/ix23ggz0k9vrhbl6ig7bwqcgf396rwmx-gcc-4.9.4/lib/gcc/x86_64-unknown-linux-gnu/4.9.4/include/sanitizer/asan_interface.h:66:40: error: unknown type name 'bool'
+cc-wrapper-test-gcc>                             void *addr, bool is_write, size_t access_size);
+cc-wrapper-test-gcc>                                         ^
+cc-wrapper-test-gcc> /nix/store/ix23ggz0k9vrhbl6ig7bwqcgf396rwmx-gcc-4.9.4/lib/gcc/x86_64-unknown-linux-gnu/4.9.4/include/sanitizer/asan_interface.h:88:3: error: unknown type name 'bool'
+cc-wrapper-test-gcc>    bool __asan_symbolize(const void *pc, char *out_buffer,
+cc-wrapper-test-gcc>    ^
+cc-wrapper-test-gcc> /nix/store/ix23ggz0k9vrhbl6ig7bwqcgf396rwmx-gcc-4.9.4/lib/gcc/x86_64-unknown-linux-gnu/4.9.4/include/sanitizer/asan_interface.h:98:3: error: unknown type name 'bool'
+cc-wrapper-test-gcc>    bool __asan_get_ownership(const void *p);
+cc-wrapper-test-gcc>    ^
+```
