@@ -1,19 +1,17 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clusterctl: 1.5.0 -> 1.5.1
-Date: Thu, 07 Sep 2023 05:11:35 +0000
-Message-ID: <253781.r1614589921@nixpkgs.nixlore.dev>
-In-Reply-To: <253781@nixpkgs.nixlore.dev>
-References: <253781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-esr-102-unwrapped: remove
+Date: Thu, 07 Sep 2023 05:17:04 +0000
+Message-ID: <253739.r1614594086@nixpkgs.nixlore.dev>
+In-Reply-To: <253739@nixpkgs.nixlore.dev>
+References: <253739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253781#pullrequestreview-1614589921
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253739#pullrequestreview-1614594086
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff LGTM
-
-Reviewed-by: qjoly <qjoly@users.noreply.github.com>
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
