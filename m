@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard: disable autoupdate
-Date: Thu, 07 Sep 2023 19:19:35 +0000
-Message-ID: <253669.merged.1694114375@nixpkgs.nixlore.dev>
-In-Reply-To: <253669@nixpkgs.nixlore.dev>
-References: <253669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.4.29 -> 2.4.30
+Date: Thu, 07 Sep 2023 19:33:58 +0000
+Message-ID: <253897.c1710672085@nixpkgs.nixlore.dev>
+In-Reply-To: <253897@nixpkgs.nixlore.dev>
+References: <253897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253669
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253897#issuecomment-1710672085
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f3492cf125ca44e87d0561236324ac89545c5e3.
+Result of `nixpkgs-review pr 253897` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- checkov
+- checkov.dist
