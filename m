@@ -1,113 +1,106 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/25] python311Packages.universal-silabs-flasher: init at 0.0.13
-Date: Thu, 07 Sep 2023 10:33:10 +0000
-Message-ID: <253832.patch.ee9e52a52ea4@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/25] python311Packages.aioruckus: init at 0.34
+Date: Thu, 07 Sep 2023 10:33:11 +0000
+Message-ID: <253832.patch.c1985b815f3a@nixpkgs.nixlore.dev>
 In-Reply-To: <253832@nixpkgs.nixlore.dev>
 References: <253832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253832/commits/ee9e52a52ea4b1987ea03f7217c3e65b6e616c1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253832/commits/c1985b815f3ac2cb411567a184beb6fd73ab442f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NabuCasa/universal-silabs-flasher
 ---
- .../universal-silabs-flasher/default.nix      | 73 +++++++++++++++++++
+ .../python-modules/aioruckus/default.nix      | 67 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/development/python-modules/universal-silabs-flasher/default.nix
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aioruckus/default.nix
 
-diff --git a/pkgs/development/python-modules/universal-silabs-flasher/default.nix b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
+diff --git a/pkgs/development/python-modules/aioruckus/default.nix b/pkgs/development/python-modules/aioruckus/default.nix
 new file mode 100644
-index 000000000000..348fa01ffbe1
+index 000000000000..a3d77994f432
 --- /dev/null
-+++ b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-@@ -0,0 +1,73 @@
++++ b/pkgs/development/python-modules/aioruckus/default.nix
+@@ -0,0 +1,67 @@
 +{ lib
-+, stdenv
++, aiohttp
 +, buildPythonPackage
 +, fetchFromGitHub
-+
-+# build-system
-+, setuptools
-+, setuptools-git-versioning
-+, wheel
-+
-+# dependencies
-+, async-timeout
-+, bellows
-+, click
-+, coloredlogs
-+, crc
-+, libgpiod
-+, typing-extensions
-+, zigpy
-+
-+# tests
-+, pytestCheckHook
 +, pytest-asyncio
-+, pytest-mock
-+, pytest-timeout
++, pytestCheckHook
++, pythonOlder
++, setuptools
++, wheel
++, xmltodict
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "universal-silabs-flasher";
-+  version = "0.0.13";
++  pname = "aioruckus";
++  version = "0.34";
 +  format = "pyproject";
 +
++  disabled = pythonOlder "3.10";
++
 +  src = fetchFromGitHub {
-+    owner = "NabuCasa";
-+    repo = "universal-silabs-flasher";
-+    rev = "v${version}";
-+    hash = "sha256-qiaDPCnVb6JQ2fZRFK+QF4o8K2UbIWGNKl5oo6MQUW0=";
++    owner = "ms264556";
++    repo = "aioruckus";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-SPj1w1jAJFBsWj1+N8srAbvlh+yB3ZTT7aDcZTnmUto=";
 +  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "setuptools>=68.1" "setuptools"
++  '';
 +
 +  nativeBuildInputs = [
 +    setuptools
-+    setuptools-git-versioning
 +    wheel
 +  ];
 +
 +  propagatedBuildInputs = [
-+    async-timeout
-+    bellows
-+    click
-+    coloredlogs
-+    crc
-+    typing-extensions
-+    zigpy
-+  ] ++ lib.optionals (stdenv.hostPlatform.isLinux) [
-+    libgpiod
++    aiohttp
++    xmltodict
++  ];
++
++  pythonImportsCheck = [
++    "aioruckus"
 +  ];
 +
 +  nativeCheckInputs = [
-+    pytestCheckHook
 +    pytest-asyncio
-+    pytest-mock
-+    pytest-timeout
++    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "universal_silabs_flasher" ];
++  disabledTests = [
++    # these require a local ruckus device
++    "test_ap_info"
++    "test_authentication_error"
++    "test_connect_success"
++    "test_current_active_clients"
++    "test_mesh_info"
++    "test_system_info"
++  ];
 +
 +  meta = with lib; {
-+    description = "Flashes Silicon Labs radios running EmberZNet or CPC multi-pan firmware";
-+    homepage = "https://github.com/NabuCasa/universal-silabs-flasher";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ hexa ];
++    description = "Python client for Ruckus Unleashed and Ruckus ZoneDirector";
++    homepage = "https://github.com/ms264556/aioruckus";
++    license = licenses.bsd0;
++    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 94b3934988e1..120aa81c96ed 100644
+index 120aa81c96ed..ce9c0e6a0371 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13386,6 +13386,8 @@ self: super: with self; {
+@@ -346,6 +346,8 @@ self: super: with self; {
  
-   universal-pathlib = callPackage ../development/python-modules/universal-pathlib { };
+   aiortm = callPackage ../development/python-modules/aiortm { };
  
-+  universal-silabs-flasher = callPackage ../development/python-modules/universal-silabs-flasher { };
++  aioruckus = callPackage ../development/python-modules/aioruckus { };
 +
-   unpaddedbase64 = callPackage ../development/python-modules/unpaddedbase64 { };
+   aiorun = callPackage ../development/python-modules/aiorun { };
  
-   unrardll = callPackage ../development/python-modules/unrardll { };
+   aioruuvigateway = callPackage ../development/python-modules/aioruuvigateway { };
