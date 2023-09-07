@@ -1,15 +1,16 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jack-example-tools: init at 4
-Date: Thu, 07 Sep 2023 13:25:35 +0000
-Message-ID: <253299.c1710148706@nixpkgs.nixlore.dev>
-In-Reply-To: <253299@nixpkgs.nixlore.dev>
-References: <253299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] anbox: unbreak
+Date: Thu, 07 Sep 2023 13:42:31 +0000
+Message-ID: <253146.c1710177035@nixpkgs.nixlore.dev>
+In-Reply-To: <253146@nixpkgs.nixlore.dev>
+References: <253146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253299#issuecomment-1710148706
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253146#issuecomment-1710177035
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the first version of this PR also removed some unnecessary dependencies from jack2/libjack2. that bit would've caused a mass rebuild and we removed it for that same reason, so only the package addition remains.
+Yeah, I wanted to mention this as well.
+This PR has been merged despite a [failing ofborg `aarch64-linux` ci check](https://github.com/NixOS/nixpkgs/runs/16499942790).
