@@ -1,18 +1,18 @@
-From: "traxys" <traxys@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] djlint: init at 1.32.1
-Date: Thu, 07 Sep 2023 17:34:22 +0000
-Message-ID: <250175.c1710538311@nixpkgs.nixlore.dev>
+Date: Thu, 07 Sep 2023 19:13:29 +0000
+Message-ID: <250175.c1710649940@nixpkgs.nixlore.dev>
 In-Reply-To: <250175@nixpkgs.nixlore.dev>
 References: <250175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250175#issuecomment-1710538311
-X-GitHub-Login: traxys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250175#issuecomment-1710649940
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250175` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 250175` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   14 packages built:
 
