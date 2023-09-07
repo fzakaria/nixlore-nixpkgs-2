@@ -1,42 +1,69 @@
-From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
+From: "Anomalocaridid" <29845794+Anomalocaridid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nnn: add plugins, quitcd, and pcre and extra make flags build options
-Date: Thu, 07 Sep 2023 02:44:30 +0000
-Message-ID: <253767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nnn: add plugins, quitcd, and pcre and extra make flags build options
+Date: Thu, 07 Sep 2023 02:44:31 +0000
+Message-ID: <253767.patch.5049680bc864@nixpkgs.nixlore.dev>
+In-Reply-To: <253767@nixpkgs.nixlore.dev>
+References: <253767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253767/commits/5049680bc864c579f7b5c854ab642b34a2783036
 X-GitHub-Login: Anomalocaridid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Install plugins and quitcd scripts alongside nnn. (Resolves #99822)
-- Add option to build nnn with PCRE regex instead of POSIX regex.
-- Add option to add extra make flags to build nnn with.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253767
-base-commit: 0974af1058439bcb2d17eac0f2c43ab88c213ff2
+ pkgs/applications/file-managers/nnn/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/file-managers/nnn/default.nix b/pkgs/applications/file-managers/nnn/default.nix
+index 6b7e8f9c6421..af4064abbec1 100644
+--- a/pkgs/applications/file-managers/nnn/default.nix
++++ b/pkgs/applications/file-managers/nnn/default.nix
+@@ -10,11 +10,14 @@
+ , readline
+ , which
+ , musl-fts
++, pcre
+   # options
+ , conf ? null
+ , withIcons ? false
+ , withNerdIcons ? false
+ , withEmojis ? false
++, withPcre ? false
++, extraMakeFlags ? [ ]
+ }:
+ 
+ # Mutually exclusive options
+@@ -44,7 +47,9 @@ stdenv.mkDerivation (finalAttrs: {
+   preBuild = lib.optionalString (conf != null) "cp ${finalAttrs.configFile} src/nnn.h";
+ 
+   nativeBuildInputs = [ installShellFiles makeWrapper pkg-config ];
+-  buildInputs = [ readline ncurses ] ++ lib.optional stdenv.hostPlatform.isMusl musl-fts;
++  buildInputs = [ readline ncurses ]
++    ++ lib.optional stdenv.hostPlatform.isMusl musl-fts
++    ++ lib.optional withPcre pcre;
+ 
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isMusl "-I${musl-fts}/include";
+   NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isMusl "-lfts";
+@@ -52,7 +57,9 @@ stdenv.mkDerivation (finalAttrs: {
+   makeFlags = [ "PREFIX=$(out)" ]
+     ++ lib.optionals withIcons [ "O_ICONS=1" ]
+     ++ lib.optionals withNerdIcons [ "O_NERD=1" ]
+-    ++ lib.optionals withEmojis [ "O_EMOJI=1" ];
++    ++ lib.optionals withEmojis [ "O_EMOJI=1" ]
++    ++ lib.optionals withPcre [ "O_PCRE=1" ]
++    ++ extraMakeFlags;
+ 
+   binPath = lib.makeBinPath [ file which ];
+ 
+@@ -63,6 +70,9 @@ stdenv.mkDerivation (finalAttrs: {
+     installShellCompletion --fish misc/auto-completion/fish/nnn.fish
+     installShellCompletion --zsh misc/auto-completion/zsh/_nnn
+ 
++    cp -r plugins $out/share
++    cp -r misc/quitcd $out/share/quitcd
++
+     wrapProgram $out/bin/nnn --prefix PATH : "$binPath"
+   '';
+ 
