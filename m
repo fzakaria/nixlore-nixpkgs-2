@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pytimeparse2: init at 1.7.1 python3Packages.mysql-connector: 8.0.29 -> 8.0.33 sqlite3-to-mysql: 1.4.19 -> 2.0.3
-Date: Wed, 06 Sep 2023 23:47:06 +0000
-Message-ID: <252135.merged.1694044026@nixpkgs.nixlore.dev>
-In-Reply-To: <252135@nixpkgs.nixlore.dev>
-References: <252135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] beeper: init at 3.71.16
+Date: Thu, 07 Sep 2023 00:43:37 +0000
+Message-ID: <252285.merged.1694047417@nixpkgs.nixlore.dev>
+In-Reply-To: <252285@nixpkgs.nixlore.dev>
+References: <252285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252285
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32ac384ded1615c88563b597fd3ae1e0d76c8997.
+Merged into release-23.05 as aa3b30aa0e239d7166c31d0b9f18f5fbf9b80638.
