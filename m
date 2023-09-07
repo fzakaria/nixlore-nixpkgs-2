@@ -1,19 +1,23 @@
-From: "multivac61" <multivac61@users.noreply.github.com>
+From: "tanneberger" <tanneberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: JUCE
-Date: Thu, 07 Sep 2023 08:07:07 +0000
-Message-ID: <252737.c1709671359@nixpkgs.nixlore.dev>
-In-Reply-To: <252737@nixpkgs.nixlore.dev>
-References: <252737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Listmonk fixing wrong types
+Date: Thu, 07 Sep 2023 10:51:45 +0000
+Message-ID: <253000.rc1318432370@nixpkgs.nixlore.dev>
+In-Reply-To: <253000.rc1317712804@nixpkgs.nixlore.dev>
+References: <253000@nixpkgs.nixlore.dev> <253000.rc1317712804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252737#issuecomment-1709671359
-X-GitHub-Login: multivac61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253000#discussion_r1318432370
+X-GitHub-Login: tanneberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Super cool @kashw2!
+> diff --git a/nixos/modules/services/mail/listmonk.nix b/nixos/modules/services/mail/listmonk.nix
+> @@ -54,7 +54,7 @@ let
+>  
+>        smtp = mkOption {
+>          type = listOf (submodule {
+> -          freeformType = with types; attrsOf (oneOf [ str int bool ]);
+> +          freeformType = with types; attrs;
 
-Having the [Projucer](https://github.com/juce-framework/JUCE#the-projucer)  (optional executable to bootstrap JUCE projects) and DemoRunner executable available would be very nice. [Here is the build step for the DemoRunner](https://github.com/juce-framework/JUCE#building-examples). 
-
-Will the derivation also expose the library headers when developing using the JUCE application framework?
+done
