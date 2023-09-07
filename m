@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dvc: 3.17.0 -> 3.18.0
-Date: Thu, 07 Sep 2023 10:02:03 +0000
-Message-ID: <253808.merged.1694080923@nixpkgs.nixlore.dev>
-In-Reply-To: <253808@nixpkgs.nixlore.dev>
-References: <253808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.4.27 -> 2.4.29
+Date: Thu, 07 Sep 2023 10:02:16 +0000
+Message-ID: <253807.merged.1694080936@nixpkgs.nixlore.dev>
+In-Reply-To: <253807@nixpkgs.nixlore.dev>
+References: <253807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253807
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0573ef37cfcde9471b4df8373c91bac8d33fbba.
+Merged into master as 2d6b26f7d93e9deba52004368b87598a81816b2f.
