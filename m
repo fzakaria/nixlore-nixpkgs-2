@@ -1,38 +1,19 @@
-From: "holyparzival" <holyparzival@gmail.com>
+From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.mpvacious: 0.23 -> 0.24
-Date: Thu, 07 Sep 2023 07:14:55 +0000
-Message-ID: <253799.patch.5014e83de1a1@nixpkgs.nixlore.dev>
-In-Reply-To: <253799@nixpkgs.nixlore.dev>
-References: <253799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jimtcl: Fix cross compilation and allow disable of SDL
+Date: Thu, 07 Sep 2023 07:23:23 +0000
+Message-ID: <253638.c1709612987@nixpkgs.nixlore.dev>
+In-Reply-To: <253638@nixpkgs.nixlore.dev>
+References: <253638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253799/commits/5014e83de1a11112e840703fd141a9aa28c54a8a
-X-GitHub-Login: HolyParzival
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253638#issuecomment-1709612987
+X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/scripts/mpvacious.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > The solution here is to add jimtcl to native build dependencies in case of cross compilation
+> 
+> we could use tcl instead. it has less dependencies and is deeper in the dependency graph. We could even add it unconditionally
 
-diff --git a/pkgs/applications/video/mpv/scripts/mpvacious.nix b/pkgs/applications/video/mpv/scripts/mpvacious.nix
-index 2ba2b80cbdcb..d2f2434fda11 100644
---- a/pkgs/applications/video/mpv/scripts/mpvacious.nix
-+++ b/pkgs/applications/video/mpv/scripts/mpvacious.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "mpvacious";
--  version = "0.23";
-+  version = "0.24";
- 
-   src = fetchFromGitHub {
-     owner = "Ajatt-Tools";
-     repo = "mpvacious";
-     rev = "v${version}";
--    sha256 = "sha256-b0JUT5Y0u/H9p5whuFTU8EgQnKzFCUR2HA9NO+mxe04=";
-+    sha256 = "sha256-o0YcoSI+4934HlyIoI5V1h/FalCe+6tXS8Lg6kXWjSg=";
-   };
- 
-   postPatch = ''
+That is a good idea... done.
