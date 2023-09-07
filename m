@@ -1,43 +1,75 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] epstool: 3.08 -> 3.09
-Date: Thu, 07 Sep 2023 00:40:58 +0000
-Message-ID: <253750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] epstool: 3.08 -> 3.09
+Date: Thu, 07 Sep 2023 00:40:59 +0000
+Message-ID: <253750.patch.cada87887538@nixpkgs.nixlore.dev>
+In-Reply-To: <253750@nixpkgs.nixlore.dev>
+References: <253750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253750/commits/cada87887538ad501b3a777723d38ed322e12627
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-change log na from upstream
-
-built and tested cli
-removed gcc patch as the application now compiles fine without it in 3.09
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253750
-base-commit: 037a0529fd0088e6de5e41a2fb2548985987701e
+ pkgs/tools/graphics/epstool/default.nix |  8 +++-----
+ pkgs/tools/graphics/epstool/gcc43.patch | 20 --------------------
+ 2 files changed, 3 insertions(+), 25 deletions(-)
+ delete mode 100644 pkgs/tools/graphics/epstool/gcc43.patch
+
+diff --git a/pkgs/tools/graphics/epstool/default.nix b/pkgs/tools/graphics/epstool/default.nix
+index 6910f458a17d..cdb1f75cb2c3 100644
+--- a/pkgs/tools/graphics/epstool/default.nix
++++ b/pkgs/tools/graphics/epstool/default.nix
+@@ -1,12 +1,12 @@
+ { lib, stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.08";
++  version = "3.09";
+   pname = "epstool";
+ 
+   src = fetchurl {
+-    url = "http://ftp.de.debian.org/debian/pool/main/e/epstool/epstool_${version}+repack.orig.tar.gz";
+-    sha256 = "1pfgqbipwk36clhma2k365jkpvyy75ahswn8jczzys382jalpwgk";
++    url = "http://ftp.de.debian.org/debian/pool/main/e/epstool/epstool_${version}.orig.tar.xz";
++    hash = "sha256-HoUknRpE+UGLH5Wjrr2LB4TauOSd62QXrJuZbKCPYBE=";
+   };
+ 
+   makeFlags = [
+@@ -19,8 +19,6 @@ stdenv.mkDerivation rec {
+     make EPSTOOL_ROOT=$out install
+   '';
+ 
+-  patches = [ ./gcc43.patch ];
+-
+   meta = with lib; {
+     description = "A utility to create or extract preview images in EPS files, fix bounding boxes and convert to bitmaps";
+     homepage = "http://pages.cs.wisc.edu/~ghost/gsview/epstool.htm";
+diff --git a/pkgs/tools/graphics/epstool/gcc43.patch b/pkgs/tools/graphics/epstool/gcc43.patch
+deleted file mode 100644
+index 398ce08c5182..000000000000
+--- a/pkgs/tools/graphics/epstool/gcc43.patch
++++ /dev/null
+@@ -1,20 +0,0 @@
+---- epstool-3.08.orig/src/epstool.c	2005-06-10 04:41:00.000000000 -0500
+-+++ epstool-3.08/src/epstool.c	2009-02-16 20:55:43.186140029 -0600
+-@@ -2824,7 +2824,7 @@
+- 		code = -1;
+- 	}
+- 	if ((code==0) && stdout_name && (hChildStdoutWr == -1)) {
+--	    handle = open(stdout_name, O_WRONLY | O_CREAT);
+-+	    handle = open(stdout_name, O_WRONLY | O_CREAT, 0644);
+- 	    hChildStdoutWr = dup2(handle, 1);
+- 	    if (handle != -1)
+- 		close(handle);
+-@@ -2832,7 +2832,7 @@
+- 		code = -1;
+- 	}
+- 	if ((code==0) && stderr_name && (hChildStderrWr == -1)) {
+--	    handle = open(stderr_name, O_WRONLY | O_CREAT);
+-+	    handle = open(stderr_name, O_WRONLY | O_CREAT, 0644);
+- 	    hChildStderrWr = dup2(handle, 2);
+- 	    if (handle != -1)
+- 		close(handle);
