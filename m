@@ -1,17 +1,15 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security/acme: limit concurrent certificate generations
-Date: Thu, 07 Sep 2023 15:18:27 +0000
-Message-ID: <244511.c1710341046@nixpkgs.nixlore.dev>
-In-Reply-To: <244511@nixpkgs.nixlore.dev>
-References: <244511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duplicity: add empty meta.maintainers, cc2538-bsl: remove unused rec
+Date: Thu, 07 Sep 2023 22:09:21 +0000
+Message-ID: <244201.merged.1694124561@nixpkgs.nixlore.dev>
+In-Reply-To: <244201@nixpkgs.nixlore.dev>
+References: <244201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244511#issuecomment-1710341046
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244201
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@m1cr0man As agreed in the chat, I added a smoke test <del>shamelessly stolen</del> based on your alternative PR.
-
-I'll happily rebase and squash the PR after review.
+Merged into master as d824744618e8d415b0dea288cbfdddfa0ee12266.
