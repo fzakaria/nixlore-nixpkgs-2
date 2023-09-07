@@ -1,16 +1,262 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grapejuice: 7.8.3 -> 7.14.4
-Date: Thu, 07 Sep 2023 03:42:44 +0000
-Message-ID: <250064.c1709430874@nixpkgs.nixlore.dev>
-In-Reply-To: <250064@nixpkgs.nixlore.dev>
-References: <250064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] spdlog: 1.11.0 -> 1.12.0
+Date: Thu, 07 Sep 2023 05:01:14 +0000
+Message-ID: <250435.c1709478583@nixpkgs.nixlore.dev>
+In-Reply-To: <250435@nixpkgs.nixlore.dev>
+References: <250435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250064#issuecomment-1709430874
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250435#issuecomment-1709478583
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #253774
+Result of `nixpkgs-review pr 250435` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  36 packages marked as broken and skipped:
+
+- lizardfs
+- python310Packages.qiskit
+- python310Packages.qiskit-aer
+- python310Packages.qiskit-aer.dist
+- python310Packages.qiskit-finance
+- python310Packages.qiskit-finance.dist
+- python310Packages.qiskit-ibmq-provider
+- python310Packages.qiskit-ibmq-provider.dist
+- python310Packages.qiskit-ignis
+- python310Packages.qiskit-ignis.dist
+- python310Packages.qiskit-nature
+- python310Packages.qiskit-nature.dist
+- python310Packages.qiskit-optimization
+- python310Packages.qiskit-optimization.dist
+- python310Packages.qiskit.dist
+- python310Packages.rlax
+- python310Packages.rlax.dist
+- python310Packages.tiledb
+- python310Packages.tiledb.dist
+- python311Packages.qiskit-aer
+- python311Packages.qiskit-aer.dist
+- python311Packages.qiskit-finance
+- python311Packages.qiskit-finance.dist
+- python311Packages.qiskit-ibmq-provider
+- python311Packages.qiskit-ibmq-provider.dist
+- python311Packages.qiskit-ignis
+- python311Packages.qiskit-ignis.dist
+- python311Packages.qiskit-nature
+- python311Packages.qiskit-nature.dist
+- python311Packages.qiskit-optimization
+- python311Packages.qiskit-optimization.dist
+- python311Packages.rlax
+- python311Packages.rlax.dist
+- python311Packages.tiledb
+- python311Packages.tiledb.dist
+- t-rex
+
+  196 packages failed to build:
+
+- aitrack
+- ananicy-cpp
+- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
+- bottles
+- bottles-unwrapped
+- cherrytree
+- cloudcompare
+- cryfs
+- entwine
+- far2l
+- gdal (python310Packages.gdal)
+- gerbera
+- gmt
+- gnss-sdr
+- gnuradio
+- gnuradioMinimal (gnuradio3_9Minimal)
+- gnuradioPackages.gnuradio
+- gnuradioPackages.osmosdr
+- gnuradioPackages.osmosdr.dev
+- gplates
+- gqrx
+- gqrx-gr-audio
+- gqrx-portaudio
+- grass
+- hal-hardware-analyzer
+- heroic
+- iptsd
+- irods
+- irods-icommands
+- kemai
+- kodi (kodiPackages.kodi)
+- kodi-gbm
+- kodi-wayland
+- kodiPackages.a4ksubtitles
+- kodiPackages.archive_tool
+- kodiPackages.iagl
+- kodiPackages.inputstream-adaptive
+- kodiPackages.inputstream-ffmpegdirect
+- kodiPackages.inputstream-rtmp
+- kodiPackages.invidious
+- kodiPackages.joystick
+- kodiPackages.kodi-platform
+- kodiPackages.libretro
+- kodiPackages.libretro-2048
+- kodiPackages.libretro-fuse
+- kodiPackages.libretro-genplus
+- kodiPackages.libretro-mgba
+- kodiPackages.libretro-nestopia
+- kodiPackages.libretro-snes9x
+- kodiPackages.netflix
+- kodiPackages.pvr-hdhomerun
+- kodiPackages.pvr-hts
+- kodiPackages.pvr-iptvsimple
+- kodiPackages.steam-controller
+- kodiPackages.vfs-libarchive
+- kodiPackages.vfs-rar
+- kodiPackages.vfs-sftp
+- kodiPackages.visualization-fishbmc
+- kodiPackages.visualization-goom
+- kodiPackages.visualization-matrix
+- kodiPackages.visualization-pictureit
+- kodiPackages.visualization-projectm
+- kodiPackages.visualization-shadertoy
+- kodiPackages.visualization-spectrum
+- kodiPackages.visualization-starburst
+- kodiPackages.visualization-waveform
+- libLAS
+- libsForQt5.plasma-vault (plasma5Packages.plasma-vault)
+- lokinet
+- mangohud
+- mangohud.doc
+- mangohud.man
+- mapcache
+- mapnik
+- mapproxy
+- mapproxy.dist
+- mapserver
+- merkaartor
+- micromamba
+- mtxclient
+- mysql-workbench
+- nheko
+- nrfutil
+- nrfutil.dist
+- octavePackages.mapping
+- openorienteering-mapper
+- openroad
+- paraview
+- pc-ble-driver
+- pdal
+- perl536Packages.Tirex
+- perl536Packages.Tirex.devdoc
+- perl538Packages.Tirex
+- perl538Packages.Tirex.devdoc
+- piper-tts
+- poac
+- postgresql11JitPackages.postgis
+- postgresql11JitPackages.postgis.doc
+- postgresql11Packages.postgis
+- postgresql11Packages.postgis.doc
+- postgresql12JitPackages.postgis
+- postgresql12JitPackages.postgis.doc
+- postgresql12Packages.postgis
+- postgresql12Packages.postgis.doc
+- postgresql13JitPackages.postgis
+- postgresql13JitPackages.postgis.doc
+- postgresql13Packages.postgis
+- postgresql13Packages.postgis.doc
+- postgresqlJitPackages.postgis (postgresql14JitPackages.postgis)
+- postgresqlJitPackages.postgis.doc (postgresql14JitPackages.postgis.doc)
+- postgresqlPackages.postgis (postgresql14Packages.postgis)
+- postgresqlPackages.postgis.doc (postgresql14Packages.postgis.doc)
+- postgresql15JitPackages.postgis
+- postgresql15JitPackages.postgis.doc
+- postgresql15Packages.postgis
+- postgresql15Packages.postgis.doc
+- pynitrokey
+- pynitrokey.dist
+- python310Packages.bsuite
+- python310Packages.bsuite.dist
+- python310Packages.cartopy
+- python310Packages.cartopy.dist
+- python310Packages.django-bootstrap4
+- python310Packages.django-bootstrap4.dist
+- python310Packages.fiona
+- python310Packages.fiona.dist
+- python310Packages.folium
+- python310Packages.folium.dist
+- python310Packages.geopandas
+- python310Packages.geopandas.dist
+- python310Packages.osmnx
+- python310Packages.osmnx.dist
+- python310Packages.pc-ble-driver-py
+- python310Packages.pc-ble-driver-py.dist
+- python310Packages.plotnine
+- python310Packages.plotnine.dist
+- python310Packages.pygmt
+- python310Packages.pygmt.dist
+- python310Packages.python-mapnik
+- python310Packages.python-mapnik.dist
+- python310Packages.rasterio
+- python310Packages.rasterio.dist
+- python310Packages.vowpalwabbit
+- python310Packages.vowpalwabbit.dist
+- python310Packages.wktutils
+- python310Packages.wktutils.dist
+- worldengine-cli (python310Packages.worldengine)
+- worldengine-cli.dist (python310Packages.worldengine.dist)
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.cartopy
+- python311Packages.cartopy.dist
+- python311Packages.django-bootstrap4
+- python311Packages.django-bootstrap4.dist
+- python311Packages.fiona
+- python311Packages.fiona.dist
+- python311Packages.folium
+- python311Packages.folium.dist
+- python311Packages.gdal
+- python311Packages.geopandas
+- python311Packages.geopandas.dist
+- python311Packages.osmnx
+- python311Packages.osmnx.dist
+- python311Packages.pc-ble-driver-py
+- python311Packages.pc-ble-driver-py.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python311Packages.pygmt
+- python311Packages.pygmt.dist
+- python311Packages.python-mapnik
+- python311Packages.python-mapnik.dist
+- python311Packages.rasterio
+- python311Packages.rasterio.dist
+- python311Packages.vowpalwabbit
+- python311Packages.vowpalwabbit.dist
+- python311Packages.wktutils
+- python311Packages.wktutils.dist
+- python311Packages.worldengine
+- python311Packages.worldengine.dist
+- pytrainer
+- pytrainer.dist
+- qgis
+- qgis-ltr
+- qmapshack
+- saga
+- sirikali
+- sumo
+- tiledb
+- udig
+- ueberzugpp
+- vpv
+- wasmedge
+- waybar
+- wsysmon
+- xpano
+- ytfzf
+
+  6 packages built:
+
+- bear
+- coeurl
+- spdlog
+- spdlog.dev
+- spdlog.doc
+- vowpal-wabbit
