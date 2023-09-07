@@ -1,37 +1,17 @@
-From: "langfingaz" <langfingaz@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [Packaging Request] nextcloud-client-nautilus
-Date: Thu, 07 Sep 2023 15:22:36 +0000
-Message-ID: <187774.c1710347602@nixpkgs.nixlore.dev>
+Date: Thu, 07 Sep 2023 18:25:40 +0000
+Message-ID: <187774.c1710596706@nixpkgs.nixlore.dev>
 In-Reply-To: <187774@nixpkgs.nixlore.dev>
 References: <187774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187774#issuecomment-1710347602
-X-GitHub-Login: langfingaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187774#issuecomment-1710596706
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to get the Nextcloud integration working! The two lines mentioned in my last comment are not required (for me). But I had to change this:
+Seems fixed, closing.
 
-```nix
-  users.users.yoda = {
-    packages = with pkgs; [
-      # Nextcloud sync client
-      nextcloud-client
-       # Python bindings for Nautilus (GNOME Files) extension API.
-      gnome.nautilus-python
-    ];
-  };
-```
-
-Into this:
-
-```nix
-  environment.systemPackages = with pkgs; [
-    # Nextcloud sync client
-    nextcloud-client
-    # Python bindings for Nautilus (GNOME Files) extension API.
-    gnome.nautilus-python
-  ];
-```
+(I also got Nextcloud integration in Nautilus working with [this snippet](https://github.com/NixOS/nixpkgs/issues/187774#issuecomment-1710347602), on top of a NixOS/GNOME setup. Thanks!)
