@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "byrongibson" <byrongibson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.karton-config-extractor: 2.1.1 -> 2.2.0
-Date: Thu, 07 Sep 2023 21:05:44 +0000
-Message-ID: <253902.merged.1694120744@nixpkgs.nixlore.dev>
-In-Reply-To: <253902@nixpkgs.nixlore.dev>
-References: <253902@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Eza (Exa replacement)
+Date: Thu, 07 Sep 2023 21:10:57 +0000
+Message-ID: <253868.c1710775508@nixpkgs.nixlore.dev>
+In-Reply-To: <253868@nixpkgs.nixlore.dev>
+References: <253868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253902
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253868#issuecomment-1710775508
+X-GitHub-Login: byrongibson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32f982b0791d9b703275ae7f2a1bc2d97388af82.
+Oops, I only checked 23.05 not unstable, thx.
