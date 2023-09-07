@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nss_latest: 3.92 -> 3.93
-Date: Wed, 06 Sep 2023 23:15:58 +0000
-Message-ID: <252547.merged.1694042158@nixpkgs.nixlore.dev>
-In-Reply-To: <252547@nixpkgs.nixlore.dev>
-References: <252547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.surge: use buildNpmPackage
+Date: Thu, 07 Sep 2023 09:46:28 +0000
+Message-ID: <252460.c1709848391@nixpkgs.nixlore.dev>
+In-Reply-To: <252460@nixpkgs.nixlore.dev>
+References: <252460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252547
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252460#issuecomment-1709848391
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3aa9ab22d48f6f2bf2c3ed8ab9e4573e62045362.
+Perhaps add an alias in `pkgs/development/node-packages/aliases.nix`?
