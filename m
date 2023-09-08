@@ -1,17 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hail: Drop obsolete module
-Date: Fri, 08 Sep 2023 20:14:11 +0000
-Message-ID: <254078.r1618198981@nixpkgs.nixlore.dev>
-In-Reply-To: <254078@nixpkgs.nixlore.dev>
-References: <254078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/stalwart-mail: fixed broken link
+Date: Fri, 08 Sep 2023 20:16:14 +0000
+Message-ID: <254089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254078#pullrequestreview-1618198981
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254089
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+changed the comment of settings subcommand.
 
-Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254089
+base-commit: cd39cf1dbf3ead1df5f719146806fd98779529c1
