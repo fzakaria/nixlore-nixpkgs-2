@@ -1,40 +1,92 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Qdrant client update
-Date: Fri, 08 Sep 2023 11:58:03 +0000
-Message-ID: <254014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.fastembed: init at unstable-2023-09-07
+Date: Fri, 08 Sep 2023 11:58:04 +0000
+Message-ID: <254014.patch.68a3d453df20@nixpkgs.nixlore.dev>
+In-Reply-To: <254014@nixpkgs.nixlore.dev>
+References: <254014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254014/commits/68a3d453df206f7507250503cf42fcc8b6e7746a
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-update qdrant client to latest, which makes use of fastembed.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254014
-base-commit: b64704d40fb686ca1806fffdf850f6f4d8d24556
+ .../python-modules/fastembed/default.nix      | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fastembed/default.nix
+
+diff --git a/pkgs/development/python-modules/fastembed/default.nix b/pkgs/development/python-modules/fastembed/default.nix
+new file mode 100644
+index 000000000000..d3633af2bb8e
+--- /dev/null
++++ b/pkgs/development/python-modules/fastembed/default.nix
+@@ -0,0 +1,53 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, poetry-core
++, onnxruntime
++, requests
++, tokenizers
++, tqdm
++, pytestCheckHook
++}:
++
++buildPythonPackage {
++  pname = "fastembed";
++  version = "unstable-2023-09-07";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "qdrant";
++    repo = "fastembed";
++    rev = "9c5d32f271dfe9ae4730694727ff5df480983942";
++    hash = "sha256-d7Zb0IL0NOPEPsCHe/ZMNELnSCG4+y8JmGAXnCRUd50=";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    onnxruntime
++    requests
++    tokenizers
++    tqdm
++  ];
++
++  pythonImportsCheck = [ "fastembed" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  # there is one test and it requires network
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Fast, Accurate, Lightweight Python library to make State of the Art Embedding";
++    homepage = "https://github.com/qdrant/fastembed";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ happysalada ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2b007f59c5d6..cb883eb03b4d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3695,6 +3695,8 @@ self: super: with self; {
+ 
+   fastecdsa = callPackage ../development/python-modules/fastecdsa { };
+ 
++  fastembed = callPackage ../development/python-modules/fastembed { };
++
+   fasteners = callPackage ../development/python-modules/fasteners { };
+ 
+   fastentrypoints = callPackage ../development/python-modules/fastentrypoints { };
