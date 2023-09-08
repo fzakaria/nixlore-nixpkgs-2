@@ -1,94 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] knowsmore: init at 0.1.37
-Date: Fri, 08 Sep 2023 19:11:07 +0000
-Message-ID: <254077.patch.42699ad01cb9@nixpkgs.nixlore.dev>
-In-Reply-To: <254077@nixpkgs.nixlore.dev>
-References: <254077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/hail: Drop obsolete module
+Date: Fri, 08 Sep 2023 19:14:27 +0000
+Message-ID: <254078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254077/commits/42699ad01cb9273cdd57c2bdd102ecd49acecd59
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254078
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/knowsmore/default.nix | 55 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/tools/security/knowsmore/default.nix
+## Description of changes
 
-diff --git a/pkgs/tools/security/knowsmore/default.nix b/pkgs/tools/security/knowsmore/default.nix
-new file mode 100644
-index 000000000000..d9a806ef2a58
---- /dev/null
-+++ b/pkgs/tools/security/knowsmore/default.nix
-@@ -0,0 +1,55 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "knowsmore";
-+  version = "0.1.37";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "helviojunior";
-+    repo = "knowsmore";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-UxBoWK3L4u9xSQaGGHpzvs/mRlmhF3EqiS/4BYyTKos=";
-+  };
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    aioconsole
-+    ansi2image
-+    beautifulsoup4
-+    clint
-+    colorama
-+    impacket
-+    levenshtein
-+    minikerberos
-+    neo4j
-+    numpy
-+    pypsrp
-+    requests
-+    tabulate
-+    urllib3
-+    xmltodict
-+  ];
-+
-+  nativeCheckInputs = with python3.pkgs; [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "knowsmore"
-+  ];
-+
-+  pytestFlagsArray = [
-+    "tests/tests*"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Tool for pentesting Microsoft Active Directory";
-+    homepage = "https://github.com/helviojunior/knowsmore";
-+    changelog = "https://github.com/helviojunior/knowsmore/releases/tag/v${version}";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8453e42e0066..92578e9246d5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9766,6 +9766,8 @@ with pkgs;
- 
-   knockpy = callPackage ../tools/security/knockpy { };
- 
-+  knowsmore = callPackage ../tools/security/knowsmore { };
-+
-   kool = callPackage ../development/tools/misc/kool { };
- 
-   kore = callPackage ../development/web/kore {
+Remove `hail` NixOS module; `hail` had its last release uploaded to hackage in 2017, and its development repo is gone from Github.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254078
+base-commit: c49f338aeb7dee8ac3c7d1be3dbf0a6be996fd31
