@@ -1,23 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: re-enable video4linux2 support
-Date: Fri, 08 Sep 2023 23:07:42 +0000
-Message-ID: <253915.rc1320414485@nixpkgs.nixlore.dev>
-In-Reply-To: <253915.rc1319323972@nixpkgs.nixlore.dev>
-References: <253915@nixpkgs.nixlore.dev> <253915.rc1319323972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome-frog: 1.3.0 -> 1.4.2
+Date: Fri, 08 Sep 2023 23:09:58 +0000
+Message-ID: <254034.c1712322067@nixpkgs.nixlore.dev>
+In-Reply-To: <254034@nixpkgs.nixlore.dev>
+References: <254034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253915#discussion_r1320414485
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254034#issuecomment-1712322067
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -82,7 +82,7 @@
->  , withSvtav1 ? withFullDeps && !stdenv.isAarch64 # AV1 encoder/decoder (focused on speed and correctness)
->  , withTensorflow ? false # Tensorflow dnn backend support
->  , withTheora ? withHeadlessDeps # Theora encoder
-> -, withV4l2 ? withFullDeps && !stdenv.isDarwin # Video 4 Linux support
-> +, withV4l2 ? withSmallDeps && !stdenv.isDarwin # Video 4 Linux support
-
-Done.
+Adding `gst_all_1.gstreamer` to `buildInputs` fixes the error for me.
