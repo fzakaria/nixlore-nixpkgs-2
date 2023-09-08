@@ -1,33 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passes: init at 0.8
-Date: Fri, 08 Sep 2023 15:36:02 +0000
-Message-ID: <253801.rc1320024348@nixpkgs.nixlore.dev>
-In-Reply-To: <253801.patch.19aa8c95bd09@nixpkgs.nixlore.dev>
-References: <253801@nixpkgs.nixlore.dev> <253801.patch.19aa8c95bd09@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jack-example-tools: add darwin support
+Date: Fri, 08 Sep 2023 15:41:11 +0000
+Message-ID: <254039.r1617758548@nixpkgs.nixlore.dev>
+In-Reply-To: <254039@nixpkgs.nixlore.dev>
+References: <254039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253801#discussion_r1320024348
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254039#pullrequestreview-1617758548
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/passes/package.nix b/pkgs/by-name/pa/passes/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    substituteInPlace src/view/window.blp \
-> +      --replace reveal_flap reveal-flap
-> +    substituteInPlace build-aux/meson/postinstall.py \
-> +      --replace gtk-update-icon-cache gtk4-update-icon-cache
-> +    patchShebangs build-aux/meson/postinstall.py
-> +  '';
-> +
-> +  nativeBuildInputs = [
+Approved.
 
-```suggestion
-  '';
+obviously can't test the darwin bits, but still seems to work properly on linux.
 
-  strictDeps = true;
-
-  nativeBuildInputs = [
-```
+Reviewed-by: pennae <pennae@users.noreply.github.com>
