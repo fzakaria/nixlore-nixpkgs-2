@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plausible: 1.4.4 -> 2.0.0
-Date: Fri, 08 Sep 2023 13:48:26 +0000
-Message-ID: <253687.c1711704857@nixpkgs.nixlore.dev>
-In-Reply-To: <253687@nixpkgs.nixlore.dev>
-References: <253687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twilio-cli: 5.13.0 -> 5.14.0
+Date: Fri, 08 Sep 2023 13:48:34 +0000
+Message-ID: <254020.r1617535913@nixpkgs.nixlore.dev>
+In-Reply-To: <254020@nixpkgs.nixlore.dev>
+References: <254020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253687#issuecomment-1711704857
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254020#pullrequestreview-1617535913
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Given the current situation, @dotlambda what do you think we merge the previous PR, wait for a like a week to potentially get some feedback on the 2.0.0 upgrade from users and then merge this one ?
+Approved.
 
-Fine with me.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
