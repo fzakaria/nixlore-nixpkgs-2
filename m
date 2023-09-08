@@ -1,27 +1,15 @@
-From: "npatsakula" <npatsakula@users.noreply.github.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.natasha: init at 1.6.0
-Date: Fri, 08 Sep 2023 16:36:09 +0000
-Message-ID: <253417.rc1320093990@nixpkgs.nixlore.dev>
-In-Reply-To: <253417.rc1319336945@nixpkgs.nixlore.dev>
-References: <253417@nixpkgs.nixlore.dev> <253417.rc1319336945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mypy-boto3-cognito-idp: init at 1.28.36
+Date: Fri, 08 Sep 2023 20:00:52 +0000
+Message-ID: <253315.c1712162152@nixpkgs.nixlore.dev>
+In-Reply-To: <253315@nixpkgs.nixlore.dev>
+References: <253315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253417#discussion_r1320093990
-X-GitHub-Login: npatsakula
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253315#issuecomment-1712162152
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/natasha/default.nix b/pkgs/development/python-modules/natasha/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    ${python.interpreter} -m pytest tests
-> +  '';
-> +
-> +  pythonImportCheck = [ "natasha" ];
-> +
-> +  meta = with lib; {
-> +    description =
-> +      "Natasha solves basic NLP tasks for Russian language: tokenization, sentence segmentation, word embedding, morphology tagging, lemmatization, phrase normalization, syntax parsing, NER tagging, fact extraction";
-
-I shortened the description.
+@fabaff cool, thank you for checking it out! If this change looks good to you, we could probably merge it! In the following PRs with new packages introduction I’ll be glad to add myself as maintainer to help with these packages support!
