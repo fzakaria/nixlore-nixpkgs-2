@@ -1,16 +1,23 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bun: 0.8.1 -> 1.0.0
-Date: Fri, 08 Sep 2023 17:31:10 +0000
-Message-ID: <254046.c1712007980@nixpkgs.nixlore.dev>
-In-Reply-To: <254046@nixpkgs.nixlore.dev>
-References: <254046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gradio: 3.20.1 -> 3.43.1
+Date: Fri, 08 Sep 2023 17:37:08 +0000
+Message-ID: <254041.rc1320161527@nixpkgs.nixlore.dev>
+In-Reply-To: <254041.rc1319978696@nixpkgs.nixlore.dev>
+References: <254041@nixpkgs.nixlore.dev> <254041.rc1319978696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254046#issuecomment-1712007980
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254041#discussion_r1320161527
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-feel free to tag me for future bun updates.
-Thank you for the PR !
+> diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
+> @@ -79,55 +78,52 @@ buildPythonPackage rec {
+>    ];
+>  
+>    propagatedBuildInputs = [
+> -    setuptools # needs pkg_resources
+> +    setuptools # needed for 'pkg_resources'
+
+They sorted it upstream, so I followed suit
