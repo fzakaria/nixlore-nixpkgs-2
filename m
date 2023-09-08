@@ -1,22 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.seatconnect: remove postPatch section
-Date: Fri, 08 Sep 2023 08:55:07 +0000
-Message-ID: <253990.c1711317649@nixpkgs.nixlore.dev>
-In-Reply-To: <253990@nixpkgs.nixlore.dev>
-References: <253990@nixpkgs.nixlore.dev>
+Subject: Re: Heroic white screens seconds after launch
+Date: Fri, 08 Sep 2023 08:59:57 +0000
+Message-ID: <253887.c1711326669@nixpkgs.nixlore.dev>
+In-Reply-To: <253887@nixpkgs.nixlore.dev>
+References: <253887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253990#issuecomment-1711317649
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253887#issuecomment-1711326669
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253990` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.seatconnect
-- python310Packages.seatconnect.dist
-- python311Packages.seatconnect
-- python311Packages.seatconnect.dist
+Try running Heroic from the branch I just pushed (command below) to see if it resolves the issue.  I've changed the Electron version the package uses to match that of the upstream package, as there seems to be a regression in the latest version of Electron.
+```sh
+nix shell github:aidalgol/nixpkgs/heroic-white-screen-fix#heroic -c heroic
+```
