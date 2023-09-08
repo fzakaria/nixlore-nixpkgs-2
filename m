@@ -1,13 +1,13 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/kanidm: add basic provisioning
-Date: Fri, 08 Sep 2023 09:47:01 +0000
-Message-ID: <251598.rc1319636467@nixpkgs.nixlore.dev>
+Date: Fri, 08 Sep 2023 10:46:41 +0000
+Message-ID: <251598.rc1319695377@nixpkgs.nixlore.dev>
 In-Reply-To: <251598.rc1319562943@nixpkgs.nixlore.dev>
 References: <251598@nixpkgs.nixlore.dev> <251598.rc1319562943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251598#discussion_r1319636467
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251598#discussion_r1319695377
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +              else ''
 > +                if person_exists ${escapeShellArg name}; then
 
-You are right you will need to specify `present = false` right now. In theory I could make it fully declarative but in practice this isn't feasible right now without writing an external tool that directly interacts with the kanidm API (which I might consider doing once the API is stable). I think it's too much work to bolt this on to the fragile and slow CLI, and this way it is at least flexible.
+> I think it's too much work to bolt this on to the fragile and slow CLI, and this way it is at least flexible.
 
-While I personally would like a fully declarative style here, I'm not sure that it will work properly for everyone in practice. As with all database systems you usually want to retain some kind of state and mutability at runtime. I don't know where this boundary will be and I don't know enough use cases to gauge this myself. It's hard to tell whether this would have a negative impact in some cases that I'm not aware of, especially since provisioning for other databases in nixpkgs works similarly.
+Ok. But why is fully declarative that much harder? List all users in database, remove the ones not listed in the config?
+
+>While I personally would like a fully declarative style here, I'm not sure that it will work properly for everyone in practice.
+
+We could have an option like `mutableUsers`? Fully declarative by default, opt-out to Ansible style declarativeness if desired, or no provisioning at all (upstream preferred way)?
+
+Btw, I realize that https://github.com/glauth/glauth might be more aligned with "fully declarative" configuration. But kanidm seems so nice :-)
