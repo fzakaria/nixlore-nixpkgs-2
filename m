@@ -1,38 +1,127 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zeal: 0.6.1.20230320 -> 0.6.1.20230907
-Date: Fri, 08 Sep 2023 01:52:29 +0000
-Message-ID: <253931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zeal: 0.6.1.20230320 -> 0.6.1.20230907
+Date: Fri, 08 Sep 2023 01:52:30 +0000
+Message-ID: <253931.patch.486846b5ff3f@nixpkgs.nixlore.dev>
+In-Reply-To: <253931@nixpkgs.nixlore.dev>
+References: <253931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253931/commits/486846b5ff3f787b734bbee26be88ee4405d3e34
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Remove null defaults
+- Use rec-less, overlay-style overridable recursive attributes (in effect since
+https://github.com/NixOS/nixpkgs/pull/119942);
+- Reorder lists
+- Add myself to maintainers
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253931
-base-commit: 70a9c38195c8b8b3c3d77509b149a82d25aa4b2e
+ pkgs/data/documentation/zeal/default.nix | 40 ++++++++++++++----------
+ pkgs/top-level/all-packages.nix          |  4 ++-
+ 2 files changed, 26 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/data/documentation/zeal/default.nix b/pkgs/data/documentation/zeal/default.nix
+index 36f0dda5165e..525d3d027d82 100644
+--- a/pkgs/data/documentation/zeal/default.nix
++++ b/pkgs/data/documentation/zeal/default.nix
+@@ -7,7 +7,7 @@
+ , qtbase
+ , qtimageformats
+ , qtwebengine
+-, qtx11extras ? null # qt5 only
++, qtx11extras
+ , libarchive
+ , libXdmcp
+ , libpthreadstubs
+@@ -17,17 +17,16 @@
+ 
+ let
+   isQt5 = lib.versions.major qtbase.version == "5";
+-
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "zeal";
+-  version = "0.6.1.20230320";
++  version = "0.6.1.20230907"; # unstable-date format not suitable for cmake
+ 
+   src = fetchFromGitHub {
+     owner = "zealdocs";
+     repo = "zeal";
+-    rev = "a617ae5e06b95cec99bae058650e55b98613916d";
+-    hash = "sha256-WL2uqA0sZ5Q3lZIA9vkLVyfec/jBkfGcWb6XQ7AuM94=";
++    rev = "20249153077964d01c7c36b9f4042a40e8c8fbf1";
++    hash = "sha256-AyfpMq0R0ummTGvyUHOh/XBUeVfkFwo1VyyLSGoTN8w=";
+   };
+ 
+   # we only need this if we are using a version that hasn't been released. We
+@@ -36,33 +35,40 @@ stdenv.mkDerivation rec {
+   # line.
+   postPatch = ''
+     sed -i CMakeLists.txt \
+-      -e 's@^project.*@project(Zeal VERSION ${version})@'
++      -e 's@^project.*@project(Zeal VERSION ${finalAttrs.version})@'
+   '' + lib.optionalString (!isQt5) ''
+     substituteInPlace src/app/CMakeLists.txt \
+       --replace "COMPONENTS Widgets" "COMPONENTS Widgets QmlIntegration"
+   '';
+ 
+-  nativeBuildInputs = [ cmake extra-cmake-modules pkg-config wrapQtAppsHook ];
++  nativeBuildInputs = [
++    cmake
++    extra-cmake-modules
++    pkg-config
++    wrapQtAppsHook
++  ];
+ 
+   buildInputs = [
++    libXdmcp
++    libarchive
++    libpthreadstubs
+     qtbase
+     qtimageformats
+     qtwebengine
+-    libarchive
+-    libXdmcp
+-    libpthreadstubs
+     xcbutilkeysyms
+-  ] ++ lib.optionals isQt5 [ qtx11extras ];
++  ]
++  ++ lib.optionals isQt5 [ qtx11extras ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "A simple offline API documentation browser";
+     longDescription = ''
+       Zeal is a simple offline API documentation browser inspired by Dash (macOS
+       app), available for Linux and Windows.
+     '';
+     homepage = "https://zealdocs.org/";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ skeidel peterhoeg ];
+-    platforms = platforms.linux;
++    changelog = "https://github.com/zealdocs/zeal/releases";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ skeidel peterhoeg AndersonTorres ];
++    inherit (qtbase.meta) platforms;
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 413c1738a557..72cadc01ba02 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30383,8 +30383,10 @@ with pkgs;
+   };
+ 
+   zeal-qt5 = libsForQt5.callPackage ../data/documentation/zeal { };
+-  zeal-qt6 = qt6Packages.callPackage ../data/documentation/zeal { };
+   zeal = zeal-qt5;
++  zeal-qt6 = qt6Packages.callPackage ../data/documentation/zeal {
++    qtx11extras = null; # Because it does not exist in qt6
++  };
+ 
+   zilla-slab = callPackage ../data/fonts/zilla-slab { };
+ 
