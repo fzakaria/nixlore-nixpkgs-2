@@ -1,19 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpExtensions.phalcon: init at 5.3.0
-Date: Fri, 08 Sep 2023 16:52:40 +0000
-Message-ID: <254026.r1617905610@nixpkgs.nixlore.dev>
-In-Reply-To: <254026@nixpkgs.nixlore.dev>
-References: <254026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttop: 1.2.3 -> 1.2.4
+Date: Fri, 08 Sep 2023 16:53:18 +0000
+Message-ID: <254048.r1617906394@nixpkgs.nixlore.dev>
+In-Reply-To: <254048@nixpkgs.nixlore.dev>
+References: <254048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254026#pullrequestreview-1617905610
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254048#pullrequestreview-1617906394
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, thanks for your contribution!
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
