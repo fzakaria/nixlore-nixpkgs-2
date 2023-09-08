@@ -1,30 +1,22 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Mastermindaxe" <Mastermindaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lpython: init at 0.19.0
-Date: Fri, 08 Sep 2023 05:50:30 +0000
-Message-ID: <247989.c1711113640@nixpkgs.nixlore.dev>
-In-Reply-To: <247989@nixpkgs.nixlore.dev>
-References: <247989@nixpkgs.nixlore.dev>
+Subject: Re: Can't boot with kernel 6.1.43
+Date: Fri, 08 Sep 2023 22:39:12 +0000
+Message-ID: <247942.c1712303875@nixpkgs.nixlore.dev>
+In-Reply-To: <247942@nixpkgs.nixlore.dev>
+References: <247942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247989#issuecomment-1711113640
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247942#issuecomment-1712303875
+X-GitHub-Login: Mastermindaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds fine but doesn't work.
-```fish
-results/lpython/bin/lpython test.py 
-semantic error: Could not find the module 'lpython'. If an import path is available, please use the `-I` option to specify it
- --> test.py:1:1
-  |
-1 | from lpython import i32
-  | ^^^^^^^^^^^^^^^^^^^^^^^
-```
-This issue is tracked in https://github.com/lcompilers/lpython/issues/2312.
+I think I had the same problem. I was trying to update my system and it always hung at initializing amdgpu and then went to a black screen.
 
-Using the module also doesn't work:
-```fish
-PYTHONPATH="$(lpython --get-rtl-dir)/lpython" python -c "import lpython"
+As you mentioned I just added the line
 ```
-https://github.com/lcompilers/lpython/issues/2265
+boot.kernelPackages = pkgs.linuxPackages_latest
+```
+and it booted up fine. Tried playing a game and basic stuff and it seems to work great!
+Was looking all over this repo for this. Thank you!
