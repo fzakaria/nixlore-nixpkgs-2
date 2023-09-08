@@ -1,19 +1,20 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] micro: 2.0.11 -> 2.0.12
-Date: Fri, 08 Sep 2023 01:00:34 +0000
-Message-ID: <253791.c1710938185@nixpkgs.nixlore.dev>
-In-Reply-To: <253791@nixpkgs.nixlore.dev>
-References: <253791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.nuitka: 1.1.5 -> 1.8
+Date: Fri, 08 Sep 2023 01:07:07 +0000
+Message-ID: <253880.c1710941795@nixpkgs.nixlore.dev>
+In-Reply-To: <253880@nixpkgs.nixlore.dev>
+References: <253880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253791#issuecomment-1710938185
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253880#issuecomment-1710941795
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253791` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Here is my draft.
+https://github.com/NixOS/nixpkgs/pull/242426
 
-  1 package built:
-
-- micro
+Could you also update the format, nativeBuildInputs, propagatedBuildInputs?
+I would like to enable pythonImportsCheck and checkPhase.
+I could not get the test passed on darwin.
