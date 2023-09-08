@@ -1,19 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20230906 -> 20230907
-Date: Fri, 08 Sep 2023 20:49:58 +0000
-Message-ID: <254081.c1712207533@nixpkgs.nixlore.dev>
-In-Reply-To: <254081@nixpkgs.nixlore.dev>
-References: <254081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pymodbus: 3.5.0 -> 3.5.1
+Date: Fri, 08 Sep 2023 20:54:28 +0000
+Message-ID: <254092.c1712211483@nixpkgs.nixlore.dev>
+In-Reply-To: <254092@nixpkgs.nixlore.dev>
+References: <254092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254081#issuecomment-1712207533
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254092#issuecomment-1712211483
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 254081` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 254092` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  7 packages built:
 
-- signalbackup-tools
+- expliot
+- expliot.dist
+- home-assistant-component-tests.modbus
+- python310Packages.pymodbus
+- python310Packages.pymodbus.dist
+- python311Packages.pymodbus
+- python311Packages.pymodbus.dist
