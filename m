@@ -1,53 +1,44 @@
-From: "Ali Caglayan" <alizter@gmail.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-ps-rs: 6.8.0 -> 6.9.0
-Date: Fri, 08 Sep 2023 18:06:26 +0000
-Message-ID: <254072.patch.5abf9d714754@nixpkgs.nixlore.dev>
-In-Reply-To: <254072@nixpkgs.nixlore.dev>
-References: <254072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "Merge pull request #253760 from chivay/bootstrap-scrt"
+Date: Fri, 08 Sep 2023 18:18:27 +0000
+Message-ID: <254073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254072/commits/5abf9d714754292e683e34195057bf0ba66484f3
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254073
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ali Caglayan <alizter@gmail.com>
----
- pkgs/development/tools/git-ps-rs/Cargo.lock  | 2 +-
- pkgs/development/tools/git-ps-rs/default.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/git-ps-rs/Cargo.lock b/pkgs/development/tools/git-ps-rs/Cargo.lock
-index 18c685badbde..43eb2b8d588d 100644
---- a/pkgs/development/tools/git-ps-rs/Cargo.lock
-+++ b/pkgs/development/tools/git-ps-rs/Cargo.lock
-@@ -258,7 +258,7 @@ dependencies = [
- 
- [[package]]
- name = "gps"
--version = "6.8.0"
-+version = "6.9.0"
- dependencies = [
-  "ansi_term",
-  "git2",
-diff --git a/pkgs/development/tools/git-ps-rs/default.nix b/pkgs/development/tools/git-ps-rs/default.nix
-index 27e08245a59a..69327f6fa555 100644
---- a/pkgs/development/tools/git-ps-rs/default.nix
-+++ b/pkgs/development/tools/git-ps-rs/default.nix
-@@ -12,13 +12,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "git-ps-rs";
--  version = "6.8.0";
-+  version = "6.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "uptech";
-     repo = "git-ps-rs";
-     rev = version;
--    hash = "sha256-M5VLQY+0QOKKygnNHjOutwniWO90y4RReAJoxwWpRSA=";
-+    hash = "sha256-D6613T87jLEur8WXHed2cSKVafKVfgGWap/z/UBe31U=";
-   };
- 
-   cargoLock = {
+This reverts commit ab66640da31a80c4cfd38e8f495c23ef2f7e254b (#253760), reversing
+changes made to c08b005e0f6ce26d0269e9ac7e12747a29f822fb.
+
+The changes were merged without the associated bootstrap updates, and breaking
+with the process for bootstrap changes.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254073
+base-commit: 5564a6d912fe965d6e17a61d7f8e8c707adb5e2b
