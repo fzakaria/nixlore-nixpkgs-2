@@ -1,19 +1,17 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20230906 -> 20230907
-Date: Fri, 08 Sep 2023 19:44:18 +0000
-Message-ID: <254081.c1712146830@nixpkgs.nixlore.dev>
-In-Reply-To: <254081@nixpkgs.nixlore.dev>
-References: <254081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic: specify electron version to match upstream
+Date: Fri, 08 Sep 2023 19:46:53 +0000
+Message-ID: <254075.r1618167027@nixpkgs.nixlore.dev>
+In-Reply-To: <254075@nixpkgs.nixlore.dev>
+References: <254075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254081#issuecomment-1712146830
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254075#pullrequestreview-1618167027
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 254081` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- signalbackup-tools
+Reviewed-by: wegank <wegank@users.noreply.github.com>
