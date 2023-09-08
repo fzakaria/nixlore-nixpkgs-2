@@ -1,16 +1,17 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: coreutils not on scope at install-grub.pl
-Date: Fri, 08 Sep 2023 14:41:05 +0000
-Message-ID: <241356.c1711782787@nixpkgs.nixlore.dev>
-In-Reply-To: <241356@nixpkgs.nixlore.dev>
-References: <241356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flood-for-transmission: init at 2023-11-17T12-46-13
+Date: Fri, 08 Sep 2023 16:19:15 +0000
+Message-ID: <241247.r1617831181@nixpkgs.nixlore.dev>
+In-Reply-To: <241247@nixpkgs.nixlore.dev>
+References: <241247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241356#issuecomment-1711782787
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241247#pullrequestreview-1617831181
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So `coreutils-full` is part of `requiredPackages` and should therefore be part of the new system. So I don't quite see why it would fail, since the path should be the same (`/run/current-system/sw/bin/rmdir`) as in the ambient system.
-Can you check if the install succeeds when you replace `rmdir` by `/run/current-system/sw/bin/rmdir`?
+Approved.
+
+Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>
