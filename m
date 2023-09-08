@@ -1,15 +1,20 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "npatsakula" <npatsakula@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add virtualxt package at version 0.9
-Date: Fri, 08 Sep 2023 15:53:02 +0000
-Message-ID: <253167.c1711880433@nixpkgs.nixlore.dev>
-In-Reply-To: <253167@nixpkgs.nixlore.dev>
-References: <253167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.natasha: init at 1.6.0
+Date: Fri, 08 Sep 2023 16:34:05 +0000
+Message-ID: <253417.rc1320091336@nixpkgs.nixlore.dev>
+In-Reply-To: <253417.rc1319333546@nixpkgs.nixlore.dev>
+References: <253417@nixpkgs.nixlore.dev> <253417.rc1319333546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253167#issuecomment-1711880433
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253417#discussion_r1320091336
+X-GitHub-Login: npatsakula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squash the two latest commits into one.
+> diff --git a/pkgs/development/python-modules/natasha/default.nix b/pkgs/development/python-modules/natasha/default.nix
+> @@ -0,0 +1,32 @@
+> +{ buildPythonPackage, fetchPypi, python, pymorphy2, razdel, navec, slovnet
+> +, yagry, ipymarkup, pytest, isPy3k, lib }:
+
+Done!
