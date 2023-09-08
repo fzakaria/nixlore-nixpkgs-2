@@ -1,34 +1,30 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hydra: add `meta.homepage` attribute
-Date: Fri, 08 Sep 2023 20:07:50 +0000
-Message-ID: <254088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hydra: add `meta.homepage` attribute
+Date: Fri, 08 Sep 2023 20:07:51 +0000
+Message-ID: <254088.patch.7726835b6fda@nixpkgs.nixlore.dev>
+In-Reply-To: <254088@nixpkgs.nixlore.dev>
+References: <254088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254088/commits/7726835b6fdaa17fea3f75cb8f139ab87669f5a7
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Document hydra's homepage
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254088
-base-commit: f802f6d1376a0a031c0aafe809d89ab6e3dd6554
+ pkgs/development/tools/misc/hydra/unstable.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/tools/misc/hydra/unstable.nix b/pkgs/development/tools/misc/hydra/unstable.nix
+index dda530f3470f..410bad35251e 100644
+--- a/pkgs/development/tools/misc/hydra/unstable.nix
++++ b/pkgs/development/tools/misc/hydra/unstable.nix
+@@ -245,6 +245,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Nix-based continuous build system";
++    homepage = "https://nixos.org/hydra";
+     license = licenses.gpl3;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ lheckemann mindavi das_j ];
