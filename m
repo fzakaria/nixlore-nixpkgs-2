@@ -1,40 +1,34 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "Nathan Henrie" <nate@n8henrie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Include note about systemd default watchdog reboot time
-Date: Fri, 08 Sep 2023 15:03:07 +0000
-Message-ID: <254056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd.watchdog: (docs): include note about systemd default watchdog reboot time
+Date: Fri, 08 Sep 2023 15:03:08 +0000
+Message-ID: <254056.patch.5061d9daf0e3@nixpkgs.nixlore.dev>
+In-Reply-To: <254056@nixpkgs.nixlore.dev>
+References: <254056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254056/commits/5061d9daf0e3960dac85948de775497f81b509e8
 X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add documentation note about systemd's default watchdog reboot time.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I found it very confusing to get an error message on reboot about `10min` when that didn't seem to be the NixOS default.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254056
-base-commit: 0bcdfa925399c4dfc052ef9b0b03d92d7481831c
+ nixos/modules/system/boot/systemd.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index ac55461107fb..b6c3085c4f16 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -395,7 +395,9 @@ in
+       description = lib.mdDoc ''
+         The amount of time which can elapse after a reboot has been triggered
+         before a watchdog hardware device will automatically reboot the system.
+-        Valid time units include "ms", "s", "min", "h", "d", and "w".
++        Valid time units include "ms", "s", "min", "h", "d", and "w". If left
++        `null`, systemd will use its default of `10min`; see also {command}`man
++        5 systemd-system.conf`.
+       '';
+     };
+ 
