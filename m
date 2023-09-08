@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The `libc.so` file of `glibc` is not a shared object.
-Date: Fri, 08 Sep 2023 18:49:06 +0000
-Message-ID: <253889.c1712091194@nixpkgs.nixlore.dev>
-In-Reply-To: <253889@nixpkgs.nixlore.dev>
-References: <253889@nixpkgs.nixlore.dev>
+Subject: Re: certbot: ModuleNotFoundError: No module named 'pkg_resources'
+Date: Fri, 08 Sep 2023 19:00:30 +0000
+Message-ID: <253852.c1712102674@nixpkgs.nixlore.dev>
+In-Reply-To: <253852@nixpkgs.nixlore.dev>
+References: <253852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253889#issuecomment-1712091194
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253852#issuecomment-1712102674
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's how upstream ships `glibc`. It's not specific to `nixpkgs`.
-
-Applications should never link against `libc.so` directly (unless they are linker able to read linker scripts). `DT_NEEDED` (or `dlopen()` call) entry should contain `libc.so.6`.
+duplicate of https://github.com/NixOS/nixpkgs/issues/253850 (by 2 minutes :grin:)
