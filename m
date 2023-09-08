@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rusti-cal: init at 1.1.0
-Date: Fri, 08 Sep 2023 15:58:50 +0000
-Message-ID: <253975.merged.1694188730@nixpkgs.nixlore.dev>
-In-Reply-To: <253975@nixpkgs.nixlore.dev>
-References: <253975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gradio: 3.20.1 -> 3.43.1
+Date: Fri, 08 Sep 2023 16:04:52 +0000
+Message-ID: <254041.rc1320056889@nixpkgs.nixlore.dev>
+In-Reply-To: <254041.rc1319978696@nixpkgs.nixlore.dev>
+References: <254041@nixpkgs.nixlore.dev> <254041.rc1319978696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253975
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254041#discussion_r1320056889
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9467cf5ed7456fc122161dd251c6b66b04643edb.
+> diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
+> @@ -79,55 +78,52 @@ buildPythonPackage rec {
+>    ];
+>  
+>    propagatedBuildInputs = [
+> -    setuptools # needs pkg_resources
+> +    setuptools # needed for 'pkg_resources'
+
+Aside from setuptools it should be that same?
