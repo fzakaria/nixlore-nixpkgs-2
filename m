@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-sabnzbd-exporter: init at 0.1.70
-Date: Fri, 08 Sep 2023 11:51:14 +0000
-Message-ID: <248925.c1711548356@nixpkgs.nixlore.dev>
-In-Reply-To: <248925@nixpkgs.nixlore.dev>
-References: <248925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysstat: 12.6.2 -> 12.7.4
+Date: Fri, 08 Sep 2023 13:00:15 +0000
+Message-ID: <248751.c1711634825@nixpkgs.nixlore.dev>
+In-Reply-To: <248751@nixpkgs.nixlore.dev>
+References: <248751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248925#issuecomment-1711548356
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248751#issuecomment-1711634825
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Arch and Fedora seem to be shipping the 12.7.x branch, so no strong opposition from me. If someone cares strongly, I suggest they add themselves as maintainer for this package and fix it their way :-)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2638
+Will merge since this is security-relevant and has been pending for several weeks.
