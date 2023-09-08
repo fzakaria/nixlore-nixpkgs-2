@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gotify: refactor, use nix-update
-Date: Fri, 08 Sep 2023 21:01:59 +0000
-Message-ID: <253605.c1712218168@nixpkgs.nixlore.dev>
-In-Reply-To: <253605@nixpkgs.nixlore.dev>
-References: <253605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ssh-audit: 2.9.0 -> 3.0.0
+Date: Fri, 08 Sep 2023 21:09:32 +0000
+Message-ID: <254008.merged.1694207372@nixpkgs.nixlore.dev>
+In-Reply-To: <254008@nixpkgs.nixlore.dev>
+References: <254008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253605#issuecomment-1712218168
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254008
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done
+Merged into master as 4ea62924d3ee1aee576c4ca24ec5570ccaef9f49.
