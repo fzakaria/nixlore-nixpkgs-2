@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meme-bingo-web: init at 0.2.0
-Date: Thu, 07 Sep 2023 11:28:25 +0000
-Message-ID: <252600.r1615216174@nixpkgs.nixlore.dev>
-In-Reply-To: <252600@nixpkgs.nixlore.dev>
-References: <252600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] arrow-cpp: 12.0.1 -> 13.0.0
+Date: Fri, 08 Sep 2023 16:03:17 +0000
+Message-ID: <252624.merged.1694188997@nixpkgs.nixlore.dev>
+In-Reply-To: <252624@nixpkgs.nixlore.dev>
+References: <252624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252600#pullrequestreview-1615216174
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252624
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Merged into master as 52b95bede67afdf2fd356b51a11e2ac7eb3bf8ad.
