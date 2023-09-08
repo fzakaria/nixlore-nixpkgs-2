@@ -1,20 +1,35 @@
-From: "coffeeispower" <coffeeispower@users.noreply.github.com>
+From: "Tiaguinho" <tiagodinis33@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] bun: 0.8.1 -> 1.0.0
-Date: Fri, 08 Sep 2023 14:22:29 +0000
-Message-ID: <254046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add coffeeispower
+Date: Fri, 08 Sep 2023 14:22:30 +0000
+Message-ID: <254046.patch.fef61d06c1b9@nixpkgs.nixlore.dev>
+In-Reply-To: <254046@nixpkgs.nixlore.dev>
+References: <254046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254046/commits/fef61d06c1b9ec1ab6db55ce309eaed76201a16c
 X-GitHub-Login: coffeeispower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-[Bun](https://bun.sh) just got to version v1.0, which means it is ready for production, so this PR just changes the version to 1.0, this probably will change javascript forever...
-![Captura de ecrã de 2023-09-08 15-36-06](https://github.com/NixOS/nixpkgs/assets/92828847/d018cc0c-9179-4aa2-af0f-677e7d046b86)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254046
-base-commit: 230262cda5dc5b704aae91273e2676a9ac65c81e
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1e6fe5abc5b4..ad9d3c205d62 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3337,6 +3337,12 @@
+     githubId = 5561189;
+     name = "Cody Opel";
+   };
++  coffeeispower = {
++    email = "tiagodinis33@proton.me";
++    github = "coffee-is-power";
++    name = "Tiago Dinis";
++    githubId = 92828847;
++  };
+   cofob = {
+     name = "Egor Ternovoy";
+     email = "cofob@riseup.net";
