@@ -1,17 +1,19 @@
-From: "peterbecich" <peterbecich@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: fix `lsp_2_1_0_0` and `hls-plugin-api` on `haskell-updates`
-Date: Fri, 08 Sep 2023 05:29:16 +0000
-Message-ID: <250095.c1711097431@nixpkgs.nixlore.dev>
-In-Reply-To: <250095@nixpkgs.nixlore.dev>
-References: <250095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] djlint: init at 1.32.1
+Date: Fri, 08 Sep 2023 08:38:35 +0000
+Message-ID: <250175.r1616980030@nixpkgs.nixlore.dev>
+In-Reply-To: <250175@nixpkgs.nixlore.dev>
+References: <250175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250095#issuecomment-1711097431
-X-GitHub-Login: peterbecich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250175#pullrequestreview-1616980030
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth , thanks.
+Approved.
 
-After editing `configuration-hackage2nix/main.yaml`, `.../broken.yaml`, etc., what do I run to regenerate `hackage-packages.nix` from that?
+LGTM !
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
