@@ -1,40 +1,71 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jack-example-tools: add darwin support
-Date: Fri, 08 Sep 2023 13:47:40 +0000
-Message-ID: <254039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jack-example-tools: add darwin support
+Date: Fri, 08 Sep 2023 13:47:41 +0000
+Message-ID: <254039.patch.db76ee42c288@nixpkgs.nixlore.dev>
+In-Reply-To: <254039@nixpkgs.nixlore.dev>
+References: <254039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254039/commits/db76ee42c288dcc534d9ab1b6865b6d0a585c33d
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/NixOS/nixpkgs/pull/253299#issuecomment-1711689569
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254039
-base-commit: f1944ba7b7c042528a58c6135453a0848f9183b7
+ pkgs/misc/jackaudio/tools.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/misc/jackaudio/tools.nix b/pkgs/misc/jackaudio/tools.nix
+index 1e3a74e6f6ee..ac14d1528ce4 100644
+--- a/pkgs/misc/jackaudio/tools.nix
++++ b/pkgs/misc/jackaudio/tools.nix
+@@ -15,6 +15,8 @@
+ , readline
+ , zita-alsa-pcmi
+ , zita-resampler
++
++, enableAlsa ? stdenv.isLinux
+ }:
+ 
+ stdenv.mkDerivation (final: {
+@@ -28,21 +30,27 @@ stdenv.mkDerivation (final: {
+     hash = "sha256-5jmynNxwNVLxEZ1MaqQUG6kRwipDkjhrdDCbZHtmAHk=";
+   };
+ 
++  postPatch = ''
++    patchShebangs scripts
++  '';
++
+   nativeBuildInputs = [ pkg-config meson ninja ];
+   buildInputs = [
+     jack
+-    alsa-lib
+     libopus
+     libsamplerate
+     libsndfile
+     readline
++  ] ++ lib.optionals enableAlsa [
++    alsa-lib
+     zita-alsa-pcmi
+     zita-resampler
+   ];
+ 
+-  postPatch = ''
+-    patchShebangs scripts
+-  '';
++  mesonFlags = [
++    (lib.mesonEnable "alsa_in_out" enableAlsa)
++    (lib.mesonEnable "zalsa" enableAlsa)
++  ];
+ 
+   # no tests defined, but prepare for some in the future.
+   doCheck = true;
+@@ -52,7 +60,6 @@ stdenv.mkDerivation (final: {
+     homepage = "https://jackaudio.org";
+     license = licenses.gpl2Plus;
+     platforms = platforms.unix;
+-    broken = stdenv.isDarwin;
+     maintainers = with maintainers; [ pennae ];
+   };
+ })
