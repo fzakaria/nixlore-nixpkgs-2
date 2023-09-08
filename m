@@ -1,37 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.python-rtmidi: Fix build on darwin
-Date: Fri, 08 Sep 2023 18:07:14 +0000
-Message-ID: <253772.c1712047784@nixpkgs.nixlore.dev>
-In-Reply-To: <253772@nixpkgs.nixlore.dev>
-References: <253772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenvBootstrapTools: Bundle all *.o files from libc
+Date: Fri, 08 Sep 2023 18:07:34 +0000
+Message-ID: <253760.merged.1694196454@nixpkgs.nixlore.dev>
+In-Reply-To: <253760@nixpkgs.nixlore.dev>
+References: <253760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253772#issuecomment-1712047784
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253760
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253772` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- ledfx
-- ledfx.dist
-
-  14 packages built:
-
-- cantoolz
-- cantoolz.dist
-- pianotrans
-- pianotrans.dist
-- python310Packages.mido
-- python310Packages.mido.dist
-- python310Packages.piano-transcription-inference
-- python310Packages.piano-transcription-inference.dist
-- python310Packages.python-rtmidi
-- python310Packages.python-rtmidi.dist
-- python311Packages.mido
-- python311Packages.mido.dist
-- python311Packages.python-rtmidi
-- python311Packages.python-rtmidi.dist
+Merged into master as ab66640da31a80c4cfd38e8f495c23ef2f7e254b.
