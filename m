@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gradio: 3.20.1 -> 3.43.1
-Date: Fri, 08 Sep 2023 16:05:13 +0000
-Message-ID: <254041.c1711906308@nixpkgs.nixlore.dev>
-In-Reply-To: <254041@nixpkgs.nixlore.dev>
-References: <254041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5: switch to cmake build
+Date: Fri, 08 Sep 2023 16:05:19 +0000
+Message-ID: <254028.rc1320057296@nixpkgs.nixlore.dev>
+In-Reply-To: <254028.patch.cbd4d659e34c@nixpkgs.nixlore.dev>
+References: <254028@nixpkgs.nixlore.dev> <254028.patch.cbd4d659e34c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254041#issuecomment-1711906308
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254028#discussion_r1320057296
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the build failure is watchfiles, not gradio
+> diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
+> @@ -67,24 +70,15 @@ stdenv.mkDerivation rec {
+> [...]
+> -    # Avoid non-determinism in autoconf build system:
+> -    # - build time
+> -    # - build user
+> -    # - uname -a (kernel version)
+> -    # Can be dropped once/if we switch to cmake.
+> -    ./hdf5-more-determinism.patch
+> -  ];
+> +  cmakeFlags = lib.optional cppSupport "-DHDF5_BUILD_CPP_LIB=ON"
+
+It remembers me to write `cmakeOption`.
