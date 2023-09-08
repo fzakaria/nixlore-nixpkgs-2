@@ -1,40 +1,39 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] clickhouse: 23.10.3.5 -> 23.10.5.20
-Date: Fri, 08 Sep 2023 12:32:02 +0000
-Message-ID: <254025.patch.5a9696c05465@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] miniaudicle: 1.5.0.7 -> 1.5.2.0
+Date: Fri, 08 Sep 2023 12:32:03 +0000
+Message-ID: <254025.patch.cb65e6cd98dd@nixpkgs.nixlore.dev>
 In-Reply-To: <254025@nixpkgs.nixlore.dev>
 References: <254025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254025/commits/5a9696c054653b28066a27001f159ce5985bf22e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254025/commits/cb65e6cd98dd5b7fc2c11a788e76d9f09b62fa67
 X-GitHub-Login: gray-heron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 39d7ec88547ede647be2d96337e7d1d7fd5488f9)
 ---
- pkgs/servers/clickhouse/default.nix | 4 ++--
+ pkgs/applications/audio/miniaudicle/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
-index 19a0b5e92340..a378862854d5 100644
---- a/pkgs/servers/clickhouse/default.nix
-+++ b/pkgs/servers/clickhouse/default.nix
-@@ -28,7 +28,7 @@ let
-     else llvmPackages.stdenv).mkDerivation;
- in mkDerivation rec {
-   pname = "clickhouse";
--  version = "23.10.3.5";
-+  version = "23.10.5.20";
+diff --git a/pkgs/applications/audio/miniaudicle/default.nix b/pkgs/applications/audio/miniaudicle/default.nix
+index f477e3ffa1f2..00f71063bac3 100644
+--- a/pkgs/applications/audio/miniaudicle/default.nix
++++ b/pkgs/applications/audio/miniaudicle/default.nix
+@@ -16,13 +16,13 @@
  
-   src = fetchFromGitHub rec {
-     owner = "ClickHouse";
-@@ -36,7 +36,7 @@ in mkDerivation rec {
-     rev = "v${version}-stable";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "miniaudicle";
+-  version = "1.5.0.7";
++  version = "1.5.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ccrma";
+     repo = "miniAudicle";
+     rev = "chuck-${finalAttrs.version}";
+-    hash = "sha256-CqsajNLcOp7CS5RsVabWM6APnNh4alSKb2/eoZ7F4Ao=";
++    hash = "sha256-jpPF2Qx/6tiotsj92m1XmxsEUgtm5029ijpu3O8B9qM=";
      fetchSubmodules = true;
-     name = "clickhouse-${rev}.tar.gz";
--    hash = "sha256-H3nIhBydLBxSesGrvqmwHmBoQGCGQlWgVVUudKLLkIY=";
-+    hash = "sha256-H/3ElWNJ3s36xRi1YpZhZ+O1Q2rVAC7hPYhn7RxWutU=";
-     postFetch = ''
-       # delete files that make the source too big
-       rm -rf $out/contrib/llvm-project/llvm/test
+   };
+ 
