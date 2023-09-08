@@ -1,15 +1,23 @@
-From: "ilikefrogs101" <ilikefrogs101@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unity3d Playmode Crashing After a Few Seconds
-Date: Fri, 08 Sep 2023 23:06:11 +0000
-Message-ID: <253998.c1712320227@nixpkgs.nixlore.dev>
-In-Reply-To: <253998@nixpkgs.nixlore.dev>
-References: <253998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: re-enable video4linux2 support
+Date: Fri, 08 Sep 2023 23:07:42 +0000
+Message-ID: <253915.rc1320414485@nixpkgs.nixlore.dev>
+In-Reply-To: <253915.rc1319323972@nixpkgs.nixlore.dev>
+References: <253915@nixpkgs.nixlore.dev> <253915.rc1319323972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253998#issuecomment-1712320227
-X-GitHub-Login: ilikefrogs101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253915#discussion_r1320414485
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't suppose you would know how to fix steammanager.cs crashing the editor lmao?
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -82,7 +82,7 @@
+>  , withSvtav1 ? withFullDeps && !stdenv.isAarch64 # AV1 encoder/decoder (focused on speed and correctness)
+>  , withTensorflow ? false # Tensorflow dnn backend support
+>  , withTheora ? withHeadlessDeps # Theora encoder
+> -, withV4l2 ? withFullDeps && !stdenv.isDarwin # Video 4 Linux support
+> +, withV4l2 ? withSmallDeps && !stdenv.isDarwin # Video 4 Linux support
+
+Done.
