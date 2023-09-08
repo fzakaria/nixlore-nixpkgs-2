@@ -1,23 +1,26 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-09-07
-Date: Fri, 08 Sep 2023 22:14:45 +0000
-Message-ID: <253854.rc1320382993@nixpkgs.nixlore.dev>
-In-Reply-To: <253854.rc1320371012@nixpkgs.nixlore.dev>
-References: <253854@nixpkgs.nixlore.dev> <253854.rc1320371012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome-frog: 1.3.0 -> 1.4.2
+Date: Fri, 08 Sep 2023 22:23:12 +0000
+Message-ID: <254034.c1712289569@nixpkgs.nixlore.dev>
+In-Reply-To: <254034@nixpkgs.nixlore.dev>
+References: <254034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854#discussion_r1320382993
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254034#issuecomment-1712289569
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/waf/setup-hook.sh b/pkgs/development/tools/build-managers/waf/setup-hook.sh
-> @@ -18,7 +18,7 @@ wafConfigurePhase() {
->  
->      local flagsArray=(
->          $prefixFlag
-> -        $wafConfigureFlags "${wafConfigureFlagsArray[@]}"
-> +        $configureFlags "${configureFlagsArray[@]}"
-
-oh then that revert missed the staging-next cut, would be fine to revert here as well?
+I hit
+```
+Traceback (most recent call last):
+  File "/nix/store/qhbx8l4aa78s0h7qra4sv36xjjzgjh1g-gnome-frog-1.4.2/bin/.frog-wrapped", line 60, in <module>
+    from frog import main
+  File "/nix/store/qhbx8l4aa78s0h7qra4sv36xjjzgjh1g-gnome-frog-1.4.2/lib/python3.10/site-packages/frog/__init__.py", line 7, in <module>
+    gi.require_version('Gst', '1.0')
+  File "/nix/store/mmdp5nsyygdxi0xhfjgirrm1sfsh45ha-python3.10-pygobject-3.44.1/lib/python3.10/site-packages/gi/__init__.py", line 126, in require_version
+    raise ValueError('Namespace %s not available' % namespace)
+ValueError: Namespace Gst not available
+```
+as well
