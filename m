@@ -1,15 +1,19 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unity3d Playmode Crashing After a Few Seconds
-Date: Fri, 08 Sep 2023 19:01:25 +0000
-Message-ID: <253998.c1712103751@nixpkgs.nixlore.dev>
-In-Reply-To: <253998@nixpkgs.nixlore.dev>
-References: <253998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password: 2.20.0 -> 2.21.0
+Date: Fri, 08 Sep 2023 19:01:29 +0000
+Message-ID: <254038.c1712103845@nixpkgs.nixlore.dev>
+In-Reply-To: <254038@nixpkgs.nixlore.dev>
+References: <254038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253998#issuecomment-1712103751
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254038#issuecomment-1712103845
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you see if you can reproduce this crash with a blank project? If it only happens in one project, it may be a bug in your project's code/setup.
+Result of `nixpkgs-review pr 254038` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- _1password
