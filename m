@@ -1,22 +1,19 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ebuild-mode: switch to melpaBuild
-Date: Fri, 08 Sep 2023 01:31:02 +0000
-Message-ID: <252340.rc1319257010@nixpkgs.nixlore.dev>
-In-Reply-To: <252340.rc1310276868@nixpkgs.nixlore.dev>
-References: <252340@nixpkgs.nixlore.dev> <252340.rc1310276868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.terser: use buildNpmPackage
+Date: Fri, 08 Sep 2023 01:59:34 +0000
+Message-ID: <252499.c1710972866@nixpkgs.nixlore.dev>
+In-Reply-To: <252499@nixpkgs.nixlore.dev>
+References: <252499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252340#discussion_r1319257010
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252499#issuecomment-1710972866
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ebuild-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ebuild-mode/default.nix
-> @@ -9,6 +9,14 @@ trivialBuild rec {
->      sha256 = "sha256-vJ+UlPMIuZ02da9R67wIq2dVaWElu/sYmWx2KgBQ9B8=";
->    };
->  
-> +  commit = "not-used-but-has-to-be-set";
+Result of `nixpkgs-review pr 252499` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I will check the upstream MELPA build script and see if there is something we can do in a few days.
+  1 package built:
+
+- terser
