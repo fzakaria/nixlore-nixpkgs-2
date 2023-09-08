@@ -1,18 +1,18 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpir: fix build with clang 16
-Date: Fri, 08 Sep 2023 20:10:30 +0000
-Message-ID: <254015.c1712170888@nixpkgs.nixlore.dev>
+Date: Fri, 08 Sep 2023 20:12:21 +0000
+Message-ID: <254015.c1712172625@nixpkgs.nixlore.dev>
 In-Reply-To: <254015@nixpkgs.nixlore.dev>
 References: <254015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254015#issuecomment-1712170888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254015#issuecomment-1712172625
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 254015` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 254015` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   36 packages failed to build:
 
@@ -58,7 +58,7 @@ Result of `nixpkgs-review pr 254015` run on x86_64-linux [1](https://github.com/
 - antic
 - arb
 - calcium
-- cantor
+- cantor (libsForQt5.cantor ,plasma5Packages.cantor)
 - flint
 - gfan
 - gnss-sdr
@@ -87,7 +87,7 @@ Result of `nixpkgs-review pr 254015` run on x86_64-linux [1](https://github.com/
 - inspectrum
 - kmymoney
 - labplot
-- libsForQt5.alkimia
+- libsForQt5.alkimia (plasma5Packages.alkimia)
 - mpir
 - polymake
 - pynac
