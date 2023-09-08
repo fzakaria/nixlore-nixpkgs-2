@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sharedown: use fetchYarnDeps
+Subject: Re: [PATCH 0/2] perldevel: remove
 Date: Fri, 08 Sep 2023 13:50:13 +0000
-Message-ID: <253755.c1711707133@nixpkgs.nixlore.dev>
-In-Reply-To: <253755@nixpkgs.nixlore.dev>
-References: <253755@nixpkgs.nixlore.dev>
+Message-ID: <254032.r1617538817@nixpkgs.nixlore.dev>
+In-Reply-To: <254032@nixpkgs.nixlore.dev>
+References: <254032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253755#issuecomment-1711707133
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254032#pullrequestreview-1617538817
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does the update script still work with these changes?
+Approved.
 
-No. I guess it's worth fixing because only @r-ryantm feels responsible for keeping the package up to date.
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
