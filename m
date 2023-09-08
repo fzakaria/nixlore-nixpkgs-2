@@ -1,15 +1,15 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cudnn: use libcublas split outputs
-Date: Fri, 08 Sep 2023 19:02:30 +0000
-Message-ID: <253951.merged.1694199750@nixpkgs.nixlore.dev>
-In-Reply-To: <253951@nixpkgs.nixlore.dev>
-References: <253951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 6.25.0 -> 6.26.0
+Date: Fri, 08 Sep 2023 19:06:31 +0000
+Message-ID: <254055.merged.1694199991@nixpkgs.nixlore.dev>
+In-Reply-To: <254055@nixpkgs.nixlore.dev>
+References: <254055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253951
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254055
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51c4092004577c036d4a03fe981310a5c1ab5d0d.
+Merged into master as e60775396cd908c072b1640c3621d930bd0ebd7a.
