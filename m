@@ -1,90 +1,94 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.ansi2image: init at 0.1.4
-Date: Fri, 08 Sep 2023 19:11:06 +0000
-Message-ID: <254077.patch.4f175d005bb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] knowsmore: init at 0.1.37
+Date: Fri, 08 Sep 2023 19:11:07 +0000
+Message-ID: <254077.patch.42699ad01cb9@nixpkgs.nixlore.dev>
 In-Reply-To: <254077@nixpkgs.nixlore.dev>
 References: <254077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254077/commits/4f175d005bb9b3b609f3b62e32a79a75aadf5017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254077/commits/42699ad01cb9273cdd57c2bdd102ecd49acecd59
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to convert ANSI text to an image
-
-https://github.com/helviojunior/ansi2image
 ---
- .../python-modules/ansi2image/default.nix     | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/ansi2image/default.nix
+ pkgs/tools/security/knowsmore/default.nix | 55 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/tools/security/knowsmore/default.nix
 
-diff --git a/pkgs/development/python-modules/ansi2image/default.nix b/pkgs/development/python-modules/ansi2image/default.nix
+diff --git a/pkgs/tools/security/knowsmore/default.nix b/pkgs/tools/security/knowsmore/default.nix
 new file mode 100644
-index 000000000000..1d66f846bacd
+index 000000000000..d9a806ef2a58
 --- /dev/null
-+++ b/pkgs/development/python-modules/ansi2image/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/tools/security/knowsmore/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
-+, buildPythonPackage
-+, colorama
 +, fetchFromGitHub
-+, pillow
-+, pytestCheckHook
-+, pythonOlder
++, python3
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "ansi2image";
-+  version = "0.1.4";
++python3.pkgs.buildPythonApplication rec {
++  pname = "knowsmore";
++  version = "0.1.37";
 +  format = "setuptools";
-+
-+  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
 +    owner = "helviojunior";
-+    repo = "ansi2image";
++    repo = "knowsmore";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-1sPEEWcOzesLQXSeMsUra8ZRSMAKzH6iisOgdhpxhKM=";
++    hash = "sha256-UxBoWK3L4u9xSQaGGHpzvs/mRlmhF3EqiS/4BYyTKos=";
 +  };
 +
-+  propagatedBuildInputs = [
++  propagatedBuildInputs = with python3.pkgs; [
++    aioconsole
++    ansi2image
++    beautifulsoup4
++    clint
 +    colorama
-+    pillow
++    impacket
++    levenshtein
++    minikerberos
++    neo4j
++    numpy
++    pypsrp
++    requests
++    tabulate
++    urllib3
++    xmltodict
 +  ];
 +
-+  nativeCheckInputs = [
++  nativeCheckInputs = with python3.pkgs; [
 +    pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "ansi2image"
++    "knowsmore"
 +  ];
 +
 +  pytestFlagsArray = [
-+    "tests/tests.py"
++    "tests/tests*"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Module to convert ANSI text to an image";
-+    homepage = "https://github.com/helviojunior/ansi2image";
-+    changelog = "https://github.com/helviojunior/ansi2image/blob/${version}/CHANGELOG";
++    description = "Tool for pentesting Microsoft Active Directory";
++    homepage = "https://github.com/helviojunior/knowsmore";
++    changelog = "https://github.com/helviojunior/knowsmore/releases/tag/v${version}";
 +    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f096bc9503d8..9200c0f9b89c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -524,6 +524,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8453e42e0066..92578e9246d5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9766,6 +9766,8 @@ with pkgs;
  
-   ansi2html = callPackage ../development/python-modules/ansi2html { };
+   knockpy = callPackage ../tools/security/knockpy { };
  
-+  ansi2image = callPackage ../development/python-modules/ansi2image { };
++  knowsmore = callPackage ../tools/security/knowsmore { };
 +
-   ansible = callPackage ../development/python-modules/ansible { };
+   kool = callPackage ../development/tools/misc/kool { };
  
-   ansible-compat = callPackage ../development/python-modules/ansible-compat { };
+   kore = callPackage ../development/web/kore {
