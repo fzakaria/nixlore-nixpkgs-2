@@ -1,17 +1,24 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dungeondraft: init at 1.1.0.6
-Date: Fri, 08 Sep 2023 03:08:54 +0000
-Message-ID: <253034.c1711013796@nixpkgs.nixlore.dev>
-In-Reply-To: <253034@nixpkgs.nixlore.dev>
-References: <253034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.wandb: 0.15.5 -> 0.15.9; remove broken tensorflow from nativeCheckInputs
+Date: Fri, 08 Sep 2023 03:26:30 +0000
+Message-ID: <252976.rc1319313271@nixpkgs.nixlore.dev>
+In-Reply-To: <252976.patch.435e6b772be1@nixpkgs.nixlore.dev>
+References: <252976@nixpkgs.nixlore.dev> <252976.patch.435e6b772be1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253034#issuecomment-1711013796
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252976#discussion_r1319313271
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should I mark this PR as a draft until I am able to resolve those issues?
+> diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
+> @@ -141,6 +136,10 @@ buildPythonPackage rec {
+>  
+>    pythonRelaxDeps = [ "protobuf" ];
+>  
+> +  pytestFlagsArray = [
+> +    "tests/pytest_tests"
+> +  ];
 
-Depends on how severe the problems are.
+can we add a comment explaining why this is necessary?
