@@ -1,40 +1,32 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] makemkv: make reproducible, enable parallel building, clarify license
-Date: Fri, 08 Sep 2023 22:42:25 +0000
-Message-ID: <254117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] makemkv: clarify license
+Date: Fri, 08 Sep 2023 22:42:26 +0000
+Message-ID: <254117.patch.9805b9075efa@nixpkgs.nixlore.dev>
+In-Reply-To: <254117@nixpkgs.nixlore.dev>
+References: <254117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254117/commits/9805b9075efaa3be5605a7686328d500f69b2032
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-See commit messages.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The `src_oss` source is LGPL 2.1 licensed, whereas `src_bin` is unfree.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254117
-base-commit: 88aa035e6c43619ce9dcfb17cd3a88944d12ea75
+ pkgs/applications/video/makemkv/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/video/makemkv/default.nix b/pkgs/applications/video/makemkv/default.nix
+index da22e9a10f11..f5b37d57cf98 100644
+--- a/pkgs/applications/video/makemkv/default.nix
++++ b/pkgs/applications/video/makemkv/default.nix
+@@ -80,7 +80,7 @@ in mkDerivation {
+       expiration date.
+     '';
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    license = licenses.unfree;
++    license = [ licenses.unfree licenses.lgpl21 ];
+     homepage = "http://makemkv.com";
+     platforms = [ "x86_64-linux" ];
+     maintainers = with maintainers; [ titanous ];
