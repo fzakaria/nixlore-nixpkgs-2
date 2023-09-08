@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdrm: 2.4.115 -> 2.4.116
-Date: Fri, 08 Sep 2023 06:42:21 +0000
-Message-ID: <253969.patch.eb3da7c49e97@nixpkgs.nixlore.dev>
-In-Reply-To: <253969@nixpkgs.nixlore.dev>
-References: <253969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sharedown: use fetchYarnDeps
+Date: Fri, 08 Sep 2023 06:52:05 +0000
+Message-ID: <253755.c1711167481@nixpkgs.nixlore.dev>
+In-Reply-To: <253755@nixpkgs.nixlore.dev>
+References: <253755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253969/commits/eb3da7c49e97e098f61802957f7b4c1dbec952da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253755#issuecomment-1711167481
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libdrm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Does the update script still work with these changes?
 
-diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
-index 7b7721197f82..31b284861d1b 100644
---- a/pkgs/development/libraries/libdrm/default.nix
-+++ b/pkgs/development/libraries/libdrm/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libdrm";
--  version = "2.4.115";
-+  version = "2.4.116";
- 
-   src = fetchurl {
-     url = "https://dri.freedesktop.org/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-VUz7/gVCvds5G04+Bb+7/D4oK5Vb1WIY0hwGFkgfZes=";
-+    sha256 = "sha256-RsU/QHNeo9JtYUKX8VX2ExpRBiSiQnT2VPZGnKkFM5o=";
-   };
- 
-   outputs = [ "out" "dev" "bin" ];
+On Thu, 7 Sept 2023, 02:56 Robert Schütz, ***@***.***> wrote:
+
+> @dotlambda <https://github.com/dotlambda> requested your review on:
+> #253755 <https://github.com/NixOS/nixpkgs/pull/253755> sharedown: use
+> fetchYarnDeps.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/253755#event-10301708770>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAFMEY525Q5OGIA22KTSD3DXZELU5ANCNFSM6AAAAAA4ODYBAA>
+> .
+> You are receiving this because your review was requested.Message ID:
+> ***@***.***>
+>
