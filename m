@@ -1,27 +1,17 @@
 From: "npatsakula" <npatsakula@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python311Packages.natasha: init at 1.6.0
-Date: Fri, 08 Sep 2023 16:35:02 +0000
-Message-ID: <253417.rc1320092837@nixpkgs.nixlore.dev>
-In-Reply-To: <253417.rc1319335354@nixpkgs.nixlore.dev>
-References: <253417@nixpkgs.nixlore.dev> <253417.rc1319335354@nixpkgs.nixlore.dev>
+Date: Fri, 08 Sep 2023 16:35:26 +0000
+Message-ID: <253417.rc1320093302@nixpkgs.nixlore.dev>
+In-Reply-To: <253417.rc1319337750@nixpkgs.nixlore.dev>
+References: <253417@nixpkgs.nixlore.dev> <253417.rc1319337750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253417#discussion_r1320092837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253417#discussion_r1320093302
 X-GitHub-Login: npatsakula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/natasha/default.nix b/pkgs/development/python-modules/natasha/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [ pymorphy2 navec razdel slovnet yagry ipymarkup ];
-> +
-> +  nativeCheckInputs = [ pytest ];
-> +
-> +  checkPhase = ''
-> +    ${python.interpreter} -m pytest tests
-> +  '';
+> diff --git a/pkgs/development/python-modules/natasha/ipymarkup.nix b/pkgs/development/python-modules/natasha/ipymarkup.nix
 
-Yes, thank you for mention it. Done!
+Yes, other dependencies moved as well.
