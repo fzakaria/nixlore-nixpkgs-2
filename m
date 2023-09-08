@@ -1,12 +1,12 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python310Packages.wandb: 0.15.5 -> 0.15.9; remove broken tensorflow from nativeCheckInputs
-Date: Fri, 08 Sep 2023 00:12:37 +0000
-Message-ID: <252976.rc1319225175@nixpkgs.nixlore.dev>
+Date: Fri, 08 Sep 2023 00:58:34 +0000
+Message-ID: <252976.rc1319242846@nixpkgs.nixlore.dev>
 In-Reply-To: <252976.rc1316425834@nixpkgs.nixlore.dev>
 References: <252976@nixpkgs.nixlore.dev> <252976.rc1316425834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252976#discussion_r1319225175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252976#discussion_r1319242846
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,10 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      export BOKEH_CDN_VERSION=${bokeh.version}
 > +    # Prevent conflict with unittest conftest
 
-> please avoid including comments in shell strings. they unnecessarily impact drv hashes
-
-sure.
-
-> also do we have a github issue for this one? why is there a conflict? why can't we just disable that test?
-
-It could be controlled by pytest flags.
+I set pytestFlagsArray to run only the tests under tests/pytest_tests.
