@@ -1,25 +1,23 @@
-From: "bmillare" <bmillare@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpv will not start due to missing libmujs.dylib in the /usr/local/lib folder
-Date: Fri, 08 Sep 2023 21:28:14 +0000
-Message-ID: <253882.c1712243241@nixpkgs.nixlore.dev>
-In-Reply-To: <253882@nixpkgs.nixlore.dev>
-References: <253882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trimmomatic: init at 0.39
+Date: Fri, 08 Sep 2023 21:42:10 +0000
+Message-ID: <253909.rc1320363048@nixpkgs.nixlore.dev>
+In-Reply-To: <253909.rc1319205031@nixpkgs.nixlore.dev>
+References: <253909@nixpkgs.nixlore.dev> <253909.rc1319205031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253882#issuecomment-1712243241
-X-GitHub-Login: bmillare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253909#discussion_r1320363048
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See same issue on M2 Mac
-```
-bash-3.2$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 22.5.0, macOS 13.4`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+> diff --git a/pkgs/applications/science/biology/trimmomatic/default.nix b/pkgs/applications/science/biology/trimmomatic/default.nix
+> @@ -0,0 +1,57 @@
+> +{ ant
+> +, fetchFromGitHub
+> +, jdk11_headless
+> +, jdk8_headless
+> +, jre_minimal
+
+If you need to force JDK8, then be consistent and force it everywhere.
