@@ -1,26 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "samhug" <samhug@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome-frog: 1.3.0 -> 1.4.2
-Date: Fri, 08 Sep 2023 22:23:12 +0000
-Message-ID: <254034.c1712289569@nixpkgs.nixlore.dev>
-In-Reply-To: <254034@nixpkgs.nixlore.dev>
-References: <254034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] NixOS `networking.nat`: only port-forward traffic destined for externalIP
+Date: Fri, 08 Sep 2023 22:28:58 +0000
+Message-ID: <254025.c1712297822@nixpkgs.nixlore.dev>
+In-Reply-To: <254025@nixpkgs.nixlore.dev>
+References: <254025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254034#issuecomment-1712289569
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254025#issuecomment-1712297822
+X-GitHub-Login: samhug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hit
-```
-Traceback (most recent call last):
-  File "/nix/store/qhbx8l4aa78s0h7qra4sv36xjjzgjh1g-gnome-frog-1.4.2/bin/.frog-wrapped", line 60, in <module>
-    from frog import main
-  File "/nix/store/qhbx8l4aa78s0h7qra4sv36xjjzgjh1g-gnome-frog-1.4.2/lib/python3.10/site-packages/frog/__init__.py", line 7, in <module>
-    gi.require_version('Gst', '1.0')
-  File "/nix/store/mmdp5nsyygdxi0xhfjgirrm1sfsh45ha-python3.10-pygobject-3.44.1/lib/python3.10/site-packages/gi/__init__.py", line 126, in require_version
-    raise ValueError('Namespace %s not available' % namespace)
-ValueError: Namespace Gst not available
-```
-as well
+I'm actually not sure we want to change the existing semantics. The documentation for [`networking.nat.externalIP`](https://search.nixos.org/options?channel=unstable&show=networking.nat.externalIP) and [`networking.nat.externalIPv6`](https://search.nixos.org/options?channel=unstable&show=networking.nat.externalIPv6) imply they are intended for "outbound" SNAT, not "inbound" DNAT.
+
+Given the existing semantics, I think you'd have to resort to `networking.nat.extraCommands` to do what you want.
+
+If I understand correctly, this change as is would break IPv6 port forwards when `networking.nat.enableIPv6 = true` and `networking.nat.externalIP != null`.
+The `mkSetupNat` function is used to generate NAT rules for both IPv4 and IPv6 but this uses `networking.nat.externalIP` for both
+
+If we do make this change then I think we need to also update the [nftables implementation](https://github.com/NixOS/nixpkgs/blob/57a0c58e728a28bc21eed85055eac9724a08f69a/nixos/modules/services/networking/nat-nftables.nix#L82) to match
