@@ -1,19 +1,15 @@
-From: "loewenheim" <loewenheim@users.noreply.github.com>
+From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf: 3.24.2 -> 3.24.3
-Date: Fri, 08 Sep 2023 09:20:43 +0000
-Message-ID: <253993.r1617051083@nixpkgs.nixlore.dev>
-In-Reply-To: <253993@nixpkgs.nixlore.dev>
-References: <253993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zcfan: init at 1.2.1
+Date: Fri, 08 Sep 2023 09:21:02 +0000
+Message-ID: <253579.c1711354966@nixpkgs.nixlore.dev>
+In-Reply-To: <253579@nixpkgs.nixlore.dev>
+References: <253579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253993#pullrequestreview-1617051083
-X-GitHub-Login: loewenheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253579#issuecomment-1711354966
+X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds on x86_64-darwin.
-
-Reviewed-by: loewenheim <loewenheim@users.noreply.github.com>
+Also rebase your commits to just one "zcfan: init at 1.2.1"
