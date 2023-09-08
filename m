@@ -1,16 +1,33 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "cyber-murmel" <cyber-murmel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plausible: 1.4.4 -> 2.0.0
-Date: Fri, 08 Sep 2023 11:34:43 +0000
-Message-ID: <253687.c1711526066@nixpkgs.nixlore.dev>
-In-Reply-To: <253687@nixpkgs.nixlore.dev>
-References: <253687@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `pkgsCross.aarch64-multiplatform.klipper` fails when cross compiling on x86_64
+Date: Fri, 08 Sep 2023 11:37:08 +0000
+Message-ID: <253914.c1711528645@nixpkgs.nixlore.dev>
+In-Reply-To: <253914@nixpkgs.nixlore.dev>
+References: <253914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253687#issuecomment-1711526066
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253914#issuecomment-1711528645
+X-GitHub-Login: cyber-murmel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@softinio I think the motivation behind this PR is just removing 4000 lines in nixpkgs.
-Given the current situation, @dotlambda what do you think we merge the previous PR, wait for a like a week to potentially get some feedback on the 2.0.0 upgrade from users and then merge this one ?
+That fixed it!
+
+I'm actually working on an RPi image.
+
+```nix
+  # cross compile
+  nixpkgs.crossSystem = lib.systems.elaborate lib.systems.examples.aarch64-multiplatform;
+  ...
+  # fix klipper for cross compilation
+  services.klipper = {
+    ...
+    package = pkgs.klipper.overrideAttrs(old: {
+      postPatch = old.postPatch + ''
+      substituteInPlace ./chelper/__init__.py \
+        --replace "GCC_CMD = \"gcc\"" "GCC_CMD = \"${pkgs.stdenv.cc.targetPrefix}gcc\""
+      '';
+    });
+  };
+```
