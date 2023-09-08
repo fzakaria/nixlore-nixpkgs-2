@@ -1,29 +1,16 @@
-From: "figsoda" <figsoda@pm.me>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cargo-make: set meta.mainProgram
-Date: Fri, 08 Sep 2023 14:11:33 +0000
-Message-ID: <254045.patch.619059929d66@nixpkgs.nixlore.dev>
-In-Reply-To: <254045@nixpkgs.nixlore.dev>
-References: <254045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gradio: 3.20.1 -> 3.43.1
+Date: Fri, 08 Sep 2023 14:14:09 +0000
+Message-ID: <254041.c1711742112@nixpkgs.nixlore.dev>
+In-Reply-To: <254041@nixpkgs.nixlore.dev>
+References: <254041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254045/commits/619059929d669c6d1ccd156fe83e411c195e7852
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254041#issuecomment-1711742112
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-make/default.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/tools/rust/cargo-make/default.nix b/pkgs/development/tools/rust/cargo-make/default.nix
-index ca56a30d814a..dc58914a2784 100644
---- a/pkgs/development/tools/rust/cargo-make/default.nix
-+++ b/pkgs/development/tools/rust/cargo-make/default.nix
-@@ -42,5 +42,6 @@ rustPlatform.buildRustPackage rec {
-     changelog = "https://github.com/sagiegurari/cargo-make/blob/${version}/CHANGELOG.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ figsoda xrelkd ];
-+    mainProgram = "cargo-make";
-   };
- }
+@ofborg build python310Packages.gradio python311Packages.gradio python310Packages.gradio-client python311Packages.gradio-client
