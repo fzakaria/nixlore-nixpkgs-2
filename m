@@ -1,17 +1,17 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add AliceVision
-Date: Thu, 07 Sep 2023 19:14:52 +0000
-Message-ID: <224262.c1710651365@nixpkgs.nixlore.dev>
-In-Reply-To: <224262@nixpkgs.nixlore.dev>
-References: <224262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv.buildApp: make it work with the overridable composeAndroidPackages
+Date: Fri, 08 Sep 2023 13:29:10 +0000
+Message-ID: <224415.c1711675524@nixpkgs.nixlore.dev>
+In-Reply-To: <224415@nixpkgs.nixlore.dev>
+References: <224415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224262#issuecomment-1710651365
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224415#issuecomment-1711675524
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just noticed this merge request when uploading another working (compiles and successfully runs reconstruction pipelines on x86_64) build: https://github.com/NixOS/nixpkgs/commit/8411621db90bbf58420b0bb211882d0782d7d4d8
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-What's the status? Maybe a mismatch in nanoflann versions?
+https://discourse.nixos.org/t/using-androidenv-error-functionargs-requires-a-function/32773/3
