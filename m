@@ -1,34 +1,21 @@
-From: "Aidan Gauland" <aidalgol@fastmail.net>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heroic: specify electron version to match upstream
-Date: Fri, 08 Sep 2023 18:40:15 +0000
-Message-ID: <254075.patch.a2bd84c8f85b@nixpkgs.nixlore.dev>
-In-Reply-To: <254075@nixpkgs.nixlore.dev>
-References: <254075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Merge pull request #253760 from chivay/bootstrap-scrt"
+Date: Fri, 08 Sep 2023 18:42:25 +0000
+Message-ID: <254073.c1712084306@nixpkgs.nixlore.dev>
+In-Reply-To: <254073@nixpkgs.nixlore.dev>
+References: <254073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254075/commits/a2bd84c8f85b8a05820c7ade6321b529ac2b99b3
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254073#issuecomment-1712084306
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+It's not documented, it kind of existed when I picked up the function of uploading new bootstrap tarballs, and it's remained in a kind-of-exists way.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 413c1738a557..92b8b24addc1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37497,7 +37497,10 @@ with pkgs;
- 
-   gotypist = callPackage ../games/gotypist { };
- 
--  heroic-unwrapped = callPackage ../games/heroic { };
-+  heroic-unwrapped = callPackage ../games/heroic {
-+    # Match the version used by the upstream package.
-+    electron = electron_24;
-+  };
- 
-   heroic = callPackage ../games/heroic/fhsenv.nix { };
- 
+Documenting it would be good, but I have not had the time to work on Nix lately, other than uploading new tarballs since if I don't do it, no one will.
+
+@amjoseph-nixpkgs should be able to help/explain the process well, since they've done it quite a few times.
+
+I'm sorry about the state of all this, just trying to do the best with what little time I've got.
