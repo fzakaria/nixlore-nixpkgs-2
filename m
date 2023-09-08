@@ -1,38 +1,44 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixops_unstable: mark cryptography insecure
-Date: Fri, 08 Sep 2023 04:16:25 +0000
-Message-ID: <253954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixops_unstable: mark cryptography insecure
+Date: Fri, 08 Sep 2023 04:16:26 +0000
+Message-ID: <253954.patch.e7aa53bad09b@nixpkgs.nixlore.dev>
+In-Reply-To: <253954@nixpkgs.nixlore.dev>
+References: <253954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253954/commits/e7aa53bad09b3f92783f3a85426f2a6d6897baf3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253954
-base-commit: f9fd44b04075d9c39a17dbba027d489a4a56f960
+ .../networking/cluster/nixops/default.nix         | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/nixops/default.nix b/pkgs/applications/networking/cluster/nixops/default.nix
+index de79e9759bc0..0b63cc7b0f5a 100644
+--- a/pkgs/applications/networking/cluster/nixops/default.nix
++++ b/pkgs/applications/networking/cluster/nixops/default.nix
+@@ -74,15 +74,12 @@ let
+           cryptography = super.cryptography.overridePythonAttrs (old: {
+             meta = old.meta // {
+               knownVulnerabilities = old.meta.knownVulnerabilities or [ ]
+-                ++ lib.optionals (lib.versionOlder old.version "39.0.1") [
+-                  "CVE-2022-4304"
+-                  "CVE-2023-0215"
+-                  "CVE-2023-0216"
+-                  "CVE-2023-0217"
+-                  "CVE-2023-0401"
+-                  "CVE-2022-4203"
+-                  "CVE-2022-4450"
+-                  "CVE-2023-23931"
++                ++ lib.optionals (lib.versionOlder old.version "41.0.0") [
++                  "CVE-2023-2650"
++                  "CVE-2023-2975"
++                  "CVE-2023-3446"
++                  "CVE-2023-3817"
++                  "CVE-2023-38325"
+                 ];
+             };
+           });
