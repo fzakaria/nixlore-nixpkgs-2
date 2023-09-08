@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] djlint: init at 1.32.1
-Date: Fri, 08 Sep 2023 12:27:32 +0000
-Message-ID: <250175.merged.1694176052@nixpkgs.nixlore.dev>
-In-Reply-To: <250175@nixpkgs.nixlore.dev>
-References: <250175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: fix `lsp_2_1_0_0` and `hls-plugin-api` on `haskell-updates`
+Date: Fri, 08 Sep 2023 23:18:21 +0000
+Message-ID: <250095.c1712328219@nixpkgs.nixlore.dev>
+In-Reply-To: <250095@nixpkgs.nixlore.dev>
+References: <250095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250175
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250095#issuecomment-1712328219
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70a9c38195c8b8b3c3d77509b149a82d25aa4b2e.
+ maintainers/scripts/haskell/regenerate-hackage-packages.sh
