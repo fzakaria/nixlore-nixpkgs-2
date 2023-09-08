@@ -1,10 +1,12 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apko: 0.8.0 -> 0.10.0
-Date: Fri, 08 Sep 2023 18:36:01 +0000
-Message-ID: <254074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apko: 0.8.0 -> 0.10.0
+Date: Fri, 08 Sep 2023 18:36:02 +0000
+Message-ID: <254074.patch.8a61824580f2@nixpkgs.nixlore.dev>
+In-Reply-To: <254074@nixpkgs.nixlore.dev>
+References: <254074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254074/commits/8a61824580f23a6b3d28d8ed7a9b1573ba9b45bd
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,45 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/chainguard-dev/apko/compare/v0.8.0...v0.10.0
 
 Changelog: https://github.com/chainguard-dev/apko/blob/main/NEWS.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254074
-base-commit: cbd0eb638d71dc9b5f9b254e06313c1b022641f9
+ pkgs/development/tools/apko/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/apko/default.nix b/pkgs/development/tools/apko/default.nix
+index eb72de76af7b..ca056a7f4d94 100644
+--- a/pkgs/development/tools/apko/default.nix
++++ b/pkgs/development/tools/apko/default.nix
+@@ -6,13 +6,13 @@
+ 
+ buildGoModule rec {
+   pname = "apko";
+-  version = "0.8.0";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "chainguard-dev";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-02W9YOnV/zXopH3C9UNKu5gepNVS2gzoGa10uaKYu94=";
++    hash = "sha256-Dyu/cPoYI8dm/p/91oL5g8ilz9ksw4i0opsPT6rGztc=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -24,7 +24,7 @@ buildGoModule rec {
+       find "$out" -name .git -print0 | xargs -0 rm -rf
+     '';
+   };
+-  vendorHash = "sha256-h1uAAL3FBskx6Qv9E5WY+UPeXK49WW/hFoNN4QyKevU=";
++  vendorHash = "sha256-Jsp4rGIltszpQe05S3W+UFzPxhb6N5lCzUaZWBkXNWY=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -45,6 +45,8 @@ buildGoModule rec {
+     # networking required to fetch alpine-keys
+     # pulled out into a separate library next release
+     "-skip=TestInitDB"
++    # fails to build image on read-only filesystem
++    "-skip=TestPublish"
+   ];
+ 
+   postInstall = ''
