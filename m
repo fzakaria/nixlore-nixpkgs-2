@@ -1,44 +1,49 @@
-From: "jalil-salame" <jalil-salame@users.noreply.github.com>
+From: =?utf-8?q?Jalil_David_Salam=C3=A9_Messina?= <jalil.salame@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitoxide: fix build issues with cargo-auditable #253911
-Date: Fri, 08 Sep 2023 20:04:09 +0000
-Message-ID: <254087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitoxide: fix build issues with cargo-auditable #253911
+Date: Fri, 08 Sep 2023 20:04:10 +0000
+Message-ID: <254087.patch.63c21b356452@nixpkgs.nixlore.dev>
+In-Reply-To: <254087@nixpkgs.nixlore.dev>
+References: <254087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254087/commits/63c21b35645233f73c5ddf55b6bd29b82a7810da
 X-GitHub-Login: jalil-salame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+`cargo-auditable` requires some metadata which is private in `gitoxide`,
+for further details look at the linked issues in #253911.
 
-fixes #253911
-
-`cargo-auditable` requires some metadata which is private in `gitoxide`, for further details look at the linked issues in #253911.
-
-This uses a patch to the `Cargo.toml` to fix the build errors. It is a simple rename and doesn't affect any kind of functionality AFAIK.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This uses a patch to the `Cargo.toml` to fix the build errors. It is a
+simple rename and doesn't affect any kind of functionality AFAIK.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254087
-base-commit: 639e7964231defbcef0b447d3f6062ff323e21d4
+ pkgs/applications/version-management/gitoxide/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/applications/version-management/gitoxide/default.nix b/pkgs/applications/version-management/gitoxide/default.nix
+index 21f4d870894e..082fba3cb0eb 100644
+--- a/pkgs/applications/version-management/gitoxide/default.nix
++++ b/pkgs/applications/version-management/gitoxide/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , rustPlatform
+ , fetchFromGitHub
++, fetchpatch
+ , cmake
+ , pkg-config
+ , stdenv
+@@ -24,6 +25,13 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-WZctsAxGojrGufF8CwUiw1xWzn9qVZUphDE3KmGTGy4=";
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/Byron/gitoxide/pull/1024.patch";
++      hash = "sha256-rzZxo9szOHCMloyn+2+UKj1Brw7KZqe3YoeAKfZSMgk=";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
+   buildInputs = [ curl ] ++ (if stdenv.isDarwin
