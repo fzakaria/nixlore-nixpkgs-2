@@ -1,27 +1,30 @@
-From: "zaldnoay" <zaldnoay@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/frp: init frp module with a test
-Date: Fri, 08 Sep 2023 15:27:34 +0000
-Message-ID: <253995.rc1320015637@nixpkgs.nixlore.dev>
-In-Reply-To: <253995.rc1319823590@nixpkgs.nixlore.dev>
-References: <253995@nixpkgs.nixlore.dev> <253995.rc1319823590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpExtensions.phalcon: init at 5.3.0
+Date: Fri, 08 Sep 2023 15:27:50 +0000
+Message-ID: <254026.rc1320015923@nixpkgs.nixlore.dev>
+In-Reply-To: <254026.patch.e57f9b53d7a1@nixpkgs.nixlore.dev>
+References: <254026@nixpkgs.nixlore.dev> <254026.patch.e57f9b53d7a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253995#discussion_r1320015637
-X-GitHub-Login: zaldnoay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254026#discussion_r1320015923
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/frp-client.nix b/nixos/modules/services/networking/frp-client.nix
-> @@ -0,0 +1,72 @@
+> diff --git a/pkgs/development/php-packages/phalcon/default.nix b/pkgs/development/php-packages/phalcon/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +          PrivateUsers = true;
-> +          ProtectHostname = true;
-> +          ProtectClock = true;
-> +          ProtectKernelTunables = true;
-> +          ProtectKernelModules = true;
-> +          ProtectKernelLogs = true;
-> +          ProtectControlGroups = true;
-> +          RestrictAddressFamilies = [ "AF_UNIX" "AF_INET AF_INET6" ];
+> +
+> +  sourceRoot = "${src.name}/build/phalcon";
+> +
+> +  meta = with lib; {
+> +    description = "Phalcon is a full stack PHP framework offering low resource consumption and high performance.";
+> +    license = licenses.bsd3;
+> +    homepage = "https://phalcon.io";
+> +    maintainers = teams.php.members;
 
-I believe this is a typo by the original author and will be corrected later.
+Consider adding yourself as maintainer (please correct your username if needed)
+```suggestion
+    maintainers = teams.php.members ++ [ maintainers.krzaczek ]; 
+```
