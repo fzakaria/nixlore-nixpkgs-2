@@ -1,15 +1,32 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "AsterLenas" <AsterLenas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.tls:_0.16.0_=E2=86=92_0.17.1?=
-Date: Fri, 08 Sep 2023 10:04:31 +0000
-Message-ID: <252695.merged.1694167471@nixpkgs.nixlore.dev>
-In-Reply-To: <252695@nixpkgs.nixlore.dev>
-References: <252695@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python-3.10-qtile-0.22.1
+Date: Fri, 08 Sep 2023 12:33:16 +0000
+Message-ID: <252769.c1711598740@nixpkgs.nixlore.dev>
+In-Reply-To: <252769@nixpkgs.nixlore.dev>
+References: <252769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252695
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252769#issuecomment-1711598740
+X-GitHub-Login: AsterLenas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1f1457e3f66a757526da0cb49e5f93ba2c5dfc3.
+Worked like a charm
+a non flake solution if someone is as un-flake as I
+
+`nix-channel --add https://nixos.org/channels/nixos-23.05 stable`
+```nix
+nixpkgs.config = {
+  packageOverrides = pkgs: {
+    stable = import <stable> {
+      config = config.nixpkgs.config;
+    };
+  };
+};
+
+services.xserver.windowManager.qtile = {
+  enable = true;
+  package = pkgs.stable.qtile;
+};
+```
