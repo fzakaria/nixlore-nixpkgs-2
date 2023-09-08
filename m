@@ -1,24 +1,20 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gradio: 3.20.1 -> 3.43.1
-Date: Fri, 08 Sep 2023 14:55:18 +0000
-Message-ID: <254041.rc1319978696@nixpkgs.nixlore.dev>
-In-Reply-To: <254041.patch.a69b110dfb17@nixpkgs.nixlore.dev>
-References: <254041@nixpkgs.nixlore.dev> <254041.patch.a69b110dfb17@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] androidenv.buildApp: make it work with the overridable composeAndroidPackages
+Date: Fri, 08 Sep 2023 14:55:24 +0000
+Message-ID: <254054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254041#discussion_r1319978696
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254054
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
-> @@ -79,55 +78,52 @@ buildPythonPackage rec {
->    ];
->  
->    propagatedBuildInputs = [
-> -    setuptools # needs pkg_resources
-> +    setuptools # needed for 'pkg_resources'
+Bot-based backport to `release-23.05`, triggered by a label in #224415.
 
-should we keep dependency order the same as in the requirement.txt , just to make it easier to spot updates ?
-https://github.com/gradio-app/gradio/blob/main/requirements.txt
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254054
+base-commit: e0b4dc3552b8b27fe978c146c6e555a7705a065a
