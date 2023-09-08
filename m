@@ -1,40 +1,54 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpir: fix build with clang 16
-Date: Fri, 08 Sep 2023 12:01:34 +0000
-Message-ID: <254015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpir: fix build with clang 16
+Date: Fri, 08 Sep 2023 12:01:35 +0000
+Message-ID: <254015.patch.7af1829797c1@nixpkgs.nixlore.dev>
+In-Reply-To: <254015@nixpkgs.nixlore.dev>
+References: <254015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254015/commits/7af1829797c1b3a15d2bbb158bad053d1ae621ce
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Apply the patch from upstream, which fixes failing configure checks due to the use of implicitly defined `exit`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Apply the patch from upstream, which fixes failing configure checks due
+to the use of implicitly defined `exit`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254015
-base-commit: 7b91aeaf07bc468d6f99407ddf915c79e1d53e99
+ pkgs/development/libraries/mpir/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mpir/default.nix b/pkgs/development/libraries/mpir/default.nix
+index 8ccad867ea89..6dd105bdb302 100644
+--- a/pkgs/development/libraries/mpir/default.nix
++++ b/pkgs/development/libraries/mpir/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, m4, which, yasm, buildPackages }:
++{ lib, stdenv, fetchurl, m4, which, yasm, autoreconfHook, fetchpatch, buildPackages }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mpir";
+@@ -6,13 +6,22 @@ stdenv.mkDerivation rec {
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+ 
+-  nativeBuildInputs = [ m4 which yasm ];
++  nativeBuildInputs = [ m4 which yasm autoreconfHook ];
+ 
+   src = fetchurl {
+     url = "https://mpir.org/mpir-${version}.tar.bz2";
+     sha256 = "1fvmhrqdjs925hzr2i8bszm50h00gwsh17p2kn2pi51zrxck9xjj";
+   };
+ 
++  patches = [
++    # Fixes configure check failures with clang 16 due to implicit definitions of `exit`, which
++    # is an error with newer versions of clang.
++    (fetchpatch {
++      url = "https://github.com/wbhart/mpir/commit/bbc43ca6ae0bec4f64e69c9cd4c967005d6470eb.patch";
++      hash = "sha256-vW+cDK5Hq2hKEyprOJaNbj0bT2FJmMcyZHPE8GUNUWc=";
++    })
++  ];
++
+   configureFlags = [ "--enable-cxx" ]
+     ++ lib.optionals stdenv.isLinux [ "--enable-fat" ];
+ 
