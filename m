@@ -1,25 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plausible: 1.4.4 -> 2.0.0
-Date: Fri, 08 Sep 2023 22:32:12 +0000
-Message-ID: <253687.rc1320390946@nixpkgs.nixlore.dev>
-In-Reply-To: <253687.patch.c4574a95c510@nixpkgs.nixlore.dev>
-References: <253687@nixpkgs.nixlore.dev> <253687.patch.c4574a95c510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos/sudo: Add support for sudo-rs
+Date: Fri, 08 Sep 2023 22:44:18 +0000
+Message-ID: <253876.c1712306868@nixpkgs.nixlore.dev>
+In-Reply-To: <253876@nixpkgs.nixlore.dev>
+References: <253876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253687#discussion_r1320390946
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253876#issuecomment-1712306868
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/plausible/default.nix b/pkgs/servers/web-apps/plausible/default.nix
-> @@ -72,7 +62,8 @@ beamPackages.mixRelease {
->    meta = with lib; {
->      license = licenses.agpl3Plus;
->      homepage = "https://plausible.io/";
-> -    description = " Simple, open-source, lightweight (< 1 KB) and privacy-friendly web analytics alternative to Google Analytics.";
-> +    changelog = "https://github.com/plausible/analytics/blob/${src.rev}/CHANGELOG.md";
-> +    description = " Simple, open-source, lightweight (< 1 KB) and privacy-friendly web analytics alternative to Google Analytics";
->      maintainers = with maintainers; [ ];
+Status update: seems to work, but I started hitting bugs in NixOS' Python test-driver.
 
-@softinio Should I add you?
+I'm unsure I'll work on it this weekend, but I'll be ever so grateful if someone else has a look at the remaining test failure, as I can't even reproduce it when running tests interactively.
