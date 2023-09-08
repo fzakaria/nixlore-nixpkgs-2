@@ -1,31 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.aiomqtt: update disabled
-Date: Fri, 08 Sep 2023 21:06:12 +0000
-Message-ID: <254101.patch.dbdf22e7b319@nixpkgs.nixlore.dev>
-In-Reply-To: <254101@nixpkgs.nixlore.dev>
-References: <254101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] android.env.buildGradleApp: Reinit
+Date: Fri, 08 Sep 2023 21:06:37 +0000
+Message-ID: <254082.c1712222462@nixpkgs.nixlore.dev>
+In-Reply-To: <254082@nixpkgs.nixlore.dev>
+References: <254082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254101/commits/dbdf22e7b319c76a34ab04ca2b378c992ab6c3d7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254082#issuecomment-1712222462
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiomqtt/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I really don't know how this is supposed to be used.
 
-diff --git a/pkgs/development/python-modules/aiomqtt/default.nix b/pkgs/development/python-modules/aiomqtt/default.nix
-index 9edf0ef2504c..b4d39350ba4f 100644
---- a/pkgs/development/python-modules/aiomqtt/default.nix
-+++ b/pkgs/development/python-modules/aiomqtt/default.nix
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   version = "1.2.0";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "sbtinstruments";
+I tried
+
+```nix
+{ pkgs ? import ./. { config = { android_sdk.accept_license = true; }; } }:
+
+pkgs.androidenv.buildGradleApp {
+  name = "test";
+
+  gradleTask = "build";
+
+  src = pkgs.fetchFromGitHub {
+    owner = "mikevoxcap";
+    repo = "gradle-hello-world";
+    rev = "308e8972c2bcd0ad1b306ee32786489db74628e7";
+    hash = "sha256-jKKIZf+WDz3cGKaHj45/N8SbkfKwnJtp9KhQvlqcEyY=";
+  };
+
+  #src = pkgs.fetchFromGitHub {
+  #  owner = "jabedhasan21";
+  #  repo = "java-hello-world-with-gradle";
+  #  rev = "f5eab08edf1ec9e1b8e15f032afe42216400433d";
+  #  hash = "sha256-XUkuRya9hXYVFm3p9KalLRmCUL61H/YyWswd+jIXnSI=";
+  #};
+}
+
+```
+and both src fail
+
+https://github.com/search?q=gradleTask+%3D+language%3Anix&type=code
