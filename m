@@ -1,17 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: figma-linux: misssing wrapGAppsHook
-Date: Fri, 08 Sep 2023 00:58:15 +0000
-Message-ID: <253925.c1710936843@nixpkgs.nixlore.dev>
-In-Reply-To: <253925@nixpkgs.nixlore.dev>
-References: <253925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micro: 2.0.11 -> 2.0.12
+Date: Fri, 08 Sep 2023 01:00:34 +0000
+Message-ID: <253791.c1710938185@nixpkgs.nixlore.dev>
+In-Reply-To: <253791@nixpkgs.nixlore.dev>
+References: <253791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253925#issuecomment-1710936843
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253791#issuecomment-1710938185
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ~Adding `wrapGAppsHook` to `nativeBuildInputs` should fix this.~ You already had it in the title, make a PR?
+Result of `nixpkgs-review pr 253791` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-done
+  1 package built:
+
+- micro
