@@ -1,33 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "beeb" <beeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpExtensions.phalcon: init at 5.3.0
-Date: Fri, 08 Sep 2023 14:32:56 +0000
-Message-ID: <254026.rc1319952023@nixpkgs.nixlore.dev>
-In-Reply-To: <254026.patch.e57f9b53d7a1@nixpkgs.nixlore.dev>
-References: <254026@nixpkgs.nixlore.dev> <254026.patch.e57f9b53d7a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bun: 0.8.1 -> 1.0.0
+Date: Fri, 08 Sep 2023 14:33:11 +0000
+Message-ID: <254046.r1617629146@nixpkgs.nixlore.dev>
+In-Reply-To: <254046@nixpkgs.nixlore.dev>
+References: <254046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254026#discussion_r1319952023
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254046#pullrequestreview-1617629146
+X-GitHub-Login: beeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/phalcon/default.nix b/pkgs/development/php-packages/phalcon/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  pname = "phalcon";
-> +  version = "5.3.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "phalcon";
-> +    repo = "cphalcon";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-82DJ+Qx0OYhw9Nv6FkAoyBec8WWfAiqNfBU9Ll/8RfA=";
+Changes requested.
 
-```suggestion
-    hash = "sha256-82DJ+Qx0OYhw9Nv6FkAoyBec8WWfAiqNfBU9Ll/8RfA=";
-```
+You beat me to it! Please update the changelog URL in the meta section as the latest blog post doesn't use the full semver version but rather 1.0 in the URL.
 
-Prefer `hash = ...` to `sha256 = ...` Both currently work, but the former will make it easier if the algorithm ever needs to change.
+Also if you could follow the PR template and https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md guide (amend your commit message to `bun: 0.8.1 -> 1.0.0`)
 
-Since there could be different hashing algorithms in use, this make sense.
+Ideally you want to add yourself to the [maintainers list](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix) too, in a separate commit that should come first.
+
+See my version here https://github.com/NixOS/nixpkgs/commit/093a9fdbd8a2a84134e4ef38a9e8bcd834e7ef34
