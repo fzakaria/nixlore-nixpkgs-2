@@ -1,31 +1,29 @@
-From: "Tiaguinho" <tiagodinis33@proton.me>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] bun: fix changelog link
-Date: Fri, 08 Sep 2023 14:22:33 +0000
-Message-ID: <254046.patch.5c5416f97e05@nixpkgs.nixlore.dev>
-In-Reply-To: <254046@nixpkgs.nixlore.dev>
-References: <254046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpExtensions.phalcon: init at 5.3.0
+Date: Fri, 08 Sep 2023 14:23:48 +0000
+Message-ID: <254026.rc1319940498@nixpkgs.nixlore.dev>
+In-Reply-To: <254026.patch.e57f9b53d7a1@nixpkgs.nixlore.dev>
+References: <254026@nixpkgs.nixlore.dev> <254026.patch.e57f9b53d7a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254046/commits/5c5416f97e059675be9fcd36d872f86091ffe692
-X-GitHub-Login: coffeeispower
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254026#discussion_r1319940498
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/bun/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/php-packages/phalcon/default.nix b/pkgs/development/php-packages/phalcon/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ pcre2 ];
+> +
+> +  sourceRoot = "${src.name}/build/phalcon";
+> +
+> +  meta = with lib; {
+> +    description =
+> +      "Phalcon is a full stack PHP framework offering low resource consumption and high performance.";
 
-diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
-index ef1e19a3daf7..81ec06e2d432 100644
---- a/pkgs/development/web/bun/default.nix
-+++ b/pkgs/development/web/bun/default.nix
-@@ -66,7 +66,7 @@ stdenvNoCC.mkDerivation rec {
-   };
-   meta = with lib; {
-     homepage = "https://bun.sh";
--    changelog = "https://bun.sh/blog/bun-v${version}";
-+    changelog = "https://bun.sh/blog/bun-v1.0"; # 1.0 changelog does not use the full version name, please change this to ${version} in the following releases
-     description = "Incredibly fast JavaScript runtime, bundler, transpiler and package manager – all in one";
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     longDescription = ''
+```suggestion
+    description = "Full stack PHP framework offering low resource consumption and high performance";
+```
