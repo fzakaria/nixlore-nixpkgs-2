@@ -1,40 +1,31 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "Sophie Tauchert" <sophie@999eagle.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] organicmaps: remove broken flag on aarch64-linux
-Date: Fri, 08 Sep 2023 15:41:06 +0000
-Message-ID: <254062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] organicmaps: remove broken flag on aarch64-linux
+Date: Fri, 08 Sep 2023 15:41:07 +0000
+Message-ID: <254062.patch.9fc09f19b2b4@nixpkgs.nixlore.dev>
+In-Reply-To: <254062@nixpkgs.nixlore.dev>
+References: <254062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254062/commits/9fc09f19b2b410d50adcd1417a85952b2a36d4bc
 X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`organicmaps` builds without issues on aarch64-linux. I wasn't able to fully test the binary though as organicmaps requires OpenGL 1.5, but my test device's GPU driver only supports OpenGL 1.2.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254062
-base-commit: 230262cda5dc5b704aae91273e2676a9ac65c81e
+ pkgs/applications/misc/organicmaps/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/organicmaps/default.nix b/pkgs/applications/misc/organicmaps/default.nix
+index f0d4a10dd6d5..e5bd2f46aba5 100644
+--- a/pkgs/applications/misc/organicmaps/default.nix
++++ b/pkgs/applications/misc/organicmaps/default.nix
+@@ -87,7 +87,7 @@ in stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     # darwin: "invalid application of 'sizeof' to a function type"
+-    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
++    broken = stdenv.isDarwin;
+     homepage = "https://organicmaps.app/";
+     description = "Detailed Offline Maps for Travellers, Tourists, Hikers and Cyclists";
+     license = licenses.asl20;
