@@ -1,23 +1,22 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vala: work around clang 16 function pointer errors
-Date: Thu, 07 Sep 2023 22:11:21 +0000
-Message-ID: <252484.rc1319162265@nixpkgs.nixlore.dev>
-In-Reply-To: <252484.rc1319127574@nixpkgs.nixlore.dev>
-References: <252484@nixpkgs.nixlore.dev> <252484.rc1319127574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ebuild-mode: switch to melpaBuild
+Date: Fri, 08 Sep 2023 01:31:02 +0000
+Message-ID: <252340.rc1319257010@nixpkgs.nixlore.dev>
+In-Reply-To: <252340.rc1310276868@nixpkgs.nixlore.dev>
+References: <252340@nixpkgs.nixlore.dev> <252340.rc1310276868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252484#discussion_r1319162265
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252340#discussion_r1319257010
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/vala/setup-hook.sh b/pkgs/development/compilers/vala/setup-hook.sh
-> @@ -5,8 +5,16 @@ make_vala_find_vapi_files() {
->      fi
->  }
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ebuild-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ebuild-mode/default.nix
+> @@ -9,6 +9,14 @@ trivialBuild rec {
+>      sha256 = "sha256-vJ+UlPMIuZ02da9R67wIq2dVaWElu/sYmWx2KgBQ9B8=";
+>    };
 >  
-> +disable_clang_pointer_warning() {
-> +    NIX_CFLAGS_COMPILE+=" -Wno-incompatible-function-pointer-types"
+> +  commit = "not-used-but-has-to-be-set";
 
-I pushed an update that adds the flag unconditionally and contains the changes to the setup hook.
+I will check the upstream MELPA build script and see if there is something we can do in a few days.
