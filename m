@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gef: 2023.06 -> 2023.08
-Date: Fri, 08 Sep 2023 12:34:18 +0000
-Message-ID: <253946.merged.1694176458@nixpkgs.nixlore.dev>
-In-Reply-To: <253946@nixpkgs.nixlore.dev>
-References: <253946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Qdrant client update
+Date: Fri, 08 Sep 2023 12:35:45 +0000
+Message-ID: <254014.rc1319814598@nixpkgs.nixlore.dev>
+In-Reply-To: <254014.rc1319803772@nixpkgs.nixlore.dev>
+References: <254014@nixpkgs.nixlore.dev> <254014.rc1319803772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253946
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254014#discussion_r1319814598
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d9d11080c4bdb9788b9c553ae9efca13ae5ac59.
+> diff --git a/pkgs/development/python-modules/qdrant-client/default.nix b/pkgs/development/python-modules/qdrant-client/default.nix
+> @@ -36,31 +39,29 @@ buildPythonPackage rec {
+> [...]
+> +
+> +  pythonImportsCheck = [
+> +    "qdrant_client"
+>    ];
+>  
+>    nativeCheckInputs = [
+>      pytestCheckHook
+> +    sphinx
+
+lack of sleep, let me remove this.
