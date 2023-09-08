@@ -1,15 +1,15 @@
-From: "SimonBrandner" <SimonBrandner@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Thu, 07 Sep 2023 14:17:07 +0000
-Message-ID: <216245.c1710236754@nixpkgs.nixlore.dev>
-In-Reply-To: <216245@nixpkgs.nixlore.dev>
-References: <216245@nixpkgs.nixlore.dev>
+Subject: Re: skanlite: app crashes when saving the scanned image
+Date: Fri, 08 Sep 2023 01:22:08 +0000
+Message-ID: <216400.closed.1694136128@nixpkgs.nixlore.dev>
+In-Reply-To: <216400@nixpkgs.nixlore.dev>
+References: <216400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-1710236754
-X-GitHub-Login: SimonBrandner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/216400
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is anyone else seeing this?
+Closed.
