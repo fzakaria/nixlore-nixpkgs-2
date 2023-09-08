@@ -1,24 +1,19 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python310Packages.wandb: 0.15.5 -> 0.15.9; remove broken tensorflow from nativeCheckInputs
-Date: Fri, 08 Sep 2023 06:11:42 +0000
-Message-ID: <252976.rc1319407867@nixpkgs.nixlore.dev>
-In-Reply-To: <252976.rc1319313271@nixpkgs.nixlore.dev>
-References: <252976@nixpkgs.nixlore.dev> <252976.rc1319313271@nixpkgs.nixlore.dev>
+Date: Fri, 08 Sep 2023 06:12:31 +0000
+Message-ID: <252976.r1616748439@nixpkgs.nixlore.dev>
+In-Reply-To: <252976@nixpkgs.nixlore.dev>
+References: <252976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252976#discussion_r1319407867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252976#pullrequestreview-1616748439
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
-> @@ -141,6 +136,10 @@ buildPythonPackage rec {
->  
->    pythonRelaxDeps = [ "protobuf" ];
->  
-> +  pytestFlagsArray = [
-> +    "tests/pytest_tests"
-> +  ];
+Approved.
 
-sure that's fine by me
+diff lgtm happy to merge once nixpkgs-review comes back clean
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>
