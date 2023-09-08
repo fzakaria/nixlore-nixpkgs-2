@@ -1,25 +1,49 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.python-rtmidi: Fix build on darwin
-Date: Fri, 08 Sep 2023 02:37:47 +0000
-Message-ID: <253772.c1710994879@nixpkgs.nixlore.dev>
-In-Reply-To: <253772@nixpkgs.nixlore.dev>
-References: <253772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_15.libcxx: fix the generated linker script
+Date: Fri, 08 Sep 2023 02:42:39 +0000
+Message-ID: <253936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253772#issuecomment-1710994879
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253936
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://hydra.nixos.org/job/nixpkgs/trunk/python310Packages.python-rtmidi.aarch64-darwin and https://hydra.nixos.org/job/nixpkgs/trunk/python310Packages.python-rtmidi.x86_64-darwin, the regression is caused by upgrading from 1.4.9 to 1.5.4 dd7721acb7e24f24b0d84b7516b6fe2baa1bc85d.
+Split from https://github.com/NixOS/nixpkgs/pull/216273
 
-https://github.com/SpotlightKid/python-rtmidi/blob/1.5.4/CHANGELOG.md#150-2023-05-23
+See:
+ - https://github.com/NixOS/nixpkgs/issues/214524#issuecomment-1429146432
+ - https://github.com/llvm/llvm-project/commit/57c7bb3ec89565c68f858d316504668f9d214d59
+ - https://reviews.llvm.org/D133566
 
-```
-Project infrastructure:
+We can drop this patch in `llvmPackages_16`.
 
-    Modernized project structure and build system (now used meson and mesonpep517) (#119).
-```
+Fixes #214524.
 
-Is this the real cause?
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253936
+base-commit: 4d7e2fcff64bda8088c0353ba9a7727fe2c40d69
