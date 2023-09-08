@@ -1,17 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Merge pull request #253760 from chivay/bootstrap-scrt"
-Date: Fri, 08 Sep 2023 23:12:33 +0000
-Message-ID: <254073.c1712323326@nixpkgs.nixlore.dev>
-In-Reply-To: <254073@nixpkgs.nixlore.dev>
-References: <254073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiobookshelf: fix reference to getopt in wrapper
+Date: Fri, 08 Sep 2023 23:14:44 +0000
+Message-ID: <254108.rc1320417308@nixpkgs.nixlore.dev>
+In-Reply-To: <254108.rc1320415400@nixpkgs.nixlore.dev>
+References: <254108@nixpkgs.nixlore.dev> <254108.rc1320415400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254073#issuecomment-1712323326
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254108#discussion_r1320417308
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lovesegfault in https://github.com/NixOS/nixpkgs/pull/180223 @amjoseph-nixpkgs also used files from hydra and cross-trunk to give you files to upload
+> diff --git a/pkgs/servers/audiobookshelf/wrapper.nix b/pkgs/servers/audiobookshelf/wrapper.nix
+> @@ -44,7 +44,7 @@
+>            ;;
+>          --help|-h)
+>            echo "Usage: audiobookshelf [--host <host>] [--port <port>] [--metadata <dir>] [--config <dir>]"
+> -          shift
+> +          exit 0
 
-Please advice how to proceed.
+Yeah that was probably a copy paste mistake
