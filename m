@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] reviewdog: 0.14.2 -> 0.15.0
-Date: Fri, 08 Sep 2023 14:00:21 +0000
-Message-ID: <254044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reviewdog: 0.14.2 -> 0.15.0
+Date: Fri, 08 Sep 2023 14:00:22 +0000
+Message-ID: <254044.patch.c18551dadaf6@nixpkgs.nixlore.dev>
+In-Reply-To: <254044@nixpkgs.nixlore.dev>
+References: <254044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254044/commits/c18551dadaf67ef50fa5042b306fe1de9d957d0a
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,56 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/reviewdog/reviewdog/compare/v0.14.2...v0.15.0
 
 Changelog: https://github.com/reviewdog/reviewdog/blob/v0.15.0/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254044
-base-commit: 383fc9e44e3ee3db05ef02759ec6e38ae7fb7961
+ pkgs/development/tools/misc/reviewdog/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix                   | 4 +++-
+ 2 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/reviewdog/default.nix b/pkgs/development/tools/misc/reviewdog/default.nix
+index ea13a1653415..f2b2561cafdc 100644
+--- a/pkgs/development/tools/misc/reviewdog/default.nix
++++ b/pkgs/development/tools/misc/reviewdog/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "reviewdog";
+-  version = "0.14.2";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-JTHvLbJJOnQD9rW9GJ+7vtROMnpjgwD9Gu4cSf+ZIgs=";
++    hash = "sha256-EKDs0Xv38RLC3qDkb8QT3CMWdi7tEPRXxhlZiC/dyZo=";
+   };
+ 
+-  vendorHash = "sha256-ADLBpTruCHgdi9+kO24ZguKJkxGDDKyrC60i7aiDA/4=";
++  vendorHash = "sha256-IKndnxeLy9hLFzs0SesRQzii9h8MX9FrEcpHaaKIq4k=";
+ 
+   doCheck = false;
+ 
+@@ -22,7 +22,7 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "Automated code review tool integrated with any code analysis tools regardless of programming language";
+     homepage = "https://github.com/reviewdog/reviewdog";
+-    changelog = "https://github.com/reviewdog/reviewdog/raw/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/reviewdog/reviewdog/blob/v${version}/CHANGELOG.md";
+     maintainers = [ maintainers.marsam ];
+     license = licenses.mit;
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f0bb7d49bab8..a6b35cf5a584 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20118,7 +20118,9 @@ with pkgs;
+     withPEPatterns = true;
+   };
+ 
+-  reviewdog = callPackage ../development/tools/misc/reviewdog { };
++  reviewdog = callPackage ../development/tools/misc/reviewdog {
++    buildGoModule = buildGo121Module;
++  };
+ 
+   revive = callPackage ../development/tools/revive { };
+ 
