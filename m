@@ -1,25 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] klipper: fix cross compilation
-Date: Fri, 08 Sep 2023 14:30:03 +0000
-Message-ID: <254017.rc1319948174@nixpkgs.nixlore.dev>
-In-Reply-To: <254017.rc1319945162@nixpkgs.nixlore.dev>
-References: <254017@nixpkgs.nixlore.dev> <254017.rc1319945162@nixpkgs.nixlore.dev>
+Date: Fri, 08 Sep 2023 14:30:32 +0000
+Message-ID: <254017.merged.1694183432@nixpkgs.nixlore.dev>
+In-Reply-To: <254017@nixpkgs.nixlore.dev>
+References: <254017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254017#discussion_r1319948174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254017
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
-> @@ -38,6 +38,10 @@ stdenv.mkDerivation rec {
->        substituteInPlace $file \
->          --replace '/usr/bin/env python2' '/usr/bin/env python'
->      done
-> +
-> +    # needed for cross compilation
-> +    substituteInPlace ./chelper/__init__.py \
-> +      --replace 'GCC_CMD = "gcc"' 'GCC_CMD = '${stdenv.cc.targetPrefix}cc"'
-
-applied
+Merged into master as db9208ab987cdeeedf78ad9b4cf3c55f5ebd269b.
