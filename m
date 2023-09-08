@@ -1,101 +1,40 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "davisrichard437" <davisrichard437@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginxModules.zstd: fix build failing due to zstd deprecations
-Date: Fri, 08 Sep 2023 22:29:42 +0000
-Message-ID: <254113.patch.286819bfedd0@nixpkgs.nixlore.dev>
-In-Reply-To: <254113@nixpkgs.nixlore.dev>
-References: <254113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.abjad: init at 3.19
+Date: Fri, 08 Sep 2023 22:32:50 +0000
+Message-ID: <254114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254113/commits/286819bfedd02b19fba24c347fcac5bb52689de7
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254114
+X-GitHub-Login: davisrichard437
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not a derivation and not used like one, so must use applyPatches
-to, well, apply the patches.
----
- pkgs/servers/http/nginx/modules.nix           | 18 ++++++---
- .../http/nginx/zstd-fix-deprecation.patch     | 39 +++++++++++++++++++
- 2 files changed, 51 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/servers/http/nginx/zstd-fix-deprecation.patch
+## Description of changes
 
-diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index 498119877940..90c3c0f0a641 100644
---- a/pkgs/servers/http/nginx/modules.nix
-+++ b/pkgs/servers/http/nginx/modules.nix
-@@ -1,4 +1,5 @@
- { lib
-+, applyPatches
- , config
- , fetchFromGitHub
- , fetchFromGitLab
-@@ -1018,12 +1019,17 @@ let self = {
- 
-   zstd = {
-     name = "zstd";
--    src = fetchFromGitHub {
--      name = "zstd";
--      owner = "tokers";
--      repo = "zstd-nginx-module";
--      rev = "25d88c262be47462cf90015ee7ebf6317b6848f9";
--      sha256 = "sha256-YRluKekhx1tb6e5IL1FPK05jPtzfQPaHI47cdada928=";
-+    src = applyPatches {
-+      src = fetchFromGitHub {
-+        name = "zstd";
-+        owner = "tokers";
-+        repo = "zstd-nginx-module";
-+        rev = "25d88c262be47462cf90015ee7ebf6317b6848f9";
-+        sha256 = "sha256-YRluKekhx1tb6e5IL1FPK05jPtzfQPaHI47cdada928=";
-+      };
-+      patches = [
-+        ./zstd-fix-deprecation.patch # https://github.com/tokers/zstd-nginx-module/pull/26
-+      ];
-     };
- 
-     inputs = [ zstd ];
-diff --git a/pkgs/servers/http/nginx/zstd-fix-deprecation.patch b/pkgs/servers/http/nginx/zstd-fix-deprecation.patch
-new file mode 100644
-index 000000000000..fc3167ed0c0d
---- /dev/null
-+++ b/pkgs/servers/http/nginx/zstd-fix-deprecation.patch
-@@ -0,0 +1,39 @@
-+From 61fe122c75d6720e9ea667ec7ec516b049aa091a Mon Sep 17 00:00:00 2001
-+From: Andrew Marshall <andrew@johnandrewmarshall.com>
-+Date: Thu, 7 Sep 2023 08:39:11 -0400
-+Subject: [PATCH] bugfix: fix deprecation warning with zstd 1.5+
-+
-+See https://github.com/facebook/zstd/releases/tag/v1.5.0
-+---
-+ filter/ngx_http_zstd_filter_module.c | 11 +++++++++++
-+ 1 file changed, 11 insertions(+)
-+
-+diff --git a/filter/ngx_http_zstd_filter_module.c b/filter/ngx_http_zstd_filter_module.c
-+index d5784ba..a5e9d55 100644
-+--- a/filter/ngx_http_zstd_filter_module.c
-++++ b/filter/ngx_http_zstd_filter_module.c
-+@@ -603,6 +603,16 @@ ngx_http_zstd_filter_create_cstream(ngx_http_request_t *r,
-+     /* TODO use the advanced initialize functions */
-+ 
-+     if (zlcf->dict) {
-++#if ZSTD_VERSION_MAJOR > 1 || (ZSTD_VERSION_MAJOR == 1 && ZSTD_VERSION_MINOR >= 5)
-++        rc = ZSTD_CCtx_refCDict(cstream, zlcf->dict);
-++        if (ZSTD_isError(rc)) {
-++            ngx_log_error(NGX_LOG_ALERT, r->connection->log, 0,
-++                          "ZSTD_CCtx_refCDict() failed: %s",
-++                          ZSTD_getErrorName(rc));
-++
-++            goto failed;
-++        }
-++#else
-+         rc = ZSTD_initCStream_usingCDict(cstream, zlcf->dict);
-+         if (ZSTD_isError(rc)) {
-+             ngx_log_error(NGX_LOG_ALERT, r->connection->log, 0,
-+@@ -611,6 +621,7 @@ ngx_http_zstd_filter_create_cstream(ngx_http_request_t *r,
-+ 
-+             goto failed;
-+         }
-++#endif
-+ 
-+     } else {
-+         rc = ZSTD_initCStream(cstream, zlcf->level);
+This pull request adds the python module [`abjad`](https://abjad.github.io/), as well as a dependency library, [`uqbar`](https://github.com/josiah-wolf-oberholtzer/uqbar/tree/main). Abjad is a library that wraps GNU Lilypond, a text-based music notation typesetting system, with ergonomic python bindings for the purposes of computer-assisted music composition and building up complex music incrementally.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254114
+base-commit: cb1b702ccd10177d5397a204856f8328cda57fd0
