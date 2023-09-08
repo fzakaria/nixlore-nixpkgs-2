@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "cdmistman" <cdmistman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tensorflow-bin: 2.12.0 -> 2.13.0
-Date: Fri, 08 Sep 2023 17:03:50 +0000
-Message-ID: <254064.c1711978180@nixpkgs.nixlore.dev>
-In-Reply-To: <254064@nixpkgs.nixlore.dev>
-References: <254064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 0.8.1 -> 1.0.0
+Date: Fri, 08 Sep 2023 17:12:21 +0000
+Message-ID: <254068.c1711987529@nixpkgs.nixlore.dev>
+In-Reply-To: <254068@nixpkgs.nixlore.dev>
+References: <254068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254064#issuecomment-1711978180
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254068#issuecomment-1711987529
+X-GitHub-Login: cdmistman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 254064` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.tensorflow-bin
-- python310Packages.tensorflow-bin.dist
-- python311Packages.tensorflow-bin
-- python311Packages.tensorflow-bin.dist
+closing in favor of #254046
