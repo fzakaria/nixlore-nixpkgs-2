@@ -1,15 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrythm: 1.0.0-beta.4.6.3 -> 1.0.0-beta.4.9.1
-Date: Tue, 29 Aug 2023 16:10:38 +0000
-Message-ID: <231486.c1697753427@nixpkgs.nixlore.dev>
-In-Reply-To: <231486@nixpkgs.nixlore.dev>
-References: <231486@nixpkgs.nixlore.dev>
+Subject: Re: Clang UndefinedBehaviorSanitizer does not work
+Date: Fri, 08 Sep 2023 10:14:01 +0000
+Message-ID: <231494.closed.1694168041@nixpkgs.nixlore.dev>
+In-Reply-To: <231494@nixpkgs.nixlore.dev>
+References: <231494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231486#issuecomment-1697753427
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231494
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon irrc new version of Zrythm is out.
+Closed as not planned.
