@@ -1,17 +1,29 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/frp: init frp module with a test
-Date: Fri, 08 Sep 2023 15:33:49 +0000
-Message-ID: <253995.c1711856645@nixpkgs.nixlore.dev>
-In-Reply-To: <253995@nixpkgs.nixlore.dev>
-References: <253995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passes: init at 0.8
+Date: Fri, 08 Sep 2023 15:33:51 +0000
+Message-ID: <253801.rc1320022193@nixpkgs.nixlore.dev>
+In-Reply-To: <253801.patch.19aa8c95bd09@nixpkgs.nixlore.dev>
+References: <253801@nixpkgs.nixlore.dev> <253801.patch.19aa8c95bd09@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253995#issuecomment-1711856645
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253801#discussion_r1320022193
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> if I refactor the frp module, do I need to create a new PR or update it to this PR
+> diff --git a/pkgs/by-name/pa/passes/package.nix b/pkgs/by-name/pa/passes/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    blueprint-compiler
+> +    desktop-file-utils
+> +    gettext
+> +    meson
+> +    ninja
+> +    pkg-config
+> +    (python3.withPackages (pp: [pp.pygobject3]))
+> +    wrapGAppsHook
 
-I do not see the need for a new PR.
+```suggestion
+    wrapGAppsHook4
+```
