@@ -1,15 +1,21 @@
-From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dcm: init at 1.9.0
-Date: Fri, 08 Sep 2023 19:42:43 +0000
-Message-ID: <247027.c1712145380@nixpkgs.nixlore.dev>
-In-Reply-To: <247027@nixpkgs.nixlore.dev>
-References: <247027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlyoffice-bin: 7.2.0 -> 7.4.1
+Date: Fri, 08 Sep 2023 20:41:44 +0000
+Message-ID: <246661.c1712200135@nixpkgs.nixlore.dev>
+In-Reply-To: <246661@nixpkgs.nixlore.dev>
+References: <246661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247027#issuecomment-1712145380
-X-GitHub-Login: NANASHI0X74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246661#issuecomment-1712200135
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like dart executables won't work with patchelf: https://github.com/dart-lang/sdk/issues/50926
+@fin444 @GTrunSec Looks good overall and both work in X11 (I didn't test wayland), but a request:
+
+* The explanatory contents of the commit message of the previous commit in this PR (https://github.com/NixOS/nixpkgs/commit/0d5de6501c043803ce7736f3a7af3ba2eff7d832) should be retained in comments. There should never be non-obvious code that's "just there" without explanation.
+
+And a question:
+
+* It seems a bit weird to add another package into `passthru.latest` (though I couldn't find anything technically wrong with it). Most packages in `pkgs/top-level/all-packages.nix` add an independent package with `_latest` suffix. Maybe this package should do it as well?
