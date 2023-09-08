@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] at: 3.1.23 -> 3.2.5
-Date: Wed, 16 Aug 2023 07:56:49 +0000
-Message-ID: <207172.c1680138919@nixpkgs.nixlore.dev>
-In-Reply-To: <207172@nixpkgs.nixlore.dev>
-References: <207172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setup-hooks: Correct unset var check in patch-shebangs.sh
+Date: Fri, 08 Sep 2023 01:38:06 +0000
+Message-ID: <207203.c1710959165@nixpkgs.nixlore.dev>
+In-Reply-To: <207203@nixpkgs.nixlore.dev>
+References: <207203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207172#issuecomment-1680138919
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207203#issuecomment-1710959165
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2552
+Oh, I fixed this in https://github.com/NixOS/nixpkgs/pull/245909, forgot about this sorry.
