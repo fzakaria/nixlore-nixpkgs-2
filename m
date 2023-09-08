@@ -1,63 +1,53 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "thenbe" <thenbe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/bcache: add a `boot.bcache.enable` kill switch
-Date: Fri, 08 Sep 2023 07:11:45 +0000
-Message-ID: <253973.patch.566e32dd4290@nixpkgs.nixlore.dev>
-In-Reply-To: <253973@nixpkgs.nixlore.dev>
-References: <253973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brotab: add missing python dependency `setuptools`
+Date: Fri, 08 Sep 2023 07:14:05 +0000
+Message-ID: <253974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253973/commits/566e32dd4290d951267e2a4d44a45c4c99f04efb
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253974
+X-GitHub-Login: thenbe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My system does not use `bcache` and I sould prever my `systemPackages`
-not to have bcache tools.
+## Description of changes
 
-The change does not change the default but proviced usual `enable` knob.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Without this change, the following error occurs:
+```bash
+$ nix shell nixpkgs#brotab --command sh -c 'bt install'                                                                                         +1 10:06:10
+Traceback (most recent call last):
+  File "/nix/store/wb7qpzdnp3d54ybp3p6nyp3dpnk9cz0y-brotab-1.4.2/bin/.bt-wrapped", line 9, in <module>
+    sys.exit(main())
+  File "/nix/store/wb7qpzdnp3d54ybp3p6nyp3dpnk9cz0y-brotab-1.4.2/lib/python3.10/site-packages/brotab/main.py", line 769, in main
+    exit(run_commands(sys.argv[1:]))
+  File "/nix/store/wb7qpzdnp3d54ybp3p6nyp3dpnk9cz0y-brotab-1.4.2/lib/python3.10/site-packages/brotab/main.py", line 762, in run_commands
+    result = args.func(args)
+  File "/nix/store/wb7qpzdnp3d54ybp3p6nyp3dpnk9cz0y-brotab-1.4.2/lib/python3.10/site-packages/brotab/main.py", line 388, in install_mediator
+    from pkg_resources import resource_string
+ModuleNotFoundError: No module named 'pkg_resources'
+```
+
 ---
- nixos/doc/manual/release-notes/rl-2311.section.md |  2 ++
- nixos/modules/tasks/bcache.nix                    | 12 ++++++++----
- 2 files changed, 10 insertions(+), 4 deletions(-)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index 921fe3c5cb79..5b571ca00fae 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -263,6 +263,8 @@ The module update takes care of the new config syntax and the data itself (user
- 
- - Certificate generation via the `security.acme` now limits the concurrent number of running certificate renewals and generation jobs, to avoid spiking resource usage when processing many certificates at once. The limit defaults to *5* and can be adjusted via `maxConcurrentRenewals`. Setting it to *0* disables the limits altogether.
- 
-+- New `boot.bcache.enable` (default enabled) allows completely removing `bcache` mount support.
-+
- ## Nixpkgs internals {#sec-release-23.11-nixpkgs-internals}
- 
- - The use of `sourceRoot = "source";`, `sourceRoot = "source/subdir";`, and similar lines in package derivations using the default `unpackPhase` is deprecated as it requires `unpackPhase` to always produce a directory named "source". Use `sourceRoot = src.name`, `sourceRoot = "${src.name}/subdir";`, or `setSourceRoot = "sourceRoot=$(echo */subdir)";` or similar instead.
-diff --git a/nixos/modules/tasks/bcache.nix b/nixos/modules/tasks/bcache.nix
-index 35b922dc8a1d..68531a4d2fed 100644
---- a/nixos/modules/tasks/bcache.nix
-+++ b/nixos/modules/tasks/bcache.nix
-@@ -1,6 +1,10 @@
--{ config, lib, pkgs, ... }:
--
--{
-+{ config, lib, pkgs, ... }: let
-+  cfg = config.boot.bcache;
-+in {
-+  options.boot.bcache.enable = lib.mkEnableOption (lib.mdDoc "bcache mount support") // {
-+    default = true;
-+    example = false;
-+  };
-   options.boot.initrd.services.bcache.enable = lib.mkEnableOption (lib.mdDoc "bcache support in the initrd") // {
-     description = lib.mdDoc ''
-       *This will only be used when systemd is used in stage 1.*
-@@ -9,7 +13,7 @@
-     '';
-   };
- 
--  config = {
-+  config = lib.mkIf cfg.enable {
- 
-     environment.systemPackages = [ pkgs.bcache-tools ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/253974
+base-commit: be7925045aefcc3b87285f38e0d2ce955021e294
