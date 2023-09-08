@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "chasecaleb" <chasecaleb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.lists.allUnique: init
-Date: Mon, 04 Sep 2023 15:11:40 +0000
-Message-ID: <239722.c1705428251@nixpkgs.nixlore.dev>
-In-Reply-To: <239722@nixpkgs.nixlore.dev>
-References: <239722@nixpkgs.nixlore.dev>
+Subject: Re: [vmware-guest] Graphical Issues in NixOS as VMware Guest Machine (mostly chromium and vscode)
+Date: Fri, 08 Sep 2023 19:11:53 +0000
+Message-ID: <239598.c1712114463@nixpkgs.nixlore.dev>
+In-Reply-To: <239598@nixpkgs.nixlore.dev>
+References: <239598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239722#issuecomment-1705428251
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239598#issuecomment-1712114463
+X-GitHub-Login: chasecaleb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-reminder @roberth .
+@ocelik94 Did you ever get hardware acceleration working by any chance? Because I haven't tried in a while but want to get it working as well if it's possible.
