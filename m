@@ -1,47 +1,25 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tfsec: 1.28.1 -> 1.28.2
-Date: Fri, 08 Sep 2023 02:36:24 +0000
-Message-ID: <253935.patch.bf68b20e5654@nixpkgs.nixlore.dev>
-In-Reply-To: <253935@nixpkgs.nixlore.dev>
-References: <253935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.python-rtmidi: Fix build on darwin
+Date: Fri, 08 Sep 2023 02:37:47 +0000
+Message-ID: <253772.c1710994879@nixpkgs.nixlore.dev>
+In-Reply-To: <253772@nixpkgs.nixlore.dev>
+References: <253772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253935/commits/bf68b20e5654c19489aa39d9bbf73ff92e6edd19
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253772#issuecomment-1710994879
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/tfsec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+According to https://hydra.nixos.org/job/nixpkgs/trunk/python310Packages.python-rtmidi.aarch64-darwin and https://hydra.nixos.org/job/nixpkgs/trunk/python310Packages.python-rtmidi.x86_64-darwin, the regression is caused by upgrading from 1.4.9 to 1.5.4 dd7721acb7e24f24b0d84b7516b6fe2baa1bc85d.
 
-diff --git a/pkgs/development/tools/analysis/tfsec/default.nix b/pkgs/development/tools/analysis/tfsec/default.nix
-index 1127e6323de5..dd80de382475 100644
---- a/pkgs/development/tools/analysis/tfsec/default.nix
-+++ b/pkgs/development/tools/analysis/tfsec/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "tfsec";
--  version = "1.28.1";
-+  version = "1.28.2";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-44DN3lV9BLBFr6kkD3IcamQg+t+xUqqao83f0nBKZvI=";
-+    hash = "sha256-N1BL0DHppHyfxHQT98y3rtvyCArq/bcbDIiB0NxCsJA=";
-   };
- 
-   ldflags = [
-@@ -22,7 +22,7 @@ buildGoModule rec {
-     # "-extldflags '-fno-PIC -static'"
-   ];
- 
--  vendorSha256 = "sha256-NQUDeNAWSWcIoSZjdbaFQTB3nMFGbLZLUDNFHMk6Enw=";
-+  vendorHash = "sha256-7OTMJhW1Q1z/TOFa4oRCEIPF0cN8gZLdaQglqszXHdw=";
- 
-   subPackages = [
-     "cmd/tfsec"
+https://github.com/SpotlightKid/python-rtmidi/blob/1.5.4/CHANGELOG.md#150-2023-05-23
+
+```
+Project infrastructure:
+
+    Modernized project structure and build system (now used meson and mesonpep517) (#119).
+```
+
+Is this the real cause?
