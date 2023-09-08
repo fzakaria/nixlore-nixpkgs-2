@@ -1,15 +1,30 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome-frog: 1.3.0 -> 1.4.2
-Date: Fri, 08 Sep 2023 19:54:46 +0000
-Message-ID: <254034.c1712156404@nixpkgs.nixlore.dev>
-In-Reply-To: <254034@nixpkgs.nixlore.dev>
-References: <254034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache: 4.8.2 -> 4.8.3
+Date: Fri, 08 Sep 2023 19:56:35 +0000
+Message-ID: <253894.r1618178255@nixpkgs.nixlore.dev>
+In-Reply-To: <253894@nixpkgs.nixlore.dev>
+References: <253894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254034#issuecomment-1712156404
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253894#pullrequestreview-1618178255
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue as https://github.com/NixOS/nixpkgs/pull/250656#issuecomment-1688605606 on my machine...
+Approved.
+
+Result of `nixpkgs-review pr 253894` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- redpanda-server
+
+  4 packages built:
+
+- ccache
+- ccache.man
+- ccacheStdenv
+- ccacheWrapper
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
