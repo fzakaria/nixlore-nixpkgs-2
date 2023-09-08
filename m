@@ -1,38 +1,62 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minecraft-server-hibernation: 2.4.10 -> 2.5.0
-Date: Fri, 08 Sep 2023 03:21:29 +0000
-Message-ID: <253942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minecraft-server-hibernation: 2.4.10 -> 2.5.0
+Date: Fri, 08 Sep 2023 03:21:30 +0000
+Message-ID: <253942.patch.dd5771c0f491@nixpkgs.nixlore.dev>
+In-Reply-To: <253942@nixpkgs.nixlore.dev>
+References: <253942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253942/commits/dd5771c0f491f353a8de4ee3e6efad0af4054406
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253942
-base-commit: d30fde0977d39216736965086d3b6c26a9139755
+ .../minecraft-server-hibernation/default.nix  | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/games/minecraft/minecraft-server-hibernation/default.nix b/pkgs/tools/games/minecraft/minecraft-server-hibernation/default.nix
+index 4e39edd83efa..ff0e7873827b 100644
+--- a/pkgs/tools/games/minecraft/minecraft-server-hibernation/default.nix
++++ b/pkgs/tools/games/minecraft/minecraft-server-hibernation/default.nix
+@@ -2,24 +2,35 @@
+ 
+ buildGoModule rec {
+   pname = "minecraft-server-hibernation";
+-  version = "2.4.10";
++  version = "2.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "gekware";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-hflPVO+gqHr0jDrhWzd7t/E6WsswiMKMHCkTUK4E05k=";
++    hash = "sha256-b6LeqjIraIasHBpaVgy8esl4NV8rdBrfO7ewgeIocS8=";
+   };
+ 
+-  vendorHash = "sha256-W6P7wz1FGL6Os1zmmqWJ7/sO8zizfnwg+TMiFWGHIOM=";
++  vendorHash = null;
+ 
+   ldflags = [ "-s" "-w" ];
+ 
++  checkFlags =
++    let
++      skippedTests = [
++        # Disable tests requiring network access
++        "Test_getPing"
++        "Test_getReqType"
++        "Test_QueryBasic"
++        "Test_QueryFull"
++      ];
++    in
++    [ "-skip" "${builtins.concatStringsSep "|" skippedTests}" ];
++
+   meta = with lib; {
+     description = "Autostart and stop minecraft-server when players join/leave";
+     homepage = "https://github.com/gekware/minecraft-server-hibernation";
+     license = licenses.gpl3Only;
+-    platforms = platforms.linux;
+     maintainers = with maintainers; [ squarepear ];
+   };
+ }
