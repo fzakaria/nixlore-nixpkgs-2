@@ -1,27 +1,15 @@
-From: "hexchen" <hexchen@users.noreply.github.com>
+From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Init Blackmagic Decklink driver at 12.5
-Date: Fri, 08 Sep 2023 16:40:50 +0000
-Message-ID: <247042.rc1320101487@nixpkgs.nixlore.dev>
-In-Reply-To: <247042.rc1320027070@nixpkgs.nixlore.dev>
-References: <247042@nixpkgs.nixlore.dev> <247042.rc1320027070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dcm: init at 1.9.0
+Date: Fri, 08 Sep 2023 19:42:43 +0000
+Message-ID: <247027.c1712145380@nixpkgs.nixlore.dev>
+In-Reply-To: <247027@nixpkgs.nixlore.dev>
+References: <247027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247042#discussion_r1320101487
-X-GitHub-Login: hexchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247027#issuecomment-1712145380
+X-GitHub-Login: NANASHI0X74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/decklink/default.nix b/pkgs/os-specific/linux/decklink/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  KERNELDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
-> +  INSTALL_MOD_PATH = placeholder "out";
-> +
-> +  nativeBuildInputs =  kernel.moduleBuildDependencies;
-> +
-> +  setSourceRoot = ''
-> +    tar xf Blackmagic_Desktop_Video_Linux_${lib.versions.majorMinor version}/other/x86_64/desktopvideo-${version}-x86_64.tar.gz
-> +    sourceRoot=$NIX_BUILD_TOP/desktopvideo-${version}-x86_64/usr/src
-
-Just checked, misremembered. Applied the suggestion.
+looks like dart executables won't work with patchelf: https://github.com/dart-lang/sdk/issues/50926
