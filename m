@@ -1,15 +1,20 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetry2nix: mark poetry insecure
-Date: Fri, 08 Sep 2023 09:53:41 +0000
-Message-ID: <253959.merged.1694166821@nixpkgs.nixlore.dev>
-In-Reply-To: <253959@nixpkgs.nixlore.dev>
-References: <253959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] poetry2nix: mark poetry insecure
+Date: Fri, 08 Sep 2023 09:54:14 +0000
+Message-ID: <254002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253959
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254002
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 098c6db6dcee154ca70620abe9559e5b331f1561.
+Bot-based backport to `release-23.05`, triggered by a label in #253959.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254002
+base-commit: d238719997be89f5b8110711c9bce3f189a1073c
