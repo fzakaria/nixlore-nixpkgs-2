@@ -1,25 +1,26 @@
 From: "loewenheim" <loewenheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rusti-cal: init at 1.1.0
-Date: Fri, 08 Sep 2023 09:39:10 +0000
-Message-ID: <253975.rc1319618947@nixpkgs.nixlore.dev>
+Date: Fri, 08 Sep 2023 09:39:49 +0000
+Message-ID: <253975.rc1319619589@nixpkgs.nixlore.dev>
 In-Reply-To: <253975.r1617080421@nixpkgs.nixlore.dev>
 References: <253975@nixpkgs.nixlore.dev> <253975.r1617080421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253975#discussion_r1319618947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253975#discussion_r1319619589
 X-GitHub-Login: loewenheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/rusti-cal/default.nix b/pkgs/applications/misc/rusti-cal/default.nix
-> @@ -0,0 +1,24 @@
-> +{ lib
-> +, rustPlatform
-> +, fetchFromGitHub
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12860,6 +12860,8 @@ with pkgs;
+>      inherit (darwin.apple_sdk.frameworks) Security;
+>    };
+>  
+> +  rusti-cal = callPackage ../applications/misc/rusti-cal { };
 
 ```suggestion
-, fetchFromGitHub
-, Foundation
-, stdenv
+  rusti-cal = callPackage ../applications/misc/rusti-cal {
+    inherit (darwin.apple_sdk.frameworks) Foundation;
+  };
 ```
