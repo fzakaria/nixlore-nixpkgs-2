@@ -1,23 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ilikefrogs101" <ilikefrogs101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-09-07
-Date: Fri, 08 Sep 2023 22:50:01 +0000
-Message-ID: <253854.rc1320402323@nixpkgs.nixlore.dev>
-In-Reply-To: <253854.rc1320371012@nixpkgs.nixlore.dev>
-References: <253854@nixpkgs.nixlore.dev> <253854.rc1320371012@nixpkgs.nixlore.dev>
+Subject: Re: Unity3d Playmode Crashing After a Few Seconds
+Date: Fri, 08 Sep 2023 22:56:31 +0000
+Message-ID: <253998.c1712313583@nixpkgs.nixlore.dev>
+In-Reply-To: <253998@nixpkgs.nixlore.dev>
+References: <253998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854#discussion_r1320402323
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253998#issuecomment-1712313583
+X-GitHub-Login: ilikefrogs101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/waf/setup-hook.sh b/pkgs/development/tools/build-managers/waf/setup-hook.sh
-> @@ -18,7 +18,7 @@ wafConfigurePhase() {
->  
->      local flagsArray=(
->          $prefixFlag
-> -        $wafConfigureFlags "${wafConfigureFlagsArray[@]}"
-> +        $configureFlags "${configureFlagsArray[@]}"
-
-A revert against other? I didn't understand.
+Interesting, Sorry to bug you but it appears its  the steam manager.cs script causing it to crash. Sorry to notify you over nothing
