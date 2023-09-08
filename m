@@ -1,37 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.python-rtmidi: Fix build on darwin
-Date: Fri, 08 Sep 2023 18:03:18 +0000
-Message-ID: <253772.c1712043364@nixpkgs.nixlore.dev>
-In-Reply-To: <253772@nixpkgs.nixlore.dev>
-References: <253772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenvBootstrapTools: Bundle all *.o files from libc
+Date: Fri, 08 Sep 2023 18:06:35 +0000
+Message-ID: <253760.c1712046919@nixpkgs.nixlore.dev>
+In-Reply-To: <253760@nixpkgs.nixlore.dev>
+References: <253760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253772#issuecomment-1712043364
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253760#issuecomment-1712046919
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253772` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Tested aarch64-linux(native remote nixbuild.net) but i was not able to build because
+`nix build ".#stdenv.__bootPackages.stdenv.__bootPackages.libxcrypt" --system aarch64-linux --impure -j0 --rebuild` fails even without the changes here
+`libxcrypt> FAIL test/alg-yescrypt (exit status: 1)` 
 
-  2 packages marked as broken and skipped:
 
-- ledfx
-- ledfx.dist
+ping @lovesegfault who did a bootstrap update in https://github.com/NixOS/nixpkgs/pull/207135
 
-  14 packages built:
+all gcc bootstrap files have to be updated
 
-- cantoolz
-- cantoolz.dist
-- pianotrans
-- pianotrans.dist
-- python310Packages.mido
-- python310Packages.mido.dist
-- python310Packages.piano-transcription-inference
-- python310Packages.piano-transcription-inference.dist
-- python310Packages.python-rtmidi
-- python310Packages.python-rtmidi.dist
-- python311Packages.mido
-- python311Packages.mido.dist
-- python311Packages.python-rtmidi
-- python311Packages.python-rtmidi.dist
+cross-trunk could be used like was done here https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/linux/bootstrap-files/armv7l.nix
+https://hydra.nixos.org/jobset/nixpkgs/cross-trunk#tabs-jobs
