@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-frog: 1.3.0 -> 1.4.1
-Date: Fri, 08 Sep 2023 13:11:29 +0000
-Message-ID: <250656.c1711649772@nixpkgs.nixlore.dev>
-In-Reply-To: <250656@nixpkgs.nixlore.dev>
-References: <250656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] translatelocally: init at unstable-2023-08-25
+Date: Fri, 08 Sep 2023 20:20:03 +0000
+Message-ID: <251051.c1712179528@nixpkgs.nixlore.dev>
+In-Reply-To: <251051@nixpkgs.nixlore.dev>
+References: <251051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250656#issuecomment-1711649772
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251051#issuecomment-1712179528
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working for me at #254034 .
+Hmmm... Mark as broken on aarch64-linux?
