@@ -1,17 +1,29 @@
-From: "beeb" <beeb@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bun: 0.8.1 -> 1.0.0
-Date: Fri, 08 Sep 2023 15:32:41 +0000
-Message-ID: <254046.r1617744937@nixpkgs.nixlore.dev>
-In-Reply-To: <254046@nixpkgs.nixlore.dev>
-References: <254046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passes: init at 0.8
+Date: Fri, 08 Sep 2023 15:33:44 +0000
+Message-ID: <253801.rc1320022077@nixpkgs.nixlore.dev>
+In-Reply-To: <253801.patch.19aa8c95bd09@nixpkgs.nixlore.dev>
+References: <253801@nixpkgs.nixlore.dev> <253801.patch.19aa8c95bd09@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254046#pullrequestreview-1617744937
-X-GitHub-Login: beeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253801#discussion_r1320022077
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pa/passes/package.nix b/pkgs/by-name/pa/passes/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +, gettext
+> +, gtk4
+> +, libadwaita
+> +, meson
+> +, ninja
+> +, pkg-config
+> +, python3
+> +, wrapGAppsHook
 
-Reviewed-by: beeb <beeb@users.noreply.github.com>
+```suggestion
+, wrapGAppsHook4
+```
