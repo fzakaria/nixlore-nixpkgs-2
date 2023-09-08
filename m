@@ -1,36 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ssh-audit: add format
-Date: Fri, 08 Sep 2023 10:43:45 +0000
-Message-ID: <254008.patch.fd758bca2491@nixpkgs.nixlore.dev>
-In-Reply-To: <254008@nixpkgs.nixlore.dev>
-References: <254008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add ucrt64 mingw toolchain.
+Date: Fri, 08 Sep 2023 10:43:46 +0000
+Message-ID: <253939.rc1319692206@nixpkgs.nixlore.dev>
+In-Reply-To: <253939.rc1319677994@nixpkgs.nixlore.dev>
+References: <253939@nixpkgs.nixlore.dev> <253939.rc1319677994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254008/commits/fd758bca2491eefe41e7081d7ac20b779581205d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253939#discussion_r1319692206
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/ssh-audit/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
 
-diff --git a/pkgs/tools/security/ssh-audit/default.nix b/pkgs/tools/security/ssh-audit/default.nix
-index f8c553656bec..2a4abc11ea7b 100644
---- a/pkgs/tools/security/ssh-audit/default.nix
-+++ b/pkgs/tools/security/ssh-audit/default.nix
-@@ -1,8 +1,12 @@
--{ lib, fetchFromGitHub, python3Packages }:
-+{ lib
-+, fetchFromGitHub
-+, python3Packages
-+}:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "ssh-audit";
-   version = "3.0.0";
-+  format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "jtesta";
+Fun, this is going to be fun back porting then.
