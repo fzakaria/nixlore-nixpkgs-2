@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: 0.9.1 -> 0.9.2
-Date: Fri, 08 Sep 2023 13:40:31 +0000
-Message-ID: <253839.c1711691407@nixpkgs.nixlore.dev>
-In-Reply-To: <253839@nixpkgs.nixlore.dev>
-References: <253839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: fix `genfiles` calls
+Date: Fri, 08 Sep 2023 13:41:56 +0000
+Message-ID: <254001.merged.1694180516@nixpkgs.nixlore.dev>
+In-Reply-To: <254001@nixpkgs.nixlore.dev>
+References: <254001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253839#issuecomment-1711691407
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254001
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build neovim
+Merged into master as 701ab935f73c8a8551a86234d5259a2bc9bbf4f8.
