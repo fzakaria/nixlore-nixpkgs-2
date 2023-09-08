@@ -1,27 +1,43 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "krzaczek" <krzaczek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klipper: fix cross compilation
-Date: Fri, 08 Sep 2023 12:36:48 +0000
-Message-ID: <254017.rc1319815721@nixpkgs.nixlore.dev>
-In-Reply-To: <254017.patch.a4f6862fb17a@nixpkgs.nixlore.dev>
-References: <254017@nixpkgs.nixlore.dev> <254017.patch.a4f6862fb17a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] phpExtensions.phalcon: init at 5.3.0
+Date: Fri, 08 Sep 2023 12:38:37 +0000
+Message-ID: <254026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254017#discussion_r1319815721
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254026
+X-GitHub-Login: krzaczek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
-> @@ -38,6 +38,10 @@ stdenv.mkDerivation rec {
->        substituteInPlace $file \
->          --replace '/usr/bin/env python2' '/usr/bin/env python'
->      done
-> +
-> +    # needed for cross compilation
-> +    substituteInPlace ./chelper/__init__.py \
-> +      --replace "GCC_CMD = \"gcc\"" "GCC_CMD = \"${pkgs.stdenv.cc.targetPrefix}gcc\""
+## Description of changes
 
-```suggestion
-      --replace 'GCC_CMD = "gcc"' 'GCC_CMD = '${stdenv.cc.targetPrefix}cc"'
-```
+Adds the `phalcon` extension for php. Here are some links:
+
+https://github.com/phalcon/cphalcon
+https://phalcon.io/en-us
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254026
+base-commit: 43906989e18d69145a0b7085879a9e6856290ece
