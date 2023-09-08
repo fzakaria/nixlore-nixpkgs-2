@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] arrow-cpp: 12.0.1 -> 13.0.0
-Date: Fri, 08 Sep 2023 16:03:17 +0000
-Message-ID: <252624.merged.1694188997@nixpkgs.nixlore.dev>
-In-Reply-To: <252624@nixpkgs.nixlore.dev>
-References: <252624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redisinsight: init at 2.30.0
+Date: Fri, 08 Sep 2023 19:14:06 +0000
+Message-ID: <252557.c1712116542@nixpkgs.nixlore.dev>
+In-Reply-To: <252557@nixpkgs.nixlore.dev>
+References: <252557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252624
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252557#issuecomment-1712116542
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52b95bede67afdf2fd356b51a11e2ac7eb3bf8ad.
+> But one thing I would say is that normally, new packages are not backported (to my knowledge)... besides that I cannot say much, sorry again!
+
+Per https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases it's perfectly fine to backport new packages. We don't usually do it unless someone cares / requests it, but it's fine to do so.
