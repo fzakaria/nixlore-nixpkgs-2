@@ -1,40 +1,102 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] transmission-remote-gtk: 1.5.1 -> 1.6.0
-Date: Fri, 08 Sep 2023 13:55:06 +0000
-Message-ID: <254042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] transmission-remote-gtk: 1.5.1 -> 1.6.0
+Date: Fri, 08 Sep 2023 13:55:07 +0000
+Message-ID: <254042.patch.cb3749e4235b@nixpkgs.nixlore.dev>
+In-Reply-To: <254042@nixpkgs.nixlore.dev>
+References: <254042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254042/commits/cb3749e4235b008f489ec5a4f3f2a6099551903b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/transmission-remote-gtk/transmission-remote-gtk/releases/tag/1.6.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254042
-base-commit: 010f0390984cb7211d57f51225374f6c5779cef8
+ .../p2p/transmission-remote-gtk/default.nix   | 59 +++++++++++++++----
+ 1 file changed, 46 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/networking/p2p/transmission-remote-gtk/default.nix b/pkgs/applications/networking/p2p/transmission-remote-gtk/default.nix
+index 6c6cc99f5a1a..b85a440b0ed4 100644
+--- a/pkgs/applications/networking/p2p/transmission-remote-gtk/default.nix
++++ b/pkgs/applications/networking/p2p/transmission-remote-gtk/default.nix
+@@ -1,32 +1,65 @@
+-{ lib, stdenv, wrapGAppsHook, fetchFromGitHub, pkg-config, gtk3, json-glib, curl
+-, glib, appstream-glib, desktop-file-utils, meson, ninja, geoip, gettext
+-, libappindicator, libmrss, libproxy }:
++{ lib
++, stdenv
++, appstream-glib
++, curl
++, desktop-file-utils
++, fetchFromGitHub
++, geoip
++, gettext
++, glib
++, gtk3
++, json-glib
++, libappindicator
++, libmrss
++, libproxy
++, libsoup_3
++, meson
++, ninja
++, pkg-config
++, wrapGAppsHook
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "transmission-remote-gtk";
+-  version = "1.5.1";
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "transmission-remote-gtk";
+     repo = "transmission-remote-gtk";
+-    rev = version;
+-    sha256 = "4/ID12JukDDvJzWupc76r7W8Us5erwv8oXZhDnB6VDk=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-/syZI/5LhuYLvXrNknnpbGHEH0z5iHeye2YRNJFWZJ0=";
+   };
+ 
+-  nativeBuildInputs =
+-    [ desktop-file-utils wrapGAppsHook meson ninja pkg-config appstream-glib ];
++  nativeBuildInputs = [
++    appstream-glib
++    desktop-file-utils
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook
++  ];
+ 
+-  buildInputs =
+-    [ gtk3 json-glib curl glib gettext libmrss geoip libproxy libappindicator ];
++  buildInputs = [
++    curl
++    geoip
++    gettext
++    glib
++    gtk3
++    json-glib
++    libappindicator
++    libmrss
++    libproxy
++    libsoup_3
++  ];
+ 
+   doCheck = false; # Requires network access
+ 
+   meta = with lib; {
+     description = "GTK remote control for the Transmission BitTorrent client";
+-    homepage =
+-      "https://github.com/transmission-remote-gtk/transmission-remote-gtk";
++    homepage = "https://github.com/transmission-remote-gtk/transmission-remote-gtk";
++    changelog = "https://github.com/transmission-remote-gtk/transmission-remote-gtk/releases/tag/${version}";
+     license = licenses.gpl2;
+-    maintainers = [ maintainers.ehmry ];
++    maintainers = with maintainers; [ ehmry ];
+     platforms = platforms.linux;
+   };
+ }
