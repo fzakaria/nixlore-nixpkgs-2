@@ -1,27 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "samhug" <samhug@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add headphones-toolbox to nixpkgs
-Date: Fri, 08 Sep 2023 23:13:41 +0000
-Message-ID: <253680.rc1320416858@nixpkgs.nixlore.dev>
-In-Reply-To: <253680.rc1319000111@nixpkgs.nixlore.dev>
-References: <253680@nixpkgs.nixlore.dev> <253680.rc1319000111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] NixOS `networking.nat`: only port-forward traffic destined for externalIP
+Date: Fri, 08 Sep 2023 23:15:32 +0000
+Message-ID: <254025.c1712326945@nixpkgs.nixlore.dev>
+In-Reply-To: <254025@nixpkgs.nixlore.dev>
+References: <254025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253680#discussion_r1320416858
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254025#issuecomment-1712326945
+X-GitHub-Login: samhug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/headphones-toolbox/package.nix b/pkgs/by-name/he/headphones-toolbox/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A UI for configuring Ploopy Headphones";
-> +    homepage = "https://github.com/george-norton/headphones-toolbox";
-> +    maintainers = with maintainers; [ knarkzel nyanbinary ];
+An alternative approach would be to add a new optional field in [`networking.nat.forwardPorts`](https://search.nixos.org/options?channel=unstable&show=networking.nat.forwardPorts) (maybe `sourceAddress` or `externalAddress`?)
 
-@wegank Yeah and me as well :)
+I'm not sure how difficult that would be to implement
