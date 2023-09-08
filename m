@@ -1,19 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cudnn: use libcublas split outputs
-Date: Fri, 08 Sep 2023 06:15:44 +0000
-Message-ID: <253951.r1616751804@nixpkgs.nixlore.dev>
-In-Reply-To: <253951@nixpkgs.nixlore.dev>
-References: <253951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scaleway-cli: 2.19.0 -> 2.20.0
+Date: Fri, 08 Sep 2023 06:29:53 +0000
+Message-ID: <253949.merged.1694154593@nixpkgs.nixlore.dev>
+In-Reply-To: <253949@nixpkgs.nixlore.dev>
+References: <253949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253951#pullrequestreview-1616751804
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253949
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM thanks @ConnorBaker !
-
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+Merged into master as 274b8eba0152d3d74fd7d3e566be376fa0904c7c.
