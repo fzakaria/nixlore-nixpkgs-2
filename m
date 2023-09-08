@@ -1,36 +1,87 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.mypy: ignore broken test on i686
-Date: Fri, 08 Sep 2023 12:22:06 +0000
-Message-ID: <254021.patch.d9b1d8cfcf85@nixpkgs.nixlore.dev>
-In-Reply-To: <254021@nixpkgs.nixlore.dev>
-References: <254021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpir: fix build with clang 16
+Date: Fri, 08 Sep 2023 12:23:57 +0000
+Message-ID: <254015.c1711587171@nixpkgs.nixlore.dev>
+In-Reply-To: <254015@nixpkgs.nixlore.dev>
+References: <254015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254021/commits/d9b1d8cfcf8555516ac732e9c8b10c4ed52ffee0
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254015#issuecomment-1711587171
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests in question rely on specific floating point accuracy and break
-on Hydra on i686-linux. The test disabling pattern is maybe overly
-broad, but I couldn't find a better one to cover the three broken
-checks.
----
- pkgs/development/python-modules/mypy/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Result of `nixpkgs-review pr 254015` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
-index 0528aeaec52b..90fafe527bd7 100644
---- a/pkgs/development/python-modules/mypy/default.nix
-+++ b/pkgs/development/python-modules/mypy/default.nix
-@@ -119,6 +119,9 @@ buildPythonPackage rec {
-     "mypyc/test/test_commandline.py"
-     # fails to find hatchling
-     "mypy/test/testpep561.py"
-+  ] ++ lib.optionals stdenv.hostPlatform.isi686 [
-+    # https://github.com/python/mypy/issues/15221
-+    "mypyc/test/test_run.py"
-   ];
- 
-   meta = with lib; {
+  32 packages marked as broken and skipped:
+
+- python310Packages.qiskit
+- python310Packages.qiskit-aer
+- python310Packages.qiskit-aer.dist
+- python310Packages.qiskit-finance
+- python310Packages.qiskit-finance.dist
+- python310Packages.qiskit-ibmq-provider
+- python310Packages.qiskit-ibmq-provider.dist
+- python310Packages.qiskit-ignis
+- python310Packages.qiskit-ignis.dist
+- python310Packages.qiskit-machine-learning
+- python310Packages.qiskit-machine-learning.dist
+- python310Packages.qiskit-nature
+- python310Packages.qiskit-nature.dist
+- python310Packages.qiskit-optimization
+- python310Packages.qiskit-optimization.dist
+- python310Packages.qiskit-terra
+- python310Packages.qiskit-terra.dist
+- python310Packages.qiskit.dist
+- python311Packages.qiskit-aer
+- python311Packages.qiskit-aer.dist
+- python311Packages.qiskit-finance
+- python311Packages.qiskit-finance.dist
+- python311Packages.qiskit-ibmq-provider
+- python311Packages.qiskit-ibmq-provider.dist
+- python311Packages.qiskit-ignis
+- python311Packages.qiskit-ignis.dist
+- python311Packages.qiskit-nature
+- python311Packages.qiskit-nature.dist
+- python311Packages.qiskit-optimization
+- python311Packages.qiskit-optimization.dist
+- python311Packages.qiskit-terra
+- python311Packages.qiskit-terra.dist
+
+  4 packages failed to build:
+
+- python310Packages.symengine
+- python310Packages.symengine.dist
+- python311Packages.symengine
+- python311Packages.symengine.dist
+
+  27 packages built:
+
+- antic
+- arb
+- calcium
+- flint
+- gfan
+- gnuradio
+- gnuradio3_8
+- gnuradio3_8Minimal
+- gnuradio3_8Packages.ais
+- gnuradio3_8Packages.gnuradio
+- gnuradio3_8Packages.grnet
+- gnuradio3_8Packages.osmosdr
+- gnuradio3_8Packages.osmosdr.dev
+- gnuradio3_8Packages.rds
+- gnuradio3_9
+- gnuradioMinimal (gnuradio3_9Minimal)
+- gnuradio3_9Packages.gnuradio
+- gnuradio3_9Packages.grnet
+- gnuradio3_9Packages.osmosdr
+- gnuradio3_9Packages.osmosdr.dev
+- gnuradioPackages.gnuradio
+- gnuradioPackages.osmosdr
+- gnuradioPackages.osmosdr.dev
+- mpir
+- pynac
+- singular
+- symengine
