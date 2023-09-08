@@ -1,39 +1,15 @@
-From: "Harsh Shandilya" <me@msfjarvis.dev>
+From: "gray-heron" <gray-heron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] glfw: add missing substitutions in wayland-minecraft edition
-Date: Fri, 08 Sep 2023 12:30:32 +0000
-Message-ID: <254025.patch.cc0f34b595f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] Merge pull request #276735 from NixOS/backport-268535-to-release-23.11
+Date: Fri, 08 Sep 2023 12:30:33 +0000
+Message-ID: <254025.patch.dda66ec75dcf@nixpkgs.nixlore.dev>
 In-Reply-To: <254025@nixpkgs.nixlore.dev>
 References: <254025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254025/commits/cc0f34b595f024bf164a2864c89e2668eb4732cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254025/commits/dda66ec75dcf912e7f73547614f600a96d570ffd
 X-GitHub-Login: gray-heron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aceb671300ddb6dc7f9baf7ab9e4b1dd761a4da6)
----
- .../development/libraries/glfw/3.x-wayland-minecraft.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/development/libraries/glfw/3.x-wayland-minecraft.nix b/pkgs/development/libraries/glfw/3.x-wayland-minecraft.nix
-index 38821c7d9630..03baa891b3b4 100644
---- a/pkgs/development/libraries/glfw/3.x-wayland-minecraft.nix
-+++ b/pkgs/development/libraries/glfw/3.x-wayland-minecraft.nix
-@@ -43,6 +43,15 @@ stdenv.mkDerivation {
- 
-     substituteInPlace src/wl_init.c \
-       --replace "libdecor-0.so.0" "${lib.getLib libdecor}/lib/libdecor-0.so.0"
-+
-+    substituteInPlace src/wl_init.c \
-+      --replace "libwayland-client.so.0" "${lib.getLib wayland}/lib/libwayland-client.so.0"
-+
-+    substituteInPlace src/wl_init.c \
-+      --replace "libwayland-cursor.so.0" "${lib.getLib wayland}/lib/libwayland-cursor.so.0"
-+
-+    substituteInPlace src/wl_init.c \
-+      --replace "libwayland-egl.so.1" "${lib.getLib wayland}/lib/libwayland-egl.so.1"
-   '';
- 
-   meta = with lib; {
+[nixlore: commit dda66ec75dcf912e7f73547614f600a96d570ffd is a merge and has no patch of its own.]
