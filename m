@@ -1,24 +1,19 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/frp: init frp module with a test
-Date: Fri, 08 Sep 2023 12:51:33 +0000
-Message-ID: <253995.r1617405042@nixpkgs.nixlore.dev>
-In-Reply-To: <253995@nixpkgs.nixlore.dev>
-References: <253995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpExtensions.phalcon: init at 5.3.0
+Date: Fri, 08 Sep 2023 12:52:15 +0000
+Message-ID: <254026.c1711622055@nixpkgs.nixlore.dev>
+In-Reply-To: <254026@nixpkgs.nixlore.dev>
+References: <254026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253995#pullrequestreview-1617405042
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254026#issuecomment-1711622055
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+We do not use such "semantical commits" here.
 
-Please check my reviews in the original PR about:
-- dependencies on the network(-online).target
-- redundant hardening options implied by `DynamicUser` (On, why do you remove `DynamicUser`?  Please add it back.  It should be used if possible.)
+Read the CONTRIBUTING guide.
 
-
-Suggestions:
-- `services.frp-client` and `services.frp-server` are almost the same.  It would be great to merge them into one module.
-- Implement secret-handling logic
+(what is happening with such profusion of newbies that can't read the docs?)
