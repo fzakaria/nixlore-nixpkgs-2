@@ -1,17 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "angerman" <angerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamdeck-ui: 3.0.1 -> 3.1.0
-Date: Fri, 08 Sep 2023 03:17:49 +0000
-Message-ID: <253940.r1616615239@nixpkgs.nixlore.dev>
-In-Reply-To: <253940@nixpkgs.nixlore.dev>
-References: <253940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add ucrt64 mingw toolchain.
+Date: Fri, 08 Sep 2023 03:19:13 +0000
+Message-ID: <253939.c1711019735@nixpkgs.nixlore.dev>
+In-Reply-To: <253939@nixpkgs.nixlore.dev>
+References: <253939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253940#pullrequestreview-1616615239
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253939#issuecomment-1711019735
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: puffnfresh <puffnfresh@users.noreply.github.com>
+@shlevy did open #171418 a while ago, but eventually got reverted in #173487; This PR explicitly tries to _only_ do the UCRT part with GCC for now.
