@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reviewdog: 0.14.2 -> 0.15.0
-Date: Fri, 08 Sep 2023 18:42:16 +0000
-Message-ID: <254044.merged.1694198536@nixpkgs.nixlore.dev>
-In-Reply-To: <254044@nixpkgs.nixlore.dev>
-References: <254044@nixpkgs.nixlore.dev>
+Subject: Re: The `libc.so` file of `glibc` is not a shared object.
+Date: Fri, 08 Sep 2023 18:49:06 +0000
+Message-ID: <253889.c1712091194@nixpkgs.nixlore.dev>
+In-Reply-To: <253889@nixpkgs.nixlore.dev>
+References: <253889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254044
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253889#issuecomment-1712091194
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5396a0c62b4799658bebdcff105db1b7b414f58.
+That's how upstream ships `glibc`. It's not specific to `nixpkgs`.
+
+Applications should never link against `libc.so` directly (unless they are linker able to read linker scripts). `DT_NEEDED` (or `dlopen()` call) entry should contain `libc.so.6`.
