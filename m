@@ -1,43 +1,145 @@
 From: "zaldnoay" <zaldnoay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/frp: init frp module with a test
-Date: Fri, 08 Sep 2023 09:11:45 +0000
-Message-ID: <253995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/frp: init
+Date: Fri, 08 Sep 2023 09:11:46 +0000
+Message-ID: <253995.patch.f5a6aa1a1f47@nixpkgs.nixlore.dev>
+In-Reply-To: <253995@nixpkgs.nixlore.dev>
+References: <253995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253995/commits/f5a6aa1a1f47047987174be20ec25f77a7bfaa16
 X-GitHub-Login: zaldnoay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Supersedes #235419.
-
-Adding a [frp](https://github.com/fatedier/frp) module.
-The original author doesn't seem to be responding to the reviewer's comments, so I'll take over updating that PR.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253995
-base-commit: c9cc42714f301310e9919a89a99484619d613dc9
+ .../manual/release-notes/rl-2311.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/services/networking/frp.nix     | 93 +++++++++++++++++++
+ 3 files changed, 96 insertions(+)
+ create mode 100644 nixos/modules/services/networking/frp.nix
+
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 827e2a579c2e..2be32e2f26b5 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -16,6 +16,8 @@
+ 
+ - [acme-dns](https://github.com/joohoi/acme-dns), a limited DNS server to handle ACME DNS challenges easily and securely. Available as [services.acme-dns](#opt-services.acme-dns.enable).
+ 
++- [frp](https://github.com/fatedier/frp), a fast reverse proxy to help you expose a local server behind a NAT or firewall to the Internet. Available as [services.frp](#opt-services.frp.enable).
++
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
+ - [river](https://github.com/riverwm/river), A dynamic tiling wayland compositor. Available as [programs.river](#opt-programs.river.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 018b9b6b44c5..a7f5626e4b8f 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -896,6 +896,7 @@
+   ./services/networking/flannel.nix
+   ./services/networking/freenet.nix
+   ./services/networking/freeradius.nix
++  ./services/networking/frp.nix
+   ./services/networking/frr.nix
+   ./services/networking/gateone.nix
+   ./services/networking/gdomap.nix
+diff --git a/nixos/modules/services/networking/frp.nix b/nixos/modules/services/networking/frp.nix
+new file mode 100644
+index 000000000000..09d2b7736302
+--- /dev/null
++++ b/nixos/modules/services/networking/frp.nix
+@@ -0,0 +1,93 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++  cfg = config.services.frp;
++  settingsFormat = pkgs.formats.ini { };
++  configFile = settingsFormat.generate "frp.ini" cfg.settings;
++  isClient = (cfg.role == "client");
++  isServer = (cfg.role == "server");
++in
++{
++  options = {
++    services.frp = {
++      enable = mkEnableOption (mdDoc "frp");
++
++      package = mkPackageOptionMD pkgs "frp" { };
++
++      role = mkOption {
++        type = types.enum [ "server" "client" ];
++        description = mdDoc ''
++          The frp consists of `client` and `server`. The server is usually
++          deployed on the machine with a public IP address, and
++          the client is usually deployed on the machine
++          where the Intranet service to be penetrated resides.
++        '';
++      };
++
++      settings = mkOption {
++        type = settingsFormat.type;
++        default = { };
++        description = mdDoc ''
++          Frp configuration, for configuration options
++          see the example of [client](https://github.com/fatedier/frp/blob/dev/conf/frpc_full.ini)
++          or [server](https://github.com/fatedier/frp/blob/dev/conf/frps_full.ini) on github.
++        '';
++        example = literalExpression ''
++          {
++            common = {
++              server_addr = "x.x.x.x";
++              server_port = 7000;
++            };
++          }
++        '';
++      };
++    };
++  };
++
++  config =
++    let
++      serviceCapability = optionals isServer [ "CAP_NET_BIND_SERVICE" ];
++      executableFile = if isClient then "frpc" else "frps";
++    in
++    mkIf cfg.enable {
++      systemd.services = {
++        frp = {
++          wants = optionals isClient [ "network-online.target" ];
++          after = if isClient then [ "network-online.target" ] else [ "network.target" ];
++          wantedBy = [ "multi-user.target" ];
++          description = "A fast reverse proxy frp ${cfg.role}";
++          serviceConfig = {
++            Type = "simple";
++            Restart = "on-failure";
++            RestartSec = 15;
++            ExecStart = "${cfg.package}/bin/${executableFile} -c ${configFile}";
++            StateDirectoryMode = optionalString isServer "0700";
++            DynamicUser = true;
++            # Hardening
++            UMask = optionalString isServer "0007";
++            CapabilityBoundingSet = serviceCapability;
++            AmbientCapabilities = serviceCapability;
++            PrivateDevices = true;
++            ProtectHostname = true;
++            ProtectClock = true;
++            ProtectKernelTunables = true;
++            ProtectKernelModules = true;
++            ProtectKernelLogs = true;
++            ProtectControlGroups = true;
++            RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ] ++ optionals isClient [ "AF_UNIX" ];
++            LockPersonality = true;
++            MemoryDenyWriteExecute = true;
++            RestrictRealtime = true;
++            RestrictSUIDSGID = true;
++            PrivateMounts = true;
++            SystemCallArchitectures = "native";
++            SystemCallFilter = [ "@system-service" ];
++          };
++        };
++      };
++    };
++
++  meta.maintainers = with maintainers; [ zaldnoay ];
++}
