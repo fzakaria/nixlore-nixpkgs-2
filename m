@@ -1,220 +1,40 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.gradio: 3.20.1 -> 3.43.1
-Date: Fri, 08 Sep 2023 13:54:36 +0000
-Message-ID: <254041.patch.a69b110dfb17@nixpkgs.nixlore.dev>
-In-Reply-To: <254041@nixpkgs.nixlore.dev>
-References: <254041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] transmission-remote-gtk: 1.5.1 -> 1.6.0
+Date: Fri, 08 Sep 2023 13:55:06 +0000
+Message-ID: <254042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254041/commits/a69b110dfb17d6f5b6f4a486a70a8d7411b55bbb
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254042
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/gradio/default.nix         | 97 +++++++++----------
- 1 file changed, 48 insertions(+), 49 deletions(-)
+Changelog: https://github.com/transmission-remote-gtk/transmission-remote-gtk/releases/tag/1.6.0
 
-diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
-index ffb99d729328..c09b55496bef 100644
---- a/pkgs/development/python-modules/gradio/default.nix
-+++ b/pkgs/development/python-modules/gradio/default.nix
-@@ -3,7 +3,6 @@
- , fetchPypi
- , pythonOlder
- , pythonRelaxDepsHook
--, writeText
- 
- # pyproject
- , hatchling
-@@ -13,49 +12,48 @@
- # runtime
- , setuptools
- , aiofiles
--, aiohttp
- , altair
- , fastapi
- , ffmpy
--, markdown-it-py
--, mdit-py-plugins
-+, gradio-client
-+, httpx
-+, huggingface-hub
-+, importlib-resources
-+, jinja2
- , markupsafe
- , matplotlib
- , numpy
- , orjson
-+, packaging
- , pandas
- , pillow
--, pycryptodome
-+, pydantic
- , python-multipart
- , pydub
- , pyyaml
- , requests
-+, semantic-version
-+, typing-extensions
- , uvicorn
--, jinja2
--, fsspec
--, httpx
--, pydantic
- , websockets
--, typing-extensions
- 
- # check
- , pytestCheckHook
-+, boto3
-+, ffmpeg
-+, ipython
- , pytest-asyncio
--, mlflow
--, huggingface-hub
--, transformers
--, wandb
- , respx
- , scikit-image
--, ipython
--, ffmpeg
-+, torch
-+, tqdm
-+, transformers
- , vega_datasets
--, boto3
- }:
- 
- buildPythonPackage rec {
-   pname = "gradio";
--  version = "3.20.1";
-+  version = "3.43.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -64,12 +62,13 @@ buildPythonPackage rec {
-   # and has more frequent releases compared to github tags
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-oG97GwehyBWjWXzDqyfj+x2mAfM6OQhYKdA3j0Rv8Vs=";
-+    hash = "sha256-a8eHw8jedrse1dpgup9BL60oXx4wvOk8X5z5DP1DWOs=";
-   };
- 
--  pythonRelaxDeps = [
--    "mdit-py-plugins"
--  ];
-+  # fix packaging.ParserSyntaxError, which can't handle comments
-+  postPatch = ''
-+    sed -ie "s/ #.*$//g" requirements*.txt
-+  '';
- 
-   nativeBuildInputs = [
-     pythonRelaxDepsHook
-@@ -79,55 +78,52 @@ buildPythonPackage rec {
-   ];
- 
-   propagatedBuildInputs = [
--    setuptools # needs pkg_resources
-+    setuptools # needed for 'pkg_resources'
-     aiofiles
--    aiohttp
-     altair
-     fastapi
-     ffmpy
--    markdown-it-py
--    mdit-py-plugins
-+    gradio-client
-+    httpx
-+    huggingface-hub
-+    importlib-resources
-+    jinja2
-     markupsafe
-     matplotlib
-     numpy
-     orjson
-+    packaging
-     pandas
-     pillow
--    pycryptodome
-+    pydantic
-     python-multipart
-     pydub
-     pyyaml
-     requests
-+    semantic-version
-+    typing-extensions
-     uvicorn
--    jinja2
--    fsspec
--    httpx
--    pydantic
-     websockets
--    typing-extensions
--  ] ++ markdown-it-py.optional-dependencies.linkify;
-+  ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-+    boto3
-+    ffmpeg
-+    ipython
-     pytest-asyncio
--    mlflow
--    #comet-ml # FIXME: enable once packaged
--    huggingface-hub
--    transformers
--    wandb
-     respx
-     scikit-image
--    ipython
--    ffmpeg
--    vega_datasets
--    boto3
-     # shap is needed as well, but breaks too often
-+    torch
-+    tqdm
-+    transformers
-+    vega_datasets
-   ];
- 
-   # Add a pytest hook skipping tests that access network, marking them as "Expected fail" (xfail).
-   # We additionally xfail FileNotFoundError, since the gradio devs often fail to upload test assets to pypi.
--  preCheck = let
--  in ''
-+  preCheck = ''
-     export HOME=$TMPDIR
-     cat ${./conftest-skip-network-errors.py} >> test/conftest.py
-   '';
-@@ -136,9 +132,8 @@ buildPythonPackage rec {
-     # Actually broken
-     "test_mount_gradio_app"
- 
--    # FIXME: enable once comet-ml is packaged
--    "test_inline_display"
--    "test_integration_comet"
-+    # requires network, it caught our xfail exception
-+    "test_error_analytics_successful"
- 
-     # Flaky, tries to pin dependency behaviour. Sensitive to dep versions
-     # These error only affect downstream use of the check dependencies.
-@@ -156,12 +151,16 @@ buildPythonPackage rec {
-     # makes pytest freeze 50% of the time
-     "test/test_interfaces.py"
-   ];
--  #pytestFlagsArray = [ "-x" "-W" "ignore" ]; # uncomment for debugging help
-+  pytestFlagsArray = [
-+    "-x"  # abort on first failure
-+    #"-m" "not flaky" # doesn't work, even when advertised
-+    #"-W" "ignore" # uncomment for debugging help
-+  ];
- 
-   # check the binary works outside the build env
-   doInstallCheck = true;
-   postInstallCheck = ''
--    env --ignore-environment $out/bin/gradio --help >/dev/null
-+    env --ignore-environment $out/bin/gradio environment >/dev/null
-   '';
- 
-   pythonImportsCheck = [ "gradio" ];
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254042
+base-commit: 010f0390984cb7211d57f51225374f6c5779cef8
