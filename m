@@ -1,27 +1,40 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "RoGryza" <RoGryza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python310Packages.buildPythonPackage: introduce pyproject option
-Date: Sat, 09 Sep 2023 15:43:52 +0000
-Message-ID: <254136.rc1320594064@nixpkgs.nixlore.dev>
-In-Reply-To: <254136.rc1320590703@nixpkgs.nixlore.dev>
-References: <254136@nixpkgs.nixlore.dev> <254136.rc1320590703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add wireguard to boot kernel modules
+Date: Sat, 09 Sep 2023 15:48:31 +0000
+Message-ID: <254259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254136#discussion_r1320594064
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254259
+X-GitHub-Login: RoGryza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -167,12 +167,15 @@ following are specific to `buildPythonPackage`:
-> [...]
-> -  `"setuptools"` is for when the source has a `setup.py` and `setuptools` is
-> -  used to build a wheel, `flit`, in case `flit` should be used to build a wheel,
-> -  and `wheel` in case a wheel is provided. Use `other` when a custom
-> -  `buildPhase` and/or `installPhase` is needed.
-> +* `pyproject`: Whether the pyproject format should be used. When set to `true`,
-> +  `pypaBuildHook` will be used, and you can add the required build dependencies
-> +  from `build-system.requires` to `nativeBuildInputs`. Note that the pyproject
-> +  format falls back to using `setuptools`, so you can use `pyproject = true`
+## Description of changes
 
-by that I mean `pypaBuildHook` will try to use `setuptools` even if `pyproject.toml` doesn't exist, but it still needs to be added to `nativeBuildInputs`
+Add wireguard to `boot.kernelModules`.  Currently the wireguard module is loaded dynamically when the `wireguard-<name>` services start up, but it can't be dynamically loaded when `security.lockKernelModules` is true
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254259
+base-commit: ec750fd01963ab6b20ee1f0cb488754e8036d89d
