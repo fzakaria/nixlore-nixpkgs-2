@@ -1,44 +1,44 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/68] python3Packages.mdformat-frontmatter: switch to pypaBuildHook
-Date: Sat, 09 Sep 2023 23:27:07 +0000
-Message-ID: <254309.patch.aff7cc7d30ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/68] python3Packages.mdformat-mkdocs: switch to pypaBuildHook
+Date: Sat, 09 Sep 2023 23:27:08 +0000
+Message-ID: <254309.patch.8627ba0ee3b4@nixpkgs.nixlore.dev>
 In-Reply-To: <254309@nixpkgs.nixlore.dev>
 References: <254309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/aff7cc7d30ed6470ca7bbf2a54e92861e9dc1022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/8627ba0ee3b4437b1d3596ead1bf077e486ead1a
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mdformat-frontmatter/default.nix        | 7 ++++++-
+ .../development/python-modules/mdformat-mkdocs/default.nix | 7 ++++++-
  1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/mdformat-frontmatter/default.nix b/pkgs/development/python-modules/mdformat-frontmatter/default.nix
-index 67e0634fa1d2..b073bb83a595 100644
---- a/pkgs/development/python-modules/mdformat-frontmatter/default.nix
-+++ b/pkgs/development/python-modules/mdformat-frontmatter/default.nix
+diff --git a/pkgs/development/python-modules/mdformat-mkdocs/default.nix b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
+index 734045426526..e8efd7bac91c 100644
+--- a/pkgs/development/python-modules/mdformat-mkdocs/default.nix
++++ b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
 @@ -1,6 +1,7 @@
  { lib
  , buildPythonPackage
  , fetchFromGitHub
 +, flit-core
- , linkify-it-py
- , markdown-it-py
  , mdformat
-@@ -12,7 +13,7 @@
+ , mdformat-gfm
+ , mdit-py-plugins
+@@ -10,7 +11,7 @@
  buildPythonPackage rec {
-   pname = "mdformat-frontmatter";
-   version = "2.0.1";
+   pname = "mdformat-mkdocs";
+   version = "1.0.4";
 -  format = "flit";
 +  format = "pyproject";
  
    disabled = pythonOlder "3.7";
  
-@@ -23,6 +24,10 @@ buildPythonPackage rec {
-     hash = "sha256-PhT5whtvvcYSs5gHQEsIvV1evhx7jR+3DWFMHrF0uMw=";
+@@ -21,6 +22,10 @@ buildPythonPackage rec {
+     hash = "sha256-mGWeG8clWJ7obsvO+gYaVzfAyDOh9HNdyWW5KgOgfmM=";
    };
  
 +  nativeBuildInputs = [
@@ -47,4 +47,4 @@ index 67e0634fa1d2..b073bb83a595 100644
 +
    buildInputs = [
      mdformat
-     mdit-py-plugins
+     mdformat-gfm
