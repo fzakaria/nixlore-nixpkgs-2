@@ -1,32 +1,27 @@
-From: "Rodrigo Gryzinski" <contact@rogryza.me>
+From: "anoadragon453" <anoadragon453@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/wireguard: add wireguard to default kernel modules
-Date: Sat, 09 Sep 2023 15:48:32 +0000
-Message-ID: <254259.patch.17283881e385@nixpkgs.nixlore.dev>
-In-Reply-To: <254259@nixpkgs.nixlore.dev>
-References: <254259@nixpkgs.nixlore.dev>
+Subject: Package request: mealie
+Date: Sat, 09 Sep 2023 15:48:40 +0000
+Message-ID: <254260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254259/commits/17283881e385dc28549635c3a8daad136fc22148
-X-GitHub-Login: RoGryza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254260
+X-GitHub-Login: anoadragon453
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously the module was only dynamically loaded on service startup,
-this is needed in case security.lockKernelModules is enabled.
----
- nixos/modules/services/networking/wireguard.nix | 1 +
- 1 file changed, 1 insertion(+)
+**Project description**
 
-diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-index d4099be12a27..d36be87daf60 100644
---- a/nixos/modules/services/networking/wireguard.nix
-+++ b/nixos/modules/services/networking/wireguard.nix
-@@ -586,6 +586,7 @@ in
-         }) all_peers;
- 
-     boot.extraModulePackages = optional (versionOlder kernel.kernel.version "5.6") kernel.wireguard;
-+    boot.kernelModules = [ "wireguard" ];
-     environment.systemPackages = [ pkgs.wireguard-tools ];
- 
-     systemd.services =
+Mealie is an open source, self-hostable recipe management app. It offers features such as meal planning, shared shopping lists, recipe storage and scraping from third-party websites, and more. 
+
+**Metadata**
+
+* homepage URL: https://nightly.mealie.io/
+* source URL: https://github.com/mealie-recipes/mealie
+* license: AGPLv3
+* platforms: unix, linux, darwin
+
+The installation instructions attempt to point you to using docker-compose. But they also publish a single Docker image with both the front end and backend, which may be easier to work from: https://nightly.mealie.io/documentation/getting-started/installation/single-container/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/254260
