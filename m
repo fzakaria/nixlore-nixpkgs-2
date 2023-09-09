@@ -1,47 +1,37 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] moodle: 4.1.3 -> 4.1.4
-Date: Sat, 09 Sep 2023 06:52:23 +0000
-Message-ID: <254184.patch.16e3fd3415b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] maintainers: add mfrw
+Date: Sat, 09 Sep 2023 06:52:24 +0000
+Message-ID: <254184.patch.7a4028c43b24@nixpkgs.nixlore.dev>
 In-Reply-To: <254184@nixpkgs.nixlore.dev>
 References: <254184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254184/commits/16e3fd3415b0cc4037baf81bdad44cd3a73e8600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254184/commits/7a4028c43b246badc651e1c8b3cfe2abf85c8be6
 X-GitHub-Login: ivandimitrov8080
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-35131, CVE-2023-35132 and CVE-2023-35133.
-
-Changelog:
-https://moodledev.io/general/releases/4.1/4.1.4
-(cherry picked from commit fdb8abb3cd789935a6b2b4a9e0120851a90a6fbc)
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
+(cherry picked from commit be26867f67aafe512fecd6fe4722a2c494851f26)
 ---
- pkgs/servers/web-apps/moodle/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/servers/web-apps/moodle/default.nix b/pkgs/servers/web-apps/moodle/default.nix
-index 5eb3d997a053..0ab0d0f7db29 100644
---- a/pkgs/servers/web-apps/moodle/default.nix
-+++ b/pkgs/servers/web-apps/moodle/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchurl, writeText, plugins ? [ ], nixosTests }:
- 
- let
--  version = "4.1.3";
-+  version = "4.1.4";
- 
-   versionParts = lib.take 2 (lib.splitVersion version);
-   # 4.2 -> 402, 3.11 -> 311
-@@ -14,8 +14,8 @@ in stdenv.mkDerivation rec {
-   inherit version;
- 
-   src = fetchurl {
--    url = "https://download.moodle.org/stable${stableVersion}/${pname}-${version}.tgz";
--    hash = "sha256-JMK+nGgeBryC6I9cg1DD52gIGcPMAJ/xZxrC4a1R5Ps=";
-+    url = "https://download.moodle.org/download.php/direct/stable${stableVersion}/${pname}-${version}.tgz";
-+    hash = "sha256-mfJV5KHOG401N8gHFWYygsRRVnlWyn0SojD1H5KAvPQ=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3c15ed679adb..693e093cbeb7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10255,6 +10255,12 @@
+     githubId = 3300322;
+     name = "Mitchell Fossen";
    };
- 
-   phpConfig = writeText "config.php" ''
++  mfrw = {
++    email = "falakreyaz@gmail.com";
++    github = "mfrw";
++    githubId = 4929861;
++    name = "Muhammad Falak R Wani";
++  };
+   mgdelacroix = {
+     email = "mgdelacroix@gmail.com";
+     github = "mgdelacroix";
