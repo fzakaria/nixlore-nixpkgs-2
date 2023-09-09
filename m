@@ -1,15 +1,27 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nwg-look: init at v0.2.4
-Date: Sat, 09 Sep 2023 16:57:56 +0000
-Message-ID: <247157.c1712554502@nixpkgs.nixlore.dev>
-In-Reply-To: <247157@nixpkgs.nixlore.dev>
-References: <247157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netlistsvg: init at 1.0.2
+Date: Sat, 09 Sep 2023 18:49:21 +0000
+Message-ID: <247433.rc1320628565@nixpkgs.nixlore.dev>
+In-Reply-To: <247433.patch.99666692e551@nixpkgs.nixlore.dev>
+References: <247433@nixpkgs.nixlore.dev> <247433.patch.99666692e551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247157#issuecomment-1712554502
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247433#discussion_r1320628565
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can check it [here](https://nixpk.gs/pr-tracker.html?pr=247157)
+> diff --git a/pkgs/applications/science/logic/netlistsvg/default.nix b/pkgs/applications/science/logic/netlistsvg/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    netlistsvg circuit.json -o circuit.svg
+> +    test -s circuit.svg
+> +    touch $out
+> +  '';
+> +
+> +  meta = {
+> +    description = "Draw SVG digital circuits schematics from yosys JSON netlists";
+> +    homepage = "https://neilturley.dev/netlistsvg/";
+
+This is not a homepage, just a demo server.
