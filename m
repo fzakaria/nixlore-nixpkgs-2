@@ -1,23 +1,23 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-09-07
-Date: Sat, 09 Sep 2023 06:28:55 +0000
-Message-ID: <253854.rc1320496413@nixpkgs.nixlore.dev>
-In-Reply-To: <253854.rc1320371012@nixpkgs.nixlore.dev>
-References: <253854@nixpkgs.nixlore.dev> <253854.rc1320371012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [23.05] nixos/gitlab: use git 2.41 for gitlab 16.3
+Date: Sat, 09 Sep 2023 07:33:42 +0000
+Message-ID: <253629.rc1320506301@nixpkgs.nixlore.dev>
+In-Reply-To: <253629.rc1317447853@nixpkgs.nixlore.dev>
+References: <253629@nixpkgs.nixlore.dev> <253629.rc1317447853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854#discussion_r1320496413
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253629#discussion_r1320506301
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/waf/setup-hook.sh b/pkgs/development/tools/build-managers/waf/setup-hook.sh
-> @@ -18,7 +18,7 @@ wafConfigurePhase() {
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -14,6 +14,20 @@ let
+>                        else
+>                          pkgs.postgresql_13;
 >  
->      local flagsArray=(
->          $prefixFlag
-> -        $wafConfigureFlags "${wafConfigureFlagsArray[@]}"
-> +        $configureFlags "${configureFlagsArray[@]}"
+> +  # gitlab 16.3.0 requires git 2.41.0, but nixos 23.05 is at 2.40.1
+> +  gitPackage = if
 
-#254182
+It doesn't compile
