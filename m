@@ -1,16 +1,17 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/logrotate: add extraArgs option
-Date: Sat, 09 Sep 2023 08:57:21 +0000
-Message-ID: <252006.c1712461372@nixpkgs.nixlore.dev>
-In-Reply-To: <252006@nixpkgs.nixlore.dev>
-References: <252006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] macaulay2: init at 1.22
+Date: Sat, 09 Sep 2023 14:17:59 +0000
+Message-ID: <251814.c1712522317@nixpkgs.nixlore.dev>
+In-Reply-To: <251814@nixpkgs.nixlore.dev>
+References: <251814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252006#issuecomment-1712461372
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251814#issuecomment-1712522317
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess there are some things that cannot be specified in config, so something like this makes sense. 
-Implementation looks good to me.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2641
