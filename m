@@ -1,39 +1,50 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/68] sublime-music: switch to pypaBuildHook
-Date: Sat, 09 Sep 2023 23:26:42 +0000
-Message-ID: <254309.patch.1e704c4fc97f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/68] cambrinary: switch to pypaBuildHook
+Date: Sat, 09 Sep 2023 23:26:43 +0000
+Message-ID: <254309.patch.e87e6a7ea4be@nixpkgs.nixlore.dev>
 In-Reply-To: <254309@nixpkgs.nixlore.dev>
 References: <254309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/1e704c4fc97f9c376be36de83d3c3c834c674ed6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/e87e6a7ea4be61eaeb6aea15ae4f1555e23e9b98
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/sublime-music/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/cambrinary/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/audio/sublime-music/default.nix b/pkgs/applications/audio/sublime-music/default.nix
-index 441ff9615498..a2f6b17a8746 100644
---- a/pkgs/applications/audio/sublime-music/default.nix
-+++ b/pkgs/applications/audio/sublime-music/default.nix
-@@ -44,7 +44,7 @@ in
- python.pkgs.buildPythonApplication rec {
-   pname = "sublime-music";
-   version = "0.12.0";
+diff --git a/pkgs/applications/misc/cambrinary/default.nix b/pkgs/applications/misc/cambrinary/default.nix
+index 67e325cbce02..1fecfe1c17cb 100644
+--- a/pkgs/applications/misc/cambrinary/default.nix
++++ b/pkgs/applications/misc/cambrinary/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonApplication
+ , fetchFromGitHub
++, flit
+ , aiohttp
+ , beautifulsoup4
+ }:
+@@ -8,7 +9,7 @@
+ buildPythonApplication rec {
+   pname = "cambrinary";
+   version = "unstable-2023-07-16";
 -  format = "flit";
 +  format = "pyproject";
  
    src = fetchFromGitHub {
-     owner = "sublime-music";
-@@ -54,6 +54,7 @@ python.pkgs.buildPythonApplication rec {
+     owner = "xueyuanl";
+@@ -17,6 +18,10 @@ buildPythonApplication rec {
+     hash = "sha256-wDcvpKAY/6lBjO5h3qKH3+Y2G2gm7spcKCXFMt/bAtE=";
    };
  
-   nativeBuildInputs = [
-+    python.pkgs.flit-core
-     gobject-introspection
-     wrapGAppsHook
-   ];
++  nativeBuildInputs = [
++    flit
++  ];
++
+   propagatedBuildInputs = [
+     aiohttp
+     beautifulsoup4
