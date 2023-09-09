@@ -1,15 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dulwich: 0.21.5 -> 0.21.6
+Subject: Re: [PATCH 0/2] trimmomatic: init at 0.39
 Date: Sat, 09 Sep 2023 19:03:40 +0000
-Message-ID: <253611.closed.1694286220@nixpkgs.nixlore.dev>
-In-Reply-To: <253611@nixpkgs.nixlore.dev>
-References: <253611@nixpkgs.nixlore.dev>
+Message-ID: <253909.rc1320631073@nixpkgs.nixlore.dev>
+In-Reply-To: <253909.patch.f0a5d546dd03@nixpkgs.nixlore.dev>
+References: <253909@nixpkgs.nixlore.dev> <253909.patch.f0a5d546dd03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253611
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253909#discussion_r1320631073
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/science/biology/trimmomatic/default.nix b/pkgs/applications/science/biology/trimmomatic/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +      paired-end and single ended data: adapter trimming, quality trimming,
+> +      cropping to a specified length, length filtering, quality score
+> +      conversion.
+> +    '';
+> +    homepage = "http://www.usadellab.org/cms/?page=trimmomatic";
+> +    downloadPage = "https://github.com/usadellab/Trimmomatic/releases";
+> +    license = licenses.gpl3Only;
+> +    sourceProvenance = with sourceTypes; [
+
+```suggestion
+    sourceProvenance = with lib.sourceTypes; [
+```
