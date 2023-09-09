@@ -1,27 +1,32 @@
-From: "zaldnoay" <zaldnoay@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/frp: init frp module with a test
-Date: Sat, 09 Sep 2023 17:35:41 +0000
-Message-ID: <253995.rc1320615231@nixpkgs.nixlore.dev>
-In-Reply-To: <253995.rc1320605731@nixpkgs.nixlore.dev>
-References: <253995@nixpkgs.nixlore.dev> <253995.rc1320605731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gossip: init at unstable-2023-09-07 WIP
+Date: Sat, 09 Sep 2023 17:52:37 +0000
+Message-ID: <253717.rc1320617868@nixpkgs.nixlore.dev>
+In-Reply-To: <253717.patch.b06dc391a184@nixpkgs.nixlore.dev>
+References: <253717@nixpkgs.nixlore.dev> <253717.patch.b06dc391a184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253995#discussion_r1320615231
-X-GitHub-Login: zaldnoay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253717#discussion_r1320617868
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/frp-client.nix b/nixos/modules/services/networking/frp-client.nix
-> @@ -0,0 +1,70 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/gossip/default.nix b/pkgs/applications/networking/instant-messengers/gossip/default.nix
+> @@ -0,0 +1,73 @@
 > [...]
-> +      };
-> +    };
-> +  };
 > +
-> +  config = lib.mkIf cfg.enable {
-> +    systemd.services = {
-> +      frp-client = {
-> +        wants = [ "network-online.target" ];
+> +    runHook postBuild
+> +  '';
+> +
+> +  buildInputs = [
+> +    ffmpeg
+> +    openssl
+> +  ];
 
-Thank you. I've updated it. Later I will rework this PR to combine two frp modules.
+```suggestion
+  ] ++ lib.optionals stdenv.isDarwin [
+    darwin.apple_sdk.frameworks.IOKit
+    ... (ofborg tells you)
+  ];
+```
