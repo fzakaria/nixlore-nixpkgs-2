@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "kip93" <kip93@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wolfssl: 5.5.4 -> 5.6.3
-Date: Wed, 06 Sep 2023 23:01:34 +0000
-Message-ID: <239027.c1709235031@nixpkgs.nixlore.dev>
-In-Reply-To: <239027@nixpkgs.nixlore.dev>
-References: <239027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wallabag: 2.5.4 -> 2.6.6
+Date: Sat, 09 Sep 2023 18:09:25 +0000
+Message-ID: <238828.r1618679178@nixpkgs.nixlore.dev>
+In-Reply-To: <238828@nixpkgs.nixlore.dev>
+References: <238828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239027#issuecomment-1709235031
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238828#pullrequestreview-1618679178
+X-GitHub-Login: kip93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs a rebase and comments addressed.
+Approved.
+
+Reviewed-by: kip93 <kip93@users.noreply.github.com>
