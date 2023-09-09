@@ -1,115 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.checkdmarc: init at 4.8.0
-Date: Sat, 09 Sep 2023 18:31:17 +0000
-Message-ID: <254275.patch.1270c985f1aa@nixpkgs.nixlore.dev>
-In-Reply-To: <254275@nixpkgs.nixlore.dev>
-References: <254275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.liccheck: init at 0.9.1
+Date: Sat, 09 Sep 2023 18:31:56 +0000
+Message-ID: <254276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254275/commits/1270c985f1aab299a3d5e3bf0dfd9f8019f502d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254276
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/checkdmarc/default.nix     | 76 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 78 insertions(+)
- create mode 100644 pkgs/development/python-modules/checkdmarc/default.nix
+## Description of changes
+Check python packages from requirement.txt and report issues
 
-diff --git a/pkgs/development/python-modules/checkdmarc/default.nix b/pkgs/development/python-modules/checkdmarc/default.nix
-new file mode 100644
-index 000000000000..e7cedec9791b
---- /dev/null
-+++ b/pkgs/development/python-modules/checkdmarc/default.nix
-@@ -0,0 +1,76 @@
-+{ lib
-+, buildPythonPackage
-+, cryptography
-+, dnspython
-+, expiringdict
-+, fetchFromGitHub
-+, hatchling
-+, publicsuffixlist
-+, pyleri
-+, iana-etc
-+, pytestCheckHook
-+, pythonOlder
-+, requests
-+, timeout-decorator
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "checkdmarc";
-+  version = "4.8.0";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "domainaware";
-+    repo = "checkdmarc";
-+    # https://github.com/domainaware/checkdmarc/issues/102
-+    rev = "d0364ceef3cfd41052273913369e3831cb6fe4fd";
-+    hash = "sha256-OSljewDeyJtoxkCQjPU9wIsNhhxumHmeu9GHvRD4DRY=";
-+  };
-+
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-+  propagatedBuildInputs = [
-+    cryptography
-+    dnspython
-+    expiringdict
-+    publicsuffixlist
-+    pyleri
-+    requests
-+    timeout-decorator
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "checkdmarc"
-+  ];
-+
-+  pytestFlagsArray = [
-+    "tests.py"
-+  ];
-+
-+  disabledTests = [
-+    # Tests require network access
-+    "testDMARCPctLessThan100Warning"
-+    "testSPFMissingARecord"
-+    "testSPFMissingMXRecord"
-+    "testSplitSPFRecord"
-+    "testTooManySPFDNSLookups"
-+    "testTooManySPFVoidDNSLookups"
-+  ];
-+
-+  meta = with lib; {
-+    description = "A parser for SPF and DMARC DNS records";
-+    homepage = "https://github.com/domainaware/checkdmarc";
-+    changelog = "https://github.com/domainaware/checkdmarc/blob/${version}/CHANGELOG.md";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 75e0e3cd23c2..830ad211167d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1889,6 +1889,8 @@ self: super: with self; {
- 
-   check-manifest = callPackage ../development/python-modules/check-manifest { };
- 
-+  checkdmarc = callPackage ../development/python-modules/checkdmarc { };
-+
-   cheetah3 = callPackage ../development/python-modules/cheetah3 { };
- 
-   cheroot = callPackage ../development/python-modules/cheroot { };
+https://github.com/dhatim/python-license-check
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254276
+base-commit: 848113c24f78cd374a7ef29a0d1d7f10364d4473
