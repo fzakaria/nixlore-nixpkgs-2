@@ -1,43 +1,22 @@
-From: "figsoda" <figsoda@pm.me>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-hack: 0.6.5 -> 0.6.6
-Date: Sat, 09 Sep 2023 14:20:43 +0000
-Message-ID: <254249.patch.73ccde3dbce1@nixpkgs.nixlore.dev>
-In-Reply-To: <254249@nixpkgs.nixlore.dev>
-References: <254249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perldevel: add throwing alias
+Date: Sat, 09 Sep 2023 14:22:10 +0000
+Message-ID: <254232.rc1320576564@nixpkgs.nixlore.dev>
+In-Reply-To: <254232.rc1320561099@nixpkgs.nixlore.dev>
+References: <254232@nixpkgs.nixlore.dev> <254232.rc1320561099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254249/commits/73ccde3dbce16c9fbd2c0028bb1a18e9df97cb38
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254232#discussion_r1320576564
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://diff.rs/cargo-hack/0.6.5/0.6.6
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1305,6 +1305,8 @@ mapAliases ({
+>    percona-server = percona-server56; # Added 2022-11-01
+>    percona-server56 = throw "'percona-server56' has been dropped due to lack of maintenance, no upstream support and security issues"; # Added 2022-11-01
+>    percona-xtrabackup_2_4 = throw "'percona-xtrabackup_2_4' has been renamed to/replaced by 'percona-xtrabackup'"; # Added 2022-12-23
+> +  perldevel = throw "'perldevel' has been dropped due to lack up updates, use 'perl' instead";
 
-Changelog: https://github.com/taiki-e/cargo-hack/blob/v0.6.6/CHANGELOG.md
----
- pkgs/development/tools/rust/cargo-hack/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-hack/default.nix b/pkgs/development/tools/rust/cargo-hack/default.nix
-index 507ec3a71430..99a1610381e9 100644
---- a/pkgs/development/tools/rust/cargo-hack/default.nix
-+++ b/pkgs/development/tools/rust/cargo-hack/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-hack";
--  version = "0.6.5";
-+  version = "0.6.6";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-loGQTCi6lTNB/jn47fvWTqKr01p4xRqyq+Y02a/UwSc=";
-+    sha256 = "sha256-yLxWV9/e+0IAe4z11i+wwNb6yUehzQwV+EYCe3Z1MOM=";
-   };
- 
--  cargoSha256 = "sha256-gk/0aTMlUWYKfJJ9CfTvYLTZ6/ShIRuhpywhuwFHD5E=";
-+  cargoSha256 = "sha256-/Za1T+HYI7mmKQHn7qm1d6hqh1qyp9DAOOMi32Tev9g=";
- 
-   # some necessary files are absent in the crate version
-   doCheck = false;
+The main reason is imho more that `perl-cross` releases do not always support `perldevel` versions, holding back updates to `perl` I've updated the text to reflect that.
