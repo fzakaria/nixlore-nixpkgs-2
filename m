@@ -1,13 +1,13 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ghc: silence error on non-x86_64 with clang
-Date: Sat, 09 Sep 2023 15:17:27 +0000
-Message-ID: <251447.rc1320589101@nixpkgs.nixlore.dev>
+Date: Sat, 09 Sep 2023 16:35:55 +0000
+Message-ID: <251447.rc1320604648@nixpkgs.nixlore.dev>
 In-Reply-To: <251447.rc1320544034@nixpkgs.nixlore.dev>
 References: <251447@nixpkgs.nixlore.dev> <251447.rc1320544034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251447#discussion_r1320589101
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251447#discussion_r1320604648
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,14 +21,14 @@ Content-Transfer-Encoding: 8bit
 > +  # on x86_64. This results in an error due to `-Werror`.
 > +  env.NIX_CFLAGS_COMPILE = lib.optionalString (stdenv.cc.isClang && !targetPlatform.isx86_64) "-Wno-unused-function";
 
-`-Wno-unused-function` is supported by at least clang 3. Otherwise, it’d need to be added conditionally based on the clang version (e.g., #253740). Applying this patch without #241692 shouldn’t negatively affect anything. 
+> GHC 9.4.x does specify an LLVM version, but isn’t that for the LLVM backend?
 
-> My understanding is that GHC has a single version (or a range of versions) of LLVM that it supports. Would a better fix here be hard-coding the LLVM version used in pkgs/top-level/haskell-packages.nix? We already do this for a few of our compilers, if I recall correctly.
+Ah, I see, so you're saying that there is a difference between the clang version used for compiling GHC, and the version passed as the LLVM backend?
 
-GHC 9.4.x does specify an LLVM version, but isn’t that for the LLVM backend? When I look at the result of the `preConfigure` script, it’s setting `CC`, etc to clang 16.
+I'm not very familiar with area, so maybe I should let someone else do the review here.
 
----
+> when I drop this patch from my clang 16 branch (to get the specific error and check the build process), it builds successfully
 
-However, when I drop this patch from my clang 16 branch (to get the specific error and check the build process), it builds successfully. The log shows numerous “errors” related to strict prototypes and this unused function, but they’re being treated as warnings. 🤨
+Ah, I see.  I wonder what changed for you?
 
-I have no idea what changed or why it started working.
+So I guess this PR might end up not being needed?
