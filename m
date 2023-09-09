@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pydiscovergy: init at 2.0.3
-Date: Sat, 09 Sep 2023 14:00:04 +0000
-Message-ID: <251007.merged.1694268004@nixpkgs.nixlore.dev>
-In-Reply-To: <251007@nixpkgs.nixlore.dev>
-References: <251007@nixpkgs.nixlore.dev>
+Subject: Re: VSCode is missing code-tunnel binary
+Date: Sat, 09 Sep 2023 15:51:11 +0000
+Message-ID: <250794.c1712541622@nixpkgs.nixlore.dev>
+In-Reply-To: <250794@nixpkgs.nixlore.dev>
+References: <250794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251007
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250794#issuecomment-1712541622
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21eefc0c426c20990955884e49db5f72c102ff49.
+@StarLederer Please test https://github.com/NixOS/nixpkgs/pull/254256
