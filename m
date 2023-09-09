@@ -1,45 +1,34 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.breezy: 3.3.3 -> 3.3.4
-Date: Sat, 09 Sep 2023 03:01:43 +0000
-Message-ID: <254135.c1712395846@nixpkgs.nixlore.dev>
-In-Reply-To: <254135@nixpkgs.nixlore.dev>
-References: <254135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zxpy: init at 1.6.3
+Date: Sat, 09 Sep 2023 03:04:08 +0000
+Message-ID: <254119.c1712396309@nixpkgs.nixlore.dev>
+In-Reply-To: <254119@nixpkgs.nixlore.dev>
+References: <254119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254135#issuecomment-1712395846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254119#issuecomment-1712396309
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 254135` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+We might need another patch for x86_64-darwin.
 
-  2 packages marked as broken and skipped:
-
-- devpi-client
-- devpi-client.dist
-
-  22 packages built:
-
-- breezy (python310Packages.breezy)
-- breezy.dist (python310Packages.breezy.dist)
-- cabal2nix
-- dep2nix
-- flatpak-builder
-- flatpak-builder.doc
-- flatpak-builder.installedTests
-- flatpak-builder.man
-- haskellPackages.cabal2nix-unstable
-- hydra_unstable
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- nix-update-source.dist
-- python310Packages.check-manifest
-- python310Packages.check-manifest.dist
-- python311Packages.breezy
-- python311Packages.breezy.dist
-- python311Packages.check-manifest
-- python311Packages.check-manifest.dist
-- vcstool
-- vcstool.dist
+error log on x86_64-darwin
+```
+=================================== FAILURES ===================================
+_____________________________ test_shell_injection _____________________________
+    def test_shell_injection():
+        """Test injecting commands or shell args like `$0` into shell strings."""
+        file = "./tests/test_files/injection.py"
+        output = subprocess.check_output(["zxpy", file, "--", "abc"]).decode()
+>       assert output == (
+            "True\n"  # uname -p worked as a string
+            "127\n"  # uname -p inside f-string got quoted
+        )
+E       AssertionError: assert 'False\n127\n' == 'True\n127\n'
+E         - True
+E         + False
+E           127
+tests/zxpy_test.py:170: AssertionError
+```
