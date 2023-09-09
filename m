@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moodle: 4.1.3 -> 4.2.1
-Date: Wed, 06 Sep 2023 20:01:53 +0000
-Message-ID: <228851.closed.1694030513@nixpkgs.nixlore.dev>
-In-Reply-To: <228851@nixpkgs.nixlore.dev>
-References: <228851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] github-copilot-cli: init at 0.1.33
+Date: Sat, 09 Sep 2023 22:09:35 +0000
+Message-ID: <228854.rc1320659509@nixpkgs.nixlore.dev>
+In-Reply-To: <228854.patch.b4cf1844130b@nixpkgs.nixlore.dev>
+References: <228854@nixpkgs.nixlore.dev> <228854.patch.b4cf1844130b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228851
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228854#discussion_r1320659509
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/tools/misc/github-copilot-cli/default.nix b/pkgs/tools/misc/github-copilot-cli/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  '';
+> +
+> +  dontNpmBuild = true;
+> +
+> +  meta = with lib; {
+> +    description = "A CLI experience for letting GitHub Copilot help you on the command line";
+> +    homepage = "https://githubnext.com/projects/copilot-cli/";
+> +    license = licenses.free;
+
+Proof?
