@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "janekx21" <janekx21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Microsoft Intune
-Date: Fri, 08 Sep 2023 19:48:44 +0000
-Message-ID: <221628.c1712150754@nixpkgs.nixlore.dev>
+Date: Sat, 09 Sep 2023 16:19:38 +0000
+Message-ID: <221628.c1712547507@nixpkgs.nixlore.dev>
 In-Reply-To: <221628@nixpkgs.nixlore.dev>
 References: <221628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221628#issuecomment-1712150754
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221628#issuecomment-1712547507
+X-GitHub-Login: janekx21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything I can do to help here? Maybe test? I'd love to get this merged as it would likely help get NixOS allowed again at work.
+I have tried to usw this one, but the intune server did not recognize the operating system as NixOS. It just said Linux.
