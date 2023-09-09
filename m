@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release.nix: remove warning about missing state version for images
-Date: Sun, 03 Sep 2023 14:32:37 +0000
-Message-ID: <232010.merged.1693751557@nixpkgs.nixlore.dev>
-In-Reply-To: <232010@nixpkgs.nixlore.dev>
-References: <232010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] youtrack: 2022.3.65371 -> 2023.1.17582
+Date: Sat, 09 Sep 2023 09:54:28 +0000
+Message-ID: <231905.closed.1694253268@nixpkgs.nixlore.dev>
+In-Reply-To: <231905@nixpkgs.nixlore.dev>
+References: <231905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232010
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231905
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a5ff9a68c9dbb8b707555d44988575b3e9544bf.
+Closed without merging.
