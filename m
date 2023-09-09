@@ -1,48 +1,49 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/68] python3Packages.bash_kernel: switch to pypaBuildHook
-Date: Sat, 09 Sep 2023 23:26:52 +0000
-Message-ID: <254309.patch.ce95c6a00955@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/68] python3Packages.circus: switch to pypaBuildHook
+Date: Sat, 09 Sep 2023 23:26:53 +0000
+Message-ID: <254309.patch.66164e42971e@nixpkgs.nixlore.dev>
 In-Reply-To: <254309@nixpkgs.nixlore.dev>
 References: <254309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/ce95c6a009552157b09ede0d5b7d04d9021308ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/66164e42971e30d47b3b1e956c3de544e139d118
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bash_kernel/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/circus/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/bash_kernel/default.nix b/pkgs/development/python-modules/bash_kernel/default.nix
-index b7ccfedfbb85..582e7c5dccf1 100644
---- a/pkgs/development/python-modules/bash_kernel/default.nix
-+++ b/pkgs/development/python-modules/bash_kernel/default.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/development/python-modules/circus/default.nix b/pkgs/development/python-modules/circus/default.nix
+index e5420f26c1a0..90cf6a4be7f7 100644
+--- a/pkgs/development/python-modules/circus/default.nix
++++ b/pkgs/development/python-modules/circus/default.nix
+@@ -1,6 +1,7 @@
+ { lib
  , buildPythonPackage
  , fetchPypi
- , fetchpatch
 +, flit-core
- , ipykernel
- , isPy27
- , python
-@@ -12,7 +13,7 @@
+ , psutil
+ , pytestCheckHook
+ , pyyaml
+@@ -11,13 +12,17 @@
  buildPythonPackage rec {
-   pname = "bash_kernel";
-   version = "0.9.0";
+   pname = "circus";
+   version = "0.18.0";
 -  format = "flit";
 +  format = "pyproject";
-   disabled = isPy27;
  
    src = fetchPypi {
-@@ -33,6 +34,8 @@ buildPythonPackage rec {
-       --replace "\"bash\"" "'${bash}/bin/bash'"
-   '';
+     inherit pname version;
+     hash = "sha256-GTzoIk4GjO1mckz0gxBvtmdLUaV1g6waDn7Xp+6Mcas=";
+   };
  
-+  nativeBuildInputs = [ flit-core ];
++  nativeBuildInputs = [
++    flit-core
++  ];
 +
-   propagatedBuildInputs = [ ipykernel pexpect ];
- 
-   # no tests
+   propagatedBuildInputs = [
+     psutil
+     pyzmq
