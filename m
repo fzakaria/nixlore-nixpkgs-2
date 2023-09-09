@@ -1,22 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perldevel: add throwing alias
-Date: Sat, 09 Sep 2023 14:22:10 +0000
-Message-ID: <254232.rc1320576564@nixpkgs.nixlore.dev>
-In-Reply-To: <254232.rc1320561099@nixpkgs.nixlore.dev>
-References: <254232@nixpkgs.nixlore.dev> <254232.rc1320561099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [staging-next] merge waf changes
+Date: Sat, 09 Sep 2023 14:22:14 +0000
+Message-ID: <254182.merged.1694269334@nixpkgs.nixlore.dev>
+In-Reply-To: <254182@nixpkgs.nixlore.dev>
+References: <254182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254232#discussion_r1320576564
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254182
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1305,6 +1305,8 @@ mapAliases ({
->    percona-server = percona-server56; # Added 2022-11-01
->    percona-server56 = throw "'percona-server56' has been dropped due to lack of maintenance, no upstream support and security issues"; # Added 2022-11-01
->    percona-xtrabackup_2_4 = throw "'percona-xtrabackup_2_4' has been renamed to/replaced by 'percona-xtrabackup'"; # Added 2022-12-23
-> +  perldevel = throw "'perldevel' has been dropped due to lack up updates, use 'perl' instead";
-
-The main reason is imho more that `perl-cross` releases do not always support `perldevel` versions, holding back updates to `perl` I've updated the text to reflect that.
+Merged into staging-next as 479f1afcb42b2bbff4943d78e05f1420e15c2d89.
