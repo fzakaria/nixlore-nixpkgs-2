@@ -1,44 +1,39 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freetype: enable 64-bit API on 32-bit systems
-Date: Sat, 09 Sep 2023 20:29:50 +0000
-Message-ID: <254288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freetype: enable 64-bit API on 32-bit systems
+Date: Sat, 09 Sep 2023 20:29:51 +0000
+Message-ID: <254288.patch.8bddf58c4aa5@nixpkgs.nixlore.dev>
+In-Reply-To: <254288@nixpkgs.nixlore.dev>
+References: <254288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254288/commits/8bddf58c4aa5dbdd4b60b087aa30c32451ade21d
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `pkgsi686Linux.fontconfig` test fails to find the font on filesystems with 64-bit inodes:
+Without the change `pkgsi686Linux.fontconfig` test fails to find the font
+on filesystems with 64-bit inodes:
 
     fontconfig> FAIL: test-bz106632
 
-This happens because `freetype` uses 32-bit `fstat()` API in builds/unix/ftsystem.c without explicit 64-bit bit switch on.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This happens because `freetype` uses 32-bit `fstat()` API in
+builds/unix/ftsystem.c without explicit 64-bit bit switch on.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254288
-base-commit: de63d2e5dd9bce2ff34414957c436a80c194ddcd
+ pkgs/development/libraries/freetype/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/freetype/default.nix b/pkgs/development/libraries/freetype/default.nix
+index f4a81633f54b..6e6989d9304e 100644
+--- a/pkgs/development/libraries/freetype/default.nix
++++ b/pkgs/development/libraries/freetype/default.nix
+@@ -55,7 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
+   CC_BUILD = "${buildPackages.stdenv.cc}/bin/cc";
+ 
+   # The asm for armel is written with the 'asm' keyword.
+-  CFLAGS = lib.optionalString stdenv.isAarch32 "-std=gnu99";
++  CFLAGS = lib.optionalString stdenv.isAarch32 "-std=gnu99"
++    + lib.optionalString stdenv.hostPlatform.is32bit " -D_FILE_OFFSET_BITS=64";
+ 
+   enableParallelBuilding = true;
+ 
