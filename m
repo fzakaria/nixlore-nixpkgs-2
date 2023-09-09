@@ -1,27 +1,20 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch: migrate to CUDA redist from CUDA Toolkit
-Date: Sat, 09 Sep 2023 00:41:19 +0000
-Message-ID: <249259.rc1320442647@nixpkgs.nixlore.dev>
-In-Reply-To: <249259.rc1319416804@nixpkgs.nixlore.dev>
-References: <249259@nixpkgs.nixlore.dev> <249259.rc1319416804@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_matrix-synapse.plugins.matrix-synapse-s3-storag?= =?utf-8?q?e-provider:_add_missin=E2=80=A6?=
+Date: Sat, 09 Sep 2023 10:00:51 +0000
+Message-ID: <249278.c1712473372@nixpkgs.nixlore.dev>
+In-Reply-To: <249278@nixpkgs.nixlore.dev>
+References: <249278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249259#discussion_r1320442647
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249278#issuecomment-1712473372
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-> @@ -184,6 +167,25 @@ in buildPythonPackage rec {
-> [...]
-> +    substituteInPlace cmake/Dependencies.cmake \
-> +      --replace \
-> +        "{CUDA_SOURCE_DIR}/extras/CUPTI/include" \
-> +        "ENV{CUPTI_INCLUDE_DIR}" \
-> +      --replace \
-> +        "{CUDA_SOURCE_DIR}/extras/CUPTI/lib64" \
-> +        "ENV{CUPTI_LIBRARY_DIR}"
-> +  ''
+Result of `nixpkgs-review pr 249278` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@samuela I added a comment and the patch, but the patch doesn't work when using `ENV` instead of `$ENV`.
+  2 packages built:
+
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
