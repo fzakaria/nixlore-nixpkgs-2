@@ -1,15 +1,25 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gotify: refactor, use nix-update
-Date: Sat, 09 Sep 2023 16:02:13 +0000
-Message-ID: <253605.c1712543689@nixpkgs.nixlore.dev>
-In-Reply-To: <253605@nixpkgs.nixlore.dev>
-References: <253605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plausible: 1.4.4 -> 2.0.0
+Date: Sat, 09 Sep 2023 16:03:02 +0000
+Message-ID: <253687.rc1320597916@nixpkgs.nixlore.dev>
+In-Reply-To: <253687.rc1320390946@nixpkgs.nixlore.dev>
+References: <253687@nixpkgs.nixlore.dev> <253687.rc1320390946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253605#issuecomment-1712543689
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253687#discussion_r1320597916
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-try again ;)
+> diff --git a/pkgs/servers/web-apps/plausible/default.nix b/pkgs/servers/web-apps/plausible/default.nix
+> @@ -72,7 +62,8 @@ beamPackages.mixRelease {
+>    meta = with lib; {
+>      license = licenses.agpl3Plus;
+>      homepage = "https://plausible.io/";
+> -    description = " Simple, open-source, lightweight (< 1 KB) and privacy-friendly web analytics alternative to Google Analytics.";
+> +    changelog = "https://github.com/plausible/analytics/blob/${src.rev}/CHANGELOG.md";
+> +    description = " Simple, open-source, lightweight (< 1 KB) and privacy-friendly web analytics alternative to Google Analytics";
+>      maintainers = with maintainers; [ ];
+
+The most important consequence is that you'd be pinged for any change, so you can review it.
