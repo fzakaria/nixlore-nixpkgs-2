@@ -1,17 +1,17 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "kip93" <kip93@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-container-registry: 3.82.0 -> 3.83.0
-Date: Sat, 09 Sep 2023 17:36:32 +0000
-Message-ID: <254267.r1618675798@nixpkgs.nixlore.dev>
-In-Reply-To: <254267@nixpkgs.nixlore.dev>
-References: <254267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 16.3.1 -> 16.3.2
+Date: Sat, 09 Sep 2023 17:37:39 +0000
+Message-ID: <254266.r1618675906@nixpkgs.nixlore.dev>
+In-Reply-To: <254266@nixpkgs.nixlore.dev>
+References: <254266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254267#pullrequestreview-1618675798
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254266#pullrequestreview-1618675906
+X-GitHub-Login: kip93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: xanderio <xanderio@users.noreply.github.com>
+Reviewed-by: kip93 <kip93@users.noreply.github.com>
