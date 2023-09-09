@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Init Blackmagic Decklink driver at 12.5
-Date: Sat, 09 Sep 2023 17:45:50 +0000
-Message-ID: <247042.merged.1694281550@nixpkgs.nixlore.dev>
-In-Reply-To: <247042@nixpkgs.nixlore.dev>
-References: <247042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlyoffice-bin: 7.2.0 -> 7.4.1
+Date: Sat, 09 Sep 2023 21:04:05 +0000
+Message-ID: <246661.c1712612114@nixpkgs.nixlore.dev>
+In-Reply-To: <246661@nixpkgs.nixlore.dev>
+References: <246661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247042
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246661#issuecomment-1712612114
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 084dfe801e31dff372bcf424470ec0ae6dc07f38.
+Based on the above report that on Wayland only the old version works, I propose:
+
+```
+onlyoffice-bin_7_2 = ...
+onlyoffice-bin_7_4 = ...
+
+onlyoffice-bin = onlyoffice-bin_7_2;
+onlyoffice-bin_latest = onlyoffice-bin_7_4;
+```
