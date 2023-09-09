@@ -1,44 +1,44 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/68] python3Packages.mdformat-mkdocs: switch to pypaBuildHook
-Date: Sat, 09 Sep 2023 23:27:08 +0000
-Message-ID: <254309.patch.8627ba0ee3b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/68] python3Packages.mdformat-simple-breaks: switch to pypaBuildHook
+Date: Sat, 09 Sep 2023 23:27:09 +0000
+Message-ID: <254309.patch.912f2d5455cb@nixpkgs.nixlore.dev>
 In-Reply-To: <254309@nixpkgs.nixlore.dev>
 References: <254309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/8627ba0ee3b4437b1d3596ead1bf077e486ead1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/912f2d5455cb780b99194234fad37e5ca840ae2f
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/mdformat-mkdocs/default.nix | 7 ++++++-
+ .../python-modules/mdformat-simple-breaks/default.nix      | 7 ++++++-
  1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/mdformat-mkdocs/default.nix b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
-index 734045426526..e8efd7bac91c 100644
---- a/pkgs/development/python-modules/mdformat-mkdocs/default.nix
-+++ b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
+diff --git a/pkgs/development/python-modules/mdformat-simple-breaks/default.nix b/pkgs/development/python-modules/mdformat-simple-breaks/default.nix
+index b4d293f6368f..c5bbeeb46de9 100644
+--- a/pkgs/development/python-modules/mdformat-simple-breaks/default.nix
++++ b/pkgs/development/python-modules/mdformat-simple-breaks/default.nix
 @@ -1,6 +1,7 @@
  { lib
  , buildPythonPackage
  , fetchFromGitHub
 +, flit-core
  , mdformat
- , mdformat-gfm
  , mdit-py-plugins
-@@ -10,7 +11,7 @@
+ , pythonOlder
+@@ -9,7 +10,7 @@
  buildPythonPackage rec {
-   pname = "mdformat-mkdocs";
-   version = "1.0.4";
+   pname = "mdformat-simple-breaks";
+   version = "0.0.1";
 -  format = "flit";
 +  format = "pyproject";
  
    disabled = pythonOlder "3.7";
  
-@@ -21,6 +22,10 @@ buildPythonPackage rec {
-     hash = "sha256-mGWeG8clWJ7obsvO+gYaVzfAyDOh9HNdyWW5KgOgfmM=";
+@@ -20,6 +21,10 @@ buildPythonPackage rec {
+     hash = "sha256-4lJHB4r9lI2uGJ/BmFFc92sumTRKBBwiRmGBdQkzfd0=";
    };
  
 +  nativeBuildInputs = [
@@ -47,4 +47,4 @@ index 734045426526..e8efd7bac91c 100644
 +
    buildInputs = [
      mdformat
-     mdformat-gfm
+   ];
