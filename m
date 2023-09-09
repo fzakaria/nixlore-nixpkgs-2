@@ -1,23 +1,15 @@
-From: "karmanyaahm" <karmanyaahm@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ipopt does not set pkgConfigModules
-Date: Sat, 09 Sep 2023 23:15:44 +0000
-Message-ID: <254307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312: 3.12.0b4 -> 3.12.0rc2; python38: 3.8.17 -> 3.7.18; python39: 3.9.17 -> 3.9.18
+Date: Sat, 09 Sep 2023 23:18:43 +0000
+Message-ID: <254221.c1712660320@nixpkgs.nixlore.dev>
+In-Reply-To: <254221@nixpkgs.nixlore.dev>
+References: <254221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254307
-X-GitHub-Login: karmanyaahm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254221#issuecomment-1712660320
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Ipopt doesn't show up in PKG_CONFIG_PATH, so my library that needs it (casadi) cannot find it unless I manually set
-```
-export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:${ipopt}/lib/pkgconfig
-```
-
-### Expected behavior
-Ipopt provides meta.pkgConfigModules like other C++ libraries.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/254307
+`nixpkgs-review` reveals no new failures, macos 10.15
