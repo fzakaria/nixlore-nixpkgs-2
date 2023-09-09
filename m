@@ -1,15 +1,22 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "kip93" <kip93@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dungeondraft: init at 1.1.0.6
-Date: Sat, 09 Sep 2023 18:14:09 +0000
-Message-ID: <253034.c1712569740@nixpkgs.nixlore.dev>
-In-Reply-To: <253034@nixpkgs.nixlore.dev>
-References: <253034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wonderdraft: init at 1.1.7.3
+Date: Sat, 09 Sep 2023 18:55:00 +0000
+Message-ID: <253035.rc1320629557@nixpkgs.nixlore.dev>
+In-Reply-To: <253035@nixpkgs.nixlore.dev>
+References: <253035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253034#issuecomment-1712569740
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253035#discussion_r1320629557
+X-GitHub-Login: kip93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I think it is reasonable to turn that into a draft for now.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -36706,6 +36706,8 @@ with pkgs;
+>  
+>    wofi-emoji = callPackage ../applications/misc/wofi-emoji { };
+>  
+> +  wonderdraft = callPackage ../applications/graphics/wonderdraft {  };
+
+Please use the new by-name structure.
