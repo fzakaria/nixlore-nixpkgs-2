@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "necrophcodr" <necrophcodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xash3d: init at unstable-2023-06-13
-Date: Sat, 09 Sep 2023 14:07:55 +0000
-Message-ID: <238392.c1712520237@nixpkgs.nixlore.dev>
+Date: Sat, 09 Sep 2023 15:28:17 +0000
+Message-ID: <238392.c1712537341@nixpkgs.nixlore.dev>
 In-Reply-To: <238392@nixpkgs.nixlore.dev>
 References: <238392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238392#issuecomment-1712520237
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238392#issuecomment-1712537341
+X-GitHub-Login: necrophcodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I've tested it and it currently seems to work fine with the OpenGL renderer, however the software renderer crashes with no real stack trace (other than originating from /nix/store/zns2rxbqx6fx9qi8x6kk9dlkdpnyivsj-xash3d-unwrapped-unstable-2023-07-02/lib/xash3d/libref_soft.so which appears to be/be related to the software renderer.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1091
+I've not been able to further debug the issue, and I don't see any open issues on the source repository about this, so I'm inclined to believe that this is a bug of the derivation being built, rather than a bug in the source code.
+
+@TheBrainScrambler did you try running this under different settings, such as using the software renderer?
+
+To be clear, the software renderer crashes upon loading any level. It does not crash in the menu itself.
