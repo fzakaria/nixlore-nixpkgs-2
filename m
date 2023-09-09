@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gotify: refactor, use nix-update
-Date: Sat, 09 Sep 2023 17:02:13 +0000
-Message-ID: <253605.c1712555424@nixpkgs.nixlore.dev>
-In-Reply-To: <253605@nixpkgs.nixlore.dev>
-References: <253605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zrythm: 1.0.0-beta.4.9.1 -> 1.0.0-beta.4.12.5
+Date: Sat, 09 Sep 2023 17:10:44 +0000
+Message-ID: <253765.r1618673492@nixpkgs.nixlore.dev>
+In-Reply-To: <253765@nixpkgs.nixlore.dev>
+References: <253765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253605#issuecomment-1712555424
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253765#pullrequestreview-1618673492
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The new error is not an artifact and caused by the update ;)
+Approved.
 
-Right right right, I haven't tested the update actually. Adapting to it was easy thankfully :).
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
