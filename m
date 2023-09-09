@@ -1,24 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cardinal: 23.02 -> 23.07
-Date: Sat, 09 Sep 2023 16:43:54 +0000
-Message-ID: <253788.r1618671004@nixpkgs.nixlore.dev>
-In-Reply-To: <253788@nixpkgs.nixlore.dev>
-References: <253788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gotify: refactor, use nix-update
+Date: Sat, 09 Sep 2023 16:49:34 +0000
+Message-ID: <253605.c1712552958@nixpkgs.nixlore.dev>
+In-Reply-To: <253605@nixpkgs.nixlore.dev>
+References: <253605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253788#pullrequestreview-1618671004
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253605#issuecomment-1712552958
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks!
-Small nitpick:
-This release adds a binary for CardinalMini, which also needs to be wrapped:
-```nix
-
-    wrapProgram $out/bin/CardinalMini \
-    --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libjack2 ]}
-```
+Weird... ofborg's builds fail on all platforms. What do you think about its failure @yu-re-ka ? Maybe could you run a `nixpkgs-review` on this? Although I think thought that some of the fixed output derivations are available in your cache...
