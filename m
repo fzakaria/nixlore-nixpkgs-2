@@ -1,37 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] dataexplorer: 3.7.9 -> 3.8.0
-Date: Sat, 09 Sep 2023 06:51:23 +0000
-Message-ID: <254184.patch.4c3c401fa879@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] libsForQt5.qtutilities: 6.12.0 -> 6.12.2
+Date: Sat, 09 Sep 2023 06:51:24 +0000
+Message-ID: <254184.patch.3aefcc3f91e2@nixpkgs.nixlore.dev>
 In-Reply-To: <254184@nixpkgs.nixlore.dev>
 References: <254184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254184/commits/4c3c401fa87972c90550d0e621bfd60a2aa758fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254184/commits/3aefcc3f91e245e2273a9b8fe29543849e9634cb
 X-GitHub-Login: ivandimitrov8080
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8894e03cbb9abde664518f65971cbaf02fd67672)
+(cherry picked from commit dc7e92baaef2345dd8b6f635434ad421d0bf2d58)
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- .../applications/science/electronics/dataexplorer/default.nix | 4 ++--
+ pkgs/development/libraries/qtutilities/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/electronics/dataexplorer/default.nix b/pkgs/applications/science/electronics/dataexplorer/default.nix
-index 596978fc9280..128a5f62eeaa 100644
---- a/pkgs/applications/science/electronics/dataexplorer/default.nix
-+++ b/pkgs/applications/science/electronics/dataexplorer/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/libraries/qtutilities/default.nix b/pkgs/development/libraries/qtutilities/default.nix
+index f6bdc39eec37..d63227ef9fc1 100644
+--- a/pkgs/development/libraries/qtutilities/default.nix
++++ b/pkgs/development/libraries/qtutilities/default.nix
+@@ -9,13 +9,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "dataexplorer";
--  version = "3.7.9";
-+  version = "3.8.0";
+   pname = "qtutilities";
+-  version = "6.12.0";
++  version = "6.12.2";
  
-   src = fetchurl {
-     url = "mirror://savannah/dataexplorer/dataexplorer-${version}-src.tar.gz";
--    sha256 = "sha256-CdIWAde7mytXP9U1PfI9d/rFK7Agy5biIq5tMTW9RD4=";
-+    sha256 = "sha256-ZluT/jCjcOrlh2nqe0j56shmtGqfm11BCnsp6mWDXkQ=";
+   src = fetchFromGitHub {
+     owner = "Martchus";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-zkuVD6TH3eHFMu31PmKF2qlQ3itwWHMzVp0ZjdspWTk=";
++    hash = "sha256-YYuTDUBTNKLmieb/pDljiN0T8NdaOb2aRmwkD85ZF38=";
    };
  
-   nativeBuildInputs = [ ant makeWrapper ];
+   buildInputs = [ qtbase cpp-utilities ];
