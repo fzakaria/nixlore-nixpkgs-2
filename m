@@ -1,53 +1,40 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "Maxime Brunet" <max@brnt.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trivy: fix version ldflag
-Date: Sat, 09 Sep 2023 21:27:44 +0000
-Message-ID: <254297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trivy: fix version ldflag
+Date: Sat, 09 Sep 2023 21:27:45 +0000
+Message-ID: <254297.patch.373afc63d597@nixpkgs.nixlore.dev>
+In-Reply-To: <254297@nixpkgs.nixlore.dev>
+References: <254297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254297/commits/373afc63d5972d1ba28f2704062c310d5aeb4933
 X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes `passthru.tests.version`:
-```
-building '/nix/store/igb6pnb7vblw6x2sbk8g9g7lr09yacz1-trivy-0.45.0-test-version.drv'...
-Version string 'v0.45.0' not found!
-The output was:
-Version: dev
-error: builder for '/nix/store/igb6pnb7vblw6x2sbk8g9g7lr09yacz1-trivy-0.45.0-test-version.drv' failed with exit code 1;
-       last 3 log lines:
-       > Version string 'v0.45.0' not found!
-       > The output was:
-       > Version: dev
-       For full logs, run 'nix log /nix/store/igb6pnb7vblw6x2sbk8g9g7lr09yacz1-trivy-0.45.0-test-version.drv'.
-```
-See upstream: https://github.com/aquasecurity/trivy/blob/v0.45.0/goreleaser.yml#L9
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254297
-base-commit: d64d76d2f13e4ca04c5d50fc7eb6cc1a284d39c0
+ pkgs/tools/admin/trivy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
+index f870b5a5f3ce..2f6b78bde4d2 100644
+--- a/pkgs/tools/admin/trivy/default.nix
++++ b/pkgs/tools/admin/trivy/default.nix
+@@ -26,7 +26,7 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X=main.version=v${version}"
++    "-X=github.com/aquasecurity/trivy/pkg/version.ver=v${version}"
+   ];
+ 
+   # Tests require network access
+@@ -37,7 +37,7 @@ buildGoModule rec {
+   passthru.tests.version = testers.testVersion {
+     package = trivy;
+     command = "trivy --version";
+-    version = "v${version}";
++    version = "Version: v${version}";
+   };
+ 
+   meta = with lib; {
