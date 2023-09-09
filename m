@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mypy-boto3-builder: 7.18.2 -> 7.19.0
-Date: Sat, 09 Sep 2023 20:39:51 +0000
-Message-ID: <254269.merged.1694291991@nixpkgs.nixlore.dev>
-In-Reply-To: <254269@nixpkgs.nixlore.dev>
-References: <254269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazecor: init at 1.3.6
+Date: Sat, 09 Sep 2023 20:44:25 +0000
+Message-ID: <254264.r1618691505@nixpkgs.nixlore.dev>
+In-Reply-To: <254264@nixpkgs.nixlore.dev>
+References: <254264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254269
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254264#pullrequestreview-1618691505
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e309d2ee537541e36c2f44ef274dbe03aadd129.
+Approved.
+
+Reviewed-by: gvolpe <gvolpe@users.noreply.github.com>
