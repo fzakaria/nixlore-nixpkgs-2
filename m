@@ -1,38 +1,36 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ghostscript.tests.test-corpus-render: unstable-2022-12-01 -> unstable-2023-05-19
-Date: Sat, 09 Sep 2023 13:26:35 +0000
-Message-ID: <254240.patch.c45a792653d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ghostscript: 10.01.2 -> 10.02.0
+Date: Sat, 09 Sep 2023 13:26:36 +0000
+Message-ID: <254240.patch.4d2b986d7e0c@nixpkgs.nixlore.dev>
 In-Reply-To: <254240@nixpkgs.nixlore.dev>
 References: <254240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254240/commits/c45a792653d5273d3d99adafadd6df77577f1c94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254240/commits/4d2b986d7e0ccf006f780a431b84c0abb0ba5861
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/ghostscript/test-corpus-render.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/misc/ghostscript/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/ghostscript/test-corpus-render.nix b/pkgs/misc/ghostscript/test-corpus-render.nix
-index 26cad916e209..089661293c25 100644
---- a/pkgs/misc/ghostscript/test-corpus-render.nix
-+++ b/pkgs/misc/ghostscript/test-corpus-render.nix
-@@ -5,12 +5,12 @@
+diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
+index e66b44bad0cb..013a35806267 100644
+--- a/pkgs/misc/ghostscript/default.nix
++++ b/pkgs/misc/ghostscript/default.nix
+@@ -61,11 +61,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "ghostscript${lib.optionalString x11Support "-with-X"}";
+-  version = "10.01.2";
++  version = "10.02.0";
  
- stdenv.mkDerivation {
-   pname = "ghostscript-test-corpus-render";
--  version = "unstable-2022-12-01";
-+  version = "unstable-2023-05-19";
- 
-   src = fetchgit {
-     url = "git://git.ghostscript.com/tests.git";
--    rev = "e81c3a1d7c679aab8230e9152165d8cffb687242";
--    hash = "sha256-h+UHpCHASYOhf4xG6gkVJK9TEG85kE3jNx5cD1I3LQg=";
-+    rev = "f7d5087d3d6c236707842dcd428818c6cb8fb041";
-+    hash = "sha256-xHOEo1ZJG1GCcEKqaXLDpfRRQxpbSy0bzicKju9hG40=";
+   src = fetchurl {
+     url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs${lib.replaceStrings ["."] [""] version}/ghostscript-${version}.tar.xz";
+-    hash = "sha512-7iDw4S9VOj0EV45xoNRd7+vHERfOTcLBQEOYW/5zSK1/iy/pj8m09bk17LMuUNw0C+Z9bvWBkFQuxtD52h3jgA==";
++    hash = "sha512-xJNEFRBj6RWt1VoKhCwqZF2DYqXLymY70HY49L02maCMreN6nv6QWtWkHgFDU+XhsSaLeSXkMSitMNWwMTlrcQ==";
    };
  
-   dontConfigure = true;
+   patches = [
