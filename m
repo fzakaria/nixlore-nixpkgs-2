@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.python-socketio: 5.8.0 -> 5.9.0, python311Packages.flask-socketio: 5.3.5 -> 5.3.6
-Date: Sat, 09 Sep 2023 20:55:14 +0000
-Message-ID: <254293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.python-socketio: 5.8.0 -> 5.9.0
+Date: Sat, 09 Sep 2023 20:55:15 +0000
+Message-ID: <254293.patch.12e970bdf88a@nixpkgs.nixlore.dev>
+In-Reply-To: <254293@nixpkgs.nixlore.dev>
+References: <254293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254293/commits/12e970bdf88ac74cd7833e114a48e607d4829556
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/miguelgrinberg/python-socketio/compare/v5.8.0...v5.9.0
 
 Changelog: https://github.com/miguelgrinberg/python-socketio/blob/v5.9.0/CHANGES.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254293
-base-commit: 1e309d2ee537541e36c2f44ef274dbe03aadd129
+ pkgs/development/python-modules/python-socketio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-socketio/default.nix b/pkgs/development/python-modules/python-socketio/default.nix
+index 4e4150763269..f046f7c81189 100644
+--- a/pkgs/development/python-modules/python-socketio/default.nix
++++ b/pkgs/development/python-modules/python-socketio/default.nix
+@@ -14,7 +14,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-socketio";
+-  version = "5.8.0";
++  version = "5.9.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "miguelgrinberg";
+     repo = "python-socketio";
+     rev = "v${version}";
+-    hash = "sha256-3Do3Ql48cmhvrFe14ZYvWH0xi3T8hJ2LP0FyyWin580=";
++    hash = "sha256-1lyTZwkRpGRbeBqt6Thv5o+bUzkD1sC3T9T1GbWMEkI=";
+   };
+ 
+   propagatedBuildInputs = [
