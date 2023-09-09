@@ -1,15 +1,17 @@
-From: "n0emis" <n0emis@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add package field for the Grocy web-app NixOS module
-Date: Sat, 09 Sep 2023 11:19:43 +0000
-Message-ID: <253374.c1712487525@nixpkgs.nixlore.dev>
-In-Reply-To: <253374@nixpkgs.nixlore.dev>
-References: <253374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trrntzip: init at 1.1
+Date: Sat, 09 Sep 2023 14:11:31 +0000
+Message-ID: <253132.c1712520952@nixpkgs.nixlore.dev>
+In-Reply-To: <253132@nixpkgs.nixlore.dev>
+References: <253132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253374#issuecomment-1712487525
-X-GitHub-Login: n0emis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253132#issuecomment-1712520952
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I think the same, since the module has things specific to the current grocy-version (e.g. php version)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2640
