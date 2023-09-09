@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "h4rldev" <h4rldev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update sm64ex and sm64ex-coop packages
-Date: Sat, 09 Sep 2023 14:13:20 +0000
-Message-ID: <247227.c1712521260@nixpkgs.nixlore.dev>
-In-Reply-To: <247227@nixpkgs.nixlore.dev>
-References: <247227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nwg-look: init at v0.2.4
+Date: Sat, 09 Sep 2023 16:56:45 +0000
+Message-ID: <247157.c1712554256@nixpkgs.nixlore.dev>
+In-Reply-To: <247157@nixpkgs.nixlore.dev>
+References: <247157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247227#issuecomment-1712521260
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247157#issuecomment-1712554256
+X-GitHub-Login: h4rldev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1091
+When will this appear in the package database?
