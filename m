@@ -1,40 +1,104 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.cachier: init at 2.2.1
-Date: Sat, 09 Sep 2023 14:32:34 +0000
-Message-ID: <254252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pymongo-inmemory: init at 0.3.0
+Date: Sat, 09 Sep 2023 14:32:35 +0000
+Message-ID: <254252.patch.d13e942758a6@nixpkgs.nixlore.dev>
+In-Reply-To: <254252@nixpkgs.nixlore.dev>
+References: <254252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254252/commits/d13e942758a6a1571dee59b32fe3d60651626342
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I packaged [cachier](https://github.com/python-cachier/cachier) for a flake I'm working on. Why not upstream it?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254252
-base-commit: 75c77717f99600b0ad92dcb8c8c9c46bc70d6286
+ .../pymongo-inmemory/default.nix              | 65 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymongo-inmemory/default.nix
+
+diff --git a/pkgs/development/python-modules/pymongo-inmemory/default.nix b/pkgs/development/python-modules/pymongo-inmemory/default.nix
+new file mode 100644
+index 000000000000..98cbf453e554
+--- /dev/null
++++ b/pkgs/development/python-modules/pymongo-inmemory/default.nix
+@@ -0,0 +1,65 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, fetchpatch
++, poetry-core
++, pymongo
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "pymongo-inmemory";
++  version = "0.3.1";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "kaizendorks";
++    repo = "pymongo_inmemory";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-1v36cI6JjDZA/uJE85NSMNnoyKI1VCgDrymfnCkpVqU=";
++  };
++
++  postPatch = ''
++    # move cache location from nix store to home
++    substituteInPlace pymongo_inmemory/context.py \
++      --replace \
++        'CACHE_FOLDER = path.join(path.dirname(__file__), "..", ".cache")' \
++        'CACHE_FOLDER = os.environ.get("XDG_CACHE_HOME", os.environ["HOME"] + "/.cache") + "/pymongo-inmemory"'
++
++    # fix a broken assumption arising from the above fix
++    substituteInPlace pymongo_inmemory/_utils.py \
++      --replace \
++        'os.mkdir(current_path)' \
++        'os.makedirs(current_path)'
++  '';
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    pymongo
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  preCheck = ''
++    export HOME="$(mktemp -d)"
++  '';
++
++  pythonImportsCheck = [
++    "pymongo_inmemory"
++  ];
++
++  meta = {
++    homepage = "https://github.com/kaizendorks/pymongo_inmemory";
++    description = "A mongo mocking library with an ephemeral MongoDB running in memory";
++    maintainers = with lib.maintainers; [ pbsds ];
++    license = lib.licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 22fecaea0e4a..f629c30fa769 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9492,6 +9492,8 @@ self: super: with self; {
+ 
+   pymongo = callPackage ../development/python-modules/pymongo { };
+ 
++  pymongo-inmemory = callPackage ../development/python-modules/pymongo-inmemory { };
++
+   pymoo = callPackage ../development/python-modules/pymoo { };
+ 
+   pymorphy2 = callPackage ../development/python-modules/pymorphy2 { };
