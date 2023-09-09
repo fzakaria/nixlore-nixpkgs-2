@@ -1,40 +1,79 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "Enno Richter" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tabula-java: build from source
-Date: Sat, 09 Sep 2023 14:28:04 +0000
-Message-ID: <254251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tabula-java: build from source
+Date: Sat, 09 Sep 2023 14:28:05 +0000
+Message-ID: <254251.patch.20f87f261889@nixpkgs.nixlore.dev>
+In-Reply-To: <254251@nixpkgs.nixlore.dev>
+References: <254251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254251/commits/20f87f261889fe728ef6310e7e09a6f9bbaa255f
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This builds tabula-java from source instead of using the binary distribution.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254251
-base-commit: dc0d53b05443cd66dd242ddd972bac74a58f60ee
+ .../applications/misc/tabula-java/default.nix | 36 ++++++++++++-------
+ 1 file changed, 24 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/misc/tabula-java/default.nix b/pkgs/applications/misc/tabula-java/default.nix
+index ebd266e66698..f8d3cc3c54be 100644
+--- a/pkgs/applications/misc/tabula-java/default.nix
++++ b/pkgs/applications/misc/tabula-java/default.nix
+@@ -1,24 +1,37 @@
+-{ stdenv, lib, fetchurl, jre, makeWrapper }:
++{ lib
++, maven
++, fetchFromGitHub
++, makeWrapper
++, jre
++}:
+ 
+-stdenv.mkDerivation rec {
++maven.buildMavenPackage rec {
+   pname = "tabula-java";
+   version = "1.0.5";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/tabulapdf/tabula-java/releases/download/v${version}/tabula-${version}-jar-with-dependencies.jar";
+-    sha256 = "sha256-IWHj//ZZOdfOCBJHnPnKNoYNtWl/f8H6ARYe1AkqB0U=";
++  src = fetchFromGitHub {
++    owner = "tabulapdf";
++    repo = "tabula-java";
++    rev = "v${version}";
++    hash = "sha256-lg8/diyGhfkUU0w7PEOlxb1WNpJZVDDllxMMsTIU/Cw=";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  mvnHash = "sha256-yULCBHgctZZU3Deod+nQujssmUy+kgdFdgE3NUuFhOw=";
++  mvnParameters = "compile assembly:single -Dmaven.test.skip=true";
+ 
+-  dontUnpack = true;
+-  dontBuild = true;
++  nativeBuildInputs = [ makeWrapper ];
+ 
+   installPhase = ''
+-    mkdir -pv $out/share/tabula-java
+-    cp -v $src $out/share/tabula-java/tabula-java.jar
++    runHook preInstall
++
++    mkdir -p $out/{bin,lib}
++    cp target/tabula-${version}-jar-with-dependencies.jar $out/lib/tabula.jar
++
++    makeWrapper ${jre}/bin/java $out/bin/tabula-java \
++      --add-flags "-cp $out/lib/tabula.jar" \
++      --add-flags "technology.tabula.CommandLineApp"
+ 
+-    makeWrapper ${jre}/bin/java $out/bin/tabula-java --add-flags "-jar $out/share/tabula-java/tabula-java.jar"
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
+@@ -29,7 +42,6 @@ stdenv.mkDerivation rec {
+       programmatically extract tables from PDFs.
+     '';
+     homepage = "https://tabula.technology/";
+-    sourceProvenance = with sourceTypes; [ binaryBytecode ];
+     license = licenses.mit;
+     maintainers = [ maintainers.jakewaksbaum ];
+     platforms = platforms.all;
