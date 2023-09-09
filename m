@@ -1,38 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] meshcentral: use fetchYarnDeps
-Date: Sat, 09 Sep 2023 22:55:58 +0000
-Message-ID: <254304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] meshcentral: use fetchYarnDeps
+Date: Sat, 09 Sep 2023 22:55:59 +0000
+Message-ID: <254304.patch.b11afc4cbd7c@nixpkgs.nixlore.dev>
+In-Reply-To: <254304@nixpkgs.nixlore.dev>
+References: <254304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254304/commits/b11afc4cbd7cfd9a408972cbec609be443982b98
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254304
-base-commit: 39120a6edb8b1a36ae5a318992822790a0fee4e7
+ pkgs/tools/admin/meshcentral/default.nix |    14 +-
+ pkgs/tools/admin/meshcentral/update.sh   |     8 +-
+ pkgs/tools/admin/meshcentral/yarn.nix    | 11381 ---------------------
+ 3 files changed, 18 insertions(+), 11385 deletions(-)
+ delete mode 100644 pkgs/tools/admin/meshcentral/yarn.nix
+
+[nixlore: this patch is 513112 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/tools/admin/meshcentral/default.nix b/pkgs/tools/admin/meshcentral/default.nix
+diff --git a/pkgs/tools/admin/meshcentral/update.sh b/pkgs/tools/admin/meshcentral/update.sh
+diff --git a/pkgs/tools/admin/meshcentral/yarn.nix b/pkgs/tools/admin/meshcentral/yarn.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/b11afc4cbd7cfd9a408972cbec609be443982b98.patch
