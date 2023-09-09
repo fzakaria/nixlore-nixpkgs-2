@@ -1,16 +1,16 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wn" <wn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imhex: 1.27.1 -> 1.29.0
-Date: Wed, 06 Sep 2023 14:44:29 +0000
-Message-ID: <233317.c1708512532@nixpkgs.nixlore.dev>
-In-Reply-To: <233317@nixpkgs.nixlore.dev>
-References: <233317@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: mesa on darwin
+Date: Sat, 09 Sep 2023 18:36:57 +0000
+Message-ID: <233265.c1712574168@nixpkgs.nixlore.dev>
+In-Reply-To: <233265@nixpkgs.nixlore.dev>
+References: <233265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233317#issuecomment-1708512532
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233265#issuecomment-1712574168
+X-GitHub-Login: wn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #253642
+@reckenrode how can I apply your patch to my nix home-manager? I'm not too familiar with the internal workings on home-manager, but it seems i cant start nix home manager due to [this issue](https://www.reddit.com/r/NixOS/comments/16ea980/nix_home_manager_breaking_due_to_mesa_2315/?utm_source=share&utm_medium=web2x&context=3)
+https://github.com/wn/nixfiles
