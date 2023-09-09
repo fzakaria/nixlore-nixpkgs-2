@@ -1,58 +1,46 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/68] python3Packages.pkgutil-resolve-name: switch to pypaBuildHook
-Date: Sat, 09 Sep 2023 23:27:19 +0000
-Message-ID: <254309.patch.fd63dcad87df@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/68] python3Packages.pytest-celery: switch to pypaBuildHook
+Date: Sat, 09 Sep 2023 23:27:20 +0000
+Message-ID: <254309.patch.2269823b6016@nixpkgs.nixlore.dev>
 In-Reply-To: <254309@nixpkgs.nixlore.dev>
 References: <254309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/fd63dcad87df8358efe464123f690df6c790ae25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/2269823b60168fb6d12d1f9b7fb9dff8e806342e
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pkgutil-resolve-name/default.nix             | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pytest-celery/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pkgutil-resolve-name/default.nix b/pkgs/development/python-modules/pkgutil-resolve-name/default.nix
-index d70cfd1c4345..ddb610b53bcf 100644
---- a/pkgs/development/python-modules/pkgutil-resolve-name/default.nix
-+++ b/pkgs/development/python-modules/pkgutil-resolve-name/default.nix
-@@ -1,13 +1,15 @@
- { buildPythonPackage
- , fetchPypi
-+, fetchpatch
- , lib
- , nix-update-script
- , pythonOlder
-+, flit-core
- }:
+diff --git a/pkgs/development/python-modules/pytest-celery/default.nix b/pkgs/development/python-modules/pytest-celery/default.nix
+index 2a6ad34d706a..0af07db4ec1f 100644
+--- a/pkgs/development/python-modules/pytest-celery/default.nix
++++ b/pkgs/development/python-modules/pytest-celery/default.nix
+@@ -1,10 +1,10 @@
+-{ lib, buildPythonPackage, fetchFromGitHub }:
++{ lib, buildPythonPackage, fetchFromGitHub, flit-core }:
+ 
  buildPythonPackage rec {
-   pname = "pkgutil-resolve-name";
-   version = "1.3.10";
+   pname = "pytest-celery";
+   version = "0.1.0";
+ 
 -  format = "flit";
 +  format = "pyproject";
  
-   disabled = pythonOlder "3.7";
+   src = fetchFromGitHub {
+     owner = "celery";
+@@ -19,6 +19,10 @@ buildPythonPackage rec {
+       --replace '"celery >= 4.4.0"' ""
+   '';
  
-@@ -17,6 +19,18 @@ buildPythonPackage rec {
-     hash = "sha256-NX1snmp1VlPP14iTgXwIU682XdUeyX89NYqBk3O70XQ=";
-   };
- 
-+  patches = [
-+    # Raise flit-core version constrains
-+    (fetchpatch { # https://github.com/graingert/pkgutil-resolve-name/pull/5
-+      url = "https://github.com/graingert/pkgutil-resolve-name/commit/042834290c735fa836bb308ce9e93c9f64d67cbe.patch";
-+      hash = "sha256-M1rcrkdFcoFa3IncPnJaRhnXbelyk56QnMGtmgB6bvk=";
-+    })
-+  ];
-+
 +  nativeBuildInputs = [
 +    flit-core
 +  ];
 +
-   # has no tests
+   # This package has nothing to test or import.
    doCheck = false;
  
