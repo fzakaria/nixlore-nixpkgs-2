@@ -1,46 +1,40 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] netbeans: 18 -> 19
-Date: Sat, 09 Sep 2023 02:10:17 +0000
-Message-ID: <254152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] netbeans: 18 -> 19
+Date: Sat, 09 Sep 2023 02:10:18 +0000
+Message-ID: <254152.patch.02a81a158d93@nixpkgs.nixlore.dev>
+In-Reply-To: <254152@nixpkgs.nixlore.dev>
+References: <254152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254152/commits/02a81a158d93884eeec2c6308b9a77469123b21a
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-change log: https://github.com/apache/netbeans/releases/tag/19
-
-diff: https://github.com/apache/netbeans/compare/18...19
-
-added myself as a maintainer for netbeans
-
-tested by running, creating a new project and running a hello world program
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254152
-base-commit: 5597fb1beeaa70eed409458030e71b0884427c3c
+ pkgs/applications/editors/netbeans/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/netbeans/default.nix b/pkgs/applications/editors/netbeans/default.nix
+index 42209ad09e05..11db2a2a14b3 100644
+--- a/pkgs/applications/editors/netbeans/default.nix
++++ b/pkgs/applications/editors/netbeans/default.nix
+@@ -3,7 +3,7 @@
+ }:
+ 
+ let
+-  version = "18";
++  version = "19";
+   desktopItem = makeDesktopItem {
+     name = "netbeans";
+     exec = "netbeans";
+@@ -19,7 +19,7 @@ stdenv.mkDerivation {
+   inherit version;
+   src = fetchurl {
+     url = "mirror://apache/netbeans/netbeans/${version}/netbeans-${version}-bin.zip";
+-    hash = "sha256-CTWOW1vd200oZZYqDRT4wqr4v5I3AAgEcqA/qi9Ief8=";
++    hash = "sha256-jfcO3WMH0Ir1+VfpZhaRcykTIoTmxA5DK8ZO8orP1Jg=";
+   };
+ 
+   buildCommand = ''
