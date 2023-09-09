@@ -1,39 +1,37 @@
-From: "Ludovico Piero" <ludovicopiero@pm.me>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] maintainers: add ludovicopiero
-Date: Sat, 09 Sep 2023 06:51:51 +0000
-Message-ID: <254184.patch.602494dffcdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] upnp-router-control: 0.3.2 -> 0.3.3
+Date: Sat, 09 Sep 2023 06:51:52 +0000
+Message-ID: <254184.patch.eacad3c382b9@nixpkgs.nixlore.dev>
 In-Reply-To: <254184@nixpkgs.nixlore.dev>
 References: <254184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254184/commits/602494dffcdff20a071fd88e343f08547f0fecdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254184/commits/eacad3c382b918d11af346a3e7bdb2bc2ba8cb47
 X-GitHub-Login: ivandimitrov8080
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a13c86515a340c564eab98c4c175f0f510dd311b)
+(cherry picked from commit ca28c0bb51f5040c48246a6417bdae1ba4512f27)
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/applications/networking/upnp-router-control/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2f5970319666..3c15ed679adb 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9379,6 +9379,15 @@
-     githubId = 1168435;
-     name = "Ludovic Courtès";
+diff --git a/pkgs/applications/networking/upnp-router-control/default.nix b/pkgs/applications/networking/upnp-router-control/default.nix
+index 326f31c1d2dc..4e9bb7f82068 100644
+--- a/pkgs/applications/networking/upnp-router-control/default.nix
++++ b/pkgs/applications/networking/upnp-router-control/default.nix
+@@ -14,11 +14,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "upnp-router-control";
+-  version = "0.3.2";
++  version = "0.3.3";
+ 
+   src = fetchzip {
+     url = "https://launchpad.net/upnp-router-control/trunk/${version}/+download/upnp-router-control-${version}.tar.xz";
+-    hash = "sha256-724xcIYNufmSgrHwmIk3awEAVlta9huNa0o6Z0hdBwQ=";
++    hash = "sha256-d5NmA1tOQtYPjGXYfH0p9CCnWM+aVTX2KuV36QCDxd8=";
    };
-+  ludovicopiero = {
-+    email = "ludovicopiero@pm.me";
-+    github = "ludovicopiero";
-+    githubId = 44255157;
-+    name = "Ludovico Piero";
-+    keys = [{
-+      fingerprint = "72CA 4F61 46C6 0DAB 6193  4D35 3911 DD27 6CFE 779C";
-+    }];
-+  };
-   lufia = {
-     email = "lufia@lufia.org";
-     github = "lufia";
+ 
+   nativeBuildInputs = [
