@@ -1,19 +1,30 @@
-From: "vale981" <vale981@users.noreply.github.com>
+From: "toh995" <toh995@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_build2_0.15.0_=E2=86=92_0.16.0?=
-Date: Sat, 09 Sep 2023 16:43:54 +0000
-Message-ID: <252797.c1712551980@nixpkgs.nixlore.dev>
-In-Reply-To: <252797@nixpkgs.nixlore.dev>
-References: <252797@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python-3.10-qtile-0.22.1
+Date: Sat, 09 Sep 2023 17:01:37 +0000
+Message-ID: <252769.c1712555243@nixpkgs.nixlore.dev>
+In-Reply-To: <252769@nixpkgs.nixlore.dev>
+References: <252769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252797#issuecomment-1712551980
-X-GitHub-Login: vale981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252769#issuecomment-1712555243
+X-GitHub-Login: toh995
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i got some things working but it died off half-way through
+> The simplist way to fix this is to set `qtile.package` to the `nixpkgs/nixos-23.05` version of `qtile`.
+> 
+> If you're using flakes you can [add multiple `nixpkgs` channels](https://nixos.wiki/wiki/Flakes#Importing_packages_from_multiple_channels) and do something like:
+> 
+> ```nix
+> {
+>   services.xserver.windowManager.qtile = {
+>     enable = true;
+>     package = pkgs.stable.qtile;
+>   };
+> }
+> ```
+> 
+> Or use whatever method you prefer to get `nixpkgs/nixos-23.05`.
 
-here's what i've got so far: https://github.com/vale981/nixpkgs/tree/update_build2
-
-@r-burns it would be very kind of you to take over
+This didn't work for me. But I got it working by downgrading my entire config to stable 23.05. :shrug:
