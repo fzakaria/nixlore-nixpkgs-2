@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.hatasmota: 0.7.0 -> 0.7.1
-Date: Sat, 09 Sep 2023 02:03:57 +0000
-Message-ID: <254091.merged.1694225037@nixpkgs.nixlore.dev>
-In-Reply-To: <254091@nixpkgs.nixlore.dev>
-References: <254091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haruna: 0.12.0 -> 0.12.1
+Date: Sat, 09 Sep 2023 02:08:59 +0000
+Message-ID: <254151.c1712385939@nixpkgs.nixlore.dev>
+In-Reply-To: <254151@nixpkgs.nixlore.dev>
+References: <254151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254091
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254151#issuecomment-1712385939
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 803d006b5ce87ad507289a24f1710474d3d79e92.
+Result of `nixpkgs-review pr 254151` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- haruna
