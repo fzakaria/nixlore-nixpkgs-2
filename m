@@ -1,15 +1,31 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nwg-look: init at v0.2.4
-Date: Sat, 09 Sep 2023 09:21:36 +0000
-Message-ID: <247157.merged.1694251296@nixpkgs.nixlore.dev>
-In-Reply-To: <247157@nixpkgs.nixlore.dev>
-References: <247157@nixpkgs.nixlore.dev>
+Date: Sat, 09 Sep 2023 09:28:43 +0000
+Message-ID: <247157.rc1320525070@nixpkgs.nixlore.dev>
+In-Reply-To: <247157.patch.9bf511d4e377@nixpkgs.nixlore.dev>
+References: <247157@nixpkgs.nixlore.dev> <247157.patch.9bf511d4e377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247157#discussion_r1320525070
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9108a20782535741433c304f6a4376cb8b364b89.
+> diff --git a/pkgs/applications/misc/nwg-look/default.nix b/pkgs/applications/misc/nwg-look/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +
+> +buildGoModule rec {
+> +  pname = "nwg-look";
+> +  version = "0.2.4";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "nwg-piotr";
+> +    repo = pname;
+
+Please don't use this.
+
+`repo = pname;` is nice for DRY but creates a binding that goes too far.
+
+See further information about this here: https://github.com/nix-community/nixpkgs-lint/issues/21
