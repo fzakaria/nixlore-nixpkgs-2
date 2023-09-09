@@ -1,40 +1,94 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] upiano: init at 0.1.2
-Date: Sat, 09 Sep 2023 02:13:07 +0000
-Message-ID: <254153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.pyfluidsynth: init at 1.3.2
+Date: Sat, 09 Sep 2023 02:13:08 +0000
+Message-ID: <254153.patch.c4603d974646@nixpkgs.nixlore.dev>
+In-Reply-To: <254153@nixpkgs.nixlore.dev>
+References: <254153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254153/commits/c4603d974646018d972abe3e85efb36f1d5d70c4
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/eliasdorneles/upiano
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254153
-base-commit: b89a0c676a402ad91bdfedc71b1ce924e07f5226
+ .../python-modules/pyfluidsynth/default.nix   | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyfluidsynth/default.nix
+
+diff --git a/pkgs/development/python-modules/pyfluidsynth/default.nix b/pkgs/development/python-modules/pyfluidsynth/default.nix
+new file mode 100644
+index 000000000000..1e837b67129a
+--- /dev/null
++++ b/pkgs/development/python-modules/pyfluidsynth/default.nix
+@@ -0,0 +1,55 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, setuptools
++, wheel
++, numpy
++, fluidsynth
++, stdenv
++, fetchpatch
++}:
++
++buildPythonPackage rec {
++  pname = "pyfluidsynth";
++  version = "1.3.2";
++  format = "pyproject";
++
++  src = fetchPypi {
++    pname = "pyFluidSynth";
++    inherit version;
++    hash = "sha256-+i5oOXV4UG6z4rQGuguOP0mHo7V7fJZZRwOnJKB1VfQ=";
++  };
++
++  patches = [
++    # fixes error: Unknown integer parameter 'synth.sample-rate'
++    # https://github.com/nwhitehead/pyfluidsynth/pull/44
++    (fetchpatch {
++      name = "add-fluid-synth-get-status-and-fix-some-typing-bugs.patch";
++      url = "https://github.com/nwhitehead/pyfluidsynth/commit/1b31ca6ab00930dbb515c4cc00bb31a65578b7c0.patch";
++      hash = "sha256-ZCqy7aIv5iAAJrWOD7e538xltj11gy5fakIXnAbUsu8=";
++    })
++  ];
++
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ];
++
++  propagatedBuildInputs = [
++    numpy
++  ];
++
++  pythonImportsCheck = [ "fluidsynth" ];
++
++  postPatch = ''
++    sed -Ezi fluidsynth.py -e \
++      's|lib = .*\\\n[^\n]*|lib = "${lib.getLib fluidsynth}/lib/libfluidsynth${stdenv.hostPlatform.extensions.sharedLibrary}"|'
++  '';
++
++  meta = with lib; {
++    description = "Python bindings for FluidSynth, a MIDI synthesizer that uses SoundFont instruments";
++    homepage = "https://github.com/nwhitehead/pyfluidsynth";
++    license = licenses.lgpl21Plus;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b9bb387ae83e..239e5716d9a2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8212,6 +8212,8 @@ self: super: with self; {
+ 
+   pyflick = callPackage ../development/python-modules/pyflick { };
+ 
++  pyfluidsynth = callPackage ../development/python-modules/pyfluidsynth { };
++
+   pyfreedompro = callPackage ../development/python-modules/pyfreedompro { };
+ 
+   pygments-style-github = callPackage ../development/python-modules/pygments-style-github { };
