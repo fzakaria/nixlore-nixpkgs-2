@@ -1,29 +1,40 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazecor: init at 1.3.6
-Date: Sat, 09 Sep 2023 17:12:43 +0000
-Message-ID: <254264.rc1320611208@nixpkgs.nixlore.dev>
-In-Reply-To: <254264.patch.4f2eaf6a5ffb@nixpkgs.nixlore.dev>
-References: <254264@nixpkgs.nixlore.dev> <254264.patch.4f2eaf6a5ffb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresql: default to v15 in 23.11
+Date: Sat, 09 Sep 2023 17:16:33 +0000
+Message-ID: <254268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254264#discussion_r1320611208
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254268
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bazecor/default.nix b/pkgs/applications/misc/bazecor/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    description = "Graphical configurator for Dygma Products";
-> +    homepage = "https://github.com/Dygmalab/Bazecor";
-> +    changelog = "https://github.com/Dygmalab/Bazecor/releases/tag/bazecor-${version}";
-> +    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-> +    license = lib.licenses.gpl3;
+## Description of changes
 
-```suggestion
-    license = lib.licenses.gpl3Only;
-```
+Change the default postgres version from 14 to 15 in release 23.11.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254268
+base-commit: 4c24a3a4f0f17dcfbbcb20f1e69040559fbf18a0
