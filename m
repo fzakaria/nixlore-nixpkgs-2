@@ -1,68 +1,41 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312: 3.12.0b4 -> 3.12.0rc2; python38: 3.8.17 -> 3.7.18; python39: 3.9.17 -> 3.9.18
-Date: Sat, 09 Sep 2023 23:32:20 +0000
-Message-ID: <254221.c1712661974@nixpkgs.nixlore.dev>
-In-Reply-To: <254221@nixpkgs.nixlore.dev>
-References: <254221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blisp: unstable-2023-06-03 -> 0.0.4
+Date: Sat, 09 Sep 2023 23:38:10 +0000
+Message-ID: <254311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254221#issuecomment-1712661974
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254311
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 254221` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Slightly change the description to be...more descriptive.
+- Add a passthru test.
 
-  3 packages marked as broken and skipped:
+## Description of changes
 
-- cjdns
-- ntfy
-- ntfy.dist
+## Things done
 
-  8 packages failed to build:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- easyabc
-- friture
-- friture.dist
-- google-cloud-sdk-gce
-- klipper-firmware
-- klipper-flash
-- transifex-client
-- transifex-client.dist
-
-  31 packages built:
-
-- blackmagic
-- crossfire-server
-- edgetx
-- gcc-arm-embedded
-- gcc-arm-embedded-11
-- google-compute-engine
-- google-compute-engine.dist
-- libsForQt5.kdev-python
-- monoid
-- opentx
-- osmscout-server
-- proxmark3
-- python312
-- python312.debug
-- python38
-- python38.debug
-- python38Full
-- python38Full.debug
-- python39
-- python39.debug
-- python39Full
-- python39Full.debug
-- qmk
-- qmk.dist
-- spidermonkey_78
-- spidermonkey_78.dev
-- taler-exchange
-- taler-merchant
-- valhalla
-- zeroad
-- zeroadPackages.zeroad-unwrapped
-
-There is no regression on aarch64-linux.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254311
+base-commit: 53c3c56def090e290fa4c95f7afda98d996c8559
