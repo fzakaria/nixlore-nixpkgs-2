@@ -1,104 +1,126 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pymongo-inmemory: init at 0.3.0
-Date: Sat, 09 Sep 2023 14:32:35 +0000
-Message-ID: <254252.patch.d13e942758a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.cachier: init at 2.2.1
+Date: Sat, 09 Sep 2023 14:32:36 +0000
+Message-ID: <254252.patch.0996a248c55e@nixpkgs.nixlore.dev>
 In-Reply-To: <254252@nixpkgs.nixlore.dev>
 References: <254252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254252/commits/d13e942758a6a1571dee59b32fe3d60651626342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254252/commits/0996a248c55eefb4431f38dc54815eb6dc40fed9
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pymongo-inmemory/default.nix              | 65 +++++++++++++++++++
+ .../python-modules/cachier/default.nix        | 87 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/pymongo-inmemory/default.nix
+ 2 files changed, 89 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cachier/default.nix
 
-diff --git a/pkgs/development/python-modules/pymongo-inmemory/default.nix b/pkgs/development/python-modules/pymongo-inmemory/default.nix
+diff --git a/pkgs/development/python-modules/cachier/default.nix b/pkgs/development/python-modules/cachier/default.nix
 new file mode 100644
-index 000000000000..98cbf453e554
+index 000000000000..2a1fe461d51c
 --- /dev/null
-+++ b/pkgs/development/python-modules/pymongo-inmemory/default.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/development/python-modules/cachier/default.nix
+@@ -0,0 +1,87 @@
 +{ lib
 +, buildPythonPackage
 +, pythonOlder
-+, fetchFromGitHub
-+, fetchpatch
-+, poetry-core
-+, pymongo
++, fetchPypi
++, pythonRelaxDepsHook
++, setuptools
++, watchdog
++, portalocker
++, pathtools
 +, pytestCheckHook
++, pymongo
++, dnspython
++, pymongo-inmemory
++, pandas
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pymongo-inmemory";
-+  version = "0.3.1";
-+  format = "pyproject";
++  pname = "cachier";
++  version = "2.2.1";
++  format = "setuptools";
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
 +
-+  src = fetchFromGitHub {
-+    owner = "kaizendorks";
-+    repo = "pymongo_inmemory";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-1v36cI6JjDZA/uJE85NSMNnoyKI1VCgDrymfnCkpVqU=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-nm98LT87Z7yErKvIqMp93OEX9TDojqqtItgryHgSQJQ=";
 +  };
 +
-+  postPatch = ''
-+    # move cache location from nix store to home
-+    substituteInPlace pymongo_inmemory/context.py \
-+      --replace \
-+        'CACHE_FOLDER = path.join(path.dirname(__file__), "..", ".cache")' \
-+        'CACHE_FOLDER = os.environ.get("XDG_CACHE_HOME", os.environ["HOME"] + "/.cache") + "/pymongo-inmemory"'
-+
-+    # fix a broken assumption arising from the above fix
-+    substituteInPlace pymongo_inmemory/_utils.py \
-+      --replace \
-+        'os.mkdir(current_path)' \
-+        'os.makedirs(current_path)'
-+  '';
++  pythonRemoveDeps = [ "setuptools" ];
 +
 +  nativeBuildInputs = [
-+    poetry-core
++    pythonRelaxDepsHook
++    setuptools
 +  ];
 +
 +  propagatedBuildInputs = [
-+    pymongo
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
++    watchdog
++    portalocker
++    pathtools
 +  ];
 +
 +  preCheck = ''
++    substituteInPlace pytest.ini \
++      --replace  \
++        "--cov" \
++        "#--cov"
++  '';
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pymongo
++    dnspython
++    pymongo-inmemory
++    pandas
++  ];
++
++  disabledTests = [
++    # touches network
++    "test_mongetter_default_param"
++    "test_stale_after_applies_dynamically"
++    "test_next_time_applies_dynamically"
++    "test_wait_for_calc_"
++    "test_precache_value"
++    "test_ignore_self_in_methods"
++    "test_mongo_index_creation"
++    "test_mongo_core"
++
++    # don't test formatting
++    "test_flake8"
++  ];
++
++  preBuild = ''
 +    export HOME="$(mktemp -d)"
 +  '';
 +
 +  pythonImportsCheck = [
-+    "pymongo_inmemory"
++    "cachier"
++    "cachier.scripts"
 +  ];
 +
 +  meta = {
-+    homepage = "https://github.com/kaizendorks/pymongo_inmemory";
-+    description = "A mongo mocking library with an ephemeral MongoDB running in memory";
++    homepage = "https://github.com/python-cachier/cachier";
++    description = "Persistent, stale-free, local and cross-machine caching for functions";
 +    maintainers = with lib.maintainers; [ pbsds ];
 +    license = lib.licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 22fecaea0e4a..f629c30fa769 100644
+index f629c30fa769..06b377a746c1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9492,6 +9492,8 @@ self: super: with self; {
+@@ -1691,6 +1691,8 @@ self: super: with self; {
  
-   pymongo = callPackage ../development/python-modules/pymongo { };
+   cacheyou = callPackage ../development/python-modules/cacheyou { };
  
-+  pymongo-inmemory = callPackage ../development/python-modules/pymongo-inmemory { };
++  cachier = callPackage ../development/python-modules/cachier { };
 +
-   pymoo = callPackage ../development/python-modules/pymoo { };
+   cachy = callPackage ../development/python-modules/cachy { };
  
-   pymorphy2 = callPackage ../development/python-modules/pymorphy2 { };
+   cadquery = callPackage ../development/python-modules/cadquery {
