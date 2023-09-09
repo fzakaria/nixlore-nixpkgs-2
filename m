@@ -1,27 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc946: init at 9.4.6
-Date: Sat, 09 Sep 2023 09:11:26 +0000
-Message-ID: <254129.rc1320522004@nixpkgs.nixlore.dev>
-In-Reply-To: <254129.rc1320521815@nixpkgs.nixlore.dev>
-References: <254129@nixpkgs.nixlore.dev> <254129.rc1320521815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pydiscourse: 1.4.0 -> 1.6.1
+Date: Sat, 09 Sep 2023 09:13:05 +0000
+Message-ID: <254192.merged.1694250785@nixpkgs.nixlore.dev>
+In-Reply-To: <254192@nixpkgs.nixlore.dev>
+References: <254192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254129#discussion_r1320522004
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254192
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-> @@ -349,6 +351,22 @@ in {
-> [...]
-> +        if stdenv.hostPlatform.isAarch then
-> +          # TODO(@sternenseemann): package bindist
-> +          packages.ghc902
-> +        # No suitable bindists for powerpc64le
-> +        else if stdenv.hostPlatform.isPower64 && stdenv.hostPlatform.isLittleEndian then
-> +          packages.ghc902
-> +        else
-> +          packages.ghc8107Binary;
-
-Also, when doing backports, make sure you use the `git cherry-pick -x` command, so that the commit message for the cherry-pick links to the original commit.
+Merged into master as 95adb0c1322a8aeda79a0c7c063b24e3f5204f84.
