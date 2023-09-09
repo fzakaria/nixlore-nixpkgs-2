@@ -1,59 +1,49 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/68] python3Packages.aiorun: switch to pypaBuildHook
-Date: Sat, 09 Sep 2023 23:26:48 +0000
-Message-ID: <254309.patch.0fe33eca934d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/68] python3Packages.argon2-cffi: switch to pypaBuildHook
+Date: Sat, 09 Sep 2023 23:26:49 +0000
+Message-ID: <254309.patch.6eefba1026f1@nixpkgs.nixlore.dev>
 In-Reply-To: <254309@nixpkgs.nixlore.dev>
 References: <254309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/0fe33eca934de1e356f966bd9cb6288694762159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/6eefba1026f1a9c45ffff4571da35c1c7ac152a5
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiorun/default.nix            | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/argon2-cffi/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/aiorun/default.nix b/pkgs/development/python-modules/aiorun/default.nix
-index 202712367232..f0e63e0ae374 100644
---- a/pkgs/development/python-modules/aiorun/default.nix
-+++ b/pkgs/development/python-modules/aiorun/default.nix
-@@ -2,6 +2,8 @@
+diff --git a/pkgs/development/python-modules/argon2-cffi/default.nix b/pkgs/development/python-modules/argon2-cffi/default.nix
+index 24e32526682f..2282a06e5c64 100644
+--- a/pkgs/development/python-modules/argon2-cffi/default.nix
++++ b/pkgs/development/python-modules/argon2-cffi/default.nix
+@@ -6,6 +6,7 @@
+ , wheel
  , buildPythonPackage
- , fetchFromGitHub
- , pythonOlder
-+, fetchpatch
+ , fetchPypi
 +, flit-core
- , pygments
- , pytestCheckHook
- , uvloop
-@@ -10,7 +12,7 @@
+ , isPy3k
+ , lib
+ , stdenv
+@@ -15,13 +16,17 @@
  buildPythonPackage rec {
-   pname = "aiorun";
-   version = "2023.7.2";
+   pname = "argon2-cffi";
+   version = "21.3.0";
 -  format = "flit";
 +  format = "pyproject";
  
-   disabled = pythonOlder "3.7";
- 
-@@ -21,6 +23,18 @@ buildPythonPackage rec {
-     hash = "sha256-3AGsT8IUNi5SZHBsBfd7akj8eQ+xb0mrR7ydIr3T8gs=";
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "d384164d944190a7dd7ef22c6aa3ff197da12962bd04b17f64d4e93d934dba5b";
    };
  
-+  patches = [
-+    # Raise flit-core version constrains
-+    (fetchpatch { # https://github.com/cjrh/aiorun/pull/85
-+      url = "https://github.com/cjrh/aiorun/commit/a0c027ea331167712738e35ca70fefcd794e16d5.patch";
-+      hash = "sha256-M1rcrkdFcoFa3IncPnJaRhnXbelyk56QnMGtmgB6bvk=";
-+    })
-+  ];
-+
 +  nativeBuildInputs = [
 +    flit-core
 +  ];
 +
-   propagatedBuildInputs = [
-     pygments
-   ];
+   propagatedBuildInputs = [ cffi six argon2-cffi-bindings ]
+     ++ lib.optional (!isPy3k) enum34;
+ 
