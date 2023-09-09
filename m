@@ -1,40 +1,55 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "Samy Lahfa" <14914796+AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] azure-cli : 2.51.0 -> 2.52.0
-Date: Sat, 09 Sep 2023 19:37:05 +0000
-Message-ID: <254281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] azure-cli : 2.51.0 -> 2.52.0
+Date: Sat, 09 Sep 2023 19:37:06 +0000
+Message-ID: <254281.patch.6f305fba18be@nixpkgs.nixlore.dev>
+In-Reply-To: <254281@nixpkgs.nixlore.dev>
+References: <254281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254281/commits/6f305fba18be84b835cc828c55a39ebd56053f2e
 X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelogs : https://github.com/MicrosoftDocs/azure-docs-cli/blob/main/docs-ref-conceptual/release-notes-azure-cli.md
-- Bumped azure-mgmt-monitor to from 5.0.0 to 6.0.2
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254281
-base-commit: e6fccd39a1afbeab3355b2c9f1262ddb0336a962
+ pkgs/tools/admin/azure-cli/default.nix         | 4 ++--
+ pkgs/tools/admin/azure-cli/python-packages.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/admin/azure-cli/default.nix b/pkgs/tools/admin/azure-cli/default.nix
+index 5d2485471735..df7fcdfbbb2a 100644
+--- a/pkgs/tools/admin/azure-cli/default.nix
++++ b/pkgs/tools/admin/azure-cli/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, lib, python3, fetchPypi, fetchFromGitHub, installShellFiles }:
+ 
+ let
+-  version = "2.51.0";
++  version = "2.52.0";
+ 
+   src = fetchFromGitHub {
+     name = "azure-cli-${version}-src";
+     owner = "Azure";
+     repo = "azure-cli";
+     rev = "azure-cli-${version}";
+-    hash = "sha512-KjkR1YKvL5stfmIbrfzj9Ons4iYyiKQdLiRh7I7Dd43lvJwXaYLNjIYL5SOX3F3D9nmNxCb0qmYAQH0iEmyVjw==";
++    hash = "sha256-wa0LmBMv3eQIsWEKMAHks+TvBZmTdFepPGG5XQRvZXk=";
+   };
+ 
+   # put packages that needs to be overridden in the py package scope
+diff --git a/pkgs/tools/admin/azure-cli/python-packages.nix b/pkgs/tools/admin/azure-cli/python-packages.nix
+index 392063126229..5c2867b9b555 100644
+--- a/pkgs/tools/admin/azure-cli/python-packages.nix
++++ b/pkgs/tools/admin/azure-cli/python-packages.nix
+@@ -289,8 +289,8 @@ let
+       azure-mgmt-containerregistry = overrideAzureMgmtPackage super.azure-mgmt-containerregistry "10.1.0" "zip"
+         "sha256-VrX9YfYNvlA8+eNqHCp35BAeQZzQKakZs7ZZKwT8oYc=";
+ 
+-      azure-mgmt-monitor = (overrideAzureMgmtPackage super.azure-mgmt-monitor "5.0.0" "zip"
+-        "sha256-eL9KJowxTF7hZJQQQCNJZ7l+rKPFM8wP5vEigt3ZFGE=").overridePythonAttrs (attrs: {
++      azure-mgmt-monitor = (overrideAzureMgmtPackage super.azure-mgmt-monitor "6.0.2" "tar.gz"
++        "sha256-X/v1AOSZq3kSsbptJs7yZIDZrkEVMgGbt41yViGW4Hs=").overridePythonAttrs (attrs: {
+         propagatedBuildInputs = attrs.propagatedBuildInputs or [ ] ++ [ self.msrest ];
+       });
+ 
