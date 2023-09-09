@@ -1,15 +1,33 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: add openssl to fhsenv
-Date: Thu, 07 Sep 2023 08:01:22 +0000
-Message-ID: <241784.merged.1694073682@nixpkgs.nixlore.dev>
-In-Reply-To: <241784@nixpkgs.nixlore.dev>
-References: <241784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mac-telnet: init at 0.4.4
+Date: Sat, 09 Sep 2023 14:11:48 +0000
+Message-ID: <241923.rc1320574730@nixpkgs.nixlore.dev>
+In-Reply-To: <241923.patch.aa8b852f9beb@nixpkgs.nixlore.dev>
+References: <241923@nixpkgs.nixlore.dev> <241923.patch.aa8b852f9beb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241784
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241923#discussion_r1320574730
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f6a6e33df499ee4a7003288ec022d51c02335a9.
+> diff --git a/pkgs/tools/networking/mac-telnet/default.nix b/pkgs/tools/networking/mac-telnet/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    gettext
+> +  ];
+> +
+> +  patchPhase = ''
+> +    runHook prePatch
+> +
+> +    # Remove unnecessary chmodding from Makefile
+> +    head -1 config/Makefile.am > config/Makefile.am
+
+This can bitrot in the future. How about replacing that file with an empty file? Or deleting it? Or writing a patch? Or perhaps:
+
+```sh
+substituteInPlace config/Makefile.am \
+  --replace chown echo \
+  --replace chmod echo
+```
