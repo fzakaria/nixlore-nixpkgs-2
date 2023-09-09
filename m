@@ -1,27 +1,20 @@
-From: "anoadragon453" <anoadragon453@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: mealie
-Date: Sat, 09 Sep 2023 15:48:40 +0000
-Message-ID: <254260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trueseeing: 2.1.5 -> 2.1.7
+Date: Sat, 09 Sep 2023 15:50:15 +0000
+Message-ID: <254254.c1712541470@nixpkgs.nixlore.dev>
+In-Reply-To: <254254@nixpkgs.nixlore.dev>
+References: <254254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254260
-X-GitHub-Login: anoadragon453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254254#issuecomment-1712541470
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 254254` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Mealie is an open source, self-hostable recipe management app. It offers features such as meal planning, shared shopping lists, recipe storage and scraping from third-party websites, and more. 
+  2 packages built:
 
-**Metadata**
-
-* homepage URL: https://nightly.mealie.io/
-* source URL: https://github.com/mealie-recipes/mealie
-* license: AGPLv3
-* platforms: unix, linux, darwin
-
-The installation instructions attempt to point you to using docker-compose. But they also publish a single Docker image with both the front end and backend, which may be easier to work from: https://nightly.mealie.io/documentation/getting-started/installation/single-container/
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/254260
+- trueseeing
+- trueseeing.dist
