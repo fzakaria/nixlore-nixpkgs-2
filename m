@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nwg-look: init at v0.2.4
-Date: Sat, 09 Sep 2023 09:28:55 +0000
-Message-ID: <247157.rc1320525122@nixpkgs.nixlore.dev>
-In-Reply-To: <247157.rc1320525070@nixpkgs.nixlore.dev>
-References: <247157@nixpkgs.nixlore.dev> <247157.rc1320525070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update sm64ex and sm64ex-coop packages
+Date: Sat, 09 Sep 2023 14:13:20 +0000
+Message-ID: <247227.c1712521260@nixpkgs.nixlore.dev>
+In-Reply-To: <247227@nixpkgs.nixlore.dev>
+References: <247227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247157#discussion_r1320525122
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247227#issuecomment-1712521260
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/nwg-look/default.nix b/pkgs/applications/misc/nwg-look/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +
-> +buildGoModule rec {
-> +  pname = "nwg-look";
-> +  version = "0.2.4";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "nwg-piotr";
-> +    repo = pname;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Looks like I missed that in my review :(
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1091
