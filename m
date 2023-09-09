@@ -1,20 +1,19 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jinja2-cli: init at 0.8.2
-Date: Sat, 09 Sep 2023 02:54:53 +0000
-Message-ID: <254140.c1712394714@nixpkgs.nixlore.dev>
+Date: Sat, 09 Sep 2023 02:56:18 +0000
+Message-ID: <254140.r1618550866@nixpkgs.nixlore.dev>
 In-Reply-To: <254140@nixpkgs.nixlore.dev>
 References: <254140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254140#issuecomment-1712394714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254140#pullrequestreview-1618550866
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 254140` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+LGTM
 
-- jinja2-cli
-- jinja2-cli.dist
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
