@@ -1,44 +1,50 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/68] python3Packages.nkdfu: switch to pypaBuildHook
-Date: Sat, 09 Sep 2023 23:27:16 +0000
-Message-ID: <254309.patch.3b82eeeee07b@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/68] python3Packages.parametrize-from-file: switch to pypaBuildHook
+Date: Sat, 09 Sep 2023 23:27:17 +0000
+Message-ID: <254309.patch.853e5e7ab939@nixpkgs.nixlore.dev>
 In-Reply-To: <254309@nixpkgs.nixlore.dev>
 References: <254309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/3b82eeeee07b719cd82b915d36e7b7a941519376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/853e5e7ab939c6161567eed881de2faac9e8d7ed
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nkdfu/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../python-modules/parametrize-from-file/default.nix       | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/nkdfu/default.nix b/pkgs/development/python-modules/nkdfu/default.nix
-index 340af281269e..35d6fa16e1d3 100644
---- a/pkgs/development/python-modules/nkdfu/default.nix
-+++ b/pkgs/development/python-modules/nkdfu/default.nix
-@@ -1,15 +1,19 @@
--{ lib, buildPythonPackage, fetchPypi, fire, tqdm, intelhex, libusb1 }:
-+{ lib, buildPythonPackage, fetchPypi, flit-core, fire, tqdm, intelhex, libusb1 }:
- 
+diff --git a/pkgs/development/python-modules/parametrize-from-file/default.nix b/pkgs/development/python-modules/parametrize-from-file/default.nix
+index 38370a1c805a..4306579bc517 100644
+--- a/pkgs/development/python-modules/parametrize-from-file/default.nix
++++ b/pkgs/development/python-modules/parametrize-from-file/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , fetchpatch
++, flit-core
+ , pytestCheckHook
+ , coveralls
+ , numpy
+@@ -16,7 +17,7 @@
  buildPythonPackage rec {
-   pname = "nkdfu";
-   version = "0.2";
+   pname = "parametrize-from-file";
+   version = "0.17.0";
 -  format = "flit";
 +  format = "pyproject";
  
    src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-8l913dOCxHKFtpQ83p9RV3sUlu0oT5PVi14FSuYJ9fg=";
-   };
+     inherit version;
+@@ -40,6 +41,10 @@ buildPythonPackage rec {
+       --replace "more_itertools~=8.10" "more_itertools"
+   '';
  
 +  nativeBuildInputs = [
 +    flit-core
 +  ];
 +
-   propagatedBuildInputs = [
-     fire
-     tqdm
+   nativeCheckInputs = [
+     numpy
+     pytestCheckHook
