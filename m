@@ -1,40 +1,42 @@
-From: "gmemstr" <gmemstr@users.noreply.github.com>
+From: "Gabriel Simmer" <g@gmem.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syncthing: 1.23.7 -> 1.24.0
-Date: Sat, 09 Sep 2023 22:43:58 +0000
-Message-ID: <254302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syncthing: 1.23.7 -> 1.24.0
+Date: Sat, 09 Sep 2023 22:43:59 +0000
+Message-ID: <254302.patch.3c9e3aa44b2e@nixpkgs.nixlore.dev>
+In-Reply-To: <254302@nixpkgs.nixlore.dev>
+References: <254302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254302/commits/3c9e3aa44b2ee9c3e43eb0bb5ab42252815ca451
 X-GitHub-Login: gmemstr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/syncthing/syncthing/releases/tag/v1.24.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254302
-base-commit: 39120a6edb8b1a36ae5a318992822790a0fee4e7
+ pkgs/applications/networking/syncthing/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+index 965c3d5e6155..cb150fb2ed4a 100644
+--- a/pkgs/applications/networking/syncthing/default.nix
++++ b/pkgs/applications/networking/syncthing/default.nix
+@@ -13,16 +13,16 @@ let
+   common = { stname, target, postInstall ? "" }:
+     buildGoModule rec {
+       pname = stname;
+-      version = "1.23.7";
++      version = "1.24.0";
+ 
+       src = fetchFromGitHub {
+         owner = "syncthing";
+         repo = "syncthing";
+         rev = "v${version}";
+-        hash = "sha256-LwjqMEfCdMvNoxn88H3+VyX31G5IlRohpfp++oNCfEc=";
++        hash = "sha256-5vr9qWMHBYpu8wHpV1JZcX1kEPi+mYeZ7ZQBqXASp9I=";
+       };
+ 
+-      vendorHash = "sha256-nk80Y5RBoUCp+xYNYYnVWVBkCLCgvgKZFpV5CfS2p/s=";
++      vendorHash = "sha256-BZwZ6npmWFU0lvynjRZOBOhtxqic0djoSUdCOLbUwjE=";
+ 
+       nativeBuildInputs = lib.optionals stdenv.isDarwin [
+         # Recent versions of macOS seem to require binaries to be signed when
