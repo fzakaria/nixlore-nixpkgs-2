@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flow: 0.215.1 -> 0.216.1
-Date: Sat, 09 Sep 2023 01:28:50 +0000
-Message-ID: <254031.merged.1694222930@nixpkgs.nixlore.dev>
-In-Reply-To: <254031@nixpkgs.nixlore.dev>
-References: <254031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-09-07
+Date: Sat, 09 Sep 2023 01:58:14 +0000
+Message-ID: <253854.rc1320456539@nixpkgs.nixlore.dev>
+In-Reply-To: <253854.rc1320371012@nixpkgs.nixlore.dev>
+References: <253854@nixpkgs.nixlore.dev> <253854.rc1320371012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254031
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854#discussion_r1320456539
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84de2599f76c7c806b3e2ca1b46bd64bea7d1db6.
+> diff --git a/pkgs/development/tools/build-managers/waf/setup-hook.sh b/pkgs/development/tools/build-managers/waf/setup-hook.sh
+> @@ -18,7 +18,7 @@ wafConfigurePhase() {
+>  
+>      local flagsArray=(
+>          $prefixFlag
+> -        $wafConfigureFlags "${wafConfigureFlagsArray[@]}"
+> +        $configureFlags "${configureFlagsArray[@]}"
+
+The revert looks unnatural to me. I vote for the first.
