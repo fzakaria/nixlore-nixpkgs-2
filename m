@@ -1,17 +1,25 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ell: 0.57 -> 0.58
-Date: Sat, 09 Sep 2023 18:26:41 +0000
-Message-ID: <253143.r1618680975@nixpkgs.nixlore.dev>
-In-Reply-To: <253143@nixpkgs.nixlore.dev>
-References: <253143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rimgo: init at 1.2.0 & module
+Date: Sat, 09 Sep 2023 18:40:09 +0000
+Message-ID: <253548.rc1320626839@nixpkgs.nixlore.dev>
+In-Reply-To: <253548.rc1320586821@nixpkgs.nixlore.dev>
+References: <253548@nixpkgs.nixlore.dev> <253548.rc1320586821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253143#pullrequestreview-1618680975
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253548#discussion_r1320626839
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/rimgo.nix b/nixos/modules/services/web-apps/rimgo.nix
+> @@ -0,0 +1,86 @@
+> +{
+> +  config,
+> +  lib,
+> +  pkgs,
+> +  ...
+> +}:
+> +with lib; let
 
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+Yes.
