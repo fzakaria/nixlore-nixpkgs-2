@@ -1,15 +1,23 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome-frog: 1.3.0 -> 1.4.2
-Date: Sat, 09 Sep 2023 12:50:24 +0000
-Message-ID: <254034.c1712504143@nixpkgs.nixlore.dev>
-In-Reply-To: <254034@nixpkgs.nixlore.dev>
-References: <254034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gotify: refactor, use nix-update
+Date: Sat, 09 Sep 2023 12:52:03 +0000
+Message-ID: <253605.rc1320558830@nixpkgs.nixlore.dev>
+In-Reply-To: <253605.patch.0c8177601d42@nixpkgs.nixlore.dev>
+References: <253605@nixpkgs.nixlore.dev> <253605.patch.0c8177601d42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254034#issuecomment-1712504143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253605#discussion_r1320558830
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added `gst_all_1.gstreamer`, will merge when CI is green.
+> diff --git a/pkgs/servers/gotify/default.nix b/pkgs/servers/gotify/default.nix
+> @@ -35,11 +36,14 @@ buildGoModule rec {
+>    ui = callPackage ./ui.nix { };
+>  
+>    preBuild = ''
+> -    cp -r ${ui}/libexec/gotify-ui/deps/gotify-ui/build ui/build && go run hack/packr/packr.go
+> +    if [ -n "$ui" ]; then
+
+Why did you add this conditional?
