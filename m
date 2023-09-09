@@ -1,21 +1,17 @@
-From: "fin444" <fin444@users.noreply.github.com>
+From: "n0emis" <n0emis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onlyoffice-bin: 7.2.0 -> 7.4.1
-Date: Sat, 09 Sep 2023 02:46:48 +0000
-Message-ID: <246661.c1712393304@nixpkgs.nixlore.dev>
-In-Reply-To: <246661@nixpkgs.nixlore.dev>
-References: <246661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Init Blackmagic Decklink driver at 12.5
+Date: Sat, 09 Sep 2023 16:47:29 +0000
+Message-ID: <247042.r1618671340@nixpkgs.nixlore.dev>
+In-Reply-To: <247042@nixpkgs.nixlore.dev>
+References: <247042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246661#issuecomment-1712393304
-X-GitHub-Login: fin444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247042#pullrequestreview-1618671340
+X-GitHub-Login: n0emis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2 My bad, I explained it in the commit but not in the comments. Will fix. Which version naming would be preferable?
+Approved.
 
-`onlyoffice-bin_latest` and `onlyoffice-bin`
-
-or
-
-`onlyoffice-bin` and `onlyoffice-bin_7_2`?
+Reviewed-by: n0emis <n0emis@users.noreply.github.com>
