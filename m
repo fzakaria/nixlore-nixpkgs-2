@@ -1,23 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-roborock: 0.32.4 -> 0.33.2
-Date: Sat, 09 Sep 2023 14:52:01 +0000
-Message-ID: <254245.c1712529889@nixpkgs.nixlore.dev>
-In-Reply-To: <254245@nixpkgs.nixlore.dev>
-References: <254245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python310Packages.buildPythonPackage: introduce pyproject option
+Date: Sat, 09 Sep 2023 14:55:00 +0000
+Message-ID: <254136.c1712530423@nixpkgs.nixlore.dev>
+In-Reply-To: <254136@nixpkgs.nixlore.dev>
+References: <254136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254245#issuecomment-1712529889
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254136#issuecomment-1712530423
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 254245` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> The documentation [here](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md?plain=1&rgh-link-date=2023-09-09T08%3A15%3A26Z#L170-L175) needs some love
 
-  5 packages built:
-
-- home-assistant-component-tests.roborock
-- python310Packages.python-roborock
-- python310Packages.python-roborock.dist
-- python311Packages.python-roborock
-- python311Packages.python-roborock.dist
+replaced all the `format`s in the documentation with `pyproject`
