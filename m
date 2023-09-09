@@ -1,50 +1,40 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/68] cambrinary: switch to pypaBuildHook
-Date: Sat, 09 Sep 2023 23:26:43 +0000
-Message-ID: <254309.patch.e87e6a7ea4be@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/68] offpunk: switch to pypaBuildHook
+Date: Sat, 09 Sep 2023 23:26:44 +0000
+Message-ID: <254309.patch.c2972f562e0c@nixpkgs.nixlore.dev>
 In-Reply-To: <254309@nixpkgs.nixlore.dev>
 References: <254309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/e87e6a7ea4be61eaeb6aea15ae4f1555e23e9b98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/c2972f562e0c62891791b92f937713c6c08af04f
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/cambrinary/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/offpunk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/cambrinary/default.nix b/pkgs/applications/misc/cambrinary/default.nix
-index 67e325cbce02..1fecfe1c17cb 100644
---- a/pkgs/applications/misc/cambrinary/default.nix
-+++ b/pkgs/applications/misc/cambrinary/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonApplication
- , fetchFromGitHub
-+, flit
- , aiohttp
- , beautifulsoup4
- }:
-@@ -8,7 +9,7 @@
- buildPythonApplication rec {
-   pname = "cambrinary";
-   version = "unstable-2023-07-16";
+diff --git a/pkgs/applications/networking/browsers/offpunk/default.nix b/pkgs/applications/networking/browsers/offpunk/default.nix
+index 7adb6a1130f5..e1b4fdcfa205 100644
+--- a/pkgs/applications/networking/browsers/offpunk/default.nix
++++ b/pkgs/applications/networking/browsers/offpunk/default.nix
+@@ -32,7 +32,7 @@ in
+ python3Packages.buildPythonPackage rec {
+   pname = "offpunk";
+   version = "1.10";
 -  format = "flit";
 +  format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "xueyuanl";
-@@ -17,6 +18,10 @@ buildPythonApplication rec {
-     hash = "sha256-wDcvpKAY/6lBjO5h3qKH3+Y2G2gm7spcKCXFMt/bAtE=";
+   disabled = python3Packages.pythonOlder "3.7";
+ 
+@@ -43,7 +43,7 @@ python3Packages.buildPythonPackage rec {
+     hash = "sha256-+jGKPPnKZHn+l6VAwuae6kICwR7ymkYJjsM2OHQAEmU=";
    };
  
-+  nativeBuildInputs = [
-+    flit
-+  ];
-+
-   propagatedBuildInputs = [
-     aiohttp
-     beautifulsoup4
+-  nativeBuildInputs = [ installShellFiles ];
++  nativeBuildInputs = [ python3Packages.flit-core installShellFiles ];
+   propagatedBuildInputs = otherDependencies ++ pythonDependencies;
+ 
+   postInstall = ''
