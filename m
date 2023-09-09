@@ -1,50 +1,48 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/68] python3Packages.asyncstdlib: switch to pypaBuildHook
-Date: Sat, 09 Sep 2023 23:26:51 +0000
-Message-ID: <254309.patch.22fb5906f022@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/68] python3Packages.bash_kernel: switch to pypaBuildHook
+Date: Sat, 09 Sep 2023 23:26:52 +0000
+Message-ID: <254309.patch.ce95c6a00955@nixpkgs.nixlore.dev>
 In-Reply-To: <254309@nixpkgs.nixlore.dev>
 References: <254309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/22fb5906f0228e4f4b9b5016c1ff9ae454bbfccd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/ce95c6a009552157b09ede0d5b7d04d9021308ad
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/asyncstdlib/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/bash_kernel/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/asyncstdlib/default.nix b/pkgs/development/python-modules/asyncstdlib/default.nix
-index 4d27c6da8827..8cd6af449f97 100644
---- a/pkgs/development/python-modules/asyncstdlib/default.nix
-+++ b/pkgs/development/python-modules/asyncstdlib/default.nix
+diff --git a/pkgs/development/python-modules/bash_kernel/default.nix b/pkgs/development/python-modules/bash_kernel/default.nix
+index b7ccfedfbb85..582e7c5dccf1 100644
+--- a/pkgs/development/python-modules/bash_kernel/default.nix
++++ b/pkgs/development/python-modules/bash_kernel/default.nix
 @@ -2,6 +2,7 @@
  , buildPythonPackage
- , fetchFromGitHub
- , typing-extensions
+ , fetchPypi
+ , fetchpatch
 +, flit-core
- , pytestCheckHook
- , pythonOlder
- }:
-@@ -9,7 +10,7 @@
+ , ipykernel
+ , isPy27
+ , python
+@@ -12,7 +13,7 @@
  buildPythonPackage rec {
-   pname = "asyncstdlib";
-   version = "3.10.8";
+   pname = "bash_kernel";
+   version = "0.9.0";
 -  format = "flit";
 +  format = "pyproject";
+   disabled = isPy27;
  
-   disabled = pythonOlder "3.7";
+   src = fetchPypi {
+@@ -33,6 +34,8 @@ buildPythonPackage rec {
+       --replace "\"bash\"" "'${bash}/bin/bash'"
+   '';
  
-@@ -20,6 +21,10 @@ buildPythonPackage rec {
-     hash = "sha256-7HQFyIR+NWRzbFkzkZiuEQotZfCXpCzrWfWIFg1lWv4=";
-   };
- 
-+  nativeBuildInputs = [
-+    flit-core
-+  ];
++  nativeBuildInputs = [ flit-core ];
 +
-   propagatedBuildInputs = [
-     typing-extensions
-   ];
+   propagatedBuildInputs = [ ipykernel pexpect ];
+ 
+   # no tests
