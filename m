@@ -1,23 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pywaze: 0.3.0 -> 0.4.0
-Date: Sat, 09 Sep 2023 21:15:32 +0000
-Message-ID: <254290.c1712627808@nixpkgs.nixlore.dev>
-In-Reply-To: <254290@nixpkgs.nixlore.dev>
-References: <254290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cachier: init at 2.2.1
+Date: Sat, 09 Sep 2023 21:17:28 +0000
+Message-ID: <254252.rc1320654922@nixpkgs.nixlore.dev>
+In-Reply-To: <254252.rc1320612099@nixpkgs.nixlore.dev>
+References: <254252@nixpkgs.nixlore.dev> <254252.rc1320612099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254290#issuecomment-1712627808
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254252#discussion_r1320654922
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 254290` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/pymongo-inmemory/default.nix b/pkgs/development/python-modules/pymongo-inmemory/default.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    pymongo
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    click
 
-  5 packages built:
-
-- home-assistant-component-tests.waze_travel_time
-- python310Packages.pywaze
-- python310Packages.pywaze.dist
-- python311Packages.pywaze
-- python311Packages.pywaze.dist
+Yes, but look at where it's imported. Maybe upstream misdeclared their dependencies?
