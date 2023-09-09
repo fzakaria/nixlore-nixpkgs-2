@@ -1,50 +1,101 @@
-From: "peterbecich" <peterbecich@users.noreply.github.com>
+From: "Peter Becich" <peterbecich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] `haskellPackages.aeson_2_2_0_0`: fix build
-Date: Sat, 09 Sep 2023 07:50:36 +0000
-Message-ID: <254189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.aeson_2_2_0_0: fix build
+Date: Sat, 09 Sep 2023 07:50:37 +0000
+Message-ID: <254189.patch.45b4b07c3d32@nixpkgs.nixlore.dev>
+In-Reply-To: <254189@nixpkgs.nixlore.dev>
+References: <254189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254189/commits/45b4b07c3d322f049d74eb7b2078bbc688dbfaf5
 X-GitHub-Login: peterbecich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/254183
-```
-nix build .#haskellPackages.aeson_2_2_0_0
-```
-succeeds.
-
-## Things done
-
-Addition to `configuration-nix.nix` for this package.
+aeson 2.2.0.0 requires th-abstraction >= 0.5 & < 0.6
 
 Ran
 ```
 ./maintainers/scripts/haskell/regenerate-hackage-packages.sh
 ```
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
+Now this is successful:
+```
+nix build .#haskellPackages.aeson_2_2_0_0
+```
+
+Closes: https://github.com/NixOS/nixpkgs/issues/254183
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254189
-base-commit: 201cabb7379f7ceaca8e5617201ea86f886268b2
+ .../configuration-hackage2nix/transitive-broken.yaml         | 4 ----
+ pkgs/development/haskell-modules/configuration-nix.nix       | 5 +++++
+ pkgs/development/haskell-modules/hackage-packages.nix        | 4 ----
+ 3 files changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index 10340d5afe6c..9267284cee22 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -4015,11 +4015,7 @@ dont-distribute-packages:
+  - temporal-csound
+  - ten-lens
+  - ten-unordered-containers
+- - tensorflow
+- - tensorflow-core-ops
+- - tensorflow-logging
+  - tensorflow-opgen
+- - tensorflow-ops
+  - tensorflow-proto
+  - terminal-text
+  - terrahs
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 6b8e254c3af9..dc06a535e35e 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -893,6 +893,11 @@ self: super: builtins.intersectAttrs super {
+       '';
+     }) (addBuildTool pkgs.buildPackages.makeWrapper super.cut-the-crap);
+ 
++  # aeson 2.2.0.0 requires th-abstraction >= 0.5 & < 0.6
++  aeson_2_2_0_0 = super.aeson_2_2_0_0.overrideScope (hfinal: hprev: {
++    th-abstraction = hfinal.th-abstraction_0_5_0_0;
++  });
++
+   # Compiling the readme throws errors and has no purpose in nixpkgs
+   aeson-gadt-th =
+     disableCabalFlag "build-readme" (doJailbreak super.aeson-gadt-th);
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 3d7bcf49a143..7149e3a909bc 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -288325,7 +288325,6 @@ self: {
+        ];
+        description = "TensorFlow bindings";
+        license = lib.licenses.asl20;
+-       hydraPlatforms = lib.platforms.none;
+      }) {inherit (pkgs) libtensorflow;};
+ 
+   "tensorflow-core-ops" = callPackage
+@@ -288346,7 +288345,6 @@ self: {
+        ];
+        description = "Haskell wrappers for Core Tensorflow Ops";
+        license = lib.licenses.asl20;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "tensorflow-logging" = callPackage
+@@ -288375,7 +288373,6 @@ self: {
+        ];
+        description = "TensorBoard related functionality";
+        license = lib.licenses.asl20;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "tensorflow-mnist" = callPackage
+@@ -288459,7 +288456,6 @@ self: {
+        ];
+        description = "Friendly layer around TensorFlow bindings";
+        license = lib.licenses.asl20;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "tensorflow-proto" = callPackage
