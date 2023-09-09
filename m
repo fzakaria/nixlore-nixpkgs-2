@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "davisrichard437" <davisrichard437@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quakespasm: 0.95.1 -> 0.96.0
-Date: Sat, 09 Sep 2023 04:15:53 +0000
-Message-ID: <254165.patch.010dea902bc2@nixpkgs.nixlore.dev>
-In-Reply-To: <254165@nixpkgs.nixlore.dev>
-References: <254165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.abjad: init at 3.19
+Date: Sat, 09 Sep 2023 04:22:58 +0000
+Message-ID: <254114.rc1320478036@nixpkgs.nixlore.dev>
+In-Reply-To: <254114.rc1320470270@nixpkgs.nixlore.dev>
+References: <254114@nixpkgs.nixlore.dev> <254114.rc1320470270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254165/commits/010dea902bc2cc2ef8a967a219fec6f9a585c18f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254114#discussion_r1320478036
+X-GitHub-Login: davisrichard437
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/quakespasm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/uqbar/default.nix b/pkgs/development/python-modules/uqbar/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "uqbar" ];
+> +
+> +  meta = {
+> +    description = "Tools for creating Sphinx and Graphviz documentation";
+> +    license = lib.licenses.mit;
+> +    homepage = "https://github.com/josiah-wolf-oberholtzer/uqbar";
+> +    changelog = "https://github.com/josiah-wolf-oberholtzer/uqbar/releases";
 
-diff --git a/pkgs/games/quakespasm/default.nix b/pkgs/games/quakespasm/default.nix
-index 51d0528ac933..b9541d1b274e 100644
---- a/pkgs/games/quakespasm/default.nix
-+++ b/pkgs/games/quakespasm/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "quakespasm";
--  version = "0.95.1";
-+  version = "0.96.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/quakespasm/quakespasm-${version}.tar.gz";
--    sha256 = "sha256-hBmEV3s65yQysMiq4zEP4swfCgCCiT5dzZdhg7bSNOI=";
-+    sha256 = "sha256-Sa4lLALB3xpMGVjpKnzGl1OBEJcLOHDcFGEFsO0wwOw=";
-   };
- 
-   sourceRoot = "${pname}-${version}/Quake";
+The latest tag is wrong on the github, what should I plan to do about that?
