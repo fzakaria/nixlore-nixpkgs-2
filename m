@@ -1,91 +1,88 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] noto-fonts-monochrome-emoji: Automatically update metadata
-Date: Sat, 09 Sep 2023 01:52:43 +0000
-Message-ID: <254149.patch.74b1387efa3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] noto-fonts-emoji-monochrome: Validate cached SRI hashes
+Date: Sat, 09 Sep 2023 01:52:44 +0000
+Message-ID: <254149.patch.c5ad070379ef@nixpkgs.nixlore.dev>
 In-Reply-To: <254149@nixpkgs.nixlore.dev>
 References: <254149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254149/commits/74b1387efa3a56bbc701617035e37ef797d2931d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254149/commits/c5ad070379efbc17602151bf14cfb871d5ba4919
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This hedges against a buggy version of the script generating data
+that is then blindly reused even after the bug is fixed.
 ---
- pkgs/data/fonts/noto-fonts/noto-emoji.py | 53 +++++++++++++++++++++++-
- 1 file changed, 51 insertions(+), 2 deletions(-)
+ pkgs/data/fonts/noto-fonts/noto-emoji.py | 31 +++++++++++++++++++++---
+ 1 file changed, 27 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/data/fonts/noto-fonts/noto-emoji.py b/pkgs/data/fonts/noto-fonts/noto-emoji.py
-index 4f8a9b964e25..2fa60120049f 100755
+index 2fa60120049f..31e27d922220 100755
 --- a/pkgs/data/fonts/noto-fonts/noto-emoji.py
 +++ b/pkgs/data/fonts/noto-fonts/noto-emoji.py
-@@ -9,6 +9,20 @@ from urllib import request
- import json
+@@ -3,10 +3,10 @@
+ 
+ from contextlib import contextmanager
+ from pathlib import Path
+-from typing import Iterable
++from typing import Iterable, Optional
+ from urllib import request
+ 
+-import json
++import hashlib, json
  
  
-+def getMetadata(apiKey: str, family: str = "Noto Emoji"):
-+    '''Fetch the Google Fonts metadata for a given family.
+ def getMetadata(apiKey: str, family: str = "Noto Emoji"):
+@@ -37,10 +37,10 @@ def hashUrl(url: str, *, hash: str = 'sha256'):
+ 
+     The `hash` must be an algorithm name `hashlib.new` accepts.
+     '''
+-    import hashlib
+     with request.urlopen(url) as req:
+         return hashlib.new(hash, req.read())
+ 
 +
-+    An API key can be obtained by anyone with a Google account (🚮) from
-+      `https://developers.google.com/fonts/docs/developer_api#APIKey`
+ def sriEncode(h) -> str:
+     '''Encode a hash in the SRI format.
+ 
+@@ -50,6 +50,29 @@ def sriEncode(h) -> str:
+     from base64 import b64encode
+     return f"{h.name}-{b64encode(h.digest()).decode()}"
+ 
++def validateSRI(sri: Optional[str]) -> Optional[str]:
++    '''Decode an SRI hash, return `None` if invalid.
++
++    This is not a full SRI hash parser, hash options aren't supported.
 +    '''
-+    from urllib.parse import urlencode
++    from base64 import b64decode
 +
-+    with request.urlopen(
-+            "https://www.googleapis.com/webfonts/v1/webfonts?" +
-+            urlencode({ 'key': apiKey, 'family': family })
-+    ) as req:
-+        return json.load(req)
++    if sri is None:
++        return None
 +
- def getUrls(metadata) -> Iterable[str]:
-     '''Fetch all files' URLs from Google Fonts' metadata.
- 
-@@ -81,10 +95,45 @@ def atomicFileUpdate(target: Path):
- 
- 
- if __name__ == "__main__":
-+    from os import environ
-+    from urllib.error import HTTPError
-+
-+    environVar = 'GOOGLE_FONTS_TOKEN'
-     currentDir = Path(__file__).parent
-+    metadataPath = currentDir / 'noto-emoji.json'
- 
--    with (currentDir / 'noto-emoji.json').open() as f:
--        metadata = json.load(f)
 +    try:
-+        apiToken = environ[environVar]
-+        metadata = getMetadata(apiToken)
++        hashName, b64 = sri.split('-', 1)
 +
-+    except (KeyError, HTTPError) as exn:
-+        # No API key in the environment, or the query was rejected.
-+        match exn:
-+            case KeyError if exn.args[0] == environVar:
-+                print(f"No '{environVar}' in the environment, "
-+                       "skipping metadata update")
-+            case HTTPError if exn.getcode() == 400:
-+                # Printing the supposed token should be fine, as this is
-+                #  what the API returns on invalid tokens.
-+                print(f"Got HTTP 400 (Bad Request), is this really an API token: '{apiToken}' ?")
-+            case _:
-+                # Unknown error, let's bubble it up
-+                raise
++        h = hashlib.new(hashName)
++        digest = b64decode(b64, validate=True)
++        assert len(digest) == h.digest_size
 +
-+        # In that case just use the existing metadata
-+        with metadataPath.open() as metadataFile:
-+            metadata = json.load(metadataFile)
-+
-+        lastModified = metadata["items"][0]["lastModified"];
-+        print(f"Using metadata from file, last modified {lastModified}")
-+
++    except:
++        return None
 +    else:
-+        # If metadata was successfully fetched, validate and persist it
-+        lastModified = metadata["items"][0]["lastModified"];
-+        print(f"Fetched current metadata, last modified {lastModified}")
-+        with atomicFileUpdate(metadataPath) as metadataFile:
-+            json.dump(metadata, metadataFile, indent = 2)
-+            metadataFile.write("\n")  # Pacify nixpkgs' dumb editor config check
++        return sri
++
++
+ def hashUrls(
+     urls: Iterable[str],
+     knownHashes: dict[str, str] = {},
+@@ -60,7 +83,7 @@ def hashUrls(
+     re-downloading files whose URL have not changed.
+     '''
+     return {
+-        url: knownHashes.get(url) or sriEncode(hashUrl(url))
++        url: validateSRI(knownHashes.get(url)) or sriEncode(hashUrl(url))
+         for url in urls
+     }
  
-     hashPath = currentDir / 'noto-emoji.hashes.json'
-     try:
