@@ -1,15 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jinja2-cli: init at 0.8.2
-Date: Sat, 09 Sep 2023 02:56:25 +0000
-Message-ID: <254140.merged.1694228185@nixpkgs.nixlore.dev>
-In-Reply-To: <254140@nixpkgs.nixlore.dev>
-References: <254140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] denaro: 2023.8.1 -> 2023.9.1
+Date: Sat, 09 Sep 2023 02:56:35 +0000
+Message-ID: <254157.c1712394997@nixpkgs.nixlore.dev>
+In-Reply-To: <254157@nixpkgs.nixlore.dev>
+References: <254157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254140
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254157#issuecomment-1712394997
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52ec2ec847dda5757322022f19467bef398abfc1.
+Result of `nixpkgs-review pr 254157` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- denaro
