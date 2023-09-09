@@ -1,27 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabula-java: build from source
-Date: Sat, 09 Sep 2023 17:58:03 +0000
-Message-ID: <254251.rc1320618987@nixpkgs.nixlore.dev>
-In-Reply-To: <254251.patch.20f87f261889@nixpkgs.nixlore.dev>
-References: <254251@nixpkgs.nixlore.dev> <254251.patch.20f87f261889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 16.3.1 -> 16.3.2
+Date: Sat, 09 Sep 2023 18:00:39 +0000
+Message-ID: <254266.rc1320619458@nixpkgs.nixlore.dev>
+In-Reply-To: <254266.patch.abe4c2d0034f@nixpkgs.nixlore.dev>
+References: <254266@nixpkgs.nixlore.dev> <254266.patch.abe4c2d0034f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254251#discussion_r1320618987
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254266#discussion_r1320619458
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/tabula-java/default.nix b/pkgs/applications/misc/tabula-java/default.nix
-> @@ -1,24 +1,74 @@
-> [...]
-> -    sha256 = "sha256-IWHj//ZZOdfOCBJHnPnKNoYNtWl/f8H6ARYe1AkqB0U=";
-> +  src = fetchFromGitHub {
-> +    owner = "tabulapdf";
-> +    repo = "tabula-java";
-> +    rev = "v${version}";
-> +    hash = "sha256-lg8/diyGhfkUU0w7PEOlxb1WNpJZVDDllxMMsTIU/Cw=";
->    };
-> +  fetchedMavenDeps = stdenv.mkDerivation ({
+> diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+> @@ -24,7 +24,7 @@ let
+>        owner = "gitlab-org";
+>        repo = "gitaly";
+>        rev = "v${version}";
+> -      sha256 = "sha256-Tc7JsGuTF+JK5SLmaQwVbmdSy/Wvm3VNoZqHTyZFd6k=";
+> +      sha256 = "sha256-Q2wXoc4tLJvc0LwSct3cCswOqhUJSVVhoG/uFXeVOB4=";
 
-Can all these be converted to `buildMavenPackage`?
+```suggestion
+      hash = "sha256-Q2wXoc4tLJvc0LwSct3cCswOqhUJSVVhoG/uFXeVOB4=";
+```
