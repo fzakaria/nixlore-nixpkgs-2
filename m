@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vale: 2.28.2 -> 2.28.3
-Date: Sat, 09 Sep 2023 00:50:32 +0000
-Message-ID: <254137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vale: 2.28.2 -> 2.28.3
+Date: Sat, 09 Sep 2023 00:50:33 +0000
+Message-ID: <254137.patch.e7b938742aeb@nixpkgs.nixlore.dev>
+In-Reply-To: <254137@nixpkgs.nixlore.dev>
+References: <254137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254137/commits/e7b938742aebe23c25d097f76001a80f01dd8df0
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,33 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/errata-ai/vale/compare/v2.28.2...v2.28.3
 
 Changelog: https://github.com/errata-ai/vale/releases/tag/v2.28.3
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254137
-base-commit: e009fad56f56b517f51768e2f3eec5c66d507d52
+ pkgs/tools/text/vale/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/text/vale/default.nix b/pkgs/tools/text/vale/default.nix
+index 48508f2e7186..9509d9b79083 100644
+--- a/pkgs/tools/text/vale/default.nix
++++ b/pkgs/tools/text/vale/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   pname = "vale";
+-  version = "2.28.2";
++  version = "2.28.3";
+ 
+   subPackages = [ "cmd/vale" ];
+   outputs = [ "out" "data" ];
+@@ -11,10 +11,10 @@ buildGoModule rec {
+     owner = "errata-ai";
+     repo = "vale";
+     rev = "v${version}";
+-    hash = "sha256-T5CV7IlyZUfl3qUIUaLaisnFJ5fQ0de0KGQvuINx7TY=";
++    hash = "sha256-uRQGTVEueIe7tk0jd25V2MIBBxbWmXLYDu2lCofq/uY=";
+   };
+ 
+-  vendorHash = "sha256-KB1mRWDYejc38tUv316MiGfmq2riNnpEMIUpjgfSasU=";
++  vendorHash = "sha256-YUazrbTeioRV+L6Ku+oJRJzp16WCLPzlAH6F25TT6Dg=";
+ 
+   postInstall = ''
+     mkdir -p $data/share/vale
