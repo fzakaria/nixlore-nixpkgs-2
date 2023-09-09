@@ -1,15 +1,20 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_vikunja-api_0.20.4_=E2=86=92_0.21.0,_vikunj?= =?utf-8?q?a-frontend_0.20.5_=E2=86=92_0.21.0?=
-Date: Sat, 09 Sep 2023 07:39:17 +0000
-Message-ID: <249649.c1712446484@nixpkgs.nixlore.dev>
-In-Reply-To: <249649@nixpkgs.nixlore.dev>
-References: <249649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/93] haskellPackages: update stackage and hackage
+Date: Sat, 09 Sep 2023 09:34:53 +0000
+Message-ID: <249708.c1712469030@nixpkgs.nixlore.dev>
+In-Reply-To: <249708@nixpkgs.nixlore.dev>
+References: <249708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249649#issuecomment-1712446484
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249708#issuecomment-1712469030
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We've changed this again in the code so that now you won't need to generate the swagger docs prior to building. It's not released yet as a stable version so maybe we just skip 0.21.0 and upgrade to 0.22.0 once that's released.
+@raehik @thielema I'm not sure how to help you, but maybe someone from @NixOS/darwin-maintainers would be able to take a look at this.
+
+Let's get ofborg to try building this for us so people can easily see the errors:
+
+@ofborg build haskellPackages.strongweak
+@ofborg build haskellPackages.diagrams-core
