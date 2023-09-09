@@ -1,43 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pokeget-rs: 1.2.0 -> 1.3.0
-Date: Sat, 09 Sep 2023 09:25:28 +0000
-Message-ID: <254206.patch.e4f179cf0435@nixpkgs.nixlore.dev>
-In-Reply-To: <254206@nixpkgs.nixlore.dev>
-References: <254206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `haskellPackages.aeson_2_2_0_0`: fix build
+Date: Sat, 09 Sep 2023 09:31:34 +0000
+Message-ID: <254189.rc1320525531@nixpkgs.nixlore.dev>
+In-Reply-To: <254189@nixpkgs.nixlore.dev>
+References: <254189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254206/commits/e4f179cf0435b995518f74c98f55aece2d5ae461
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254189#discussion_r1320525531
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/pokeget-rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1229,6 +1229,26 @@ self: super: {
+> [...]
+> +
+> +  th-expand-syns = super.th-expand-syns.override {
+> +    th-abstraction = self.th-abstraction_0_5_0_0;
+> +  };
+> +
+> +  bifunctors = super.bifunctors.override {
+> +    th-abstraction = self.th-abstraction_0_5_0_0;
+> +  };
 
-diff --git a/pkgs/tools/misc/pokeget-rs/default.nix b/pkgs/tools/misc/pokeget-rs/default.nix
-index 9185f55d8044..9dcd70219a44 100644
---- a/pkgs/tools/misc/pokeget-rs/default.nix
-+++ b/pkgs/tools/misc/pokeget-rs/default.nix
-@@ -5,17 +5,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "pokeget-rs";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "talwat";
-     repo = "pokeget-rs";
-     rev = version;
--    hash = "sha256-0HWv0o0wmcRomLQul99RjGAF+/qKBK6SGeNOFRTHiCc=";
-+    hash = "sha256-UAkSMdHukwxDzOU/sIOuTazBbD68ORIGAWuwRxoC+EY=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-nsF6rInbM1Eshi2B4AYxkHj+DBrPc2doCtZSeBfs5b0=";
-+  cargoHash = "sha256-A5bDZU/L3G2RWbc3Y6KEQAmLS4RuNSG+ROypxINlwLk=";
- 
-   meta = with lib; {
-     description = "A better rust version of pokeget";
+Since things like `generic-deriving`, `th-lift`, etc already compile using the current version of `th-abstraction`, we shouldn't override the `th-abstraction` version in all of these packages (since that will make them incompatible with any packages _not_ overriding the `th-abstraction` version).
+
+If I understand correctly, your goal with this is to get `spago` compiling correctly, right?
+
+In that case, it would probably be better to throw `th-abstraction` into the `.overrideScope` for `spago` in `pkgs/development/haskell-modules/configuration-nix.nix`.  That way, these changes would only affect spago (and not the rest of the package set).
+
+Also, can you make sure your commit message and PR title matches the format specified in https://github.com/NixOS/nixpkgs/blob/9108a20782535741433c304f6a4376cb8b364b89/CONTRIBUTING.md#commit-conventions?
