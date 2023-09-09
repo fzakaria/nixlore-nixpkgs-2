@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackvoxel: init at 2.5
-Date: Sat, 09 Sep 2023 14:07:54 +0000
-Message-ID: <242445.c1712520235@nixpkgs.nixlore.dev>
-In-Reply-To: <242445@nixpkgs.nixlore.dev>
-References: <242445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karlender: 0.9.2 -> 0.10.3
+Date: Sat, 09 Sep 2023 14:13:38 +0000
+Message-ID: <242295.rc1320574989@nixpkgs.nixlore.dev>
+In-Reply-To: <242295.patch.d3650c779ff8@nixpkgs.nixlore.dev>
+References: <242295@nixpkgs.nixlore.dev> <242295.patch.d3650c779ff8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242445#issuecomment-1712520235
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242295#discussion_r1320574989
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/office/karlender/default.nix b/pkgs/applications/office/karlender/default.nix
+> @@ -6,38 +6,67 @@
+> [...]
+>  , wrapGAppsHook4
+>  , glib
+> +, dbus
+>  , tzdata
+>  }:
+>  
+> +let
+> +  cargo-gra = rustPlatform.buildRustPackage rec {
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1091
+Maybe this package should be added in `all-packages.nix`?
