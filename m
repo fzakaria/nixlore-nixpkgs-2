@@ -1,40 +1,78 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "Gary Guo" <gary@garyguo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresql: default to v15 in 23.11
-Date: Sat, 09 Sep 2023 17:16:33 +0000
-Message-ID: <254268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresql: default to v15 in 23.11
+Date: Sat, 09 Sep 2023 17:16:34 +0000
+Message-ID: <254268.patch.098c158dafa2@nixpkgs.nixlore.dev>
+In-Reply-To: <254268@nixpkgs.nixlore.dev>
+References: <254268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254268/commits/098c158dafa2d2a591a1c69a460c31cbbfd8d96f
 X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Change the default postgres version from 14 to 15 in release 23.11.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254268
-base-commit: 4c24a3a4f0f17dcfbbcb20f1e69040559fbf18a0
+ nixos/doc/manual/release-notes/rl-2311.section.md | 2 ++
+ nixos/modules/services/databases/postgresql.nix   | 3 ++-
+ pkgs/top-level/all-packages.nix                   | 8 ++++----
+ 3 files changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 37225b550691..ef12e4e2134c 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -4,6 +4,8 @@
+ 
+ - FoundationDB now defaults to major version 7.
+ 
++- PostgreSQL now defaults to major version 15.
++
+ - Support for WiFi6 (IEEE 802.11ax) and WPA3-SAE-PK was enabled in the `hostapd` package, along with a significant rework of the hostapd module.
+ 
+ - LXD now supports virtual machine instances to complement the existing container support
+diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+index 0acaf0fd00a6..eb0d72b51864 100644
+--- a/nixos/modules/services/databases/postgresql.nix
++++ b/nixos/modules/services/databases/postgresql.nix
+@@ -451,7 +451,8 @@ in
+ 
+     services.postgresql.package = let
+         mkThrow = ver: throw "postgresql_${ver} was removed, please upgrade your postgresql version.";
+-        base = if versionAtLeast config.system.stateVersion "22.05" then pkgs.postgresql_14
++        base = if versionAtLeast config.system.stateVersion "23.11" then pkgs.postgresql_15
++            else if versionAtLeast config.system.stateVersion "22.05" then pkgs.postgresql_14
+             else if versionAtLeast config.system.stateVersion "21.11" then pkgs.postgresql_13
+             else if versionAtLeast config.system.stateVersion "20.03" then pkgs.postgresql_11
+             else if versionAtLeast config.system.stateVersion "17.09" then mkThrow "9_6"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1636309a6d43..25eb857a8d17 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27300,14 +27300,14 @@ with pkgs;
+     postgresql_15_jit
+     postgresql_16_jit
+   ;
+-  postgresql = postgresql_14.override { this = postgresql; };
+-  postgresql_jit = postgresql_14_jit.override { this = postgresql_jit; };
++  postgresql = postgresql_15.override { this = postgresql; };
++  postgresql_jit = postgresql_15_jit.override { this = postgresql_jit; };
+   postgresqlPackages = recurseIntoAttrs postgresql.pkgs;
+   postgresqlJitPackages = recurseIntoAttrs postgresql_jit.pkgs;
+   postgresql11Packages = recurseIntoAttrs postgresql_11.pkgs;
+   postgresql12Packages = recurseIntoAttrs postgresql_12.pkgs;
+   postgresql13Packages = recurseIntoAttrs postgresql_13.pkgs;
+-  postgresql15Packages = recurseIntoAttrs postgresql_15.pkgs;
++  postgresql14Packages = recurseIntoAttrs postgresql_14.pkgs;
+   postgresql16Packages = recurseIntoAttrs postgresql_16.pkgs;
+   postgresql11JitPackages = recurseIntoAttrs postgresql_11_jit.pkgs;
+   postgresql12JitPackages = recurseIntoAttrs postgresql_12_jit.pkgs;
+@@ -27315,7 +27315,7 @@ with pkgs;
+   postgresql14JitPackages = recurseIntoAttrs postgresql_14_jit.pkgs;
+   postgresql15JitPackages = recurseIntoAttrs postgresql_15_jit.pkgs;
+   postgresql16JitPackages = recurseIntoAttrs postgresql_16_jit.pkgs;
+-  postgresql14Packages = postgresqlPackages;
++  postgresql15Packages = postgresqlPackages;
+ 
+   postgresql_jdbc = callPackage ../development/java-modules/postgresql_jdbc { };
+ 
