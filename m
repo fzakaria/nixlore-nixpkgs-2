@@ -1,379 +1,153 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 67/68] poetry2nix: remove flitBuildHook
-Date: Sat, 09 Sep 2023 23:27:48 +0000
-Message-ID: <254309.patch.175f10a559cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 68/68] python3Packages.flitBuildHook: remove
+Date: Sat, 09 Sep 2023 23:27:49 +0000
+Message-ID: <254309.patch.bdda7b0a5388@nixpkgs.nixlore.dev>
 In-Reply-To: <254309@nixpkgs.nixlore.dev>
 References: <254309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/175f10a559cd9dd65b096b0ea1a776ce4d746b23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/bdda7b0a538857f34a413076e06c3a4353efc70a
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../poetry2nix/known-build-systems.json       |  1 -
- .../poetry2nix/overrides/build-systems.json   | 66 +++++++------------
- 2 files changed, 24 insertions(+), 43 deletions(-)
+ doc/languages-frameworks/python.section.md        |  1 -
+ nixos/doc/manual/release-notes/rl-2311.section.md |  2 ++
+ .../interpreters/python/hooks/default.nix         |  9 ---------
+ .../interpreters/python/hooks/flit-build-hook.sh  | 15 ---------------
+ .../interpreters/python/mk-python-derivation.nix  |  6 +-----
+ .../python/python2/mk-python-derivation.nix       |  6 ++----
+ 6 files changed, 5 insertions(+), 34 deletions(-)
+ delete mode 100644 pkgs/development/interpreters/python/hooks/flit-build-hook.sh
 
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/known-build-systems.json b/pkgs/development/tools/poetry2nix/poetry2nix/known-build-systems.json
-index 10c7b9e4ca4c..201aae3c9209 100644
---- a/pkgs/development/tools/poetry2nix/poetry2nix/known-build-systems.json
-+++ b/pkgs/development/tools/poetry2nix/poetry2nix/known-build-systems.json
-@@ -4,7 +4,6 @@
-     "flit",
-     "flit-core",
-     "pbr",
--    "flitBuildHook",
-     "cython",
-     "hatchling",
-     "hatch-vcs",
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json
-index 176881caeed1..04174d1c4354 100644
---- a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json
-+++ b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json
-@@ -316,7 +316,7 @@
-     "setuptools"
-   ],
-   "aiohttp-remotes": [
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "aiohttp-retry": [
-@@ -348,7 +348,7 @@
-     "setuptools"
-   ],
-   "aiojobs": [
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "aiokafka": [
-@@ -428,7 +428,6 @@
-   ],
-   "aioprocessing": [
-     "flit-core",
--    "flitBuildHook",
-     "setuptools"
-   ],
-   "aiopulse": [
-@@ -476,7 +475,7 @@
-     "setuptools"
-   ],
-   "aiorun": [
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "aiosenseme": [
-@@ -920,7 +919,7 @@
-     "setuptools"
-   ],
-   "argon2-cffi": [
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "argon2-cffi-bindings": [
-@@ -1143,7 +1142,7 @@
-     "setuptools"
-   ],
-   "asyncstdlib": [
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "asynctest": [
-@@ -2014,7 +2013,7 @@
-     "setuptools"
-   ],
-   "bash-kernel": [
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "bashlex": [
-@@ -3297,7 +3296,6 @@
-   ],
-   "confuse": [
-     "flit-core",
--    "flitBuildHook",
-     "setuptools"
-   ],
-   "connect-box": [
-@@ -4859,7 +4857,6 @@
-   ],
-   "ecs-logging": [
-     "flit-core",
--    "flitBuildHook",
-     "setuptools"
-   ],
-   "ed25519": [
-@@ -5162,7 +5159,7 @@
-   "exceptiongroup": [
-     "flit-core",
-     "flit-scm",
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "exchangelib": [
-@@ -5293,7 +5290,7 @@
-     "setuptools"
-   ],
-   "fastapi": [
--    "flitBuildHook",
-+    "flit-core",
-     "hatchling",
-     "setuptools"
-   ],
-@@ -5897,7 +5894,7 @@
-     "setuptools"
-   ],
-   "formbox": [
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "formencode": [
-@@ -6004,7 +6001,7 @@
-     "setuptools"
-   ],
-   "furo": [
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "fuse": [
-@@ -6248,7 +6245,7 @@
-     "setuptools"
-   ],
-   "gidgethub": [
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "gigalixir": [
-@@ -7612,14 +7609,14 @@
-     "setuptools"
-   ],
-   "ipfshttpclient": [
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "iptools": [
-     "setuptools"
-   ],
-   "ipwhl": [
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "ipwhois": [
-@@ -8068,7 +8065,6 @@
-   ],
-   "jupyter-book": [
-     "flit-core",
--    "flitBuildHook",
-     "setuptools"
-   ],
-   "jupyter-c-kernel": [
-@@ -8755,7 +8751,7 @@
-     "setuptools"
-   ],
-   "loca": [
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "localimport": [
-@@ -9166,7 +9162,6 @@
-   ],
-   "mediafile": [
-     "flit-core",
--    "flitBuildHook",
-     "setuptools"
-   ],
-   "mediapy": [
-@@ -9536,7 +9531,6 @@
-   ],
-   "more-itertools": [
-     "flit-core",
--    "flitBuildHook",
-     "setuptools"
-   ],
-   "more-properties": [
-@@ -9830,12 +9824,10 @@
-   ],
-   "myst-nb": [
-     "flit-core",
--    "flitBuildHook",
-     "setuptools"
-   ],
-   "myst-parser": [
-     "flit-core",
--    "flitBuildHook",
-     "setuptools"
-   ],
-   "nad-receiver": [
-@@ -10140,7 +10132,7 @@
-     "setuptools"
-   ],
-   "nkdfu": [
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "nltk": [
-@@ -11239,7 +11231,6 @@
-   ],
-   "pep440": [
-     "flit-core",
--    "flitBuildHook",
-     "setuptools"
-   ],
-   "pep440-version-utils": [
-@@ -11281,7 +11272,6 @@
-   ],
-   "pex": [
-     "flit-core",
--    "flitBuildHook",
-     "setuptools"
-   ],
-   "pexif": [
-@@ -14144,15 +14134,15 @@
-     "setuptools"
-   ],
-   "pytest-celery": [
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "pytest-check": [
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "pytest-cid": [
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "pytest-clarity": [
-@@ -14310,7 +14300,6 @@
-   ],
-   "pytest-param-files": [
-     "flit-core",
--    "flitBuildHook",
-     "setuptools"
-   ],
-   "pytest-profiling": [
-@@ -14332,7 +14321,6 @@
-   ],
-   "pytest-raisin": [
-     "flit-core",
--    "flitBuildHook",
-     "setuptools"
-   ],
-   "pytest-random-order": [
-@@ -16016,7 +16004,7 @@
-     "setuptools"
-   ],
-   "rsskey": [
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "rst2ansi": [
-@@ -16878,7 +16866,7 @@
-     "setuptools"
-   ],
-   "solo-python": [
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "somajo": [
-@@ -17012,19 +17000,17 @@
-   ],
-   "sphinx-design": [
-     "flit-core",
--    "flitBuildHook",
-     "setuptools"
-   ],
-   "sphinx-external-toc": [
-     "flit-core",
--    "flitBuildHook",
-     "setuptools"
-   ],
-   "sphinx-fortran": [
-     "setuptools"
-   ],
-   "sphinx-inline-tabs": [
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "sphinx-jinja": [
-@@ -17042,7 +17028,6 @@
-   ],
-   "sphinx-mdinclude": [
-     "flit-core",
--    "flitBuildHook",
-     "setuptools"
-   ],
-   "sphinx-multitoc-numbering": [
-@@ -17053,7 +17038,6 @@
-   ],
-   "sphinx-pytest": [
-     "flit-core",
--    "flitBuildHook",
-     "setuptools"
-   ],
-   "sphinx-rtd-theme": [
-@@ -17434,7 +17418,7 @@
-     "setuptools"
-   ],
-   "structlog": [
--    "flitBuildHook",
-+    "flit-core",
-     "hatch-fancy-pypi-readme",
-     "hatch-vcs",
-     "hatchling",
-@@ -17952,7 +17936,7 @@
-     "setuptools"
-   ],
-   "threadpoolctl": [
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "threat9-test-bed": [
-@@ -18023,7 +18007,6 @@
-   ],
-   "tinycss2": [
-     "flit-core",
--    "flitBuildHook",
-     "setuptools"
-   ],
-   "tinydb": [
-@@ -18343,7 +18326,7 @@
-     "setuptools"
-   ],
-   "turnt": [
--    "flitBuildHook",
-+    "flit-core",
-     "setuptools"
-   ],
-   "tusker": [
-@@ -19848,7 +19831,6 @@
-   ],
-   "zeversolarlocal": [
-     "flit-core",
--    "flitBuildHook",
-     "setuptools"
-   ],
-   "zfec": [
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index ca0513fbde83..818edff64c24 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -459,7 +459,6 @@ are used in `buildPythonPackage`.
+   with the `eggInstallHook`
+ - `eggBuildHook` to skip building for eggs.
+ - `eggInstallHook` to install eggs.
+-- `flitBuildHook` to build a wheel using `flit`.
+ - `pipBuildHook` to build a wheel using `pip` and PEP 517. Note a build system
+   (e.g. `setuptools` or `flit`) should still be added as `nativeBuildInput`.
+ - `pypaBuildHook` to build a wheel using
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index baf3b4d90220..457311f1fcb8 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -336,4 +336,6 @@ The module update takes care of the new config syntax and the data itself (user
+   can automatically format the root device by setting
+   `virtualisation.fileSystems."/".autoFormat = true;`.
+ 
++- `python3.pkgs.flitBuildHook` has been removed. Use `flit-core` and `format = "pyproject"` instead.
++
+ - The `electron` packages now places its application files in `$out/libexec/electron` instead of `$out/lib/electron`. Packages using electron-builder will fail to build and need to be adjusted by changing `lib` to `libexec`.
+diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
+index 306c33a91fdd..700276e77af1 100644
+--- a/pkgs/development/interpreters/python/hooks/default.nix
++++ b/pkgs/development/interpreters/python/hooks/default.nix
+@@ -45,15 +45,6 @@ in {
+       propagatedBuildInputs = [ ];
+     } ./egg-unpack-hook.sh) {};
+ 
+-  flitBuildHook = callPackage ({ makePythonHook, flit }:
+-    makePythonHook {
+-      name = "flit-build-hook";
+-      propagatedBuildInputs = [ flit ];
+-      substitutions = {
+-        inherit pythonInterpreter;
+-      };
+-    } ./flit-build-hook.sh) {};
+-
+   pipBuildHook = callPackage ({ makePythonHook, pip, wheel }:
+     makePythonHook {
+       name = "pip-build-hook.sh";
+diff --git a/pkgs/development/interpreters/python/hooks/flit-build-hook.sh b/pkgs/development/interpreters/python/hooks/flit-build-hook.sh
+deleted file mode 100644
+index 45893aae00f4..000000000000
+--- a/pkgs/development/interpreters/python/hooks/flit-build-hook.sh
++++ /dev/null
+@@ -1,15 +0,0 @@
+-# Setup hook for flit
+-echo "Sourcing flit-build-hook"
+-
+-flitBuildPhase () {
+-    echo "Executing flitBuildPhase"
+-    runHook preBuild
+-    @pythonInterpreter@ -m flit build --format wheel
+-    runHook postBuild
+-    echo "Finished executing flitBuildPhase"
+-}
+-
+-if [ -z "${dontUseFlitBuild-}" ] && [ -z "${buildPhase-}" ]; then
+-    echo "Using flitBuildPhase"
+-    buildPhase=flitBuildPhase
+-fi
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index e9c783116b60..fbacf6bb2337 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -11,7 +11,6 @@
+ , namePrefix
+ , update-python-libraries
+ , setuptools
+-, flitBuildHook
+ , pypaBuildHook
+ , pypaInstallHook
+ , pythonCatchConflictsHook
+@@ -90,7 +89,6 @@
+ # Several package formats are supported.
+ # "setuptools" : Install a common setuptools/distutils based package. This builds a wheel.
+ # "wheel" : Install from a pre-compiled wheel.
+-# "flit" : Install a flit package. This builds a wheel.
+ # "pyproject": Install a package using a ``pyproject.toml`` file (PEP517). This builds a wheel.
+ # "egg": Install a package from an egg.
+ # "other" : Provide your own buildPhase and installPhase.
+@@ -122,7 +120,7 @@ let
+     else
+       "setuptools";
+ 
+-  withDistOutput = lib.elem format' ["pyproject" "setuptools" "flit" "wheel"];
++  withDistOutput = lib.elem format' ["pyproject" "setuptools" "wheel"];
+ 
+   name_ = name;
+ 
+@@ -222,8 +220,6 @@ let
+       unzip
+     ] ++ lib.optionals (format' == "setuptools") [
+       setuptoolsBuildHook
+-    ] ++ lib.optionals (format' == "flit") [
+-      flitBuildHook
+     ] ++ lib.optionals (format' == "pyproject") [(
+       if isBootstrapPackage then
+         pypaBuildHook.override {
+diff --git a/pkgs/development/interpreters/python/python2/mk-python-derivation.nix b/pkgs/development/interpreters/python/python2/mk-python-derivation.nix
+index e5f9c00b2fb2..d42e4e85c102 100644
+--- a/pkgs/development/interpreters/python/python2/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/python2/mk-python-derivation.nix
+@@ -98,12 +98,10 @@
+ 
+ , ... } @ attrs:
+ 
+-assert lib.assertMsg (format != "flit") "flit is not a supported Python 2 format";
+-
+ let
+   inherit (python) stdenv;
+ 
+-  withDistOutput = lib.elem format ["pyproject" "setuptools" "flit" "wheel"];
++  withDistOutput = lib.elem format ["pyproject" "setuptools" "wheel"];
+ 
+   name_ = name;
+ 
+@@ -171,7 +169,7 @@ let
+     nativeBuildInputs = [
+       python
+       wrapPython
+-      ensureNewerSourcesForZipFilesHook  # move to wheel installer (pip) or builder (setuptools, flit, ...)?
++      ensureNewerSourcesForZipFilesHook  # move to wheel installer (pip) or builder (setuptools, ...)?
+       pythonRemoveTestsDirHook
+     ] ++ lib.optionals catchConflicts [
+       pythonCatchConflictsHook
