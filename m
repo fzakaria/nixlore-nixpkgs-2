@@ -1,46 +1,61 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] denaro: 2023.8.1 -> 2023.9.1
-Date: Sat, 09 Sep 2023 02:43:32 +0000
-Message-ID: <254157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] denaro: 2023.8.1 -> 2023.9.1
+Date: Sat, 09 Sep 2023 02:43:33 +0000
+Message-ID: <254157.patch.331df1911c45@nixpkgs.nixlore.dev>
+In-Reply-To: <254157@nixpkgs.nixlore.dev>
+References: <254157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254157/commits/331df1911c45ed8ce698a6736ae08d00aae7dab0
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-change log: https://github.com/NickvisionApps/Denaro/releases/tag/2023.9.1
-
-diff: https://github.com/NickvisionApps/Denaro/compare/2023.8.1...2023.9.1
-
-updated deps.nix
-added myself as a maintainer of denaro
-tested by opening and logging in
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254157
-base-commit: d3ccd5b6dd5f3602261b7de1f841bbf3fb6e9418
+ pkgs/applications/finance/denaro/default.nix | 6 +++---
+ pkgs/applications/finance/denaro/deps.nix    | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/finance/denaro/default.nix b/pkgs/applications/finance/denaro/default.nix
+index 4339f35efdbc..136b13631632 100644
+--- a/pkgs/applications/finance/denaro/default.nix
++++ b/pkgs/applications/finance/denaro/default.nix
+@@ -14,13 +14,13 @@
+ 
+ buildDotnetModule rec {
+   pname = "denaro";
+-  version = "2023.8.1";
++  version = "2023.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "NickvisionApps";
+     repo = "Denaro";
+     rev = version;
+-    hash = "sha256-wq5dwSgfmEHy38LPjWOE+J+prjIYy2z4Hezq/45Ddjk=";
++    hash = "sha256-WODAdIKCnDaOWmLir1OfYfAUaULwV8yEFMlfyO/cmfE=";
+   };
+ 
+   dotnet-sdk = dotnetCorePackages.sdk_7_0;
+@@ -65,7 +65,7 @@ buildDotnetModule rec {
+     mainProgram = "NickvisionMoney.GNOME";
+     license = licenses.mit;
+     changelog = "https://github.com/nlogozzo/NickvisionMoney/releases/tag/${version}";
+-    maintainers = with maintainers; [ chuangzhu ];
++    maintainers = with maintainers; [ chuangzhu kashw2 ];
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/applications/finance/denaro/deps.nix b/pkgs/applications/finance/denaro/deps.nix
+index 6946d3e2240b..283d036ca30e 100644
+--- a/pkgs/applications/finance/denaro/deps.nix
++++ b/pkgs/applications/finance/denaro/deps.nix
+@@ -37,7 +37,7 @@
+   (fetchNuGet { pname = "Microsoft.NETCore.Targets"; version = "5.0.0"; sha256 = "0z3qyv7qal5irvabc8lmkh58zsl42mrzd1i0sssvzhv4q4kl3cg6"; })
+   (fetchNuGet { pname = "Microsoft.Win32.Primitives"; version = "4.3.0"; sha256 = "0j0c1wj4ndj21zsgivsc24whiya605603kxrbiw6wkfdync464wq"; })
+   (fetchNuGet { pname = "NETStandard.Library"; version = "1.6.1"; sha256 = "1z70wvsx2d847a2cjfii7b83pjfs34q05gb037fdjikv5kbagml8"; })
+-  (fetchNuGet { pname = "Nickvision.Aura"; version = "2023.8.8"; sha256 = "0l8khkg0df26dqra26wl74s73cxidbqw3k5l7jv0579gvkkv9893"; })
++  (fetchNuGet { pname = "Nickvision.Aura"; version = "2023.9.1"; sha256 = "sha256-+6CXO7K/liVUHFPwdBUEUi2r5d5+/cHfoiZ15xURBBg="; })
+   (fetchNuGet { pname = "Nickvision.GirExt"; version = "2023.7.3"; sha256 = "1ahf4mld9khk2gaja30zfcjmhclz2l2nims0q4l7jk2nm9p7rzi9"; })
+   (fetchNuGet { pname = "OfxSharp.NetStandard"; version = "1.0.0"; sha256 = "1v7yw2glyywb4s0y5fw306bzh2vw175bswrhi5crvd92wf93makj"; })
+   (fetchNuGet { pname = "PdfSharpCore"; version = "1.3.56"; sha256 = "0a01b2a14gygh25rq3509rky85331l8808q052br2fzidhb2vc10"; })
