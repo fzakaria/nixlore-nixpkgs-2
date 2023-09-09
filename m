@@ -1,15 +1,25 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka: 26.3.0 -> 26.3.3
-Date: Sat, 09 Sep 2023 21:44:52 +0000
-Message-ID: <254234.merged.1694295892@nixpkgs.nixlore.dev>
-In-Reply-To: <254234@nixpkgs.nixlore.dev>
-References: <254234@nixpkgs.nixlore.dev>
+Subject: Package request: obj2voxel
+Date: Sat, 09 Sep 2023 21:45:22 +0000
+Message-ID: <254298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254234
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254298
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ae83c4e71ef001d1b8afd19b82beacd097fc28f.
+**Project description**
+
+Fast converter of mesh data (OBJ, STL) to various voxel formats (PLY, VOX, XYZRGB, QEF, VL32).
+
+**Metadata**
+
+* homepage URL:
+* source URL: https://github.com/Eisenwave/obj2voxel
+* license: mit
+* platforms: all
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/254298
