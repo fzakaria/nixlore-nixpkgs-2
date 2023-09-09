@@ -1,19 +1,23 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "nmasur" <nmasur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: cargo: Use rustc and cargo built on Build for cross-compiling
-Date: Sun, 03 Sep 2023 09:21:08 +0000
-Message-ID: <176694.r1608462231@nixpkgs.nixlore.dev>
-In-Reply-To: <176694@nixpkgs.nixlore.dev>
-References: <176694@nixpkgs.nixlore.dev>
+Subject: Re: services.prometheus.exporters.nextcloud, with 0.5.1 not able to use nextcloud auth token
+Date: Sat, 09 Sep 2023 21:26:22 +0000
+Message-ID: <176849.c1712642356@nixpkgs.nixlore.dev>
+In-Reply-To: <176849@nixpkgs.nixlore.dev>
+References: <176849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176694#pullrequestreview-1608462231
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176849#issuecomment-1712642356
+X-GitHub-Login: nmasur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@raboof I don't use `tokenFile` in my config, so it's simply left at default (`""`). It seems with this update, I'm now getting this error:
 
-LGTM
+```
+       error: A definition for option `services.prometheus.exporters.nextcloud.tokenFile' is not of type `path'. Defin
+ition values:                                                                                                         
+       - In `/nix/store/ifdk68fj3gv9fyfvkyh2ay88qybh2dd9-source/modules/nixos/services/nextcloud.nix': ""
+```
 
-Reviewed-by: kloenk <kloenk@users.noreply.github.com>
+It seems like both `passwordFile` and `tokenFile` should be `types.nullOr types.path` and check for `null`, rather than the non-path `""`? Otherwise, I think this breaks those of us who just use a `passwordFile`.
