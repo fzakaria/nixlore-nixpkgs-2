@@ -1,15 +1,15 @@
-From: "moonshxne" <moonshxne@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: poetry
-Date: Sat, 09 Sep 2023 13:38:47 +0000
-Message-ID: <253971.c1712514234@nixpkgs.nixlore.dev>
-In-Reply-To: <253971@nixpkgs.nixlore.dev>
-References: <253971@nixpkgs.nixlore.dev>
+Subject: Re: The `libc.so` file of `glibc` is not a shared object.
+Date: Sat, 09 Sep 2023 13:41:14 +0000
+Message-ID: <253889.c1712514751@nixpkgs.nixlore.dev>
+In-Reply-To: <253889@nixpkgs.nixlore.dev>
+References: <253889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253971#issuecomment-1712514234
-X-GitHub-Login: moonshxne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253889#issuecomment-1712514751
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm that I faced the same issue, with essentially identical output, on x86_64-darwin.
+When using `x86_64-unknown-linux-musl` it shouldn't be using any glibc anyways, correct?
