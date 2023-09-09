@@ -1,64 +1,38 @@
-From: "figsoda" <figsoda@pm.me>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] upiano: init at 0.1.2
-Date: Sat, 09 Sep 2023 02:13:09 +0000
-Message-ID: <254153.patch.91ba9e809f55@nixpkgs.nixlore.dev>
-In-Reply-To: <254153@nixpkgs.nixlore.dev>
-References: <254153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes-helmPlugins.helm-cm-push: 0.10.3 -> 0.10.4
+Date: Sat, 09 Sep 2023 02:14:51 +0000
+Message-ID: <254154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254153/commits/91ba9e809f55c12b66d29740963dadc75bb6ffdc
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254154
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/eliasdorneles/upiano
----
- pkgs/by-name/up/upiano/package.nix | 38 ++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/up/upiano/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/up/upiano/package.nix b/pkgs/by-name/up/upiano/package.nix
-new file mode 100644
-index 000000000000..d13ff18bd425
---- /dev/null
-+++ b/pkgs/by-name/up/upiano/package.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "upiano";
-+  version = "0.1.2";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "eliasdorneles";
-+    repo = "upiano";
-+    rev = "v${version}";
-+    hash = "sha256-5WhflvUCjzW4ZJ+PLUTMbKcUnQa3ChkDjl0R5YvjBWk=";
-+    forceFetchGit = true;
-+    fetchLFS = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    python3.pkgs.poetry-core
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    pyfluidsynth
-+    textual
-+  ];
-+
-+  pythonImportsCheck = [ "upiano" ];
-+
-+  meta = with lib; {
-+    description = "A Piano in your terminal";
-+    homepage = "https://github.com/eliasdorneles/upiano";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ figsoda ];
-+    mainProgram = "upiano";
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254154
+base-commit: b89a0c676a402ad91bdfedc71b1ce924e07f5226
