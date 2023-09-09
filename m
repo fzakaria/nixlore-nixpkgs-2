@@ -1,23 +1,17 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] denaro: 2023.8.1 -> 2023.9.1
-Date: Sat, 09 Sep 2023 06:04:25 +0000
-Message-ID: <254157.rc1320492600@nixpkgs.nixlore.dev>
-In-Reply-To: <254157.patch.331df1911c45@nixpkgs.nixlore.dev>
-References: <254157@nixpkgs.nixlore.dev> <254157.patch.331df1911c45@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igv: 2.16.1 -> 2.16.2
+Date: Sat, 09 Sep 2023 06:06:16 +0000
+Message-ID: <254177.r1618567616@nixpkgs.nixlore.dev>
+In-Reply-To: <254177@nixpkgs.nixlore.dev>
+References: <254177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254157#discussion_r1320492600
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254177#pullrequestreview-1618567616
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/finance/denaro/default.nix b/pkgs/applications/finance/denaro/default.nix
-> @@ -1,6 +1,7 @@
->  { lib
->  , buildDotnetModule
->  , fetchFromGitHub
-> +, fetchpatch
+Approved.
 
-```suggestion
-```
+Reviewed-by: mimame <mimame@users.noreply.github.com>
