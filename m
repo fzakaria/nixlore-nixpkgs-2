@@ -1,15 +1,17 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "PsychoDude" <PsychoDude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP pythonPackages.pypdftk: init at 0.4
-Date: Mon, 04 Sep 2023 03:04:37 +0000
-Message-ID: <89941.closed.1693796677@nixpkgs.nixlore.dev>
-In-Reply-To: <89941@nixpkgs.nixlore.dev>
-References: <89941@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox: shared clipboard does not work
+Date: Sat, 09 Sep 2023 09:54:33 +0000
+Message-ID: <89923.c1712472331@nixpkgs.nixlore.dev>
+In-Reply-To: <89923@nixpkgs.nixlore.dev>
+References: <89923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89941
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89923#issuecomment-1712472331
+X-GitHub-Login: PsychoDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Still having this issue, running `VBoxClient-all` works but needs to be ran after every reboot
+
+running 23.05
