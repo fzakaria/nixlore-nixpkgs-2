@@ -1,76 +1,42 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shadow: 4.13 -> 4.14.0
-Date: Sat, 09 Sep 2023 01:21:44 +0000
-Message-ID: <254143.patch.dde4c871e1d3@nixpkgs.nixlore.dev>
-In-Reply-To: <254143@nixpkgs.nixlore.dev>
-References: <254143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swc: 0.91.68 -> 0.91.69
+Date: Sat, 09 Sep 2023 01:23:53 +0000
+Message-ID: <254144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254143/commits/dde4c871e1d39b7eac25a69e427ab8c050b35fb1
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254144
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/shadow-maint/shadow/releases/tag/4.14.0
----
- pkgs/os-specific/linux/shadow/default.nix | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/shadow/default.nix b/pkgs/os-specific/linux/shadow/default.nix
-index f0e2c281aa56..746f9b17a698 100644
---- a/pkgs/os-specific/linux/shadow/default.nix
-+++ b/pkgs/os-specific/linux/shadow/default.nix
-@@ -1,9 +1,9 @@
- { lib, stdenv, fetchFromGitHub
--, runtimeShell, nixosTests, fetchpatch
-+, runtimeShell, nixosTests
- , autoreconfHook, bison, flex
- , docbook_xml_dtd_45, docbook_xsl
--, itstool , libxml2, libxslt
--, libxcrypt
-+, itstool, libbsd, libxml2, libxslt
-+, libxcrypt, pkg-config
- , glibcCross ? null
- , pam ? null
- , withTcb ? lib.meta.availableOn stdenv.hostPlatform tcb, tcb
-@@ -17,13 +17,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "shadow";
--  version = "4.13";
-+  version = "4.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "shadow-maint";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-L54DhdBYthfB9436t/XWXiqKhW7rfd0GLS7pYGB32rA=";
-+    hash = "sha256-zopJevCv7ot8RLp/rSQGKO05eF4FjkLaOEMo9aq9Afo=";
-   };
- 
-   outputs = [ "out" "su" "dev" "man" ];
-@@ -34,9 +34,10 @@ stdenv.mkDerivation rec {
-     autoreconfHook bison flex
-     docbook_xml_dtd_45 docbook_xsl
-     itstool libxml2 libxslt
-+    pkg-config
-   ];
- 
--  buildInputs = [ libxcrypt ]
-+  buildInputs = [ libbsd libxcrypt ]
-     ++ lib.optional (pam != null && stdenv.isLinux) pam
-     ++ lib.optional withTcb tcb;
- 
-@@ -46,11 +47,6 @@ stdenv.mkDerivation rec {
-     ./respect-xml-catalog-files-var.patch
-     ./runtime-shell.patch
-     ./fix-install-with-tcb.patch
--    # Fix HAVE_SHADOWGRP configure check
--    (fetchpatch {
--      url = "https://github.com/shadow-maint/shadow/commit/a281f241b592aec636d1b93a99e764499d68c7ef.patch";
--      sha256 = "sha256-GJWg/8ggTnrbIgjI+HYa26DdVbjTHTk/IHhy7GU9G5w=";
--    })
-   ];
- 
-   # The nix daemon often forbids even creating set[ug]id files.
+change log: https://github.com/swc-project/swc/releases/tag/v1.3.83
+
+diff: https://github.com/swc-project/swc/compare/v1.3.82...v1.3.83
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254144
+base-commit: f413d2f7d0c1cfcaa93a0fcbdff0d7efc9f9947f
