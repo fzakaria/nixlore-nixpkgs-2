@@ -1,40 +1,43 @@
-From: "danielrolls" <danielrolls@users.noreply.github.com>
+From: "Daniel Rolls" <daniel.rolls.27@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.byte-count-reader: add maintainer
-Date: Sat, 09 Sep 2023 13:04:32 +0000
-Message-ID: <254236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.byte-count-reader: add maintainer
+Date: Sat, 09 Sep 2023 13:04:33 +0000
+Message-ID: <254236.patch.5f714e9c4738@nixpkgs.nixlore.dev>
+In-Reply-To: <254236@nixpkgs.nixlore.dev>
+References: <254236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254236/commits/5f714e9c4738093efa0d66bed995fcbc0b8915d0
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is my Hackage module so I feel I should be responsible for it on nixpkgs
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254236
-base-commit: aea6b4e90e9fce9f66f739b2f4b48e3826d94ee5
+ .../haskell-modules/configuration-hackage2nix/main.yaml          | 1 +
+ pkgs/development/haskell-modules/hackage-packages.nix            | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index bc319449dc6b..1c9fcc0caf59 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -169,6 +169,7 @@ package-maintainers:
+     - patat
+     - svgcairo
+   danielrolls:
++    - byte-count-reader
+     - shellify
+   domenkozar:
+     - cachix
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 2bb5dc999974..7de128b98278 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -54708,6 +54708,7 @@ self: {
+        ];
+        description = "Read strings describing a number of bytes like 2Kb and 0.5 MiB";
+        license = lib.licenses.gpl3Only;
++       maintainers = [ lib.maintainers.danielrolls ];
+      }) {};
+ 
+   "byte-order" = callPackage
