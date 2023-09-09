@@ -1,25 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perldevel: add throwing alias
-Date: Sat, 09 Sep 2023 13:06:52 +0000
-Message-ID: <254232.rc1320561099@nixpkgs.nixlore.dev>
-In-Reply-To: <254232.patch.c8883bd0b785@nixpkgs.nixlore.dev>
-References: <254232@nixpkgs.nixlore.dev> <254232.patch.c8883bd0b785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pick-colour-picker: unstable-2021-01-19 -> unstable-2022-05-08
+Date: Sat, 09 Sep 2023 13:08:12 +0000
+Message-ID: <254133.r1618633852@nixpkgs.nixlore.dev>
+In-Reply-To: <254133@nixpkgs.nixlore.dev>
+References: <254133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254232#discussion_r1320561099
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254133#pullrequestreview-1618633852
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1305,6 +1305,8 @@ mapAliases ({
->    percona-server = percona-server56; # Added 2022-11-01
->    percona-server56 = throw "'percona-server56' has been dropped due to lack of maintenance, no upstream support and security issues"; # Added 2022-11-01
->    percona-xtrabackup_2_4 = throw "'percona-xtrabackup_2_4' has been renamed to/replaced by 'percona-xtrabackup'"; # Added 2022-12-23
-> +  perldevel = throw "'perldevel' has been dropped due to lack up updates, use 'perl' instead";
+Approved.
 
-```suggestion
-  perldevel = throw "'perldevel' has been dropped due to lack of updates in nixpkgs, use 'perl' instead";
-```
-or maybe phrase it like "lack of maintainer time"
+Diff: https://github.com/stuartlangridge/ColourPicker/compare/dec8f144918aa7964aaf86a346161beb7e997f09...e3e4c2bcec5d7285425582b92bb564c74be2cf77
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
