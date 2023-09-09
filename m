@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geogebra: Fix 3D view
-Date: Sat, 09 Sep 2023 14:17:57 +0000
-Message-ID: <248386.c1712522307@nixpkgs.nixlore.dev>
-In-Reply-To: <248386@nixpkgs.nixlore.dev>
-References: <248386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wstunnel: correct listen option
+Date: Sat, 09 Sep 2023 16:45:45 +0000
+Message-ID: <248502.merged.1694277945@nixpkgs.nixlore.dev>
+In-Reply-To: <248502@nixpkgs.nixlore.dev>
+References: <248502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248386#issuecomment-1712522307
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248502
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2641
+Merged into master as df123af8b8836fff8eb316d2be3b30c91d237fa4.
