@@ -1,17 +1,19 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No SoapySDR input in SDRangel
-Date: Sat, 09 Sep 2023 20:07:49 +0000
-Message-ID: <254052.c1712591281@nixpkgs.nixlore.dev>
-In-Reply-To: <254052@nixpkgs.nixlore.dev>
-References: <254052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trimmomatic: init at 0.39
+Date: Sat, 09 Sep 2023 20:08:32 +0000
+Message-ID: <253909.r1618683005@nixpkgs.nixlore.dev>
+In-Reply-To: <253909@nixpkgs.nixlore.dev>
+References: <253909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254052#issuecomment-1712591281
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253909#pullrequestreview-1618683005
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@suhr I have added optional(Not by default because it is unfree) sdrplay support in https://github.com/NixOS/nixpkgs/pull/254283, can you test that it works for you?
+Changes requested.
 
-> I definitely want soapy since sdrangel does not support sdrplay without it.
+I built it locally, ran a simple `-version` and it worked fine.
+
+About the commits, follow the [guide](https://github.com/atorres1985-contrib/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions).
