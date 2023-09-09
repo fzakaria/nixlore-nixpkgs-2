@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchurl: validate input hashes
-Date: Fri, 08 Sep 2023 22:55:19 +0000
-Message-ID: <252343.merged.1694213719@nixpkgs.nixlore.dev>
-In-Reply-To: <252343@nixpkgs.nixlore.dev>
-References: <252343@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_resholve_API:_Can=E2=80=99t_write_keep_directive_with_absol?= =?utf-8?q?ute_Nix-store_path?=
+Date: Sat, 09 Sep 2023 11:17:52 +0000
+Message-ID: <252360.closed.1694258272@nixpkgs.nixlore.dev>
+In-Reply-To: <252360@nixpkgs.nixlore.dev>
+References: <252360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252343
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252360
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 614640665323e75dfa0299152a04352b6e7d7dda.
+Closed.
