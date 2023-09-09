@@ -1,85 +1,101 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] waf: prefix all setup-hook variables with `waf`
-Date: Sat, 09 Sep 2023 06:28:41 +0000
-Message-ID: <254182.patch.b3a1dd846972@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] doc/hooks/waf.section.md: update
+Date: Sat, 09 Sep 2023 06:28:42 +0000
+Message-ID: <254182.patch.83b98f9b352d@nixpkgs.nixlore.dev>
 In-Reply-To: <254182@nixpkgs.nixlore.dev>
 References: <254182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254182/commits/b3a1dd846972cd27fe3a3d27db91a14f2ecaa7ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254182/commits/83b98f9b352d9b84da2b1d4a2ec95cbce694388c
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Standardizing the behaviour of commit a79a8f29bc509b2d51158846c9562e64e1239b4c.
+- Reword and reorganize sections
 ---
- .../tools/build-managers/waf/hook.nix          |  2 +-
- .../tools/build-managers/waf/setup-hook.sh     | 18 +++++++++---------
- 2 files changed, 10 insertions(+), 10 deletions(-)
+ doc/hooks/waf.section.md | 49 ++++++++++++++++++++++++----------------
+ 1 file changed, 30 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/waf/hook.nix b/pkgs/development/tools/build-managers/waf/hook.nix
-index 7282ed9ebf97..ac497d227831 100644
---- a/pkgs/development/tools/build-managers/waf/hook.nix
-+++ b/pkgs/development/tools/build-managers/waf/hook.nix
-@@ -13,7 +13,7 @@ makeSetupHook {
-     # waf is not inserted into propagatedBuildInputs, rather it is inserted
-     # directly
-     inherit waf;
--    crossFlags = lib.optionalString (stdenv.hostPlatform.system != stdenv.targetPlatform.system)
-+    wafCrossFlags = lib.optionalString (stdenv.hostPlatform.system != stdenv.targetPlatform.system)
-       ''--cross-compile "--cross-execute=${stdenv.targetPlatform.emulator pkgs}"'';
-   };
+diff --git a/doc/hooks/waf.section.md b/doc/hooks/waf.section.md
+index 5e79b8bb3066..a7ebaeb13a50 100644
+--- a/doc/hooks/waf.section.md
++++ b/doc/hooks/waf.section.md
+@@ -1,47 +1,58 @@
+-# waf.hook {#wafhook}
++# wafHook {#wafHook}
  
-diff --git a/pkgs/development/tools/build-managers/waf/setup-hook.sh b/pkgs/development/tools/build-managers/waf/setup-hook.sh
-index 2593b0a9d808..d3e2bf97e682 100644
---- a/pkgs/development/tools/build-managers/waf/setup-hook.sh
-+++ b/pkgs/development/tools/build-managers/waf/setup-hook.sh
-@@ -19,14 +19,14 @@ wafConfigurePhase() {
-     local flagsArray=(
-         $prefixFlag
-         $wafConfigureFlags "${wafConfigureFlagsArray[@]}"
--        ${configureTargets:-configure}
-+        ${wafConfigureTargets:-configure}
-     )
+ [Waf](https://waf.io) is a Python-based software building system.
  
-     if [ -z "${dontAddWafCrossFlags:-}" ]; then
--        flagsArray+=(@crossFlags@)
-+        flagsArray+=(@wafCrossFlags@)
-     fi
+-In Nixpkgs, `waf.hook` overrides the default configure, build, and install phases.
++In Nixpkgs, `wafHook` overrides the default configure, build, and install phases.
  
--    echoCmd 'configure flags' "${flagsArray[@]}"
-+    echoCmd 'waf configure flags' "${flagsArray[@]}"
-     python "$wafPath" "${flagsArray[@]}"
+-## Variables controlling waf.hook {#variablesControllingWafHook}
++## Variables controlling wafHook {#variablesControllingWafHook}
  
-     if ! [[ -v enableParallelBuilding ]]; then
-@@ -51,11 +51,11 @@ wafBuildPhase () {
-     local flagsArray=(
-       ${enableParallelBuilding:+-j ${NIX_BUILD_CORES}}
-       $wafFlags ${wafFlagsArray[@]}
--      $buildFlags ${buildFlagsArray[@]}
--      ${buildTargets:-build}
-+      $wafBuildFlags ${wafBuildFlagsArray[@]}
-+      ${wafBuildTargets:-build}
-     )
+-### `wafPath` {#wafPath}
++### `wafHook` Exclusive Variables {#wafHookExclusiveVariables}
++
++The variables below are exclusive of `wafHook`.
++
++#### `wafPath` {#wafPath}
  
--    echoCmd 'build flags' "${flagsArray[@]}"
-+    echoCmd 'waf build flags' "${flagsArray[@]}"
-     python "$wafPath" "${flagsArray[@]}"
+ Location of the `waf` tool. It defaults to `./waf`, to honor software projects that include it directly inside their source trees.
  
-     runHook postBuild
-@@ -71,11 +71,11 @@ wafInstallPhase() {
-     local flagsArray=(
-         ${enableParallelInstalling:+-j ${NIX_BUILD_CORES}}
-         $wafFlags ${wafFlagsArray[@]}
--        $installFlags ${installFlagsArray[@]}
--        ${installTargets:-install}
-+        $wafInstallFlags ${wafInstallFlagsArray[@]}
-+        ${wafInstallTargets:-install}
-     )
+-If `wafPath` doesn't exist, then `waf.hook` will copy the `waf` provided from Nixpkgs to it.
++If `wafPath` doesn't exist, then `wafHook` will copy the `waf` provided from Nixpkgs to it.
  
--    echoCmd 'install flags' "${flagsArray[@]}"
-+    echoCmd 'waf install flags' "${flagsArray[@]}"
-     python "$wafPath" "${flagsArray[@]}"
+-### `wafFlags` {#wafFlags}
++#### `wafFlags` {#wafFlags}
  
-     runHook postInstall
+-Controls the flags passed to waf tool during build and install phases. For settings specific to build or install phases, use `buildFlags` or `installFlags` respectively.
++Controls the flags passed to waf tool during build and install phases. For settings specific to build or install phases, use `wafBuildFlags` or `wafInstallFlags` respectively.
+ 
+-### `dontAddWafCrossFlags` {#dontAddWafCrossFlags}
++#### `dontAddWafCrossFlags` {#dontAddWafCrossFlags}
+ 
+ When set to `true`, don't add cross compilation flags during configure phase.
+ 
+-### `dontUseWafConfigure` {#dontUseWafConfigure}
++#### `dontUseWafConfigure` {#dontUseWafConfigure}
+ 
+ When set to true, don't use the predefined `wafConfigurePhase`.
+ 
+-### `dontUseWafBuild` {#dontUseWafBuild}
++#### `dontUseWafBuild` {#dontUseWafBuild}
+ 
+ When set to true, don't use the predefined `wafBuildPhase`.
+ 
+-### `dontUseWafInstall` {#dontUseWafInstall}
++#### `dontUseWafInstall` {#dontUseWafInstall}
+ 
+ When set to true, don't use the predefined `wafInstallPhase`.
+ 
+-### Variables honored by waf.hook {#variablesHonoredByWafHook}
++### Similar variables {#similarVariables}
++
++The following variables are similar to their `stdenv.mkDerivation` counterparts.
++
++| `wafHook` Variable    | `stdenv.mkDerivation` Counterpart |
++|-----------------------|-----------------------------------|
++| `wafConfigureFlags`   | `configureFlags`                  |
++| `wafConfigureTargets` | `configureTargets`                |
++| `wafBuildFlags`       | `buildFlags`                      |
++| `wafBuildTargets`     | `buildTargets`                    |
++| `wafInstallFlags`     | `installFlags`                    |
++| `wafInstallTargets`   | `installTargets`                  |
++
++### Honored variables {#honoredVariables}
+ 
+-The following variables commonly used by `stdenv.mkDerivation` are also honored by `waf.hook`.
++The following variables commonly used by `stdenv.mkDerivation` are honored by `wafHook`.
+ 
+ - `prefixKey`
+-- `configureFlags`
+-- `configureTargets`
+ - `enableParallelBuilding`
+ - `enableParallelInstalling`
+-- `buildFlags`
+-- `buildTargets`
+-- `installFlags`
+-- `installTargets`
