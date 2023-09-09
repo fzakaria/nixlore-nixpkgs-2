@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.django-admin-sortable2: 2.1.8 -> 2.1.9
-Date: Sat, 09 Sep 2023 13:03:19 +0000
-Message-ID: <254148.merged.1694264599@nixpkgs.nixlore.dev>
-In-Reply-To: <254148@nixpkgs.nixlore.dev>
-References: <254148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.proxy-db: init at 0.3.1
+Date: Sat, 09 Sep 2023 13:03:59 +0000
+Message-ID: <254095.merged.1694264639@nixpkgs.nixlore.dev>
+In-Reply-To: <254095@nixpkgs.nixlore.dev>
+References: <254095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254148
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254095
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bf8493b73e0d3be2e9e0600e6eb5938339f74dc.
+Merged into master as 72d730f2dc25f9defd9cdac19ebf5dfe7179a3fd.
