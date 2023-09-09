@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-frog: 1.3.0 -> 1.4.1
-Date: Sat, 09 Sep 2023 13:33:11 +0000
-Message-ID: <250656.closed.1694266391@nixpkgs.nixlore.dev>
-In-Reply-To: <250656@nixpkgs.nixlore.dev>
-References: <250656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pydiscovergy: init at 2.0.3
+Date: Sat, 09 Sep 2023 14:00:04 +0000
+Message-ID: <251007.merged.1694268004@nixpkgs.nixlore.dev>
+In-Reply-To: <251007@nixpkgs.nixlore.dev>
+References: <251007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250656
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251007
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 21eefc0c426c20990955884e49db5f72c102ff49.
