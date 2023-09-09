@@ -1,44 +1,39 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swc: 0.91.68 -> 0.91.69
-Date: Sat, 09 Sep 2023 01:23:54 +0000
-Message-ID: <254144.patch.d53bc44bf8cd@nixpkgs.nixlore.dev>
-In-Reply-To: <254144@nixpkgs.nixlore.dev>
-References: <254144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] circt: 1.53.0 -> 1.54.0
+Date: Sat, 09 Sep 2023 01:29:02 +0000
+Message-ID: <254145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254144/commits/d53bc44bf8cd28409a1d7aa1cb21f47447c34547
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254145
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/swc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
+update circt to 1.54.0 and added a update script.
 
-diff --git a/pkgs/development/tools/swc/default.nix b/pkgs/development/tools/swc/default.nix
-index b71594de7224..afb4ad5d5899 100644
---- a/pkgs/development/tools/swc/default.nix
-+++ b/pkgs/development/tools/swc/default.nix
-@@ -5,7 +5,7 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "swc";
--  version = "0.91.68";
-+  version = "0.91.69";
- 
-   env = {
-     # swc depends on nightly features
-@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage rec {
-   src = fetchCrate {
-     pname = "swc_cli";
-     inherit version;
--    sha256 = "sha256-SLVXh+8oBcq/pKHB5mMLPOR4J3Xlns5eNs8mo2qh/30=";
-+    sha256 = "sha256-8zbxE1qkEWeSYt2L5PElZeJPRuK4Yiooy8xDmCD/PYw=";
-   };
- 
--  cargoSha256 = "sha256-nYMy4OtzNymzan/xZ6Ekx9QL+6AOtciI+sLl4f2Owy0=";
-+  cargoSha256 = "sha256-kRsRUOvDMRci3bN5NfhiLCWojNkSuLz3K4BfKfGYc7g=";
- 
-   buildFeatures = [ "swc_core/plugin_transform_host_native" ];
- 
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254145
+base-commit: b89a0c676a402ad91bdfedc71b1ce924e07f5226
