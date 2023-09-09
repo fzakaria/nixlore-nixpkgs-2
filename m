@@ -1,15 +1,17 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.baycomp: 1.0.2 -> 1.0.3
-Date: Sat, 09 Sep 2023 04:09:07 +0000
-Message-ID: <254090.merged.1694232547@nixpkgs.nixlore.dev>
-In-Reply-To: <254090@nixpkgs.nixlore.dev>
-References: <254090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.django-celery-results: 2.4.0 -> 2.5.1
+Date: Sat, 09 Sep 2023 04:10:21 +0000
+Message-ID: <254079.r1618557573@nixpkgs.nixlore.dev>
+In-Reply-To: <254079@nixpkgs.nixlore.dev>
+References: <254079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254079#pullrequestreview-1618557573
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3801ff38052fde06b3226d523cd77b3d5ff5f084.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
