@@ -1,39 +1,40 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] dig: fix nix run usage
-Date: Sat, 09 Sep 2023 06:51:55 +0000
-Message-ID: <254184.patch.e3219d175caa@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] yewtube: 2.10.4 -> 2.10.5
+Date: Sat, 09 Sep 2023 06:51:56 +0000
+Message-ID: <254184.patch.ab2713a13262@nixpkgs.nixlore.dev>
 In-Reply-To: <254184@nixpkgs.nixlore.dev>
 References: <254184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254184/commits/e3219d175caae92b7c457ea27f1b01cf4a227759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254184/commits/ab2713a1326292dbca83fdb35cf045054e13d711
 X-GitHub-Login: ivandimitrov8080
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix run .#dig -- nixos.org
-I think it's nice, given that we have the `dig` attribute already.
-
-(cherry picked from commit 259a2d5108fb984e2bec0934b3a41f2dfd9ba453)
+Diff: https://github.com/mps-youtube/yewtube/compare/refs/tags/v2.10.4...v2.10.5
+(cherry picked from commit 437d20694c0af4e9c24be3a2eda4edb5f9b34661)
 ---
- pkgs/top-level/all-packages.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/yewtube/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 50cff0a1011f..b04133c4df57 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25222,7 +25222,11 @@ with pkgs;
+diff --git a/pkgs/applications/misc/yewtube/default.nix b/pkgs/applications/misc/yewtube/default.nix
+index b6dfbafb1cdf..14f50e3be290 100644
+--- a/pkgs/applications/misc/yewtube/default.nix
++++ b/pkgs/applications/misc/yewtube/default.nix
+@@ -2,13 +2,13 @@
  
-   bind = callPackage ../servers/dns/bind { };
-   dnsutils = bind.dnsutils;
--  dig = bind.dnsutils;
-+  dig = bind.dnsutils // {
-+    meta = bind.dnsutils.meta // {
-+      mainProgram = "dig";
-+    };
-+  };
+ python3Packages.buildPythonApplication rec {
+   pname = "yewtube";
+-  version = "2.10.4";
++  version = "2.10.5";
  
-   bird = callPackage ../servers/bird { };
+   src = fetchFromGitHub {
+     owner = "mps-youtube";
+     repo = "yewtube";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-v0ePyY+7GUlnv1WLKn7GuIv+A2QdXObRnTyMkk5hI1U=";
++    hash = "sha256-a7ySRHSRHmQePaVV7HnCk8QsiAQfN4nCVRdamPMUHGo=";
+   };
  
+   postPatch = ''
