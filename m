@@ -1,47 +1,42 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/68] python3Packages.looseversion: switch to pypaBuildHook
-Date: Sat, 09 Sep 2023 23:27:04 +0000
-Message-ID: <254309.patch.215bfa6c370f@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/68] python3Packages.mdformat-admon: switch to pypaBuildHook
+Date: Sat, 09 Sep 2023 23:27:05 +0000
+Message-ID: <254309.patch.a6bfb7870aad@nixpkgs.nixlore.dev>
 In-Reply-To: <254309@nixpkgs.nixlore.dev>
 References: <254309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/215bfa6c370f93a2a0cd901878573c2ab151a6d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309/commits/a6bfb7870aad0a540efafe873b7c73474fb6d0d1
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/looseversion/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/mdformat-admon/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/looseversion/default.nix b/pkgs/development/python-modules/looseversion/default.nix
-index 19b5d10ca0e1..b16fd1a572d2 100644
---- a/pkgs/development/python-modules/looseversion/default.nix
-+++ b/pkgs/development/python-modules/looseversion/default.nix
-@@ -2,18 +2,23 @@
- , buildPythonPackage
- , fetchPypi
- , pytestCheckHook
-+, hatchling
- }:
- 
- buildPythonPackage rec {
-   pname = "looseversion";
-   version = "1.3.0";
+diff --git a/pkgs/development/python-modules/mdformat-admon/default.nix b/pkgs/development/python-modules/mdformat-admon/default.nix
+index 1d285d89c70b..a7fd0f940373 100644
+--- a/pkgs/development/python-modules/mdformat-admon/default.nix
++++ b/pkgs/development/python-modules/mdformat-admon/default.nix
+@@ -24,7 +24,7 @@ let
+ in python.pkgs.buildPythonPackage rec {
+   pname = "mdformat-admon";
+   version = "1.0.2";
 -  format = "flit";
 +  format = "pyproject";
  
-   src = fetchPypi {
-     inherit version pname;
-     sha256 = "sha256-695l8/a7lTGoEBbG/vPrlaYRga3Ee3+UnpwOpHkRZp4=";
+   disabled = pythonOlder "3.7";
+ 
+@@ -35,6 +35,10 @@ in python.pkgs.buildPythonPackage rec {
+     hash = "sha256-33Q3Re/axnoOHZ9XYA32mmK+efsSelJXW8sD7C1M/jU=";
    };
  
-+  nativeBuildInputs = [
-+    hatchling
++  nativeBuildInputs = with python.pkgs; [
++    flit-core
 +  ];
 +
-   nativeCheckInputs = [
-     pytestCheckHook
+   buildInputs = with python.pkgs; [
+     mdformat
    ];
