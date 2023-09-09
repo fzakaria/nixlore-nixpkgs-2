@@ -1,62 +1,33 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "stiglers-eponym" <stiglers-eponym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.librosa: 0.10.0 -> 0.10.1
-Date: Sat, 09 Sep 2023 06:11:42 +0000
-Message-ID: <254179.patch.14de6e96a3c8@nixpkgs.nixlore.dev>
-In-Reply-To: <254179@nixpkgs.nixlore.dev>
-References: <254179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beamerpresenter: 0.2.3 -> 0.2.4
+Date: Sat, 09 Sep 2023 06:16:52 +0000
+Message-ID: <254116.rc1320494585@nixpkgs.nixlore.dev>
+In-Reply-To: <254116.rc1320439644@nixpkgs.nixlore.dev>
+References: <254116@nixpkgs.nixlore.dev> <254116.rc1320439644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254179/commits/14de6e96a3c803cad3941bdd0db1f49643292e3d
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254116#discussion_r1320494585
+X-GitHub-Login: stiglers-eponym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/librosa/librosa/compare/refs/tags/0.10.0...0.10.1
+> diff --git a/pkgs/applications/office/beamerpresenter/default.nix b/pkgs/applications/office/beamerpresenter/default.nix
+> @@ -27,13 +28,13 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "stiglers-eponym";
+>      repo = "BeamerPresenter";
+> -    rev = "dd41a00b3c6c8b881fa62945165c965634df66f0";
+> -    sha256 = "11yj1zl8hdnqbynkbyzg8kwyx1jl8c87x8f8qyllpk0s6cg304d0";
+> +    rev = "v${version}";
+> +    sha256 = "1zypzmkiwc14b9224nr37y7wviasirmwhfmifb7q1b33877g41ji";
 
-Changelog: https://github.com/librosa/librosa/releases/tag/0.10.1
----
- .../development/python-modules/librosa/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/development/python-modules/librosa/default.nix b/pkgs/development/python-modules/librosa/default.nix
-index 03cdeea14e51..193bbf59226c 100644
---- a/pkgs/development/python-modules/librosa/default.nix
-+++ b/pkgs/development/python-modules/librosa/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, fetchpatch
- 
- # build-system
- , setuptools
-@@ -33,7 +32,7 @@
- 
- buildPythonPackage rec {
-   pname = "librosa";
--  version = "0.10.0";
-+  version = "0.10.1";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-@@ -41,18 +40,9 @@ buildPythonPackage rec {
-     repo = "librosa";
-     rev = "refs/tags/${version}";
-     fetchSubmodules = true; # for test data
--    hash = "sha256-MXzPIcbG8b1JwhEyAZG4DRObGaHq+ipVHMrZCzaxLdE=";
-+    hash = "sha256-zbmU87hI9A1CVcBZ/5FU8z0t6SS4jfJk9bj9kLe/EHI=";
-   };
- 
--  patches = [
--    # https://github.com/librosa/librosa/pull/1731
--    (fetchpatch {
--      name = "support-scipy-1.11.patch";
--      url = "https://github.com/librosa/librosa/commit/12dee8eabed7df14c5622b52c05393ddfeb11f4b.patch";
--      hash = "sha256-JxTXU0Mc+QYpsafjoGLaIccD7EdCYJvIVianeosYpw4=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     setuptools
-   ];
+I'm not so familiar with Nix, but should it be
+```
+hash = "sha256-UQbyzkFjrIDPcrE6yGuOWsXNjz8jWyJEWiQwHmf91/8="
+```
+?
+With your suggested changes I get this error:
+error: hash '1zypzmkiwc14b9224nr37y7wviasirmwhfmifb7q1b33877g41ji' does not include a type, nor is the type otherwise known from context
