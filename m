@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: numpy-quaternion
-Date: Wed, 06 Sep 2023 16:20:12 +0000
-Message-ID: <225790.closed.1694017212@nixpkgs.nixlore.dev>
-In-Reply-To: <225790@nixpkgs.nixlore.dev>
-References: <225790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/i2pd: refactor with freeformed submodule (RFC42)
+Date: Sat, 09 Sep 2023 13:05:45 +0000
+Message-ID: <225601.c1712507476@nixpkgs.nixlore.dev>
+In-Reply-To: <225601@nixpkgs.nixlore.dev>
+References: <225601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225790
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225601#issuecomment-1712507476
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hey @one-d-wide thanks again for working on this. Could you squash the last 2 commits onto your branch and then rebase to `master`? instead of merging `master` into your branch..
