@@ -1,17 +1,17 @@
-From: "nielsegberts" <nielsegberts@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unityhub: unity account signup fails when firewall is enabled
-Date: Tue, 29 Aug 2023 23:06:20 +0000
-Message-ID: <223127.c1698256375@nixpkgs.nixlore.dev>
-In-Reply-To: <223127@nixpkgs.nixlore.dev>
-References: <223127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/alsa: Save state before sleep
+Date: Sat, 09 Sep 2023 14:17:57 +0000
+Message-ID: <223072.c1712522302@nixpkgs.nixlore.dev>
+In-Reply-To: <223072@nixpkgs.nixlore.dev>
+References: <223072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223127#issuecomment-1698256375
-X-GitHub-Login: nielsegberts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223072#issuecomment-1712522302
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that when unityhub is installed on the system with the workaround from this comment I was able to go through the signup process on unstable.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/NixOS/nixpkgs/issues/223127#issuecomment-1590020581
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2641
