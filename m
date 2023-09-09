@@ -1,13 +1,13 @@
-From: "max-amb" <max-amb@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nwg-look: init at v0.2.4
-Date: Sat, 09 Sep 2023 06:48:41 +0000
-Message-ID: <247157.rc1320499438@nixpkgs.nixlore.dev>
+Date: Sat, 09 Sep 2023 07:01:19 +0000
+Message-ID: <247157.rc1320501447@nixpkgs.nixlore.dev>
 In-Reply-To: <247157.rc1320493272@nixpkgs.nixlore.dev>
 References: <247157@nixpkgs.nixlore.dev> <247157.rc1320493272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247157#discussion_r1320499438
-X-GitHub-Login: max-amb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247157#discussion_r1320501447
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    sed -i 's|@out@|'"''${out}"'|g' main.go tools.go
 
-I still havent been able to get it to work using substituteInPlace
+This doesn't work ?
+```
+  substituteInPlace main.go tools.go --replace '@out@' $out
+```
