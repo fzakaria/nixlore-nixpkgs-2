@@ -1,123 +1,193 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/20] scimark: migrate to by-name
-Date: Sun, 10 Sep 2023 14:21:10 +0000
-Message-ID: <254417.patch.bd08c0aa01d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/20] txr: migrate to by-name
+Date: Sun, 10 Sep 2023 14:21:11 +0000
+Message-ID: <254417.patch.d1eb37556098@nixpkgs.nixlore.dev>
 In-Reply-To: <254417@nixpkgs.nixlore.dev>
 References: <254417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254417/commits/bd08c0aa01d1a797f2e75b75bd5c9cae25c8e9ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254417/commits/d1eb375560980f89bcf9ee91dafd3a0b623becb8
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scimark/package.nix | 40 +++++++++++++++++++++++++++++
- pkgs/misc/scimark/default.nix       | 36 --------------------------
- pkgs/top-level/all-packages.nix     |  2 --
- 3 files changed, 40 insertions(+), 38 deletions(-)
- create mode 100644 pkgs/by-name/sc/scimark/package.nix
- delete mode 100644 pkgs/misc/scimark/default.nix
+ pkgs/by-name/tx/txr/package.nix | 73 +++++++++++++++++++++++++++++++++
+ pkgs/tools/text/txr/default.nix | 73 ---------------------------------
+ pkgs/top-level/all-packages.nix |  2 -
+ 3 files changed, 73 insertions(+), 75 deletions(-)
+ create mode 100644 pkgs/by-name/tx/txr/package.nix
+ delete mode 100644 pkgs/tools/text/txr/default.nix
 
-diff --git a/pkgs/by-name/sc/scimark/package.nix b/pkgs/by-name/sc/scimark/package.nix
+diff --git a/pkgs/by-name/tx/txr/package.nix b/pkgs/by-name/tx/txr/package.nix
 new file mode 100644
-index 000000000000..c9a88e6d2b59
+index 000000000000..1b7062d9ddcc
 --- /dev/null
-+++ b/pkgs/by-name/sc/scimark/package.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/by-name/tx/txr/package.nix
+@@ -0,0 +1,73 @@
 +{ lib
 +, stdenv
 +, fetchurl
-+, unzip
++, coreutils
++, libffi
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "scimark";
-+  version = "4c";
++  pname = "txr";
++  version = "291";
 +
 +  src = fetchurl {
-+    url = "https://math.nist.gov/scimark2/scimark${finalAttrs.version}.zip";
-+    hash = "sha256-kcg5vKYp0B7+bC/CmFMO/tMwxf9q6nvuFv0vRSy3MbE=";
++    url = "https://www.kylheku.com/cgit/txr/snapshot/txr-${finalAttrs.version}.tar.bz2";
++    hash = "sha256-Btk3PanJa6hyoM+hfQq+EhIMaL2edyhfxx96Kpy+aaA=";
 +  };
 +
-+  nativeBuildInputs = [
-+    unzip
-+  ];
++  buildInputs = [ libffi ];
 +
-+  dontConfigure = true;
++  enableParallelBuilding = true;
 +
-+  installPhase = ''
-+    runHook preInstall
++  doCheck = true;
++  checkTarget = "tests";
 +
-+    install -Dm755 scimark4 -t $out/bin/
++  postPatch = ''
++    substituteInPlace tests/017/realpath.tl --replace /usr/bin /bin
++    substituteInPlace tests/017/realpath.expected --replace /usr/bin /bin
 +
-+    runHook postInstall
++    substituteInPlace tests/018/process.tl --replace /usr/bin/env ${lib.getBin coreutils}/bin/env
++  '';
++
++  preCheck = let
++    disabledTests = lib.concatStringsSep " " [
++      # - tries to set sticky bits
++      "tests/018/chmod.tl"
++      # - warning: unbound function crypt
++      "tests/018/crypt.tl"
++    ];
++  in ''
++    rm ${disabledTests}
++  '';
++
++  postInstall = ''
++    mkdir -p $out/share/vim-plugins/txr/{syntax,ftdetect}
++
++    cp {tl,txr}.vim $out/share/vim-plugins/txr/syntax/
++
++    cat > $out/share/vim-plugins/txr/ftdetect/txr.vim <<EOF
++      au BufRead,BufNewFile *.txr set filetype=txr | set lisp
++      au BufRead,BufNewFile *.tl,*.tlo set filetype=tl | set lisp
++    EOF
++    mkdir -p $out/share/nvim
++    ln -s $out/share/vim-plugins/txr $out/share/nvim/site
 +  '';
 +
 +  meta = {
-+    homepage = "https://math.nist.gov/scimark2/index.html";
-+    description = "Scientific and numerical computing benchmark (ANSI C version)";
-+    downloadPage = "https://math.nist.gov/scimark2/download_c.html";
-+    license = lib.licenses.publicDomain;
-+    mainProgram = "scimark4";
-+    maintainers = with lib.maintainers; [ AndersonTorres ];
++    homepage = "https://nongnu.org/txr";
++    description = "An Original, New Programming Language for Convenient Data Munging";
++    longDescription = ''
++      TXR is a general-purpose, multi-paradigm programming language. It
++      comprises two languages integrated into a single tool: a text scanning and
++      extraction language referred to as the TXR Pattern Language (sometimes
++      just "TXR"), and a general-purpose dialect of Lisp called TXR Lisp.
++
++      TXR can be used for everything from "one liner" data transformation tasks
++      at the command line, to data scanning and extracting scripts, to full
++      application development in a wide range of areas.
++    '';
++    changelog = "https://www.kylheku.com/cgit/txr/tree/RELNOTES?h=txr-${finalAttrs.version}";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ AndersonTorres dtzWill ];
 +    platforms = lib.platforms.all;
 +  };
 +})
-+# TODO [ AndersonTorres ]: Java version
-diff --git a/pkgs/misc/scimark/default.nix b/pkgs/misc/scimark/default.nix
+diff --git a/pkgs/tools/text/txr/default.nix b/pkgs/tools/text/txr/default.nix
 deleted file mode 100644
-index 5726556e687f..000000000000
---- a/pkgs/misc/scimark/default.nix
+index 1b7062d9ddcc..000000000000
+--- a/pkgs/tools/text/txr/default.nix
 +++ /dev/null
-@@ -1,36 +0,0 @@
+@@ -1,73 +0,0 @@
 -{ lib
 -, stdenv
 -, fetchurl
--, unzip
+-, coreutils
+-, libffi
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "scimark";
--  version = "4c";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "txr";
+-  version = "291";
 -
 -  src = fetchurl {
--    url = "https://math.nist.gov/scimark2/${pname}${version}.zip";
--    hash = "sha256-kcg5vKYp0B7+bC/CmFMO/tMwxf9q6nvuFv0vRSy3MbE=";
+-    url = "https://www.kylheku.com/cgit/txr/snapshot/txr-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-Btk3PanJa6hyoM+hfQq+EhIMaL2edyhfxx96Kpy+aaA=";
 -  };
 -
--  nativeBuildInputs = [
--    unzip
--  ];
+-  buildInputs = [ libffi ];
 -
--  dontConfigure = true;
+-  enableParallelBuilding = true;
 -
--  installPhase = ''
--    install -d $out/bin/
--    install scimark4 $out/bin/
+-  doCheck = true;
+-  checkTarget = "tests";
+-
+-  postPatch = ''
+-    substituteInPlace tests/017/realpath.tl --replace /usr/bin /bin
+-    substituteInPlace tests/017/realpath.expected --replace /usr/bin /bin
+-
+-    substituteInPlace tests/018/process.tl --replace /usr/bin/env ${lib.getBin coreutils}/bin/env
 -  '';
 -
--  meta = with lib; {
--    homepage = "https://math.nist.gov/scimark2/index.html";
--    description = "Scientific and numerical computing benchmark (ANSI C version)";
--    license = licenses.publicDomain;
--    maintainers = with maintainers; [ AndersonTorres ];
--    mainProgram = "scimark4";
--    platforms = platforms.all;
+-  preCheck = let
+-    disabledTests = lib.concatStringsSep " " [
+-      # - tries to set sticky bits
+-      "tests/018/chmod.tl"
+-      # - warning: unbound function crypt
+-      "tests/018/crypt.tl"
+-    ];
+-  in ''
+-    rm ${disabledTests}
+-  '';
+-
+-  postInstall = ''
+-    mkdir -p $out/share/vim-plugins/txr/{syntax,ftdetect}
+-
+-    cp {tl,txr}.vim $out/share/vim-plugins/txr/syntax/
+-
+-    cat > $out/share/vim-plugins/txr/ftdetect/txr.vim <<EOF
+-      au BufRead,BufNewFile *.txr set filetype=txr | set lisp
+-      au BufRead,BufNewFile *.tl,*.tlo set filetype=tl | set lisp
+-    EOF
+-    mkdir -p $out/share/nvim
+-    ln -s $out/share/vim-plugins/txr $out/share/nvim/site
+-  '';
+-
+-  meta = {
+-    homepage = "https://nongnu.org/txr";
+-    description = "An Original, New Programming Language for Convenient Data Munging";
+-    longDescription = ''
+-      TXR is a general-purpose, multi-paradigm programming language. It
+-      comprises two languages integrated into a single tool: a text scanning and
+-      extraction language referred to as the TXR Pattern Language (sometimes
+-      just "TXR"), and a general-purpose dialect of Lisp called TXR Lisp.
+-
+-      TXR can be used for everything from "one liner" data transformation tasks
+-      at the command line, to data scanning and extracting scripts, to full
+-      application development in a wide range of areas.
+-    '';
+-    changelog = "https://www.kylheku.com/cgit/txr/tree/RELNOTES?h=txr-${finalAttrs.version}";
+-    license = lib.licenses.bsd2;
+-    maintainers = with lib.maintainers; [ AndersonTorres dtzWill ];
+-    platforms = lib.platforms.all;
 -  };
--}
--# TODO [ AndersonTorres ]: Java version
+-})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8095e1b2ef84..ce649f2d1d9a 100644
+index ce649f2d1d9a..02e7015e2cf3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13012,8 +13012,6 @@ with pkgs;
+@@ -14201,8 +14201,6 @@ with pkgs;
  
-   scream = callPackage ../applications/audio/scream { };
+   twurl = callPackage ../tools/misc/twurl { };
  
--  scimark = callPackage ../misc/scimark { };
+-  txr = callPackage ../tools/text/txr { };
 -
-   screen = callPackage ../tools/misc/screen {
-     inherit (darwin.apple_sdk.libs) utmp;
-   };
+   txt2man = callPackage ../tools/misc/txt2man { };
+ 
+   txt2tags = callPackage ../tools/text/txt2tags { };
