@@ -1,45 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpg-tui: 0.9.6 -> 0.10.0
-Date: Sun, 10 Sep 2023 22:54:30 +0000
-Message-ID: <254461.patch.5582592a36da@nixpkgs.nixlore.dev>
-In-Reply-To: <254461@nixpkgs.nixlore.dev>
-References: <254461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nest-cli: 9.4.2 -> 10.1.17
+Date: Sun, 10 Sep 2023 23:05:27 +0000
+Message-ID: <254462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254461/commits/5582592a36da50880580f98b6be7a4c19f5af82b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254462
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/orhun/gpg-tui/compare/v0.9.6...v0.10.0
+## Description of changes
+Diff: https://github.com/nestjs/nest-cli/compare/9.4.2...10.1.17
 
-Changelog: https://github.com/orhun/gpg-tui/blob/v0.10.0/CHANGELOG.md
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/gpg-tui/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/security/gpg-tui/default.nix b/pkgs/tools/security/gpg-tui/default.nix
-index 99a99e74c4a5..44f7b5dd0fc1 100644
---- a/pkgs/tools/security/gpg-tui/default.nix
-+++ b/pkgs/tools/security/gpg-tui/default.nix
-@@ -17,16 +17,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gpg-tui";
--  version = "0.9.6";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "orhun";
-     repo = "gpg-tui";
-     rev = "v${version}";
--    hash = "sha256-vzdQqiAguwXZ3QNlctnfsuFxNYwBLICVqonFKXdMvSQ=";
-+    hash = "sha256-zTFWIIqIDMI77lg2CB1ug+GeKPVIT1OQ1p80x6tLgGg=";
-   };
- 
--  cargoHash = "sha256-clxpTayrWSu0esu8L4/Kf8oKk8zAK3XJwT8IJqHoZpw=";
-+  cargoHash = "sha256-5qLrmU/SfUfiQOOpECTEn8K142STnbhqE3XbJFxKPZg=";
- 
-   nativeBuildInputs = [
-     gpgme # for gpgme-config
+GitHub: https://github.com/NixOS/nixpkgs/pull/254462
+base-commit: 9daac02a372ddca66ab661961afe5098e9486796
