@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sleek-grub-theme: init at unstable-2022-06-04
-Date: Sun, 10 Sep 2023 04:52:08 +0000
-Message-ID: <254329.rc1320691894@nixpkgs.nixlore.dev>
+Date: Sun, 10 Sep 2023 04:52:46 +0000
+Message-ID: <254329.rc1320691967@nixpkgs.nixlore.dev>
 In-Reply-To: <254329.patch.cb5c388d491a@nixpkgs.nixlore.dev>
 References: <254329@nixpkgs.nixlore.dev> <254329.patch.cb5c388d491a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254329#discussion_r1320691894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254329#discussion_r1320691967
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,11 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/sl/sleek-grub-theme/package.nix b/pkgs/by-name/sl/sleek-grub-theme/package.nix
 > @@ -0,0 +1,30 @@
-> +{pkgs, lib, ...}:
+> [...]
+> +
+> +  banner = "Grub Bootloader";
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/
+> +
+> +    cp -r 'Sleek theme-dark'/sleek/* $out/
+> +    sed -i "s/Grub Bootloader/${banner}/" $out/theme.txt
 
-```suggestion
-{ lib
-, stdenv
-, fetchFromGitHub
-}:
-```
+Why?
