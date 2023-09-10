@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport_13: init at 13.3.8
-Date: Sun, 10 Sep 2023 17:53:36 +0000
-Message-ID: <241733.c1712897088@nixpkgs.nixlore.dev>
-In-Reply-To: <241733@nixpkgs.nixlore.dev>
-References: <241733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutgen: init at 0.8.3
+Date: Sun, 10 Sep 2023 20:28:20 +0000
+Message-ID: <241587.rc1320856709@nixpkgs.nixlore.dev>
+In-Reply-To: <241587.patch.870cbab262f6@nixpkgs.nixlore.dev>
+References: <241587@nixpkgs.nixlore.dev> <241587.patch.870cbab262f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241733#issuecomment-1712897088
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241587#discussion_r1320856709
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/graphics/lutgen/default.nix b/pkgs/applications/graphics/lutgen/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "lutgen-rs";
+> +  version = "0.8.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ozwaldorf";
+> +    repo = pname;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2644
+```suggestion
+    repo = "lutgen-rs";
+```
