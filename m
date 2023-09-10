@@ -1,27 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openpgp-card-tools: 0.9.3 -> 0.9.4
-Date: Sun, 10 Sep 2023 22:27:27 +0000
-Message-ID: <254450.rc1320874532@nixpkgs.nixlore.dev>
-In-Reply-To: <254450.rc1320868781@nixpkgs.nixlore.dev>
-References: <254450@nixpkgs.nixlore.dev> <254450.rc1320868781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pleroma: 2.5.4 -> 2.5.5
+Date: Sun, 10 Sep 2023 22:29:45 +0000
+Message-ID: <254372.c1712957673@nixpkgs.nixlore.dev>
+In-Reply-To: <254372@nixpkgs.nixlore.dev>
+References: <254372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254450#discussion_r1320874532
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254372#issuecomment-1712957673
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/openpgp-card-tools/default.nix b/pkgs/tools/security/openpgp-card-tools/default.nix
-> @@ -12,14 +12,17 @@
-> [...]
-> -    sha256 = "sha256-F+j8bK0sBBLWlQzLAcvl6BdiI3Dy8ollwTpL7929nJ8=";
-> +  src = fetchFromGitea {
-> +    domain = "codeberg.org";
-> +    owner = "openpgp-card";
-> +    repo = "openpgp-card-tools";
-> +    rev = "v${version}";
-> +    hash = "sha256-ISIABjuh0BC6OUFa5I9Wou+av7Dp4bZH8Aazi6x7cqY=";
->    };
-
-Found the original message: https://t.me/archlinuxcn_offtopic/5109887
+`nixpkgs-review` is happy on macos 10.15 & nixos x86_64. `passthru.tests` still broken though.
