@@ -1,25 +1,25 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nawk: 20220122 -> 20230909
-Date: Sun, 10 Sep 2023 17:48:53 +0000
-Message-ID: <254438.r1618891360@nixpkgs.nixlore.dev>
-In-Reply-To: <254438@nixpkgs.nixlore.dev>
-References: <254438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: allow enabling QUIC packet routing using eBPF
+Date: Sun, 10 Sep 2023 17:49:54 +0000
+Message-ID: <254440.rc1320837058@nixpkgs.nixlore.dev>
+In-Reply-To: <254440.patch.64fe8c929292@nixpkgs.nixlore.dev>
+References: <254440@nixpkgs.nixlore.dev> <254440.patch.64fe8c929292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254438#pullrequestreview-1618891360
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254440#discussion_r1320837058
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -1224,8 +1246,8 @@ in
+>          # New file permissions
+>          UMask = "0027"; # 0640 / 0750
+>          # Capabilities
+> -        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
+> -        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
+> +        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ] ++ optionals cfg.enableQuicBPF [ "CAP_SYS_ADMIN" "CAP_NET_ADMIN" ];
+> +        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ] ++ optionals cfg.enableQuicBPF [ "CAP_SYS_ADMIN" "CAP_NET_ADMIN" ];
 
-Result of `nixpkgs-review pr 254438` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- nawk
-- noweb
-- noweb.tex
-
-Reviewed-by: NetaliDev <NetaliDev@users.noreply.github.com>
+Those are quite powerful capabilities. Does nginx drop them in its webserver?
