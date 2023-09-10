@@ -1,18 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add headphones-toolbox to nixpkgs
-Date: Sun, 10 Sep 2023 21:16:16 +0000
-Message-ID: <253680.c1712939597@nixpkgs.nixlore.dev>
-In-Reply-To: <253680@nixpkgs.nixlore.dev>
-References: <253680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiovodafone: 0.0.8 -> 0.1.0
+Date: Sun, 10 Sep 2023 21:25:41 +0000
+Message-ID: <254022.merged.1694381141@nixpkgs.nixlore.dev>
+In-Reply-To: <254022@nixpkgs.nixlore.dev>
+References: <254022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253680#issuecomment-1712939597
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254022
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash the commits into two, in the following order:
-
-1. `maintainers: add knarkzel and nyanbinary`
-2. `headphones-toolbox: init at 0.0.3`
+Merged into home-assistant as 40d71b9ccd416f521d6269795351e97ecc5da11a.
