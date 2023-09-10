@@ -1,30 +1,25 @@
-From: "jervw" <jervw@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_waypaper_1.5_=E2=86=92_1.9?=
-Date: Sun, 10 Sep 2023 18:01:36 +0000
-Message-ID: <254441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: allow enabling QUIC packet routing using eBPF
+Date: Sun, 10 Sep 2023 18:07:36 +0000
+Message-ID: <254440.rc1320839478@nixpkgs.nixlore.dev>
+In-Reply-To: <254440.rc1320837058@nixpkgs.nixlore.dev>
+References: <254440@nixpkgs.nixlore.dev> <254440.rc1320837058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254441
-X-GitHub-Login: jervw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254440#discussion_r1320839478
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: waypaper
-- Latest released version: 1.9
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -1224,8 +1246,8 @@ in
+>          # New file permissions
+>          UMask = "0027"; # 0640 / 0750
+>          # Capabilities
+> -        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
+> -        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
+> +        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ] ++ optionals cfg.enableQuicBPF [ "CAP_SYS_ADMIN" "CAP_NET_ADMIN" ];
+> +        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ] ++ optionals cfg.enableQuicBPF [ "CAP_SYS_ADMIN" "CAP_NET_ADMIN" ];
 
-- Current version on the unstable channel: 1.5
-- Current version on the stable/release channel:
-
-- [x]  Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@TotalChaos05
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/254441
+@arut is it possible to implement use of eBPF only with Capability "CAP_BPF"?
