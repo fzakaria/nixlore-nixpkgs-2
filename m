@@ -1,26 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trimmomatic: init at 0.39
-Date: Sun, 10 Sep 2023 00:20:23 +0000
-Message-ID: <253909.rc1320669088@nixpkgs.nixlore.dev>
-In-Reply-To: <253909.rc1320630938@nixpkgs.nixlore.dev>
-References: <253909@nixpkgs.nixlore.dev> <253909.rc1320630938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages.standard: init at 17.1.0
+Date: Sun, 10 Sep 2023 00:20:29 +0000
+Message-ID: <253625.r1618704198@nixpkgs.nixlore.dev>
+In-Reply-To: <253625@nixpkgs.nixlore.dev>
+References: <253625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253909#discussion_r1320669088
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253625#pullrequestreview-1618704198
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -39280,6 +39280,14 @@ with pkgs;
->  
->    trimal = callPackage ../applications/science/biology/trimal { };
->  
-> +  trimmomatic = callPackage ../applications/science/biology/trimmomatic {
-> +    # Reduce closure size
-> +    jre = pkgs.jre_minimal.override {
-> +      modules = [ "java.base" "java.logging" ];
-> +      jdk = pkgs.jdk11_headless;
+Changes requested.
 
-Oh sorry, I forgot this.
+Please ask upstream to add a lock file and use e.g. `buildNpmPackage`. See #229475.
