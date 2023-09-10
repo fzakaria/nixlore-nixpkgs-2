@@ -1,40 +1,147 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oroborus: remove
-Date: Sun, 10 Sep 2023 23:23:08 +0000
-Message-ID: <254463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oroborus: remove
+Date: Sun, 10 Sep 2023 23:23:09 +0000
+Message-ID: <254463.patch.a2ccd8a68c78@nixpkgs.nixlore.dev>
+In-Reply-To: <254463@nixpkgs.nixlore.dev>
+References: <254463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254463/commits/a2ccd8a68c78a581f3229f8eedc7418975d24ea0
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Because it is dead.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254463
-base-commit: aca074351f8b715711309d83e6ba6e07c41d8922
+ .../services/x11/window-managers/oroborus.nix | 25 --------
+ .../window-managers/oroborus/default.nix      | 61 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 4 files changed, 1 insertion(+), 88 deletions(-)
+ delete mode 100644 nixos/modules/services/x11/window-managers/oroborus.nix
+ delete mode 100644 pkgs/applications/window-managers/oroborus/default.nix
+
+diff --git a/nixos/modules/services/x11/window-managers/oroborus.nix b/nixos/modules/services/x11/window-managers/oroborus.nix
+deleted file mode 100644
+index 654b8708e48f..000000000000
+--- a/nixos/modules/services/x11/window-managers/oroborus.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ config, lib, pkgs, ... }:
+-
+-with lib;
+-
+-let
+-  cfg = config.services.xserver.windowManager.oroborus;
+-in
+-{
+-  ###### interface
+-  options = {
+-    services.xserver.windowManager.oroborus.enable = mkEnableOption (lib.mdDoc "oroborus");
+-  };
+-
+-  ###### implementation
+-  config = mkIf cfg.enable {
+-    services.xserver.windowManager.session = singleton {
+-      name = "oroborus";
+-      start = ''
+-        ${pkgs.oroborus}/bin/oroborus &
+-        waitPID=$!
+-      '';
+-    };
+-    environment.systemPackages = [ pkgs.oroborus ];
+-  };
+-}
+diff --git a/pkgs/applications/window-managers/oroborus/default.nix b/pkgs/applications/window-managers/oroborus/default.nix
+deleted file mode 100644
+index fdd9604f7c79..000000000000
+--- a/pkgs/applications/window-managers/oroborus/default.nix
++++ /dev/null
+@@ -1,61 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, freetype
+-, fribidi
+-, libICE
+-, libSM
+-, libXaw
+-, libXext
+-, libXft
+-, libXinerama
+-, libXmu
+-, libXpm
+-, libXrandr
+-, libXrender
+-, libXt
+-, pkg-config
+-, xorgproto
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "oroborus";
+-  version = "2.0.20";
+-
+-  src = fetchurl {
+-    url = "mirror://debian/pool/main/o/oroborus/oroborus_${version}.tar.gz";
+-    hash = "sha256-UiClQLz2gSxnc/vlg9nqP1T0UsusVb7cqt66jDqae4k=a";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  buildInputs = [
+-    freetype
+-    fribidi
+-    libICE
+-    libSM
+-    libXaw
+-    libXext
+-    libXft
+-    libXinerama
+-    libXmu
+-    libXpm
+-    libXrandr
+-    libXrender
+-    libXt
+-    xorgproto
+-  ];
+-
+-  # Workaround build failure on -fno-common toolchains:
+-  #   ld: workspaces.o:src/keyboard.h:93: multiple definition of
+-  #     `NumLockMask'; client.o:src/keyboard.h:93: first defined here
+-  env.NIX_CFLAGS_COMPILE = "-fcommon";
+-
+-  meta = with lib; {
+-    homepage = "https://web.archive.org/web/20191129172107/https://www.oroborus.org/";
+-    description = "A really minimalistic X window manager";
+-    license = licenses.gpl2Plus;
+-    maintainers = [ maintainers.AndersonTorres ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 95041195aaa1..b58f14cb78d0 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -367,6 +367,7 @@ mapAliases ({
+ 
+   ### D ###
+ 
++  oroborus = throw "oroborus was removed, because it was abandoned years ago."; #Added 2023-09-10
+   d1x_rebirth = throw "'d1x_rebirth' has been renamed to/replaced by 'dxx-rebirth'"; # Converted to throw 2022-02-22
+   d2x_rebirth = throw "'d2x_rebirth' has been renamed to/replaced by 'dxx-rebirth'"; # Converted to throw 2022-02-22
+   dart_dev = throw "Non-stable versions of Dart have been removed"; # Added 2020-01-15
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e8fc010f7e7b..48adf943c3bf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34312,8 +34312,6 @@ with pkgs;
+ 
+   opsdroid = callPackage ../applications/networking/opsdroid { };
+ 
+-  oroborus = callPackage ../applications/window-managers/oroborus { };
+-
+   osm2pgsql = callPackage ../tools/misc/osm2pgsql { };
+ 
+   ostinato = libsForQt5.callPackage ../applications/networking/ostinato {
