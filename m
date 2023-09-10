@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] howdy: init at 2.6.1
-Date: Sun, 10 Sep 2023 11:52:46 +0000
-Message-ID: <254359.c1712793449@nixpkgs.nixlore.dev>
-In-Reply-To: <254359@nixpkgs.nixlore.dev>
-References: <254359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmuxifier: init at 0.13.0
+Date: Sun, 10 Sep 2023 11:53:20 +0000
+Message-ID: <254328.rc1320755723@nixpkgs.nixlore.dev>
+In-Reply-To: <254328.patch.9f2a0d2f541b@nixpkgs.nixlore.dev>
+References: <254328@nixpkgs.nixlore.dev> <254328.patch.9f2a0d2f541b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254359#issuecomment-1712793449
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254328#discussion_r1320755723
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At this point, I think it will be easier for you to work on #216245 than to start from scratch.
+> diff --git a/pkgs/by-name/tm/tmuxifier/package.nix b/pkgs/by-name/tm/tmuxifier/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Powerful session, window & pane management for Tmux";
+> +    homepage = "https://github.com/jimeh/tmuxifier";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ wigust ];
+> +    platforms = platforms.unix;
+
+I forgot one thing, can you add `mainProgram = "tmuxifier";` here ?
