@@ -1,38 +1,90 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.python-lsp-jsonrpc: 1.0.0 -> 1.1.1, python311Packages.python-lsp-server: 1.7.4 -> 1.8.0
-Date: Sun, 10 Sep 2023 08:48:33 +0000
-Message-ID: <254356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.python-lsp-jsonrpc: 1.0.0 -> 1.1.1
+Date: Sun, 10 Sep 2023 08:48:34 +0000
+Message-ID: <254356.patch.789fcd7be280@nixpkgs.nixlore.dev>
+In-Reply-To: <254356@nixpkgs.nixlore.dev>
+References: <254356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254356/commits/789fcd7be280e5fa36c332c197f06eabd8eac632
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/python-lsp/python-lsp-jsonrpc/compare/refs/tags/v1.0.0...v1.1.1
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/python-lsp/python-lsp-jsonrpc/blob/v1.1.1/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254356
-base-commit: c6850d4fc41b79720743afd99f0df86d6e5c4fd5
+ .../python-lsp-jsonrpc/default.nix            | 37 +++++++++++++------
+ 1 file changed, 26 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-lsp-jsonrpc/default.nix b/pkgs/development/python-modules/python-lsp-jsonrpc/default.nix
+index d45febae139c..51385c464342 100644
+--- a/pkgs/development/python-modules/python-lsp-jsonrpc/default.nix
++++ b/pkgs/development/python-modules/python-lsp-jsonrpc/default.nix
+@@ -2,20 +2,38 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pytestCheckHook
++, pythonOlder
++, setuptools
++, setuptools-scm
+ , ujson
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "python-lsp-jsonrpc";
+-  version = "1.0.0";
++  version = "1.1.1";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "python-lsp";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0h4bs8s4axcm0p02v59amz9sq3nr4zhzdgwq7iaw6awl27v1hd0i";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-XTvnDTaP5oweGSq1VItq+SEv7S/LrQq4YP1XQc3bxbk=";
+   };
+ 
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "--cov-report html --cov-report term --junitxml=pytest.xml --cov pylsp_jsonrpc --cov test" ""
++  '';
++
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
++  ];
++
+   propagatedBuildInputs = [
+     ujson
+   ];
+@@ -24,17 +42,14 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "--cov-report html --cov-report term --junitxml=pytest.xml" "" \
+-      --replace "--cov pylsp_jsonrpc --cov test" ""
+-  '';
+-
+-  pythonImportsCheck = [ "pylsp_jsonrpc" ];
++  pythonImportsCheck = [
++    "pylsp_jsonrpc"
++  ];
+ 
+   meta = with lib; {
+-    description = "Python server implementation of the JSON RPC 2.0 protocol.";
++    description = "Python server implementation of the JSON RPC 2.0 protocol";
+     homepage = "https://github.com/python-lsp/python-lsp-jsonrpc";
++    changelog = "https://github.com/python-lsp/python-lsp-jsonrpc/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
