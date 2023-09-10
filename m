@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.nats-py: 2.2.0 -> 2.3.1
-Date: Sun, 10 Sep 2023 11:13:15 +0000
-Message-ID: <254374.c1712785792@nixpkgs.nixlore.dev>
-In-Reply-To: <254374@nixpkgs.nixlore.dev>
-References: <254374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: ensure PATH is not clobbered for dropin service units
+Date: Sun, 10 Sep 2023 11:13:30 +0000
+Message-ID: <254378.c1712785839@nixpkgs.nixlore.dev>
+In-Reply-To: <254378@nixpkgs.nixlore.dev>
+References: <254378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254374#issuecomment-1712785792
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254378#issuecomment-1712785839
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 254374` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.nats-py
-- python310Packages.nats-py.dist
-- python311Packages.nats-py
-- python311Packages.nats-py.dist
+cc @oddlama and @astro because of https://github.com/astro/microvm.nix/pull/118
