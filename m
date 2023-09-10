@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dict: enable on darwin
-Date: Sun, 10 Sep 2023 21:08:17 +0000
-Message-ID: <254451.merged.1694380097@nixpkgs.nixlore.dev>
-In-Reply-To: <254451@nixpkgs.nixlore.dev>
-References: <254451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flashprint: init at 5.7.1
+Date: Sun, 10 Sep 2023 21:14:21 +0000
+Message-ID: <254428.c1712939087@nixpkgs.nixlore.dev>
+In-Reply-To: <254428@nixpkgs.nixlore.dev>
+References: <254428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254451
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254428#issuecomment-1712939087
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 455ae666ed4bc6e750a1b12133a04fffc5ceebe5.
+Just a heads up, there's a related PR: https://github.com/NixOS/nixpkgs/pull/241474
