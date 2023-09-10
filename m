@@ -1,27 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nwg-look: init at v0.2.4
-Date: Sun, 10 Sep 2023 10:15:36 +0000
-Message-ID: <247157.rc1320740131@nixpkgs.nixlore.dev>
-In-Reply-To: <247157.rc1320525070@nixpkgs.nixlore.dev>
-References: <247157@nixpkgs.nixlore.dev> <247157.rc1320525070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rust: hooks: fix cross compilation
+Date: Sun, 10 Sep 2023 10:45:20 +0000
+Message-ID: <247442.r1618799421@nixpkgs.nixlore.dev>
+In-Reply-To: <247442@nixpkgs.nixlore.dev>
+References: <247442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247157#discussion_r1320740131
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247442#pullrequestreview-1618799421
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/nwg-look/default.nix b/pkgs/applications/misc/nwg-look/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +
-> +buildGoModule rec {
-> +  pname = "nwg-look";
-> +  version = "0.2.4";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "nwg-piotr";
-> +    repo = pname;
+Approved.
 
-If you're OK to do it, yes please, and ping me when it's done, I'll merge it straight.
+Thank you!  I'd noticed this myself before, but tried and failed to fix it.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
