@@ -1,21 +1,27 @@
-From: "tomgray" <tomgray@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gasket: moved to linux-kernels.nix
-Date: Sat, 09 Sep 2023 18:18:50 +0000
-Message-ID: <232136.c1712570752@nixpkgs.nixlore.dev>
-In-Reply-To: <232136@nixpkgs.nixlore.dev>
-References: <232136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.cantools: init at 38.0.2
+Date: Sun, 10 Sep 2023 22:46:31 +0000
+Message-ID: <232392.rc1320877561@nixpkgs.nixlore.dev>
+In-Reply-To: <232392.patch.abb941f20b58@nixpkgs.nixlore.dev>
+References: <232392@nixpkgs.nixlore.dev> <232392.patch.abb941f20b58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232136#issuecomment-1712570752
-X-GitHub-Login: tomgray
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232392#discussion_r1320877561
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've temporarily worked around this with:
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -6333,6 +6333,12 @@
+> [...]
+>      name = "Gaute Ravndal";
+>    };
+> +  gray-heron = {
+> +    email = "ave+nix@cezar.info";
+> +    github = "gray-heron";
+> +    githubId = 7032646;
+> +    name = "Cezary Siwek";
+> +  };
 
-```
-boot.extraModulePackages = [ (pkgs.gasket.override { kernel = config.boot.kernelPackages.kernel; }) ];
-```
-
-It overrides the kernel used in the gasket derivation with the current system's kernel.
+Please split this change into a commit titled `maintainers: add gray-heron`
