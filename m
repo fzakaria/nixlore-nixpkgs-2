@@ -1,19 +1,32 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vhdl-ls: 0.65.0 -> 0.66.0
-Date: Sun, 10 Sep 2023 10:32:19 +0000
-Message-ID: <254347.c1712777229@nixpkgs.nixlore.dev>
-In-Reply-To: <254347@nixpkgs.nixlore.dev>
-References: <254347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] airscan: init at 0.3
+Date: Sun, 10 Sep 2023 10:32:28 +0000
+Message-ID: <254368.rc1320742396@nixpkgs.nixlore.dev>
+In-Reply-To: <254368.patch.2c3cc38221e1@nixpkgs.nixlore.dev>
+References: <254368@nixpkgs.nixlore.dev> <254368.patch.2c3cc38221e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254347#issuecomment-1712777229
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254368#discussion_r1320742396
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 254347` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ai/airscan/package.nix b/pkgs/by-name/ai/airscan/package.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    hash = "sha256-gk0soDzrsFBh+SrWcfO/quW6JweX6MthOigTHcaq1oE=";
+> +  };
+> +
+> +  vendorHash = "sha256-I5JRGaff6OIwx4q7BjpFwvJiQe4kw03V8+McYPcJhho=";
+> +
+> +  meta = with lib; {
+> +    description = "Package to scan paper documents using the Apple AirScan (eSCL) protocol";
+> +    homepage = "https://github.com/stapelberg/airscan";
 
-  1 package built:
+The changelog entry could be picked-up by tools (e.g., `nix-update`) to add a link to the release notes to the commit messages.
 
-- vhdl-ls
+```suggestion
+    homepage = "https://github.com/stapelberg/airscan";
+    changelog = "https://github.com/stapelberg/airscan/releases/tag/v${version}";
+```
