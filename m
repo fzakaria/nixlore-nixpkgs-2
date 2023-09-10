@@ -1,29 +1,31 @@
 From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] nixos/synapse: add support for workers, cleanup
-Date: Sun, 10 Sep 2023 13:14:58 +0000
-Message-ID: <241973.rc1320768318@nixpkgs.nixlore.dev>
-In-Reply-To: <241973.rc1320740906@nixpkgs.nixlore.dev>
-References: <241973@nixpkgs.nixlore.dev> <241973.rc1320740906@nixpkgs.nixlore.dev>
+Date: Sun, 10 Sep 2023 13:15:06 +0000
+Message-ID: <241973.rc1320768363@nixpkgs.nixlore.dev>
+In-Reply-To: <241973.rc1320741801@nixpkgs.nixlore.dev>
+References: <241973@nixpkgs.nixlore.dev> <241973.rc1320741801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241973#discussion_r1320768318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241973#discussion_r1320768363
 X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
-> @@ -154,7 +197,108 @@ in {
+> @@ -409,118 +553,31 @@ in {
 > [...]
-> +          description = lib.mdDoc ''
-> +            The type of the listener, usually http.
-> +          '';
-> +        };
-> +
-> +        tls = mkOption {
-> +          type = types.bool;
-> +          default = true;
+>                  } {
+>                    names = [ "federation" ];
+>                    compress = false;
+> -                } ];
+> -              } ];
+> +                }];
+> +              }] ++ lib.optional hasWorkers {
+> +                port = 9093;
 
-There's no particular reason for this default as far as I can tell. I didn't change anything here, I just extracted the type definition for listeners to be able to reuse it for `services.matrix-synapse.settings.listeners` and `services.matrix-synapse.workers.*.worker_listeners`.
+There's no real suggested default AFAIK but the worker configuration docs use 9093 in their example: https://matrix-org.github.io/synapse/latest/workers.html#shared-configuration.
 
-If workers are enabled, you have to terminate TLS at a reverse proxy anyway, so it'd probably make sense to default it to `false` anyway including for the main process. What do you think?
+If we make it an option we wouldn't be able to move `services.matrix-synapse.workers.config` one level up like you suggested above. It might make sense to document the use of 9093 in the description of `services.matrix-synapse.workers` though.
+
+I think it's technically possible to distribute worker processes over multiple machines but there is no documentation of any kind about this that I could find. Currently, this module doesn't really support worker distribution though because there's no (easy) way to run workers without running the main process as well. I think this could be done as another PR though.
