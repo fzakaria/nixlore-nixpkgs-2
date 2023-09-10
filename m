@@ -1,79 +1,92 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.tokentrim: init at unstable-2023-09-07
-Date: Sun, 10 Sep 2023 15:23:16 +0000
-Message-ID: <254431.patch.e38bce9d300e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] open-interpreter: init at 0.1.2
+Date: Sun, 10 Sep 2023 15:23:17 +0000
+Message-ID: <254431.patch.bfdce9bcf7be@nixpkgs.nixlore.dev>
 In-Reply-To: <254431@nixpkgs.nixlore.dev>
 References: <254431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254431/commits/e38bce9d300e6bbbf39e7574c27d533bbfdeb559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254431/commits/bfdce9bcf7be062133cc77c117626c5a9b53cfcb
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python310Packages.tokentrim: disable tests
+open-interpreter: 0.1.2 -> 0.1.3
 ---
- .../python-modules/tokentrim/default.nix      | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/tokentrim/default.nix
+ pkgs/tools/llm/open-interpreter/default.nix | 52 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/tools/llm/open-interpreter/default.nix
 
-diff --git a/pkgs/development/python-modules/tokentrim/default.nix b/pkgs/development/python-modules/tokentrim/default.nix
+diff --git a/pkgs/tools/llm/open-interpreter/default.nix b/pkgs/tools/llm/open-interpreter/default.nix
 new file mode 100644
-index 000000000000..c830d29b8a94
+index 000000000000..281f77bf2a50
 --- /dev/null
-+++ b/pkgs/development/python-modules/tokentrim/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/tools/llm/open-interpreter/default.nix
+@@ -0,0 +1,52 @@
 +{ lib
-+, buildPythonPackage
++, python3
 +, fetchFromGitHub
-+, poetry-core
-+, tiktoken
 +}:
-+
-+buildPythonPackage {
-+  pname = "tokentrim";
-+  version = "unstable-2023-09-07";
++let
++  version = "0.1.3";
++in
++python3.pkgs.buildPythonApplication {
++  pname = "open-interpreter";
 +  format = "pyproject";
++  inherit version;
 +
 +  src = fetchFromGitHub {
 +    owner = "KillianLucas";
-+    repo = "tokentrim";
-+    rev = "e98ad3a2ca0e321a7347f76c30be584175495139";
-+    hash = "sha256-95xitHnbFFaj0xPuLMWvIvuJzoCO3VSd592X1RI9h3A=";
++    repo = "open-interpreter";
++    rev = "v${version}";
++    hash = "sha256-xmmyDIshEYql41k/7gF+ay7s3mI+iGCjr5gDfLkqLU0=";
 +  };
 +
 +  nativeBuildInputs = [
-+    poetry-core
++    python3.pkgs.poetry-core
 +  ];
 +
-+  propagatedBuildInputs = [
++  propagatedBuildInputs = with python3.pkgs; [
++    appdirs
++    astor
++    gitpython
++    huggingface-hub
++    inquirer
++    litellm
++    openai
++    # pyreadline3 # this is a windows deps
++    python-dotenv
++    rich
++    six
 +    tiktoken
++    tokentrim
++    wget
 +  ];
 +
-+  pythonImportsCheck = [ "tokentrim" ];
-+
-+  # tests connect to openai
-+  doCheck = false;
++  # the import check phase fails trying to do a network request to openai
++  # because of litellm
++  # pythonImportsCheck = [ "interpreter" ];
 +
 +  meta = with lib; {
-+    description = "Easily trim 'messages' arrays for use with GPTs";
-+    homepage = "https://github.com/KillianLucas/tokentrim";
++    description = "OpenAI's Code Interpreter in your terminal, running locally";
++    homepage = "https://github.com/KillianLucas/open-interpreter";
 +    license = licenses.mit;
++    changelog = "https://github.com/KillianLucas/open-interpreter/releases/tag/v${version}";
 +    maintainers = with maintainers; [ happysalada ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ac2a3e6e0c38..16f519ae55ac 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12933,6 +12933,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e8fc010f7e7b..7feffc2addad 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11541,6 +11541,8 @@ with pkgs;
  
-   tokenlib = callPackage ../development/python-modules/tokenlib { };
+   open-ecard = callPackage ../tools/security/open-ecard { };
  
-+  tokentrim = callPackage ../development/python-modules/tokentrim { };
++  open-interpreter = callPackage ../tools/llm/open-interpreter { };
 +
-   tololib = callPackage ../development/python-modules/tololib { };
+   openjade = callPackage ../tools/text/sgml/openjade { };
  
-   toml = callPackage ../development/python-modules/toml { };
+   openhantek6022 = libsForQt5.callPackage ../applications/science/electronics/openhantek6022 { };
