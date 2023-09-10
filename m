@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitmoji-changelog: init at 2.3.0
-Date: Sun, 10 Sep 2023 00:25:04 +0000
-Message-ID: <245016.r1618704481@nixpkgs.nixlore.dev>
-In-Reply-To: <245016@nixpkgs.nixlore.dev>
-References: <245016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knxd: init at 0.14.59
+Date: Sun, 10 Sep 2023 19:35:12 +0000
+Message-ID: <244694.c1712918717@nixpkgs.nixlore.dev>
+In-Reply-To: <244694@nixpkgs.nixlore.dev>
+References: <244694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245016#pullrequestreview-1618704481
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244694#issuecomment-1712918717
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Please use `fetchYarnDeps`. See #229475.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2645
