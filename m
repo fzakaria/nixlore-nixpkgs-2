@@ -1,27 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxifier: init at 0.13.0
-Date: Sun, 10 Sep 2023 12:02:12 +0000
-Message-ID: <254328.rc1320756987@nixpkgs.nixlore.dev>
-In-Reply-To: <254328.patch.9f2a0d2f541b@nixpkgs.nixlore.dev>
-References: <254328@nixpkgs.nixlore.dev> <254328.patch.9f2a0d2f541b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sleek-grub-theme: init at unstable-2022-06-04
+Date: Sun, 10 Sep 2023 12:02:18 +0000
+Message-ID: <254329.rc1320757008@nixpkgs.nixlore.dev>
+In-Reply-To: <254329.rc1320741860@nixpkgs.nixlore.dev>
+References: <254329@nixpkgs.nixlore.dev> <254329.rc1320741860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254328#discussion_r1320756987
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254329#discussion_r1320757008
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tm/tmuxifier/package.nix b/pkgs/by-name/tm/tmuxifier/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    # Create directories.
-> +    install -m 755 -d $out/bin/
-> +    install -m 755 -d $out/share/init
-> +
-> +    # Perform installation.
-> +    install -m 755 bin/tmuxifier $out/bin/
-> +    install -m 644 init.fish init.sh init.tcsh $out/share/init
-> +    cp -r lib libexec templates $out/share
+> diff --git a/pkgs/by-name/sl/sleek-grub-theme/package.nix b/pkgs/by-name/sl/sleek-grub-theme/package.nix
+> @@ -0,0 +1,39 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +}:
 
-We should probably use $out/lib and $out/libexec
+Now using `stdenv.mkDerivation (finalAttrs: { ... })`  instead of `rec` to solve the `overrideAttrs` issue
