@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nginx: allow enabling QUIC packet routing using eBPF
-Date: Sun, 10 Sep 2023 17:49:54 +0000
-Message-ID: <254440.rc1320837058@nixpkgs.nixlore.dev>
-In-Reply-To: <254440.patch.64fe8c929292@nixpkgs.nixlore.dev>
-References: <254440@nixpkgs.nixlore.dev> <254440.patch.64fe8c929292@nixpkgs.nixlore.dev>
+Date: Sun, 10 Sep 2023 17:56:14 +0000
+Message-ID: <254440.rc1320838186@nixpkgs.nixlore.dev>
+In-Reply-To: <254440.rc1320837058@nixpkgs.nixlore.dev>
+References: <254440@nixpkgs.nixlore.dev> <254440.rc1320837058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254440#discussion_r1320837058
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254440#discussion_r1320838186
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ] ++ optionals cfg.enableQuicBPF [ "CAP_SYS_ADMIN" "CAP_NET_ADMIN" ];
 > +        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ] ++ optionals cfg.enableQuicBPF [ "CAP_SYS_ADMIN" "CAP_NET_ADMIN" ];
 
-Those are quite powerful capabilities. Does nginx drop them in its webserver?
+Without these features, eBPF-enabled nginx will not work :( . Nginx does not use CAP_BPF.
