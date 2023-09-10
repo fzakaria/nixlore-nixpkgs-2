@@ -1,22 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyweatherflowrest: 1.0.10 -> 1.0.11
-Date: Sun, 10 Sep 2023 09:05:10 +0000
-Message-ID: <254357.c1712759284@nixpkgs.nixlore.dev>
-In-Reply-To: <254357@nixpkgs.nixlore.dev>
-References: <254357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] youtrack: 2022.3.65371 -> 2023.3.23390
+Date: Sun, 10 Sep 2023 09:05:15 +0000
+Message-ID: <254214.rc1320728527@nixpkgs.nixlore.dev>
+In-Reply-To: <254214.r1618779254@nixpkgs.nixlore.dev>
+References: <254214@nixpkgs.nixlore.dev> <254214.r1618779254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254357#issuecomment-1712759284
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254214#discussion_r1320728527
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 254357` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/jetbrains/youtrack/default.nix b/pkgs/servers/jetbrains/youtrack/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +        ln -s ${baseStatePath}/${baseVersion}/$path $out/app/$path
+> +      done
+> +
+> +      makeWrapper "$out/app/bin/youtrack.sh" "$out/bin/youtrack" \
+> +        --prefix PATH : "$out/libexec/app:${lib.makeBinPath [ jdk17 gawk ]}" \
+> +        --set FJ_JAVA_EXEC "${jdk17}/bin/java" \
+> +        --set JRE_HOME ${jdk17}
+> +
 
-  4 packages built:
-
-- python310Packages.pyweatherflowrest
-- python310Packages.pyweatherflowrest.dist
-- python311Packages.pyweatherflowrest
-- python311Packages.pyweatherflowrest.dist
+I also do `rm -rf $out/internal/java` to get rid of the bundled java
