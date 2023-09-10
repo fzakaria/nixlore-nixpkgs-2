@@ -1,22 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] howdy: init at 2.6.1
-Date: Sun, 10 Sep 2023 09:19:19 +0000
-Message-ID: <254359.rc1320730553@nixpkgs.nixlore.dev>
-In-Reply-To: <254359@nixpkgs.nixlore.dev>
-References: <254359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmuxifier: init at 0.13.0
+Date: Sun, 10 Sep 2023 09:20:04 +0000
+Message-ID: <254328.rc1320730747@nixpkgs.nixlore.dev>
+In-Reply-To: <254328.r1618783635@nixpkgs.nixlore.dev>
+References: <254328@nixpkgs.nixlore.dev> <254328.r1618783635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254359#discussion_r1320730553
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254328#discussion_r1320730747
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5670,6 +5670,8 @@ with pkgs;
+> @@ -13894,6 +13894,8 @@ with pkgs;
 >  
->    hopper = qt5.callPackage ../development/tools/analysis/hopper { };
+>    tmuxp = callPackage ../tools/misc/tmuxp { };
 >  
-> +  howdy = callPackage ../tools/system/howdy { };
+> +  tmuxifier = callPackage ../tools/misc/tmuxifier { };
 
-New packages are recommended to follow [RFC 140](https://github.com/NixOS/rfcs/blob/master/rfcs/0140-simple-package-paths.md). To do this, move `pkgs/tools/system/howdy/default.nix` to `pkgs/by-name/ho/howdy/package.nix` and delete this line.
+Could you use the new `by-name` structure introduced in #237439 ?
