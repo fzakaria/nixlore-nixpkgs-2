@@ -1,40 +1,105 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tests.nixpkgs-check-by-name: Fix for symlinked tempdirs
-Date: Sun, 10 Sep 2023 15:58:04 +0000
-Message-ID: <254435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tests.nixpkgs-check-by-name: Fix for symlinked tempdirs
+Date: Sun, 10 Sep 2023 15:58:05 +0000
+Message-ID: <254435.patch.d518eb94eee9@nixpkgs.nixlore.dev>
+In-Reply-To: <254435@nixpkgs.nixlore.dev>
+References: <254435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254435/commits/d518eb94eee9d88e7a4aad37b8cd0065f394a79d
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+On Darwin, /tmp is sometimes a symlink to /private/tmp, which couldn't
+be handled before:
 
-Reported by @Atemu at NixCon :).
+    error: access to canonical path '/private/var/folders/xp/9_ry6h9x6l9gh_g32qspz0_40000gp/T/.tmpFbcNO0' is forbidden in restricted mode
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This both fixes that and adds a test to make sure it can't happen again
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254435
-base-commit: fc1239edf124b85e955d2516af081d58087d1d0c
+ pkgs/test/nixpkgs-check-by-name/src/eval.rs | 12 +++++--
+ pkgs/test/nixpkgs-check-by-name/src/main.rs | 36 +++++++++++++++++++++
+ 2 files changed, 45 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.rs b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
+index d084642ffe7e..17e22495b22a 100644
+--- a/pkgs/test/nixpkgs-check-by-name/src/eval.rs
++++ b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
+@@ -30,9 +30,15 @@ pub fn check_values<W: io::Write>(
+     // Write the list of packages we need to check into a temporary JSON file.
+     // This can then get read by the Nix evaluation.
+     let attrs_file = NamedTempFile::new().context("Failed to create a temporary file")?;
++    // We need to canonicalise this path because if it's a symlink (which can be the case on
++    // Darwin), Nix would need to read both the symlink and the target path, therefore need 2
++    // NIX_PATH entries for restrict-eval. But if we resolve the symlinks then only one predictable
++    // entry is needed.
++    let attrs_file_path = attrs_file.path().canonicalize()?;
++
+     serde_json::to_writer(&attrs_file, &nixpkgs.package_names).context(format!(
+         "Failed to serialise the package names to the temporary path {}",
+-        attrs_file.path().display()
++        attrs_file_path.display()
+     ))?;
+ 
+     // With restrict-eval, only paths in NIX_PATH can be accessed, so we explicitly specify the
+@@ -57,9 +63,9 @@ pub fn check_values<W: io::Write>(
+         // Pass the path to the attrs_file as an argument and add it to the NIX_PATH so it can be
+         // accessed in restrict-eval mode
+         .args(["--arg", "attrsPath"])
+-        .arg(attrs_file.path())
++        .arg(&attrs_file_path)
+         .arg("-I")
+-        .arg(attrs_file.path())
++        .arg(&attrs_file_path)
+         // Same for the nixpkgs to test
+         .args(["--arg", "nixpkgsPath"])
+         .arg(&nixpkgs.path)
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/main.rs b/pkgs/test/nixpkgs-check-by-name/src/main.rs
+index db22e524553b..751b5dbd0240 100644
+--- a/pkgs/test/nixpkgs-check-by-name/src/main.rs
++++ b/pkgs/test/nixpkgs-check-by-name/src/main.rs
+@@ -140,6 +140,42 @@ mod tests {
+         Ok(())
+     }
+ 
++    /// Tests symlinked temporary directories.
++    /// This is needed because on darwin, `/tmp` is a symlink to `/private/tmp`, and Nix's
++    /// restrict-eval doesn't also allow access to the canonical path when you allow the
++    /// non-canonical one.
++    ///
++    /// The error if we didn't do this would look like this:
++    /// error: access to canonical path '/private/var/folders/[...]/.tmpFbcNO0' is forbidden in restricted mode
++    #[test]
++    fn test_symlinked_tmpdir() -> anyhow::Result<()> {
++        // Create a directory with two entries:
++        // - actual (dir)
++        // - symlinked -> actual (symlink)
++        let temp_root = tempdir()?;
++        fs::create_dir(temp_root.path().join("actual"))?;
++        std::os::unix::fs::symlink("actual", temp_root.path().join("symlinked"))?;
++        let tmpdir = temp_root.path().join("symlinked");
++
++        // Then set TMPDIR to the symlinked directory
++        // Make sure to persist the old value so we can undo this later
++        let old_tmpdir = env::var("TMPDIR").ok();
++        env::set_var("TMPDIR", &tmpdir);
++
++        // Then run a simple test with this symlinked temporary directory
++        // This should be successful
++        test_nixpkgs("symlinked_tmpdir", Path::new("tests/success"), "")?;
++
++        // Undo the env variable change
++        if let Some(old) = old_tmpdir {
++            env::set_var("TMPDIR", old);
++        } else {
++            env::remove_var("TMPDIR");
++        }
++
++        Ok(())
++    }
++
+     fn test_nixpkgs(name: &str, path: &Path, expected_errors: &str) -> anyhow::Result<()> {
+         let extra_nix_path = Path::new("tests/mock-nixpkgs.nix");
+ 
