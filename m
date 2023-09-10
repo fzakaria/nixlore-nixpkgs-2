@@ -1,30 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.pytrafikverket: 0.3.5 -> 0.3.6
-Date: Sun, 10 Sep 2023 13:55:58 +0000
-Message-ID: <254397.r1618831963@nixpkgs.nixlore.dev>
+Date: Sun, 10 Sep 2023 13:56:08 +0000
+Message-ID: <254397.merged.1694354168@nixpkgs.nixlore.dev>
 In-Reply-To: <254397@nixpkgs.nixlore.dev>
 References: <254397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254397#pullrequestreview-1618831963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254397
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 254397` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- home-assistant-component-tests.trafikverket_camera
-- home-assistant-component-tests.trafikverket_ferry
-- home-assistant-component-tests.trafikverket_train
-- home-assistant-component-tests.trafikverket_weatherstation
-- python310Packages.pytrafikverket
-- python310Packages.pytrafikverket.dist
-- python311Packages.pytrafikverket
-- python311Packages.pytrafikverket.dist
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 898ac86622d840c74a79089ab856dbbe9ca93d17.
