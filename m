@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expidus-file-manager: update 0.2.0 -> 0.2.1
-Date: Sun, 10 Sep 2023 12:46:31 +0000
-Message-ID: <253955.merged.1694349991@nixpkgs.nixlore.dev>
-In-Reply-To: <253955@nixpkgs.nixlore.dev>
-References: <253955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-09-07
+Date: Sun, 10 Sep 2023 13:10:46 +0000
+Message-ID: <253854.c1712810680@nixpkgs.nixlore.dev>
+In-Reply-To: <253854@nixpkgs.nixlore.dev>
+References: <253854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253955
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854#issuecomment-1712810680
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23bc87054ab53715ef501a92e84f5cfba3ca684f.
+Hey, was this fixed? O.o
