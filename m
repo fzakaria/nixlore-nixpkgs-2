@@ -1,78 +1,24 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron-bin: place electron files in libexec/
-Date: Sun, 10 Sep 2023 11:55:31 +0000
-Message-ID: <246243.c1712794096@nixpkgs.nixlore.dev>
-In-Reply-To: <246243@nixpkgs.nixlore.dev>
-References: <246243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jq: 1.6 -> 1.7
+Date: Sun, 10 Sep 2023 12:06:39 +0000
+Message-ID: <246515.rc1320757589@nixpkgs.nixlore.dev>
+In-Reply-To: <246515.rc1320737326@nixpkgs.nixlore.dev>
+References: <246515@nixpkgs.nixlore.dev> <246515.rc1320737326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246243#issuecomment-1712794096
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246515#discussion_r1320757589
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 246243` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
+> @@ -59,6 +56,12 @@ stdenv.mkDerivation rec {
+>    # jq is linked to libjq:
+>    ++ lib.optional (!stdenv.isDarwin) "LDFLAGS=-Wl,-rpath,\\\${libdir}";
+>  
+> +  postFixup = ''
+> +    # Break the dependency cycle: $dev refers to $bin via propagated-build-outputs, and
+> +    # $bin refers to $dev because of https://github.com/jqlang/jq/commit/583e4a27188a
 
-  60 packages built:
-
-- authy
-- bilibili
-- bitwarden
-- blockbench-electron
-- breitbandmessung
-- camunda-modeler
-- deltachat-desktop
-- drawio
-- drawio-headless
-- electron (electron_26)
-- electron-fiddle
-- electron_22
-- electron_24
-- electron_25
-- element-desktop
-- element-desktop-wayland
-- feishin
-- freetube
-- geogebra6
-- headset
-- heroic
-- heroic-unwrapped
-- indigenous-desktop
-- jitsi-meet-electron
-- kuro
-- logseq
-- micropad
-- morgen
-- nix-tour
-- obsidian
-- open-stage-control
-- pandoc-drawio-filter
-- pandoc-drawio-filter.dist
-- pocket-casts
-- podman-desktop
-- pritunl-client
-- python310Packages.mkdocs-drawio-exporter
-- python310Packages.mkdocs-drawio-exporter.dist
-- python311Packages.mkdocs-drawio-exporter
-- python311Packages.mkdocs-drawio-exporter.dist
-- r2modman
-- redisinsight
-- revolt-desktop
-- schildichat-desktop
-- schildichat-desktop-wayland
-- sharedown
-- standardnotes
-- stretchly
-- super-productivity
-- teams-for-linux
-- terra-station
-- thedesk
-- threema-desktop
-- todoist-electron
-- tutanota-desktop
-- uivonim
-- vieb
-- webcord
-- webcord-vencord
-- webtorrent_desktop
+It is bad practice to use short git hashes in anything that is long lived even before there where tools to forge hashes.
