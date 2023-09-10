@@ -1,15 +1,29 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpdscribble: Listenbrainz implementation actually not supported
-Date: Sun, 10 Sep 2023 10:18:28 +0000
-Message-ID: <254365.closed.1694341108@nixpkgs.nixlore.dev>
-In-Reply-To: <254365@nixpkgs.nixlore.dev>
-References: <254365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] airscan: init at 0.3
+Date: Sun, 10 Sep 2023 10:19:35 +0000
+Message-ID: <254368.rc1320740713@nixpkgs.nixlore.dev>
+In-Reply-To: <254368.patch.2c3cc38221e1@nixpkgs.nixlore.dev>
+References: <254368@nixpkgs.nixlore.dev> <254368.patch.2c3cc38221e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254365
-X-GitHub-Login: lennartmueh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254368#discussion_r1320740713
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/ai/airscan/package.nix b/pkgs/by-name/ai/airscan/package.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +buildGoModule rec {
+> +  pname = "airscan";
+> +  version = "0.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "stapelberg";
+> +    repo = pname;
+
+```suggestion
+    repo = "airscan";
+```
