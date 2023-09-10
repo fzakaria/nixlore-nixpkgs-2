@@ -1,22 +1,19 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "josephst" <josephst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Linux kernel updates 2023-09-06
-Date: Sun, 10 Sep 2023 16:34:39 +0000
-Message-ID: <253991.rc1320808928@nixpkgs.nixlore.dev>
-In-Reply-To: <253991.rc1320794670@nixpkgs.nixlore.dev>
-References: <253991@nixpkgs.nixlore.dev> <253991.rc1320794670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recyclarr: 5.2.1 -> 5.3.1
+Date: Sun, 10 Sep 2023 16:49:36 +0000
+Message-ID: <253682.r1618868217@nixpkgs.nixlore.dev>
+In-Reply-To: <253682@nixpkgs.nixlore.dev>
+References: <253682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253991#discussion_r1320808928
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253682#pullrequestreview-1618868217
+X-GitHub-Login: josephst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/linux-6.5.nix b/pkgs/os-specific/linux/kernel/linux-6.5.nix
-> @@ -3,7 +3,7 @@
->  with lib;
->  
->  buildLinux (args // rec {
-> -  version = "6.5.1";
+Approved.
 
-Ok, fixed by #254411
+looks good to me, builds and runs no problem
+
+Reviewed-by: josephst <josephst@users.noreply.github.com>
