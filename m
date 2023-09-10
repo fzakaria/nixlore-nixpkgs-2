@@ -1,15 +1,27 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xandikos: use systemd socket activation
-Date: Sun, 10 Sep 2023 19:22:54 +0000
-Message-ID: <253634.c1712916199@nixpkgs.nixlore.dev>
-In-Reply-To: <253634@nixpkgs.nixlore.dev>
-References: <253634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trimmomatic: init at 0.39
+Date: Sun, 10 Sep 2023 19:40:48 +0000
+Message-ID: <253909.rc1320850757@nixpkgs.nixlore.dev>
+In-Reply-To: <253909.rc1320631109@nixpkgs.nixlore.dev>
+References: <253909@nixpkgs.nixlore.dev> <253909.rc1320631109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253634#issuecomment-1712916199
-X-GitHub-Login: schnusch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253909#discussion_r1320850757
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto <https://github.com/NixOS/nixpkgs/pull/253612>.
+> diff --git a/pkgs/applications/science/biology/trimmomatic/default.nix b/pkgs/applications/science/biology/trimmomatic/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    cp -r adapters $out/share/
+> +    makeWrapper ${jre}/bin/java $out/bin/trimmomatic \
+> +      --add-flags "-cp $out/share/trimmomatic-${version}.jar org.usadellab.trimmomatic.Trimmomatic"
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+
+I was always wondering what's in scope when I have multiple with-s, and what happens if they collide. So it makes total sense. I'll finalise the PR then, and hope the commit messages will be OK. Thanks!
