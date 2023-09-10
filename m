@@ -1,75 +1,39 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc/hooks/zig.section.md: rewrite
-Date: Sun, 10 Sep 2023 12:00:48 +0000
-Message-ID: <254388.patch.eea12fdf8c2c@nixpkgs.nixlore.dev>
-In-Reply-To: <254388@nixpkgs.nixlore.dev>
-References: <254388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pam_mount: 2.19 -> 2.20
+Date: Sun, 10 Sep 2023 12:01:37 +0000
+Message-ID: <254389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254388/commits/eea12fdf8c2ccfcf6eccabc62535a06bd8e472be
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254389
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Normalize header IDs, in order to not cause conflicts with identically named
-  headers in other docs.
-- Reorganize the hierarchy of information.
----
- doc/hooks/zig.section.md | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+## Description of changes
+Updates `pam_mount` to 2.20. For this it was also necessary to change the source, because apparently new releases (including this one) are no longer released on SourceForge.
 
-diff --git a/doc/hooks/zig.section.md b/doc/hooks/zig.section.md
-index 8178866f44c9..1a09491649d7 100644
---- a/doc/hooks/zig.section.md
-+++ b/doc/hooks/zig.section.md
-@@ -4,7 +4,7 @@
- 
- In Nixpkgs, `zig.hook` overrides the default build, check and install phases.
- 
--## Example code snippet {#example-code-snippet}
-+## Example code snippet {#zig-hook-example-code-snippet}
- 
- ```nix
- { lib
-@@ -27,25 +27,25 @@ stdenv.mkDerivation {
- }
- ```
- 
--## Variables controlling zig.hook {#variables-controlling-zig-hook}
-+## Variables controlling zig.hook {#zig-hook-variables-controlling}
- 
--### `zig.hook` Exclusive Variables {#zigHookExclusiveVariables}
-+### `zig.hook` Exclusive Variables {#zig-hook-exclusive-variables}
- 
- The variables below are exclusive to `zig.hook`.
- 
--#### `dontUseZigBuild` {#dontUseZigBuild}
-+#### `dontUseZigBuild` {#dont-use-zig-build}
- 
- Disables using `zigBuildPhase`.
- 
--#### `dontUseZigCheck` {#dontUseZigCheck}
-+#### `dontUseZigCheck` {#dont-use-zig-check}
- 
- Disables using `zigCheckPhase`.
- 
--#### `dontUseZigInstall` {#dontUseZigInstall}
-+#### `dontUseZigInstall` {#dont-use-zig-install}
- 
- Disables using `zigInstallPhase`.
- 
--### Similar variables {#similarVariables}
-+### Similar variables {#zig-hook-similar-variables}
- 
- The following variables are similar to their `stdenv.mkDerivation` counterparts.
- 
-@@ -55,7 +55,7 @@ The following variables are similar to their `stdenv.mkDerivation` counterparts.
- | `zigCheckFlags`     | `checkFlags`                      |
- | `zigInstallFlags`   | `installFlags`                    |
- 
--### Variables honored by zig.hook {#variables-honored-by-zig-hook}
-+### Variables honored by zig.hook {#zig-hook-variables-honored}
- 
- The following variables commonly used by `stdenv.mkDerivation` are honored by `zig.hook`.
- 
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254389
+base-commit: f43d1572eca58e4614ea22e7f0cbaf1bdd7b5a2f
