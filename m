@@ -1,24 +1,27 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blisp: unstable-2023-06-03 -> 0.0.4
-Date: Sun, 10 Sep 2023 19:21:07 +0000
-Message-ID: <254311.rc1320848450@nixpkgs.nixlore.dev>
-In-Reply-To: <254311.patch.110bc355ec2a@nixpkgs.nixlore.dev>
-References: <254311@nixpkgs.nixlore.dev> <254311.patch.110bc355ec2a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fixup zig and waf hooks documentations
+Date: Sun, 10 Sep 2023 19:21:23 +0000
+Message-ID: <254388.rc1320848470@nixpkgs.nixlore.dev>
+In-Reply-To: <254388.rc1320844480@nixpkgs.nixlore.dev>
+References: <254388@nixpkgs.nixlore.dev> <254388.rc1320844480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254311#discussion_r1320848450
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254388#discussion_r1320848470
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/embedded/blisp/default.nix b/pkgs/development/embedded/blisp/default.nix
-> @@ -31,12 +32,16 @@ stdenv.mkDerivation {
->      "-DBLISP_USE_SYSTEM_LIBRARIES=ON"
->    ];
+> diff --git a/doc/hooks/waf.section.md b/doc/hooks/waf.section.md
+> @@ -1,50 +1,58 @@
+> [...]
+> -## Variables controlling waf.hook {#variablesControllingWafHook}
+> +## Variables controlling wafHook {#waf-hook-variables-controlling}
 >  
-> +  passthru.tests.version = testers.testVersion {
-> +    package = finalAttrs.finalPackage;
-> +    command = "blisp --version";
+> -### `wafPath` {#wafPath}
+> +### `wafHook` Exclusive Variables {#waf-hook-exclusive-variables}
+>  
+> -Location of the `waf` tool. It defaults to `./waf`, to honor software projects that include it directly inside their source trees.
+> +The variables below are exclusive of `wafHook`.
 
-If I am not mistaken, this is already the default ( with the `mainProgram` change below). can you check if it still work if you remove this line?
+I could swear that I did this.
