@@ -1,128 +1,159 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/20] sound-of-sorting: update
-Date: Sun, 10 Sep 2023 14:21:08 +0000
-Message-ID: <254417.patch.546bf6b30425@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/20] havoc: migrate to by-name
+Date: Sun, 10 Sep 2023 14:21:09 +0000
+Message-ID: <254417.patch.2ecbe4efcee2@nixpkgs.nixlore.dev>
 In-Reply-To: <254417@nixpkgs.nixlore.dev>
 References: <254417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254417/commits/546bf6b304257f19090e3a9d423d29d00254adb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254417/commits/2ecbe4efcee2d366c7b4ec58c9fe93d467ebbe2d
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add meta.mainProgram
-- migrate to by-name
 ---
- pkgs/by-name/so/sound-of-sorting/package.nix | 41 ++++++++++++++++++++
- pkgs/misc/sound-of-sorting/default.nix       | 38 ------------------
- pkgs/top-level/all-packages.nix              |  2 -
- 3 files changed, 41 insertions(+), 40 deletions(-)
- create mode 100644 pkgs/by-name/so/sound-of-sorting/package.nix
- delete mode 100644 pkgs/misc/sound-of-sorting/default.nix
+ .../terminal-emulators/havoc/default.nix      | 56 -------------------
+ pkgs/by-name/ha/havoc/package.nix             | 56 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 56 insertions(+), 58 deletions(-)
+ delete mode 100644 pkgs/applications/terminal-emulators/havoc/default.nix
+ create mode 100644 pkgs/by-name/ha/havoc/package.nix
 
-diff --git a/pkgs/by-name/so/sound-of-sorting/package.nix b/pkgs/by-name/so/sound-of-sorting/package.nix
-new file mode 100644
-index 000000000000..c6cb6e6a1cf9
---- /dev/null
-+++ b/pkgs/by-name/so/sound-of-sorting/package.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, pkg-config
-+, SDL2
-+, wxGTK32
-+, darwin
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "sound-of-sorting";
-+  version = "0.6.5-unstable-2022-10-12";
-+
-+  src = fetchFromGitHub {
-+    owner = "bingmann";
-+    repo = "sound-of-sorting";
-+    rev = "5cfcaf752593c8cbcf52555dd22745599a7d8b1b";
-+    hash = "sha256-cBrTvFoz6WZIsh5qPPiWxQ338Z0OfcIefiI8CZF6nn8=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    wxGTK32
-+    SDL2
-+  ]
-+  ++ lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk.frameworks.Cocoa
-+  ];
-+
-+  meta = {
-+    description = "Audibilization and Visualization of Sorting Algorithms";
-+    homepage = "https://panthema.net/2013/sound-of-sorting/";
-+    license = lib.licenses.gpl3Plus;
-+    mainProgram = "sound-of-sorting";
-+    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    inherit (SDL2.meta) platforms;
-+  };
-+})
-diff --git a/pkgs/misc/sound-of-sorting/default.nix b/pkgs/misc/sound-of-sorting/default.nix
+diff --git a/pkgs/applications/terminal-emulators/havoc/default.nix b/pkgs/applications/terminal-emulators/havoc/default.nix
 deleted file mode 100644
-index 23529f6b0a18..000000000000
---- a/pkgs/misc/sound-of-sorting/default.nix
+index fa161a814749..000000000000
+--- a/pkgs/applications/terminal-emulators/havoc/default.nix
 +++ /dev/null
-@@ -1,38 +0,0 @@
+@@ -1,56 +0,0 @@
 -{ lib
 -, stdenv
 -, fetchFromGitHub
+-, libxkbcommon
 -, pkg-config
--, SDL2
--, wxGTK32
--, darwin
+-, wayland-protocols
+-, wayland-scanner
+-, wayland
 -}:
 -
--stdenv.mkDerivation {
--  pname = "sound-of-sorting";
--  version = "unstable-2022-10-12";
+-stdenv.mkDerivation rec {
+-  pname = "havoc";
+-  version = "0.5.0";
 -
 -  src = fetchFromGitHub {
--    owner = "bingmann";
--    repo = "sound-of-sorting";
--    rev = "5cfcaf752593c8cbcf52555dd22745599a7d8b1b";
--    hash = "sha256-cBrTvFoz6WZIsh5qPPiWxQ338Z0OfcIefiI8CZF6nn8=";
+-    owner = "ii8";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-jvGm2gFdMS61otETF7gOEpYn6IuLfqI95IpEVfIv+C4=";
 -  };
 -
--  nativeBuildInputs = [
+-  depsBuildBuild = [
 -    pkg-config
 -  ];
 -
--  buildInputs = [
--    wxGTK32
--    SDL2
--  ]
--  ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Cocoa ;
+-  nativeBuildInputs = [
+-    wayland-protocols
+-    wayland-scanner
+-  ];
 -
--  meta = {
--    description = "Audibilization and Visualization of Sorting Algorithms";
--    homepage = "https://panthema.net/2013/sound-of-sorting/";
--    license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ AndersonTorres ];
--    platforms = lib.platforms.unix;
+-  buildInputs = [
+-    libxkbcommon
+-    wayland
+-  ];
+-
+-  dontConfigure = true;
+-
+-  installFlags = [ "PREFIX=$$out" ];
+-
+-  postInstall = ''
+-    install -D -m 644 havoc.cfg -t $out/etc/${pname}/
+-    install -D -m 644 README.md -t $out/share/doc/${pname}-${version}/
+-  '';
+-
+-  enableParallelBuilding = true;
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/ii8/havoc";
+-    description = "A minimal terminal emulator for Wayland";
+-    license = with licenses; [ mit publicDomain ];
+-    platforms = with platforms; unix;
+-    maintainers = with maintainers; [ AndersonTorres ];
+-    # fatal error: 'sys/epoll.h' file not found
+-    broken = stdenv.isDarwin;
 -  };
 -}
+diff --git a/pkgs/by-name/ha/havoc/package.nix b/pkgs/by-name/ha/havoc/package.nix
+new file mode 100644
+index 000000000000..ed9f77ec5656
+--- /dev/null
++++ b/pkgs/by-name/ha/havoc/package.nix
+@@ -0,0 +1,56 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, libxkbcommon
++, pkg-config
++, wayland
++, wayland-protocols
++, wayland-scanner
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "havoc";
++  version = "0.5.0";
++
++  src = fetchFromGitHub {
++    owner = "ii8";
++    repo = "havoc";
++    rev = finalAttrs.version;
++    hash = "sha256-jvGm2gFdMS61otETF7gOEpYn6IuLfqI95IpEVfIv+C4=";
++  };
++
++  depsBuildBuild = [
++    pkg-config
++  ];
++
++  nativeBuildInputs = [
++    wayland-protocols
++    wayland-scanner
++  ];
++
++  buildInputs = [
++    libxkbcommon
++    wayland
++  ];
++
++  dontConfigure = true;
++
++  installFlags = [ "PREFIX=$$out" ];
++
++  postInstall = ''
++    install -Dm 644 havoc.cfg -t $out/etc/havoc/
++    install -Dm 644 README.md -t $out/share/doc/havoc-${finalAttrs.version}/
++  '';
++
++  enableParallelBuilding = true;
++
++  meta = {
++    homepage = "https://github.com/ii8/havoc";
++    description = "A minimal terminal emulator for Wayland";
++    license = with lib.licenses; [ mit publicDomain ];
++    mainProgram = "havoc";
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    inherit (wayland.meta) platforms;
++    broken = stdenv.isDarwin; # fatal error: 'sys/epoll.h' file not found
++  };
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 17c1ff17d383..959929351dc4 100644
+index 959929351dc4..8095e1b2ef84 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -41109,8 +41109,6 @@ with pkgs;
+@@ -3011,8 +3011,6 @@ with pkgs;
  
-   soundmodem = callPackage ../applications/radio/soundmodem { };
+   guake = callPackage ../applications/terminal-emulators/guake { };
  
--  sound-of-sorting = callPackage ../misc/sound-of-sorting { };
+-  havoc = callPackage ../applications/terminal-emulators/havoc { };
 -
-   sourceAndTags = callPackage ../misc/source-and-tags {
-     hasktags = haskellPackages.hasktags;
-   };
+   hyper = callPackage ../applications/terminal-emulators/hyper { };
+ 
+   iterm2 = callPackage ../applications/terminal-emulators/iterm2 { };
