@@ -1,19 +1,15 @@
-From: "Alan Pearce" <alan@alanpearce.eu>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maid: init at 0.10
-Date: Sun, 10 Sep 2023 06:59:12 +0000
-Message-ID: <254337.patch.c1e9c49ea2bf@nixpkgs.nixlore.dev>
-In-Reply-To: <254337@nixpkgs.nixlore.dev>
-References: <254337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pymodbus: 3.5.1 -> 3.5.2
+Date: Sun, 10 Sep 2023 07:11:09 +0000
+Message-ID: <254291.merged.1694329869@nixpkgs.nixlore.dev>
+In-Reply-To: <254291@nixpkgs.nixlore.dev>
+References: <254291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254337/commits/c1e9c49ea2bf5b1382ade3807a879f51a78f4a7e
-X-GitHub-Login: alinnow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254291
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
----
-[nixlore: this commit changes 37108 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/c1e9c49ea2bf5b1382ade3807a879f51a78f4a7e.patch
+Merged into master as f5c965cf4ad5360db0db9613a6b0c9b032753a9c.
