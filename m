@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xandikos: 0.2.8 -> 0.2.10
-Date: Sun, 10 Sep 2023 09:06:40 +0000
-Message-ID: <253612.merged.1694336800@nixpkgs.nixlore.dev>
-In-Reply-To: <253612@nixpkgs.nixlore.dev>
-References: <253612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Linux kernel updates 2023-09-06
+Date: Sun, 10 Sep 2023 09:31:14 +0000
+Message-ID: <253991.merged.1694338274@nixpkgs.nixlore.dev>
+In-Reply-To: <253991@nixpkgs.nixlore.dev>
+References: <253991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253612
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253991
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7523146832ff1035a1fb2d2328a38d4be0c7bbd3.
+Merged into master as 734391f14bfe5b103dffee54ad117156662cd84e.
