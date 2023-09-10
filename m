@@ -1,33 +1,27 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python311Packages.natasha: init at 1.6.0
-Date: Sun, 10 Sep 2023 08:55:40 +0000
-Message-ID: <253417.rc1320725931@nixpkgs.nixlore.dev>
-In-Reply-To: <253417.patch.b343fdee84ca@nixpkgs.nixlore.dev>
-References: <253417@nixpkgs.nixlore.dev> <253417.patch.b343fdee84ca@nixpkgs.nixlore.dev>
+Date: Sun, 10 Sep 2023 08:57:19 +0000
+Message-ID: <253417.rc1320726169@nixpkgs.nixlore.dev>
+In-Reply-To: <253417.patch.64c24354880f@nixpkgs.nixlore.dev>
+References: <253417@nixpkgs.nixlore.dev> <253417.patch.64c24354880f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253417#discussion_r1320725931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253417#discussion_r1320726169
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ipymarkup/default.nix b/pkgs/development/python-modules/ipymarkup/default.nix
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/development/python-modules/navec/default.nix b/pkgs/development/python-modules/navec/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +
 > +  src = fetchPypi {
 > +    inherit pname version;
-> +    hash = "sha256-P0v6EP1mKTIBr4SEp+a8tyO/LjPZpqoAiCZxr5yiaRE=";
+> +    hash = "sha256-TyNHSxwnmvbGBfhOeHPofEfKWLDFOKP50w2QxgnJ/SE=";
 > +  };
 > +
-> +  propagatedBuildInputs = [ intervaltree ];
-> +  pythonImportCheck = [ "ipymarkup" ];
+> +  propagatedBuildInputs = [ numpy razdel ];
+> +  nativeCheckInputs = [ pytestCheckHook gensim ];
+> +  disabledTests = [ "test_gensim" ];
 
-```suggestion
-  pythonImportCheck = [ "ipymarkup" ];
-  
-  # upstream has no tests
-  doCheck = false;
-```
-Would you please add `doCheck = false`?
+Could you add a comment about why we disabled it?
