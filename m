@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oslo-db: 12.3.1 -> 14.0.0
-Date: Sun, 10 Sep 2023 11:26:25 +0000
-Message-ID: <253878.r1618809346@nixpkgs.nixlore.dev>
-In-Reply-To: <253878@nixpkgs.nixlore.dev>
-References: <253878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-09-07
+Date: Sun, 10 Sep 2023 11:38:50 +0000
+Message-ID: <253854.c1712790565@nixpkgs.nixlore.dev>
+In-Reply-To: <253854@nixpkgs.nixlore.dev>
+References: <253854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253878#pullrequestreview-1618809346
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854#issuecomment-1712790565
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Oops! I broke it again!
+There are two identical IDs in the docs, ironically called `similarVariables`, into `hooks/zig.section.md` and `hooks/waf.section.md`.
+The fix is easy, but where should I insert it? `staging-next` maybe?
 
-The commit title should be ``python3.pkgs.oslo-db: 12.3.1 -> 14.0.0``
+EDIT: https://github.com/NixOS/nixpkgs/pull/254388
