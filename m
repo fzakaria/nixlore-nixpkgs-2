@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quark-engine: 23.6.1 -> 23.8.1
-Date: Sun, 10 Sep 2023 17:04:26 +0000
-Message-ID: <254425.c1712876530@nixpkgs.nixlore.dev>
-In-Reply-To: <254425@nixpkgs.nixlore.dev>
-References: <254425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwgen: add meta.mainProgram
+Date: Sun, 10 Sep 2023 17:09:01 +0000
+Message-ID: <254419.r1618876119@nixpkgs.nixlore.dev>
+In-Reply-To: <254419@nixpkgs.nixlore.dev>
+References: <254419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254425#issuecomment-1712876530
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254419#pullrequestreview-1618876119
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 254425` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+LGTM
 
-- quark-engine
-- quark-engine.dist
+Reviewed-by: NetaliDev <NetaliDev@users.noreply.github.com>
