@@ -1,50 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] corrosion: 0.4.2 -> 0.4.3
-Date: Sun, 10 Sep 2023 21:45:04 +0000
-Message-ID: <254456.patch.61c03f5811d7@nixpkgs.nixlore.dev>
-In-Reply-To: <254456@nixpkgs.nixlore.dev>
-References: <254456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketbase: 0.16.10 -> 0.18.3
+Date: Sun, 10 Sep 2023 21:48:24 +0000
+Message-ID: <254424.merged.1694382504@nixpkgs.nixlore.dev>
+In-Reply-To: <254424@nixpkgs.nixlore.dev>
+References: <254424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254456/commits/61c03f5811d71ef236d04d820ed69899389281df
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254424
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/corrosion-rs/corrosion/compare/v0.4.2...v0.4.3
-
-Changelog: https://github.com/corrosion-rs/corrosion/blob/v0.4.3/RELEASES.md
----
- pkgs/development/tools/build-managers/corrosion/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/build-managers/corrosion/default.nix b/pkgs/development/tools/build-managers/corrosion/default.nix
-index b2b2e45497d5..97b967d4a2b3 100644
---- a/pkgs/development/tools/build-managers/corrosion/default.nix
-+++ b/pkgs/development/tools/build-managers/corrosion/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "corrosion";
--  version = "0.4.2";
-+  version = "0.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "corrosion-rs";
-     repo = "corrosion";
-     rev = "v${version}";
--    hash = "sha256-/PSOAEtJtn9OykPiN3RhRv59wgQNJ0HoMyYS5RCdSCI=";
-+    hash = "sha256-Bvx4Jvd/l1EHB3eoBEizuT4Lou4Ev+CPA7D7iWIe+No=";
-   };
- 
-   cargoRoot = "generator";
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-     inherit src;
-     sourceRoot = "${src.name}/${cargoRoot}";
-     name = "${pname}-${version}";
--    hash = "sha256-lJaK+0NmlnTsV3h5Pqpqd8uA3g8PGERWfq2aR7FtYrc=";
-+    hash = "sha256-0n45edWVSaYQS+S0H4p55d+ZgD6liHn6iBd3qCtjAh8=";
-   };
- 
-   buildInputs = lib.optional stdenv.isDarwin libiconv;
+Merged into master as 8779cf07c38b06861cb3e3a265903cb83992d00b.
