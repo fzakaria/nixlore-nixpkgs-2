@@ -1,159 +1,123 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/20] havoc: migrate to by-name
-Date: Sun, 10 Sep 2023 14:21:09 +0000
-Message-ID: <254417.patch.2ecbe4efcee2@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/20] scimark: migrate to by-name
+Date: Sun, 10 Sep 2023 14:21:10 +0000
+Message-ID: <254417.patch.bd08c0aa01d1@nixpkgs.nixlore.dev>
 In-Reply-To: <254417@nixpkgs.nixlore.dev>
 References: <254417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254417/commits/2ecbe4efcee2d366c7b4ec58c9fe93d467ebbe2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254417/commits/bd08c0aa01d1a797f2e75b75bd5c9cae25c8e9ee
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../terminal-emulators/havoc/default.nix      | 56 -------------------
- pkgs/by-name/ha/havoc/package.nix             | 56 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 56 insertions(+), 58 deletions(-)
- delete mode 100644 pkgs/applications/terminal-emulators/havoc/default.nix
- create mode 100644 pkgs/by-name/ha/havoc/package.nix
+ pkgs/by-name/sc/scimark/package.nix | 40 +++++++++++++++++++++++++++++
+ pkgs/misc/scimark/default.nix       | 36 --------------------------
+ pkgs/top-level/all-packages.nix     |  2 --
+ 3 files changed, 40 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/by-name/sc/scimark/package.nix
+ delete mode 100644 pkgs/misc/scimark/default.nix
 
-diff --git a/pkgs/applications/terminal-emulators/havoc/default.nix b/pkgs/applications/terminal-emulators/havoc/default.nix
-deleted file mode 100644
-index fa161a814749..000000000000
---- a/pkgs/applications/terminal-emulators/havoc/default.nix
-+++ /dev/null
-@@ -1,56 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, libxkbcommon
--, pkg-config
--, wayland-protocols
--, wayland-scanner
--, wayland
--}:
--
--stdenv.mkDerivation rec {
--  pname = "havoc";
--  version = "0.5.0";
--
--  src = fetchFromGitHub {
--    owner = "ii8";
--    repo = pname;
--    rev = version;
--    hash = "sha256-jvGm2gFdMS61otETF7gOEpYn6IuLfqI95IpEVfIv+C4=";
--  };
--
--  depsBuildBuild = [
--    pkg-config
--  ];
--
--  nativeBuildInputs = [
--    wayland-protocols
--    wayland-scanner
--  ];
--
--  buildInputs = [
--    libxkbcommon
--    wayland
--  ];
--
--  dontConfigure = true;
--
--  installFlags = [ "PREFIX=$$out" ];
--
--  postInstall = ''
--    install -D -m 644 havoc.cfg -t $out/etc/${pname}/
--    install -D -m 644 README.md -t $out/share/doc/${pname}-${version}/
--  '';
--
--  enableParallelBuilding = true;
--
--  meta = with lib; {
--    homepage = "https://github.com/ii8/havoc";
--    description = "A minimal terminal emulator for Wayland";
--    license = with licenses; [ mit publicDomain ];
--    platforms = with platforms; unix;
--    maintainers = with maintainers; [ AndersonTorres ];
--    # fatal error: 'sys/epoll.h' file not found
--    broken = stdenv.isDarwin;
--  };
--}
-diff --git a/pkgs/by-name/ha/havoc/package.nix b/pkgs/by-name/ha/havoc/package.nix
+diff --git a/pkgs/by-name/sc/scimark/package.nix b/pkgs/by-name/sc/scimark/package.nix
 new file mode 100644
-index 000000000000..ed9f77ec5656
+index 000000000000..c9a88e6d2b59
 --- /dev/null
-+++ b/pkgs/by-name/ha/havoc/package.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/by-name/sc/scimark/package.nix
+@@ -0,0 +1,40 @@
 +{ lib
 +, stdenv
-+, fetchFromGitHub
-+, libxkbcommon
-+, pkg-config
-+, wayland
-+, wayland-protocols
-+, wayland-scanner
++, fetchurl
++, unzip
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "havoc";
-+  version = "0.5.0";
++  pname = "scimark";
++  version = "4c";
 +
-+  src = fetchFromGitHub {
-+    owner = "ii8";
-+    repo = "havoc";
-+    rev = finalAttrs.version;
-+    hash = "sha256-jvGm2gFdMS61otETF7gOEpYn6IuLfqI95IpEVfIv+C4=";
++  src = fetchurl {
++    url = "https://math.nist.gov/scimark2/scimark${finalAttrs.version}.zip";
++    hash = "sha256-kcg5vKYp0B7+bC/CmFMO/tMwxf9q6nvuFv0vRSy3MbE=";
 +  };
 +
-+  depsBuildBuild = [
-+    pkg-config
-+  ];
-+
 +  nativeBuildInputs = [
-+    wayland-protocols
-+    wayland-scanner
-+  ];
-+
-+  buildInputs = [
-+    libxkbcommon
-+    wayland
++    unzip
 +  ];
 +
 +  dontConfigure = true;
 +
-+  installFlags = [ "PREFIX=$$out" ];
++  installPhase = ''
++    runHook preInstall
 +
-+  postInstall = ''
-+    install -Dm 644 havoc.cfg -t $out/etc/havoc/
-+    install -Dm 644 README.md -t $out/share/doc/havoc-${finalAttrs.version}/
++    install -Dm755 scimark4 -t $out/bin/
++
++    runHook postInstall
 +  '';
 +
-+  enableParallelBuilding = true;
-+
 +  meta = {
-+    homepage = "https://github.com/ii8/havoc";
-+    description = "A minimal terminal emulator for Wayland";
-+    license = with lib.licenses; [ mit publicDomain ];
-+    mainProgram = "havoc";
++    homepage = "https://math.nist.gov/scimark2/index.html";
++    description = "Scientific and numerical computing benchmark (ANSI C version)";
++    downloadPage = "https://math.nist.gov/scimark2/download_c.html";
++    license = lib.licenses.publicDomain;
++    mainProgram = "scimark4";
 +    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    inherit (wayland.meta) platforms;
-+    broken = stdenv.isDarwin; # fatal error: 'sys/epoll.h' file not found
++    platforms = lib.platforms.all;
 +  };
 +})
++# TODO [ AndersonTorres ]: Java version
+diff --git a/pkgs/misc/scimark/default.nix b/pkgs/misc/scimark/default.nix
+deleted file mode 100644
+index 5726556e687f..000000000000
+--- a/pkgs/misc/scimark/default.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, unzip
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "scimark";
+-  version = "4c";
+-
+-  src = fetchurl {
+-    url = "https://math.nist.gov/scimark2/${pname}${version}.zip";
+-    hash = "sha256-kcg5vKYp0B7+bC/CmFMO/tMwxf9q6nvuFv0vRSy3MbE=";
+-  };
+-
+-  nativeBuildInputs = [
+-    unzip
+-  ];
+-
+-  dontConfigure = true;
+-
+-  installPhase = ''
+-    install -d $out/bin/
+-    install scimark4 $out/bin/
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://math.nist.gov/scimark2/index.html";
+-    description = "Scientific and numerical computing benchmark (ANSI C version)";
+-    license = licenses.publicDomain;
+-    maintainers = with maintainers; [ AndersonTorres ];
+-    mainProgram = "scimark4";
+-    platforms = platforms.all;
+-  };
+-}
+-# TODO [ AndersonTorres ]: Java version
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 959929351dc4..8095e1b2ef84 100644
+index 8095e1b2ef84..ce649f2d1d9a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3011,8 +3011,6 @@ with pkgs;
+@@ -13012,8 +13012,6 @@ with pkgs;
  
-   guake = callPackage ../applications/terminal-emulators/guake { };
+   scream = callPackage ../applications/audio/scream { };
  
--  havoc = callPackage ../applications/terminal-emulators/havoc { };
+-  scimark = callPackage ../misc/scimark { };
 -
-   hyper = callPackage ../applications/terminal-emulators/hyper { };
- 
-   iterm2 = callPackage ../applications/terminal-emulators/iterm2 { };
+   screen = callPackage ../tools/misc/screen {
+     inherit (darwin.apple_sdk.libs) utmp;
+   };
