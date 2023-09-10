@@ -1,69 +1,36 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] plfit: 0.9.4 -> 0.9.6
-Date: Sun, 10 Sep 2023 23:41:25 +0000
-Message-ID: <254465.patch.b622ed3f841b@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] clash-geoip: 20240212 -> 20240312
+Date: Sun, 10 Sep 2023 23:41:26 +0000
+Message-ID: <254465.patch.e3abe2987d47@nixpkgs.nixlore.dev>
 In-Reply-To: <254465@nixpkgs.nixlore.dev>
 References: <254465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254465/commits/b622ed3f841ba8b0ef36c56fe1197c38fb2787bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254465/commits/e3abe2987d47aee9ceb34a850da824471b53a39c
 X-GitHub-Login: sergv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ntamas/plfit/compare/0.9.4...0.9.6
-
-Changelog: https://github.com/ntamas/plfit/blob/0.9.6/CHANGELOG.md
 ---
- pkgs/tools/misc/plfit/default.nix | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ pkgs/data/misc/clash-geoip/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/plfit/default.nix b/pkgs/tools/misc/plfit/default.nix
-index 78e7c3572b6f..8b1726666bcc 100644
---- a/pkgs/tools/misc/plfit/default.nix
-+++ b/pkgs/tools/misc/plfit/default.nix
-@@ -7,17 +7,23 @@
- , llvmPackages
- }:
+diff --git a/pkgs/data/misc/clash-geoip/default.nix b/pkgs/data/misc/clash-geoip/default.nix
+index 1ad3226080a4..0ec9663cbac3 100644
+--- a/pkgs/data/misc/clash-geoip/default.nix
++++ b/pkgs/data/misc/clash-geoip/default.nix
+@@ -2,11 +2,11 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "plfit";
--  version = "0.9.4";
-+  version = "0.9.6";
+ stdenvNoCC.mkDerivation rec {
+   pname = "clash-geoip";
+-  version = "20240212";
++  version = "20240312";
  
-   src = fetchFromGitHub {
-     owner = "ntamas";
-     repo = "plfit";
--    rev = version;
--    hash = "sha256-hnmP/56P2anR0S8zQyQqN1lbge5GgK+P8Lx8bRkwSxA=";
-+    rev = finalAttrs.version;
-+    hash = "sha256-XRl6poEdgPNorFideQmEJHCU+phs4rIhMYa8iAOtL1A=";
+   src = fetchurl {
+     url = "https://github.com/Dreamacro/maxmind-geoip/releases/download/${version}/Country.mmdb";
+-    sha256 = "sha256-cNVEWdIRo2Z2FluZIR0O5o3Aso4tDcVyHAG3DkNmpSQ=";
++    sha256 = "sha256-h6nrlzFBRrvL+hUOnpWi/aixKDOlRoTV4zQYIHGslIY=";
    };
  
-+  postPatch = lib.optionalString (python != null) ''
-+    substituteInPlace src/CMakeLists.txt \
-+      --replace-fail ' ''${Python3_SITEARCH}' ' ${placeholder "out"}/${python.sitePackages}' \
-+      --replace-fail ' ''${Python3_SITELIB}' ' ${placeholder "out"}/${python.sitePackages}'
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-   ] ++ lib.optionals (python != null) [
-@@ -35,11 +41,13 @@ stdenv.mkDerivation rec {
-     llvmPackages.openmp
-   ];
- 
-+  doCheck = true;
-+
-   meta = with lib; {
-     description = "Fitting power-law distributions to empirical data";
-     homepage = "https://github.com/ntamas/plfit";
--    changelog = "https://github.com/ntamas/plfit/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/ntamas/plfit/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ dotlambda ];
-   };
--}
-+})
+   dontUnpack = true;
