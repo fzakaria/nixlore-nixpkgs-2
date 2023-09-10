@@ -1,25 +1,23 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: allow enabling QUIC packet routing using eBPF
-Date: Sun, 10 Sep 2023 17:56:14 +0000
-Message-ID: <254440.rc1320838186@nixpkgs.nixlore.dev>
-In-Reply-To: <254440.rc1320837058@nixpkgs.nixlore.dev>
-References: <254440@nixpkgs.nixlore.dev> <254440.rc1320837058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stylua: 0.18.1 -> 0.18.2
+Date: Sun, 10 Sep 2023 18:01:03 +0000
+Message-ID: <254439.r1618892952@nixpkgs.nixlore.dev>
+In-Reply-To: <254439@nixpkgs.nixlore.dev>
+References: <254439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254440#discussion_r1320838186
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254439#pullrequestreview-1618892952
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -1224,8 +1246,8 @@ in
->          # New file permissions
->          UMask = "0027"; # 0640 / 0750
->          # Capabilities
-> -        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
-> -        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
-> +        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ] ++ optionals cfg.enableQuicBPF [ "CAP_SYS_ADMIN" "CAP_NET_ADMIN" ];
-> +        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ] ++ optionals cfg.enableQuicBPF [ "CAP_SYS_ADMIN" "CAP_NET_ADMIN" ];
+Approved.
 
-Without these features, eBPF-enabled nginx will not work :( . Nginx does not use CAP_BPF.
+Result of `nixpkgs-review pr 254439` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- stylua
+
+Reviewed-by: NetaliDev <NetaliDev@users.noreply.github.com>
