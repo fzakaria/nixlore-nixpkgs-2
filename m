@@ -1,50 +1,99 @@
-From: "peterbecich" <peterbecich@users.noreply.github.com>
+From: "Peter Becich" <peterbecich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] `haskellPackages.lsp_2_1_0_0`: fix build
-Date: Sun, 10 Sep 2023 23:33:30 +0000
-Message-ID: <254464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.lsp_2_1_0_0: fix build
+Date: Sun, 10 Sep 2023 23:33:31 +0000
+Message-ID: <254464.patch.bee45170a50f@nixpkgs.nixlore.dev>
+In-Reply-To: <254464@nixpkgs.nixlore.dev>
+References: <254464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254464/commits/bee45170a50f2ae6470dad8ec9bbb77aa6e34743
 X-GitHub-Login: peterbecich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Ran
+```
+./maintainers/scripts/haskell/regenerate-hackage-packages.sh
+```
 
 Now this is successful:
 ```
 nix build .#haskellPackages.lsp_2_1_0_0
 ```
+
 Closes: https://github.com/NixOS/nixpkgs/issues/250091
-
-## Things done
-
-Addition to `configuration-nix.nix` for this package.
-
-Ran
-```
-./maintainers/scripts/haskell/regenerate-hackage-packages.sh
-```
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254464
-base-commit: aca074351f8b715711309d83e6ba6e07c41d8922
+ .../configuration-hackage2nix/transitive-broken.yaml         | 4 ----
+ pkgs/development/haskell-modules/configuration-nix.nix       | 5 +++++
+ pkgs/development/haskell-modules/hackage-packages.nix        | 4 ----
+ 3 files changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index 10340d5afe6c..9267284cee22 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -4015,11 +4015,7 @@ dont-distribute-packages:
+  - temporal-csound
+  - ten-lens
+  - ten-unordered-containers
+- - tensorflow
+- - tensorflow-core-ops
+- - tensorflow-logging
+  - tensorflow-opgen
+- - tensorflow-ops
+  - tensorflow-proto
+  - terminal-text
+  - terrahs
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 6b8e254c3af9..bb4231f32601 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -704,6 +704,11 @@ self: super: builtins.intersectAttrs super {
+     librarySystemDepends = drv.librarySystemDepends or [] ++ [ pkgs.cyrus_sasl.dev ];
+   }) super.LDAP);
+ 
++  # lsp 2.1.0.0 requires lsp-types >= 2.0.1 & < 2.1
++  lsp_2_1_0_0 = super.lsp_2_1_0_0.overrideScope (hfinal: hprev: {
++    lsp-types = hfinal.lsp-types_2_0_1_0;
++  });
++
+   # Not running the "example" test because it requires a binary from lsps test
+   # suite which is not part of the output of lsp.
+   lsp-test = overrideCabal (old: { testTarget = "tests func-test"; }) super.lsp-test;
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 3d7bcf49a143..7149e3a909bc 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -288325,7 +288325,6 @@ self: {
+        ];
+        description = "TensorFlow bindings";
+        license = lib.licenses.asl20;
+-       hydraPlatforms = lib.platforms.none;
+      }) {inherit (pkgs) libtensorflow;};
+ 
+   "tensorflow-core-ops" = callPackage
+@@ -288346,7 +288345,6 @@ self: {
+        ];
+        description = "Haskell wrappers for Core Tensorflow Ops";
+        license = lib.licenses.asl20;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "tensorflow-logging" = callPackage
+@@ -288375,7 +288373,6 @@ self: {
+        ];
+        description = "TensorBoard related functionality";
+        license = lib.licenses.asl20;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "tensorflow-mnist" = callPackage
+@@ -288459,7 +288456,6 @@ self: {
+        ];
+        description = "Friendly layer around TensorFlow bindings";
+        license = lib.licenses.asl20;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "tensorflow-proto" = callPackage
