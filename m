@@ -1,33 +1,143 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetchYarnDeps doesn't support v2 (YAML) lockfiles
-Date: Sun, 10 Sep 2023 10:15:01 +0000
-Message-ID: <254369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.zeroconf: 0.102.0 -> 0.103.0
+Date: Sun, 10 Sep 2023 10:18:28 +0000
+Message-ID: <254339.c1712774512@nixpkgs.nixlore.dev>
+In-Reply-To: <254339@nixpkgs.nixlore.dev>
+References: <254339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254369
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254339#issuecomment-1712774512
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When trying to get `fetchYarnDeps` to consume the `yarn.lock` from Grafana (https://github.com/grafana/grafana/blob/main/yarn.lock), it dies with a parsing error:
+Result of `nixpkgs-review pr 254339` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-SyntaxError: Unknown token: { line: 3, col: 2, type: 'INVALID', value: undefined } 3:2 in lockfile
-    at Parser.unexpected (/nix/store/b1wnrddjgg85i1w4kzgsp8mksa344abx-prefetch-yarn-deps/libexec/yarnpkg-lockfile.js:5064:11)
-    at Parser.parse (/nix/store/b1wnrddjgg85i1w4kzgsp8mksa344abx-prefetch-yarn-deps/libexec/yarnpkg-lockfile.js:5193:14)
-    at parse (/nix/store/b1wnrddjgg85i1w4kzgsp8mksa344abx-prefetch-yarn-deps/libexec/yarnpkg-lockfile.js:5262:17)
-    at module.exports.exports.default (/nix/store/b1wnrddjgg85i1w4kzgsp8mksa344abx-prefetch-yarn-deps/libexec/yarnpkg-lockfile.js:4835:96)
-    at prefetchYarnDeps (/nix/store/b1wnrddjgg85i1w4kzgsp8mksa344abx-prefetch-yarn-deps/libexec/index.js:133:28)
-    at main (/nix/store/b1wnrddjgg85i1w4kzgsp8mksa344abx-prefetch-yarn-deps/libexec/index.js:187:9)
-```
+  1 package marked as broken and skipped:
 
-I suspect that this is because it's a new-style yarn.lock file using the YAML syntax, and not the old "custom" syntax. The yarnpkg-lockfile npm package can't parse it for that reason.
+- frigate
 
-### Notify maintainers
+  121 packages built:
 
-cc @lilyinstarlight (not technically maintainer I think, but you touched it last :p)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/254369
+- calibre
+- cinnamon.warpinator
+- cura
+- displaycal
+- displaycal.dist
+- dpt-rp1-py
+- dpt-rp1-py.dist
+- esphome
+- esphome.dist
+- expliot
+- expliot.dist
+- gnomecast
+- gnomecast.dist
+- home-assistant-cli
+- home-assistant-cli.dist
+- ledfx
+- ledfx.dist
+- mkchromecast
+- mkchromecast.dist
+- moonraker
+- octoprint
+- octoprint.dist
+- onthespot
+- onthespot.dist
+- opendrop
+- opendrop.dist
+- platformio
+- platformio-core
+- platformio-core.dist
+- platformio-core.udev
+- pulseaudio-dlna
+- pulseaudio-dlna.dist
+- python310Packages.aiobafi6
+- python310Packages.aiobafi6.dist
+- python310Packages.aioesphomeapi
+- python310Packages.aioesphomeapi.dist
+- python310Packages.aiohomekit
+- python310Packages.aiohomekit.dist
+- python310Packages.boschshcpy
+- python310Packages.boschshcpy.dist
+- python310Packages.devolo-home-control-api
+- python310Packages.devolo-home-control-api.dist
+- python310Packages.devolo-plc-api
+- python310Packages.devolo-plc-api.dist
+- python310Packages.envoy-reader
+- python310Packages.envoy-reader.dist
+- python310Packages.envoy-utils
+- python310Packages.envoy-utils.dist
+- python310Packages.hap-python
+- python310Packages.hap-python.dist
+- python310Packages.libpurecool
+- python310Packages.libpurecool.dist
+- python310Packages.librespot
+- python310Packages.librespot.dist
+- python310Packages.libsoundtouch
+- python310Packages.libsoundtouch.dist
+- python310Packages.netdisco
+- python310Packages.netdisco.dist
+- python310Packages.openwebifpy
+- python310Packages.openwebifpy.dist
+- python310Packages.pyatv
+- python310Packages.pyatv.dist
+- python310Packages.pychromecast
+- python310Packages.pychromecast.dist
+- python310Packages.python-miio
+- python310Packages.python-miio.dist
+- python310Packages.python-rabbitair
+- python310Packages.python-rabbitair.dist
+- python310Packages.pyvizio
+- python310Packages.pyvizio.dist
+- python310Packages.webthing
+- python310Packages.webthing.dist
+- python310Packages.zeroconf
+- python310Packages.zeroconf.dist
+- python311Packages.aiobafi6
+- python311Packages.aiobafi6.dist
+- python311Packages.aioesphomeapi
+- python311Packages.aioesphomeapi.dist
+- python311Packages.aiohomekit
+- python311Packages.aiohomekit.dist
+- python311Packages.boschshcpy
+- python311Packages.boschshcpy.dist
+- python311Packages.devolo-home-control-api
+- python311Packages.devolo-home-control-api.dist
+- python311Packages.devolo-plc-api
+- python311Packages.devolo-plc-api.dist
+- python311Packages.envoy-reader
+- python311Packages.envoy-reader.dist
+- python311Packages.envoy-utils
+- python311Packages.envoy-utils.dist
+- python311Packages.hap-python
+- python311Packages.hap-python.dist
+- python311Packages.libpurecool
+- python311Packages.libpurecool.dist
+- python311Packages.librespot
+- python311Packages.librespot.dist
+- python311Packages.libsoundtouch
+- python311Packages.libsoundtouch.dist
+- python311Packages.netdisco
+- python311Packages.netdisco.dist
+- python311Packages.openwebifpy
+- python311Packages.openwebifpy.dist
+- python311Packages.pyatv
+- python311Packages.pyatv.dist
+- python311Packages.pychromecast
+- python311Packages.pychromecast.dist
+- python311Packages.pyenphase
+- python311Packages.pyenphase.dist
+- python311Packages.python-miio
+- python311Packages.python-miio.dist
+- python311Packages.python-rabbitair
+- python311Packages.python-rabbitair.dist
+- python311Packages.pyvizio
+- python311Packages.pyvizio.dist
+- python311Packages.webthing
+- python311Packages.webthing.dist
+- python311Packages.zeroconf
+- python311Packages.zeroconf.dist
+- sublime-music
+- sublime-music.dist
+- tauon
