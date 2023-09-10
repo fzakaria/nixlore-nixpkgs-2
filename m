@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "1sixth" <1sixth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-telegram-bot: 20.4 -> 20.5
-Date: Sun, 10 Sep 2023 14:48:28 +0000
-Message-ID: <254398.merged.1694357308@nixpkgs.nixlore.dev>
-In-Reply-To: <254398@nixpkgs.nixlore.dev>
-References: <254398@nixpkgs.nixlore.dev>
+Subject: Re: Deluge uses outdated libtorrent but the package definition is up-to-date
+Date: Sun, 10 Sep 2023 14:50:37 +0000
+Message-ID: <254338.c1712834704@nixpkgs.nixlore.dev>
+In-Reply-To: <254338@nixpkgs.nixlore.dev>
+References: <254338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254398
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254338#issuecomment-1712834704
+X-GitHub-Login: 1sixth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64790884bf877f8f77f29f7bbd5aa8c2769500cc.
+`libtorrent-rasterbar` is overridden in all-packages.nix: <https://github.com/NixOS/nixpkgs/blob/14821ae8a8d0029a229172a89964935b07d3c10d/pkgs/top-level/all-packages.nix#L7393>.
