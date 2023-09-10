@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sergv" <sergv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] clash-geoip: 20240212 -> 20240312
-Date: Sun, 10 Sep 2023 23:41:26 +0000
-Message-ID: <254465.patch.e3abe2987d47@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_08/12]_Merge_pull_request_#295525_from_r-ryantm/auto-upd?= =?utf-8?q?ate/python311Package=E2=80=A6?=
+Date: Sun, 10 Sep 2023 23:41:27 +0000
+Message-ID: <254465.patch.7ea656526926@nixpkgs.nixlore.dev>
 In-Reply-To: <254465@nixpkgs.nixlore.dev>
 References: <254465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254465/commits/e3abe2987d47aee9ceb34a850da824471b53a39c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254465/commits/7ea6565269260581034a5cc98a78442325035bba
 X-GitHub-Login: sergv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/clash-geoip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/data/misc/clash-geoip/default.nix b/pkgs/data/misc/clash-geoip/default.nix
-index 1ad3226080a4..0ec9663cbac3 100644
---- a/pkgs/data/misc/clash-geoip/default.nix
-+++ b/pkgs/data/misc/clash-geoip/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "clash-geoip";
--  version = "20240212";
-+  version = "20240312";
- 
-   src = fetchurl {
-     url = "https://github.com/Dreamacro/maxmind-geoip/releases/download/${version}/Country.mmdb";
--    sha256 = "sha256-cNVEWdIRo2Z2FluZIR0O5o3Aso4tDcVyHAG3DkNmpSQ=";
-+    sha256 = "sha256-h6nrlzFBRrvL+hUOnpWi/aixKDOlRoTV4zQYIHGslIY=";
-   };
- 
-   dontUnpack = true;
+[nixlore: commit 7ea6565269260581034a5cc98a78442325035bba is a merge and has no patch of its own.]
