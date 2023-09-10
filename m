@@ -1,15 +1,16 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: 2.8.0 -> 2.8.3
-Date: Sun, 10 Sep 2023 21:26:56 +0000
-Message-ID: <254210.merged.1694381216@nixpkgs.nixlore.dev>
-In-Reply-To: <254210@nixpkgs.nixlore.dev>
-References: <254210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nawk: 20220122 -> 20230909
+Date: Sun, 10 Sep 2023 21:29:30 +0000
+Message-ID: <254438.c1712941947@nixpkgs.nixlore.dev>
+In-Reply-To: <254438@nixpkgs.nixlore.dev>
+References: <254438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254210
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254438#issuecomment-1712941947
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31f038a1d695fafaf4a602298b3003db195d7250.
+Thanks for the suggestion, @AndersonTorres, much appreciated!
+This PR has been updated accordingly.
