@@ -1,15 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jozefcifre" <jozefcifre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmime3: 3.2.12 -> 3.2.14
-Date: Thu, 07 Sep 2023 08:22:28 +0000
-Message-ID: <187365.merged.1694074948@nixpkgs.nixlore.dev>
-In-Reply-To: <187365@nixpkgs.nixlore.dev>
-References: <187365@nixpkgs.nixlore.dev>
+Subject: Re: pencil: crash startup sway/wayland
+Date: Sun, 10 Sep 2023 21:31:38 +0000
+Message-ID: <187298.c1712944654@nixpkgs.nixlore.dev>
+In-Reply-To: <187298@nixpkgs.nixlore.dev>
+References: <187298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187365
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187298#issuecomment-1712944654
+X-GitHub-Login: jozefcifre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 364ba4fc43844593ae0421b6f09b028920fcfca4.
+> Upstream bug: [evolus/pencil#724](https://github.com/evolus/pencil/issues/724)
+> 
+> Workaround: `nix-shell -p pencil --run 'pencil --disable-seccomp-filter-sandbox'`
+
+https://github.com/evolus/pencil/issues/781#issue-1889321828
