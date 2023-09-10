@@ -1,17 +1,23 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "npatsakula" <npatsakula@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] anbox: unbreak
-Date: Sun, 10 Sep 2023 12:31:53 +0000
-Message-ID: <253146.c1712802181@nixpkgs.nixlore.dev>
-In-Reply-To: <253146@nixpkgs.nixlore.dev>
-References: <253146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.natasha: init at 1.6.0
+Date: Sun, 10 Sep 2023 17:38:56 +0000
+Message-ID: <253417.rc1320834939@nixpkgs.nixlore.dev>
+In-Reply-To: <253417.rc1320725798@nixpkgs.nixlore.dev>
+References: <253417@nixpkgs.nixlore.dev> <253417.rc1320725798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253146#issuecomment-1712802181
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253417#discussion_r1320834939
+X-GitHub-Login: npatsakula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is just that build.anbox.io is dead too, only the x86_64 test works because the image has been saved by cache.nixos.org. There's not much I can do besides replacing them with the postmarket OS version: the ARM images aren't even on the internet archive.
+> diff --git a/pkgs/development/python-modules/ipymarkup/default.nix b/pkgs/development/python-modules/ipymarkup/default.nix
+> @@ -0,0 +1,24 @@
+> +{ lib
+> +, buildPythonPackage
+> +, fetchPypi
+> +, intervaltree
+> +}: buildPythonPackage rec {
 
-Anyway, both x86 and ARM were broken before this PR, so it's not a big deal.
+Fixed for all commits in PR.
