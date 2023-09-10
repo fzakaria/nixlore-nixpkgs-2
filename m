@@ -1,13 +1,13 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Fix mdadm monitor service
-Date: Sun, 10 Sep 2023 14:50:10 +0000
-Message-ID: <123466.rc1320783837@nixpkgs.nixlore.dev>
-In-Reply-To: <123466.patch.380d73c9c768@nixpkgs.nixlore.dev>
-References: <123466@nixpkgs.nixlore.dev> <123466.patch.380d73c9c768@nixpkgs.nixlore.dev>
+Date: Sun, 10 Sep 2023 14:53:05 +0000
+Message-ID: <123466.rc1320784193@nixpkgs.nixlore.dev>
+In-Reply-To: <123466.rc1320783837@nixpkgs.nixlore.dev>
+References: <123466@nixpkgs.nixlore.dev> <123466.rc1320783837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123466#discussion_r1320783837
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123466#discussion_r1320784193
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -      extraFiles."/etc/mdadm.conf".source = pkgs.writeText "mdadm.conf" config.boot.swraid.mdadmConf;
 > +      extraFiles."/etc/mdadm.conf" = mdadm_conf;
 
-maybe because of this. `extraFiles."/etc/mdadm.conf".source = mdadm_conf.source;` could fix it.
+It does. However, I can't figure out why and I would like to adjust the test so that it doesn't happen again, because we explicitly thought this would work and the tests and my live system agreed with me.
+
+Even when I explicitly set `environment.etc."mdadm.conf".enable = true` the test doesn't break and I also do not even see why it should, as nothing iterates over the superfluous attributes.
