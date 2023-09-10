@@ -1,27 +1,15 @@
-From: "max-amb" <max-amb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nwg-look: init at v0.2.4
-Date: Sun, 10 Sep 2023 11:23:30 +0000
-Message-ID: <247157.rc1320751002@nixpkgs.nixlore.dev>
-In-Reply-To: <247157.rc1320525070@nixpkgs.nixlore.dev>
-References: <247157@nixpkgs.nixlore.dev> <247157.rc1320525070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netlistsvg: init at 1.0.2
+Date: Sun, 10 Sep 2023 23:55:58 +0000
+Message-ID: <247433.c1712976562@nixpkgs.nixlore.dev>
+In-Reply-To: <247433@nixpkgs.nixlore.dev>
+References: <247433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247157#discussion_r1320751002
-X-GitHub-Login: max-amb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247433#issuecomment-1712976562
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/nwg-look/default.nix b/pkgs/applications/misc/nwg-look/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +
-> +buildGoModule rec {
-> +  pname = "nwg-look";
-> +  version = "0.2.4";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "nwg-piotr";
-> +    repo = pname;
-
-Ok, will do!
+@pbsds How about you make an upstream PR adding a lock file so we can pull from that?
