@@ -1,20 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] nixos/synapse: add support for workers, cleanup
-Date: Sun, 10 Sep 2023 12:32:25 +0000
-Message-ID: <241973.r1618774173@nixpkgs.nixlore.dev>
-In-Reply-To: <241973@nixpkgs.nixlore.dev>
-References: <241973@nixpkgs.nixlore.dev>
+Date: Sun, 10 Sep 2023 13:02:52 +0000
+Message-ID: <241973.rc1320766644@nixpkgs.nixlore.dev>
+In-Reply-To: <241973.rc1320723086@nixpkgs.nixlore.dev>
+References: <241973@nixpkgs.nixlore.dev> <241973.rc1320723086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241973#pullrequestreview-1618774173
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241973#discussion_r1320766644
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've successfully deployed this to my homeserver without any adjustments and it's working fine. There are a few rough edges though that I'd like to see cleaned up before merging. All in all thank you @999eagle and also @dali99 for your work on this (AFAIS both PRs seem to have a few inspirations from each other already).
+> diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
+> @@ -13,6 +13,7 @@ let
+>    usePostgresql = cfg.settings.database.name == "psycopg2";
+>    hasLocalPostgresDB = let args = cfg.settings.database.args; in
+>      usePostgresql && (!(args ? host) || (elem args.host [ "localhost" "127.0.0.1" "::1" ]));
+> +  hasWorkers = cfg.workers.enable && (cfg.workers.config != { });
 
-Let me explain why I decided to go with this PR:
-* I think the refactoring of the log config stuff to allow workers to configure logging on their own is quite nice
-* There are rather helpful assertions in here which catch some easy-to-make mistakes.
-* The entire generation of units for workers somehow works around the module-system in a very weird way that I really don't want to maintain.
+The original idea was to have the usual "killswitch" most (all?) services have but in hindsight it's probably not very useful as a server requiring workers won't run with just the single main process.
