@@ -1,26 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] flashprint: init at 5.7.1
-Date: Sun, 10 Sep 2023 21:01:29 +0000
-Message-ID: <254428.rc1320860638@nixpkgs.nixlore.dev>
-In-Reply-To: <254428.patch.d453259932c0@nixpkgs.nixlore.dev>
-References: <254428@nixpkgs.nixlore.dev> <254428.patch.d453259932c0@nixpkgs.nixlore.dev>
+Date: Sun, 10 Sep 2023 21:03:18 +0000
+Message-ID: <254428.r1618911192@nixpkgs.nixlore.dev>
+In-Reply-To: <254428@nixpkgs.nixlore.dev>
+References: <254428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254428#discussion_r1320860638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254428#pullrequestreview-1618911192
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/flashprint/default.nix b/pkgs/applications/misc/flashprint/default.nix
-> @@ -0,0 +1,32 @@
-> +{ stdenv, lib, libGLU, qtbase, fetchurl, dpkg, autoPatchelfHook, wrapQtAppsHook }:
-> +
-> +let
-> +  pname = "flashprint";
-> +  version = "5.7.1";
-> +  sha256 = "sha256-kxvqEgXlKQlfzlCqKb5o3hvop82vDsJmQDK9XOCq61g=";
-
-```suggestion
-  hash = "sha256-kxvqEgXlKQlfzlCqKb5o3hvop82vDsJmQDK9XOCq61g=";
-```
+Please add yourself to the maintainer list in a separate commit.
