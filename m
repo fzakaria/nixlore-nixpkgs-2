@@ -1,38 +1,20 @@
-From: "ajs124" <git@ajs124.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] nixos/acpid: use utils.escapeSystemdExecArg instead of lib.escapeShellArgs
-Date: Sun, 10 Sep 2023 11:32:25 +0000
-Message-ID: <254381.patch.60c99a00c1fc@nixpkgs.nixlore.dev>
-In-Reply-To: <254381@nixpkgs.nixlore.dev>
-References: <254381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] github-copilot-cli: mark as unfree
+Date: Sun, 10 Sep 2023 11:33:32 +0000
+Message-ID: <254382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254381/commits/60c99a00c1fcd87950b14dda58c7fc5dde5a6ce6
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254382
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's the more correct function
----
- nixos/modules/services/hardware/acpid.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #254363.
 
-diff --git a/nixos/modules/services/hardware/acpid.nix b/nixos/modules/services/hardware/acpid.nix
-index 821f4ef205fc..6b5abc763a05 100644
---- a/nixos/modules/services/hardware/acpid.nix
-+++ b/nixos/modules/services/hardware/acpid.nix
-@@ -1,4 +1,4 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, utils, pkgs, ... }:
- 
- with lib;
- 
-@@ -135,7 +135,7 @@ in
-       wantedBy = [ "multi-user.target" ];
- 
-       serviceConfig = {
--        ExecStart = escapeShellArgs
-+        ExecStart = utils.escapeSystemdExecArgs
-           ([ "${pkgs.acpid}/bin/acpid"
-              "--foreground"
-              "--netlink"
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254382
+base-commit: 7b334251288907821a2a1fa18949df3e06ffe65b
