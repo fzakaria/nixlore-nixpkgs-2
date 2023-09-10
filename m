@@ -1,36 +1,34 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.composer: 2.5.8 -> 2.6.2
-Date: Sun, 10 Sep 2023 08:21:14 +0000
-Message-ID: <254352.patch.7c7b05f357c7@nixpkgs.nixlore.dev>
-In-Reply-To: <254352@nixpkgs.nixlore.dev>
-References: <254352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.sseclient-py: 1.7.2 -> 1.8.0
+Date: Sun, 10 Sep 2023 08:27:58 +0000
+Message-ID: <254344.c1712751045@nixpkgs.nixlore.dev>
+In-Reply-To: <254344@nixpkgs.nixlore.dev>
+References: <254344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254352/commits/7c7b05f357c7a7a4532c36794daa5d95ab3e896d
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254344#issuecomment-1712751045
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/composer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 254344` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
-index 2a563397656a..9cefb46d8e67 100644
---- a/pkgs/development/php-packages/composer/default.nix
-+++ b/pkgs/development/php-packages/composer/default.nix
-@@ -2,11 +2,11 @@
- 
- mkDerivation (finalAttrs: {
-   pname = "composer";
--  version = "2.5.8";
-+  version = "2.6.2";
- 
-   src = fetchurl {
-     url = "https://github.com/composer/composer/releases/download/${finalAttrs.version}/composer.phar";
--    hash = "sha256-8Hk0+tRPkEjA3IdaUGzKMcwnlNauv8GGfzsfv0jc4sU=";
-+    hash = "sha256-iMhNSlP88cJ9Z2Lh1da3DVfG3J0uIxT9Cdv4a/YeGu8=";
-   };
- 
-   dontUnpack = true;
+  16 packages built:
+
+- blocksat-cli (python310Packages.blocksat-cli)
+- blocksat-cli.dist (python310Packages.blocksat-cli.dist)
+- python310Packages.pyarlo
+- python310Packages.pyarlo.dist
+- python310Packages.python-nest
+- python310Packages.python-nest.dist
+- python310Packages.sseclient-py
+- python310Packages.sseclient-py.dist
+- python311Packages.blocksat-cli
+- python311Packages.blocksat-cli.dist
+- python311Packages.pyarlo
+- python311Packages.pyarlo.dist
+- python311Packages.python-nest
+- python311Packages.python-nest.dist
+- python311Packages.sseclient-py
+- python311Packages.sseclient-py.dist
