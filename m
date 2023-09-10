@@ -1,15 +1,31 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vhdl-ls: 0.65.0 -> 0.66.0
-Date: Sun, 10 Sep 2023 10:32:45 +0000
-Message-ID: <254347.merged.1694341965@nixpkgs.nixlore.dev>
-In-Reply-To: <254347@nixpkgs.nixlore.dev>
-References: <254347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] airscan: init at 0.3
+Date: Sun, 10 Sep 2023 10:34:01 +0000
+Message-ID: <254368.rc1320742588@nixpkgs.nixlore.dev>
+In-Reply-To: <254368.patch.2c3cc38221e1@nixpkgs.nixlore.dev>
+References: <254368@nixpkgs.nixlore.dev> <254368.patch.2c3cc38221e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254347
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254368#discussion_r1320742588
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3bbbcd40712205f37cc1060d8e5dfa3639f2d70.
+> diff --git a/pkgs/by-name/ai/airscan/package.nix b/pkgs/by-name/ai/airscan/package.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "airscan";
+> +  version = "0.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "stapelberg";
+> +    repo = pname;
+> +    rev = "v${version}";
+
+Will help to avoid branch/tag confusion. Happens from time to time.
+
+```suggestion
+    rev = "refs/tags/v${version}";
+```
