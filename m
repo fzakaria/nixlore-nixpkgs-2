@@ -1,28 +1,100 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgrok: 1.3.4 -> 1.4.0
-Date: Sun, 10 Sep 2023 17:49:02 +0000
-Message-ID: <250809.rc1320836956@nixpkgs.nixlore.dev>
-In-Reply-To: <250809.rc1320512289@nixpkgs.nixlore.dev>
-References: <250809@nixpkgs.nixlore.dev> <250809.rc1320512289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] discourse: update 3.1.0.beta4 -> 3.1.0
+Date: Sun, 10 Sep 2023 20:46:37 +0000
+Message-ID: <250735.r1618909887@nixpkgs.nixlore.dev>
+In-Reply-To: <250735@nixpkgs.nixlore.dev>
+References: <250735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250809#discussion_r1320836956
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250735#pullrequestreview-1618909887
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/pgrok/update.sh b/pkgs/tools/networking/pgrok/update.sh
-> @@ -0,0 +1,58 @@
-> [...]
-> +# adapted from https://github.com/NixOS/nixpkgs/blob/f4ffbe5ecb8039816f2dae60526e0a47f65a2b4e/pkgs/servers/memos/update.sh
-> +
-> +set -euo pipefail
-> +
-> +TARGET_VERSION_REMOTE=$(curl -s https://api.github.com/repos/pgrok/pgrok/releases/latest | jq -r ".tag_name")
-> +TARGET_VERSION=${TARGET_VERSION_REMOTE#v}
-> +
-> +if [[ "$UPDATE_NIX_OLD_VERSION" == "$TARGET_VERSION" ]]; then
+Changes requested.
 
-I don't set that by myself, the nixpkgs update script thingy sets that variable for me:
-https://nixos.org/manual/nixpkgs/unstable/#var-passthru-updateScript-execution
+Wow, thank you a lot!
+
+---
+
+Just a few things:
+
+I believe you can drop the whole `dart-sass` section now
+
+```diff
+diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
+index 23f09f897a6f..b5064cd078ac 100644
+--- a/pkgs/servers/web-apps/discourse/default.nix
++++ b/pkgs/servers/web-apps/discourse/default.nix
+@@ -38,7 +38,6 @@
+ , fixup_yarn_lock
+ , nodePackages
+ , nodejs_16
+-, dart-sass-embedded
+ , jq
+ , moreutils
+ 
+@@ -189,20 +188,6 @@ let
+               cp $(readlink -f ${libpsl}/lib/libpsl.so) vendor/libpsl.x86_64.so
+             '';
+           };
+-          sass-embedded = gems.sass-embedded // {
+-            dontBuild = false;
+-            # `sass-embedded` depends on `dart-sass-embedded` and tries to
+-            # fetch that as `.tar.gz` from GitHub releases. That `.tar.gz`
+-            # can also be specified via `SASS_EMBEDDED`. But instead of
+-            # compressing our `dart-sass-embedded` just to decompress it
+-            # again, we simply patch the Rakefile to symlink that path.
+-            patches = [
+-              ./rubyEnv/sass-embedded-static.patch
+-            ];
+-            preBuild = ''
+-              export DART_SASS=${dart-sass-embedded}/bin
+-            '';
+-          };
+         };
+ 
+     groups = [
+diff --git a/pkgs/servers/web-apps/discourse/rubyEnv/sass-embedded-static.patch b/pkgs/servers/web-apps/discourse/rubyEnv/sass-embedded-static.patch
+deleted file mode 100644
+index 86c343e30fd1..000000000000
+--- a/pkgs/servers/web-apps/discourse/rubyEnv/sass-embedded-static.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+-diff --git a/ext/sass/Rakefile b/ext/sass/Rakefile
+-index 4ca11d4f82ea..c0450ad6f8f3 100644
+---- a/ext/sass/Rakefile
+-+++ b/ext/sass/Rakefile
+-@@ -18,15 +18,7 @@ file 'protoc.exe' do |t|
+- end
+- 
+- file 'dart-sass' do |t|
+--  raise if ENV.key?('DART_SASS')
+--
+--  gem_install 'sass-embedded', SassConfig.gem_version, SassConfig.gem_platform do |dir|
+--    cp_r File.absolute_path("ext/sass/#{t.name}", dir), t.name
+--  end
+--rescue StandardError
+--  archive = fetch(ENV.fetch('DART_SASS') { SassConfig.default_dart_sass })
+--  unarchive archive
+--  rm archive
+-+  symlink(ENV.fetch('DART_SASS'), t.name)
+- end
+- 
+- file 'cli.rb' => %w[dart-sass] do |t|
+```
+
+and drop your original commit titled `discourse: fix missing SASS_EMBEDDED during build` (fb267fcbe98823470653a3b62e261628cdbbb1c0).
+
+Commit titles (`current` -> `suggestion`):
+- `discourse: Run update script and fix patch for it` -> 
+  `discourse: 3.1.0.beta4 -> 3.1.0`
+- `discourse: Do not use deprecated field in discourse test` ->
+  `nixosTests.discourse: do not use deprecated field`
+   (or `nixos/tests/discourse: do not use deprecated field`)
+- `discourse: Update discourse plugins` ->
+  `discourseAllPlugins: update all`
+-  `discourse: Update ABI patch for discourse-prometheus` ->
+  `discourseAllPlugins.plugins.discourse-prometheus: update ABI patch`
+  (or just keep it, I dunno -- no strong feelings. my suggestion feels a bit ridiculous, but this would be the proper attr name but oh well /shrug)
