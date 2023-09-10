@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] noto-fonts-emoji: Package both color and monochrome variants
-Date: Sun, 10 Sep 2023 10:03:54 +0000
-Message-ID: <254149.c1712771817@nixpkgs.nixlore.dev>
-In-Reply-To: <254149@nixpkgs.nixlore.dev>
-References: <254149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.yalexs-ble: 2.2.3 -> 2.3.0
+Date: Sun, 10 Sep 2023 10:08:19 +0000
+Message-ID: <254340.merged.1694340499@nixpkgs.nixlore.dev>
+In-Reply-To: <254340@nixpkgs.nixlore.dev>
+References: <254340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254149#issuecomment-1712771817
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254340
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @aszlig and @Mathnerd314, for all the information.  I'll see what I can do.  :3
+Merged into master as 3b8caa010de5b182aa591c6e211ca66bc859b50a.
