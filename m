@@ -1,23 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.tensorflow: 2.11.1 -> 2.13.0
-Date: Sun, 10 Sep 2023 09:59:40 +0000
-Message-ID: <254362.c1712770973@nixpkgs.nixlore.dev>
-In-Reply-To: <254362@nixpkgs.nixlore.dev>
-References: <254362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.yalexs-ble: 2.2.3 -> 2.3.0
+Date: Sun, 10 Sep 2023 10:03:17 +0000
+Message-ID: <254340.c1712771694@nixpkgs.nixlore.dev>
+In-Reply-To: <254340@nixpkgs.nixlore.dev>
+References: <254340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254362#issuecomment-1712770973
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254340#issuecomment-1712771694
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, I am facing this error:
-```
-ERROR: /build/source/tensorflow/tsl/profiler/utils/BUILD:88:11: Compiling tensorflow/tsl/profiler/utils/tf_op_utils.cc [for host] failed: undeclared inclusion(s) in rule '//tensorfw/
-this rule is missing dependency declarations for the following files included by 'tensorflow/tsl/profiler/utils/tf_op_utils.cc':
-  'external/com_google_absl/absl/types/optional.h'
-  'external/com_google_absl/absl/utility/utility.h'
-INFO: Elapsed time: 218.790s, Critical Path: 78.82s
-INFO: 2555 processes: 634 internal, 1921 local.
-```
+Result of `nixpkgs-review pr 254340` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- home-assistant-component-tests.august
+- home-assistant-component-tests.yalexs_ble
+- python310Packages.yalexs-ble
+- python310Packages.yalexs-ble.dist
+- python311Packages.yalexs-ble
+- python311Packages.yalexs-ble.dist
