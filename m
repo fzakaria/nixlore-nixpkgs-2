@@ -1,38 +1,105 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fixup zig and waf hooks documentations
-Date: Sun, 10 Sep 2023 12:00:46 +0000
-Message-ID: <254388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] doc/hooks/waf.section.md: rewrite
+Date: Sun, 10 Sep 2023 12:00:47 +0000
+Message-ID: <254388.patch.a0b25e2566f2@nixpkgs.nixlore.dev>
+In-Reply-To: <254388@nixpkgs.nixlore.dev>
+References: <254388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254388/commits/a0b25e2566f205e11402d0caba4b48eb520873b1
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Normalize header IDs, in order to not cause conflicts with identically named
+  headers in other docs.
+- Reorganize the hierarchy of information.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254388
-base-commit: d3784a34d88e4b1a3305537c00a87279de8b781f
+ doc/hooks/waf.section.md | 50 +++++++++++++++++++++++-----------------
+ 1 file changed, 29 insertions(+), 21 deletions(-)
+
+diff --git a/doc/hooks/waf.section.md b/doc/hooks/waf.section.md
+index 8dc78121cd9d..fa027d87a94d 100644
+--- a/doc/hooks/waf.section.md
++++ b/doc/hooks/waf.section.md
+@@ -1,50 +1,58 @@
+-# waf.hook {#wafhook}
++# wafHook {#waf-hook}
+ 
+ [Waf](https://waf.io) is a Python-based software building system.
+ 
+-In Nixpkgs, `waf.hook` overrides the default configure, build, and install phases.
++In Nixpkgs, `wafHook` overrides the default configure, build, and install phases.
+ 
+-## Variables controlling waf.hook {#variablesControllingWafHook}
++## Variables controlling wafHook {#waf-hook-variables-controlling}
+ 
+-### `wafPath` {#wafPath}
++### `wafHook` Exclusive Variables {#waf-hook-exclusive-variables}
+ 
+-Location of the `waf` tool. It defaults to `./waf`, to honor software projects that include it directly inside their source trees.
++The variables below are exclusive of `wafHook`.
+ 
+-If `wafPath` doesn't exist, then `waf.hook` will copy the `waf` provided from Nixpkgs to it.
++#### `wafPath` {#waf-path}
+ 
+-### `wafConfigureFlags` {#wafConfigureFlags}
++Location of the `waf` tool. It defaults to `./waf`, to honor software projects that include it directly inside their source trees.
+ 
+-Controls the flags passed to waf tool during configure phase.
++If `wafPath` doesn't exist, then `wafHook` will copy the `waf` provided from Nixpkgs to it.
+ 
+-### `wafFlags` {#wafFlags}
++#### `wafFlags` {#waf-flags}
+ 
+-Controls the flags passed to waf tool during build and install phases.
++Controls the flags passed to waf tool during build and install phases. For settings specific to build or install phases, use `wafBuildFlags` or `wafInstallFlags` respectively.
+ 
+-### `dontAddWafCrossFlags` {#dontAddWafCrossFlags}
++#### `dontAddWafCrossFlags` {#dont-add-waf-cross-flags}
+ 
+ When set to `true`, don't add cross compilation flags during configure phase.
+ 
+-### `dontUseWafConfigure` {#dontUseWafConfigure}
++#### `dontUseWafConfigure` {#dont-use-waf-configure}
+ 
+ When set to true, don't use the predefined `wafConfigurePhase`.
+ 
+-### `dontUseWafBuild` {#dontUseWafBuild}
++#### `dontUseWafBuild` {#dont-use-waf-build}
+ 
+ When set to true, don't use the predefined `wafBuildPhase`.
+ 
+-### `dontUseWafInstall` {#dontUseWafInstall}
++#### `dontUseWafInstall` {#dont-use-waf-install}
+ 
+ When set to true, don't use the predefined `wafInstallPhase`.
+ 
+-### Variables honored by waf.hook {#variablesHonoredByWafHook}
++### Similar variables {#waf-hook-similar-variables}
++
++The following variables are similar to their `stdenv.mkDerivation` counterparts.
++
++| `wafHook` Variable    | `stdenv.mkDerivation` Counterpart |
++|-----------------------|-----------------------------------|
++| `wafConfigureFlags`   | `configureFlags`                  |
++| `wafConfigureTargets` | `configureTargets`                |
++| `wafBuildFlags`       | `buildFlags`                      |
++| `wafBuildTargets`     | `buildTargets`                    |
++| `wafInstallFlags`     | `installFlags`                    |
++| `wafInstallTargets`   | `installTargets`                  |
++
++### Honored variables {#waf-hook-honored-variables}
+ 
+-The following variables commonly used by `stdenv.mkDerivation` are also honored by `waf.hook`.
++The following variables commonly used by `stdenv.mkDerivation` are honored by `wafHook`.
+ 
+ - `prefixKey`
+-- `configureTargets`
+ - `enableParallelBuilding`
+ - `enableParallelInstalling`
+-- `buildFlags`
+-- `buildTargets`
+-- `installFlags`
+-- `installTargets`
