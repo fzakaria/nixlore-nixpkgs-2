@@ -1,107 +1,40 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.onnx: 1.14.0 -> 1.14.1
-Date: Sun, 10 Sep 2023 13:37:09 +0000
-Message-ID: <254303.c1712816651@nixpkgs.nixlore.dev>
-In-Reply-To: <254303@nixpkgs.nixlore.dev>
-References: <254303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: fix hash for 6.5.2
+Date: Sun, 10 Sep 2023 13:40:54 +0000
+Message-ID: <254411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254303#issuecomment-1712816651
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254411
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 254303` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+TODO: investigate why the update script broke
 
-  19 packages marked as broken and skipped:
+## Description of changes
 
-- piper-train
-- piper-train.dist
-- python310Packages.faster-whisper
-- python310Packages.faster-whisper.dist
-- python310Packages.insightface
-- python310Packages.insightface.dist
-- python310Packages.tf2onnx
-- python310Packages.tf2onnx.dist
-- python310Packages.unstructured-inference
-- python310Packages.unstructured-inference.dist
-- python311Packages.faster-whisper
-- python311Packages.faster-whisper.dist
-- python311Packages.insightface
-- python311Packages.insightface.dist
-- python311Packages.tf2onnx
-- python311Packages.tf2onnx.dist
-- unstructured-api
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+## Things done
 
-  18 packages failed to build:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- easyocr (python310Packages.easyocr)
-- easyocr.dist (python310Packages.easyocr.dist)
-- python310Packages.ffcv
-- python310Packages.ffcv.dist
-- python310Packages.invisible-watermark
-- python310Packages.invisible-watermark.dist
-- python310Packages.mmcv
-- python310Packages.mmcv.dist
-- python310Packages.pytorch-pfn-extras
-- python310Packages.pytorch-pfn-extras.dist
-- python311Packages.easyocr
-- python311Packages.easyocr.dist
-- python311Packages.invisible-watermark
-- python311Packages.invisible-watermark.dist
-- python311Packages.mmcv
-- python311Packages.mmcv.dist
-- python311Packages.pytorch-pfn-extras
-- python311Packages.pytorch-pfn-extras.dist
-
-  46 packages built:
-
-- aitrack
-- deface
-- deface.dist
-- livecaptions
-- migraphx
-- monado
-- obs-studio-plugins.obs-backgroundremoval
-- onnxruntime
-- onnxruntime.dev
-- onnxruntime.dist
-- piper-phonemize
-- piper-tts
-- python310Packages.fastembed
-- python310Packages.fastembed.dist
-- python310Packages.onnx
-- python310Packages.onnx.dist
-- python310Packages.onnxconverter-common
-- python310Packages.onnxconverter-common.dist
-- python310Packages.onnxmltools
-- python310Packages.onnxmltools.dist
-- python310Packages.onnxruntime
-- python310Packages.onnxruntime-tools
-- python310Packages.onnxruntime-tools.dist
-- python310Packages.onnxruntime.dist
-- python310Packages.paddle2onnx
-- python310Packages.paddle2onnx.dist
-- python310Packages.piper-phonemize
-- python310Packages.piper-phonemize.dist
-- python310Packages.skl2onnx
-- python310Packages.skl2onnx.dist
-- python311Packages.fastembed
-- python311Packages.fastembed.dist
-- python311Packages.onnx
-- python311Packages.onnx.dist
-- python311Packages.onnxconverter-common
-- python311Packages.onnxconverter-common.dist
-- python311Packages.onnxmltools
-- python311Packages.onnxmltools.dist
-- python311Packages.onnxruntime
-- python311Packages.onnxruntime-tools
-- python311Packages.onnxruntime-tools.dist
-- python311Packages.onnxruntime.dist
-- python311Packages.piper-phonemize
-- python311Packages.piper-phonemize.dist
-- python311Packages.skl2onnx
-- python311Packages.skl2onnx.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254411
+base-commit: 6fed5bcac6303255fb6ba01a070f4ef506943742
