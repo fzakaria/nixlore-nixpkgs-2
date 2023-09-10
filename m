@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pyweatherflowrest: 1.0.10 -> 1.0.11
-Date: Sun, 10 Sep 2023 08:48:51 +0000
-Message-ID: <254357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pyweatherflowrest: 1.0.10 -> 1.0.11
+Date: Sun, 10 Sep 2023 08:48:52 +0000
+Message-ID: <254357.patch.8483f97dd6ff@nixpkgs.nixlore.dev>
+In-Reply-To: <254357@nixpkgs.nixlore.dev>
+References: <254357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254357/commits/8483f97dd6ffe2fc8f8986e65d3a0a61011a528c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/briis/pyweatherflowrest/compare/refs/tags/v1.0.10...v1.0.11
 
 Changelog: https://github.com/briis/pyweatherflowrest/blob/v1.0.11/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254357
-base-commit: c6850d4fc41b79720743afd99f0df86d6e5c4fd5
+ pkgs/development/python-modules/pyweatherflowrest/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyweatherflowrest/default.nix b/pkgs/development/python-modules/pyweatherflowrest/default.nix
+index 694f37de3974..2d04fe3feb21 100644
+--- a/pkgs/development/python-modules/pyweatherflowrest/default.nix
++++ b/pkgs/development/python-modules/pyweatherflowrest/default.nix
+@@ -8,7 +8,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyweatherflowrest";
+-  version = "1.0.10";
++  version = "1.0.11";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "briis";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-7eNhvpaikzdQBrzjXw67JGqoynvfmz4poruharTkuG0=";
++    hash = "sha256-l1V3HgzqnnoY6sWHwfgBtcIR782RwKhekY2qOLrUMNY=";
+   };
+ 
+   nativeBuildInputs = [
