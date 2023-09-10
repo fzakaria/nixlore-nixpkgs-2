@@ -1,15 +1,25 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_soft-serve:_0.5.5_=E2=86=92_0.6.0?=
-Date: Sun, 10 Sep 2023 19:33:21 +0000
-Message-ID: <253159.merged.1694374401@nixpkgs.nixlore.dev>
-In-Reply-To: <253159@nixpkgs.nixlore.dev>
-References: <253159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rimgo: init at 1.2.0 & module
+Date: Sun, 10 Sep 2023 19:37:25 +0000
+Message-ID: <253548.rc1320850332@nixpkgs.nixlore.dev>
+In-Reply-To: <253548.rc1320757223@nixpkgs.nixlore.dev>
+References: <253548@nixpkgs.nixlore.dev> <253548.rc1320757223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253159
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253548#discussion_r1320850332
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38b6f1fcd5340d729f3960b3fc1dfb8e86bd2bf4.
+> diff --git a/pkgs/by-name/ri/rimgo/package.nix b/pkgs/by-name/ri/rimgo/package.nix
+> @@ -0,0 +1,28 @@
+> +{
+> +  lib,
+> +  fetchFromGitea,
+> +  buildGoModule,
+> +  tailwindcss,
+> +}:
+> +buildGoModule rec {
+
+why useless spacing?
