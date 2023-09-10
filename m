@@ -1,17 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] spdlog: 1.11.0 -> 1.12.0
-Date: Sun, 10 Sep 2023 05:36:31 +0000
-Message-ID: <250435.r1618736711@nixpkgs.nixlore.dev>
-In-Reply-To: <250435@nixpkgs.nixlore.dev>
-References: <250435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [23.05] python3Packages.snowflake-connector-python: 3.0.0 -> 3.0.2
+Date: Sun, 10 Sep 2023 08:26:03 +0000
+Message-ID: <250207.r1618771713@nixpkgs.nixlore.dev>
+In-Reply-To: <250207@nixpkgs.nixlore.dev>
+References: <250207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250435#pullrequestreview-1618736711
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250207#pullrequestreview-1618771713
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+The changes look fine to me, everything build and as far as I can tell, it works correctly.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
