@@ -1,27 +1,23 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flashprint: init at 5.7.1
-Date: Sun, 10 Sep 2023 22:37:08 +0000
-Message-ID: <254428.rc1320875641@nixpkgs.nixlore.dev>
-In-Reply-To: <254428.patch.d453259932c0@nixpkgs.nixlore.dev>
-References: <254428@nixpkgs.nixlore.dev> <254428.patch.d453259932c0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sleek-grub-theme: init at unstable-2022-06-04
+Date: Sun, 10 Sep 2023 22:40:11 +0000
+Message-ID: <254329.rc1320876826@nixpkgs.nixlore.dev>
+In-Reply-To: <254329.rc1320867793@nixpkgs.nixlore.dev>
+References: <254329@nixpkgs.nixlore.dev> <254329.rc1320867793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254428#discussion_r1320875641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254329#discussion_r1320876826
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/flashprint/default.nix b/pkgs/applications/misc/flashprint/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +in stdenv.mkDerivation {
-> +  inherit pname version;
-> +  src = fetchurl { inherit url sha256; };
-> +  nativeBuildInputs = [ dpkg autoPatchelfHook wrapQtAppsHook ];
-> +  buildInputs = [ qtbase libGLU ];
-> +  unpackPhase = ''
-> +    dpkg-deb -x $src .
-> +  '';
+> diff --git a/pkgs/by-name/sl/sleek-grub-theme/package.nix b/pkgs/by-name/sl/sleek-grub-theme/package.nix
+> @@ -0,0 +1,39 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, withBanner ? "Grub Bootloader" # use override to specify your own banner text
+> +, style ? "white" # use override to specify one of "dark" / "orange" / "bigSur"
 
-Is this really necessary? `dpkg` has a setup hook to do this automatically.
+I guess that didn't work because of [the `banner` package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/games/banner/default.nix).
