@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jq: 1.6 -> 1.7
-Date: Sun, 10 Sep 2023 12:06:39 +0000
-Message-ID: <246515.rc1320757589@nixpkgs.nixlore.dev>
-In-Reply-To: <246515.rc1320737326@nixpkgs.nixlore.dev>
-References: <246515@nixpkgs.nixlore.dev> <246515.rc1320737326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron-bin: place electron files in libexec/
+Date: Sun, 10 Sep 2023 13:43:56 +0000
+Message-ID: <246243.merged.1694353436@nixpkgs.nixlore.dev>
+In-Reply-To: <246243@nixpkgs.nixlore.dev>
+References: <246243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246515#discussion_r1320757589
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246243
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
-> @@ -59,6 +56,12 @@ stdenv.mkDerivation rec {
->    # jq is linked to libjq:
->    ++ lib.optional (!stdenv.isDarwin) "LDFLAGS=-Wl,-rpath,\\\${libdir}";
->  
-> +  postFixup = ''
-> +    # Break the dependency cycle: $dev refers to $bin via propagated-build-outputs, and
-> +    # $bin refers to $dev because of https://github.com/jqlang/jq/commit/583e4a27188a
-
-It is bad practice to use short git hashes in anything that is long lived even before there where tools to forge hashes.
+Merged into master as 1443ffe21f4d812a79f2004cc24dfc465999e394.
