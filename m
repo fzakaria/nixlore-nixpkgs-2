@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] envoy: 1.26.3 -> 1.26.4
-Date: Sun, 10 Sep 2023 22:27:05 +0000
-Message-ID: <253734.closed.1694384825@nixpkgs.nixlore.dev>
-In-Reply-To: <253734@nixpkgs.nixlore.dev>
-References: <253734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zrythm: 1.0.0-beta.4.9.1 -> 1.0.0-beta.4.12.5
+Date: Sun, 10 Sep 2023 23:25:40 +0000
+Message-ID: <253765.c1712969665@nixpkgs.nixlore.dev>
+In-Reply-To: <253765@nixpkgs.nixlore.dev>
+References: <253765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253734
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253765#issuecomment-1712969665
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@davidak The flatpak isnt officially supported
