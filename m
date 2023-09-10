@@ -1,38 +1,54 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nawk: 20220122 -> 20230909
-Date: Sun, 10 Sep 2023 17:25:33 +0000
-Message-ID: <254438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nawk: 20220122 -> 20230909
+Date: Sun, 10 Sep 2023 17:25:34 +0000
+Message-ID: <254438.patch.612fd13a450e@nixpkgs.nixlore.dev>
+In-Reply-To: <254438@nixpkgs.nixlore.dev>
+References: <254438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254438/commits/612fd13a450e8de6943135a9523ce9a41912a9e4
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254438
-base-commit: 31f038a1d695fafaf4a602298b3003db195d7250
+ pkgs/tools/text/nawk/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/text/nawk/default.nix b/pkgs/tools/text/nawk/default.nix
+index e9ae489a02e3..756b5aa12e61 100644
+--- a/pkgs/tools/text/nawk/default.nix
++++ b/pkgs/tools/text/nawk/default.nix
+@@ -1,18 +1,18 @@
+-{ lib, stdenv, fetchFromGitHub, bison, buildPackages }:
++{ lib, stdenv, fetchFromGitHub, bison, buildPackages, installShellFiles }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "nawk";
+-  version = "20220122";
++  version = "20230909";
+ 
+   src = fetchFromGitHub {
+     owner = "onetrueawk";
+     repo = "awk";
+     rev = version;
+-    hash = "sha256-W5WkGk4WY3g1qSFjJxFBa8KY1k13oK6WAMg5GH6kKU4=";
++    hash = "sha256-sBJ+ToFkhU5Ei84nqzbS0bUbsa+60iLSz2oeV5+PXEk=";
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  nativeBuildInputs = [ bison ];
++  nativeBuildInputs = [ bison installShellFiles ];
+   makeFlags = [
+     "CC=${stdenv.cc.targetPrefix}cc"
+     "HOSTCC=${if stdenv.buildPlatform.isDarwin then "clang" else "cc"}"
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
+     install -Dm755 a.out "$out/bin/nawk"
+-    install -Dm644 awk.1 "$out/share/man/man1/nawk.1"
++    installManPage awk.1
+     runHook postInstall
+   '';
+ 
