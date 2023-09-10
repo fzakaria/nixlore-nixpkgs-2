@@ -1,15 +1,17 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] segger-jlink: 7.66 -> 7.88m
-Date: Sat, 09 Sep 2023 20:58:33 +0000
-Message-ID: <244637.closed.1694293113@nixpkgs.nixlore.dev>
-In-Reply-To: <244637@nixpkgs.nixlore.dev>
-References: <244637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitmoji-changelog: init at 2.3.0
+Date: Sun, 10 Sep 2023 00:25:04 +0000
+Message-ID: <245016.r1618704481@nixpkgs.nixlore.dev>
+In-Reply-To: <245016@nixpkgs.nixlore.dev>
+References: <245016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244637
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245016#pullrequestreview-1618704481
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+Please use `fetchYarnDeps`. See #229475.
