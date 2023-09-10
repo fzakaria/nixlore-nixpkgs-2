@@ -1,15 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.zeroconf: 0.102.0 -> 0.103.0
-Date: Sun, 10 Sep 2023 11:15:31 +0000
-Message-ID: <254339.merged.1694344531@nixpkgs.nixlore.dev>
-In-Reply-To: <254339@nixpkgs.nixlore.dev>
-References: <254339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.langchain: 0.0.268 -> 0.0.285; python310Packages.langsmith: 0.0.24 -> 0.0.35
+Date: Sun, 10 Sep 2023 11:16:07 +0000
+Message-ID: <254377.c1712786397@nixpkgs.nixlore.dev>
+In-Reply-To: <254377@nixpkgs.nixlore.dev>
+References: <254377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254339
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254377#issuecomment-1712786397
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcd23db1266e917079c54fd3bea5ffcc3ca56a93.
+Result of `nixpkgs-review pr 254377` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- pentestgpt
+- pentestgpt.dist
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python310Packages.langsmith
+- python310Packages.langsmith.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
