@@ -1,51 +1,42 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.tensorflow: 2.11.1 -> 2.13.0
-Date: Sun, 10 Sep 2023 10:49:24 +0000
-Message-ID: <254362.r1618799975@nixpkgs.nixlore.dev>
-In-Reply-To: <254362@nixpkgs.nixlore.dev>
-References: <254362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.nats-py: 2.2.0 -> 2.3.1
+Date: Sun, 10 Sep 2023 10:53:15 +0000
+Message-ID: <254374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254362#pullrequestreview-1618799975
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254374
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found out that we need to disable the following system libs.
-```diff
-diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-index 348f5197a9d6..816c96ccd2a0 100644
---- a/pkgs/development/python-modules/tensorflow/default.nix
-+++ b/pkgs/development/python-modules/tensorflow/default.nix
-@@ -261,22 +261,26 @@ let
-     # list of valid syslibs in
-     # https://github.com/tensorflow/tensorflow/blob/master/third_party/systemlibs/syslibs_configure.bzl
-     TF_SYSTEM_LIBS = lib.concatStringsSep "," ([
--      "absl_py"
-+      # ERROR: no such target '@absl_py//absl/flags:argparse_flags'
-+      # "absl_py"
-       "astor_archive"
-       "astunparse_archive"
-       "boringssl"
-       # Not packaged in nixpkgs
--      # "com_github_googleapis_googleapis"
-       # "com_github_googlecloudplatform_google_cloud_cpp"
--      "com_google_protobuf"
-+      # ERROR: no such target '@com_google_protobuf//:well_known_types_py_pb2_genproto'
-+      # https://github.com/tensorflow/tensorflow/issues/60667
-+      # "com_google_protobuf"
-+      # ERROR: no such target '@com_google_absl//absl/functional:any_invocable
-+      # "com_google_absl"
-       # Fails with the error: external/org_tensorflow/tensorflow/core/profiler/utils/tf_op_utils.cc:46:49: error: no matching function for call to 're2::RE2::FullMatch(absl::lts_2020_02_25::string_view&, re2::RE2&)'
-       # "com_googlesource_code_re2"
-       "curl"
-@@ -284,7 +288,6 @@ let
-       "icu"
-       "jsoncpp_git"
-       "libjpeg_turbo"
--      "lmdb"
-       "nasm"
-       "opt_einsum_archive"
-       "org_sqlite"
-```
+Diff: https://github.com/nats-io/nats.py/compare/refs/tags/v2.2.0...v2.3.1
+
+Changelog: https://github.com/nats-io/nats.py/releases/tag/v2.3.1
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254374
+base-commit: 6fed5bcac6303255fb6ba01a070f4ef506943742
