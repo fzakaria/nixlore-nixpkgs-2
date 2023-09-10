@@ -1,27 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mac-telnet: init at 0.4.4
-Date: Sat, 09 Sep 2023 14:12:02 +0000
-Message-ID: <241923.rc1320574779@nixpkgs.nixlore.dev>
-In-Reply-To: <241923.patch.aa8b852f9beb@nixpkgs.nixlore.dev>
-References: <241923@nixpkgs.nixlore.dev> <241923.patch.aa8b852f9beb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport_13: init at 13.3.8
+Date: Sun, 10 Sep 2023 17:53:36 +0000
+Message-ID: <241733.c1712897088@nixpkgs.nixlore.dev>
+In-Reply-To: <241733@nixpkgs.nixlore.dev>
+References: <241733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241923#discussion_r1320574779
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241733#issuecomment-1712897088
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/mac-telnet/default.nix b/pkgs/tools/networking/mac-telnet/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +    runHook postPatch
-> +  '';
-> +
-> +  fixupPhase = ''
-> +    runHook preFixup
-> +
-> +    rm -rf $out/sbin
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Why is this needed? Upstream creates an empty directory?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2644
