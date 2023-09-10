@@ -1,12 +1,12 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] doc/hooks/waf.section.md: rewrite
-Date: Sun, 10 Sep 2023 12:00:47 +0000
-Message-ID: <254388.patch.a0b25e2566f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] doc/hooks/zig.section.md: rewrite
+Date: Sun, 10 Sep 2023 12:00:48 +0000
+Message-ID: <254388.patch.eea12fdf8c2c@nixpkgs.nixlore.dev>
 In-Reply-To: <254388@nixpkgs.nixlore.dev>
 References: <254388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254388/commits/a0b25e2566f205e11402d0caba4b48eb520873b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254388/commits/eea12fdf8c2ccfcf6eccabc62535a06bd8e472be
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,90 +16,60 @@ Content-Transfer-Encoding: 8bit
   headers in other docs.
 - Reorganize the hierarchy of information.
 ---
- doc/hooks/waf.section.md | 50 +++++++++++++++++++++++-----------------
- 1 file changed, 29 insertions(+), 21 deletions(-)
+ doc/hooks/zig.section.md | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/doc/hooks/waf.section.md b/doc/hooks/waf.section.md
-index 8dc78121cd9d..fa027d87a94d 100644
---- a/doc/hooks/waf.section.md
-+++ b/doc/hooks/waf.section.md
-@@ -1,50 +1,58 @@
--# waf.hook {#wafhook}
-+# wafHook {#waf-hook}
+diff --git a/doc/hooks/zig.section.md b/doc/hooks/zig.section.md
+index 8178866f44c9..1a09491649d7 100644
+--- a/doc/hooks/zig.section.md
++++ b/doc/hooks/zig.section.md
+@@ -4,7 +4,7 @@
  
- [Waf](https://waf.io) is a Python-based software building system.
+ In Nixpkgs, `zig.hook` overrides the default build, check and install phases.
  
--In Nixpkgs, `waf.hook` overrides the default configure, build, and install phases.
-+In Nixpkgs, `wafHook` overrides the default configure, build, and install phases.
+-## Example code snippet {#example-code-snippet}
++## Example code snippet {#zig-hook-example-code-snippet}
  
--## Variables controlling waf.hook {#variablesControllingWafHook}
-+## Variables controlling wafHook {#waf-hook-variables-controlling}
+ ```nix
+ { lib
+@@ -27,25 +27,25 @@ stdenv.mkDerivation {
+ }
+ ```
  
--### `wafPath` {#wafPath}
-+### `wafHook` Exclusive Variables {#waf-hook-exclusive-variables}
+-## Variables controlling zig.hook {#variables-controlling-zig-hook}
++## Variables controlling zig.hook {#zig-hook-variables-controlling}
  
--Location of the `waf` tool. It defaults to `./waf`, to honor software projects that include it directly inside their source trees.
-+The variables below are exclusive of `wafHook`.
+-### `zig.hook` Exclusive Variables {#zigHookExclusiveVariables}
++### `zig.hook` Exclusive Variables {#zig-hook-exclusive-variables}
  
--If `wafPath` doesn't exist, then `waf.hook` will copy the `waf` provided from Nixpkgs to it.
-+#### `wafPath` {#waf-path}
+ The variables below are exclusive to `zig.hook`.
  
--### `wafConfigureFlags` {#wafConfigureFlags}
-+Location of the `waf` tool. It defaults to `./waf`, to honor software projects that include it directly inside their source trees.
+-#### `dontUseZigBuild` {#dontUseZigBuild}
++#### `dontUseZigBuild` {#dont-use-zig-build}
  
--Controls the flags passed to waf tool during configure phase.
-+If `wafPath` doesn't exist, then `wafHook` will copy the `waf` provided from Nixpkgs to it.
+ Disables using `zigBuildPhase`.
  
--### `wafFlags` {#wafFlags}
-+#### `wafFlags` {#waf-flags}
+-#### `dontUseZigCheck` {#dontUseZigCheck}
++#### `dontUseZigCheck` {#dont-use-zig-check}
  
--Controls the flags passed to waf tool during build and install phases.
-+Controls the flags passed to waf tool during build and install phases. For settings specific to build or install phases, use `wafBuildFlags` or `wafInstallFlags` respectively.
+ Disables using `zigCheckPhase`.
  
--### `dontAddWafCrossFlags` {#dontAddWafCrossFlags}
-+#### `dontAddWafCrossFlags` {#dont-add-waf-cross-flags}
+-#### `dontUseZigInstall` {#dontUseZigInstall}
++#### `dontUseZigInstall` {#dont-use-zig-install}
  
- When set to `true`, don't add cross compilation flags during configure phase.
+ Disables using `zigInstallPhase`.
  
--### `dontUseWafConfigure` {#dontUseWafConfigure}
-+#### `dontUseWafConfigure` {#dont-use-waf-configure}
+-### Similar variables {#similarVariables}
++### Similar variables {#zig-hook-similar-variables}
  
- When set to true, don't use the predefined `wafConfigurePhase`.
+ The following variables are similar to their `stdenv.mkDerivation` counterparts.
  
--### `dontUseWafBuild` {#dontUseWafBuild}
-+#### `dontUseWafBuild` {#dont-use-waf-build}
+@@ -55,7 +55,7 @@ The following variables are similar to their `stdenv.mkDerivation` counterparts.
+ | `zigCheckFlags`     | `checkFlags`                      |
+ | `zigInstallFlags`   | `installFlags`                    |
  
- When set to true, don't use the predefined `wafBuildPhase`.
+-### Variables honored by zig.hook {#variables-honored-by-zig-hook}
++### Variables honored by zig.hook {#zig-hook-variables-honored}
  
--### `dontUseWafInstall` {#dontUseWafInstall}
-+#### `dontUseWafInstall` {#dont-use-waf-install}
+ The following variables commonly used by `stdenv.mkDerivation` are honored by `zig.hook`.
  
- When set to true, don't use the predefined `wafInstallPhase`.
- 
--### Variables honored by waf.hook {#variablesHonoredByWafHook}
-+### Similar variables {#waf-hook-similar-variables}
-+
-+The following variables are similar to their `stdenv.mkDerivation` counterparts.
-+
-+| `wafHook` Variable    | `stdenv.mkDerivation` Counterpart |
-+|-----------------------|-----------------------------------|
-+| `wafConfigureFlags`   | `configureFlags`                  |
-+| `wafConfigureTargets` | `configureTargets`                |
-+| `wafBuildFlags`       | `buildFlags`                      |
-+| `wafBuildTargets`     | `buildTargets`                    |
-+| `wafInstallFlags`     | `installFlags`                    |
-+| `wafInstallTargets`   | `installTargets`                  |
-+
-+### Honored variables {#waf-hook-honored-variables}
- 
--The following variables commonly used by `stdenv.mkDerivation` are also honored by `waf.hook`.
-+The following variables commonly used by `stdenv.mkDerivation` are honored by `wafHook`.
- 
- - `prefixKey`
--- `configureTargets`
- - `enableParallelBuilding`
- - `enableParallelInstalling`
--- `buildFlags`
--- `buildTargets`
--- `installFlags`
--- `installTargets`
