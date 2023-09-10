@@ -1,37 +1,43 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "wigust" <wigust@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] bdep: 0.15.0 -> 0.16.0
-Date: Sun, 10 Sep 2023 02:10:29 +0000
-Message-ID: <254327.patch.8a3fcae3864a@nixpkgs.nixlore.dev>
-In-Reply-To: <254327@nixpkgs.nixlore.dev>
-References: <254327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tmuxifier: init at 0.13.0
+Date: Sun, 10 Sep 2023 02:20:43 +0000
+Message-ID: <254328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254327/commits/8a3fcae3864abb7210937ac08c07932966a2ab24
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254328
+X-GitHub-Login: wigust
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/build2/bdep.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/build-managers/build2/bdep.nix b/pkgs/development/tools/build-managers/build2/bdep.nix
-index 5fe7e50e4b65..904217e29d3a 100644
---- a/pkgs/development/tools/build-managers/build2/bdep.nix
-+++ b/pkgs/development/tools/build-managers/build2/bdep.nix
-@@ -11,12 +11,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bdep";
--  version = "0.15.0";
-+  version = "0.16.0";
- 
-   outputs = [ "out" "doc" "man" ];
-   src = fetchurl {
-     url = "https://pkg.cppget.org/1/alpha/build2/bdep-${version}.tar.gz";
--    sha256 = "sha256-dZldNVeQJWim3INBtOaPYP8yQMH3sjBzCLEHemvdxnU=";
-+    hash = "sha256-5w8Ng8TS8g+Nkbixn5txg4FGi57TSfc6ii+2wh8apCo=";
-   };
- 
-   strictDeps = true;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+This pull request will add requested in #226393 package. The Nix package tested on my machine and in a container builded with dockerTools.buildLayeredImage function.
+
+fixes #226393
+cc @adam248
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254328
+base-commit: 8251da238d356ba0e6b71937d9c651394854030f
