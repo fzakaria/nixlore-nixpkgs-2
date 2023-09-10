@@ -1,114 +1,59 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] influxdb2: 2.5.1 -> 2.7.1
-Date: Sun, 10 Sep 2023 11:38:48 +0000
-Message-ID: <254383.patch.ca5e5519f06e@nixpkgs.nixlore.dev>
-In-Reply-To: <254383@nixpkgs.nixlore.dev>
-References: <254383@nixpkgs.nixlore.dev>
+Subject: hedgedoc: sqlite3 backend is broken
+Date: Sun, 10 Sep 2023 11:39:48 +0000
+Message-ID: <254384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254383/commits/ca5e5519f06e1a3c59de9828cca4efd4c10a0074
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254384
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/influxdata/influxdb/releases/tag/v2.6.0
-https://github.com/influxdata/influxdb/releases/tag/v2.6.1
-https://github.com/influxdata/influxdb/releases/tag/v2.7.0
-https://github.com/influxdata/influxdb/releases/tag/v2.7.1
----
- pkgs/servers/nosql/influxdb2/default.nix      | 31 ++++++++++++-------
- .../nosql/influxdb2/no-deny-warnings.patch    | 10 ++++++
- 2 files changed, 30 insertions(+), 11 deletions(-)
- create mode 100644 pkgs/servers/nosql/influxdb2/no-deny-warnings.patch
+### Describe the bug
+When attempting to start hedgedoc with the sqlite3 backend, it exits with the following error message:
+```
+error: 	uncaughtException: Please install sqlite3 package manually
+2023-09-10 13:24:57.592114602  Error: Please install sqlite3 package manually
+2023-09-10 13:24:57.592118454      at ConnectionManager._loadDialectModule (/nix/store/cqv0pd3pbk2vzd2g6ki15gmqn7njiqmc-hedgedoc-1.9.9/node_modules/sequelize/lib/dialects/abstract/connection-manager.js:88:15)
+2023-09-10 13:24:57.592121862      at new ConnectionManager (/nix/store/cqv0pd3pbk2vzd2g6ki15gmqn7njiqmc-hedgedoc-1.9.9/node_modules/sequelize/lib/dialects/sqlite/connection-manager.js:22:21)
+2023-09-10 13:24:57.592124751      at new SqliteDialect (/nix/store/cqv0pd3pbk2vzd2g6ki15gmqn7njiqmc-hedgedoc-1.9.9/node_modules/sequelize/lib/dialects/sqlite/index.js:14:30)
+2023-09-10 13:24:57.592127473      at new Sequelize (/nix/store/cqv0pd3pbk2vzd2g6ki15gmqn7njiqmc-hedgedoc-1.9.9/node_modules/sequelize/lib/sequelize.js:334:20)
+2023-09-10 13:24:57.592130065      at Object.<anonymous> (/nix/store/cqv0pd3pbk2vzd2g6ki15gmqn7njiqmc-hedgedoc-1.9.9/lib/models/index.js:27:15)
+2023-09-10 13:24:57.592132139      at Module._compile (node:internal/modules/cjs/loader:1256:14)
+2023-09-10 13:24:57.592134232      at Module._extensions..js (node:internal/modules/cjs/loader:1310:10)
+2023-09-10 13:24:57.592136195      at Module.load (node:internal/modules/cjs/loader:1119:32)
+2023-09-10 13:24:57.592138176      at Module._load (node:internal/modules/cjs/loader:960:12)
+2023-09-10 13:24:57.592140176      at Module.require (node:internal/modules/cjs/loader:1143:19)
+2023-09-10 13:24:57.592142084      at require (node:internal/modules/cjs/helpers:121:18)
+2023-09-10 13:24:57.592144398      at Object.<anonymous> (/nix/store/cqv0pd3pbk2vzd2g6ki15gmqn7njiqmc-hedgedoc-1.9.9/app.js:27:16)
+2023-09-10 13:24:57.592146398      at Module._compile (node:internal/modules/cjs/loader:1256:14)
+2023-09-10 13:24:57.592148435      at Module._extensions..js (node:internal/modules/cjs/loader:1310:10)
+2023-09-10 13:24:57.592150380      at Module.load (node:internal/modules/cjs/loader:1119:32)
+2023-09-10 13:24:57.592152306      at Module._load (node:internal/modules/cjs/loader:960:12)
+2023-09-10 13:24:57.592154528      at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:81:12)
+2023-09-10 13:24:57.592156343      at node:internal/main/run_main_module:23:47
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+start hedgedoc with the sqlite3 backend configured
 
-diff --git a/pkgs/servers/nosql/influxdb2/default.nix b/pkgs/servers/nosql/influxdb2/default.nix
-index 6a78aa70ee60..c103a0f086fc 100644
---- a/pkgs/servers/nosql/influxdb2/default.nix
-+++ b/pkgs/servers/nosql/influxdb2/default.nix
-@@ -1,6 +1,7 @@
- { buildGoModule
- , fetchFromGitHub
- , fetchurl
-+, fetchpatch
- , go-bindata
- , lib
- , perl
-@@ -12,23 +13,20 @@
- }:
- 
- let
--  version = "2.5.1";
--  # Despite the name, this is not a rolling release. This is the
--  # version of the UI assets for 2.5.1, as specified in
--  # scripts/fetch-ui-assets.sh in the 2.5.1 tag of influxdb.
--  ui_version = "OSS-2022-09-16";
--  libflux_version = "0.188.1";
-+  version = "2.7.1";
-+  ui_version = "OSS-v${version}";
-+  libflux_version = "0.193.0";
- 
-   src = fetchFromGitHub {
-     owner = "influxdata";
-     repo = "influxdb";
-     rev = "v${version}";
--    sha256 = "sha256-AKyuFBja06BuWYliqIGKOb4PIc5G8S9S+cf/dLrEATY=";
-+    hash = "sha256-JWu4V2k8ItbzBa421EtzgMVlDznoDdGjIhfDSaZ0j6c=";
-   };
- 
-   ui = fetchurl {
-     url = "https://github.com/influxdata/ui/releases/download/${ui_version}/build.tar.gz";
--    sha256 = "sha256-YKDp1jLyo4n+YTeMaWl8dhN4Lr3H8FXV7stJ3p3zFe8=";
-+    hash = "sha256-0k59SKvt9pFt3WSd5PRUThbfbctt2RYtaxaxoyLICm8=";
-   };
- 
-   flux = rustPlatform.buildRustPackage {
-@@ -38,10 +36,21 @@ let
-       owner = "influxdata";
-       repo = "flux";
-       rev = "v${libflux_version}";
--      sha256 = "sha256-Xmh7V/o1Gje62kcnTeB9h/fySljhfu+tjbyvryvIGRc=";
-+      hash = "sha256-gx6vnGOFu35wasLl7X/73eDsE0/50cAzjmBjZ+H2Ne4=";
-     };
-+    patches = [
-+      # Fix build with recent rust versions
-+      (fetchpatch {
-+        url = "https://github.com/influxdata/flux/commit/6dc8054cfeec4b65b5c7ae786d633240868b8589.patch";
-+        stripLen = 2;
-+        extraPrefix = "";
-+        excludes = [ "rust-toolchain.toml" ];
-+        hash = "sha256-w3z+Z26Xhy9TNICyNhc8XiWNSpdLA23ADI4K/AOMYhg=";
-+      })
-+      ./no-deny-warnings.patch
-+    ];
-     sourceRoot = "${src.name}/libflux";
--    cargoSha256 = "sha256-9rPW0lgi3lXJARa1KXgSY8LVJsoFjppok5ODGlqYeYw=";
-+    cargoSha256 = "sha256-MoI5nxLGA/3pduZ+vgmSG3lm3Nx58SP+6WXQl2pX9Lc=";
-     nativeBuildInputs = [ rustPlatform.bindgenHook ];
-     buildInputs = lib.optional stdenv.isDarwin libiconv;
-     pkgcfg = ''
-@@ -69,7 +78,7 @@ in buildGoModule {
- 
-   nativeBuildInputs = [ go-bindata pkg-config perl ];
- 
--  vendorSha256 = "sha256-02x+HsWkng7OnKVSfkQR8LL1Qk42Bdrw0IMtBpS7xQc=";
-+  vendorSha256 = "sha256-5b1WRq3JndkOkKBhMzGZnSyBDY5Lk0UGe/WGHQJp0CQ=";
-   subPackages = [ "cmd/influxd" "cmd/telemetryd" ];
- 
-   PKG_CONFIG_PATH = "${flux}/pkgconfig";
-diff --git a/pkgs/servers/nosql/influxdb2/no-deny-warnings.patch b/pkgs/servers/nosql/influxdb2/no-deny-warnings.patch
-new file mode 100644
-index 000000000000..3000ccad8256
---- /dev/null
-+++ b/pkgs/servers/nosql/influxdb2/no-deny-warnings.patch
-@@ -0,0 +1,10 @@
-+diff --git a/flux/src/lib.rs b/flux/src/lib.rs
-+index 3fdf4071..a4c02277 100644
-+--- a/flux/src/lib.rs
-++++ b/flux/src/lib.rs
-+@@ -1,5 +1,3 @@
-+-#![cfg_attr(feature = "strict", deny(warnings, missing_docs))]
-+-
-+ //! This module provides the public facing API for Flux's Go runtime, including formatting,
-+ //! parsing, and standard library analysis.
-+ use std::sync::Arc;
+### Notify maintainers
+
+@SuperSandro2000
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-linux"`
+ - host os: `Linux 5.15.93-0-rpi4, Alpine Linux, noversion, nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.0`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/root/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/254384
