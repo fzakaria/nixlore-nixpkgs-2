@@ -1,15 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghosttohugo: init at v0.5.3
-Date: Fri, 08 Sep 2023 21:08:32 +0000
-Message-ID: <222502.merged.1694207312@nixpkgs.nixlore.dev>
-In-Reply-To: <222502@nixpkgs.nixlore.dev>
-References: <222502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] coreutils: 9.1 -> 9.3 and re-enable hole seeking on Darwin
+Date: Sun, 10 Sep 2023 06:14:34 +0000
+Message-ID: <222314.c1712726081@nixpkgs.nixlore.dev>
+In-Reply-To: <222314@nixpkgs.nixlore.dev>
+References: <222314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222502
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222314#issuecomment-1712726081
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb9ffb32c7efe51366c0bfcc03d68c1cff58b0ae.
+PR #252165 should resolve that.
+
+(I forgot the context and originally pointed you to the same NEWS item 🤦🏽)
