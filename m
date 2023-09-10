@@ -1,18 +1,17 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pre-commit: fixing import bug for built-in hooks
-Date: Sun, 10 Sep 2023 07:40:24 +0000
-Message-ID: <251418.c1712740765@nixpkgs.nixlore.dev>
-In-Reply-To: <251418@nixpkgs.nixlore.dev>
-References: <251418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] team-for-linux: 1.3.2 -> 1.3.8
+Date: Sun, 10 Sep 2023 11:25:03 +0000
+Message-ID: <251137.c1712788024@nixpkgs.nixlore.dev>
+In-Reply-To: <251137@nixpkgs.nixlore.dev>
+References: <251137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251418#issuecomment-1712740765
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251137#issuecomment-1712788024
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, looking a bit closer at the suggested fix the way the python path is built is a bit wrong. It captures the `pythonPath` generated during build that includes more than just a reference to `python`. A path like the following might be closer to what is needed. There is also `--prefix` or `--suffix` to consider see [make-wrapper.sh](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/setup-hooks/make-wrapper.sh#L29-L30). `pre-commit` lib would be `$out/${pkgs.python311Packages.python.sitePackages}`.
-```nix
---prefix PYTHONPATH ${pkgs.python311Packages.python}/${pkgs.python311Packages.python.sitePackages}`
-```
+Downgrade to `electron_24` is at #254379, so hopefully it doesn't make a merge conflict with this PR when it's merged
+
+@QJoly if you have time, that one suggested change above is all that should be needed to get this merged. If you don't have time, I should be able to push to this branch myself if you'd like or I'm just happy to wait. Regardless, thank you for this work! :)
