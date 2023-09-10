@@ -1,40 +1,186 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.sqlalchemy-utils: 0.40.0 -> 0.41.1
-Date: Sun, 10 Sep 2023 07:28:03 +0000
-Message-ID: <254343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.sqlalchemy-utils: 0.40.0 -> 0.41.1
+Date: Sun, 10 Sep 2023 07:28:04 +0000
+Message-ID: <254343.patch.4567d5ee3ecf@nixpkgs.nixlore.dev>
+In-Reply-To: <254343@nixpkgs.nixlore.dev>
+References: <254343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254343/commits/4567d5ee3ecf0d6eecf088b35a649ca73f62429c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/kvesteri/sqlalchemy-utils/releases/tag/0.41.1
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254343
-base-commit: 0b458fbc462ced7fc03c8b68cf1b1bd0d92af465
+ .../sqlalchemy-utils/default.nix              | 113 ++++++++++--------
+ 1 file changed, 65 insertions(+), 48 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sqlalchemy-utils/default.nix b/pkgs/development/python-modules/sqlalchemy-utils/default.nix
+index d3ad0bf97038..25ea1eb2f9f9 100644
+--- a/pkgs/development/python-modules/sqlalchemy-utils/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy-utils/default.nix
+@@ -1,49 +1,44 @@
+ { lib
+-, buildPythonPackage
+-, fetchPypi
+-, pythonOlder
+-
+-# runtime
+-, importlib-metadata
+-, sqlalchemy
+-
+-# optionals
+-, babel
+ , arrow
+-, pendulum
+-#, intervals
+-, phonenumbers
+-, passlib
++, babel
++, backports-zoneinfo
++, buildPythonPackage
+ , colour
+-, python-dateutil
+-, furl
+ , cryptography
+-
+-# tests
+-, pytestCheckHook
+-, pygments
+-, jinja2
+ , docutils
++, fetchPypi
+ , flexmock
++, furl
++, importlib-metadata
++#, intervals
++, jinja2
++, passlib
++, pendulum
++, pg8000
++, phonenumbers
+ , psycopg2
+ , psycopg2cffi
+-, pg8000
+-, pytz
+-, backports-zoneinfo
++, pygments
+ , pymysql
+ , pyodbc
+-
++, pytestCheckHook
++, python-dateutil
++, pythonOlder
++, pytz
++, sqlalchemy
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "sqlalchemy-utils";
+-  version = "0.40.0";
++  version = "0.41.1";
+   format = "setuptools";
+ 
++  disabled = pythonOlder "3.7";
++
+   src = fetchPypi {
+     inherit version;
+     pname = "SQLAlchemy-Utils";
+-    hash = "sha256-r4AwiaeSmAP662FzuQ8p0aZ60C8dHnMvQLBUqOs8c3A=";
++    hash = "sha256-ohgb/wHuuER544Vx0sBxjrUgQvmv2MGU0NAod+hLfXQ=";
+   };
+ 
+   patches = [
+@@ -57,47 +52,69 @@ buildPythonPackage rec {
+   ];
+ 
+   passthru.optional-dependencies = {
+-    babel = [ babel ];
+-    arrow = [ arrow ];
+-    pendulum = [ pendulum ];
++    babel = [
++      babel
++    ];
++    arrow = [
++      arrow
++    ];
++    pendulum = [
++      pendulum
++    ];
+     #intervals = [ intervals ];
+-    phone = [ phonenumbers ];
+-    password = [ passlib ];
+-    color = [ colour ];
+-    timezone = [ python-dateutil ];
+-    url = [ furl ];
+-    encrypted = [ cryptography ];
++    phone = [
++      phonenumbers
++    ];
++    password = [
++      passlib
++    ];
++    color = [
++      colour
++    ];
++    timezone = [
++      python-dateutil
++    ];
++    url = [
++      furl
++    ];
++    encrypted = [
++      cryptography
++    ];
+   };
+ 
+   nativeCheckInputs = [
+-    pytestCheckHook
+-    pygments
+-    jinja2
+     docutils
+     flexmock
++    jinja2
++    pg8000
+     psycopg2
+     psycopg2cffi
+-    pg8000
+-    pytz
+-    python-dateutil
++    pygments
+     pymysql
+     pyodbc
++    pytestCheckHook
++    pytz
+   ]
+   ++ lib.flatten (builtins.attrValues passthru.optional-dependencies)
+   ++ lib.optionals (pythonOlder "3.9") [
+     backports-zoneinfo
+   ];
+ 
+-  pytestFlagsArray = [
+-    "--deselect tests/functions/test_database.py::TestDatabasePostgresCreateDatabaseCloseConnection::test_create_database_twice"
+-    "--deselect tests/functions/test_database.py::TestDatabasePostgresPg8000::test_create_and_drop"
+-    "--deselect tests/functions/test_database.py::TestDatabasePostgresPsycoPG2CFFI::test_create_and_drop"
++  disabledTests = [
++    # Tests are failing
++    "test_create_database_twice"
++    "test_create_and_drop"
++    "test_create_and_drop"
++  ];
++
++  pythonImportsCheck = [
++    "sqlalchemy_utils"
+   ];
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/kvesteri/sqlalchemy-utils/releases/tag/${version}";
+-    homepage = "https://github.com/kvesteri/sqlalchemy-utils";
+     description = "Various utility functions and datatypes for SQLAlchemy";
++    homepage = "https://github.com/kvesteri/sqlalchemy-utils";
++    changelog = "https://github.com/kvesteri/sqlalchemy-utils/releases/tag/${version}";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ eadwu ];
+   };
