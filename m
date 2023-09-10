@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] spdlog: 1.11.0 -> 1.12.0
-Date: Sat, 09 Sep 2023 21:52:20 +0000
-Message-ID: <250435.c1712648516@nixpkgs.nixlore.dev>
-In-Reply-To: <250435@nixpkgs.nixlore.dev>
-References: <250435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kernel: fix tpm_crb failed
+Date: Sun, 10 Sep 2023 01:48:43 +0000
+Message-ID: <250405.c1712683106@nixpkgs.nixlore.dev>
+In-Reply-To: <250405@nixpkgs.nixlore.dev>
+References: <250405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250435#issuecomment-1712648516
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250405#issuecomment-1712683106
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting.. I wonder why `or-tools` is not present in your nixpkgs-review report at all. I am also running a `nixpkgs-review` at the moment, on the machine I used before (now with `--cores 1 --max-jobs 1`) and `or-tools` failed to compile, as expected. Overall things look good, and merging this after my `nixpkgs-review` will come should be OK.
+patch was accepted by Linus
+
+https://github.com/torvalds/linux/commit/8f7f35e5aa6f2182eabcfa3abef4d898a48e9aa8
