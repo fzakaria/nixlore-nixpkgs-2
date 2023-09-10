@@ -1,13 +1,13 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rimgo: init at 1.2.0 & module
-Date: Sun, 10 Sep 2023 19:42:24 +0000
-Message-ID: <253548.rc1320850954@nixpkgs.nixlore.dev>
+Date: Sun, 10 Sep 2023 19:43:38 +0000
+Message-ID: <253548.rc1320851046@nixpkgs.nixlore.dev>
 In-Reply-To: <253548.rc1320757484@nixpkgs.nixlore.dev>
 References: <253548@nixpkgs.nixlore.dev> <253548.rc1320757484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253548#discussion_r1320850954
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253548#discussion_r1320851046
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with lib; {
 > +    description = "An alternative frontend for Imgur";
 
-good point with the alphabetical ordering tho
+Recently we discovered that this "default" never existed to begin with.
+
+https://github.com/NixOS/nixpkgs/pull/246386
+
+Since then, we are suggesting to set `meta.mainProgram`.
