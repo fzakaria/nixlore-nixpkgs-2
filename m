@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] github-copilot-cli: init at 0.1.33
-Date: Sat, 09 Sep 2023 22:11:07 +0000
-Message-ID: <228854.rc1320659655@nixpkgs.nixlore.dev>
-In-Reply-To: <228854.patch.b4cf1844130b@nixpkgs.nixlore.dev>
-References: <228854@nixpkgs.nixlore.dev> <228854.patch.b4cf1844130b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svt-av1: enable link-time-optimization
+Date: Sun, 10 Sep 2023 10:53:51 +0000
+Message-ID: <228556.c1712781520@nixpkgs.nixlore.dev>
+In-Reply-To: <228556@nixpkgs.nixlore.dev>
+References: <228556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228854#discussion_r1320659655
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228556#issuecomment-1712781520
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/github-copilot-cli/package-lock.json b/pkgs/tools/misc/github-copilot-cli/package-lock.json
-
-Can we please stop vendoring thousands of lines?
+@ofborg build svt-av1 svt-av1.passthru.tests
