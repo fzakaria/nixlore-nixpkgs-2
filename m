@@ -1,22 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sleek-grub-theme: init at unstable-2022-06-04
-Date: Sun, 10 Sep 2023 12:06:07 +0000
-Message-ID: <254329.rc1320757518@nixpkgs.nixlore.dev>
-In-Reply-To: <254329.rc1320741860@nixpkgs.nixlore.dev>
-References: <254329@nixpkgs.nixlore.dev> <254329.rc1320741860@nixpkgs.nixlore.dev>
+Subject: Re: hedgedoc: sqlite3 backend is broken
+Date: Sun, 10 Sep 2023 12:10:41 +0000
+Message-ID: <254384.c1712797505@nixpkgs.nixlore.dev>
+In-Reply-To: <254384@nixpkgs.nixlore.dev>
+References: <254384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254329#discussion_r1320757518
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254384#issuecomment-1712797505
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/sleek-grub-theme/package.nix b/pkgs/by-name/sl/sleek-grub-theme/package.nix
-> @@ -0,0 +1,39 @@
-> +{ lib
-> +, stdenv
-> +, fetchFromGitHub
-> +}:
-
-No, `override` is better.
+I am not planning to invest time into this right now. Feel free to provide a PR.
