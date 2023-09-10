@@ -1,27 +1,28 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envoy: 1.26.3 -> 1.26.4
-Date: Sun, 10 Sep 2023 18:26:20 +0000
-Message-ID: <253329.c1712905450@nixpkgs.nixlore.dev>
-In-Reply-To: <253329@nixpkgs.nixlore.dev>
-References: <253329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rimgo: init at 1.2.0 & module
+Date: Sun, 10 Sep 2023 19:16:06 +0000
+Message-ID: <253548.rc1320847828@nixpkgs.nixlore.dev>
+In-Reply-To: <253548.rc1320757484@nixpkgs.nixlore.dev>
+References: <253548@nixpkgs.nixlore.dev> <253548.rc1320757484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253329#issuecomment-1712905450
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253548#discussion_r1320847828
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm unable to reproduce this build and have received at least two other hashes for the deps when attempting to do so.
+> diff --git a/pkgs/by-name/ri/rimgo/package.nix b/pkgs/by-name/ri/rimgo/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    hash = "sha256-C878ABs978viVtIuv3fPn2F2anOg2GB/+f5jaCO13tc=";
+> +  };
+> +  preBuild = ''
+> +    ${tailwindcss}/bin/tailwindcss -i static/tailwind.css -o static/app.css -m
+> +  '';
+> +  vendorHash = "sha256-u5N7aI9RIQ3EmiyHv0qhMcKkvmpp+5G7xbzdQcbhybs=";
+> +  meta = with lib; {
+> +    description = "An alternative frontend for Imgur";
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/rw1jj11dwlfpmqir7bmaj4c8f619ccbv-envoy-1.26.4-deps.tar.gz.drv':
-         specified: sha256-KcTh6Fd1EUXcXByPSwMVy5J/6VSVGWBmHr8asS1/ffU=
-            got:    sha256-d8uj/uZP2bl5BqqzUwTigW61aYDUxeUh4XdWgKp0dcs=
-```
-
-```
-error: hash mismatch in fixed-output derivation '/nix/store/rw1jj11dwlfpmqir7bmaj4c8f619ccbv-envoy-1.26.4-deps.tar.gz.drv':
-         specified: sha256-KcTh6Fd1EUXcXByPSwMVy5J/6VSVGWBmHr8asS1/ffU=
-            got:    sha256-RtXd/MfH57lbVHqvofv05rt8qqrJ6y3Eruqwm9E78wc=
-```
+I thought `mainProgram` is only important if the main executable is different from the attribute name.
+Is there any other use for `mainProgram` other than `nix run`, that can't default to the attribute name?
