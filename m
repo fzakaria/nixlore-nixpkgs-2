@@ -1,33 +1,38 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] protobuf: update meta
-Date: Sun, 10 Sep 2023 19:11:34 +0000
-Message-ID: <254447.patch.9e5fabaf13e8@nixpkgs.nixlore.dev>
-In-Reply-To: <254447@nixpkgs.nixlore.dev>
-References: <254447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] xorg.*: update to latest version
+Date: Sun, 10 Sep 2023 19:14:23 +0000
+Message-ID: <254448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254447/commits/9e5fabaf13e8d3f6c6f9c756e37bc803164d5a82
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254448
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/protobuf/generic-v3-cmake.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/protobuf/generic-v3-cmake.nix b/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
-index d84540b8620e..5b5ab87bfcd5 100644
---- a/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
-+++ b/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
-@@ -104,8 +104,8 @@ stdenv.mkDerivation (finalAttrs: {
-       its internal RPC protocols and file formats.
-     '';
-     license = lib.licenses.bsd3;
--    platforms = lib.platforms.unix;
--    homepage = "https://developers.google.com/protocol-buffers/";
-+    platforms = lib.platforms.all;
-+    homepage = "https://protobuf.dev/";
-     maintainers = with lib.maintainers; [ jonringer ];
-     mainProgram = "protoc";
-   };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254448
+base-commit: c147fe79a57283f06a2e1f792edba49d2c5ecb80
