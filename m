@@ -1,53 +1,27 @@
-From: "figsoda" <figsoda@pm.me>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsonpath: 0.7.1 -> 0.8.0
-Date: Sun, 10 Sep 2023 21:55:31 +0000
-Message-ID: <254457.patch.27da29240e43@nixpkgs.nixlore.dev>
-In-Reply-To: <254457@nixpkgs.nixlore.dev>
-References: <254457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sleek-grub-theme: init at unstable-2022-06-04
+Date: Sun, 10 Sep 2023 21:58:12 +0000
+Message-ID: <254329.rc1320867793@nixpkgs.nixlore.dev>
+In-Reply-To: <254329.patch.cb5c388d491a@nixpkgs.nixlore.dev>
+References: <254329@nixpkgs.nixlore.dev> <254329.patch.cb5c388d491a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254457/commits/27da29240e4382850f0f6e804102fe7280db1033
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254329#discussion_r1320867793
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/v0ldek/rsonpath/compare/v0.7.1...v0.8.0
+> diff --git a/pkgs/by-name/sl/sleek-grub-theme/package.nix b/pkgs/by-name/sl/sleek-grub-theme/package.nix
+> @@ -0,0 +1,39 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, withBanner ? "Grub Bootloader" # use override to specify your own banner text
+> +, style ? "white" # use override to specify one of "dark" / "orange" / "bigSur"
 
-Changelog: https://github.com/v0ldek/rsonpath/blob/v0.8.0/CHANGELOG.md
----
- pkgs/development/tools/misc/rsonpath/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+```suggestion
+, withStyle ? "white" # use override to specify one of "dark" / "orange" / "bigSur"
+```
 
-diff --git a/pkgs/development/tools/misc/rsonpath/default.nix b/pkgs/development/tools/misc/rsonpath/default.nix
-index 448b48ea700d..b078030d8cec 100644
---- a/pkgs/development/tools/misc/rsonpath/default.nix
-+++ b/pkgs/development/tools/misc/rsonpath/default.nix
-@@ -1,24 +1,20 @@
- { lib
--, stdenv
- , rustPlatform
- , fetchFromGitHub
--, withSimd ? stdenv.isx86_64
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rsonpath";
--  version = "0.7.1";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "v0ldek";
-     repo = "rsonpath";
-     rev = "v${version}";
--    hash = "sha256-ip5phYOoUm7I0SsnfXVGzgt+OFXjXKt4hiFjH3nkacA=";
-+    hash = "sha256-WrapSvWoaBVxlpCxau70Et5K9tRs84xsXBDWsuoFI+E=";
-   };
- 
--  cargoHash = "sha256-T2aR3PCQ5BcJZ+Aw/yLJ6vbLxkrKrNnsZkXwo0G9BZE=";
--
--  buildNoDefaultFeatures = !withSimd;
-+  cargoHash = "sha256-fGu6eypizOGHCiyAeH7nCLHyfVLMBPNU1xmqfVGhSzw=";
- 
-   cargoBuildFlags = [ "-p=rsonpath" ];
-   cargoTestFlags = cargoBuildFlags;
+Just to be consistent here.
