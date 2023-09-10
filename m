@@ -1,43 +1,40 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Postman doesn't launch after login
-Date: Sun, 10 Sep 2023 01:56:20 +0000
-Message-ID: <254325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.pgsql-http: init at 1.6.0
+Date: Sun, 10 Sep 2023 01:58:23 +0000
+Message-ID: <254326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254325
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254326
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Postman doesn't launch after login.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install and launch Postman
-2. Do a browser login
-3. App crashes & doesn't open again.
+Add https://github.com/pramsey/pgsql-http
 
-### Expected behavior
-The app doesn't crash and opens.
+## Things done
 
-### Additional context
-Error when running Postman from the CLI: `Could not get the lock, quitting`
-
-### Notify maintainers
-@johnrichardrinehart @evanjs @tricktron @Crafter
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.49, NixOS, 23.11 (Tapir), 23.11.20230830.e7f38be`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - nixpkgs: `/nix/store/jfji1id0l3xxy8mgph757dwyngsjaamr-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/254325
+GitHub: https://github.com/NixOS/nixpkgs/pull/254326
+base-commit: 49772c4112bf70d28086b459d31710408745f842
