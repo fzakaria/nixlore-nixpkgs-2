@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia_16: alias to julia_16-bin
-Date: Wed, 09 Aug 2023 20:42:41 +0000
-Message-ID: <123395.closed.1691613761@nixpkgs.nixlore.dev>
-In-Reply-To: <123395@nixpkgs.nixlore.dev>
-References: <123395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix mdadm monitor service
+Date: Sun, 10 Sep 2023 13:06:17 +0000
+Message-ID: <123466.c1712809619@nixpkgs.nixlore.dev>
+In-Reply-To: <123466@nixpkgs.nixlore.dev>
+References: <123466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123395
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123466#issuecomment-1712809619
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg test systemd-initrd-swraid
