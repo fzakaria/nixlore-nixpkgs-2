@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.python-homewizard-energy: 2.1.0 -> 2.1.0
-Date: Sun, 10 Sep 2023 12:30:48 +0000
-Message-ID: <254395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.python-homewizard-energy: 2.1.0 -> 2.1.0
+Date: Sun, 10 Sep 2023 12:30:49 +0000
+Message-ID: <254395.patch.d1dabb4be4b2@nixpkgs.nixlore.dev>
+In-Reply-To: <254395@nixpkgs.nixlore.dev>
+References: <254395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254395/commits/d1dabb4be4b25ead855d819336637de57ad3302a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,48 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/DCSBL/python-homewizard-energy/compare/refs/tags/v2.1.0...v2.1.0
 
 Changelog: https://github.com/DCSBL/python-homewizard-energy/releases/tag/v2.1.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254395
-base-commit: 964006733a3380811d2e6c5870a8dc42f681429f
+ .../python-homewizard-energy/default.nix           | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-homewizard-energy/default.nix b/pkgs/development/python-modules/python-homewizard-energy/default.nix
+index c6b5f1ec4539..bffdc7dd2756 100644
+--- a/pkgs/development/python-modules/python-homewizard-energy/default.nix
++++ b/pkgs/development/python-modules/python-homewizard-energy/default.nix
+@@ -4,7 +4,6 @@
+ , awesomeversion
+ , buildPythonPackage
+ , fetchFromGitHub
+-, fetchpatch
+ , poetry-core
+ , protobuf
+ , pytest-asyncio
+@@ -14,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-homewizard-energy";
+-  version = "2.0.2";
++  version = "2.1.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.9";
+@@ -23,18 +22,9 @@ buildPythonPackage rec {
+     owner = "DCSBL";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-XTSnIL/hBL1Rsyv/tBce/WCvA3n7mZern0v3i6gTOeA=";
++    hash = "sha256-+RuUNH95Txs6JeObYqg2CQl7qxF4YLVQvBDfzj5L9Bk=";
+   };
+ 
+-  patches = [
+-    # https://github.com/DCSBL/python-homewizard-energy/pull/235
+-    (fetchpatch {
+-      name = "remove-setuptools-dependency.patch";
+-      url = "https://github.com/DCSBL/python-homewizard-energy/commit/b006b0bc1f3d0b4a7569654a1afa90dd4cffaf18.patch";
+-      hash = "sha256-WQeepxiYnBfFcQAmrc3pavBz5j1Qo0HmUcOxsK/pr50=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     poetry-core
+   ];
