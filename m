@@ -1,15 +1,36 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: use electron_24 for now
-Date: Sun, 10 Sep 2023 14:31:32 +0000
-Message-ID: <254379.merged.1694356292@nixpkgs.nixlore.dev>
-In-Reply-To: <254379@nixpkgs.nixlore.dev>
-References: <254379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium,ungoogled-chromium: 116.0.5845.140 -> 116.0.5845.179
+Date: Sun, 10 Sep 2023 14:33:01 +0000
+Message-ID: <254118.c1712830481@nixpkgs.nixlore.dev>
+In-Reply-To: <254118@nixpkgs.nixlore.dev>
+References: <254118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254379
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254118#issuecomment-1712830481
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14821ae8a8d0029a229172a89964935b07d3c10d.
+Result of `nixpkgs-review pr 254118` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  18 packages built:
+
+- chromium
+- chromium.sandbox
+- fast-cli
+- google-chrome
+- mermaid-filter
+- netflix
+- playwright-test
+- puppeteer-cli
+- python310Packages.pytest-playwright
+- python310Packages.pytest-playwright.dist
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- sharedown
+- sitespeed-io
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vhs
+- wayback
