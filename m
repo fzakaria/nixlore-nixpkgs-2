@@ -1,170 +1,141 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/20] germinal: migrate to by-name
-Date: Sun, 10 Sep 2023 14:21:05 +0000
-Message-ID: <254417.patch.ff4d093345eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/20] kermit-terminal: update
+Date: Sun, 10 Sep 2023 14:21:06 +0000
+Message-ID: <254417.patch.d633557fe04e@nixpkgs.nixlore.dev>
 In-Reply-To: <254417@nixpkgs.nixlore.dev>
 References: <254417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254417/commits/ff4d093345eb8def41c26af8a4baf8921fc6cd0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254417/commits/d633557fe04e5a1fe029f91564877c45a189b72b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- multiple outputs
+- add meta.mainProgram
+- migrate to by-name
 ---
- .../terminal-emulators/germinal/default.nix   | 58 -----------------
- pkgs/by-name/ge/germinal/package.nix          | 65 +++++++++++++++++++
+ .../kermit-terminal/default.nix               | 44 -----------------
+ pkgs/by-name/ke/kermit-terminal/package.nix   | 47 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 65 insertions(+), 60 deletions(-)
- delete mode 100644 pkgs/applications/terminal-emulators/germinal/default.nix
- create mode 100644 pkgs/by-name/ge/germinal/package.nix
+ 3 files changed, 47 insertions(+), 46 deletions(-)
+ delete mode 100644 pkgs/applications/terminal-emulators/kermit-terminal/default.nix
+ create mode 100644 pkgs/by-name/ke/kermit-terminal/package.nix
 
-diff --git a/pkgs/applications/terminal-emulators/germinal/default.nix b/pkgs/applications/terminal-emulators/germinal/default.nix
+diff --git a/pkgs/applications/terminal-emulators/kermit-terminal/default.nix b/pkgs/applications/terminal-emulators/kermit-terminal/default.nix
 deleted file mode 100644
-index aef24f675b1a..000000000000
---- a/pkgs/applications/terminal-emulators/germinal/default.nix
+index 4bcd3191af7d..000000000000
+--- a/pkgs/applications/terminal-emulators/kermit-terminal/default.nix
 +++ /dev/null
-@@ -1,58 +0,0 @@
--{ lib, stdenv
+@@ -1,44 +0,0 @@
+-{ lib
+-, stdenv
 -, fetchFromGitHub
--, autoreconfHook
+-, cmake
+-, gtk3
+-, pcre
 -, pkg-config
--, appstream-glib
--, dbus
--, pango
--, pcre2
--, tmux
 -, vte
--, wrapGAppsHook
 -, nixosTests
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "germinal";
--  version = "26";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "kermit";
+-  version = "3.8";
 -
 -  src = fetchFromGitHub {
--    owner = "Keruspe";
--    repo = "Germinal";
--    rev = "v${version}";
--    sha256 = "sha256-HUi+skF4bJj5CY2cNTOC4tl7jhvpXYKqBx2rqKzjlo0=";
+-    owner = "orhun";
+-    repo = finalAttrs.pname;
+-    rev = finalAttrs.version;
+-    hash = "sha256-XPHF33Nu+H8OcQFwsuUOhDBDWKm8sh5B36sfROeSWPg=";
 -  };
 -
--  nativeBuildInputs = [ autoreconfHook pkg-config wrapGAppsHook ];
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-  ];
+-
 -  buildInputs = [
--    appstream-glib
--    dbus
--    pango
--    pcre2
+-    gtk3
+-    pcre
 -    vte
 -  ];
 -
--  configureFlags = [
--    "--with-dbusservicesdir=${placeholder "out"}/etc/dbus-1/system-services/"
--  ];
--
--  dontWrapGApps = true;
--
--  fixupPhase = ''
--    runHook preFixup
--    wrapProgram $out/bin/germinal \
--     --prefix PATH ":" "${lib.makeBinPath [ tmux ]}" \
--      "''${gappsWrapperArgs[@]}"
--    runHook postFixup
--  '';
--
--  passthru.tests.test = nixosTests.terminal-emulators.germinal;
+-  passthru.tests.test = nixosTests.terminal-emulators.kermit;
 -
 -  meta = with lib; {
--    description = "A minimal terminal emulator";
--    homepage = "https://github.com/Keruspe/Germinal";
--    license = with licenses; gpl3Plus;
--    platforms = with platforms; unix;
+-    homepage = "https://github.com/orhun/kermit";
+-    description = "A VTE-based, simple and froggy terminal emulator";
+-    changelog = "https://github.com/orhun/kermit/releases/tag/${finalAttrs.version}";
+-    license = licenses.gpl3Only;
 -    maintainers = with maintainers; [ AndersonTorres ];
+-    platforms = with platforms; unix;
 -  };
--}
-diff --git a/pkgs/by-name/ge/germinal/package.nix b/pkgs/by-name/ge/germinal/package.nix
+-})
+diff --git a/pkgs/by-name/ke/kermit-terminal/package.nix b/pkgs/by-name/ke/kermit-terminal/package.nix
 new file mode 100644
-index 000000000000..4d7409bf4a43
+index 000000000000..a0c0008917a4
 --- /dev/null
-+++ b/pkgs/by-name/ge/germinal/package.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/by-name/ke/kermit-terminal/package.nix
+@@ -0,0 +1,47 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, appstream-glib
-+, autoreconfHook
-+, dbus
-+, pango
-+, pcre2
++, cmake
++, gtk3
++, pcre
 +, pkg-config
-+, tmux
 +, vte
-+, wrapGAppsHook
 +, nixosTests
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "germinal";
-+  version = "26";
++  pname = "kermit";
++  version = "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "Keruspe";
-+    repo = "Germinal";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-HUi+skF4bJj5CY2cNTOC4tl7jhvpXYKqBx2rqKzjlo0=";
++    owner = "orhun";
++    repo = "kermit";
++    rev = finalAttrs.version;
++    hash = "sha256-XPHF33Nu+H8OcQFwsuUOhDBDWKm8sh5B36sfROeSWPg=";
 +  };
 +
++  outputs = [ "out" "man" ];
++
 +  nativeBuildInputs = [
-+    autoreconfHook
++    cmake
 +    pkg-config
-+    wrapGAppsHook
 +  ];
 +
 +  buildInputs = [
-+    appstream-glib
-+    dbus
-+    pango
-+    pcre2
++    gtk3
++    pcre
 +    vte
 +  ];
 +
-+  configureFlags = [
-+    "--with-dbusservicesdir=${placeholder "out"}/etc/dbus-1/system-services/"
-+  ];
-+
-+  dontWrapGApps = true;
-+
-+  fixupPhase = ''
-+    runHook preFixup
-+    wrapProgram $out/bin/germinal \
-+     --prefix PATH ":" "${lib.makeBinPath [ tmux ]}" \
-+      "''${gappsWrapperArgs[@]}"
-+    runHook postFixup
-+  '';
-+
-+  passthru.tests.test = nixosTests.terminal-emulators.germinal;
++  passthru.tests.test = nixosTests.terminal-emulators.kermit;
 +
 +  meta = {
-+    description = "A minimal terminal emulator";
-+    homepage = "https://github.com/Keruspe/Germinal";
-+    license = lib.licenses.gpl3Plus;
-+    mainProgram = "germinal";
++    homepage = "https://github.com/orhun/kermit";
++    description = "A VTE-based, simple and froggy terminal emulator";
++    changelog = "https://github.com/orhun/kermit/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "kermit";
 +    maintainers = with lib.maintainers; [ AndersonTorres ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b05e6813e1dc..679f4590038a 100644
+index 679f4590038a..4cc39436056d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3009,8 +3009,6 @@ with pkgs;
+@@ -3017,8 +3017,6 @@ with pkgs;
  
-   foot = callPackage ../applications/terminal-emulators/foot { };
+   iterm2 = callPackage ../applications/terminal-emulators/iterm2 { };
  
--  germinal = callPackage ../applications/terminal-emulators/germinal { };
+-  kermit-terminal = callPackage ../applications/terminal-emulators/kermit-terminal { };
 -
-   guake = callPackage ../applications/terminal-emulators/guake { };
- 
-   havoc = callPackage ../applications/terminal-emulators/havoc { };
+   kitty = darwin.apple_sdk_11_0.callPackage ../applications/terminal-emulators/kitty {
+     go = go_1_21;
+     harfbuzz = harfbuzz.override { withCoreText = stdenv.isDarwin; };
