@@ -1,15 +1,24 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: Make ldacbt support optional based on availability
-Date: Sun, 10 Sep 2023 13:59:40 +0000
-Message-ID: <254228.merged.1694354380@nixpkgs.nixlore.dev>
-In-Reply-To: <254228@nixpkgs.nixlore.dev>
-References: <254228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-telegram-bot: 20.4 -> 20.5
+Date: Sun, 10 Sep 2023 13:59:47 +0000
+Message-ID: <254398.c1712822223@nixpkgs.nixlore.dev>
+In-Reply-To: <254398@nixpkgs.nixlore.dev>
+References: <254398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254228
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254398#issuecomment-1712822223
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ae34298aaa5c6a2d10f1f9bd7e7c981f409c4930.
+Result of `nixpkgs-review pr 254398` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- errbot
+- errbot.dist
+- python310Packages.python-telegram-bot
+- python310Packages.python-telegram-bot.dist
+- python311Packages.python-telegram-bot
+- python311Packages.python-telegram-bot.dist
