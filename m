@@ -1,32 +1,27 @@
-From: "K900" <me@0upti.me>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] linux: fix hash for 6.5.2
-Date: Sun, 10 Sep 2023 09:31:58 +0000
-Message-ID: <254360.patch.89b41b3408ea@nixpkgs.nixlore.dev>
-In-Reply-To: <254360@nixpkgs.nixlore.dev>
-References: <254360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blisp: unstable-2023-06-03 -> 0.0.4
+Date: Sun, 10 Sep 2023 09:35:16 +0000
+Message-ID: <254311.rc1320734998@nixpkgs.nixlore.dev>
+In-Reply-To: <254311.patch.110bc355ec2a@nixpkgs.nixlore.dev>
+References: <254311@nixpkgs.nixlore.dev> <254311.patch.110bc355ec2a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254360/commits/89b41b3408ea308e9a896e9094e4be65b8e1c005
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254311#discussion_r1320734998
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TODO: investigate why the update script broke
-(cherry picked from commit 8e4b53be9d76c2fce89afea250efa4e204193ddd)
----
- pkgs/os-specific/linux/kernel/linux-6.5.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/embedded/blisp/default.nix b/pkgs/development/embedded/blisp/default.nix
+> @@ -5,17 +5,22 @@
+> [...]
+>  , pkg-config
+> +, testers
+>  , IOKit
+> +, blisp
+>  }:
+>  
+> +let
+> +  version = "0.0.4";
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-6.5.nix b/pkgs/os-specific/linux/kernel/linux-6.5.nix
-index 672c1c5596a3..341cc84be74d 100644
---- a/pkgs/os-specific/linux/kernel/linux-6.5.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-6.5.nix
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v6.x/linux-${version}.tar.xz";
--    hash = "sha256-I3Zd1EQlRizZKtvuUmcGCP1/P9GDqDslunp7SIPQRRs=";
-+    hash = "sha256-ICfhQFfVaK093BANrfTIhTpJsDEnBHimHYj2ARVyZQ8=";
-   };
- } // (args.argsOverride or { }))
+You dont need to introduce a let binding for this. Just change the version down below and use the finalAttrs pattern for stdenv.
