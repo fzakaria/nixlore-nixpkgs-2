@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.onnx: 1.14.0 -> 1.14.1
-Date: Sun, 10 Sep 2023 15:02:10 +0000
-Message-ID: <254303.merged.1694358130@nixpkgs.nixlore.dev>
-In-Reply-To: <254303@nixpkgs.nixlore.dev>
-References: <254303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-look: updated repo argument to string literal
+Date: Sun, 10 Sep 2023 15:04:05 +0000
+Message-ID: <254385.r1618841932@nixpkgs.nixlore.dev>
+In-Reply-To: <254385@nixpkgs.nixlore.dev>
+References: <254385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254303
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254385#pullrequestreview-1618841932
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab93f682d1306b7ac85c67778286f31542ab1ddc.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
