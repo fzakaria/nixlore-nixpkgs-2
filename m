@@ -1,15 +1,29 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envoy: 1.26.3 -> 1.26.4
-Date: Sun, 10 Sep 2023 21:01:10 +0000
-Message-ID: <253329.c1712935627@nixpkgs.nixlore.dev>
-In-Reply-To: <253329@nixpkgs.nixlore.dev>
-References: <253329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rimgo: init at 1.2.0 & module
+Date: Sun, 10 Sep 2023 21:57:30 +0000
+Message-ID: <253548.rc1320867732@nixpkgs.nixlore.dev>
+In-Reply-To: <253548.patch.264cd9ebfa0d@nixpkgs.nixlore.dev>
+References: <253548@nixpkgs.nixlore.dev> <253548.patch.264cd9ebfa0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253329#issuecomment-1712935627
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253548#discussion_r1320867732
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're not the only one. We can revert this, but we need some other solution for the CVEs,
+> diff --git a/pkgs/by-name/ri/rimgo/package.nix b/pkgs/by-name/ri/rimgo/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +}:
+> +buildGoModule rec {
+> +  pname = "rimgo";
+> +  version = "1.2.0";
+> +  src = fetchFromGitea {
+> +    domain = "codeberg.org";
+> +    owner = "rimgo";
+> +    repo = pname;
+
+```suggestion
+    repo = "rimgo";
+```
