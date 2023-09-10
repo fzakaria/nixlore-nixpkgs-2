@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qcard: init at 0.7.1
-Date: Sun, 10 Sep 2023 15:54:14 +0000
-Message-ID: <251061.merged.1694361254@nixpkgs.nixlore.dev>
-In-Reply-To: <251061@nixpkgs.nixlore.dev>
-References: <251061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] team-for-linux: 1.3.2 -> 1.3.8
+Date: Sun, 10 Sep 2023 16:28:03 +0000
+Message-ID: <251137.merged.1694363283@nixpkgs.nixlore.dev>
+In-Reply-To: <251137@nixpkgs.nixlore.dev>
+References: <251137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251061
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251137
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43d1a2fc3ea67ef5d2eb7588a5035c0a15cd1820.
+Merged into master as dada1c591c9d41775d1da0ef4a701dfc95064900.
