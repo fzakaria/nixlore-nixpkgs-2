@@ -1,38 +1,46 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "dhasial" <dhasial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vulkan-caps-viewer: 3.31 -> 3.32
-Date: Sun, 10 Sep 2023 22:10:58 +0000
-Message-ID: <254458.patch.07582585396f@nixpkgs.nixlore.dev>
-In-Reply-To: <254458@nixpkgs.nixlore.dev>
-References: <254458@nixpkgs.nixlore.dev>
+Subject: Build conflict after trying to install different versions of java
+Date: Sun, 10 Sep 2023 22:14:47 +0000
+Message-ID: <254459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254458/commits/07582585396f2a6499c79c0d93565fde07316087
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254459
+X-GitHub-Login: dhasial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/vulkan-caps-viewer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/tools/graphics/vulkan-caps-viewer/default.nix b/pkgs/tools/graphics/vulkan-caps-viewer/default.nix
-index 047ab022aae4..b2a9781f23ec 100644
---- a/pkgs/tools/graphics/vulkan-caps-viewer/default.nix
-+++ b/pkgs/tools/graphics/vulkan-caps-viewer/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vulkan-caps-viewer";
--  version = "3.31";
-+  version = "3.32";
- 
-   src = fetchFromGitHub {
-     owner = "SaschaWillems";
-     repo = "VulkanCapsViewer";
-     rev = version;
--    hash = "sha256-+cJtJPpEFHyy+CbPm0IB2nDa7FM1JY8NOsqGB/WIY2A=";
-+    hash = "sha256-SPz8AurANjNwtsPHdZ2lCaC3VEcEAKn93st/7DJ0oyU=";
-     # Note: this derivation strictly requires vulkan-header to be the same it was developed against.
-     # To help us, they've put it in a git-submodule.
-     # The result will work with any vulkan-loader version.
+Tried to install different versions of java from nixpkgs-unstable, got build conflict instead. I may well just be misunderstanding something.
+
+**Steps To Reproduce**
+
+1. Install nix via arch's `pacman`
+2. Add unstable channel
+3. Do `nix-env -iA nixpkgs.graalvm17-ce` successfully.
+4. Then attempt to install two other java versions with `nix-env -iA nixpkgs.jdk17 nixpkgs.jdk8`
+5. Get  [the following output](https://gist.github.com/dhasial/d32abfe973e21d14ec9a3310f59a7c09) (except for the unrelated error on the top two lines)
+
+This occurs regardless of what order I try to install `nixpkgs.jdk17` `nixpkgs.jdk8` in.
+
+**Expected behavior**
+
+Expect to be able to install different versions of packages which contain what would ordinarily be conflicting files.
+
+
+### Metadata
+```
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/896332rjx4f470lksz06l7vanb6b9j2k-nix-info
+copying path '/nix/store/896332rjx4f470lksz06l7vanb6b9j2k-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.1-1-MANJARO, Manjaro Linux, noversion, rolling`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - nixpkgs: `/home/valence/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/254459
