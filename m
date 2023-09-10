@@ -1,19 +1,27 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSEnv: disable security features by default
-Date: Sun, 10 Sep 2023 11:07:20 +0000
-Message-ID: <253982.c1712784541@nixpkgs.nixlore.dev>
-In-Reply-To: <253982@nixpkgs.nixlore.dev>
-References: <253982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oslo-db: 12.3.1 -> 14.0.0
+Date: Sun, 10 Sep 2023 11:20:59 +0000
+Message-ID: <253878.rc1320750655@nixpkgs.nixlore.dev>
+In-Reply-To: <253878.patch.80dd17641347@nixpkgs.nixlore.dev>
+References: <253878@nixpkgs.nixlore.dev> <253878.patch.80dd17641347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253982#issuecomment-1712784541
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253878#discussion_r1320750655
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @xaverdh
-> 
-> https://github.com/NixOS/nixpkgs/blob/2fa96bfc08a1150ad148bedb62ab11e928c9446e/doc/builders/special/fhs-environments.section.md?plain=1#L4
+> diff --git a/pkgs/development/python-modules/oslo-db/default.nix b/pkgs/development/python-modules/oslo-db/default.nix
+> @@ -2,44 +2,48 @@
+> [...]
+>      oslo-config
+>      oslo-context
+>      oslo-utils
+>      sqlalchemy
+> -    sqlalchemy-migrate
+> +    stevedore
+>      testresources
+>      testscenarios
 
-ah, I missed that. Then it really should be fine!
+something for another PR: we should move those to checkInputs
