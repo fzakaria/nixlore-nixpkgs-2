@@ -1,27 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] howdy: init at 2.6.1
-Date: Sun, 10 Sep 2023 09:29:30 +0000
-Message-ID: <254359.rc1320733020@nixpkgs.nixlore.dev>
-In-Reply-To: <254359.rc1320730892@nixpkgs.nixlore.dev>
-References: <254359@nixpkgs.nixlore.dev> <254359.rc1320730892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.3.32 -> 6.3.33
+Date: Sun, 10 Sep 2023 09:30:04 +0000
+Message-ID: <254355.c1712765181@nixpkgs.nixlore.dev>
+In-Reply-To: <254355@nixpkgs.nixlore.dev>
+References: <254355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254359#discussion_r1320733020
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254355#issuecomment-1712765181
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/howdy/default.nix b/pkgs/tools/system/howdy/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ dpkg makeWrapper python3 installShellFiles ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    dpkg -x $src $out
+Result of `nixpkgs-review pr 254355` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I wonder if an equivalent can be done in `postInstall`, without explicitly defining `unpackPhase` or calling `dpkg -x`. I'll have a look when I get home.
+  3 packages built:
+
+- metasploit
+- msfpc
+- social-engineer-toolkit
