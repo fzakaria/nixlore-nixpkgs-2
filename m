@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oslo-db: 12.3.1 -> 14.0.0
-Date: Sun, 10 Sep 2023 11:46:01 +0000
-Message-ID: <253878.c1712792069@nixpkgs.nixlore.dev>
-In-Reply-To: <253878@nixpkgs.nixlore.dev>
-References: <253878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expidus-file-manager: update 0.2.0 -> 0.2.1
+Date: Sun, 10 Sep 2023 12:46:31 +0000
+Message-ID: <253955.merged.1694349991@nixpkgs.nixlore.dev>
+In-Reply-To: <253955@nixpkgs.nixlore.dev>
+References: <253955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253878#issuecomment-1712792069
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253955
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've pushed the optional comment and the review things to https://github.com/SuperSandro2000/nixpkgs/tree/oslo-db-pr
-
-feel free to cherry-pick
+Merged into master as 23bc87054ab53715ef501a92e84f5cfba3ca684f.
