@@ -1,12 +1,12 @@
 From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] airscan: init at 0.3
-Date: Sun, 10 Sep 2023 10:59:37 +0000
-Message-ID: <254368.rc1320746801@nixpkgs.nixlore.dev>
+Date: Sun, 10 Sep 2023 11:00:34 +0000
+Message-ID: <254368.rc1320746931@nixpkgs.nixlore.dev>
 In-Reply-To: <254368.rc1320740713@nixpkgs.nixlore.dev>
 References: <254368@nixpkgs.nixlore.dev> <254368.rc1320740713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254368#discussion_r1320746801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254368#discussion_r1320746931
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    owner = "stapelberg";
 > +    repo = pname;
 
-These bikeshedding comments are extremely annoying, especially because a certain other committer was running around for two years commenting the opposite on each PR.
+If you want to change everyone's opinion on this, at least link a discussion with some more information about how this new consensus was reached.
