@@ -1,49 +1,124 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "Oliver Schmidt" <os@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.attrsets.attrsToList: add function
-Date: Sun, 10 Sep 2023 20:07:00 +0000
-Message-ID: <254452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.attrsets.attrsToList: add function
+Date: Sun, 10 Sep 2023 20:07:01 +0000
+Message-ID: <254452.patch.d70633f91cb2@nixpkgs.nixlore.dev>
+In-Reply-To: <254452@nixpkgs.nixlore.dev>
+References: <254452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254452/commits/d70633f91cb27d9314940d3a6e9385f89bf7f007
 X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+For transforming back between lists and attrsets, it makes sense to have
+a quasi-inverse of `builtins.listToAttrs` available as a library
+function.
 
-For transforming back between lists and attrsets, it makes sense IMHO to have a quasi-inverse of `builtins.listToAttrs` available as a library function. One example usage of this (precisely an equivalent more verbose function) is https://github.com/NixOS/nixpkgs/blob/38b6f1fcd5340d729f3960b3fc1dfb8e86bd2bf4/nixos/modules/security/acme/default.nix#L32
-
-For example, defining recursive functions and processing elements is easier done on lists with `head` and `tail` than on attribute sets, making it necessary to convert attribute sets and list of nameValuePairs in both directions.
-
-Unfortunately, both functions can only be quasi-inverse as they maintain the elements, but not the ordering of the elements in their list representation. `builtins.listToAttrs` already resorts the input list elements alphabetically according to their name.
-
-### test status
-
-- the lib misc test suite `nix-instantiate --eval --strict lib/tests/misc.nix` passes
-- the release tests `nix-build lib/tests/release.nix` fail currently, but this is unrelated to these changes and caused by `lib/fileset/tests.sh`
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Silvan Mosberger <github@infinisil.com>
+Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254452
-base-commit: 34ea795b4ba7168607098689ac4728bf697d191b
+ lib/attrsets.nix   | 30 ++++++++++++++++++++++++++++++
+ lib/default.nix    |  4 ++--
+ lib/tests/misc.nix | 24 ++++++++++++++++++++++++
+ 3 files changed, 56 insertions(+), 2 deletions(-)
+
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 77e36d3271f7..09a2efa40a25 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -542,6 +542,36 @@ rec {
+     attrs:
+     map (name: f name attrs.${name}) (attrNames attrs);
+ 
++  /*
++    Deconstruct an attrset to a list of name-value pairs as expected by [`builtins.listToAttrs`](https://nixos.org/manual/nix/stable/language/builtins.html#builtins-listToAttrs).
++    Each element of the resulting list is an attribute set with these attributes:
++    - `name` (string): The name of the attribute
++    - `value` (any): The value of the attribute
++
++    The following is always true:
++    ```nix
++    builtins.listToAttrs (attrsToList attrs) == attrs
++    ```
++
++    :::{.warning}
++    The opposite is not always true. In general expect that
++    ```nix
++    attrsToList (builtins.listToAttrs list) != list
++    ```
++
++    This is because the `listToAttrs` removes duplicate names and doesn't preserve the order of the list.
++    :::
++
++    Example:
++      attrsToList { foo = 1; bar = "asdf"; }
++      => [ { name = "bar"; value = "asdf"; } { name = "foo"; value = 1; } ]
++
++    Type:
++      attrsToList :: AttrSet -> [ { name :: String; value :: Any; } ]
++
++  */
++  attrsToList = mapAttrsToList nameValuePair;
++
+ 
+   /* Like `mapAttrs`, except that it recursively applies itself to
+      the *leaf* attributes of a potentially-nested attribute set:
+diff --git a/lib/default.nix b/lib/default.nix
+index e4bf45aac3b6..282aa8f61e0f 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -81,8 +81,8 @@ let
+     inherit (self.attrsets) attrByPath hasAttrByPath setAttrByPath
+       getAttrFromPath attrVals attrValues getAttrs catAttrs filterAttrs
+       filterAttrsRecursive foldlAttrs foldAttrs collect nameValuePair mapAttrs
+-      mapAttrs' mapAttrsToList concatMapAttrs mapAttrsRecursive mapAttrsRecursiveCond
+-      genAttrs isDerivation toDerivation optionalAttrs
++      mapAttrs' mapAttrsToList attrsToList concatMapAttrs mapAttrsRecursive
++      mapAttrsRecursiveCond genAttrs isDerivation toDerivation optionalAttrs
+       zipAttrsWithNames zipAttrsWith zipAttrs recursiveUpdateUntil
+       recursiveUpdate matchAttrs overrideExisting showAttrPath getOutput getBin
+       getLib getDev getMan chooseDevOutputs zipWithNames zip
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 6d55ae684771..702be9529b4e 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -20,6 +20,10 @@ let
+     expr = (builtins.tryEval (builtins.seq expr "didn't throw"));
+     expected = { success = false; value = false; };
+   };
++  testingEval = expr: {
++    expr = (builtins.tryEval expr).success;
++    expected = true;
++  };
+   testingDeepThrow = expr: testingThrow (builtins.deepSeq expr expr);
+ 
+   testSanitizeDerivationName = { name, expected }:
+@@ -784,6 +788,26 @@ runTests {
+     expected = { a = 1; b = 2; };
+   };
+ 
++  testListAttrsReverse = let
++    exampleAttrs = {foo=1; bar="asdf"; baz = [1 3 3 7]; fnord=null;};
++    exampleSingletonList = [{name="foo"; value=1;}];
++  in {
++    expr = {
++      isReverseToListToAttrs = builtins.listToAttrs (attrsToList exampleAttrs) == exampleAttrs;
++      isReverseToAttrsToList = attrsToList (builtins.listToAttrs exampleSingletonList) == exampleSingletonList;
++      testDuplicatePruningBehaviour = attrsToList (builtins.listToAttrs [{name="a"; value=2;} {name="a"; value=1;}]);
++    };
++    expected = {
++      isReverseToAttrsToList = true;
++      isReverseToListToAttrs = true;
++      testDuplicatePruningBehaviour = [{name="a"; value=2;}];
++    };
++  };
++
++  testAttrsToListsCanDealWithFunctions = testingEval (
++    attrsToList { someFunc= a: a + 1;}
++  );
++
+ # GENERATORS
+ # these tests assume attributes are converted to lists
+ # in alphabetical order
