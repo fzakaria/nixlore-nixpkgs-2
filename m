@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnglab: 0.5.0 -> 0.5.2
-Date: Sun, 10 Sep 2023 01:56:21 +0000
-Message-ID: <253747.merged.1694310981@nixpkgs.nixlore.dev>
-In-Reply-To: <253747@nixpkgs.nixlore.dev>
-References: <253747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epstool: 3.08 -> 3.09
+Date: Sun, 10 Sep 2023 02:29:14 +0000
+Message-ID: <253750.merged.1694312954@nixpkgs.nixlore.dev>
+In-Reply-To: <253750@nixpkgs.nixlore.dev>
+References: <253750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253750
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49772c4112bf70d28086b459d31710408745f842.
+Merged into master as 3eefd125b42ba9a8129d98ac760f831544c6ec58.
