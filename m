@@ -1,23 +1,15 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketbase: 0.16.10 -> 0.18.3
-Date: Sun, 10 Sep 2023 18:26:34 +0000
-Message-ID: <254424.r1618896083@nixpkgs.nixlore.dev>
-In-Reply-To: <254424@nixpkgs.nixlore.dev>
-References: <254424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quark-engine: 23.6.1 -> 23.8.1
+Date: Sun, 10 Sep 2023 18:27:06 +0000
+Message-ID: <254425.merged.1694370426@nixpkgs.nixlore.dev>
+In-Reply-To: <254425@nixpkgs.nixlore.dev>
+References: <254425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254424#pullrequestreview-1618896083
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254425
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 254424` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- pocketbase
-
-Reviewed-by: NetaliDev <NetaliDev@users.noreply.github.com>
+Merged into master as 167f38bb3c3b4cbc5cb4e0a7f698f483395bc6ef.
