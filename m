@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] publish mmdoc manual to github pages
-Date: Sun, 10 Sep 2023 11:03:56 +0000
-Message-ID: <254375.closed.1694343836@nixpkgs.nixlore.dev>
-In-Reply-To: <254375@nixpkgs.nixlore.dev>
-References: <254375@nixpkgs.nixlore.dev>
+Subject: Re: fetchYarnDeps doesn't support v2 (YAML) lockfiles
+Date: Sun, 10 Sep 2023 11:05:42 +0000
+Message-ID: <254369.c1712784209@nixpkgs.nixlore.dev>
+In-Reply-To: <254369@nixpkgs.nixlore.dev>
+References: <254369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254375
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254369#issuecomment-1712784209
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yeah, I hacked around to add YAML parsing support and found out that there's (unsurprisingly) a lot more things to fix, and I'm very out of my depth with 0 knowledge of that ecosystem unfortunately :) Thank you!
