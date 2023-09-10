@@ -1,15 +1,29 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openpgp-card-tools: 0.9.3 -> 0.9.4
-Date: Sun, 10 Sep 2023 23:08:30 +0000
-Message-ID: <254450.merged.1694387310@nixpkgs.nixlore.dev>
-In-Reply-To: <254450@nixpkgs.nixlore.dev>
-References: <254450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jamulus: 3.8.2 -> 3.10.0
+Date: Sun, 10 Sep 2023 23:10:07 +0000
+Message-ID: <254380.rc1320882559@nixpkgs.nixlore.dev>
+In-Reply-To: <254380.patch.776debdeacc7@nixpkgs.nixlore.dev>
+References: <254380@nixpkgs.nixlore.dev> <254380.patch.776debdeacc7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254380#discussion_r1320882559
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a607edd7274d8ac9cee07b0383abbd90a8f18faf.
+> diff --git a/pkgs/applications/audio/jamulus/default.nix b/pkgs/applications/audio/jamulus/default.nix
+> @@ -1,18 +1,33 @@
+> [...]
+> +, qtdeclarative
+> +, libjack2
+>  }:
+>  
+>  mkDerivation rec {
+>    pname = "jamulus";
+> -  version = "3.8.2";
+> +  version = "r3_10_0";
+
+```suggestion
+  version = "3.10.0";
+```
