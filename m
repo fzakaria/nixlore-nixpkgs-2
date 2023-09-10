@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-look: updated repo argument to string literal
-Date: Sun, 10 Sep 2023 14:30:38 +0000
-Message-ID: <254385.c1712829912@nixpkgs.nixlore.dev>
-In-Reply-To: <254385@nixpkgs.nixlore.dev>
-References: <254385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: use electron_24 for now
+Date: Sun, 10 Sep 2023 14:31:32 +0000
+Message-ID: <254379.merged.1694356292@nixpkgs.nixlore.dev>
+In-Reply-To: <254379@nixpkgs.nixlore.dev>
+References: <254379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254385#issuecomment-1712829912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254379
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as 14821ae8a8d0029a229172a89964935b07d3c10d.
