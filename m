@@ -1,43 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.twilio: 8.7.0 -> 8.8.0
-Date: Sun, 10 Sep 2023 12:30:39 +0000
-Message-ID: <254393.patch.ee4c9a54c4d6@nixpkgs.nixlore.dev>
-In-Reply-To: <254393@nixpkgs.nixlore.dev>
-References: <254393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse-unwrapped: 1.91.1 -> 1.91.2
+Date: Sun, 10 Sep 2023 12:30:43 +0000
+Message-ID: <254394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254393/commits/ee4c9a54c4d6ead5062f80f85e997163ad7f8f7d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254394
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/twilio/twilio-python/compare/refs/tags/8.7.0...8.8.0
+Diff: https://github.com/matrix-org/synapse/compare/v1.91.1...v1.91.2
 
-Changelog: https://github.com/twilio/twilio-python/blob/8.8.0/CHANGES.md
+Changelog: https://github.com/matrix-org/synapse/releases/tag/v1.91.2
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/twilio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/twilio/default.nix b/pkgs/development/python-modules/twilio/default.nix
-index ef2678e88b31..6d2cfc72c43b 100644
---- a/pkgs/development/python-modules/twilio/default.nix
-+++ b/pkgs/development/python-modules/twilio/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "twilio";
--  version = "8.7.0";
-+  version = "8.8.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "twilio";
-     repo = "twilio-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-wzsAHW0OlorLVI6nnDjv8WP1dpzyrmtE4OfwzFnZOH4=";
-+    hash = "sha256-fWAVTaie+6lz5cX7hg0s22kHXelIfhh5FNTfxxbUEPw=";
-   };
- 
-   propagatedBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/254394
+base-commit: 964006733a3380811d2e6c5870a8dc42f681429f
