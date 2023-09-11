@@ -1,64 +1,40 @@
-From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.mpi-hs*: respect pkgs.mpi and make tests pass
-Date: Mon, 11 Sep 2023 14:15:48 +0000
-Message-ID: <254564.patch.628ce63d9c9d@nixpkgs.nixlore.dev>
-In-Reply-To: <254564@nixpkgs.nixlore.dev>
-References: <254564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sing-box: 1.4.1 -> 1.4.2
+Date: Mon, 11 Sep 2023 14:20:13 +0000
+Message-ID: <254565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254564/commits/628ce63d9c9d1d2fa552d0c7c659d0038b766159
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254565
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../configuration-hackage2nix/main.yaml       |  5 +++++
- .../haskell-modules/configuration-nix.nix     | 20 +++++++++++++++++++
- 2 files changed, 25 insertions(+)
+Diff: https://github.com/SagerNet/sing-box/compare/v1.4.1...v1.4.2
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index cdb806c8c634..bdbefc534cd5 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -379,6 +379,11 @@ package-maintainers:
-     - taffybar
-     - arbtt
-     - lentil
-+  sheepforce:
-+    - mpi-hs
-+    - mpi-hs-store
-+    - mpi-hs-cereal
-+    - mpi-hs-binary
-   shlok:
-     - streamly-archive
-     - streamly-lmdb
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 89a268a09a6e..037019be4de3 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1342,4 +1342,24 @@ self: super: builtins.intersectAttrs super {
-       gi-webkit2
-       gi-webkit2webextension
-       ;
-+
-+  # Makes the mpi-hs package respect the choice of mpi implementation in Nixpkgs.
-+  # Also adds required test dependencies for checks to pass
-+  mpi-hs =
-+    let validMpi = [ "openmpi" "mpich" "mvapich" ];
-+        mpiImpl = pkgs.mpi.pname;
-+        disableUnused = with builtins; map disableCabalFlag (filter (n: n != mpiImpl) validMpi);
-+     in lib.pipe
-+          (super.mpi-hs_0_7_3_0.override { ompi = pkgs.mpi; })
-+          ( [ (addTestToolDepends [ pkgs.openssh pkgs.mpiCheckPhaseHook ]) ]
-+            ++ disableUnused
-+            ++ lib.optional (builtins.elem mpiImpl validMpi) (enableCabalFlag mpiImpl)
-+          );
-+  inherit (lib.mapAttrs (_: addTestToolDepends
-+    [ pkgs.openssh pkgs.mpiCheckPhaseHook ]
-+    ) super)
-+    mpi-hs-store
-+    mpi-hs-cereal
-+    mpi-hs-binary
-+    ;
- }
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254565
+base-commit: 5acaaa2b3343c42684740995653738706b0bbc60
