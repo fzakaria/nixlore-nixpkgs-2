@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JTarasovic" <JTarasovic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knxd: init at 0.14.59
-Date: Sun, 10 Sep 2023 19:35:12 +0000
-Message-ID: <244694.c1712918717@nixpkgs.nixlore.dev>
-In-Reply-To: <244694@nixpkgs.nixlore.dev>
-References: <244694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: add DHCPServer PXE boot options
+Date: Mon, 11 Sep 2023 18:09:30 +0000
+Message-ID: <244722.r1620553315@nixpkgs.nixlore.dev>
+In-Reply-To: <244722@nixpkgs.nixlore.dev>
+References: <244722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244694#issuecomment-1712918717
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244722#pullrequestreview-1620553315
+X-GitHub-Login: JTarasovic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2645
+Reviewed-by: JTarasovic <JTarasovic@users.noreply.github.com>
