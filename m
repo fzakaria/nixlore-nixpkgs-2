@@ -1,40 +1,89 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fdroidserver: use ruamel.yaml 0.17.21
-Date: Mon, 11 Sep 2023 07:21:10 +0000
-Message-ID: <254518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fdroidserver: use python deps from input
+Date: Mon, 11 Sep 2023 07:21:11 +0000
+Message-ID: <254518.patch.e020d1a4dcc4@nixpkgs.nixlore.dev>
+In-Reply-To: <254518@nixpkgs.nixlore.dev>
+References: <254518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254518/commits/e020d1a4dcc4eabaeb4cf097849584f08d743eab
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The output is changed in the newer versions. Using a different version make the output of `fdroid rewritemeta` different with upstream.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254518
-base-commit: 17983f679ae893336a050c79312f8a8de48470e6
+ .../tools/fdroidserver/default.nix            | 33 +++++++++++++++----
+ 1 file changed, 26 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/fdroidserver/default.nix b/pkgs/development/tools/fdroidserver/default.nix
+index e960e62fca05..1b037a894a4c 100644
+--- a/pkgs/development/tools/fdroidserver/default.nix
++++ b/pkgs/development/tools/fdroidserver/default.nix
+@@ -1,10 +1,30 @@
+ { lib
+ , fetchFromGitLab
+-, python
++, fetchPypi
+ , apksigner
++, buildPythonApplication
++, python3
++, pythonRelaxDepsHook
++, androguard
++, babel
++, clint
++, defusedxml
++, gitpython
++, libcloud
++, mwclient
++, paramiko
++, pillow
++, pyasn1
++, pyasn1-modules
++, python-vagrant
++, pyyaml
++, qrcode
++, requests
++, ruamel-yaml
++, yamllint
+ }:
+ 
+-python.pkgs.buildPythonApplication rec {
++buildPythonApplication rec {
+   pname = "fdroidserver";
+   version = "2.2.1";
+   format = "setuptools";
+@@ -27,7 +47,7 @@ python.pkgs.buildPythonApplication rec {
+   '';
+ 
+   preConfigure = ''
+-    ${python.pythonForBuild.interpreter} setup.py compile_catalog
++    ${python3.pythonForBuild.interpreter} setup.py compile_catalog
+   '';
+ 
+   postInstall = ''
+@@ -35,15 +55,15 @@ python.pkgs.buildPythonApplication rec {
+     install -m 0755 gradlew-fdroid $out/bin
+   '';
+ 
+-  nativeBuildInputs = with python.pkgs; [
++  nativeBuildInputs = [
+     pythonRelaxDepsHook
+   ];
+ 
+-  buildInputs = with python.pkgs; [
++  buildInputs = [
+     babel
+   ];
+ 
+-  propagatedBuildInputs = with python.pkgs; [
++  propagatedBuildInputs = [
+     androguard
+     clint
+     defusedxml
+@@ -83,5 +103,4 @@ python.pkgs.buildPythonApplication rec {
+     license = licenses.agpl3Plus;
+     maintainers = with maintainers; [ obfusk ];
+   };
+-
+ }
