@@ -1,19 +1,17 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "Vilsol" <Vilsol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl_1_1: 1.1.1v -> 1.1.1w
-Date: Mon, 11 Sep 2023 15:47:48 +0000
-Message-ID: <254574.r1620321237@nixpkgs.nixlore.dev>
-In-Reply-To: <254574@nixpkgs.nixlore.dev>
-References: <254574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add vilsol, telepresence2: 2.6.4 -> 2.15.1
+Date: Mon, 11 Sep 2023 15:48:10 +0000
+Message-ID: <254561.c1714152370@nixpkgs.nixlore.dev>
+In-Reply-To: <254561@nixpkgs.nixlore.dev>
+References: <254561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254574#pullrequestreview-1620321237
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254561#issuecomment-1714152370
+X-GitHub-Login: Vilsol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@ajs124 Sorry about that. This is my first nix package, so I am unfamiliar with all of the conventions. I took example from the `bun` package for how multiarch packages are handled, which included downloading the binary releases.
 
-LGTM
-
-Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
+I have pushed an amended commit with the changes requested.
