@@ -1,24 +1,15 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] healthchecks: add DB, DB_NAME and support for several _FILE options
-Date: Mon, 11 Sep 2023 15:30:45 +0000
-Message-ID: <251323.c1714122921@nixpkgs.nixlore.dev>
+Date: Mon, 11 Sep 2023 15:30:59 +0000
+Message-ID: <251323.merged.1694446259@nixpkgs.nixlore.dev>
 In-Reply-To: <251323@nixpkgs.nixlore.dev>
 References: <251323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251323#issuecomment-1714122921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251323
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251323` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  1 package built:
-
-- healthchecks
+Merged into master as 38e6d28575eb257aeb081e961246326d75bd5b4f.
