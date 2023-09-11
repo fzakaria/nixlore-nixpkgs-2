@@ -1,17 +1,15 @@
 From: "booniepepper" <booniepepper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dt: 1.2.3 -> 1.2.4
-Date: Mon, 11 Sep 2023 03:42:43 +0000
-Message-ID: <254481.r1619073042@nixpkgs.nixlore.dev>
+Date: Mon, 11 Sep 2023 03:43:15 +0000
+Message-ID: <254481.c1713112805@nixpkgs.nixlore.dev>
 In-Reply-To: <254481@nixpkgs.nixlore.dev>
 References: <254481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254481#pullrequestreview-1619073042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254481#issuecomment-1713112805
 X-GitHub-Login: booniepepper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: booniepepper <booniepepper@users.noreply.github.com>
+Thanks!
