@@ -1,33 +1,30 @@
-From: "matthewcroughan" <matt@croughan.sh>
+From: "Charles Hall" <charles@computer.surgery>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] svt-av1: enable link-time-optimization
-Date: Mon, 11 Sep 2023 21:14:45 +0000
-Message-ID: <254629.patch.66f97d6c65ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] cargo-llvm-cov: add myself as a maintainer
+Date: Mon, 11 Sep 2023 21:14:46 +0000
+Message-ID: <254629.patch.0bf98c46997e@nixpkgs.nixlore.dev>
 In-Reply-To: <254629@nixpkgs.nixlore.dev>
 References: <254629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254629/commits/66f97d6c65eebb64d895f70294c65f745a6f2c1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254629/commits/0bf98c46997e48e5e8e9ad651e52a30bae362d7b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/video/svt-av1/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/tools/rust/cargo-llvm-cov/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/video/svt-av1/default.nix b/pkgs/tools/video/svt-av1/default.nix
-index 8cf9dc849896..0d381f6e070c 100644
---- a/pkgs/tools/video/svt-av1/default.nix
-+++ b/pkgs/tools/video/svt-av1/default.nix
-@@ -22,6 +22,10 @@ stdenv.mkDerivation (finalAttrs: {
-     nasm
-   ];
- 
-+  cmakeFlags = [
-+    "-DSVT_AV1_LTO=ON"
-+  ];
-+
-   passthru.updateScript = gitUpdater {
-     rev-prefix = "v";
+diff --git a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
+index 88b2f2e24406..1ca1784a3768 100644
+--- a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
++++ b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
+@@ -39,6 +39,6 @@ rustPlatform.buildRustPackage rec {
+       library (e.g. fenix or rust-overlay)
+     '';
+     license = with lib.licenses; [ asl20 /* or */ mit ];
+-    maintainers = with lib.maintainers; [ wucke13 matthiasbeyer ];
++    maintainers = with lib.maintainers; [ wucke13 matthiasbeyer CobaltCause ];
    };
+ }
