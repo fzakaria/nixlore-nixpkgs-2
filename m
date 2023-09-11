@@ -1,22 +1,25 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gossip: init at unstable-2023-09-07 WIP
-Date: Mon, 11 Sep 2023 09:19:36 +0000
-Message-ID: <253717.c1713498327@nixpkgs.nixlore.dev>
-In-Reply-To: <253717@nixpkgs.nixlore.dev>
-References: <253717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Use systemd-growfs for autoResize (Backport of #234877)
+Date: Mon, 11 Sep 2023 10:17:32 +0000
+Message-ID: <253597.c1713593556@nixpkgs.nixlore.dev>
+In-Reply-To: <253597@nixpkgs.nixlore.dev>
+References: <253597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253717#issuecomment-1713498327
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253597#issuecomment-1713593556
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It crashes at startup for me with:
+For anybody finding this PR. You can do this in 23.05
 
 ```
-thread 'main' panicked at 'Failed to initialize any backend! Wayland status: NoCompositorListening X11 status: LibraryOpenError(OpenError { kind: Library, deta
-il: "opening library failed (libX11.so.6: cannot open shared object file: No such file or directory); opening library failed (libX11.so: cannot open shared obj
-ect file: No such file or directory)" })', /build/cargo-vendor-dir/winit-0.28.6/src/platform_impl/linux/mod.rs:757:9                                           
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace   
-```
+  fileSystems."/" = lib.mkIf (
+    lib.versionAtLeast config.system.stateVersion "23.05"
+    && lib.versionOlder config.system.stateVersion "23.11"
+  ) {
+    autoResize = lib.mkForce false;
+    options = [ "x-systemd.growfs" ];
+  };
+  ```
