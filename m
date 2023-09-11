@@ -1,17 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs: append /run/wrappers/bin to tramp-remote-path
-Date: Mon, 11 Sep 2023 07:57:59 +0000
-Message-ID: <252610.r1619354242@nixpkgs.nixlore.dev>
+Date: Mon, 11 Sep 2023 11:47:25 +0000
+Message-ID: <252610.r1619803998@nixpkgs.nixlore.dev>
 In-Reply-To: <252610@nixpkgs.nixlore.dev>
 References: <252610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252610#pullrequestreview-1619354242
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252610#pullrequestreview-1619803998
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
