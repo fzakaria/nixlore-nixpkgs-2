@@ -1,42 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] murex: 4.4.9500 -> 5.0.9310
-Date: Mon, 11 Sep 2023 21:15:08 +0000
-Message-ID: <254629.patch.343b3aa36c01@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] ocamlPackages.pp_loc: init at 2.1.0
+Date: Mon, 11 Sep 2023 21:15:09 +0000
+Message-ID: <254629.patch.2bbe1e437d16@nixpkgs.nixlore.dev>
 In-Reply-To: <254629@nixpkgs.nixlore.dev>
 References: <254629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254629/commits/343b3aa36c010f4b7327285756535f865e0871a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254629/commits/2bbe1e437d16fbe86ad8177aaf77265b56388cd9
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/murex/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../ocaml-modules/pp_loc/default.nix          | 22 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/pp_loc/default.nix
 
-diff --git a/pkgs/shells/murex/default.nix b/pkgs/shells/murex/default.nix
-index 386e92defad3..aa8ddafd4035 100644
---- a/pkgs/shells/murex/default.nix
-+++ b/pkgs/shells/murex/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/development/ocaml-modules/pp_loc/default.nix b/pkgs/development/ocaml-modules/pp_loc/default.nix
+new file mode 100644
+index 000000000000..147dd49f5d84
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/pp_loc/default.nix
+@@ -0,0 +1,22 @@
++{ lib, fetchurl, buildDunePackage }:
++
++buildDunePackage rec {
++  pname = "pp_loc";
++  version = "2.1.0";
++
++  minimalOCamlVersion = "4.08";
++
++  src = fetchurl {
++    url = "https://github.com/Armael/pp_loc/releases/download/v${version}/pp_loc-${version}.tbz";
++    hash = "sha256-L3NlBdQx6BpP6FGtMQ/ynsTNIMj9N+8FDZ5vEFC6p8s=";
++  };
++
++  doCheck = true;
++
++  meta = {
++    description = "Quote and highlight input fragments at a given source location";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.vbgl ];
++    homepage = "https://armael.github.io/pp_loc/pp_loc/";
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index a029db0f6bdb..fc896cfb1402 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1438,6 +1438,8 @@ let
  
- buildGoModule rec {
-   pname = "murex";
--  version = "4.4.9500";
-+  version = "5.0.9310";
+     pp = callPackage ../development/ocaml-modules/pp { };
  
-   src = fetchFromGitHub {
-     owner = "lmorg";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-4BtpnGsXgGKIY3+SAZpfUnh+tQWsXyuIfXbvUvEAjy4=";
-+    sha256 = "sha256-gwaNz4OgYs5mAMi/HtLOXoIJA/iHPKX+eiVBP2l2YFU=";
-   };
++    pp_loc = callPackage ../development/ocaml-modules/pp_loc { };
++
+     pprint = callPackage ../development/ocaml-modules/pprint { };
  
--  vendorHash = "sha256-eQfffqNxt6es/3/H59FC5mLn1IU3oMpY/quzgNOgOaU=";
-+  vendorHash = "sha256-PClKzvpztpry8xsYLfWB/9s/qI5k2m8qHBxkxY0AJqI=";
- 
-   subPackages = [ "." ];
- 
+     ppx_bap = janeStreet_0_15.ppx_bap;
