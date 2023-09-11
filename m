@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: re-enable video4linux2 support
-Date: Mon, 11 Sep 2023 18:30:55 +0000
-Message-ID: <253915.c1714384084@nixpkgs.nixlore.dev>
-In-Reply-To: <253915@nixpkgs.nixlore.dev>
-References: <253915@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_openutau_0.1.158_=E2=86=92_0.1.201?=
+Date: Mon, 11 Sep 2023 18:37:54 +0000
+Message-ID: <253596.c1714393000@nixpkgs.nixlore.dev>
+In-Reply-To: <253596@nixpkgs.nixlore.dev>
+References: <253596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253915#issuecomment-1714384084
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253596#issuecomment-1714393000
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-23.05`:
-- #254595
+It's up to you! I'm happy to have assistance for bumps and stuff if nothing else, but you don't have to add yourself as maintainer unless you want to :)
