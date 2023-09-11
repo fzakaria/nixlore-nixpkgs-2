@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces: stop wrapping ping with cap_net_raw
-Date: Mon, 11 Sep 2023 14:04:05 +0000
-Message-ID: <253764.c1713957089@nixpkgs.nixlore.dev>
-In-Reply-To: <253764@nixpkgs.nixlore.dev>
-References: <253764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exa: remove as unmaintained upstream
+Date: Mon, 11 Sep 2023 14:36:28 +0000
+Message-ID: <253683.c1714019907@nixpkgs.nixlore.dev>
+In-Reply-To: <253683@nixpkgs.nixlore.dev>
+References: <253683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253764#issuecomment-1713957089
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253683#issuecomment-1714019907
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems [ping_group_range](https://www.man7.org/linux/man-pages/man7/icmp.7.html) has existed since Linux 2.6.
-I have no idea why nobody used it in place of the setuid binary.
+I agree with @teto that it's confusing to alias one project to a fork maintained by a different group of people, even though the original author endorsed it. End-users should acknowledge this and then decide which one to use, or probably go back to coreutils.
