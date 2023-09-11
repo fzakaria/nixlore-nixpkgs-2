@@ -1,41 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.homeassistant-stubs: 2023.9.0 -> 2023.9.1
-Date: Mon, 11 Sep 2023 10:46:08 +0000
-Message-ID: <254535.patch.e344b4ed1331@nixpkgs.nixlore.dev>
-In-Reply-To: <254535@nixpkgs.nixlore.dev>
-References: <254535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iproute: 6.4.0 -> 6.5.0
+Date: Mon, 11 Sep 2023 10:49:37 +0000
+Message-ID: <254521.c1713638091@nixpkgs.nixlore.dev>
+In-Reply-To: <254521@nixpkgs.nixlore.dev>
+References: <254521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254535/commits/e344b4ed1331fbe10c5c49ab28bbdf7a50202316
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254521#issuecomment-1713638091
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2023.9.1
----
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index b838dabe2dcb..fd436207720b 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2023.9.0";
-+  version = "2023.9.1";
-   format = "pyproject";
- 
-   disabled = python.version != home-assistant.python.version;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-7G6IIOrQGRF7zLr+2WlZTvixyyoFqrLJiC/BNqUqx20=";
-+    hash = "sha256-USpB/ZanWfLxL3J4/mdKzj3o5rgb9kRrZ/oG4S36CfU=";
-   };
- 
-   nativeBuildInputs = [
+this was before #254534, but I think that one is more complete/correct, so maybe we can just close this?
