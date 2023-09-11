@@ -1,46 +1,95 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_testing: 6.5-rc7 -> 6.6-rc1
-Date: Mon, 11 Sep 2023 12:19:57 +0000
-Message-ID: <254551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_testing: 6.5-rc7 -> 6.6-rc1
+Date: Mon, 11 Sep 2023 12:19:58 +0000
+Message-ID: <254551.patch.62b2ff176f68@nixpkgs.nixlore.dev>
+In-Reply-To: <254551@nixpkgs.nixlore.dev>
+References: <254551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254551/commits/62b2ff176f68595c03c1ce27b0d68fd1c0bb7483
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 rc1: https://lwn.net/Articles/944122/
-
-relevant commits to PR changes:
-- [mm: kill frontswap](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/mm/Kconfig?h=v6.6-rc1&id=42c06a0e8ebe95b81e5fb41c6556ff22d9255b0c)
-- [x86/microcode: Hide the config knob](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/arch/x86/Kconfig?h=v6.6-rc1&id=e6bcfdd75d53390a67f67237f4eafc77d9772056)
-- [kbuild: move depmod rule to scripts/Makefile.modinst](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=79b96c332241c06b4c63cfa0e23a539558b79b90)
-- [kbuild: remove $(MODLIB)/source symlink](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/Makefile?h=v6.6-rc1&id=d8131c2965d5ee59bfa4d548641e52a13cbe17c9)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254551
-base-commit: ade414b6c7b9b5fe5cf69d4a1508973f7f4787f0
+ pkgs/os-specific/linux/kernel/common-config.nix | 6 +++---
+ pkgs/os-specific/linux/kernel/linux-testing.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/manual-config.nix | 5 +++--
+ 3 files changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index c8ae911c1287..2e5582677369 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -603,8 +603,8 @@ let
+ 
+     microcode = {
+       MICROCODE       = yes;
+-      MICROCODE_INTEL = yes;
+-      MICROCODE_AMD   = yes;
++      MICROCODE_INTEL = whenOlder "6.6" yes;
++      MICROCODE_AMD   = whenOlder "6.6" yes;
+       # Write Back Throttling
+       # https://lwn.net/Articles/682582/
+       # https://bugzilla.kernel.org/show_bug.cgi?id=12309#c655
+@@ -913,7 +913,7 @@ let
+       SECCOMP             = yes; # used by systemd >= 231
+       SECCOMP_FILTER      = yes; # ditto
+       POSIX_MQUEUE        = yes;
+-      FRONTSWAP           = yes;
++      FRONTSWAP           = whenOlder "6.6" yes;
+       FUSION              = yes; # Fusion MPT device support
+       IDE                 = whenOlder "5.14" no; # deprecated IDE support, removed in 5.14
+       IDLE_PAGE_TRACKING  = yes;
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
+index 1f03029d9028..9a3b32a7f2d2 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "6.5-rc7";
++  version = "6.6-rc1";
+   extraMeta.branch = lib.versions.majorMinor version;
+ 
+   # modDirVersion needs to be x.y.z, will always add .0
+@@ -11,7 +11,7 @@ buildLinux (args // rec {
+ 
+   src = fetchzip {
+     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
+-    hash = "sha256-5rIcyXN54o9P+RxHZkI/BTO2Ox6uJ0Fi9NVcrN1HczQ=";
++    hash = "sha256-DRai7HhWVtRB0GiRCvCv2JM2TFKRsZ60ohD6GW0b8As=";
+   };
+ 
+   # Should the testing kernels ever be built on Hydra?
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 8dd92c99db4a..7c3084d7ebdb 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, buildPackages, runCommand, nettools, bc, bison, flex, perl, rsync, gmp, libmpc, mpfr, openssl
+-, libelf, cpio, elfutils, zstd, python3Minimal, zlib, pahole
++, libelf, cpio, elfutils, zstd, python3Minimal, zlib, pahole, kmod
+ , fetchpatch
+ }:
+ 
+@@ -271,7 +271,7 @@ let
+         make modules_install $makeFlags "''${makeFlagsArray[@]}" \
+           $installFlags "''${installFlagsArray[@]}"
+         unlink $out/lib/modules/${modDirVersion}/build
+-        unlink $out/lib/modules/${modDirVersion}/source
++        rm -f $out/lib/modules/${modDirVersion}/source
+ 
+         mkdir -p $dev/lib/modules/${modDirVersion}/{build,source}
+ 
+@@ -376,6 +376,7 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.linux-kernel kernelPat
+       ++ optionals (lib.versionAtLeast version "4.16") [ bison flex ]
+       ++ optionals (lib.versionAtLeast version "5.2")  [ cpio pahole zlib ]
+       ++ optional  (lib.versionAtLeast version "5.8")  elfutils
++      ++ optional  (lib.versionAtLeast version "6.6")  kmod
+       ;
+ 
+   hardeningDisable = [ "bindnow" "format" "fortify" "stackprotector" "pic" "pie" ];
