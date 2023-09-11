@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mob: 4.4.5 -> 4.4.6
-Date: Mon, 11 Sep 2023 06:02:07 +0000
-Message-ID: <254507.patch.a8b31a802d25@nixpkgs.nixlore.dev>
-In-Reply-To: <254507@nixpkgs.nixlore.dev>
-References: <254507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_21: install from distpack archive
+Date: Mon, 11 Sep 2023 06:03:07 +0000
+Message-ID: <254497.rc1321030563@nixpkgs.nixlore.dev>
+In-Reply-To: <254497.rc1321011267@nixpkgs.nixlore.dev>
+References: <254497@nixpkgs.nixlore.dev> <254497.rc1321011267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254507/commits/a8b31a802d25cad6845a4b2db7b4c58ca772e3fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254497#discussion_r1321030563
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mob/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/go/1.21.nix b/pkgs/development/compilers/go/1.21.nix
+> @@ -132,34 +131,24 @@ stdenv.mkDerivation rec {
+> [...]
+>      runHook preInstall
+> -    mkdir -p $GOROOT_FINAL
+> -    cp -a bin pkg src lib misc api doc go.env $GOROOT_FINAL
+> -    mkdir -p $out/bin
+> -    ln -s $GOROOT_FINAL/bin/* $out/bin
+> +
+> +    mkdir -p $out/{share,bin}
+> +    tar -C $out/share -x -z -f "pkg/distpack/$(sed 1q VERSION).$GOOS-$GOARCH.tar.gz"
 
-diff --git a/pkgs/applications/misc/mob/default.nix b/pkgs/applications/misc/mob/default.nix
-index 74ab67739d02..ed08ee5c09ea 100644
---- a/pkgs/applications/misc/mob/default.nix
-+++ b/pkgs/applications/misc/mob/default.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "mob";
--  version = "4.4.5";
-+  version = "4.4.6";
- 
-   src = fetchFromGitHub {
-     owner = "remotemobprogramming";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-/Kr5K0QkjARWKR8YhDsOQ2CoUzUu5LWUq6smhB0yDCM=";
-+    sha256 = "sha256-UunFfP0Rn4t8lSJiubbqZ0bImK9OhIdC0gSGbkg6Ohw=";
-   };
- 
-   vendorHash = null;
+I think I copied this `sed` snippet from `cmd/distpack` documentation and forgot that we can just do `go${version}`.
