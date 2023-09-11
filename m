@@ -1,35 +1,136 @@
-From: "1sixth" <1sixth@shinta.ro>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] deluge: do not use libtorrent-rasterbar-1_2_x
-Date: Mon, 11 Sep 2023 21:14:57 +0000
-Message-ID: <254629.patch.c3a737301bba@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] performous: 1.2.0 -> 1.3.0
+Date: Mon, 11 Sep 2023 21:14:58 +0000
+Message-ID: <254629.patch.1b3bdf7fce8f@nixpkgs.nixlore.dev>
 In-Reply-To: <254629@nixpkgs.nixlore.dev>
 References: <254629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254629/commits/c3a737301bba18f92b275cc709d4129ae80e5bb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254629/commits/1b3bdf7fce8f2e0f3de1f1027787d75e2b35d741
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was pinned when deluge was not entirely compatible with
-libtorrent 2.0.
 ---
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/games/performous/default.nix            | 22 +++++++-----
+ pkgs/games/performous/performous-cmake.patch | 36 +++++++++-----------
+ 2 files changed, 30 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b6a87385b983..98f3caa99d05 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7389,9 +7389,7 @@ with pkgs;
+diff --git a/pkgs/games/performous/default.nix b/pkgs/games/performous/default.nix
+index 2faa90006b55..c82e1d02afc7 100644
+--- a/pkgs/games/performous/default.nix
++++ b/pkgs/games/performous/default.nix
+@@ -5,9 +5,9 @@
+ , aubio
+ , boost
+ , cmake
+-, ffmpeg_4
++, ffmpeg
++, fmt
+ , gettext
+-, git
+ , glew
+ , glibmm
+ , glm
+@@ -15,6 +15,7 @@
+ , libepoxy
+ , librsvg
+ , libxmlxx
++, nlohmann_json
+ , pango
+ , pkg-config
+ , portaudio
+@@ -22,17 +23,17 @@
  
-   ddrutility = callPackage ../tools/system/ddrutility { };
+ stdenv.mkDerivation rec {
+   pname = "performous";
+-  version = "1.2.0";
++  version = "1.3.0";
  
--  inherit (callPackages ../applications/networking/p2p/deluge {
--    libtorrent-rasterbar = libtorrent-rasterbar-1_2_x;
--  })
-+  inherit (callPackages ../applications/networking/p2p/deluge { })
-     deluge-gtk
-     deluged
-     deluge;
+   src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
++    owner = "performous";
++    repo = "performous";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-ueTSirov/lj4/IzaMqHitbOqx8qqUpsTghcb9DUnNEg=";
++    hash = "sha256-y7kxLht15vULN9NxM0wzj9+7Uq4/3D5j9oBEnrTIwQ8=";
+   };
+ 
+   cedSrc = fetchFromGitHub {
+-    owner = pname;
++    owner = "performous";
+     repo = "compact_enc_det";
+     rev = "9ca1351fe0b1e85992a407b0fc54a63e9b3adc6e";
+     hash = "sha256-ztfeblR4YnB5+lb+rwOQJjogl+C9vtPH9IVnYO7oxec=";
+@@ -46,6 +47,9 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     mkdir ced-src
+     cp -R ${cedSrc}/* ced-src
++
++    substituteInPlace data/CMakeLists.txt \
++      --replace "/usr" "$out"
+   '';
+ 
+   nativeBuildInputs = [
+@@ -58,7 +62,8 @@ stdenv.mkDerivation rec {
+     SDL2
+     aubio
+     boost
+-    ffmpeg_4
++    ffmpeg
++    fmt
+     glew
+     glibmm
+     glm
+@@ -66,6 +71,7 @@ stdenv.mkDerivation rec {
+     libepoxy
+     librsvg
+     libxmlxx
++    nlohmann_json
+     pango
+     portaudio
+   ];
+diff --git a/pkgs/games/performous/performous-cmake.patch b/pkgs/games/performous/performous-cmake.patch
+index 5c1a4c91012b..dae399cd54de 100644
+--- a/pkgs/games/performous/performous-cmake.patch
++++ b/pkgs/games/performous/performous-cmake.patch
+@@ -1,21 +1,17 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 48af2a89..43786c31 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -75,15 +75,7 @@ else()
+- 	message(STATUS "Localization disabled: Gettext tools (msgfmt) missing")
+- endif()
+- 
+--include(FetchContent)
+--FetchContent_Declare(ced-sources
+--  GIT_REPOSITORY https://github.com/performous/compact_enc_det.git
+--  #https://github.com/google/compact_enc_det.git
+--  GIT_TAG        master
+--  SOURCE_DIR ced-src
+--)
++diff --git a/cmake/Modules/FindCed.cmake b/cmake/Modules/FindCed.cmake
++index d6e2aca..3085adb 100644
++--- a/cmake/Modules/FindCed.cmake
+++++ b/cmake/Modules/FindCed.cmake
++@@ -1,11 +1 @@
++-include(LibFetchMacros)
++-
++-set(Ced_GIT_VERSION "master")
+ -
+--FetchContent_MakeAvailable(ced-sources)
+-+add_subdirectory(ced-src)
+- 
+- option(USE_SELF_BUILT_AUBIO "Use custom aubio local build instead of using system lib (if available)" FALSE)
+- 
++-libfetch_git_pkg(Ced
++-	REPOSITORY ${SELF_BUILT_GIT_BASE}/compact_enc_det.git
++-	#https://github.com/google/compact_enc_det.git
++-	REFERENCE  ${Ced_GIT_VERSION}
++-	FIND_PATH  compact_enc_det/compact_enc_det.h
++-)
++-message(STATUS "Found Google CED ${Ced_VERSION}")
+++add_subdirectory(../ced-src ced-src)
