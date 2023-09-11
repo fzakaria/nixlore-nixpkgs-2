@@ -1,75 +1,39 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anbox: always use postmarket OS images
-Date: Mon, 11 Sep 2023 06:34:25 +0000
-Message-ID: <254512.patch.705b998b83cf@nixpkgs.nixlore.dev>
-In-Reply-To: <254512@nixpkgs.nixlore.dev>
-References: <254512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.pytest-aiohttp: 1.0.4 -> 1.0.5
+Date: Mon, 11 Sep 2023 06:36:46 +0000
+Message-ID: <254513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254512/commits/705b998b83cf05219c9f69dd6b6514eb5cbd4081
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254513
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/anbox.nix                        |  4 ----
- pkgs/os-specific/linux/anbox/anbox-image.nix | 19 -------------------
- pkgs/os-specific/linux/anbox/default.nix     |  2 --
- 3 files changed, 25 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/anbox/anbox-image.nix
+## Description of changes
+Changelog: https://github.com/aio-libs/pytest-aiohttp/blob/v1.0.5/CHANGES.rst
 
-diff --git a/nixos/tests/anbox.nix b/nixos/tests/anbox.nix
-index d78f63ec761f..dfd6c13d9318 100644
---- a/nixos/tests/anbox.nix
-+++ b/nixos/tests/anbox.nix
-@@ -16,10 +16,6 @@
- 
-     virtualisation.anbox.enable = true;
-     boot.kernelPackages = pkgs.linuxPackages_5_15;
--
--    # The AArch64 anbox image will not start.
--    # Meanwhile the postmarketOS images work just fine.
--    virtualisation.anbox.image = pkgs.anbox.postmarketos-image;
-     virtualisation.memorySize = 2500;
-   };
- 
-diff --git a/pkgs/os-specific/linux/anbox/anbox-image.nix b/pkgs/os-specific/linux/anbox/anbox-image.nix
-deleted file mode 100644
-index 77bcd8a09f78..000000000000
---- a/pkgs/os-specific/linux/anbox/anbox-image.nix
-+++ /dev/null
-@@ -1,19 +0,0 @@
--{ stdenv, fetchurl }:
--
--let
--  imgroot = "https://build.anbox.io/android-images";
--in
--  {
--    armv7l-linux = fetchurl {
--      url = imgroot + "/2017/06/12/android_1_armhf.img";
--      sha256 = "1za4q6vnj8wgphcqpvyq1r8jg6khz7v6b7h6ws1qkd5ljangf1w5";
--    };
--    aarch64-linux = fetchurl {
--      url = imgroot + "/2017/08/04/android_1_arm64.img";
--      sha256 = "02yvgpx7n0w0ya64y5c7bdxilaiqj9z3s682l5s54vzfnm5a2bg5";
--    };
--    x86_64-linux = fetchurl {
--      url = imgroot + "/2018/07/19/android_amd64.img";
--      sha256 = "1jlcda4q20w30cm9ikm6bjq01p547nigik1dz7m4v0aps4rws13b";
--    };
--  }.${stdenv.system} or (throw "Unsupported platform ${stdenv.system}")
-diff --git a/pkgs/os-specific/linux/anbox/default.nix b/pkgs/os-specific/linux/anbox/default.nix
-index 7368079510d6..856664fed806 100644
---- a/pkgs/os-specific/linux/anbox/default.nix
-+++ b/pkgs/os-specific/linux/anbox/default.nix
-@@ -154,9 +154,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   passthru.tests = { inherit (nixosTests) anbox; };
--
-   passthru.image = callPackage ./postmarketos-image.nix { };
--  passthru.postmarketos-image = callPackage ./anbox-image.nix { };
- 
-   meta = with lib; {
-     homepage = "https://anbox.io";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254513
+base-commit: a1f6e6b731bc6e22cf31e073b80a281d31371951
