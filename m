@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.memcache: init at 8.2
-Date: Mon, 11 Sep 2023 18:52:00 +0000
-Message-ID: <254537.merged.1694458320@nixpkgs.nixlore.dev>
-In-Reply-To: <254537@nixpkgs.nixlore.dev>
-References: <254537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] staruml: 5.1.0 -> 6.0.0
+Date: Mon, 11 Sep 2023 19:28:48 +0000
+Message-ID: <254491.merged.1694460528@nixpkgs.nixlore.dev>
+In-Reply-To: <254491@nixpkgs.nixlore.dev>
+References: <254491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254537
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254491
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c0c546faeb04b364cd72de933d6bc2e38d7335e.
+Merged into master as e8e963838a4308be4f63e3102cea8d2df20645bd.
