@@ -1,24 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add headphones-toolbox to nixpkgs
-Date: Mon, 11 Sep 2023 19:04:11 +0000
-Message-ID: <253680.rc1321963913@nixpkgs.nixlore.dev>
-In-Reply-To: <253680.rc1321242150@nixpkgs.nixlore.dev>
-References: <253680@nixpkgs.nixlore.dev> <253680.rc1321242150@nixpkgs.nixlore.dev>
+Date: Mon, 11 Sep 2023 19:04:26 +0000
+Message-ID: <253680.c1714428036@nixpkgs.nixlore.dev>
+In-Reply-To: <253680@nixpkgs.nixlore.dev>
+References: <253680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253680#discussion_r1321963913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253680#issuecomment-1714428036
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -9199,6 +9199,12 @@
->      github = "KnairdA";
->      githubId = 498373;
->    };
-> +  knarkzel = {
-> +    email = "knarkzel@gmail.com";
-> +    github = "zzzsyyy";
-
-Yeah uhh
+I made a mistake while squashing, so uhh I will close this.
