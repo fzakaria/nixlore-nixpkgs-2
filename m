@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fdroidserver: use ruamel.yaml 0.17.21
-Date: Mon, 11 Sep 2023 17:10:58 +0000
-Message-ID: <254518.c1714277257@nixpkgs.nixlore.dev>
-In-Reply-To: <254518@nixpkgs.nixlore.dev>
-References: <254518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: drop
+Date: Mon, 11 Sep 2023 17:28:35 +0000
+Message-ID: <254300.c1714301291@nixpkgs.nixlore.dev>
+In-Reply-To: <254300@nixpkgs.nixlore.dev>
+References: <254300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254518#issuecomment-1714277257
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254300#issuecomment-1714301291
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm personally of the opinion that packages should be at the version they're most useful at. If the only valid use-case is to check upstream f-droid (who use master), then we might want this tool to use something fresher than the latest release.
-
-I can't speak for others on this matter though.
+This was an oversight on my part. Sorry about that. The package on NPM doesn't contain a license, and not knowing much about how licenses work, I didn't know what to select for the license, so I picked `licenses.free`, and hoped that other folks would point out if that was wrong. Might be a good idea for the `nixpkgs` manual to explicitly say in the [`lib.licenses.unfree`](https://nixos.org/manual/nixpkgs/stable/#lib.licenses.unfree-unfree) that if a package does not have a license explicitly specified, the the package should be marked as `unfree`.
