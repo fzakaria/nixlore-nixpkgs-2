@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elan: 2.0.1 -> 3.0.0
-Date: Mon, 11 Sep 2023 04:05:45 +0000
-Message-ID: <254499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elan: 2.0.1 -> 3.0.0
+Date: Mon, 11 Sep 2023 04:05:46 +0000
+Message-ID: <254499.patch.1a5ae14bcb05@nixpkgs.nixlore.dev>
+In-Reply-To: <254499@nixpkgs.nixlore.dev>
+References: <254499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254499/commits/1a5ae14bcb055629579cfa80aebff937870a2207
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,41 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/leanprover/elan/compare/v2.0.1...v3.0.0
 
 Changelog: https://github.com/leanprover/elan/blob/v3.0.0/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254499
-base-commit: b7f08798e2cfdeae7ec0f8729a74d759b3c5d540
+ pkgs/applications/science/logic/elan/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/elan/default.nix b/pkgs/applications/science/logic/elan/default.nix
+index d08a342a28f1..b0df275085e6 100644
+--- a/pkgs/applications/science/logic/elan/default.nix
++++ b/pkgs/applications/science/logic/elan/default.nix
+@@ -3,16 +3,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "elan";
+-  version = "2.0.1";
++  version = "3.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "leanprover";
+     repo = "elan";
+     rev = "v${version}";
+-    sha256 = "sha256-gnE0uISKfUqUdmrHI6F7nLOFcsQALjRy584nMRrC68w=";
++    sha256 = "sha256-VrCEwAoWKhb1qfJUv3OreTzuKEVQADwZpEQIVEhjwHA=";
+   };
+ 
+-  cargoHash = "sha256-rjxJ4bGep5OJUWME+EV5CqEsFY1SuoU07ANL0cbD+DU=";
++  cargoHash = "sha256-SMKFSu5C5mc3U266hEa6RB3GH5te3jIrUZAzj3YNa2E=";
+ 
+   nativeBuildInputs = [ pkg-config makeWrapper ];
+ 
+@@ -61,7 +61,9 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "Small tool to manage your installations of the Lean theorem prover";
+     homepage = "https://github.com/leanprover/elan";
++    changelog = "https://github.com/leanprover/elan/blob/v${version}/CHANGELOG.md";
+     license = with licenses; [ asl20 /* or */ mit ];
+     maintainers = with maintainers; [ gebner ];
++    mainProgram = "elan";
+   };
+ }
