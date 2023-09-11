@@ -1,18 +1,15 @@
-From: "SEbbaDK" <SEbbaDK@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lastpass-cli: 1.3.4 -> 1.3.6
-Date: Mon, 11 Sep 2023 10:56:05 +0000
-Message-ID: <253838.c1713646927@nixpkgs.nixlore.dev>
-In-Reply-To: <253838@nixpkgs.nixlore.dev>
-References: <253838@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_openutau_0.1.158_=E2=86=92_0.1.201?=
+Date: Mon, 11 Sep 2023 11:14:47 +0000
+Message-ID: <253596.c1713672692@nixpkgs.nixlore.dev>
+In-Reply-To: <253596@nixpkgs.nixlore.dev>
+References: <253596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253838#issuecomment-1713646927
-X-GitHub-Login: SEbbaDK
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253596#issuecomment-1713672692
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you use the commit message (and PR title) `lastpass-cli: 1.3.4 -> 1.3.6`?
-
-@nagy 
-Done :)
+Fix for crashes is in #254538 and license question has been asked at https://github.com/stakira/OpenUtau/discussions/837
