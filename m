@@ -1,38 +1,136 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] performous: 1.2.0 -> 1.3.0
-Date: Mon, 11 Sep 2023 00:17:04 +0000
-Message-ID: <254470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] performous: 1.2.0 -> 1.3.0
+Date: Mon, 11 Sep 2023 00:17:05 +0000
+Message-ID: <254470.patch.1b3bdf7fce8f@nixpkgs.nixlore.dev>
+In-Reply-To: <254470@nixpkgs.nixlore.dev>
+References: <254470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254470/commits/1b3bdf7fce8f2e0f3de1f1027787d75e2b35d741
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254470
-base-commit: d2031e8c2ed664b6101f3ba64200e6403273c1f3
+ pkgs/games/performous/default.nix            | 22 +++++++-----
+ pkgs/games/performous/performous-cmake.patch | 36 +++++++++-----------
+ 2 files changed, 30 insertions(+), 28 deletions(-)
+
+diff --git a/pkgs/games/performous/default.nix b/pkgs/games/performous/default.nix
+index 2faa90006b55..c82e1d02afc7 100644
+--- a/pkgs/games/performous/default.nix
++++ b/pkgs/games/performous/default.nix
+@@ -5,9 +5,9 @@
+ , aubio
+ , boost
+ , cmake
+-, ffmpeg_4
++, ffmpeg
++, fmt
+ , gettext
+-, git
+ , glew
+ , glibmm
+ , glm
+@@ -15,6 +15,7 @@
+ , libepoxy
+ , librsvg
+ , libxmlxx
++, nlohmann_json
+ , pango
+ , pkg-config
+ , portaudio
+@@ -22,17 +23,17 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "performous";
+-  version = "1.2.0";
++  version = "1.3.0";
+ 
+   src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
++    owner = "performous";
++    repo = "performous";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-ueTSirov/lj4/IzaMqHitbOqx8qqUpsTghcb9DUnNEg=";
++    hash = "sha256-y7kxLht15vULN9NxM0wzj9+7Uq4/3D5j9oBEnrTIwQ8=";
+   };
+ 
+   cedSrc = fetchFromGitHub {
+-    owner = pname;
++    owner = "performous";
+     repo = "compact_enc_det";
+     rev = "9ca1351fe0b1e85992a407b0fc54a63e9b3adc6e";
+     hash = "sha256-ztfeblR4YnB5+lb+rwOQJjogl+C9vtPH9IVnYO7oxec=";
+@@ -46,6 +47,9 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     mkdir ced-src
+     cp -R ${cedSrc}/* ced-src
++
++    substituteInPlace data/CMakeLists.txt \
++      --replace "/usr" "$out"
+   '';
+ 
+   nativeBuildInputs = [
+@@ -58,7 +62,8 @@ stdenv.mkDerivation rec {
+     SDL2
+     aubio
+     boost
+-    ffmpeg_4
++    ffmpeg
++    fmt
+     glew
+     glibmm
+     glm
+@@ -66,6 +71,7 @@ stdenv.mkDerivation rec {
+     libepoxy
+     librsvg
+     libxmlxx
++    nlohmann_json
+     pango
+     portaudio
+   ];
+diff --git a/pkgs/games/performous/performous-cmake.patch b/pkgs/games/performous/performous-cmake.patch
+index 5c1a4c91012b..dae399cd54de 100644
+--- a/pkgs/games/performous/performous-cmake.patch
++++ b/pkgs/games/performous/performous-cmake.patch
+@@ -1,21 +1,17 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 48af2a89..43786c31 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -75,15 +75,7 @@ else()
+- 	message(STATUS "Localization disabled: Gettext tools (msgfmt) missing")
+- endif()
+- 
+--include(FetchContent)
+--FetchContent_Declare(ced-sources
+--  GIT_REPOSITORY https://github.com/performous/compact_enc_det.git
+--  #https://github.com/google/compact_enc_det.git
+--  GIT_TAG        master
+--  SOURCE_DIR ced-src
+--)
++diff --git a/cmake/Modules/FindCed.cmake b/cmake/Modules/FindCed.cmake
++index d6e2aca..3085adb 100644
++--- a/cmake/Modules/FindCed.cmake
+++++ b/cmake/Modules/FindCed.cmake
++@@ -1,11 +1 @@
++-include(LibFetchMacros)
++-
++-set(Ced_GIT_VERSION "master")
+ -
+--FetchContent_MakeAvailable(ced-sources)
+-+add_subdirectory(ced-src)
+- 
+- option(USE_SELF_BUILT_AUBIO "Use custom aubio local build instead of using system lib (if available)" FALSE)
+- 
++-libfetch_git_pkg(Ced
++-	REPOSITORY ${SELF_BUILT_GIT_BASE}/compact_enc_det.git
++-	#https://github.com/google/compact_enc_det.git
++-	REFERENCE  ${Ced_GIT_VERSION}
++-	FIND_PATH  compact_enc_det/compact_enc_det.h
++-)
++-message(STATUS "Found Google CED ${Ced_VERSION}")
+++add_subdirectory(../ced-src ced-src)
