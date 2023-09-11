@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: fix darwin errors on macOS 13
-Date: Mon, 11 Sep 2023 14:47:18 +0000
-Message-ID: <254495.c1714041041@nixpkgs.nixlore.dev>
-In-Reply-To: <254495@nixpkgs.nixlore.dev>
-References: <254495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312: 3.12.0b4 -> 3.12.0rc2; python38: 3.8.17 -> 3.7.18; python39: 3.9.17 -> 3.9.18
+Date: Mon, 11 Sep 2023 14:47:21 +0000
+Message-ID: <254221.merged.1694443641@nixpkgs.nixlore.dev>
+In-Reply-To: <254221@nixpkgs.nixlore.dev>
+References: <254221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254495#issuecomment-1714041041
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254221
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please target master instead of nixos-unstable.
+Merged into master as 1faf0ef118cddcf19a5eae80f6a0c43078180479.
