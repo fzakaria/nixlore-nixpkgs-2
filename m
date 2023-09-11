@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] protobuf: use finalAttrs pattern
-Date: Mon, 11 Sep 2023 11:37:53 +0000
-Message-ID: <254447.merged.1694432273@nixpkgs.nixlore.dev>
-In-Reply-To: <254447@nixpkgs.nixlore.dev>
-References: <254447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310: 3.10.12 -> 3.10.13; python311: 3.11.4 -> 3.11.5
+Date: Mon, 11 Sep 2023 11:39:00 +0000
+Message-ID: <254230.c1713706602@nixpkgs.nixlore.dev>
+In-Reply-To: <254230@nixpkgs.nixlore.dev>
+References: <254230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254447
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254230#issuecomment-1713706602
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d67b405e3d3a5ac6c42f0dcdf6976ee4326cda6b.
+@mweinelt One more thing.
