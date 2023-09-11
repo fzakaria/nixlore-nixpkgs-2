@@ -1,38 +1,53 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] vulkan-caps-viewer: 3.31 -> 3.32
-Date: Mon, 11 Sep 2023 21:14:38 +0000
-Message-ID: <254629.patch.07582585396f@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] rsonpath: 0.7.1 -> 0.8.0
+Date: Mon, 11 Sep 2023 21:14:39 +0000
+Message-ID: <254629.patch.27da29240e43@nixpkgs.nixlore.dev>
 In-Reply-To: <254629@nixpkgs.nixlore.dev>
 References: <254629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254629/commits/07582585396f2a6499c79c0d93565fde07316087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254629/commits/27da29240e4382850f0f6e804102fe7280db1033
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/vulkan-caps-viewer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/v0ldek/rsonpath/compare/v0.7.1...v0.8.0
 
-diff --git a/pkgs/tools/graphics/vulkan-caps-viewer/default.nix b/pkgs/tools/graphics/vulkan-caps-viewer/default.nix
-index 047ab022aae4..b2a9781f23ec 100644
---- a/pkgs/tools/graphics/vulkan-caps-viewer/default.nix
-+++ b/pkgs/tools/graphics/vulkan-caps-viewer/default.nix
-@@ -11,13 +11,13 @@
+Changelog: https://github.com/v0ldek/rsonpath/blob/v0.8.0/CHANGELOG.md
+---
+ pkgs/development/tools/misc/rsonpath/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/rsonpath/default.nix b/pkgs/development/tools/misc/rsonpath/default.nix
+index 448b48ea700d..b078030d8cec 100644
+--- a/pkgs/development/tools/misc/rsonpath/default.nix
++++ b/pkgs/development/tools/misc/rsonpath/default.nix
+@@ -1,24 +1,20 @@
+ { lib
+-, stdenv
+ , rustPlatform
+ , fetchFromGitHub
+-, withSimd ? stdenv.isx86_64
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "vulkan-caps-viewer";
--  version = "3.31";
-+  version = "3.32";
+ rustPlatform.buildRustPackage rec {
+   pname = "rsonpath";
+-  version = "0.7.1";
++  version = "0.8.0";
  
    src = fetchFromGitHub {
-     owner = "SaschaWillems";
-     repo = "VulkanCapsViewer";
-     rev = version;
--    hash = "sha256-+cJtJPpEFHyy+CbPm0IB2nDa7FM1JY8NOsqGB/WIY2A=";
-+    hash = "sha256-SPz8AurANjNwtsPHdZ2lCaC3VEcEAKn93st/7DJ0oyU=";
-     # Note: this derivation strictly requires vulkan-header to be the same it was developed against.
-     # To help us, they've put it in a git-submodule.
-     # The result will work with any vulkan-loader version.
+     owner = "v0ldek";
+     repo = "rsonpath";
+     rev = "v${version}";
+-    hash = "sha256-ip5phYOoUm7I0SsnfXVGzgt+OFXjXKt4hiFjH3nkacA=";
++    hash = "sha256-WrapSvWoaBVxlpCxau70Et5K9tRs84xsXBDWsuoFI+E=";
+   };
+ 
+-  cargoHash = "sha256-T2aR3PCQ5BcJZ+Aw/yLJ6vbLxkrKrNnsZkXwo0G9BZE=";
+-
+-  buildNoDefaultFeatures = !withSimd;
++  cargoHash = "sha256-fGu6eypizOGHCiyAeH7nCLHyfVLMBPNU1xmqfVGhSzw=";
+ 
+   cargoBuildFlags = [ "-p=rsonpath" ];
+   cargoTestFlags = cargoBuildFlags;
