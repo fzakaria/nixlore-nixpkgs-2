@@ -1,17 +1,42 @@
-From: "Vilsol" <Vilsol@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: add vilsol, telepresence2: 2.6.4 -> 2.15.1
-Date: Mon, 11 Sep 2023 16:14:14 +0000
-Message-ID: <254561.c1714194762@nixpkgs.nixlore.dev>
-In-Reply-To: <254561@nixpkgs.nixlore.dev>
-References: <254561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] translatelocally: 2023-08-25 -> 2023-09-14, fix aarch64-linux build
+Date: Mon, 11 Sep 2023 16:19:25 +0000
+Message-ID: <254580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254561#issuecomment-1714194762
-X-GitHub-Login: Vilsol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254580
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mausch The version 2.7.0 introduced the first build breaking change by removing the `package_embedded_chart` step, so we can't even upgrade a single minor version: [telepresenceio/telepresence@`v2.6.4...v2.7.0`#diff-f2c25f12f7](https://github.com/telepresenceio/telepresence/compare/v2.6.4...v2.7.0#diff-f2c25f12f7c3fa005a5f8f6211a3b61e15d9d014dd80d966e21c43ee9985768d)
 
-I will attempt to make the package build from source.
+## Description of changes
+
+This updates the package to the latest version,
+and fixes build for aarch64.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254580
+base-commit: 53dd1a6edb97724994c8d95995d0a2da41a4d61b
