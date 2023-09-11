@@ -1,48 +1,42 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] staruml: 5.1.0 -> 6.0.0
-Date: Mon, 11 Sep 2023 21:15:07 +0000
-Message-ID: <254629.patch.36954758756a@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] murex: 4.4.9500 -> 5.0.9310
+Date: Mon, 11 Sep 2023 21:15:08 +0000
+Message-ID: <254629.patch.343b3aa36c01@nixpkgs.nixlore.dev>
 In-Reply-To: <254629@nixpkgs.nixlore.dev>
 References: <254629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254629/commits/36954758756a9f0df22c1074d792bbc0d6da60ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254629/commits/343b3aa36c010f4b7327285756535f865e0871a3
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/staruml/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/shells/murex/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/staruml/default.nix b/pkgs/tools/misc/staruml/default.nix
-index 41c47f7054c7..57584ff7c90e 100644
---- a/pkgs/tools/misc/staruml/default.nix
-+++ b/pkgs/tools/misc/staruml/default.nix
-@@ -24,13 +24,13 @@ let
-   ];
- in
- stdenv.mkDerivation rec {
--  version = "5.1.0";
-+  version = "6.0.0";
-   pname = "staruml";
+diff --git a/pkgs/shells/murex/default.nix b/pkgs/shells/murex/default.nix
+index 386e92defad3..aa8ddafd4035 100644
+--- a/pkgs/shells/murex/default.nix
++++ b/pkgs/shells/murex/default.nix
+@@ -5,16 +5,16 @@
  
-   src =
-     fetchurl {
--      url = "https://files.staruml.io/releases-v5/StarUML_${version}_amd64.deb";
--      sha256 = "sha256-da1mY3OW24g6Ix0L57CBPbaMeSLzhOOjoBsyZszmNOc=";
-+      url = "https://files.staruml.io/releases-v6/StarUML_${version}_amd64.deb";
-+      sha256 = "sha256-g35d9YcZrP4D8X9NU84Fz0qmb/2lUUOuZ30iIwgThA0=";
-     };
+ buildGoModule rec {
+   pname = "murex";
+-  version = "4.4.9500";
++  version = "5.0.9310";
  
-   nativeBuildInputs = [ wrapGAppsHook dpkg ];
-@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://staruml.io/";
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = licenses.unfree;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ kashw2 ];
-     platforms = [ "x86_64-linux" ];
+   src = fetchFromGitHub {
+     owner = "lmorg";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-4BtpnGsXgGKIY3+SAZpfUnh+tQWsXyuIfXbvUvEAjy4=";
++    sha256 = "sha256-gwaNz4OgYs5mAMi/HtLOXoIJA/iHPKX+eiVBP2l2YFU=";
    };
- }
+ 
+-  vendorHash = "sha256-eQfffqNxt6es/3/H59FC5mLn1IU3oMpY/quzgNOgOaU=";
++  vendorHash = "sha256-PClKzvpztpry8xsYLfWB/9s/qI5k2m8qHBxkxY0AJqI=";
+ 
+   subPackages = [ "." ];
+ 
