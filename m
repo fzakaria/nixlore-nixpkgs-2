@@ -1,59 +1,35 @@
-From: =?utf-8?q?Moritz_B=C3=B6hme?= <mail@moritzboeh.me>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] commitizen: add shell completions
-Date: Mon, 11 Sep 2023 21:15:21 +0000
-Message-ID: <254629.patch.2a780f557239@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] sshs: use sri hash
+Date: Mon, 11 Sep 2023 21:15:22 +0000
+Message-ID: <254629.patch.5bfcb490ac3e@nixpkgs.nixlore.dev>
 In-Reply-To: <254629@nixpkgs.nixlore.dev>
 References: <254629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254629/commits/2a780f5572392f8a456b692dc58c0daa2d5f536e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254629/commits/5bfcb490ac3ee1f072828486eba5b11c6956dba3
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Artturi <Artturin@artturin.com>
 ---
- .../version-management/commitizen/default.nix     | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/development/tools/sshs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/commitizen/default.nix b/pkgs/applications/version-management/commitizen/default.nix
-index 1db75b0d2d4e..9c38e05320a9 100644
---- a/pkgs/applications/version-management/commitizen/default.nix
-+++ b/pkgs/applications/version-management/commitizen/default.nix
-@@ -3,6 +3,8 @@
- , fetchFromGitHub
- , git
- , python3
-+, stdenv
-+, installShellFiles
- , testers
- }:
+diff --git a/pkgs/development/tools/sshs/default.nix b/pkgs/development/tools/sshs/default.nix
+index 804a6a09642f..74eecc7979c0 100644
+--- a/pkgs/development/tools/sshs/default.nix
++++ b/pkgs/development/tools/sshs/default.nix
+@@ -12,10 +12,10 @@ buildGoModule rec {
+     owner = "quantumsheep";
+     repo = pname;
+     rev = version;
+-    sha256 = "KD971dGm1oQt9GbiUGZm2k4SJrBAA9rnHj7Gu0t3SJw=";
++    hash = "sha256-KD971dGm1oQt9GbiUGZm2k4SJrBAA9rnHj7Gu0t3SJw=";
+   };
  
-@@ -25,6 +27,7 @@ python3.pkgs.buildPythonApplication rec {
-   nativeBuildInputs = with python3.pkgs; [
-     poetry-core
-     pythonRelaxDepsHook
-+    installShellFiles
-   ];
+-  vendorSha256 = "OCh37wjSs40Q0VQmoc1nXQ4nWddnoUCrI5xgxpxR/Ec=";
++  vendorHash = "sha256-OCh37wjSs40Q0VQmoc1nXQ4nWddnoUCrI5xgxpxR/Ec=";
  
-   propagatedBuildInputs = with python3.pkgs; [
-@@ -77,6 +80,18 @@ python3.pkgs.buildPythonApplication rec {
-     "test_commitizen_debug_excepthook"
-   ];
+   ldflags = [ "-s" "-w" "-X github.com/quantumsheep/sshs/cmd.Version=${version}" ];
  
-+  postInstall =
-+    let
-+      argcomplete = lib.getExe' python3.pkgs.argcomplete "register-python-argcomplete";
-+    in
-+    lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform)
-+      ''
-+        installShellCompletion --cmd cz \
-+          --bash <(${argcomplete} --shell bash $out/bin/cz) \
-+          --zsh <(${argcomplete} --shell zsh $out/bin/cz) \
-+          --fish <(${argcomplete} --shell fish $out/bin/cz)
-+      '';
-+
-   passthru = {
-     tests.version = testers.testVersion {
-       package = commitizen;
