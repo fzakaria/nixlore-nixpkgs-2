@@ -1,38 +1,32 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] edgar updates
-Date: Mon, 11 Sep 2023 16:59:50 +0000
-Message-ID: <254584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] the-legend-of-edgar: disable fortify flag
+Date: Mon, 11 Sep 2023 16:59:51 +0000
+Message-ID: <254584.patch.4e8e9c0ea80c@nixpkgs.nixlore.dev>
+In-Reply-To: <254584@nixpkgs.nixlore.dev>
+References: <254584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254584/commits/4e8e9c0ea80cd3b61f64c0614a3a41fb427c45aa
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254584
-base-commit: 17983f679ae893336a050c79312f8a8de48470e6
+ pkgs/games/the-legend-of-edgar/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/games/the-legend-of-edgar/default.nix b/pkgs/games/the-legend-of-edgar/default.nix
+index 1efc1c13554c..2f457a8628af 100644
+--- a/pkgs/games/the-legend-of-edgar/default.nix
++++ b/pkgs/games/the-legend-of-edgar/default.nix
+@@ -51,6 +51,9 @@ stdenv.mkDerivation rec {
+   preBuild = ''
+     export CFLAGS=$(sdl2-config --cflags)
+   '';
++  hardeningDisable = [
++    "fortify"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://www.parallelrealities.co.uk/games/edgar";
