@@ -1,38 +1,38 @@
-From: "hauskens" <hauskens@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rnar_Hausken?= <bjornar.hausken@groupm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chatterino7: init at 7.4.5
-Date: Mon, 11 Sep 2023 21:06:43 +0000
-Message-ID: <254627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add hauskens
+Date: Mon, 11 Sep 2023 21:06:44 +0000
+Message-ID: <254627.patch.a2450018af23@nixpkgs.nixlore.dev>
+In-Reply-To: <254627@nixpkgs.nixlore.dev>
+References: <254627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254627/commits/a2450018af231f75e7b7ac9eb46148a90a9f719a
 X-GitHub-Login: hauskens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Based on chatterino2 package using chatterino7 fork. Since binary name is identical it is not compatible with each other.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254627
-base-commit: 5ba549eafcf3e33405e5f66decd1a72356632b96
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c9564b433e9c..1305980bce70 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6720,6 +6720,15 @@
+     githubId = 33969028;
+     name = "Sebastian Hasler";
+   };
++  hauskens = {
++    email = "hauskens-git@disp.lease";
++    github = "hauskens";
++    githubId = 79340822;
++    name = "Bjørnar Hausken";
++    keys = [{
++      fingerprint = "3582 5B85 66C8 4F36 45C7  EC42 809F 7938 9CB1 8650";
++    }];
++  };
+   havvy = {
+     email = "ryan.havvy@gmail.com";
+     github = "Havvy";
