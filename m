@@ -1,50 +1,40 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pgjwt: unstable-2021-11-13 -> unstable-2023-03-02
-Date: Mon, 11 Sep 2023 00:25:50 +0000
-Message-ID: <254474.patch.01d15288e5ab@nixpkgs.nixlore.dev>
-In-Reply-To: <254474@nixpkgs.nixlore.dev>
-References: <254474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unimap: init at 0.6.0
+Date: Mon, 11 Sep 2023 00:28:15 +0000
+Message-ID: <254475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254474/commits/01d15288e5abba33795862cd72e9377bf3cfdff9
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254475
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgjwt.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+https://github.com/Edu4rdSHL/unimap
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgjwt.nix b/pkgs/servers/sql/postgresql/ext/pgjwt.nix
-index c0c9c3104427..2b6ee2edaf85 100644
---- a/pkgs/servers/sql/postgresql/ext/pgjwt.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgjwt.nix
-@@ -1,14 +1,14 @@
--{ lib, stdenv, fetchFromGitHub, postgresql }:
-+{ lib, stdenv, fetchFromGitHub, postgresql, unstableGitUpdater }:
- 
- stdenv.mkDerivation {
-   pname = "pgjwt";
--  version = "unstable-2021-11-13";
-+  version = "unstable-2023-03-02";
- 
-   src = fetchFromGitHub {
-     owner  = "michelp";
-     repo   = "pgjwt";
--    rev    = "9742dab1b2f297ad3811120db7b21451bca2d3c9";
--    sha256 = "sha256-Hw3R9bMGDmh+dMzjmqZSy/rT4mX8cPU969OJiARFg10=";
-+    rev    = "f3d82fd30151e754e19ce5d6a06c71c20689ce3d";
-+    sha256 = "sha256-nDZEDf5+sFc1HDcG2eBNQj+kGcdAYRXJseKi9oww+JU=";
-   };
- 
-   dontBuild = true;
-@@ -17,6 +17,8 @@ stdenv.mkDerivation {
-     cp pg*sql *.control $out/share/postgresql/extension
-   '';
- 
-+  passthru.updateScript = unstableGitUpdater { };
-+
-   meta = with lib; {
-     description = "PostgreSQL implementation of JSON Web Tokens";
-     longDescription = ''
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254475
+base-commit: 2a57cc2ef2c752706a7e04bd403420613ae03476
