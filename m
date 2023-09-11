@@ -1,19 +1,16 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2023-09-07
-Date: Mon, 11 Sep 2023 19:41:43 +0000
-Message-ID: <254361.r1620710956@nixpkgs.nixlore.dev>
-In-Reply-To: <254361@nixpkgs.nixlore.dev>
-References: <254361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] open-interpreter: init at 0.1.2
+Date: Mon, 11 Sep 2023 19:43:27 +0000
+Message-ID: <254431.c1714475980@nixpkgs.nixlore.dev>
+In-Reply-To: <254431@nixpkgs.nixlore.dev>
+References: <254431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254361#pullrequestreview-1620710956
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254431#issuecomment-1714475980
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lts variant looks good so far for me.
-
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+@natsukium this was a bug in litellm, updating to the latest release, fixed the problem.
+let me know if this is still problematic for you.
