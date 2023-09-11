@@ -1,8 +1,8 @@
 From: "theotheroracle" <theotheroracle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] obinskit: fix hash and add necessary referer header
-Date: Mon, 11 Sep 2023 14:30:51 +0000
-Message-ID: <254242.closed.1694442651@nixpkgs.nixlore.dev>
+Date: Mon, 11 Sep 2023 14:31:05 +0000
+Message-ID: <254242.reopened.1694442665@nixpkgs.nixlore.dev>
 In-Reply-To: <254242@nixpkgs.nixlore.dev>
 References: <254242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
