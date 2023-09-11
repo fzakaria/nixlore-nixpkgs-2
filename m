@@ -1,31 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tests.nixpkgs-check-by-name: Fix for symlinked tempdirs
-Date: Mon, 11 Sep 2023 11:48:13 +0000
-Message-ID: <254435.c1713719381@nixpkgs.nixlore.dev>
-In-Reply-To: <254435@nixpkgs.nixlore.dev>
-References: <254435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.vg: init at 2.0.0
+Date: Mon, 11 Sep 2023 11:48:21 +0000
+Message-ID: <254437.rc1321421559@nixpkgs.nixlore.dev>
+In-Reply-To: <254437.rc1320916358@nixpkgs.nixlore.dev>
+References: <254437@nixpkgs.nixlore.dev> <254437.rc1320916358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254435#issuecomment-1713719381
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254437#discussion_r1321421559
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For context, what this PR intends to fix is a bug discovered on Darwin where the generated attrs list is put into a location that is behind a symlink. Including that location in the NIX_PATH and then trying to access it results in an error like this:
-```
-error:
-       … while calling anonymous lambda
+> diff --git a/pkgs/development/python-modules/vg/default.nix b/pkgs/development/python-modules/vg/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    repo = "vg";
+> +    rev = "refs/tags/${version}";
+> +    hash = "sha256-ZNUAfkhjmsxD8cH0fR8Htjs+/F/3R9xfe1XgRyndids=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    poetry-core
+> +    setuptools
 
-         at «string»:9:1:
-
-            8| # - is_derivation: The result of `lib.isDerivation <attr>`
-            9| {
-             | ^
-           10|   attrsPath,
-
-       error: access to canonical path '/private/var/folders/xp/9_ry6h9x6l9gh_g32qspz0_40000gp/T/.tmpFbcNO0' is forbidden in restricted mode
-```
-On Darwin, `/tmp` is a symlink to `/private/tmp/` and the attrs file is put in `/tmp` which means this bug is triggered every time. It should be reproducible on other platforms aswell though.
-
-This might also be a Nix bug.
+Yes, we can use `substituteInPlace` in `postPatch`.
