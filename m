@@ -1,17 +1,15 @@
-From: "swdunlop" <swdunlop@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.9.21 -> 2.9.22
-Date: Mon, 11 Sep 2023 13:17:30 +0000
-Message-ID: <254487.r1619974311@nixpkgs.nixlore.dev>
-In-Reply-To: <254487@nixpkgs.nixlore.dev>
-References: <254487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310: 3.10.12 -> 3.10.13; python311: 3.11.4 -> 3.11.5
+Date: Mon, 11 Sep 2023 13:17:48 +0000
+Message-ID: <254230.c1713863618@nixpkgs.nixlore.dev>
+In-Reply-To: <254230@nixpkgs.nixlore.dev>
+References: <254230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254487#pullrequestreview-1619974311
-X-GitHub-Login: swdunlop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254230#issuecomment-1713863618
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: swdunlop <swdunlop@users.noreply.github.com>
+Sorry for pinging you. I made a mistake when I switched branches.
