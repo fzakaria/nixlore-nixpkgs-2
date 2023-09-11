@@ -1,17 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Avimitin" <Avimitin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openroad: unstable-2023-03-31 -> unstable-2023-08-26
-Date: Sun, 10 Sep 2023 23:21:01 +0000
-Message-ID: <251788.r1618951278@nixpkgs.nixlore.dev>
-In-Reply-To: <251788@nixpkgs.nixlore.dev>
-References: <251788@nixpkgs.nixlore.dev>
+Subject: Re: streamLayeredImage fail with tar creation error in GitHub Action
+Date: Mon, 11 Sep 2023 03:52:25 +0000
+Message-ID: <251995.c1713118657@nixpkgs.nixlore.dev>
+In-Reply-To: <251995@nixpkgs.nixlore.dev>
+References: <251995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251788#pullrequestreview-1618951278
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251995#issuecomment-1713118657
+X-GitHub-Login: Avimitin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+Is there a way to fix this? This blocked my GitHub Action for almost three weeks.
