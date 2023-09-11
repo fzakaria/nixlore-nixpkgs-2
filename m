@@ -1,15 +1,20 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pleroma: 2.5.4 -> 2.5.5
-Date: Mon, 11 Sep 2023 12:17:47 +0000
-Message-ID: <254372.merged.1694434667@nixpkgs.nixlore.dev>
-In-Reply-To: <254372@nixpkgs.nixlore.dev>
-References: <254372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] matrix-synapse-unwrapped: 1.91.1 -> 1.91.2
+Date: Mon, 11 Sep 2023 12:18:04 +0000
+Message-ID: <254549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254372
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254549
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1ec027cb19fed7d725f318dea5f671349702e14.
+Bot-based backport to `release-23.05`, triggered by a label in #254394.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254549
+base-commit: 9a74ffb2ca1fc91c6ccc48bd3f8cbc1501bf7b8a
