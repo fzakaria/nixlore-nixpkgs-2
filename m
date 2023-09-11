@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `bootstrapFiles` should be updated periodically to avoid arcane bugs in stale binaries
-Date: Mon, 11 Sep 2023 16:01:42 +0000
-Message-ID: <253713.c1714175284@nixpkgs.nixlore.dev>
-In-Reply-To: <253713@nixpkgs.nixlore.dev>
-References: <253713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/frp: init frp module with a test
+Date: Mon, 11 Sep 2023 16:31:12 +0000
+Message-ID: <253995.c1714220154@nixpkgs.nixlore.dev>
+In-Reply-To: <253995@nixpkgs.nixlore.dev>
+References: <253995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253713#issuecomment-1714175284
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253995#issuecomment-1714220154
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @NixOS/nixos-release-managers and @vcunat
+>  The original author doesn't seem to be responding to the reviewer's comments, so I'll take over updating that PR.
+
+Thank you for doing this, to be honest I kinda forgot about it :see_no_evil:
