@@ -1,20 +1,19 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.tar:_2.2.2_=E2=86=92_2.5.1?=
-Date: Mon, 11 Sep 2023 14:45:14 +0000
-Message-ID: <253505.c1714037098@nixpkgs.nixlore.dev>
-In-Reply-To: <253505@nixpkgs.nixlore.dev>
-References: <253505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshd: don't validate mock host key, permit `RequiredRSASize`
+Date: Mon, 11 Sep 2023 15:37:13 +0000
+Message-ID: <253427.r1620301359@nixpkgs.nixlore.dev>
+In-Reply-To: <253427@nixpkgs.nixlore.dev>
+References: <253427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253505#issuecomment-1714037098
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253427#pullrequestreview-1620301359
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253505` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+The only reason why I was generating the hostkey here was because this option didn't exist when I implemented this. Thanks :+1:
 
-- comby
-- ligo
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
