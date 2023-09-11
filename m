@@ -1,46 +1,33 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "devvythelopper" <devvythelopper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Slack: Screensharing broken (4.33.84/4.33.90)
-Date: Mon, 11 Sep 2023 08:22:57 +0000
-Message-ID: <254522@nixpkgs.nixlore.dev>
+Subject: localectl cannot find keyboard mapping list
+Date: Mon, 11 Sep 2023 08:34:29 +0000
+Message-ID: <254523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254522
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254523
+X-GitHub-Login: devvythelopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-Try to screenshare in a huddle - when clicking screensharing icon slack crashes. Applied Option B of the mesa-fix already, tried with/without hardware-acceleration, with/without `--disable-gpu`-flag, with/without wayland-flags.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Open Huddle in a channel
-2. Try to screenshare
-3. Slack will crash (because of segfault)
+When executing `localectl list-x11-keymap-layouts` one gets the error `Failed to open keyboard mapping list. No such file or directory`
 
 ### Expected behavior
-Screensharing working
 
-### Additional context
-Coredump: https://pastebin.com/FmLv4yEZ
-
-### Notify maintainers
-@mmahut
-@maxeaubrey
+getting the list of keyboard layouts
 
 ### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
 ```console
 [user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 6.5.1, NixOS, 23.11 (Tapir), 23.11.20230910.dirty`
+ - host os: `Linux 6.1.43, NixOS, 23.05 (Stoat), 23.05.git.011567f3543`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - nixpkgs: `/nix/store/jy6rzyvpsx43x0k0vwk9faymw4aa2y0m-source`
+ - version: `nix-env (Nix) 2.13.3`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/254522
+GitHub: https://github.com/NixOS/nixpkgs/issues/254523
