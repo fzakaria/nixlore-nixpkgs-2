@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dventura" <dventura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apptainer, singularity: fix wrapper PATH prefix
-Date: Fri, 25 Aug 2023 04:41:52 +0000
-Message-ID: <230992.c1692747966@nixpkgs.nixlore.dev>
-In-Reply-To: <230992@nixpkgs.nixlore.dev>
-References: <230992@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager + fortisslvpn can no longer connect after update
+Date: Mon, 11 Sep 2023 12:06:34 +0000
+Message-ID: <231038.c1713745867@nixpkgs.nixlore.dev>
+In-Reply-To: <231038@nixpkgs.nixlore.dev>
+References: <231038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230992#issuecomment-1692747966
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231038#issuecomment-1713745867
+X-GitHub-Login: dventura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #251295
+same problem with openfortigui & ppp 2.5.0, under gentoo
+**all resolved** adding into /etc/ppp/options:
+
+ipcp-accept-remote
+plugin /lib64/pppd/2.5.0/pppoe.so
