@@ -1,22 +1,19 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] electron_9: remove
-Date: Mon, 11 Sep 2023 19:30:10 +0000
-Message-ID: <254554.rc1321986459@nixpkgs.nixlore.dev>
-In-Reply-To: <254554.patch.a5deb35c108e@nixpkgs.nixlore.dev>
-References: <254554@nixpkgs.nixlore.dev> <254554.patch.a5deb35c108e@nixpkgs.nixlore.dev>
+Date: Mon, 11 Sep 2023 19:31:43 +0000
+Message-ID: <254554.r1620697781@nixpkgs.nixlore.dev>
+In-Reply-To: <254554@nixpkgs.nixlore.dev>
+References: <254554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254554#discussion_r1321986459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254554#pullrequestreview-1620697781
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1410,6 +1412,7 @@ mapAliases ({
->    polarssl = throw "'polarssl' has been renamed to/replaced by 'mbedtls'"; # Converted to throw 2022-02-22
->    polymc = throw "PolyMC has been removed from nixpkgs due to a hostile takeover by a rogue maintainer. The rest of the maintainers have made a fork which is packaged as 'prismlauncher'"; # Added 2022-10-18
->    polysh = throw "polysh has been removed from nixpkgs as the upstream has abandoned the project"; # Added 2022-01-01
-> +  pomotroid = throw "pomotroid has been removed from nixpkgs, because it depended on an insecure version of electron"; # Added 2022-11-18
+Approved.
 
-Why 2022-11-18?
+I approve of this, but am unsure about the dates in aliases
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
