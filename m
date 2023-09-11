@@ -1,94 +1,38 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php: add `phpSrc` attribute
-Date: Mon, 11 Sep 2023 13:09:58 +0000
-Message-ID: <254556.patch.e0699b8e46ae@nixpkgs.nixlore.dev>
-In-Reply-To: <254556@nixpkgs.nixlore.dev>
-References: <254556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kde/frameworks: 5.109.0 -> 5.110.0
+Date: Mon, 11 Sep 2023 13:10:01 +0000
+Message-ID: <254557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254556/commits/e0699b8e46ae4cc19d4a2fc43f1bacdabc0bf4df
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254557
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will allow building PHP from source, without using `.overrideAttrs()`.
-When the new attribute `phpSrc` is not set, the default behavior (with `fetchurl`) is used.
----
- pkgs/development/interpreters/php/generic.nix | 23 +++++++++++++++----
- .../php/install-pear-nozlib-phar.nix          |  8 +++++++
- 2 files changed, 26 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/interpreters/php/install-pear-nozlib-phar.nix
+## Description of changes
 
-diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
-index cee1e833f9a6..6b5ae52b9cec 100644
---- a/pkgs/development/interpreters/php/generic.nix
-+++ b/pkgs/development/interpreters/php/generic.nix
-@@ -33,10 +33,12 @@ let
-     , jq
- 
-     , version
--    , hash
-+    , phpSrc ? null
-+    , hash ? null
-     , extraPatches ? [ ]
-     , packageOverrides ? (final: prev: { })
-     , phpAttrsOverrides ? (attrs: { })
-+    , pearInstallPhar ? (callPackage ./install-pear-nozlib-phar.nix { })
- 
-       # Sapi flags
-     , cgiSupport ? true
-@@ -192,6 +194,11 @@ let
- 
-       mkWithExtensions = prevArgs: prevExtensionFunctions: extensions:
-         mkBuildEnv prevArgs prevExtensionFunctions { inherit extensions; };
-+
-+      defaultPhpSrc = fetchurl {
-+        url = "https://www.php.net/distributions/php-${version}.tar.bz2";
-+        inherit hash;
-+      };
-     in
-     stdenv.mkDerivation (
-       let
-@@ -278,6 +285,15 @@ let
-               substituteInPlace configure --replace "-lstdc++" "-lc++"
-             '';
- 
-+          # When compiling PHP sources from Github, this file is missing and we
-+          # need to install it ourselves.
-+          # On the other hand, a distribution includes this file by default.
-+          preInstall = ''
-+            if [[ ! -f ./pear/install-pear-nozlib.phar ]]; then
-+              cp ${pearInstallPhar} ./pear/install-pear-nozlib.phar
-+            fi
-+          '';
-+
-           postInstall = ''
-             test -d $out/etc || mkdir $out/etc
-             cp php.ini-production $out/etc/php.ini
-@@ -291,10 +307,7 @@ let
-                $dev/share/man/man1/
-           '';
- 
--          src = fetchurl {
--            url = "https://www.php.net/distributions/php-${version}.tar.bz2";
--            inherit hash;
--          };
-+          src = if phpSrc == null then defaultPhpSrc else phpSrc;
- 
-           patches = [ ./fix-paths-php7.patch ] ++ extraPatches;
- 
-diff --git a/pkgs/development/interpreters/php/install-pear-nozlib-phar.nix b/pkgs/development/interpreters/php/install-pear-nozlib-phar.nix
-new file mode 100644
-index 000000000000..d359a7ed82ae
---- /dev/null
-+++ b/pkgs/development/interpreters/php/install-pear-nozlib-phar.nix
-@@ -0,0 +1,8 @@
-+{
-+  fetchurl
-+}:
-+
-+fetchurl {
-+  url = "https://pear.php.net/install-pear-nozlib.phar";
-+  hash = "sha256-UblKVcsm030tNSA6mdeab+h7ZhANNz7MkFf4Z1iigjs=";
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254557
+base-commit: e8f7e26e24ab723393aff457dfcba9c2d575dd67
