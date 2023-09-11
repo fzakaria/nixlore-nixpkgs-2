@@ -1,18 +1,27 @@
 From: "proofconstruction" <proofconstruction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] ttfsample: init at 0.3.0
-Date: Mon, 11 Sep 2023 14:56:28 +0000
-Message-ID: <234661.c1714058446@nixpkgs.nixlore.dev>
-In-Reply-To: <234661@nixpkgs.nixlore.dev>
-References: <234661@nixpkgs.nixlore.dev>
+Date: Mon, 11 Sep 2023 15:00:03 +0000
+Message-ID: <234661.rc1321687788@nixpkgs.nixlore.dev>
+In-Reply-To: <234661.patch.d8e820603893@nixpkgs.nixlore.dev>
+References: <234661@nixpkgs.nixlore.dev> <234661.patch.d8e820603893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234661#issuecomment-1714058446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234661#discussion_r1321687788
 X-GitHub-Login: proofconstruction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package builds successfully on `x86-64-linux`.
+> diff --git a/pkgs/tools/misc/ttfsample/default.nix b/pkgs/tools/misc/ttfsample/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +        vendorSha256 = "sha256-7kse3MYIj3Q0WL/fgR6TFmMGNQUSKuJM7+IqB83rwFY=";
+> +        meta = with lib; {
+> +                description = "Create images of fonts";
+> +                homepage = "https://github.com/StefanSchroeder/ttfsample";
+> +                license = licenses.mit;
+> +                maintainers = with maintainers; [ stefanschroeder ];
+> +                mainProgram = "ttfsample";
+> +        };
 
-Confirmed the package actually works, tested with [Roboto font](https://fonts.google.com/specimen/Roboto): 
-![Roboto-Medium ttf](https://github.com/NixOS/nixpkgs/assets/74747193/b9bc472d-ebe8-495e-b4b0-b0efec9e3906)
+The [`meta.platforms` attribute](https://nixos.org/manual/nixpkgs/stable/#var-meta-platforms) is not set, so Hydra might not build the binary. Recommend `meta.platforms = lib.platforms.linux;` or `meta.platforms = lib.platforms.unix;`, if someone can test on MacOS.
