@@ -1,27 +1,15 @@
-From: "ianliu" <ianliu@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flashprint: init at 5.7.1
-Date: Mon, 11 Sep 2023 11:34:11 +0000
-Message-ID: <254428.rc1321406079@nixpkgs.nixlore.dev>
-In-Reply-To: <254428.rc1320875641@nixpkgs.nixlore.dev>
-References: <254428@nixpkgs.nixlore.dev> <254428.rc1320875641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312: 3.12.0b4 -> 3.12.0rc2; python38: 3.8.17 -> 3.7.18; python39: 3.9.17 -> 3.9.18
+Date: Mon, 11 Sep 2023 11:34:14 +0000
+Message-ID: <254221.c1713700301@nixpkgs.nixlore.dev>
+In-Reply-To: <254221@nixpkgs.nixlore.dev>
+References: <254221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254428#discussion_r1321406079
-X-GitHub-Login: ianliu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254221#issuecomment-1713700301
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/flashprint/default.nix b/pkgs/applications/misc/flashprint/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +in stdenv.mkDerivation {
-> +  inherit pname version;
-> +  src = fetchurl { inherit url sha256; };
-> +  nativeBuildInputs = [ dpkg autoPatchelfHook wrapQtAppsHook ];
-> +  buildInputs = [ qtbase libGLU ];
-> +  unpackPhase = ''
-> +    dpkg-deb -x $src .
-> +  '';
-
-Removed unpackPhase, thanks!
+@mweinelt I'm sorry to bother you, but could you please review this PR?
