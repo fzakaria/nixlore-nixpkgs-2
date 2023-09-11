@@ -1,15 +1,44 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "considerate" <considerate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kodiPackages is not extensible
-Date: Mon, 11 Sep 2023 07:04:43 +0000
-Message-ID: <254364.c1713288986@nixpkgs.nixlore.dev>
-In-Reply-To: <254364@nixpkgs.nixlore.dev>
-References: <254364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker-tools: don't mount /proc into `proot`
+Date: Mon, 11 Sep 2023 07:05:47 +0000
+Message-ID: <254517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254364#issuecomment-1713288986
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254517
+X-GitHub-Login: considerate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're correct that this is a missing feature. There hasn't been desire enough for anyone to find the time to write this up. If you did I would be happy to review and test the change.
+Mounting /proc causes `tar` to fail with permission denied on multiple paths. Not mounting the directory makes the build not error. I don't know what the consequences of this are.
+
+Closes #251995
+
+## Description of changes
+
+This PR removes the mounting of `/proc` into the fake root provided by `proot` when `enableFakeChroot` is set.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254517
+base-commit: a604b522be970c1c1d627908179e3ab229d82685
