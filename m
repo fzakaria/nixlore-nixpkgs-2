@@ -1,43 +1,40 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "1sixth" <1sixth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg_partman: 4.7.3 -> 4.7.4
-Date: Mon, 11 Sep 2023 00:17:38 +0000
-Message-ID: <254471.patch.70cd815865ca@nixpkgs.nixlore.dev>
-In-Reply-To: <254471@nixpkgs.nixlore.dev>
-References: <254471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deluge: do not use libtorrent-rasterbar-1_2_x
+Date: Mon, 11 Sep 2023 00:18:58 +0000
+Message-ID: <254472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254471/commits/70cd815865cafa1a17ddf2c47146eabeb025be66
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254472
+X-GitHub-Login: 1sixth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pgpartman/pg_partman/compare/refs/tags/v4.7.3...v4.7.4
+## Description of changes
 
-Changelog: https://github.com/pgpartman/pg_partman/raw/v4.7.4/CHANGELOG.txt
+Fix <https://github.com/NixOS/nixpkgs/issues/254338>. See that issue for context.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/sql/postgresql/ext/pg_partman.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_partman.nix b/pkgs/servers/sql/postgresql/ext/pg_partman.nix
-index a482c0249668..b288a27baf89 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_partman.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_partman.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pg_partman";
--  version = "4.7.3";
-+  version = "4.7.4";
- 
-   buildInputs = [ postgresql ];
- 
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     owner  = "pgpartman";
-     repo   = pname;
-     rev    = "refs/tags/v${version}";
--    sha256 = "sha256-njw7/+C3nMNRKeJ4AMCNTihTVXcouH/VY2vaFeyA5v8=";
-+    sha256 = "sha256-DdE/hqCrju678Xk3xXGVFhKQM3x9skQQKolNJ2/3gbs=";
-   };
- 
-   installPhase = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/254472
+base-commit: d2031e8c2ed664b6101f3ba64200e6403273c1f3
