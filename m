@@ -1,50 +1,27 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd-boot: Fix Memtest86+ name.
-Date: Mon, 11 Sep 2023 01:47:46 +0000
-Message-ID: <254480.patch.191dee486fe6@nixpkgs.nixlore.dev>
-In-Reply-To: <254480@nixpkgs.nixlore.dev>
-References: <254480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidof: init at unstable-2005-01-25
+Date: Mon, 11 Sep 2023 01:56:12 +0000
+Message-ID: <254432.rc1320920774@nixpkgs.nixlore.dev>
+In-Reply-To: <254432.rc1320859661@nixpkgs.nixlore.dev>
+References: <254432@nixpkgs.nixlore.dev> <254432.rc1320859661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254480/commits/191dee486fe6025c3f885e7e9455a36673924393
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254432#discussion_r1320920774
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
----
- .../system/boot/loader/systemd-boot/systemd-boot.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/pi/pidof/package.nix b/pkgs/by-name/pi/pidof/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    install pidof.1 -Dt $out/share/man/man1/
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A utility to display the PID number for a given process name";
+> +    platforms = with platforms; darwin;
+> +    # Manpage says "This is free software", so I guess that's what it is?
 
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-index 1770f0759434..d9a1535ffc7d 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-@@ -147,7 +147,7 @@ in {
-         default = false;
-         type = types.bool;
-         description = lib.mdDoc ''
--          Make MemTest86+ available from the systemd-boot menu. MemTest86+ is a
-+          Make Memtest86+ available from the systemd-boot menu. Memtest86+ is a
-           program for testing memory.
-         '';
-       };
-@@ -191,7 +191,7 @@ in {
-       default = {};
-       example = literalExpression ''
-         { "memtest86.conf" = '''
--          title MemTest86+
-+          title Memtest86+
-           efi /efi/memtest86/memtest.efi
-         '''; }
-       '';
-@@ -285,7 +285,7 @@ in {
-     boot.loader.systemd-boot.extraEntries = mkMerge [
-       (mkIf cfg.memtest86.enable {
-         "${cfg.memtest86.entryFilename}" = ''
--          title  MemTest86
-+          title  Memtest86+
-           efi    /efi/memtest86/memtest.efi
-         '';
-       })
+I agree. But my point is that the author might say they meant free as in free beer.
