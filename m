@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_testing: 6.5-rc7 -> 6.6-rc1
-Date: Mon, 11 Sep 2023 16:11:30 +0000
-Message-ID: <254551.c1714190349@nixpkgs.nixlore.dev>
-In-Reply-To: <254551@nixpkgs.nixlore.dev>
-References: <254551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stage-2: don't write to /dev/kmsg if booting in container
+Date: Mon, 11 Sep 2023 16:22:33 +0000
+Message-ID: <254416.c1714207341@nixpkgs.nixlore.dev>
+In-Reply-To: <254416@nixpkgs.nixlore.dev>
+References: <254416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254551#issuecomment-1714190349
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254416#issuecomment-1714207341
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Removal of `$out/lib/modules/${modDirVersion}/source` from `KBuild`. Currently just ignoring the failing `unlink` call.
+This script already has conditional checks for if running in a container. Would it not be better to use something like `if [ ! -z "$container" ]; then` ? It may be worth doing some testing using [containers](https://search.nixos.org/options?show=containers&from=0&size=50&sort=relevance&type=packages&query=container), assuming that they are part of the reason these conditionals exist.
 
-Seems like the right thing to do.
+You'll also want to get reviews from a wider audience, probably from people who have worked on these init stage scripts in the past.
