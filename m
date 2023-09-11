@@ -1,72 +1,38 @@
-From: "spacebanana420" <spacebanana420@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Throttled daemon fails to start on boot
-Date: Mon, 11 Sep 2023 12:34:30 +0000
-Message-ID: <254553@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] electron_9: remove
+Date: Mon, 11 Sep 2023 12:37:11 +0000
+Message-ID: <254554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254553
-X-GitHub-Login: spacebanana420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254554
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-[Throttled](https://search.nixos.org/options?channel=unstable&show=services.throttled.enable&from=0&size=50&sort=relevance&type=packages&query=throttled) works if started manually, but the daemon is failing to start on boot (NixOS unstable).
+## Description of changes
+has been EOL since 2021-03-03
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add to your configuration.nix:
-```nix
-services.throttled.enable = true;
-```
-2. Change to unstable channel and run ```nixos-rebuild switch```
-3. Reboot
-4. Throttled's daemon should fail to initialize
-5. Run systemctl status throttled.service and check the error info
-
-### Expected behavior
-Throttled's daemon should fail to initialize on boot with this error:
-```console
-[space@CirnOS:~]$ systemctl status throttled.service 
-× throttled.service - Stop Intel throttling
-     Loaded: loaded (/etc/systemd/system/throttled.service; enabled; preset: enabled)
-    Drop-In: /nix/store/mpld67zwhiq4i6gdim71zjb7qwhdc64a-system-units/throttled.service.d
-             └─overrides.conf
-     Active: failed (Result: exit-code) since Mon 2023-09-11 10:16:06 WEST; 20s ago
-   Duration: 241ms
-    Process: 692 ExecStart=/nix/store/6y21vx7nskvzdfw3x3bkqwd33r1pf10j-throttled-0.10.0/bin/throttled.py>
-   Main PID: 692 (code=exited, status=1/FAILURE)
-         IP: 0B in, 0B out
-        CPU: 85ms
-
-set 11 10:16:06 CirnOS throttled.py[692]:     retcode = call(*popenargs, **kwargs)
-set 11 10:16:06 CirnOS throttled.py[692]:   File "/nix/store/vagb0sjv83ybi435i6iiv10hjrdghph9-python3-3.>
-set 11 10:16:06 CirnOS throttled.py[692]:     with Popen(*popenargs, **kwargs) as p:
-set 11 10:16:06 CirnOS throttled.py[692]:   File "/nix/store/vagb0sjv83ybi435i6iiv10hjrdghph9-python3-3.>
-set 11 10:16:06 CirnOS throttled.py[692]:     self._execute_child(args, executable, preexec_fn, close_fd>
-set 11 10:16:06 CirnOS throttled.py[692]:   File "/nix/store/vagb0sjv83ybi435i6iiv10hjrdghph9-python3-3.>
-set 11 10:16:06 CirnOS throttled.py[692]:     raise child_exception_type(errno_num, err_msg, err_filenam>
-set 11 10:16:06 CirnOS throttled.py[692]: FileNotFoundError: [Errno 2] No such file or directory: 'modpr>
-set 11 10:16:06 CirnOS systemd[1]: throttled.service: Main process exited, code=exited, status=1/FAILURE
-set 11 10:16:06 CirnOS systemd[1]: throttled.service: Failed with result 'exit-code'.
-```
-### Notify maintainers
-
-@michaelpj
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[space@CirnOS:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.1, NixOS, 23.11 (Tapir), 23.11pre523790.db9208ab987c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(space): `"nixos"`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+## Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/254553
+GitHub: https://github.com/NixOS/nixpkgs/pull/254554
+base-commit: 9f9d9a6db03c1d78fe7b3030def18b625827382f
