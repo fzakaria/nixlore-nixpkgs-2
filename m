@@ -1,17 +1,17 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "TheLostLambda" <TheLostLambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: disable native compilation when cross-compiling
-Date: Sat, 09 Sep 2023 19:55:37 +0000
-Message-ID: <245402.c1712589136@nixpkgs.nixlore.dev>
-In-Reply-To: <245402@nixpkgs.nixlore.dev>
-References: <245402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] inkscape: 1.2.2 -> 1.3, lib2geom: 1.2.2 -> 1.3
+Date: Mon, 11 Sep 2023 11:21:54 +0000
+Message-ID: <245431.c1713683156@nixpkgs.nixlore.dev>
+In-Reply-To: <245431@nixpkgs.nixlore.dev>
+References: <245431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245402#issuecomment-1712589136
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245431#issuecomment-1713683156
+X-GitHub-Login: TheLostLambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does Emacs cross-compile?? I am impressed.
+Is this still waiting on upstream fixes, or is this close to merging?
 
-Yup! At least, the stock non-customized emacs package works with these changes. I'm also pretty sure one could get custom packages and maybe even native compilation working (that one might need qemu-user hacks or something) with some effort. But that's not gonna be from me :P
+Let me know if I can help any!
