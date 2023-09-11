@@ -1,40 +1,94 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "Pavel Sobolev" <paveloom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cppcheck: 2.11.1 -> 2.12.0 + refactor
-Date: Mon, 11 Sep 2023 15:09:50 +0000
-Message-ID: <254571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cppcheck: refactor
+Date: Mon, 11 Sep 2023 15:09:51 +0000
+Message-ID: <254571.patch.74c782d0d3de@nixpkgs.nixlore.dev>
+In-Reply-To: <254571@nixpkgs.nixlore.dev>
+References: <254571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254571/commits/74c782d0d3de0bf6ead55fa7adba241568488d0e
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/danmar/cppcheck/releases/tag/2.12.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254571
-base-commit: 45715a7dc7ebc4d0b2a43360e3c9fddfe6f459f8
+ .../tools/analysis/cppcheck/default.nix       | 25 +++++++++----------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/cppcheck/default.nix b/pkgs/development/tools/analysis/cppcheck/default.nix
+index 15709e4cc869..bd5bd7184800 100644
+--- a/pkgs/development/tools/analysis/cppcheck/default.nix
++++ b/pkgs/development/tools/analysis/cppcheck/default.nix
+@@ -1,5 +1,5 @@
+-{ docbook_xsl
+-, docbook_xml_dtd_45
++{ docbook_xml_dtd_45
++, docbook_xsl
+ , fetchFromGitHub
+ , installShellFiles
+ , lib
+@@ -15,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "cppcheck";
+   version = "2.11.1";
+ 
++  outputs = [ "out" "man" ];
++
+   src = fetchFromGitHub {
+     owner = "danmar";
+     repo = "cppcheck";
+@@ -22,11 +24,9 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-ZQ1EgnC2JBc0AvSW8PtgMzJoWSPt04Xfh8dqOU+KMfw=";
+   };
+ 
+-  strictDeps = true;
+-
+   nativeBuildInputs = [
+-    docbook_xsl
+     docbook_xml_dtd_45
++    docbook_xsl
+     installShellFiles
+     libxslt
+     pkg-config
+@@ -41,9 +41,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   makeFlags = [ "PREFIX=$(out)" "MATCHCOMPILER=yes" "FILESDIR=$(out)/share/cppcheck" "HAVE_RULES=yes" ];
+ 
+-  outputs = [ "out" "man" ];
+-
+   enableParallelBuilding = true;
++  strictDeps = true;
++
++  # test/testcondition.cpp:4949(TestCondition::alwaysTrueContainer): Assertion failed.
++  doCheck = !(stdenv.isLinux && stdenv.isAarch64);
++  doInstallCheck = true;
+ 
+   postPatch = ''
+     substituteInPlace Makefile \
+@@ -58,10 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
+     installManPage cppcheck.1
+   '';
+ 
+-  # test/testcondition.cpp:4949(TestCondition::alwaysTrueContainer): Assertion failed.
+-  doCheck = !(stdenv.isLinux && stdenv.isAarch64);
+-
+-  doInstallCheck = true;
+   installCheckPhase = ''
+     runHook preInstallCheck
+ 
+@@ -73,13 +72,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "A static analysis tool for C/C++ code";
+-    homepage = "http://cppcheck.sourceforge.net/";
++    homepage = "http://cppcheck.sourceforge.net";
+     license = lib.licenses.gpl3Plus;
+     longDescription = ''
+       Check C/C++ code for memory leaks, mismatching allocation-deallocation,
+       buffer overruns and more.
+     '';
+-    maintainers = with lib.maintainers; [ joachifm ];
++    maintainers = with lib.maintainers; [ joachifm paveloom ];
+     platforms = lib.platforms.unix;
+   };
+ })
