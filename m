@@ -1,42 +1,29 @@
-From: "Matthew Toohey" <contact@mtoohey.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fan2go: 0.8.0 -> 0.8.1
-Date: Mon, 11 Sep 2023 01:16:40 +0000
-Message-ID: <254477.patch.9701a454f195@nixpkgs.nixlore.dev>
-In-Reply-To: <254477@nixpkgs.nixlore.dev>
-References: <254477@nixpkgs.nixlore.dev>
+Subject: Re: dockerTools.streamLayeredImage causing overeager layer invalidation due to mtime
+Date: Mon, 11 Sep 2023 01:17:11 +0000
+Message-ID: <254421.c1713014080@nixpkgs.nixlore.dev>
+In-Reply-To: <254421@nixpkgs.nixlore.dev>
+References: <254421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254477/commits/9701a454f195a49e9d524023da25e8d453aa21ae
-X-GitHub-Login: mtoohey31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254421#issuecomment-1713014080
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/fan2go/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@daniel-sampliner Thanks for the issue!
 
-diff --git a/pkgs/os-specific/linux/fan2go/default.nix b/pkgs/os-specific/linux/fan2go/default.nix
-index e7ad27741062..48da98cf5912 100644
---- a/pkgs/os-specific/linux/fan2go/default.nix
-+++ b/pkgs/os-specific/linux/fan2go/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "fan2go";
--  version = "0.8.0";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "markusressel";
-     repo = pname;
-     rev = version;
--    sha256 = "3pnJaLD+FEQWAAwIiTkcs9VgqO0JwRaK7JLdIygeChY=";
-+    sha256 = "w2Qwu3ZmBkoA86xa7V6pnIBAbfG9mtkAHePkQjefRW8=";
-   };
- 
--  vendorSha256 = "9EeiYPNTUEFHxTdvVb2JLU6Qi0oazH+n9MB8Dg+RLJ4=";
-+  vendorSha256 = "6OEdl7ie0dTjXrG//Fvcg4ZyTW/mhrUievDljY2zi/4=";
- 
-   postConfigure = ''
-     substituteInPlace vendor/github.com/md14454/gosensors/gosensors.go \
+So, as you deduced, that `created` field affects two things:
+
+* The "Created" field on the image metadata
+* `mtime` of the files inside the layers.
+
+The latter causes the sha256sum's of the layers to change (as expected). I believe your issue can be solved if we split those fields to two:
+
+* `created`: "created" field on the image metata
+* `mtime`: modification times of the files inside
+
+So you could set `mtime` to a constant value and changes on `created` won't invalidate the images. And if we make `mtime` default to `created`, this would be a backwards compatible change.
+
+@daniel-sampliner , do you think this is a fair assessment of the problem? Would it solve your issue?
