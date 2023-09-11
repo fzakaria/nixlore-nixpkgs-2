@@ -1,37 +1,22 @@
-From: "aij" <aij@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: diffoscope
-Date: Mon, 11 Sep 2023 13:26:11 +0000
-Message-ID: <252045.c1713881494@nixpkgs.nixlore.dev>
-In-Reply-To: <252045@nixpkgs.nixlore.dev>
-References: <252045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] mozc: init at unstable-2024-02-09, fcitx5-mozc: 2.26.4220.102 -> unstable-2024-02-09
+Date: Mon, 11 Sep 2023 14:03:39 +0000
+Message-ID: <251706.c1713956216@nixpkgs.nixlore.dev>
+In-Reply-To: <251706@nixpkgs.nixlore.dev>
+References: <251706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252045#issuecomment-1713881494
-X-GitHub-Login: aij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251706#issuecomment-1713956216
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the latest coreboot upgrade in #251110 broke it again
+@h7x4
+Thanks for testing!
 
-```
-$ git bisect log
-# bad: [4a76638020344ae8a9f061856431182179ab0d28] Merge pull request #253561 from kashw2/juce
-# good: [db9208ab987cdeeedf78ad9b4cf3c55f5ebd269b] Merge pull request #254017 from cyber-murmel/klipper-cross
-git bisect start '--first-parent' '4a76638020344ae8a9f061856431182179ab0d28' 'db9208ab987cdeeedf78ad9b4cf3c55f5ebd269b'
-# good: [b37283985bf2d755aeb3ddba399021f65b68758b] jujutsu: 0.8.0 -> 0.9.0
-git bisect good b37283985bf2d755aeb3ddba399021f65b68758b
-# good: [e167fca5dd447201af3b27c11a95586af90a45d1] Merge pull request #254092 from fabaff/pymodbus-bump
-git bisect good e167fca5dd447201af3b27c11a95586af90a45d1
-# good: [211a86d6c3b595d4f43e60be077599130f3053a8] Merge pull request #253891 from r-ryantm/auto-update/python310Packages.transmission-rpc
-git bisect good 211a86d6c3b595d4f43e60be077599130f3053a8
-# bad: [8fefdd4a1a4aea963bb89593125718ddf82e083d] Merge pull request #254127 from r-ryantm/auto-update/tageditor
-git bisect bad 8fefdd4a1a4aea963bb89593125718ddf82e083d
-# good: [2caef90449f6b10e8f169ef2b41f619c80383824] Merge pull request #254106 from 999eagle/update/openssl
-git bisect good 2caef90449f6b10e8f169ef2b41f619c80383824
-# good: [cb87184c7e32880ca8a20b59a58956cfc3391602] Merge pull request #254177 from r-ryantm/auto-update/igv
-git bisect good cb87184c7e32880ca8a20b59a58956cfc3391602
-# bad: [be6408699e598ea127c6a1a6da74ed27e95b819d] Merge pull request #251110 from jmbaur/coreboot-utils-update
-git bisect bad be6408699e598ea127c6a1a6da74ed27e95b819d
-# first bad commit: [be6408699e598ea127c6a1a6da74ed27e95b819d] Merge pull request #251110 from jmbaur/coreboot-utils-update
-```
+Okay, I think this *should* do it now. 
+
+The repo depends on some system libraries (`qt`, etc.), which causes them to be pulled into the fixed derivation. I think this is why the hash kept on changing on every rebase (because they're not byte-to-byte reproducible?). Those dependencies can be retrieved without accessing the internet anyways, so there was no need to store it in the fixed derivation in the first place.
+
+Rebased `master` a few times and the dependency hash seems stable now.
