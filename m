@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] programs.fish: use buildPackages for building completions/translations
-Date: Mon, 04 Sep 2023 00:58:57 +0000
-Message-ID: <151697.closed.1693789137@nixpkgs.nixlore.dev>
-In-Reply-To: <151697@nixpkgs.nixlore.dev>
-References: <151697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gourmand: init at 1.0.0, +dependency
+Date: Mon, 11 Sep 2023 14:49:08 +0000
+Message-ID: <151923.c1714044465@nixpkgs.nixlore.dev>
+In-Reply-To: <151923@nixpkgs.nixlore.dev>
+References: <151923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151697
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151923#issuecomment-1714044465
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+When rebased on master, 1.0.0 seems to no longer work with the sqlalchemy now in Nixpkgs. 
+
+I'm not really interested in continuing to work on this, though, so closing.
