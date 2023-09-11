@@ -1,40 +1,34 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] influxdb2: fix build with rust 1.72.0
-Date: Mon, 11 Sep 2023 22:41:44 +0000
-Message-ID: <254635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] influxdb2: fix build with rust 1.72.0
+Date: Mon, 11 Sep 2023 22:41:45 +0000
+Message-ID: <254635.patch.5421fb0abc01@nixpkgs.nixlore.dev>
+In-Reply-To: <254635@nixpkgs.nixlore.dev>
+References: <254635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254635/commits/5421fb0abc01118acdd8c8bc6e6c38c9ecef7493
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 #253877
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254635
-base-commit: fc1239edf124b85e955d2516af081d58087d1d0c
+ pkgs/servers/nosql/influxdb2/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/servers/nosql/influxdb2/default.nix b/pkgs/servers/nosql/influxdb2/default.nix
+index 6a78aa70ee60..96fad4bafe24 100644
+--- a/pkgs/servers/nosql/influxdb2/default.nix
++++ b/pkgs/servers/nosql/influxdb2/default.nix
+@@ -40,6 +40,10 @@ let
+       rev = "v${libflux_version}";
+       sha256 = "sha256-Xmh7V/o1Gje62kcnTeB9h/fySljhfu+tjbyvryvIGRc=";
+     };
++    # since rust 1.72.0: error: private item shadows public glob re-export
++    postPatch = ''
++      substituteInPlace flux/src/lib.rs --replace "deny(warnings, " "deny("
++    '';
+     sourceRoot = "${src.name}/libflux";
+     cargoSha256 = "sha256-9rPW0lgi3lXJARa1KXgSY8LVJsoFjppok5ODGlqYeYw=";
+     nativeBuildInputs = [ rustPlatform.bindgenHook ];
