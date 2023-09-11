@@ -1,79 +1,65 @@
 From: "ash lea" <example@thisismyactual.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] libvisual: 0.4.1 -> 0.4.2
-Date: Mon, 11 Sep 2023 23:41:35 +0000
-Message-ID: <254641.patch.5274fb39da6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] gstreamer: fix build for musl
+Date: Mon, 11 Sep 2023 23:41:36 +0000
+Message-ID: <254641.patch.d626b03fe116@nixpkgs.nixlore.dev>
 In-Reply-To: <254641@nixpkgs.nixlore.dev>
 References: <254641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254641/commits/5274fb39da6a2086c9971d79178312d06e022960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254641/commits/d626b03fe1168ef7880d0d6aca93e7127aa0be34
 X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libvisual/default.nix           | 36 +++----------------
- 1 file changed, 5 insertions(+), 31 deletions(-)
+ pkgs/development/libraries/gstreamer/core/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libvisual/default.nix b/pkgs/development/libraries/libvisual/default.nix
-index 52ea32f75832..d49357600dcf 100644
---- a/pkgs/development/libraries/libvisual/default.nix
-+++ b/pkgs/development/libraries/libvisual/default.nix
-@@ -4,51 +4,25 @@
- , fetchpatch
- , SDL
- , autoreconfHook
-+, autoconf-archive
+diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
+index ed7396f291cc..a805e0176b31 100644
+--- a/pkgs/development/libraries/gstreamer/core/default.nix
++++ b/pkgs/development/libraries/gstreamer/core/default.nix
+@@ -10,7 +10,6 @@
  , glib
- , pkg-config
+ , makeWrapper
+ , libcap
+-, libunwind
+ , elfutils # for libdw
+ , bash-completion
+ , lib
+@@ -20,6 +19,9 @@
+ , testers
+ # Checks meson.is_cross_build(), so even canExecute isn't enough.
+ , enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform, hotdoc
++# darwin.libunwind doesn't have pkg-config definitions so meson doesn't detect it.
++# also, libunwind doesn't work on musl
++, enableLibunwind ? stdenv.isLinux && !stdenv.hostPlatform.isMusl, libunwind
  }:
  
- stdenv.mkDerivation rec {
-   pname = "libvisual";
--  version = "0.4.1";
-+  version = "0.4.2";
+ stdenv.mkDerivation (finalAttrs: {
+@@ -66,11 +68,12 @@ stdenv.mkDerivation (finalAttrs: {
+     bash-completion
+   ] ++ lib.optionals stdenv.isLinux [
+     libcap
+-    libunwind
+     elfutils
+   ] ++ lib.optionals stdenv.isDarwin [
+     Cocoa
+     CoreServices
++  ] ++ lib.optionals enableLibunwind [
++    libunwind
+   ];
  
-   src = fetchurl {
--    url = "mirror://sourceforge/libvisual/${pname}-${version}.tar.gz";
--    hash = "sha256-qhKHdBf3bTZC2fTHIzAjgNgzF1Y51jpVZB0Bkopd230=";
-+    url = "https://github.com/Libvisual/libvisual/releases/download/libvisual-${version}/libvisual-${version}.tar.gz";
-+    hash = "sha256-Ywhf2YNcQsk5nqa7E6fr1LFUes51xFlc6Ol1lRK9mYo=";
-   };
+   propagatedBuildInputs = [
+@@ -81,9 +84,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Ddbghelp=disabled" # not needed as we already provide libunwind and libdw, and dbghelp is a fallback to those
+     "-Dexamples=disabled" # requires many dependencies and probably not useful for our users
+     (lib.mesonEnable "doc" enableDocumentation)
++    (lib.mesonEnable "libunwind" enableLibunwind)
+   ] ++ lib.optionals stdenv.isDarwin [
+-    # darwin.libunwind doesn't have pkg-config definitions so meson doesn't detect it.
+-    "-Dlibunwind=disabled"
+     "-Dlibdw=disabled"
+   ];
  
-   outputs = [ "out" "dev" ];
--
--  patches = [
--    # pull upstream fix for SDL1 cross-compilation.
--    #   https://github.com/Libvisual/libvisual/pull/238
--    (fetchpatch {
--      name = "sdl-cross-prereq.patch";
--      url = "https://github.com/Libvisual/libvisual/commit/7902d24aa1a552619a5738339b3823e90dd3b865.patch";
--      hash = "sha256-84u8klHDAw/q4d+9L4ROAr7XsbXItHrhaEKkTEMSPcc=";
--      # remove extra libvisual prefix
--      stripLen = 1;
--      # pull in only useful configure.ac changes.
--      excludes = [ "Makefile.am" ];
--    })
--    (fetchpatch {
--      name = "sdl-cross-pc.patch";
--      url = "https://github.com/Libvisual/libvisual/commit/f79a2e8d21ad1d7fe26e2aa83cea4c9f48f9e392.patch";
--      hash = "sha256-8c7SdLxXC8K9BAwj7DzozsZAcbs5l1xuBqky9LJ1MfM=";
--      # remove extra libvisual prefix
--      stripLen = 1;
--    })
--  ];
--
-   strictDeps = true;
--  nativeBuildInputs = [ autoreconfHook pkg-config ];
-+  nativeBuildInputs = [ autoreconfHook autoconf-archive pkg-config ];
-   buildInputs = [ SDL glib ];
- 
--  configureFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--    # Remove once "sdl-cross-prereq.patch" patch above is removed.
--    "--disable-lv-tool"
--  ];
--
-   meta = {
-     description = "An abstraction library for audio visualisations";
-     homepage = "https://sourceforge.net/projects/libvisual/";
