@@ -1,17 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schismtracker: 20220506 -> 20230906
-Date: Mon, 11 Sep 2023 18:49:38 +0000
-Message-ID: <254476.r1620616354@nixpkgs.nixlore.dev>
-In-Reply-To: <254476@nixpkgs.nixlore.dev>
-References: <254476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.memcache: init at 8.2
+Date: Mon, 11 Sep 2023 18:52:00 +0000
+Message-ID: <254537.merged.1694458320@nixpkgs.nixlore.dev>
+In-Reply-To: <254537@nixpkgs.nixlore.dev>
+References: <254537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254476#pullrequestreview-1620616354
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254537
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nagy <nagy@users.noreply.github.com>
+Merged into master as 6c0c546faeb04b364cd72de933d6bc2e38d7335e.
