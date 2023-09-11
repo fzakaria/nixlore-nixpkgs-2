@@ -1,15 +1,21 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: drop
-Date: Mon, 11 Sep 2023 17:28:35 +0000
-Message-ID: <254300.c1714301291@nixpkgs.nixlore.dev>
-In-Reply-To: <254300@nixpkgs.nixlore.dev>
-References: <254300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/users-groups: rename passwordFile in hashedPasswordFile
+Date: Mon, 11 Sep 2023 17:29:54 +0000
+Message-ID: <254080.r1620494137@nixpkgs.nixlore.dev>
+In-Reply-To: <254080@nixpkgs.nixlore.dev>
+References: <254080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254300#issuecomment-1714301291
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254080#pullrequestreview-1620494137
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was an oversight on my part. Sorry about that. The package on NPM doesn't contain a license, and not knowing much about how licenses work, I didn't know what to select for the license, so I picked `licenses.free`, and hoped that other folks would point out if that was wrong. Might be a good idea for the `nixpkgs` manual to explicitly say in the [`lib.licenses.unfree`](https://nixos.org/manual/nixpkgs/stable/#lib.licenses.unfree-unfree) that if a package does not have a license explicitly specified, the the package should be marked as `unfree`.
+Approved.
+
+looks good, but since this requires a bit more machinery than a "simple" rename maybe we should attach a timeout to it? something like `This legacy option will be removed in 24.11.` or something like that.
+
+(we're carrying a bunch of renames we probably should've dropped ages ago, getting into the habit of making clear *when* that'll happen sounds like a good idea)
+
+Reviewed-by: pennae <pennae@users.noreply.github.com>
