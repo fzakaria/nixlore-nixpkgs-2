@@ -1,19 +1,26 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fdroidserver: use ruamel.yaml 0.17.21
-Date: Mon, 11 Sep 2023 11:56:11 +0000
-Message-ID: <254518.c1713730470@nixpkgs.nixlore.dev>
-In-Reply-To: <254518@nixpkgs.nixlore.dev>
-References: <254518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: ensure PATH is not clobbered for dropin service units
+Date: Mon, 11 Sep 2023 12:00:17 +0000
+Message-ID: <254378.r1619825166@nixpkgs.nixlore.dev>
+In-Reply-To: <254378@nixpkgs.nixlore.dev>
+References: <254378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254518#issuecomment-1713730470
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254378#pullrequestreview-1619825166
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there an easy way to verify whether this fixes the issue it intends to fix?
+Thanks for the notice, this might solve the issue I've been having with the templated microvm.nix units. But there might be another noteworthy scenario hiding here: Setting the path on a `asDropin` unit, will now have a different behavior than before:
 
-You can download https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/com.looker.droidify.yml to `./metadata/com.looker.droidify.yml` directory. Then run `fdroid rewritemeta com.looker.droidify`. Without this change the metadata file will be changed.
+```nix
+systemd.services."foo@bar" = {
+  overrideStrategy = "asDropin";
+  path = [pkgs.hello];
+};
+```
 
-By the way, F-Droid always uses fdroidserver from master so this still doesn't always output the same file as upstream. I'm not sure if I should update fdroidserver to master.
+Previously, this added pkgs.hello to the path including all the default stuff, but now it will have only pkgs.hello without coreutils, grep, etc. since the generated `Environment=PATH=` statement on the instance will override the inherited statement on the template.
+
+I'm not sure how problematic that will be in reality, but it seems like adding packages to override units is not easily possible without repeating the defaults. So maybe the defaults should also be included if `path` is defined in an `asDropin` unit.
