@@ -1,39 +1,84 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pytest-aiohttp: 1.0.4 -> 1.0.5
-Date: Mon, 11 Sep 2023 06:36:46 +0000
-Message-ID: <254513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pytest-aiohttp: 1.0.4 -> 1.0.5
+Date: Mon, 11 Sep 2023 06:36:47 +0000
+Message-ID: <254513.patch.f39b7fcc5766@nixpkgs.nixlore.dev>
+In-Reply-To: <254513@nixpkgs.nixlore.dev>
+References: <254513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254513/commits/f39b7fcc576669c6b48e26c6aa24f1bd5a10d1dd
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Changelog: https://github.com/aio-libs/pytest-aiohttp/blob/v1.0.5/CHANGES.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254513
-base-commit: a1f6e6b731bc6e22cf31e073b80a281d31371951
+ .../python-modules/pytest-aiohttp/default.nix | 28 +++++++++----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-aiohttp/default.nix b/pkgs/development/python-modules/pytest-aiohttp/default.nix
+index 4a70b0d98057..9cd6ec0491a9 100644
+--- a/pkgs/development/python-modules/pytest-aiohttp/default.nix
++++ b/pkgs/development/python-modules/pytest-aiohttp/default.nix
+@@ -1,7 +1,9 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
++, setuptools
+ , setuptools-scm
++, wheel
+ , aiohttp
+ , pytest
+ , pytest-asyncio
+@@ -10,22 +12,26 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytest-aiohttp";
+-  version = "1.0.4";
++  version = "1.0.5";
+ 
+-  format = "setuptools";
++  format = "pyproject";
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "39ff3a0d15484c01d1436cbedad575c6eafbf0f57cdf76fb94994c97b5b8c5a4";
++  src = fetchFromGitHub {
++    owner = "aio-libs";
++    repo = "pytest-aiohttp";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-UACf0frMTOAgSsXQ0oqROHKR1zn4OfLPhd9MwBK002Y=";
+   };
+ 
+   nativeBuildInputs = [
++    setuptools
+     setuptools-scm
++    wheel
+   ];
+ 
+-  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ 
+   buildInputs = [
+     pytest
+@@ -40,15 +46,9 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  disabledTestPaths = [
+-    # pytest 7.2.0 incompatibilities
+-    # https://github.com/aio-libs/pytest-aiohttp/issues/50
+-    "tests/test_fixtures.py"
+-  ];
+-
+   meta = with lib; {
+     homepage = "https://github.com/aio-libs/pytest-aiohttp/";
+-    changelog = "https://github.com/aio-libs/pytest-aiohttp/blob/v${version}/CHANGES.rst";
++    changelog = "https://github.com/aio-libs/pytest-aiohttp/blob/${src.rev}/CHANGES.rst";
+     description = "Pytest plugin for aiohttp support";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ dotlambda ];
