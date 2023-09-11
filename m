@@ -1,37 +1,33 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "mib" <mib@mib.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] knot-dns: 3.3.0 -> 3.3.1
-Date: Mon, 11 Sep 2023 21:15:29 +0000
-Message-ID: <254629.patch.1ad90fec0c99@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] nixos/pam: fix typo in fscrypt enable option
+Date: Mon, 11 Sep 2023 21:15:30 +0000
+Message-ID: <254629.patch.2e66f109edbe@nixpkgs.nixlore.dev>
 In-Reply-To: <254629@nixpkgs.nixlore.dev>
 References: <254629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254629/commits/1ad90fec0c99b122634757b0912e34cbad361dec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254629/commits/2e66f109edbe8bc2d9242abe8bf91023a5c69e15
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-dns/-/releases/v3.3.1
+mkEnableOption prepends "Whether to enable" to text, so this became
+"Whether to enable Enables fscrypt ..."
 ---
- pkgs/servers/dns/knot-dns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/security/pam.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-index dbe0840a0fad..7582ccdb954d 100644
---- a/pkgs/servers/dns/knot-dns/default.nix
-+++ b/pkgs/servers/dns/knot-dns/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index a431817fe1bb..d83259ccbebc 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -1303,7 +1303,7 @@ in
  
- stdenv.mkDerivation rec {
-   pname = "knot-dns";
--  version = "3.3.0";
-+  version = "3.3.1";
+     security.pam.enableEcryptfs = mkEnableOption (lib.mdDoc "eCryptfs PAM module (mounting ecryptfs home directory on login)");
+     security.pam.enableFscrypt = mkEnableOption (lib.mdDoc ''
+-      Enables fscrypt to automatically unlock directories with the user's login password.
++      fscrypt to automatically unlock directories with the user's login password.
  
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
--    sha256 = "cf12ab736c512eb719a221cd3f65bb94f93ff2b477803d9474d1334af73c1533";
-+    sha256 = "f3f4b1d49ec9b81113b14a38354b823bd4a470356ed7e8e555595b6fd1ac80c9";
-   };
- 
-   outputs = [ "bin" "out" "dev" ];
+       This also enables a service at security.pam.services.fscrypt which is used by
+       fscrypt to verify the user's password when setting up a new protector. If you
