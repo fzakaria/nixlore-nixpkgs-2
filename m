@@ -1,32 +1,45 @@
-From: "Wojciech Nawrocki" <wjnawrocki@protonmail.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/science/logic/drat-trim/default.nix
-Date: Mon, 11 Sep 2023 03:22:27 +0000
-Message-ID: <254490.patch.8c55974f8920@nixpkgs.nixlore.dev>
-In-Reply-To: <254490@nixpkgs.nixlore.dev>
-References: <254490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] staruml: 5.1.0 -> 6.0.0
+Date: Mon, 11 Sep 2023 03:29:31 +0000
+Message-ID: <254491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254490/commits/8c55974f89208f7b8958325a656d626a48611ecd
-X-GitHub-Login: Vtec234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254491
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Weijia Wang <9713184+wegank@users.noreply.github.com>
----
- pkgs/applications/science/logic/drat-trim/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/applications/science/logic/drat-trim/default.nix b/pkgs/applications/science/logic/drat-trim/default.nix
-index 8fb64d371ae2..78d810e19be2 100644
---- a/pkgs/applications/science/logic/drat-trim/default.nix
-+++ b/pkgs/applications/science/logic/drat-trim/default.nix
-@@ -7,7 +7,7 @@ stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "marijnheule";
-     repo = "drat-trim";
--    rev = "2e5e29cb0019d5cfd547d4208dca1b3ec290349f";
-+    rev = "refs/tags/v05.22.2023";
-     hash = "sha256-sV3A0f1TLSaTIdAtT6y8rU3ZS2UqEePJYSf3UySOlSA=";
-   };
- 
+change log: https://staruml.io/blog/staruml-v6-6-0-0-release/
+
+https://staruml.io/download/ (contains release history)
+
+added myself as a maintainer of staruml
+tested by starting, evaluating, creating 2 classes and creating an association between then before saving
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254491
+base-commit: b7f08798e2cfdeae7ec0f8729a74d759b3c5d540
