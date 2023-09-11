@@ -1,41 +1,31 @@
-From: "tnxz" <tnxz@users.noreply.github.com>
+From: "run" <91027295+tnxz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains: fix darwin errors on macOS 13
-Date: Mon, 11 Sep 2023 03:40:54 +0000
-Message-ID: <254495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains: fix darwin errors on macOS 13
+Date: Mon, 11 Sep 2023 03:40:55 +0000
+Message-ID: <254495.patch.456ce8dc34ad@nixpkgs.nixlore.dev>
+In-Reply-To: <254495@nixpkgs.nixlore.dev>
+References: <254495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254495/commits/456ce8dc34adae6c43d80286827fdad8249388b8
 X-GitHub-Login: tnxz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-As the jet brains products have notarized binaries no further post processing is required
-more about this can be found in [https://github.com/NixOS/nixpkgs/commit/3ea22dab7d906f400cc5983874dbadeb8127c662](https://github.com/NixOS/nixpkgs/commit/3ea22dab7d906f400cc5983874dbadeb8127c662)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+As the jetbrains products have notarized binaries no further post processing is required more about this can be found in https://github.com/NixOS/nixpkgs/commit/3ea22dab7d906f400cc5983874dbadeb8127c662
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254495
-base-commit: 618af6b147307fa7b7c4ed134ce18b98f4a46178
+ pkgs/applications/editors/jetbrains/darwin.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/editors/jetbrains/darwin.nix b/pkgs/applications/editors/jetbrains/darwin.nix
+index e5c4dd7e4fc9..bd14cf2ffdad 100644
+--- a/pkgs/applications/editors/jetbrains/darwin.nix
++++ b/pkgs/applications/editors/jetbrains/darwin.nix
+@@ -22,6 +22,7 @@ stdenvNoCC.mkDerivation {
+   inherit pname meta src version plugins;
+   passthru.buildNumber = buildNumber;
+   desktopName = product;
++  dontFixup = true;
+   installPhase = ''
+     runHook preInstall
+     APP_DIR="$out/Applications/${product}.app"
