@@ -1,15 +1,30 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [Backport release-23.05] Linux kernel updates 2023-09-06
-Date: Mon, 11 Sep 2023 01:38:18 +0000
-Message-ID: <254360.c1713028761@nixpkgs.nixlore.dev>
-In-Reply-To: <254360@nixpkgs.nixlore.dev>
-References: <254360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.vg: init at 2.0.0
+Date: Mon, 11 Sep 2023 01:43:42 +0000
+Message-ID: <254437.rc1320916358@nixpkgs.nixlore.dev>
+In-Reply-To: <254437.patch.9da9228f98c6@nixpkgs.nixlore.dev>
+References: <254437@nixpkgs.nixlore.dev> <254437.patch.9da9228f98c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254360#issuecomment-1713028761
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254437#discussion_r1320916358
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added @K900's fix commit to this backport branch, so I think it can be undrafted and should be ready to merge.
+> diff --git a/pkgs/development/python-modules/vg/default.nix b/pkgs/development/python-modules/vg/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    repo = "vg";
+> +    rev = "refs/tags/${version}";
+> +    hash = "sha256-ZNUAfkhjmsxD8cH0fR8Htjs+/F/3R9xfe1XgRyndids=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    poetry-core
+> +    setuptools
+
+```suggestion
+```
+I think we don't need setuptools to build.
+https://github.com/lace/vg/blob/bece5191756b43378e882fd1fdf0ffa45a06e467/pyproject.toml#L43-L44
