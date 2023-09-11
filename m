@@ -1,17 +1,20 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [23.05] Backport simple package paths: part 1b
-Date: Mon, 11 Sep 2023 13:57:58 +0000
-Message-ID: <253442.c1713945135@nixpkgs.nixlore.dev>
-In-Reply-To: <253442@nixpkgs.nixlore.dev>
-References: <253442@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.tar:_2.2.2_=E2=86=92_2.5.1?=
+Date: Mon, 11 Sep 2023 14:45:14 +0000
+Message-ID: <253505.c1714037098@nixpkgs.nixlore.dev>
+In-Reply-To: <253505@nixpkgs.nixlore.dev>
+References: <253505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253442#issuecomment-1713945135
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253505#issuecomment-1714037098
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some small issues have been discovered, let's wait for these to be resolved, I'll include them here, and then wait a bit longer to see if something else comes up:
-- https://github.com/NixOS/nixpkgs/pull/254371
-- https://github.com/NixOS/nixpkgs/pull/254435
+Result of `nixpkgs-review pr 253505` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- comby
+- ligo
