@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeal: 0.6.1.20230320 -> 0.6.1.20230907
-Date: Mon, 11 Sep 2023 08:12:47 +0000
-Message-ID: <253931.merged.1694419967@nixpkgs.nixlore.dev>
-In-Reply-To: <253931@nixpkgs.nixlore.dev>
-References: <253931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exa: remove as unmaintained upstream
+Date: Mon, 11 Sep 2023 08:41:37 +0000
+Message-ID: <253683.c1713434317@nixpkgs.nixlore.dev>
+In-Reply-To: <253683@nixpkgs.nixlore.dev>
+References: <253683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253931
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253683#issuecomment-1713434317
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a31db94ce0922c4c75a0178b782a58aa6ba7814.
+I find it more confusing than anything else, this should be up to users (else upstream would have relinquished the name)
