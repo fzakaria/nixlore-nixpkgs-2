@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerdns-admin: use fetchYarnDeps
-Date: Mon, 11 Sep 2023 03:06:26 +0000
-Message-ID: <253757.merged.1694401586@nixpkgs.nixlore.dev>
-In-Reply-To: <253757@nixpkgs.nixlore.dev>
-References: <253757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bcache: add a `boot.bcache.enable` kill switch
+Date: Mon, 11 Sep 2023 05:10:20 +0000
+Message-ID: <253973.merged.1694409020@nixpkgs.nixlore.dev>
+In-Reply-To: <253973@nixpkgs.nixlore.dev>
+References: <253973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253757
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253973
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 929b2db5d4f5bd4767c436eabb6188d3fb8bdc27.
+Merged into master as 4c22001bbf66121fbf8f0da42d26a4c4958cb133.
