@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fdroidserver: use ruamel.yaml 0.17.21
-Date: Mon, 11 Sep 2023 11:30:49 +0000
-Message-ID: <254518.c1713695605@nixpkgs.nixlore.dev>
-In-Reply-To: <254518@nixpkgs.nixlore.dev>
-References: <254518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `haskellPackages.lsp_2_1_0_0`: fix build
+Date: Mon, 11 Sep 2023 11:32:04 +0000
+Message-ID: <254464.c1713697263@nixpkgs.nixlore.dev>
+In-Reply-To: <254464@nixpkgs.nixlore.dev>
+References: <254464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254518#issuecomment-1713695605
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254464#issuecomment-1713697263
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Side note: If you actively use this software it'd be great if you could add yourself to the maintainers :)
+Yeah, haskell-updates currently contains an already fixed update for haskell-language-server which normally also touches lsp. Do you have a specific reason for this fix?
