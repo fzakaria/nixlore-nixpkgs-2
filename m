@@ -1,56 +1,66 @@
 From: "ash lea" <example@thisismyactual.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] abseil-cpp: fix build for powerpc musl
-Date: Mon, 11 Sep 2023 23:41:33 +0000
-Message-ID: <254641.patch.78663198d26c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] mesa: build without libunwind on musl
+Date: Mon, 11 Sep 2023 23:41:34 +0000
+Message-ID: <254641.patch.1f3f35dfa9ad@nixpkgs.nixlore.dev>
 In-Reply-To: <254641@nixpkgs.nixlore.dev>
 References: <254641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254641/commits/78663198d26c439ad29246d9432f57c16d167e32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254641/commits/1f3f35dfa9ad281b770b8d2d92e9f85c45e02329
 X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/abseil-cpp/202301.nix  |  4 ++++
- .../libraries/abseil-cpp/fix-ppc-musl.patch       | 15 +++++++++++++++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/development/libraries/abseil-cpp/fix-ppc-musl.patch
+ pkgs/development/libraries/mesa/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/abseil-cpp/202301.nix b/pkgs/development/libraries/abseil-cpp/202301.nix
-index da5f1fc029e1..4b74f1e0607e 100644
---- a/pkgs/development/libraries/abseil-cpp/202301.nix
-+++ b/pkgs/development/libraries/abseil-cpp/202301.nix
-@@ -32,6 +32,10 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index b7bec7e8930c..7ccd82fa5813 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -60,6 +60,7 @@
+ , vulkanLayers ? lib.optionals (!stdenv.isDarwin) [ "device-select" "overlay" "intel-nullhw" ] # No Vulkan support on Darwin
+ , OpenGL, Xplugin
+ , withValgrind ? lib.meta.availableOn stdenv.hostPlatform valgrind-light && !valgrind-light.meta.broken, valgrind-light
++, withLibunwind ? !stdenv.hostPlatform.isMusl
+ , enableGalliumNine ? stdenv.isLinux
+ , enableOSMesa ? stdenv.isLinux
+ , enableOpenCL ? stdenv.isLinux && stdenv.isx86_64
+@@ -198,6 +199,8 @@ self = stdenv.mkDerivation {
+     # meson auto_features enables these features, but we do not want them
+     "-Dandroid-libbacktrace=disabled"
  
-   buildInputs = [ gtest ];
++    (lib.mesonEnable "valgrind" withValgrind)
++    (lib.mesonEnable "libunwind" withLibunwind)
+   ] ++ lib.optionals stdenv.isLinux [
+     "-Dglvnd=true"
  
-+  patches = [
-+    ./fix-ppc-musl.patch
-+  ];
-+
-   meta = with lib; {
-     description = "An open-source collection of C++ code designed to augment the C++ standard library";
-     homepage = "https://abseil.io/";
-diff --git a/pkgs/development/libraries/abseil-cpp/fix-ppc-musl.patch b/pkgs/development/libraries/abseil-cpp/fix-ppc-musl.patch
-new file mode 100644
-index 000000000000..14a84d3e1170
---- /dev/null
-+++ b/pkgs/development/libraries/abseil-cpp/fix-ppc-musl.patch
-@@ -0,0 +1,15 @@
-+diff --git a/absl/base/internal/unscaledcycleclock_config.h b/absl/base/internal/unscaledcycleclock_config.h
-+index 24b324ac..278131c6 100644
-+--- a/absl/base/internal/unscaledcycleclock_config.h
-++++ b/absl/base/internal/unscaledcycleclock_config.h
-+@@ -21,7 +21,8 @@
-+ 
-+ // The following platforms have an implementation of a hardware counter.
-+ #if defined(__i386__) || defined(__x86_64__) || defined(__aarch64__) || \
-+-    defined(__powerpc__) || defined(__ppc__) || defined(__riscv) ||     \
-++    ((defined(__powerpc__) || defined(__ppc__)) && (defined(__GLIBC) || defined(_AIX) || defined(__FreeBSD__))) || \
-++    defined(__riscv) ||     \
-+     defined(_M_IX86) || (defined(_M_X64) && !defined(_M_ARM64EC))
-+ #define ABSL_HAVE_UNSCALED_CYCLECLOCK_IMPLEMENTATION 1
-+ #else
-+
+@@ -211,22 +214,20 @@ self = stdenv.mkDerivation {
+     # Rusticl, new OpenCL frontend
+     "-Dgallium-rusticl=true" "-Drust_std=2021"
+     "-Dclang-libdir=${llvmPackages.clang-unwrapped.lib}/lib"
+-  ]  ++ lib.optionals (!withValgrind) [
+-    "-Dvalgrind=disabled"
+-  ] ++ lib.optional enablePatentEncumberedCodecs
+-    "-Dvideo-codecs=h264dec,h264enc,h265dec,h265enc,vc1dec"
+-  ++ lib.optional (vulkanLayers != []) "-D vulkan-layers=${builtins.concatStringsSep "," vulkanLayers}";
++  ] ++ lib.optional enablePatentEncumberedCodecs "-Dvideo-codecs=h264dec,h264enc,h265dec,h265enc,vc1dec"
++    ++ lib.optional (vulkanLayers != []) "-D vulkan-layers=${builtins.concatStringsSep "," vulkanLayers}";
+ 
+   buildInputs = with xorg; [
+     expat llvmPackages.libllvm libglvnd xorgproto
+     libX11 libXext libxcb libXt libXfixes libxshmfence libXrandr
+     libffi libvdpau libelf libXvMC
+     libpthreadstubs openssl /*or another sha1 provider*/
+-    zstd libunwind
++    zstd
+   ] ++ lib.optionals haveWayland [ wayland wayland-protocols ]
+     ++ lib.optionals stdenv.isLinux [ libomxil-bellagio libva-minimal udev lm_sensors ]
+     ++ lib.optionals enableOpenCL [ libclc llvmPackages.clang llvmPackages.clang-unwrapped rustc rust-bindgen' spirv-llvm-translator' ]
+     ++ lib.optional withValgrind valgrind-light
++    ++ lib.optional withLibunwind libunwind
+     ++ lib.optional haveZink vulkan-loader
+     ++ lib.optional haveDozen directx-headers;
+ 
