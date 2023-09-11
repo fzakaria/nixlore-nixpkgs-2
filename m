@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.memcache: init at 8.2
-Date: Mon, 11 Sep 2023 18:27:13 +0000
-Message-ID: <254537.r1620579305@nixpkgs.nixlore.dev>
-In-Reply-To: <254537@nixpkgs.nixlore.dev>
-References: <254537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] treewide: migrate packages to by-name hierarchy
+Date: Mon, 11 Sep 2023 18:27:34 +0000
+Message-ID: <254417.c1714379478@nixpkgs.nixlore.dev>
+In-Reply-To: <254417@nixpkgs.nixlore.dev>
+References: <254417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254537#pullrequestreview-1620579305
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254417#issuecomment-1714379478
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is an opportunity to review my own code and not lose some tracks. I have found some packages that should be removed and others needing more attention, like [TLOE](https://github.com/NixOS/nixpkgs/pull/254584).
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Also there is no problem in some manual intervention.
