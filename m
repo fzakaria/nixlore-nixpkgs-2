@@ -1,17 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pgsql-http: init at 1.6.0
-Date: Mon, 11 Sep 2023 00:36:30 +0000
-Message-ID: <254326.r1618968638@nixpkgs.nixlore.dev>
-In-Reply-To: <254326@nixpkgs.nixlore.dev>
-References: <254326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpg-tui: 0.9.6 -> 0.10.0
+Date: Mon, 11 Sep 2023 00:42:19 +0000
+Message-ID: <254461.r1618970445@nixpkgs.nixlore.dev>
+In-Reply-To: <254461@nixpkgs.nixlore.dev>
+References: <254461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254326#pullrequestreview-1618968638
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254461#pullrequestreview-1618970445
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
