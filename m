@@ -1,18 +1,15 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "PhilT" <PhilT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: dbus-daemon complains about unknown user "pulse" and unknown group "netdev"
-Date: Sun, 02 Apr 2023 10:03:37 +0000
-Message-ID: <109611.c1493285607@nixpkgs.nixlore.dev>
+Date: Mon, 11 Sep 2023 21:02:04 +0000
+Message-ID: <109611.c1714573953@nixpkgs.nixlore.dev>
 In-Reply-To: <109611@nixpkgs.nixlore.dev>
 References: <109611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109611#issuecomment-1493285607
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109611#issuecomment-1714573953
+X-GitHub-Login: PhilT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still valid for me, not sure if it's really an issue:
-```
-23.05.20230402.dirty (Stoat)
-```
+I get this too. I still have sound though. I wonder if it's due to Pipewire being enabled. I've not noticed any issues yet but I'm still setting up my system.
