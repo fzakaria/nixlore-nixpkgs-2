@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-edit: 0.12.1 -> 0.12.2
-Date: Mon, 11 Sep 2023 19:20:00 +0000
-Message-ID: <254613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-edit: 0.12.1 -> 0.12.2
+Date: Mon, 11 Sep 2023 19:20:01 +0000
+Message-ID: <254613.patch.7c12bfe29199@nixpkgs.nixlore.dev>
+In-Reply-To: <254613@nixpkgs.nixlore.dev>
+References: <254613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254613/commits/7c12bfe29199710dc262933df0a3653d215e4328
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,108 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/killercup/cargo-edit/compare/v0.12.1...v0.12.2
 
 Changelog: https://github.com/killercup/cargo-edit/blob/v0.12.2/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254613
-base-commit: bb446a19f77e8d1d0c5ada7069d21a001442fc73
+ .../tools/rust/cargo-edit/Cargo.lock          | 30 ++++++++++++-------
+ .../tools/rust/cargo-edit/default.nix         |  4 +--
+ 2 files changed, 22 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-edit/Cargo.lock b/pkgs/development/tools/rust/cargo-edit/Cargo.lock
+index 86da7d6071e9..de3cfdf9786e 100644
+--- a/pkgs/development/tools/rust/cargo-edit/Cargo.lock
++++ b/pkgs/development/tools/rust/cargo-edit/Cargo.lock
+@@ -48,9 +48,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "anstyle"
+-version = "1.0.2"
++version = "1.0.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "15c4c2c83f81532e5845a733998b6971faca23490340a418e9b72a3ec9de12ea"
++checksum = "b84bf0a05bbb2a83e5eb6fa36bb6e87baa08193c35ff52bbf6b38d8af2890e46"
+ 
+ [[package]]
+ name = "anstyle-parse"
+@@ -218,7 +218,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "cargo-edit"
+-version = "0.12.1"
++version = "0.12.2"
+ dependencies = [
+  "anyhow",
+  "assert_cmd",
+@@ -227,6 +227,7 @@ dependencies = [
+  "cargo-test-support",
+  "cargo_metadata",
+  "clap",
++ "clap-cargo",
+  "concolor-control",
+  "crates-index",
+  "dunce",
+@@ -347,20 +348,29 @@ checksum = "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd"
+ 
+ [[package]]
+ name = "clap"
+-version = "4.4.0"
++version = "4.4.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1d5f1946157a96594eb2d2c10eb7ad9a2b27518cb3000209dec700c35df9197d"
++checksum = "6a13b88d2c62ff462f88e4a121f17a82c1af05693a2f192b5c38d14de73c19f6"
+ dependencies = [
+  "clap_builder",
+  "clap_derive",
+- "once_cell",
++]
++
++[[package]]
++name = "clap-cargo"
++version = "0.12.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "383f21342a464d4af96e9a4cad22a0b4f2880d4a5b3bbf5c9654dd1d9a224ee4"
++dependencies = [
++ "anstyle",
++ "clap",
+ ]
+ 
+ [[package]]
+ name = "clap_builder"
+-version = "4.4.0"
++version = "4.4.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "78116e32a042dd73c2901f0dc30790d20ff3447f3e3472fad359e8c3d282bcd6"
++checksum = "2bb9faaa7c2ef94b2743a21f5a29e6f0010dff4caa69ac8e9d6cf8b6fa74da08"
+ dependencies = [
+  "anstream 0.5.0",
+  "anstyle",
+@@ -371,9 +381,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "clap_derive"
+-version = "4.4.0"
++version = "4.4.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c9fd1a5729c4548118d7d70ff234a44868d00489a4b6597b0b020918a0e91a1a"
++checksum = "0862016ff20d69b84ef8247369fabf5c008a7417002411897d40ee1f4532b873"
+ dependencies = [
+  "heck",
+  "proc-macro2",
+diff --git a/pkgs/development/tools/rust/cargo-edit/default.nix b/pkgs/development/tools/rust/cargo-edit/default.nix
+index da19ac8c9d20..26d8bc1aa172 100644
+--- a/pkgs/development/tools/rust/cargo-edit/default.nix
++++ b/pkgs/development/tools/rust/cargo-edit/default.nix
+@@ -10,13 +10,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-edit";
+-  version = "0.12.1";
++  version = "0.12.2";
+ 
+   src = fetchFromGitHub {
+     owner = "killercup";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-YKWJR3JgvLd43BpGHrmG3eFj9eRhwGm2e5sfrHdF90U=";
++    hash = "sha256-tMYuhUb1e/wTMZGwrAa3bz3INAld/ZtQzJqpeG0w/G8=";
+   };
+ 
+   cargoLock = {
