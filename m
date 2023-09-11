@@ -1,26 +1,42 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rimgo: init at 1.2.0 & module
-Date: Mon, 11 Sep 2023 13:13:08 +0000
-Message-ID: <253548.rc1321531897@nixpkgs.nixlore.dev>
-In-Reply-To: <253548.rc1320757223@nixpkgs.nixlore.dev>
-References: <253548@nixpkgs.nixlore.dev> <253548.rc1320757223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.natasha: init at 1.6.0
+Date: Mon, 11 Sep 2023 13:21:55 +0000
+Message-ID: <253417.c1713870625@nixpkgs.nixlore.dev>
+In-Reply-To: <253417@nixpkgs.nixlore.dev>
+References: <253417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253548#discussion_r1321531897
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253417#issuecomment-1713870625
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/rimgo/package.nix b/pkgs/by-name/ri/rimgo/package.nix
-> @@ -0,0 +1,28 @@
-> +{
-> +  lib,
-> +  fetchFromGitea,
-> +  buildGoModule,
-> +  tailwindcss,
-> +}:
-> +buildGoModule rec {
+Result of `nixpkgs-review pr 253417` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-i don't see the necessity for that in a 30 line long file
-indentation and syntax highlighting do the job
+  24 packages built:
+
+- python310Packages.ipymarkup
+- python310Packages.ipymarkup.dist
+- python310Packages.natasha
+- python310Packages.natasha.dist
+- python310Packages.navec
+- python310Packages.navec.dist
+- python310Packages.razdel
+- python310Packages.razdel.dist
+- python310Packages.slovnet
+- python310Packages.slovnet.dist
+- python310Packages.yagry
+- python310Packages.yagry.dist
+- python311Packages.ipymarkup
+- python311Packages.ipymarkup.dist
+- python311Packages.natasha
+- python311Packages.natasha.dist
+- python311Packages.navec
+- python311Packages.navec.dist
+- python311Packages.razdel
+- python311Packages.razdel.dist
+- python311Packages.slovnet
+- python311Packages.slovnet.dist
+- python311Packages.yagry
+- python311Packages.yagry.dist
