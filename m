@@ -1,39 +1,35 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mujs: fix darwin dylib
-Date: Mon, 11 Sep 2023 00:00:50 +0000
-Message-ID: <254467.patch.774d82f4aeca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "Fix mujs dylib on Darwin"
+Date: Mon, 11 Sep 2023 00:00:51 +0000
+Message-ID: <254467.patch.6dff8b86b8b4@nixpkgs.nixlore.dev>
 In-Reply-To: <254467@nixpkgs.nixlore.dev>
 References: <254467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254467/commits/774d82f4aeca919dc13e6994e3e6227b86ad398e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254467/commits/6dff8b86b8b4d82baaad20d3b408a490259a6311
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/mujs/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+mujs already fixes its dylib.
 
-diff --git a/pkgs/development/interpreters/mujs/default.nix b/pkgs/development/interpreters/mujs/default.nix
-index f937a71fbd47..9b9c21f86b6f 100644
---- a/pkgs/development/interpreters/mujs/default.nix
-+++ b/pkgs/development/interpreters/mujs/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchurl
-+, fixDarwinDylibNames
- , readline
- , gitUpdater
- }:
-@@ -16,6 +17,8 @@ stdenv.mkDerivation rec {
+This reverts commit a1abee0758440a5ba542f1f1466792b6b78a5739.
+---
+ pkgs/applications/video/mpv/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+index afc0733458d9..057b9874162a 100644
+--- a/pkgs/applications/video/mpv/default.nix
++++ b/pkgs/applications/video/mpv/default.nix
+@@ -225,9 +225,6 @@ in stdenv'.mkDerivation (finalAttrs: {
+   # See the explanation in addOpenGLRunpath.
+   postFixup = lib.optionalString stdenv.isLinux ''
+     addOpenGLRunpath $out/bin/mpv
+-  '' + lib.optionalString (stdenv.isDarwin && javascriptSupport) ''
+-    ${stdenv.cc.targetPrefix}install_name_tool -change "build/release/libmujs.dylib" \
+-      "${mujs}/lib/libmujs.dylib" $out/bin/mpv
+   '';
  
-   buildInputs = [ readline ];
- 
-+  nativeBuildInputs = lib.optionals stdenv.isDarwin [ fixDarwinDylibNames ];
-+
-   makeFlags = [ "prefix=$(out)" ];
- 
-   installFlags = [ "install-shared" ];
+   passthru = {
