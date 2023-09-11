@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pipenv-poetry-migrate: 0.4.0 -> 0.5.0
-Date: Mon, 11 Sep 2023 13:57:17 +0000
-Message-ID: <254562.patch.b10dd4e62b11@nixpkgs.nixlore.dev>
-In-Reply-To: <254562@nixpkgs.nixlore.dev>
-References: <254562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add vilsol, telepresence2: 2.6.4 -> 2.15.1
+Date: Mon, 11 Sep 2023 14:03:02 +0000
+Message-ID: <254561.c1713955047@nixpkgs.nixlore.dev>
+In-Reply-To: <254561@nixpkgs.nixlore.dev>
+References: <254561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254562/commits/b10dd4e62b110eacf607aca2b53d957cc2e65997
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254561#issuecomment-1713955047
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pipenv-poetry-migrate/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix b/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
-index f48ffb81e586..a003c2bf464f 100644
---- a/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
-+++ b/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pipenv-poetry-migrate";
--  version = "0.4.0";
-+  version = "0.5.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "yhino";
-     repo = "pipenv-poetry-migrate";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-QNp+KYOJIKV1fROmIhnWgDXFU8CymXkS2p90bOEPeoQ=";
-+    hash = "sha256-z5pBkB5J8FnuebMW4bPpk0cT2nd5bH/4PBR12g0lEQw=";
-   };
- 
-   nativeBuildInputs = [
+why is this not being built from source anymore?
