@@ -1,27 +1,15 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages: unbreak posix-api
-Date: Mon, 11 Sep 2023 15:04:42 +0000
-Message-ID: <249745.rc1321695606@nixpkgs.nixlore.dev>
-In-Reply-To: <249745.rc1320549621@nixpkgs.nixlore.dev>
-References: <249745@nixpkgs.nixlore.dev> <249745.rc1320549621@nixpkgs.nixlore.dev>
+Date: Mon, 11 Sep 2023 15:04:50 +0000
+Message-ID: <249745.closed.1694444690@nixpkgs.nixlore.dev>
+In-Reply-To: <249745@nixpkgs.nixlore.dev>
+References: <249745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249745#discussion_r1321695606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249745
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2738,9 +2738,12 @@ self: super: {
-> [...]
-> -  # raehik has a fix pending: https://github.com/andrewthad/posix-api/pull/14
-> -  posix-api = dontCheck super.posix-api;
-> +  posix-api = super.posix-api.overrideScope (lself: lsuper: {
-> +    primitive-unlifted = lself.primitive-unlifted_2_1_0_0;
-> +
-> +    # need new run-st because old requires primitive-unlifted <0.2
-> +    run-st = lself.run-st_0_1_3_2;
-> +  });
-
-Okay, let's go ahead and close this, and we can reopen if someone ends up wanting to use `posix-api`.
+Closed without merging.
