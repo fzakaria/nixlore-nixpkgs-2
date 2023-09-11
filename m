@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault: 1.14.1 -> 1.14.2
-Date: Mon, 11 Sep 2023 20:38:35 +0000
-Message-ID: <253783.c1714545007@nixpkgs.nixlore.dev>
-In-Reply-To: <253783@nixpkgs.nixlore.dev>
-References: <253783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-09-07
+Date: Mon, 11 Sep 2023 21:59:35 +0000
+Message-ID: <253854.c1714642831@nixpkgs.nixlore.dev>
+In-Reply-To: <253854@nixpkgs.nixlore.dev>
+References: <253854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253783#issuecomment-1714545007
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854#issuecomment-1714642831
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, the vendorHash apparently isn't reproducible on darwin (seen on ofBorg as well), which causes failures on all platforms on Hydra, due to the way that fixed-output derivations get cached: https://hydra.nixos.org/build/234771009
+Should I force-push my staging-next over that one?
