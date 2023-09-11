@@ -1,33 +1,17 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdf5: switch to cmake build
-Date: Mon, 11 Sep 2023 08:51:46 +0000
-Message-ID: <254028.c1713453481@nixpkgs.nixlore.dev>
-In-Reply-To: <254028@nixpkgs.nixlore.dev>
-References: <254028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gossip: init at unstable-2023-09-07 WIP
+Date: Mon, 11 Sep 2023 09:10:04 +0000
+Message-ID: <253717.c1713483253@nixpkgs.nixlore.dev>
+In-Reply-To: <253717@nixpkgs.nixlore.dev>
+References: <253717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254028#issuecomment-1713453481
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253717#issuecomment-1713483253
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> what were the downstream failures you saw? I'll see if I can get those working.
+I took the liberty to push two patches to this PR which fix the build on linux for me. @totoroot please have a look!
 
-Most packages fail with this:
-
-```
-CMake Error in opencv_contrib/hdf/CMakeLists.txt:
-  Imported target "hdf5-shared" includes non-existent path
-
-    "/nix/store/m17gmgz93igbyi1igyn2475n36c7vzj6-hdf5-1.14.2/include"
-
-  in its INTERFACE_INCLUDE_DIRECTORIES.  Possible reasons include:
-
-  * The path was deleted, renamed, or moved to another location.
-
-  * An install or uninstall procedure did not complete successfully.
-
-  * The installation package was faulty and references files it does not
-  provide.
-```
+It is not 0.7.0 anymore though, but latest master (as of the date of the commit). We might go on from there...
