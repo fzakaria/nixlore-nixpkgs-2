@@ -1,33 +1,15 @@
-From: "devvythelopper" <devvythelopper@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: localectl cannot find keyboard mapping list
-Date: Mon, 11 Sep 2023 08:34:29 +0000
-Message-ID: <254523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "[Backport release-23.05] linux: fix hash for 6.5.2"
+Date: Mon, 11 Sep 2023 08:52:38 +0000
+Message-ID: <254479.c1713454809@nixpkgs.nixlore.dev>
+In-Reply-To: <254479@nixpkgs.nixlore.dev>
+References: <254479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254523
-X-GitHub-Login: devvythelopper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254479#issuecomment-1713454809
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-
-When executing `localectl list-x11-keymap-layouts` one gets the error `Failed to open keyboard mapping list. No such file or directory`
-
-### Expected behavior
-
-getting the list of keyboard layouts
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.43, NixOS, 23.05 (Stoat), 23.05.git.011567f3543`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/254523
+Can we put reasons for reverts in the commit message, please?
