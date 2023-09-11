@@ -1,25 +1,41 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_testing: 6.5-rc7 -> 6.6-rc1
-Date: Mon, 11 Sep 2023 12:43:21 +0000
-Message-ID: <254551.c1713803602@nixpkgs.nixlore.dev>
-In-Reply-To: <254551@nixpkgs.nixlore.dev>
-References: <254551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] open-interpreter: init at 0.1.2
+Date: Mon, 11 Sep 2023 12:49:23 +0000
+Message-ID: <254431.c1713813147@nixpkgs.nixlore.dev>
+In-Reply-To: <254431@nixpkgs.nixlore.dev>
+References: <254431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254551#issuecomment-1713803602
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254431#issuecomment-1713813147
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing log output with `NIX_DEBUG=6`:
-```console
+Does `open-interpreter` work as expected?
+It seems to crash in my environment.
+```
+A new version is available. Please run 'pip install --upgrade open-interpreter'.
 
-linux>   DEPMOD  /nix/store/mf0yr135ciw9klbbhrpzjz7qvdij9z20-linux-6.6-rc1/lib/modules/6.6.0-rc1
-linux> ++++ unlink /nix/store/mf0yr135ciw9klbbhrpzjz7qvdij9z20-linux-6.6-rc1/lib/modules/6.6.0-rc1/build
-linux> ++++ unlink /nix/store/mf0yr135ciw9klbbhrpzjz7qvdij9z20-linux-6.6-rc1/lib/modules/6.6.0-rc1/source
-linux> unlink: cannot unlink '/nix/store/mf0yr135ciw9klbbhrpzjz7qvdij9z20-linux-6.6-rc1/lib/modules/6.6.0-rc1/source': No such file or directory
-linux> /nix/store/7cni7ndy2pm18ysl5znq6znb30sxp156-stdenv-linux/setup: line 144: pop_var_context: head of shell_variables not a function context
-linux> + exitHandler
-linux> + exitCode=1
+▌ Model set to GPT-4
+
+Open Interpreter will require approval before running code. Use interpreter -y to bypass this.
+
+Press CTRL-C to exit.
+
+> test
+
+
+Traceback (most recent call last):
+  File "/nix/store/f0fcikqz9nac8vbrr37l1lgqrr2hjk8i-open-interpreter-0.1.2/bin/.interpreter-wrapped", line 9, in <module>
+    sys.exit(cli())
+  File "/nix/store/f0fcikqz9nac8vbrr37l1lgqrr2hjk8i-open-interpreter-0.1.2/lib/python3.10/site-packages/interpreter/interpreter.py", line 131, in cli
+    cli(self)
+  File "/nix/store/f0fcikqz9nac8vbrr37l1lgqrr2hjk8i-open-interpreter-0.1.2/lib/python3.10/site-packages/interpreter/cli.py", line 207, in cli
+    interpreter.chat()
+  File "/nix/store/f0fcikqz9nac8vbrr37l1lgqrr2hjk8i-open-interpreter-0.1.2/lib/python3.10/site-packages/interpreter/interpreter.py", line 287, in chat
+    self.respond()
+  File "/nix/store/f0fcikqz9nac8vbrr37l1lgqrr2hjk8i-open-interpreter-0.1.2/lib/python3.10/site-packages/interpreter/interpreter.py", line 722, in respond
+    if chunk["choices"][0]["finish_reason"] or llama_function_call_finished:
+KeyError: 'finish_reason'
 ```
