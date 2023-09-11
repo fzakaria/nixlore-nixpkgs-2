@@ -1,27 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-interpreter: init at 0.1.2
-Date: Mon, 11 Sep 2023 12:39:05 +0000
-Message-ID: <254431.rc1321486937@nixpkgs.nixlore.dev>
-In-Reply-To: <254431.rc1321439442@nixpkgs.nixlore.dev>
-References: <254431@nixpkgs.nixlore.dev> <254431.rc1321439442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: fix darwin errors on macOS 13
+Date: Mon, 11 Sep 2023 12:40:37 +0000
+Message-ID: <254495.c1713799372@nixpkgs.nixlore.dev>
+In-Reply-To: <254495@nixpkgs.nixlore.dev>
+References: <254495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254431#discussion_r1321486937
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254495#issuecomment-1713799372
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tokentrim/default.nix b/pkgs/development/python-modules/tokentrim/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    poetry-core
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    tiktoken
-> +  ];
-> +
-
-indeed https://github.com/KillianLucas/tokentrim/blob/main/tests/test_tokentrim.py
+That looks better. I cannot test anything on Darwin but the reasoning sounds ok to me. can you put the reason, that you have written in the PR into the commit message itself? Then it would look good to me, at least formally.
