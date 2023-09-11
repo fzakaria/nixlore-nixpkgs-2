@@ -1,15 +1,30 @@
-From: "LotusIodid" <LotusIodid@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-mkswap mkswap binary not available
-Date: Mon, 11 Sep 2023 19:59:08 +0000
-Message-ID: <252991.c1714495666@nixpkgs.nixlore.dev>
-In-Reply-To: <252991@nixpkgs.nixlore.dev>
-References: <252991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iproute2: Dont hardcode gcc
+Date: Mon, 11 Sep 2023 21:53:48 +0000
+Message-ID: <252682.c1714636417@nixpkgs.nixlore.dev>
+In-Reply-To: <252682@nixpkgs.nixlore.dev>
+References: <252682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252991#issuecomment-1714495666
-X-GitHub-Login: LotusIodid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252682#issuecomment-1714636417
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that this issue is fixed in master.
+Seems to have broken cross:
+
+```
+aarch64-unknown-linux-gnu-gcc  -I../include -o maketable maketable.c -lm
+aarch64-unknown-linux-gnu-gcc  -I../include -o normal normal.c -lm
+aarch64-unknown-linux-gnu-gcc  -I../include -o pareto pareto.c -lm
+aarch64-unknown-linux-gnu-gcc  -I../include -o paretonormal paretonormal.c -lm
+./normal > normal.dist
+./pareto > pareto.dist
+/nix/store/vqvj60h076bhqj6977caz0pfxs6543nb-bash-5.2-p15/bin/bash: line 1: ./normal: cannot execute binary file: Exec format error
+make[1]: *** [Makefile:17: normal.dist] Error 126
+make[1]: *** Waiting for unfinished jobs....
+/nix/store/vqvj60h076bhqj6977caz0pfxs6543nb-bash-5.2-p15/bin/bash: line 1: ./pareto: cannot execute binary file: Exec format error
+make[1]: *** [Makefile:17: pareto.dist] Error 126
+make: *** [Makefile:76: all] Error 2
+```
