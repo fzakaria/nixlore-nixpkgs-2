@@ -1,17 +1,29 @@
-From: "god464" <god464@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.standard: init at 17.1.0
-Date: Mon, 11 Sep 2023 00:39:08 +0000
-Message-ID: <253625.rc1320898580@nixpkgs.nixlore.dev>
-In-Reply-To: <253625.rc1320753522@nixpkgs.nixlore.dev>
-References: <253625@nixpkgs.nixlore.dev> <253625.rc1320753522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] package the maintainer vim and lua updaters
+Date: Mon, 11 Sep 2023 00:49:52 +0000
+Message-ID: <253714.rc1320901167@nixpkgs.nixlore.dev>
+In-Reply-To: <253714.patch.901b21c555fa@nixpkgs.nixlore.dev>
+References: <253714@nixpkgs.nixlore.dev> <253714.patch.901b21c555fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253625#discussion_r1320898580
-X-GitHub-Login: god464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253714#discussion_r1320901167
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/standard/package-lock.json b/pkgs/development/tools/standard/package-lock.json
+> diff --git a/pkgs/applications/editors/vim/plugins/updater.nix b/pkgs/applications/editors/vim/plugins/updater.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +
+> +  pythonPath = [
+> +    python3Packages.gitpython
+> +  ];
+> +
+> +  dontUnpack = true;
+> +
+> +  env = lib.optionals updateTreesitter  { NVIM_TREESITTER = "${vimPlugins.nvim-treesitter}/lockfile.json"; };
 
-I don't have any good idea for this unless upstream is willing to provide `package-lock.json`.
+I don't think that would work, since that package would build before the vim plugins are updated, and this nvim-treesitter would be from before the update.
+
+Maybe we don't want this, and we should just wait for the nixpkgs CLI which would possibly make running maintainer scripts easier
