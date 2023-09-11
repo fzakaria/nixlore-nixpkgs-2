@@ -1,18 +1,15 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: llama-cpp-python
-Date: Sun, 10 Sep 2023 18:17:12 +0000
-Message-ID: <242792.c1712903621@nixpkgs.nixlore.dev>
-In-Reply-To: <242792@nixpkgs.nixlore.dev>
-References: <242792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maubot: init at 0.4.1
+Date: Mon, 11 Sep 2023 16:06:31 +0000
+Message-ID: <243047.c1714182708@nixpkgs.nixlore.dev>
+In-Reply-To: <243047@nixpkgs.nixlore.dev>
+References: <243047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242792#issuecomment-1712903621
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243047#issuecomment-1714182708
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I doubt llama-cpp-python will be interested in maintaining its own flake?
-But we can just put the flake anywhere of course :slightly_smiling_face: 
-https://gist.github.com/mausch/f525326eb70528f04b626fb9e01fcb58
-Just need https://github.com/NixOS/nixpkgs/pull/244564 to build the OpenAI-compatible server.
+@chayleaf are you willing to rebase to resolve conflicts? If so, I think this can be merged.
