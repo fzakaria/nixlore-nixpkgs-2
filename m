@@ -1,44 +1,33 @@
-From: "considerate" <considerate@users.noreply.github.com>
+From: "Viktor Kronvall" <viktor.kronvall@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker-tools: don't mount /proc into `proot`
-Date: Mon, 11 Sep 2023 07:05:47 +0000
-Message-ID: <254517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker-tools: don't mount /proc into `proot`
+Date: Mon, 11 Sep 2023 07:05:48 +0000
+Message-ID: <254517.patch.9410716a8165@nixpkgs.nixlore.dev>
+In-Reply-To: <254517@nixpkgs.nixlore.dev>
+References: <254517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254517/commits/9410716a81653fae4bc9a7e98133268ce1a427e5
 X-GitHub-Login: considerate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mounting /proc causes `tar` to fail with permission denied on multiple paths. Not mounting the directory makes the build not error. I don't know what the consequences of this are.
-
-Closes #251995
-
-## Description of changes
-
-This PR removes the mounting of `/proc` into the fake root provided by `proot` when `enableFakeChroot` is set.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Mounting /proc causes `tar` to fail with permission denied on
+multiple paths. Not mounting the directory makes the build not
+error. I don't know what the consequences of this is.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254517
-base-commit: a604b522be970c1c1d627908179e3ab229d82685
+ pkgs/build-support/docker/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 9f57804e957d..b61b731e0446 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -889,7 +889,6 @@ rec {
+         contentsList = if builtins.isList contents then contents else [ contents ];
+         bind-paths = builtins.toString (builtins.map (path: "--bind=${path}:${path}!") [
+           "/dev/"
+-          "/proc/"
+           "/sys/"
+           "${builtins.storeDir}/"
+           "$out/layer.tar"
