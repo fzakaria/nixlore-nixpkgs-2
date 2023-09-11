@@ -1,39 +1,40 @@
-From: "Jacob Moody" <moody@posixcafe.org>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] runelite: add updateScript
-Date: Mon, 11 Sep 2023 22:37:35 +0000
-Message-ID: <254634.patch.b4fc3f72d9c2@nixpkgs.nixlore.dev>
-In-Reply-To: <254634@nixpkgs.nixlore.dev>
-References: <254634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] influxdb2: fix build with rust 1.72.0
+Date: Mon, 11 Sep 2023 22:41:44 +0000
+Message-ID: <254635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254634/commits/b4fc3f72d9c26cfbe0a381e4de8f6662ae1f5c8a
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254635
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/runelite/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+#253877
 
-diff --git a/pkgs/games/runelite/default.nix b/pkgs/games/runelite/default.nix
-index e5a9b28b8bc1..a4963eb2a9d1 100644
---- a/pkgs/games/runelite/default.nix
-+++ b/pkgs/games/runelite/default.nix
-@@ -5,6 +5,7 @@
- , maven
- , jre
- , xorg
-+, gitUpdater
- }:
- 
- maven.buildMavenPackage rec {
-@@ -45,6 +46,8 @@ maven.buildMavenPackage rec {
-       --add-flags "-jar $out/share/RuneLite.jar"
-   '';
- 
-+  passthru.updateScript = gitUpdater { };
-+
-   meta = {
-     description = "Open source Old School RuneScape client";
-     homepage = "https://runelite.net/";
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254635
+base-commit: fc1239edf124b85e955d2516af081d58087d1d0c
