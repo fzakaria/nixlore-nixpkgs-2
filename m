@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.ansible-compat: 4.1.8 -> 4.1.10
-Date: Mon, 11 Sep 2023 11:44:50 +0000
-Message-ID: <254543.patch.e2202c0494a1@nixpkgs.nixlore.dev>
-In-Reply-To: <254543@nixpkgs.nixlore.dev>
-References: <254543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Don't require ellipsis in NixOS module definitions.
+Date: Mon, 11 Sep 2023 11:47:33 +0000
+Message-ID: <254212.r1619804197@nixpkgs.nixlore.dev>
+In-Reply-To: <254212@nixpkgs.nixlore.dev>
+References: <254212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254543/commits/e2202c0494a1d706b846a7c21c9bb2548859c5ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254212#pullrequestreview-1619804197
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansible-compat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/ansible-compat/default.nix b/pkgs/development/python-modules/ansible-compat/default.nix
-index 479ff401a425..b6c88d2df162 100644
---- a/pkgs/development/python-modules/ansible-compat/default.nix
-+++ b/pkgs/development/python-modules/ansible-compat/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "ansible-compat";
--  version = "4.1.8";
-+  version = "4.1.10";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-9YE19dEj4I/bfhGEm4KUXhkA+MiZughZ1LQbJcdsqVU=";
-+    hash = "sha256-K+jHtRDS4V7tHp70QyCdZ9muyPQnAmuIk21FNf9Zhj0=";
-   };
- 
-   nativeBuildInputs = [
+> is a breaking change
+
+That's correct and I don't see the benefit of doing this.
+
+Even with more function reflection info, I don't believe we should do this.
+Reflection/introspection make programs divert from normal language semantics, so it should only be used as a last resort, such as to _avoid_ breaking changes and help users migrate their code. For example https://github.com/NixOS/nix/pull/8908/commits/e9e1897a63ecbcb589b31af3d8da1bef5dadc09d
+
+Even in these cases, users should be migrated off the weird behavior to something that fits within normal language semantics, e.g. with a deprecation warning.
