@@ -1,43 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python311Packages.zeroconf: 0.107.0 -> 0.108.0
-Date: Mon, 11 Sep 2023 19:29:35 +0000
-Message-ID: <254616.patch.955b42677bef@nixpkgs.nixlore.dev>
-In-Reply-To: <254616@nixpkgs.nixlore.dev>
-References: <254616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.flux-led: 1.0.2 -> 1.0.4
+Date: Mon, 11 Sep 2023 19:38:10 +0000
+Message-ID: <254604.c1714469577@nixpkgs.nixlore.dev>
+In-Reply-To: <254604@nixpkgs.nixlore.dev>
+References: <254604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254616/commits/955b42677beffc5cf086b7c612165a9e84492ec1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254604#issuecomment-1714469577
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jstasiak/python-zeroconf/compare/refs/tags/0.107.0...0.108.0
+Result of `nixpkgs-review pr 254604` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/python-zeroconf/python-zeroconf/releases/tag/0.108.0
----
- pkgs/development/python-modules/zeroconf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  12 packages built:
 
-diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
-index ec7ea720006c..5e31db44cfbb 100644
---- a/pkgs/development/python-modules/zeroconf/default.nix
-+++ b/pkgs/development/python-modules/zeroconf/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "zeroconf";
--  version = "0.107.0";
-+  version = "0.108.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "jstasiak";
-     repo = "python-zeroconf";
-     rev = "refs/tags/${version}";
--    hash = "sha256-nRu/Mb+6tnrEAp/vEIjzY2Wnib64ctmbdVdTBoiuIAY=";
-+    hash = "sha256-XwSWKuj8gRe4PO0GaV+C4C5plDX9vkDhMjmSx1TpINE=";
-   };
- 
-   nativeBuildInputs = [
+- home-assistant-component-tests.flux_led
+- home-assistant-component-tests.led_ble
+- ledfx
+- ledfx.dist
+- python310Packages.flux-led
+- python310Packages.flux-led.dist
+- python310Packages.led-ble
+- python310Packages.led-ble.dist
+- python311Packages.flux-led
+- python311Packages.flux-led.dist
+- python311Packages.led-ble
+- python311Packages.led-ble.dist
