@@ -1,21 +1,27 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/boot/kernel: include nvme kmod by default
-Date: Mon, 11 Sep 2023 05:08:48 +0000
-Message-ID: <254412.r1619131450@nixpkgs.nixlore.dev>
-In-Reply-To: <254412@nixpkgs.nixlore.dev>
-References: <254412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_21: install from distpack archive
+Date: Mon, 11 Sep 2023 05:22:21 +0000
+Message-ID: <254497.rc1321005542@nixpkgs.nixlore.dev>
+In-Reply-To: <254497.patch.f1bdc0ad0a98@nixpkgs.nixlore.dev>
+References: <254497@nixpkgs.nixlore.dev> <254497.patch.f1bdc0ad0a98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254412#pullrequestreview-1619131450
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254497#discussion_r1321005542
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/go/1.21.nix b/pkgs/development/compilers/go/1.21.nix
+> @@ -132,34 +131,24 @@ stdenv.mkDerivation rec {
+> [...]
+> -    mkdir -p $out/bin
+> -    ln -s $GOROOT_FINAL/bin/* $out/bin
+> +
+> +    mkdir -p $out/{share,bin}
+> +    tar -C $out/share -x -z -f "pkg/distpack/$(sed 1q VERSION).$GOOS-$GOARCH.tar.gz"
+> +    ln -s $out/share/go/bin/* $out/bin
+> +
+> +    cp -a pkg/distpack $dist
 
-That's the same change as I had to do when moving my SATA based setup to an NVME based setup.
-
-Something more of an observation on the side: the comment above in this file indicates that everyone would be generating config based on the nixos installer. However, when upgrading systems (and I think we can expect more SAS/SATA -> nvme moves in the future) with existing configs this can easily create unintuitive breakage. It took me an hour to figure out what was wrong on my system because systemd just ends up in a bad place and doesn't even give you an emergency shell easily. I've also talked to others at Nixcon that experiened the same upgrade issue.
-
-Reviewed-by: ctheune <ctheune@users.noreply.github.com>
+Why is `pkg/distpack` being packaged as well?
