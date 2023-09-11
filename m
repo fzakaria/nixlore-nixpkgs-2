@@ -1,134 +1,96 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Yva1n" <Yva1n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oranda: 0.3.1 -> 0.4.0
-Date: Mon, 11 Sep 2023 19:48:41 +0000
-Message-ID: <254618.patch.da8348f1869f@nixpkgs.nixlore.dev>
-In-Reply-To: <254618@nixpkgs.nixlore.dev>
-References: <254618@nixpkgs.nixlore.dev>
+Subject: Build failure: services.networking.websockify ask for Python 2.7 even if it doesn't support it
+Date: Mon, 11 Sep 2023 19:49:30 +0000
+Message-ID: <254619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254618/commits/da8348f1869f07bbb053b7e5731afa27d8088e8c
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254619
+X-GitHub-Login: Yva1n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/axodotdev/oranda/compare/v0.3.1...v0.4.0
+### Steps To Reproduce
 
-Changelog: https://github.com/axodotdev/oranda/blob/v0.4.0/CHANGELOG.md
+Steps to reproduce the behavior:
+1. Adding this code to configuration.nix :
+```nix
+services.networking.websockify = {
+  enable = true;
+  sslCert = "/https-cert.pem"; # i've my own cert
+  sslKey = "/https-key.pem";
+  portMap = {
+    "5959" = 5900;
+  };
+};
+```
+2. Use the command **sudo nixos-rebuild switch**
+  It's asking to use 2.7 for websockify (insecure)
+3. After adding it and rebuild, websockify refuse by telling that it doesn't support 2.7 :-/
+4. After checking in https://search.nixos.org/packages, it seems like this package require Python 3.11 or 3.10 (I do have it on my machine).
+
+### Build log
+2.
+```
+building Nix...
+building the system configuration...
+error: Package ‘python-2.7.18.6’ in /nix/store/wm9jglj7pz881p7wxzv1a0hmbsjql0nc-nixos-23.05/nixos/pkgs/development/interpreters/python/cpython/2.7/default.nix:330 is marked as insecure, refusing to evaluate.
+
+# then recommend to add python 2.7 as insecure by different ways
+```
+3.
+```
+building Nix...
+building the system configuration...
+error: websockify-0.11.0 not supported for interpreter python2.7
+(use '--show-trace' to show detailed location information)
+```
+### Additional context
+
+using this tuto to access VM from Browser : https://nixos.wiki/wiki/Libvirt#Accessing_QEMU_VMs_through_Webbrowser
+
+I've searched for were was the 2.7 marked, but couldn't find it.
+
+### Notify maintainers
+
+@fabaff (based on https://github.com/NixOS/nixpkgs/pull/220880)
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+these 11 paths will be fetched (53.19 MiB download, 241.63 MiB unpacked):
+  /nix/store/2jgnizza14z2mz2jfm098gbvvl4aysil-binutils-2.40-lib
+  /nix/store/b634rxg4s74sj9ac6dijy8v6ssfrf390-gmp-6.2.1
+  /nix/store/b7hvml0m3qmqraz1022fwvyyg6fc1vdy-gcc-12.2.0
+  /nix/store/cwl4ylj9rps9alf2z51s8l32ivvc50yv-isl-0.20
+  /nix/store/gqs234r2zdmlxvs6jzk8w70v68mxd62f-libmpc-1.3.1
+  /nix/store/kv3p3lh74azm5z1s97xp08p6x35zq9qd-expand-response-params
+  /nix/store/lcf37pgp3rgww67v9x2990hbfwx96c1w-gcc-wrapper-12.2.0
+  /nix/store/lp72fysfjmrid1zsgk4k43lg3smycgn7-mpfr-4.2.0
+  /nix/store/qnjzh4b0zgdkpb9x3r3h3bnc3rhdysbx-binutils-wrapper-2.40
+  /nix/store/vfdg65hiv4bwls48588msw8la7452w2q-stdenv-linux
+  /nix/store/zkjq96ik8cbv6ijh1lylnkk2bni9qvas-binutils-2.40
+copying path '/nix/store/kv3p3lh74azm5z1s97xp08p6x35zq9qd-expand-response-params' from 'https://cache.nixos.org'...
+copying path '/nix/store/b634rxg4s74sj9ac6dijy8v6ssfrf390-gmp-6.2.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/2jgnizza14z2mz2jfm098gbvvl4aysil-binutils-2.40-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/lp72fysfjmrid1zsgk4k43lg3smycgn7-mpfr-4.2.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/cwl4ylj9rps9alf2z51s8l32ivvc50yv-isl-0.20' from 'https://cache.nixos.org'...
+copying path '/nix/store/zkjq96ik8cbv6ijh1lylnkk2bni9qvas-binutils-2.40' from 'https://cache.nixos.org'...
+copying path '/nix/store/gqs234r2zdmlxvs6jzk8w70v68mxd62f-libmpc-1.3.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/b7hvml0m3qmqraz1022fwvyyg6fc1vdy-gcc-12.2.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/qnjzh4b0zgdkpb9x3r3h3bnc3rhdysbx-binutils-wrapper-2.40' from 'https://cache.nixos.org'...
+copying path '/nix/store/lcf37pgp3rgww67v9x2990hbfwx96c1w-gcc-wrapper-12.2.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/vfdg65hiv4bwls48588msw8la7452w2q-stdenv-linux' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.51, NixOS, 23.05 (Stoat), 23.05.3376.4c8cf44c5b94`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/applications/misc/oranda/default.nix    | 18 +++----
- pkgs/applications/misc/oranda/tailwind.patch | 52 --------------------
- 2 files changed, 6 insertions(+), 64 deletions(-)
- delete mode 100644 pkgs/applications/misc/oranda/tailwind.patch
-
-diff --git a/pkgs/applications/misc/oranda/default.nix b/pkgs/applications/misc/oranda/default.nix
-index 1471afed1d66..ec449c12c376 100644
---- a/pkgs/applications/misc/oranda/default.nix
-+++ b/pkgs/applications/misc/oranda/default.nix
-@@ -2,34 +2,28 @@
- , rustPlatform
- , fetchFromGitHub
- , pkg-config
-+, tailwindcss
- , oniguruma
- , stdenv
- , darwin
--, tailwindcss
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "oranda";
--  version = "0.3.1";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "axodotdev";
-     repo = "oranda";
-     rev = "v${version}";
--    hash = "sha256-v/4FPDww142V5mx+pHhaHkDiIUN70dwei8mTeZELztc=";
-+    hash = "sha256-PHaqWKsZyNZnEAzEWMzJK6MD0b4O6pkYQG403ONIj0w=";
-   };
- 
--  cargoHash = "sha256-Q5EY9PB50DxFXFTPiv3RktI37b2TCDqLVNISxixnspY=";
--
--  patches = [
--    # oranda-generate-css which is used in the build script tries to download
--    # tailwindcss from the internet, so we have to patch it to use the
--    # tailwindcss from nixpkgs
--    ./tailwind.patch
--  ];
-+  cargoHash = "sha256-zV7vG1mcgVusWCa4jKNLD+SqzReLZQRotk6nvzPYCU4=";
- 
-   nativeBuildInputs = [
-     pkg-config
-+    tailwindcss
-   ];
- 
-   buildInputs = [
-@@ -46,7 +40,7 @@ rustPlatform.buildRustPackage rec {
- 
-   env = {
-     RUSTONIG_SYSTEM_LIBONIG = true;
--    TAILWINDCSS = lib.getExe tailwindcss;
-+    ORANDA_USE_TAILWIND_BINARY = true;
-   } // lib.optionalAttrs stdenv.isDarwin {
-     # without this, tailwindcss fails with OpenSSL configuration error
-     OPENSSL_CONF = "";
-diff --git a/pkgs/applications/misc/oranda/tailwind.patch b/pkgs/applications/misc/oranda/tailwind.patch
-deleted file mode 100644
-index 6a1ffb3c959f..000000000000
---- a/pkgs/applications/misc/oranda/tailwind.patch
-+++ /dev/null
-@@ -1,52 +0,0 @@
----- a/generate-css/src/lib.rs
--+++ b/generate-css/src/lib.rs
--@@ -28,48 +28,7 @@ pub fn default_css_output_dir() -> Utf8PathBuf {
-- }
-- 
-- pub fn build_css(dist_dir: &Utf8Path) -> Result<()> {
---    // Fetch our cache dir
---    let project_dir = ProjectDirs::from("dev", "axo", "oranda")
---        .expect("Unable to create cache dir for downloading Tailwind!");
---    let cache_dir = project_dir.cache_dir();
---    // Figure out our target "double" (tailwind has weird naming around this)
---    let double = match (env::consts::OS, env::consts::ARCH) {
---        ("linux", "x86_64") => "linux-x64",
---        ("linux", "aarch64") => "linux-arm64",
---        ("linux", "arm") => "linux-armv7",
---        ("macos", "x86_64") => "macos-x64",
---        ("macos", "aarch64") => "macos-arm64",
---        ("windows", "x86_64") => "windows-x64.exe",
---        ("windows", "aarch64") => "windows-arm64.exe",
---        _ => "linux-x64",
---    };
---    let mut binary_path = Utf8PathBuf::from(cache_dir.display().to_string());
---    LocalAsset::create_dir_all(&binary_path)?;
---    binary_path.push(format!("tailwindcss-{double}"));
---    if !binary_path.exists() {
---        // Fetch the binary from GitHub if it doesn't exist
---        tracing::info!("Fetching Tailwind binary from GitHub release...");
---        let url = format!(
---			"https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss-{double}"
---		);
---        let handle = tokio::runtime::Handle::current();
---        let response = handle.block_on(reqwest::get(url))?;
---        let bytes = handle.block_on(response.bytes())?;
---        let file = LocalAsset::new(&binary_path, Vec::from(bytes))?;
---        file.write(
---            binary_path
---                .parent()
---                .expect("Tailwind binary path has no parent!?"),
---        )?;
---
---        // On non-Windows platforms, we need to mark the file as executable
---        #[cfg(target_family = "unix")]
---        {
---            use std::os::unix::prelude::PermissionsExt;
---            let user_execute = std::fs::Permissions::from_mode(0o755);
---            std::fs::set_permissions(&binary_path, user_execute)?;
---        }
---    }
--+    let binary_path = env!("TAILWINDCSS");
-- 
--     tracing::info!("Building oranda CSS using Tailwind...");
--     let css_src_path = manifest_dir().join(CSS_SRC_PATH);
+GitHub: https://github.com/NixOS/nixpkgs/issues/254619
