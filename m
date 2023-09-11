@@ -1,57 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esbuild-config: init at 1.0.1
-Date: Mon, 11 Sep 2023 00:13:50 +0000
-Message-ID: <254468.patch.728f977a2f9b@nixpkgs.nixlore.dev>
-In-Reply-To: <254468@nixpkgs.nixlore.dev>
-References: <254468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.pg_ivm: 1.5.1 -> 1.6
+Date: Mon, 11 Sep 2023 00:15:09 +0000
+Message-ID: <254469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254468/commits/728f977a2f9ba2976b72eefa1c2ef20f14107f90
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254469
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bpierre/esbuild-config
----
- pkgs/by-name/es/esbuild-config/package.nix | 31 ++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/es/esbuild-config/package.nix
+Diff: https://github.com/sraoss/pg_ivm/compare/v1.5.1...v1.6
 
-diff --git a/pkgs/by-name/es/esbuild-config/package.nix b/pkgs/by-name/es/esbuild-config/package.nix
-new file mode 100644
-index 000000000000..d68db5c89a47
---- /dev/null
-+++ b/pkgs/by-name/es/esbuild-config/package.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "esbuild-config";
-+  version = "1.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "bpierre";
-+    repo = "esbuild-config";
-+    rev = "v${version}";
-+    hash = "sha256-u3LgecKfgPSN5xMyqBjeAn4/XswM3iEGbZ+JGrVF1Co=";
-+  };
-+
-+  cargoHash = "sha256-Z7uYOjMNxsEmsEXDOIr1zIq4nCgHvHIqpRnRH037b8g=";
-+
-+  # Cargo.lock is outdated
-+  postConfigure = ''
-+    cargo metadata --offline
-+  '';
-+
-+  meta = with lib; {
-+    description = "Config files for esbuild";
-+    homepage = "https://github.com/bpierre/esbuild-config";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ figsoda ];
-+    mainProgram = "esbuild-config";
-+  };
-+}
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254469
+base-commit: d2031e8c2ed664b6101f3ba64200e6403273c1f3
