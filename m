@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.same_cdi: init at unstable-2023-02-28
-Date: Mon, 11 Sep 2023 19:40:35 +0000
-Message-ID: <253150.merged.1694461235@nixpkgs.nixlore.dev>
-In-Reply-To: <253150@nixpkgs.nixlore.dev>
-References: <253150@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_reason:_3.8.2_=E2=86=92_3.9.0?=
+Date: Mon, 11 Sep 2023 21:14:35 +0000
+Message-ID: <253309.merged.1694466875@nixpkgs.nixlore.dev>
+In-Reply-To: <253309@nixpkgs.nixlore.dev>
+References: <253309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253150
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253309
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75c77717f99600b0ad92dcb8c8c9c46bc70d6286.
+Merged into master as 804d0108a8ddfca27534ba696c058bc0fa5dd82a.
