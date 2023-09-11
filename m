@@ -1,15 +1,17 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rosenpass: init at 0.2.0
-Date: Sun, 10 Sep 2023 19:02:21 +0000
-Message-ID: <218422.c1712912287@nixpkgs.nixlore.dev>
+Date: Mon, 11 Sep 2023 06:23:27 +0000
+Message-ID: <218422.r1619205778@nixpkgs.nixlore.dev>
 In-Reply-To: <218422@nixpkgs.nixlore.dev>
 References: <218422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218422#issuecomment-1712912287
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218422#pullrequestreview-1619205778
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build rosenpass
+Approved.
+
+Reviewed-by: lorenzleutgeb <lorenzleutgeb@users.noreply.github.com>
