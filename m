@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-09-07
-Date: Mon, 11 Sep 2023 15:56:39 +0000
-Message-ID: <253854.c1714167068@nixpkgs.nixlore.dev>
-In-Reply-To: <253854@nixpkgs.nixlore.dev>
-References: <253854@nixpkgs.nixlore.dev>
+Subject: Re: `bootstrapFiles` should be updated periodically to avoid arcane bugs in stale binaries
+Date: Mon, 11 Sep 2023 16:01:42 +0000
+Message-ID: <253713.c1714175284@nixpkgs.nixlore.dev>
+In-Reply-To: <253713@nixpkgs.nixlore.dev>
+References: <253713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253854#issuecomment-1714167068
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253713#issuecomment-1714175284
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Again, solved on https://github.com/NixOS/nixpkgs/pull/254388
+cc @NixOS/nixos-release-managers and @vcunat
