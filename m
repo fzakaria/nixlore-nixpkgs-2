@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cherrytree: 0.99.56 -> 1.0.1
-Date: Tue, 12 Sep 2023 09:26:36 +0000
-Message-ID: <254709.patch.7dfc333726c9@nixpkgs.nixlore.dev>
-In-Reply-To: <254709@nixpkgs.nixlore.dev>
-References: <254709@nixpkgs.nixlore.dev>
+Subject: Package request: URL encoder/decoder CLI utility
+Date: Tue, 12 Sep 2023 09:31:22 +0000
+Message-ID: <254710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254709/commits/7dfc333726c9a41901b4c2cc81d5757a48d0bccb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254710
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/cherrytree/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/misc/cherrytree/default.nix b/pkgs/applications/misc/cherrytree/default.nix
-index 0abdb65ca03d..04c30deef773 100644
---- a/pkgs/applications/misc/cherrytree/default.nix
-+++ b/pkgs/applications/misc/cherrytree/default.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cherrytree";
--  version = "0.99.56";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "giuspen";
-     repo = "cherrytree";
-     rev = version;
--    hash = "sha256-kDbUn81YfSMAX7FKcw+nDSrsNvrhOX0+NmgZUYNqCqQ=";
-+    hash = "sha256-A/4OcsAOECgQnENj2l9BX713KHG+zk5cJE+yyHXw1TM=";
-   };
- 
-   nativeBuildInputs = [
+It would be useful to have a simple CLI utility to encode/decode URLs, with at least the features mentioned by various people in [this Stack Overflow Q&A session](https://stackoverflow.com/q/6250698/96588):
+
+- `urlencode` command which supports input at least via standard input (`echo foo | urlencode`), but ideally also via arguments (`urlencode [options] [--] foo`).
+- Ditto `urldecode` command, rather than having a `--decode` argument like [this tool](https://github.com/dead10ck/urlencode).
+- Should handle NUL in input and output.
+- Should have localisation support. That is, strings should be dealt with according to the `LC_CTYPE` locale at runtime.
+- Should allow controlling whether the space character should be encoded as `+` or `%20`.
+- Speed is not much of a concern. The vast majority of uses will probably be with strings shorter than 1,000 characters, and as long as that can be handled within a few millis that's good enough.
+
+If nobody knows of such a tool I *might* eventually have time to build it.
+
+**Metadata**
+
+N/A
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/254710
