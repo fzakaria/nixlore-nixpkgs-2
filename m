@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-rdme: init at 1.4.2
-Date: Tue, 12 Sep 2023 19:50:00 +0000
-Message-ID: <254590.merged.1694548200@nixpkgs.nixlore.dev>
-In-Reply-To: <254590@nixpkgs.nixlore.dev>
-References: <254590@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
+Date: Tue, 12 Sep 2023 19:52:39 +0000
+Message-ID: <254798.c1716330568@nixpkgs.nixlore.dev>
+In-Reply-To: <254798@nixpkgs.nixlore.dev>
+References: <254798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254590
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1716330568
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b91d20cce8de9ffa4ef824f2d0598e463ab7319e.
+https://github.com/electron/electron/releases/tag/v26.2.1 is now out
