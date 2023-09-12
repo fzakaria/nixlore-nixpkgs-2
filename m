@@ -1,38 +1,50 @@
 From: "Audrey Dutcher" <rhelmot@emotionlabs.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] Separate kernel debuginfo into separate output
-Date: Tue, 12 Sep 2023 18:29:47 +0000
-Message-ID: <254801.patch.a19305b4f9c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] remove TODOs
+Date: Tue, 12 Sep 2023 18:29:48 +0000
+Message-ID: <254801.patch.9d00d9a6094f@nixpkgs.nixlore.dev>
 In-Reply-To: <254801@nixpkgs.nixlore.dev>
 References: <254801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/a19305b4f9c8840c8b8598ec5e97394f3b21091f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/9d00d9a6094fc02dc4078f8bcd681473eaccfc8f
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/bsd/freebsd/sys.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/build-support/bintools-wrapper/default.nix   | 7 -------
+ pkgs/development/compilers/gcc/common/builder.nix | 2 +-
+ 2 files changed, 1 insertion(+), 8 deletions(-)
 
-diff --git a/pkgs/os-specific/bsd/freebsd/sys.nix b/pkgs/os-specific/bsd/freebsd/sys.nix
-index f13f3db295c7..fc42e2f0f1b6 100644
---- a/pkgs/os-specific/bsd/freebsd/sys.nix
-+++ b/pkgs/os-specific/bsd/freebsd/sys.nix
-@@ -44,7 +44,7 @@ mkDerivation (let
-     KMODDIR = "${builtins.placeholder "out"}/kernel";
-     DTBDIR = "${builtins.placeholder"out"}/dbt";
+diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+index 80f1ad7aa716..7ded134ac5ca 100644
+--- a/pkgs/build-support/bintools-wrapper/default.nix
++++ b/pkgs/build-support/bintools-wrapper/default.nix
+@@ -330,13 +330,6 @@ stdenv.mkDerivation {
+       echo "-arch ${targetPlatform.darwinArch}" >> $out/nix-support/libc-ldflags
+     ''
  
--    KERN_DEBUGDIR = "${builtins.placeholder "out"}/debug";
-+    KERN_DEBUGDIR = "${builtins.placeholder "debug"}/debug";
-     KERN_DEBUGDIR_KODIR = "${KERN_DEBUGDIR}/kernel";
-     KERN_DEBUGDIR_KMODDIR = "${KERN_DEBUGDIR}/kernel";
- 
-@@ -72,4 +72,6 @@ mkDerivation (let
-     preBuild = ''
-       cd ../compile/${cfg}
-     '';
-+
-+    outputs = ["out" "debug"];
-   })
+-    # TODO(@rhelmot) is this actually necessary?
+-    #+ optionalString (stdenv.targetPlatform.isFreeBSD) ''
+-    #  echo "-rpath ${libc_lib}/lib" >> $out/nix-support/libc-ldflags
+-    #  # TODO is this the right place to put this flag?
+-    #  echo "--allow-shlib-undefined" >> $out/nix-support/libc-ldflags
+-    #''
+-
+     ##
+     ## GNU specific extra strip flags
+     ##
+diff --git a/pkgs/development/compilers/gcc/common/builder.nix b/pkgs/development/compilers/gcc/common/builder.nix
+index 49949b1c24e6..f434d2cb40d8 100644
+--- a/pkgs/development/compilers/gcc/common/builder.nix
++++ b/pkgs/development/compilers/gcc/common/builder.nix
+@@ -290,7 +290,7 @@ originalAttrs: (stdenv.mkDerivation (finalAttrs: originalAttrs // {
+   # HACK: this is an extremely scorched-earth solution to a very strange problem
+   # references to the previous gcc seem to be retained in ALL shared objects
+   # not sure why this rpath is being included
+-  + lib.optionalString (stdenv.isFreeBSD && /* TODO(@rhelmot) */ (stdenv.name == "stdenv-freebsd" || stdenv.name == "stdenv-freebsd-boot-1")) ''
++  + lib.optionalString (stdenv.isFreeBSD) ''
+     PARENT_CC_HASH="$(echo "${lib.getLib stdenv.cc.cc}" | sed -n "s|^$NIX_STORE/\\([a-z0-9]\{32\}\\)-.*|\1|p")"
+     sed -i -e "s|$PARENT_CC_HASH|eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|g" $(find ''${!outputLib} -type f)
+   '';
