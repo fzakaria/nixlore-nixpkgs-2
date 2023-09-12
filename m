@@ -1,44 +1,45 @@
-From: "lasandell" <lasandell@users.noreply.github.com>
+From: "Luke Sandell" <lasandell@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cubicsdr: fix for liquid-dsp v1.50
-Date: Tue, 12 Sep 2023 01:36:01 +0000
-Message-ID: <254649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cubicsdr: fix for liquid-dsp v1.50
+Date: Tue, 12 Sep 2023 01:36:02 +0000
+Message-ID: <254649.patch.5ae8ce81fa9a@nixpkgs.nixlore.dev>
+In-Reply-To: <254649@nixpkgs.nixlore.dev>
+References: <254649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254649/commits/5ae8ce81fa9a921d400aea2ff30305b1e6c16968
 X-GitHub-Login: lasandell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pulling in a patch to fix CubicSDR to work with liquid-dsp v1.50, since there is not yet a release with this commit.
-
-The issue I was experiencing is when zooming in to the waterfall spectrum view beyond a certain level, the spectrum view stops working and turns a solid color:
-
-[cubicsdr.webm](https://github.com/NixOS/nixpkgs/assets/2034420/7e5ca848-98d8-4dee-b95b-c4c9c7237f5a)
-
-This may quite possibly also resolve the crash described in #219206, though I was unable to reproduce that myself.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254649
-base-commit: 2941ef946217b2a0da24b81340131bc5c36c4054
+ pkgs/applications/radio/cubicsdr/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/radio/cubicsdr/default.nix b/pkgs/applications/radio/cubicsdr/default.nix
+index 400927aed4d7..2af45d0394cb 100644
+--- a/pkgs/applications/radio/cubicsdr/default.nix
++++ b/pkgs/applications/radio/cubicsdr/default.nix
+@@ -1,5 +1,5 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, fftw, hamlib, libpulseaudio, libGL, libX11, liquid-dsp,
+-  pkg-config, soapysdr-with-plugins, wxGTK32, enableDigitalLab ? false,
++{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, fftw, hamlib, libpulseaudio, libGL, libX11,
++  liquid-dsp, pkg-config, soapysdr-with-plugins, wxGTK32, enableDigitalLab ? false,
+   Cocoa, WebKit }:
+ 
+ stdenv.mkDerivation rec {
+@@ -13,6 +13,14 @@ stdenv.mkDerivation rec {
+     sha256 = "0cyv1vk97x4i3h3hhh7dx8mv6d1ad0fypdbx5fl26bz661sr8j2n";
+   };
+ 
++  patches = [
++    # Fix for liquid-dsp v1.50
++    (fetchpatch {
++      url = "https://github.com/cjcliffe/CubicSDR/commit/0e3a785bd2af56d18ff06b56579197b3e89b34ab.patch";
++      sha256 = "sha256-mPfNZcV3FnEtGVX4sCMSs+Qc3VeSBIRkpCyx24TKkcU=";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
+   buildInputs = [ fftw hamlib liquid-dsp soapysdr-with-plugins wxGTK32 ]
