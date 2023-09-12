@@ -1,15 +1,15 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetube: add darwin support
-Date: Tue, 12 Sep 2023 18:55:50 +0000
-Message-ID: <254788.r1622903936@nixpkgs.nixlore.dev>
-In-Reply-To: <254788@nixpkgs.nixlore.dev>
-References: <254788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Revive FreeBSD stdenv
+Date: Tue, 12 Sep 2023 18:55:51 +0000
+Message-ID: <254801.c1716256459@nixpkgs.nixlore.dev>
+In-Reply-To: <254801@nixpkgs.nixlore.dev>
+References: <254801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254788#pullrequestreview-1622903936
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801#issuecomment-1716256459
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Yeah we can talk a bit. But I am afraid I don't currently envision any overlap between this and the thing I want.
