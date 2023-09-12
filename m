@@ -1,32 +1,28 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: flutter.buildFlutterApplication is limited to linux building.
-Date: Tue, 12 Sep 2023 22:27:09 +0000
-Message-ID: <254830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: add declarative profiles
+Date: Tue, 12 Sep 2023 22:30:27 +0000
+Message-ID: <254647.rc1323670755@nixpkgs.nixlore.dev>
+In-Reply-To: <254647.rc1323585096@nixpkgs.nixlore.dev>
+References: <254647@nixpkgs.nixlore.dev> <254647.rc1323585096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254830
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254647#discussion_r1323670755
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wanted to build the web version of FluffyChat.
-Currently, `flutter.builFlutterApplication` is designed to handle the linux target, not the web target.
-So I needed to override the `buildPhase`, `installPhase` and `postFixup` of `buildFlutterApplication`, but it's actually not possible because the user-declared arguments are overridden by the default ones (see [here](https://github.com/NixOS/nixpkgs/blob/b9ab9a9/pkgs/build-support/flutter/default.nix#L61)).
-I'd like to make the contrary.
-Instead of this
-```nix
-(finalAttrs: args // { ... })
-```
-Do this
-```nix
-(finalAttrs: { ... } // args)
-```
-It would allow customizing every part when needed.
-Is there any downside I didn't think of ? Is there an easier way to go?
-Thanks a lot!
+> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+> @@ -379,6 +380,52 @@ in {
+> [...]
+> +                dns-search = "";
+> +                method = "auto";
+> +              };
+> +            };
+> +          };
+> +          description = lib.mdDoc ''
+> +            declaratively define NetworkManager profiles.
+> +          '';
 
-Flutter maintainers: @babariviere @ericdallo @FlafyDev @gilice @hacker1024
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/254830
+Ah, I was not thinking about what happens if someone manually edits the /run files. I meant the nmtui edit.
+It will persist the profile in another dir, okay. Does then the persistent profile take precedence over the one created in this profile or the other way around? Either way, I see the danger of very confused users because they can make changes that will have no effect. I think the documentation of this option should warn about that case.
