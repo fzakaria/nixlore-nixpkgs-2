@@ -1,40 +1,137 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "Pavel Sobolev" <paveloom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chatall: init at 1.54.83
-Date: Tue, 12 Sep 2023 17:59:43 +0000
-Message-ID: <254797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chatall: init at 1.54.83
+Date: Tue, 12 Sep 2023 17:59:44 +0000
+Message-ID: <254797.patch.d97d10ed42c8@nixpkgs.nixlore.dev>
+In-Reply-To: <254797@nixpkgs.nixlore.dev>
+References: <254797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254797/commits/d97d10ed42c813e5311987aee6c4ec0a10599516
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/sunner/ChatALL
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254797
-base-commit: 132329e90c684663d41c18c57f3f3bb8d4ac073c
+ pkgs/by-name/ch/chatall/package.nix | 96 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  4 ++
+ 2 files changed, 100 insertions(+)
+ create mode 100644 pkgs/by-name/ch/chatall/package.nix
+
+diff --git a/pkgs/by-name/ch/chatall/package.nix b/pkgs/by-name/ch/chatall/package.nix
+new file mode 100644
+index 000000000000..fb24df719f7e
+--- /dev/null
++++ b/pkgs/by-name/ch/chatall/package.nix
+@@ -0,0 +1,96 @@
++{ lib
++, fetchFromGitHub
++, buildNpmPackage
++, makeDesktopItem
++, nix-update-script
++
++, copyDesktopItems
++, electron
++, icoutils
++, jq
++, makeWrapper
++, moreutils
++}:
++
++buildNpmPackage rec {
++  pname = "chatall";
++  version = "1.54.83";
++
++  src = fetchFromGitHub {
++    owner = "sunner";
++    repo = "ChatAll";
++    rev = "v${version}";
++    hash = "sha256-TrtFSGYxiG5vsBNqtvg/vQhaEgZdFPb6I5MWjVDB988=";
++  };
++
++  npmDepsHash = "sha256-gWr2Y9ya2LSj0rZuqFOubNXQkb+zBc2dIErO1GK7Yd0=";
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    icoutils
++    makeWrapper
++  ];
++
++  env = {
++    ELECTRON_SKIP_BINARY_DOWNLOAD = true;
++  };
++
++  makeCacheWritable = true;
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      desktopName = "ChatALL";
++      exec = "chatall";
++      icon = "chatall";
++      comment = meta.description;
++      categories = [ "Utility" "Chat" ];
++    })
++  ];
++
++  postPatch = ''
++    ${lib.getExe jq} '.main = "dist_electron/bundled/index.js" |
++      del(.dependencies."electron-builder")' \
++      package.json | ${lib.getExe' moreutils "sponge"} package.json
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    npx vue-cli-service electron:build --dir \
++      -c.electronDist=${electron}/libexec/electron \
++      -c.electronVersion=${electron.version}
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/lib/chatall
++    cp -r dist/*-unpacked/{locales,resources{,.pak}} $out/share/lib/chatall
++
++    mkdir -p $out/share/icons/hicolor/256x256/apps
++    icotool -x -i 1 -o $out/share/icons/hicolor/256x256/apps/chatall.png src/assets/icon.ico
++
++    makeWrapper ${lib.getExe electron} $out/bin/chatall \
++      --add-flags $out/share/lib/chatall/resources/app.asar \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
++      --set-default ELECTRON_FORCE_IS_PACKAGED 1 \
++      --set-default ELECTRON_IS_DEV 0 \
++      --inherit-argv0
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "Chat with all AI bots concurrently, discover the best";
++    homepage = "https://github.com/sunner/ChatALL";
++    license = licenses.asl20;
++    inherit (electron.meta) platforms;
++    mainProgram = "chatall";
++    maintainers = with maintainers; [ paveloom ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 103e35ddfcb1..8a527b43fe5a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -42124,6 +42124,10 @@ with pkgs;
+ 
+   code-maat = callPackage ../development/tools/code-maat {};
+ 
++  chatall = callPackage ../by-name/ch/chatall/package.nix {
++    electron = electron_26;
++  };
++
+   mdhtml = callPackage ../tools/text/mdhtml { };
+ 
+   insulator2 = callPackage ../applications/misc/insulator2 {};
