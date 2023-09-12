@@ -1,50 +1,64 @@
 From: "Audrey Dutcher" <rhelmot@emotionlabs.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] remove TODOs
-Date: Tue, 12 Sep 2023 18:29:48 +0000
-Message-ID: <254801.patch.9d00d9a6094f@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] Fix libncurses-tinfo for cross, add less
+Date: Tue, 12 Sep 2023 18:29:49 +0000
+Message-ID: <254801.patch.0bea64d56471@nixpkgs.nixlore.dev>
 In-Reply-To: <254801@nixpkgs.nixlore.dev>
 References: <254801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/9d00d9a6094fc02dc4078f8bcd681473eaccfc8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/0bea64d56471dfdd6d8259cf2648b1c24df2fd39
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/bintools-wrapper/default.nix   | 7 -------
- pkgs/development/compilers/gcc/common/builder.nix | 2 +-
- 2 files changed, 1 insertion(+), 8 deletions(-)
+ pkgs/os-specific/bsd/freebsd/libncurses-tinfo.nix | 11 +++++++++--
+ .../freebsd/patches/freebsd14/tinfo-host-cc.patch | 15 +++++++++++++++
+ 2 files changed, 24 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/os-specific/bsd/freebsd/patches/freebsd14/tinfo-host-cc.patch
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 80f1ad7aa716..7ded134ac5ca 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -330,13 +330,6 @@ stdenv.mkDerivation {
-       echo "-arch ${targetPlatform.darwinArch}" >> $out/nix-support/libc-ldflags
-     ''
- 
--    # TODO(@rhelmot) is this actually necessary?
--    #+ optionalString (stdenv.targetPlatform.isFreeBSD) ''
--    #  echo "-rpath ${libc_lib}/lib" >> $out/nix-support/libc-ldflags
--    #  # TODO is this the right place to put this flag?
--    #  echo "--allow-shlib-undefined" >> $out/nix-support/libc-ldflags
--    #''
--
-     ##
-     ## GNU specific extra strip flags
-     ##
-diff --git a/pkgs/development/compilers/gcc/common/builder.nix b/pkgs/development/compilers/gcc/common/builder.nix
-index 49949b1c24e6..f434d2cb40d8 100644
---- a/pkgs/development/compilers/gcc/common/builder.nix
-+++ b/pkgs/development/compilers/gcc/common/builder.nix
-@@ -290,7 +290,7 @@ originalAttrs: (stdenv.mkDerivation (finalAttrs: originalAttrs // {
-   # HACK: this is an extremely scorched-earth solution to a very strange problem
-   # references to the previous gcc seem to be retained in ALL shared objects
-   # not sure why this rpath is being included
--  + lib.optionalString (stdenv.isFreeBSD && /* TODO(@rhelmot) */ (stdenv.name == "stdenv-freebsd" || stdenv.name == "stdenv-freebsd-boot-1")) ''
-+  + lib.optionalString (stdenv.isFreeBSD) ''
-     PARENT_CC_HASH="$(echo "${lib.getLib stdenv.cc.cc}" | sed -n "s|^$NIX_STORE/\\([a-z0-9]\{32\}\\)-.*|\1|p")"
-     sed -i -e "s|$PARENT_CC_HASH|eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|g" $(find ''${!outputLib} -type f)
+diff --git a/pkgs/os-specific/bsd/freebsd/libncurses-tinfo.nix b/pkgs/os-specific/bsd/freebsd/libncurses-tinfo.nix
+index aa56f68b71d9..93ea82328504 100644
+--- a/pkgs/os-specific/bsd/freebsd/libncurses-tinfo.nix
++++ b/pkgs/os-specific/bsd/freebsd/libncurses-tinfo.nix
+@@ -1,9 +1,16 @@
+-{ mkDerivation, lib, stdenv, ...}:
++{ mkDerivation, pkgsBuildBuild, patchesRoot, ...}:
+ mkDerivation {
+   path = "lib/ncurses/tinfo";
+   extraPaths = ["lib/ncurses" "contrib/ncurses" "lib/Makefile.inc"];
++  patches = /${patchesRoot}/tinfo-host-cc.patch;
++  CC_HOST = "${pkgsBuildBuild.clang}/bin/clang";
+   MK_TESTS = "no";
+-  preBuild = lib.optionalString stdenv.cc.isClang ''
++  preBuild = ''
+     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list -D_SIZE_T -D_WCHAR_T"
++    make $makeFlags "CFLAGS=-D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list -I$BSDSRCDIR/contrib/ncurses/ncurses -I$BSDSRCDIR/contrib/ncurses/include -I." ncurses_dll.h make_hash make_keys
    '';
++
++  #makeFlags = [
++  #  "STRIP=-s" # flag to install, not command
++  #] ++ lib.optional (!stdenv.hostPlatform.isFreeBSD) "MK_WERROR=no";
+ }
+diff --git a/pkgs/os-specific/bsd/freebsd/patches/freebsd14/tinfo-host-cc.patch b/pkgs/os-specific/bsd/freebsd/patches/freebsd14/tinfo-host-cc.patch
+new file mode 100644
+index 000000000000..6446322a8a0a
+--- /dev/null
++++ b/pkgs/os-specific/bsd/freebsd/patches/freebsd14/tinfo-host-cc.patch
+@@ -0,0 +1,15 @@
++--- a/lib/ncurses/tinfo/Makefile	2023-12-26 23:02:07.827892619 -0800
+++++ b/lib/ncurses/tinfo/Makefile	2023-12-26 23:01:24.175546100 -0800
++@@ -282,10 +282,10 @@
++ build-tools: make_hash make_keys
++ 
++ make_keys: make_keys.c names.c ncurses_def.h ${HEADERS} ${BUILD_TOOLS_META}
++-	${CC:N${CCACHE_BIN}} -o $@ ${CFLAGS} ${NCURSES_DIR}/ncurses/tinfo/make_keys.c
+++	${CC_HOST:N${CCACHE_BIN}} -o $@ ${CFLAGS} ${NCURSES_DIR}/ncurses/tinfo/make_keys.c
++ 
++ make_hash: make_hash.c hashsize.h ncurses_def.h ${HEADERS} ${BUILD_TOOLS_META}
++-	${CC:N${CCACHE_BIN}} -o $@ ${CFLAGS} -DMAIN_PROGRAM \
+++	${CC_HOST:N${CCACHE_BIN}} -o $@ ${CFLAGS} -DMAIN_PROGRAM \
++ 		${NCURSES_DIR}/ncurses/tinfo/make_hash.c
++ .endif
++ .if ${MK_DIRDEPS_BUILD} == "yes" && ${MACHINE} != "host"
