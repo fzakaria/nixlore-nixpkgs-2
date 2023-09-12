@@ -1,27 +1,15 @@
 From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] der-ascii: init at unstable-2022-01-18
-Date: Tue, 12 Sep 2023 20:02:11 +0000
-Message-ID: <215137.rc1323501877@nixpkgs.nixlore.dev>
-In-Reply-To: <215137.rc1322130418@nixpkgs.nixlore.dev>
-References: <215137@nixpkgs.nixlore.dev> <215137.rc1322130418@nixpkgs.nixlore.dev>
+Date: Tue, 12 Sep 2023 20:03:49 +0000
+Message-ID: <215137.r1623026983@nixpkgs.nixlore.dev>
+In-Reply-To: <215137@nixpkgs.nixlore.dev>
+References: <215137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215137#discussion_r1323501877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215137#pullrequestreview-1623026983
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/der-ascii/default.nix b/pkgs/tools/security/der-ascii/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    owner = "google";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "1my93m1rx08kn2yms6k8w43byr8k61r1nra4b082j8b393wwxkqc";
-> +  };
-> +  vendorSha256 = null;
-> +
-> +  ldflags = [ "-s" "-w" ];
-
-There's no need for a comment. I'd suggest to leave it as is because we still haven't addressed the stripping issue fully.
+Changes requested.
