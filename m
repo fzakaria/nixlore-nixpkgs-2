@@ -1,15 +1,52 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "Ashvith10" <Ashvith10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetube: add darwin support
-Date: Tue, 12 Sep 2023 19:02:57 +0000
-Message-ID: <254788.c1716265901@nixpkgs.nixlore.dev>
-In-Reply-To: <254788@nixpkgs.nixlore.dev>
-References: <254788@nixpkgs.nixlore.dev>
+Subject: trace: warning: mdadm: Neither MAILADDR nor PROGRAM has been set. This will cause the `mdmon` service to crash.
+Date: Tue, 12 Sep 2023 19:04:13 +0000
+Message-ID: <254807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254788#issuecomment-1716265901
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254807
+X-GitHub-Login: Ashvith10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-another thing that just occured to me (take this with a grain of salt though because I have no experience with Apple stuff whatsoever): if appimageTools also works on Darwin, it might be possible to just add in `aarch64-darwin` and `x86_64-darwin` to `meta.platforms` and have it working with no other tweaks.
+### Describe the bug
+After updating the unstable channel to the recent version, and trying to run `nixos-rebuild switch`, I get this warning.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Update nix-channel (unstable)
+2. Run `nixos-rebuild switch`
+3. Trace will show on the console
+
+### Expected behavior
+\-
+
+### Screenshots
+\-
+
+### Additional context
+I am not sure how this trace could affect the working of my current instance.
+
+### Notify maintainers
+@Ekleog
+@arcnmx 
+@yu-re-ka 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.51, NixOS, 23.11 (Tapir), 23.11pre521611.e56990880811`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(ashvith): `""`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/254807
