@@ -1,17 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform: 1.5.6 -> 1.5.7
-Date: Tue, 12 Sep 2023 06:04:42 +0000
-Message-ID: <253906.c1715042648@nixpkgs.nixlore.dev>
-In-Reply-To: <253906@nixpkgs.nixlore.dev>
-References: <253906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtx: 2023.8.2 -> 2023.9.0
+Date: Tue, 12 Sep 2023 06:41:17 +0000
+Message-ID: <253678.r1621426512@nixpkgs.nixlore.dev>
+In-Reply-To: <253678@nixpkgs.nixlore.dev>
+References: <253678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253906#issuecomment-1715042648
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253678#pullrequestreview-1621426512
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Anyone willing to remove themselves as a maintainer?
+Approved.
 
-I'm removing myself https://github.com/NixOS/nixpkgs/pull/254672
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>
