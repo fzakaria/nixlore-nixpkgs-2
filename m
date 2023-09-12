@@ -1,29 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault: 1.14.1 -> 1.14.2
-Date: Tue, 12 Sep 2023 16:16:03 +0000
-Message-ID: <253783.c1716030983@nixpkgs.nixlore.dev>
-In-Reply-To: <253783@nixpkgs.nixlore.dev>
-References: <253783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/frp: init frp module with a test
+Date: Tue, 12 Sep 2023 17:48:19 +0000
+Message-ID: <253995.rc1323375962@nixpkgs.nixlore.dev>
+In-Reply-To: <253995.rc1323079718@nixpkgs.nixlore.dev>
+References: <253995@nixpkgs.nixlore.dev> <253995.rc1323079718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253783#issuecomment-1716030983
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253995#discussion_r1323375962
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we need to use `proxyVendor = true;`:
-```diff
---- a/pkgs/tools/security/vault/default.nix
-+++ b/pkgs/tools/security/vault/default.nix
-@@ -15,7 +15,9 @@ buildGoModule rec {
-     sha256 = "sha256-c3WoSowF1Z0E9L8DdfOeiluYJzVnzltujE3tKlrLvPQ=";
-   };
- 
--  vendorHash = "sha256-2NUB9PLYZr4dnWpuYXkTTII4cRT79zLVU+C9z1GKDxk=";
-+  vendorHash = "sha256-IUMBp+2TGtp55XnHo46aX7fYRUP/8+Vhe47KqR7zUws=";
-+
-+  proxyVendor = true;
- 
-   subPackages = [ "." ];
-```
+> diff --git a/nixos/modules/services/networking/frp.nix b/nixos/modules/services/networking/frp.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +            SystemCallArchitectures = "native";
+> +            SystemCallFilter = [ "@system-service" ];
+> +          };
+> +        };
+> +      };
+> +    };
+> +
+> +  meta.maintainers = with maintainers; [ zaldnoay ];
+
+Thank you for asking but since I didn't use the tool in the last few month I would probably say no.
