@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ugs: 2.0.18 -> 2.0.20
-Date: Tue, 12 Sep 2023 23:14:36 +0000
-Message-ID: <254835.patch.9bd104c94d99@nixpkgs.nixlore.dev>
-In-Reply-To: <254835@nixpkgs.nixlore.dev>
-References: <254835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: add declarative profiles
+Date: Tue, 12 Sep 2023 23:17:37 +0000
+Message-ID: <254647.rc1323737903@nixpkgs.nixlore.dev>
+In-Reply-To: <254647.rc1323596920@nixpkgs.nixlore.dev>
+References: <254647@nixpkgs.nixlore.dev> <254647.rc1323596920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254835/commits/9bd104c94d99360dc569653929d06e30ff083aa4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254647#discussion_r1323737903
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ugs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+> @@ -379,6 +380,52 @@ in {
+>            for more details.
+>          '';
+>        };
+> +      ensure-profiles = {
+> +        profiles = mkOption {
+> +          type = types.attrsOf ini.type;
 
-diff --git a/pkgs/tools/misc/ugs/default.nix b/pkgs/tools/misc/ugs/default.nix
-index 4350c23ac773..61a124faaa1b 100644
---- a/pkgs/tools/misc/ugs/default.nix
-+++ b/pkgs/tools/misc/ugs/default.nix
-@@ -18,11 +18,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "ugs";
--  version = "2.0.18";
-+  version = "2.0.20";
- 
-   src = fetchzip {
-     url = "https://github.com/winder/Universal-G-Code-Sender/releases/download/v${version}/UniversalGcodeSender.zip";
--    hash = "sha256-NaEDG3dmpPRwfVvwYJQXqpCcAkRPeQ1EcKoa0xKeDFA=";
-+    hash = "sha256-EPB7irROvFSGeo8XwOGoN9OLcIVJIDUySJ4DLomZPgM=";
-   };
- 
-   dontUnpack = true;
+Do you have a suggestion on how I would implement this assertion?
