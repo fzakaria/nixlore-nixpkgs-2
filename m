@@ -1,13 +1,13 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] der-ascii: init at unstable-2022-01-18
-Date: Tue, 12 Sep 2023 23:03:05 +0000
-Message-ID: <215137.rc1323693158@nixpkgs.nixlore.dev>
+Date: Tue, 12 Sep 2023 23:14:42 +0000
+Message-ID: <215137.rc1323720681@nixpkgs.nixlore.dev>
 In-Reply-To: <215137.rc1323500544@nixpkgs.nixlore.dev>
 References: <215137@nixpkgs.nixlore.dev> <215137.rc1323500544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215137#discussion_r1323693158
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215137#discussion_r1323720681
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +in
 
-Speaking of overriding, `let` block most certainly will not help in that regard anyway :)
+Yes, that’s a fair point.
+
+> With mkDerivation you can do something like [this](https://github.com/NixOS/nixpkgs/blob/a89cfec0f18d84a4d5488e7bba4616ffe3dcbaf0/pkgs/development/libraries/msgpack-c/default.nix#L9).
+
+Whoa.
