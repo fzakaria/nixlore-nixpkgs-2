@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.48.1 -> 1.48.2
-Date: Tue, 12 Sep 2023 13:45:00 +0000
-Message-ID: <254683.merged.1694526300@nixpkgs.nixlore.dev>
-In-Reply-To: <254683@nixpkgs.nixlore.dev>
-References: <254683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] discord-development: 0.0.217 -> 0.0.232
+Date: Tue, 12 Sep 2023 13:45:11 +0000
+Message-ID: <254756.merged.1694526311@nixpkgs.nixlore.dev>
+In-Reply-To: <254756@nixpkgs.nixlore.dev>
+References: <254756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254683
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254756
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c672485eeb78ca3bfa9463b594e9962bcd8e1db.
+Merged into release-23.05 as 36bee398beca22e2428074e0a2e068d87f801718.
