@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iproute2: Dont hardcode gcc
-Date: Mon, 11 Sep 2023 22:37:48 +0000
-Message-ID: <252682.c1714677361@nixpkgs.nixlore.dev>
-In-Reply-To: <252682@nixpkgs.nixlore.dev>
-References: <252682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3.pkgs.bokeh: 2.4.3 -> 3.2.2
+Date: Tue, 12 Sep 2023 01:57:43 +0000
+Message-ID: <252993.merged.1694483863@nixpkgs.nixlore.dev>
+In-Reply-To: <252993@nixpkgs.nixlore.dev>
+References: <252993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252682#issuecomment-1714677361
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252993
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[`e270be8` (#253854)](https://github.com/NixOS/nixpkgs/pull/253854/commits/e270be8f44a36a24be946107479c8b2f1bfcc082)
+Merged into master as 597ed0c552bb13bd6cc53bf2e8917e180eae3879.
