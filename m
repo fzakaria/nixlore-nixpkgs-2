@@ -1,31 +1,31 @@
 From: "Artemis Tosini" <me@artem.ist>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] procps: Use procps-ng on freebsd
-Date: Tue, 12 Sep 2023 18:29:40 +0000
-Message-ID: <254801.patch.5a4b0939cfb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] lib.systems.elaborate: set useLLVM on FreeBSD
+Date: Tue, 12 Sep 2023 18:29:41 +0000
+Message-ID: <254801.patch.2af7e1654bab@nixpkgs.nixlore.dev>
 In-Reply-To: <254801@nixpkgs.nixlore.dev>
 References: <254801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/5a4b0939cfb388ab3028e5fc81451dcd100efcc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/2af7e1654bab2c771b44d38d54fffc574df7a5ff
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ lib/systems/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 93c3f378cff6..6652943346b0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28660,7 +28660,7 @@ with pkgs;
- 
-   pps-tools = callPackage ../os-specific/linux/pps-tools { };
- 
--  procps = if stdenv.isLinux
-+  procps = if (stdenv.isLinux || stdenv.isFreeBSD)
-     then callPackage ../os-specific/linux/procps-ng { }
-     else unixtools.procps;
- 
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index 6137d47e91a2..c6cb9f49112e 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -60,6 +60,8 @@ rec {
+         && final.parsed.kernel == platform.parsed.kernel;
+       isCompatible = _: throw "2022-05-23: isCompatible has been removed in favor of canExecute, refer to the 22.11 changelog for details";
+       # Derived meta-data
++      useLLVM = final.isFreeBSD;
++
+       libc =
+         /**/ if final.isDarwin              then "libSystem"
+         else if final.isMinGW               then "msvcrt"
