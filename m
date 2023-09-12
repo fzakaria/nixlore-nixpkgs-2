@@ -1,23 +1,17 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orchard: init at 0.11.0
-Date: Tue, 12 Sep 2023 20:09:27 +0000
-Message-ID: <254729.rc1323508435@nixpkgs.nixlore.dev>
-In-Reply-To: <254729.rc1323193384@nixpkgs.nixlore.dev>
-References: <254729@nixpkgs.nixlore.dev> <254729.rc1323193384@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mpfi
+Date: Tue, 12 Sep 2023 20:12:18 +0000
+Message-ID: <254809.c1716358112@nixpkgs.nixlore.dev>
+In-Reply-To: <254809@nixpkgs.nixlore.dev>
+References: <254809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254729#discussion_r1323508435
-X-GitHub-Login: roblabla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254809#issuecomment-1716358112
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -42238,4 +42238,6 @@ with pkgs;
->    ssl-proxy = callPackage ../tools/networking/ssl-proxy { };
->  
->    code-maat = callPackage ../development/tools/code-maat {};
-> +
-> +  orchard = callPackage ../applications/virtualization/orchard { };
+We can definitely get the old tarball from cache.nixos.org. Actually the lead author has some tarball on the homepage, I have not checked if it is the same. The tarball seems to have the missing file; tagged version contains the declaration of the missing function… 
 
-Oh, TIL. I'll do that.
+The file has appeared in the Git history two weeks after the release tag, literally in the next commit. Which at least builds.
