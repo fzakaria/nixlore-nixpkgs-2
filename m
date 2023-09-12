@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport release-23.05] Update all firefox packages to {117.0.1, 115.2.1esr, 118.0b7}
-Date: Tue, 12 Sep 2023 19:55:27 +0000
-Message-ID: <254804.merged.1694548527@nixpkgs.nixlore.dev>
-In-Reply-To: <254804@nixpkgs.nixlore.dev>
-References: <254804@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mpfi
+Date: Tue, 12 Sep 2023 19:55:52 +0000
+Message-ID: <254809.c1716335407@nixpkgs.nixlore.dev>
+In-Reply-To: <254809@nixpkgs.nixlore.dev>
+References: <254809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254804
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254809#issuecomment-1716335407
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as f3f7a14769e6084f33f5bdbfabe083b34b6cfd23.
+Well, if the tarball cannot be recovered somehow, I can only offer the workaround I use here: https://github.com/NixOS/nixpkgs/pull/254814
+
+Since I never had the original tarball, I can't see what this might change. Apparently, they tagged an unbuildable state on gitlab...
