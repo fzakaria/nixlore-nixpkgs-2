@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/modemmanager: support additional FCC unlock scripts
-Date: Tue, 12 Sep 2023 16:49:30 +0000
-Message-ID: <252283.rc1323316610@nixpkgs.nixlore.dev>
+Date: Tue, 12 Sep 2023 18:34:23 +0000
+Message-ID: <252283.rc1323418885@nixpkgs.nixlore.dev>
 In-Reply-To: <252283.rc1310022657@nixpkgs.nixlore.dev>
 References: <252283@nixpkgs.nixlore.dev> <252283.rc1310022657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252283#discussion_r1323316610
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252283#discussion_r1323418885
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      "413c:81a8" = "${modemmanager}/share/ModemManager/fcc-unlock.available.d/1199";
 > +    };
 
-Just to make sure, my /preference/ would be to entirely drop the auto enabling of the bundled FCC unlock scripts, and document how to enable the bundled ones in the release notes. I'm happy to update the PR to that, but we need to decide which direction to go.
+Sorry, I thought I have already replied that I am fine with removing the `enableBundledFccUnlockScripts` but apparently not.
