@@ -1,32 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slack: Screensharing broken (4.33.84/4.33.90)
-Date: Tue, 12 Sep 2023 07:53:33 +0000
-Message-ID: <254522.c1715192104@nixpkgs.nixlore.dev>
-In-Reply-To: <254522@nixpkgs.nixlore.dev>
-References: <254522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sleek-grub-theme: init at unstable-2022-06-04
+Date: Tue, 12 Sep 2023 08:12:02 +0000
+Message-ID: <254329.rc1322625991@nixpkgs.nixlore.dev>
+In-Reply-To: <254329.rc1322412872@nixpkgs.nixlore.dev>
+References: <254329@nixpkgs.nixlore.dev> <254329.rc1322412872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254522#issuecomment-1715192104
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254329#discussion_r1322625991
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- greetings, I just tried screensharing in slack  4.34.115 64-bit ( master )
+> diff --git a/pkgs/by-name/sl/sleek-grub-theme/package.nix b/pkgs/by-name/sl/sleek-grub-theme/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "Grub bootloader themes, contains light/dark/orange/bigSur styles";
+> +    homepage = "https://github.com/sandesh236/sleek--themes";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ luochen1990 ];
 
-worked for me
-
-```
-nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.52, NixOS, 23.11 (Tapir), 23.11.20230912.35e3b6f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(kirillvr): `""`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
-
-also this is using wayland
+`meta.platforms` still has to be set for Hydra to evaluate on non `x86_64-linux`. I don't think PureDarwin is a thing in 2023, either, and I'm pretty sure GRUB doesn't boot modern macOS.
