@@ -1,41 +1,42 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytest-cid: 1.1.1 -> 1.1.2
-Date: Tue, 12 Sep 2023 16:08:37 +0000
-Message-ID: <254782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytest-cid: 1.1.1 -> 1.1.2
+Date: Tue, 12 Sep 2023 16:08:38 +0000
+Message-ID: <254782.patch.6afdc8756b8b@nixpkgs.nixlore.dev>
+In-Reply-To: <254782@nixpkgs.nixlore.dev>
+References: <254782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254782/commits/6afdc8756b8b15eeae262da937cdc341a87064c7
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 https://github.com/ntninja/pytest-cid/releases/tag/v1.1.2
-
-This version bump doesn't really change anything: https://github.com/ntninja/pytest-cid/compare/v1.1.1...v1.1.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254782
-base-commit: f5ab741f1d8e48cb513acfca736de196cdd7894c
+ pkgs/development/python-modules/pytest-cid/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-cid/default.nix b/pkgs/development/python-modules/pytest-cid/default.nix
+index c46d4409a4e3..29cf253fad2f 100644
+--- a/pkgs/development/python-modules/pytest-cid/default.nix
++++ b/pkgs/development/python-modules/pytest-cid/default.nix
+@@ -9,15 +9,15 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytest-cid";
+-  version = "1.1.1";
++  version = "1.1.2";
+   format = "flit";
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "ntninja";
+     repo = pname;
+-    rev = "1ff9ec43ac9eaf76352ea7e7a060cd081cb8b68a"; # Version has no git tag
+-    hash = "sha256-H2RtMGYWukowTTfqZSx+hikxzkqw1v5bA4AfZfiVl8U=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-dcL/i5+scmdXh7lfE8+32w9PdHWf+mkunJL1vpJ5+Co=";
+   };
+ 
+   postPatch = ''
