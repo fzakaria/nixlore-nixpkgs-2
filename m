@@ -1,40 +1,57 @@
-From: "6t8k" <6t8k@users.noreply.github.com>
+From: "6t8k" <58048945+6t8k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpng: 1.6.39 -> 1.6.40
-Date: Tue, 12 Sep 2023 18:30:45 +0000
-Message-ID: <254802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpng: 1.6.39 -> 1.6.40
+Date: Tue, 12 Sep 2023 18:30:46 +0000
+Message-ID: <254802.patch.72ea0d15d10b@nixpkgs.nixlore.dev>
+In-Reply-To: <254802@nixpkgs.nixlore.dev>
+References: <254802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254802/commits/72ea0d15d10bb00312cd9240acf1fd4d81a8e7d7
 X-GitHub-Login: 6t8k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/glennrp/libpng/blob/v1.6.40/CHANGES#L6124
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254802
-base-commit: 564dc31f47ac641bdd42f3d0998fc411c05d56fa
+ pkgs/development/libraries/libpng/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/libpng/default.nix b/pkgs/development/libraries/libpng/default.nix
+index b757d20b71d5..f8ae5b828c25 100644
+--- a/pkgs/development/libraries/libpng/default.nix
++++ b/pkgs/development/libraries/libpng/default.nix
+@@ -3,20 +3,20 @@
+ assert zlib != null;
+ 
+ let
+-  patchVersion = "1.6.39";
++  patchVersion = "1.6.40";
+   patch_src = fetchurl {
+     url = "mirror://sourceforge/libpng-apng/libpng-${patchVersion}-apng.patch.gz";
+-    hash = "sha256-SsS26roAzeISxI22XLlCkQc/68oixcef2ocJFQLoDP0=";
++    hash = "sha256-CjykZIKTjY1sciZivtLH7gxlobViRESzztIa2NNW2y8=";
+   };
+   whenPatched = lib.optionalString apngSupport;
+ 
+ in stdenv.mkDerivation rec {
+   pname = "libpng" + whenPatched "-apng";
+-  version = "1.6.39";
++  version = "1.6.40";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/libpng/libpng-${version}.tar.xz";
+-    hash = "sha256-H0aWznC07l+F8eFiPcEimyEAKfpLeu5XPfPiunsDaTc=";
++    hash = "sha256-U1tHmyRn/yMaPsbZKlJZBvuO8nl4vk9m2+BdPzoBs6E=";
+   };
+   postPatch = whenPatched "gunzip < ${patch_src} | patch -Np1";
+ 
+@@ -32,7 +32,7 @@ in stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "The official reference implementation for the PNG file format" + whenPatched " with animation patch";
+     homepage = "http://www.libpng.org/pub/png/libpng.html";
+-    changelog = "https://github.com/glennrp/libpng/blob/v1.6.39/CHANGES";
++    changelog = "https://github.com/glennrp/libpng/blob/v1.6.40/CHANGES";
+     license = licenses.libpng2;
+     platforms = platforms.all;
+     maintainers = with maintainers; [ vcunat ];
