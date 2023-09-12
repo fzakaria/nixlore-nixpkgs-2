@@ -1,19 +1,27 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/modemmanager: support additional FCC unlock scripts
-Date: Tue, 12 Sep 2023 15:43:40 +0000
-Message-ID: <252283.c1715978900@nixpkgs.nixlore.dev>
-In-Reply-To: <252283@nixpkgs.nixlore.dev>
-References: <252283@nixpkgs.nixlore.dev>
+Date: Tue, 12 Sep 2023 15:56:50 +0000
+Message-ID: <252283.rc1323256950@nixpkgs.nixlore.dev>
+In-Reply-To: <252283.rc1310022657@nixpkgs.nixlore.dev>
+References: <252283@nixpkgs.nixlore.dev> <252283.rc1310022657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252283#issuecomment-1715978900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252283#discussion_r1323256950
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252283` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/networking/modemmanager/default.nix b/pkgs/tools/networking/modemmanager/default.nix
+> @@ -93,6 +94,21 @@ stdenv.mkDerivation rec {
+> [...]
+> +      "03f0:4e1d" = "${modemmanager}/share/ModemManager/fcc-unlock.available.d/1199";
+> +      "105b:e0ab" = "${modemmanager}/share/ModemManager/fcc-unlock.available.d/105b";
+> +      "1199:9079" = "${modemmanager}/share/ModemManager/fcc-unlock.available.d/1199";
+> +      "1eac:1001" = "${modemmanager}/share/ModemManager/fcc-unlock.available.d/1eac";
+> +      "2c7c:030a" = "${modemmanager}/share/ModemManager/fcc-unlock.available.d/2c7c";
+> +      "413c:81a3" = "${modemmanager}/share/ModemManager/fcc-unlock.available.d/1199";
+> +      "413c:81a8" = "${modemmanager}/share/ModemManager/fcc-unlock.available.d/1199";
+> +    };
 
-  1 package blacklisted:
-
-- nixos-install-tools
+I agree with @flokli on this one, @jtojnar do you think this is a blocking matter?
