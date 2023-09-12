@@ -1,17 +1,15 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Revive FreeBSD stdenv
+Subject: Re: [PATCH 0/9] [Backport release-23.05] Update all firefox packages to {117.0.1, 115.2.1esr, 118.0b7}
 Date: Tue, 12 Sep 2023 18:54:44 +0000
-Message-ID: <254801.c1716255005@nixpkgs.nixlore.dev>
-In-Reply-To: <254801@nixpkgs.nixlore.dev>
-References: <254801@nixpkgs.nixlore.dev>
+Message-ID: <254804.c1716255035@nixpkgs.nixlore.dev>
+In-Reply-To: <254804@nixpkgs.nixlore.dev>
+References: <254804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801#issuecomment-1716255005
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254804#issuecomment-1716255035
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's great. I think this PR sets up a solid base for being able to do that, since the impure bits are very precisely quarantined. I can try to get a nixos install later today and see what the interaction between your PR and this one looks like.
-
-Is there a channel I should join on matrix to talk to you about this? So far, I've just been dumping progress into #exotic:nixos.org.
+firefox-beta breaks because of an nss version mismatch, is that a problem?
