@@ -1,35 +1,47 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] top-level: Add a warning on deprecated aliases
-Date: Tue, 12 Sep 2023 13:07:16 +0000
-Message-ID: <254752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] top-level: Add deprecation warning to aliases
+Date: Tue, 12 Sep 2023 13:07:17 +0000
+Message-ID: <254752.patch.89dea83de832@nixpkgs.nixlore.dev>
+In-Reply-To: <254752@nixpkgs.nixlore.dev>
+References: <254752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254752/commits/89dea83de832f18762192c9edad9857815c68ccf
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- [x] Programatically apply `lib.warn` on all aliases in `top-level/aliases.nix`
-- [x] Include the alias' target's `pname` in the warning message, if it's a derivation.
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254752
-base-commit: 79812f80f3a5b04175ab8c500421c6d6186a6a1c
+ pkgs/top-level/aliases.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 95041195aaa1..fdd97f782e6b 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -40,11 +40,21 @@ let
+     then throw "Alias ${n} is still in all-packages.nix"
+     else alias;
+ 
++  deprecationWarning = n: v:
++    if !(with builtins; tryEval (typeOf v)).success then
++      v  # Presumably a `throw`
++    else
++      let trailer =
++        with lib; optionalString (isDerivation v)
++          ", use `${v.pname}` instead";
++      in lib.warn "`pkgs.${n}` is deprecated${trailer}" v;
++
+   mapAliases = aliases:
+     lib.mapAttrs (n: alias:
+-      removeDistribute
+-        (removeRecurseForDerivations
+-          (checkInPkgs n alias)))
++      deprecationWarning n
++        (removeDistribute
++          (removeRecurseForDerivations
++            (checkInPkgs n alias))))
+       aliases;
+ in
+ 
