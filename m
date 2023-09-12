@@ -1,19 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] am2rlauncher: init at 2.3.0
-Date: Tue, 12 Sep 2023 17:46:50 +0000
-Message-ID: <253203.r1622809316@nixpkgs.nixlore.dev>
-In-Reply-To: <253203@nixpkgs.nixlore.dev>
-References: <253203@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.tar:_2.2.2_=E2=86=92_2.5.1?=
+Date: Tue, 12 Sep 2023 18:24:15 +0000
+Message-ID: <253505.merged.1694543055@nixpkgs.nixlore.dev>
+In-Reply-To: <253505@nixpkgs.nixlore.dev>
+References: <253505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253203#pullrequestreview-1622809316
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253505
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-While I didn't test the actual game patching and running, I noticed that when opening the launcher, you get two error pop-up windows. This is not good.
-
-Also, the `Changelog` and `News` tabs don't work (they display: "TLS/SSL support not available; install glib-networking").
+Merged into master as a49bf2346b2aed8fbcde44fe4e3cb467f7011abe.
