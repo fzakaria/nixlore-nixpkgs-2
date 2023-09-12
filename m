@@ -1,31 +1,15 @@
-From: "lelgenio" <lelgenio@disroot.org>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/websockify: use python3 websockify
-Date: Tue, 12 Sep 2023 17:55:16 +0000
-Message-ID: <254796.patch.412813031370@nixpkgs.nixlore.dev>
-In-Reply-To: <254796@nixpkgs.nixlore.dev>
-References: <254796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/websockify: use python3 websockify
+Date: Tue, 12 Sep 2023 17:57:15 +0000
+Message-ID: <254759.c1716182221@nixpkgs.nixlore.dev>
+In-Reply-To: <254759@nixpkgs.nixlore.dev>
+References: <254759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254796/commits/412813031370a482c505d4c4ff4301ada91fbd58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254759#issuecomment-1716182221
 X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/websockify.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/networking/websockify.nix b/nixos/modules/services/networking/websockify.nix
-index 45a3487bd337..27ad8953d3fa 100644
---- a/nixos/modules/services/networking/websockify.nix
-+++ b/nixos/modules/services/networking/websockify.nix
-@@ -38,7 +38,7 @@ let cfg = config.services.networking.websockify; in {
-       description = "Service to forward websocket connections to TCP connections (from port:to port %I)";
-       script = ''
-         IFS=':' read -a array <<< "$1"
--        ${pkgs.pythonPackages.websockify}/bin/websockify --ssl-only \
-+        ${pkgs.python3Packages.websockify}/bin/websockify --ssl-only \
-           --cert=${cfg.sslCert} --key=${cfg.sslKey} 0.0.0.0:''${array[0]} 0.0.0.0:''${array[1]}
-       '';
-       scriptArgs = "%i";
+I forgor the backport tag, this issue also occurs on 23.05, so I made a backport PR.
