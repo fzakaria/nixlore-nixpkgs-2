@@ -1,48 +1,27 @@
-From: "zmrocze" <zmrocze@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't overwrite `/etc/static/zshrc`.
-Date: Tue, 12 Sep 2023 22:10:41 +0000
-Message-ID: <254828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: add declarative profiles
+Date: Tue, 12 Sep 2023 22:11:30 +0000
+Message-ID: <254647.rc1323653054@nixpkgs.nixlore.dev>
+In-Reply-To: <254647.rc1323593183@nixpkgs.nixlore.dev>
+References: <254647@nixpkgs.nixlore.dev> <254647.rc1323593183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254828
-X-GitHub-Login: zmrocze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254647#discussion_r1323653054
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Content of `/etc/zshrc` (symlinked to `/etc/static/zshrc`) is being written by the default nixos configuration.
-It contains very custom definitions (for example aliases).
-I can't overwrite it, tried
-```
-environment.etc."static/zshrc".source = lib.mkForce etc/zshrc
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Define your configuration like in this flake: [link](https://github.com/zmrocze/dotfiles/blob/b412ec6cb00bccc47870554ccfd0158c56a90d23/nixos/configuration.nix#L187)
-2. Apply configuration (`just apply`)
-3. `cat /etc/static/zshrc` shows unmodified content
+> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+> @@ -492,6 +539,30 @@ in {
+> [...]
+> +        '') (lib.mapAttrsToList (n: v: { inherit n v; }) cfg.profiles)
+> +      + ''
+> +        if systemctl is-active --quiet NetworkManager; then
+> +          ${pkgs.networkmanager}/bin/nmcli connection reload
+> +        fi
+> +      '';
+> +      serviceConfig = {
+> +        EnvironmentFile = cfg.environmentFiles;
 
-### Expected behavior
-
-I seemingly don't set any options influencing creation of that file.
-I'd expect one of the options:
- - the content is easily configurable
- - I can forcibly overwrite the file like in the above (is my attempt buggy?)
- - there's nothing set implictly to `/etc/zshrc`, it's empty
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.112, NixOS, 22.11 (Raccoon), 22.11.20230524.99fe1b8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - nixpkgs: `/nix/store/7q2y0jn33xijk9qn5v927vsc03csfjdp-source`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/254828
+I'll give this a look, never heard of LoadCreds :see_no_evil: sounds interesting, I'll add it if it doesn't add too much complexity.
