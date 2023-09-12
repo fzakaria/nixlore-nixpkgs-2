@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] testers.testVersion: Fix usage of hyphens within the version argument
-Date: Tue, 12 Sep 2023 22:56:34 +0000
-Message-ID: <254829.merged.1694559394@nixpkgs.nixlore.dev>
-In-Reply-To: <254829@nixpkgs.nixlore.dev>
-References: <254829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-validation-layers: enable separateDebugInfo
+Date: Tue, 12 Sep 2023 23:01:13 +0000
+Message-ID: <254719.r1623325110@nixpkgs.nixlore.dev>
+In-Reply-To: <254719@nixpkgs.nixlore.dev>
+References: <254719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254829
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254719#pullrequestreview-1623325110
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 9cf6a62c259e46af63ba47efd3d071704d45aa92.
+Approved.
+
+Reviewed-by: Ralith <Ralith@users.noreply.github.com>
