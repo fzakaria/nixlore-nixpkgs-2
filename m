@@ -1,17 +1,25 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "sorud" <sorud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] top-level: Add a warning on deprecated aliases
-Date: Tue, 12 Sep 2023 23:51:04 +0000
-Message-ID: <254752.c1716720103@nixpkgs.nixlore.dev>
-In-Reply-To: <254752@nixpkgs.nixlore.dev>
-References: <254752@nixpkgs.nixlore.dev>
+Subject: Package request: Komodo-Wallet
+Date: Tue, 12 Sep 2023 23:51:23 +0000
+Message-ID: <254842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254752#issuecomment-1716720103
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254842
+X-GitHub-Login: sorud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The warnings show in `nix search` and `nix-env` and that's one reason why we don't have this.
+**Project description**
 
-That sounds like something which should be fixed, then.  I'll look more later, but for now I'm focusing on getting `sudo-rs` over the finish line.
+Komodo Wallet is a multi-coin wallet, bridge, and DEX rolled into one app. Manage your crypto without limitations.
+
+**Metadata**
+
+* homepage URL: https://atomicdex.io/en/
+* source URL: https://github.com/KomodoPlatform/komodo-wallet-desktop
+* license: GNU GPL 2.0
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/254842
