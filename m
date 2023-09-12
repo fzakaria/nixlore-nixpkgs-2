@@ -1,38 +1,48 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-hook: init at 1.0.0
-Date: Tue, 12 Sep 2023 05:04:40 +0000
-Message-ID: <254667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-hook: init at 1.0.0
+Date: Tue, 12 Sep 2023 05:04:41 +0000
+Message-ID: <254667.patch.5845f8a7f004@nixpkgs.nixlore.dev>
+In-Reply-To: <254667@nixpkgs.nixlore.dev>
+References: <254667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254667/commits/5845f8a7f004d84ce3990f9e92706fc577d406d2
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254667
-base-commit: 70acab422847fb2edb6352d9cf7b212adbeebb64
+ pkgs/by-name/ma/matrix-hook/package.nix | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+ create mode 100644 pkgs/by-name/ma/matrix-hook/package.nix
+
+diff --git a/pkgs/by-name/ma/matrix-hook/package.nix b/pkgs/by-name/ma/matrix-hook/package.nix
+new file mode 100644
+index 000000000000..ed9093da9957
+--- /dev/null
++++ b/pkgs/by-name/ma/matrix-hook/package.nix
+@@ -0,0 +1,23 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "matrix-hook";
++  version = "1.0.0";
++  src = fetchFromGitHub {
++    owner = "pinpox";
++    repo = "matrix-hook";
++    rev = "v${version}";
++    hash = "sha256-YmDsibVlAWLEG5QcqDImVb6RJfrfW6zrFnOEMO3Zxcw=";
++  };
++  vendorHash = "sha256-185Wz9IpJRBmunl+KGj/iy37YeszbT3UYzyk9V994oQ=";
++  postInstall = ''
++    install message.html.tmpl -Dt $out
++  '';
++
++  meta = with lib; {
++    description = "A simple webhook for matrix";
++    homepage = "https://github.com/pinpox/matrix-hook";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ pinpox mic92 zowoq ];
++  };
++}
