@@ -1,24 +1,19 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkmanager: add declarative profiles
-Date: Tue, 12 Sep 2023 23:17:37 +0000
-Message-ID: <254647.rc1323737903@nixpkgs.nixlore.dev>
-In-Reply-To: <254647.rc1323596920@nixpkgs.nixlore.dev>
-References: <254647@nixpkgs.nixlore.dev> <254647.rc1323596920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "Revert "Merge pull request #253760 from chivay/bootstrap-scrt""
+Date: Tue, 12 Sep 2023 23:20:44 +0000
+Message-ID: <254836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254647#discussion_r1323737903
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254836
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-> @@ -379,6 +380,52 @@ in {
->            for more details.
->          '';
->        };
-> +      ensure-profiles = {
-> +        profiles = mkOption {
-> +          type = types.attrsOf ini.type;
+Reverts NixOS/nixpkgs#254073
 
-Do you have a suggestion on how I would implement this assertion?
+If we revert the revert then hydra will build the bootstrap files for us and the hashes can be verified if one builds the packages locally too.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254836
+base-commit: f78122df472e2871b2623b82b8c38a3e9f2807ea
