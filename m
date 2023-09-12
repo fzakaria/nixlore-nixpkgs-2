@@ -1,17 +1,27 @@
-From: "kevinquillen" <kevinquillen@users.noreply.github.com>
+From: "stewartbutler" <stewartbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tpm_crb: probe of MSFT0101:00 failed with error 378
-Date: Tue, 12 Sep 2023 15:45:17 +0000
-Message-ID: <250166.c1715981591@nixpkgs.nixlore.dev>
-In-Reply-To: <250166@nixpkgs.nixlore.dev>
-References: <250166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_6: Add diffutils and gnupatch to initialEnvironment
+Date: Tue, 12 Sep 2023 17:01:21 +0000
+Message-ID: <250103.rc1323329352@nixpkgs.nixlore.dev>
+In-Reply-To: <250103.patch.a8f616d11c6d@nixpkgs.nixlore.dev>
+References: <250103@nixpkgs.nixlore.dev> <250103.patch.a8f616d11c6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250166#issuecomment-1715981591
-X-GitHub-Login: kevinquillen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250103#discussion_r1323329352
+X-GitHub-Login: stewartbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Same here with Fedora 38 after latest Kernel (6.4.11) update.
+> diff --git a/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
+> @@ -110,10 +110,12 @@ let
+> [...]
+>        bash
+>        coreutils
+> +      diffutils
+>        file
+>        findutils
+>        gawk
+>        gnugrep
+> +      gnupatch
 
-+1. My Fedora 38 NUC will no longer boot after 6.4.12 and this is the same error I see in the logs. The last working kernel I can boot into is 6.4.12. 6.4.13 and 6.4.14 just hang on boot.
+I think you need to add these up in the args of the derivation as well.
