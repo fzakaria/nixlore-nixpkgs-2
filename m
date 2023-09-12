@@ -1,15 +1,25 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mindustry: 145.1 -> 146
-Date: Tue, 12 Sep 2023 14:09:06 +0000
-Message-ID: <253481.merged.1694527746@nixpkgs.nixlore.dev>
+Date: Tue, 12 Sep 2023 14:09:35 +0000
+Message-ID: <253481.c1715802549@nixpkgs.nixlore.dev>
 In-Reply-To: <253481@nixpkgs.nixlore.dev>
 References: <253481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253481
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253481#issuecomment-1715802549
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a12fb6936d9d21f6bb602c68d1b41ec16bfc7d4.
+Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-23.05
+git worktree add -d .worktree/backport-253481-to-release-23.05 origin/release-23.05
+cd .worktree/backport-253481-to-release-23.05
+git checkout -b backport-253481-to-release-23.05
+ancref=$(git merge-base 97927dfad9abf6f2d1b3144d069024911a7ecf1f a169de11b1f0947f3ad3c20ad6e7db26b4da3287)
+git cherry-pick -x $ancref..a169de11b1f0947f3ad3c20ad6e7db26b4da3287
+```
