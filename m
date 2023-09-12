@@ -1,17 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/websockify: use python3 websockify
-Date: Tue, 12 Sep 2023 15:57:54 +0000
-Message-ID: <254759.c1716001325@nixpkgs.nixlore.dev>
-In-Reply-To: <254759@nixpkgs.nixlore.dev>
-References: <254759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gjo: use sri hash
+Date: Tue, 12 Sep 2023 16:02:00 +0000
+Message-ID: <254758.r1622609980@nixpkgs.nixlore.dev>
+In-Reply-To: <254758@nixpkgs.nixlore.dev>
+References: <254758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254759#issuecomment-1716001325
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254758#pullrequestreview-1622609980
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should this maybe go on the changelog?
+Approved.
 
-I don't think it is necessary
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
