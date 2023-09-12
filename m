@@ -1,23 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.tensorflow: 2.11.1 -> 2.13.0
-Date: Tue, 12 Sep 2023 09:10:30 +0000
-Message-ID: <254362.c1715323483@nixpkgs.nixlore.dev>
-In-Reply-To: <254362@nixpkgs.nixlore.dev>
-References: <254362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tensorflow-bin: 2.12.0 -> 2.13.0
+Date: Tue, 12 Sep 2023 09:18:43 +0000
+Message-ID: <254064.c1715336507@nixpkgs.nixlore.dev>
+In-Reply-To: <254064@nixpkgs.nixlore.dev>
+References: <254064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254362#issuecomment-1715323483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254064#issuecomment-1715336507
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> does removing flatbuffers from the system libs help?
-
-Ok, I tried removing `flatbuffers-core` from `buildInputs` and `"flatbuffers"` from `TF_SYSTEM_LIBS`.
-No more version issue, but I get the following:
-```
-ERROR: /build/output/external/flatbuffers/BUILD.bazel:22:8: declared output 'external/flatbuffers/flatc.bin' was not created by genrule. This is probably because the genrule actually didn't create this output, or because the output was a directory and the genrule was run remotely (note that only the contents of declared file outputs are copied from genrules run remotely)
-ERROR: /build/output/external/flatbuffers/BUILD.bazel:22:8: Executing genrule @flatbuffers//:lnflatc [for host] failed: not all outputs were created or valid
-which: no flatc in (/build/source/dummy-ldconfig:/nix/store/wq5d9qxwqf2pmrgs0gl4sgh0c4p109hm-which-2.21/bin:/nix/store/sii88jvdjjsp45kd90668vylf12n5qs4-python3-3.10.12-env/bin:/nix/store/xd3ns9wjwchhbpil2ymk9mn9947zmkbl-python3.10-cython-0.29.36/bin:/nix/store/vagb0sjv83ybi435i6iiv10hjrdghph9-python3-3.10.12/bin:/nix/store/04hllvrsxrw8krjgz0lydxfdy2gg2ndw-perl-5.38.0/bin:/nix/store/z3g9q6vl64a8qkbk277wslqmgbbg0hgw-protobuf-3.24.2/bin:/nix/store/lvxpj767ybdcbz7f5ax5wv8fd3gsy350-bazel-5.4.1/bin:/nix/store/c6aivy3h5kgibrxnciq4l60hraygp07y-patchelf-0.15.0/bin:/nix/store/v1wa8ysdv5lc516fbh25m8ysigwv1k20-gcc-wrapper-12.3.0/bin:/nix/store/4khaz9q96z5nkgvh3150pz2ijhah30pr-gcc-12.3.0/bin:/nix/store/cw6x1hkbjynrlvmb22mh5amwijvxf1i0-glibc-2.37-8-bin/bin:/nix/store/zr0fzzkknaycqj8ij13gk6bhq8lnwxl1-coreutils-9.3/bin:/nix/store/yrjm2yaqy70jacs7mzkvmrg23iyjwm9q-binutils-wrapper-2.40/bin:/nix/store/8zxgqm6d879hskwh5g1l4crysl01kdv0-binutils-2.40/bin:/nix/store/6icx1p3bv29glgx3p3y6i16mcpr1wz0c-jemalloc-5.3.0/bin:/nix/store/280yb8x5l86s40janhsl9313xss7i34j-openmpi-4.1.5/bin:/nix/store/dld0lbflnd2qh92j5nqyfh1z62abnafz-git-2.41.0/bin:/nix/store/3imrq9zi58f31wi6v68fa4x3gjn8qb95-boringssl-2021-07-09-bin/bin:/nix/store/p525sx5yd0fiblmixbhgfkhg4dpwhj5n-curl-8.2.1-dev/bin:/nix/store/mrd7c014k8sji7d5ll0yiaxk529731p8-brotli-1.0.9/bin:/nix/store/8ihllqw53ndm2ylvibyl1h0kbxdabdkw-libkrb5-1.20.1-dev/bin:/nix/store/01qn4g83hjzqmd8yfbb3dz32dzp8zjvg-libkrb5-1.20.1/bin:/nix/store/3iafb6csjbbrynr13jg23l59lxx7p3ks-nghttp2-1.54.0/bin:/nix/store/kfbbcgm5dj38qrzwk6p19hax1f9wxy6v-libidn2-2.3.4-bin/bin:/nix/store/4gpfzxnv0xy9cd5fc8rizb3252gi9zzr-openssl-3.0.10-bin/bin:/nix/store/9yzfj1sj5af85vbgmd33rpwpn0yg0fil-zstd-1.5.5-bin/bin:/nix/store/lg451mdjcnszbbxikdd75v1c4p8gw28y-zstd-1.5.5/bin:/nix/store/l04zxfqxy0sr7rq1rbf1nxcc15via3jn-curl-8.2.1-bin/bin:/nix/store/rk1jaibxvzr9sxvackkw9738yg4v29n3-giflib-5.2.1/bin:/nix/store/9f31wvjqgbsx0k0mih896cirfs4y5pzw-grpc-1.57.0/bin:/nix/store/y2hf4g0gw5hkrmc1bc937jwx2s7affx8-c-ares-1.19.1/bin:/nix/store/vz9q2yngfnzrwzsnsq9m30k1c1nqrwf4-icu4c-73.2-dev/bin:/nix/store/53d1gx3hsf5aabq6spiqdxnq7646kr0y-libjpeg-turbo-2.1.5.1-bin/bin:/nix/store/hzisryd7sp2c4876vbny9lh2plahyzry-libpng-apng-1.6.39-dev/bin:/nix/store/cwm2s7hvnyvhsipqdfvs9z0dkp6v3x6g-python3.10-pybind11-2.11.1/bin:/nix/store/cjvksdvmdwsvy9v105dqg49bs6rm4iiy-sqlite-3.42.0-bin/bin:/nix/store/zr0fzzkknaycqj8ij13gk6bhq8lnwxl1-coreutils-9.3/bin:/nix/store/dybcqb2k9b7qm3f29vm9n3jagxvmmcmr-findutils-4.9.0/bin:/nix/store/wag54ri5wji1gippgrfr7lg3jc8pib97-diffutils-3.10/bin:/nix/store/q8afk7kyb85c0n2h3v0mphnjmdqyj49q-gnused-4.9/bin:/nix/store/d2kvfr3r06rf5zdzsw7ayzj8lkpxh2lx-gnugrep-3.11/bin:/nix/store/3cg1n66ln0l5frnk4lydjajrbf9pavv9-gawk-5.2.2/bin:/nix/store/q5lvjrl7b12vqmsd93h013z9dqkbva0p-gnutar-1.35/bin:/nix/store/mbvy50fhspgwanw0fpns41afchll75br-gzip-1.12/bin:/nix/store/7284vinlwkp93151h6r3jcmdp5463rq9-bzip2-1.0.8-bin/bin:/nix/store/1mas5yrq926sr6n3jvf0zdlrj05rgcbv-gnumake-4.4.1/bin:/nix/store/m36d29gn5gm9bk0g7fcln1v8171hvn95-bash-5.2-p15/bin:/nix/store/wfc1dp9iwi0fw13vv6p06sz987msqgdl-patch-2.7.6/bin:/nix/store/xm6vmd1fq87mh70b793xzs39wnc084sw-xz-5.4.4-bin/bin:/nix/store/qnwqfphvsdgq054dywlvb8n2chxcs38l-file-5.45/bin:/nix/store/dllid2s0v445dfnqfapshm48aarnbcdl-file-5.45/bin:/nix/store/qhyisiwsifbxyqm7j7i3v66yrm952n0q-unzip-6.0/bin:/nix/store/yvvlhg16308kqx0ws2bqwn8wrcgdz86f-zip-3.0/bin)
-```
+Is there something more to do here before merging ?
