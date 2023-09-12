@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] top-level: Add a warning on deprecated aliases
-Date: Tue, 12 Sep 2023 18:00:28 +0000
-Message-ID: <254752.c1716186230@nixpkgs.nixlore.dev>
-In-Reply-To: <254752@nixpkgs.nixlore.dev>
-References: <254752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/websockify: use python3 websockify
+Date: Tue, 12 Sep 2023 18:05:02 +0000
+Message-ID: <254759.c1716192170@nixpkgs.nixlore.dev>
+In-Reply-To: <254759@nixpkgs.nixlore.dev>
+References: <254759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254752#issuecomment-1716186230
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254759#issuecomment-1716192170
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 254752` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+You can add the label after the fact and it will still be automatically created, thanks for the backport. :3
