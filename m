@@ -1,21 +1,15 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/seatd: init
-Date: Tue, 12 Sep 2023 09:48:50 +0000
-Message-ID: <251162.r1621814324@nixpkgs.nixlore.dev>
-In-Reply-To: <251162@nixpkgs.nixlore.dev>
-References: <251162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tts: fix error messages read before text
+Date: Tue, 12 Sep 2023 10:41:05 +0000
+Message-ID: <251315.merged.1694515265@nixpkgs.nixlore.dev>
+In-Reply-To: <251315@nixpkgs.nixlore.dev>
+References: <251315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251162#pullrequestreview-1621814324
-X-GitHub-Login: gvolpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251315
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nice! 
-
-Related: do you know if Hyprland needs the `LIBSEAT_BACKEND` environment variable set as well? It looks that way, according to some forums.
-
-Reviewed-by: gvolpe <gvolpe@users.noreply.github.com>
+Merged into master as 651bacfe240f3f4491d834651191d98fce20066d.
