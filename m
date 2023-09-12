@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numix-icon-theme-circle: 23.08.16 -> 23.09.11
-Date: Tue, 12 Sep 2023 13:49:07 +0000
-Message-ID: <254651.merged.1694526547@nixpkgs.nixlore.dev>
-In-Reply-To: <254651@nixpkgs.nixlore.dev>
-References: <254651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mkdocstrings-python: 1.6.2 -> 1.6.3
+Date: Tue, 12 Sep 2023 13:49:54 +0000
+Message-ID: <254644.r1622308494@nixpkgs.nixlore.dev>
+In-Reply-To: <254644@nixpkgs.nixlore.dev>
+References: <254644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254644#pullrequestreview-1622308494
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59ed77a84571caf2c357dffa908163596e105851.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
