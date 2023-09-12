@@ -1,15 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.catppuccin: unstable-2023-07-15 -> unstable-2023-08-21
-Date: Tue, 12 Sep 2023 09:16:10 +0000
-Message-ID: <252120.merged.1694510170@nixpkgs.nixlore.dev>
-In-Reply-To: <252120@nixpkgs.nixlore.dev>
-References: <252120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iruby: 0.3 -> 0.7.4, fix build, and add update script
+Date: Tue, 12 Sep 2023 13:53:37 +0000
+Message-ID: <252278.r1622317178@nixpkgs.nixlore.dev>
+In-Reply-To: <252278@nixpkgs.nixlore.dev>
+References: <252278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252120
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252278#pullrequestreview-1622317178
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b74826751e17c4cc13479fcd22b90f9708c453b5.
+Approved.
+
+LGTM, thanks!
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
