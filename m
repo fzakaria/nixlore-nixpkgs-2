@@ -1,19 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: 1.4.5 -> 1.4.11
-Date: Tue, 12 Sep 2023 06:39:30 +0000
-Message-ID: <254685.c1715086267@nixpkgs.nixlore.dev>
-In-Reply-To: <254685@nixpkgs.nixlore.dev>
-References: <254685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: remove marsam from maintainers
+Date: Tue, 12 Sep 2023 06:39:37 +0000
+Message-ID: <254672.c1715086566@nixpkgs.nixlore.dev>
+In-Reply-To: <254672@nixpkgs.nixlore.dev>
+References: <254672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254685#issuecomment-1715086267
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254672#issuecomment-1715086566
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 254685` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- obsidian
+Thank you.
