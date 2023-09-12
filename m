@@ -1,43 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aliyun-cli: 3.0.180 -> 3.0.181
-Date: Tue, 12 Sep 2023 10:19:26 +0000
-Message-ID: <254718.patch.f437e7b5b45b@nixpkgs.nixlore.dev>
-In-Reply-To: <254718@nixpkgs.nixlore.dev>
-References: <254718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.mpi-hs*: fix mpich vs openmpi linking
+Date: Tue, 12 Sep 2023 10:20:14 +0000
+Message-ID: <254564.rc1322815165@nixpkgs.nixlore.dev>
+In-Reply-To: <254564.rc1321691265@nixpkgs.nixlore.dev>
+References: <254564@nixpkgs.nixlore.dev> <254564.rc1321691265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254718/commits/f437e7b5b45bf95c27c7f3ad21e0f2f5ea1a74d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254564#discussion_r1322815165
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/aliyun-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -1329,4 +1329,23 @@ self: super: builtins.intersectAttrs super {
+> [...]
+> +      executableSystemDepends = [ pkgs.mpi ];
+> +      testSystemDepends = with pkgs; [ mpi openssh mpiCheckPhaseHook ];
+> +      extraLibraries = [ pkgs.mpi ];
+> +      configureFlags = [
+> +        "--extra-include-dirs=${pkgs.mpi}/include"
+> +        "--extra-lib-dirs=${pkgs.mpi}/lib"
+> +        "-fopenmpi-debian" # This links against "-lmpi" and also works for MPICH
+> +      ];
 
-diff --git a/pkgs/tools/admin/aliyun-cli/default.nix b/pkgs/tools/admin/aliyun-cli/default.nix
-index ff38638d5bca..5307b38a108a 100644
---- a/pkgs/tools/admin/aliyun-cli/default.nix
-+++ b/pkgs/tools/admin/aliyun-cli/default.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "aliyun-cli";
--  version = "3.0.180";
-+  version = "3.0.181";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "aliyun";
-     repo = pname;
-     fetchSubmodules = true;
--    sha256 = "sha256-w1t1sx7Pcv444x3YPNSg3fRQdPga2Q9Z1+Iad7OTjOM=";
-+    sha256 = "sha256-xjOoWQyQCVoCDJMXboxFAyil7jRCWU6oIEt7gcPkIPo=";
-   };
- 
--  vendorHash = "sha256-bL1S6GML7XuLraVXcd6NcC3VSYAd05F2ktzI0KF3G8A=";
-+  vendorHash = "sha256-S8Nthnr3wASvRyZS5UTHILPnUA+FeZJEwIvT0O39U3I=";
- 
-   subPackages = [ "main" ];
- 
+While writing the PR upstream I've tried to nixify the mpi-hs repo directly and the best solution I've could come up with so far was something like this:
+
+```nix
+{ mkDerivation
+, pkg-config
+, base
+, bytestring
+, c2hs
+, lib
+, monad-loops
+, mpi
+, mpiCheckPhaseHook
+, openssh
+}:
+mkDerivation {
+  pname = "mpi-hs";
+  version = "0.7.2.0";
+  src = lib.cleanSource ./..;
+  isLibrary = true;
+  isExecutable = true;
+  buildTools = [ pkg-config ];
+  pkg-configDepends = [ mpi ];
+  libraryHaskellDepends = [ base bytestring monad-loops ];
+  libraryToolDepends = [ c2hs ];
+  executableHaskellDepends = [ base ];
+  executableSystemDepends = [ mpi ];
+  testHaskellDepends = [ base monad-loops ];
+  testSystemDepends = [ openssh mpi mpiCheckPhaseHook] ;
+  homepage = "https://github.com/eschnett/mpi-hs#readme";
+  description = "MPI bindings for Haskell";
+  license = lib.licenses.asl20;
+}
+```
+(manually edited result of `cabal2nix`. But currently I've no idea how to do something like this in the nixpkgs infrastructure :grimacing:
