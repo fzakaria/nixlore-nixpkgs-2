@@ -1,31 +1,17 @@
-From: "lelgenio" <lelgenio@disroot.org>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/websockify: use python3 websockify
-Date: Tue, 12 Sep 2023 14:00:30 +0000
-Message-ID: <254759.patch.4f802070e5f4@nixpkgs.nixlore.dev>
-In-Reply-To: <254759@nixpkgs.nixlore.dev>
-References: <254759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: add declarative profiles
+Date: Tue, 12 Sep 2023 14:00:49 +0000
+Message-ID: <254647.c1715786391@nixpkgs.nixlore.dev>
+In-Reply-To: <254647@nixpkgs.nixlore.dev>
+References: <254647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254759/commits/4f802070e5f4422dfbf1f15f929ec4095057ef52
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254647#issuecomment-1715786391
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/websockify.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I know that there is still the release notes entry missing before this can be merged other then that I build a small script that converts .nmconnection files to the needed nix code https://github.com/Janik-Haag/nm2nix if no one disagrees I would add that to the description of the module option. 
 
-diff --git a/nixos/modules/services/networking/websockify.nix b/nixos/modules/services/networking/websockify.nix
-index 45a3487bd337..27ad8953d3fa 100644
---- a/nixos/modules/services/networking/websockify.nix
-+++ b/nixos/modules/services/networking/websockify.nix
-@@ -38,7 +38,7 @@ let cfg = config.services.networking.websockify; in {
-       description = "Service to forward websocket connections to TCP connections (from port:to port %I)";
-       script = ''
-         IFS=':' read -a array <<< "$1"
--        ${pkgs.pythonPackages.websockify}/bin/websockify --ssl-only \
-+        ${pkgs.python3Packages.websockify}/bin/websockify --ssl-only \
-           --cert=${cfg.sslCert} --key=${cfg.sslKey} 0.0.0.0:''${array[0]} 0.0.0.0:''${array[1]}
-       '';
-       scriptArgs = "%i";
+There is one small problem with the current implementation and that is that once a profile was created it will only get deleted after a reboot because there is now way to tell nix to delete the old files, one way to circumvent that would be to name every profile created by this module after a pattern like `${profile.id}-declarative.nmprofile` and at every unit start delete `*-declarative.nmprofile` but that feels a bit hacky and might cause other profiles to get deleted (even if it is unlikely)
