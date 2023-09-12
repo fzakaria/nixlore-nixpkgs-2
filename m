@@ -1,42 +1,179 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencomposite: unstable-2023-07-02 -> unstable-2023-09-11
-Date: Tue, 12 Sep 2023 13:24:41 +0000
-Message-ID: <254754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencomposite: unstable-2023-07-02 -> unstable-2023-09-11
+Date: Tue, 12 Sep 2023 13:24:42 +0000
+Message-ID: <254754.patch.b17290259837@nixpkgs.nixlore.dev>
+In-Reply-To: <254754@nixpkgs.nixlore.dev>
+References: <254754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254754/commits/b17290259837b1fd6674eb7eac5d95349acac7c4
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This allows us to get rid of the in-tree patch for OpenComposite.
-
-See https://gitlab.com/znixian/OpenOVR/-/merge_requests/79
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254754
-base-commit: 6544b5a7a721c9f1d6ad2039d561f760443286a8
+ .../cmake-use-find_package-where-needed.patch | 112 ------------------
+ .../libraries/opencomposite/default.nix       |  16 +--
+ 2 files changed, 8 insertions(+), 120 deletions(-)
+ delete mode 100644 pkgs/development/libraries/opencomposite/cmake-use-find_package-where-needed.patch
+
+diff --git a/pkgs/development/libraries/opencomposite/cmake-use-find_package-where-needed.patch b/pkgs/development/libraries/opencomposite/cmake-use-find_package-where-needed.patch
+deleted file mode 100644
+index 6af49ff074f2..000000000000
+--- a/pkgs/development/libraries/opencomposite/cmake-use-find_package-where-needed.patch
++++ /dev/null
+@@ -1,112 +0,0 @@
+-From 5430196765402655715f759e3de0166ad3fbe1fe Mon Sep 17 00:00:00 2001
+-From: Sefa Eyeoglu <contact@scrumplex.net>
+-Date: Fri, 28 Jul 2023 12:26:58 +0200
+-Subject: [PATCH] cmake: use find_package where needed
+-
+-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+----
+- CMakeLists.txt | 62 ++++----------------------------------------------
+- 1 file changed, 4 insertions(+), 58 deletions(-)
+-
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index bb3c49a..e9d6d56 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -98,66 +98,13 @@ endif ()
+- # === OpenXR ===
+- # Building CMake subprojects is a real pain (IMO), so just build this here
+- 
+--set(XrDir libs/openxr-sdk)
+--set(XrDirLoader libs/openxr-sdk/src/loader)
+--set(XrDirCommon libs/openxr-sdk/src/common)
+--if (ANDROID)
+--	# Whatever consumes this library must then link to an OpenXR loader, such as the Oculus one
+--	add_library(OpenXR STATIC scripts/empty.c) # Doesn't do anything
+--else ()
+--add_library(OpenXR STATIC
+--	${XrDirLoader}/api_layer_interface.cpp
+--	${XrDirLoader}/api_layer_interface.hpp
+--	${XrDirLoader}/loader_core.cpp
+--	${XrDirLoader}/loader_instance.cpp
+--	${XrDirLoader}/loader_instance.hpp
+--	${XrDirLoader}/loader_logger.cpp
+--	${XrDirLoader}/loader_logger.hpp
+--	${XrDirLoader}/loader_logger_recorders.cpp
+--	${XrDirLoader}/loader_logger_recorders.hpp
+--	${XrDirLoader}/manifest_file.cpp
+--	${XrDirLoader}/manifest_file.hpp
+--	${XrDirLoader}/runtime_interface.cpp
+--	${XrDirLoader}/runtime_interface.hpp
+--
+--	${XrDirLoader}/xr_generated_loader.hpp
+--	${XrDirLoader}/xr_generated_loader.cpp
+--	${XrDir}/src/xr_generated_dispatch_table.h
+--	${XrDir}/src/xr_generated_dispatch_table.c
+--
+--	${XrDirCommon}/filesystem_utils.cpp
+--	${XrDirCommon}/object_info.cpp
+--
+--	${XrDir}/src/external/jsoncpp/src/lib_json/json_reader.cpp
+--	${XrDir}/src/external/jsoncpp/src/lib_json/json_value.cpp
+--	${XrDir}/src/external/jsoncpp/src/lib_json/json_writer.cpp
+--)
+--endif()
+--target_include_directories(OpenXR PRIVATE ${XrDirCommon} ${XrDir}/src ${XrDir}/src/external/jsoncpp/include)
+--target_include_directories(OpenXR PUBLIC ${XrDir}/include)
+--# Platform-dependent flags
+--if (WIN32)
+--	target_compile_definitions(OpenXR PRIVATE -DXR_OS_WINDOWS -DXR_USE_PLATFORM_WIN32
+--	-DXR_USE_GRAPHICS_API_D3D11 -DXR_USE_GRAPHICS_API_D3D12 -DXR_USE_GRAPHICS_API_OPENGL)
+--	target_link_libraries(OpenXR PUBLIC advapi32 pathcch OpenGL32)
+--else()
+--	# TODO Turtle1331 should we include -DXR_USE_PLATFORM_(XLIB|XCB|WAYLAND) here?
+--	target_compile_definitions(OpenXR PRIVATE -DXR_OS_LINUX
+--	-DXR_USE_GRAPHICS_API_OPENGL -DXR_USE_GRAPHICS_API_VULKAN)
+--	target_link_libraries(OpenXR PUBLIC -ldl)
+--endif()
+--target_link_libraries(OpenXR PUBLIC Vulkan)
+--
+--if (ANDROID)
+--	target_compile_definitions(OpenXR PUBLIC -DXR_USE_PLATFORM_ANDROID -DXR_USE_GRAPHICS_API_OPENGL_ES)
+--endif()
+-+find_package(OpenXR REQUIRED)
+- 
+- # === glm ===
+- # Since we used to use LibOVR's maths library, we need a replacement
+- # glm is an obvious choice
+- 
+--add_library(glm INTERFACE)
+--target_include_directories(glm INTERFACE libs/glm) # No separate include directory :(
+-+find_package(glm REQUIRED)
+- 
+- # === DrvOpenXR ===
+- add_library(DrvOpenXR STATIC
+-@@ -189,7 +136,7 @@ add_library(DrvOpenXR STATIC
+- )
+- target_include_directories(DrvOpenXR PUBLIC DrvOpenXR/pub ${CMAKE_BINARY_DIR})
+- target_include_directories(DrvOpenXR PRIVATE DrvOpenXR OpenOVR)
+--target_link_libraries(DrvOpenXR PUBLIC OpenVR OpenXR glm)
+-+target_link_libraries(DrvOpenXR PUBLIC OpenVR OpenXR::openxr_loader glm::glm)
+- target_compile_definitions(DrvOpenXR PRIVATE ${GRAPHICS_API_SUPPORT_FLAGS} -D_CRT_SECURE_NO_WARNINGS)
+- source_group(Public REGULAR_EXPRESSION DrvOpenXR/pub/*)
+- 
+-@@ -357,7 +304,7 @@ target_include_directories(OCCore PUBLIC OpenOVR ${CMAKE_BINARY_DIR})  # TODO ma
+- target_include_directories(OCCore PRIVATE BundledLibs OpenVRHeaders)
+- target_compile_definitions(OCCore PRIVATE ${GRAPHICS_API_SUPPORT_FLAGS})
+- 
+--target_link_libraries(OCCore OpenVR OpenXR Vulkan glm)
+-+target_link_libraries(OCCore OpenVR OpenXR::openxr_loader Vulkan glm::glm)
+- 
+- if (NOT WIN32 AND NOT ANDROID)
+- 	find_package(OpenGL REQUIRED) # for glGetError()
+-@@ -411,7 +358,6 @@ endif ()
+- if (WIN32)
+- else ()
+- 	target_compile_options(DrvOpenXR PRIVATE -fPIC)
+--	target_compile_options(OpenXR PRIVATE -fPIC)
+- 	target_compile_options(OCCore PRIVATE -fPIC)
+- endif ()
+- 
+--- 
+-2.41.0
+-
+diff --git a/pkgs/development/libraries/opencomposite/default.nix b/pkgs/development/libraries/opencomposite/default.nix
+index a68e75b827bc..79b96bb9ae3d 100644
+--- a/pkgs/development/libraries/opencomposite/default.nix
++++ b/pkgs/development/libraries/opencomposite/default.nix
+@@ -15,20 +15,15 @@
+ 
+ stdenv.mkDerivation {
+   pname = "opencomposite";
+-  version = "unstable-2023-07-02";
++  version = "unstable-2023-09-11";
+ 
+   src = fetchFromGitLab {
+     owner = "znixian";
+     repo = "OpenOVR";
+-    rev = "a59b16204a1ee61a59413667a516375071a113f0";
+-    hash = "sha256-JSVd/+A/WldP+A2vOOG4lbwb4QCE/PymEm4VbjUxWrw=";
++    rev = "cca18158a4b6921df54e84a3b23ff459f76a2bde";
++    hash = "sha256-VREApt4juz283aJVLZoBbqg01PNs4XBxmpr/UIMlaK8=";
+   };
+ 
+-  patches = [
+-    # Force OpenComposite to use our OpenXR and glm, instead of its Git submodules
+-    ./cmake-use-find_package-where-needed.patch
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+   ];
+@@ -43,6 +38,11 @@ stdenv.mkDerivation {
+     xorg.libX11
+   ];
+ 
++  cmakeFlags = [
++    "-DUSE_SYSTEM_OPENXR=ON"
++    "-DUSE_SYSTEM_GLM=ON"
++  ];
++
+   installPhase = ''
+     runHook preInstall
+     mkdir -p $out/lib/opencomposite
