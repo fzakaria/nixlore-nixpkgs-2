@@ -1,17 +1,17 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogdl: d2fa34b -> 89d15f1
-Date: Tue, 12 Sep 2023 19:04:38 +0000
-Message-ID: <254654.r1622937672@nixpkgs.nixlore.dev>
-In-Reply-To: <254654@nixpkgs.nixlore.dev>
-References: <254654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetube: add darwin support
+Date: Tue, 12 Sep 2023 19:04:49 +0000
+Message-ID: <254788.c1716268360@nixpkgs.nixlore.dev>
+In-Reply-To: <254788@nixpkgs.nixlore.dev>
+References: <254788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254654#pullrequestreview-1622937672
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254788#issuecomment-1716268360
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> another thing that just occured to me (take this with a grain of salt though because I have no experience with Apple stuff whatsoever): if appimageTools also works on Darwin, it might be possible to just add in `aarch64-darwin` and `x86_64-darwin` to `meta.platforms` and have it working with no other tweaks.
 
-Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>
+I don't know but I can find out by trying!
