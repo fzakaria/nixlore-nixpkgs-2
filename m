@@ -1,42 +1,38 @@
-From: "Marco Rebhan" <me@dblsaiko.net>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: disable native compilation when cross-compiling
-Date: Tue, 12 Sep 2023 02:45:42 +0000
-Message-ID: <254653.patch.912174a973a1@nixpkgs.nixlore.dev>
-In-Reply-To: <254653@nixpkgs.nixlore.dev>
-References: <254653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gogdl: d2fa34b -> 89d15f1
+Date: Tue, 12 Sep 2023 02:46:29 +0000
+Message-ID: <254654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254653/commits/912174a973a128f752c841673e76cd97f676e1bf
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254654
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also unmarks Emacs as broken in this build configuration.
+## Description of changes
+Updates the revision of gogdl (still 0.7.3) to a newer revision, fixing hangs and timeout failures. The project seems to bump version occasionally and randomly, as gogdl is mostly just internal to heroic-games-launcher.
 
-(cherry picked from commit 73feb03a7b5da67d94efb8184326967e64d19db9)
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] ~~For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))~~
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/editors/emacs/generic.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
-index 9da821de3f54..fdd8961f20fc 100644
---- a/pkgs/applications/editors/emacs/generic.nix
-+++ b/pkgs/applications/editors/emacs/generic.nix
-@@ -64,7 +64,7 @@
- , withNativeCompilation ?
-   if nativeComp != null
-   then lib.warn "nativeComp option is deprecated and will be removed; use withNativeCompilation instead" nativeComp
--  else true
-+  else stdenv.buildPlatform.canExecute stdenv.hostPlatform
- , noGui ? false
- , srcRepo ? true
- , withAcl ? false
-@@ -394,6 +394,6 @@ mkDerivation (finalAttrs: (lib.optionalAttrs withNativeCompilation {
-   };
- 
-   meta = meta // {
--    broken = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
-+    broken = withNativeCompilation && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
-   };
- }))
+GitHub: https://github.com/NixOS/nixpkgs/pull/254654
+base-commit: 90d4eee2d367c4fc64ddc331f57d7770c2d82a56
