@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] onlyoffice-bin: 7.2.0 -> 7.4.1
-Date: Tue, 12 Sep 2023 21:08:11 +0000
-Message-ID: <254449.merged.1694552891@nixpkgs.nixlore.dev>
-In-Reply-To: <254449@nixpkgs.nixlore.dev>
-References: <254449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2023-09-07
+Date: Tue, 12 Sep 2023 21:19:27 +0000
+Message-ID: <254361.merged.1694553567@nixpkgs.nixlore.dev>
+In-Reply-To: <254361@nixpkgs.nixlore.dev>
+References: <254361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254449
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254361
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 0347f962b2c3ad97e8e6e0909f0ad611226b19db.
+Merged into master as e40f7390bf854088341009cd3cfb8348c7153309.
