@@ -1,27 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] quicktype: use buildNpmPackage
-Date: Tue, 12 Sep 2023 16:40:54 +0000
-Message-ID: <254443.rc1323307441@nixpkgs.nixlore.dev>
-In-Reply-To: <254443.rc1320859424@nixpkgs.nixlore.dev>
-References: <254443@nixpkgs.nixlore.dev> <254443.rc1320859424@nixpkgs.nixlore.dev>
+Date: Tue, 12 Sep 2023 16:41:19 +0000
+Message-ID: <254443.merged.1694536879@nixpkgs.nixlore.dev>
+In-Reply-To: <254443@nixpkgs.nixlore.dev>
+References: <254443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254443#discussion_r1323307441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254443
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qu/quicktype/package.nix b/pkgs/by-name/qu/quicktype/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +buildNpmPackage rec {
-> +  pname = "quicktype";
-> +  version = "23.0.75"; # version from https://npm.im/quicktype
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "quicktype";
-> +    repo = "quicktype";
-> +    rev = "9b570a73a896306778940c793c0037a38815304a"; # version not tagged
-
-https://github.com/quicktype/quicktype/issues/2396
+Merged into master as b874fb56d0f07a0ff88fcdc17e0001760ca89556.
