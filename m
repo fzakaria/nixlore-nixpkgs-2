@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Revive FreeBSD stdenv
-Date: Tue, 12 Sep 2023 18:55:51 +0000
-Message-ID: <254801.c1716256459@nixpkgs.nixlore.dev>
-In-Reply-To: <254801@nixpkgs.nixlore.dev>
-References: <254801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nawk: 20230909 -> 20230911
+Date: Tue, 12 Sep 2023 18:56:55 +0000
+Message-ID: <254806.c1716257849@nixpkgs.nixlore.dev>
+In-Reply-To: <254806@nixpkgs.nixlore.dev>
+References: <254806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801#issuecomment-1716256459
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254806#issuecomment-1716257849
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah we can talk a bit. But I am afraid I don't currently envision any overlap between this and the thing I want.
+❓ Should the `homepage` be updated to https://awk.dev?
