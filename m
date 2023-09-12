@@ -1,15 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "sbancuz" <sbancuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iruby: 0.3 -> 0.7.4, fix build, and add update script
-Date: Tue, 12 Sep 2023 01:14:01 +0000
-Message-ID: <252278.c1714821378@nixpkgs.nixlore.dev>
-In-Reply-To: <252278@nixpkgs.nixlore.dev>
-References: <252278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.catppuccin: unstable-2023-07-15 -> unstable-2023-08-21
+Date: Tue, 12 Sep 2023 08:18:05 +0000
+Message-ID: <252120.c1715230089@nixpkgs.nixlore.dev>
+In-Reply-To: <252120@nixpkgs.nixlore.dev>
+References: <252120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252278#issuecomment-1714821378
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252120#issuecomment-1715230089
+X-GitHub-Login: sbancuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I figured it out, needed to use `export BUNDLE_FORCE_RUBY_PLATFORM=1`
+Are there any problems with this PR? @RaitoBezarius, @jnsgruk
