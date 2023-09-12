@@ -1,19 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deck: 1.26.0 -> 1.27.0
-Date: Tue, 12 Sep 2023 13:28:53 +0000
-Message-ID: <254728.rc1323047184@nixpkgs.nixlore.dev>
-In-Reply-To: <254728.patch.263890f15dde@nixpkgs.nixlore.dev>
-References: <254728@nixpkgs.nixlore.dev> <254728.patch.263890f15dde@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexoptix-app: 5.13.4 -> 5.16.0
+Date: Tue, 12 Sep 2023 13:29:11 +0000
+Message-ID: <254732.r1622261215@nixpkgs.nixlore.dev>
+In-Reply-To: <254732@nixpkgs.nixlore.dev>
+References: <254732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254728#discussion_r1323047184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254732#pullrequestreview-1622261215
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/deck/default.nix b/pkgs/applications/networking/deck/default.nix
-> @@ -3,13 +3,13 @@ let
->    short_hash = "63b9742";
+Approved.
 
-short_hash has to be updated manually
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
