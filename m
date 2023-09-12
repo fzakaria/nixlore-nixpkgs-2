@@ -1,97 +1,87 @@
 From: "Philip Hayes" <philiphayes9@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] sgx-sdk/ipp-crypto: 2021.7 -> 2021.9.0
-Date: Tue, 12 Sep 2023 23:55:48 +0000
-Message-ID: <254845.patch.8d2a5753fd6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] sgx-psw: more robust stripping w/o touching enclaves
+Date: Tue, 12 Sep 2023 23:55:49 +0000
+Message-ID: <254845.patch.84ba69f030f4@nixpkgs.nixlore.dev>
 In-Reply-To: <254845@nixpkgs.nixlore.dev>
 References: <254845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254845/commits/8d2a5753fd6d60e53a4b9e65606e87763ceeb7c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254845/commits/84ba69f030f4a7cccefa50cdedcccebd91a1f703
 X-GitHub-Login: phlip9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Removes `sgx-sdk` dependency on EOL OpenSSL v1.1
-- Updated ipp-crypto version is technically beyond the upstream
-  `linux-sgx` repo's pinned version, but appears to work just as well.
-
-Diff: <https://github.com/intel/ipp-crypto/compare/ippcp_2021.7...ippcp_2021.9.0>
-
-Changelog: <https://github.com/intel/ipp-crypto/blob/ippcp_2021.9.0/CHANGELOG.md>
 ---
- pkgs/os-specific/linux/sgx/sdk/default.nix    |  6 ++----
- pkgs/os-specific/linux/sgx/sdk/ipp-crypto.nix | 10 ++++------
- 2 files changed, 6 insertions(+), 10 deletions(-)
+ pkgs/os-specific/linux/sgx/psw/default.nix | 44 +++++++++++-----------
+ 1 file changed, 21 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/sgx/sdk/default.nix b/pkgs/os-specific/linux/sgx/sdk/default.nix
-index 7b78a8a9a4b3..2570406a7112 100644
---- a/pkgs/os-specific/linux/sgx/sdk/default.nix
-+++ b/pkgs/os-specific/linux/sgx/sdk/default.nix
-@@ -2,7 +2,6 @@
- , stdenv
- , fetchFromGitHub
- , fetchpatch
--, fetchzip
- , autoconf
- , automake
- , binutils
-@@ -13,10 +12,9 @@
- , git
- , libtool
- , linkFarmFromDrvs
--, nasm
- , ocaml
- , ocamlPackages
--, openssl_1_1
-+, openssl
- , perl
- , python3
- , texinfo
-@@ -106,7 +104,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/os-specific/linux/sgx/psw/default.nix b/pkgs/os-specific/linux/sgx/psw/default.nix
+index 9b5c8087b232..22e52b6ec9fd 100644
+--- a/pkgs/os-specific/linux/sgx/psw/default.nix
++++ b/pkgs/os-specific/linux/sgx/psw/default.nix
+@@ -118,8 +118,18 @@ stdenv.mkDerivation rec {
+     rm $sgxPswDir/{cleanup.sh,startup.sh}
+     rm -r $sgxPswDir/scripts
  
-   buildInputs = [
-     libtool
--    openssl_1_1
-+    openssl
++    # Move aesmd binaries/libraries/enclaves
+     mv $sgxPswDir/aesm/ $out/
+ 
++    # We absolutely MUST avoid stripping or patching these ".signed.so" SGX
++    # enclaves. Stripping would change each enclave measurement (hash of the
++    # binary).
++    #
++    # We're going to temporarily move these enclave libs to another directory
++    # until after stripping/patching in the fixupPhase.
++    mkdir $TMPDIR/enclaves
++    mv $out/aesm/*.signed.so* $TMPDIR/enclaves
++
+     mkdir $out/bin
+     makeWrapper $out/aesm/aesm_service $out/bin/aesm_service \
+       --suffix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ protobuf ]}:$out/aesm \
+@@ -130,34 +140,22 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   stripDebugList = [
+-    # Only strip the host libraries. If we don't strip, we accidentally pull in
+-    # `gcc`...
+-    #
+-    # We need to avoid stripping the enclave ".signed.so" files, since that
+-    # would modify the enclave measurement (hash).
+-    #
+-    # TODO(phlip9): put the enclave libraries in a separate directory or tell
+-    # strip to ignore all "*.signed.so".
+-    "aesm/aesm_service"
+-    "aesm/libCppMicroServices.so.4.0.0"
+-    "aesm/libdcap_quoteprov.so"
+-    "aesm/libipc.so"
+-    "aesm/liboal.so"
+-    "aesm/libsgx_default_qcnl_wrapper.so"
+-    "aesm/libsgx_pce_logic.so.1"
+-    "aesm/libsgx_qe3_logic.so.1"
+-    "aesm/liburts_internal.so"
+-    "aesm/libutils.so"
+-
+-    "aesm/bundles"
+     "lib"
+     "bin"
++    # Also strip binaries/libs in the `aesm` directory
++    "aesm"
    ];
  
-   BINUTILS_DIR = "${binutils}/bin";
-diff --git a/pkgs/os-specific/linux/sgx/sdk/ipp-crypto.nix b/pkgs/os-specific/linux/sgx/sdk/ipp-crypto.nix
-index 968a36455562..5a4c941a22b9 100644
---- a/pkgs/os-specific/linux/sgx/sdk/ipp-crypto.nix
-+++ b/pkgs/os-specific/linux/sgx/sdk/ipp-crypto.nix
-@@ -2,19 +2,19 @@
- , fetchFromGitHub
- , cmake
- , nasm
--, openssl_1_1
-+, openssl
- , python3
- , extraCmakeFlags ? [ ]
- }:
- gcc11Stdenv.mkDerivation rec {
-   pname = "ipp-crypto";
--  version = "2021.7";
-+  version = "2021.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "ipp-crypto";
-     rev = "ippcp_${version}";
--    hash = "sha256-3W0LlJgmrp2Rk7xQ+0GQfkF2UpH4htx9R7IL86smtnY=";
-+    hash = "sha256-+ITnxyrkDQp4xRa+PVzXdYsSkI5sMNwQGfGU+lFJ6co=";
-   };
- 
-   cmakeFlags = [ "-DARCH=intel64" ] ++ extraCmakeFlags;
-@@ -22,9 +22,7 @@ gcc11Stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     cmake
-     nasm
--    # TODO(phlip9): The most recent `ipp-crypto` version (2021.9) now uses
--    # OpenSSL v3 so we can avoid this EOL version when sgx-sdk updates.
--    openssl_1_1
-+    openssl
-     python3
-   ];
- }
+-  # Most—if not all—of those fixups are not relevant for NixOS as we have our own
+-  # NixOS module which is based on those files without relying on them. Still, it
+-  # is helpful to have properly patched versions for non-NixOS distributions.
+   postFixup = ''
++    # Move the SGX enclaves back after everything else has been stripped.
++    mv $TMPDIR/enclaves/*.signed.so* $out/aesm/
++    rmdir $TMPDIR/enclaves
++
++    # Fixup the aesmd systemd service
++    #
++    # Most—if not all—of those fixups are not relevant for NixOS as we have our own
++    # NixOS module which is based on those files without relying on them. Still, it
++    # is helpful to have properly patched versions for non-NixOS distributions.
+     echo "Fixing aesmd.service"
+     substituteInPlace $out/lib/systemd/system/aesmd.service \
+       --replace '@aesm_folder@' \
