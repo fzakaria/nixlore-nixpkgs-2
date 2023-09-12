@@ -1,366 +1,362 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] whack freebsd with a stick
-Date: Tue, 12 Sep 2023 18:28:52 +0000
-Message-ID: <254801.patch.84f82770621d@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] dunno where all this came from
+Date: Tue, 12 Sep 2023 18:28:53 +0000
+Message-ID: <254801.patch.e9ac78e0cfa7@nixpkgs.nixlore.dev>
 In-Reply-To: <254801@nixpkgs.nixlore.dev>
 References: <254801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/84f82770621d821bc6acb823213dbcfdf0126f1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/e9ac78e0cfa7490e9cf5bde7baf307a51c007f40
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch cpio so stdenv builds
-
-flail wildly
-
-aaaaaaaa
-
-BOOT
-
-WE HAVE ACHIEVED HELLO
-
-clean up some spurious diffs
-
-Trying to get rust bootstrap to work...
 ---
- lib/attrsets.nix                              |  4 ++-
- lib/systems/doubles.nix                       |  1 +
- lib/systems/examples.nix                      |  2 +-
- lib/systems/parse.nix                         |  1 +
- pkgs/build-support/cc-wrapper/default.nix     |  1 +
- pkgs/development/compilers/rust/rustc.nix     |  1 +
- .../tools/misc/pkg-config/default.nix         |  1 +
- pkgs/stdenv/default.nix                       |  2 +-
- pkgs/stdenv/freebsd/default.nix               | 33 ++++++++++++++-----
- pkgs/stdenv/freebsd/trivial-bootstrap.sh      |  6 ++--
- pkgs/stdenv/freebsd/trivial-builder.nix       |  3 +-
- pkgs/stdenv/freebsd/trivial-builder.sh        |  4 +++
- pkgs/top-level/all-packages.nix               | 24 +++++++++-----
- 13 files changed, 60 insertions(+), 23 deletions(-)
+ .../compilers/gcc/common/configure-flags.nix  |  9 +-
+ .../compilers/gcc/common/dependencies.nix     |  1 +
+ .../compilers/rust/print-hashes.sh            |  1 +
+ .../development/tools/boost-build/default.nix |  2 +-
+ .../tools/misc/binutils/2.38/default.nix      |  4 +-
+ .../tools/misc/binutils/default.nix           |  5 +-
+ .../development/tools/misc/texinfo/common.nix |  3 +-
+ pkgs/stdenv/freebsd/default.nix               | 94 +++++++++++++++++++
+ pkgs/stdenv/freebsd/trivial-bootstrap.sh      |  3 +
+ pkgs/tools/misc/coreutils/default.nix         |  9 +-
+ .../boehmgc-coroutine-sp-fallback.patch       | 11 ++-
+ pkgs/top-level/all-packages.nix               |  8 +-
+ 12 files changed, 134 insertions(+), 16 deletions(-)
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 99b686918453..15b26ebd9dea 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -1081,7 +1081,9 @@ rec {
-        getOutput :: String -> Derivation -> String
-   */
-   getOutput = output: pkg:
--    if ! pkg ? outputSpecified || ! pkg.outputSpecified
-+    if pkg == null
-+      then "null"
-+      else if ! pkg ? outputSpecified || ! pkg.outputSpecified
-       then pkg.${output} or pkg.out or pkg
-       else pkg;
+diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+index cbe38f1127f3..05d68a154d02 100644
+--- a/pkgs/development/compilers/gcc/common/configure-flags.nix
++++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
+@@ -113,9 +113,12 @@ let
+       "--with-mpc=${libmpc}"
+     ]
+     ++ lib.optionals (!withoutTargetLibc) [
+-      (if libcCross == null
+-       then "--with-native-system-header-dir=${lib.getDev stdenv.cc.libc}/include"
+-       else "--with-native-system-header-dir=${lib.getDev libcCross}${libcCross.incdir or "/include"}")
++      (if libcCross != null
++       then "--with-native-system-header-dir=${lib.getDev libcCross}${libcCross.incdir or "/include"}"
++       else if stdenv.cc.nativeLibc
++       then "--with-native-system-header-dir=${stdenv.cc.nativePrefix}/include"
++       else "--with-native-system-header-dir=${lib.getDev stdenv.cc.libc}/include"
++      )
+       # gcc builds for cross-compilers (build != host) or cross-built
+       # gcc (host != target) always apply the offset prefix to disentangle
+       # target headers from build or host headers:
+diff --git a/pkgs/development/compilers/gcc/common/dependencies.nix b/pkgs/development/compilers/gcc/common/dependencies.nix
+index a38cdcb9e20f..7c46fd1dcfc7 100644
+--- a/pkgs/development/compilers/gcc/common/dependencies.nix
++++ b/pkgs/development/compilers/gcc/common/dependencies.nix
+@@ -85,6 +85,7 @@ in
+   ++ optionals langJava [ boehmgc zip unzip ]
+   ++ optionals javaAwtGtk ([ gtk2 libart_lgpl ] ++ xlibs)
+   ++ optionals (langGo && stdenv.hostPlatform.isMusl) [ libucontext ]
++  ++ optionals (stdenv.hostPlatform.isFreeBSD) [ buildPackages.libiconvReal ]
+   ;
  
-diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
-index 13f029ee1f40..65a643925e38 100644
---- a/lib/systems/doubles.nix
-+++ b/lib/systems/doubles.nix
-@@ -14,6 +14,7 @@ let
+   # threadsCross.package after gcc6 so i assume its okay for 4.8 and 4.9 too
+diff --git a/pkgs/development/compilers/rust/print-hashes.sh b/pkgs/development/compilers/rust/print-hashes.sh
+index ebf8d900bb3b..54c15406df67 100755
+--- a/pkgs/development/compilers/rust/print-hashes.sh
++++ b/pkgs/development/compilers/rust/print-hashes.sh
+@@ -19,6 +19,7 @@ PLATFORMS=(
+   aarch64-apple-darwin
+   powerpc64le-unknown-linux-gnu
+   riscv64gc-unknown-linux-gnu
++  x86_64-unknown-freebsd
+ )
+ BASEURL=https://static.rust-lang.org/dist
+ VERSION=${1:-}
+diff --git a/pkgs/development/tools/boost-build/default.nix b/pkgs/development/tools/boost-build/default.nix
+index 6b485b80ea1c..23aa504c36e6 100644
+--- a/pkgs/development/tools/boost-build/default.nix
++++ b/pkgs/development/tools/boost-build/default.nix
+@@ -56,7 +56,7 @@ stdenv.mkDerivation {
+   installPhase = ''
+     runHook preInstall
  
-     # FreeBSD
-     "i686-freebsd13" "x86_64-freebsd13"
-+    "i686-freebsd14" "x86_64-freebsd14"
+-    ./b2 install --prefix="$out"
++    ./b2 ${if stdenv.cc.isClang then "toolset=clang" else ""} install --prefix="$out"
  
-     # Genode
-     "aarch64-genode" "i686-genode" "x86_64-genode"
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index 75578b974945..d085d2b70795 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -323,7 +323,7 @@ rec {
-   # BSDs
+     # older versions of b2 created this symlink,
+     # which we want to support building via useBoost.
+diff --git a/pkgs/development/tools/misc/binutils/2.38/default.nix b/pkgs/development/tools/misc/binutils/2.38/default.nix
+index 1194cbeb2453..0887ab2dac6e 100644
+--- a/pkgs/development/tools/misc/binutils/2.38/default.nix
++++ b/pkgs/development/tools/misc/binutils/2.38/default.nix
+@@ -155,7 +155,9 @@ stdenv.mkDerivation {
+   env.NIX_CFLAGS_COMPILE =
+     if hostPlatform.isDarwin
+     then "-Wno-string-plus-int -Wno-deprecated-declarations"
+-    else "-static-libgcc";
++    else if stdenv.cc.isGNU
++    then "-static-libgcc"
++    else "";
  
-   x86_64-freebsd = {
--    config = "x86_64-unknown-freebsd13";
-+    config = "x86_64-freebsd13";
-     useLLVM = true;
-   };
+   hardeningDisable = [ "format" "pie" ];
  
-diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-index b69ad669e187..e55b27b66ebe 100644
---- a/lib/systems/parse.nix
-+++ b/lib/systems/parse.nix
-@@ -297,6 +297,7 @@ rec {
-     # config string is paramount.
-     freebsd12 = { execFormat = elf;     families = { inherit bsd; }; name = "freebsd"; version = 12; };
-     freebsd13 = { execFormat = elf;     families = { inherit bsd; }; name = "freebsd"; version = 13; };
-+    freebsd14 = { execFormat = elf;     families = { inherit bsd; }; name = "freebsd"; version = 14; };
-     linux    = { execFormat = elf;     families = { }; };
-     netbsd   = { execFormat = elf;     families = { inherit bsd; }; };
-     none     = { execFormat = unknown; families = { }; };
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 56075a032971..f71a3a9ec555 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -103,6 +103,7 @@ let
-   useGccForLibs = useCcForLibs
-     && libcxx == null
-     && !stdenv.targetPlatform.isDarwin
-+    && !stdenv.targetPlatform.isFreeBSD
-     && !(stdenv.targetPlatform.useLLVM or false)
-     && !(stdenv.targetPlatform.useAndroidPrebuilt or false)
-     && !(stdenv.targetPlatform.isiOS or false)
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index 697770a86088..84d4c8220d0a 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -288,6 +288,7 @@ in stdenv.mkDerivation (finalAttrs: {
-       # https://doc.rust-lang.org/nightly/rustc/platform-support.html
-       "x86_64-darwin" "i686-darwin" "aarch64-darwin"
-       "i686-freebsd13" "x86_64-freebsd13"
-+      "i686-freebsd14" "x86_64-freebsd14"
-       "x86_64-solaris"
-       "aarch64-linux" "armv6l-linux" "armv7l-linux" "i686-linux"
-       "loongarch64-linux" "powerpc64-linux" "powerpc64le-linux"
-diff --git a/pkgs/development/tools/misc/pkg-config/default.nix b/pkgs/development/tools/misc/pkg-config/default.nix
-index 663f3184b221..0527cc5b2704 100644
---- a/pkgs/development/tools/misc/pkg-config/default.nix
-+++ b/pkgs/development/tools/misc/pkg-config/default.nix
-@@ -27,6 +27,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index fe9ec6a865f9..8e4b0cd7b605 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -181,7 +181,9 @@ stdenv.mkDerivation (finalAttrs: {
+   env.NIX_CFLAGS_COMPILE =
+     if hostPlatform.isDarwin
+     then "-Wno-string-plus-int -Wno-deprecated-declarations"
+-    else "-static-libgcc";
++    else if stdenv.cc.isGNU
++    then "-static-libgcc"
++    else "";
  
-   configureFlags = [ "--with-internal-glib" ]
-     ++ lib.optionals (stdenv.isSunOS) [ "--with-libiconv=gnu" "--with-system-library-path" "--with-system-include-path" "CFLAGS=-DENABLE_NLS" ]
-+    ++ lib.optionals (stdenv.cc.isClang) [ "CFLAGS=-Wno-int-conversion" ]
-        # Can't run these tests while cross-compiling
-     ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform)
-        [ "glib_cv_stack_grows=no"
-diff --git a/pkgs/stdenv/default.nix b/pkgs/stdenv/default.nix
-index 6cc1339752af..5f79cbc9c3cf 100644
---- a/pkgs/stdenv/default.nix
-+++ b/pkgs/stdenv/default.nix
-@@ -40,10 +40,10 @@ in
-   else if config ? replaceStdenv then stagesCustom
-   else if localSystem.isLinux then stagesLinux
-   else if localSystem.isDarwin then stagesDarwin
-+  else if localSystem.isFreeBSD then stagesFreeBSD
-   else # misc special cases
-   { # switch
-     x86_64-solaris = stagesNix;
-     i686-cygwin = stagesNative;
-     x86_64-cygwin = stagesNative;
--    x86_64-freebsd = stagesFreeBSD;
-   }.${localSystem.system} or stagesNative
+   hardeningDisable = [ "format" "pie" ];
+ 
+@@ -225,6 +227,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ] ++ (if enableShared
+       then [ "--enable-shared" "--disable-static" ]
+       else [ "--disable-shared" "--enable-static" ])
++  ++ lib.optionals (hostPlatform == targetPlatform) [ "--datarootdir=$lib/share" ]
+   ;
+ 
+   # Fails
+diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
+index d8d63088ee7e..c0efe1c3a62d 100644
+--- a/pkgs/development/tools/misc/texinfo/common.nix
++++ b/pkgs/development/tools/misc/texinfo/common.nix
+@@ -41,7 +41,8 @@ stdenv.mkDerivation {
+ 
+   # ncurses is required to build `makedoc'
+   # this feature is introduced by the ./cross-tools-flags.patch
+-  NATIVE_TOOLS_CFLAGS = if crossBuildTools then "-I${getDev buildPackages.ncurses}/include" else null;
++  NATIVE_TOOLS_CFLAGS = lib.optionals crossBuildTools [ "-I${getDev buildPackages.ncurses}/include" ]
++  ++ lib.optionals stdenv.isFreeBSD [ "-I${libintl}/include" ];
+   NATIVE_TOOLS_LDFLAGS = if crossBuildTools then "-L${getLib buildPackages.ncurses}/lib" else null;
+ 
+   strictDeps = true;
 diff --git a/pkgs/stdenv/freebsd/default.nix b/pkgs/stdenv/freebsd/default.nix
-index de6608587605..fb11380692a7 100644
+index fb11380692a7..0b245a5385d6 100644
 --- a/pkgs/stdenv/freebsd/default.nix
 +++ b/pkgs/stdenv/freebsd/default.nix
-@@ -109,6 +109,17 @@ let inherit (localSystem) system;
-                         "--without-libintl-prefix"
-                         "--without-libiconv-prefix"
-                       ];
-+      patches = [{
-+        url = "https://git.savannah.gnu.org/cgit/cpio.git/patch/src/global.c?id=641d3f489cf6238bb916368d4ba0d9325a235afb";
-+        sha256 = "ftJs4vYkybaIxqtfLy0NfpBnHZ2HGCRbAUHQLHm6cVs=";
-+      }];
-+    };
-+    tar = trivialBuilder rec {
-+      inherit (localSystem) system;
-+      name = "tar";
-+      ver = "1.34";
-+      url = "https://ftp.gnu.org/gnu/${name}/${name}-${ver}.tar.gz";
-+      sha256 = "A9kIz1doz+a3rViMkhxu0hrKv7K3m3iNEzBFNQdkeu0=";
-     };
-     sed = trivialBuilder rec {
-       inherit (localSystem) system;
-@@ -163,6 +174,13 @@ let inherit (localSystem) system;
-                         "--with-ca-bundle=${cacert}"
-                       ];
-     };
-+    zlib = trivialBuilder rec {
-+      inherit (localSystem) system;
-+      name = "zlib";
-+      ver = "1.2.13";
-+      url = "https://github.com/madler/zlib/releases/download/v${ver}/zlib-${ver}.tar.gz";
-+      sha256 = "s6JN6XqP28g1uYMxaVAQMLiXcDG8tUs7OsE3QPhGqzA=";
-+    };
-     bashExe = "${bash}/bin/bash";
- in
- [
-@@ -173,15 +191,17 @@ in
-     bootstrapTools = derivation ({
-       inherit system;
-       inherit make bash coreutils findutils
--        diffutils grep patch gawk cpio sed
--        curl;
-+        diffutils grep patch gawk cpio tar sed
-+        curl zlib;
+@@ -264,6 +264,7 @@ in
  
-       name = "trivial-bootstrap-tools";
-+      version = "9.9.9";
-       builder = bashExe;
-       args = [ ./trivial-bootstrap.sh ];
-       buildInputs = [ make ];
-       mkdir = "/bin/mkdir";
-       ln = "/bin/ln";
-+      outputs = [ "out" ];
-     } // lib.optionalAttrs config.contentAddressedByDefault {
-       __contentAddressed = true;
-       outputHashAlgo = "sha256";
-@@ -208,7 +228,7 @@ in
-       inherit config;
-       initialPath = [ "/" "/usr" ];
-       shell = "${bootstrapTools}/bin/bash";
--      fetchurlBoot = null;
-+      fetchurlBoot = fetchurl;
-       cc = null;
-       overrides = self: super: {
-       };
-@@ -251,11 +271,8 @@ in
-         buildPackages = {
-           inherit (prevStage) stdenv;
-         };
--        cc           = {
--          name    = "clang-9.9.9";
--          cc      = "/usr";
--          outPath = prevStage.bootstrapTools;
--        };
-+        cc = prevStage.bootstrapTools;
-+        zlib = prevStage.bootstrapTools;
-         isClang      = true;
+       cc = lib.makeOverridable (import ../../build-support/cc-wrapper) {
+         inherit lib;
++        name = "stdenv-freebsd-boot-3-cc-wrapper";
+         nativeTools  = true;
+         nativePrefix = "/usr";
+         nativeLibc   = true;
+@@ -277,6 +278,7 @@ in
          bintools = import ../../build-support/bintools-wrapper {
            inherit lib;
+           stdenvNoCC = prevStage.stdenv;
++          name = "stdenv-freebsd-boot-3-bintools-wrapper";
+           nativeTools  = true;
+           nativeLibc   = true;
+           propagateDoc = false;
+@@ -287,7 +289,99 @@ in
+       };
+ 
+       preHook = "export NIX_NO_SELF_RPATH=1";
++
++      overrides = self: super: ({
++        bootstrapTools = prevStage.bootstrapTools;
++        bootstrapStdenv = prevStage.stdenv;
++      });
+     };
+   })
+ 
++  (prevStage: {
++    inherit config overlays;
++    stdenv  = import ../generic rec {
++      name = "stdenv-freebsd-boot-4";
++      inherit config;
++
++      inherit (prevStage.stdenv)
++        buildPlatform hostPlatform targetPlatform
++        initialPath shell fetchurlBoot;
++
++      cc = lib.makeOverridable (import ../../build-support/cc-wrapper) {
++        inherit lib;
++        name = "stdenv-freebsd-boot-4-cc-wrapper";
++        nativeTools  = false;
++        nativePrefix = "/usr";
++        nativeLibc   = true;
++        stdenvNoCC = prevStage.stdenv;
++        #buildPackages = {
++        #  inherit (prevStage) bootstrapStdenv;
++        #};
++        cc = prevStage.bootstrapTools;
++        zlib = prevStage.bootstrapTools;
++        isGNU      = false;
++        isClang    = true;
++        coreutils = prevStage.coreutils;
++        gnugrep = prevStage.gnugrep;
++        bintools = import ../../build-support/bintools-wrapper {
++          inherit lib;
++          name = "stdenv-freebsd-boot-4-bintools-wrapper";
++          stdenvNoCC = prevStage.stdenv;
++          nativeTools  = false;
++          nativeLibc   = true;
++          propagateDoc = false;
++          nativePrefix = "/usr";
++          bintools     = prevStage.binutils-unwrapped;
++          coreutils = prevStage.coreutils;
++          gnugrep = prevStage.gnugrep;
++        };
++      };
++
++      preHook = "export NIX_NO_SELF_RPATH=1";
++    };
++  })
++
++  (prevStage: {
++    inherit config overlays;
++    stdenv  = import ../generic {
++      name = "stdenv-freebsd-boot-5";
++      inherit config;
++
++      inherit (prevStage.stdenv)
++        buildPlatform hostPlatform targetPlatform
++        initialPath shell fetchurlBoot;
++
++      cc = prevStage.gcc;
++      #cc = lib.makeOverridable (import ../../build-support/cc-wrapper) {
++      #  inherit lib;
++      #  name = "stdenv-freebsd-boot-5-cc-wrapper";
++      #  nativeTools  = false;
++      #  nativePrefix = "/usr";
++      #  nativeLibc   = true;
++      #  stdenvNoCC = prevStage.stdenv;
++      #  #buildPackages = {
++      #  #  inherit (prevStage) bootstrapStdenv;
++      #  #};
++      #  cc = prevStage.gcc-unwrapped;
++      #  isGNU      = true;
++      #  isClang    = false;
++      #  coreutils = prevStage.coreutils;
++      #  gnugrep = prevStage.gnugrep;
++      #  bintools = import ../../build-support/bintools-wrapper {
++      #    inherit lib;
++      #    name = "stdenv-freebsd-boot-5-bintools-wrapper";
++      #    stdenvNoCC = prevStage.stdenv;
++      #    nativeTools  = false;
++      #    nativeLibc   = true;
++      #    propagateDoc = false;
++      #    nativePrefix = "/usr";
++      #    bintools     = prevStage.binutils-unwrapped;
++      #    coreutils = prevStage.coreutils;
++      #    gnugrep = prevStage.gnugrep;
++      #  };
++      #};
++
++      preHook = "export NIX_NO_SELF_RPATH=1";
++    };
++  })
+ ]
 diff --git a/pkgs/stdenv/freebsd/trivial-bootstrap.sh b/pkgs/stdenv/freebsd/trivial-bootstrap.sh
-index 34b4dbabc2bb..c7819ec0177e 100644
+index c7819ec0177e..f24e0fe33a76 100644
 --- a/pkgs/stdenv/freebsd/trivial-bootstrap.sh
 +++ b/pkgs/stdenv/freebsd/trivial-bootstrap.sh
-@@ -17,7 +17,7 @@ ln () {
-     fi
-   fi
-   if test ! -f "$1"; then
--    echo Target "$2" does not exist
-+    echo Source "$1" does not exist
-     exit 1
-   fi
-   # TODO: check that destination directory exists
-@@ -78,7 +78,7 @@ ln /bin/ps
- ln /bin/hostname
- ln /usr/bin/cmp
- ln $sed/bin/sed
--ln /usr/bin/tar tar
-+ln $tar/bin/tar tar
- ln $gawk/bin/gawk
- ln $gawk/bin/gawk awk
- ln $cpio/bin/cpio
-@@ -94,7 +94,7 @@ ln /usr/bin/which which
- # pkg info -l binutils | grep usr/local/bin
- ln /usr/bin/addr2line
- ln /usr/bin/ar
--ln /usr/bin/as
-+#ln /usr/bin/as
- ln /usr/bin/c++filt
- #ln /usr/bin/dwp
- #ln /usr/bin/elfedit
-diff --git a/pkgs/stdenv/freebsd/trivial-builder.nix b/pkgs/stdenv/freebsd/trivial-builder.nix
-index 64265081f542..72b169d7b580 100644
---- a/pkgs/stdenv/freebsd/trivial-builder.nix
-+++ b/pkgs/stdenv/freebsd/trivial-builder.nix
-@@ -1,4 +1,4 @@
--{ system, name, ver, url, sha256, configureArgs ? [], executable ? false } :
-+{ system, name, ver, url, sha256, configureArgs ? [], executable ? false, patches ? [] } :
+@@ -114,5 +114,8 @@ ln /usr/bin/strip
+ ln /usr/bin/cc
+ ln /usr/bin/cpp
+ ln /usr/bin/c++
++# cc-wrapper misbehaves when wrapping the results of this script
++ln /usr/bin/clang
++ln /usr/bin/clang++
  
- let fetchURL = import <nix/fetchurl.nix>;
+ #pkg info -l llvm37 | grep usr/local/bin
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index c1279a69ccf7..347cb86acd9a 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -16,7 +16,8 @@
+ , minimal ? true
+ , withOpenssl ? !minimal, openssl
+ , withPrefix ? false
+-, singleBinary ? "symlinks" # you can also pass "shebangs" or false
++, singleBinary ? if stdenv.isFreeBSD then false else "symlinks" # you can also pass "shebangs" or false
++, withAutoreconf ? true,
+ }:
  
-@@ -10,4 +10,5 @@ in derivation {
-     inherit url sha256 executable;
-   };
-   builder = ./trivial-builder.sh;
-+  patches = builtins.map (patch: fetchURL ({ executable = false; } // patch)) patches;
- }
-diff --git a/pkgs/stdenv/freebsd/trivial-builder.sh b/pkgs/stdenv/freebsd/trivial-builder.sh
-index ac5601b5ba0c..3dffe21d16f2 100755
---- a/pkgs/stdenv/freebsd/trivial-builder.sh
-+++ b/pkgs/stdenv/freebsd/trivial-builder.sh
-@@ -4,6 +4,10 @@ export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+ # Note: this package is used for bootstrapping fetchurl, and thus cannot use
+@@ -84,9 +85,9 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "info" ];
+   separateDebugInfo = true;
  
- tar -zxvf $src
- cd $dname
-+
-+for PATCH in $patches; do
-+    patch <$PATCH
-+done
- mkdir -p $out/bin
- ./configure --prefix=$out $configureArgs
- make
+-  nativeBuildInputs = [
+-    # autoreconfHook is due to patch, normally only needed for cygwin
+-    autoreconfHook
++  # autoreconfHook is due to patch, normally only needed for cygwin
++  nativeBuildInputs = optionals withAutoreconf [ autoreconfHook ]
++  ++ [
+     perl
+     xz.bin
+   ]
+diff --git a/pkgs/tools/package-management/nix/patches/boehmgc-coroutine-sp-fallback.patch b/pkgs/tools/package-management/nix/patches/boehmgc-coroutine-sp-fallback.patch
+index e4e2b3858ad5..a592852b82ad 100644
+--- a/pkgs/tools/package-management/nix/patches/boehmgc-coroutine-sp-fallback.patch
++++ b/pkgs/tools/package-management/nix/patches/boehmgc-coroutine-sp-fallback.patch
+@@ -11,14 +11,23 @@ index b5d71e62..aed7b0bf 100644
+      GC_bool found_me = FALSE;
+      size_t nthreads = 0;
+      int i;
+-@@ -851,6 +853,31 @@ GC_INNER void GC_push_all_stacks(void)
++@@ -851,6 +853,40 @@ GC_INNER void GC_push_all_stacks(void)
+            hi = p->altstack + p->altstack_size;
+            /* FIXME: Need to scan the normal stack too, but how ? */
+            /* FIXME: Assume stack grows down */
+ +        } else {
+++          #ifdef HAVE_PTHREAD_ATTR_GET_NP
+++          if (pthread_attr_init(&pattr) != 0) {
+++            ABORT("GC_push_all_stacks: pthread_attr_init failed!");
+++          }
+++          if (pthread_attr_get_np(p->id, &pattr) != 0) {
+++            ABORT("GC_push_all_stacks: pthread_attr_get_np failed!");
+++          }
+++          #else
+ +          if (pthread_getattr_np(p->id, &pattr)) {
+ +            ABORT("GC_push_all_stacks: pthread_getattr_np failed!");
+ +          }
+++          #endif
+ +          if (pthread_attr_getstacksize(&pattr, &stack_limit)) {
+ +            ABORT("GC_push_all_stacks: pthread_attr_getstacksize failed!");
+ +          }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8453d6c96335..abaea7d95c31 100644
+index abaea7d95c31..2c373df29b58 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -194,7 +194,7 @@ with pkgs;
-       pythonInterpreter = "${python3.withPackages (ps: [ ps.pyelftools ])}/bin/python";
-       autoPatchelfScript = ../build-support/setup-hooks/auto-patchelf.py;
-     };
--    meta.platforms = lib.platforms.linux;
-+    meta.platforms = lib.platforms.linux ++ lib.platforms.freebsd;
-   } ../build-support/setup-hooks/auto-patchelf.sh;
- 
-   tomato-c = callPackage ../applications/misc/tomato-c { };
-@@ -1192,7 +1192,7 @@ with pkgs;
-             fetchurl = stdenv.fetchurlBoot;
-           };
-         });
--        perl = buildPackages.perl.override { fetchurl = stdenv.fetchurlBoot; };
-+        perl = buildPackages.perl.override { inherit zlib; fetchurl = stdenv.fetchurlBoot; };
-         openssl = buildPackages.openssl.override {
-           fetchurl = stdenv.fetchurlBoot;
-           buildPackages = {
-@@ -1203,6 +1203,7 @@ with pkgs;
-               gmp = null;
+@@ -1200,10 +1200,10 @@ with pkgs;
+               fetchurl = stdenv.fetchurlBoot;
+               inherit perl;
+               xz = buildPackages.xz.override { fetchurl = stdenv.fetchurlBoot; };
+-              gmp = null;
++              gmpSupport = false;
                aclSupport = false;
                attrSupport = false;
-+              autoreconfHook = null;
+-              autoreconfHook = null;
++              withAutoreconf = false;
              };
              inherit perl;
            };
-@@ -17444,11 +17445,12 @@ with pkgs;
-     , nixSupport ? {}
-     , ...
-     } @ extraArgs:
--      callPackage ../build-support/cc-wrapper (let self = {
-+      callPackage ../build-support/cc-wrapper (let self = rec {
-     nativeTools = stdenv.targetPlatform == stdenv.hostPlatform && stdenv.cc.nativeTools or false;
+@@ -17450,7 +17450,7 @@ with pkgs;
      nativeLibc = stdenv.targetPlatform == stdenv.hostPlatform && stdenv.cc.nativeLibc or false;
      nativePrefix = stdenv.cc.nativePrefix or "";
      noLibc = !self.nativeLibc && (self.libc == null);
-+    propagateDoc = if nativeTools then false else stdenv.cc.propagateDoc;
+-    propagateDoc = if nativeTools then false else stdenv.cc.propagateDoc;
++    propagateDoc = if nativeTools then false else (stdenv.cc ? "man");
  
      isGNU = cc.isGNU or false;
      isClang = cc.isClang or false;
-@@ -17465,12 +17467,12 @@ with pkgs;
-     , libc ? if stdenv.targetPlatform != stdenv.hostPlatform then libcCross else stdenv.cc.libc
-     , ...
-     } @ extraArgs:
--      callPackage ../build-support/bintools-wrapper (let self = {
-+      callPackage ../build-support/bintools-wrapper (let self = rec {
+@@ -17471,7 +17471,7 @@ with pkgs;
      nativeTools = stdenv.targetPlatform == stdenv.hostPlatform && stdenv.cc.nativeTools or false;
      nativeLibc = stdenv.targetPlatform == stdenv.hostPlatform && stdenv.cc.nativeLibc or false;
      nativePrefix = stdenv.cc.nativePrefix or "";
--
--    noLibc = (self.libc == null);
-+    propagateDoc = if nativeTools then false else stdenv.cc.propagateDoc;
-+    noLibc = !self.nativeLibc && (self.libc == null);
+-    propagateDoc = if nativeTools then false else stdenv.cc.propagateDoc;
++    propagateDoc = if nativeTools then false else (stdenv.cc ? "man");
+     noLibc = !self.nativeLibc && (self.libc == null);
  
      inherit bintools libc;
-     inherit (darwin) postLinkSignHook signingUtils;
-@@ -23184,9 +23186,15 @@ with pkgs;
-   # We also provide `libiconvReal`, which will always be a standalone libiconv,
-   # just in case you want it regardless of platform.
-   libiconv =
--    if lib.elem stdenv.hostPlatform.libc [ "glibc" "musl" "nblibc" "wasilibc" ]
-+    if lib.elem stdenv.hostPlatform.libc [ "glibc" "musl" "nblibc" "wasilibc" "fblibc" ]
-       then libcIconv (if stdenv.hostPlatform != stdenv.buildPlatform
--        then libcCross
-+          then libcCross
-+        else if stdenv.cc.nativeLibc
-+          then {
-+            pname = "libc-${stdenv.hostPlatform.system}";
-+            version = "native";
-+            dev = stdenv.cc.nativePrefix;
-+          }
-         else stdenv.cc.libc)
-     else if stdenv.hostPlatform.isDarwin
-       then darwin.libiconv
