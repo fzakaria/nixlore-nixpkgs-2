@@ -1,504 +1,500 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "Audrey Dutcher" <rhelmot@emotionlabs.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] I forget what goes here. lots of messing with libraries.
-Date: Tue, 12 Sep 2023 18:29:30 +0000
-Message-ID: <254801.patch.799d7662baf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] Revive freebsd kernel
+Date: Tue, 12 Sep 2023 18:29:31 +0000
+Message-ID: <254801.patch.00810133e90e@nixpkgs.nixlore.dev>
 In-Reply-To: <254801@nixpkgs.nixlore.dev>
 References: <254801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/799d7662baf310040c3be5b1b21a104c4c153f7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/00810133e90ecd9ffb0503457fe6644b5e0afeee
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../llvm/16/compiler-rt/asan-offset.patch     | 11 ++++++++++
- pkgs/development/compilers/rust/binary.nix    |  3 ++-
- .../libraries/aws-c-common/default.nix        |  3 +++
- .../libraries/aws-c-compression/default.nix   |  3 ++-
- .../libraries/aws-c-io/default.nix            |  4 ++--
- .../libraries/aws-sdk-cpp/default.nix         | 13 ++++++++++--
- .../libraries/aws-sdk-cpp/stdarg.patch        | 10 +++++++++
- .../development/libraries/s2n-tls/default.nix |  5 ++++-
- .../python-modules/psutil/default.nix         |  2 +-
- pkgs/os-specific/bsd/freebsd/bin.nix          |  8 +++----
- pkgs/os-specific/bsd/freebsd/default.nix      |  1 +
- pkgs/os-specific/bsd/freebsd/libcasper.nix    | 11 +++++++---
- pkgs/os-specific/bsd/freebsd/libdevstat.nix   | 10 +++++++++
- pkgs/os-specific/bsd/freebsd/libdl.nix        |  2 +-
- pkgs/os-specific/bsd/freebsd/libedit.nix      |  2 +-
- pkgs/os-specific/bsd/freebsd/libelf.nix       |  2 +-
- pkgs/os-specific/bsd/freebsd/libexecinfo.nix  |  9 ++++++++
- pkgs/os-specific/bsd/freebsd/libjail.nix      |  2 +-
- pkgs/os-specific/bsd/freebsd/libkvm.nix       |  2 +-
- .../bsd/freebsd/libncurses-tinfo.nix          |  2 +-
- pkgs/os-specific/bsd/freebsd/libnv.nix        |  2 +-
- pkgs/os-specific/bsd/freebsd/libsm.nix        |  2 +-
- pkgs/os-specific/bsd/freebsd/libutil.nix      |  2 +-
- pkgs/os-specific/bsd/freebsd/libxo.nix        |  2 +-
- pkgs/os-specific/bsd/freebsd/mtree.nix        |  2 +-
- pkgs/stdenv/freebsd/default.nix               | 21 ++++---------------
- 26 files changed, 93 insertions(+), 43 deletions(-)
- create mode 100644 pkgs/development/compilers/llvm/16/compiler-rt/asan-offset.patch
- create mode 100644 pkgs/development/libraries/aws-sdk-cpp/stdarg.patch
- create mode 100644 pkgs/os-specific/bsd/freebsd/libdevstat.nix
- create mode 100644 pkgs/os-specific/bsd/freebsd/libexecinfo.nix
+ pkgs/os-specific/bsd/freebsd/bintrans.nix     |  5 ++
+ pkgs/os-specific/bsd/freebsd/compat.nix       |  4 ++
+ pkgs/os-specific/bsd/freebsd/config.nix       | 17 +++++
+ pkgs/os-specific/bsd/freebsd/default.nix      | 20 +++++-
+ pkgs/os-specific/bsd/freebsd/file2c.nix       |  5 ++
+ pkgs/os-specific/bsd/freebsd/iconv.nix        |  6 +-
+ pkgs/os-specific/bsd/freebsd/libc.nix         | 14 ++--
+ pkgs/os-specific/bsd/freebsd/libnv.nix        |  6 +-
+ pkgs/os-specific/bsd/freebsd/libsbuf.nix      | 10 +++
+ .../sys-no-explicit-intrinsics-dep.patch      | 45 ++++++++++++
+ .../sys-no-explicit-intrinsics-dep.patch      | 42 +++++++++++
+ .../sys-no-explicit-intrinsics-dep.patch      | 45 ------------
+ pkgs/os-specific/bsd/freebsd/sys.nix          | 71 +++++++++++++++++++
+ pkgs/stdenv/freebsd/default.nix               |  5 +-
+ 14 files changed, 237 insertions(+), 58 deletions(-)
+ create mode 100644 pkgs/os-specific/bsd/freebsd/bintrans.nix
+ create mode 100644 pkgs/os-specific/bsd/freebsd/config.nix
+ create mode 100644 pkgs/os-specific/bsd/freebsd/file2c.nix
+ create mode 100644 pkgs/os-specific/bsd/freebsd/libsbuf.nix
+ create mode 100644 pkgs/os-specific/bsd/freebsd/patches/freebsd13/sys-no-explicit-intrinsics-dep.patch
+ create mode 100644 pkgs/os-specific/bsd/freebsd/patches/freebsd14/sys-no-explicit-intrinsics-dep.patch
+ delete mode 100644 pkgs/os-specific/bsd/freebsd/sys-no-explicit-intrinsics-dep.patch
+ create mode 100644 pkgs/os-specific/bsd/freebsd/sys.nix
 
-diff --git a/pkgs/development/compilers/llvm/16/compiler-rt/asan-offset.patch b/pkgs/development/compilers/llvm/16/compiler-rt/asan-offset.patch
+diff --git a/pkgs/os-specific/bsd/freebsd/bintrans.nix b/pkgs/os-specific/bsd/freebsd/bintrans.nix
 new file mode 100644
-index 000000000000..46afe5c00734
+index 000000000000..4a3eb4db5f01
 --- /dev/null
-+++ b/pkgs/development/compilers/llvm/16/compiler-rt/asan-offset.patch
-@@ -0,0 +1,11 @@
-+--- a/lib/asan/CMakeLists.txt        2022-06-22 16:46:24.000000000 +0000
-++++ b/lib/asan/CMakeLists.txt
-+@@ -46,7 +46,7 @@ set(ASAN_STATIC_SOURCES
-+   asan_rtl_static.cpp
-+   )
-+ 
-+-if (NOT WIN32 AND NOT APPLE)
-++if (LINUX)
-+   list(APPEND ASAN_STATIC_SOURCES
-+     asan_rtl_x86_64.S
-+   )
-diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
-index c546e278e7fa..9e320842c1b5 100644
---- a/pkgs/development/compilers/rust/binary.nix
-+++ b/pkgs/development/compilers/rust/binary.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, makeWrapper, wrapRustc, bash, curl, darwin, zlib
-+{ lib, stdenv, makeWrapper, wrapRustc, bash, curl, darwin, zlib, libcxxrt
- , autoPatchelfHook, gcc
- , version
- , src
-@@ -36,6 +36,7 @@ rec {
-     nativeBuildInputs = lib.optional (!stdenv.isDarwin) autoPatchelfHook;
-     buildInputs = [ bash ]
-       ++ lib.optionals (!stdenv.isDarwin) [ gcc.cc.lib zlib ]
-+      ++ lib.optionals stdenv.isFreeBSD [ libcxxrt ]
-       ++ lib.optional stdenv.isDarwin Security;
- 
-     postPatch = ''
-diff --git a/pkgs/development/libraries/aws-c-common/default.nix b/pkgs/development/libraries/aws-c-common/default.nix
-index 5c3abbc58087..6812a622f869 100644
---- a/pkgs/development/libraries/aws-c-common/default.nix
-+++ b/pkgs/development/libraries/aws-c-common/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , cmake
- , nix
-+, libexecinfo
- }:
- 
- stdenv.mkDerivation rec {
-@@ -16,6 +17,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-xqNqyVtibR8oSMvl5RTU166FIxcbvGjZJOjJ9j6fU78=";
-   };
- 
-+  propagatedBuildInputs = lib.optionals (stdenv.hostPlatform.isFreeBSD) [libexecinfo];
++++ b/pkgs/os-specific/bsd/freebsd/bintrans.nix
+@@ -0,0 +1,5 @@
++{ mkDerivation, ...}:
++mkDerivation {
++  path = "usr.bin/bintrans";
++  MK_TESTS = "no";
++}
+diff --git a/pkgs/os-specific/bsd/freebsd/compat.nix b/pkgs/os-specific/bsd/freebsd/compat.nix
+index c728ac9e8d00..2219991449c8 100644
+--- a/pkgs/os-specific/bsd/freebsd/compat.nix
++++ b/pkgs/os-specific/bsd/freebsd/compat.nix
+@@ -87,6 +87,9 @@ mkDerivation {
+     "lib/libcapsicum"
+     "lib/libcasper"
+     "lib/libmd"
 +
-   nativeBuildInputs = [ cmake ];
++    # idk bro
++    "sys/sys/kbio.h"
+   ];
  
-   cmakeFlags = [
-diff --git a/pkgs/development/libraries/aws-c-compression/default.nix b/pkgs/development/libraries/aws-c-compression/default.nix
-index cc486bc3e6d7..61abf5b9aba1 100644
---- a/pkgs/development/libraries/aws-c-compression/default.nix
-+++ b/pkgs/development/libraries/aws-c-compression/default.nix
-@@ -3,6 +3,7 @@
- , aws-c-common
- , cmake
- , nix
-+, libexecinfo
- }:
+   patches = [
+@@ -129,6 +132,7 @@ mkDerivation {
+     "HOST_INCLUDE_ROOT=${lib.getDev stdenv.cc.libc}/include"
+   ];
  
- stdenv.mkDerivation rec {
-@@ -22,7 +23,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     aws-c-common
--  ];
-+  ] ++ lib.optionals (stdenv.hostPlatform.isFreeBSD) [ libexecinfo ];
- 
-   cmakeFlags = [
-     "-DBUILD_SHARED_LIBS=ON"
-diff --git a/pkgs/development/libraries/aws-c-io/default.nix b/pkgs/development/libraries/aws-c-io/default.nix
-index abb51d0df417..7637b9c7fe33 100644
---- a/pkgs/development/libraries/aws-c-io/default.nix
-+++ b/pkgs/development/libraries/aws-c-io/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, aws-c-cal, aws-c-common, nix, s2n-tls, Security }:
-+{ lib, stdenv, fetchFromGitHub, cmake, aws-c-cal, aws-c-common, nix, s2n-tls, Security, libexecinfo }:
- 
- stdenv.mkDerivation rec {
-   pname = "aws-c-io";
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
- 
--  buildInputs = [ aws-c-cal aws-c-common s2n-tls ];
-+  buildInputs = [ aws-c-cal aws-c-common s2n-tls ] ++ lib.optionals (stdenv.hostPlatform.isFreeBSD) [ libexecinfo ];
-   propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
- 
-   cmakeFlags = [
-diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
-index 448139358e65..e1b19577f360 100644
---- a/pkgs/development/libraries/aws-sdk-cpp/default.nix
-+++ b/pkgs/development/libraries/aws-sdk-cpp/default.nix
-@@ -11,6 +11,7 @@
- , nix
- , arrow-cpp
- , aws-sdk-cpp
-+, buildPackages
- , # Allow building a limited set of APIs, e.g. ["s3" "ec2"].
-   apis ? ["*"]
- , # Whether to enable AWS' custom memory management.
-@@ -36,6 +37,10 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-IsPDQJo+TZ2noLefroiWl/Jx8fXmrmY73WHNRO41sik=";
-   };
- 
-+  patches = [
-+    ./stdarg.patch
-+  ];
-+
-   postPatch = ''
-     # Append the dev output to path hints in finding Aws.h to avoid
-     # having to pass `AWS_CORE_HEADER_FILE` explicitly to cmake configure
-@@ -67,18 +72,22 @@ stdenv.mkDerivation rec {
-   # (e.g. libaws-cpp-sdk-s3.so in output "s3").
-   outputs = [ "out" "dev" ];
- 
--  nativeBuildInputs = [ cmake curl ];
-+  nativeBuildInputs = [ cmake curl buildPackages.openssl buildPackages.zlib ];
- 
-   buildInputs = [
-     curl openssl zlib
-   ] ++ lib.optionals (stdenv.isDarwin &&
-                         ((builtins.elem "text-to-speech" apis) ||
-                          (builtins.elem "*" apis)))
--         [ CoreAudio AudioToolbox ];
-+                         [ CoreAudio AudioToolbox ];
- 
-   # propagation is needed for Security.framework to be available when linking
-   propagatedBuildInputs = [ aws-crt-cpp ];
- 
-+  # FreeBSD somehow doesn't make various libraries available at runtime even though it links fine.
-+  # This can't be patchelfed because the build process creates binaries and then immediately runs them
-+  "NIX_LDFLAGS_${buildPackages.stdenv.cc.suffixSalt}" = lib.optionalString stdenv.isFreeBSD " -rpath ${lib.getLib buildPackages.openssl}/lib -rpath ${lib.getLib buildPackages.zlib}/lib -rpath ${lib.getLib buildPackages.aws-crt-cpp}/lib -laws-crt-cpp";
-+
-   cmakeFlags = [
-     "-DBUILD_DEPS=OFF"
-   ] ++ lib.optional (!customMemoryManagement) "-DCUSTOM_MEMORY_MANAGEMENT=0"
-diff --git a/pkgs/development/libraries/aws-sdk-cpp/stdarg.patch b/pkgs/development/libraries/aws-sdk-cpp/stdarg.patch
++  # TODO rhelmot clean up
+   installPhase = ''
+     mkdir -p $out/{0,1}-include $out/lib $out/share/man $out/bin $out/include
+     cp --no-preserve=mode -r cross-build/include/common/* $out/0-include
+diff --git a/pkgs/os-specific/bsd/freebsd/config.nix b/pkgs/os-specific/bsd/freebsd/config.nix
 new file mode 100644
-index 000000000000..1be75448dc61
+index 000000000000..9ead18ab957d
 --- /dev/null
-+++ b/pkgs/development/libraries/aws-sdk-cpp/stdarg.patch
-@@ -0,0 +1,10 @@
-+--- a/src/aws-cpp-sdk-core/include/aws/core/utils/logging/CRTLogSystem.h	2023-12-15 12:56:26.355017000 -0700
-++++ b/src/aws-cpp-sdk-core/include/aws/core/utils/logging/CRTLogSystem.h	2023-12-15 12:56:44.747547000 -0700
-+@@ -9,6 +9,7 @@
-+ #include <aws/core/utils/logging/LogLevel.h>
-+ #include <aws/common/logging.h>
-+ 
-++#include <cstdarg>
-+ #include <atomic>
-+ 
-+ namespace Aws
-diff --git a/pkgs/development/libraries/s2n-tls/default.nix b/pkgs/development/libraries/s2n-tls/default.nix
-index 6c6fa1d6be95..132f3d303810 100644
---- a/pkgs/development/libraries/s2n-tls/default.nix
-+++ b/pkgs/development/libraries/s2n-tls/default.nix
-@@ -4,6 +4,7 @@
- , cmake
- , openssl
- , nix
-+, libexecinfo
- }:
- 
- stdenv.mkDerivation rec {
-@@ -21,7 +22,9 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "dev" ];
- 
--  buildInputs = [ openssl ]; # s2n-config has find_dependency(LibCrypto).
-+  buildInputs = [ openssl ] # s2n-config has find_dependency(LibCrypto).
-+  ++ lib.optionals (stdenv.hostPlatform.isFreeBSD) [libexecinfo]
-+  ;
- 
-   cmakeFlags = [
-     "-DBUILD_SHARED_LIBS=ON"
-diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
-index 27e9399a2c34..0b0178ecbdb3 100644
---- a/pkgs/development/python-modules/psutil/default.nix
-+++ b/pkgs/development/python-modules/psutil/default.nix
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     ] ++ lib.optionals stdenv.isDarwin [
-       IOKit
-     ] ++ lib.optionals stdenv.isFreeBSD [
--      freebsd.libdevstat
-+      freebsd.libdevstat freebsd.libkvm
-     ];
- 
-   nativeCheckInputs = [
-diff --git a/pkgs/os-specific/bsd/freebsd/bin.nix b/pkgs/os-specific/bsd/freebsd/bin.nix
-index 784eede85dbe..e0313c8ac999 100644
---- a/pkgs/os-specific/bsd/freebsd/bin.nix
-+++ b/pkgs/os-specific/bsd/freebsd/bin.nix
-@@ -1,9 +1,9 @@
--{ libc, mkDerivation, buildPackages, buildFreebsd, libjail, libmd, libnetbsd, libcapsicum, libcasper, libelf, libxo, libncurses-tinfo, libedit, lib, stdenv, ...}:
-+{ libc, mkDerivation, buildPackages, buildFreebsd, libjail, libmd, libnetbsd, libcapsicum, libcasper, libelf, libxo, libncurses-tinfo, libedit, lib, stdenv, libkvm, ...}:
- mkDerivation {
-   pname = "bins";
-   path = "bin";
-   extraPaths = [/*"sbin" "usr.bin" "usr.sbin"*/ "sys/conf" "sys/sys/param.h" "contrib/sendmail" "contrib/tcsh" "usr.bin/printf" "lib/libsm"];
--  buildInputs = [libjail libmd libnetbsd libcapsicum libcasper libelf libxo libncurses-tinfo libedit libc]; # ??? why libc
-+  buildInputs = [libjail libmd libnetbsd libcapsicum libcasper libelf libxo libncurses-tinfo libedit libkvm];
-   nativeBuildInputs = [
-     buildPackages.bsdSetupHook buildFreebsd.freebsdSetupHook
-     buildFreebsd.bmakeMinimal  # TODO bmake??
-@@ -22,9 +22,9 @@ mkDerivation {
-   '';
- 
-   preBuild = lib.optionalString stdenv.cc.isClang ''
--    #export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED -D_SIZE_T -D_WCHAR_T"
-+    #export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list -D_SIZE_T -D_WCHAR_T"
-   '' + ''
--    export NIX_CFLAGS_COMPILE="-I$BSDSRCDIR/sys $NIX_CFLAGS_COMPILE"
-+    export NIX_CFLAGS_COMPILE="-I$BSDSRCDIR/sys $NIX_CFLAGS_COMPILE -D_WCHAR_T -D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list -D_SIZE_T -DIUTF8=0x4000"
-     make -C $BSDSRCDIR/lib/libsm $makeFlags
-   '';
- 
++++ b/pkgs/os-specific/bsd/freebsd/config.nix
+@@ -0,0 +1,17 @@
++{ mkDerivation, buildFreebsd, buildPackages, compatIfNeeded, libnv, libsbuf, lib, stdenv, ...}:
++mkDerivation {
++  path = "usr.sbin/config";
++  nativeBuildInputs = (with buildPackages; [
++    bsdSetupHook
++    flex byacc mandoc groff
++  ]) ++ (with buildFreebsd; [
++    freebsdSetupHook
++    bmakeMinimal install
++    file2c
++  ]);
++  buildInputs = compatIfNeeded ++ [ libnv libsbuf ];
++  makeFlags = [
++    "STRIP=-s" # flag to install, not command
++    "RELDIR=."
++  ] ++ lib.optional (!stdenv.hostPlatform.isFreeBSD) "MK_WERROR=no";
++}
 diff --git a/pkgs/os-specific/bsd/freebsd/default.nix b/pkgs/os-specific/bsd/freebsd/default.nix
-index e2e017c64a3c..7ae2a4b94225 100644
+index 7ae2a4b94225..4f9f98dcb7cd 100644
 --- a/pkgs/os-specific/bsd/freebsd/default.nix
 +++ b/pkgs/os-specific/bsd/freebsd/default.nix
-@@ -73,4 +73,5 @@ lib.makeScope newScope (self: with self; {
-   libedit = callPackage ./libedit.nix {};
+@@ -1,6 +1,7 @@
+-{ clangStdenv, stdenv, lib, newScope, buildPackages, pkgsHostHost, makeSetupHook, ... }:
++{ stdenv, llvmPackages, lib, newScope, buildPackages, pkgsHostHost, makeSetupHook, substituteAll, runtimeShell, ... }:
+ lib.makeScope newScope (self: with self; {
+-  stdenv = if stdenv.cc.isClang then stdenv else clangStdenv;
++  stdenv = if stdenv.cc.isClang then stdenv else llvmPackages.stdenv;
++  #inherit stdenv;
+   compatIsNeeded = !self.stdenv.hostPlatform.isFreeBSD;
+ 
+   # build a self which is parameterized with whatever the targeted version is
+@@ -40,6 +41,13 @@ lib.makeScope newScope (self: with self; {
+   boot-install = buildPackages.writeShellScriptBin "boot-install" (install-wrapper + ''
+     ${xinstallBootstrap}/bin/xinstall "''${args[@]}"
+   '');
++  xargs-j = substituteAll {
++    name = "xargs-j";
++    shell = runtimeShell;
++    src = ../xargs-j.sh;
++    dir = "bin";
++    isExecutable = true;
++  };
+ 
+   # core c/c++ deps
+   include = callPackage ./include.nix {};
+@@ -48,6 +56,7 @@ lib.makeScope newScope (self: with self; {
+   libcxx = callPackage ./libcxx.nix {};
+   libcxxrt = callPackage ./libcxxrt.nix {};
+ 
++  # libs and bins
+   bmake = callPackage ./bmake.nix {};
+   install = callPackage ./install.nix {};
+   mtree = callPackage ./mtree.nix {};
+@@ -74,4 +83,11 @@ lib.makeScope newScope (self: with self; {
    libsm = callPackage ./libsm.nix {};
    libdevstat = callPackage ./libdevstat.nix {};
-+  libexecinfo = callPackage ./libexecinfo.nix {};
- })
-diff --git a/pkgs/os-specific/bsd/freebsd/libcasper.nix b/pkgs/os-specific/bsd/freebsd/libcasper.nix
-index 4c6a79a42b37..f6b085306229 100644
---- a/pkgs/os-specific/bsd/freebsd/libcasper.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libcasper.nix
-@@ -1,7 +1,7 @@
--{ lib, stdenv, mkDerivation, libc, libnv, ...}:
-+{ lib, stdenv, mkDerivation, libnv, ...}:
- mkDerivation {
--  path = "lib/libcasper";
--  extraPaths = ["lib/Makefile.inc"];
-+  path = "lib/libcasper/libcasper";
-+  extraPaths = ["lib/Makefile.inc" "lib/libcasper"];
-   buildInputs = [libnv];
- 
-   MK_TESTS = "no";
-@@ -10,4 +10,9 @@ mkDerivation {
-     "STRIP=-s" # flag to install, not command
-     "CFLAGS=-DWITH_CASPER"
-   ] ++ lib.optional (!stdenv.hostPlatform.isFreeBSD) "MK_WERROR=no";
+   libexecinfo = callPackage ./libexecinfo.nix {};
++  config = callPackage ./config.nix {};
++  libsbuf = callPackage ./libsbuf.nix {};
++  file2c = callPackage ./file2c.nix {};
++  bintrans = callPackage ./bintrans.nix {};
 +
-+  postInstall = ''
-+    make -C $BSDSRCDIR/lib/libcasper/services $makeFlags CFLAGS="-DWITH_CASPER -I$out/include"
-+    make -C $BSDSRCDIR/lib/libcasper/services $makeFlags install
-+  '';
- }
-diff --git a/pkgs/os-specific/bsd/freebsd/libdevstat.nix b/pkgs/os-specific/bsd/freebsd/libdevstat.nix
++  # kernel
++  sys = callPackage ./sys.nix {};
+ })
+diff --git a/pkgs/os-specific/bsd/freebsd/file2c.nix b/pkgs/os-specific/bsd/freebsd/file2c.nix
 new file mode 100644
-index 000000000000..65abdd823600
+index 000000000000..d31812f7aef0
 --- /dev/null
-+++ b/pkgs/os-specific/bsd/freebsd/libdevstat.nix
-@@ -0,0 +1,10 @@
-+{ mkDerivation, lib, stdenv, libkvm, ...}:
++++ b/pkgs/os-specific/bsd/freebsd/file2c.nix
+@@ -0,0 +1,5 @@
++{ mkDerivation, ... }:
 +mkDerivation {
-+  path = "lib/libdevstat";
-+  extraPaths = [];
-+  buildInputs = [libkvm];
++  path = "usr.bin/file2c";
++  MK_TESTS = "no";
++}
+diff --git a/pkgs/os-specific/bsd/freebsd/iconv.nix b/pkgs/os-specific/bsd/freebsd/iconv.nix
+index 11e9e0d7c7d8..10507fa238de 100644
+--- a/pkgs/os-specific/bsd/freebsd/iconv.nix
++++ b/pkgs/os-specific/bsd/freebsd/iconv.nix
+@@ -1,5 +1,9 @@
+-{ mkDerivation, libc, libcapsicum, libcasper, ...}:
++{ mkDerivation, lib, stdenv, libcapsicum, libcasper, ...}:
+ mkDerivation {
+   path = "usr.bin/iconv";
+   buildInputs = [libcapsicum libcasper];
++
 +  preBuild = lib.optionalString stdenv.cc.isClang ''
 +    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list -D_SIZE_T -D_WCHAR_T"
 +  '';
-+  MK_TESTS = "no";
-+}
-diff --git a/pkgs/os-specific/bsd/freebsd/libdl.nix b/pkgs/os-specific/bsd/freebsd/libdl.nix
-index dcf481752022..1095f67c67ab 100644
---- a/pkgs/os-specific/bsd/freebsd/libdl.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libdl.nix
-@@ -4,6 +4,6 @@ mkDerivation {
-   extraPaths = ["lib/libc" "libexec/rtld-elf"];
-   buildInputs = [];
-   preBuild = lib.optionalString stdenv.cc.isClang ''
--    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED -D_SIZE_T"
-+    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list -D_SIZE_T"
-   '';
  }
-diff --git a/pkgs/os-specific/bsd/freebsd/libedit.nix b/pkgs/os-specific/bsd/freebsd/libedit.nix
-index 3695a93e62a3..6f83c3b4e57f 100644
---- a/pkgs/os-specific/bsd/freebsd/libedit.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libedit.nix
-@@ -6,6 +6,6 @@ mkDerivation {
-   MK_TESTS = "no";
+diff --git a/pkgs/os-specific/bsd/freebsd/libc.nix b/pkgs/os-specific/bsd/freebsd/libc.nix
+index 5d26abb8b94d..aaf83e29c688 100644
+--- a/pkgs/os-specific/bsd/freebsd/libc.nix
++++ b/pkgs/os-specific/bsd/freebsd/libc.nix
+@@ -1,4 +1,4 @@
+-{ mkDerivation, csu, include, buildPackages, buildFreebsd, lib, hostVersion, ... }:
++{ stdenv, mkDerivation, csu, include, buildPackages, buildFreebsd, lib, hostVersion, ... }:
+ mkDerivation rec {
+   isStatic = true;
+   pname = "libc";
+@@ -125,7 +125,8 @@ mkDerivation rec {
+     find . \( -type f -o -type l \) -exec cp -pr \{} $out/\{} \;
+     popd
  
-   preBuild = lib.optionalString stdenv.cc.isClang ''
--    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED -D_SIZE_T -D_WCHAR_T"
-+    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list -D_SIZE_T -D_WCHAR_T"
-   '';
- }
-diff --git a/pkgs/os-specific/bsd/freebsd/libelf.nix b/pkgs/os-specific/bsd/freebsd/libelf.nix
-index 8f61814d2767..37c7ec97be79 100644
---- a/pkgs/os-specific/bsd/freebsd/libelf.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libelf.nix
-@@ -9,6 +9,6 @@ mkDerivation {
-     buildFreebsd.install buildPackages.m4
-   ];
-   preBuild = lib.optionalString stdenv.cc.isClang ''
--    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED -D_SIZE_T -D_WCHAR_T"
-+    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list -D_SIZE_T -D_WCHAR_T"
-   '';
- }
-diff --git a/pkgs/os-specific/bsd/freebsd/libexecinfo.nix b/pkgs/os-specific/bsd/freebsd/libexecinfo.nix
-new file mode 100644
-index 000000000000..d227c5817201
---- /dev/null
-+++ b/pkgs/os-specific/bsd/freebsd/libexecinfo.nix
-@@ -0,0 +1,9 @@
-+{ mkDerivation, lib, stdenv, ...}:
-+mkDerivation {
-+  path = "lib/libexecinfo";
-+  extraPaths = ["contrib/libexecinfo"];
-+  MK_TESTS = "no";
-+  preBuild = lib.optionalString stdenv.cc.isClang ''
-+    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list"
-+  '';
-+}
-diff --git a/pkgs/os-specific/bsd/freebsd/libjail.nix b/pkgs/os-specific/bsd/freebsd/libjail.nix
-index 249e12356faa..b49111c8ce97 100644
---- a/pkgs/os-specific/bsd/freebsd/libjail.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libjail.nix
-@@ -3,6 +3,6 @@ mkDerivation {
-   path = "lib/libjail";
-   MK_TESTS = "no";
-   preBuild = lib.optionalString stdenv.cc.isClang ''
--    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST"
-+    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list"
-   '';
- }
-diff --git a/pkgs/os-specific/bsd/freebsd/libkvm.nix b/pkgs/os-specific/bsd/freebsd/libkvm.nix
-index 05afbfe9788c..e178b8df84a3 100644
---- a/pkgs/os-specific/bsd/freebsd/libkvm.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libkvm.nix
-@@ -6,6 +6,6 @@ mkDerivation {
-   MK_TESTS = "no";
+-    mkdir -p $libgcc/lib
++    #mkdir -p $libgcc/lib
++    libgcc="$out"
+     $CC -nodefaultlibs -lgcc -shared -o $libgcc/lib/libgcc_s.so
+     $AR r $libgcc/lib/libgcc_eh.a
  
-   preBuild = lib.optionalString stdenv.cc.isClang ''
--    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED -D_SIZE_T -D_WCHAR_T"
-+    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list -D_SIZE_T -D_WCHAR_T"
+@@ -158,19 +159,20 @@ mkDerivation rec {
+     make -C $BSDSRCDIR/lib/libcrypt $makeFlags
+     make -C $BSDSRCDIR/lib/libcrypt $makeFlags install
+ 
+-    make -C $BSDSRCDIR/lib/ncurses/tinfo $makeFlags
+-    make -C $BSDSRCDIR/lib/ncurses/tinfo $makeFlags install
+-
+     make -C $BSDSRCDIR/libexec/rtld-elf $makeFlags
+     make -C $BSDSRCDIR/libexec/rtld-elf $makeFlags install
+     rm -f $out/libexec/ld-elf.so.1
+     mv $out/bin/ld-elf.so.1 $out/libexec
++  '' + lib.optionalString (stdenv.buildPlatform.isFreeBSD) ''
++    make -C $BSDSRCDIR/lib/ncurses/tinfo $makeFlags
++    make -C $BSDSRCDIR/lib/ncurses/tinfo $makeFlags install
    '';
- }
-diff --git a/pkgs/os-specific/bsd/freebsd/libncurses-tinfo.nix b/pkgs/os-specific/bsd/freebsd/libncurses-tinfo.nix
-index 70c1490cef9c..aa56f68b71d9 100644
---- a/pkgs/os-specific/bsd/freebsd/libncurses-tinfo.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libncurses-tinfo.nix
-@@ -4,6 +4,6 @@ mkDerivation {
-   extraPaths = ["lib/ncurses" "contrib/ncurses" "lib/Makefile.inc"];
-   MK_TESTS = "no";
-   preBuild = lib.optionalString stdenv.cc.isClang ''
--    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED -D_SIZE_T -D_WCHAR_T"
-+    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list -D_SIZE_T -D_WCHAR_T"
-   '';
+ 
++
+   meta.platforms = lib.platforms.freebsd;
+ 
+   # definitely a bad idea to enable stack protection on the stack protection initializers
+   hardeningDisable = [ "stackprotector" ];
+ 
+-  outputs = ["out" "libgcc"];
++  outputs = ["out"];
  }
 diff --git a/pkgs/os-specific/bsd/freebsd/libnv.nix b/pkgs/os-specific/bsd/freebsd/libnv.nix
-index 89aaa729482d..132e811178d5 100644
+index 132e811178d5..aa7644b1bd58 100644
 --- a/pkgs/os-specific/bsd/freebsd/libnv.nix
 +++ b/pkgs/os-specific/bsd/freebsd/libnv.nix
-@@ -5,6 +5,6 @@ mkDerivation {
-   buildInputs = [];
+@@ -1,10 +1,10 @@
+-{ mkDerivation, stdenv, lib, ...}:
++{ mkDerivation, stdenv, lib, compatIfNeeded, ...}:
+ mkDerivation {
+   path = "lib/libnv";
+   extraPaths = ["sys/contrib/libnv" "sys/sys"];
+-  buildInputs = [];
++  buildInputs = compatIfNeeded;
    MK_TESTS = "no";
-   preBuild = lib.optionalString stdenv.cc.isClang ''
--    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED -D_SIZE_T -D_WCHAR_T"
+-  preBuild = lib.optionalString stdenv.cc.isClang ''
++  preBuild = lib.optionalString stdenv.isFreeBSD ''
+     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list -D_SIZE_T -D_WCHAR_T"
+   '';
+ }
+diff --git a/pkgs/os-specific/bsd/freebsd/libsbuf.nix b/pkgs/os-specific/bsd/freebsd/libsbuf.nix
+new file mode 100644
+index 000000000000..59ae1ad2b235
+--- /dev/null
++++ b/pkgs/os-specific/bsd/freebsd/libsbuf.nix
+@@ -0,0 +1,10 @@
++{ mkDerivation, stdenv, lib, compatIfNeeded, ...}:
++mkDerivation {
++  path = "lib/libsbuf";
++  extraPaths = ["sys/kern"];
++  buildInputs = compatIfNeeded;
++  MK_TESTS = "no";
++  preBuild = lib.optionalString stdenv.isFreeBSD ''
 +    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list -D_SIZE_T -D_WCHAR_T"
-   '';
- }
-diff --git a/pkgs/os-specific/bsd/freebsd/libsm.nix b/pkgs/os-specific/bsd/freebsd/libsm.nix
-index c5b5c79b8e99..96b177fb4211 100644
---- a/pkgs/os-specific/bsd/freebsd/libsm.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libsm.nix
-@@ -6,7 +6,7 @@ mkDerivation {
-     sed -E -i -e '/^INTERNALLIB.*/d' $BSDSRCDIR/lib/libsm/Makefile
-   '';
-   preBuild = lib.optionalString stdenv.cc.isClang ''
--    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED -D_SIZE_T -D_WCHAR_T"
-+    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list -D_SIZE_T -D_WCHAR_T"
-   '';
-   MK_TESTS = "no";
- }
-diff --git a/pkgs/os-specific/bsd/freebsd/libutil.nix b/pkgs/os-specific/bsd/freebsd/libutil.nix
-index cf466567e483..a80e298786b9 100644
---- a/pkgs/os-specific/bsd/freebsd/libutil.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libutil.nix
-@@ -3,7 +3,7 @@ mkDerivation {
-   path = "lib/libutil";
-   extraPaths = ["lib/libc/gen"];
-   preBuild = lib.optionalString stdenv.cc.isClang ''
--    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED -D_SIZE_T"
-+    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list -D_SIZE_T"
-   '';
-   MK_TESTS = "no";
- }
-diff --git a/pkgs/os-specific/bsd/freebsd/libxo.nix b/pkgs/os-specific/bsd/freebsd/libxo.nix
-index c4d30b84a45f..7e7a898ccc8e 100644
---- a/pkgs/os-specific/bsd/freebsd/libxo.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libxo.nix
-@@ -4,6 +4,6 @@ mkDerivation {
-   extraPaths = ["contrib/libxo"];
-   MK_TESTS = "no";
-   preBuild = lib.optionalString stdenv.cc.isClang ''
--    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED -D_SIZE_T -D_WCHAR_T"
-+    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list -D_SIZE_T -D_WCHAR_T"
-   '';
- }
-diff --git a/pkgs/os-specific/bsd/freebsd/mtree.nix b/pkgs/os-specific/bsd/freebsd/mtree.nix
-index 474e7b7520f6..38cf209a4fb6 100644
---- a/pkgs/os-specific/bsd/freebsd/mtree.nix
-+++ b/pkgs/os-specific/bsd/freebsd/mtree.nix
-@@ -14,6 +14,6 @@ mkDerivation {
-   preBuild = ''
-     export NIX_LDFLAGS="$NIX_LDFLAGS -lmd -lnetbsd ${if compatIsNeeded then "-legacy" else ""} ${if stdenv.isFreeBSD then "-lutil" else ""}"
-   '' + lib.optionalString stdenv.cc.isClang ''
--    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST"
-+    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list"
-   '';
- }
++  '';
++}
+diff --git a/pkgs/os-specific/bsd/freebsd/patches/freebsd13/sys-no-explicit-intrinsics-dep.patch b/pkgs/os-specific/bsd/freebsd/patches/freebsd13/sys-no-explicit-intrinsics-dep.patch
+new file mode 100644
+index 000000000000..edf44de5bb0d
+--- /dev/null
++++ b/pkgs/os-specific/bsd/freebsd/patches/freebsd13/sys-no-explicit-intrinsics-dep.patch
+@@ -0,0 +1,45 @@
++diff --git a/sys/modules/aesni/Makefile b/sys/modules/aesni/Makefile
++index cb8c744adde..1c327331890 100644
++--- a/sys/modules/aesni/Makefile
+++++ b/sys/modules/aesni/Makefile
++@@ -1,7 +1,6 @@
++ # $FreeBSD$
++ 
++ .PATH: ${SRCTOP}/sys/crypto/aesni
++-.PATH: ${SRCTOP}/contrib/llvm-project/clang/lib/Headers
++ 
++ KMOD=	aesni
++ SRCS=	aesni.c
++@@ -40,8 +39,8 @@ intel_sha256.o: intel_sha256.c
++ aesni_ghash.o: aesni.h
++ aesni_wrap.o: aesni.h
++ aesni_ccm.o: aesni.h
++-intel_sha1.o: sha_sse.h immintrin.h shaintrin.h tmmintrin.h xmmintrin.h
++-intel_sha256.o: sha_sse.h immintrin.h shaintrin.h tmmintrin.h xmmintrin.h
+++intel_sha1.o: sha_sse.h
+++intel_sha256.o: sha_sse.h
++ 
++ .include <bsd.kmod.mk>
++ 
++diff --git a/sys/modules/blake2/Makefile b/sys/modules/blake2/Makefile
++index e4b3fb9f126..5bfd9c2ae02 100644
++--- a/sys/modules/blake2/Makefile
+++++ b/sys/modules/blake2/Makefile
++@@ -3,7 +3,6 @@
++ .PATH:	${SRCTOP}/sys/contrib/libb2
++ .PATH:	${SRCTOP}/sys/crypto/blake2
++ .PATH:	${SRCTOP}/sys/opencrypto
++-.PATH:	${SRCTOP}/contrib/llvm-project/clang/lib/Headers
++ 
++ KMOD	= blake2
++ 
++@@ -64,8 +63,7 @@ ${src:S/.c/.o/}: ${src}
++ 	    -D_MM_MALLOC_H_INCLUDED -Wno-unused-function ${.IMPSRC}
++ 	${CTFCONVERT_CMD}
++ 
++-${src:S/.c/.o/}: intrin.h emmintrin.h tmmintrin.h smmintrin.h immintrin.h \
++-    x86intrin.h ${SRCS:M*.h}
+++${src:S/.c/.o/}: ${SRCS:M*.h}
++ .endfor
++ 
++ # FreeBSD-specific sources:
+diff --git a/pkgs/os-specific/bsd/freebsd/patches/freebsd14/sys-no-explicit-intrinsics-dep.patch b/pkgs/os-specific/bsd/freebsd/patches/freebsd14/sys-no-explicit-intrinsics-dep.patch
+new file mode 100644
+index 000000000000..5cf926d4519b
+--- /dev/null
++++ b/pkgs/os-specific/bsd/freebsd/patches/freebsd14/sys-no-explicit-intrinsics-dep.patch
+@@ -0,0 +1,42 @@
++--- a/sys/modules/aesni/Makefile	2023-12-16 09:19:28.454892154 -0700
+++++ b/sys/Modules/aesni/Makefile	2023-12-16 09:19:41.975047684 -0700
++@@ -1,6 +1,5 @@
++ 
++ .PATH: ${SRCTOP}/sys/crypto/aesni
++-.PATH: ${SRCTOP}/contrib/llvm-project/clang/lib/Headers
++ 
++ KMOD=	aesni
++ SRCS=	aesni.c
++@@ -39,8 +38,8 @@
++ aesni_ghash.o: aesni.h
++ aesni_wrap.o: aesni.h
++ aesni_ccm.o: aesni.h
++-intel_sha1.o: sha_sse.h immintrin.h shaintrin.h tmmintrin.h xmmintrin.h
++-intel_sha256.o: sha_sse.h immintrin.h shaintrin.h tmmintrin.h xmmintrin.h
+++intel_sha1.o: sha_sse.h
+++intel_sha256.o: sha_sse.h
++ 
++ .include <bsd.kmod.mk>
++ 
++diff --git a/sys/modules/blake2/Makefile b/sys/modules/blake2/Makefile
++index e4b3fb9f126..5bfd9c2ae02 100644
++--- a/sys/modules/blake2/Makefile
+++++ b/sys/modules/blake2/Makefile
++@@ -3,7 +3,6 @@
++ .PATH:	${SRCTOP}/sys/contrib/libb2
++ .PATH:	${SRCTOP}/sys/crypto/blake2
++ .PATH:	${SRCTOP}/sys/opencrypto
++-.PATH:	${SRCTOP}/contrib/llvm-project/clang/lib/Headers
++ 
++ KMOD	= blake2
++ 
++@@ -64,8 +63,7 @@ ${src:S/.c/.o/}: ${src}
++ 	    -D_MM_MALLOC_H_INCLUDED -Wno-unused-function ${.IMPSRC}
++ 	${CTFCONVERT_CMD}
++ 
++-${src:S/.c/.o/}: intrin.h emmintrin.h tmmintrin.h smmintrin.h immintrin.h \
++-    x86intrin.h ${SRCS:M*.h}
+++${src:S/.c/.o/}: ${SRCS:M*.h}
++ .endfor
++ 
++ # FreeBSD-specific sources:
+diff --git a/pkgs/os-specific/bsd/freebsd/sys-no-explicit-intrinsics-dep.patch b/pkgs/os-specific/bsd/freebsd/sys-no-explicit-intrinsics-dep.patch
+deleted file mode 100644
+index edf44de5bb0d..000000000000
+--- a/pkgs/os-specific/bsd/freebsd/sys-no-explicit-intrinsics-dep.patch
++++ /dev/null
+@@ -1,45 +0,0 @@
+-diff --git a/sys/modules/aesni/Makefile b/sys/modules/aesni/Makefile
+-index cb8c744adde..1c327331890 100644
+---- a/sys/modules/aesni/Makefile
+-+++ b/sys/modules/aesni/Makefile
+-@@ -1,7 +1,6 @@
+- # $FreeBSD$
+- 
+- .PATH: ${SRCTOP}/sys/crypto/aesni
+--.PATH: ${SRCTOP}/contrib/llvm-project/clang/lib/Headers
+- 
+- KMOD=	aesni
+- SRCS=	aesni.c
+-@@ -40,8 +39,8 @@ intel_sha256.o: intel_sha256.c
+- aesni_ghash.o: aesni.h
+- aesni_wrap.o: aesni.h
+- aesni_ccm.o: aesni.h
+--intel_sha1.o: sha_sse.h immintrin.h shaintrin.h tmmintrin.h xmmintrin.h
+--intel_sha256.o: sha_sse.h immintrin.h shaintrin.h tmmintrin.h xmmintrin.h
+-+intel_sha1.o: sha_sse.h
+-+intel_sha256.o: sha_sse.h
+- 
+- .include <bsd.kmod.mk>
+- 
+-diff --git a/sys/modules/blake2/Makefile b/sys/modules/blake2/Makefile
+-index e4b3fb9f126..5bfd9c2ae02 100644
+---- a/sys/modules/blake2/Makefile
+-+++ b/sys/modules/blake2/Makefile
+-@@ -3,7 +3,6 @@
+- .PATH:	${SRCTOP}/sys/contrib/libb2
+- .PATH:	${SRCTOP}/sys/crypto/blake2
+- .PATH:	${SRCTOP}/sys/opencrypto
+--.PATH:	${SRCTOP}/contrib/llvm-project/clang/lib/Headers
+- 
+- KMOD	= blake2
+- 
+-@@ -64,8 +63,7 @@ ${src:S/.c/.o/}: ${src}
+- 	    -D_MM_MALLOC_H_INCLUDED -Wno-unused-function ${.IMPSRC}
+- 	${CTFCONVERT_CMD}
+- 
+--${src:S/.c/.o/}: intrin.h emmintrin.h tmmintrin.h smmintrin.h immintrin.h \
+--    x86intrin.h ${SRCS:M*.h}
+-+${src:S/.c/.o/}: ${SRCS:M*.h}
+- .endfor
+- 
+- # FreeBSD-specific sources:
+diff --git a/pkgs/os-specific/bsd/freebsd/sys.nix b/pkgs/os-specific/bsd/freebsd/sys.nix
+new file mode 100644
+index 000000000000..56fa631e6ddb
+--- /dev/null
++++ b/pkgs/os-specific/bsd/freebsd/sys.nix
+@@ -0,0 +1,71 @@
++{mkDerivation, buildPackages, buildFreebsd, hostArchBsd, patchesRoot, ... }:
++mkDerivation (let
++    cfg = "MINIMAL";
++  in rec {
++    path = "sys";
++    extraPaths = ["include"];
++
++    nativeBuildInputs = (with buildPackages; [
++      bsdSetupHook
++      mandoc
++      groff
++      gawk
++      #ctfconvert
++    ]) ++ (with buildFreebsd; [
++      freebsdSetupHook
++      bmakeMinimal
++      install
++      config
++      rpcgen
++      file2c
++      bintrans
++      xargs-j
++    ]);
++
++    patches = [
++      ./sys-gnu-date.patch
++      /${patchesRoot}/sys-no-explicit-intrinsics-dep.patch
++    ];
++
++    # --dynamic-linker /red/herring is used when building the kernel.
++    NIX_ENFORCE_PURITY = 0;
++
++    AWK = "${buildPackages.gawk}/bin/awk";
++
++    CWARNEXTRA = "-Wno-error=shift-negative-value -Wno-address-of-packed-member";
++
++    MK_CTF = "no";
++
++    KODIR = "${builtins.placeholder "out"}/kernel";
++    KMODDIR = "${builtins.placeholder "out"}/kernel";
++    DTBDIR = "${builtins.placeholder"out"}/dbt";
++
++    KERN_DEBUGDIR = "${builtins.placeholder "out"}/debug";
++    KERN_DEBUGDIR_KODIR = "${KERN_DEBUGDIR}/kernel";
++    KERN_DEBUGDIR_KMODDIR = "${KERN_DEBUGDIR}/kernel";
++
++    skipIncludesPhase = true;
++
++    configurePhase = ''
++      runHook preConfigure
++
++      for f in conf/kmod.mk contrib/dev/acpica/acpica_prep.sh; do
++        substituteInPlace "$f" --replace 'xargs -J' 'xargs-j '
++      done
++
++      for f in conf/*.mk; do
++        substituteInPlace "$f" --replace 'KERN_DEBUGDIR}''${' 'KERN_DEBUGDIR_'
++      done
++
++      cd ${hostArchBsd}/conf
++      sed -i ${cfg} \
++        -e 's/WITH_CTF=1/WITH_CTF=0/' \
++        -e '/KDTRACE/d'
++      config ${cfg}
++
++      runHook postConfigure
++    '';
++    preBuild = ''
++      cd ../compile/${cfg}
++    '';
++  })
 diff --git a/pkgs/stdenv/freebsd/default.nix b/pkgs/stdenv/freebsd/default.nix
-index 29e409aec7d0..809996054334 100644
+index 809996054334..acf9b5e9b4cb 100644
 --- a/pkgs/stdenv/freebsd/default.nix
 +++ b/pkgs/stdenv/freebsd/default.nix
-@@ -305,24 +305,11 @@ in
-         curl = prevStage.curl;
-         iconv = prevStage.iconv;
-         cacert = prevStage.cacert;
--        #bash = prevStage.bash;
-         inherit (prevStage) fetchurl;
--        clangStdenv = self.overrideCC self.stdenv (import ../../build-support/cc-wrapper ({
--          inherit lib stdenvNoCC;
--          name = "freebsd-cc-clang";
--          nixSupport = {
--            # NIGHTMARE NIGHTMARE NIGHTMARE
--            cc-ldflags = ["-L${lib.getLib prevStage.freebsd.libdl}/lib" "-L${prevStage.freebsd.libc.libgcc}/lib"  "-L${lib.getLib prevStage.llvmPackages_16.compiler-rt}/lib"];
--          };
--          inherit (prevStage.freebsd) libc;
--          inherit (prevStage) gnugrep coreutils;
--          propagateDoc = false;
--          nativeTools = false;
--          nativeLibc = false;
--          cc = prevStage.llvmPackages_16.clang-unwrapped;
--          isClang = true;
--          bintools = stdenv.cc.bintools;
--        }));
-+        libcxxrt = self.callPackage ../../development/libraries/libcxxrt {
-+          stdenv = self.clangStdenv;
-+        };
-+        clangStdenv = prevStage.overrideCC stdenv prevStage.llvmPackages_16.clang;
+@@ -235,9 +235,9 @@ in
+         bash = prevStage.bash;
+         gitMinimal = prevStage.gitMinimal;
+         freebsd = super.freebsd.overrideScope (self: super: {
++          stdenv = prevStage.overrideCC stdenv prevStage.llvmPackages_16.clang;
+           libdl = prevStage.freebsd.libdl;
+         });
+-        clangStdenv = prevStage.overrideCC stdenv prevStage.llvmPackages_16.clang;
+       };
+       preHook = ''
+           export NIX_ENFORCE_PURITY="''${NIX_ENFORCE_PURITY-1}"
+@@ -310,6 +310,9 @@ in
+           stdenv = self.clangStdenv;
+         };
+         clangStdenv = prevStage.overrideCC stdenv prevStage.llvmPackages_16.clang;
++        freebsd = super.freebsd.overrideScope (self: super: {
++          stdenv = prevStage.overrideCC stdenv prevStage.llvmPackages_16.clang;
++        });
        };
        preHook = ''
            export NIX_ENFORCE_PURITY="''${NIX_ENFORCE_PURITY-1}"
