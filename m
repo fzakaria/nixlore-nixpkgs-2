@@ -1,19 +1,23 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quiet: init at 2.3.2
-Date: Tue, 12 Sep 2023 23:53:20 +0000
-Message-ID: <254839.c1716725594@nixpkgs.nixlore.dev>
-In-Reply-To: <254839@nixpkgs.nixlore.dev>
-References: <254839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Revive FreeBSD stdenv
+Date: Tue, 12 Sep 2023 23:55:18 +0000
+Message-ID: <254801.rc1323773675@nixpkgs.nixlore.dev>
+In-Reply-To: <254801.patch.d6336fb09f54@nixpkgs.nixlore.dev>
+References: <254801@nixpkgs.nixlore.dev> <254801.patch.d6336fb09f54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254839#issuecomment-1716725594
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801#discussion_r1323773675
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 254839` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17650,12 +17652,12 @@ with pkgs;
+>      , libc ? if stdenv.targetPlatform != stdenv.hostPlatform then libcCross else stdenv.cc.libc
+>      , ...
+>      } @ extraArgs:
+> -      callPackage ../build-support/bintools-wrapper (let self = {
+> +      callPackage ../build-support/bintools-wrapper (let self = rec {
 
-  1 package built:
-
-- quiet
+self was already filling the role of rec but better.
