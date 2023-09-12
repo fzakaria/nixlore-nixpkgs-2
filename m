@@ -1,17 +1,19 @@
-From: "tnytown" <tnytown@users.noreply.github.com>
+From: "god464" <god464@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: use `llvmPackages_14` from `apple_sdk_11_0`
-Date: Tue, 12 Sep 2023 07:04:09 +0000
-Message-ID: <253892.c1715119388@nixpkgs.nixlore.dev>
-In-Reply-To: <253892@nixpkgs.nixlore.dev>
-References: <253892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages.standard: init at 17.1.0
+Date: Tue, 12 Sep 2023 07:16:21 +0000
+Message-ID: <253625.rc1322556359@nixpkgs.nixlore.dev>
+In-Reply-To: <253625.rc1320753522@nixpkgs.nixlore.dev>
+References: <253625@nixpkgs.nixlore.dev> <253625.rc1320753522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253892#issuecomment-1715119388
-X-GitHub-Login: tnytown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253625#discussion_r1322556359
+X-GitHub-Login: god464
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there any plan to merge this to NixOS:23.05 as this is also failing in stable branch?
+> diff --git a/pkgs/development/tools/standard/package-lock.json b/pkgs/development/tools/standard/package-lock.json
 
-I believe the regression shouldn't be present on 23.05, as #252244 hasn't been backported. If you're referring to the build issues with Apple Silicon, the `x86_64-darwin` derivations on stable should work under Rosetta.
+> You should ask them to do so. Better yet, make an upstream PR.
+
+Emm, how can I do for [this](https://github.com/standard/standard/blob/master/.npmrc#L1)？
