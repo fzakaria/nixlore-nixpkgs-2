@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] systemd: 253.5 -> 254.3
-Date: Tue, 12 Sep 2023 13:24:51 +0000
-Message-ID: <243242.rc1323041332@nixpkgs.nixlore.dev>
+Date: Tue, 12 Sep 2023 13:46:12 +0000
+Message-ID: <243242.rc1323071959@nixpkgs.nixlore.dev>
 In-Reply-To: <243242.rc1322659038@nixpkgs.nixlore.dev>
 References: <243242@nixpkgs.nixlore.dev> <243242.rc1322659038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243242#discussion_r1323041332
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243242#discussion_r1323071959
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,8 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -    ./0019-bootctl-also-print-efi-files-not-owned-by-systemd-in.patch
 >    ] ++ lib.optional stdenv.hostPlatform.isMusl (
 
-It seems BTW we are lacking:
+> If you can pick it up from there in a follow-up, that'd be awesome!
 
-> -      (musl-patches + "/0026-src-boot-efi-efi-string.c-define-wchar_t-from-__WCHA.patch")
-
-as the error is related to wchar redefinition stuff.
+Fine by me — thanks for trying!
