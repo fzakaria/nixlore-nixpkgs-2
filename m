@@ -1,23 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] php: add new Composer builder
-Date: Tue, 12 Sep 2023 15:35:35 +0000
-Message-ID: <248184.rc1323229887@nixpkgs.nixlore.dev>
-In-Reply-To: <248184.rc1323153808@nixpkgs.nixlore.dev>
-References: <248184@nixpkgs.nixlore.dev> <248184.rc1323153808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/forgejo: fork from nixos/gitea (split)
+Date: Tue, 12 Sep 2023 20:10:01 +0000
+Message-ID: <248310.merged.1694549401@nixpkgs.nixlore.dev>
+In-Reply-To: <248310@nixpkgs.nixlore.dev>
+References: <248310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248184#discussion_r1323229887
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248310
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-> @@ -257,7 +257,7 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
->  # PHP interpreter, packages, extensions, tests and documentation
->  /doc/languages-frameworks/php.section.md          @aanderse @drupol @etu @globin @ma27 @talyz
->  /nixos/tests/php                                  @aanderse @drupol @etu @globin @ma27 @talyz
-> -/pkgs/build-support/build-pecl.nix                @aanderse @drupol @etu @globin @ma27 @talyz
-> +/pkgs/build-support/php                           @aanderse @drupol @etu @globin @ma27 @talyz
-
-I implemented the changes after discussing on Matrix. I implemented the changes.
+Merged into master as 30bcc6c39d1eddfca5eedebe2c2c785abcd7daa5.
