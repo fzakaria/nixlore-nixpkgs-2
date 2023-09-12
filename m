@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: 1.4.1 -> 1.4.2
-Date: Tue, 12 Sep 2023 01:03:35 +0000
-Message-ID: <254565.merged.1694480615@nixpkgs.nixlore.dev>
-In-Reply-To: <254565@nixpkgs.nixlore.dev>
-References: <254565@nixpkgs.nixlore.dev>
+Subject: Re: _1password-gui gray screen on start
+Date: Tue, 12 Sep 2023 01:14:47 +0000
+Message-ID: <254640.c1714821853@nixpkgs.nixlore.dev>
+In-Reply-To: <254640@nixpkgs.nixlore.dev>
+References: <254640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254565
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254640#issuecomment-1714821853
+X-GitHub-Login: savannidgerinel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2941ef946217b2a0da24b81340131bc5c36c4054.
+This is very likely a weirdness in Electron which I have also faced recently. Please try deleting all directories with the name GPUCache in the ~/.config/1Password directory. I've found that this directory can be nested deeper than I expected.
