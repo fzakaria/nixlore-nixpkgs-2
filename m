@@ -1,15 +1,22 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/modemmanager: support additional FCC unlock scripts
-Date: Tue, 12 Sep 2023 21:01:24 +0000
-Message-ID: <252283.c1716428294@nixpkgs.nixlore.dev>
-In-Reply-To: <252283@nixpkgs.nixlore.dev>
-References: <252283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clamav: 1.1.0 -> 1.2.0
+Date: Tue, 12 Sep 2023 21:29:55 +0000
+Message-ID: <252309.r1623187880@nixpkgs.nixlore.dev>
+In-Reply-To: <252309@nixpkgs.nixlore.dev>
+References: <252309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252283#issuecomment-1716428294
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252309#pullrequestreview-1623187880
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed in https://github.com/NixOS/nixpkgs/pull/252283#discussion_r1323418885, I updated the PR to now remove the networking.networkmanager.enableFccUnlock script entirely. PTAL.
+Approved.
+
+1 package built:
+clamav
+
+with nixpkgs-review
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
