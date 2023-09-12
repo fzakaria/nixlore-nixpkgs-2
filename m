@@ -1,31 +1,40 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] eza: create exa compatiblity symlink
-Date: Tue, 12 Sep 2023 04:11:48 +0000
-Message-ID: <254600.rc1322332420@nixpkgs.nixlore.dev>
-In-Reply-To: <254600.patch.82528feb691f@nixpkgs.nixlore.dev>
-References: <254600@nixpkgs.nixlore.dev> <254600.patch.82528feb691f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zsh-histdb: init at unstable-2022-01-18
+Date: Tue, 12 Sep 2023 04:18:10 +0000
+Message-ID: <254662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254600#discussion_r1322332420
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254662
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/eza/default.nix b/pkgs/tools/misc/eza/default.nix
-> @@ -43,6 +46,8 @@ rustPlatform.buildRustPackage rec {
->        --bash completions/bash/eza \
->        --fish completions/fish/eza.fish \
->        --zsh completions/zsh/_eza
-> +  '' + lib.optionalString exaAlias ''
-> +    ln -s $out/bin/eza $out/bin/exa
+## Description of changes
 
-To be simpler:
+add zsh-histdb
 
-```suggestion
-    ln -s eza $out/bin/exa
-```
+## Things done
 
-It'll be rewritten to be relative anyway.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> `eza> rewriting symlink /nix/store/pdy2gxifbz4xp55wvf3y6a03g2bv6kwf-eza-0.11.0/bin/exa to be relative to /nix/store/pdy2gxifbz4xp55wvf3y6a03g2bv6kwf-eza-0.11.0`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254662
+base-commit: 8154c382132f1571100172e3f37ce3a38aedcb4e
