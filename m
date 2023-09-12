@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ipykernel: 6.25.2 -> 6.27.1
-Date: Tue, 12 Sep 2023 13:35:40 +0000
-Message-ID: <254751.c1715740334@nixpkgs.nixlore.dev>
-In-Reply-To: <254751@nixpkgs.nixlore.dev>
-References: <254751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-ironicclient: 5.3.0 -> 5.4.0
+Date: Tue, 12 Sep 2023 13:36:51 +0000
+Message-ID: <254698.merged.1694525811@nixpkgs.nixlore.dev>
+In-Reply-To: <254698@nixpkgs.nixlore.dev>
+References: <254698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254751#issuecomment-1715740334
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254698
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I checked all of the 18 build failures: They also fail on `master`, so they are unrelated to this update.
+Merged into master as 6e753fa76852e3004e3dc96e8b988877ca9d23dc.
