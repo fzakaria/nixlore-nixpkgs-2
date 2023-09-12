@@ -1,125 +1,223 @@
 From: "Philip Hayes" <philiphayes9@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] sgx-psw: 2.16 -> 2.21
-Date: Tue, 12 Sep 2023 23:55:45 +0000
-Message-ID: <254845.patch.77d43f5fb86d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] sgx-ssl: 1.1.1l -> 1.1.1u
+Date: Tue, 12 Sep 2023 23:55:46 +0000
+Message-ID: <254845.patch.c037c23bda0e@nixpkgs.nixlore.dev>
 In-Reply-To: <254845@nixpkgs.nixlore.dev>
 References: <254845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254845/commits/77d43f5fb86d4be5466ca7991b5b626c44e63f1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254845/commits/c037c23bda0e034b6effe2795c5e04391b8ae9d1
 X-GitHub-Login: phlip9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Updated platform enclaves.
-* Re-enable parallel build; seems to work properly across several
-  different machines.
-* Ensure all non-enclave libs get stripped so we don't add `gcc` to the
-  runtime closure.
-* I'm not sure what the value of providing a non-platfrom /bin/mount is
-  for non-NixOS users for a service that isn't used that only bloats
-  closure size.
+Release notes: <https://github.com/intel/intel-sgx-ssl/releases/tag/lin_2.21_1.1.1u>
 ---
- pkgs/os-specific/linux/sgx/psw/default.nix | 48 +++++++++++++++-------
- 1 file changed, 33 insertions(+), 15 deletions(-)
+ pkgs/os-specific/linux/sgx/ssl/default.nix    | 34 ++-----
+ .../linux/sgx/ssl/intel-sgx-ssl-pr-111.patch  | 99 -------------------
+ 2 files changed, 10 insertions(+), 123 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/sgx/ssl/intel-sgx-ssl-pr-111.patch
 
-diff --git a/pkgs/os-specific/linux/sgx/psw/default.nix b/pkgs/os-specific/linux/sgx/psw/default.nix
-index fa4a7be01cf5..9b5c8087b232 100644
---- a/pkgs/os-specific/linux/sgx/psw/default.nix
-+++ b/pkgs/os-specific/linux/sgx/psw/default.nix
-@@ -5,15 +5,11 @@
- , coreutils
- , curl
- , file
--, glibc
- , makeWrapper
- , nixosTests
- , protobuf
- , python3
+diff --git a/pkgs/os-specific/linux/sgx/ssl/default.nix b/pkgs/os-specific/linux/sgx/ssl/default.nix
+index f3f6ce485063..9d1905e09d1f 100644
+--- a/pkgs/os-specific/linux/sgx/ssl/default.nix
++++ b/pkgs/os-specific/linux/sgx/ssl/default.nix
+@@ -1,8 +1,8 @@
+ { stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , fetchurl
+ , lib
++, openssl
+ , perl
  , sgx-sdk
--, shadow
--, systemd
--, util-linux
  , which
- , debug ? false
+@@ -10,9 +10,9 @@
  }:
-@@ -23,16 +19,21 @@ stdenv.mkDerivation rec {
+ let
+   sgxVersion = sgx-sdk.versionTag;
+-  opensslVersion = "1.1.1l";
++  opensslVersion = "1.1.1u";
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "sgx-ssl" + lib.optionalString debug "-debug";
+   version = "${sgxVersion}_${opensslVersion}";
+ 
+@@ -20,25 +20,20 @@ stdenv.mkDerivation rec {
+     owner = "intel";
+     repo = "intel-sgx-ssl";
+     rev = "lin_${sgxVersion}_${opensslVersion}";
+-    hash = "sha256-ibPXs90ni2fkxJ09fNO6wWVpfCFdko6MjBFkEsyIih8=";
++    hash = "sha256-zbXEQz72VUPqnGrboX6oXliaLpbcos7tV6K9lX+zleg=";
+   };
  
    postUnpack =
      let
-+      # Fetch the pre-built, Intel-signed Architectural Enclaves (AE). They help
-+      # run user application enclaves, verify launch policies, produce remote
-+      # attestation quotes, and do platform certification.
-       ae.prebuilt = fetchurl {
-         url = "https://download.01.org/intel-sgx/sgx-linux/${versionTag}/prebuilt_ae_${versionTag}.tar.gz";
--        hash = "sha256-JriA9UGYFkAPuCtRizk8RMM1YOYGR/eO9ILnx47A40s=";
-+        hash = "sha256-IckW4p1XWkWCDCErXyTtnKYKeAUaCrp5iAMsRBMjLX0=";
-       };
-+      # Also include the Data Center Attestation Primitives (DCAP) platform
-+      # enclaves.
-       dcap = rec {
--        version = "1.13";
-+        version = "1.18";
-         filename = "prebuilt_dcap_${version}.tar.gz";
-         prebuilt = fetchurl {
-           url = "https://download.01.org/intel-sgx/sgx-dcap/${version}/linux/${filename}";
--          hash = "sha256-0kD6hxN8qZ/7/H99aboQx7Qg7ewmYPEexoU6nqczAik=";
-+          hash = "sha256-9ceys7ozOEienug+9MTZ6dw3nx7VBfxLNiwhZYv4SzY=";
-         };
+       opensslSourceArchive = fetchurl {
+         url = "https://www.openssl.org/source/openssl-${opensslVersion}.tar.gz";
+-        hash = "sha256-C3o+XlnDSCf+DDp0t+yLrvMCuY+oAIjX+RU6oW+na9E=";
++        hash = "sha256-4vjYS1I+7NBse+diaDA3AwD7zBU4a/UULXJ1j2lj68Y=";
        };
      in
-@@ -75,9 +76,6 @@ stdenv.mkDerivation rec {
+     ''
+       ln -s ${opensslSourceArchive} $sourceRoot/openssl_source/openssl-${opensslVersion}.tar.gz
+     '';
  
-   dontUseCmakeConfigure = true;
- 
--  # Randomly fails if enabled
--  enableParallelBuilding = false;
+-  patches = [
+-    # https://github.com/intel/intel-sgx-ssl/pull/111
+-    ./intel-sgx-ssl-pr-111.patch
+-  ];
 -
-   buildFlags = [
-     "psw_install_pkg"
-   ] ++ lib.optionals debug [
-@@ -131,6 +129,31 @@ stdenv.mkDerivation rec {
-     rmdir $sgxPswDir || (echo "Error: The directory $installDir still contains unhandled files: $(ls -A $installDir)" >&2 && exit 1)
+   postPatch = ''
+     patchShebangs Linux/build_openssl.sh
+ 
+@@ -48,8 +43,6 @@ stdenv.mkDerivation rec {
+                 'bash -c "true"'
    '';
  
-+  stripDebugList = [
-+    # Only strip the host libraries. If we don't strip, we accidentally pull in
-+    # `gcc`...
-+    #
-+    # We need to avoid stripping the enclave ".signed.so" files, since that
-+    # would modify the enclave measurement (hash).
-+    #
-+    # TODO(phlip9): put the enclave libraries in a separate directory or tell
-+    # strip to ignore all "*.signed.so".
-+    "aesm/aesm_service"
-+    "aesm/libCppMicroServices.so.4.0.0"
-+    "aesm/libdcap_quoteprov.so"
-+    "aesm/libipc.so"
-+    "aesm/liboal.so"
-+    "aesm/libsgx_default_qcnl_wrapper.so"
-+    "aesm/libsgx_pce_logic.so.1"
-+    "aesm/libsgx_qe3_logic.so.1"
-+    "aesm/liburts_internal.so"
-+    "aesm/libutils.so"
-+
-+    "aesm/bundles"
-+    "lib"
-+    "bin"
+-  enableParallelBuilding = true;
+-
+   nativeBuildInputs = [
+     perl
+     sgx-sdk
+@@ -68,28 +61,21 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   # Build the test app
+-  #
+-  # Running the test app is currently only supported on Intel CPUs
+-  # and will fail on non-Intel CPUs even in SGX simulation mode.
+-  # Therefore, we only build the test app without running it until
+-  # upstream resolves the issue: https://github.com/intel/intel-sgx-ssl/issues/113
+   doInstallCheck = true;
+-  installCheckTarget = "all";
++  installCheckTarget = "test";
+   installCheckFlags = [
+     "SGX_MODE=SIM"
+-    "-C sgx/test_app"
+     "-j 1" # Makefile doesn't support multiple jobs
+   ];
+-  preInstallCheck = ''
+-    # Expects the enclave file in the current working dir
+-    ln -s sgx/test_app/TestEnclave.signed.so .
+-  '';
++  nativeInstallCheckInputs = [
++    openssl
 +  ];
-+
-   # Most—if not all—of those fixups are not relevant for NixOS as we have our own
-   # NixOS module which is based on those files without relying on them. Still, it
-   # is helpful to have properly patched versions for non-NixOS distributions.
-@@ -151,11 +174,6 @@ stdenv.mkDerivation rec {
-                 "${coreutils}/bin/chmod" \
-       --replace "/bin/kill" \
-                 "${coreutils}/bin/kill"
--
--    echo "Fixing remount-dev-exec.service"
--    substituteInPlace $out/lib/systemd/system/remount-dev-exec.service \
--      --replace '/bin/mount' \
--                "${util-linux}/bin/mount"
-   '';
  
-   passthru.tests = {
+   meta = with lib; {
+     description = "Cryptographic library for Intel SGX enclave applications based on OpenSSL";
+     homepage = "https://github.com/intel/intel-sgx-ssl";
+     maintainers = with maintainers; [ trundle veehaitch ];
+     platforms = [ "x86_64-linux" ];
+-    license = with licenses; [ bsd3 openssl ];
++    license = [ licenses.bsd3 licenses.openssl ];
+   };
+ }
+diff --git a/pkgs/os-specific/linux/sgx/ssl/intel-sgx-ssl-pr-111.patch b/pkgs/os-specific/linux/sgx/ssl/intel-sgx-ssl-pr-111.patch
+deleted file mode 100644
+index 6ef06d7e231b..000000000000
+--- a/pkgs/os-specific/linux/sgx/ssl/intel-sgx-ssl-pr-111.patch
++++ /dev/null
+@@ -1,99 +0,0 @@
+-From 1683c336e11b3cbe2b48c1be1c9460a661523c71 Mon Sep 17 00:00:00 2001
+-From: Vincent Haupert <mail@vincent-haupert.de>
+-Date: Sat, 8 Jan 2022 17:22:31 +0100
+-Subject: [PATCH 1/3] Linux: fix Nix detection
+-
+-Detect the `OS_ID` of Nix by probing for the presence of the `NIX_STORE`
+-environment variable instead of `NIX_PATH`. The latter is only set in a
+-`nix-shell` session but isn't when building a derivation through
+-`nix-build`. In contrast, the `NIX_STORE` environment variable is set in
+-both cases.
+-
+-Signed-off-by: Vincent Haupert <mail@vincent-haupert.de>
+----
+- Linux/sgx/buildenv.mk | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/Linux/sgx/buildenv.mk b/Linux/sgx/buildenv.mk
+-index cd8818e..dac23c7 100644
+---- a/Linux/sgx/buildenv.mk
+-+++ b/Linux/sgx/buildenv.mk
+-@@ -65,7 +65,7 @@ $(shell mkdir -p $(PACKAGE_LIB))
+- UBUNTU_CONFNAME:=/usr/include/x86_64-linux-gnu/bits/confname.h
+- ifneq ("$(wildcard $(UBUNTU_CONFNAME))","")
+- 	OS_ID=1
+--else ifeq ($(origin NIX_PATH),environment)
+-+else ifeq ($(origin NIX_STORE),environment)
+- 	OS_ID=3
+- else
+- 	OS_ID=2
+-
+-From f493525face589d759223bfa45bb802c31ddce4f Mon Sep 17 00:00:00 2001
+-From: Vincent Haupert <mail@vincent-haupert.de>
+-Date: Sat, 8 Jan 2022 17:33:22 +0100
+-Subject: [PATCH 2/3] Linux: call binaries relative to PATH
+-
+-Using an absolute path to call binaries is incompatible with
+-distributions which do not follow the Filesystem Hierachy Standard;
+-Nix is an example. Also, it is inconsistent with the rest of the code
+-base, let alone superfluous.
+-
+-Signed-off-by: Vincent Haupert <mail@vincent-haupert.de>
+----
+- Linux/build_openssl.sh | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/Linux/build_openssl.sh b/Linux/build_openssl.sh
+-index 7d77b79..e8b59a1 100755
+---- a/Linux/build_openssl.sh
+-+++ b/Linux/build_openssl.sh
+-@@ -38,7 +38,7 @@ SGXSSL_ROOT="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+- echo $SGXSSL_ROOT
+- 
+- OPENSSL_INSTALL_DIR="$SGXSSL_ROOT/../openssl_source/OpenSSL_install_dir_tmp"
+--OPENSSL_VERSION=`/bin/ls $SGXSSL_ROOT/../openssl_source/*1.1.1*.tar.gz | /usr/bin/head -1 | /bin/grep -o '[^/]*$' | /bin/sed -s -- 's/\.tar\.gz//'`
+-+OPENSSL_VERSION=`ls $SGXSSL_ROOT/../openssl_source/*1.1.1*.tar.gz | head -1 | grep -o '[^/]*$' | sed -s -- 's/\.tar\.gz//'`
+- if [ "$OPENSSL_VERSION" == "" ] 
+- then
+- 	echo "In order to run this script, OpenSSL tar.gz package must be located in openssl_source/ directory."
+-
+-From fdb883d30fff72b5cfb8c61a2288d3d948f64224 Mon Sep 17 00:00:00 2001
+-From: Vincent Haupert <mail@vincent-haupert.de>
+-Date: Tue, 11 Jan 2022 10:56:39 +0100
+-Subject: [PATCH 3/3] Linux: properly extract GCC major version
+-
+-Calling `gcc -dumpversion` yields the full version string, e.g.,
+-`10.3.0`. The `build_openssl.sh` bash script uses the `-ge` number
+-comparison operator to check if the returned version is at least
+-8. This results in an error if the returned GCC version includes a patch
+-version; "10.3.0" isn't a valid number.
+-
+-This commit fixes the version detection by only extracting the relevant
+-major version of GCC.
+-
+-Signed-off-by: Vincent Haupert <mail@vincent-haupert.de>
+----
+- Linux/build_openssl.sh | 3 ++-
+- 1 file changed, 2 insertions(+), 1 deletion(-)
+-
+-diff --git a/Linux/build_openssl.sh b/Linux/build_openssl.sh
+-index e8b59a1..6e4046f 100755
+---- a/Linux/build_openssl.sh
+-+++ b/Linux/build_openssl.sh
+-@@ -82,6 +82,7 @@ fi
+- MITIGATION_OPT=""
+- MITIGATION_FLAGS=""
+- CC_VERSION=`gcc -dumpversion`
+-+CC_VERSION_MAJOR=`echo "$CC_VERSION" | cut -f1 -d.`
+- for arg in "$@"
+- do
+-     case $arg in
+-@@ -99,7 +100,7 @@ do
+-         ;;
+-     -mfunction-return=thunk-extern)
+-         MITIGATION_FLAGS+=" $arg"
+--        if [[ $CC_VERSION -ge 8 ]] ; then
+-+        if [[ "$CC_VERSION_MAJOR" -ge 8 ]] ; then
+-             MITIGATION_FLAGS+=" -fcf-protection=none"
+-         fi
+-         shift
