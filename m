@@ -1,105 +1,108 @@
 From: "mxmlnkn" <mxmlnkn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] ratarmount: init at 0.14.0
-Date: Tue, 12 Sep 2023 19:27:34 +0000
-Message-ID: <253711.rc1323469111@nixpkgs.nixlore.dev>
-In-Reply-To: <253711.rc1323408064@nixpkgs.nixlore.dev>
-References: <253711@nixpkgs.nixlore.dev> <253711.rc1323408064@nixpkgs.nixlore.dev>
+Date: Tue, 12 Sep 2023 19:33:18 +0000
+Message-ID: <253711.rc1323474055@nixpkgs.nixlore.dev>
+In-Reply-To: <253711.rc1323431631@nixpkgs.nixlore.dev>
+References: <253711@nixpkgs.nixlore.dev> <253711.rc1323431631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253711#discussion_r1323469111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253711#discussion_r1323474055
 X-GitHub-Login: mxmlnkn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ratarmountcore/default.nix b/pkgs/development/python-modules/ratarmountcore/default.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/development/python-modules/ratarmount/default.nix b/pkgs/development/python-modules/ratarmount/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +    sha256 = "564393eae729a6fba0ed6964dc5a47d1a4aeabedd3b486a6453bb859a4f9c499";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "3fea7487e2ae3acba73ec5db470c73021af55dc12a3234311de1e6036f7ea434";
 > +  };
 > +
-> +  propagatedBuildInputs = [ indexed_gzip indexed_bzip2 indexed_zstd fusepy lzmaffi python-xz rapidgzip rarfile ];
+> +  propagatedBuildInputs = [ ratarmountcore ];
 > +
-> +  pythonImportsCheck = [ "ratarmountcore" ];
-> +
-> +  doCheck = false; # unclear cause of errors
 
-The output of `nix-build -A ratarmount` contains:
-```python3
-adding 'ratarmountcore-0.6.0.dist-info/RECORD'
-removing build/bdist.linux-x86_64/wheel
-Finished executing setuptoolsBuildPhase
-installing
-Executing pypaInstallPhase
-Successfully installed ratarmountcore-0.6.0-py3-none-any.whl
-Finished executing pypaInstallPhase
-pythonOutputDistPhase
-Executing pythonOutputDistPhase
-Finished executing pythonOutputDistPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/f5jppcxva77ib59040ly7qpkvdwvssnq-python3.10-ratarmountcore-0.6.0
-checking for references to /build/ in /nix/store/f5jppcxva77ib59040ly7qpkvdwvssnq-python3.10-ratarmountcore-0.6.0...
-patching script interpreter paths in /nix/store/f5jppcxva77ib59040ly7qpkvdwvssnq-python3.10-ratarmountcore-0.6.0
-stripping (with command strip and flags -S -p) in  /nix/store/f5jppcxva77ib59040ly7qpkvdwvssnq-python3.10-ratarmountcore-0.6.0/lib
-shrinking RPATHs of ELF executables and libraries in /nix/store/h9hdkpscfhyii43kdmdjr8fnrkl450y6-python3.10-ratarmountcore-0.6.0-dist
-checking for references to /build/ in /nix/store/h9hdkpscfhyii43kdmdjr8fnrkl450y6-python3.10-ratarmountcore-0.6.0-dist...
-patching script interpreter paths in /nix/store/h9hdkpscfhyii43kdmdjr8fnrkl450y6-python3.10-ratarmountcore-0.6.0-dist
+Ah right, forgot about these short tests. The one taking an hour mentioned in my other comment are inside tests/runtests.sh
+
+> , i'm not convinced the tests properly ran
+
+Looks ok to me, I see output from the tests:
+```
+ewriting #!/nix/store/mnqzpjm53jk1mfiyj189ri9qfk5wmjqf-python3-3.10.12/bin/python3.10 to #!/nix/store/mnqzpjm53jk1mfiyj189ri9qfk5wmjqf-python3-3.10.12
+wrapping `/nix/store/nid6zpjjnwm443184h85nkwv0v1snqc3-python3.10-ratarmount-0.14.0/bin/ratarmount'...
 Executing pythonRemoveTestsDir
 Finished executing pythonRemoveTestsDir
 running install tests
-============================= test session starts ==============================
-platform linux -- Python 3.10.12, pytest-7.4.0, pluggy-1.2.0
-rootdir: /build/ratarmountcore-0.6.0
-collected 310 items                                                            
 
-tests/test_BlockParallelReaders.py ..................................... [ 11%]
-........................................................................ [ 35%]
-........................................................................ [ 58%]
-........................................................................ [ 81%]
-.............                                                            [ 85%]
-tests/test_SQLiteBlobFile.py ..                                          [ 86%]
-tests/test_SQLiteIndex.py .                                              [ 86%]
-tests/test_StenciledFile.py .......................                      [ 94%]
-tests/test_UnionMountSource.py ....                                      [ 95%]
-tests/test_compressions.py ....                                          [ 96%]
-tests/test_factory.py ...                                                [ 97%]
-tests/test_utils.py .......                                              [100%]
+Test creating and using an index with .tar.gz files with SQLiteIndexedTar
+Created temp tar: /build/tmpgjerw2iz.tar.gz
 
-=============================== warnings summary ===============================
-../../nix/store/9q5q1l8czb41jff9vpnsbfn0pg23ljf1-python3.10-cffi-1.15.1/lib/python3.10/site-packages/cffi/vengine_cpy.py:4
-  /nix/store/9q5q1l8czb41jff9vpnsbfn0pg23ljf1-python3.10-cffi-1.15.1/lib/python3.10/site-packages/cffi/vengine_cpy.py:4: DeprecationWarning: the imp module is deprecated in favour of importlib and slated for removal in Python 3.12; see the module's documentation for alternative uses
-    import sys, imp
+== Test with file paths ==
+[Info] Detected compression gz for file object: <_io.BufferedReader name='/build/tmpgjerw2iz.tar.gz'>
+[Info] Do not reopen with rapidgzip backend because:
+[Info]  - is too small to qualify for parallel decompression.
+[Info] Undid gz file compression by using: IndexedGzipFile
+Creating new SQLite index database at /build/tmpk1tbnzlx.sqlite
+Creating offset dictionary for /build/tmpgjerw2iz.tar.gz ...
+Resorting files by path ...
+Creating offset dictionary for /build/tmpgjerw2iz.tar.gz took 0.00s
+[Info] Could not load GZip Block offset data. Will create it from scratch.
+Writing out TAR index to /build/tmpk1tbnzlx.sqlite took 0s and is sized 24576 B
+[Info] Detected compression gz for file object: <_io.BufferedReader name='/build/tmpgjerw2iz.tar.gz'>
+[Info] Do not reopen with rapidgzip backend because:
+[Info]  - is too small to qualify for parallel decompression.
+[Info] Undid gz file compression by using: IndexedGzipFile
+Successfully loaded offset dictionary from /build/tmpk1tbnzlx.sqlite
+Loading gzip block offsets took 0.00s
 
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 310 passed, 1 warning in 38.27s ========================
-installCheckPhase completed in 39 seconds
+== Test with file objects ==
+[Info] Detected compression gz for file object: <_io.BufferedReader name='/build/tmpgjerw2iz.tar.gz'>
+[Info] Do not reopen with rapidgzip backend because:
+[Info]  - is too small to qualify for parallel decompression.
+[Info] Undid gz file compression by using: IndexedGzipFile
+Creating new SQLite index database at /build/tmpk1tbnzlx.sqlite
+Creating offset dictionary for tarFileName ...
+Resorting files by path ...
+Creating offset dictionary for tarFileName took 0.00s
+[Info] Could not load GZip Block offset data. Will create it from scratch.
+Writing out TAR index to /build/tmpk1tbnzlx.sqlite took 0s and is sized 24576 B
+[Info] Detected compression gz for file object: <_io.BufferedReader name='/build/tmpgjerw2iz.tar.gz'>
+[Info] Do not reopen with rapidgzip backend because:
+[Info]  - is too small to qualify for parallel decompression.
+[Info] Undid gz file compression by using: IndexedGzipFile
+Successfully loaded offset dictionary from /build/tmpk1tbnzlx.sqlite
+Loading gzip block offsets took 0.00s
+
+== Test with file objects with no fileno ==
+[Info] Detected compression gz for file object: <_io.BytesIO object at 0x7ffff7512c00>
+[Info] Do not reopen with rapidgzip backend because:
+[Info]  - the file to open is a recursive file, which limits the usability of 
+[Info]    parallel decompression.
+[Info]  - is too small to qualify for parallel decompression.
+[Info] Undid gz file compression by using: IndexedGzipFile
+Creating new SQLite index database at /build/tmpk1tbnzlx.sqlite
+Creating offset dictionary for tarFileName ...
+Resorting files by path ...
+Creating offset dictionary for tarFileName took 0.00s
+[Info] Could not load GZip Block offset data. Will create it from scratch.
+Writing out TAR index to /build/tmpk1tbnzlx.sqlite took 0s and is sized 24576 B
+[Info] Detected compression gz for file object: <_io.BytesIO object at 0x7ffff7512c00>
+[Info] Do not reopen with rapidgzip backend because:
+[Info]  - the file to open is a recursive file, which limits the usability of 
+[Info]    parallel decompression.
+[Info]  - is too small to qualify for parallel decompression.
+[Info] Undid gz file compression by using: IndexedGzipFile
+Successfully loaded offset dictionary from /build/tmpk1tbnzlx.sqlite
+Loading gzip block offsets took 0.00s
 pythonCatchConflictsPhase
 /nix/store/91qrq1mz3d6qz4lv2zirswb3z5qr538l-catch_conflicts.py:1: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
   import pkg_resources
 pythonRemoveBinBytecodePhase
 pythonImportsCheckPhase
 Executing pythonImportsCheckPhase
-Check whether the following modules can be imported: ratarmountcore
-pytestcachePhase
-pytestRemoveBytecodePhase
-building '/nix/store/pdn5dwy8bnhpfj15zh9fs7zwqw7gr9m2-python3.10-ratarmount-0.14.0.drv'...
-Sourcing python-remove-tests-dir-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing python-remove-bin-bytecode-hook.sh
-Sourcing setuptools-build-hook
-Using setuptoolsBuildPhase
-Using setuptoolsShellHook
-Sourcing pypa-install-hook
-Using pypaInstallPhase
-Sourcing python-imports-check-hook.sh
-Using pythonImportsCheckPhase
-Sourcing python-namespaces-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing setuptools-check-hook
-Using setuptoolsCheckPhase
-unpacking sources
-unpacking source archive /nix/store/11g6s7m8wyrbqzh1lrnzhhn3gjf0vkya-ratarmount-0.14.0.tar.gz
-source root is ratarmount-0.14.0
+Check whether the following modules can be imported: ratarmount
+/nix/store/nid6zpjjnwm443184h85nkwv0v1snqc3-python3.10-ratarmount-0.14.0
 ```
-
-Better than nothing, I guess.
+They are quite verbose because they call ratarmount with printDebug=3.
