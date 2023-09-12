@@ -1,21 +1,28 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bumblebee-status: init at 2.2.0
-Date: Tue, 12 Sep 2023 22:35:51 +0000
-Message-ID: <254772.r1623280632@nixpkgs.nixlore.dev>
-In-Reply-To: <254772@nixpkgs.nixlore.dev>
-References: <254772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: minimal documentation of supported platforms
+Date: Tue, 12 Sep 2023 22:37:34 +0000
+Message-ID: <254741.rc1323677710@nixpkgs.nixlore.dev>
+In-Reply-To: <254741.r1623297762@nixpkgs.nixlore.dev>
+References: <254741@nixpkgs.nixlore.dev> <254741.r1623297762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254772#pullrequestreview-1623280632
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254741#discussion_r1323677710
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/platform-support.appendix.md b/doc/platform-support.appendix.md
+> @@ -0,0 +1,11 @@
+> +# Platform Support {#appendix-platform-support}
+> +
+> +Currently, the `x86_64-linux` platform receives the highest level of support, both in terms of CI and of developer attention.
+> +The `aarch64-linux` plaform is also well supported, with most packages building succesfully in CI.
+> +
+> +On Darwin, `aarch64-darwin` receives better support than `x86_64-darwin`.
+> +
+> +For a more formal definition of the different platform support tiers, see [RFC046]. Note though that the platform list in [Appendix A] is out of date.
 
-Very clean job, nice!
-
-One thing I don't understand is why you chose to have a list of plugins. Both the [filtering](https://github.com/NixOS/nixpkgs/pull/254772/files#diff-84a01a5fa30a3465ba9c53b0c37cd7884521371b5c98d8dfea1b421d980c2867R25-R29) and [generation of the list of names of plugins](https://github.com/NixOS/nixpkgs/pull/254772/files#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22R32929) are a little unwieldy. If `plugins.nix` would expose an attribute set, consuming them would be `selectedPlugins = lib.filterAttrs (name: _: builtins.elem name withPlugins) allPlugins`, a list of plugins names would be `allPluginNames = builtins.attrNames allPlugins` and you might even be able to get rid of all the `name = "..."` noise in `plugins.nix`. In case you have a good reason (which apparently I do not comprehend), just ignore this comment.
-
-Reviewed-by: lorenzleutgeb <lorenzleutgeb@users.noreply.github.com>
+```suggestion
+A more formal definition of different platform support tiers was accepted with [RFC046], though it has not been fully implemented so far.
+```
