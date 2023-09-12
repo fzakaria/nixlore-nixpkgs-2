@@ -1,12 +1,12 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kde/frameworks: 5.109.0 -> 5.110.0
-Date: Tue, 12 Sep 2023 06:48:32 +0000
-Message-ID: <254557.c1715100625@nixpkgs.nixlore.dev>
+Date: Tue, 12 Sep 2023 06:55:23 +0000
+Message-ID: <254557.c1715108245@nixpkgs.nixlore.dev>
 In-Reply-To: <254557@nixpkgs.nixlore.dev>
 References: <254557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254557#issuecomment-1715100625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254557#issuecomment-1715108245
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
