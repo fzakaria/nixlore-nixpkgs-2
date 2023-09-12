@@ -1,15 +1,17 @@
-From: "bestlem" <bestlem@users.noreply.github.com>
+From: "majiru" <majiru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvfetcher
-Date: Tue, 12 Sep 2023 07:22:35 +0000
-Message-ID: <249962.c1715144773@nixpkgs.nixlore.dev>
-In-Reply-To: <249962@nixpkgs.nixlore.dev>
-References: <249962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cava: add SDL2 library, Pipewire and OpenGL during build
+Date: Tue, 12 Sep 2023 18:46:28 +0000
+Message-ID: <249930.c1716245045@nixpkgs.nixlore.dev>
+In-Reply-To: <249930@nixpkgs.nixlore.dev>
+References: <249930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249962#issuecomment-1715144773
-X-GitHub-Login: bestlem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249930#issuecomment-1716245045
+X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any progress on this?
+> Well I had no particular reason, and a PR to build with pipewire also is easy. Just change the default to true instead of false.
+
+Thank you. I have created a PR for this here https://github.com/NixOS/nixpkgs/pull/254805
