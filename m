@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwebp: cherry-pick suspected upstream fix for CVE-2023-4863
-Date: Tue, 12 Sep 2023 16:15:18 +0000
-Message-ID: <254775.c1716029617@nixpkgs.nixlore.dev>
-In-Reply-To: <254775@nixpkgs.nixlore.dev>
-References: <254775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetube: add darwin support
+Date: Tue, 12 Sep 2023 16:15:46 +0000
+Message-ID: <254788.c1716030448@nixpkgs.nixlore.dev>
+In-Reply-To: <254788@nixpkgs.nixlore.dev>
+References: <254788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254775#issuecomment-1716029617
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254788#issuecomment-1716030448
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we can merge to staging-next now, I was trying to run the firefox tests, but pylint is currently broken on staging-next. Will try to look into that tonight.
+~~Up next: testing linux~~
+
+Complete, fixed with a force-push.
