@@ -1,236 +1,142 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "Audrey Dutcher" <rhelmot@emotionlabs.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] bsd: Scorched earth on bootstrap patching
-Date: Tue, 12 Sep 2023 18:29:21 +0000
-Message-ID: <254801.patch.2ac6171febb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] Add bsd iconv and supporting libraries
+Date: Tue, 12 Sep 2023 18:29:22 +0000
+Message-ID: <254801.patch.56564217d5c7@nixpkgs.nixlore.dev>
 In-Reply-To: <254801@nixpkgs.nixlore.dev>
 References: <254801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/2ac6171febb9dd742917c85672451cba0c7f4961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/56564217d5c7bcce0f23114ba5ab1a32b6808941
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/git/default.nix        |   4 +-
- pkgs/stdenv/freebsd/default.nix               | 145 +++++++++---------
- pkgs/stdenv/freebsd/unpack-bootstrap-files.sh |  23 +++
- 3 files changed, 98 insertions(+), 74 deletions(-)
+ pkgs/os-specific/bsd/freebsd/default.nix               |  4 ++++
+ pkgs/os-specific/bsd/freebsd/iconv.nix                 |  5 +++++
+ pkgs/os-specific/bsd/freebsd/libcapsicum.nix           |  4 ++++
+ pkgs/os-specific/bsd/freebsd/libcasper.nix             | 10 ++++++++++
+ pkgs/os-specific/bsd/freebsd/libnv.nix                 |  7 +++++++
+ pkgs/stdenv/freebsd/bootstrap-files/bootstrapFiles.nix |  4 ++++
+ pkgs/stdenv/freebsd/default.nix                        |  4 ++--
+ pkgs/top-level/all-packages.nix                        |  2 ++
+ 8 files changed, 38 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/os-specific/bsd/freebsd/iconv.nix
+ create mode 100644 pkgs/os-specific/bsd/freebsd/libcapsicum.nix
+ create mode 100644 pkgs/os-specific/bsd/freebsd/libcasper.nix
+ create mode 100644 pkgs/os-specific/bsd/freebsd/libnv.nix
 
-diff --git a/pkgs/applications/version-management/git/default.nix b/pkgs/applications/version-management/git/default.nix
-index 6694a132d198..d12aac255f5c 100644
---- a/pkgs/applications/version-management/git/default.nix
-+++ b/pkgs/applications/version-management/git/default.nix
-@@ -3,7 +3,7 @@
- , gnugrep, gnused, gawk, coreutils, findutils # needed at runtime by git-filter-branch etc
- , openssh, pcre2, bash
- , asciidoc, texinfo, xmlto, docbook2x, docbook_xsl, docbook_xml_dtd_45
--, libxslt, tcl, tk, makeWrapper, libiconv
-+, libxslt, tcl, tk, makeWrapper, libiconv, iconv
- , svnSupport ? false, subversionClient, perlLibs, smtpPerlLibs
- , perlSupport ? stdenv.buildPlatform == stdenv.hostPlatform
- , nlsSupport ? true
-@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ++ lib.optionals withManual [ asciidoc texinfo xmlto docbook2x
-          docbook_xsl docbook_xml_dtd_45 libxslt ];
-   buildInputs = lib.optionals doInstallCheck [ findutils ]
--    ++ [ curl openssl zlib expat cpio libiconv bash ]
-+    ++ [ curl openssl zlib expat cpio libiconv iconv bash ]
-     ++ lib.optionals perlSupport [ perlPackages.perl ]
-     ++ lib.optionals guiSupport [tcl tk]
-     ++ lib.optionals withpcre2 [ pcre2 ]
+diff --git a/pkgs/os-specific/bsd/freebsd/default.nix b/pkgs/os-specific/bsd/freebsd/default.nix
+index 83ad8b36ed0f..9d1ef984ea5b 100644
+--- a/pkgs/os-specific/bsd/freebsd/default.nix
++++ b/pkgs/os-specific/bsd/freebsd/default.nix
+@@ -61,4 +61,8 @@ lib.makeScope newScope (self: with self; {
+   libkvm = callPackage ./libkvm.nix {};
+   libdl = callPackage ./libdl.nix {};
+   libelf = callPackage ./libelf.nix {};
++  iconv = callPackage ./iconv.nix {};
++  libcapsicum = callPackage ./libcapsicum.nix {};
++  libcasper = callPackage ./libcasper.nix {};
++  libnv = callPackage ./libnv.nix {};
+ })
+diff --git a/pkgs/os-specific/bsd/freebsd/iconv.nix b/pkgs/os-specific/bsd/freebsd/iconv.nix
+new file mode 100644
+index 000000000000..0ee4c952eb89
+--- /dev/null
++++ b/pkgs/os-specific/bsd/freebsd/iconv.nix
+@@ -0,0 +1,5 @@
++{ mkDerivation, libc, libcapsicum, libcasper, ...}:
++mkDerivation {
++  path = "usr.bin/iconv";
++  buildInputs = [libc libcapsicum libcasper];
++}
+diff --git a/pkgs/os-specific/bsd/freebsd/libcapsicum.nix b/pkgs/os-specific/bsd/freebsd/libcapsicum.nix
+new file mode 100644
+index 000000000000..a1b7e5f76054
+--- /dev/null
++++ b/pkgs/os-specific/bsd/freebsd/libcapsicum.nix
+@@ -0,0 +1,4 @@
++{ mkDerivation, ...}:
++mkDerivation {
++  path = "lib/libcapsicum";
++}
+diff --git a/pkgs/os-specific/bsd/freebsd/libcasper.nix b/pkgs/os-specific/bsd/freebsd/libcasper.nix
+new file mode 100644
+index 000000000000..79dd1d607bc2
+--- /dev/null
++++ b/pkgs/os-specific/bsd/freebsd/libcasper.nix
+@@ -0,0 +1,10 @@
++{ lib, stdenv, mkDerivation, libc, libnv, ...}:
++mkDerivation {
++  path = "lib/libcasper/libcasper";
++  buildInputs = [libc libnv];
++
++  makeFlags = [
++    "STRIP=-s" # flag to install, not command
++    "CFLAGS=-DWITH_CASPER"
++  ] ++ lib.optional (!stdenv.hostPlatform.isFreeBSD) "MK_WERROR=no";
++}
+diff --git a/pkgs/os-specific/bsd/freebsd/libnv.nix b/pkgs/os-specific/bsd/freebsd/libnv.nix
+new file mode 100644
+index 000000000000..b05ef3a0cc91
+--- /dev/null
++++ b/pkgs/os-specific/bsd/freebsd/libnv.nix
+@@ -0,0 +1,7 @@
++{ mkDerivation, libc, ...}:
++mkDerivation {
++  path = "lib/libnv";
++  extraPaths = ["sys/contrib/libnv" "sys/sys"];
++  buildInputs = [libc];
++  MK_TESTS = "no";
++}
+diff --git a/pkgs/stdenv/freebsd/bootstrap-files/bootstrapFiles.nix b/pkgs/stdenv/freebsd/bootstrap-files/bootstrapFiles.nix
+index 7ba687c9b7ae..3a0ed538a652 100644
+--- a/pkgs/stdenv/freebsd/bootstrap-files/bootstrapFiles.nix
++++ b/pkgs/stdenv/freebsd/bootstrap-files/bootstrapFiles.nix
+@@ -11,6 +11,7 @@ in
+     static.patchelf
+   ] ++ (with pkgs; [
+     # dynamic programs
++    iconv
+     bash
+     patch
+     diffutils
+@@ -32,6 +33,9 @@ in
+     freebsd.libc
+     freebsd.libkvm
+     freebsd.libdl
++    freebsd.libcasper
++    freebsd.libnv
++    freebsd.libcapsicum
+     #freebsd.libcxx
+     #freebsd.libcxxrt
+     libcxxrt
 diff --git a/pkgs/stdenv/freebsd/default.nix b/pkgs/stdenv/freebsd/default.nix
-index 918e9a19a225..f05857bc07e3 100644
+index f05857bc07e3..0ee960c7143b 100644
 --- a/pkgs/stdenv/freebsd/default.nix
 +++ b/pkgs/stdenv/freebsd/default.nix
-@@ -40,6 +40,7 @@ in
-   ({}: let
-     bootstrap-tools = (derivation {
-       name = "bootstrap-tools";
-+      pname = "bootstrap-tools";
-       builder = all-bootstrap-files.bash;
-       args = [ ./unpack-bootstrap-files.sh ];
-       inherit (all-bootstrap-files) tar unxz mkdir chmod bootstrapFiles;
-@@ -123,77 +124,77 @@ in
+@@ -27,8 +27,8 @@ let inherit (localSystem) system;
+         hash = "sha256-01dHQyHH4xnnMTgKgYFN2ksgXhhnub6fBrgUFSYjRJ0=";
+       };
+       bootstrapFiles = {
+-        url = "http://192.168.1.9:8000/g4vqf2876zwwhkbny3qm59vc00679bk3-x86_64-freebsd14-bootstrap-files.tar.xz";
+-        hash = "sha256-S3ch3LEVNqmQoXFzoQbzAqvULhZ90YwWcE6S5AaAHBc=";
++        url = "http://192.168.1.9:8000/gwvagb1rm9wkw9zs4f1mkgw9lq51i471-x86_64-freebsd14-bootstrap-files.tar.xz";
++        hash = "sha256-mhHfRDgAGJA8sb1hU6VCHC1cw1Q5Wim2R/aaG8bO5tg=";
+       };
      };
-   in { inherit config overlays stdenv; })
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fb2e2b450dbf..0b4941bd17c6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23216,6 +23216,8 @@ with pkgs;
+       lib.getBin stdenv.cc.libc
+     else if stdenv.hostPlatform.isDarwin then
+       lib.getBin darwin.libiconv
++    else if stdenv.hostPlatform.isFreeBSD then
++      lib.getBin freebsd.iconv
+     else
+       lib.getBin libiconvReal;
  
--  (prevStage: rec {
--    inherit config overlays;
--    stdenv = import ../generic {
--      inherit config;
--      name = "stdenv-freebsd-boot-1";
--      buildPlatform = localSystem;
--      hostPlatform = localSystem;
--      targetPlatform = localSystem;
--      initialPath = [ prevStage.coreutils prevStage.findutils prevStage.bootstrap-tools];
--      shell = "${prevStage.bootstrap-tools}/bin/bash";
--      fetchurlBoot = prevStage.fetchurl;
--      extraNativeBuildInputs = [./unpack-source.sh];
--      cc = prevStage.stdenv.cc;
--      overrides = self: super: {
--        fetchurl = prevStage.fetchurl;
--        freebsd = super.freebsd.overrideScope (self': super': {
--          boot-install = prevStage.coreutils;
--        });
--        curl = prevStage.bootstrap-tools;
--      };
--      preHook = ''
--          export NIX_ENFORCE_PURITY="''${NIX_ENFORCE_PURITY-1}"
--          export NIX_ENFORCE_NO_NATIVE="''${NIX_ENFORCE_NO_NATIVE-1}"
--        '';
--    };
--  })
-+  #(prevStage: rec {
-+  #  inherit config overlays;
-+  #  stdenv = import ../generic {
-+  #    inherit config;
-+  #    name = "stdenv-freebsd-boot-1";
-+  #    buildPlatform = localSystem;
-+  #    hostPlatform = localSystem;
-+  #    targetPlatform = localSystem;
-+  #    initialPath = [ prevStage.coreutils prevStage.findutils prevStage.bootstrap-tools];
-+  #    shell = "${prevStage.bootstrap-tools}/bin/bash";
-+  #    fetchurlBoot = prevStage.fetchurl;
-+  #    extraNativeBuildInputs = [./unpack-source.sh];
-+  #    cc = prevStage.stdenv.cc;
-+  #    overrides = self: super: {
-+  #      fetchurl = prevStage.fetchurl;
-+  #      freebsd = super.freebsd.overrideScope (self': super': {
-+  #        boot-install = prevStage.coreutils;
-+  #      });
-+  #      curl = prevStage.bootstrap-tools;
-+  #    };
-+  #    preHook = ''
-+  #        export NIX_ENFORCE_PURITY="''${NIX_ENFORCE_PURITY-1}"
-+  #        export NIX_ENFORCE_NO_NATIVE="''${NIX_ENFORCE_NO_NATIVE-1}"
-+  #      '';
-+  #  };
-+  #})
- 
--  (prevStage: rec {
--    inherit config overlays;
--    stdenv = import ../generic {
--      inherit config;
--      name = "stdenv-freebsd-boot-2";
--      buildPlatform = localSystem;
--      hostPlatform = localSystem;
--      targetPlatform = localSystem;
--      initialPath = [ prevStage.coreutils prevStage.gnutar prevStage.findutils prevStage.gnumake prevStage.gnused prevStage.patchelf prevStage.gnugrep prevStage.gawk prevStage.diffutils prevStage.patch prevStage.bash prevStage.gzip prevStage.bzip2 prevStage.xz prevStage.freebsd.cp];
--      shell = prevStage.bash;
--      fetchurlBoot = prevStage.fetchurl;
--      cc = import ../../build-support/cc-wrapper ({
--        inherit lib;
--        name = "stdenv-freebsd-boot-1-cc";
--        stdenvNoCC = prevStage.stdenv;
--        inherit (prevStage.freebsd) libc;
--        inherit (prevStage) gnugrep coreutils;
--        propagateDoc = false;
--        nativeTools = false;
--        nativeLibc = false;
--        cc = prevStage.gcc-unwrapped;
--        bintools = import ../../build-support/bintools-wrapper {
--          inherit lib;
--          stdenvNoCC = prevStage.stdenv;
--          name = "bootstrap-tools-bintools-wrapper";
--          inherit (prevStage.freebsd) libc;
--          inherit (prevStage) gnugrep coreutils;
--          bintools = prevStage.bintools-unwrapped;
--          propagateDoc = false;
--          nativeTools = false;
--          nativeLibc = false;
--        };
--      });
--      overrides = self: super: {
--        fetchurl = prevStage.fetchurl;
--        freebsd = super.freebsd.overrideScope (self': super': {
--          boot-install = prevStage.coreutils;
--          #curl = bootstrap-tools;
--        });
--      };
--      preHook = ''
--          export NIX_ENFORCE_PURITY="''${NIX_ENFORCE_PURITY-1}"
--          export NIX_ENFORCE_NO_NATIVE="''${NIX_ENFORCE_NO_NATIVE-1}"
--        '';
--    };
--  })
-+  #(prevStage: rec {
-+  #  inherit config overlays;
-+  #  stdenv = import ../generic {
-+  #    inherit config;
-+  #    name = "stdenv-freebsd-boot-2";
-+  #    buildPlatform = localSystem;
-+  #    hostPlatform = localSystem;
-+  #    targetPlatform = localSystem;
-+  #    initialPath = [ prevStage.coreutils prevStage.gnutar prevStage.findutils prevStage.gnumake prevStage.gnused prevStage.patchelf prevStage.gnugrep prevStage.gawk prevStage.diffutils prevStage.patch prevStage.bash prevStage.gzip prevStage.bzip2 prevStage.xz prevStage.freebsd.cp];
-+  #    shell = prevStage.bash;
-+  #    fetchurlBoot = prevStage.fetchurl;
-+  #    cc = import ../../build-support/cc-wrapper ({
-+  #      inherit lib;
-+  #      name = "stdenv-freebsd-boot-1-cc";
-+  #      stdenvNoCC = prevStage.stdenv;
-+  #      inherit (prevStage.freebsd) libc;
-+  #      inherit (prevStage) gnugrep coreutils;
-+  #      propagateDoc = false;
-+  #      nativeTools = false;
-+  #      nativeLibc = false;
-+  #      cc = prevStage.gcc-unwrapped;
-+  #      bintools = import ../../build-support/bintools-wrapper {
-+  #        inherit lib;
-+  #        stdenvNoCC = prevStage.stdenv;
-+  #        name = "bootstrap-tools-bintools-wrapper";
-+  #        inherit (prevStage.freebsd) libc;
-+  #        inherit (prevStage) gnugrep coreutils;
-+  #        bintools = prevStage.bintools-unwrapped;
-+  #        propagateDoc = false;
-+  #        nativeTools = false;
-+  #        nativeLibc = false;
-+  #      };
-+  #    });
-+  #    overrides = self: super: {
-+  #      fetchurl = prevStage.fetchurl;
-+  #      freebsd = super.freebsd.overrideScope (self': super': {
-+  #        boot-install = prevStage.coreutils;
-+  #        #curl = bootstrap-tools;
-+  #      });
-+  #    };
-+  #    preHook = ''
-+  #        export NIX_ENFORCE_PURITY="''${NIX_ENFORCE_PURITY-1}"
-+  #        export NIX_ENFORCE_NO_NATIVE="''${NIX_ENFORCE_NO_NATIVE-1}"
-+  #      '';
-+  #  };
-+  #})
- ]
-diff --git a/pkgs/stdenv/freebsd/unpack-bootstrap-files.sh b/pkgs/stdenv/freebsd/unpack-bootstrap-files.sh
-index da203dcd77f9..f8dfd368d570 100644
---- a/pkgs/stdenv/freebsd/unpack-bootstrap-files.sh
-+++ b/pkgs/stdenv/freebsd/unpack-bootstrap-files.sh
-@@ -13,4 +13,27 @@ for f in $($out/bin/find $out -type f); do
- done
- $out/bin/cp $mkdir $tar $unxz $out/bin
- $out/bin/cp $builder $out/bin/bash
-+# scorched earth
-+for f in $(find $out -type f); do
-+    while true; do
-+        BADMAN="$(strings $f | grep -o '/nix/store/.*' | grep -v "$out" | head -n1)"
-+        if [ -z "$BADMAN" ]; then
-+            break
-+        fi
-+        echo scorch $f
-+        SUFFIX="$(echo "$BADMAN" | cut -d/ -f5-)"
-+        GOODMAN="$out/$SUFFIX"
-+        if [ ${#GOODMAN} -gt ${#BADMAN} ]; then
-+            echo "Can't patch $f: $BADMAN too short"
-+            break
-+        fi
-+        while ! [ ${#GOODMAN} -eq ${#BADMAN} ]; do
-+            GOODMAN="/$GOODMAN"
-+        done
-+        if ! sed -E -i -e "s@$BADMAN@$GOODMAN@g" $f; then
-+            echo "Can't patch $f: sed failed"
-+            break
-+        fi
-+    done
-+done
- echo $out
