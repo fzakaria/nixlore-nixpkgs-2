@@ -1,12 +1,12 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] nixos/synapse: add support for workers, cleanup
-Date: Tue, 12 Sep 2023 09:59:42 +0000
-Message-ID: <241973.rc1322786376@nixpkgs.nixlore.dev>
+Date: Tue, 12 Sep 2023 12:51:14 +0000
+Message-ID: <241973.rc1322993152@nixpkgs.nixlore.dev>
 In-Reply-To: <241973.rc1321990494@nixpkgs.nixlore.dev>
 References: <241973@nixpkgs.nixlore.dev> <241973.rc1321990494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241973#discussion_r1322786376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241973#discussion_r1322993152
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,14 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +                after = [ "matrix-synapse.service" ];
 > +                serviceConfig = {
 
-> It could also be funky stuff with nixos-rebuild generating new service files with a pkg-upgrade or something
+So, while I'm rather certain that the ordering stuff is fine here(Type=notify, `sd_notify(READY=1)` in synapse main happens _after_ successful schema migrations, restart of workers+synapse happens in a single transaction in switch-to-configuration.pl, some of the moving parts here might've changed over time), I don't want to discard the reports entirely.
 
-@dali99 If `switch-to-configuration.pl` replaces units (and they have differences) a restart (in some cases a reload, but that's not relevant here) will be done. I'm very sure that this happens within the same transaction. The only exception would be if you have things that get stopped and started later on whereas others get restarted, that happens in multiple transactions IIRC, but this doesn't seem to be the case here.
+First of all I've requested in the nixos/systemd channel on Matrix to take a look here, perhaps I've missed something.
 
-@999eagle you're running this module for the longest time I guess. Just wondering do you remember any issues with synapse (with workers) getting up again after a deployment?
+After chatting with @mweinelt a bit, we agreed on the following approach:
 
-----
+* We'll observe this for a bit (i.e. await the next synapse bump with schema changes). We have at least two testers (@999eagle and me), though I'm happy for more folks to try this out!
+* If we don't encounter any issues with workers failing to start up, we'll merge this into unstable.
+* If there's still a case left that'll fail, there's a good chance that we'll catch this before the next branch-off.
 
-My problem is that right now everything seems to indicate that this isn't a problem anymore and systemd with the config we have in this PR works fine. I guess I'll ask in the nixos systemd channel if someone who probably has more inside knowledge about systemd can take a look and share their opinion, then we'll see how to proceed.
-
-EDIT: before I do that, one more question @dali99 : under which circumstances did the workers actually crash? Just tested the following case: stopped `matrix-synapse.service` and restarted a worker. This gives a bunch of errors (obviously) in the worker (and also all the other workers that I didn't restart) because the replication was dead, but it didn't crash and recovered quickly when starting up synapse after that.
+My problem is that if we add this now, we'll have a bunch of code which is most likely a no-op (but as I said I may be wrong) that is hard to remove because we _think_ that it might cause issues that are hard to reproduce. That's why I'd like to have this cleared up now.
