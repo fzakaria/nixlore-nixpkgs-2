@@ -1,26 +1,27 @@
 From: "gracicot" <gracicot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] vcpkg: init at 2023.10.19
-Date: Tue, 12 Sep 2023 18:25:15 +0000
-Message-ID: <251465.rc1323410147@nixpkgs.nixlore.dev>
-In-Reply-To: <251465.rc1306198946@nixpkgs.nixlore.dev>
-References: <251465@nixpkgs.nixlore.dev> <251465.rc1306198946@nixpkgs.nixlore.dev>
+Date: Tue, 12 Sep 2023 18:27:28 +0000
+Message-ID: <251465.rc1323412296@nixpkgs.nixlore.dev>
+In-Reply-To: <251465@nixpkgs.nixlore.dev>
+References: <251465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251465#discussion_r1323410147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251465#discussion_r1323412296
 X-GitHub-Login: gracicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/fmt/default.nix b/pkgs/development/libraries/fmt/default.nix
-> @@ -66,6 +66,11 @@ in
->      sha256 = "sha256-rP6ymyRc7LnKxUXwPpzhHOQvpJkpnRFOt2ctvUNlYI0=";
->    };
->  
-> +  fmt_10_0 = generic {
-> +    version = "10.0.0";
-> +    sha256 = "sha256-sVY2TVPS/Zx32p5XIYR6ghqN4kOZexzH7Cr+y8sZXK8=";
-> +  };
-> +
+> diff --git a/pkgs/development/tools/vcpkg/default.nix b/pkgs/development/tools/vcpkg/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +        --x-buildtrees-root=$vcpkg_writable_path/buildtrees \
+> +        --x-packages-root=$vcpkg_writable_path/packages \
+> +        "$@"
+> +      '';
+> +    in ''
+> +      mkdir -p $out/bin $out/share/vcpkg/scripts/buildsystems
+> +      cp --preserve=mode -r ./{docs,ports,triplets,scripts,.vcpkg-root,versions,LICENSE.txt} $out/share/vcpkg/
+> +      sed "s:\''$out:$out:" ${vcpkgScript} > $out/bin/vcpkg
 
-I decided to apply the patch to the current version instead of waiting, since it was applied upstream :)
+I'm not very proud of this code right there, but it actually works. I know there must be a better way. Can someone with a better knowledge of nix lang help me making this code more palatable? Thanks.
