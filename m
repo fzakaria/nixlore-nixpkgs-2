@@ -1,15 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electron_9: remove
-Date: Tue, 12 Sep 2023 13:43:56 +0000
-Message-ID: <254554.merged.1694526236@nixpkgs.nixlore.dev>
-In-Reply-To: <254554@nixpkgs.nixlore.dev>
-References: <254554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tests.nixpkgs-check-by-name: Fix for symlinked tempdirs
+Date: Tue, 12 Sep 2023 13:53:01 +0000
+Message-ID: <254435.r1622315728@nixpkgs.nixlore.dev>
+In-Reply-To: <254435@nixpkgs.nixlore.dev>
+References: <254435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254554
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254435#pullrequestreview-1622315728
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b2a8fb31bcaf46dd0fca44914a5b2b532c14777.
+Approved.
+
+Result of `nixpkgs-review pr 254435` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tests.nixpkgs-check-by-name
+```
+$ nixpkgs-check-by-name nixpkgs/
+Validated successfully
+```
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
