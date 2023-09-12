@@ -1,36 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OTABI Tomoya" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.hypothesmith: 0.2.3 -> 0.3.0
-Date: Tue, 12 Sep 2023 03:45:09 +0000
-Message-ID: <254659.patch.8dedcd8658f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.hypothesmith: add `meta.changelog`, `format` and `disabled`
+Date: Tue, 12 Sep 2023 03:45:10 +0000
+Message-ID: <254659.patch.e70d7232dc9f@nixpkgs.nixlore.dev>
 In-Reply-To: <254659@nixpkgs.nixlore.dev>
 References: <254659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254659/commits/8dedcd8658f8e603eecc51bee93d90f8866f52ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254659/commits/e70d7232dc9f7bb041a8861996b499d95370e02b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hypothesmith/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hypothesmith/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/python-modules/hypothesmith/default.nix b/pkgs/development/python-modules/hypothesmith/default.nix
-index 61aae4e4f74e..a559d20ff625 100644
+index a559d20ff625..d6ce47e38050 100644
 --- a/pkgs/development/python-modules/hypothesmith/default.nix
 +++ b/pkgs/development/python-modules/hypothesmith/default.nix
-@@ -11,11 +11,11 @@
+@@ -7,11 +7,15 @@
+ , parso
+ , pytestCheckHook
+ , pytest-xdist
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "hypothesmith";
--  version = "0.2.3";
-+  version = "0.3.0";
+   version = "0.3.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-vc6EXsmE5uP+0h5l0ugrjrxt5cpeuTZJ39dgNMWQakY=";
-+    hash = "sha256-Uj2gTAY7hzko1sKO8WUGz2S/MXdwOYN+F+a73G4szNs=";
+@@ -56,6 +60,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Hypothesis strategies for generating Python programs, something like CSmith";
+     homepage = "https://github.com/Zac-HD/hypothesmith";
++    changelog = "https://github.com/Zac-HD/hypothesmith/blob/master/CHANGELOG.md";
+     license = licenses.mpl20;
+     maintainers = with maintainers; [ ];
    };
- 
-   patches = [
