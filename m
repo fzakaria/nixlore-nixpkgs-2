@@ -1,27 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: allow enabling QUIC packet routing using eBPF
-Date: Tue, 12 Sep 2023 13:40:43 +0000
-Message-ID: <254440.rc1323063955@nixpkgs.nixlore.dev>
-In-Reply-To: <254440.rc1320837058@nixpkgs.nixlore.dev>
-References: <254440@nixpkgs.nixlore.dev> <254440.rc1320837058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electron_9: remove
+Date: Tue, 12 Sep 2023 13:43:56 +0000
+Message-ID: <254554.merged.1694526236@nixpkgs.nixlore.dev>
+In-Reply-To: <254554@nixpkgs.nixlore.dev>
+References: <254554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254440#discussion_r1323063955
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254554
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -1224,8 +1246,8 @@ in
->          # New file permissions
->          UMask = "0027"; # 0640 / 0750
->          # Capabilities
-> -        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
-> -        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
-> +        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ] ++ optionals cfg.enableQuicBPF [ "CAP_SYS_ADMIN" "CAP_NET_ADMIN" ];
-> +        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ] ++ optionals cfg.enableQuicBPF [ "CAP_SYS_ADMIN" "CAP_NET_ADMIN" ];
-
-> A similar implementation of this can be found at
-
-Are you suggesting we add CAP_BPF after all?
+Merged into master as 9b2a8fb31bcaf46dd0fca44914a5b2b532c14777.
