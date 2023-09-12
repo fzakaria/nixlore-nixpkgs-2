@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrong ELF interpreter for cross-compiled PowerPC 64 big-endian
-Date: Mon, 11 Sep 2023 19:13:44 +0000
-Message-ID: <245162.closed.1694459624@nixpkgs.nixlore.dev>
-In-Reply-To: <245162@nixpkgs.nixlore.dev>
-References: <245162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: disable native compilation when cross-compiling
+Date: Tue, 12 Sep 2023 02:44:45 +0000
+Message-ID: <245402.merged.1694486685@nixpkgs.nixlore.dev>
+In-Reply-To: <245402@nixpkgs.nixlore.dev>
+References: <245402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245162
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245402
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 90fba39526014b94ec1d97ce156476a1d32f714f.
