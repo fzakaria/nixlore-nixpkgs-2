@@ -1,42 +1,20 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electron: 26.1.0 -> 26.2.1 (CVE-2023-4863, #254798)
-Date: Tue, 12 Sep 2023 20:00:32 +0000
-Message-ID: <254816.patch.6b29012b2244@nixpkgs.nixlore.dev>
-In-Reply-To: <254816@nixpkgs.nixlore.dev>
-References: <254816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.4.30 -> 2.4.33
+Date: Tue, 12 Sep 2023 20:02:24 +0000
+Message-ID: <254811.c1716343700@nixpkgs.nixlore.dev>
+In-Reply-To: <254811@nixpkgs.nixlore.dev>
+References: <254811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254816/commits/6b29012b224404a894bd4674530b30fe9f84686e
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254811#issuecomment-1716343700
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/electron/binary/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Result of `nixpkgs-review pr 254811` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/electron/binary/default.nix b/pkgs/development/tools/electron/binary/default.nix
-index eafa67cf3372..6b8a6d5a796b 100644
---- a/pkgs/development/tools/electron/binary/default.nix
-+++ b/pkgs/development/tools/electron/binary/default.nix
-@@ -178,12 +178,12 @@ rec {
-     headers = "1v7ap1v520hhghw358k41aahpnaif54qbg6a9dwgmg1di0qwn735";
-   };
- 
--  electron_26-bin = mkElectron "26.1.0" {
--    armv7l-linux = "4a4a6587bddce4554657f40fd9d39645ede03a375a1c42455c9b8d556698e5f5";
--    aarch64-linux = "1ed0996a06e97f5c23ceb8ae767873915c432c0aca5ffd4b37ab5fb1002d9d65";
--    x86_64-linux = "de78aed71ce17395675a29dcd20c1370473713eb234143dd0fa3e4c5a39504eb";
--    x86_64-darwin = "39a336baca218058011f39c4fa9a4275348ec7f411789262799d23c9669060d9";
--    aarch64-darwin = "f39aafcf480ef581161d3dc0b89a91c556dcaed45927ee0b612368016afe7b89";
--    headers = "134iqsjg6b80jwywccrhkhlrk6vj12d1nmfqbvlcl0d6cyqw6hys";
-+  electron_26-bin = mkElectron "26.2.1" {
-+    armv7l-linux = "27469331e1b19f732f67e4b3ae01bba527b2744e31efec1ef76748c45fe7f262";
-+    aarch64-linux = "fe634b9095120d5b5d2c389ca016c378d1c3ba4f49b33912f9a6d8eb46f76163";
-+    x86_64-linux = "be4ca43f4dbc82cacb4c48a04f3c4589fd560a80a77dbb9bdf6c81721c0064df";
-+    x86_64-darwin = "007413187793c94cd248f52d3e00e2d95ed73b7a3b2c5a618f22eba7af94cd1a";
-+    aarch64-darwin = "4e095994525a0e97e897aad9c1940c8160ce2c9aaf7b6792f31720abc3e04ee6";
-+    headers = "02z604nzcm8iw29s5lsgjlzwn666h3ikxpdfjg2h0mffm82d0wfk";
-   };
- }
+  2 packages built:
+
+- checkov
+- checkov.dist
