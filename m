@@ -1,23 +1,24 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bzip2, zstd: Add enableStatic option
-Date: Sun, 10 Sep 2023 22:49:28 +0000
-Message-ID: <243161.rc1320877942@nixpkgs.nixlore.dev>
-In-Reply-To: <243161.patch.e73b7f8d63d2@nixpkgs.nixlore.dev>
-References: <243161@nixpkgs.nixlore.dev> <243161.patch.e73b7f8d63d2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] systemd: 253.5 -> 254.3
+Date: Tue, 12 Sep 2023 08:20:42 +0000
+Message-ID: <243242.c1715234250@nixpkgs.nixlore.dev>
+In-Reply-To: <243242@nixpkgs.nixlore.dev>
+References: <243242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243161#discussion_r1320877942
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243242#issuecomment-1715234250
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-> @@ -29,7 +29,7 @@ in rec {
->    cctools_ = darwin.cctools;
->  
->    # Avoid debugging larger changes for now.
-> -  bzip2_ = bzip2.override (args: { linkStatic = true; });
-> +  bzip2_ = bzip2.override (args: { enableStatic = true; disableShared = true; });
+I fixed this PR up to use 254.3 and fixed the conflicts here: https://github.com/nikstur/nixpkgs/tree/systemd-254
 
-Shouldn't `disableShared` instead be `enableShared`?
+As far as I understand the comments in this history, we should be good to go.
+
+@RaitoBezarius please let me know how you want me to incorporate these changes into your branch.
+
+We have these action items on our todo list:
+
+- Improve the hibernation/resume situation
+- Improve the permission situation on `/boot`
