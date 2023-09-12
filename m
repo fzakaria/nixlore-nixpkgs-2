@@ -1,320 +1,228 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] Attempt to bully our way into paradise via a three-stage stdenv boot
-Date: Tue, 12 Sep 2023 18:29:28 +0000
-Message-ID: <254801.patch.c33d3723991b@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] Force freebsd to build under clang
+Date: Tue, 12 Sep 2023 18:29:29 +0000
+Message-ID: <254801.patch.57ce9546f2fa@nixpkgs.nixlore.dev>
 In-Reply-To: <254801@nixpkgs.nixlore.dev>
 References: <254801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/c33d3723991b1daa1047f17f83acc11358b519e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/57ce9546f2fae1c1f5a3d42f597084776a43451f
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/bsd/freebsd/libc.nix         |  8 +++
- pkgs/os-specific/bsd/freebsd/libdl.nix        |  4 +-
- pkgs/os-specific/bsd/freebsd/libedit.nix      |  4 +-
- pkgs/os-specific/bsd/freebsd/libelf.nix       |  4 +-
- pkgs/os-specific/bsd/freebsd/libjail.nix      |  4 +-
- pkgs/os-specific/bsd/freebsd/libkvm.nix       |  4 +-
- .../bsd/freebsd/libncurses-tinfo.nix          |  4 +-
- pkgs/os-specific/bsd/freebsd/libnv.nix        |  4 +-
- pkgs/os-specific/bsd/freebsd/libsm.nix        |  4 +-
- pkgs/os-specific/bsd/freebsd/libutil.nix      |  4 +-
- pkgs/os-specific/bsd/freebsd/libxo.nix        |  4 +-
- pkgs/os-specific/bsd/freebsd/mtree.nix        |  1 +
- pkgs/stdenv/freebsd/default.nix               | 68 ++++++++++++++++++-
- 13 files changed, 96 insertions(+), 21 deletions(-)
+ .../compilers/llvm/16/compiler-rt/default.nix |  4 +++
+ .../python-modules/psutil/default.nix         |  5 +++-
+ pkgs/os-specific/bsd/freebsd/bin.nix          | 12 ++++----
+ pkgs/os-specific/bsd/freebsd/default.nix      |  6 ++--
+ pkgs/os-specific/bsd/freebsd/libjail.nix      |  2 +-
+ pkgs/os-specific/bsd/freebsd/source.nix       |  7 +++--
+ pkgs/stdenv/freebsd/default.nix               | 30 +++++++++++++++----
+ 7 files changed, 49 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/os-specific/bsd/freebsd/libc.nix b/pkgs/os-specific/bsd/freebsd/libc.nix
-index 793166c92874..5d26abb8b94d 100644
---- a/pkgs/os-specific/bsd/freebsd/libc.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libc.nix
-@@ -52,6 +52,11 @@ mkDerivation rec {
-     #"contrib/llvm-project/libunwind"
-     #"contrib/llvm-project/libcxx"
-     #"lib/libcompiler_rt"
+diff --git a/pkgs/development/compilers/llvm/16/compiler-rt/default.nix b/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
+index 808df140e772..9851ad232d19 100644
+--- a/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
+@@ -98,6 +98,10 @@ stdenv.mkDerivation {
+     ../../common/compiler-rt/darwin-plistbuddy-workaround.patch
+     # See: https://github.com/NixOS/nixpkgs/pull/194634#discussion_r999829893
+     # ../../common/compiler-rt/armv7l-15.patch
 +
-+    # terminfo
-+    "lib/ncurses"
-+    "contrib/ncurses"
-+    "lib/Makefile.inc"
++    # disable an optimized implementation of asan checks that fails on bsd/gcc and compiles incorrectly on bsd/clang
++    # See: https://github.com/llvm/llvm-project/issues/57086
++    ./asan-offset.patch
    ];
  
-   patches = [
-@@ -153,6 +158,9 @@ mkDerivation rec {
-     make -C $BSDSRCDIR/lib/libcrypt $makeFlags
-     make -C $BSDSRCDIR/lib/libcrypt $makeFlags install
+   # TSAN requires XPC on Darwin, which we have no public/free source files for. We can depend on the Apple frameworks
+diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
+index a08ff4c7a697..27e9399a2c34 100644
+--- a/pkgs/development/python-modules/psutil/default.nix
++++ b/pkgs/development/python-modules/psutil/default.nix
+@@ -7,6 +7,7 @@
+ , pytestCheckHook
+ , python
+ , pythonOlder
++, freebsd
+ }:
  
-+    make -C $BSDSRCDIR/lib/ncurses/tinfo $makeFlags
-+    make -C $BSDSRCDIR/lib/ncurses/tinfo $makeFlags install
-+
-     make -C $BSDSRCDIR/libexec/rtld-elf $makeFlags
-     make -C $BSDSRCDIR/libexec/rtld-elf $makeFlags install
-     rm -f $out/libexec/ld-elf.so.1
-diff --git a/pkgs/os-specific/bsd/freebsd/libdl.nix b/pkgs/os-specific/bsd/freebsd/libdl.nix
-index 571a8e0f4f69..dcf481752022 100644
---- a/pkgs/os-specific/bsd/freebsd/libdl.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libdl.nix
+ buildPythonPackage rec {
+@@ -29,7 +30,9 @@ buildPythonPackage rec {
+       CoreFoundation
+     ] ++ lib.optionals stdenv.isDarwin [
+       IOKit
+-  ];
++    ] ++ lib.optionals stdenv.isFreeBSD [
++      freebsd.libdevstat
++    ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+diff --git a/pkgs/os-specific/bsd/freebsd/bin.nix b/pkgs/os-specific/bsd/freebsd/bin.nix
+index f825d6c216fd..784eede85dbe 100644
+--- a/pkgs/os-specific/bsd/freebsd/bin.nix
++++ b/pkgs/os-specific/bsd/freebsd/bin.nix
 @@ -1,9 +1,9 @@
--{ mkDerivation, libc, ...}:
-+{ mkDerivation, lib, stdenv, ...}:
+-{ mkDerivation, buildPackages, buildFreebsd, libjail, libmd, libnetbsd, libcapsicum, libcasper, libelf, libxo, libncurses-tinfo, libedit, ...}:
++{ libc, mkDerivation, buildPackages, buildFreebsd, libjail, libmd, libnetbsd, libcapsicum, libcasper, libelf, libxo, libncurses-tinfo, libedit, lib, stdenv, ...}:
  mkDerivation {
-   path = "lib/libdl";
-   extraPaths = ["lib/libc" "libexec/rtld-elf"];
-   buildInputs = [];
--  preBuild = ''
-+  preBuild = lib.optionalString stdenv.cc.isClang ''
-     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED -D_SIZE_T"
+-  pname = "utils";
++  pname = "bins";
+   path = "bin";
+   extraPaths = [/*"sbin" "usr.bin" "usr.sbin"*/ "sys/conf" "sys/sys/param.h" "contrib/sendmail" "contrib/tcsh" "usr.bin/printf" "lib/libsm"];
+-  buildInputs = [libjail libmd libnetbsd libcapsicum libcasper libelf libxo libncurses-tinfo libedit];
++  buildInputs = [libjail libmd libnetbsd libcapsicum libcasper libelf libxo libncurses-tinfo libedit libc]; # ??? why libc
+   nativeBuildInputs = [
+     buildPackages.bsdSetupHook buildFreebsd.freebsdSetupHook
+     buildFreebsd.bmakeMinimal  # TODO bmake??
+@@ -21,8 +21,10 @@ mkDerivation {
+     sed -E -i -e 's/mktemp -t ka/mktemp -t kaXXXXXX/' $BSDSRCDIR/bin/sh/mkbuiltins $BSDSRCDIR/bin/sh/mktokens
    '';
- }
-diff --git a/pkgs/os-specific/bsd/freebsd/libedit.nix b/pkgs/os-specific/bsd/freebsd/libedit.nix
-index 77e57fa61908..3695a93e62a3 100644
---- a/pkgs/os-specific/bsd/freebsd/libedit.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libedit.nix
-@@ -1,11 +1,11 @@
--{ mkDerivation, libncurses-tinfo, ...}:
-+{ mkDerivation, libncurses-tinfo, lib, stdenv, ...}:
- mkDerivation {
-   path = "lib/libedit";
-   extraPaths = ["contrib/libedit"];
-   buildInputs = [libncurses-tinfo];
-   MK_TESTS = "no";
  
 -  preBuild = ''
+-    export NIX_CFLAGS_COMPILE="-I$BSDSRCDIR/sys $NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED -D_SIZE_T -D_WCHAR_T"
 +  preBuild = lib.optionalString stdenv.cc.isClang ''
-     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED -D_SIZE_T -D_WCHAR_T"
++    #export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED -D_SIZE_T -D_WCHAR_T"
++  '' + ''
++    export NIX_CFLAGS_COMPILE="-I$BSDSRCDIR/sys $NIX_CFLAGS_COMPILE"
+     make -C $BSDSRCDIR/lib/libsm $makeFlags
    '';
- }
-diff --git a/pkgs/os-specific/bsd/freebsd/libelf.nix b/pkgs/os-specific/bsd/freebsd/libelf.nix
-index e7c8f4d7b9fe..8f61814d2767 100644
---- a/pkgs/os-specific/bsd/freebsd/libelf.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libelf.nix
-@@ -1,4 +1,4 @@
--{ mkDerivation, libc, bsdSetupHook, freebsdSetupHook, bmakeMinimal, buildFreebsd, buildPackages, ...}:
-+{ mkDerivation, lib, bsdSetupHook, freebsdSetupHook, stdenv, buildFreebsd, buildPackages, ...}:
- mkDerivation {
-   path = "lib/libelf";
-   extraPaths = ["lib/libc" "contrib/elftoolchain" "sys/sys/elf32.h" "sys/sys/elf64.h" "sys/sys/elf_common.h"];
-@@ -8,7 +8,7 @@ mkDerivation {
-     buildFreebsd.bmakeMinimal  # TODO bmake??
-     buildFreebsd.install buildPackages.m4
-   ];
--  preBuild = ''
-+  preBuild = lib.optionalString stdenv.cc.isClang ''
-     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED -D_SIZE_T -D_WCHAR_T"
-   '';
- }
+ 
+diff --git a/pkgs/os-specific/bsd/freebsd/default.nix b/pkgs/os-specific/bsd/freebsd/default.nix
+index 38ee267cf691..e2e017c64a3c 100644
+--- a/pkgs/os-specific/bsd/freebsd/default.nix
++++ b/pkgs/os-specific/bsd/freebsd/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, lib, newScope, buildPackages, pkgsHostHost, makeSetupHook, ... }:
++{ clangStdenv, stdenv, lib, newScope, buildPackages, pkgsHostHost, makeSetupHook, ... }:
+ lib.makeScope newScope (self: with self; {
+-  inherit stdenv;
++  stdenv = if stdenv.cc.isClang then stdenv else clangStdenv;
+   compatIsNeeded = !self.stdenv.hostPlatform.isFreeBSD;
+ 
+   # build a self which is parameterized with whatever the targeted version is
+@@ -8,6 +8,7 @@ lib.makeScope newScope (self: with self; {
+   buildFreebsd = buildPackages.freebsd.overrideScope (_: _: { inherit hostVersion; });
+   packages13 = self.overrideScope (_: _: { hostVersion = "freebsd13"; });
+   packages14 = self.overrideScope (_: _: { hostVersion = "freebsd14"; });
++  packages15 = self.overrideScope (_: _: { hostVersion = "freebsd15"; });
+ 
+   hostVersion = ''${self.stdenv.hostPlatform.parsed.kernel.name}${builtins.toString (self.stdenv.hostPlatform.parsed.kernel.version or "")}'';
+   hostArchBsd = {
+@@ -71,4 +72,5 @@ lib.makeScope newScope (self: with self; {
+   libncurses-tinfo = callPackage ./libncurses-tinfo.nix {};
+   libedit = callPackage ./libedit.nix {};
+   libsm = callPackage ./libsm.nix {};
++  libdevstat = callPackage ./libdevstat.nix {};
+ })
 diff --git a/pkgs/os-specific/bsd/freebsd/libjail.nix b/pkgs/os-specific/bsd/freebsd/libjail.nix
-index e0f076966fa8..a2c30c2e90e5 100644
+index a2c30c2e90e5..249e12356faa 100644
 --- a/pkgs/os-specific/bsd/freebsd/libjail.nix
 +++ b/pkgs/os-specific/bsd/freebsd/libjail.nix
-@@ -1,8 +1,8 @@
--{ mkDerivation, ...}:
-+{ mkDerivation, lib, stdenv, ...}:
- mkDerivation {
+@@ -3,6 +3,6 @@ mkDerivation {
    path = "lib/libjail";
    MK_TESTS = "no";
--  preBuild = ''
-+  preBuild = lib.optionalString stdenv.cc.isClang ''
-     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED"
+   preBuild = lib.optionalString stdenv.cc.isClang ''
+-    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED"
++    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST"
    '';
  }
-diff --git a/pkgs/os-specific/bsd/freebsd/libkvm.nix b/pkgs/os-specific/bsd/freebsd/libkvm.nix
-index 09a9f9ee1aed..05afbfe9788c 100644
---- a/pkgs/os-specific/bsd/freebsd/libkvm.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libkvm.nix
-@@ -1,11 +1,11 @@
--{ mkDerivation, libc, libelf, ...}:
-+{ mkDerivation, stdenv, lib, libelf, ...}:
- mkDerivation {
-   path = "lib/libkvm";
-   extraPaths = ["sys"];
-   buildInputs = [libelf];
-   MK_TESTS = "no";
+diff --git a/pkgs/os-specific/bsd/freebsd/source.nix b/pkgs/os-specific/bsd/freebsd/source.nix
+index c87eda313425..dd8ceacb9315 100644
+--- a/pkgs/os-specific/bsd/freebsd/source.nix
++++ b/pkgs/os-specific/bsd/freebsd/source.nix
+@@ -3,11 +3,12 @@ release:
  
--  preBuild = ''
-+  preBuild = lib.optionalString stdenv.cc.isClang ''
-     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED -D_SIZE_T -D_WCHAR_T"
-   '';
- }
-diff --git a/pkgs/os-specific/bsd/freebsd/libncurses-tinfo.nix b/pkgs/os-specific/bsd/freebsd/libncurses-tinfo.nix
-index 9abfefa55c2a..70c1490cef9c 100644
---- a/pkgs/os-specific/bsd/freebsd/libncurses-tinfo.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libncurses-tinfo.nix
-@@ -1,9 +1,9 @@
--{ mkDerivation, ...}:
-+{ mkDerivation, lib, stdenv, ...}:
- mkDerivation {
-   path = "lib/ncurses/tinfo";
-   extraPaths = ["lib/ncurses" "contrib/ncurses" "lib/Makefile.inc"];
-   MK_TESTS = "no";
--  preBuild = ''
-+  preBuild = lib.optionalString stdenv.cc.isClang ''
-     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED -D_SIZE_T -D_WCHAR_T"
-   '';
- }
-diff --git a/pkgs/os-specific/bsd/freebsd/libnv.nix b/pkgs/os-specific/bsd/freebsd/libnv.nix
-index d72caf260741..89aaa729482d 100644
---- a/pkgs/os-specific/bsd/freebsd/libnv.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libnv.nix
-@@ -1,10 +1,10 @@
--{ mkDerivation, libc, ...}:
-+{ mkDerivation, stdenv, lib, ...}:
- mkDerivation {
-   path = "lib/libnv";
-   extraPaths = ["sys/contrib/libnv" "sys/sys"];
-   buildInputs = [];
-   MK_TESTS = "no";
--  preBuild = ''
-+  preBuild = lib.optionalString stdenv.cc.isClang ''
-     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED -D_SIZE_T -D_WCHAR_T"
-   '';
- }
-diff --git a/pkgs/os-specific/bsd/freebsd/libsm.nix b/pkgs/os-specific/bsd/freebsd/libsm.nix
-index 0cce0eb0b348..c5b5c79b8e99 100644
---- a/pkgs/os-specific/bsd/freebsd/libsm.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libsm.nix
-@@ -1,11 +1,11 @@
--{ mkDerivation, ...}:
-+{ mkDerivation, lib, stdenv, ...}:
- mkDerivation {
-   path = "lib/libsm";
-   extraPaths = ["contrib/sendmail"];
-   postPatch = ''
-     sed -E -i -e '/^INTERNALLIB.*/d' $BSDSRCDIR/lib/libsm/Makefile
-   '';
--  preBuild = ''
-+  preBuild = lib.optionalString stdenv.cc.isClang ''
-     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED -D_SIZE_T -D_WCHAR_T"
-   '';
-   MK_TESTS = "no";
-diff --git a/pkgs/os-specific/bsd/freebsd/libutil.nix b/pkgs/os-specific/bsd/freebsd/libutil.nix
-index 4567da3eff2e..cf466567e483 100644
---- a/pkgs/os-specific/bsd/freebsd/libutil.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libutil.nix
-@@ -1,8 +1,8 @@
--{ mkDerivation, ...}:
-+{ mkDerivation, lib, stdenv, ...}:
- mkDerivation {
-   path = "lib/libutil";
-   extraPaths = ["lib/libc/gen"];
--  preBuild = ''
-+  preBuild = lib.optionalString stdenv.cc.isClang ''
-     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED -D_SIZE_T"
-   '';
-   MK_TESTS = "no";
-diff --git a/pkgs/os-specific/bsd/freebsd/libxo.nix b/pkgs/os-specific/bsd/freebsd/libxo.nix
-index 633d88d441ee..c4d30b84a45f 100644
---- a/pkgs/os-specific/bsd/freebsd/libxo.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libxo.nix
-@@ -1,9 +1,9 @@
--{ mkDerivation, ...}:
-+{ mkDerivation, stdenv, lib, ...}:
- mkDerivation {
-   path = "lib/libxo";
-   extraPaths = ["contrib/libxo"];
-   MK_TESTS = "no";
--  preBuild = ''
-+  preBuild = lib.optionalString stdenv.cc.isClang ''
-     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST_DECLARED -D_SIZE_T -D_WCHAR_T"
-   '';
- }
-diff --git a/pkgs/os-specific/bsd/freebsd/mtree.nix b/pkgs/os-specific/bsd/freebsd/mtree.nix
-index e89129886058..474e7b7520f6 100644
---- a/pkgs/os-specific/bsd/freebsd/mtree.nix
-+++ b/pkgs/os-specific/bsd/freebsd/mtree.nix
-@@ -13,6 +13,7 @@ mkDerivation {
-   # _VA_LIST is required to prevent freebsd headers from clashing with clang headers
-   preBuild = ''
-     export NIX_LDFLAGS="$NIX_LDFLAGS -lmd -lnetbsd ${if compatIsNeeded then "-legacy" else ""} ${if stdenv.isFreeBSD then "-lutil" else ""}"
-+  '' + lib.optionalString stdenv.cc.isClang ''
-     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST"
-   '';
- }
+ let
+   versionInfos = {
+-    "freebsd13" = rec { version = "13.1.0"; rev = "release/${version}"; hash = "14nhk0kls83xfb64d5xy14vpi6k8laswjycjg80indq9pkcr2rlv"; };
+-    "freebsd14" = rec { version = "14.0.0-ALPHA1"; rev = "d1d7a273707a50d4ad1691b2c4dbf645dfa253ea"; hash = "sha256-l4zlta3jfSRVwFwivU+f5v6lIiKcAWbNt2H0Jy1buDc="; };
++    "freebsd13" = { version = "13.2.0"; hash = "14nhk0kls83xfb64d5xy14vpi6k8laswjycjg80indq9pkcr2rlv"; };
++    "freebsd14" = { version = "14.0.0"; hash = "sha256-eBKwCYcOG9Lg7gBA2gZqxQFO/3uMMrcQGtgqi8se6zA="; };
++    "freebsd15" = { version = "15.0.0-CURRENT"; rev = "60e845ceef25533bfb60450549bea56a17b1e467"; hash = "sha256-l4zlta3jfSRVwFwivU+f5v6lIiKcAWbNt2H0Jy1buDA="; };
+   };
+   versionInfo = versionInfos.${release} or (throw "${release} is not a known FreeBSD version. Are you trying to compile FreeBSD for a non-FreeBSD platform?");
+-  rev = versionInfo.rev;
++  rev = versionInfo.rev or "release/${versionInfo.version}";
+   hash = versionInfo.hash;
+ in
+ # `buildPackages.fetchgit` avoids some probably splicing-caused infinite
 diff --git a/pkgs/stdenv/freebsd/default.nix b/pkgs/stdenv/freebsd/default.nix
-index 4fd377d0e359..67c8d5083207 100644
+index 67c8d5083207..29e409aec7d0 100644
 --- a/pkgs/stdenv/freebsd/default.nix
 +++ b/pkgs/stdenv/freebsd/default.nix
+@@ -84,7 +84,7 @@ in
+       "timeout" "touch" "tr" "true" "truncate"
+       "tsort" "tty" "uname" "unexpand" "uniq"
+       "unlink" "users" "vdir" "wc"
+-      "who" "whoami" "yes"
++      "who" "whoami" "yes" "["
+     ]; };
+     diffutils = linkBS { name = "diffutils"; paths = map (str: "bin/" + str) [
+       "diff" "cmp" "diff3" "sdiff"
 @@ -224,7 +224,7 @@ in
            name = "freebsd-boot-1-bintools";
            inherit (prevStage.freebsd) libc;
            inherit (prevStage) gnugrep coreutils;
--          bintools = prevStage.bintools-unwrapped;
-+          bintools = prevStage.llvmPackages_16.bintools-unwrapped;
+-          bintools = prevStage.llvmPackages_16.bintools-unwrapped;
++          bintools = prevStage.binutils-unwrapped;
            propagateDoc = false;
            nativeTools = false;
            nativeLibc = false;
-@@ -244,4 +244,70 @@ in
-         '';
-     };
-   })
-+
-+  (prevStage: let
-+    fetchurlBoot = import ../../build-support/fetchurl {
-+      inherit lib stdenvNoCC;
-+      curl = prevStage.curl;
-+    };
-+
-+    bsdcp = (prevStage.runCommand "bsdcp" {} "mkdir -p $out/bin; cp ${prevStage.freebsd.cp}/bin/cp $out/bin/bsdcp");
-+
-+    stdenvNoCC = import ../generic {
-+      inherit config fetchurlBoot;
-+      name = "stdenvNoCC-freebsd";
-+      buildPlatform = localSystem;
-+      hostPlatform = localSystem;
-+      targetPlatform = localSystem;
-+      initialPath = [ prevStage.coreutils prevStage.gnutar prevStage.findutils prevStage.gnumake prevStage.gnused prevStage.patchelf prevStage.gnugrep prevStage.gawk prevStage.diffutils prevStage.patch prevStage.bash prevStage.gzip prevStage.bzip2 prevStage.xz bsdcp];
-+      shell = "${prevStage.bash}/bin/bash";
-+      cc = null;
-+    };
-+
-+    in rec {
-+    inherit config overlays;
-+    stdenv = import ../generic {
-+      inherit config fetchurlBoot;
-+      name = "stdenv-freebsd";
-+      buildPlatform = localSystem;
-+      hostPlatform = localSystem;
-+      targetPlatform = localSystem;
-+      initialPath = [ prevStage.coreutils prevStage.gnutar prevStage.findutils prevStage.gnumake prevStage.gnused prevStage.patchelf prevStage.gnugrep prevStage.gawk prevStage.diffutils prevStage.patch prevStage.bash prevStage.gzip prevStage.bzip2 prevStage.xz bsdcp];
-+      extraNativeBuildInputs = [./unpack-source.sh];
-+      shell = "${prevStage.bash}/bin/bash";
-+      cc = import ../../build-support/cc-wrapper ({
-+        inherit lib stdenvNoCC;
-+        name = "freebsd-cc";
-+        nixSupport = {
-+          cc-ldflags = ["-L${lib.getLib prevStage.freebsd.libdl}/lib" "--push-state" "--as-needed" "-lgcc_s" "--pop-state"];
-+        };
-+        inherit (prevStage.freebsd) libc;
-+        inherit (prevStage) gnugrep coreutils;
-+        propagateDoc = false;
-+        nativeTools = false;
-+        nativeLibc = false;
-+        cc = prevStage.gcc-unwrapped;
-+        isGNU = true;
-+        bintools = import ../../build-support/bintools-wrapper {
+@@ -237,6 +237,7 @@ in
+         freebsd = super.freebsd.overrideScope (self: super: {
+           libdl = prevStage.freebsd.libdl;
+         });
++        clangStdenv = prevStage.overrideCC stdenv prevStage.llvmPackages_16.clang;
+       };
+       preHook = ''
+           export NIX_ENFORCE_PURITY="''${NIX_ENFORCE_PURITY-1}"
+@@ -279,7 +280,8 @@ in
+         inherit lib stdenvNoCC;
+         name = "freebsd-cc";
+         nixSupport = {
+-          cc-ldflags = ["-L${lib.getLib prevStage.freebsd.libdl}/lib" "--push-state" "--as-needed" "-lgcc_s" "--pop-state"];
++          #cc-ldflags = ["-L${lib.getLib prevStage.freebsd.libdl}/lib" "--push-state" "--as-needed" "-lgcc_s" "--pop-state"];
++          cc-ldflags = ["-L${lib.getLib prevStage.freebsd.libdl}/lib"];
+         };
+         inherit (prevStage.freebsd) libc;
+         inherit (prevStage) gnugrep coreutils;
+@@ -293,16 +295,34 @@ in
+           name = "freebsd-bintools";
+           inherit (prevStage.freebsd) libc;
+           inherit (prevStage) gnugrep coreutils;
+-          bintools = prevStage.llvmPackages_16.bintools-unwrapped;
++          bintools = prevStage.binutils-unwrapped;
+           propagateDoc = false;
+           nativeTools = false;
+           nativeLibc = false;
+         };
+       });
+       overrides = self: super: {
+-        #curl = prevStage.curl;
++        curl = prevStage.curl;
++        iconv = prevStage.iconv;
++        cacert = prevStage.cacert;
+         #bash = prevStage.bash;
+         inherit (prevStage) fetchurl;
++        clangStdenv = self.overrideCC self.stdenv (import ../../build-support/cc-wrapper ({
 +          inherit lib stdenvNoCC;
-+          name = "freebsd-bintools";
++          name = "freebsd-cc-clang";
++          nixSupport = {
++            # NIGHTMARE NIGHTMARE NIGHTMARE
++            cc-ldflags = ["-L${lib.getLib prevStage.freebsd.libdl}/lib" "-L${prevStage.freebsd.libc.libgcc}/lib"  "-L${lib.getLib prevStage.llvmPackages_16.compiler-rt}/lib"];
++          };
 +          inherit (prevStage.freebsd) libc;
 +          inherit (prevStage) gnugrep coreutils;
-+          bintools = prevStage.llvmPackages_16.bintools-unwrapped;
 +          propagateDoc = false;
 +          nativeTools = false;
 +          nativeLibc = false;
-+        };
-+      });
-+      overrides = self: super: {
-+        #curl = prevStage.curl;
-+        #bash = prevStage.bash;
-+        inherit (prevStage) fetchurl;
-+      };
-+      preHook = ''
-+          export NIX_ENFORCE_PURITY="''${NIX_ENFORCE_PURITY-1}"
-+          export NIX_ENFORCE_NO_NATIVE="''${NIX_ENFORCE_NO_NATIVE-1}"
-+        '';
-+    };
-+  })
- ]
++          cc = prevStage.llvmPackages_16.clang-unwrapped;
++          isClang = true;
++          bintools = stdenv.cc.bintools;
++        }));
+       };
+       preHook = ''
+           export NIX_ENFORCE_PURITY="''${NIX_ENFORCE_PURITY-1}"
