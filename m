@@ -1,20 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roblabla" <roblabla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.4.30 -> 2.4.33
-Date: Tue, 12 Sep 2023 20:02:24 +0000
-Message-ID: <254811.c1716343700@nixpkgs.nixlore.dev>
-In-Reply-To: <254811@nixpkgs.nixlore.dev>
-References: <254811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orchard: init at 0.11.0
+Date: Tue, 12 Sep 2023 20:09:27 +0000
+Message-ID: <254729.rc1323508435@nixpkgs.nixlore.dev>
+In-Reply-To: <254729.rc1323193384@nixpkgs.nixlore.dev>
+References: <254729@nixpkgs.nixlore.dev> <254729.rc1323193384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254811#issuecomment-1716343700
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254729#discussion_r1323508435
+X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 254811` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -42238,4 +42238,6 @@ with pkgs;
+>    ssl-proxy = callPackage ../tools/networking/ssl-proxy { };
+>  
+>    code-maat = callPackage ../development/tools/code-maat {};
+> +
+> +  orchard = callPackage ../applications/virtualization/orchard { };
 
-  2 packages built:
-
-- checkov
-- checkov.dist
+Oh, TIL. I'll do that.
