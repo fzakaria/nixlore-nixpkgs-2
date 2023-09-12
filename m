@@ -1,122 +1,64 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "Audrey Dutcher" <rhelmot@emotionlabs.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] Make rustc work. experimentally disable allow-shlib-undefined
-Date: Tue, 12 Sep 2023 18:29:36 +0000
-Message-ID: <254801.patch.a1e5321aa36f@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] Update bootstrap hashes
+Date: Tue, 12 Sep 2023 18:29:37 +0000
+Message-ID: <254801.patch.a8a093185a24@nixpkgs.nixlore.dev>
 In-Reply-To: <254801@nixpkgs.nixlore.dev>
 References: <254801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/a1e5321aa36f24238cced6ebeff31bc6063c3857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/a8a093185a24c234f982d7d73562fd15915974ec
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/bintools-wrapper/default.nix       | 11 ++++++-----
- pkgs/development/compilers/llvm/16/libcxx/default.nix |  3 +++
- pkgs/development/compilers/rust/cargo.nix             |  6 +++++-
- pkgs/development/compilers/rust/rustc.nix             |  5 ++---
- pkgs/stdenv/freebsd/default.nix                       |  3 ---
- 5 files changed, 16 insertions(+), 12 deletions(-)
+ pkgs/stdenv/freebsd/default.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 68cf01e7c4bb..80f1ad7aa716 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -330,11 +330,12 @@ stdenv.mkDerivation {
-       echo "-arch ${targetPlatform.darwinArch}" >> $out/nix-support/libc-ldflags
-     ''
- 
--    + optionalString stdenv.targetPlatform.isFreeBSD ''
--      echo "-rpath ${libc_lib}/lib" >> $out/nix-support/libc-ldflags
--      # TODO is this the right place to put this flag?
--      echo "--allow-shlib-undefined" >> $out/nix-support/libc-ldflags
--    ''
-+    # TODO(@rhelmot) is this actually necessary?
-+    #+ optionalString (stdenv.targetPlatform.isFreeBSD) ''
-+    #  echo "-rpath ${libc_lib}/lib" >> $out/nix-support/libc-ldflags
-+    #  # TODO is this the right place to put this flag?
-+    #  echo "--allow-shlib-undefined" >> $out/nix-support/libc-ldflags
-+    #''
- 
-     ##
-     ## GNU specific extra strip flags
-diff --git a/pkgs/development/compilers/llvm/16/libcxx/default.nix b/pkgs/development/compilers/llvm/16/libcxx/default.nix
-index 1c10d475d878..490e881ad3bd 100644
---- a/pkgs/development/compilers/llvm/16/libcxx/default.nix
-+++ b/pkgs/development/compilers/llvm/16/libcxx/default.nix
-@@ -99,8 +99,11 @@ stdenv.mkDerivation rec {
-   ninjaFlags = lib.optional headersOnly "generate-cxx-headers";
-   installTargets = lib.optional headersOnly "install-cxx-headers";
- 
-+  # (at least) on freebsd, libc++.so is a linker script that includes -lc++abi.
-+  # ld-wrapper can't detect this and add the c++abi rpath, so we link it in.
-   postInstall = lib.optionalString (!headersOnly && cxxabi.libName == "c++abi") ''
-     ln -s ${lib.getLib cxxabi}/lib/libc++abi.so $out/lib/libc++abi.so
-+    ln -s ${lib.getLib cxxabi}/lib/libc++abi.so.1 $out/lib/libc++abi.so.1
-   '';
- 
-   passthru = {
-diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
-index 1bc1777acd47..93ca52ad1700 100644
---- a/pkgs/development/compilers/rust/cargo.nix
-+++ b/pkgs/development/compilers/rust/cargo.nix
-@@ -2,6 +2,7 @@
- , file, curl, pkg-config, python3, openssl, cmake, zlib
- , installShellFiles, makeWrapper, rustPlatform, rustc
- , CoreFoundation, Security
-+, freebsd
- , auditable ? !cargo-auditable.meta.broken
- , cargo-auditable
- , pkgsBuildBuild
-@@ -69,7 +70,10 @@ rustPlatform.buildRustPackage.override {
-     zlib
-   ];
-   buildInputs = [ file curl python3 openssl zlib ]
--    ++ lib.optionals stdenv.isDarwin [ CoreFoundation Security ];
-+    ++ lib.optionals stdenv.isDarwin [ CoreFoundation Security ]
-+    # TODO(@rhelmot) should these be made propagated build inputs? what about libcxx?
-+    ++ lib.optionals stdenv.isFreeBSD (with freebsd; [ libexecinfo libkvm libmemstat libprocstat libdevstat ])
-+  ;
- 
-   # cargo uses git-rs which is made for a version of libgit2 from recent master that
-   # is not compatible with the current version in nixpkgs.
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index ec8655fda7db..1655fb493483 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -5,9 +5,8 @@
- , pkg-config, openssl, xz
- , libiconv
- , which, libffi
--, freebsd
- , libcxx
--, libcxxabi
-+, freebsd
- , withBundledLLVM ? false
- , enableRustcDev ? true
- , version
-@@ -240,7 +239,7 @@ in stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [ openssl ]
-     ++ optionals stdenv.isDarwin [ libiconv Security ]
--    ++ optionals stdenv.isFreeBSD (with freebsd; [ libexecinfo libkvm libmemstat libprocstat libdevstat ])
-+    ++ optionals stdenv.isFreeBSD (with freebsd; [ libexecinfo libkvm libmemstat libprocstat libdevstat libcxx ])
-     ++ optional (!withBundledLLVM) llvmShared;
- 
-   outputs = [ "out" "man" "doc" ];
 diff --git a/pkgs/stdenv/freebsd/default.nix b/pkgs/stdenv/freebsd/default.nix
-index 7dfe72ac3e66..94c59f293cb4 100644
+index 94c59f293cb4..bcc19084c0b3 100644
 --- a/pkgs/stdenv/freebsd/default.nix
 +++ b/pkgs/stdenv/freebsd/default.nix
-@@ -311,9 +311,6 @@ in
-         inherit (prevStage) fetchurl;
-         libcxxabi = self.llvmPackages_16.libcxxabi;
-         libcxx = self.llvmPackages_16.libcxx;
--        #libcxxrt = self.callPackage ../../development/libraries/libcxxrt {
--        #  stdenv = prevStage.
--        #};
-         clangStdenv = prevStage.overrideCC stdenv prevStage.llvmPackages_16.clang;
-         freebsd = super.freebsd.overrideScope (self: super: {
-           stdenv = prevStage.overrideCC stdenv prevStage.llvmPackages_16.clang;
+@@ -5,31 +5,31 @@
+ assert crossSystem == localSystem;
+ let inherit (localSystem) system;
+   all-bootstrap-urls-table = {
+-    # These bootstrap hashes generated by compiling from nixpkgs d9f87c8923257f81b13636bedffec0f8afd16ef4 on x86_64-linux
++    # These bootstrap hashes generated by compiling from nixpkgs df7498c5f34bd999cb08accdd8dd4fa921bcd180 on x86_64-linux
+     x86_64-freebsd14 = {
+       bash = {
+-        url = "http://192.168.86.42:8000/8mf7gs4zs2fgwvgjv6908w6y00l6d9vy-x86_64-freebsd14-bash";
+-        hash = "sha256-lw9afQQ/gjcXuCxDhd952HNpnHwSq3fCO/DTfwtSr28=";
++        url = "http://192.168.86.42:8000/9li4vg7xk01dk5a2zh67s435ka79xv6h-x86_64-freebsd14-bash";
++        hash = "sha256-nFXwIT7iO4XHqE2E03d3Vgaxe9+NsDR8j8aHIRShqZo=";
+       };
+       mkdir = {
+-        url = "http://192.168.86.42:8000/w33yd5cpb0a9nl1m9d6py7aj7zf97nsx-x86_64-freebsd14-mkdir";
++        url = "http://192.168.86.42:8000/gzg8fk850l743dykwpbnrj5klpilvi25-x86_64-freebsd14-mkdir";
+         hash = "sha256-rPNJ8R4EgyXsdsgxUKg05JbtoWrsd+3Txlhn2fiyan4=";
+       };
+       tar = {
+-        url = "http://192.168.86.42:8000/vq6qcm26z42242p2m6iv7jc15fz4scy3-x86_64-freebsd14-tar";
+-        hash = "sha256-XGAFyZeAwIT8E7aWMSKrwpAqK8UfG6UWJ1QY34ZTPkY=";
++        url = "http://192.168.86.42:8000/jqmr27sj2qj2l17c2vmq5p2kvib4mv4p-x86_64-freebsd14-tar";
++        hash = "sha256-LJTIBJUmv6ufvST2u+7CxPFdCMFQk9pogRlv77cP/ns=";
+       };
+       unxz = {
+-        url = "http://192.168.86.42:8000/d76v545blgbwzrk577q9z8k7sj77bj6r-x86_64-freebsd14-unxz";
++        url = "http://192.168.86.42:8000/3cyzfxgjvr0n60dswx6mr76cp8k3kmni-x86_64-freebsd14-unxz";
+         hash = "sha256-GSwqOktp0RzYT6bWozpSXzKyV1+81jw2L6MpoAgn8TY=";
+       };
+       chmod = {
+-        url = "http://192.168.86.42:8000/smhz1y03r9zkm98vw0zqpymg9bfw3xhh-x86_64-freebsd14-chmod";
++        url = "http://192.168.86.42:8000/i6bpz71am07j8z6a4lkgs2fd0j6y58kn-x86_64-freebsd14-chmod";
+         hash = "sha256-iBdzCXKU+03MfOA75ASrXOD3arPtQnvKqsdCf32oKxk=";
+       };
+       bootstrapFiles = {
+-        url = "http://192.168.86.42:8000/pbf71i9rbj87sj1ysgd97ir65wbkncf0-x86_64-freebsd14-bootstrap-files.tar.xz";
+-        hash = "sha256-tTZg7QQ+UaeTOmwUmYtR5KSjVU4xnfKCh33RGovs5Ww=";
++        url = "http://192.168.86.42:8000/ch77w3l3k7bzarq59nah4frn57dp1zzf-x86_64-freebsd14-bootstrap-files.tar.xz";
++        hash = "sha256-pp+tFOOMns8GPhHL2EGFKpPrT/ngBi/2PTFXYB5q9tI=";
+       };
+     };
+   };
