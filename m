@@ -1,40 +1,51 @@
 From: "Audrey Dutcher" <rhelmot@emotionlabs.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] unbreak freebsd13
-Date: Tue, 12 Sep 2023 18:29:06 +0000
-Message-ID: <254801.patch.00a6e66d002e@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] review comment
+Date: Tue, 12 Sep 2023 18:29:07 +0000
+Message-ID: <254801.patch.8f9f18464adc@nixpkgs.nixlore.dev>
 In-Reply-To: <254801@nixpkgs.nixlore.dev>
 References: <254801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/00a6e66d002ef97143a5c5e32caf590998d5005e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/8f9f18464adc869bc7c50fb59be22e4933d4da58
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/bsd/freebsd/tsort.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/bsd/freebsd/tsort.nix b/pkgs/os-specific/bsd/freebsd/tsort.nix
-index 1d9fa0a1e1c3..e1eec0502638 100644
---- a/pkgs/os-specific/bsd/freebsd/tsort.nix
-+++ b/pkgs/os-specific/bsd/freebsd/tsort.nix
-@@ -1,14 +1,15 @@
--{ mkDerivation, buildPackages, buildFreebsd, ... }:
-+{ mkDerivation, buildPackages, buildFreebsd, lib, hostVersion, ... }:
- mkDerivation {
-   path = "usr.bin/tsort";
-   extraPaths = ["sys/conf/newvers.sh" "sys/sys/param.h"];  # TODO this was added to fix a error which appeared but may be spurious
-   makeFlags = [
-     "STRIP=-s" # flag to install, not command
-+  ] ++ lib.optionals (hostVersion == "freebsd14") [
-     "TESTSDIR=${builtins.placeholder "test"}"
-   ];
-   nativeBuildInputs = [
-     buildPackages.bsdSetupHook buildFreebsd.freebsdSetupHook
-     buildFreebsd.makeMinimal buildFreebsd.install buildPackages.mandoc buildPackages.groff  # TODO bmake???
-   ];
--  outputs = [ "out" "test" ];
-+  outputs = [ "out" ] ++ lib.optionals (hostVersion == "frebsd14") [ "test" ];
- }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7e27927b2dce..4ed6dd640bf9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17445,12 +17445,12 @@ with pkgs;
+     , nixSupport ? {}
+     , ...
+     } @ extraArgs:
+-      callPackage ../build-support/cc-wrapper (let self = rec {
++      callPackage ../build-support/cc-wrapper (let self = {
+     nativeTools = stdenv.targetPlatform == stdenv.hostPlatform && stdenv.cc.nativeTools or false;
+     nativeLibc = stdenv.targetPlatform == stdenv.hostPlatform && stdenv.cc.nativeLibc or false;
+     nativePrefix = stdenv.cc.nativePrefix or "";
+     noLibc = !self.nativeLibc && (self.libc == null);
+-    propagateDoc = if nativeTools then false else ((stdenv.cc ? "man") && (cc ? "man"));
++    propagateDoc = if self.nativeTools then false else ((stdenv.cc ? "man") && (cc ? "man"));
+ 
+     isGNU = cc.isGNU or false;
+     isClang = cc.isClang or false;
+@@ -17467,11 +17467,11 @@ with pkgs;
+     , libc ? if stdenv.targetPlatform != stdenv.hostPlatform then libcCross else stdenv.cc.libc
+     , ...
+     } @ extraArgs:
+-      callPackage ../build-support/bintools-wrapper (let self = rec {
++      callPackage ../build-support/bintools-wrapper (let self = {
+     nativeTools = stdenv.targetPlatform == stdenv.hostPlatform && stdenv.cc.nativeTools or false;
+     nativeLibc = stdenv.targetPlatform == stdenv.hostPlatform && stdenv.cc.nativeLibc or false;
+     nativePrefix = stdenv.cc.nativePrefix or "";
+-    propagateDoc = if nativeTools then false else ((stdenv.cc ? "man") && (bintools ? "man"));
++    propagateDoc = if self.nativeTools then false else ((stdenv.cc ? "man") && (bintools ? "man"));
+     noLibc = !self.nativeLibc && (self.libc == null);
+ 
+     inherit bintools libc;
