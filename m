@@ -1,64 +1,76 @@
 From: "Audrey Dutcher" <rhelmot@emotionlabs.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] Fix libncurses-tinfo for cross, add less
-Date: Tue, 12 Sep 2023 18:29:49 +0000
-Message-ID: <254801.patch.0bea64d56471@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] make /bin cross compile
+Date: Tue, 12 Sep 2023 18:29:50 +0000
+Message-ID: <254801.patch.65120f842f46@nixpkgs.nixlore.dev>
 In-Reply-To: <254801@nixpkgs.nixlore.dev>
 References: <254801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/0bea64d56471dfdd6d8259cf2648b1c24df2fd39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/65120f842f460ff2cd02ebc2e79470fcf8045e78
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/bsd/freebsd/libncurses-tinfo.nix | 11 +++++++++--
- .../freebsd/patches/freebsd14/tinfo-host-cc.patch | 15 +++++++++++++++
- 2 files changed, 24 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/os-specific/bsd/freebsd/patches/freebsd14/tinfo-host-cc.patch
+ pkgs/os-specific/bsd/freebsd/bin.nix   | 23 ++++++-----------------
+ pkgs/os-specific/bsd/freebsd/libmd.nix |  4 ++--
+ 2 files changed, 8 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/os-specific/bsd/freebsd/libncurses-tinfo.nix b/pkgs/os-specific/bsd/freebsd/libncurses-tinfo.nix
-index aa56f68b71d9..93ea82328504 100644
---- a/pkgs/os-specific/bsd/freebsd/libncurses-tinfo.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libncurses-tinfo.nix
-@@ -1,9 +1,16 @@
--{ mkDerivation, lib, stdenv, ...}:
-+{ mkDerivation, pkgsBuildBuild, patchesRoot, ...}:
+diff --git a/pkgs/os-specific/bsd/freebsd/bin.nix b/pkgs/os-specific/bsd/freebsd/bin.nix
+index d9259db675bf..ba13f7c001c8 100644
+--- a/pkgs/os-specific/bsd/freebsd/bin.nix
++++ b/pkgs/os-specific/bsd/freebsd/bin.nix
+@@ -1,4 +1,4 @@
+-{ libc, mkDerivation, buildPackages, buildFreebsd, libjail, libmd, libnetbsd, libcapsicum, libcasper, libelf, libxo, libncurses-tinfo, libedit, lib, stdenv, libkvm, ...}:
++{ mkDerivation, pkgsBuildBuild, buildPackages, buildFreebsd, libjail, libmd, libnetbsd, libcapsicum, libcasper, libelf, libxo, libncurses-tinfo, libedit, libkvm, ...}:
  mkDerivation {
-   path = "lib/ncurses/tinfo";
-   extraPaths = ["lib/ncurses" "contrib/ncurses" "lib/Makefile.inc"];
-+  patches = /${patchesRoot}/tinfo-host-cc.patch;
-+  CC_HOST = "${pkgsBuildBuild.clang}/bin/clang";
-   MK_TESTS = "no";
--  preBuild = lib.optionalString stdenv.cc.isClang ''
-+  preBuild = ''
-     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list -D_SIZE_T -D_WCHAR_T"
-+    make $makeFlags "CFLAGS=-D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list -I$BSDSRCDIR/contrib/ncurses/ncurses -I$BSDSRCDIR/contrib/ncurses/include -I." ncurses_dll.h make_hash make_keys
+   pname = "bins";
+   path = "bin";
+@@ -21,26 +21,15 @@ mkDerivation {
+     sed -E -i -e 's/mktemp -t ka/mktemp -t kaXXXXXX/' $BSDSRCDIR/bin/sh/mkbuiltins $BSDSRCDIR/bin/sh/mktokens
    '';
+ 
+-  preBuild = lib.optionalString stdenv.cc.isClang ''
+-    #export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list -D_SIZE_T -D_WCHAR_T"
+-  '' + ''
++  preBuild = ''
+     export NIX_CFLAGS_COMPILE="-I$BSDSRCDIR/sys $NIX_CFLAGS_COMPILE -D_WCHAR_T -D_VA_LIST -D_VA_LIST_DECLARED -Dva_list=__builtin_va_list -D_SIZE_T"
+     make -C $BSDSRCDIR/lib/libsm $makeFlags
 +
-+  #makeFlags = [
-+  #  "STRIP=-s" # flag to install, not command
-+  #] ++ lib.optional (!stdenv.hostPlatform.isFreeBSD) "MK_WERROR=no";
++    make -C $BSDSRCDIR/bin/sh $makeFlags "CC=${pkgsBuildBuild.clang}/bin/clang" CFLAGS="-D__unused= -D__printf0like\(a,b\)= -D__dead2=" mkbuiltins mksyntax mktokens mknodes
++    make -C $BSDSRCDIR/bin/csh $makeFlags "CC=${pkgsBuildBuild.clang}/bin/clang" CFLAGS="-D__unused= -D__printf0like\(a,b\)= -D__dead2= -I$BSDSRCDIR/contrib/tcsh -I." gethost
+   '';
+ 
+   preInstall = ''
+-    makeFlags="$makeFlags -j1"
++    makeFlags="$makeFlags ROOTDIR=$out/root"
+   '';
+-
+-  #postBuild = ''
+-  #  make -C $BSDSRCDIR/sbin $makeFlags
+-  #  make -C $BSDSRCDIR/usr.bin $makeFlags
+-  #  make -C $BSDSRCDIR/usr.sbin $makeFlags
+-  #'';
+-
+-  #postInstall = ''
+-  #  make -C $BSDSRCDIR/sbin $makeFlags install
+-  #  make -C $BSDSRCDIR/usr.bin $makeFlags install
+-  #  make -C $BSDSRCDIR/usr.sbin $makeFlags install
+-  #'';
  }
-diff --git a/pkgs/os-specific/bsd/freebsd/patches/freebsd14/tinfo-host-cc.patch b/pkgs/os-specific/bsd/freebsd/patches/freebsd14/tinfo-host-cc.patch
-new file mode 100644
-index 000000000000..6446322a8a0a
---- /dev/null
-+++ b/pkgs/os-specific/bsd/freebsd/patches/freebsd14/tinfo-host-cc.patch
-@@ -0,0 +1,15 @@
-+--- a/lib/ncurses/tinfo/Makefile	2023-12-26 23:02:07.827892619 -0800
-++++ b/lib/ncurses/tinfo/Makefile	2023-12-26 23:01:24.175546100 -0800
-+@@ -282,10 +282,10 @@
-+ build-tools: make_hash make_keys
-+ 
-+ make_keys: make_keys.c names.c ncurses_def.h ${HEADERS} ${BUILD_TOOLS_META}
-+-	${CC:N${CCACHE_BIN}} -o $@ ${CFLAGS} ${NCURSES_DIR}/ncurses/tinfo/make_keys.c
-++	${CC_HOST:N${CCACHE_BIN}} -o $@ ${CFLAGS} ${NCURSES_DIR}/ncurses/tinfo/make_keys.c
-+ 
-+ make_hash: make_hash.c hashsize.h ncurses_def.h ${HEADERS} ${BUILD_TOOLS_META}
-+-	${CC:N${CCACHE_BIN}} -o $@ ${CFLAGS} -DMAIN_PROGRAM \
-++	${CC_HOST:N${CCACHE_BIN}} -o $@ ${CFLAGS} -DMAIN_PROGRAM \
-+ 		${NCURSES_DIR}/ncurses/tinfo/make_hash.c
-+ .endif
-+ .if ${MK_DIRDEPS_BUILD} == "yes" && ${MACHINE} != "host"
+diff --git a/pkgs/os-specific/bsd/freebsd/libmd.nix b/pkgs/os-specific/bsd/freebsd/libmd.nix
+index 914fc43de382..6c739ad304fd 100644
+--- a/pkgs/os-specific/bsd/freebsd/libmd.nix
++++ b/pkgs/os-specific/bsd/freebsd/libmd.nix
+@@ -1,8 +1,8 @@
+-{ lib, stdenv, mkDerivation, bmakeMinimal, freebsdSetupHook, bsdSetupHook, ...}:
++{ lib, stdenv, mkDerivation, freebsdSetupHook, bsdSetupHook, buildFreebsd, ...}:
+ mkDerivation {
+   path = "lib/libmd";
+   extraPaths = ["sys/sys/md5.h" "sys/crypto/sha2" "sys/crypto/skein"];
+-  nativeBuildInputs = [bmakeMinimal bsdSetupHook freebsdSetupHook];
++  nativeBuildInputs = [buildFreebsd.bmakeMinimal bsdSetupHook freebsdSetupHook];
+ 
+   makeFlags = [
+     "STRIP=-s" # flag to install, not command
