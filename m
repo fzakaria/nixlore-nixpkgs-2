@@ -1,50 +1,49 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxManualConfig: generalize `depmod` resolution
-Date: Tue, 12 Sep 2023 19:15:10 +0000
-Message-ID: <254723.c1716280866@nixpkgs.nixlore.dev>
-In-Reply-To: <254723@nixpkgs.nixlore.dev>
-References: <254723@nixpkgs.nixlore.dev>
+Subject: Build failure: mpfi
+Date: Tue, 12 Sep 2023 19:15:15 +0000
+Message-ID: <254809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254723#issuecomment-1716280866
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254809
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally checked for `modules.dep` in the derivation results:
+### Steps To Reproduce
 
-```console
-❯ find -L . -name 'modules.dep'
-./linux/lib/modules/6.1.52/modules.dep
-./linux-libre/lib/modules/6.1.52-gnu/modules.dep
-./linux-rt/lib/modules/5.4.254-rt85/modules.dep
-./linux-rt_latest/lib/modules/6.1.46-rt13/modules.dep
-./linuxKernel.kernels.linux_4_14/lib/modules/4.14.325/modules.dep
-./linuxKernel.kernels.linux_4_14_hardened/lib/modules/4.14.325-hardened1/modules.dep
-./linuxKernel.kernels.linux_4_19/lib/modules/4.19.294/modules.dep
-./linuxKernel.kernels.linux_4_19_hardened/lib/modules/4.19.294-hardened1/modules.dep
-./linuxKernel.kernels.linux_5_10/lib/modules/5.10.194/modules.dep
-./linuxKernel.kernels.linux_5_10_hardened/lib/modules/5.10.194-hardened1/modules.dep
-./linuxKernel.kernels.linux_5_15/lib/modules/5.15.131/modules.dep
-./linuxKernel.kernels.linux_5_15_hardened/lib/modules/5.15.130-hardened1/modules.dep
-./linuxKernel.kernels.linux_5_4/lib/modules/5.4.256/modules.dep
-./linuxKernel.kernels.linux_5_4_hardened/lib/modules/5.4.256-hardened1/modules.dep
-./linuxKernel.kernels.linux_hardened/lib/modules/6.1.51-hardened1/modules.dep
-./linuxKernel.kernels.linux_6_4/lib/modules/6.4.15/modules.dep
-./linuxKernel.kernels.linux_6_4_hardened/lib/modules/6.4.14-hardened1/modules.dep
-./linuxKernel.kernels.linux_6_5/lib/modules/6.5.2/modules.dep
-./linuxKernel.kernels.linux_latest_libre/lib/modules/6.5.2-gnu/modules.dep
-./linuxKernel.kernels.linux_lqx/lib/modules/6.4.14-lqx1/modules.dep
-./linuxKernel.kernels.linux_rt_5_10/lib/modules/5.10.186-rt91/modules.dep
-./linuxKernel.kernels.linux_rt_5_15/lib/modules/5.15.129-rt67/modules.dep
-./linuxKernel.kernels.linux_testing/lib/modules/6.6.0-rc1/modules.dep
-./linuxKernel.kernels.linux_testing_bcachefs/lib/modules/6.4.15/modules.dep
-./linuxKernel.kernels.linux_xanmod/lib/modules/6.1.47-xanmod1/modules.dep
-./linuxKernel.kernels.linux_xanmod_latest/lib/modules/6.4.12-xanmod1/modules.dep
-./linuxKernel.kernels.linux_zen/lib/modules/6.5.2-zen1/modules.dep
-./linuxKernel.packages.linux_4_14.ixgbevf/lib/modules/4.14.325/modules.dep
-./linuxKernel.packages.linux_4_14_hardened.ixgbevf/lib/modules/4.14.325-hardened1/modules.dep
-./linuxKernel.packages.linux_4_19.ixgbevf/lib/modules/4.19.294/modules.dep
-./linuxKernel.packages.linux_4_19_hardened.ixgbevf/lib/modules/4.19.294-hardened1/modules.dep
+Steps to reproduce the behavior:
+1. build `mpfi`
+
+### Build log
+
 ```
+building '/nix/store/qgnqv0sw8lmg33sp6cldjx0ifs4xlfyz-mpfi-1.5.4.tgz.drv'...
+
+trying https://gforge.inria.fr/frs/download.php/file/38111/mpfi-1.5.4.tgz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0   162    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 403
+error: cannot download mpfi-1.5.4.tgz from any mirror
+```
+
+### Additional context
+
+The download URL seems to be dead. Maybe it's related to other restructuring on INRIA infrastructure (see e.g. https://github.com/NixOS/nixpkgs/pull/252997).
+
+### Notify maintainers
+
+@7c6f434c 
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.0-82-generic, Ubuntu, 22.04.3 LTS (Jammy Jellyfish), nobuild`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.6.0`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/root/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/254809
