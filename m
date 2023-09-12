@@ -1,207 +1,168 @@
-From: "Audrey Dutcher" <rhelmot@emotionlabs.io>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] Boot 0 - cross
-Date: Tue, 12 Sep 2023 18:29:11 +0000
-Message-ID: <254801.patch.b6c644c0dc8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] Boot 0 - target
+Date: Tue, 12 Sep 2023 18:29:12 +0000
+Message-ID: <254801.patch.b47447ff1277@nixpkgs.nixlore.dev>
 In-Reply-To: <254801@nixpkgs.nixlore.dev>
 References: <254801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/b6c644c0dc8eebea4587df34326ec1726381bba2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/b47447ff1277430651ef09a9c952b3f06a6c435a
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/llvm/16/libcxx/default.nix      |  4 +--
- pkgs/os-specific/bsd/freebsd/libc.nix         | 28 +++++++++++++++++--
- .../freebsd/rtld-no-force--lcompiler-rt.patch | 10 +++++++
- pkgs/shells/bash/5.nix                        |  2 ++
- .../bootstrap-files/bootstrapFiles.nix        |  9 +++++-
- pkgs/stdenv/freebsd/bootstrap-files/chmod.nix |  7 +++++
- .../freebsd/generate-bootstrap-files.sh       |  9 ++++--
- 7 files changed, 62 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/os-specific/bsd/freebsd/rtld-no-force--lcompiler-rt.patch
- create mode 100644 pkgs/stdenv/freebsd/bootstrap-files/chmod.nix
+ pkgs/stdenv/freebsd/default.nix               | 59 +++++++++++++------
+ pkgs/stdenv/freebsd/unpack-bootstrap-files.sh | 18 ++++--
+ 2 files changed, 56 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/16/libcxx/default.nix b/pkgs/development/compilers/llvm/16/libcxx/default.nix
-index 78cd632024cd..e7a806c10492 100644
---- a/pkgs/development/compilers/llvm/16/libcxx/default.nix
-+++ b/pkgs/development/compilers/llvm/16/libcxx/default.nix
-@@ -1,8 +1,8 @@
- { lib, stdenv, llvm_meta
- , monorepoSrc, runCommand
- , cmake, ninja, python3, fixDarwinDylibNames, version
--, cxxabi ? if stdenv.hostPlatform.isFreeBSD then libcxxrt else libcxxabi
--, libcxxabi, libcxxrt, libunwind
-+, cxxabi ? libcxxabi
-+, libcxxabi, libunwind
- , enableShared ? !stdenv.hostPlatform.isStatic
- 
- # If headersOnly is true, the resulting package would only include the headers.
-diff --git a/pkgs/os-specific/bsd/freebsd/libc.nix b/pkgs/os-specific/bsd/freebsd/libc.nix
-index 16a747257692..f644785f84ec 100644
---- a/pkgs/os-specific/bsd/freebsd/libc.nix
-+++ b/pkgs/os-specific/bsd/freebsd/libc.nix
-@@ -29,6 +29,8 @@ mkDerivation rec {
-     "lib/libthr"
-     "lib/libthread_db"
-     "libexec/rtld-elf"
-+    "lib/csu/common/crtbrand.S"
-+    "lib/csu/common/notes.h"
- 
-     # librpcsvc
-     "lib/librpcsvc"
-@@ -40,6 +42,14 @@ mkDerivation rec {
-     "lib/libcrypt"
-     "lib/libmd"
-     "sys/crypto/sha2"
-+
-+    # libgcc and friends
-+    "lib/libgcc_eh"
-+    "lib/libgcc_s"
-+    "contrib/llvm-project/compiler-rt"
-+    "contrib/llvm-project/libunwind"
-+    "contrib/llvm-project/libcxx"
-+    "lib/libcompiler_rt"
-   ];
- 
-   patches = [
-@@ -48,6 +58,7 @@ mkDerivation rec {
- 
-     # Don't force -lcompiler-rt, we don't actually call it that
-     ./libc-no-force--lcompiler-rt.patch
-+    ./rtld-no-force--lcompiler-rt.patch
- 
-     # Fix extra include dir to get rpcsvc headers.
-     ./librpcsvc-include-subdir.patch
-@@ -107,8 +118,16 @@ mkDerivation rec {
- 
-     sed -i -e 's| [^ ]*/libc_nonshared.a||' $out/lib/libc.so
- 
--    $CC -nodefaultlibs -lgcc -shared -o $out/lib/libgcc_s.so
--    $AR r $out/lib/libgcc_eh.a  # experimental
-+    mkdir $BSDSRCDIR/lib/libcompiler_rt/i386
-+    make -C $BSDSRCDIR/lib/libcompiler_rt $makeFlags
-+    make -C $BSDSRCDIR/lib/libcompiler_rt $makeFlags install
-+
-+    make -C $BSDSRCDIR/lib/libgcc_eh $makeFlags
-+    make -C $BSDSRCDIR/lib/libgcc_eh $makeFlags install
-+
-+    mkdir $BSDSRCDIR/lib/libgcc_s/i386
-+    make -C $BSDSRCDIR/lib/libgcc_s $makeFlags
-+    make -C $BSDSRCDIR/lib/libgcc_s $makeFlags install
- 
-     NIX_CFLAGS_COMPILE+=" -B$out/lib"
-     NIX_CFLAGS_COMPILE+=" -I$out/include"
-@@ -131,6 +150,11 @@ mkDerivation rec {
- 
-     make -C $BSDSRCDIR/lib/libcrypt $makeFlags
-     make -C $BSDSRCDIR/lib/libcrypt $makeFlags install
-+
-+    make -C $BSDSRCDIR/libexec/rtld-elf $makeFlags
-+    make -C $BSDSRCDIR/libexec/rtld-elf $makeFlags install
-+    rm -f $out/libexec/ld-elf.so.1
-+    mv $out/bin/ld-elf.so.1 $out/libexec
-   '';
- 
-   meta.platforms = lib.platforms.freebsd;
-diff --git a/pkgs/os-specific/bsd/freebsd/rtld-no-force--lcompiler-rt.patch b/pkgs/os-specific/bsd/freebsd/rtld-no-force--lcompiler-rt.patch
-new file mode 100644
-index 000000000000..45f0d0c51eec
---- /dev/null
-+++ b/pkgs/os-specific/bsd/freebsd/rtld-no-force--lcompiler-rt.patch
-@@ -0,0 +1,10 @@
-+--- a/libexec/rtld-elf/Makefile
-++++ b/libexec/rtld-elf/Makefile
-+@@ -86,7 +86,6 @@ 
-+ 
-+ # Some of the required math functions (div & mod) are implemented in
-+ # libcompiler_rt on some architectures.
-+-LIBADD+=	compiler_rt
-+ 
-+ .include <bsd.prog.mk>
-+ ${PROG_FULL}:  ${VERSION_MAP}
-diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
-index a026785c5015..509d899ddb46 100644
---- a/pkgs/shells/bash/5.nix
-+++ b/pkgs/shells/bash/5.nix
-@@ -89,6 +89,8 @@ stdenv.mkDerivation rec {
-     "--disable-nls"
-   ] ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
-     "bash_cv_getenv_redef=no"
-+  ] ++ lib.optionals (stdenv.hostPlatform.isFreeBSD && stdenv.buildPlatform != stdenv.hostPlatform) [
-+    "bash_cv_dev_fd=absent"
-   ];
- 
-   strictDeps = true;
-diff --git a/pkgs/stdenv/freebsd/bootstrap-files/bootstrapFiles.nix b/pkgs/stdenv/freebsd/bootstrap-files/bootstrapFiles.nix
-index 534606df9177..f3cdd0f31a8e 100644
---- a/pkgs/stdenv/freebsd/bootstrap-files/bootstrapFiles.nix
-+++ b/pkgs/stdenv/freebsd/bootstrap-files/bootstrapFiles.nix
-@@ -2,7 +2,7 @@
- let
-   pkgs = pkgsCross.${system};
-   tar-all = name: pkgs: (runCommand name {} ''
--    tar -czf $out ${lib.concatStringsSep " " (lib.flatten (map (pkg: ["-C" pkg "."]) pkgs))}
-+    tar -cJf $out ${lib.concatStringsSep " " (lib.flatten (map (pkg: ["-C" pkg "."]) pkgs))}
-   '');
-   static = import ./static.nix { inherit stdenvAdapters pkgs; };
+diff --git a/pkgs/stdenv/freebsd/default.nix b/pkgs/stdenv/freebsd/default.nix
+index 197f725ed7e9..60d7aa4da99a 100644
+--- a/pkgs/stdenv/freebsd/default.nix
++++ b/pkgs/stdenv/freebsd/default.nix
+@@ -8,32 +8,34 @@ let inherit (localSystem) system;
+   all-bootstrap-urls-table = {
+     x86_64-freebsd14 = {
+       bash = {
+-        url = "http://192.168.1.9:8000/v04k0p2b5ps86w56h70myaw4wcpf1a5b-x86_64-freebsd14-bash";
+-        hash = "sha256-F0c3LT1XBl5g2eKsaj3Y8tXT0NnaKUb+qOV5y9U4Fis=";
++        url = "http://192.168.1.9:8000/m5kfzz6pz4w8mll56pv3ksr0jxgi66fs-x86_64-freebsd14-bash";
++        hash = "sha256-1Ke4602F+pe5mUd4c8q1nSCEBHuo2JSZlBs8dZj6vn8=";
+       };
+       mkdir = {
+-        url = "http://192.168.1.9:8000/2r8n72xjqcx91jvzilw9yimbkvbcalbp-x86_64-freebsd14-mkdir";
++        url = "http://192.168.1.9:8000/02zndx9ymf0i74nrww5rhanpy04p7fvk-x86_64-freebsd14-mkdir";
+         hash = "sha256-Wje9u9mz5kiTNSoPvmvgGwxQRgLnBM+26jPadbUTkpg=";
+       };
+       tar = {
+-        url = "http://192.168.1.9:8000/wb5q48dipl4p8f83rbgggcxab4n02r90-x86_64-freebsd14-tar";
+-        hash = "sha256-NClJCZiW7p4rDllguiWthftS9TjwTWh5ZSe+7CMCSzs=";
++        url = "http://192.168.1.9:8000/732g8sama6bgfws06w96h47cc3fch51w-x86_64-freebsd14-tar";
++        hash = "sha256-uZIGRfpPMPFcI1XzDf2brWHKd8gEe1ZP9mhTYjrDo/4=";
+       };
+       unxz = {
+-        url = "http://192.168.1.9:8000/gmqhzn12jd575xxxd59ic8g46m749g7j-x86_64-freebsd14-unxz";
++        url = "http://192.168.1.9:8000/2ypky4yn38jrwmbb1bcrrknyihgbcda9-x86_64-freebsd14-unxz";
+         hash = "sha256-yVPhB2tOwGP5aieKTJw+bXdNaM2ye8foo9SJkU3bgEY=";
+       };
++      chmod = {
++        url = "http://192.168.1.9:8000/74sc194l4iiiq3798mqnvnmyi2qsc2nm-x86_64-freebsd14-chmod";
++        hash = "sha256-01dHQyHH4xnnMTgKgYFN2ksgXhhnub6fBrgUFSYjRJ0=";
++      };
+       bootstrapFiles = {
+-        url = "http://192.168.1.9:8000/gkzdw7a5pb3xj1py6w0r7xfna597ksqy-x86_64-freebsd14-bootstrap-files.tar.gz";
+-        hash = "sha256-SMFdhT6dKFmEcVw/p44u5T8FxVvvM43v7J7nZ7DAhMM=";
++        url = "http://192.168.1.9:8000/m5r8mmfv6gh8622jxyyk3rgxvdi900gw-x86_64-freebsd14-bootstrap-files.tar.xz";
++        hash = "sha256-KVB1+jwr+cSq9DyBTE0XkMCRgtPy5PMnJpKGqX2Hp9E=";
+       };
+     };
+   };
+-  fetchurlBoot = import ../../build-support/fetchurl/boot.nix {
+-    inherit system;
+-  };
++  fetchurlBoot = import <nix/fetchurl.nix>;
+   all-bootstrap-urls = all-bootstrap-urls-table.${localSystem.system};
+-  all-bootstrap-files = lib.mapAttrs (_: v: fetchurlBoot v) all-bootstrap-urls;
++  all-bootstrap-files = lib.mapAttrs (a: v: fetchurlBoot (v // { executable = a != "bootstrapFiles"; })) all-bootstrap-urls;
  in
-@@ -16,6 +16,7 @@ in
-     findutils
-     gnutar
-     gawk
-+    gnumake
-     gnugrep
-     gnused
-     gzip
-@@ -33,4 +34,10 @@ in
-     ncurses
-     readline
-     llvmPackages_16.libllvm
-+    llvmPackages_16.libcxx
-+    llvmPackages_16.libcxxabi
-+    llvmPackages_12.libunwind
-+    (lib.getLib bzip2)
-+    (lib.getLib llvmPackages_16.clang-unwrapped)
-+    (lib.getLib llvmPackages_16.libllvm)
- ]))) {})
-diff --git a/pkgs/stdenv/freebsd/bootstrap-files/chmod.nix b/pkgs/stdenv/freebsd/bootstrap-files/chmod.nix
-new file mode 100644
-index 000000000000..98a9ee39d7fe
---- /dev/null
-+++ b/pkgs/stdenv/freebsd/bootstrap-files/chmod.nix
-@@ -0,0 +1,7 @@
-+{ system }: ((import <nixpkgs> {}).callPackage ({ stdenv, pkgsCross, runCommand, lib, stdenvAdapters, buildPackages, ... }:
-+let
-+  pkgs = pkgsCross.${system};
-+  static = import ./static.nix { inherit stdenvAdapters pkgs; };
-+in
-+  runCommand "${system}-chmod" {} "cp ${static.coreutils}/bin/chmod $out"
-+) {})
-diff --git a/pkgs/stdenv/freebsd/generate-bootstrap-files.sh b/pkgs/stdenv/freebsd/generate-bootstrap-files.sh
-index 71733a6c4b19..845b3544c1ba 100755
---- a/pkgs/stdenv/freebsd/generate-bootstrap-files.sh
-+++ b/pkgs/stdenv/freebsd/generate-bootstrap-files.sh
-@@ -7,13 +7,18 @@ export NIX_PATH="$SELF_DIRNAME/../../../.."
+ [
+   ({}: let
+@@ -41,36 +43,54 @@ in
+       name = "bootstrap-tools";
+       builder = all-bootstrap-files.bash;
+       args = [ ./unpack-bootstrap-files.sh ];
+-      inherit (all-bootstrap-files) tar unxz mkdir bootstrapFiles;
++      inherit (all-bootstrap-files) tar unxz mkdir chmod bootstrapFiles;
++      inherit system;
+     };
  
- for PLATFORM in x86_64-freebsd14; do
-     echo "    ${PLATFORM} = {"
--    for PROGRAM in bash mkdir tar unxz bootstrapFiles; do
-+    for PROGRAM in bash mkdir tar unxz chmod bootstrapFiles; do
-     STORE_PATH="$(nix-build --quiet --no-out-link --argstr system ${PLATFORM} ${SELF_DIRNAME}/bootstrap-files/${PROGRAM}.nix)"
-     BASENAME="$(basename $STORE_PATH)"
-+    if [[ "$PROGRAM" = "bootstrapFiles" ]]; then
-+        HASH="$(nix-hash --type sha256 --to-sri $(sha256sum $STORE_PATH | awk '{ print $1 }'))"
-+    else
-+        HASH="$(nix-hash --type sha256 --sri $STORE_PATH)"
-+    fi
-     ln -sf "${STORE_PATH}" "${OUT_DIR}/${BASENAME}"
-     echo "      ${PROGRAM} = {"
-     echo "        url = \"${URL_BASE}/${BASENAME}\";"
--    echo "        hash = \"$(nix-hash --type sha256 --sri "$STORE_PATH")\";"
-+    echo "        hash = \"$HASH\";"
-     echo "      };"
-     done
-     echo "    };"
+     fetchurl = import ../../build-support/fetchurl {
+       inherit lib;
+-      stdenvNoCC = stdenv;
++      stdenvNoCC = stdenvNoCC;
+       curl = bootstrap-tools;
+     };
++
++    stdenvNoCC = import ../generic {
++      inherit config;
++      name = "stdenvNoCC-freebsd-boot-0";
++      buildPlatform = localSystem;
++      hostPlatform = localSystem;
++      targetPlatform = localSystem;
++      initialPath = [ bootstrap-tools ];
++      shell = "${bootstrap-tools}/bin/bash";
++      #shell = "/usr/local/bin/bash";
++      fetchurlBoot = fetchurl;
++      cc = null;
++    };
++
+     stdenv = import ../generic {
++      inherit config;
+       name = "stdenv-freebsd-boot-0";
+       buildPlatform = localSystem;
+       hostPlatform = localSystem;
+       targetPlatform = localSystem;
+-      inherit config;
++      initialPath = [bootstrap-tools];
+       shell = "${bootstrap-tools}/bin/bash";
++      #shell = "/usr/local/bin/bash";
+       fetchurlBoot = fetchurl;
+       cc = import ../../build-support/cc-wrapper ({
+         inherit lib;
+         name = "bootstrap-tools-cc-wrapper";
+-        stdenvNoCC = stdenv;
++        stdenvNoCC = stdenvNoCC;
+         libc = bootstrap-tools;
+         propagateDoc = false;
+         nativeTools = false;
+         nativeLibc = false;
+         gnugrep = bootstrap-tools;
+         coreutils = bootstrap-tools;
++        cc = bootstrap-tools;
+         isClang = true;
+         bintools = import ../../build-support/bintools-wrapper {
+           inherit lib;
+-          stdenvNoCC = stdenv;
++          stdenvNoCC = stdenvNoCC;
+           name = "bootstrap-tools-bintools-wrapper";
+           libc = bootstrap-tools;
+           propagateDoc = false;
+@@ -83,7 +103,12 @@ in
+       });
+       overrides = self: super: {
+         inherit bootstrap-tools fetchurl;
++        bash = bootstrap-tools;
+       };
++      preHook = ''
++          export NIX_ENFORCE_PURITY="''${NIX_ENFORCE_PURITY-1}"
++          export NIX_ENFORCE_NO_NATIVE="''${NIX_ENFORCE_NO_NATIVE-1}"
++        '';
+     };
+   in { inherit config overlays stdenv; })
+ ]
+diff --git a/pkgs/stdenv/freebsd/unpack-bootstrap-files.sh b/pkgs/stdenv/freebsd/unpack-bootstrap-files.sh
+index 4db9a3b2372e..da203dcd77f9 100644
+--- a/pkgs/stdenv/freebsd/unpack-bootstrap-files.sh
++++ b/pkgs/stdenv/freebsd/unpack-bootstrap-files.sh
+@@ -1,6 +1,16 @@
+ $mkdir -p $out
+-$unxz <$bootstrapFiles | $tar -C $out -x
+-for f in $out/bin/*; do
+-    $out/bin/patchelf --set-rpath $out/lib --set-interpreter $out/libexec/ld-elf.so.? $f || true
++$unxz <$bootstrapFiles | $tar --delay-directory-restore --no-same-permissions -C $out -x
++PATH=$out/bin
++$chmod +w -R $out
++for f in $out/bin/* $out/bin/.*; do
++    patchelf --set-rpath $out/lib --set-interpreter $out/libexec/ld-elf.so.? $f
+ done
+-$out/bin/cp $builder $mkdir $tar $unxz $out/bin
++for f in $($out/bin/find $out/lib -type f); do
++    patchelf --set-rpath $out/lib $f
++done
++for f in $($out/bin/find $out -type f); do
++    grep -I /nix/store $f >/dev/null && sed -E -i -e 's_/nix/store/[^/]+_'"$out"'_g' $f
++done
++$out/bin/cp $mkdir $tar $unxz $out/bin
++$out/bin/cp $builder $out/bin/bash
++echo $out
