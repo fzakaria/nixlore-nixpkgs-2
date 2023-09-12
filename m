@@ -1,38 +1,59 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "Marcus Ramberg" <marcus@means.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nim2lsp: init at 0.4.4
-Date: Tue, 12 Sep 2023 07:00:35 +0000
-Message-ID: <254690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nim2lsp: init at 0.4.4
+Date: Tue, 12 Sep 2023 07:00:36 +0000
+Message-ID: <254690.patch.5aa73cb727d6@nixpkgs.nixlore.dev>
+In-Reply-To: <254690@nixpkgs.nixlore.dev>
+References: <254690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254690/commits/5aa73cb727d60dd3dd2bc99a18bdef856886a4ea
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254690
-base-commit: 5f8387b0fb673d12880f129c68c9e7401a97ac85
+ pkgs/by-name/ni/nim2lsp/package.nix | 34 +++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/ni/nim2lsp/package.nix
+
+diff --git a/pkgs/by-name/ni/nim2lsp/package.nix b/pkgs/by-name/ni/nim2lsp/package.nix
+new file mode 100644
+index 000000000000..9aba4566267a
+--- /dev/null
++++ b/pkgs/by-name/ni/nim2lsp/package.nix
+@@ -0,0 +1,34 @@
++{ lib, nim2Packages, fetchFromGitHub, srcOnly, nim }:
++
++nim2Packages.buildNimPackage rec {
++  pname = "nimlsp";
++  version = "0.4.4";
++  nimBinOnly = true;
++
++  src = fetchFromGitHub {
++    owner = "PMunch";
++    repo = "nimlsp";
++    rev = "v${version}";
++    sha256 = "sha256-Z67iKlL+dnRbxdFt/n/fsUcb2wpZwzPpL/G29jfCaMY=";
++  };
++
++  buildInputs = with nim2Packages; [ jsonschema asynctools ];
++
++  nimFlags = [
++    "--threads:on"
++    "-d:explicitSourcePath=${srcOnly nim2Packages.nim.passthru.nim}"
++    "-d:tempDir=/tmp"
++  ];
++
++  nimDefines = [ "nimcore" "nimsuggest" "debugCommunication" "debugLogging" ];
++
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Language Server Protocol implementation for Nim";
++    homepage = "https://github.com/PMunch/nimlsp";
++    license = licenses.mit;
++    platforms = nim.meta.platforms;
++    maintainers = [ maintainers.marsam maintainers.marcusramberg ];
++  };
++}
