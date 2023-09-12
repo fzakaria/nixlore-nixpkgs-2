@@ -1,17 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quicktype: use buildNpmPackage
-Date: Tue, 12 Sep 2023 14:44:34 +0000
-Message-ID: <254443.rc1323156783@nixpkgs.nixlore.dev>
-In-Reply-To: <254443.rc1322829660@nixpkgs.nixlore.dev>
-References: <254443@nixpkgs.nixlore.dev> <254443.rc1322829660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mcuuid: init at 1.1.0
+Date: Tue, 12 Sep 2023 14:46:06 +0000
+Message-ID: <254444.rc1323159053@nixpkgs.nixlore.dev>
+In-Reply-To: <254444.patch.f84fcfd04b4b@nixpkgs.nixlore.dev>
+References: <254444@nixpkgs.nixlore.dev> <254444.patch.f84fcfd04b4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254443#discussion_r1323156783
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254444#discussion_r1323159053
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qu/quicktype/package.nix b/pkgs/by-name/qu/quicktype/package.nix
+> diff --git a/pkgs/development/python-modules/mcuuid/default.nix b/pkgs/development/python-modules/mcuuid/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    hash = "sha256-YwM7CdZVXpUXKXUzFL3AtoDhekLDIvZ/q8taLsHihNk=";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    requests
+> +  ];
+> +
+> +  doCheck = false;
 
-`nodePackages` was never really used for libraries because we don't package JS libraries like we do Python ones. See https://github.com/NixOS/nixpkgs/issues/229475.
+Can you add a reason for disabling the test?
