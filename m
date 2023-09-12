@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-development: 0.0.217 -> 0.0.232
+Subject: Re: [PATCH 0/1] python310Packages.argh: 0.28.1 -> 0.29.3
 Date: Tue, 12 Sep 2023 13:38:27 +0000
-Message-ID: <254678.merged.1694525907@nixpkgs.nixlore.dev>
-In-Reply-To: <254678@nixpkgs.nixlore.dev>
-References: <254678@nixpkgs.nixlore.dev>
+Message-ID: <254699.r1622282353@nixpkgs.nixlore.dev>
+In-Reply-To: <254699@nixpkgs.nixlore.dev>
+References: <254699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254678
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254699#pullrequestreview-1622282353
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0262c1b3570bd623476b96fa2cd38aea1eb7e469.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
