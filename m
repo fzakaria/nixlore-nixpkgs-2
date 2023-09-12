@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.python-ironicclient: 5.3.0 -> 5.4.0
-Date: Tue, 12 Sep 2023 13:36:51 +0000
-Message-ID: <254698.merged.1694525811@nixpkgs.nixlore.dev>
-In-Reply-To: <254698@nixpkgs.nixlore.dev>
-References: <254698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliyun-cli: 3.0.180 -> 3.0.181
+Date: Tue, 12 Sep 2023 13:37:20 +0000
+Message-ID: <254718.r1622279798@nixpkgs.nixlore.dev>
+In-Reply-To: <254718@nixpkgs.nixlore.dev>
+References: <254718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254698
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254718#pullrequestreview-1622279798
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e753fa76852e3004e3dc96e8b988877ca9d23dc.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
