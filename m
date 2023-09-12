@@ -1,301 +1,1138 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] we have achieved nix
-Date: Tue, 12 Sep 2023 18:29:00 +0000
-Message-ID: <254801.patch.44dd1a794fcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] cleanup
+Date: Tue, 12 Sep 2023 18:29:01 +0000
+Message-ID: <254801.patch.57c3961a4430@nixpkgs.nixlore.dev>
 In-Reply-To: <254801@nixpkgs.nixlore.dev>
 References: <254801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/44dd1a794fccc1f636f970862e59eea8341fe731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801/commits/57c3961a44308ec85660ca207d3b853073af6fdd
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../rust/build-rust-package/default.nix       |  2 -
- .../build-rust-package/freebsd-ldflags.sh     |  7 --
- .../compilers/llvm/15/llvm/default.nix        |  8 ++
- pkgs/development/compilers/rust/cargo.nix     |  9 +-
- pkgs/stdenv/freebsd/default.nix               | 84 ++++++-------------
- pkgs/stdenv/freebsd/unpack-source.sh          |  2 +-
- pkgs/tools/package-management/nix/common.nix  |  8 +-
- pkgs/tools/package-management/nix/default.nix |  4 +
- .../nix/patches/FreeBSD-configure.ac.patch    | 14 ++++
- .../patches/FreeBSD-tests-restricted.sh.patch | 11 +++
- 10 files changed, 75 insertions(+), 74 deletions(-)
- delete mode 100644 pkgs/build-support/rust/build-rust-package/freebsd-ldflags.sh
- create mode 100644 pkgs/tools/package-management/nix/patches/FreeBSD-configure.ac.patch
- create mode 100644 pkgs/tools/package-management/nix/patches/FreeBSD-tests-restricted.sh.patch
+ .../gcc/common/configure-flags.nix.orig       | 259 ------------
+ pkgs/development/compilers/rust/cargo.nix     |   9 +-
+ .../development/compilers/rust/rustc.nix.orig | 252 ------------
+ .../development/tools/boost-build/default.nix |   2 +-
+ pkgs/stdenv/freebsd/old.nix                   | 387 ------------------
+ pkgs/stdenv/freebsd/trivial-bootstrap.sh      | 121 ------
+ pkgs/stdenv/freebsd/world-builder.nix         |  14 -
+ pkgs/stdenv/freebsd/world.nix                 |   0
+ 8 files changed, 4 insertions(+), 1040 deletions(-)
+ delete mode 100644 pkgs/development/compilers/gcc/common/configure-flags.nix.orig
+ delete mode 100644 pkgs/development/compilers/rust/rustc.nix.orig
+ delete mode 100644 pkgs/stdenv/freebsd/old.nix
+ delete mode 100755 pkgs/stdenv/freebsd/trivial-bootstrap.sh
+ delete mode 100644 pkgs/stdenv/freebsd/world-builder.nix
+ delete mode 100644 pkgs/stdenv/freebsd/world.nix
 
-diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
-index 6b89dc5c3b23..cf2ddbd084b8 100644
---- a/pkgs/build-support/rust/build-rust-package/default.nix
-+++ b/pkgs/build-support/rust/build-rust-package/default.nix
-@@ -123,8 +123,6 @@ stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "carg
-     cargoInstallHook
-     cargoSetupHook
-     rustc
--  ] ++ lib.optionals stdenv.isFreeBSD [
--    ./freebsd-ldflags.sh
-   ];
- 
-   buildInputs = buildInputs
-diff --git a/pkgs/build-support/rust/build-rust-package/freebsd-ldflags.sh b/pkgs/build-support/rust/build-rust-package/freebsd-ldflags.sh
+diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix.orig b/pkgs/development/compilers/gcc/common/configure-flags.nix.orig
 deleted file mode 100644
-index 0f2d4444baa4..000000000000
---- a/pkgs/build-support/rust/build-rust-package/freebsd-ldflags.sh
+index e90620fd4867..000000000000
+--- a/pkgs/development/compilers/gcc/common/configure-flags.nix.orig
 +++ /dev/null
-@@ -1,7 +0,0 @@
--# FreeBSD requires using --allow-shlib-undefined most of the time in order to link with libc,
--# due to some exports (notably environ) not actually being provided by libc but instead being
--# transitive dependencies to ld-elf.so (?)
--# rust packages seem to sometimes use symbol linkage visibility that gcc rejects under
--# --allow-shlib-undefined, so we must turn it off. We pray that nobody uses environ from rust code.
--echo "HELLO HACKERS @suffixSalt@"  # TODO remove
--export NIX_LDFLAGS_@suffixSalt@="$NIX_LDFLAGS_@suffixSalt@ --no-allow-shlib-undefined"
-diff --git a/pkgs/development/compilers/llvm/15/llvm/default.nix b/pkgs/development/compilers/llvm/15/llvm/default.nix
-index 0b9e83259b2c..558016de4f92 100644
---- a/pkgs/development/compilers/llvm/15/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/15/llvm/default.nix
-@@ -254,6 +254,14 @@ in stdenv.mkDerivation (rec {
-   '' + optionalString (stdenv.hostPlatform.system == "armv6l-linux") ''
-     # Seems to require certain floating point hardware (NEON?)
-     rm test/ExecutionEngine/frem.ll
-+  '' + optionalString stdenv.isFreeBSD ''
-+    # TODO: Why does this test fail on FreeBSD?
-+    # It seems to reference /usr/local/lib/libfile.a, which is clearly a problem.
-+    rm test/tools/llvm-libtool-darwin/L-and-l.test
-+
-+    # This test fails for the same reason it fails on MacOS, but the fix is
-+    # not trivial to apply.
-+    rm test/ExecutionEngine/Interpreter/intrinsics.ll
-   '' + ''
-     patchShebangs test/BugPoint/compile-custom.ll.py
-   '';
+@@ -1,259 +0,0 @@
+-{ lib, stdenv
+-, targetPackages
+-
+-, withoutTargetLibc, libcCross
+-, threadsCross
+-, version
+-
+-, binutils, gmp, mpfr, libmpc, isl
+-, cloog ? null
+-
+-, enableLTO
+-, enableMultilib
+-, enablePlugin
+-, disableGdbPlugin ? !enablePlugin
+-, enableShared
+-
+-, langC
+-, langCC
+-, langD ? false
+-, langFortran
+-, langJava ? false, javaAwtGtk ? false, javaAntlr ? null, javaEcj ? null
+-, langAda ? false
+-, langGo
+-, langObjC
+-, langObjCpp
+-, langJit
+-, disableBootstrap ? stdenv.targetPlatform != stdenv.hostPlatform
+-}:
+-
+-assert !enablePlugin -> disableGdbPlugin;
+-assert langJava -> lib.versionOlder version "7";
+-
+-# Note [Windows Exception Handling]
+-# sjlj (short jump long jump) exception handling makes no sense on x86_64,
+-# it's forcably slowing programs down as it produces a constant overhead.
+-# On x86_64 we have SEH (Structured Exception Handling) and we should use
+-# that. On i686, we do not have SEH, and have to use sjlj with dwarf2.
+-# Hence it's now conditional on x86_32 (i686 is 32bit).
+-#
+-# ref: https://stackoverflow.com/questions/15670169/what-is-difference-between-sjlj-vs-dwarf-vs-seh
+-
+-
+-let
+-  inherit (stdenv)
+-    buildPlatform hostPlatform targetPlatform;
+-
+-  # See https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1500550903
+-  disableBootstrap' = disableBootstrap && !langFortran && !langGo;
+-
+-  crossMingw = targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt";
+-  crossDarwin = targetPlatform != hostPlatform && targetPlatform.libc == "libSystem";
+-
+-  targetPrefix = lib.optionalString (stdenv.targetPlatform != stdenv.hostPlatform)
+-                  "${stdenv.targetPlatform.config}-";
+-
+-  crossConfigureFlags =
+-    # Ensure that -print-prog-name is able to find the correct programs.
+-    [
+-      "--with-as=${if targetPackages.stdenv.cc.bintools.isLLVM then binutils else targetPackages.stdenv.cc.bintools}/bin/${targetPlatform.config}-as"
+-      "--with-ld=${targetPackages.stdenv.cc.bintools}/bin/${targetPlatform.config}-ld"
+-    ]
+-    ++ (if withoutTargetLibc then [
+-      "--disable-libssp"
+-      "--disable-nls"
+-      "--without-headers"
+-      "--disable-threads"
+-      "--disable-libgomp"
+-      "--disable-libquadmath"
+-      (lib.enableFeature enableShared "shared")
+-      "--disable-libatomic" # requires libc
+-      "--disable-decimal-float" # requires libc
+-      "--disable-libmpx" # requires libc
+-    ] ++ lib.optionals crossMingw [
+-      "--with-headers=${lib.getDev libcCross}/include"
+-      "--with-gcc"
+-      "--with-gnu-as"
+-      "--with-gnu-ld"
+-      "--disable-debug"
+-      "--disable-win32-registry"
+-      "--enable-hash-synchronization"
+-      "--enable-libssp"
+-      "--disable-nls"
+-      # To keep ABI compatibility with upstream mingw-w64
+-      "--enable-fully-dynamic-string"
+-    ] ++ lib.optionals (crossMingw && targetPlatform.isx86_32) [
+-      # See Note [Windows Exception Handling]
+-      "--enable-sjlj-exceptions"
+-      "--with-dwarf2"
+-    ] else [
+-      (if crossDarwin then "--with-sysroot=${lib.getLib libcCross}/share/sysroot"
+-       else                "--with-headers=${lib.getDev libcCross}${libcCross.incdir or "/include"}")
+-      "--enable-__cxa_atexit"
+-      "--enable-long-long"
+-      "--enable-threads=${if targetPlatform.isUnix then "posix"
+-                          else if targetPlatform.isWindows then (threadsCross.model or "win32")
+-                          else "single"}"
+-      "--enable-nls"
+-    ] ++ lib.optionals (targetPlatform.libc == "uclibc" || targetPlatform.libc == "musl") [
+-      # libsanitizer requires netrom/netrom.h which is not
+-      # available in uclibc.
+-      "--disable-libsanitizer"
+-    ] ++ lib.optional (targetPlatform.libc == "newlib" || targetPlatform.libc == "newlib-nano") "--with-newlib"
+-      ++ lib.optional (targetPlatform.libc == "avrlibc") "--with-avrlibc"
+-    );
+-
+-  configureFlags =
+-    # Basic dependencies
+-    [
+-      "--with-gmp-include=${gmp.dev}/include"
+-      "--with-gmp-lib=${gmp.out}/lib"
+-      "--with-mpfr-include=${mpfr.dev}/include"
+-      "--with-mpfr-lib=${mpfr.out}/lib"
+-      "--with-mpc=${libmpc}"
+-    ]
+-<<<<<<< HEAD
+-    ++ lib.optionals (!withoutTargetLibc) [
+-      (if libcCross == null
+-       then "--with-native-system-header-dir=${lib.getDev stdenv.cc.libc}/include"
+-       else "--with-native-system-header-dir=${lib.getDev libcCross}${libcCross.incdir or "/include"}")
+-=======
+-    ++ lib.optionals (!crossStageStatic) [
+-      (if libcCross != null
+-       then "--with-native-system-header-dir=${lib.getDev libcCross}${libcCross.incdir or "/include"}"
+-       else if stdenv.cc.nativeLibc
+-       then "--with-native-system-header-dir=${stdenv.cc.nativePrefix}/include"
+-       else "--with-native-system-header-dir=${lib.getDev stdenv.cc.libc}/include"
+-      )
+->>>>>>> 2e5b72fdb (dunno where all this came from)
+-      # gcc builds for cross-compilers (build != host) or cross-built
+-      # gcc (host != target) always apply the offset prefix to disentangle
+-      # target headers from build or host headers:
+-      #     ${with_build_sysroot}${native_system_header_dir}
+-      #  or ${test_exec_prefix}/${target_noncanonical}/sys-include
+-      #  or ${with_sysroot}${native_system_header_dir}
+-      # While native build (build == host == target) uses passed headers
+-      # path as is:
+-      #    ${with_build_sysroot}${native_system_header_dir}
+-      #
+-      # Nixpkgs uses flat directory structure for both native and cross
+-      # cases. As a result libc headers don't get found for cross case
+-      # and many modern features get disabled (libssp is used instead of
+-      # target-specific implementations and similar). More details at:
+-      #   https://github.com/NixOS/nixpkgs/pull/181802#issuecomment-1186822355
+-      #
+-      # We pick "/" path to effectively avoid sysroot offset and make it work
+-      # as a native case.
+-      "--with-build-sysroot=/"
+-    ]
+-
+-    # Basic configuration
+-    ++ [
+-      # Force target prefix. The behavior if `--target` and `--host`
+-      # are specified is inconsistent: Sometimes specifying `--target`
+-      # always causes a prefix to be generated, sometimes it's only
+-      # added if the `--host` and `--target` differ. This means that
+-      # sometimes there may be a prefix even though nixpkgs doesn't
+-      # expect one and sometimes there may be none even though nixpkgs
+-      # expects one (since not all information is serialized into the
+-      # config attribute). The easiest way out of these problems is to
+-      # always set the program prefix, so gcc will conform to our
+-      # expectations.
+-      "--program-prefix=${targetPrefix}"
+-
+-      (lib.enableFeature enableLTO "lto")
+-      "--disable-libstdcxx-pch"
+-      "--without-included-gettext"
+-      "--with-system-zlib"
+-      "--enable-static"
+-      "--enable-languages=${
+-        lib.concatStringsSep ","
+-          (  lib.optional langC        "c"
+-          ++ lib.optional langCC       "c++"
+-          ++ lib.optional langD        "d"
+-          ++ lib.optional langFortran  "fortran"
+-          ++ lib.optional langJava     "java"
+-          ++ lib.optional langAda      "ada"
+-          ++ lib.optional langGo       "go"
+-          ++ lib.optional langObjC     "objc"
+-          ++ lib.optional langObjCpp   "obj-c++"
+-          ++ lib.optionals crossDarwin [ "objc" "obj-c++" ]
+-          ++ lib.optional langJit      "jit"
+-          )
+-      }"
+-    ]
+-
+-    ++ (if (enableMultilib || targetPlatform.isAvr)
+-      then ["--enable-multilib" "--disable-libquadmath"]
+-      else ["--disable-multilib"])
+-    ++ lib.optional (!enableShared) "--disable-shared"
+-    ++ lib.singleton (lib.enableFeature enablePlugin "plugin")
+-    # Libcc1 is the GCC cc1 plugin for the GDB debugger which is only used by gdb
+-    ++ lib.optional disableGdbPlugin "--disable-libcc1"
+-
+-    # Support -m32 on powerpc64le/be
+-    ++ lib.optional (targetPlatform.system == "powerpc64le-linux")
+-      "--enable-targets=powerpcle-linux"
+-    ++ lib.optional (targetPlatform.system == "powerpc64-linux")
+-      "--enable-targets=powerpc-linux"
+-
+-    # Fix "unknown long double size, cannot define BFP_FMT"
+-    ++ lib.optional (targetPlatform.isPower && targetPlatform.isMusl)
+-      "--disable-decimal-float"
+-
+-    # Optional features
+-    ++ lib.optional (isl != null) "--with-isl=${isl}"
+-    ++ lib.optionals (lib.versionOlder version "5" && cloog != null) [
+-      "--with-cloog=${cloog}"
+-      "--disable-cloog-version-check"
+-      "--enable-cloog-backend=isl"
+-    ]
+-
+-    # Ada options, gcc can't build the runtime library for a cross compiler
+-    ++ lib.optional langAda
+-      (if hostPlatform == targetPlatform
+-       then "--enable-libada"
+-       else "--disable-libada")
+-
+-    # Java options
+-    ++ lib.optionals langJava [
+-      "--with-ecj-jar=${javaEcj}"
+-
+-      # Follow Sun's layout for the convenience of IcedTea/OpenJDK.  See
+-      # <http://mail.openjdk.java.net/pipermail/distro-pkg-dev/2010-April/008888.html>.
+-      "--enable-java-home"
+-      "--with-java-home=\${prefix}/lib/jvm/jre"
+-    ]
+-    ++ lib.optional javaAwtGtk "--enable-java-awt=gtk"
+-    ++ lib.optional (langJava && javaAntlr != null) "--with-antlr-jar=${javaAntlr}"
+-
+-    ++ import ../common/platform-flags.nix { inherit (stdenv)  targetPlatform; inherit lib; }
+-    ++ lib.optionals (targetPlatform != hostPlatform) crossConfigureFlags
+-    ++ lib.optional disableBootstrap' "--disable-bootstrap"
+-
+-    # Platform-specific flags
+-    ++ lib.optional (targetPlatform == hostPlatform && targetPlatform.isx86_32) "--with-arch=${stdenv.hostPlatform.parsed.cpu.name}"
+-    ++ lib.optional targetPlatform.isNetBSD "--disable-libssp" # Provided by libc.
+-    ++ lib.optionals hostPlatform.isSunOS [
+-      "--enable-long-long" "--enable-libssp" "--enable-threads=posix" "--disable-nls" "--enable-__cxa_atexit"
+-      # On Illumos/Solaris GNU as is preferred
+-      "--with-gnu-as" "--without-gnu-ld"
+-    ]
+-    ++ lib.optional (targetPlatform.libc == "musl")
+-      # musl at least, disable: https://git.buildroot.net/buildroot/commit/?id=873d4019f7fb00f6a80592224236b3ba7d657865
+-      "--disable-libmpx"
+-    ++ lib.optionals (targetPlatform == hostPlatform && targetPlatform.libc == "musl") [
+-      "--disable-libsanitizer"
+-      "--disable-symvers"
+-      "libat_cv_have_ifunc=no"
+-      "--disable-gnu-indirect-function"
+-    ]
+-    ++ lib.optionals langJit [
+-      "--enable-host-shared"
+-    ]
+-    ++ lib.optionals (langD) [
+-      "--with-target-system-zlib=yes"
+-    ]
+-  ;
+-
+-in configureFlags
 diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
-index 1bc1777acd47..acabc680cc5f 100644
+index acabc680cc5f..1bc1777acd47 100644
 --- a/pkgs/development/compilers/rust/cargo.nix
 +++ b/pkgs/development/compilers/rust/cargo.nix
-@@ -48,17 +48,20 @@ rustPlatform.buildRustPackage.override {
+@@ -48,20 +48,17 @@ rustPlatform.buildRustPackage.override {
    # when cross-compiling.
    #
    # [1]: https://github.com/rust-lang/compiler-team/issues/422
--  postPatch = lib.optionalString (with stdenv.buildPlatform; isMusl && !isStatic) ''
-+  postPatch = lib.optionalString (with stdenv.buildPlatform; isMusl && !isStatic) (
-+    let stdenv = pkgsBuildHost.stdenvNoAllowShlibUndefined; in
-+  ''
+-  postPatch = lib.optionalString (with stdenv.buildPlatform; isMusl && !isStatic) (
+-    let stdenv = pkgsBuildHost.stdenvNoAllowShlibUndefined; in
+-  ''
++  postPatch = lib.optionalString (with stdenv.buildPlatform; isMusl && !isStatic) ''
      mkdir -p .cargo
      cat <<EOF >> .cargo/config
      [host]
-+    # I am begging you to acknowledge me: ${stdenv.name}
+-    # I am begging you to acknowledge me: ${stdenv.name}
      rustflags = "-C target-feature=-crt-static"
--    linker = "${pkgsBuildHost.stdenv.cc}/bin/${pkgsBuildHost.stdenv.cc.targetPrefix}cc"
-+    linker = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"
+-    linker = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"
++    linker = "${pkgsBuildHost.stdenv.cc}/bin/${pkgsBuildHost.stdenv.cc.targetPrefix}cc"
      [unstable]
      host-config = true
      target-applies-to-host = true
      EOF
--  '';
-+  '');
+-  '');
++  '';
  
    # changes hash of vendor directory otherwise
    dontUpdateAutotoolsGnuConfigScripts = true;
-diff --git a/pkgs/stdenv/freebsd/default.nix b/pkgs/stdenv/freebsd/default.nix
-index c2ee50bf9585..c41c28ddc904 100644
---- a/pkgs/stdenv/freebsd/default.nix
-+++ b/pkgs/stdenv/freebsd/default.nix
-@@ -306,62 +306,6 @@ in
-       };
-   })
- 
--  (prevStage: rec {
--    inherit config overlays;
+diff --git a/pkgs/development/compilers/rust/rustc.nix.orig b/pkgs/development/compilers/rust/rustc.nix.orig
+deleted file mode 100644
+index db5bdc945ba7..000000000000
+--- a/pkgs/development/compilers/rust/rustc.nix.orig
++++ /dev/null
+@@ -1,252 +0,0 @@
+-{ lib, stdenv, removeReferencesTo, pkgsBuildBuild, pkgsBuildHost, pkgsBuildTarget, targetPackages
+-, llvmShared, llvmSharedForBuild, llvmSharedForHost, llvmSharedForTarget, llvmPackages
+-, fetchurl, file, python3
+-, darwin, cargo, cmake, rust, rustc
+-, pkg-config, openssl, xz
+-, libiconv
+-, which, libffi
+-, withBundledLLVM ? false
+-, enableRustcDev ? true
+-, version
+-, sha256
+-, patches ? []
+-, fd
+-, ripgrep
+-, wezterm
+-, firefox
+-, thunderbird
+-}:
 -
--    stdenv = import ../generic rec {
--      name = "stdenv-freebsd-boot-2";
+-let
+-  inherit (lib) optionals optional optionalString concatStringsSep;
+-  inherit (darwin.apple_sdk.frameworks) Security;
+-in stdenv.mkDerivation rec {
+-  pname = "${targetPackages.stdenv.cc.targetPrefix}rustc";
+-  inherit version;
+-
+-  src = fetchurl {
+-    url = "https://static.rust-lang.org/dist/rustc-${version}-src.tar.gz";
+-    inherit sha256;
+-  };
+-
+-  __darwinAllowLocalNetworking = true;
+-
+-  # rustc complains about modified source files otherwise
+-  dontUpdateAutotoolsGnuConfigScripts = true;
+-
+-  # Running the default `strip -S` command on Darwin corrupts the
+-  # .rlib files in "lib/".
+-  #
+-  # See https://github.com/NixOS/nixpkgs/pull/34227
+-  #
+-  # Running `strip -S` when cross compiling can harm the cross rlibs.
+-  # See: https://github.com/NixOS/nixpkgs/pull/56540#issuecomment-471624656
+-  stripDebugList = [ "bin" ];
+-
+-  # The Rust pkg-config crate does not support prefixed pkg-config executables[1],
+-  # but it does support checking these idiosyncratic PKG_CONFIG_${TRIPLE}
+-  # environment variables.
+-  # [1]: https://github.com/rust-lang/pkg-config-rs/issues/53
+-  "PKG_CONFIG_${builtins.replaceStrings ["-"] ["_"] (rust.toRustTarget stdenv.buildPlatform)}" =
+-    "${pkgsBuildHost.stdenv.cc.targetPrefix}pkg-config";
+-
+-  NIX_LDFLAGS = toString (
+-       # when linking stage1 libstd: cc: undefined reference to `__cxa_begin_catch'
+-       optional (stdenv.isLinux && !withBundledLLVM) "--push-state --as-needed -lstdc++ --pop-state"
+-    ++ optional (stdenv.isDarwin && !withBundledLLVM) "-lc++ -lc++abi"
+-    ++ optional stdenv.isDarwin "-rpath ${llvmSharedForHost}/lib");
+-
+-  # Increase codegen units to introduce parallelism within the compiler.
+-  RUSTFLAGS = "-Ccodegen-units=10";
+-
+-  # We need rust to build rust. If we don't provide it, configure will try to download it.
+-  # Reference: https://github.com/rust-lang/rust/blob/master/src/bootstrap/configure.py
+-  configureFlags = let
+-    setBuild  = "--set=target.${rust.toRustTarget stdenv.buildPlatform}";
+-    setHost   = "--set=target.${rust.toRustTarget stdenv.hostPlatform}";
+-    setTarget = "--set=target.${rust.toRustTarget stdenv.targetPlatform}";
+-    ccForBuild  = "${pkgsBuildBuild.targetPackages.stdenv.cc}/bin/${pkgsBuildBuild.targetPackages.stdenv.cc.targetPrefix}cc";
+-    cxxForBuild = "${pkgsBuildBuild.targetPackages.stdenv.cc}/bin/${pkgsBuildBuild.targetPackages.stdenv.cc.targetPrefix}c++";
+-    ccForHost  = "${pkgsBuildHost.targetPackages.stdenv.cc}/bin/${pkgsBuildHost.targetPackages.stdenv.cc.targetPrefix}cc";
+-    cxxForHost = "${pkgsBuildHost.targetPackages.stdenv.cc}/bin/${pkgsBuildHost.targetPackages.stdenv.cc.targetPrefix}c++";
+-    ccForTarget  = "${pkgsBuildTarget.targetPackages.stdenv.cc}/bin/${pkgsBuildTarget.targetPackages.stdenv.cc.targetPrefix}cc";
+-    cxxForTarget = "${pkgsBuildTarget.targetPackages.stdenv.cc}/bin/${pkgsBuildTarget.targetPackages.stdenv.cc.targetPrefix}c++";
+-  in [
+-    "--release-channel=stable"
+-    "--set=build.rustc=${rustc}/bin/rustc"
+-    "--set=build.cargo=${cargo}/bin/cargo"
+-    "--tools=rustc,rust-analyzer-proc-macro-srv"
+-    "--enable-rpath"
+-    "--enable-vendor"
+-    "--build=${rust.toRustTargetSpec stdenv.buildPlatform}"
+-    "--host=${rust.toRustTargetSpec stdenv.hostPlatform}"
+-    # std is built for all platforms in --target.
+-    "--target=${concatStringsSep "," ([
+-      (rust.toRustTargetSpec stdenv.targetPlatform)
+-
+-    # (build!=target): When cross-building a compiler we need to add
+-    # the build platform as well so rustc can compile build.rs
+-    # scripts.
+-    ] ++ optionals (stdenv.buildPlatform != stdenv.targetPlatform) [
+-      (rust.toRustTargetSpec stdenv.buildPlatform)
+-
+-    # (host!=target): When building a cross-targeting compiler we
+-    # need to add the host platform as well so rustc can compile
+-    # build.rs scripts.
+-    ] ++ optionals (stdenv.hostPlatform != stdenv.targetPlatform) [
+-      (rust.toRustTargetSpec stdenv.hostPlatform)
+-    ])}"
+-
+-    "${setBuild}.cc=${ccForBuild}"
+-    "${setHost}.cc=${ccForHost}"
+-    "${setTarget}.cc=${ccForTarget}"
+-
+-    "${setBuild}.linker=${ccForBuild}"
+-    "${setHost}.linker=${ccForHost}"
+-    "${setTarget}.linker=${ccForTarget}"
+-
+-    "${setBuild}.cxx=${cxxForBuild}"
+-    "${setHost}.cxx=${cxxForHost}"
+-    "${setTarget}.cxx=${cxxForTarget}"
+-
+-    "${setBuild}.crt-static=${lib.boolToString stdenv.buildPlatform.isStatic}"
+-    "${setHost}.crt-static=${lib.boolToString stdenv.hostPlatform.isStatic}"
+-    "${setTarget}.crt-static=${lib.boolToString stdenv.targetPlatform.isStatic}"
+-  ] ++ optionals (!withBundledLLVM) [
+-    "--enable-llvm-link-shared"
+-    "${setBuild}.llvm-config=${llvmSharedForBuild.dev}/bin/llvm-config"
+-    "${setHost}.llvm-config=${llvmSharedForHost.dev}/bin/llvm-config"
+-    "${setTarget}.llvm-config=${llvmSharedForTarget.dev}/bin/llvm-config"
+-  ] ++ optionals (stdenv.isLinux && !stdenv.targetPlatform.isRedox) [
+-    "--enable-profiler" # build libprofiler_builtins
+-  ] ++ optionals stdenv.buildPlatform.isMusl [
+-    "${setBuild}.musl-root=${pkgsBuildBuild.targetPackages.stdenv.cc.libc}"
+-  ] ++ optionals stdenv.hostPlatform.isMusl [
+-    "${setHost}.musl-root=${pkgsBuildHost.targetPackages.stdenv.cc.libc}"
+-  ] ++ optionals stdenv.targetPlatform.isMusl [
+-    "${setTarget}.musl-root=${pkgsBuildTarget.targetPackages.stdenv.cc.libc}"
+-  ] ++ optionals (rust.IsNoStdTarget stdenv.targetPlatform) [
+-    "--disable-docs"
+-  ] ++ optionals (stdenv.isDarwin && stdenv.isx86_64) [
+-    # https://github.com/rust-lang/rust/issues/92173
+-    "--set rust.jemalloc"
+-  ];
+-
+-  # The bootstrap.py will generated a Makefile that then executes the build.
+-  # The BOOTSTRAP_ARGS used by this Makefile must include all flags to pass
+-  # to the bootstrap builder.
+-  postConfigure = ''
+-    substituteInPlace Makefile \
+-      --replace 'BOOTSTRAP_ARGS :=' 'BOOTSTRAP_ARGS := --jobs $(NIX_BUILD_CORES)'
+-  '';
+-
+-  # the rust build system complains that nix alters the checksums
+-  dontFixLibtool = true;
+-
+-  inherit patches;
+-
+-  postPatch = ''
+-    patchShebangs src/etc
+-
+-    ${optionalString (!withBundledLLVM) "rm -rf src/llvm"}
+-
+-    # Useful debugging parameter
+-    # export VERBOSE=1
+-  '' + lib.optionalString (stdenv.targetPlatform.isMusl && !stdenv.targetPlatform.isStatic) ''
+-    # Upstream rustc still assumes that musl = static[1].  The fix for
+-    # this is to disable crt-static by default for non-static musl
+-    # targets.
+-    #
+-    # Even though Cargo will build build.rs files for the build platform,
+-    # cross-compiling _from_ musl appears to work fine, so we only need
+-    # to do this when rustc's target platform is dynamically linked musl.
+-    #
+-    # [1]: https://github.com/rust-lang/compiler-team/issues/422
+-    substituteInPlace compiler/rustc_target/src/spec/linux_musl_base.rs \
+-        --replace "base.crt_static_default = true" "base.crt_static_default = false"
+-  '' + lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) ''
+-    # See https://github.com/jemalloc/jemalloc/issues/1997
+-    # Using a value of 48 should work on both emulated and native x86_64-darwin.
+-    export JEMALLOC_SYS_WITH_LG_VADDR=48
+-  '';
+-
+-  # rustc unfortunately needs cmake to compile llvm-rt but doesn't
+-  # use it for the normal build. This disables cmake in Nix.
+-  dontUseCmakeConfigure = true;
+-
+-  depsBuildBuild = [ pkgsBuildHost.stdenv.cc pkg-config ];
+-
+-  nativeBuildInputs = [
+-    file python3 rustc cmake
+-    which libffi removeReferencesTo pkg-config xz
+-  ];
+-
+-  buildInputs = [ openssl ]
+-    ++ optionals stdenv.isDarwin [ libiconv Security ]
+-    ++ optional (!withBundledLLVM) llvmShared;
+-
+-  outputs = [ "out" "man" "doc" ];
+-  setOutputFlags = false;
+-
+-  postInstall = lib.optionalString enableRustcDev ''
+-    # install rustc-dev components. Necessary to build rls, clippy...
+-    python x.py dist rustc-dev
+-    tar xf build/dist/rustc-dev*tar.gz
+-    cp -r rustc-dev*/rustc-dev*/lib/* $out/lib/
+-    rm $out/lib/rustlib/install.log
+-    for m in $out/lib/rustlib/manifest-rust*
+-    do
+-      sort --output=$m < $m
+-    done
+-
+-  '' + ''
+-    # remove references to llvm-config in lib/rustlib/x86_64-unknown-linux-gnu/codegen-backends/librustc_codegen_llvm-llvm.so
+-    # and thus a transitive dependency on ncurses
+-    find $out/lib -name "*.so" -type f -exec remove-references-to -t ${llvmShared} '{}' '+'
+-
+-    # remove uninstall script that doesn't really make sense for Nix.
+-    rm $out/lib/rustlib/uninstall.sh
+-  '';
+-
+-  configurePlatforms = [];
+-
+-  enableParallelBuilding = true;
+-
+-  setupHooks = ./setup-hook.sh;
+-
+-  requiredSystemFeatures = [ "big-parallel" ];
+-
+-  passthru = {
+-    llvm = llvmShared;
+-    inherit llvmPackages;
+-    tests = {
+-      inherit fd ripgrep wezterm;
+-    } // lib.optionalAttrs stdenv.hostPlatform.isLinux { inherit firefox thunderbird; };
+-  };
+-
+-  meta = with lib; {
+-    homepage = "https://www.rust-lang.org/";
+-    description = "A safe, concurrent, practical language";
+-    maintainers = with maintainers; [ cstrahan globin havvy ] ++ teams.rust.members;
+-    license = [ licenses.mit licenses.asl20 ];
+-<<<<<<< HEAD
+-    platforms = [
+-      # Platforms with host tools from
+-      # https://doc.rust-lang.org/nightly/rustc/platform-support.html
+-      "x86_64-darwin" "i686-darwin" "aarch64-darwin"
+-      "i686-freebsd13" "x86_64-freebsd13"
+-      "x86_64-solaris"
+-      "aarch64-linux" "armv6l-linux" "armv7l-linux" "i686-linux"
+-      "loongarch64-linux" "mipsel-linux" "mips64el-linux"
+-      "powerpc64-linux" "powerpc64le-linux" "riscv64-linux"
+-      "s390x-linux" "x86_64-linux"
+-      "aarch64-netbsd" "armv7l-netbsd" "i686-netbsd" "powerpc-netbsd"
+-      "x86_64-netbsd"
+-      "i686-openbsd" "x86_64-openbsd"
+-      "i686-windows" "x86_64-windows"
+-    ];
+-=======
+-    platforms = platforms.linux ++ platforms.darwin ++ platforms.freebsd;
+->>>>>>> 1a42d9006 (whack freebsd with a stick)
+-  };
+-}
+diff --git a/pkgs/development/tools/boost-build/default.nix b/pkgs/development/tools/boost-build/default.nix
+index 23aa504c36e6..fdc9c0ba0edd 100644
+--- a/pkgs/development/tools/boost-build/default.nix
++++ b/pkgs/development/tools/boost-build/default.nix
+@@ -56,7 +56,7 @@ stdenv.mkDerivation {
+   installPhase = ''
+     runHook preInstall
+ 
+-    ./b2 ${if stdenv.cc.isClang then "toolset=clang" else ""} install --prefix="$out"
++    ./b2 ${lib.optionalString stdenv.cc.isClang "toolset=clang"} install --prefix="$out"
+ 
+     # older versions of b2 created this symlink,
+     # which we want to support building via useBoost.
+diff --git a/pkgs/stdenv/freebsd/old.nix b/pkgs/stdenv/freebsd/old.nix
+deleted file mode 100644
+index 0b245a5385d6..000000000000
+--- a/pkgs/stdenv/freebsd/old.nix
++++ /dev/null
+@@ -1,387 +0,0 @@
+-{ lib
+-, localSystem, crossSystem, config, overlays, crossOverlays ? []
+-}:
+-
+-assert crossSystem == localSystem;
+-let inherit (localSystem) system;
+-    fetchURL = import <nix/fetchurl.nix>;
+-    trivialBuilder = (import ./trivial-builder.nix);
+-    make = trivialBuilder rec {
+-      inherit (localSystem) system;
+-      name = "make";
+-      ver = "4.3";
+-      url = "https://ftp.gnu.org/gnu/${name}/${name}-${ver}.tar.gz";
+-      sha256 = "06cfqzpqsvdnsxbysl5p2fgdgxgl9y4p7scpnrfa8z2zgkjdspz0";
+-      configureArgs = [ "--disable-nls"
+-                        "--without-libintl-prefix"
+-                        "--without-libiconv-prefix"
+-                      ];
+-    };
+-    bash = trivialBuilder rec {
+-      inherit (localSystem) system;
+-      name = "bash";
+-      ver = "4.4.18";
+-      url = "https://ftp.gnu.org/gnu/${name}/${name}-${ver}.tar.gz";
+-      sha256 = "08vz660768mnnax7n8d4d85jxafwdmsxsi7fh0hzvmafbvn9wkb0";
+-      configureArgs = [ "--disable-nls"
+-                        "--without-libintl-prefix"
+-                        "--without-libiconv-prefix"
+-                      ];
+-    };
+-    coreutils = trivialBuilder rec {
+-      inherit (localSystem) system;
+-      name = "coreutils";
+-      ver = "8.31";
+-      url = "https://ftp.gnu.org/gnu/${name}/${name}-${ver}.tar.xz";
+-      sha256 = "1zg9m79x1i2nifj4kb0waf9x3i5h6ydkypkjnbsb9rnwis8rqypz";
+-      configureArgs = [ "--disable-nls"
+-                        "--without-libintl-prefix"
+-                        "--without-libiconv-prefix"
+-                        "--without-gmp"
+-                        "--without-libpth-prefix"
+-                      ];
+-    };
+-    findutils = trivialBuilder rec {
+-      inherit (localSystem) system;
+-      name = "findutils";
+-      ver = "4.7.0";
+-      url = "https://ftp.gnu.org/gnu/${name}/${name}-${ver}.tar.xz";
+-      sha256 = "16kqz9yz98dasmj70jwf5py7jk558w96w0vgp3zf9xsqk3gzpzn5";
+-      configureArgs = [ "--disable-nls"
+-                        "--without-libintl-prefix"
+-                        "--without-libiconv-prefix"
+-                        "--without-gmp"
+-                        "--without-libpth-prefix"
+-                      ];
+-    };
+-    diffutils = trivialBuilder rec {
+-      inherit (localSystem) system;
+-      name = "diffutils";
+-      ver = "3.7";
+-      url = "https://ftp.gnu.org/gnu/${name}/${name}-${ver}.tar.xz";
+-      sha256 = "09isrg0isjinv8c535nxsi1s86wfdfzml80dbw41dj9x3hiad9xk";
+-      configureArgs = [ "--disable-nls"
+-                        "--without-libintl-prefix"
+-                        "--without-libiconv-prefix"
+-                        "--without-libsigsegv-prefix"
+-                      ];
+-    };
+-    grep = trivialBuilder rec {
+-      inherit (localSystem) system;
+-      name = "grep";
+-      ver = "3.4";
+-      url = "https://ftp.gnu.org/gnu/${name}/${name}-${ver}.tar.xz";
+-      sha256 = "1yy33kiwrxrwj2nxa4fg15bvmwyghqbs8qwkdvy5phm784f7brjq";
+-      configureArgs = [ "--disable-nls"
+-                        "--without-libintl-prefix"
+-                        "--without-libiconv-prefix"
+-                        "--disable-perl-regexp"
+-                        "--without-libsegsegv-prefix"
+-                      ];
+-    };
+-    patch = trivialBuilder rec {
+-      inherit (localSystem) system;
+-      name = "patch";
+-      ver = "2.7.6";
+-      url = "https://ftp.gnu.org/gnu/${name}/${name}-${ver}.tar.xz";
+-      sha256 = "1zfqy4rdcy279vwn2z1kbv19dcfw25d2aqy9nzvdkq5bjzd0nqdc";
+-    };
+-    gawk = trivialBuilder rec {
+-      inherit (localSystem) system;
+-      name = "gawk";
+-      ver = "5.0.1";
+-      url = "https://ftp.gnu.org/gnu/${name}/${name}-${ver}.tar.xz";
+-      sha256 = "15570p7g2x54asvr2fsc56sxzmm08fbk4mzpcs5n92fp9vq8cklf";
+-      configureArgs = [ "--disable-nls"
+-                        "--disable-mpfr"
+-                        "--without-libintl-prefix"
+-                        "--without-libiconv-prefix"
+-                        "--without-libsegsegv-prefix"
+-                      ];
+-    };
+-    cpio = trivialBuilder rec {
+-      inherit (localSystem) system;
+-      name = "cpio";
+-      ver = "2.13";
+-      url = "https://ftp.gnu.org/gnu/${name}/${name}-${ver}.tar.gz";
+-      sha256 = "126vyg4a8wcdwh6npgvxy6gq433bzgz3ph37hmjpycc4r7cp0x78";
+-      configureArgs = [ "--disable-nls"
+-                        "--without-libintl-prefix"
+-                        "--without-libiconv-prefix"
+-                      ];
+-      patches = [{
+-        url = "https://git.savannah.gnu.org/cgit/cpio.git/patch/src/global.c?id=641d3f489cf6238bb916368d4ba0d9325a235afb";
+-        sha256 = "ftJs4vYkybaIxqtfLy0NfpBnHZ2HGCRbAUHQLHm6cVs=";
+-      }];
+-    };
+-    tar = trivialBuilder rec {
+-      inherit (localSystem) system;
+-      name = "tar";
+-      ver = "1.34";
+-      url = "https://ftp.gnu.org/gnu/${name}/${name}-${ver}.tar.gz";
+-      sha256 = "A9kIz1doz+a3rViMkhxu0hrKv7K3m3iNEzBFNQdkeu0=";
+-    };
+-    sed = trivialBuilder rec {
+-      inherit (localSystem) system;
+-      name = "sed";
+-      ver = "4.8";
+-      url = "https://ftp.gnu.org/gnu/${name}/${name}-${ver}.tar.xz";
+-      sha256 = "0cznxw73fzv1n3nj2zsq6nf73rvsbxndp444xkpahdqvlzz0r6zp";
+-      configureArgs = [ "--disable-nls"
+-                        "--without-libintl-prefix"
+-                        "--without-libiconv-prefix"
+-                      ];
+-    };
+-    cacert = fetchURL rec {
+-      url = "https://curl.haxx.se/ca/cacert-2020-01-01.pem";
+-      sha256 = "07q808n307gzaga93abpf6an7c3rd35p18psdc1dd83lspgp1xxd";
+-      executable = false;
+-    };
+-    curl = trivialBuilder rec {
+-      inherit (localSystem) system;
+-      name = "curl";
+-      ver = "7.68.0";
+-      url = "https://curl.haxx.se/download/${name}-${ver}.tar.xz";
+-      sha256 = "0nh3j90w6b97wqcgxjfq55qhkz9s38955fbhwzv2fsi7483j895p";
+-      configureArgs = [ "--disable-nls"
+-                        "--disable-ares"
+-                        "--disable-debug"
+-                        "--disable-ldap"
+-                        "--disable-ldaps"
+-                        "--disable-rtsp"
+-                        "--disable-dict"
+-                        "--disable-telnet"
+-                        "--disable-tftp"
+-                        "--disable-pop3"
+-                        "--disable-imap"
+-                        "--disable-smb"
+-                        "--disable-smtp"
+-                        "--disable-gopher"
+-                        "--disable-manual"
+-                        "--disable-verbose"
+-                        "--disable-sspi"
+-                        "--disable-tls-srp"
+-                        "--disable-unix-sockets"
+-                        "--without-brotli"
+-                        "--without-gnutls"
+-                        "--without-mbedtls"
+-                        "--without-wolfssl"
+-                        "--without-bearssl"
+-                        "--without-libidn2"
+-                        "--without-librtmp"
+-                        "--without-nghttp2"
+-                        "--with-ssl=/usr"
+-                        "--with-ca-bundle=${cacert}"
+-                      ];
+-    };
+-    zlib = trivialBuilder rec {
+-      inherit (localSystem) system;
+-      name = "zlib";
+-      ver = "1.2.13";
+-      url = "https://github.com/madler/zlib/releases/download/v${ver}/zlib-${ver}.tar.gz";
+-      sha256 = "s6JN6XqP28g1uYMxaVAQMLiXcDG8tUs7OsE3QPhGqzA=";
+-    };
+-    bashExe = "${bash}/bin/bash";
+-in
+-[
+-
+-  ({}: {
+-    __raw = true;
+-
+-    bootstrapTools = derivation ({
+-      inherit system;
+-      inherit make bash coreutils findutils
+-        diffutils grep patch gawk cpio tar sed
+-        curl zlib;
+-
+-      name = "trivial-bootstrap-tools";
+-      version = "9.9.9";
+-      builder = bashExe;
+-      args = [ ./trivial-bootstrap.sh ];
+-      buildInputs = [ make ];
+-      mkdir = "/bin/mkdir";
+-      ln = "/bin/ln";
+-      outputs = [ "out" ];
+-    } // lib.optionalAttrs config.contentAddressedByDefault {
+-      __contentAddressed = true;
+-      outputHashAlgo = "sha256";
+-      outputHashMode = "recursive";
+-    });
+-  })
+-
+-  ({ bootstrapTools, ... }: rec {
+-    __raw = true;
+-
+-    inherit bootstrapTools;
+-
+-    fetchurl = import ../../build-support/fetchurl {
+-      inherit lib;
+-      stdenvNoCC = stdenv;
+-      curl = bootstrapTools;
+-    };
+-
+-    stdenv = import ../generic {
+-      name = "stdenv-freebsd-boot-1";
+-      buildPlatform = localSystem;
+-      hostPlatform = localSystem;
+-      targetPlatform = localSystem;
 -      inherit config;
--      extraNativeBuildInputs = [./unpack-source.sh];
--      initialPath = [ prevStage.coreutils prevStage.gnutar prevStage.findutils prevStage.gnumake prevStage.gnused prevStage.patchelf prevStage.gnugrep prevStage.gawk prevStage.diffutils prevStage.patch prevStage.bash prevStage.gzip prevStage.bzip2 prevStage.xz (
--              prevStage.stdenv.mkDerivation {
--                name = "freebsd-cp";
--                fbworld = prevStage.fbworld.corebin;
--                phases = [ "installPhase" ];
--                installPhase = ''
--                  mkdir -p $out/bin
--                  cp $fbworld/bin/cp $out/bin/freebsd-cp
--                '';
--              }
--          ) ];
--      inherit (prevStage.stdenv) buildPlatform hostPlatform targetPlatform;
--      shell = "${prevStage.bash}/bin/bash";
--      cc = import ../../build-support/cc-wrapper ({
--        inherit lib;
--        name = "stdenv-freebsd-boot-2-cc-wrapper";
--        stdenvNoCC = prevStage.stdenv;
--        cc = prevStage.fbworld.cc;
--        libc = prevStage.fbworld.lib;
--        coreutils = prevStage.coreutils;
--        gnugrep = prevStage.gnugrep;
--        nativeTools = false;
--        nativeLibc = false;
--        isClang = true;
--        bintools = import ../../build-support/bintools-wrapper {
--          inherit lib;
--          stdenvNoCC = prevStage.stdenv;
--          name = "stdenv-freebsd-boot-2-bintools-wrapper";
--          libc = prevStage.fbworld.lib;
--          propagateDoc = false;
--          nativeTools = false;
--          nativeLibc = false;
--          bintools = prevStage.bintools-unwrapped;
--          coreutils = prevStage.coreutils;
--          gnugrep = prevStage.gnugrep;
--        };
--      });
--      fetchurlBoot = import ../../build-support/fetchurl {
--        inherit lib;
--        stdenvNoCC = stdenv;
--        curl = prevStage.curl;
--      };
+-      initialPath = [ "/" "/usr" ];
+-      shell = "${bootstrapTools}/bin/bash";
+-      fetchurlBoot = fetchurl;
+-      cc = null;
 -      overrides = self: super: {
--        inherit (prevStage) fbworld bash;
--        libkrb5 = prevStage.fbworld // { override = _: prevStage.fbworld; };
 -      };
 -    };
 -  })
 -
-   (prevStage: rec {
-     inherit config overlays;
- 
-@@ -386,16 +330,38 @@ in
-         setupHooks = super.setupHooks ++ [ ./cc-wrapper-setup-hook-hook.sh ];
-         gnused = prevStage.gnused;
-       })).override {
--        nixSupport = { cc-ldflags = "--allow-shlib-undefined"; };
-+        nixSupport = {
-+          cc-ldflags = "--allow-shlib-undefined";
-+          libcxx-cxxflags = "-isystem ${prevStage.fbworld}/usr/include/c++/v1";
-+        };
-       };
-       fetchurlBoot = import ../../build-support/fetchurl {
-         inherit lib;
-         stdenvNoCC = stdenv;
-         curl = prevStage.curl;
-       };
--      overrides = self: super: {
--        inherit (prevStage) fbworld bash;
-+      overrides = self: super: let
-+          stdenvNoAllow = stdenv.override {
-+            cc = (prevStage.gcc.overrideAttrs (self: super: {
-+              #name = "based-cc";
-+              setupHooks = super.setupHooks ++ [ ./cc-wrapper-setup-hook-hook.sh ];
-+              gnused = prevStage.gnused;
-+            }));
-+          };
-+      in {
-+        inherit (prevStage) fbworld coreutils gnutar findutils gnumake gnused patchelf gnugrep gawk diffutils patch bash gzip bzip2 xz;
-         libkrb5 = prevStage.fbworld // { override = _: prevStage.fbworld; };
-+        shadow = prevStage.fbworld.corebin;
-+        # FreeBSD requires using --allow-shlib-undefined most of the time in order to link with libc,
-+        # due to some exports (notably environ) not actually being provided by libc but instead being
-+        # transitive dependencies to ld-elf.so (?)
-+        # rust packages seem to sometimes use symbol linkage visibility that gcc rejects under
-+        # --allow-shlib-undefined, so we must turn it off
-+        # We must FURTHER not just use --no-allow-shlib-undefined, because rustc (?) will sometimes
-+        # add it explicity
-+        makeRustPlatform = super.makeRustPlatform.override {
-+          callPackage = super.newScope { stdenv = stdenvNoAllow; buildPackages = super.buildPackages // { stdenv = stdenvNoAllow; }; };
-+        };
-       };
-       preHook =
-         ''
-diff --git a/pkgs/stdenv/freebsd/unpack-source.sh b/pkgs/stdenv/freebsd/unpack-source.sh
-index 7dd03110fb13..18bdc17edb1e 100644
---- a/pkgs/stdenv/freebsd/unpack-source.sh
-+++ b/pkgs/stdenv/freebsd/unpack-source.sh
-@@ -17,7 +17,7 @@ _FreeBSDUnpackSource() {
-         # We can't preserve hardlinks because they may have been
-         # introduced by store optimization, which might break things
-         # in the build.
--        freebsd-cp -pr -- "$fn" "$destination"
-+        freebsd-cp -a -- "$fn" "$destination"
-         chmod -R +w "$destination"
- 
-     else
-diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
-index 2a367753fad2..a80eedf1746d 100644
---- a/pkgs/tools/package-management/nix/common.nix
-+++ b/pkgs/tools/package-management/nix/common.nix
-@@ -74,7 +74,7 @@ in
-   # passthru tests
- , pkgsi686Linux
- }: let
--self = stdenv.mkDerivation {
-+self = stdenv.mkDerivation ({
-   pname = "nix";
- 
-   version = "${version}${suffix}";
-@@ -248,5 +248,9 @@ self = stdenv.mkDerivation {
-     outputsToInstall = [ "out" ] ++ optional enableDocumentation "man";
-     mainProgram = "nix";
-   };
--};
-+} // (lib.optionalAttrs stdenv.hostPlatform.isFreeBSD {
-+  # FreeBSD requires linking without -z defs
-+  libutil_ALLOW_UNDEFINED = 1;
-+  libcmd_ALLOW_UNDEFINED = 1;
-+}));
- in self
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index b42487ac956a..6a1e12d03dd5 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -243,6 +243,10 @@ in lib.makeExtensible (self: ({
-   nix_2_19 = common {
-     version = "2.19.2";
-     hash = "sha256-iA8DqS+W2fWTfR+nNJSvMHqQ+4NpYMRT3b+2zS6JTvE=";
-+    patches = lib.optionals aws-sdk-cpp.stdenv.hostPlatform.isFreeBSD [
-+      ./patches/FreeBSD-tests-restricted.sh.patch
-+      ./patches/FreeBSD-configure.ac.patch
-+    ];
-   };
- 
-   # The minimum Nix version supported by Nixpkgs
-diff --git a/pkgs/tools/package-management/nix/patches/FreeBSD-configure.ac.patch b/pkgs/tools/package-management/nix/patches/FreeBSD-configure.ac.patch
-new file mode 100644
-index 000000000000..7e9dc36c381b
---- /dev/null
-+++ b/pkgs/tools/package-management/nix/patches/FreeBSD-configure.ac.patch
-@@ -0,0 +1,14 @@
-+diff --git a/configure.ac b/configure.ac
-+index 6d78237f0..526114c6a 100644
-+--- a/configure.ac
-++++ b/configure.ac
-+@@ -33,6 +33,9 @@ AC_ARG_WITH(system, AS_HELP_STRING([--with-system=SYSTEM],[Platform identifier (
-+      linux-gnu*|linux-musl*)
-+         # For backward compatibility, strip the `-gnu' part.
-+         system="$machine_name-linux";;
-++     freebsd*)
-++        # freebsd does not have ABI compatibility and cannot have major version stripped
-++        system="$machine_name-`echo $host_os | "$SED" -e's/\..*$//g'`";;
-+      *)
-+         # Strip the version number from names such as `gnu0.3',
-+         # `darwin10.2.0', etc.
-diff --git a/pkgs/tools/package-management/nix/patches/FreeBSD-tests-restricted.sh.patch b/pkgs/tools/package-management/nix/patches/FreeBSD-tests-restricted.sh.patch
-new file mode 100644
-index 000000000000..93614659487d
---- /dev/null
-+++ b/pkgs/tools/package-management/nix/patches/FreeBSD-tests-restricted.sh.patch
-@@ -0,0 +1,11 @@
-+--- source/tests/restricted.sh.bak	2023-09-12 14:19:45.950024000 +0000
-++++ source/tests/restricted.sh	2023-09-12 14:20:35.139368000 +0000
-+@@ -4,7 +4,7 @@
-+ 
-+ nix-instantiate --restrict-eval --eval -E '1 + 2'
-+ (! nix-instantiate --eval --restrict-eval ./restricted.nix)
-+-(! nix-instantiate --eval --restrict-eval <(echo '1 + 2'))
-++TMPFILE=$(mktemp) && echo '1 + 2' >$TMPFILE && (! nix-instantiate --eval --restrict-eval $TMPFILE)
-+ nix-instantiate --restrict-eval ./simple.nix -I src=.
-+ nix-instantiate --restrict-eval ./simple.nix -I src1=simple.nix -I src2=config.nix -I src3=./simple.builder.sh
-+ 
+-  (prevStage: {
+-    __raw = true;
+-
+-    inherit (prevStage) bootstrapTools;
+-
+-    stdenv = import ../generic {
+-      name = "stdenv-freebsd-boot-0";
+-      inherit config;
+-      initialPath = [ prevStage.bootstrapTools ];
+-      inherit (prevStage.stdenv)
+-        buildPlatform hostPlatform targetPlatform
+-        shell;
+-      fetchurlBoot = prevStage.fetchurl;
+-      cc = null;
+-    };
+-  })
+-
+-  (prevStage: {
+-    inherit config overlays;
+-    stdenv = import ../generic rec {
+-      name = "stdenv-freebsd-boot-3";
+-      inherit config;
+-
+-      inherit (prevStage.stdenv)
+-        buildPlatform hostPlatform targetPlatform
+-        initialPath shell fetchurlBoot;
+-
+-      cc = lib.makeOverridable (import ../../build-support/cc-wrapper) {
+-        inherit lib;
+-        name = "stdenv-freebsd-boot-3-cc-wrapper";
+-        nativeTools  = true;
+-        nativePrefix = "/usr";
+-        nativeLibc   = true;
+-        stdenvNoCC = prevStage.stdenv;
+-        buildPackages = {
+-          inherit (prevStage) stdenv;
+-        };
+-        cc = prevStage.bootstrapTools;
+-        zlib = prevStage.bootstrapTools;
+-        isClang      = true;
+-        bintools = import ../../build-support/bintools-wrapper {
+-          inherit lib;
+-          stdenvNoCC = prevStage.stdenv;
+-          name = "stdenv-freebsd-boot-3-bintools-wrapper";
+-          nativeTools  = true;
+-          nativeLibc   = true;
+-          propagateDoc = false;
+-          nativePrefix = "/usr";
+-          bintools     = { name = "${name}-binutils";
+-                           outPath = prevStage.bootstrapTools; };
+-        };
+-      };
+-
+-      preHook = "export NIX_NO_SELF_RPATH=1";
+-
+-      overrides = self: super: ({
+-        bootstrapTools = prevStage.bootstrapTools;
+-        bootstrapStdenv = prevStage.stdenv;
+-      });
+-    };
+-  })
+-
+-  (prevStage: {
+-    inherit config overlays;
+-    stdenv  = import ../generic rec {
+-      name = "stdenv-freebsd-boot-4";
+-      inherit config;
+-
+-      inherit (prevStage.stdenv)
+-        buildPlatform hostPlatform targetPlatform
+-        initialPath shell fetchurlBoot;
+-
+-      cc = lib.makeOverridable (import ../../build-support/cc-wrapper) {
+-        inherit lib;
+-        name = "stdenv-freebsd-boot-4-cc-wrapper";
+-        nativeTools  = false;
+-        nativePrefix = "/usr";
+-        nativeLibc   = true;
+-        stdenvNoCC = prevStage.stdenv;
+-        #buildPackages = {
+-        #  inherit (prevStage) bootstrapStdenv;
+-        #};
+-        cc = prevStage.bootstrapTools;
+-        zlib = prevStage.bootstrapTools;
+-        isGNU      = false;
+-        isClang    = true;
+-        coreutils = prevStage.coreutils;
+-        gnugrep = prevStage.gnugrep;
+-        bintools = import ../../build-support/bintools-wrapper {
+-          inherit lib;
+-          name = "stdenv-freebsd-boot-4-bintools-wrapper";
+-          stdenvNoCC = prevStage.stdenv;
+-          nativeTools  = false;
+-          nativeLibc   = true;
+-          propagateDoc = false;
+-          nativePrefix = "/usr";
+-          bintools     = prevStage.binutils-unwrapped;
+-          coreutils = prevStage.coreutils;
+-          gnugrep = prevStage.gnugrep;
+-        };
+-      };
+-
+-      preHook = "export NIX_NO_SELF_RPATH=1";
+-    };
+-  })
+-
+-  (prevStage: {
+-    inherit config overlays;
+-    stdenv  = import ../generic {
+-      name = "stdenv-freebsd-boot-5";
+-      inherit config;
+-
+-      inherit (prevStage.stdenv)
+-        buildPlatform hostPlatform targetPlatform
+-        initialPath shell fetchurlBoot;
+-
+-      cc = prevStage.gcc;
+-      #cc = lib.makeOverridable (import ../../build-support/cc-wrapper) {
+-      #  inherit lib;
+-      #  name = "stdenv-freebsd-boot-5-cc-wrapper";
+-      #  nativeTools  = false;
+-      #  nativePrefix = "/usr";
+-      #  nativeLibc   = true;
+-      #  stdenvNoCC = prevStage.stdenv;
+-      #  #buildPackages = {
+-      #  #  inherit (prevStage) bootstrapStdenv;
+-      #  #};
+-      #  cc = prevStage.gcc-unwrapped;
+-      #  isGNU      = true;
+-      #  isClang    = false;
+-      #  coreutils = prevStage.coreutils;
+-      #  gnugrep = prevStage.gnugrep;
+-      #  bintools = import ../../build-support/bintools-wrapper {
+-      #    inherit lib;
+-      #    name = "stdenv-freebsd-boot-5-bintools-wrapper";
+-      #    stdenvNoCC = prevStage.stdenv;
+-      #    nativeTools  = false;
+-      #    nativeLibc   = true;
+-      #    propagateDoc = false;
+-      #    nativePrefix = "/usr";
+-      #    bintools     = prevStage.binutils-unwrapped;
+-      #    coreutils = prevStage.coreutils;
+-      #    gnugrep = prevStage.gnugrep;
+-      #  };
+-      #};
+-
+-      preHook = "export NIX_NO_SELF_RPATH=1";
+-    };
+-  })
+-]
+diff --git a/pkgs/stdenv/freebsd/trivial-bootstrap.sh b/pkgs/stdenv/freebsd/trivial-bootstrap.sh
+deleted file mode 100755
+index f24e0fe33a76..000000000000
+--- a/pkgs/stdenv/freebsd/trivial-bootstrap.sh
++++ /dev/null
+@@ -1,121 +0,0 @@
+-set -e
+-set -o nounset
+-set -o pipefail
+-
+-echo Building the trivial bootstrap environment...
+-#echo
+-#echo Needed FreeBSD packages:
+-#echo findutils gcpio gawk gnugrep coreutils bash gsed gtar gmake xar binutils gpatch lbzip2 diffutils
+-
+-$mkdir -p $out/bin
+-
+-ln () {
+-  if [ ! -z "${2:-}" ]; then
+-    if [ -f "$out/bin/$2" ]; then
+-      echo "$2 exists"
+-      exit 1
+-    fi
+-  fi
+-  if test ! -f "$1"; then
+-    echo Source "$1" does not exist
+-    exit 1
+-  fi
+-  # TODO: check that destination directory exists
+-  if [ ! -z "${2:-}" ]; then
+-    $ln -s "$1" "$out/bin/$2"
+-  else
+-    $ln -s "$1" "$out/bin/"
+-  fi
+-}
+-
+-ln $bash/bin/bash
+-ln $make/bin/make
+-
+-ln /bin/sh
+-
+-for i in b2sum base32 base64 basename basenc cat chcon chgrp chmod \
+-    chown chroot cksum comm cp csplit cut date dd df dir dircolors \
+-    dirname du echo env expand expr factor false fmt fold install \
+-    groups head hostid id join kill link ln logname ls md5sum mkdir \
+-    mkfifo mknod mktemp mv nice nl nohup nproc numfmt od paste pathchk \
+-    pinky pr printenv printf ptx pwd readlink realpath rm rmdir runcon \
+-    seq sha1sum sha224sum sha256sum sha384sum sha512sum shred shuf \
+-    sleep sort split stat stdbuf stty sum sync tac tee test timeout \
+-    touch tr true truncate tsort tty uname unexpand uniq unlink uptime \
+-    users vdir wc who whoami yes
+-do
+-    ln "$coreutils/bin/$i" "$i"
+-done
+-
+-for i in find xargs; do
+-    ln "$findutils/bin/$i" "$i"
+-done
+-
+-for i in diff diff3 sdiff; do
+-    ln "$diffutils/bin/$i" "$i"
+-done
+-
+-for i in grep egrep fgrep; do
+-    ln "$grep/bin/$i" "$i"
+-done
+-
+-ln /usr/bin/locale
+-
+-ln /usr/bin/more
+-
+-ln /usr/bin/hexdump # for bitcoin
+-
+-ln /usr/bin/bzip2
+-ln /usr/bin/bunzip2
+-ln /usr/bin/bzip2recover
+-
+-ln /usr/bin/xz
+-ln /usr/bin/unxz
+-ln /usr/bin/lzma
+-ln /usr/bin/unlzma
+-
+-ln /bin/ps
+-ln /bin/hostname
+-ln /usr/bin/cmp
+-ln $sed/bin/sed
+-ln $tar/bin/tar tar
+-ln $gawk/bin/gawk
+-ln $gawk/bin/gawk awk
+-ln $cpio/bin/cpio
+-ln $curl/bin/curl curl
+-ln /usr/bin/gzip
+-ln /usr/bin/gunzip
+-ln /usr/bin/tail tail # note that we are not using gtail!!!
+-ln /usr/bin/less less
+-ln $patch/bin/patch patch
+-ln /usr/bin/which which
+-
+-## binutils
+-# pkg info -l binutils | grep usr/local/bin
+-ln /usr/bin/addr2line
+-ln /usr/bin/ar
+-#ln /usr/bin/as
+-ln /usr/bin/c++filt
+-#ln /usr/bin/dwp
+-#ln /usr/bin/elfedit
+-ln /usr/bin/gprof
+-ln /usr/bin/ld
+-#ln /usr/bin/ld.bfd
+-#ln /usr/bin/ld.gold
+-ln /usr/bin/nm
+-ln /usr/bin/objcopy
+-ln /usr/bin/objdump
+-ln /usr/bin/ranlib
+-ln /usr/bin/readelf
+-ln /usr/bin/size
+-ln /usr/bin/strings
+-ln /usr/bin/strip
+-
+-ln /usr/bin/cc
+-ln /usr/bin/cpp
+-ln /usr/bin/c++
+-# cc-wrapper misbehaves when wrapping the results of this script
+-ln /usr/bin/clang
+-ln /usr/bin/clang++
+-
+-#pkg info -l llvm37 | grep usr/local/bin
+diff --git a/pkgs/stdenv/freebsd/world-builder.nix b/pkgs/stdenv/freebsd/world-builder.nix
+deleted file mode 100644
+index d646e27d2123..000000000000
+--- a/pkgs/stdenv/freebsd/world-builder.nix
++++ /dev/null
+@@ -1,14 +0,0 @@
+-{ system, name, ver, url, sha256, configureArgs ? [], executable ? false, patches ? [] } :
+-
+-let fetchURL = import <nix/fetchurl.nix>;
+-
+-in derivation {
+-  inherit system configureArgs;
+-  name = "world-bootstrap-${name}-${ver}";
+-  dname = "${name}-${ver}";
+-  src = fetchURL {
+-    inherit url sha256 executable;
+-  };
+-  builder = ./world-builder.sh;
+-  patches = builtins.map (patch: fetchURL ({ executable = false; } // patch)) patches;
+-}
+diff --git a/pkgs/stdenv/freebsd/world.nix b/pkgs/stdenv/freebsd/world.nix
+deleted file mode 100644
+index e69de29bb2d1..000000000000
