@@ -1,31 +1,45 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.sagemaker: update disabled
-Date: Tue, 12 Sep 2023 08:37:23 +0000
-Message-ID: <254701.patch.93a02681c811@nixpkgs.nixlore.dev>
-In-Reply-To: <254701@nixpkgs.nixlore.dev>
-References: <254701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: 116.0.5845.179 -> 116.0.5845.187
+Date: Tue, 12 Sep 2023 08:45:04 +0000
+Message-ID: <254702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254701/commits/93a02681c8110399e0b89138fd53d508c5b31cb6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254702
+X-GitHub-Login: j4m3s-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sagemaker/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://chromereleases.googleblog.com/2023/09/stable-channel-update-for-desktop_11.html
 
-diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
-index 1fdab2e81865..b14c9f29fbb8 100644
---- a/pkgs/development/python-modules/sagemaker/default.nix
-+++ b/pkgs/development/python-modules/sagemaker/default.nix
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-   version = "2.184.0.post0";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
+This update contains 1 security fix.
+
+CVEs:
+CVE-2023-4863
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254702
+base-commit: 3f82b3c928e96267218820c3925bfd29c80dfbb2
