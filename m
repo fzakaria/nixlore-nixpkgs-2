@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "matthias-t" <matthias-t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xdg-utils: support cross compilation
-Date: Mon, 11 Sep 2023 21:44:11 +0000
-Message-ID: <246954.merged.1694468651@nixpkgs.nixlore.dev>
-In-Reply-To: <246954@nixpkgs.nixlore.dev>
-References: <246954@nixpkgs.nixlore.dev>
+Subject: Re: Albert not running natively on wayland
+Date: Tue, 12 Sep 2023 21:10:11 +0000
+Message-ID: <246841.c1716445748@nixpkgs.nixlore.dev>
+In-Reply-To: <246841@nixpkgs.nixlore.dev>
+References: <246841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246954
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246841#issuecomment-1716445748
+X-GitHub-Login: matthias-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 25d41a0eaa4e70ccbc19c651505f7013f305df90.
+Thank you for trying to reproduce. Then `qt6.qtwayland` might be a necessary but insufficient condition for albert to work. For me, the error appears even with `qt6.qtwayland` in `environment.systemPackages`.
