@@ -1,15 +1,17 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetube: add darwin support
-Date: Tue, 12 Sep 2023 18:54:36 +0000
-Message-ID: <254788.c1716254847@nixpkgs.nixlore.dev>
-In-Reply-To: <254788@nixpkgs.nixlore.dev>
-References: <254788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Revive FreeBSD stdenv
+Date: Tue, 12 Sep 2023 18:54:44 +0000
+Message-ID: <254801.c1716255005@nixpkgs.nixlore.dev>
+In-Reply-To: <254801@nixpkgs.nixlore.dev>
+References: <254801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254788#issuecomment-1716254847
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801#issuecomment-1716255005
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thanks for the PR! Unfortunately I think I have to suggest rewriting it entirely because it goes against multiple Nixpkgs good practices in its current form. I'd suggest taking a look at other platform-agnostic derivations like https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/tools/networking/openconnect/common.nix first. Also, if you have any questions, feel free to hit me up :) (my Matrix address is in my bio)
+That's great. I think this PR sets up a solid base for being able to do that, since the impure bits are very precisely quarantined. I can try to get a nixos install later today and see what the interaction between your PR and this one looks like.
+
+Is there a channel I should join on matrix to talk to you about this? So far, I've just been dumping progress into #exotic:nixos.org.
