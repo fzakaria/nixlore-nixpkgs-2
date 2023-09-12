@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "wigust" <wigust@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slack: Screensharing broken (4.33.84/4.33.90)
-Date: Tue, 12 Sep 2023 10:42:40 +0000
-Message-ID: <254522.c1715482231@nixpkgs.nixlore.dev>
-In-Reply-To: <254522@nixpkgs.nixlore.dev>
-References: <254522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmuxifier: init at 0.13.0
+Date: Tue, 12 Sep 2023 11:16:51 +0000
+Message-ID: <254328.c1715530825@nixpkgs.nixlore.dev>
+In-Reply-To: <254328@nixpkgs.nixlore.dev>
+References: <254328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254522#issuecomment-1715482231
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254328#issuecomment-1715530825
+X-GitHub-Login: wigust
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SebTM do you mean `Help -> About Slack` ?  this also works for me
+@dotlambda all your suggestions are applied. Please, let me know if something is missing.
