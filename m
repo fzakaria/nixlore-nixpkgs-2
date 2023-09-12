@@ -1,40 +1,64 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.ocamlgraph:_2.0.0_=E2=86=92_2.1.0?=
-Date: Tue, 12 Sep 2023 02:40:37 +0000
-Message-ID: <254652@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.ocamlgraph:_2.0.0_=E2=86=92_2.1.0?=
+Date: Tue, 12 Sep 2023 02:40:38 +0000
+Message-ID: <254652.patch.d3461f549001@nixpkgs.nixlore.dev>
+In-Reply-To: <254652@nixpkgs.nixlore.dev>
+References: <254652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254652/commits/d3461f54900198eb74a355d30e9b37b44d39b6f7
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/backtracking/ocamlgraph/blob/2.1.0/CHANGES.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254652
-base-commit: 597ed0c552bb13bd6cc53bf2e8917e180eae3879
+ pkgs/development/ocaml-modules/ocamlgraph/default.nix | 10 ++++------
+ pkgs/development/ocaml-modules/ocamlgraph/gtk.nix     |  2 +-
+ 2 files changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ocamlgraph/default.nix b/pkgs/development/ocaml-modules/ocamlgraph/default.nix
+index 39fbf2d8a534..c075fc59be1c 100644
+--- a/pkgs/development/ocaml-modules/ocamlgraph/default.nix
++++ b/pkgs/development/ocaml-modules/ocamlgraph/default.nix
+@@ -2,23 +2,21 @@
+ 
+ buildDunePackage rec {
+   pname = "ocamlgraph";
+-  version = "2.0.0";
++  version = "2.1.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/backtracking/ocamlgraph/releases/download/${version}/ocamlgraph-${version}.tbz";
+-    sha256 = "029692bvdz3hxpva9a2jg5w5381fkcw55ysdi8424lyyjxvjdzi0";
++    hash = "sha256-D5YsNvklPfI5OVWvQbB0tqQmsvkqne95WyAFtX0wLWU=";
+   };
+ 
+-  minimalOCamlVersion = "4.03";
+-  useDune2 = true;
++  minimalOCamlVersion = "4.08";
+ 
+   propagatedBuildInputs = [
+     stdlib-shims
+   ];
+ 
+   meta = with lib; {
+-      homepage = "http://ocamlgraph.lri.fr/";
+-      downloadPage = "https://github.com/backtracking/ocamlgraph";
++      homepage = "https://github.com/backtracking/ocamlgraph";
+       description = "Graph library for OCaml";
+       license = licenses.gpl2Oss;
+       maintainers = with maintainers; [ ];
+diff --git a/pkgs/development/ocaml-modules/ocamlgraph/gtk.nix b/pkgs/development/ocaml-modules/ocamlgraph/gtk.nix
+index 1aa438ffa448..e8167356f939 100644
+--- a/pkgs/development/ocaml-modules/ocamlgraph/gtk.nix
++++ b/pkgs/development/ocaml-modules/ocamlgraph/gtk.nix
+@@ -2,7 +2,7 @@
+ 
+ buildDunePackage rec {
+   pname = "ocamlgraph_gtk";
+-  inherit (ocamlgraph) version src useDune2 meta;
++  inherit (ocamlgraph) version src meta;
+ 
+   propagatedBuildInputs = [
+     lablgtk
