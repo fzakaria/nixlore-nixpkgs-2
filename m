@@ -1,37 +1,40 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ipykernel: 6.25.2 -> 6.27.1
-Date: Tue, 12 Sep 2023 14:34:48 +0000
-Message-ID: <254751.rc1323142677@nixpkgs.nixlore.dev>
-In-Reply-To: <254751.patch.fa18572934c3@nixpkgs.nixlore.dev>
-References: <254751@nixpkgs.nixlore.dev> <254751.patch.fa18572934c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cryptsetup: make all programs optional
+Date: Tue, 12 Sep 2023 14:40:39 +0000
+Message-ID: <254767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254751#discussion_r1323142677
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254767
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ipykernel/tests.nix b/pkgs/development/python-modules/ipykernel/tests.nix
-> @@ -23,7 +25,10 @@ buildPythonPackage {
->      ipykernel
->      ipyparallel
->      nose
+## Description of changes
 
-```suggestion
-```
-nose is an obsolete package and we don't need it anymore.
-```
-ipykernel/tests/utils.py:154: in new_kernel
-    import nose
-/nix/store/gswp9km1wzj1lrlwcjp2qvixzqicf6xr-python3.10-nose-1.3.7/lib/python3.10/site-packages/nose/__init__.py:1: in <module>
-    from nose.core import collector, main, run, run_exit, runmodule
-/nix/store/gswp9km1wzj1lrlwcjp2qvixzqicf6xr-python3.10-nose-1.3.7/lib/python3.10/site-packages/nose/core.py:11: in <module>
-    from nose.config import Config, all_config_files
-/nix/store/gswp9km1wzj1lrlwcjp2qvixzqicf6xr-python3.10-nose-1.3.7/lib/python3.10/site-packages/nose/config.py:9: in <module>
-    from nose.plugins.manager import NoPlugins
-/nix/store/gswp9km1wzj1lrlwcjp2qvixzqicf6xr-python3.10-nose-1.3.7/lib/python3.10/site-packages/nose/plugins/__init__.py:185: in <module>
-    from nose.plugins.manager import *
-/nix/store/gswp9km1wzj1lrlwcjp2qvixzqicf6xr-python3.10-nose-1.3.7/lib/python3.10/site-packages/nose/plugins/manager.py:418: in <module>
-    import pkg_resources
-```
+Some use cases (think appliances) call for veritysetup but not cryptsetup, and others (like NixOS) don't need veritysetup and usually not integritysetup.  This is especially useful for pkgsStatic where each program contains a whole copy of the libraries it needs so is quite large.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254767
+base-commit: a8490d46679e041f036297632eb8af9876709e1c
