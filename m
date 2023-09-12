@@ -1,47 +1,33 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] top-level: Add deprecation warning to aliases
-Date: Tue, 12 Sep 2023 13:07:17 +0000
-Message-ID: <254752.patch.89dea83de832@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] aliases: Fallback to drv.name in `deprecationWarning`
+Date: Tue, 12 Sep 2023 13:07:18 +0000
+Message-ID: <254752.patch.8d628a2d0060@nixpkgs.nixlore.dev>
 In-Reply-To: <254752@nixpkgs.nixlore.dev>
 References: <254752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254752/commits/89dea83de832f18762192c9edad9857815c68ccf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254752/commits/8d628a2d0060031fc9e9e9606e65970c8f4867e1
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Some derivations currently in `aliases.nix` visibly do not
+have a `pname` attribute defined.
 ---
- pkgs/top-level/aliases.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ pkgs/top-level/aliases.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 95041195aaa1..fdd97f782e6b 100644
+index fdd97f782e6b..580741b1b2e2 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -40,11 +40,21 @@ let
-     then throw "Alias ${n} is still in all-packages.nix"
-     else alias;
+@@ -46,7 +46,7 @@ let
+     else
+       let trailer =
+         with lib; optionalString (isDerivation v)
+-          ", use `${v.pname}` instead";
++          ", use `${v.pname or v.name}` instead";
+       in lib.warn "`pkgs.${n}` is deprecated${trailer}" v;
  
-+  deprecationWarning = n: v:
-+    if !(with builtins; tryEval (typeOf v)).success then
-+      v  # Presumably a `throw`
-+    else
-+      let trailer =
-+        with lib; optionalString (isDerivation v)
-+          ", use `${v.pname}` instead";
-+      in lib.warn "`pkgs.${n}` is deprecated${trailer}" v;
-+
    mapAliases = aliases:
-     lib.mapAttrs (n: alias:
--      removeDistribute
--        (removeRecurseForDerivations
--          (checkInPkgs n alias)))
-+      deprecationWarning n
-+        (removeDistribute
-+          (removeRecurseForDerivations
-+            (checkInPkgs n alias))))
-       aliases;
- in
- 
