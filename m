@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliyun-cli: 3.0.180 -> 3.0.181
-Date: Tue, 12 Sep 2023 13:37:26 +0000
-Message-ID: <254718.merged.1694525846@nixpkgs.nixlore.dev>
-In-Reply-To: <254718@nixpkgs.nixlore.dev>
-References: <254718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-development: 0.0.217 -> 0.0.232
+Date: Tue, 12 Sep 2023 13:38:27 +0000
+Message-ID: <254678.merged.1694525907@nixpkgs.nixlore.dev>
+In-Reply-To: <254678@nixpkgs.nixlore.dev>
+References: <254678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254718
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254678
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5f99aab04c04ceac08bd4276c6e0c8441ff413d.
+Merged into master as 0262c1b3570bd623476b96fa2cd38aea1eb7e469.
