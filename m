@@ -1,22 +1,21 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] devilutionx: 1.4.1 -> 1.5.0
-Date: Mon, 11 Sep 2023 14:46:36 +0000
-Message-ID: <238457.c1714039716@nixpkgs.nixlore.dev>
-In-Reply-To: <238457@nixpkgs.nixlore.dev>
-References: <238457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xash3d: init at unstable-2023-06-13
+Date: Tue, 12 Sep 2023 17:40:21 +0000
+Message-ID: <238392.c1716159978@nixpkgs.nixlore.dev>
+In-Reply-To: <238392@nixpkgs.nixlore.dev>
+References: <238392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238457#issuecomment-1714039716
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238392#issuecomment-1716159978
+X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So [devilutionx 1.5.1](https://github.com/diasurgical/devilutionX/releases/tag/1.5.1) was released last week, and I tried it on this branch. The progress is, now it crashes before the main menu, with an error message :tada: 
+@necrophcodr I've tried running Xash3D with LD_DEBUG=libs too, and I get the exact same symbol lookup errors that you have with the software renderer, except that I don't get any crash. So there errors are unrelated to your crash.
 
-```
-VERBOSE: Unhandled SDL event: SDL_AUDIODEVICEADDED 1
-ERROR: Missing file: fonts\24-00.pcx
-ERROR: Error loading font: fonts\24-00.clx
-[1]    50663 segmentation fault (core dumped)  /nix/store/m19m8adj3sv9sm7r2ca89znjxknwhis8-devilutionx-1.5.1/bin/devilutionx
-```
+It's weird because Nix after all revolves about sandboxing and reproducible builds, normally I shouldn't have to get a clean install to test this ... I've built xash3d using nix-build so normally there should be no leak eh ?
+
+I'm going to default the software renderer to false, because there is a merge conflict I have to solve now anyway, and thinking about it I don't want to retest it if there is an update. I first thought about turning it back on by default if someone else can test it and confirm it works, but I don't think it's worth maintaining it in the long run. I don't think anyone will actually care about this. And if someone does he can just enable it with an override.
+
+If someone wants any of the renderers other than opengl enabled by default, let me know, I'm open to that. It shouldn't matter too much though since Hydra won't build this package anyway.
