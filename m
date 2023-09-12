@@ -1,17 +1,15 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicetify-cli: 2.23.0 -> 2.23.2
-Date: Tue, 12 Sep 2023 13:25:10 +0000
-Message-ID: <254510.r1622251788@nixpkgs.nixlore.dev>
-In-Reply-To: <254510@nixpkgs.nixlore.dev>
-References: <254510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sleek-grub-theme: init at unstable-2022-06-04
+Date: Tue, 12 Sep 2023 13:25:44 +0000
+Message-ID: <254329.merged.1694525144@nixpkgs.nixlore.dev>
+In-Reply-To: <254329@nixpkgs.nixlore.dev>
+References: <254329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254510#pullrequestreview-1622251788
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254329
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: LudovicoPiero <LudovicoPiero@users.noreply.github.com>
+Merged into master as 2d9d529c591476bfb4848bf0a293343325480ad0.
