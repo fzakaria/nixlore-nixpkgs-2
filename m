@@ -1,24 +1,19 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timoni: add update script
-Date: Tue, 12 Sep 2023 20:12:49 +0000
-Message-ID: <245835.rc1323512049@nixpkgs.nixlore.dev>
-In-Reply-To: <245835.rc1320815050@nixpkgs.nixlore.dev>
-References: <245835@nixpkgs.nixlore.dev> <245835.rc1320815050@nixpkgs.nixlore.dev>
+Subject: Re: buildNpmPackage fails to build piston
+Date: Tue, 12 Sep 2023 21:20:19 +0000
+Message-ID: <245849.c1716461177@nixpkgs.nixlore.dev>
+In-Reply-To: <245849@nixpkgs.nixlore.dev>
+References: <245849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245835#discussion_r1323512049
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245849#issuecomment-1716461177
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/timoni/update.sh b/pkgs/applications/networking/cluster/timoni/update.sh
-> @@ -0,0 +1,49 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -I nixpkgs=./. -i bash -p curl gnused nix jq
+Given node-waitpid does not have any actual dependencies, we can actually probably make this work
 
-You have to be inside the nixpkgs repo, when running the update script, but you shouldn't need to be in the root. You can for example just cd into nixos and try running the script with ../pkgs/.../timoni/update.sh which should also work but currently doesn't
+I'll see about adding detection logic for when there just are no dependencies to prefetch-npm-deps, which should make this work
 
-> I'm a little bit new to this.
-
-Don't worry, feel free to ask questions :D
+Edit: Wait... `forceGitDeps` would bypass that check, so something else is wrong then :(
