@@ -1,27 +1,18 @@
-From: "jue89" <jue89@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.horizon-eda: init at 2.5.0
-Date: Tue, 12 Sep 2023 11:44:07 +0000
-Message-ID: <250633.rc1322915093@nixpkgs.nixlore.dev>
-In-Reply-To: <250633.rc1320868230@nixpkgs.nixlore.dev>
-References: <250633@nixpkgs.nixlore.dev> <250633.rc1320868230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] discourse: update 3.1.0.beta4 -> 3.1.0
+Date: Tue, 12 Sep 2023 16:33:28 +0000
+Message-ID: <250735.c1716062951@nixpkgs.nixlore.dev>
+In-Reply-To: <250735@nixpkgs.nixlore.dev>
+References: <250735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250633#discussion_r1322915093
-X-GitHub-Login: jue89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250735#issuecomment-1716062951
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/horizon-eda/default.nix b/pkgs/applications/science/electronics/horizon-eda/default.nix
-> @@ -45,14 +48,36 @@ stdenv.mkDerivation rec {
-> [...]
-> +  postInstall = lib.optionalString (pythonSupport) ''
-> +    mkdir -p $out/${python3Packages.python.sitePackages}
-> +    cp build/horizon.so $out/${python3Packages.python.sitePackages}
-> +  '';
-> +
-> +  pythonImportsCheck = lib.optionals (pythonSupport) [
-> +    "horizon"
->    ];
+> @emilylange I don’t mind removing the patch, but given the comment it still feels applicable? Symlinking seems better than copying and unpacking something from the store.
 
-Thank you for the hint! My patch was very try-and-error-driven, tbh :D
+That patch is redundant since #240000.
+And given the one from #240000 is global, I'd argue we should just remove our local patch :)
