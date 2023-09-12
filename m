@@ -1,13 +1,13 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rimgo: init at 1.2.0 & module
-Date: Tue, 12 Sep 2023 16:40:46 +0000
-Message-ID: <253548.rc1323307314@nixpkgs.nixlore.dev>
+Date: Tue, 12 Sep 2023 16:49:31 +0000
+Message-ID: <253548.rc1323316632@nixpkgs.nixlore.dev>
 In-Reply-To: <253548.rc1320524982@nixpkgs.nixlore.dev>
 References: <253548@nixpkgs.nixlore.dev> <253548.rc1320524982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253548#discussion_r1323307314
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253548#discussion_r1323316632
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      environment = cfg.settings;
 > +      serviceConfig.ExecStart = "${cfg.package}/bin/rimgo";
 
-One question: why is `"CAP_NET_BIND_SERVICE"` set with `mkIf` in `AmbientCapabilities`, but with `[""]` as default in `CapabilityBoundingSet`? Wouldn't it be easier to use `mkIf` there too, or is there a specific reason for having the `CapabilityBoundingSet=` line in the resulting service file?
+`AmbientCapabilities` are additional permissions, and having `CAP_NET_BIND_SERVICE` is required to bind to a low-numbered port. `CapabilityBoundingSet` is a restriction: having the empty string here means that the service cannot obtain any new capabilities, no matter how; not having the option at all does not apply any restriction, thus weakening the sandbox (you can also check this out in `systemd-analyze security`).
