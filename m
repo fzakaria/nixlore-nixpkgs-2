@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mtr-exporter: support specifying multiple jobs
-Date: Wed, 13 Sep 2023 21:47:54 +0000
-Message-ID: <254370.rc1325111263@nixpkgs.nixlore.dev>
-In-Reply-To: <254370.rc1325033297@nixpkgs.nixlore.dev>
-References: <254370@nixpkgs.nixlore.dev> <254370.rc1325033297@nixpkgs.nixlore.dev>
+Date: Wed, 13 Sep 2023 21:50:07 +0000
+Message-ID: <254370.c1718362674@nixpkgs.nixlore.dev>
+In-Reply-To: <254370@nixpkgs.nixlore.dev>
+References: <254370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254370#discussion_r1325111263
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254370#issuecomment-1718362674
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/mtr-exporter.nix b/nixos/modules/services/networking/mtr-exporter.nix
-> @@ -2,63 +2,103 @@
-> [...]
->    options = {
->      services = {
->        mtr-exporter = {
-> -        enable = mkEnableOption (lib.mdDoc "a Prometheus exporter for MTR");
-> +        enable = mkEnableOption (mdDoc "a Prometheus exporter for MTR");
->  
-> -        target = mkOption {
-> +        address = mkOption {
-
-Sorry about that... 😅
+Thanks for the review. While applying feedback I also added support for `extraFlags`, since that's always a good idea.
