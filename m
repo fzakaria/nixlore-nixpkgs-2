@@ -1,29 +1,17 @@
-From: "coltfred" <coltfred@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jna: add macos platforms
-Date: Wed, 13 Sep 2023 19:09:08 +0000
-Message-ID: <255007.c1718172099@nixpkgs.nixlore.dev>
-In-Reply-To: <255007@nixpkgs.nixlore.dev>
-References: <255007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brscan5: 1.2.9-0 -> 1.3.0-0
+Date: Wed, 13 Sep 2023 19:09:44 +0000
+Message-ID: <254992.c1718172775@nixpkgs.nixlore.dev>
+In-Reply-To: <254992@nixpkgs.nixlore.dev>
+References: <254992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255007#issuecomment-1718172099
-X-GitHub-Login: coltfred
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254992#issuecomment-1718172775
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anyone comes across this before it's merged. For use in a devShell flake we added the following to the let bindings for the output:
-```nix
-        jna = pkgs.jna.overrideAttrs (finalAttrs: previousAttrs: {
-          meta = previousAttrs.meta // {
-            platforms = previousAttrs.meta.platforms ++ [ "x86_64-darwin" "aarch64-darwin" ];
-          };
-        });
-```
+Got it @mattchrist I will try and take a look at the NixOS module, if I can fix the tests (NixOS tests right ?)
 
-and then added
-```
-jna
-```
-
-to the buildInputs.
+Then I will open a second PR to fix this one hopefully or should I just put everything under this one ?
