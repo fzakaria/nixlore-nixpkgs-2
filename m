@@ -1,39 +1,31 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libglvnd: 1.6.0 -> 1.7.0
-Date: Wed, 13 Sep 2023 21:33:15 +0000
-Message-ID: <255024.patch.8ce75029303d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libglvnd: static library is unsupported
+Date: Wed, 13 Sep 2023 21:33:16 +0000
+Message-ID: <255024.patch.7a27e224ca12@nixpkgs.nixlore.dev>
 In-Reply-To: <255024@nixpkgs.nixlore.dev>
 References: <255024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255024/commits/8ce75029303da343311e6204aeb3456986ab2e87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255024/commits/7a27e224ca121711ca0d5b2d9af5f98100393b78
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libglvnd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libglvnd/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/libraries/libglvnd/default.nix b/pkgs/development/libraries/libglvnd/default.nix
-index fa9562947f81..99497e9358dc 100644
+index 99497e9358dc..b7ccb7085fb2 100644
 --- a/pkgs/development/libraries/libglvnd/default.nix
 +++ b/pkgs/development/libraries/libglvnd/default.nix
-@@ -5,14 +5,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libglvnd";
--  version = "1.6.0";
-+  version = "1.7.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "glvnd";
-     repo = "libglvnd";
-     rev = "v${version}";
--    sha256 = "sha256-p/vLxagN9nCYw1JpUmZetgctQbrp3Wo33OVFrtvmnjQ=";
-+    sha256 = "sha256-2U9JtpGyP4lbxtVJeP5GUgh5XthloPvFIw28+nldYx8=";
+@@ -69,6 +69,8 @@ stdenv.mkDerivation rec {
+     changelog = "https://gitlab.freedesktop.org/glvnd/libglvnd/-/tags/v${version}";
+     license = with licenses; [ mit bsd1 bsd3 gpl3Only asl20 ];
+     platforms = platforms.unix;
++    # https://gitlab.freedesktop.org/glvnd/libglvnd/-/issues/212
++    badPlatforms = [ lib.systems.inspect.platformPatterns.isStatic ];
+     maintainers = with maintainers; [ primeos ];
    };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config python3 addOpenGLRunpath ];
+ }
