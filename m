@@ -1,15 +1,23 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "PuercoPop" <PuercoPop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minimal-bootstrap.gawk: upgrade to 4.1.4
-Date: Wed, 13 Sep 2023 04:50:31 +0000
-Message-ID: <254671.merged.1694580631@nixpkgs.nixlore.dev>
-In-Reply-To: <254671@nixpkgs.nixlore.dev>
-References: <254671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby-modules: Allow the user to specify files the Gemfile depends on
+Date: Wed, 13 Sep 2023 04:51:49 +0000
+Message-ID: <254658.c1716941228@nixpkgs.nixlore.dev>
+In-Reply-To: <254658@nixpkgs.nixlore.dev>
+References: <254658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254671
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254658#issuecomment-1716941228
+X-GitHub-Login: PuercoPop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e5ff33c09e3ec7ddc4719a95233b6ac113b76a9.
+:facepalm:  forgot it would be hidden by default. I do see it, but the rackup command still fails due to not finding the file
+```
+nix-shell:~/src/nixpkgs-181693]$ rackup
+/nix/store/7043wavssqdm49b2mravpgy18yabpcls-bundler-2.4.13/lib/ruby/gems/3.2.0/gems/bundler-2.4.13/lib/bundler/definition.rb:442:in `validate_ruby!': Your Ruby version is 3.2.2, but your Gemfile specified  (Bundler::RubyVersionMismatch)
+	from /nix/store/7043wavssqdm49b2mravpgy18yabpcls-bundler-2.4.13/lib/ruby/gems/3.2.0/gems/bundler-2.4.13/lib/bundler/definition.rb:417:in `validate_runtime!'
+	from /nix/store/7043wavssqdm49b2mravpgy18yabpcls-bundler-2.4.13/lib/ruby/gems/3.2.0/gems/bundler-2.4.13/lib/bundler.rb:156:in `setup'
+	from /nix/store/llk0j0wccx01dj1amiqa87hcscg7si5k-gems/bin/rackup:33:in `<main>'
+```
+Maybe I'm misunderstanding what is going wrong? I'll dig into it
