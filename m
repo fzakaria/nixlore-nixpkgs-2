@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_treewide:_vendorSha256_=E2=86=92_vendorHash?=
-Date: Wed, 13 Sep 2023 07:59:20 +0000
-Message-ID: <254879.merged.1694591960@nixpkgs.nixlore.dev>
-In-Reply-To: <254879@nixpkgs.nixlore.dev>
-References: <254879@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
+Date: Wed, 13 Sep 2023 07:59:38 +0000
+Message-ID: <254798.c1717135447@nixpkgs.nixlore.dev>
+In-Reply-To: <254798@nixpkgs.nixlore.dev>
+References: <254798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254879
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1717135447
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37123711fc87a829ee78f3bac80799b8fd10e3f2.
+koreader: binary provenance, ships a vulnerable prebuilt libwebp (cc: @contrun @neonfuz).
