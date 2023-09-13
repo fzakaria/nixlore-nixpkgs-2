@@ -1,26 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.python-roborock: 0.33.2 -> 0.34.0
-Date: Wed, 13 Sep 2023 20:09:59 +0000
-Message-ID: <254985.c1718251937@nixpkgs.nixlore.dev>
-In-Reply-To: <254985@nixpkgs.nixlore.dev>
-References: <254985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-rs: check that system libwebp was linked
+Date: Wed, 13 Sep 2023 20:12:57 +0000
+Message-ID: <254915.c1718255667@nixpkgs.nixlore.dev>
+In-Reply-To: <254915@nixpkgs.nixlore.dev>
+References: <254915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254985#issuecomment-1718251937
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254915#issuecomment-1718255667
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 254985` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Edit: Wait wouldn't this fail for cross build/host pairs where [...]
 
-  1 package failed to build:
-
-- home-assistant-component-tests.roborock
-
-  4 packages built:
-
-- python310Packages.python-roborock
-- python310Packages.python-roborock.dist
-- python311Packages.python-roborock
-- python311Packages.python-roborock.dist
+Indeed it would, but intentionally because it would have the insecure libwebp version. currently there is no easy way to build a secure version on those systems.
+One intermediate solution would be to add a `withSystemLibwebp` which is `!cross && !musl`, but then also set `knownVulnerabilities` if the the flag is false. So cross-compile would then be allowed, but only with `NIXPKGS_ALLOW_INSECURE=1`
