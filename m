@@ -1,15 +1,15 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
-Date: Wed, 13 Sep 2023 08:03:52 +0000
-Message-ID: <254798.c1717141652@nixpkgs.nixlore.dev>
-In-Reply-To: <254798@nixpkgs.nixlore.dev>
-References: <254798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supabase-cli: 1.88.0 -> 1.97.1
+Date: Wed, 13 Sep 2023 08:08:06 +0000
+Message-ID: <254853.c1717147958@nixpkgs.nixlore.dev>
+In-Reply-To: <254853@nixpkgs.nixlore.dev>
+References: <254853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1717141652
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254853#issuecomment-1717147958
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-golden-cheetah-bin: binary provenance, ships a vulnerable prebuilt libwebp (cc: @gador @adamcstephens)
+Thanks for solving the conflict/rebasing @wegank :3
