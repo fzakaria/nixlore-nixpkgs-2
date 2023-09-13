@@ -1,34 +1,34 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.python-roborock: 0.33.2 -> 0.34.0
-Date: Wed, 13 Sep 2023 16:44:28 +0000
-Message-ID: <254985.patch.f3eb41196659@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.python-roborock: 0.34.0 -> 0.34.1
+Date: Wed, 13 Sep 2023 16:44:29 +0000
+Message-ID: <254985.patch.e6166c1cc78b@nixpkgs.nixlore.dev>
 In-Reply-To: <254985@nixpkgs.nixlore.dev>
 References: <254985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254985/commits/f3eb41196659b448f5d8af200dc79138bfe3a6cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254985/commits/e6166c1cc78b37179ad8022593a3b92d524c597c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/humbertogontijo/python-roborock/compare/refs/tags/v0.33.2...v0.34.0
+Diff: https://github.com/humbertogontijo/python-roborock/compare/refs/tags/v0.34.0...v0.34.1
 
-Changelog: https://github.com/humbertogontijo/python-roborock/blob/v0.34.0/CHANGELOG.md
+Changelog: https://github.com/humbertogontijo/python-roborock/blob/v0.34.1/CHANGELOG.md
 ---
  pkgs/development/python-modules/python-roborock/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
-index a8e019ce88b7..985b1e88c123 100644
+index 985b1e88c123..e3f5f2763b86 100644
 --- a/pkgs/development/python-modules/python-roborock/default.nix
 +++ b/pkgs/development/python-modules/python-roborock/default.nix
 @@ -20,7 +20,7 @@
  
  buildPythonPackage rec {
    pname = "python-roborock";
--  version = "0.33.2";
-+  version = "0.34.0";
+-  version = "0.34.0";
++  version = "0.34.1";
    format = "pyproject";
  
    disabled = pythonOlder "3.10";
@@ -36,8 +36,8 @@ index a8e019ce88b7..985b1e88c123 100644
      owner = "humbertogontijo";
      repo = "python-roborock";
      rev = "refs/tags/v${version}";
--    hash = "sha256-UAQlKfh6oljeWtEGYx7JiT1z9yFCAXRSlI4Ot6JUnoQ=";
-+    hash = "sha256-WLnMc2UQyjHaHRms6SEdF/TSum3Cf5NC3SGXHtGj6d0=";
+-    hash = "sha256-WLnMc2UQyjHaHRms6SEdF/TSum3Cf5NC3SGXHtGj6d0=";
++    hash = "sha256-CwZ10hSAWRU2mn5J4fH0BNzOjp09acWH8+KhcPQZuZA=";
    };
  
    pythonRelaxDeps = [
