@@ -1,15 +1,15 @@
-From: "sg-qwt" <sg-qwt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: AstrillVPN
-Date: Sun, 10 Sep 2023 16:35:12 +0000
-Message-ID: <247071.c1712864324@nixpkgs.nixlore.dev>
-In-Reply-To: <247071@nixpkgs.nixlore.dev>
-References: <247071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoconf-archive: 2022.09.03 -> 2023.02.20
+Date: Wed, 13 Sep 2023 11:25:39 +0000
+Message-ID: <247076.merged.1694604339@nixpkgs.nixlore.dev>
+In-Reply-To: <247076@nixpkgs.nixlore.dev>
+References: <247076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247071#issuecomment-1712864324
-X-GitHub-Login: sg-qwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247076
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to unpack the deb and steam-run the binary, and it complains something about program asproxy need privilege. Are you able to at least steam-run the software somehow on NixOS?
+Merged into staging as 87917096e8c858b59e1ef81dfcb356b2f970ee56.
