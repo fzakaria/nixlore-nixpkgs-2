@@ -1,17 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam: bind Linux-PAM locales from pam-specific folder
-Date: Wed, 13 Sep 2023 11:34:00 +0000
-Message-ID: <249487.r1624324722@nixpkgs.nixlore.dev>
-In-Reply-To: <249487@nixpkgs.nixlore.dev>
-References: <249487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Waf: refactor
+Date: Wed, 13 Sep 2023 15:51:07 +0000
+Message-ID: <249251.c1717896257@nixpkgs.nixlore.dev>
+In-Reply-To: <249251@nixpkgs.nixlore.dev>
+References: <249251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249487#pullrequestreview-1624324722
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249251#issuecomment-1717896257
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I will test a soft revert: bringing `wafHook = waf.hook` to toplevel.
 
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+Did you get anywhere with this?
