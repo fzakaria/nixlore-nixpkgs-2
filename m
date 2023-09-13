@@ -1,43 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.python-roborock: 0.34.0 -> 0.34.1
-Date: Wed, 13 Sep 2023 16:44:29 +0000
-Message-ID: <254985.patch.e6166c1cc78b@nixpkgs.nixlore.dev>
-In-Reply-To: <254985@nixpkgs.nixlore.dev>
-References: <254985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pynetgear: 0.10.9 -> 0.10.10
+Date: Wed, 13 Sep 2023 16:44:38 +0000
+Message-ID: <254986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254985/commits/e6166c1cc78b37179ad8022593a3b92d524c597c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254986
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/humbertogontijo/python-roborock/compare/refs/tags/v0.34.0...v0.34.1
+Diff: https://github.com/MatMaul/pynetgear/compare/refs/tags/0.10.9...0.10.10
 
-Changelog: https://github.com/humbertogontijo/python-roborock/blob/v0.34.1/CHANGELOG.md
+Changelog: https://github.com/MatMaul/pynetgear/releases/tag/0.10.10
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/python-roborock/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
-index 985b1e88c123..e3f5f2763b86 100644
---- a/pkgs/development/python-modules/python-roborock/default.nix
-+++ b/pkgs/development/python-modules/python-roborock/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-roborock";
--  version = "0.34.0";
-+  version = "0.34.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.10";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "humbertogontijo";
-     repo = "python-roborock";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-WLnMc2UQyjHaHRms6SEdF/TSum3Cf5NC3SGXHtGj6d0=";
-+    hash = "sha256-CwZ10hSAWRU2mn5J4fH0BNzOjp09acWH8+KhcPQZuZA=";
-   };
- 
-   pythonRelaxDeps = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/254986
+base-commit: 0987c80f48b63cfa0e9a12aafd99474079495ae5
