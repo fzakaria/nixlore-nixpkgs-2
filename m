@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "stefan-bordei" <stefan-bordei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megapixels: 1.6.1 -> 1.7.0
-Date: Tue, 12 Sep 2023 16:20:51 +0000
-Message-ID: <247781.merged.1694535651@nixpkgs.nixlore.dev>
-In-Reply-To: <247781@nixpkgs.nixlore.dev>
-References: <247781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boilr: init at 1.9.4
+Date: Wed, 13 Sep 2023 14:48:33 +0000
+Message-ID: <247991.r1624749806@nixpkgs.nixlore.dev>
+In-Reply-To: <247991@nixpkgs.nixlore.dev>
+References: <247991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247781
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247991#pullrequestreview-1624749806
+X-GitHub-Login: stefan-bordei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 161e55016281e009bbac85441d0eff3cd3e3b0f4.
+Approved.
+
+LGTM
+
+Reviewed-by: stefan-bordei <stefan-bordei@users.noreply.github.com>
