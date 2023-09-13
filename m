@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envoy: update broken deps hashes
-Date: Wed, 13 Sep 2023 14:41:51 +0000
-Message-ID: <254750.r1624733711@nixpkgs.nixlore.dev>
-In-Reply-To: <254750@nixpkgs.nixlore.dev>
-References: <254750@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
+Date: Wed, 13 Sep 2023 14:45:09 +0000
+Message-ID: <254798.c1717776796@nixpkgs.nixlore.dev>
+In-Reply-To: <254798@nixpkgs.nixlore.dev>
+References: <254798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254750#pullrequestreview-1624733711
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1717776796
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+On the `staging-next` branch we're only missing a few thousand builds per platform right now, so I'd hope for `nixos-unstable` to update tomorrow.
