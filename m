@@ -1,40 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nano: fix tiny build
-Date: Wed, 13 Sep 2023 06:58:26 +0000
-Message-ID: <254895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nano: fix tiny build
+Date: Wed, 13 Sep 2023 06:58:27 +0000
+Message-ID: <254895.patch.d14ea5ecd17b@nixpkgs.nixlore.dev>
+In-Reply-To: <254895@nixpkgs.nixlore.dev>
+References: <254895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254895/commits/d14ea5ecd17bdf19824d0fab5cf26af769ced98b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Building nano with `enableTiny = true` was broken.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254895
-base-commit: 7277676d66500e46ca8233d294f1862b12ab40a2
+ pkgs/applications/editors/nano/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/nano/default.nix b/pkgs/applications/editors/nano/default.nix
+index 5b51f9563c39..eb7650330864 100644
+--- a/pkgs/applications/editors/nano/default.nix
++++ b/pkgs/applications/editors/nano/default.nix
+@@ -32,7 +32,7 @@ in stdenv.mkDerivation rec {
+     (lib.enableFeature enableTiny "tiny")
+   ];
+ 
+-  postInstall = ''
++  postInstall = if enableTiny then null else ''
+     cp ${nixSyntaxHighlight}/nix.nanorc $out/share/nano/
+   '';
+ 
