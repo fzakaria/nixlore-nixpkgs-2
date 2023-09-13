@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angsd: pull patch pending upstream inclusion for parallel build fix
-Date: Wed, 13 Sep 2023 11:24:00 +0000
-Message-ID: <250309.merged.1694604240@nixpkgs.nixlore.dev>
-In-Reply-To: <250309@nixpkgs.nixlore.dev>
-References: <250309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: disable redundant scheduler
+Date: Wed, 13 Sep 2023 19:36:12 +0000
+Message-ID: <250308.r1625288937@nixpkgs.nixlore.dev>
+In-Reply-To: <250308@nixpkgs.nixlore.dev>
+References: <250308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250309
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250308#pullrequestreview-1625288937
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48780fa239c4f935f23f7b079ca62a761f5fa1d1.
+Approved.
+
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
