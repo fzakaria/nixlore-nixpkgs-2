@@ -1,15 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: 3.42.0 -> 3.43.1
-Date: Wed, 13 Sep 2023 18:52:08 +0000
-Message-ID: <253547.c1718150601@nixpkgs.nixlore.dev>
-In-Reply-To: <253547@nixpkgs.nixlore.dev>
-References: <253547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kops_1_27: 1.27.0 -> 1.27.1
+Date: Wed, 13 Sep 2023 21:36:25 +0000
+Message-ID: <253370.r1625490390@nixpkgs.nixlore.dev>
+In-Reply-To: <253370@nixpkgs.nixlore.dev>
+References: <253370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253547#issuecomment-1718150601
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253370#pullrequestreview-1625490390
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed the fix as https://github.com/NixOS/nixpkgs/pull/255006 . My apologies for the breakage.
+Approved.
+
+lgtm, and produces a sane diff of a real cluster on my machine
+
+Reviewed-by: yurrriq <yurrriq@users.noreply.github.com>
