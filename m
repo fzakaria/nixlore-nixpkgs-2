@@ -1,15 +1,32 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.wingpanel: 3.0.4 -> 3.0.5
-Date: Wed, 13 Sep 2023 12:44:06 +0000
-Message-ID: <254945.c1717558618@nixpkgs.nixlore.dev>
-In-Reply-To: <254945@nixpkgs.nixlore.dev>
-References: <254945@nixpkgs.nixlore.dev>
+Subject: Systemd services should allow wildcards in some attributes like `requiredBy`
+Date: Wed, 13 Sep 2023 12:46:46 +0000
+Message-ID: <254946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254945#issuecomment-1717558618
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254946
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test pantheon
+The regular expression that validates some attributes for system services in the nixos module is too restrictive. For example this snippet of a service definition:
+
+```nix
+{
+  systemd.services.generate-acme-secret = {
+    requiredBy = [ "acme-*.service" ];
+    before = [ "acme-*.service" ];
+    # ...
+  };
+  # ...
+}
+```
+would be valid, were it not for:
+```
+error: A definition for option `systemd.services.generate-acme-secret.before."[definition 1-entry 1]"' is not of type `string matching the pattern [a-zA-Z0-9@%:_.\-]+[.](service|socket|device|mount|automount|swap|target|path|timer|scope|slice)'. Definition values:
+       - In `/nix/store/6pldlypc20h6lkv4z1srl7wjjyx3km8p-source/machines/acme.nix': "acme-*.example.com.service"
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/254946
