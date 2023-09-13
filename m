@@ -1,17 +1,17 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jna: add macos platforms
-Date: Wed, 13 Sep 2023 22:14:12 +0000
-Message-ID: <255007.r1625529453@nixpkgs.nixlore.dev>
-In-Reply-To: <255007@nixpkgs.nixlore.dev>
-References: <255007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl_1_1: 1.1.1v -> 1.1.1w
+Date: Wed, 13 Sep 2023 22:14:41 +0000
+Message-ID: <254574.r1625529875@nixpkgs.nixlore.dev>
+In-Reply-To: <254574@nixpkgs.nixlore.dev>
+References: <254574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255007#pullrequestreview-1625529453
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254574#pullrequestreview-1625529875
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Thanks, can you follow the commit message ( and PR title) guidelines at https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions. also it should be squashed to only have one commit
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
