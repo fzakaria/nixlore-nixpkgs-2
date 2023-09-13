@@ -1,31 +1,25 @@
-From: "figsoda" <figsoda@pm.me>
+From: "cdmistman" <cdmistman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vimPlugins.sg-nvim: fix cargoHash
-Date: Wed, 13 Sep 2023 13:48:28 +0000
-Message-ID: <254959.patch.a61e23dad276@nixpkgs.nixlore.dev>
-In-Reply-To: <254959@nixpkgs.nixlore.dev>
-References: <254959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bun: 1.0.0 -> 1.0.1
+Date: Wed, 13 Sep 2023 13:49:29 +0000
+Message-ID: <254873.rc1324547366@nixpkgs.nixlore.dev>
+In-Reply-To: <254873.patch.c636fe7908e2@nixpkgs.nixlore.dev>
+References: <254873@nixpkgs.nixlore.dev> <254873.patch.c636fe7908e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254959/commits/a61e23dad276bf3a14241d06548c077e92eb1a48
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254873#discussion_r1324547366
+X-GitHub-Login: cdmistman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
+> @@ -35,19 +35,19 @@ stdenvNoCC.mkDerivation rec {
+>      sources = {
+>        "aarch64-darwin" = fetchurl {
+>          url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-aarch64.zip";
+> -        hash = "sha256-Bd8KL1IbWBRiMZq4YPhNLdhBOqRReCFeUPAilLfk0TM=";
+> +        hash = "sha256-6qSq/mR+f8wlrMwHqNEZhStULISmVidetR3LGwPYfv8=";
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 8e23c361d47f..cffecb7affad 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -978,7 +978,7 @@ self: super: {
-         pname = "sg-nvim-rust";
-         inherit (old) version src;
- 
--        cargoHash = "sha256-1mb99WtELS64kfA2exUlVLzOj82xkFhWx0JHayosZL0=";
-+        cargoHash = "sha256-JwEOfxGH2wiFkdepxBsUYrpQ2kMV6koqpkD7s+gbWw8=";
- 
-         nativeBuildInputs = [ pkg-config ];
- 
+```suggestion
+        hash = "sha256-AzjCqfvR4Uad6+ocLo+KfqHKFjxOlZt4//Nw80FRijM=";
+```
