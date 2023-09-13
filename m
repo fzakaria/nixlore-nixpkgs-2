@@ -1,15 +1,19 @@
-From: "Ashvith10" <Ashvith10@users.noreply.github.com>
+From: "cdmistman" <cdmistman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: trace: warning: mdadm: Neither MAILADDR nor PROGRAM has been set. This will cause the `mdmon` service to crash.
-Date: Wed, 13 Sep 2023 14:10:06 +0000
-Message-ID: <254807.c1717712008@nixpkgs.nixlore.dev>
-In-Reply-To: <254807@nixpkgs.nixlore.dev>
-References: <254807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] svg2pdf: 0.6.0 -> 0.7.0
+Date: Wed, 13 Sep 2023 14:12:21 +0000
+Message-ID: <254949.c1717716023@nixpkgs.nixlore.dev>
+In-Reply-To: <254949@nixpkgs.nixlore.dev>
+References: <254949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254807#issuecomment-1717712008
-X-GitHub-Login: Ashvith10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254949#issuecomment-1717716023
+X-GitHub-Login: cdmistman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to reproduce the error when this option was set to true. Perhaps `boot.swraid.enable` should be set to `false` by default.
+Result of `nixpkgs-review pr 254949` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- svg2pdf
