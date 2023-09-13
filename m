@@ -1,26 +1,17 @@
 From: "wirew0rm" <wirew0rm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] soapysdr: cleanup expression; gnuradio: add support for soapysdr plugins in the wrapper
-Date: Wed, 13 Sep 2023 19:31:20 +0000
-Message-ID: <253847.rc1324975029@nixpkgs.nixlore.dev>
-In-Reply-To: <253847.patch.2bdd5de8915f@nixpkgs.nixlore.dev>
-References: <253847@nixpkgs.nixlore.dev> <253847.patch.2bdd5de8915f@nixpkgs.nixlore.dev>
+Date: Wed, 13 Sep 2023 19:31:37 +0000
+Message-ID: <253847.r1625282101@nixpkgs.nixlore.dev>
+In-Reply-To: <253847@nixpkgs.nixlore.dev>
+References: <253847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253847#discussion_r1324975029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253847#pullrequestreview-1625282101
 X-GitHub-Login: wirew0rm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/gnuradio/wrapper.nix b/pkgs/applications/radio/gnuradio/wrapper.nix
-> @@ -28,6 +28,27 @@
->  , extraPackages ? []
->  # For Adding additional python packaages
->  , extraPythonPackages ? []
-> +, soapysdr # For it's passthru.searchPath
-> +# soapysdr plugins we add by default. Ideally, we should have a
-> +# soapysdrPackages = soapysdr.pkgs attribute set, but until now this wasn't
-> +# crucial.
-> +, soapyairspy
+Tested with a hackrf/rad10 badge and everything seems to be working fine.
 
-The duplication here is really not so nice, also if there was a way to have the logic about which wrapper arguments are needed inside of the soapy expression that would be somewhat nicer and allow other dependencies to also not have to rebuild when changing the available plugins. Wouldn't know how that would look like in practice though.
+Thanks a lot for fixing this and all the cleanup work :+1:
