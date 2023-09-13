@@ -1,22 +1,49 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "cbr9" <cbr9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: trace: warning: mdadm: Neither MAILADDR nor PROGRAM has been set. This will cause the `mdmon` service to crash.
-Date: Wed, 13 Sep 2023 20:03:36 +0000
-Message-ID: <254807.c1718243829@nixpkgs.nixlore.dev>
-In-Reply-To: <254807@nixpkgs.nixlore.dev>
-References: <254807@nixpkgs.nixlore.dev>
+Subject: Some 1password cli commands don't work with nix packages
+Date: Wed, 13 Sep 2023 20:06:49 +0000
+Message-ID: <255013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254807#issuecomment-1718243829
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255013
+X-GitHub-Login: cbr9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am quite sure this is what happened:
+### Describe the bug
 
-- `boot.swraid.enable` used to default to true on all systems (no matter if they were actually using raid or not). This would just mean it _supports_ booting from raid, but nothing would break if there was no raid configured.
-- People noticed that we don't need to ship these units on systems where they are never used/activated, and built a detection into nixos-generate-config to dynamically set `boot.swraid.enable` in hardware-configuration.nix when required.
-- The default was then changed to false _for systems with stateVersion >= 23.11, because older systems that were installed with a version of nixos-generate-config that did not detect and enable the option might depend on it being implicitly enabled_
-- The warning was added for all systems where the boot.swraid.enable is true, but additional config options are not set
+The 1Password CLI tool allows users to set environment variables with values pointing to a path within the 1Password vault. One of such commands is `op run`, which can be used to replace the path to the vault with its actual value for some other program. For example:
+```bash
+export OPENAI_API_KEY=<path/to/element>`
 
-My suggestion: Add a condition to only show the warning on systems with stateVersion >= 23.11, since we can't assume the users of older systems actually intended to use swraid functionality.
+op run -- python main.py
+```
+This would run main.py, and python would receive an environment variable with the actual API key. However, this doesn't work with nix-built packages (or at least packages within /nix/store). The program will simply not run. I've tested this with some of my python scripts, in which some libraries fail to be imported, and with `chatgpt-cli`, which gets stuck and simply shows "Initializing..."
+
+I'm not sure if this can be fixed on our side, but I'd like to clarify.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. run `op run` followed by any other program
+
+### Expected behavior
+The program runs to completion
+
+### Notify maintainers
+- @joelburget
+- @marsam
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.1, NixOS, 23.11 (Tapir), 23.11.20230906.0bffda1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/255013
