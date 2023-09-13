@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird: 0.22.7 -> 0.23.1
-Date: Wed, 13 Sep 2023 01:49:19 +0000
-Message-ID: <254862.patch.479efeade68b@nixpkgs.nixlore.dev>
-In-Reply-To: <254862@nixpkgs.nixlore.dev>
-References: <254862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supabase-cli: 1.88.0 -> 1.97.1
+Date: Wed, 13 Sep 2023 01:49:48 +0000
+Message-ID: <254853.rc1323833041@nixpkgs.nixlore.dev>
+In-Reply-To: <254853.patch.caca6b7279fc@nixpkgs.nixlore.dev>
+References: <254853@nixpkgs.nixlore.dev> <254853.patch.caca6b7279fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254862/commits/479efeade68ba40c63108e74bf48a67f366de901
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254853#discussion_r1323833041
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/netbird/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/supabase-cli/default.nix b/pkgs/development/tools/supabase-cli/default.nix
+> @@ -9,16 +9,16 @@
+> [...]
+>      repo = "cli";
+>      rev = "v${version}";
+> -    hash = "sha256-OgeKr0xSWp83Ri3WBNsY3TL6tAWsMtsEdD6KeKdPdCw=";
+> +    hash = "sha256-k1/6QAxQ3h5xG+2VBc/PillddYhrvsQrtJK5tXrb0sQ=";
+>    };
+>  
+> -  vendorSha256 = "sha256-efcgpxvhHe6KtNfNYYc5fYv93fJPf63V39d+5AcCvPQ=";
+> +  vendorSha256 = "sha256-oEIRmkOCHIvIQJX7GQVJD/aURoEJ7V/LJFEg+oltWEY=";
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index 97a53e882c70..6e90bd64a433 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -30,13 +30,13 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.22.7";
-+  version = "0.23.1";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-2Xvpalizazhkp8aYPYY5Er9I6dkL8AKnrjpIU44o2WM=";
-+    sha256 = "sha256-YCCkVNFRFoHkBGZ67VHOrw/hxMrwi3lkdbHwMCLE6Hg=";
-   };
- 
-   vendorHash = "sha256-CwozOBAPFSsa1XzDOHBgmFSwGiNekWT8t7KGR2KOOX4=";
+```suggestion
+  vendorHash = "sha256-oEIRmkOCHIvIQJX7GQVJD/aURoEJ7V/LJFEg+oltWEY=";
+```
