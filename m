@@ -1,42 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "firefox-esr: use nss_esr as intended"
-Date: Wed, 13 Sep 2023 13:56:20 +0000
-Message-ID: <254960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "firefox-esr: use nss_esr as intended"
+Date: Wed, 13 Sep 2023 13:56:21 +0000
+Message-ID: <254960.patch.9160f0f1c204@nixpkgs.nixlore.dev>
+In-Reply-To: <254960@nixpkgs.nixlore.dev>
+References: <254960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254960/commits/9160f0f1c20494b223bee46a0e8b585ce1dcb2aa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're currently not updating the NSS on the stable release to the version required in new esr releases, so this broke Firefox ESR 115 and Thunderbird 115.
+We're currently not updating the NSS on the stable release to the
+version required in new esr releases, so this broke Firefox ESR 115 and
+Thunderbird 115.
 
 This reverts commit f81059c16b16d9826ef7fd0ecc23bf3d0888f859.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254960
-base-commit: be818ff394d656cf0dc2855a2e47628ddcf68f59
+ pkgs/applications/networking/browsers/firefox/common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 5eb882651380..62f525a76959 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -457,7 +457,7 @@ buildStdenv.mkDerivation ({
+   # icu73 changed how it follows symlinks which breaks in the firefox sandbox
+   # https://bugzilla.mozilla.org/show_bug.cgi?id=1839287
+   ++ [ (if (lib.versionAtLeast version "115") then icu else icu72) ]
+-  ++ [ (if (lib.versionAtLeast version "116") then nss_latest else nss_esr/*3.90*/) ]
++  ++ [ (if (lib.versionAtLeast version "103") then nss_latest else nss_esr) ]
+   ++ lib.optional  alsaSupport alsa-lib
+   ++ lib.optional  jackSupport libjack2
+   ++ lib.optional  pulseaudioSupport libpulseaudio # only headers are needed
