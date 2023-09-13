@@ -1,68 +1,33 @@
-From: "Sridhar Ratnakumar" <srid@srid.ca>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] devour-flake: remove package
-Date: Wed, 13 Sep 2023 17:37:12 +0000
-Message-ID: <254996.patch.61f9f97d9a7f@nixpkgs.nixlore.dev>
-In-Reply-To: <254996@nixpkgs.nixlore.dev>
-References: <254996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Linux kernel updates 2023-09-13
+Date: Wed, 13 Sep 2023 17:37:41 +0000
+Message-ID: <254977.c1718048174@nixpkgs.nixlore.dev>
+In-Reply-To: <254977@nixpkgs.nixlore.dev>
+References: <254977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254996/commits/61f9f97d9a7faa52d614e8edc2bcc71aa33619d1
-X-GitHub-Login: srid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254977#issuecomment-1718048174
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package is no longer used by other packages. The 'nixci' package
-used it until version 0.2.0.
----
- pkgs/tools/nix/devour-flake/default.nix | 27 -------------------------
- pkgs/top-level/all-packages.nix         |  2 --
- 2 files changed, 29 deletions(-)
- delete mode 100644 pkgs/tools/nix/devour-flake/default.nix
+Thanks!
 
-diff --git a/pkgs/tools/nix/devour-flake/default.nix b/pkgs/tools/nix/devour-flake/default.nix
-deleted file mode 100644
-index a42483653550..000000000000
---- a/pkgs/tools/nix/devour-flake/default.nix
-+++ /dev/null
-@@ -1,27 +0,0 @@
--{ writeShellApplication
--, fetchFromGitHub
--, nix
--}:
--
--let
--  devour-flake = fetchFromGitHub {
--    owner = "srid";
--    repo = "devour-flake";
--    rev = "v2";
--    hash = "sha256-CZedJtbZlWAbv/b/aYgOEFd9vcTBn/oJNI3p29UitLk=";
--  };
--in
--writeShellApplication {
--  name = "devour-flake";
--  runtimeInputs = [ nix ];
--  text = ''
--    FLAKE="$1"
--    shift 1 || true
--
--    nix build ${devour-flake}#default \
--      "$@" \
--      -L --no-link --print-out-paths \
--      --override-input flake "$FLAKE" \
--      | xargs cat
--  '';
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1fbff2c5a7b2..3e9e2c35570e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -597,8 +597,6 @@ with pkgs;
- 
-   dec-decode = callPackage ../development/tools/dec-decode { };
- 
--  devour-flake = callPackage ../tools/nix/devour-flake { };
--
-   dnf5 = callPackage ../tools/package-management/dnf5 { };
- 
-   documenso = callPackage ../applications/office/documenso { };
+Le mer. 13 sept. 2023 à 19:26, Maximilian Bosch ***@***.***>
+a écrit :
+
+> linux-rt_5_10: 5.10.186-rt91 -> 5.10.192-rt92
+>
+> I'm pretty sure that this one won't build, 5.10.192 is known to not
+> compile (IIRC). Rebased it out of my last two bumps ;-)
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/254977#issuecomment-1718033143>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AACMZRCVM6MTLRAX7MJZ36DX2HUCVANCNFSM6AAAAAA4WVJTVE>
+> .
+> You are receiving this because you authored the thread.Message ID:
+> ***@***.***>
+>
