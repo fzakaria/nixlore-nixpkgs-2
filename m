@@ -1,17 +1,31 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: add vilsol, telepresence2: 2.6.4 -> 2.15.1
-Date: Wed, 13 Sep 2023 10:02:21 +0000
-Message-ID: <254561.r1624172941@nixpkgs.nixlore.dev>
-In-Reply-To: <254561@nixpkgs.nixlore.dev>
-References: <254561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] qhyccd_sdk: init at 23.09.06
+Date: Wed, 13 Sep 2023 10:02:24 +0000
+Message-ID: <254714.rc1324281966@nixpkgs.nixlore.dev>
+In-Reply-To: <254714@nixpkgs.nixlore.dev>
+References: <254714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254561#pullrequestreview-1624172941
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254714#discussion_r1324281966
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/qh/qhyccd_sdk/package.nix b/pkgs/by-name/qh/qhyccd_sdk/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +  lib,
+> +  stdenv,
+> +  fxload,
+> +  coreutils,
+> +  fetchurl,
+> +  makeWrapper,
+> +}:
+> +stdenv.mkDerivation rec {
 
-Reviewed-by: mausch <mausch@users.noreply.github.com>
+```suggestion
+}:
+
+stdenv.mkDerivation rec {
+```
