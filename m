@@ -1,75 +1,40 @@
-From: "agentx3" <thepuzzlegang.agent@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Added tests for docker-network.nix
-Date: Wed, 13 Sep 2023 23:39:36 +0000
-Message-ID: <255035.patch.24caee8deb9e@nixpkgs.nixlore.dev>
-In-Reply-To: <255035@nixpkgs.nixlore.dev>
-References: <255035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust-cbindgen: 0.25.0 -> 0.26.0
+Date: Wed, 13 Sep 2023 23:40:12 +0000
+Message-ID: <255036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255035/commits/24caee8deb9ed0e52c04da2388dd4993483656cc
-X-GitHub-Login: agentx3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255036
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix      |  1 +
- nixos/tests/docker-network.nix | 37 ++++++++++++++++++++++++++++++++++
- 2 files changed, 38 insertions(+)
- create mode 100644 nixos/tests/docker-network.nix
+https://github.com/mozilla/cbindgen/blob/v0.26.0/CHANGES
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 6201045b54cc..2456a9f4c911 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -239,6 +239,7 @@ in {
-   doas = handleTest ./doas.nix {};
-   docker = handleTestOn ["aarch64-linux" "x86_64-linux"] ./docker.nix {};
-   docker-rootless = handleTestOn ["aarch64-linux" "x86_64-linux"] ./docker-rootless.nix {};
-+  docker-network = handleTestOn [ "x86_64-linux" ] ./docker-network.nix { };
-   docker-registry = handleTest ./docker-registry.nix {};
-   docker-tools = handleTestOn ["x86_64-linux"] ./docker-tools.nix {};
-   docker-tools-cross = handleTestOn ["x86_64-linux" "aarch64-linux"] ./docker-tools-cross.nix {};
-diff --git a/nixos/tests/docker-network.nix b/nixos/tests/docker-network.nix
-new file mode 100644
-index 000000000000..23dde09d97ad
---- /dev/null
-+++ b/nixos/tests/docker-network.nix
-@@ -0,0 +1,37 @@
-+# This test runs docker and checks if simple container starts
-+
-+import ./make-test-python.nix ({ pkgs, ... }: {
-+  name = "docker-network";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ agentx3 ];
-+  };
-+
-+  nodes = {
-+    docker_network =
-+      { pkgs, ... }:
-+      {
-+        virtualisation.docker.enable = true;
-+        virtualisation.docker.autoPrune.enable = true;
-+        virtualisation.docker.package = pkgs.docker;
-+        virtualisation.docker.networks = {
-+          "fooNetwork" = {
-+            enable = true;
-+            driver = "bridge";
-+            label = {
-+              foo = "bar";
-+            };
-+            subnet = [ "172.30.0.0/24" ];
-+          };
-+        };
-+      };
-+  };
-+
-+  testScript = ''
-+    docker_network.start()
-+    docker_network.wait_for_unit("docker-network-fooNetwork.service")
-+
-+    docker_network.succeed("${pkgs.docker}/bin/docker network ls | grep fooNetwork")
-+    docker_network.succeed("${pkgs.docker}/bin/docker network inspect fooNetwork | ${pkgs.jq}/bin/jq '.[0].Driver' | grep bridge")
-+    docker_network.succeed('[ $(${pkgs.docker}/bin/docker network inspect fooNetwork | ${pkgs.jq}/bin/jq -r \'.[0].IPAM.Config[0].Subnet\') = "172.30.0.0/24" ]')
-+  '';
-+})
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255036
+base-commit: c3e0ffa9769b8382d7429d4794b15539f7f52090
