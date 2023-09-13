@@ -1,19 +1,51 @@
-From: "dventura" <dventura@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager + fortisslvpn can no longer connect after update
-Date: Mon, 11 Sep 2023 12:06:34 +0000
-Message-ID: <231038.c1713745867@nixpkgs.nixlore.dev>
-In-Reply-To: <231038@nixpkgs.nixlore.dev>
-References: <231038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] puredata: upgrade to 0.54-0 and enable darwin
+Date: Wed, 13 Sep 2023 09:04:16 +0000
+Message-ID: <230569.c1717236080@nixpkgs.nixlore.dev>
+In-Reply-To: <230569@nixpkgs.nixlore.dev>
+References: <230569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231038#issuecomment-1713745867
-X-GitHub-Login: dventura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230569#issuecomment-1717236080
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-same problem with openfortigui & ppp 2.5.0, under gentoo
-**all resolved** adding into /etc/ppp/options:
+Cyclone has been fixed in their master branch.
+For me, everything works when I use:
+```nix
+{ lib, stdenv, fetchFromGitHub, puredata }:
 
-ipcp-accept-remote
-plugin /lib64/pppd/2.5.0/pppoe.so
+stdenv.mkDerivation rec {
+  pname = "cyclone";
+  version = "unstable-2023-09-12";
+
+  src = fetchFromGitHub {
+    owner = "porres";
+    repo = "pd-cyclone";
+    rev = "7c470fb03db66057a2198843b635ac3f1abde84d";
+    sha256 = "sha256-ixfnmeoRzV0qEOOIxCV1361t3d59fwxjHWhz9uXQ2ps=";
+  };
+
+  buildInputs = [ puredata ];
+
+  makeFlags = [
+    "pdincludepath=${puredata}/include/pd"
+    "prefix=$(out)"
+  ];
+
+  postInstall = ''
+    mv "$out/lib/pd-externals/cyclone" "$out/"
+    rm -rf $out/lib
+  '';
+
+  meta = {
+    description = "A library of PureData classes, bringing some level of compatibility between Max/MSP and Pd environments";
+    homepage = "http://puredata.info/downloads/cyclone";
+    license = lib.licenses.tcltk;
+    maintainers = [ lib.maintainers.magnetophon ];
+    platforms = lib.platforms.linux;
+  };
+}
+```
