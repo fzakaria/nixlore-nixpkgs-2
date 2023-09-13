@@ -1,28 +1,41 @@
-From: "mibmo" <mibmo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nitrokey-app2: init at 2.1.2
-Date: Wed, 13 Sep 2023 10:35:39 +0000
-Message-ID: <254924.c1717376028@nixpkgs.nixlore.dev>
-In-Reply-To: <254924@nixpkgs.nixlore.dev>
-References: <254924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.opensearch-py: 2.2.0 -> 2.3.1
+Date: Wed, 13 Sep 2023 10:35:49 +0000
+Message-ID: <254926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254924#issuecomment-1717376028
-X-GitHub-Login: mibmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254926
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently stuck with a runtime error
-```
-Traceback (most recent call last):
-  File "/nix/store/zw6rfm294xx3hmg9f7i4jm264ka6k4s0-nitrokey-app2-2.1.2/bin/.nitrokeyapp-wrapped", line 6, in <module>
-    from nitrokeyapp.__main__ import main
-  File "/nix/store/zw6rfm294xx3hmg9f7i4jm264ka6k4s0-nitrokey-app2-2.1.2/lib/python3.10/site-packages/nitrokeyapp/__main__.py", line 10, in <module>
-    from nitrokeyapp.gui import GUI
-  File "/nix/store/zw6rfm294xx3hmg9f7i4jm264ka6k4s0-nitrokey-app2-2.1.2/lib/python3.10/site-packages/nitrokeyapp/gui.py", line 19, in <module>
-    from nitrokeyapp.about_dialog import AboutDialog
-  File "/nix/store/zw6rfm294xx3hmg9f7i4jm264ka6k4s0-nitrokey-app2-2.1.2/lib/python3.10/site-packages/nitrokeyapp/about_dialog.py", line 7, in <module>
-    from nitrokeyapp.ui.aboutdialog import Ui_AboutDialog
-ModuleNotFoundError: No module named 'nitrokeyapp.ui.aboutdialog'
-```
-and to be honest I don't know even close to enough about Python to debug this. Help would be greatly appreciated. :)
+https://github.com/opensearch-project/opensearch-py/releases/tag/v2.3.1
+https://github.com/opensearch-project/opensearch-py/releases/tag/v2.3.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254926
+base-commit: a2f7126deba71e441c0e284ba991e84ef17d418c
