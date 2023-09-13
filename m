@@ -1,40 +1,37 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "jacekpoz" <jacekpoz@cock.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] session-desktop: 1.11.0 -> 1.11.3
-Date: Wed, 13 Sep 2023 13:13:35 +0000
-Message-ID: <254952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] session-desktop: 1.11.0 -> 1.11.3
+Date: Wed, 13 Sep 2023 13:13:36 +0000
+Message-ID: <254952.patch.1c1327af329c@nixpkgs.nixlore.dev>
+In-Reply-To: <254952@nixpkgs.nixlore.dev>
+References: <254952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254952/commits/1c1327af329caa4140329202bfa38e998435c69b
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/oxen-io/session-desktop/releases/tag/v1.11.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254952
-base-commit: db530516a61973ad6f61579390806bf3c867fb5d
+ .../networking/instant-messengers/session-desktop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/session-desktop/default.nix b/pkgs/applications/networking/instant-messengers/session-desktop/default.nix
+index 647b2e662a4e..7989713d4a3d 100644
+--- a/pkgs/applications/networking/instant-messengers/session-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/session-desktop/default.nix
+@@ -8,12 +8,12 @@
+ }:
+ 
+ let
+-  version = "1.11.0";
++  version = "1.11.3";
+   pname = "session-desktop";
+ 
+   src = fetchurl {
+     url = "https://github.com/oxen-io/session-desktop/releases/download/v${version}/session-desktop-linux-x86_64-${version}.AppImage";
+-    sha256 = "sha256-QartWtp5/OtJqQq5GXRoIQ/ytK9/YCW1ixXTUrnGwqw=";
++    hash = "sha256-HdgW7Ls0h75BXKXGzzf37K9w4bgkfA9eAUEmBrSDT+U=";
+   };
+   appimage = appimageTools.wrapType2 {
+     inherit version pname src;
