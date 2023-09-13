@@ -1,19 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/environment:_drop_QT=5FPLUGIN=5FPATH_for_?= =?utf-8?q?qt4_and_kde4_as_they_has_b=E2=80=A6?=
-Date: Wed, 13 Sep 2023 15:07:21 +0000
-Message-ID: <254833.r1624807783@nixpkgs.nixlore.dev>
-In-Reply-To: <254833@nixpkgs.nixlore.dev>
-References: <254833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpfi: switch source to INRIA GitLab
+Date: Wed, 13 Sep 2023 15:08:51 +0000
+Message-ID: <254832.rc1324674064@nixpkgs.nixlore.dev>
+In-Reply-To: <254832.rc1324498473@nixpkgs.nixlore.dev>
+References: <254832@nixpkgs.nixlore.dev> <254832.rc1324498473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254833#pullrequestreview-1624807783
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254832#discussion_r1324674064
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/mpfi/default.nix b/pkgs/development/libraries/mpfi/default.nix
+> @@ -1,23 +1,28 @@
+> [...]
+> +  src = fetchFromGitLab {
+> +    domain = "gitlab.inria.fr";
+> +    owner = "mpfi";
+> +    repo = "mpfi";
+> +
+> +    # Apparently there is an upstream off-by-one-commit error in tagging
+> +    #rev = version;
+> +    rev = "feab26bc54529417af983950ddbffb3a4c334d4f";
 
-cc @NixOS/qt-kde
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+I will add an assertion in the evening (as the conditional part should hopefully be removed once the upstream developers gets around to tagging 1.5.5)
