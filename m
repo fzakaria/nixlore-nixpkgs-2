@@ -1,42 +1,46 @@
-From: "Michael Hanley" <me@hanleym.com>
+From: "caarlos0" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] surrealdb: 1.0.0-beta.12 -> 1.0.0
-Date: Wed, 13 Sep 2023 03:53:58 +0000
-Message-ID: <254876.patch.ef3460d6a06e@nixpkgs.nixlore.dev>
-In-Reply-To: <254876@nixpkgs.nixlore.dev>
-References: <254876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go: 1.20.7 -> 1.21.1
+Date: Wed, 13 Sep 2023 03:57:33 +0000
+Message-ID: <254877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254876/commits/ef3460d6a06eee83a436807766c0388cd36b7934
-X-GitHub-Login: hanleym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254877
+X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/surrealdb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/nosql/surrealdb/default.nix b/pkgs/servers/nosql/surrealdb/default.nix
-index ea569ada9516..22903725a5ed 100644
---- a/pkgs/servers/nosql/surrealdb/default.nix
-+++ b/pkgs/servers/nosql/surrealdb/default.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "surrealdb";
--  version = "1.0.0-beta.12";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "surrealdb";
-     repo = "surrealdb";
-     rev = "v${version}";
--    hash = "sha256-9/TwhLoWQTwKlm+NqiRc3L2UTfKTM4opq5/i87yJNvM=";
-+    hash = "sha256-rBqg8tMcdc9VavYQDiKQwNp2IxYvpDNB/Qb74uiMmO4=";
-   };
- 
--  cargoHash = "sha256-whMWB8WDSlVxElNKEdx4tol6qdGRZGlUaQg+xsOYZyM=";
-+  cargoHash = "sha256-qbKc9/n4bOvdP2iXg6IF3jAwxx6Wj17Uxlj3F/gx+1g=";
- 
-   # error: linker `aarch64-linux-gnu-gcc` not found
-   postPatch = ''
+I noticed that go 1.21 was merged 2 weeks ago, but nixpkgs still install 1.20.
+
+I'm new to Nix, and definitely don't understand the full extend of this change, but its the only place I found that seemed to make sense to reference go 1.21 instead of 1.20.
+
+Judging by the output of `nix-build --arg pkgs 'import <nixpkgs> {}' -A go`, it seems that is in fact the missing piece.
+
+Anyway, thanks for reviewing, and sorry if I'm out of my mind here :)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254877
+base-commit: acc0ac92ee3a350d16d41450cf63f3e6106e1938
