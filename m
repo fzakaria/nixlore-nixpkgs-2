@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mibmo" <mibmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydrogen: 1.2.1 -> 1.2.2
-Date: Wed, 13 Sep 2023 10:35:25 +0000
-Message-ID: <254925.patch.4fba45ded59c@nixpkgs.nixlore.dev>
-In-Reply-To: <254925@nixpkgs.nixlore.dev>
-References: <254925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nitrokey-app2: init at 2.1.2
+Date: Wed, 13 Sep 2023 10:35:39 +0000
+Message-ID: <254924.c1717376028@nixpkgs.nixlore.dev>
+In-Reply-To: <254924@nixpkgs.nixlore.dev>
+References: <254924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254925/commits/4fba45ded59c9c669b0b4183fc9fe9d1c1cbe8b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254924#issuecomment-1717376028
+X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/hydrogen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/hydrogen/default.nix b/pkgs/applications/audio/hydrogen/default.nix
-index 93924839d5c5..0bea741e19d8 100644
---- a/pkgs/applications/audio/hydrogen/default.nix
-+++ b/pkgs/applications/audio/hydrogen/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hydrogen";
--  version = "1.2.1";
-+  version = "1.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "hydrogen-music";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-09zN6OVqVohk153gqXy6C0uHcBhZX2JJL4d6f4BU4Lg=";
-+    sha256 = "sha256-A9mLiPh7ZMWJ11PcVP07IxZ8WdV2HkkKLix77egbC0M=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config wrapQtAppsHook ];
+I'm currently stuck with a runtime error
+```
+Traceback (most recent call last):
+  File "/nix/store/zw6rfm294xx3hmg9f7i4jm264ka6k4s0-nitrokey-app2-2.1.2/bin/.nitrokeyapp-wrapped", line 6, in <module>
+    from nitrokeyapp.__main__ import main
+  File "/nix/store/zw6rfm294xx3hmg9f7i4jm264ka6k4s0-nitrokey-app2-2.1.2/lib/python3.10/site-packages/nitrokeyapp/__main__.py", line 10, in <module>
+    from nitrokeyapp.gui import GUI
+  File "/nix/store/zw6rfm294xx3hmg9f7i4jm264ka6k4s0-nitrokey-app2-2.1.2/lib/python3.10/site-packages/nitrokeyapp/gui.py", line 19, in <module>
+    from nitrokeyapp.about_dialog import AboutDialog
+  File "/nix/store/zw6rfm294xx3hmg9f7i4jm264ka6k4s0-nitrokey-app2-2.1.2/lib/python3.10/site-packages/nitrokeyapp/about_dialog.py", line 7, in <module>
+    from nitrokeyapp.ui.aboutdialog import Ui_AboutDialog
+ModuleNotFoundError: No module named 'nitrokeyapp.ui.aboutdialog'
+```
+and to be honest I don't know even close to enough about Python to debug this. Help would be greatly appreciated. :)
