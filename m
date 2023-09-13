@@ -1,15 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "mibmo" <mibmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-rs: check that system libwebp was linked
-Date: Wed, 13 Sep 2023 20:38:17 +0000
-Message-ID: <254915.c1718285452@nixpkgs.nixlore.dev>
-In-Reply-To: <254915@nixpkgs.nixlore.dev>
-References: <254915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nitrokey-app2: init at 2.1.2
+Date: Wed, 13 Sep 2023 20:38:58 +0000
+Message-ID: <254924.c1718286214@nixpkgs.nixlore.dev>
+In-Reply-To: <254924@nixpkgs.nixlore.dev>
+References: <254924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254915#issuecomment-1718285452
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254924#issuecomment-1718286214
+X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I'd rather set `meta.knownVulnerabilities` than fail the build. I think we can just set both `meta.knownVulnerabilities` and disable the `installCheck` based on the same `stdenv.hostPlatform.isStatic || stdenv.buildPlatform != stdenv.hostPlatform` conditional
+Closing in favour of #243049
