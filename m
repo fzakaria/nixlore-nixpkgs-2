@@ -1,23 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] gitlab: 16.3.2 -> 16.3.3
-Date: Wed, 13 Sep 2023 13:10:19 +0000
-Message-ID: <254943.c1717607673@nixpkgs.nixlore.dev>
-In-Reply-To: <254943@nixpkgs.nixlore.dev>
-References: <254943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snazy: 0.51.2 -> 0.51.3
+Date: Wed, 13 Sep 2023 13:10:27 +0000
+Message-ID: <254748.merged.1694610627@nixpkgs.nixlore.dev>
+In-Reply-To: <254748@nixpkgs.nixlore.dev>
+References: <254748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254943#issuecomment-1717607673
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254748
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 254943` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- gitaly
-- gitlab
-- gitlab-ee
-- gitlab-pages
-- gitlab-workhorse
+Merged into master as 542f5a441179feb86605c58e3f2603749f568f36.
