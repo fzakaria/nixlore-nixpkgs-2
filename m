@@ -1,15 +1,15 @@
-From: "Easedge" <Easedge@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_v2raya_2.0.5_=E2=86=92_2.2.2?=
-Date: Wed, 13 Sep 2023 03:52:25 +0000
-Message-ID: <253039.c1716901077@nixpkgs.nixlore.dev>
-In-Reply-To: <253039@nixpkgs.nixlore.dev>
-References: <253039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs generic: add `libXi` in `buildInputs` when `withXinput2`
+Date: Wed, 13 Sep 2023 04:06:03 +0000
+Message-ID: <252721.c1716908889@nixpkgs.nixlore.dev>
+In-Reply-To: <252721@nixpkgs.nixlore.dev>
+References: <252721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253039#issuecomment-1716901077
-X-GitHub-Login: Easedge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252721#issuecomment-1716908889
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mzz2017 needed for help
+FYI, the Xinput2 issue was mentioned on the Emacs mailing list: https://lists.gnu.org/archive/html/emacs-devel/2023-09/msg00815.html.
