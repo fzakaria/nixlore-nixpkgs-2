@@ -1,186 +1,70 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/17] lib.fileset: Internal representation v1
-Date: Wed, 13 Sep 2023 21:42:31 +0000
-Message-ID: <255025.patch.19b39dcc934a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/17] lib.fileset.toSource: Evaluate fileset even for empty directories
+Date: Wed, 13 Sep 2023 21:42:32 +0000
+Message-ID: <255025.patch.7d4eb3f1b7c7@nixpkgs.nixlore.dev>
 In-Reply-To: <255025@nixpkgs.nixlore.dev>
 References: <255025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255025/commits/19b39dcc934aba37e39b5f492c2919dd93b74870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255025/commits/7d4eb3f1b7c74b3812c1873b6136a18387310bb8
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/fileset/README.md    | 12 ++++++--
- lib/fileset/internal.nix | 64 +++++++++++++++++++++++++++++-----------
- lib/fileset/tests.sh     | 12 +++++---
- 3 files changed, 64 insertions(+), 24 deletions(-)
+ lib/fileset/default.nix  | 4 +++-
+ lib/fileset/internal.nix | 1 +
+ lib/fileset/tests.sh     | 3 +++
+ 3 files changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/lib/fileset/README.md b/lib/fileset/README.md
-index dbb591a4c8c8..306dcdaa421d 100644
---- a/lib/fileset/README.md
-+++ b/lib/fileset/README.md
-@@ -41,13 +41,21 @@ An attribute set with these values:
- - `_type` (constant string `"fileset"`):
-   Tag to indicate this value is a file set.
- 
--- `_internalVersion` (constant string equal to the current version):
--  Version of the representation
-+- `_internalVersion` (constant `1`, the current version):
-+  Version of the representation.
- 
- - `_internalBase` (path):
-   Any files outside of this path cannot influence the set of files.
-   This is always a directory.
- 
-+- `_internalBaseRoot` (path):
-+  The filesystem root of `_internalBase`, same as `(lib.path.splitRoot _internalBase).root`.
-+  This is here because this needs to be computed anyways, and this computation shouldn't be duplicated.
-+
-+- `_internalBaseComponents` (list of strings):
-+  The path components of `_internalBase`, same as `lib.path.subpath.components (lib.path.splitRoot _internalBase).subpath`.
-+  This is here because this needs to be computed anyways, and this computation shouldn't be duplicated.
-+
- - `_internalTree` ([filesetTree](#filesettree)):
-   A tree representation of all included files under `_internalBase`.
- 
+diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
+index b30125265520..51002332a319 100644
+--- a/lib/fileset/default.nix
++++ b/lib/fileset/default.nix
+@@ -92,6 +92,7 @@ The only way to change which files get added to the store is by changing the `fi
+       fileset = _coerce "lib.fileset.toSource: `fileset`" filesetPath;
+       rootFilesystemRoot = (splitRoot root).root;
+       filesetFilesystemRoot = (splitRoot fileset._internalBase).root;
++      filter = _toSourceFilter fileset;
+     in
+     if ! isPath root then
+       if isStringLike root then
+@@ -123,9 +124,10 @@ The only way to change which files get added to the store is by changing the `fi
+             - Set `root` to ${toString fileset._internalBase} or any directory higher up. This changes the layout of the resulting store path.
+             - Set `fileset` to a file set that cannot contain files outside the `root` ${toString root}. This could change the files included in the result.''
+     else
++      builtins.seq filter
+       cleanSourceWith {
+         name = "source";
+         src = root;
+-        filter = _toSourceFilter fileset;
++        inherit filter;
+       };
+ }
 diff --git a/lib/fileset/internal.nix b/lib/fileset/internal.nix
-index eeaa7d96875e..ae8eb20e3ed2 100644
+index ae8eb20e3ed2..946ea1014f30 100644
 --- a/lib/fileset/internal.nix
 +++ b/lib/fileset/internal.nix
-@@ -23,7 +23,9 @@ let
-   inherit (lib.lists)
-     all
-     elemAt
-+    foldl'
-     length
-+    sublist
-     ;
- 
-   inherit (lib.path)
-@@ -50,24 +52,48 @@ in
- rec {
- 
-   # If you change the internal representation, make sure to:
--  # - Update this version
--  # - Adjust _coerce to also accept and coerce older versions
-+  # - Increment this version
-+  # - Add an additional migration function below
-   # - Update the description of the internal representation in ./README.md
--  _currentVersion = 0;
-+  _currentVersion = 1;
-+
-+  # Migrations between versions. The 0th element converts from v0 to v1, and so on
-+  migrations = [
-+    # Convert v0 into v1: Add the _internalBase{Root,Components} attributes
-+    (
-+      filesetV0:
-+      let
-+        parts = splitRoot filesetV0._internalBase;
-+      in
-+      filesetV0 // {
-+        _internalVersion = 1;
-+        _internalBaseRoot = parts.root;
-+        _internalBaseComponents = components parts.subpath;
-+      }
-+    )
-+  ];
- 
-   # Create a fileset, see ./README.md#fileset
-   # Type: path -> filesetTree -> fileset
--  _create = base: tree: {
--    _type = "fileset";
-+  _create = base: tree:
-+    let
-+      # Decompose the base into its components
-+      # See ../path/README.md for why we're not just using `toString`
-+      parts = splitRoot base;
-+    in
-+    {
-+      _type = "fileset";
- 
--    _internalVersion = _currentVersion;
--    _internalBase = base;
--    _internalTree = tree;
-+      _internalVersion = _currentVersion;
-+      _internalBase = base;
-+      _internalBaseRoot = parts.root;
-+      _internalBaseComponents = components parts.subpath;
-+      _internalTree = tree;
- 
--    # Double __ to make it be evaluated and ordered first
--    __noEval = throw ''
--      lib.fileset: Directly evaluating a file set is not supported. Use `lib.fileset.toSource` to turn it into a usable source instead.'';
--  };
-+      # Double __ to make it be evaluated and ordered first
-+      __noEval = throw ''
-+        lib.fileset: Directly evaluating a file set is not supported. Use `lib.fileset.toSource` to turn it into a usable source instead.'';
-+    };
- 
-   # Coerce a value to a fileset, erroring when the value cannot be coerced.
-   # The string gives the context for error messages.
-@@ -80,6 +106,12 @@ rec {
-               - Internal version of the file set: ${toString value._internalVersion}
-               - Internal version of the library: ${toString _currentVersion}
-               Make sure to update your Nixpkgs to have a newer version of `lib.fileset`.''
-+      else if value._internalVersion < _currentVersion then
-+        let
-+          # Get all the migration functions necessary to convert from the old to the current version
-+          migrationsToApply = sublist value._internalVersion (_currentVersion - value._internalVersion) migrations;
-+        in
-+        foldl' (value: migration: migration value) value migrationsToApply
-       else
-         value
-     else if ! isPath value then
-@@ -193,17 +225,13 @@ rec {
-       # which has the effect that they aren't included in the result
-       tree = _simplifyTree fileset._internalBase fileset._internalTree;
- 
--      # Decompose the base into its components
--      # See ../path/README.md for why we're not just using `toString`
--      baseComponents = components (splitRoot fileset._internalBase).subpath;
--
-       # The base path as a string with a single trailing slash
-       baseString =
--        if baseComponents == [] then
-+        if fileset._internalBaseComponents == [] then
-           # Need to handle the filesystem root specially
-           "/"
-         else
--          "/" + concatStringsSep "/" baseComponents + "/";
-+          "/" + concatStringsSep "/" fileset._internalBaseComponents + "/";
- 
-       baseLength = stringLength baseString;
- 
+@@ -294,6 +294,7 @@ rec {
+     in
+     # Special case because the code below assumes that the _internalBase is always included in the result
+     # which shouldn't be done when we have no files at all in the base
++    # This also forces the tree before returning the filter, leads to earlier error messages
+     if tree == null then
+       empty
+     else
 diff --git a/lib/fileset/tests.sh b/lib/fileset/tests.sh
-index 88cd4bcc47c9..e27610573a86 100755
+index e27610573a86..5bd798ae7942 100755
 --- a/lib/fileset/tests.sh
 +++ b/lib/fileset/tests.sh
-@@ -264,17 +264,21 @@ expectFailure 'toSource { root = ./.; fileset = ./a; }' 'lib.fileset.toSource: `
- # File sets cannot be evaluated directly
- expectFailure '_create ./. null' 'lib.fileset: Directly evaluating a file set is not supported. Use `lib.fileset.toSource` to turn it into a usable source instead.'
+@@ -246,6 +246,9 @@ expectFailure 'toSource { root = ./a; fileset = ./a; }' 'lib.fileset.toSource: `
+ \s*- If you want to import the file into the store _with_ a containing directory, set `root` to the containing directory, such as '"$work"', and set `fileset` to the file path.'
+ rm -rf *
  
-+# Past versions of the internal representation are supported
-+expectEqual '_coerce "<tests>: value" { _type = "fileset"; _internalVersion = 0; _internalBase = ./.; }' \
-+    '{ _internalBase = ./.; _internalBaseComponents = path.subpath.components (path.splitRoot ./.).subpath; _internalBaseRoot = /.; _internalVersion = 1; _type = "fileset"; }'
++# The fileset argument should be evaluated, even if the directory is empty
++expectFailure 'toSource { root = ./.; fileset = abort "This should be evaluated"; }' 'evaluation aborted with the following error message: '\''This should be evaluated'\'
 +
- # Future versions of the internal representation are unsupported
--expectFailure '_coerce "<tests>: value" { _type = "fileset"; _internalVersion = 1; }' '<tests>: value is a file set created from a future version of the file set library with a different internal representation:
--\s*- Internal version of the file set: 1
--\s*- Internal version of the library: 0
-+expectFailure '_coerce "<tests>: value" { _type = "fileset"; _internalVersion = 2; }' '<tests>: value is a file set created from a future version of the file set library with a different internal representation:
-+\s*- Internal version of the file set: 2
-+\s*- Internal version of the library: 1
- \s*Make sure to update your Nixpkgs to have a newer version of `lib.fileset`.'
- 
- # _create followed by _coerce should give the inputs back without any validation
- expectEqual '{
-   inherit (_coerce "<test>" (_create ./. "directory"))
-     _internalVersion _internalBase _internalTree;
--}' '{ _internalBase = ./.; _internalTree = "directory"; _internalVersion = 0; }'
-+}' '{ _internalBase = ./.; _internalTree = "directory"; _internalVersion = 1; }'
- 
- #### Resulting store path ####
- 
+ # Only paths under `root` should be able to influence the result
+ mkdir a
+ expectFailure 'toSource { root = ./a; fileset = ./.; }' 'lib.fileset.toSource: `fileset` could contain files in '"$work"', which is not under the `root` '"$work"'/a. Potential solutions:
