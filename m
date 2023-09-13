@@ -1,78 +1,43 @@
-From: "Yaya" <github@uwu.is>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] curl: 8.2.1 -> 8.3.0
-Date: Wed, 13 Sep 2023 14:19:22 +0000
-Message-ID: <254963.patch.a68ceade9502@nixpkgs.nixlore.dev>
-In-Reply-To: <254963@nixpkgs.nixlore.dev>
-References: <254963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] srb2: 2.2.11 -> 2.2.13
+Date: Wed, 13 Sep 2023 14:29:26 +0000
+Message-ID: <254964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254963/commits/a68ceade950265539c38acbb52f5773ca82e3bc1
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254964
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://curl.se/changes.html#8_3_0
-- https://curl.se/docs/CVE-2023-38039.html
+Fixes #254167
 
-Fixes CVE-2023-38039
+## Description of changes
+
+- https://github.com/STJr/SRB2/releases/tag/SRB2_release_2.2.13
+- https://github.com/STJr/SRB2/releases/tag/SRB2_release_2.2.12
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../curl/7.79.1-darwin-no-systemconfiguration.patch | 13 +++++++------
- pkgs/tools/networking/curl/default.nix              |  4 ++--
- 2 files changed, 9 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/tools/networking/curl/7.79.1-darwin-no-systemconfiguration.patch b/pkgs/tools/networking/curl/7.79.1-darwin-no-systemconfiguration.patch
-index 2c732621d925..2d97338a1fe9 100644
---- a/pkgs/tools/networking/curl/7.79.1-darwin-no-systemconfiguration.patch
-+++ b/pkgs/tools/networking/curl/7.79.1-darwin-no-systemconfiguration.patch
-@@ -27,13 +27,13 @@ autoconf in the bootstrap loop just to regenerate a patched configure.ac.
-  
-  curl_includes_winsock2="\
- diff --git a/lib/curl_setup.h b/lib/curl_setup.h
--index 727d123e5..f78d8be4a 100644
-+index b43714da7..7674778b7 100644
- --- a/lib/curl_setup.h
- +++ b/lib/curl_setup.h
--@@ -250,19 +250,6 @@
--
-+@@ -250,20 +250,6 @@
-+ 
-  #include <curl/system.h>
--
-+ 
- -/*
- - * Use getaddrinfo to resolve the IPv4 address literal. If the current network
- - * interface doesn't support IPv4, but supports IPv6, NAT64, and DNS64,
-@@ -42,8 +42,9 @@ index 727d123e5..f78d8be4a 100644
- -#if defined(__APPLE__) && !defined(USE_ARES)
- -#include <TargetConditionals.h>
- -#define USE_RESOLVE_ON_IPS 1
---#  if !defined(TARGET_OS_OSX) || TARGET_OS_OSX
---#    define CURL_OSX_CALL_COPYPROXIES 1
-+-#  if TARGET_OS_MAC && !(defined(TARGET_OS_IPHONE) && TARGET_OS_IPHONE) && \
-+-     defined(ENABLE_IPV6)
-+-#    define CURL_MACOS_CALL_COPYPROXIES 1
- -#  endif
- -#endif
- -
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index 6a1ceaccdf44..aced6d6653a9 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -47,14 +47,14 @@ assert !((lib.count (x: x) [ gnutlsSupport opensslSupport wolfsslSupport rustlsS
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "curl";
--  version = "8.2.1";
-+  version = "8.3.0";
- 
-   src = fetchurl {
-     urls = [
-       "https://curl.haxx.se/download/curl-${finalAttrs.version}.tar.xz"
-       "https://github.com/curl/curl/releases/download/curl-${builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version}/curl-${finalAttrs.version}.tar.xz"
-     ];
--    hash = "sha256-3TIva9CiDmzr39OI9p6Yw9GDvteSz0cTyKfvSYy6SJQ=";
-+    hash = "sha256-N21id2fWxPBRBattSXsNmrpxEXcN2dmVIlR4IJw36mM=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/254964
+base-commit: 2f6fe7a29c04ad00b5d368f32102857282245da3
