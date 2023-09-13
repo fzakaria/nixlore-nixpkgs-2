@@ -1,37 +1,46 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gst_all_1.gst-plugins-rs: check that system libwebp was linked
-Date: Wed, 13 Sep 2023 09:27:03 +0000
-Message-ID: <254915.patch.d984fb33f069@nixpkgs.nixlore.dev>
-In-Reply-To: <254915@nixpkgs.nixlore.dev>
-References: <254915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maa-assistant-arknights: init at 5.2.0, maa-cli: init at 0.4.4
+Date: Wed, 13 Sep 2023 09:29:33 +0000
+Message-ID: <254916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254915/commits/d984fb33f06925530417f5db6d4d5b922fa17347
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254916
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gstreamer/rs/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/gstreamer/rs/default.nix b/pkgs/development/libraries/gstreamer/rs/default.nix
-index 50c2308d0811..e0d324936dd0 100644
---- a/pkgs/development/libraries/gstreamer/rs/default.nix
-+++ b/pkgs/development/libraries/gstreamer/rs/default.nix
-@@ -242,6 +242,14 @@ stdenv.mkDerivation rec {
-     runHook postCheck
-   '';
- 
-+  doInstallCheck = (lib.elem "webp" selectedPlugins) && !stdenv.hostPlatform.isStatic &&
-+    stdenv.hostPlatform.parsed.kernel.execFormat == lib.systems.parse.execFormats.elf;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    readelf -a $out/lib/gstreamer-1.0/libgstrswebp.so | grep -F 'Shared library: [libwebpdemux.so'
-+    runHook postInstallCheck
-+  '';
-+
-   passthru.updateScript = nix-update-script {
-     # use numbered releases rather than gstreamer-* releases
-     extraArgs = [ "--version-regex" "([0-9.]+)" ];
+https://github.com/MaaAssistantArknights/MaaAssistantArknights
+
+MaaAssistantArknights is a one-click tool for the daily tasks of Arknights, supporting all clients with about 10k stars on Github and 180k daily users. It only contains cross-platform library and windows client.
+
+https://github.com/MaaAssistantArknights/maa-cli
+
+maa-cli is a simple CLI for MAA.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254916
+base-commit: 3f7b7fa16cfce9768c0f6cbdf88fb4291c3ac633
