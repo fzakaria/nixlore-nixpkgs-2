@@ -1,15 +1,17 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
-Date: Wed, 13 Sep 2023 07:55:33 +0000
-Message-ID: <254798.c1717129891@nixpkgs.nixlore.dev>
-In-Reply-To: <254798@nixpkgs.nixlore.dev>
-References: <254798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ugs: 2.0.18 -> 2.0.20
+Date: Wed, 13 Sep 2023 07:56:05 +0000
+Message-ID: <254835.r1623926243@nixpkgs.nixlore.dev>
+In-Reply-To: <254835@nixpkgs.nixlore.dev>
+References: <254835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1717129891
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254835#pullrequestreview-1623926243
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-darktable: links with libwebp, the libwebp.so is an internal plugin and is not a vendored version.
+Approved.
+
+Reviewed-by: MatthewCroughan <MatthewCroughan@users.noreply.github.com>
