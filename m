@@ -1,27 +1,17 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.mpi-hs*: fix mpich vs openmpi linking
-Date: Wed, 13 Sep 2023 08:32:03 +0000
-Message-ID: <254564.rc1324169116@nixpkgs.nixlore.dev>
-In-Reply-To: <254564.rc1321691265@nixpkgs.nixlore.dev>
-References: <254564@nixpkgs.nixlore.dev> <254564.rc1321691265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: 2.11.11 -> 2.12.15
+Date: Wed, 13 Sep 2023 08:33:18 +0000
+Message-ID: <254906.r1623998237@nixpkgs.nixlore.dev>
+In-Reply-To: <254906@nixpkgs.nixlore.dev>
+References: <254906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254564#discussion_r1324169116
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254906#pullrequestreview-1623998237
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -1329,4 +1329,23 @@ self: super: builtins.intersectAttrs super {
-> [...]
-> +      executableSystemDepends = [ pkgs.mpi ];
-> +      testSystemDepends = with pkgs; [ mpi openssh mpiCheckPhaseHook ];
-> +      extraLibraries = [ pkgs.mpi ];
-> +      configureFlags = [
-> +        "--extra-include-dirs=${pkgs.mpi}/include"
-> +        "--extra-lib-dirs=${pkgs.mpi}/lib"
-> +        "-fopenmpi-debian" # This links against "-lmpi" and also works for MPICH
-> +      ];
+Changes requested.
 
-With the upstream PR merged, do we need a new release on hackage or do we pull in the commits as patches?
+Not OK :  x86_64-darwin and aarch64-darwin hashes must be updated.
