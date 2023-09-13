@@ -1,13 +1,13 @@
-From: "justinlovinger" <justinlovinger@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] starruler2: init at 2022-08-30
-Date: Wed, 13 Sep 2023 19:17:48 +0000
-Message-ID: <242480.rc1324961101@nixpkgs.nixlore.dev>
+Date: Wed, 13 Sep 2023 20:01:22 +0000
+Message-ID: <242480.rc1325018723@nixpkgs.nixlore.dev>
 In-Reply-To: <242480.rc1324861949@nixpkgs.nixlore.dev>
 References: <242480@nixpkgs.nixlore.dev> <242480.rc1324861949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242480#discussion_r1324961101
-X-GitHub-Login: justinlovinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242480#discussion_r1325018723
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      homepage = "https://github.com/OpenSRProject";
 > +      license = with licenses; [mit cc-by-nc-20]; # Art assets are licensed as CC-BY-NC 2.0.
 
-Then MIT would be listed twice. As far as I am aware, the `license` list is not deduplicated.
+`lib.intersectLists`
