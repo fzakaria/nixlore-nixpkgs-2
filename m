@@ -1,17 +1,22 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_treewide:_vendorSha256_=E2=86=92_vendorHash?=
-Date: Wed, 13 Sep 2023 06:47:14 +0000
-Message-ID: <254879.c1717042563@nixpkgs.nixlore.dev>
-In-Reply-To: <254879@nixpkgs.nixlore.dev>
-References: <254879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minify: 2.12.8 -> 2.12.9
+Date: Wed, 13 Sep 2023 06:49:31 +0000
+Message-ID: <254715.rc1324052158@nixpkgs.nixlore.dev>
+In-Reply-To: <254715.rc1322900769@nixpkgs.nixlore.dev>
+References: <254715@nixpkgs.nixlore.dev> <254715.rc1322900769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254879#issuecomment-1717042563
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254715#discussion_r1324052158
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ofborg` is adding the `clean-up` label because this PR is removing a package (or packages), that needs to be addressed.
+> diff --git a/pkgs/development/web/minify/default.nix b/pkgs/development/web/minify/default.nix
+> @@ -46,5 +46,6 @@ buildGoModule rec {
+>      changelog = "https://github.com/tdewolff/minify/releases/tag/v${version}";
+>      license = licenses.mit;
+>      maintainers = with maintainers; [ gaelreyrol ];
+> +    mainProgram = "minify";
 
-Note that `ofborg` will not remove the `clean-up` label automatically, need to remove it manually and make sure `ofborg` doesn't add it again.
+Alright, it's sad those kind of things aren't pushed in a "changelog" to help contributors keep up with packaging guidelines.
