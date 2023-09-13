@@ -1,15 +1,17 @@
-From: "jsoo1" <jsoo1@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildkite-agent: 3.49.0 -> 3.50.3
-Date: Wed, 13 Sep 2023 16:50:07 +0000
-Message-ID: <245927.c1717983091@nixpkgs.nixlore.dev>
-In-Reply-To: <245927@nixpkgs.nixlore.dev>
-References: <245927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] File set combinators base: `lib.fileset.toSource`
+Date: Wed, 13 Sep 2023 21:55:29 +0000
+Message-ID: <245623.c1718367914@nixpkgs.nixlore.dev>
+In-Reply-To: <245623@nixpkgs.nixlore.dev>
+References: <245623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245927#issuecomment-1717983091
-X-GitHub-Login: jsoo1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245623#issuecomment-1718367914
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're welcome!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/easy-source-filtering-with-file-sets/29117/11
