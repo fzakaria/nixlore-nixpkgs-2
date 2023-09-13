@@ -1,44 +1,82 @@
-From: "meatballhat" <meatballhat@users.noreply.github.com>
+From: "Dan Buch" <dan@meatballhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mastodon: generate and read yarn hash from dependencies dir
-Date: Wed, 13 Sep 2023 19:16:00 +0000
-Message-ID: <255009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mastodon: generate and read yarn hash from dependencies dir
+Date: Wed, 13 Sep 2023 19:16:01 +0000
+Message-ID: <255009.patch.3ffce56f46a4@nixpkgs.nixlore.dev>
+In-Reply-To: <255009@nixpkgs.nixlore.dev>
+References: <255009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255009/commits/3ffce56f46a454bf912a6b7043063f734eef8c21
 X-GitHub-Login: meatballhat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-:warning: This is my attempt at picking up the work from #174202 but without the "extra secrets" bits since those are now handled via `extraEnvFiles`. I attempted to incorporate feedback from #174202 comments 🤞🏼
-
-~I'm not convinced that this is actually doing what I want it to do since running the `mastodon.updateScript` when pointing my flake at this branch doesn't appear to be using the altered `update.sh` (???) (see [flake with updates in branch](https://gitlab.com/tootcat/nixos-config/-/merge_requests/38)).~ Feedback/help very much wanted 🙇🏼
-
-cc @ashkitten
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Robert Schütz <github@dotlambda.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255009
-base-commit: 647a8a5b57c49253a56af4a282e98f0c8efaa20d
+ pkgs/servers/mastodon/default.nix   |  5 +++--
+ pkgs/servers/mastodon/update.sh     | 10 ++++++++--
+ pkgs/servers/mastodon/yarn-hash.nix |  1 +
+ 3 files changed, 12 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/servers/mastodon/yarn-hash.nix
+
+diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
+index 1547485a0378..d75e148bf1e3 100644
+--- a/pkgs/servers/mastodon/default.nix
++++ b/pkgs/servers/mastodon/default.nix
+@@ -7,7 +7,8 @@
+ , pname ? "mastodon"
+ , version ? import ./version.nix
+ , srcOverride ? null
+-, dependenciesDir ? ./.  # Should contain gemset.nix, yarn.nix and package.json.
++, dependenciesDir ? ./.  # Expected to contain gemset.nix
++, yarnHash ? import ./yarn-hash.nix
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -43,7 +44,7 @@ stdenv.mkDerivation rec {
+ 
+     yarnOfflineCache = fetchYarnDeps {
+       yarnLock = "${src}/yarn.lock";
+-      sha256 = "sha256-e3rl/WuKXaUdeDEYvo1sSubuIwtBjkbguCYdAijwXOA=";
++      hash = yarnHash;
+     };
+ 
+     nativeBuildInputs = [ fixup_yarn_lock nodejs-slim yarn mastodonGems mastodonGems.wrappedRuby brotli ];
+diff --git a/pkgs/servers/mastodon/update.sh b/pkgs/servers/mastodon/update.sh
+index babc06204851..eafcdd958617 100755
+--- a/pkgs/servers/mastodon/update.sh
++++ b/pkgs/servers/mastodon/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#! nix-shell -i bash -p yarn2nix bundix coreutils diffutils nix-prefetch-github gnused jq
++#! nix-shell -i bash -p bundix coreutils diffutils nix-prefetch-github gnused jq prefetch-yarn-deps
+ set -e
+ 
+ OWNER=mastodon
+@@ -77,7 +77,8 @@ trap cleanup EXIT
+ 
+ echo "Fetching source code $REVISION"
+ JSON=$(nix-prefetch-github "$OWNER" "$REPO" --rev "$REVISION" 2> $WORK_DIR/nix-prefetch-git.out)
+-HASH=$(echo "$JSON" | jq -r .hash)
++HASH="$(echo "$JSON" | jq -r .sha256)"
++HASH="$(nix hash to-sri --type sha256 "$HASH")"
+ 
+ echo "Creating version.nix"
+ echo "\"$VERSION\"" | sed 's/^"v/"/' > version.nix
+@@ -101,3 +102,8 @@ SOURCE_DIR="$(nix-build --no-out-link -E '(import <nixpkgs> {}).callPackage ./so
+ echo "Creating gemset.nix"
+ bundix --lockfile="$SOURCE_DIR/Gemfile.lock" --gemfile="$SOURCE_DIR/Gemfile"
+ echo "" >> gemset.nix  # Create trailing newline to please EditorConfig checks
++
++echo "Creating yarn-hash.nix"
++YARN_HASH="$(prefetch-yarn-deps "$SOURCE_DIR/yarn.lock")"
++YARN_HASH="$(nix hash to-sri --type sha256 "$YARN_HASH")"
++printf '"%s"\n' "$YARN_HASH" > yarn-hash.nix
+diff --git a/pkgs/servers/mastodon/yarn-hash.nix b/pkgs/servers/mastodon/yarn-hash.nix
+new file mode 100644
+index 000000000000..f0e3e8a27af7
+--- /dev/null
++++ b/pkgs/servers/mastodon/yarn-hash.nix
+@@ -0,0 +1 @@
++"sha256-e3rl/WuKXaUdeDEYvo1sSubuIwtBjkbguCYdAijwXOA="
