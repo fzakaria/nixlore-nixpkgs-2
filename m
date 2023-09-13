@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/yubikey-touch-detector: init
-Date: Wed, 13 Sep 2023 13:12:39 +0000
-Message-ID: <254947.c1717611392@nixpkgs.nixlore.dev>
-In-Reply-To: <254947@nixpkgs.nixlore.dev>
-References: <254947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-redis-exporter: 1.53.0 -> 1.54.0
+Date: Wed, 13 Sep 2023 13:12:44 +0000
+Message-ID: <254850.r1624520704@nixpkgs.nixlore.dev>
+In-Reply-To: <254850@nixpkgs.nixlore.dev>
+References: <254850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254947#issuecomment-1717611392
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254850#pullrequestreview-1624520704
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is also a socket unit which should be enabled just FYI.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
