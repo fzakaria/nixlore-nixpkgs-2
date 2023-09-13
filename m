@@ -1,44 +1,34 @@
-From: "agentx3" <agentx3@users.noreply.github.com>
+From: "agentx3" <thepuzzlegang.agent@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/docker: Add module for network
-Date: Wed, 13 Sep 2023 23:39:33 +0000
-Message-ID: <255035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Added agentx3 to maintainers-list.nix
+Date: Wed, 13 Sep 2023 23:39:34 +0000
+Message-ID: <255035.patch.1a5fc2c31455@nixpkgs.nixlore.dev>
+In-Reply-To: <255035@nixpkgs.nixlore.dev>
+References: <255035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255035/commits/1a5fc2c314558b8903c738a490bb8b253cbe5550
 X-GitHub-Login: agentx3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This module supports declaratively creating docker networks and supports
-all the standard arguments that the CLI tool accepts. It uses systemd to
-do this. Networks are also removed upon systemd service stop.
-
-For the test I just ran the docker test, as well as wrote an addition docker-network.nix test.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255035
-base-commit: 4c53e19fd1e55c43768d0fdba4a39dc51664de79
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 876c7531a992..5e19c32d6b34 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -534,6 +534,11 @@
+     githubId = 19290901;
+     name = "Andrew Brooks";
+   };
++  agentx3 = {
++    githubId = 104329992;
++    github ="agentx3";
++    name = "agentx3";
++  };
+   aherrmann = {
+     email = "andreash87@gmx.ch";
+     github = "aherrmann";
