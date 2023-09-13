@@ -1,15 +1,15 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rojo: 7.2.1 -> 7.3.0
-Date: Wed, 13 Sep 2023 07:35:39 +0000
-Message-ID: <254860.closed.1694590539@nixpkgs.nixlore.dev>
-In-Reply-To: <254860@nixpkgs.nixlore.dev>
-References: <254860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] netbird: 0.22.7 -> 0.23.1
+Date: Wed, 13 Sep 2023 07:45:11 +0000
+Message-ID: <254898.c1717115793@nixpkgs.nixlore.dev>
+In-Reply-To: <254898@nixpkgs.nixlore.dev>
+References: <254898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254860
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254898#issuecomment-1717115793
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg build netbird netbird-ui
