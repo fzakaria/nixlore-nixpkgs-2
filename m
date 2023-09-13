@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.markdown2: 2.4.8 -> 2.4.10
-Date: Wed, 13 Sep 2023 11:49:34 +0000
-Message-ID: <254936.c1717476115@nixpkgs.nixlore.dev>
-In-Reply-To: <254936@nixpkgs.nixlore.dev>
-References: <254936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.vispy: 0.13.0 -> 0.14.0
+Date: Wed, 13 Sep 2023 11:50:32 +0000
+Message-ID: <254875.merged.1694605832@nixpkgs.nixlore.dev>
+In-Reply-To: <254875@nixpkgs.nixlore.dev>
+References: <254875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254936#issuecomment-1717476115
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254875
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hbunke if you have time to review.
+Merged into master as bdc60c1efc3a40796d357dc95b72969de645aa19.
