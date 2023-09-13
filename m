@@ -1,30 +1,29 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github/PULL_REQUEST_TEMPLATE.md: add extra referfence to pkgs/README.md
-Date: Wed, 13 Sep 2023 21:57:31 +0000
-Message-ID: <255026.patch.c07d6faeec64@nixpkgs.nixlore.dev>
-In-Reply-To: <255026@nixpkgs.nixlore.dev>
-References: <255026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mastodon: generate and read yarn hash from dependencies dir
+Date: Wed, 13 Sep 2023 21:57:40 +0000
+Message-ID: <255009.rc1325117997@nixpkgs.nixlore.dev>
+In-Reply-To: <255009.patch.3ffce56f46a4@nixpkgs.nixlore.dev>
+References: <255009@nixpkgs.nixlore.dev> <255009.patch.3ffce56f46a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255026/commits/c07d6faeec64087e7942a035490cfd9d9b597494
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255009#discussion_r1325117997
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/PULL_REQUEST_TEMPLATE.md | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
+> @@ -39,11 +40,11 @@ stdenv.mkDerivation rec {
+> [...]
+>      pname = "${pname}-modules";
+> -    inherit src version;
+> +    inherit src version yarnSha256;
+>  
+>      yarnOfflineCache = fetchYarnDeps {
+>        yarnLock = "${src}/yarn.lock";
+> -      sha256 = "sha256-e3rl/WuKXaUdeDEYvo1sSubuIwtBjkbguCYdAijwXOA=";
+> +      sha256 = yarnSha256;
 
-diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-index 4517080bb301..1858b3104293 100644
---- a/.github/PULL_REQUEST_TEMPLATE.md
-+++ b/.github/PULL_REQUEST_TEMPLATE.md
-@@ -27,6 +27,7 @@ For new packages please briefly describe the package or provide a link to its ho
-   - [ ] (Module updates) Added a release notes entry if the change is significant
-   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
- - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-+- [ ] Fits [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md).
- 
- <!--
- To help with the large amounts of pull requests, we would appreciate your
+```suggestion
+      hash = yarnHash;
+```
