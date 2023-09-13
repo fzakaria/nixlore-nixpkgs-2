@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minimal-bootstrap.stage0-posix: support x86_64-linux
-Date: Wed, 13 Sep 2023 04:47:13 +0000
-Message-ID: <232329.c1716938451@nixpkgs.nixlore.dev>
-In-Reply-To: <232329@nixpkgs.nixlore.dev>
-References: <232329@nixpkgs.nixlore.dev>
+Subject: Re: vim: `update.py add` doesn't add the plugins to `generated.nix`
+Date: Wed, 13 Sep 2023 13:33:59 +0000
+Message-ID: <232078.c1717647418@nixpkgs.nixlore.dev>
+In-Reply-To: <232078@nixpkgs.nixlore.dev>
+References: <232078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232329#issuecomment-1716938451
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232078#issuecomment-1717647418
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah sorry I neglected to do the thing I said I would do with this. All good merging it.
+Maybe the update script can evaluate the generated file into a structure (which it then can regenerate the same exact file), and to add a single plugin without updating the rest, it just needs to add to the structure and generate the new file.
+
+Another option is to adopt json, which should be a lot faster to parse (compared to evaluating nix code), but it would require a little more indirection on the nix side
