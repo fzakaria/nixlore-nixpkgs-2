@@ -1,25 +1,30 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] nixos/sudo: Add support for sudo-rs
-Date: Wed, 13 Sep 2023 00:06:02 +0000
-Message-ID: <253876.rc1323780853@nixpkgs.nixlore.dev>
-In-Reply-To: <253876.patch.4729358fa5d9@nixpkgs.nixlore.dev>
-References: <253876@nixpkgs.nixlore.dev> <253876.patch.4729358fa5d9@nixpkgs.nixlore.dev>
+Date: Wed, 13 Sep 2023 00:09:48 +0000
+Message-ID: <253876.rc1323783092@nixpkgs.nixlore.dev>
+In-Reply-To: <253876@nixpkgs.nixlore.dev>
+References: <253876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253876#discussion_r1323780853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253876#discussion_r1323783092
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
-> @@ -582,9 +582,7 @@ def execute(
->  
->          # While sh is bash on NixOS, this is not the case for every distro.
->          # We explicitly call bash here to allow for the driver to boot other distros as well.
-> -        out_command = (
-> -            f"{timeout_str} bash -c {shlex.quote(command)} | (base64 -w 0; echo)\n"
-> -        )
-> +        out_command = f"{timeout_str} bash -c {shlex.quote(command)} 2>/dev/null | (base64 -w 0; echo)\n"
+> diff --git a/nixos/tests/sudo.nix b/nixos/tests/sudo.nix
+> @@ -42,38 +46,70 @@ in
+> [...]
+> +      };
+> +    };
+> +
+>      testScript =
+>        ''
+>          with subtest("users in wheel group should have passwordless sudo"):
+> -            machine.succeed('su - test0 -c "sudo -u root true"')
+> +            machine.succeed('faketty -- su - test0 -c "sudo -u root true"')
 
-@mkg20001 I modified your change *not* to capture `stderr`, to be sure this won't break existing tests (for other modules)
+This is possibly something the test driver should be doing:
+applications using the controlling pty will write directly to the console from which `Machine.execute` expects to read a base64-encoded version of `stdout`, leading to an exception as the data is (likely) not valid base64 anymore.
+
+That said, further changes to the test driver should go in their own PR, IMO, and would involve checking we aren't breaking other NixOS tests.
