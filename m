@@ -1,23 +1,29 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre-web: fix static environ method in tornado
-Date: Wed, 13 Sep 2023 14:02:03 +0000
-Message-ID: <253564.rc1324566231@nixpkgs.nixlore.dev>
-In-Reply-To: <253564.rc1322407951@nixpkgs.nixlore.dev>
-References: <253564@nixpkgs.nixlore.dev> <253564.rc1322407951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos/sudo: Add support for sudo-rs
+Date: Wed, 13 Sep 2023 14:55:10 +0000
+Message-ID: <253876.rc1324652350@nixpkgs.nixlore.dev>
+In-Reply-To: <253876.rc1323780853@nixpkgs.nixlore.dev>
+References: <253876@nixpkgs.nixlore.dev> <253876.rc1323780853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253564#discussion_r1324566231
-X-GitHub-Login: renesat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253876#discussion_r1324652350
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/calibre-web/default.nix b/pkgs/servers/calibre-web/default.nix
-> @@ -63,6 +63,8 @@ python.pkgs.buildPythonApplication rec {
->      # and exit. This is gonna be used to configure calibre-web declaratively, as most of its configuration parameters
->      # are stored in the DB.
->      ./db-migrations.patch
-> +    # environ in tornado.wsgi.WSGIContainer no longer a static method from 6.3 version
-> +    ./static_environ.patch
+> diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
+> @@ -582,9 +582,7 @@ def execute(
+>  
+>          # While sh is bash on NixOS, this is not the case for every distro.
+>          # We explicitly call bash here to allow for the driver to boot other distros as well.
+> -        out_command = (
+> -            f"{timeout_str} bash -c {shlex.quote(command)} | (base64 -w 0; echo)\n"
+> -        )
+> +        out_command = f"{timeout_str} bash -c {shlex.quote(command)} 2>/dev/null | (base64 -w 0; echo)\n"
 
-I agree with @luochen1990. Maybe after new version (https://github.com/janeczku/calibre-web/issues/2886#issuecomment-1717193399) we will remove this patch.
+I don't think it would make sense to capture `stderr` in the same string as `stdout` makes much sense in general, especially since there are no ordering guarantees.
+
+Ideally, `Machine.execute` would return an object with named attributes for `rc`, `stdout`, `stderr`, etc... but that would be API-breaking.  :sweat: 
+
+Plus, I _really_ do not want to mix in reworking the test-driver in this PR.
