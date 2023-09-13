@@ -1,27 +1,15 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] umlet: 15.0.0 -> 15.1.0
-Date: Wed, 13 Sep 2023 19:07:00 +0000
-Message-ID: <225177.rc1324951229@nixpkgs.nixlore.dev>
-In-Reply-To: <225177.rc1324935844@nixpkgs.nixlore.dev>
-References: <225177@nixpkgs.nixlore.dev> <225177.rc1324935844@nixpkgs.nixlore.dev>
+Date: Wed, 13 Sep 2023 21:52:10 +0000
+Message-ID: <225177.merged.1694641930@nixpkgs.nixlore.dev>
+In-Reply-To: <225177@nixpkgs.nixlore.dev>
+References: <225177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225177#discussion_r1324951229
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225177
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/umlet/default.nix b/pkgs/tools/misc/umlet/default.nix
-> @@ -1,16 +1,16 @@
-> [...]
-> -    url = "https://www.umlet.com/umlet_${major}_${minor}/umlet-standalone-${version}.zip";
-> -    sha256 = "sha256-gdvhqYGyrFuQhhrkF26wXb3TQLRCLm59/uSxTPmHdAE=";
-> +    # NOTE: The download URL breaks consistency - sometimes w/ patch versions
-> +    # and sometimes w/o. Furthermore, for 15.1.0 they moved everything to the
-> +    # new /download subfolder.
-> +    # As releases are very rarely, just modify it by hand..
-> +    url = "https://www.umlet.com/download/umlet_15_1/umlet-standalone-15.1.zip";
-> +    sha256 = "sha256-M6oVWbOmPBTygS+TFkY9PWucFfYLD33suNUuWpFLMIo=";
-
-Changed; thanks.
+Merged into master as 671c18a0d401ef7276217f2f78b24d6608e05bd3.
