@@ -1,42 +1,44 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "agentx3" <agentx3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-23.05] curl: apply patch for CVE-2023-38039
-Date: Wed, 13 Sep 2023 23:30:24 +0000
-Message-ID: <254962.c1718441038@nixpkgs.nixlore.dev>
-In-Reply-To: <254962@nixpkgs.nixlore.dev>
-References: <254962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/docker: Add module for network
+Date: Wed, 13 Sep 2023 23:39:33 +0000
+Message-ID: <255035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254962#issuecomment-1718441038
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255035
+X-GitHub-Login: agentx3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built `curl.tests` on aarch64-linux and x86_64-linux and up to `curl` on aarch64-darwin and x86_64-darwin.
+## Description of changes
 
-Couldn't reach `curlFull` on darwin because `openldap` tests fail. Could be a problem with the builder I'm using, not sure.
+This module supports declaratively creating docker networks and supports
+all the standard arguments that the CLI tool accepts. It uses systemd to
+do this. Networks are also removed upon systemd service stop.
 
-```
->>>>> 00:00:03 Starting test000-rootdse for mdb...
-running defines.sh
-Starting slapd on TCP/IP port 9011...
-Using ldapsearch to retrieve the root DSE...
-Waiting 5 seconds for slapd to start...
-Waiting 5 seconds for slapd to start...
-Waiting 5 seconds for slapd to start...
-Waiting 5 seconds for slapd to start...
-Waiting 5 seconds for slapd to start...
-Waiting 5 seconds for slapd to start...
-./scripts/test000-rootdse: line 61: kill: (23329) - No such process
-ldap_sasl_bind(SIMPLE): Can't contact LDAP server (-1)
->>>>> Test failed
->>>>> 00:00:39 Failed   test000-rootdse for mdb after 36 seconds
-(exit 255)
-make[2]: *** [Makefile:320: mdb-yes] Error 255
-make[2]: Leaving directory '/private/tmp/nix-build-openldap-2.6.4.drv-0/openldap-2.6.4/tests'
-make[1]: *** [Makefile:287: test] Error 2
-make[1]: Leaving directory '/private/tmp/nix-build-openldap-2.6.4.drv-0/openldap-2.6.4/tests'
-make: *** [Makefile:298: test] Error 2
-```
+For the test I just ran the docker test, as well as wrote an addition docker-network.nix test.
 
-Can repro on release-23.05, but hydra apparently can build it.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255035
+base-commit: 4c53e19fd1e55c43768d0fdba4a39dc51664de79
