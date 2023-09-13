@@ -1,25 +1,34 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "PuercoPop" <PuercoPop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_treewide:_vendorSha256_=E2=86=92_vendorHash?=
-Date: Wed, 13 Sep 2023 04:40:35 +0000
-Message-ID: <254879.rc1323960484@nixpkgs.nixlore.dev>
-In-Reply-To: <254879.rc1323956841@nixpkgs.nixlore.dev>
-References: <254879@nixpkgs.nixlore.dev> <254879.rc1323956841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby-modules: Allow the user to specify files the Gemfile depends on
+Date: Wed, 13 Sep 2023 04:43:40 +0000
+Message-ID: <254658.c1716936157@nixpkgs.nixlore.dev>
+In-Reply-To: <254658@nixpkgs.nixlore.dev>
+References: <254658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254879#discussion_r1323960484
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254658#issuecomment-1716936157
+X-GitHub-Login: PuercoPop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/archiver/default.nix b/pkgs/applications/misc/archiver/default.nix
-> @@ -14,7 +14,7 @@ buildGoModule rec {
->      sha256 = "1py186hfy4p69wghqmbsyi1r3xvw1nyl55pz8f97a5qhmwxb3mwp";
->    };
->  
-> -  vendorSha256 = "1y4v95z1ga111g3kdv5wvyikwifl25f36firf1i916rxli6f6g5i";
-> +  vendorHash = "1y4v95z1ga111g3kdv5wvyikwifl25f36firf1i916rxli6f6g5i";
+Surprisingly when I do that no file is copied. I would expect at least something to be copied or an error be thrown if the file is not found :thinking: 
 
-Managed to corrupt my .git, though detected all this cases with:
+```nix
+  gems = pkgs.bundlerEnv {
+    name = "gems";
+    inherit ruby;
+    gemfile = ./Gemfile;
+    lockfile = ./Gemfile.lock;
+    gemset = ./gemset.nix;
+    extraConfigPaths = [ "${./.}/.ruby-version" ];
+  };
+```
 
-`git show HEAD | rg vendorHash | rg -v "(null|sha256)"`
+````
+[nix-shell:~/src/nixpkgs-181693]$ head $(which rackup) | grep 'BUNDLE_GEMFILE'
+ENV["BUNDLE_GEMFILE"] = "/nix/store/zmwjf7yjdjfvv6z446173lfkhk1j2z7f-gemfile-and-lockfile/Gemfile"
+
+[nix-shell:~/src/nixpkgs-181693]$ ls /nix/store/zmwjf7yjdjfvv6z446173lfkhk1j2z7f-gemfile-and-lockfile/
+Gemfile  Gemfile.lock
+```
