@@ -1,17 +1,17 @@
-From: "Abdiramen" <Abdiramen@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bun: 1.0.0 -> 1.0.1
-Date: Wed, 13 Sep 2023 14:52:09 +0000
-Message-ID: <254873.c1717789814@nixpkgs.nixlore.dev>
-In-Reply-To: <254873@nixpkgs.nixlore.dev>
-References: <254873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstfmt: 0.2.3 -> 0.2.4
+Date: Wed, 13 Sep 2023 14:55:29 +0000
+Message-ID: <254948.r1624773817@nixpkgs.nixlore.dev>
+In-Reply-To: <254948@nixpkgs.nixlore.dev>
+References: <254948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254873#issuecomment-1717789814
-X-GitHub-Login: Abdiramen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254948#pullrequestreview-1624773817
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> got the correct hashes :) please be sure to collapse into 1 commit!
+Approved.
 
-Thanks Colton!
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
