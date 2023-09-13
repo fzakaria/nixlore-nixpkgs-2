@@ -1,21 +1,19 @@
-From: "mibmo" <mibmo@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nitrokey-app2: init at 2.1.2
-Date: Wed, 13 Sep 2023 16:25:28 +0000
-Message-ID: <254924.c1717949452@nixpkgs.nixlore.dev>
-In-Reply-To: <254924@nixpkgs.nixlore.dev>
-References: <254924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Linux kernel updates 2023-09-13
+Date: Wed, 13 Sep 2023 16:28:29 +0000
+Message-ID: <254977.r1624973727@nixpkgs.nixlore.dev>
+In-Reply-To: <254977@nixpkgs.nixlore.dev>
+References: <254977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254924#issuecomment-1717949452
-X-GitHub-Login: mibmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254977#pullrequestreview-1624973727
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm still waiting on any kind of action (that is, review or merge) on my PR but as I still use my Nitrokey 3 and intend to do so for the foreseeable future I'm still committed to keep the package (and PR as long as it takes) up to date.
+Approved.
 
-Alright, well that's good to hear! :) I've added a suggestion but in general lgtm; from my perspective we can merge your PR.
+Diff LGTM. Double checked to see if all the hashes are updated.
 
-> I'm not sure why you'd need pynitrokey to be packaged differently
-
-I had it building using the packaged `pynitrokey` too so I've no idea why I was told to package it differently, but I suppose it's only a good thing if there's one less derivation to maintain. I don't think we have to go through the rigamarole of having both the application and package version.
+Reviewed-by: K900 <K900@users.noreply.github.com>
