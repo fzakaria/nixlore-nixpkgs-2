@@ -1,15 +1,15 @@
-From: "Thesola10" <Thesola10@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross-compiling to Darwin with llvmPackages_15 causes infinite recursion on cctools
-Date: Tue, 12 Sep 2023 17:13:39 +0000
-Message-ID: <219866.closed.1694538819@nixpkgs.nixlore.dev>
-In-Reply-To: <219866@nixpkgs.nixlore.dev>
-References: <219866@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: nodePackages.prettierd
+Date: Wed, 13 Sep 2023 07:44:59 +0000
+Message-ID: <219761.c1717115535@nixpkgs.nixlore.dev>
+In-Reply-To: <219761@nixpkgs.nixlore.dev>
+References: <219761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219866
-X-GitHub-Login: Thesola10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219761#issuecomment-1717115535
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm confused. I thought this prettierd has been added in https://github.com/NixOS/nixpkgs/pull/241339 but you are talking about repackaging it with buildNpmPackage which requires upsteam changes? Am I miss something?
