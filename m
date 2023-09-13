@@ -1,40 +1,15 @@
-From: "Henri Rosten" <henri.rosten@unikie.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/31] xterm: 379 -> 384
-Date: Wed, 13 Sep 2023 17:40:37 +0000
-Message-ID: <254997.patch.35a7f55009ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/31] Merge release-23.05 into staging-next-23.05
+Date: Wed, 13 Sep 2023 17:40:38 +0000
+Message-ID: <254997.patch.4690783829f0@nixpkgs.nixlore.dev>
 In-Reply-To: <254997@nixpkgs.nixlore.dev>
 References: <254997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254997/commits/35a7f55009ea52ca988ac1a43a9e85b181ba6375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254997/commits/4690783829f0696fe5ca7b7b74da474e2a748646
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Henri Rosten <henri.rosten@unikie.com>
----
- pkgs/applications/terminal-emulators/xterm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/terminal-emulators/xterm/default.nix b/pkgs/applications/terminal-emulators/xterm/default.nix
-index 78c64e9ca3c3..6179c1719d33 100644
---- a/pkgs/applications/terminal-emulators/xterm/default.nix
-+++ b/pkgs/applications/terminal-emulators/xterm/default.nix
-@@ -4,14 +4,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xterm";
--  version = "379";
-+  version = "384";
- 
-   src = fetchurl {
-     urls = [
-       "ftp://ftp.invisible-island.net/xterm/${pname}-${version}.tgz"
-       "https://invisible-mirror.net/archives/xterm/${pname}-${version}.tgz"
-     ];
--    hash = "sha256-p93ydO6EuX+xKDZ1AJ1Tyi0CoP/VzlpRGNr8NiPrsxA=";
-+    hash = "sha256-Me+HB0DOrgIMPEtKlgHH9Hv9RmcsGq8tITpWXWTLw3M=";
-   };
- 
-   strictDeps = true;
+[nixlore: commit 4690783829f0696fe5ca7b7b74da474e2a748646 is a merge and has no patch of its own.]
