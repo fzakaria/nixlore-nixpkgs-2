@@ -1,55 +1,42 @@
-From: "PuercoPop" <PuercoPop@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby-modules: Allow the user to specify files the Gemfile depends on
-Date: Wed, 13 Sep 2023 04:14:07 +0000
-Message-ID: <254658.c1716914812@nixpkgs.nixlore.dev>
-In-Reply-To: <254658@nixpkgs.nixlore.dev>
-References: <254658@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_treewide:_vendorSha256_=E2=86=92_vendorHash?=
+Date: Wed, 13 Sep 2023 04:16:41 +0000
+Message-ID: <254879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254658#issuecomment-1716914812
-X-GitHub-Login: PuercoPop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254879
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Given .ruby-version is pretty common, what if we make bundlerEnv generate that file based on ruby.version that's passed to bundlerEnv ?
+## Description of changes
 
-I don't think it is a good idea to unconditionally do work that is only needed for some configurations. 
+From this review: https://github.com/NixOS/nixpkgs/pull/254853#pullrequestreview-1623507375
 
-As an update, @marsam pointed out to me that extraConfigPaths is meant for this purpose, ie. for copying files that the Gemfile depends on into the gemfile-and-lockfile so that the Gemfile can see them. It is used by [GitLab package] to copy vendored gems. The problem that I encounter when trying to use it is that because I want to copy a file, if I add the file to the store the file gets copied with its hash as a prefix. If I make the following changes to use the extraConfigPaths
+Should be a 0 rebuild change and help along the migration from sha256 to hash
 
-```patch
-modified   shell.nix
-@@ -11,13 +11,14 @@
- }:
- let
-   ruby = pkgs.ruby_3_2;
-+  ruby-version = builtins.path {  name = ".ruby-version "; path = ./.ruby-version; };
-   gems = pkgs.bundlerEnv {
-     name = "gems";
-     inherit ruby;
-     gemfile = ./Gemfile;
-     lockfile = ./Gemfile.lock;
-     gemset = ./gemset.nix;
--    gemfileExtraFiles = [ ./.ruby-version ];
-+    extraConfigPaths = [ ruby-version ];
-   };
- in
- pkgs.mkShell {
-```
+## Things done
 
-the file gets copied as `fgy75d7ylhrqr8ynwaqj6l8jx74pm6xg-.ruby-version` instead of .ruby-version. Can you think of a way around it?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```shell
-cd ~/src/nixpkgs-181693
-$ grep BUNDLE_GEMFILE /nix/store/faa61v9799pa0kgh5k1k09ymfldlk8h7-gems/bin/rackup
-ENV["BUNDLE_GEMFILE"] = "/nix/store/n21j49kkn95fr5dwd3k8pkpv28z8hjf3-gemfile-and-lockfile/Gemfile"
-cd ~/src/nixpkgs-181693
-$ ls /nix/store/n21j49kkn95fr5dwd3k8pkpv28z8hjf3-gemfile-and-lockfile/
-fgy75d7ylhrqr8ynwaqj6l8jx74pm6xg-.ruby-version  Gemfile  Gemfile.lock
-cd ~/src/nixpkgs-181693
-```
-
-In light of the existance of extraConfigPaths, it seems that I should close this PR and when I figure how to use it for my use case open a new PR updating the documentation?
-
-[GitLab package]: https://github.com/NixOS/nixpkgs/blob/acc0ac92ee3a350d16d41450cf63f3e6106e1938/pkgs/applications/version-management/gitlab/default.nix#L44
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254879
+base-commit: 2f624d799c9cab07984898ab3c791615403d3f69
