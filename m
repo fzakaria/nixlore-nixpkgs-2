@@ -1,19 +1,40 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-rs: check that system libwebp was linked
-Date: Wed, 13 Sep 2023 15:41:14 +0000
-Message-ID: <254915.c1717880397@nixpkgs.nixlore.dev>
-In-Reply-To: <254915@nixpkgs.nixlore.dev>
-References: <254915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flutter: remove myself from maintainers
+Date: Wed, 13 Sep 2023 15:43:56 +0000
+Message-ID: <254974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254915#issuecomment-1717880397
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254974
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The idea behind this looks fine to me, but I'll give it a more thorough review late today. Thank you!
+I don't have the time to be a maintainer anymore.
 
-It kinda sucks libwebp-sys2 doesn't even bother trying `pkg-config` when on cross before deciding to just statically build their vendored libwebp... (since it _would_ theoretically just work fine for us)
+## Description of changes
 
-Edit: Wait wouldn't this fail for cross build/host pairs where `stdenv.buildPlatform.canExecute stdenv.hostPlatform` (e.g. `x86_64`->`i686`)?
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254974
+base-commit: aaed2a972e59b9286d33e6b2abe95342c8d1e8f6
