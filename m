@@ -1,44 +1,55 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] joplin-desktop: 2.11.11 -> 2.12.16
-Date: Wed, 13 Sep 2023 11:02:32 +0000
-Message-ID: <254930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] joplin-desktop: 2.11.11 -> 2.12.16
+Date: Wed, 13 Sep 2023 11:02:33 +0000
+Message-ID: <254930.patch.02300abc7e64@nixpkgs.nixlore.dev>
+In-Reply-To: <254930@nixpkgs.nixlore.dev>
+References: <254930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254930/commits/02300abc7e64a176fe566129f561dcb747c94334
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Supersedes #254906
-
-Joplin only recently added ARM builds, they don't have universal builds
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @HugoReeves @QJoly
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254930
-base-commit: cf67280ee470cda0ee969a1fc009d3ee767a527e
+ .../applications/misc/joplin-desktop/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
+index fb4e484dc572..7f783eb371ec 100644
+--- a/pkgs/applications/misc/joplin-desktop/default.nix
++++ b/pkgs/applications/misc/joplin-desktop/default.nix
+@@ -2,24 +2,24 @@
+ 
+ let
+   pname = "joplin-desktop";
+-  version = "2.11.11";
++  version = "2.12.16";
+   name = "${pname}-${version}";
+ 
+   inherit (stdenv.hostPlatform) system;
+   throwSystem = throw "Unsupported system: ${system}";
+ 
+   suffix = {
+-    x86_64-linux = "AppImage";
+-    x86_64-darwin = "dmg";
+-    aarch64-darwin = "dmg";
++    x86_64-linux = ".AppImage";
++    x86_64-darwin = ".dmg";
++    aarch64-darwin = "-arm64.dmg";
+   }.${system} or throwSystem;
+ 
+   src = fetchurl {
+-    url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}.${suffix}";
++    url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}${suffix}";
+     sha256 = {
+-      x86_64-linux = "sha256-r64+y+LfMrJnUdabVdak5+LQB50YLOuMXftlZ4s3C/w=";
+-      x86_64-darwin = "sha256-/dvaYHa7PT6FA63kmtjrErJZI9O+hIlKvHnf5RnfeZg=";
+-      aarch64-darwin = "sha256-/dvaYHa7PT6FA63kmtjrErJZI9O+hIlKvHnf5RnfeZg=";
++      x86_64-linux = "sha256-9ib8lymmSINqC0oXUxkKcpKfPh7qmU3YytU1/4aKMLg=";
++      x86_64-darwin = "sha256-vWc5yx3i5Ru8vrQbrTQwr43ZMBzOAb9254cxTHg6A/Q=";
++      aarch64-darwin = "sha256-dhwPqT+zfBYOVUV5JprPfgrSJR2ZNsC3LJmRHGJVM4k=";
+     }.${system} or throwSystem;
+   };
+ 
