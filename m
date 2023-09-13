@@ -1,15 +1,15 @@
-From: "cdmistman" <cdmistman@users.noreply.github.com>
+From: "PuercoPop" <PuercoPop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bun: 1.0.0 -> 1.0.1
-Date: Wed, 13 Sep 2023 13:50:33 +0000
-Message-ID: <254873.r1624603612@nixpkgs.nixlore.dev>
-In-Reply-To: <254873@nixpkgs.nixlore.dev>
-References: <254873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby-modules: Allow the user to specify files the Gemfile depends on
+Date: Wed, 13 Sep 2023 13:53:03 +0000
+Message-ID: <254658.closed.1694613183@nixpkgs.nixlore.dev>
+In-Reply-To: <254658@nixpkgs.nixlore.dev>
+References: <254658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254873#pullrequestreview-1624603612
-X-GitHub-Login: cdmistman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254658
+X-GitHub-Login: PuercoPop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-got the correct hashes :) please be sure to collapse into 1 commit!
+Closed without merging.
