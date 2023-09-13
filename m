@@ -1,19 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yabai: 5.0.7 -> 5.0.8
-Date: Wed, 13 Sep 2023 22:51:48 +0000
-Message-ID: <255030.c1718413180@nixpkgs.nixlore.dev>
-In-Reply-To: <255030@nixpkgs.nixlore.dev>
-References: <255030@nixpkgs.nixlore.dev>
+Subject: Re: trace: warning: mdadm: Neither MAILADDR nor PROGRAM has been set. This will cause the `mdmon` service to crash.
+Date: Wed, 13 Sep 2023 22:54:22 +0000
+Message-ID: <254807.c1718415426@nixpkgs.nixlore.dev>
+In-Reply-To: <254807@nixpkgs.nixlore.dev>
+References: <254807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255030#issuecomment-1718413180
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254807#issuecomment-1718415426
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 255030` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- yabai
+https://discourse.nixos.org/t/dict-offline-version/33004/2
