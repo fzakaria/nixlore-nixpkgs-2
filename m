@@ -1,15 +1,26 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.checkdmarc: 4.8.0 -> 4.8.4
-Date: Wed, 13 Sep 2023 23:23:19 +0000
-Message-ID: <255015.c1718436466@nixpkgs.nixlore.dev>
-In-Reply-To: <255015@nixpkgs.nixlore.dev>
-References: <255015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pysensibo: 1.0.33 -> 1.0.35
+Date: Wed, 13 Sep 2023 23:25:33 +0000
+Message-ID: <255018.c1718437865@nixpkgs.nixlore.dev>
+In-Reply-To: <255018@nixpkgs.nixlore.dev>
+References: <255018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255015#issuecomment-1718436466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255018#issuecomment-1718437865
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/domainaware/checkdmarc/compare/d0364ceef3cfd41052273913369e3831cb6fe4fd...4.8.4
+Result of `nixpkgs-review pr 255018` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant-component-tests.sensibo
+
+  4 packages built:
+
+- python310Packages.pysensibo
+- python310Packages.pysensibo.dist
+- python311Packages.pysensibo
+- python311Packages.pysensibo.dist
