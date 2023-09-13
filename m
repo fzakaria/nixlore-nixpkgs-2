@@ -1,17 +1,24 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "simoneruffini" <simoneruffini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] systemd: 253.5 -> 254.3
-Date: Wed, 13 Sep 2023 10:32:06 +0000
-Message-ID: <243242.r1624226300@nixpkgs.nixlore.dev>
-In-Reply-To: <243242@nixpkgs.nixlore.dev>
-References: <243242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bootcommander: init at 1.17.00, libopenblt: init at 1.17.00
+Date: Wed, 13 Sep 2023 12:14:36 +0000
+Message-ID: <243137.rc1324420371@nixpkgs.nixlore.dev>
+In-Reply-To: <243137.rc1271607655@nixpkgs.nixlore.dev>
+References: <243137@nixpkgs.nixlore.dev> <243137.rc1271607655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243242#pullrequestreview-1624226300
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243137#discussion_r1324420371
+X-GitHub-Login: simoneruffini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/embedded/bootcommander/default.nix b/pkgs/development/embedded/bootcommander/default.nix
+> @@ -0,0 +1,32 @@
+> +{ lib, stdenv, fetchgit, cmake, libopenblt }:
+> +
+> +stdenv.mkDerivation rec {
+> +
+> +  pname = "bootcommander";
+> +  version = "011500";
 
-Reviewed-by: arianvp <arianvp@users.noreply.github.com>
+Is this really necessary? Since we already know that it will break and the value by itself is not very usefull because the software has a different version, can't we keep it simple like this? Moreover will automatic updates handled by ryantm support this?
