@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] php: add new Composer builder
-Date: Wed, 13 Sep 2023 13:03:43 +0000
-Message-ID: <248184.rc1324481665@nixpkgs.nixlore.dev>
-In-Reply-To: <248184.patch.1173a34d151b@nixpkgs.nixlore.dev>
-References: <248184@nixpkgs.nixlore.dev> <248184.patch.1173a34d151b@nixpkgs.nixlore.dev>
+Date: Wed, 13 Sep 2023 13:04:35 +0000
+Message-ID: <248184.rc1324483724@nixpkgs.nixlore.dev>
+In-Reply-To: <248184.rc1324481665@nixpkgs.nixlore.dev>
+References: <248184@nixpkgs.nixlore.dev> <248184.rc1324481665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248184#discussion_r1324481665
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248184#discussion_r1324483724
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = lib.licenses.mit;
 > +    maintainers = lib.teams.php.members;
 
-This is the last example where it's not obvious to me if it existed before?
+This was existing before, @etu just moved the file.
