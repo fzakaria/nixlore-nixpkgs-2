@@ -1,25 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: minimal documentation of supported platforms
-Date: Wed, 13 Sep 2023 08:33:28 +0000
-Message-ID: <254741.rc1324170887@nixpkgs.nixlore.dev>
-In-Reply-To: <254741.rc1323679237@nixpkgs.nixlore.dev>
-References: <254741@nixpkgs.nixlore.dev> <254741.rc1323679237@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
+Date: Wed, 13 Sep 2023 08:36:02 +0000
+Message-ID: <254798.c1717190404@nixpkgs.nixlore.dev>
+In-Reply-To: <254798@nixpkgs.nixlore.dev>
+References: <254798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254741#discussion_r1324170887
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1717190404
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/manual.md.in b/doc/manual.md.in
-> @@ -13,3 +13,7 @@ builders.md
->  development.md
->  contributing.md
->  ```
-> +
-> +```{=include=} appendix
-> +platform-support.appendix.md
-> +```
-
-Maybe have a short description in the main body, and copy the tier definitions into appendix?
+...unless the application has enabled the libwebp-sys2 'static' feature, then it will skip looking for the system one and build its own 🙃
