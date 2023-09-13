@@ -1,22 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Linux kernel updates 2023-09-13
-Date: Wed, 13 Sep 2023 16:39:04 +0000
-Message-ID: <254977.c1717968333@nixpkgs.nixlore.dev>
-In-Reply-To: <254977@nixpkgs.nixlore.dev>
-References: <254977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird*: 115.2.0 -> 115.2.1
+Date: Wed, 13 Sep 2023 16:42:19 +0000
+Message-ID: <254705.c1717972778@nixpkgs.nixlore.dev>
+In-Reply-To: <254705@nixpkgs.nixlore.dev>
+References: <254705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254977#issuecomment-1717968333
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254705#issuecomment-1717972778
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Small nitpick regarding the merge request title, normally the date is used to refer to all updates up to a given date.
-> 
-> Previous two examples:
-> 
-> * [Linux kernel updates 2023-09-06 #253991](https://github.com/NixOS/nixpkgs/pull/253991)
-> * [Kernel updates for 2023-09-02 #252898](https://github.com/NixOS/nixpkgs/pull/252898)
+Thunderbird is on a policy where everything gets backported.  Very often the updates get security fixes, though typically they're less practically relevant than for corresponding Firefox version.
 
-Fixed!
+But I'm surprised that you ask on patch-version bump.  PR #254215 was major thunderbird upgrade in 23.05 &ndash; but it's again similar reasoning.  The 102.x versions no longer receive updates and start accumulating known vulnerabilities.
