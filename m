@@ -1,111 +1,111 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] lib.fileset.unions: init
-Date: Wed, 13 Sep 2023 21:42:35 +0000
-Message-ID: <255025.patch.bd52895222b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] lib.fileset: Create tests for union and unions
+Date: Wed, 13 Sep 2023 21:42:36 +0000
+Message-ID: <255025.patch.f78d65067fe0@nixpkgs.nixlore.dev>
 In-Reply-To: <255025@nixpkgs.nixlore.dev>
 References: <255025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255025/commits/bd52895222b90c6dc75b081cb8f263e6bfbd1bf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255025/commits/f78d65067fe0a9ccd97ba901449ac948dcd07f94
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/fileset/default.nix | 65 +++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 65 insertions(+)
+ lib/fileset/tests.sh | 82 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
 
-diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
-index d04a653bd91b..1bda8ef789a4 100644
---- a/lib/fileset/default.nix
-+++ b/lib/fileset/default.nix
-@@ -9,11 +9,16 @@ let
-     ;
+diff --git a/lib/fileset/tests.sh b/lib/fileset/tests.sh
+index 5bd798ae7942..d4a175acf6c7 100755
+--- a/lib/fileset/tests.sh
++++ b/lib/fileset/tests.sh
+@@ -361,6 +361,88 @@ expectEqual '_toSourceFilter (_create /. null) "/foo" ""' 'false'
+ expectEqual '_toSourceFilter (_create /. { foo = "regular"; }) "/foo" ""' 'true'
+ expectEqual '_toSourceFilter (_create /. { foo = null; }) "/foo" ""' 'false'
  
-   inherit (builtins)
-+    isList
-     isPath
-     pathExists
-     typeOf
-     ;
++
++## lib.fileset.union, lib.fileset.unions
++
++
++# Different filesystem roots in root and fileset are not supported
++mkdir -p {foo,bar}/mock-root
++expectFailure 'with ((import <nixpkgs/lib>).extend (import <nixpkgs/lib/fileset/mock-splitRoot.nix>)).fileset;
++  toSource { root = ./.; fileset = union ./foo/mock-root ./bar/mock-root; }
++' 'lib.fileset.union: Filesystem roots are not the same:
++\s*first argument: root "'"$work"'/foo/mock-root"
++\s*second argument: root "'"$work"'/bar/mock-root"
++\s*Different roots are not supported.'
++
++expectFailure 'with ((import <nixpkgs/lib>).extend (import <nixpkgs/lib/fileset/mock-splitRoot.nix>)).fileset;
++  toSource { root = ./.; fileset = unions [ ./foo/mock-root ./bar/mock-root ]; }
++' 'lib.fileset.unions: Filesystem roots are not the same:
++\s*element 0 of the argument: root "'"$work"'/foo/mock-root"
++\s*element 1 of the argument: root "'"$work"'/bar/mock-root"
++\s*Different roots are not supported.'
++rm -rf *
++
++# Coercion errors show the correct context
++expectFailure 'toSource { root = ./.; fileset = union ./a ./.; }' 'lib.fileset.union: first argument '"$work"'/a does not exist.'
++expectFailure 'toSource { root = ./.; fileset = union ./. ./b; }' 'lib.fileset.union: second argument '"$work"'/b does not exist.'
++expectFailure 'toSource { root = ./.; fileset = unions [ ./a ./. ]; }' 'lib.fileset.unions: element 0 of the argument '"$work"'/a does not exist.'
++expectFailure 'toSource { root = ./.; fileset = unions [ ./. ./b ]; }' 'lib.fileset.unions: element 1 of the argument '"$work"'/b does not exist.'
++
++# unions needs a list with at least 1 element
++expectFailure 'toSource { root = ./.; fileset = unions null; }' 'lib.fileset.unions: Expected argument to be a list, but got a null.'
++expectFailure 'toSource { root = ./.; fileset = unions [ ]; }' 'lib.fileset.unions: Expected argument to be a list with at least one element, but it contains no elements.'
++
++# The tree of later arguments should not be evaluated if a former argument already includes all files
++tree=()
++checkFileset 'union ./. (_create ./. (abort "This should not be used!"))'
++checkFileset 'unions [ ./. (_create ./. (abort "This should not be used!")) ]'
++
++# union doesn't include files that weren't specified
++tree=(
++    [x]=1
++    [y]=1
++    [z]=0
++)
++checkFileset 'union ./x ./y'
++checkFileset 'unions [ ./x ./y ]'
++
++# Also for directories
++tree=(
++    [x/a]=1
++    [x/b]=1
++    [y/a]=1
++    [y/b]=1
++    [z/a]=0
++    [z/b]=0
++)
++checkFileset 'union ./x ./y'
++checkFileset 'unions [ ./x ./y ]'
++
++# And for very specific paths
++tree=(
++    [x/a]=1
++    [x/b]=0
++    [y/a]=0
++    [y/b]=1
++    [z/a]=0
++    [z/b]=0
++)
++checkFileset 'union ./x/a ./y/b'
++checkFileset 'unions [ ./x/a ./y/b ]'
++
++# unions or chained union's can include more paths
++tree=(
++    [x/a]=1
++    [x/b]=1
++    [y/a]=1
++    [y/b]=0
++    [z/a]=0
++    [z/b]=1
++)
++checkFileset 'unions [ ./x/a ./x/b ./y/a ./z/b ]'
++checkFileset 'union (union ./x/a ./x/b) (union ./y/a ./z/b)'
++checkFileset 'union (union (union ./x/a ./x/b) ./y/a) ./z/b'
++
+ # TODO: Once we have combinators and a property testing library, derive property tests from https://en.wikipedia.org/wiki/Algebra_of_sets
  
-+  inherit (lib.lists)
-+    imap0
-+    ;
-+
-   inherit (lib.path)
-     hasPrefix
-     splitRoot
-@@ -135,6 +140,8 @@ The only way to change which files get added to the store is by changing the `fi
- 
-   /*
-     The file set containing all files that are in either of two given file sets.
-+    This is the same as [`unions`](#function-library-lib.fileset.unions),
-+    but takes just two file sets instead of a list.
-     See also [Union (set theory)](https://en.wikipedia.org/wiki/Union_(set_theory)).
- 
-     The given file sets are evaluated as lazily as possible,
-@@ -175,4 +182,62 @@ The only way to change which files get added to the store is by changing the `fi
-     in
-     _unionMany filesets;
- 
-+  /*
-+    The file set containing all files that are in any of the given file sets.
-+    This is the same as [`union`](#function-library-lib.fileset.unions),
-+    but takes a list of file sets instead of just two.
-+    See also [Union (set theory)](https://en.wikipedia.org/wiki/Union_(set_theory)).
-+
-+    The given file sets are evaluated as lazily as possible,
-+    with earlier elements being evaluated first if needed.
-+
-+    Type:
-+      unions :: [ FileSet ] -> FileSet
-+
-+    Example:
-+      # Create a file set containing selected files
-+      unions [
-+        # Include the single file `Makefile` in the current directory
-+        # This errors if the file doesn't exist
-+        ./Makefile
-+
-+        # Recursively include all files in the `src/code` directory
-+        # If this directory is empty this has no effect
-+        ./src/code
-+
-+        # Include the files `run.sh` and `unit.c` from the `tests` directory
-+        ./tests/run.sh
-+        ./tests/unit.c
-+
-+        # Include the `LICENSE` file from the parent directory
-+        ../LICENSE
-+      ]
-+  */
-+  unions =
-+    # A list of file sets.
-+    # Must contain at least 1 element.
-+    # The elements can also be paths,
-+    # which get [implicitly coerced to file sets](#sec-fileset-path-coercion).
-+    filesets:
-+    let
-+      # We cannot rename matched attribute arguments, so let's work around it with an extra `let in` statement
-+      maybeFilesets = filesets;
-+    in
-+    let
-+      # Annotate the elements with context, used by _coerceMany for better errors
-+      annotated = imap0 (i: el: {
-+        context = "element ${toString i} of the argument";
-+        value = el;
-+      }) maybeFilesets;
-+
-+      filesets = _coerceMany "lib.fileset.unions" annotated;
-+    in
-+    if ! isList maybeFilesets then
-+      throw "lib.fileset.unions: Expected argument to be a list, but got a ${typeOf maybeFilesets}."
-+    else if maybeFilesets == [ ] then
-+      # TODO: This could be supported, but requires an extra internal representation for the empty file set
-+      throw "lib.fileset.unions: Expected argument to be a list with at least one element, but it contains no elements."
-+    else
-+      _unionMany filesets;
-+
- }
+ echo >&2 tests ok
