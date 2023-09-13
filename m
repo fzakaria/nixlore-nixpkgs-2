@@ -1,53 +1,39 @@
-From: "Yaya" <github@uwu.is>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-{desktop,web}: 1.11.40 -> 1.11.42
-Date: Wed, 13 Sep 2023 14:49:07 +0000
-Message-ID: <254966.patch.a472124e1346@nixpkgs.nixlore.dev>
-In-Reply-To: <254966@nixpkgs.nixlore.dev>
-References: <254966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Replace `sha256` with `hash` in documentation and `all-packages.nix`
+Date: Wed, 13 Sep 2023 14:49:52 +0000
+Message-ID: <254967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254966/commits/a472124e13463cd33ef48a65d1832194bdca3a6d
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254967
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vector-im/element-desktop/releases/tag/v1.11.42
-https://github.com/vector-im/element-web/releases/tag/v1.11.42
----
- .../networking/instant-messengers/element/pin.nix      | 10 +++++-----
- pkgs/top-level/all-packages.nix                        |  2 +-
- 2 files changed, 6 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
-index ab6178bbf905..94c35d687c2e 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.nix
-@@ -1,9 +1,9 @@
- {
--  "version" = "1.11.40";
-+  "version" = "1.11.42";
-   "hashes" = {
--    "desktopSrcHash" = "sha256-GbmRhdTcbwhDnFv0ljaf3SfoRmuw+zqcetKfCrnxwZ8=";
--    "desktopYarnHash" = "0w8m318gqm5s2ws9l314l3pm6d6biqp1h58v35zisz2j777kcp76";
--    "webSrcHash" = "sha256-TCK3MqKodeIt6Nh1+QK2v6DgC1PHrcKljsN2hHMwHe4=";
--    "webYarnHash" = "0lx42rz9s6ssdp5d31y5pcaigbs290mn1mnpknbcfdygw0pra897";
-+    "desktopSrcHash" = "sha256-0zXvRE3hCGgM93RrJIUnE25k95LbavhNRxtpR6zeTjE=";
-+    "desktopYarnHash" = "0y59610i3jamvk6wh04i39ka9jhdg869wa5qbq38nxckmhjk6wf3";
-+    "webSrcHash" = "sha256-jfV4s76J36woooYXpcU4DBvih3NGlhdxWWKmQmBWrFY=";
-+    "webYarnHash" = "0qvvhbj5mrrry2zcslz5n3pv4bpmdr5vsv446fm4cfvrj4awbz06";
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e0141b8abb63..466a03233f29 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5216,7 +5216,7 @@ with pkgs;
- 
-   element-desktop = callPackage ../applications/networking/instant-messengers/element/element-desktop.nix {
-     inherit (darwin.apple_sdk.frameworks) Security AppKit CoreServices;
--    electron = electron_25;
-+    electron = electron_26;
-   };
-   element-desktop-wayland = writeScriptBin "element-desktop" ''
-     #!/bin/sh
+- Add a new `sha256-to-SRI.py` maintainer script, which is both useable as a library, or as an executable which attempts to replace `sha256` attributes with `hash` ones.
+
+- Replace deprecated uses of `sha256` with `hash` in the documentation: both nixpkgs', NixOS', and comments under `lib/`.
+
+  Remaining occurences of `sha256` under `doc/` are in the context of functions which do not yet accept `hash` parameters:
+  - BEAM, Dart, and Coq language frameworks;
+  - Docker image builder.
+
+- Replace uses of `sha256` with `hash` in `all-packages.nix`
+
+
+## Things done
+
+- [x] Ran `mypy` on the new maintainer script
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254967
+base-commit: c3772a501fe1b4c1e0aed7da11a56676f261a262
