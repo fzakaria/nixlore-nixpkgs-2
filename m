@@ -1,27 +1,17 @@
-From: "gracicot" <gracicot@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vcpkg: init at 2023.10.19
-Date: Tue, 12 Sep 2023 18:27:28 +0000
-Message-ID: <251465.rc1323412296@nixpkgs.nixlore.dev>
-In-Reply-To: <251465@nixpkgs.nixlore.dev>
-References: <251465@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_[staging]_ffmpeg:_ffmpeg=5F5_=E2=86=92_ffmpeg?= =?utf-8?q?=5F6?=
+Date: Wed, 13 Sep 2023 01:51:37 +0000
+Message-ID: <251494.c1716814274@nixpkgs.nixlore.dev>
+In-Reply-To: <251494@nixpkgs.nixlore.dev>
+References: <251494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251465#discussion_r1323412296
-X-GitHub-Login: gracicot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251494#issuecomment-1716814274
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/vcpkg/default.nix b/pkgs/development/tools/vcpkg/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +        --x-buildtrees-root=$vcpkg_writable_path/buildtrees \
-> +        --x-packages-root=$vcpkg_writable_path/packages \
-> +        "$@"
-> +      '';
-> +    in ''
-> +      mkdir -p $out/bin $out/share/vcpkg/scripts/buildsystems
-> +      cp --preserve=mode -r ./{docs,ports,triplets,scripts,.vcpkg-root,versions,LICENSE.txt} $out/share/vcpkg/
-> +      sed "s:\''$out:$out:" ${vcpkgScript} > $out/bin/vcpkg
+Hi, following up.
 
-I'm not very proud of this code right there, but it actually works. I know there must be a better way. Can someone with a better knowledge of nix lang help me making this code more palatable? Thanks.
+I did compile + ran with this change so mostly not breaking and can help stabilize during the next staging-next cycle.
