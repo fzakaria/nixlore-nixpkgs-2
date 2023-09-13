@@ -1,42 +1,21 @@
-From: "Diego B. Fernandez" <2291571+diegobfernandez@users.noreply.github.com>
+From: "mibmo" <mibmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] watchexec: 1.22.2 -> 1.23.0
-Date: Wed, 13 Sep 2023 16:22:53 +0000
-Message-ID: <254980.patch.6ba3ff14bc6a@nixpkgs.nixlore.dev>
-In-Reply-To: <254980@nixpkgs.nixlore.dev>
-References: <254980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nitrokey-app2: init at 2.1.2
+Date: Wed, 13 Sep 2023 16:25:28 +0000
+Message-ID: <254924.c1717949452@nixpkgs.nixlore.dev>
+In-Reply-To: <254924@nixpkgs.nixlore.dev>
+References: <254924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254980/commits/6ba3ff14bc6af961a01d70155ed1cdd352c58f22
-X-GitHub-Login: diegobfernandez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254924#issuecomment-1717949452
+X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/watchexec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I'm still waiting on any kind of action (that is, review or merge) on my PR but as I still use my Nitrokey 3 and intend to do so for the foreseeable future I'm still committed to keep the package (and PR as long as it takes) up to date.
 
-diff --git a/pkgs/tools/misc/watchexec/default.nix b/pkgs/tools/misc/watchexec/default.nix
-index a4d87973a242..2f470e4814ef 100644
---- a/pkgs/tools/misc/watchexec/default.nix
-+++ b/pkgs/tools/misc/watchexec/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "watchexec";
--  version = "1.22.2";
-+  version = "1.23.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-dO1vIzjsBrrMQ0H3Yv4X5rYPlCrWSlPbFmyooaODPeo=";
-+    sha256 = "sha256-Lm0UWx4f57lo6rnolQp3x03tLYBsPgMx50RP3sKufek=";
-   };
- 
--  cargoHash = "sha256-6bLY9m6g7hSlYI3KrLS3fN4ATRkkbtq3Wf5xqS1G30s=";
-+  cargoHash = "sha256-kkmELD9886/NRuYfAT9OTRa9CUNazdG4E9/D3djgk5E=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Alright, well that's good to hear! :) I've added a suggestion but in general lgtm; from my perspective we can merge your PR.
+
+> I'm not sure why you'd need pynitrokey to be packaged differently
+
+I had it building using the packaged `pynitrokey` too so I've no idea why I was told to package it differently, but I suppose it's only a good thing if there's one less derivation to maintain. I don't think we have to go through the rigamarole of having both the application and package version.
