@@ -1,12 +1,12 @@
 From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] globaleaks: init at 4.13.0
-Date: Wed, 13 Sep 2023 11:15:09 +0000
-Message-ID: <252335.rc1324357828@nixpkgs.nixlore.dev>
+Date: Wed, 13 Sep 2023 11:16:44 +0000
+Message-ID: <252335.rc1324359476@nixpkgs.nixlore.dev>
 In-Reply-To: <252335.patch.5e32c0b63be9@nixpkgs.nixlore.dev>
 References: <252335@nixpkgs.nixlore.dev> <252335.patch.5e32c0b63be9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252335#discussion_r1324357828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252335#discussion_r1324359476
 X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,25 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/servers/web-apps/globaleaks/default.nix b/pkgs/servers/web-apps/globaleaks/default.nix
 > @@ -0,0 +1,118 @@
 > [...]
+> +  fetchPypi,
+> +  python3,
+> +  buildNpmPackage,
 > +  nodePackages,
 > +  pkg-config,
 > +  pixman,
 > +  cairo,
 > +  pango,
-> +}: let
-> +  python = python3.override {
-> +    packageOverrides = self: super: {
 
 ```suggestion
-    packageOverrides = _: super: {
+  lib,
+  buildNpmPackage,
+  fetchFromGitHub,
+  fetchPypi,
+
+  cairo,
+  nodePackages,
+  pango,
+  pixman,
+  pkg-config,
+  python3,
 ```
