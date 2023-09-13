@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gotestwaf: 0.4.3 -> 0.4.6
-Date: Wed, 13 Sep 2023 20:14:48 +0000
-Message-ID: <255014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gotestwaf: 0.4.3 -> 0.4.6
+Date: Wed, 13 Sep 2023 20:14:49 +0000
+Message-ID: <255014.patch.52009788c743@nixpkgs.nixlore.dev>
+In-Reply-To: <255014@nixpkgs.nixlore.dev>
+References: <255014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255014/commits/52009788c7430265391a07f7a9a4f400377ffc8d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,27 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/wallarm/gotestwaf/compare/refs/tags/v0.4.3...v0.4.6
 
 Changelog: https://github.com/wallarm/gotestwaf/releases/tag/v0.4.6
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255014
-base-commit: 0acda5ed69090776e8174bea1f75bf2b296cf470
+ pkgs/tools/security/gotestwaf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/gotestwaf/default.nix b/pkgs/tools/security/gotestwaf/default.nix
+index 0ccc2b9c3b1d..46ad8ffd952b 100644
+--- a/pkgs/tools/security/gotestwaf/default.nix
++++ b/pkgs/tools/security/gotestwaf/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGoModule rec {
+   pname = "gotestwaf";
+-  version = "0.4.3";
++  version = "0.4.6";
+ 
+   src = fetchFromGitHub {
+     owner = "wallarm";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-NalXG4I4BtDU7vfKb4H3gJERDQ92Y/46OWIgdg+7+MA=";
++    hash = "sha256-jiEs5/HWNZ3DmahWVC6j2eJqFyCAibp1rFS+gtK7haI=";
+   };
+ 
+   vendorHash = null;
