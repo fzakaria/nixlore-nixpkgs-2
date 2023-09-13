@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgcf: 2.2.18 -> 2.2.19
-Date: Wed, 13 Sep 2023 13:09:04 +0000
-Message-ID: <254902.merged.1694610544@nixpkgs.nixlore.dev>
-In-Reply-To: <254902@nixpkgs.nixlore.dev>
-References: <254902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bumblebee-status: init at 2.2.0
+Date: Wed, 13 Sep 2023 13:09:07 +0000
+Message-ID: <254772.rc1324491069@nixpkgs.nixlore.dev>
+In-Reply-To: <254772.patch.51e20bb809fb@nixpkgs.nixlore.dev>
+References: <254772@nixpkgs.nixlore.dev> <254772.patch.51e20bb809fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254902
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254772#discussion_r1324491069
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d3f8cf5ac2891adcf8de75d3bd9b93cc507f74a.
+> diff --git a/pkgs/applications/window-managers/i3/bumblebee-status/plugins.nix b/pkgs/applications/window-managers/i3/bumblebee-status/plugins.nix
+> @@ -0,0 +1,385 @@
+> [...]
+> +with python3Packages; let
+> +  mkPluginCfg =
+> +    { name
+> +    , requires ? [ ]
+> +    , requiresUnpackaged ? [ ]
+> +    , optional ? [ ]
+> +    , warnings ? [ ]
+> +    ,
+
+```suggestion
+
+```
