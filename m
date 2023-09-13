@@ -1,29 +1,15 @@
-From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_`wasm-pack`_0.11.1_=E2=86=92_0.12.1?=
-Date: Wed, 13 Sep 2023 04:49:49 +0000
-Message-ID: <254882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] minimal-bootstrap.gawk: upgrade to 4.1.4
+Date: Wed, 13 Sep 2023 04:50:31 +0000
+Message-ID: <254671.merged.1694580631@nixpkgs.nixlore.dev>
+In-Reply-To: <254671@nixpkgs.nixlore.dev>
+References: <254671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254882
-X-GitHub-Login: eureka-cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254671
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: wasm-pack
-- Latest released version: 0.12.1
-
-- Current version on the unstable channel: 0.12.1
-- Current version on the stable/release channel: 0.11.1
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@dhl 🙏🏻
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/254882
+Merged into master as 6e5ff33c09e3ec7ddc4719a95233b6ac113b76a9.
