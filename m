@@ -1,22 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exa: remove as unmaintained upstream
-Date: Wed, 13 Sep 2023 06:39:02 +0000
-Message-ID: <253683.rc1324039750@nixpkgs.nixlore.dev>
-In-Reply-To: <253683.rc1323808593@nixpkgs.nixlore.dev>
-References: <253683@nixpkgs.nixlore.dev> <253683.rc1323808593@nixpkgs.nixlore.dev>
+Subject: Re: Error probing device: no available RSP devices found
+Date: Wed, 13 Sep 2023 06:57:49 +0000
+Message-ID: <253916.c1717054797@nixpkgs.nixlore.dev>
+In-Reply-To: <253916@nixpkgs.nixlore.dev>
+References: <253916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253683#discussion_r1324039750
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253916#issuecomment-1717054797
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -496,6 +496,7 @@ mapAliases ({
->    euca2tools = throw "euca2ools has been removed because it is unmaintained upstream and still uses python2"; # Added 2022-01-01
->    evilvte = throw "evilvte has been removed from nixpkgs for being unmaintained with security issues and dependant on an old version of vte which was removed"; # Added 2022-01-14
->    evolution_data_server = throw "'evolution_data_server' has been renamed to/replaced by 'evolution-data-server'"; # Converted to throw 2022-02-22
-> +  exa = throw "'exa' has been removed because it is unmaintained upstream. Consider using 'eza', a maintained fork"; # Added 2023-09-07
-
-For me, this was not acceptable before #254600. Now it is.
+Which board do you have? I can't reproduce on my setup. I didn't need to black list anything manually, but I'm running on RPi4 so those modules might not have been even compiled for the kernel I'm running.
