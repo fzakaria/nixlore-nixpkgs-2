@@ -1,15 +1,25 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: add vilsol, telepresence2: 2.6.4 -> 2.15.1
-Date: Wed, 13 Sep 2023 15:34:10 +0000
-Message-ID: <254561.merged.1694619250@nixpkgs.nixlore.dev>
-In-Reply-To: <254561@nixpkgs.nixlore.dev>
-References: <254561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: minimal documentation of supported platforms
+Date: Wed, 13 Sep 2023 15:35:53 +0000
+Message-ID: <254741.rc1324711696@nixpkgs.nixlore.dev>
+In-Reply-To: <254741.rc1323679237@nixpkgs.nixlore.dev>
+References: <254741@nixpkgs.nixlore.dev> <254741.rc1323679237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254561
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254741#discussion_r1324711696
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b2f92a160823cd22f4e97af1389a3e89abee1bf.
+> diff --git a/doc/manual.md.in b/doc/manual.md.in
+> @@ -13,3 +13,7 @@ builders.md
+>  development.md
+>  contributing.md
+>  ```
+> +
+> +```{=include=} appendix
+> +platform-support.appendix.md
+> +```
+
+Yes, some information on support status should be in one of the first sections in the manual. Putting the lengthy details into an appendix (now or eventually) is reasonable though.
