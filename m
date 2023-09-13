@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogdl: d2fa34b -> 89d15f1
-Date: Wed, 13 Sep 2023 12:02:10 +0000
-Message-ID: <254654.merged.1694606530@nixpkgs.nixlore.dev>
-In-Reply-To: <254654@nixpkgs.nixlore.dev>
-References: <254654@nixpkgs.nixlore.dev>
+Subject: Re: trace: warning: mdadm: Neither MAILADDR nor PROGRAM has been set. This will cause the `mdmon` service to crash.
+Date: Wed, 13 Sep 2023 12:08:39 +0000
+Message-ID: <254807.c1717503142@nixpkgs.nixlore.dev>
+In-Reply-To: <254807@nixpkgs.nixlore.dev>
+References: <254807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254654
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254807#issuecomment-1717503142
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fe2a9eb11c02f3175197e9c36e021b0bf5d6789.
+It's interesting that `/etc/mdadm.conf` does exist, which means _something_ did activate the relevant code. Are you possibly using the `installation-device` profile?
