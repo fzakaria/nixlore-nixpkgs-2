@@ -1,40 +1,39 @@
-From: "Sorixelle" <Sorixelle@users.noreply.github.com>
+From: "Ruby Iris Juric" <ruby@srxl.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zitadel: init at 2.37.2; nixos/zitadel: init
-Date: Wed, 13 Sep 2023 07:06:16 +0000
-Message-ID: <254896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add Sorixelle
+Date: Wed, 13 Sep 2023 07:06:17 +0000
+Message-ID: <254896.patch.6069d215cf0b@nixpkgs.nixlore.dev>
+In-Reply-To: <254896@nixpkgs.nixlore.dev>
+References: <254896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254896/commits/6069d215cf0b71af8441f976bee040d091e38e5c
 X-GitHub-Login: Sorixelle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[ZITADEL](https://zitadel.com/) is a identity and access management platform. This PR creates a Nix derivation for it, as well as a NixOS module for running it as a service.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254896
-base-commit: 49b6a1e681cbaa063ce3957ec1ff41307786fba0
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8b771a03a051..d3f781ccb80f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16285,6 +16285,16 @@
+     githubId = 53029739;
+     name = "Joshua Ortiz";
+   };
++  Sorixelle = {
++    email = "ruby+nixpkgs@srxl.me";
++    matrix = "@ruby:isincredibly.gay";
++    name = "Ruby Iris Juric";
++    github = "Sorixelle";
++    githubId = 38685302;
++    keys = [{
++      fingerprint = "2D76 76C7 A28E 16FC 75C7  268D 1B55 6ED8 4B0E 303A";
++    }];
++  };
+   sorki = {
+     email = "srk@48.io";
+     github = "sorki";
