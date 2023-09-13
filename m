@@ -1,57 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ztags: unstable-2023-08-29 -> unstable-2023-09-07
-Date: Wed, 13 Sep 2023 15:29:54 +0000
-Message-ID: <254970.patch.095ba6ee2825@nixpkgs.nixlore.dev>
-In-Reply-To: <254970@nixpkgs.nixlore.dev>
-References: <254970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mfoc-hardnested: unstable-2021-08-14 -> unstable-2023-03-27
+Date: Wed, 13 Sep 2023 15:31:18 +0000
+Message-ID: <254971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254970/commits/095ba6ee28255306fb181ea7f4b9f5842a6277ff
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254971
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gpanders/ztags/compare/87dbc4ba7993fa1537ddce942c6ce4cf90ce0809...6cdbd6dcdeda0d1ab9ad30261000e3d21b2407e6
----
- pkgs/development/tools/misc/ztags/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+- Migrate to by-name hierarchy
+- Use the finalAttrs pattern for easier overrides
+- Fix build on aarch64-darwin
 
-diff --git a/pkgs/development/tools/misc/ztags/default.nix b/pkgs/development/tools/misc/ztags/default.nix
-index 5106ad68fcaa..25010cc0cc67 100644
---- a/pkgs/development/tools/misc/ztags/default.nix
-+++ b/pkgs/development/tools/misc/ztags/default.nix
-@@ -1,24 +1,30 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, scdoc
- , zig_0_11
- }:
- 
- stdenv.mkDerivation {
-   pname = "ztags";
--  version = "unstable-2023-08-29";
-+  version = "unstable-2023-09-07";
- 
-   src = fetchFromGitHub {
-     owner = "gpanders";
-     repo = "ztags";
--    rev = "87dbc4ba7993fa1537ddce942c6ce4cf90ce0809";
--    hash = "sha256-FZZZnTmz4mxhiRXs16A41fz0WYIg6oGM7xj2cECRkrM=";
-+    rev = "6cdbd6dcdeda0d1ab9ad30261000e3d21b2407e6";
-+    hash = "sha256-lff5L7MG8RJdJM/YebJKDkKfkG4oumC0HytiCUOUG5Q=";
-   };
- 
-   nativeBuildInputs = [
-+    scdoc
-     zig_0_11.hook
-   ];
- 
-+  postInstall = ''
-+    zig build docs --prefix $out
-+  '';
-+
-   meta = with lib; {
-     description = "Generate tags files for Zig projects";
-     homepage = "https://github.com/gpanders/ztags";
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/254971
+base-commit: 74ebb96a9df71b4ab3634cba61105f1ec372f564
