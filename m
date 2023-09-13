@@ -1,41 +1,48 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos/switch-to-configuration: Mount improvements and a lot more test cases
-Date: Wed, 13 Sep 2023 17:16:44 +0000
-Message-ID: <254993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/switch-to-configuration: Test more action things
+Date: Wed, 13 Sep 2023 17:16:45 +0000
+Message-ID: <254993.patch.d1c133590881@nixpkgs.nixlore.dev>
+In-Reply-To: <254993@nixpkgs.nixlore.dev>
+References: <254993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254993/commits/d1c1335908813fa659a02aa61222672b03b9239f
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds way more test cases, mostly about command line handling and fstab handling.
-Also fixes #242737 by adding an explicit exclusion as a double safeguard.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/254993
-base-commit: 85195a7cf81419469e9503fefc5017950430a466
+ nixos/modules/system/activation/switch-to-configuration.pl | 2 +-
+ nixos/tests/switch-test.nix                                | 5 +++++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+index 8bd450d7343b..95308d5da946 100755
+--- a/nixos/modules/system/activation/switch-to-configuration.pl
++++ b/nixos/modules/system/activation/switch-to-configuration.pl
+@@ -74,7 +74,7 @@ if ("@localeArchive@" ne "") {
+ 
+ if (!defined($action) || ($action ne "switch" && $action ne "boot" && $action ne "test" && $action ne "dry-activate")) {
+     print STDERR <<"EOF";
+-Usage: $0 [switch|boot|test]
++Usage: $0 [switch|boot|test|dry-activate]
+ 
+ switch:       make the configuration the boot default and activate now
+ boot:         make the configuration the boot default
+diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
+index 529a20864206..7be0b4c7d3cc 100644
+--- a/nixos/tests/switch-test.nix
++++ b/nixos/tests/switch-test.nix
+@@ -643,6 +643,11 @@ in {
+ 
+         # test and dry-activate actions are tested further down below
+ 
++        # invalid action fails the script
++        switch_to_specialisation("${machine}", "", action="broken-action", fail=True)
++        # no action fails the script
++        "Usage:" in machine.fail("${machine}/bin/switch-to-configuration")
++
+     with subtest("services"):
+         switch_to_specialisation("${machine}", "")
+         # Nothing happens when nothing is changed
