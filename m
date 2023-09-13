@@ -1,28 +1,24 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/sudo: Add support for sudo-rs
-Date: Wed, 13 Sep 2023 01:37:56 +0000
-Message-ID: <253876.c1716804466@nixpkgs.nixlore.dev>
-In-Reply-To: <253876@nixpkgs.nixlore.dev>
-References: <253876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytorch-pfn-extras: fix build error
+Date: Wed, 13 Sep 2023 02:54:45 +0000
+Message-ID: <253845.c1716866460@nixpkgs.nixlore.dev>
+In-Reply-To: <253845@nixpkgs.nixlore.dev>
+References: <253845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253876#issuecomment-1716804466
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253845#issuecomment-1716866460
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And FWIW it's now in my personal config repo, so I can eat my own dog foo^W^W NixOS module:
-```terminal
-❯ sudo id
-uid=0(root) gid=0(root) groups=0(root)
+Result of `nixpkgs-review pr 253845` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-❯ sudo -i
-[root@fluorine:~]#
-logout
+  6 packages built:
 
-❯ sudo --version
-sudo-rs 0.2.0
-```
-
-I'll also need to do something about `su`, since `sudo-rs` also ships an implementation of it, but not in this PR, and most likely not... at almost 4am.  >_>'
+- python310Packages.ffcv
+- python310Packages.ffcv.dist
+- python310Packages.pytorch-pfn-extras
+- python310Packages.pytorch-pfn-extras.dist
+- python311Packages.pytorch-pfn-extras
+- python311Packages.pytorch-pfn-extras.dist
