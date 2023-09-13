@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyfiglet: 0.8.post1 -> 1.0.1
-Date: Wed, 13 Sep 2023 11:33:55 +0000
-Message-ID: <254885.merged.1694604835@nixpkgs.nixlore.dev>
-In-Reply-To: <254885@nixpkgs.nixlore.dev>
-References: <254885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytesseract: 0.3.11 -> 0.3.12
+Date: Wed, 13 Sep 2023 11:35:53 +0000
+Message-ID: <254868.merged.1694604953@nixpkgs.nixlore.dev>
+In-Reply-To: <254868@nixpkgs.nixlore.dev>
+References: <254868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254885
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254868
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd6d5715922c8a97779e9ac706ad43deebd427d4.
+Merged into master as 72c514dadc7affe9807ef398d4b4ff7d834327f5.
