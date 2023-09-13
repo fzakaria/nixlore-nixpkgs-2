@@ -1,19 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exa: remove as unmaintained upstream
-Date: Wed, 13 Sep 2023 01:12:12 +0000
-Message-ID: <253683.c1716788639@nixpkgs.nixlore.dev>
-In-Reply-To: <253683@nixpkgs.nixlore.dev>
-References: <253683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos/sudo: Add support for sudo-rs
+Date: Wed, 13 Sep 2023 01:37:56 +0000
+Message-ID: <253876.c1716804466@nixpkgs.nixlore.dev>
+In-Reply-To: <253876@nixpkgs.nixlore.dev>
+References: <253876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253683#issuecomment-1716788639
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253876#issuecomment-1716804466
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> else upstream would have relinquished the name
+And FWIW it's now in my personal config repo, so I can eat my own dog foo^W^W NixOS module:
+```terminal
+❯ sudo id
+uid=0(root) gid=0(root) groups=0(root)
 
-They didn't say they wouldn't because they didn't say anything.
+❯ sudo -i
+[root@fluorine:~]#
+logout
 
-`eza` is clearly a continuation of `exa` so the latter should be an alias.
+❯ sudo --version
+sudo-rs 0.2.0
+```
+
+I'll also need to do something about `su`, since `sudo-rs` also ships an implementation of it, but not in this PR, and most likely not... at almost 4am.  >_>'
