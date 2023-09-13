@@ -1,27 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-23.05] curl: apply patch for CVE-2023-38039
-Date: Wed, 13 Sep 2023 23:57:39 +0000
-Message-ID: <254962.rc1325180737@nixpkgs.nixlore.dev>
-In-Reply-To: <254962.patch.52d2d1a2c656@nixpkgs.nixlore.dev>
-References: <254962@nixpkgs.nixlore.dev> <254962.patch.52d2d1a2c656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE.md: add extra referfence to pkgs/README.md
+Date: Wed, 13 Sep 2023 23:58:11 +0000
+Message-ID: <255026.c1718459146@nixpkgs.nixlore.dev>
+In-Reply-To: <255026@nixpkgs.nixlore.dev>
+References: <255026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254962#discussion_r1325180737
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255026#issuecomment-1718459146
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-> @@ -62,6 +62,9 @@ stdenv.mkDerivation (finalAttrs: {
->  
->      # Affected versions: 7.84.0 to and including 8.1.2
->      ./CVE-2023-32001.patch
-> +
-> +    # Affected versions: 7.84.0 to and including 8.1.2
+> What's the motivation for this? I don't see why this would be necessary 
 
-The range is off.
+\- Do this not that
+\- Why?
+\- It is in the pkgs/README.md
+\- I haven't seen it
 
-> Affected versions: libcurl [7.84.0](https://curl.se/docs/vuln-7.84.0.html) to and including [8.2.1](https://curl.se/docs/vuln-8.2.1.html)
+> Well, yes all these documents do have important information, but they should all be linked from CONTRIBUTING.md, I'd rather not have such links duplicated.
 
-It is probably preferable to reference https://curl.se/docs/CVE-2023-38039.html instead.
+A link into CONTRIBUTING.md? LGTM
+
+> Prime example is this very PR, for which none of the points apply :)
+
+Because, ehr, this PR does not require software compilation or installation...
