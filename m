@@ -1,15 +1,20 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-validation-layers: enable separateDebugInfo
-Date: Wed, 13 Sep 2023 09:59:20 +0000
-Message-ID: <254719.merged.1694599160@nixpkgs.nixlore.dev>
-In-Reply-To: <254719@nixpkgs.nixlore.dev>
-References: <254719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] qhyccd_sdk: init at 23.09.06
+Date: Wed, 13 Sep 2023 10:00:34 +0000
+Message-ID: <254714.rc1324279888@nixpkgs.nixlore.dev>
+In-Reply-To: <254714@nixpkgs.nixlore.dev>
+References: <254714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254719
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254714#discussion_r1324279888
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc8866c22f79deb2848b9d48b25530f2b9757c92.
+> diff --git a/pkgs/by-name/qh/qhyccd_sdk/package.nix b/pkgs/by-name/qh/qhyccd_sdk/package.nix
+> @@ -0,0 +1,82 @@
+> +# This package provides the QHYCCD SDK, which is intended for non-commercial use only.
+
+```suggestion
+```
