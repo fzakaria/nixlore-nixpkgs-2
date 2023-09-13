@@ -1,41 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python311Packages.hatasmota: 0.7.2 -> 0.7.3
-Date: Wed, 13 Sep 2023 09:14:56 +0000
-Message-ID: <254912.patch.d8672328d617@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python310Packages.plugwise: 0.31.9 -> 0.32.2
+Date: Wed, 13 Sep 2023 09:14:57 +0000
+Message-ID: <254912.patch.80a1b7d6d682@nixpkgs.nixlore.dev>
 In-Reply-To: <254912@nixpkgs.nixlore.dev>
 References: <254912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254912/commits/d8672328d617e543dbf4db1fe859db05b469a894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254912/commits/80a1b7d6d68276b7395c1eb0d716ed38ea54df89
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/emontnemery/hatasmota/releases/tag/0.7.3
 ---
- pkgs/development/python-modules/hatasmota/default.nix | 4 ++--
+ pkgs/development/python-modules/plugwise/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hatasmota/default.nix b/pkgs/development/python-modules/hatasmota/default.nix
-index 12295ec629f1..f8e45949dbe7 100644
---- a/pkgs/development/python-modules/hatasmota/default.nix
-+++ b/pkgs/development/python-modules/hatasmota/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
+index 7c7d36167fea..f451b1f30c56 100644
+--- a/pkgs/development/python-modules/plugwise/default.nix
++++ b/pkgs/development/python-modules/plugwise/default.nix
+@@ -20,7 +20,7 @@
  
  buildPythonPackage rec {
-   pname = "hatasmota";
--  version = "0.7.2";
-+  version = "0.7.3";
+   pname = "plugwise";
+-  version = "0.31.9";
++  version = "0.32.2";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "emontnemery";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-edZ8Y2fk2Kfhjs/c44vP55uPsFCnDt+wiD+q9821y7U=";
-+    hash = "sha256-lsb92JsqIhq7zaNaolgV8dtSFIq+Enklb6hlBvT7/Ig=";
+   disabled = pythonOlder "3.7";
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+     owner = pname;
+     repo = "python-plugwise";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-IRetWNKVzWsrHOphdgV5xmdiubwDx8KOUA7x+BmTt9A=";
++    hash = "sha256-kJ7HbGwmA6/OtSxpkvajf+VzjYK+uq6kMaja9CmVBt4=";
    };
  
    propagatedBuildInputs = [
