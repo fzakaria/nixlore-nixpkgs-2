@@ -1,15 +1,15 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/environment:_drop_QT=5FPLUGIN=5FPATH_for_?= =?utf-8?q?qt4_and_kde4_as_they_has_b=E2=80=A6?=
-Date: Wed, 13 Sep 2023 06:45:39 +0000
-Message-ID: <254833.c1717040862@nixpkgs.nixlore.dev>
-In-Reply-To: <254833@nixpkgs.nixlore.dev>
-References: <254833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/yazi: add to module-list.nix
+Date: Wed, 13 Sep 2023 06:46:43 +0000
+Message-ID: <254891.c1717041953@nixpkgs.nixlore.dev>
+In-Reply-To: <254891@nixpkgs.nixlore.dev>
+References: <254891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254833#issuecomment-1717040862
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254891#issuecomment-1717041953
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`KDEDIRS` appears to be a leftover from KDE4, so that should probably be removed as well.
+Yes, the version is used in the doc.
