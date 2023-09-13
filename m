@@ -1,17 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supabase-cli: 1.88.0 -> 1.97.1
-Date: Wed, 13 Sep 2023 08:08:29 +0000
-Message-ID: <254853.r1623950309@nixpkgs.nixlore.dev>
-In-Reply-To: <254853@nixpkgs.nixlore.dev>
-References: <254853@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
+Date: Wed, 13 Sep 2023 08:12:49 +0000
+Message-ID: <254798.c1717154983@nixpkgs.nixlore.dev>
+In-Reply-To: <254798@nixpkgs.nixlore.dev>
+References: <254798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254853#pullrequestreview-1623950309
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1717154983
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+libreoffice sources file lists a libwebp-1.3.0.tar.gz (or libwebp-1.2.4.tar.gz for libreoffice-still)
