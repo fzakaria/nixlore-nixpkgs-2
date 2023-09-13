@@ -1,39 +1,17 @@
-From: "K900" <me@0upti.me>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] path-of-building.data: 2.33.5 -> 2.34.0
-Date: Wed, 13 Sep 2023 13:38:52 +0000
-Message-ID: <254958.patch.a43c73668bf2@nixpkgs.nixlore.dev>
-In-Reply-To: <254958@nixpkgs.nixlore.dev>
-References: <254958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport release-23.05] Update all firefox packages to {117.0.1, 115.2.1esr, 118.0b7}
+Date: Wed, 13 Sep 2023 13:41:18 +0000
+Message-ID: <254804.c1717660081@nixpkgs.nixlore.dev>
+In-Reply-To: <254804@nixpkgs.nixlore.dev>
+References: <254804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254958/commits/a43c73668bf213b352f8171e1ba2323999df9dda
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254804#issuecomment-1717660081
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PathOfBuildingCommunity/PathOfBuilding/compare/v2.33.5...v2.34.0
----
- pkgs/games/path-of-building/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This seems to have broken the thunderbird build, because on release-23.05, nss_esr is 3.79.4 instead of 3.90.
 
-diff --git a/pkgs/games/path-of-building/default.nix b/pkgs/games/path-of-building/default.nix
-index 9b5bcdd1add0..e8b9c016dbd6 100644
---- a/pkgs/games/path-of-building/default.nix
-+++ b/pkgs/games/path-of-building/default.nix
-@@ -2,13 +2,13 @@
- let
-   data = stdenv.mkDerivation(finalAttrs: {
-     pname = "path-of-building-data";
--    version = "2.33.5";
-+    version = "2.34.0";
- 
-     src = fetchFromGitHub {
-       owner = "PathOfBuildingCommunity";
-       repo = "PathOfBuilding";
-       rev = "v${finalAttrs.version}";
--      hash = "sha256-a7/xuVfsLQaSsmHVFKqDEypCunFQtHvcVISaQD1YCEs=";
-+      hash = "sha256-A672cs930wRV8DwRpah//emtsAidNnOzwtfXiiYxyd4=";
-     };
- 
-     nativeBuildInputs = [ unzip ];
+So we should either revert f81059c16b16d9826ef7fd0ecc23bf3d0888f859 or backport nss_esr updates (through staging-23.05).
