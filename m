@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: append /run/wrappers/bin to tramp-remote-path
-Date: Tue, 12 Sep 2023 13:00:22 +0000
-Message-ID: <252610.merged.1694523622@nixpkgs.nixlore.dev>
-In-Reply-To: <252610@nixpkgs.nixlore.dev>
-References: <252610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxHeaders: 6.4 -> 6.5
+Date: Wed, 13 Sep 2023 00:21:46 +0000
+Message-ID: <252587.c1716757044@nixpkgs.nixlore.dev>
+In-Reply-To: <252587@nixpkgs.nixlore.dev>
+References: <252587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252610
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252587#issuecomment-1716757044
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51889b299b4a28e027c73e537040ad78863ca3e5.
+@GrahamcOfBorg eval
