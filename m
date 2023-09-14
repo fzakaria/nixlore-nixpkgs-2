@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "bitmappergit" <bitmappergit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrgb: 0.8 -> 0.9
-Date: Thu, 14 Sep 2023 06:37:50 +0000
-Message-ID: <242899.closed.1694673470@nixpkgs.nixlore.dev>
-In-Reply-To: <242899@nixpkgs.nixlore.dev>
-References: <242899@nixpkgs.nixlore.dev>
+Subject: Re: swift on nixos can't compile hello world: error: undefined reference to '__dso_handle'
+Date: Thu, 14 Sep 2023 21:33:33 +0000
+Message-ID: <242779.c1720181718@nixpkgs.nixlore.dev>
+In-Reply-To: <242779@nixpkgs.nixlore.dev>
+References: <242779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242899
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242779#issuecomment-1720181718
+X-GitHub-Login: bitmappergit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is also a problem for me, with the same errors as above on both nixpkgs master and release-23.05. Regardless of if I use flakes or nix-shell.
