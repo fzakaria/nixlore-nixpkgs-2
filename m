@@ -1,15 +1,24 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mobilizon: convert to mdDoc, remove obsolete override
-Date: Thu, 14 Sep 2023 07:53:24 +0000
-Message-ID: <255004.merged.1694678004@nixpkgs.nixlore.dev>
-In-Reply-To: <255004@nixpkgs.nixlore.dev>
-References: <255004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tailscale-nginx-auth: init at 1.48.2
+Date: Thu, 14 Sep 2023 07:56:53 +0000
+Message-ID: <255023.c1718949651@nixpkgs.nixlore.dev>
+In-Reply-To: <255023@nixpkgs.nixlore.dev>
+References: <255023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255004
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255023#issuecomment-1718949651
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d989b040da3e42f6f4a769547887974719939c42.
+> don't think this makes much sense to ship together in the same derivation, it's pretty standalone (and should really be in a separate repo upstream, it's an accident of history that it's not).
+
+It is? The README explicitly states that it is intended to run on the very same host; I don't know anything about the repo except for whats public there.
+
+> I would make this into a separate derivation. It wouldn't be the only software that only works if other stuff is on the system (e.g. any web stuff that needs a database), and a nixos module for nginx-auth can manage toggling the right deps.
+
+Yeah, the module would be the next step. ;)
+
+
+Anyways, it's a separate derivation now. Still had to add it to all-packages because it needs Go 1.21 to build (same as the rest of tailscale)
