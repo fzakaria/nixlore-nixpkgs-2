@@ -1,42 +1,34 @@
-From: "cmovcc" <cmovcc@users.noreply.github.com>
+From: "Antonin Reitz" <antonin.reitz@ens.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signal-desktop: 6.30.1 -> 6.30.2
-Date: Thu, 14 Sep 2023 14:56:43 +0000
-Message-ID: <255129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop: 6.30.1 -> 6.30.2
+Date: Thu, 14 Sep 2023 14:56:44 +0000
+Message-ID: <255129.patch.e24efaf742a1@nixpkgs.nixlore.dev>
+In-Reply-To: <255129@nixpkgs.nixlore.dev>
+References: <255129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255129/commits/e24efaf742a1db68433706396ae6b8ecf642a3a9
 X-GitHub-Login: cmovcc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-signal-desktop: 6.30.1 -> 6.30.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-This version of signal-desktop contains "the latest version of the Electron v25 stable branch that was just published with a fix for [the WebP bug] in Chrome", see https://github.com/signalapp/Signal-Desktop/issues/6603#issuecomment-1717135757. I did not test the signal-desktop-beta latest version yet.
-
+https://github.com/signalapp/Signal-Desktop/releases/tag/v6.30.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255129
-base-commit: c8430909172201d1e24688aeef57d5de624e196d
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index 7f2df73abe25..8a3e30a99dd7 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -1,8 +1,8 @@
+ { callPackage }: builtins.mapAttrs (pname: attrs: callPackage ./generic.nix (attrs // { inherit pname; })) {
+   signal-desktop = {
+     dir = "Signal";
+-    version = "6.30.1";
+-    hash = "sha256-tG5R4A+Uz/ynw0cD7tW5/Fp8KlnNk+zmnRp01m/6vZU=";
++    version = "6.30.2";
++    hash = "sha256-qz3eO+pTLK0J+XjAccrZIJdyoU1zyYyrnpQKeLRZvc8=";
+   };
+   signal-desktop-beta = {
+     dir = "Signal Beta";
