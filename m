@@ -1,43 +1,78 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] electron_25: 25.7.0 -> 25.8.1 (CVE-2023-4863, #254798)
-Date: Thu, 14 Sep 2023 07:42:29 +0000
-Message-ID: <255069.patch.cdb4c8354ed5@nixpkgs.nixlore.dev>
-In-Reply-To: <255069@nixpkgs.nixlore.dev>
-References: <255069@nixpkgs.nixlore.dev>
+Subject: libcuda.so: driver mismatch on nixos-rebuild switch
+Date: Thu, 14 Sep 2023 07:56:06 +0000
+Message-ID: <255070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255069/commits/cdb4c8354ed5291cf929a9bfb198c22e667cf271
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255070
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/electron/binary/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/tools/electron/binary/default.nix b/pkgs/development/tools/electron/binary/default.nix
-index 9ef0145de778..5bc91ce1fbf9 100644
---- a/pkgs/development/tools/electron/binary/default.nix
-+++ b/pkgs/development/tools/electron/binary/default.nix
-@@ -169,13 +169,13 @@ rec {
-     headers = "1rd0nww6gxvdzw6ja17gv5kd0wszjs9bcfspkp0iamsp5d9ixjf8";
-   };
- 
--  electron_25-bin = mkElectron "25.7.0" {
--    armv7l-linux = "832a68cddb20eb847aca982b89f89e145f50dd483c71c8a705bbb9248fb7c665";
--    aarch64-linux = "19e1e2c7ea1ab024f069e3dad6a26605e14b2c605e134484196343118fccf925";
--    x86_64-linux = "002641e8103b77060e23b9c77c51ffb942372d01306210cdc3d32fc6ae5d112b";
--    x86_64-darwin = "dea726ae9adc1c36206ce8d20ce32f630bcd684b869e0cb302f97c8bd26616d6";
--    aarch64-darwin = "76a415165d212a345a5689de83078adc715fc10562bfaa35d7323094780ba683";
--    headers = "1v7ap1v520hhghw358k41aahpnaif54qbg6a9dwgmg1di0qwn735";
-+  electron_25-bin = mkElectron "25.8.1" {
-+    armv7l-linux = "dd3390de2426a1cea9d3176e404b8fb250844a9b0e48cf01822fa66f3c3c4a48";
-+    aarch64-linux = "931208419f859f528e19805ae14b5b075213bc40dd20da9e03d8b71d849c147d";
-+    x86_64-linux = "de556aef0a80a8fe7b2b39d74ab0bdecc65d72bba3b7349460d18ef2a22fa323";
-+    x86_64-darwin = "fe61a3221d4c5dc9415dc2cce81010db61bb4a5ab5021d1023f48786dbaf0b28";
-+    aarch64-darwin = "985f4beee009ef6dbe7af75009a1b281aff591b989ee544bd4d2c814f9c4428d";
-+    headers = "1kkkxida3cbril65lmm0lkps787mhrrylzvp0j35rc1ip32b7sda";
-   };
- 
-   electron_26-bin = mkElectron "26.2.1" {
+We're linking both OpenGL and CUDA applications to libGL and to libcuda through an impure path, `/run/opengl-driver/lib`, deployed by NixOS. This path is substituted on `nixos-rebuild switch` together with the rest of the system, in which case the userspace drivers may diverge (e.g. after `nix flake update` or after updating the channels) from the respective kernel modules. In case of libcuda, we want to keep using the driver from the `/run/booted-system`, rather than from the `/run/current-system`, or the user may observe errors like:
+
+```console
+❯ nvidia-smi
+Failed to initialize NVML: Driver/library version mismatch
+...
+❯ python
+>>> import torch
+>>> torch.cuda.is_available()
+CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW (Triggered internally at /build/source/c10/cuda/CUDAFunctions.cpp:109.)
+  return torch._C._cuda_getDeviceCount() > 0
+```
+
+...until they reboot
+
+## mesa vs cuda
+
+It may not be sufficient to move `/run/opengl-driver/lib` to `/run/booted-system`. From [matrix](https://matrix.to/#/!kjdutkOsheZdjqYmqp:nixos.org/$PYLFtn_3_QcdOqgMNoowxaW3DwONFTSLK9IDrMO8ewU?via=nixos.org&via=matrix.org&via=nixos.dev):
+
+> K900 ⚡️
+> Mesa needs libgbm to match the driver
+> And Nvidia needs the driver to match the kernelspace
+> But Mesa can't have a 1:1 compatibility with the kernelspace because they don't own it
+> Someone (UTC+3)
+> "the driver" meaning the userspace bit?
+> K900 ⚡️
+> Yes
+> Actually if we ever figure out dynamic GBM we could have it use the booted drivers for everything
+> But then it would just as easily be able to use the new driver
+> So it's like
+> Still weird
+
+### how mesa breaks
+
+I'm not sure if this is the kind of error K900 was warning about, I tried approximately the following sequence:
+
+```console
+$ nix flake update
+$ nixos-rebuild switch
+$ # now /run/current-system and /run/booted-system are different,
+$ # in particular nvidia-smi is broken and complains about the driver mismatch,
+$ # but OpenGL apps still work correctly, e.g.:
+$ kitty
+$ # Now let's restore the old /run/opengl-driver/lib/libcuda.so:
+$ sudo /run/booted-system/activate
+$ # ...after which CUDA apps work again:
+$ nvidia-smi
+$ # ...but OpenGL apps are broken:
+$ kitty
+[258 18:52:45.973274] [glfw error 65543]: GLX: Failed to create context: BadValue (integer parameter out of range for operation)
+[258 18:52:45.973294] Failed to create GLFW temp window! This usually happens because of old/broken OpenGL drivers. kitty requires working OpenGL 3.3 drivers.
+$ # Now whatever the difference between `activate` and `switch-to-configuration`, recover the OpenGL apps too:
+$ sudo /run/booted-system/bin/switch-to-configuration switch
+```
+
+I'll update with a reproducible example later
+
+
+## Notify maintainers
+
+@NixOS/cuda-maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/255070
