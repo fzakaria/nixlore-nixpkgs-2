@@ -1,42 +1,15 @@
-From: "Tobias Poschwatta" <poschwatta@zib.de>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slurm: 23.02.4 -> 23.02.5
-Date: Thu, 14 Sep 2023 11:13:51 +0000
-Message-ID: <255098.patch.c5269e80aa05@nixpkgs.nixlore.dev>
-In-Reply-To: <255098@nixpkgs.nixlore.dev>
-References: <255098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-prezto: unstable-2023-06-22 -> unstable-2023-09-12
+Date: Thu, 14 Sep 2023 11:14:29 +0000
+Message-ID: <255079.merged.1694690069@nixpkgs.nixlore.dev>
+In-Reply-To: <255079@nixpkgs.nixlore.dev>
+References: <255079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255098/commits/c5269e80aa05cc35bcd07267a3b28650c5dd5230
-X-GitHub-Login: posch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255079
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bugfix release, see:
- https://github.com/SchedMD/slurm/blob/cf1f82a65003f5f9bf0213ac024797b01779cf70/NEWS
----
- pkgs/servers/computing/slurm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
-index fa71aefbd24a..19012ea1e1f9 100644
---- a/pkgs/servers/computing/slurm/default.nix
-+++ b/pkgs/servers/computing/slurm/default.nix
-@@ -14,7 +14,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "slurm";
--  version = "23.02.4.1";
-+  version = "23.02.5.1";
- 
-   # N.B. We use github release tags instead of https://www.schedmd.com/downloads.php
-   # because the latter does not keep older releases.
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     repo = "slurm";
-     # The release tags use - instead of .
-     rev = "${pname}-${builtins.replaceStrings ["."] ["-"] version}";
--    sha256 = "sha256-sNZqC6F7Q05AqkKVVUG4mCO3JXRjVZBppt3VgRHf5+o=";
-+    sha256 = "sha256-9VvZ8xySYFyBa5tZzf5WCShbEDpqE1/5t76jXX6t+bc=";
-   };
- 
-   outputs = [ "out" "dev" ];
+Merged into master as c873e2221484b52dc5a00b5445f7bdd5f87fb06e.
