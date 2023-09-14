@@ -1,15 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knxd: init at 0.14.59
-Date: Thu, 14 Sep 2023 04:31:22 +0000
-Message-ID: <244694.merged.1694665882@nixpkgs.nixlore.dev>
-In-Reply-To: <244694@nixpkgs.nixlore.dev>
-References: <244694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Init unixODBCDrivers.msodbcsql17 darwin
+Date: Thu, 14 Sep 2023 12:57:03 +0000
+Message-ID: <244648.rc1325910833@nixpkgs.nixlore.dev>
+In-Reply-To: <244648.rc1324321587@nixpkgs.nixlore.dev>
+References: <244648@nixpkgs.nixlore.dev> <244648.rc1324321587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244694
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244648#discussion_r1325910833
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fb28edf7eca2362863aca3e35a1e4f8b5c0ee11.
+> diff --git a/pkgs/build-support/setup-hooks/patch-dylib.sh b/pkgs/build-support/setup-hooks/patch-dylib.sh
+> @@ -0,0 +1,59 @@
+> [...]
+> +  # Make the shared paths absolute
+> +  install_name_tool -id $targetLib $targetLib
+> +  # Get all dependent shared libs
+> +  libs="$(otool -L $targetLib \
+> +          | sed --regexp-extended \
+> +                --expression='s|^\s+(.+)\s\(.+\)|\1|g' \
+> +          | grep --extended-regexp \
+> +                 --invert-match '^(/nix/store|/System)'
+
+I think that'd be fine. Though we might have to avoid patching libc.dylib as well.
