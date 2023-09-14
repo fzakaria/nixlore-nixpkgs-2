@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oslo-db: 12.3.1 -> 14.0.0
-Date: Thu, 14 Sep 2023 16:25:27 +0000
-Message-ID: <253878.c1719769748@nixpkgs.nixlore.dev>
-In-Reply-To: <253878@nixpkgs.nixlore.dev>
-References: <253878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dorion: init
+Date: Thu, 14 Sep 2023 20:10:32 +0000
+Message-ID: <253572.c1720075747@nixpkgs.nixlore.dev>
+In-Reply-To: <253572@nixpkgs.nixlore.dev>
+References: <253572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253878#issuecomment-1719769748
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253572#issuecomment-1720075747
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice but to not break subunit2sql, we also need the other two commits you can find here https://github.com/NixOS/nixpkgs/compare/master...SuperSandro2000:nixpkgs:oslo-db-pr
+1.2.0 is out, claiming to not pollute my home dir :grin: 
+
+```diff
+-  version = "1.1.0";
++  version = "1.2.0";
+
+   src = fetchurl {
+     url = "https://github.com/SpikeHD/Dorion/releases/download/v${finalAttrs.version}/Dorion_${finalAttrs.version}_amd64.deb";
+-    hash = "sha256-6PKH9OCfQrPc42CTDnwiB3tgd6KqfH/XjinrmfUaqBA=";
++    hash = "sha256-kpV/IUIzHgZYuFls+ThVnn/jGfZIwiCPJtB3mPHrf/U=";
+   };
+```
