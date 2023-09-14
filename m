@@ -1,43 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python311Packages.dbus-fast: 2.0.1 -> 2.2.0
-Date: Thu, 14 Sep 2023 00:04:40 +0000
-Message-ID: <255038.patch.b237734ffe92@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_075/100]_reason:_3.8.2_=E2=86=92_3.9.0?=
+Date: Thu, 14 Sep 2023 00:04:41 +0000
+Message-ID: <255038.patch.939315abb9f9@nixpkgs.nixlore.dev>
 In-Reply-To: <255038@nixpkgs.nixlore.dev>
 References: <255038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/b237734ffe92a6a2e80e1deace4b44eb12a7603a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/939315abb9f9c16fb44759dfafb5898ba0d6b50b
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/dbus-fast/compare/refs/tags/v2.0.1...v2.2.0
-
-Changelog: https://github.com/Bluetooth-Devices/dbus-fast/releases/tag/v2.2.0
 ---
- pkgs/development/python-modules/dbus-fast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/reason/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dbus-fast/default.nix b/pkgs/development/python-modules/dbus-fast/default.nix
-index d511ccfb12fa..c956c4acb1e2 100644
---- a/pkgs/development/python-modules/dbus-fast/default.nix
-+++ b/pkgs/development/python-modules/dbus-fast/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/compilers/reason/default.nix b/pkgs/development/compilers/reason/default.nix
+index 732d33608e35..675c50142a9b 100644
+--- a/pkgs/development/compilers/reason/default.nix
++++ b/pkgs/development/compilers/reason/default.nix
+@@ -1,15 +1,16 @@
+ { lib, callPackage, stdenv, makeWrapper, fetchurl, ocaml, findlib, dune_3
+ , ncurses
+ , fix, menhir, menhirLib, menhirSdk, merlin-extend, ppxlib, utop, cppo, ppx_derivers
++, dune-build-info
+ }:
  
- buildPythonPackage rec {
-   pname = "dbus-fast";
--  version = "2.0.1";
-+  version = "2.2.0";
-   format = "pyproject";
+ stdenv.mkDerivation rec {
+   pname = "ocaml${ocaml.version}-reason";
+-  version = "3.8.2";
++  version = "3.9.0";
  
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-gaV9IbifHlxY0d8sDvWnRBDyOnWc4gqsRHTgeyyeVQs=";
-+    hash = "sha256-47Z8szHVBz8Sx7g+WiKfLzg3MIFTyMjPLDlgGfPb//U=";
+   src = fetchurl {
+     url = "https://github.com/reasonml/reason/releases/download/${version}/reason-${version}.tbz";
+-    sha256 = "sha256-etzEXbILje+CrfJxIhH7jthEMoSJdS6O33QoG8HrLvI=";
++    hash = "sha256-vPAIHs89Bc5o6Ch2obwqSEl8eCJbizEPLPJLM/NWhBY=";
    };
  
-   # The project can build both an optimized cython version and an unoptimized
+   strictDeps = true;
+@@ -24,6 +25,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
++    dune-build-info
+     fix
+     menhirSdk
+     ppxlib
