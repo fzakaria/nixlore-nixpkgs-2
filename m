@@ -1,15 +1,20 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "zmej420" <zmej420@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: remove `format = "setuptools";` as default
-Date: Mon, 04 Sep 2023 07:16:41 +0000
-Message-ID: <124051.closed.1693811801@nixpkgs.nixlore.dev>
-In-Reply-To: <124051@nixpkgs.nixlore.dev>
-References: <124051@nixpkgs.nixlore.dev>
+Subject: Re: allow excluding packages from desktopManager.plasma5
+Date: Thu, 14 Sep 2023 17:45:32 +0000
+Message-ID: <123822.c1719884943@nixpkgs.nixlore.dev>
+In-Reply-To: <123822@nixpkgs.nixlore.dev>
+References: <123822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124051
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123822#issuecomment-1719884943
+X-GitHub-Login: zmej420
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This should be closed. There was no response but the feature is now in NixOS since https://github.com/NixOS/nixpkgs/commit/6350d8d9b366fd6553dfe2160c4b43c28af97ac4
+
+As of today
+services.xserver.desktopManager.plasma5.excludePackages  
+or
+environment.plasma5.excludePackages if you are on 23.11 unstable
