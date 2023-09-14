@@ -1,20 +1,25 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-{desktop,web}: 1.11.40 -> 1.11.42
-Date: Thu, 14 Sep 2023 14:08:36 +0000
-Message-ID: <254966.c1719528837@nixpkgs.nixlore.dev>
-In-Reply-To: <254966@nixpkgs.nixlore.dev>
-References: <254966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpactor: slight refactor
+Date: Thu, 14 Sep 2023 14:20:44 +0000
+Message-ID: <254817.rc1326030493@nixpkgs.nixlore.dev>
+In-Reply-To: <254817.patch.36b078192177@nixpkgs.nixlore.dev>
+References: <254817@nixpkgs.nixlore.dev> <254817.patch.36b078192177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254966#issuecomment-1719528837
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254817#discussion_r1326030493
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+> diff --git a/pkgs/development/tools/phpactor/default.nix b/pkgs/development/tools/phpactor/default.nix
+> @@ -63,7 +67,8 @@ stdenvNoCC.mkDerivation {
+>      mkdir -p $out/share/php/phpactor $out/bin
+>      cp -r . $out/share/php/phpactor
+>      cp -r ${vendor}/vendor $out/share/php/phpactor
+> -    ln -s $out/share/php/phpactor/bin/phpactor $out/bin/phpactor
+> +    makeBinaryWrapper ${php}/bin/php "$out/bin/phpactor" \
 
-Could we take this opportunity to try to upgrade to electron 26 ? It was reported to fix some of the issues I have: https://github.com/vector-im/element-desktop/issues/1026#issuecomment-1719473399
-
-ref. upstream: https://github.com/vector-im/element-desktop/pull/1212 merged before v1.11.42:
-https://github.com/vector-im/element-desktop/blob/v1.11.42/yarn.lock#L3394
+```suggestion
+    makeWrapper ${php}/bin/php "$out/bin/phpactor" \
+```
