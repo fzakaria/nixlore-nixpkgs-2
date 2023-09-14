@@ -1,47 +1,38 @@
-From: "flanfly" <flanfly@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kitty terminfo
-Date: Thu, 14 Sep 2023 14:23:52 +0000
-Message-ID: <255121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpactor: 2023.06.17 -> 2023.08.06-1
+Date: Thu, 14 Sep 2023 14:26:39 +0000
+Message-ID: <255122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255121
-X-GitHub-Login: flanfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255122
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When running a nix-shell environment with kitty and tmux starting tmux with TERM=xterm-kitty results in `missing or unsuitable terminal: xterm-kitty`. On deb or rpm based distros the terminfo data comes with the kitty package.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Open kitty, ssh into a system with nix installed.
-2. nix-shell -p neovim -p tmux -p kitty
-3. tmux
+## Things done
 
-### Expected behavior
-tmux starts.
-
-### Additional context
-I installed nix using the single user install (but with global /nix store) in Ubuntu 22.04.3.
-
-### Notify maintainers
-@tex @rvolosatovs @Luflosi @adamcstephens
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/896332rjx4f470lksz06l7vanb6b9j2k-nix-info
-copying path '/nix/store/896332rjx4f470lksz06l7vanb6b9j2k-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.0-83-generic, Ubuntu, 22.04.3 LTS (Jammy Jellyfish), nobuild`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - nixpkgs: `/home/kai/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/255121
+GitHub: https://github.com/NixOS/nixpkgs/pull/255122
+base-commit: ec72e4f98aebcba83701b32343960b0788948921
