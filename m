@@ -1,17 +1,19 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: remove mention of X11 license variant
-Date: Thu, 14 Sep 2023 14:30:13 +0000
-Message-ID: <255081.c1719567925@nixpkgs.nixlore.dev>
-In-Reply-To: <255081@nixpkgs.nixlore.dev>
-References: <255081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 0.88.0 -> 0.90.0
+Date: Thu, 14 Sep 2023 14:30:14 +0000
+Message-ID: <255113.c1719567962@nixpkgs.nixlore.dev>
+In-Reply-To: <255113@nixpkgs.nixlore.dev>
+References: <255113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255081#issuecomment-1719567925
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255113#issuecomment-1719567962
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh it seems you introduced the "permissive MIT/X11 license" formulation in 92179785b60d9fd9e67ac5301e78b892b1b7a0c7, but the [X11 clause](https://github.com/NixOS/nixpkgs/blob/92179785b60d9fd9e67ac5301e78b892b1b7a0c7/COPYING) is not present in the license (it had a [different addition](https://github.com/NixOS/nixpkgs/blob/92179785b60d9fd9e67ac5301e78b892b1b7a0c7/COPYING), but that doesn't seem related to the X11 clause). Was this an oversight, and do you agree with removing reference to X11?
+Result of `nixpkgs-review pr 255113` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-/cc @alyssais as per @roberth's suggestion
+  1 package built:
+
+- syft
