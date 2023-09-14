@@ -1,13 +1,13 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hyprkeys: init at 1.0.3
-Date: Thu, 14 Sep 2023 06:45:28 +0000
-Message-ID: <241201.rc1325437446@nixpkgs.nixlore.dev>
+Date: Thu, 14 Sep 2023 07:48:22 +0000
+Message-ID: <241201.rc1325520083@nixpkgs.nixlore.dev>
 In-Reply-To: <241201.rc1320636710@nixpkgs.nixlore.dev>
 References: <241201@nixpkgs.nixlore.dev> <241201.rc1320636710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241201#discussion_r1325437446
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241201#discussion_r1325520083
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/hyprland-community/Hyprkeys";
 > +    license = licenses.gpl3;
 
-gpl3Only/Plus does not refer to the presence of other licenses, but to the presence of the "or any later version" wording.
+It's GPL v3 only.
 
-Is Hyprkeys released under GPL version 3 or any later version (sometimes called GPLv3+) or GPL version 3 only? I can't find any license header in the repo. @NotAShelf could you clarify here and/or add a note and/or license headers to the upstream repo?
+
+See https://github.com/hyprland-community/Hyprkeys/blob/main/LICENSE
