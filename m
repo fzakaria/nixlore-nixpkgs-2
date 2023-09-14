@@ -1,22 +1,22 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "ORichterSec" <ORichterSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hexbinhex: init at 1.1
-Date: Thu, 14 Sep 2023 08:48:06 +0000
-Message-ID: <245844.rc1325603356@nixpkgs.nixlore.dev>
-In-Reply-To: <245844@nixpkgs.nixlore.dev>
-References: <245844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djent: init at 1.0
+Date: Thu, 14 Sep 2023 11:12:25 +0000
+Message-ID: <245719.rc1325791184@nixpkgs.nixlore.dev>
+In-Reply-To: <245719.rc1325602404@nixpkgs.nixlore.dev>
+References: <245719@nixpkgs.nixlore.dev> <245719.rc1325602404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245844#discussion_r1325603356
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245719#discussion_r1325791184
+X-GitHub-Login: ORichterSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8900,6 +8900,8 @@ with pkgs;
+> @@ -40373,6 +40373,8 @@ with pkgs;
 >  
->    hex = callPackage ../tools/misc/hex { };
+>    djenrandom = callPackage ../tools/misc/djenrandom { };
 >  
-> +  hexbinhex = callPackage ../tools/misc/hexbinhex { };
+> +  djent = callPackage ../by-name/dj/djent/package.nix { };
 
-Please move the package to by-name too and remove this. See comment on djent PR. Generally, all new packages should be in by-name.
+I have now removed the line. Thanks for the advice.
