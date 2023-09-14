@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python310Packages.twisted
-Date: Thu, 14 Sep 2023 17:17:26 +0000
-Message-ID: <254837.closed.1694711846@nixpkgs.nixlore.dev>
-In-Reply-To: <254837@nixpkgs.nixlore.dev>
-References: <254837@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
+Date: Thu, 14 Sep 2023 17:28:34 +0000
+Message-ID: <254798.c1719863583@nixpkgs.nixlore.dev>
+In-Reply-To: <254798@nixpkgs.nixlore.dev>
+References: <254798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254837
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1719863583
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+currently working on a betterbird update. Not sure about thunderbird and I don't really have the time to check it right now.
+
+edit #255154
