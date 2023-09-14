@@ -1,17 +1,19 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-exporter-nextcloud: require either tokenFile or passwordFile
-Date: Thu, 14 Sep 2023 12:08:37 +0000
-Message-ID: <254563.c1719326475@nixpkgs.nixlore.dev>
-In-Reply-To: <254563@nixpkgs.nixlore.dev>
-References: <254563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sublime4: 4143 -> 4152; sublime4-dev: 4150 -> 4155
+Date: Thu, 14 Sep 2023 12:08:51 +0000
+Message-ID: <254560.r1626731252@nixpkgs.nixlore.dev>
+In-Reply-To: <254560@nixpkgs.nixlore.dev>
+References: <254560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254563#issuecomment-1719326475
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254560#pullrequestreview-1626731252
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Many exporters already use assertions, it's just that the assertions are located in exporters.nix, not the exporters themselves.
+Approved.
 
-Aah, gotcha, thanks, updated!
+Looks great, thanks.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
