@@ -1,71 +1,46 @@
-From: "maralorn" <mail@maralorn.de>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 60/60] haskellPackages: Disable packages on darwin
-Date: Thu, 14 Sep 2023 00:02:59 +0000
-Message-ID: <255037.patch.d3d3d46b716d@nixpkgs.nixlore.dev>
-In-Reply-To: <255037@nixpkgs.nixlore.dev>
-References: <255037@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] nixos/tachidesk-server: init at 0.7.0
+Date: Thu, 14 Sep 2023 00:03:26 +0000
+Message-ID: <255038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255037/commits/d3d3d46b716d1b43169421f83ca5f5863e1943bb
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/main.yaml     | 3 ++-
- pkgs/development/haskell-modules/hackage-packages.nix       | 6 +++++-
- 2 files changed, 7 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index b343188f6475..8f6af23747f3 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -662,6 +662,7 @@ unsupported-platforms:
-   Raincat:                                      [ platforms.darwin ]
-   reactive-balsa:                               [ platforms.darwin ] # depends on alsa-core
-   reflex-dom-fragment-shader-canvas:            [ platforms.darwin, aarch64-linux ]
-+  reflex-dom:                                   [ platforms.darwin ]
-   reflex-localize-dom:                          [ platforms.darwin, aarch64-linux ]
-   rtlsdr:                                       [ platforms.darwin ]
-   rubberband:                                   [ platforms.darwin ]
-@@ -687,7 +688,7 @@ unsupported-platforms:
-   webkit2gtk3-javascriptcore:                   [ platforms.darwin ]
-   wiringPi:                                     [ aarch64-darwin ]
-   xattr:                                        [ platforms.darwin ]
--  xgboost-haskell:                              [ aarch64-linux, armv7l-linux ]
-+  xgboost-haskell:                              [ aarch64-linux, armv7l-linux, platforms.darwin ]
-   xmobar:                                       [ platforms.darwin ]
-   xmonad-extras:                                [ platforms.darwin ]
-   xmonad-volume:                                [ platforms.darwin ]
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index daaf8dc46e3f..f7749e4094a9 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -249684,6 +249684,7 @@ self: {
-        ];
-        description = "Functional Reactive Web Apps with Reflex";
-        license = lib.licenses.bsd3;
-+       badPlatforms = lib.platforms.darwin;
-        maintainers = [ lib.maintainers.maralorn ];
-      }) {};
- 
-@@ -249702,6 +249703,7 @@ self: {
-        ];
-        description = "Functional Reactive Web Apps with Reflex";
-        license = lib.licenses.bsd3;
-+       badPlatforms = lib.platforms.darwin;
-        hydraPlatforms = lib.platforms.none;
-        maintainers = [ lib.maintainers.maralorn ];
-      }) {};
-@@ -323353,7 +323355,9 @@ self: {
-        executableSystemDepends = [ xgboost ];
-        description = "XGBoost library for Haskell";
-        license = lib.licenses.mit;
--       badPlatforms = [ "aarch64-linux" "armv7l-linux" ];
-+       badPlatforms = [
-+         "aarch64-linux" "armv7l-linux"
-+       ] ++ lib.platforms.darwin;
-        mainProgram = "xgb-agaricus";
-      }) {inherit (pkgs) xgboost;};
- 
+https://github.com/Suwayomi/Tachidesk-Server
+
+A free and open source manga reader server that runs extensions built for [Tachiyomi](https://tachiyomi.org/).
+
+Tested the program with different configurations on an headless server.
+
+Added a nixos module and a package called in the module.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255038
+base-commit: 29532219393a1b1c89871db5a1a3f85702de8923
