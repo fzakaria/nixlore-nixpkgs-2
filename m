@@ -1,31 +1,34 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] BEAM docs: recommend `nix-shell -p` and `shell.nix` instead of `nix-env`
-Date: Thu, 14 Sep 2023 15:28:52 +0000
-Message-ID: <255131.rc1326133340@nixpkgs.nixlore.dev>
-In-Reply-To: <255131.patch.0e5bd2131469@nixpkgs.nixlore.dev>
-References: <255131@nixpkgs.nixlore.dev> <255131.patch.0e5bd2131469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shim-unsigned: passsthru target attribute
+Date: Thu, 14 Sep 2023 15:29:50 +0000
+Message-ID: <255134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255131#discussion_r1326133340
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255134
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/beam.section.md b/doc/languages-frameworks/beam.section.md
-> @@ -44,10 +44,24 @@ There is also a `buildMix` helper, whose behavior is closer to that of `buildErl
-> [...]
-> +Example: Declarative shell
-> +
-> +```nix
-> +let
-> +  pkgs = import <nixpkgs> { config = {}; overlays = []; };
-> +in
-> +pkgs.mkShell {
-> +  packages = with pkgs.beamPackages; [ rebar3 erlang-ls ];
+## Description of changes
 
-Huge nit: If you don't add a further package, you avoid showing the user two things at the same time:
+## Things done
 
-```suggestion
-  packages = with pkgs.beamPackages; [ rebar3 ];
-```
+- (no drv changes)
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255134
+base-commit: f902cb49892d300ff15cb237e48aa1cad79d68c3
