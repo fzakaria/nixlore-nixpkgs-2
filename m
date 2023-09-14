@@ -1,15 +1,27 @@
-From: "nullie" <nullie@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtbase: backport patch to fix things crashing on exit
-Date: Thu, 14 Sep 2023 07:51:44 +0000
-Message-ID: <249182.c1718942415@nixpkgs.nixlore.dev>
-In-Reply-To: <249182@nixpkgs.nixlore.dev>
-References: <249182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: migrate to CUDA redist from CUDA Toolkit
+Date: Thu, 14 Sep 2023 12:27:25 +0000
+Message-ID: <249259.rc1325873155@nixpkgs.nixlore.dev>
+In-Reply-To: <249259.rc1325139899@nixpkgs.nixlore.dev>
+References: <249259@nixpkgs.nixlore.dev> <249259.rc1325139899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249182#issuecomment-1718942415
-X-GitHub-Login: nullie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249259#discussion_r1325873155
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, I've just did the same work yesterday but via an overlay 😅. Also no segfaults since then and no related problems.
+> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+> @@ -52,15 +52,15 @@
+> [...]
+>  assert cudaSupport -> stdenv.isLinux;
+>  assert cudaSupport -> (cudaPackages.cudaMajorVersion == "11");
+>  
+>  # confirm that cudatoolkits are sync'd across dependencies
+> -assert !(MPISupport && cudaSupport) || mpi.cudatoolkit == cudatoolkit;
+> -assert !cudaSupport || magma.cudaPackages.cudatoolkit == cudatoolkit;
+> +assert !(MPISupport && cudaSupport) || mpi.cudatoolkit == cudaPackages.cudatoolkit;
+> +assert !cudaSupport || magma.cudaPackages.cudatoolkit == cudaPackages.cudatoolkit;
+
+Good catch! MPI hasn't been moved over, but `magma` has so I'll change that one.
