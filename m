@@ -1,81 +1,42 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-anywhere: init at 1.0.0
-Date: Thu, 14 Sep 2023 21:06:55 +0000
-Message-ID: <255182.patch.ab6829d12e49@nixpkgs.nixlore.dev>
-In-Reply-To: <255182@nixpkgs.nixlore.dev>
-References: <255182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lldap: 0.4.3 -> 0.5.0
+Date: Thu, 14 Sep 2023 21:13:02 +0000
+Message-ID: <255183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255182/commits/ab6829d12e4963ae386dfd6c76abd118ddbc7e1b
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255183
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos-anywhere: init at 1.0.0
----
- pkgs/by-name/ni/nixos-anywhere/package.nix | 55 ++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/ni/nixos-anywhere/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ni/nixos-anywhere/package.nix b/pkgs/by-name/ni/nixos-anywhere/package.nix
-new file mode 100644
-index 000000000000..e08d91967814
---- /dev/null
-+++ b/pkgs/by-name/ni/nixos-anywhere/package.nix
-@@ -0,0 +1,55 @@
-+{ stdenv
-+, fetchFromGitHub
-+, openssh
-+, gitMinimal
-+, rsync
-+, nix
-+, coreutils
-+, curl
-+, gnugrep
-+, gawk
-+, findutils
-+, gnused
-+, lib
-+, makeWrapper
-+}:
-+let
-+  runtimeDeps = [
-+    gitMinimal # for git flakes
-+    rsync
-+    nix
-+    coreutils
-+    curl # when uploading tarballs
-+    gnugrep
-+    gawk
-+    findutils
-+    gnused # needed by ssh-copy-id
-+  ];
-+in
-+stdenv.mkDerivation rec {
-+  pname = "nixos-anywhere";
-+  version = "1.0.0";
-+  src = fetchFromGitHub {
-+    owner = "numtide";
-+    repo = "nixos-anywhere";
-+    rev = version;
-+    hash = "sha256-zM+N7+XDR34DuTrVLJd7Ggq1JPlURddsqNOjXY/rcQM=";
-+  };
-+  nativeBuildInputs = [ makeWrapper ];
-+  installPhase = ''
-+    install -D -m 0755 src/nixos-anywhere.sh $out/bin/nixos-anywhere
-+
-+    # We prefer the system's openssh over our own, since it might come with features not present in ours:
-+    # https://github.com/numtide/nixos-anywhere/issues/62
-+    wrapProgram $out/bin/nixos-anywhere \
-+      --prefix PATH : ${lib.makeBinPath runtimeDeps} --suffix PATH : ${lib.makeBinPath [ openssh ]}
-+  '';
-+
-+  meta = with lib; {
-+    description = "Install nixos everywhere via ssh";
-+    homepage = "https://github.com/numtide/nixos-anywhere";
-+    license = licenses.mit;
-+    platforms = platforms.all;
-+    maintainers = [ maintainers.mic92 maintainers.lassulus maintainers.phaer ];
-+  };
-+}
+https://github.com/lldap/lldap/releases/tag/v0.5.0
+https://github.com/lldap/lldap/blob/v0.5.0/CHANGELOG.md
+diff: https://github.com/lldap/lldap/compare/v0.4.3...v0.5.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255183
+base-commit: 3908c570cf17d95e32d1d89378e011fc9956b72a
