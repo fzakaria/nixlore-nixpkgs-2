@@ -1,19 +1,17 @@
-From: "necrophcodr" <necrophcodr@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xash3d: init at unstable-2023-06-13
-Date: Wed, 13 Sep 2023 20:48:49 +0000
-Message-ID: <238392.c1718297999@nixpkgs.nixlore.dev>
-In-Reply-To: <238392@nixpkgs.nixlore.dev>
-References: <238392@nixpkgs.nixlore.dev>
+Subject: Re: element-desktop-1.11.33 crashes on startup with Wayland
+Date: Thu, 14 Sep 2023 14:30:53 +0000
+Message-ID: <238416.c1719569263@nixpkgs.nixlore.dev>
+In-Reply-To: <238416@nixpkgs.nixlore.dev>
+References: <238416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238392#issuecomment-1718297999
-X-GitHub-Login: necrophcodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238416#issuecomment-1719569263
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Personally I much prefer the software renderer, because it's closer to the original experience. But that's my own experience, so I approve of this decision! I've got nothing else to add, it looks decent to me.
-> 
-> If you want it I can re-enable it by default, but for that we need that someone else tests the software renderer to see if it's just you or just me for which it works/doesn't.
+Supposedly, according to the linked element-desktop issue linked higher up in this thread, Electron 26 fixes this. If anyone wants to test
 
-Oh no since it works for you and not for me, and the reason so far has not been discerned, I'd much prefer to keep it behind an easy-to-override flag instead. Those that care or want it supported, will be able to enable and test for it. And those that don't, probably won't miss it.
+(It seemed racy to begin with for the last several Electron versions, though, so I wouldn't be surprised if it was just "fixed" in that it no longer occurs with the current version rather than actually fixed)
