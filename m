@@ -1,37 +1,30 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.57.62 -> 1.58.124
-Date: Thu, 14 Sep 2023 19:49:42 +0000
-Message-ID: <255174.patch.0530d95a653c@nixpkgs.nixlore.dev>
-In-Reply-To: <255174@nixpkgs.nixlore.dev>
-References: <255174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fetchDebianPatch: do not assume `.patch` extension (v2)
+Date: Thu, 14 Sep 2023 19:59:12 +0000
+Message-ID: <255175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255174/commits/0530d95a653ca2ef0be12bf7fe22cc4fd5081a46
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255175
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-58-124/505801
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 5fa70bd098d6..fe3df61ae10b 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -91,11 +91,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.57.62";
-+  version = "1.58.124";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "sha256-98zhLxlV/pe5fownqQ3k165YfcoLLxz2vBM/4FEq8ug=";
-+    sha256 = "sha256-Q/bdauGZR68ueeKxOKI8X7OAc7UmNgixxEJncDsYhH0=";
-   };
- 
-   dontConfigure = true;
+- Changed `fetchDebianPatch` to expect the `patch`'s full filename (incl. extension)
+- Consequently updated documentation and `pysimplesoap` derivation.
+- Use `fetchDebianPatch` in `pdfchain`
+
+This is another take on #253661, including the requested changes and necessary fixup.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255175
+base-commit: 2cd86bf59a9441072f9d557099d4b6385c3a4582
