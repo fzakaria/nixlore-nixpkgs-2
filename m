@@ -1,27 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "wigust" <wigust@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electron: build from source
-Date: Thu, 14 Sep 2023 00:35:19 +0000
-Message-ID: <254423.rc1325206692@nixpkgs.nixlore.dev>
-In-Reply-To: <254423.patch.b74412f7419d@nixpkgs.nixlore.dev>
-References: <254423@nixpkgs.nixlore.dev> <254423.patch.b74412f7419d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmuxifier: init at 0.13.0
+Date: Thu, 14 Sep 2023 01:39:33 +0000
+Message-ID: <254328.c1718599103@nixpkgs.nixlore.dev>
+In-Reply-To: <254328@nixpkgs.nixlore.dev>
+References: <254328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254423#discussion_r1325206692
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254328#issuecomment-1718599103
+X-GitHub-Login: wigust
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
-> @@ -0,0 +1,180 @@
-> [...]
-> +      yarn config --offline set yarn-offline-mirror $electronOfflineCache
-> +      fixup_yarn_lock yarn.lock
-> +      yarn install --offline --frozen-lockfile --ignore-scripts --no-progress --non-interactive
-> +    )
-> +
-> +    (
-> +      cd ..
-> +      PATH=$PATH:${lib.makeBinPath [ jq git ]}
-
-This is a neat idiom I never thought of :slightly_smiling_face:
+@jian-lin @dotlambda just a friendly ping. Could you mark your requested changes as resolved, please? (all your requested changes are applied)
