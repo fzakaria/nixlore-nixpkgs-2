@@ -1,33 +1,50 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] yabai: fix hash
-Date: Thu, 14 Sep 2023 18:02:58 +0000
-Message-ID: <255158.patch.9c5682da5026@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] yabai: 5.0.6 -> 5.0.7
+Date: Thu, 14 Sep 2023 18:02:59 +0000
+Message-ID: <255158.patch.b2a7941fe2fe@nixpkgs.nixlore.dev>
 In-Reply-To: <255158@nixpkgs.nixlore.dev>
 References: <255158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255158/commits/9c5682da5026e9f7b0240aa5b794390c3c9f5e47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255158/commits/b2a7941fe2fec176b26b78a4aa463f50b566fb81
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-error: invalid SRI hash '1szyjcwkhn2wbrcfhh9lh5bnfm1cavxrx6xj4q7521z3zj29a9kf'
-(cherry picked from commit 685f290786f872dc11336abe8624368b7ae3f264)
+(cherry picked from commit f92eaa934e8374eb5463ac4fae6ea3baaec93b30)
 ---
- pkgs/os-specific/darwin/yabai/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/darwin/yabai/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
-index 1498189de5a4..703916db553c 100644
+index 703916db553c..aaf16f61f485 100644
 --- a/pkgs/os-specific/darwin/yabai/default.nix
 +++ b/pkgs/os-specific/darwin/yabai/default.nix
+@@ -18,7 +18,7 @@
+ 
+ let
+   pname = "yabai";
+-  version = "5.0.6";
++  version = "5.0.7";
+ 
+   test-version = testers.testVersion {
+     package = yabai;
 @@ -52,7 +52,7 @@ in
  
      src = fetchzip {
        url = "https://github.com/koekeishiya/yabai/releases/download/v${version}/yabai-v${version}.tar.gz";
--      sha256 = "sha256-1szyjcwkhn2wbrcfhh9lh5bnfm1cavxrx6xj4q7521z3zj29a9kf";
-+      sha256 = "sha256-wpm9VnR4yPk6Ybo/V2DMLgRcSzDl3dWGSKDCjYfz+xQ=";
+-      sha256 = "sha256-wpm9VnR4yPk6Ybo/V2DMLgRcSzDl3dWGSKDCjYfz+xQ=";
++      hash = "sha256-6RtA3xFOVwTYrfHE72Qa65kDSwv/3/NQ8z4bVCsm9Fc=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -88,7 +88,7 @@ in
+       owner = "koekeishiya";
+       repo = "yabai";
+       rev = "v${version}";
+-      sha256 = "sha256-1/h8f1FQNHn5eVprPVd0can8XHjNyF7j4H3LSN0K8rI=";
++      hash = "sha256-wFrMMiy+K+bnEeVyY3RGVZBoxiKQ69Q+Bp1xa+IcWas=";
      };
  
      nativeBuildInputs = [
