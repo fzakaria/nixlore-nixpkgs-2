@@ -1,13 +1,13 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] systemd: 253.5 -> 254.3
-Date: Thu, 14 Sep 2023 17:50:29 +0000
-Message-ID: <243242.rc1326328657@nixpkgs.nixlore.dev>
+Date: Thu, 14 Sep 2023 17:57:19 +0000
+Message-ID: <243242.rc1326335770@nixpkgs.nixlore.dev>
 In-Reply-To: <243242.rc1326184068@nixpkgs.nixlore.dev>
 References: <243242@nixpkgs.nixlore.dev> <243242.rc1326184068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243242#discussion_r1326328657
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243242#discussion_r1326335770
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    patchShebangs tools test src/!(rpm|kernel-install|ukify) src/kernel-install/test-kernel-install.sh
 > +    patchShebangs tools test src/!(rpm|ukify) src/kernel-install/test-kernel-install.sh
 
-~~Applying these patches seems to fix it.~~
+So we need to remove the bash path in some out thingie
