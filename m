@@ -1,17 +1,18 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "babeuh" <babeuh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Backport yabai updates to release-23.05
-Date: Thu, 14 Sep 2023 18:19:52 +0000
-Message-ID: <255158.r1627511890@nixpkgs.nixlore.dev>
-In-Reply-To: <255158@nixpkgs.nixlore.dev>
-References: <255158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multiviewer-for-f1: 1.26.6 -> 1.26.9
+Date: Thu, 14 Sep 2023 18:20:53 +0000
+Message-ID: <255160.c1719932487@nixpkgs.nixlore.dev>
+In-Reply-To: <255160@nixpkgs.nixlore.dev>
+References: <255160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255158#pullrequestreview-1627511890
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255160#issuecomment-1719932487
+X-GitHub-Login: babeuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 255160` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+1 package built:
+- multiviewer-for-f1
