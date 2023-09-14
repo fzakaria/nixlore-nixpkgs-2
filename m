@@ -1,15 +1,15 @@
-From: "wirew0rm" <wirew0rm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio: add soapysdr plugin dependencies
-Date: Wed, 13 Sep 2023 19:34:06 +0000
-Message-ID: <253708.closed.1694633646@nixpkgs.nixlore.dev>
-In-Reply-To: <253708@nixpkgs.nixlore.dev>
-References: <253708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synapse-admin: use fetchYarnDeps
+Date: Thu, 14 Sep 2023 00:14:46 +0000
+Message-ID: <253574.merged.1694650486@nixpkgs.nixlore.dev>
+In-Reply-To: <253574@nixpkgs.nixlore.dev>
+References: <253574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253708
-X-GitHub-Login: wirew0rm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253574
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 29532219393a1b1c89871db5a1a3f85702de8923.
