@@ -1,78 +1,80 @@
-From: "VwCSXg" <VwCSXg@proton.me>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] lib.generators.toGitINI: added test
-Date: Thu, 14 Sep 2023 00:04:43 +0000
-Message-ID: <255038.patch.484be52e223a@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] retool: use pythonRelaxDepsHook
+Date: Thu, 14 Sep 2023 00:04:44 +0000
+Message-ID: <255038.patch.165694f3dab9@nixpkgs.nixlore.dev>
 In-Reply-To: <255038@nixpkgs.nixlore.dev>
 References: <255038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/484be52e223a64179dc1687e2dd597eecf694c0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/165694f3dab9165f0157a6088f2014904acc4722
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added basic generators.toGitINI test.
-Mostly taken from https://github.com/nix-community/home-manager/blob/958c06303f43cf0625694326b7f7e5475b1a2d5c/tests/modules/programs/git/git.nix.
-The ${"\t} escape is used so that the lines aren't recognized as "Wrong
-indent style".
 ---
- lib/tests/misc.nix | 45 +++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
+ pkgs/applications/misc/retool/default.nix     | 13 +++++-----
+ .../applications/misc/retool/relax_deps.patch | 25 -------------------
+ 2 files changed, 7 insertions(+), 31 deletions(-)
+ delete mode 100644 pkgs/applications/misc/retool/relax_deps.patch
 
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 6d55ae684771..80223dccb261 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -948,6 +948,51 @@ runTests {
-     '';
+diff --git a/pkgs/applications/misc/retool/default.nix b/pkgs/applications/misc/retool/default.nix
+index a88e719c6ddd..8d7811120979 100644
+--- a/pkgs/applications/misc/retool/default.nix
++++ b/pkgs/applications/misc/retool/default.nix
+@@ -19,17 +19,18 @@ python3.pkgs.buildPythonApplication {
+     hash = "sha256-6y/7RR7O2xYKXdxaFtkRfnSlwygp/LRDUozUJo6ue7s=";
    };
  
-+  testToGitINI = {
-+    expr = generators.toGitINI {
-+      user = {
-+        email = "user@example.org";
-+        name = "John Doe";
-+        signingKey = "00112233445566778899AABBCCDDEEFF";
-+      };
-+      gpg.program = "path-to-gpg";
-+      tag.gpgSign = true;
-+      include.path = "~/path/to/config.inc";
-+      includeIf."gitdif:~/src/dir".path = "~/path/to/conditional.inc";
-+      extra = {
-+        boolean = true;
-+        integer = 38;
-+        name = "value";
-+        subsection.value = "test";
-+      };};
-+    expected = ''
-+      [extra]
-+      ${"\t"}boolean = true
-+      ${"\t"}integer = 38
-+      ${"\t"}name = "value"
+-  patches = [
+-    # pythonRelaxDepsHook will not work in this package until
+-    # https://github.com/NixOS/nixpkgs/pull/248516 hits master
+-    ./relax_deps.patch
+-  ];
+-
+   nativeBuildInputs = with python3.pkgs; [
+     poetry-core
++    pythonRelaxDepsHook
+     qt6.wrapQtAppsHook
+   ];
+ 
++  pythonRelaxDeps = true;
 +
-+      [extra "subsection"]
-+      ${"\t"}value = "test"
++  # ERROR: Could not find a version that satisfies the requirement PySide6 (from retool) (from versions: none)
++  # ERROR: No matching distribution found for PySide6
++  pythonRemoveDeps = [ "PySide6" ];
 +
-+      [gpg]
-+      ${"\t"}program = "path-to-gpg"
-+
-+      [include]
-+      ${"\t"}path = "~/path/to/config.inc"
-+
-+      [includeIf "gitdif:~/src/dir"]
-+      ${"\t"}path = "~/path/to/conditional.inc"
-+
-+      [tag]
-+      ${"\t"}gpgSign = true
-+
-+      [user]
-+      ${"\t"}email = "user@example.org"
-+      ${"\t"}name = "John Doe"
-+      ${"\t"}signingKey = "00112233445566778899AABBCCDDEEFF"
-+    '';
-+  };
-+
-   /* right now only invocation check */
-   testToJSONSimple =
-     let val = {
+   buildInputs = [
+     qt6.qtbase
+   ] ++
+diff --git a/pkgs/applications/misc/retool/relax_deps.patch b/pkgs/applications/misc/retool/relax_deps.patch
+deleted file mode 100644
+index 528d2b47d970..000000000000
+--- a/pkgs/applications/misc/retool/relax_deps.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-diff --git a/pyproject.toml b/pyproject.toml
+-index 6e62347..34600a0 100644
+---- a/pyproject.toml
+-+++ b/pyproject.toml
+-@@ -13,12 +13,14 @@ packages = [
+- 
+- [tool.poetry.dependencies]
+- python = ">=3.10,<3.12"
+--strictyaml = "^1.6.2"
+--lxml = "^4.9.2"
+--PySide6 = "^6.4.2"
+--validators = "^0.20.0"
+--alive-progress = "^3.0.1"
+--psutil = "^5.9.4"
+-+strictyaml = "*"
+-+lxml = "*"
+-+# ERROR: Could not find a version that satisfies the requirement PySide6 (from retool) (from versions: none)
+-+# ERROR: No matching distribution found for PySide6
+-+# PySide6 = "*"
+-+validators = "*"
+-+alive-progress = "*"
+-+psutil = "*"
+- 
+- [tool.poetry.scripts]
+- retool = "retool:main"
