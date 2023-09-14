@@ -1,15 +1,17 @@
-From: "anka-213" <anka-213@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Cross compiling to x86_64-darwin from aarch64-darwin seems broken
-Date: Wed, 13 Sep 2023 16:22:56 +0000
-Message-ID: <180771.c1717945718@nixpkgs.nixlore.dev>
+Date: Thu, 14 Sep 2023 03:43:09 +0000
+Message-ID: <180771.c1718719002@nixpkgs.nixlore.dev>
 In-Reply-To: <180771@nixpkgs.nixlore.dev>
 References: <180771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180771#issuecomment-1717945718
-X-GitHub-Login: anka-213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180771#issuecomment-1718719002
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm running into this issue when trying to use static builds on `x86_64-darwin` using `pkgsStatic`. It's technically not cross-compilation as far as I could tell, so I wonder if it would be possible to just use `Libsystem` directly instead of `LibsystemCross`, but when I try that I get infinite recursion in nix which I have no clue how to debug.
+Static builds are implemented as a cross build to a system with `isStatic` set to true, so they technically are cross builds.
+
+The problem with x86_64-darwin static builds is the same as regular cross builds. The source-based SDK needs some work done to make cross builds work. Once that’s done, I expect static builds for x86_64-darwin should also just work.
