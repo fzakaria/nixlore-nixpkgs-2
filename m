@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/system-path: convert environment.systemPackages to an attrset
-Date: Thu, 14 Sep 2023 13:28:29 +0000
-Message-ID: <255086.rc1325953967@nixpkgs.nixlore.dev>
+Date: Thu, 14 Sep 2023 13:34:21 +0000
+Message-ID: <255086.rc1325962276@nixpkgs.nixlore.dev>
 In-Reply-To: <255086.rc1325914712@nixpkgs.nixlore.dev>
 References: <255086@nixpkgs.nixlore.dev> <255086.rc1325914712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255086#discussion_r1325953967
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255086#discussion_r1325962276
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    pkgsToAttrs
 > +    (types.attrsOf (types.submodule ( { lib, ... }: {
 
-Oh right, then the list merging function would be used..
+~~Yeah, I still doubt that anyone directly consumes this option since `system.path` is almost always what you'd want instead, but I guess it wouldn't hurt to add `apply`, but I'm not too familiar with it so I'll need to check that out.~~
 
-Fair enough, we can't do it that way, but I think we should still preserve backwards-compatibility with e.g. `apply = attrValues` (maybe a rare case where `apply` is justified). There could be a lot of third-party uses of it which we can't know about.
-
-Alternatively we could introduce a `environment.systemPackageAttrs` or so.
+I'd like to avoid introducing a new option since it makes things even more complex, and might require people to understand a lot of internals to understand how to override a package on the system path.
