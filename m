@@ -1,21 +1,23 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.NetServer: 2.009 -> 2.014
-Date: Thu, 14 Sep 2023 09:25:32 +0000
-Message-ID: <254622.c1719086319@nixpkgs.nixlore.dev>
-In-Reply-To: <254622@nixpkgs.nixlore.dev>
-References: <254622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mastodon: generate and read yarn hash from dependencies dir
+Date: Thu, 14 Sep 2023 09:28:40 +0000
+Message-ID: <255009.rc1325667632@nixpkgs.nixlore.dev>
+In-Reply-To: <255009.patch.14f76a96e8c2@nixpkgs.nixlore.dev>
+References: <255009@nixpkgs.nixlore.dev> <255009.patch.14f76a96e8c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254622#issuecomment-1719086319
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255009#discussion_r1325667632
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @aanderse 
+> diff --git a/pkgs/build-support/node/fetch-yarn-deps/index.js b/pkgs/build-support/node/fetch-yarn-deps/index.js
+> @@ -37,7 +37,9 @@ const downloadFileHttps = (fileName, url, expectedHash, hashType = 'sha1') => {
+>  			res.on('end', () => {
+>  				file.close()
+>  				const h = hash.read()
+> -				if (h != expectedHash) return reject(new Error(`hash mismatch, expected ${expectedHash}, got ${h}`))
+> +				if (expectedHash === undefined){
 
-Started looking at the problem in https://github.com/NixOS/hydra/issues/1297, this is a part of the solution (but set as a draft since I'll likely do a larger PR). 
-
-Replacing IO::Socket::INET{,6} with IO::Socket::IP seems to be a better approach, as this version of Net::Server supports, but need to look into this in a bit more detail and get som hydra tests up for it.
-
-(We were also looking if it was possible to replace Starman in hydra with some other psgi implementation. Cc @marcusramberg)
+At first glance this looks fine to include in this PR, but could you put it in a separate commit and explain the motivation in the message? This way the change could be easily reverted if it would end up causing trouble.
