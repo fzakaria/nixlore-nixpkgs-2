@@ -1,15 +1,15 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tau-helium: init at 1.5.8
-Date: Thu, 14 Sep 2023 18:17:09 +0000
-Message-ID: <251902.c1719927730@nixpkgs.nixlore.dev>
-In-Reply-To: <251902@nixpkgs.nixlore.dev>
-References: <251902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vinegar: init at 1.5.4
+Date: Thu, 14 Sep 2023 19:06:46 +0000
+Message-ID: <251795.c1719992764@nixpkgs.nixlore.dev>
+In-Reply-To: <251795@nixpkgs.nixlore.dev>
+References: <251795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251902#issuecomment-1719927730
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251795#issuecomment-1719992764
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Everything looks good, let's just update the commit message/PR title to reflect the packaged version.
+I updated to 1.4.2 and it works perfectly.
