@@ -1,17 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pagefind: init at 1.0.3
-Date: Thu, 14 Sep 2023 15:46:23 +0000
-Message-ID: <247773.c1719708120@nixpkgs.nixlore.dev>
-In-Reply-To: <247773@nixpkgs.nixlore.dev>
-References: <247773@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_44_=E2=86=92_45?=
+Date: Thu, 14 Sep 2023 15:58:27 +0000
+Message-ID: <247766.c1719727784@nixpkgs.nixlore.dev>
+In-Reply-To: <247766@nixpkgs.nixlore.dev>
+References: <247766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247773#issuecomment-1719708120
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766#issuecomment-1719727784
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This force push bumps the version to 1.0.2, removing the need to vendor the cargo lock file. I also set different names to each npm-dep, making it far easier to update their hashes.
+Was aware of:
 
-@ofborg build pagefind
+- "gnome-builder FTBFS": https://gitlab.gnome.org/GNOME/gnome-builder/-/issues/2103
+  - ~~I will re-try after another sysprof bump~~. 45.0 already builds fine
+- "glib crashes networkmanager": https://gitlab.archlinux.org/archlinux/packaging/packages/glib2/-/commit/9a010b7d
