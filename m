@@ -1,31 +1,50 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] yabai: chore remove unused input
-Date: Thu, 14 Sep 2023 18:03:01 +0000
-Message-ID: <255158.patch.836ea5bc5188@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] yabai: 5.0.7 -> 5.0.8
+Date: Thu, 14 Sep 2023 18:03:02 +0000
+Message-ID: <255158.patch.c5fc8486bec7@nixpkgs.nixlore.dev>
 In-Reply-To: <255158@nixpkgs.nixlore.dev>
 References: <255158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255158/commits/836ea5bc5188ad614c19bc394c2b853b2b1c63d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255158/commits/c5fc8486bec7c6a7761867ac44a221d0c80a176b
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 87456a91ccb4a241f58033004cc7807387bf4be2)
+(cherry picked from commit 191f3e6f5d3728ee894080fdba222971729210a6)
 ---
- pkgs/os-specific/darwin/yabai/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/os-specific/darwin/yabai/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
-index 340be74972b7..cfa493daf67f 100644
+index cfa493daf67f..18050ddf0691 100644
 --- a/pkgs/os-specific/darwin/yabai/default.nix
 +++ b/pkgs/os-specific/darwin/yabai/default.nix
-@@ -3,7 +3,6 @@
- , stdenvNoCC
- , fetchFromGitHub
- , fetchzip
--, writeShellScript
- , installShellFiles
- , testers
- , yabai
+@@ -17,7 +17,7 @@
+ 
+ let
+   pname = "yabai";
+-  version = "5.0.7";
++  version = "5.0.8";
+ 
+   test-version = testers.testVersion {
+     package = yabai;
+@@ -52,7 +52,7 @@ in
+ 
+     src = fetchzip {
+       url = "https://github.com/koekeishiya/yabai/releases/download/v${version}/yabai-v${version}.tar.gz";
+-      hash = "sha256-6RtA3xFOVwTYrfHE72Qa65kDSwv/3/NQ8z4bVCsm9Fc=";
++      hash = "sha256-w4MTHHYWwBq0/WkemYIeV49aA/DzFxXITD8gF5St0Yo=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -88,7 +88,7 @@ in
+       owner = "koekeishiya";
+       repo = "yabai";
+       rev = "v${version}";
+-      hash = "sha256-wFrMMiy+K+bnEeVyY3RGVZBoxiKQ69Q+Bp1xa+IcWas=";
++      hash = "sha256-VahfeKYz/cATb0RF9QykngMtRpCh392jY8aJuggpqMU=";
+     };
+ 
+     nativeBuildInputs = [
