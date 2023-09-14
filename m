@@ -1,36 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "musteresel" <musteresel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyaml: 23.9.3 -> 23.9.6
-Date: Thu, 14 Sep 2023 09:35:14 +0000
-Message-ID: <255082.patch.f3e2492e0ba3@nixpkgs.nixlore.dev>
-In-Reply-To: <255082@nixpkgs.nixlore.dev>
-References: <255082@nixpkgs.nixlore.dev>
+Subject: Allow vscode fhs to configure extraOutputsToInstall
+Date: Thu, 14 Sep 2023 09:45:31 +0000
+Message-ID: <255083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255082/commits/f3e2492e0ba3fb673bd4ae5a1d5e1d1a23b3f918
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255083
+X-GitHub-Login: musteresel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyaml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/NixOS/nixpkgs/blob/11419311288d6b186e96b55b682cd9d4f2ff20a8/pkgs/applications/editors/vscode/generic.nix#L172
 
-diff --git a/pkgs/development/python-modules/pyaml/default.nix b/pkgs/development/python-modules/pyaml/default.nix
-index a38cd3093e72..a0a898b97062 100644
---- a/pkgs/development/python-modules/pyaml/default.nix
-+++ b/pkgs/development/python-modules/pyaml/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "pyaml";
--  version = "23.9.3";
-+  version = "23.9.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-s/mzgzUyfTIUyIg0kwA3OGwP5EV+GuGXGcVvqiOSIr0=";
-+    sha256 = "sha256-Kyw5AXtxihJ775+WvFX4lBTZYIdmaNaYgKrmb0upiVc=";
-   };
- 
-   propagatedBuildInputs = [
+I'm trying to get flutter running via vscode, and am using:
+
+~~~
+(unstable.vscode.fhsWithPackages (ps: with ps; [cmake ninja clang pkg-config flutter-unwrapped unzip google-chrome gtk3]))
+~~~
+
+However, `pkg-config` called from vscode doesn't find gtk3.  I think this is related to this: https://discourse.nixos.org/t/pkg-config-cant-find-gtkmm3-inside-fhsuserenv/8044 with the solution to use `extraOutputToInstall = ["dev"]` when building the fhs env.
+Using `gkt3.dev` instead of `gtk3` doesn't help.
+
+-> Is there already a way to set `extraOutputsToInstall` for that fhs env?
+-> If not, what would be a good approach to add this feature?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/255083
