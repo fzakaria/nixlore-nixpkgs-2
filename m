@@ -1,28 +1,40 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE.md: add extra referfence to pkgs/README.md
-Date: Thu, 14 Sep 2023 00:38:19 +0000
-Message-ID: <255026.c1718489111@nixpkgs.nixlore.dev>
-In-Reply-To: <255026@nixpkgs.nixlore.dev>
-References: <255026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.05 ]rust-cbindgen: 0.24.3 -> 0.26.0
+Date: Thu, 14 Sep 2023 00:40:26 +0000
+Message-ID: <255045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255026#issuecomment-1718489111
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255045
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Because, ehr, this PR does not require software compilation or installation...
+Backports the latest rust-cbindgen version, to make sure we have the latest and greatest versions available for mainline firefox.
 
-Even for that a lot of points don't apply! Nixpkgs is just so varied. I think the PR template might work better something like this:
+## Description of changes
 
-> - [ ] The change is tested [link to document showing how to test different parts]
-> - [ ] The change is documented (if necessary) [link to document explaining what changes need to be documented and how]
+## Things done
 
-Where the linked documents go to into the specifics. That's for a future PR though.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> A link into CONTRIBUTING.md? LGTM
-
-This is already the case fwiw, the [overview section](https://github.com/NixOS/nixpkgs/blob/9ef8374074b8a00f01547a09cd8bac4d0519e5d9/CONTRIBUTING.md#overview) links to `pkgs/README.md`, and its [overview section](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#overview) links to `pkgs/by-name/README.md`.
-
-Oh and also I don't think it should be necessary because `pkgs/by-name` will become enforced (when applicable) in the future, and for now it's still in the early stages.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255045
+base-commit: e27ca312d56522b907b998c2ff99169bf12639f2
