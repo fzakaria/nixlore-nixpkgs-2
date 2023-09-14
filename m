@@ -1,19 +1,15 @@
-From: "fooker" <fooker@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prusa-slicer: 2.6.0 -> 2.6.1
-Date: Thu, 14 Sep 2023 08:06:27 +0000
-Message-ID: <254323.r1626269696@nixpkgs.nixlore.dev>
-In-Reply-To: <254323@nixpkgs.nixlore.dev>
-References: <254323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitoxide: fix build issues with cargo-auditable #253911
+Date: Thu, 14 Sep 2023 09:21:10 +0000
+Message-ID: <254087.c1719079329@nixpkgs.nixlore.dev>
+In-Reply-To: <254087@nixpkgs.nixlore.dev>
+References: <254087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254323#pullrequestreview-1626269696
-X-GitHub-Login: fooker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254087#issuecomment-1719079329
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested to build and run - works fine
-
-Reviewed-by: fooker <fooker@users.noreply.github.com>
+Awesome! Can we `fetchpatch` from the PR?
