@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dani0854" <dani0854@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-prezto: unstable-2023-06-22 -> unstable-2023-09-12
-Date: Thu, 14 Sep 2023 09:17:06 +0000
-Message-ID: <255079.patch.724235e7773f@nixpkgs.nixlore.dev>
-In-Reply-To: <255079@nixpkgs.nixlore.dev>
-References: <255079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.manuf: init at 1.1.5
+Date: Thu, 14 Sep 2023 09:24:15 +0000
+Message-ID: <255080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255079/commits/724235e7773fcaeb3c0da0cdec8a5a58d43c4514
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255080
+X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/zsh-prezto/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/shells/zsh/zsh-prezto/default.nix b/pkgs/shells/zsh/zsh-prezto/default.nix
-index ba4650768649..7c7ba87d848d 100644
---- a/pkgs/shells/zsh/zsh-prezto/default.nix
-+++ b/pkgs/shells/zsh/zsh-prezto/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zsh-prezto";
--  version = "unstable-2023-06-22";
-+  version = "unstable-2023-09-12";
- 
-   src = fetchFromGitHub {
-     owner = "sorin-ionescu";
-     repo = "prezto";
--    rev = "c9c716e9c11938a1aff2f30230d4dc1da38dc564";
--    sha256 = "QwFWQMg9Q67eKkzGVz4zmcXtPcuLvFTUlagVxDN/2h4=";
-+    rev = "5ac930d96be3a51730f7d9d7330f28d9c9c36e0a";
-+    sha256 = "tyroeGADhBRCQ9/WqNSqMV7kvFUPdC2fcs/B5G5qYhI=";
-     fetchSubmodules = true;
-   };
- 
+Added a python package manuf
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255080
+base-commit: fe806f61369a4e5ff0386a05e609b4762d3043f5
