@@ -1,131 +1,154 @@
-From: "Anna Aurora" <anna@annaaurora.eu>
+From: "dariof4" <dazedtank@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] nixos/meme-bingo-web: init service
-Date: Thu, 14 Sep 2023 00:05:03 +0000
-Message-ID: <255038.patch.ac7807b2a0d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] nyxt: 3.6.0 -> 3.7.0
+Date: Thu, 14 Sep 2023 00:05:04 +0000
+Message-ID: <255038.patch.11bc24ed84d0@nixpkgs.nixlore.dev>
 In-Reply-To: <255038@nixpkgs.nixlore.dev>
 References: <255038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/ac7807b2a0d02641bdd40ccddaa4ca407eeb0853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/11bc24ed84d0f46819c5663351624a5a9e3906cd
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release notes since 3.6.0:
+https://nyxt.atlas.engineer/article/release-3.7.0.org
+https://nyxt.atlas.engineer/article/release-3.6.1.org
 ---
- nixos/modules/module-list.nix                 |  1 +
- .../services/web-apps/meme-bingo-web.nix      | 93 +++++++++++++++++++
- 2 files changed, 94 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/meme-bingo-web.nix
+ .../networking/browsers/nyxt/default.nix      |  5 +-
+ pkgs/development/lisp-modules/packages.nix    | 50 +++++++++++--------
+ 2 files changed, 31 insertions(+), 24 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 018b9b6b44c5..05cf792e3fcb 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1250,6 +1250,7 @@
-   ./services/web-apps/matomo.nix
-   ./services/web-apps/mattermost.nix
-   ./services/web-apps/mediawiki.nix
-+  ./services/web-apps/meme-bingo-web.nix
-   ./services/web-apps/miniflux.nix
-   ./services/web-apps/monica.nix
-   ./services/web-apps/moodle.nix
-diff --git a/nixos/modules/services/web-apps/meme-bingo-web.nix b/nixos/modules/services/web-apps/meme-bingo-web.nix
-new file mode 100644
-index 000000000000..cb864321ef27
---- /dev/null
-+++ b/nixos/modules/services/web-apps/meme-bingo-web.nix
-@@ -0,0 +1,93 @@
-+{ config, lib, pkgs, ... }:
-+
-+let
-+  inherit (lib) mkEnableOption mkIf mkOption mdDoc types literalExpression;
-+
-+  cfg = config.services.meme-bingo-web;
-+in {
-+  options = {
-+    services.meme-bingo-web = {
-+      enable = mkEnableOption (mdDoc ''
-+        A web app for the meme bingo, rendered entirely on the web server and made interactive with forms.
-+
-+        Note: The application's author suppose to run meme-bingo-web behind a reverse proxy for SSL and HTTP/3.
-+      '');
-+
-+      package = mkOption {
-+        type = types.package;
-+        default = pkgs.meme-bingo-web;
-+        defaultText = literalExpression "pkgs.meme-bingo-web";
-+        description = mdDoc "meme-bingo-web package to use.";
-+      };
-+
-+      baseUrl = mkOption {
-+        description = mdDoc ''
-+          URL to be used for the HTML <base> element on all HTML routes.
-+        '';
-+        type = types.str;
-+        default = "http://localhost:41678/";
-+        example = "https://bingo.example.com/";
-+      };
-+      port = mkOption {
-+        description = mdDoc ''
-+          Port to be used for the web server.
-+        '';
-+        type = types.port;
-+        default = 41678;
-+        example = 21035;
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    systemd.services.meme-bingo-web = {
-+      description = "A web app for playing meme bingos.";
-+      wantedBy = [ "multi-user.target" ];
-+
-+      environment = {
-+        MEME_BINGO_BASE = cfg.baseUrl;
-+        MEME_BINGO_PORT = toString cfg.port;
-+      };
-+      path = [ cfg.package ];
-+
-+      serviceConfig = {
-+        User = "meme-bingo-web";
-+        Group = "meme-bingo-web";
-+
-+        DynamicUser = true;
-+
-+        ExecStart = "${cfg.package}/bin/meme-bingo-web";
-+
-+        Restart = "always";
-+        RestartSec = 1;
-+
-+        # Hardening
-+        CapabilityBoundingSet = [ "" ];
-+        DeviceAllow = [ "/dev/random" ];
-+        LockPersonality = true;
-+        PrivateDevices = true;
-+        PrivateUsers = true;
-+        ProcSubset = "pid";
-+        ProtectSystem = "strict";
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [ "@system-service" "~@privileged" "~@resources" ];
-+        UMask = "0077";
-+        RestrictSUIDSGID = true;
-+        RemoveIPC = true;
-+        NoNewPrivileges = true;
-+        MemoryDenyWriteExecute = true;
-+      };
-+    };
-+  };
-+}
+diff --git a/pkgs/applications/networking/browsers/nyxt/default.nix b/pkgs/applications/networking/browsers/nyxt/default.nix
+index 6ed870aa9321..ecc75cd5cd30 100644
+--- a/pkgs/applications/networking/browsers/nyxt/default.nix
++++ b/pkgs/applications/networking/browsers/nyxt/default.nix
+@@ -3,7 +3,7 @@
+ , glib, gdk-pixbuf, cairo
+ , mailcap, pango, gtk3
+ , glib-networking, gsettings-desktop-schemas
+-, xclip, notify-osd, enchant
++, xclip, wl-clipboard, notify-osd, enchant
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -41,9 +41,8 @@ stdenv.mkDerivation rec {
+       cp -f $src/assets/nyxt_''${i}x''${i}.png "$out/share/icons/hicolor/''${i}x''${i}/apps/nyxt.png"
+     done
+ 
+-    # Need to suffix PATH with xclip to be able to copy/paste in Nyxt even if xclip/xsel/wl-clipboard are not in the user's PATH
+     mkdir -p $out/bin && makeWrapper $src/bin/nyxt $out/bin/nyxt \
+-      --suffix PATH : ${lib.makeBinPath [ xclip ]} \
++      --prefix PATH : ${lib.makeBinPath [ xclip wl-clipboard ]} \
+       --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "${GST_PLUGIN_SYSTEM_PATH_1_0}" \
+       --argv0 nyxt "''${gappsWrapperArgs[@]}"
+   '';
+diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
+index 0d665a1bfde7..fee30ca57346 100644
+--- a/pkgs/development/lisp-modules/packages.nix
++++ b/pkgs/development/lisp-modules/packages.nix
+@@ -218,18 +218,6 @@ let
+     };
+   };
+ 
+-  cl-webkit2_3_5_9 = build-asdf-system {
+-    inherit (super.cl-webkit2) pname systems nativeLibs lispLibs;
+-    version = "3.5.9";
+-
+-    src = pkgs.fetchFromGitHub {
+-      owner = "joachifm";
+-      repo = "cl-webkit";
+-      rev = "3.5.9";
+-      sha256 = "sha256-YJo5ahL6+HLeJrxFBuZZjuK3OfA6DnAu82vvXMsNBgI=";
+-    };
+-  };
+-
+   prompter = build-asdf-system {
+     pname = "prompter";
+     version = "0.1.0";
+@@ -258,12 +246,12 @@ let
+ 
+   nasdf = build-asdf-system {
+     pname = "nasdf";
+-    version = "20230524-git";
++    version = "20230911-git";
+     src = pkgs.fetchFromGitHub {
+       owner = "atlas-engineer";
+       repo = "ntemplate";
+-      rev = "51a884f388ec526c32914093fcad6bb2434e3c14";
+-      sha256 = "sha256-bjQPkiHAxhjsHCnWpCGMsmQlGDJFGtQEdevnhK2k+kY=";
++      rev = "ab7a018f3a67a999c72710644b10b4545130c139";
++      sha256 = "sha256-fXGh0h6CXLoBgK1jRxkSNyQVAY1gvi4iyHQBuzueR5Y=";
+     };
+   };
+ 
+@@ -370,7 +358,7 @@ let
+ 
+   nyxt-gtk = build-asdf-system {
+     pname = "nyxt";
+-    version = "3.6.0";
++    version = "3.7.0";
+ 
+     lispLibs = (with super; [
+       alexandria
+@@ -410,7 +398,6 @@ let
+       spinneret
+       slynk
+       trivia
+-      trivial-clipboard
+       trivial-features
+       trivial-garbage
+       trivial-package-local-nicknames
+@@ -418,9 +405,31 @@ let
+       unix-opts
+       cluffer
+       cl-cffi-gtk
+-      cl-gobject-introspection
+       quri
+       sqlite
++      # TODO: Remove these overrides after quicklisp updates past the June 2023 release
++      (trivial-clipboard.overrideAttrs (final: prev: {
++        src = pkgs.fetchFromGitHub {
++          owner = "snmsts";
++          repo = "trivial-clipboard";
++          rev = "6ddf8d5dff8f5c2102af7cd1a1751cbe6408377b";
++          sha256 = "sha256-n15IuTkqAAh2c1OfNbZfCAQJbH//QXeH0Bl1/5OpFRM=";
++        };}))
++      (cl-gobject-introspection.overrideAttrs (final: prev: {
++        src = pkgs.fetchFromGitHub {
++          owner = "andy128k";
++          repo = "cl-gobject-introspection";
++          rev = "83beec4492948b52aae4d4152200de5d5c7ac3e9";
++          sha256 = "sha256-g/FwWE+Rzmzm5Y+irvd1AJodbp6kPHJIFOFDPhaRlXc=";
++        };}))
++      (cl-webkit2.overrideAttrs (final: prev: {
++        src = pkgs.fetchFromGitHub {
++          owner = "joachifm";
++          repo = "cl-webkit";
++          rev = "66fd0700111586425c9942da1694b856fb15cf41";
++          sha256 = "sha256-t/B9CvQTekEEsM/ZEp47Mn6NeZaTYFsTdRqclfX9BNg=";
++        };
++      }))
+     ]) ++ (with self; [
+       history-tree
+       nhooks
+@@ -432,7 +441,6 @@ let
+       nsymbols
+       nclasses
+       nfiles
+-      cl-webkit2_3_5_9
+       swank
+       cl-containers
+     ]);
+@@ -440,8 +448,8 @@ let
+     src = pkgs.fetchFromGitHub {
+       owner = "atlas-engineer";
+       repo = "nyxt";
+-      rev = "3.6.0";
+-      sha256 = "sha256-DaPEKdYf5R+RS7VQzbdLSqZvEQfxjeGEdX8rwmHRLrY=";
++      rev = "3.7.0";
++      sha256 = "sha256-viiyO4fX3uyGuvojQ1rYYKBldRdVNzeJX1KYlYwfWVU=";
+     };
+ 
+     nativeBuildInputs = [ pkgs.makeWrapper ];
