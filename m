@@ -1,41 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python311Packages.homeassistant-stubs: 2023.9.0 -> 2023.9.1
-Date: Thu, 14 Sep 2023 00:03:31 +0000
-Message-ID: <255038.patch.61546df063e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python310Packages.pipenv-poetry-migrate: 0.4.0 -> 0.5.0
+Date: Thu, 14 Sep 2023 00:03:32 +0000
+Message-ID: <255038.patch.8467d3989d2e@nixpkgs.nixlore.dev>
 In-Reply-To: <255038@nixpkgs.nixlore.dev>
 References: <255038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/61546df063e88411fe08cc5dfe86ce02cb6d00f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/8467d3989d2e611ae72aa180dde940bd5f9b80ec
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2023.9.1
 ---
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
+ .../python-modules/pipenv-poetry-migrate/default.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index b838dabe2dcb..fd436207720b 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix b/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
+index f48ffb81e586..a003c2bf464f 100644
+--- a/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
++++ b/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2023.9.0";
-+  version = "2023.9.1";
+   pname = "pipenv-poetry-migrate";
+-  version = "0.4.0";
++  version = "0.5.0";
    format = "pyproject";
  
-   disabled = python.version != home-assistant.python.version;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-7G6IIOrQGRF7zLr+2WlZTvixyyoFqrLJiC/BNqUqx20=";
-+    hash = "sha256-USpB/ZanWfLxL3J4/mdKzj3o5rgb9kRrZ/oG4S36CfU=";
+   disabled = pythonOlder "3.8";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "yhino";
+     repo = "pipenv-poetry-migrate";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-QNp+KYOJIKV1fROmIhnWgDXFU8CymXkS2p90bOEPeoQ=";
++    hash = "sha256-z5pBkB5J8FnuebMW4bPpk0cT2nd5bH/4PBR12g0lEQw=";
    };
  
    nativeBuildInputs = [
