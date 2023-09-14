@@ -1,46 +1,78 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: link, instead of just mentioning, Nix manual
-Date: Thu, 14 Sep 2023 14:49:56 +0000
-Message-ID: <255126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: link, instead of just mentioning, Nix manual
+Date: Thu, 14 Sep 2023 14:49:57 +0000
+Message-ID: <255126.patch.7ccef6b2fe31@nixpkgs.nixlore.dev>
+In-Reply-To: <255126@nixpkgs.nixlore.dev>
+References: <255126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255126/commits/7ccef6b2fe31dcb1d75bbe184d1d7845e48e2956
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of just telling the reader to go find the relevant section of the Nix manual, let's just link to it. Yay hypertext!
-
-The only occurrence I couldn't handle is [here](https://nixos.org/manual/nixpkgs/stable/#ssec-stdenv-dependencies-reference):
-
-> As described in the Nix manual, almost any *.drv store path in a derivation’s attribute set will induce a dependency on that derivation.
-
-I don't know where in the Nix manual this is explained. I supposed it would be [here](https://nixos.org/manual/nix/stable/language/derivations)?
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Instead of just telling the reader to go find the relevant section of the Nix
+manual, let's just link to it. Yay hypertext!
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255126
-base-commit: c8430909172201d1e24688aeef57d5de624e196d
+ doc/languages-frameworks/python.section.md | 4 ++--
+ doc/languages-frameworks/ruby.section.md   | 3 ++-
+ doc/stdenv/meta.chapter.md                 | 2 +-
+ doc/using/overlays.chapter.md              | 2 +-
+ 4 files changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 2ced6d69edd5..e4a3a898f001 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -716,8 +716,8 @@ We've now seen how to create an ad-hoc temporary shell session, and how to
+ create a single script with Python dependencies, but in the course of normal
+ development we're usually working in an entire package repository.
+ 
+-As explained in the Nix manual, `nix-shell` can also load an expression from a
+-`.nix` file. Say we want to have Python 3.11, `numpy` and `toolz`, like before,
++As explained [in the `nix-shell` section](https://nixos.org/manual/nix/stable/command-ref/nix-shell) of the Nix manual, `nix-shell` can also load an expression from a `.nix` file.
++Say we want to have Python 3.11, `numpy` and `toolz`, like before,
+ in an environment. We can add a `shell.nix` file describing our dependencies:
+ 
+ ```nix
+diff --git a/doc/languages-frameworks/ruby.section.md b/doc/languages-frameworks/ruby.section.md
+index f1953500fa32..3a4c94de9292 100644
+--- a/doc/languages-frameworks/ruby.section.md
++++ b/doc/languages-frameworks/ruby.section.md
+@@ -32,7 +32,8 @@ Again, it's possible to launch the interpreter from the shell. The Ruby interpre
+ 
+ #### Load Ruby environment from `.nix` expression {#load-ruby-environment-from-.nix-expression}
+ 
+-As explained in the Nix manual, `nix-shell` can also load an expression from a `.nix` file. Say we want to have Ruby 2.6, `nokogori`, and `pry`. Consider a `shell.nix` file with:
++As explained [in the `nix-shell` section](https://nixos.org/manual/nix/stable/command-ref/nix-shell) of the Nix manual, `nix-shell` can also load an expression from a `.nix` file.
++Say we want to have Ruby 2.6, `nokogori`, and `pry`. Consider a `shell.nix` file with:
+ 
+ ```nix
+ with import <nixpkgs> {};
+diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+index f6da0bb84be0..246cc58cea85 100644
+--- a/doc/stdenv/meta.chapter.md
++++ b/doc/stdenv/meta.chapter.md
+@@ -74,7 +74,7 @@ The name of the main binary for the package. This affects the binary `nix run` e
+ 
+ ### `priority` {#var-meta-priority}
+ 
+-The *priority* of the package, used by `nix-env` to resolve file name conflicts between packages. See the Nix manual page for `nix-env` for details. Example: `"10"` (a low-priority package).
++The *priority* of the package, used by `nix-env` to resolve file name conflicts between packages. See the [manual page for `nix-env`](https://nixos.org/manual/nix/stable/command-ref/nix-env) for details. Example: `"10"` (a low-priority package).
+ 
+ ### `platforms` {#var-meta-platforms}
+ 
+diff --git a/doc/using/overlays.chapter.md b/doc/using/overlays.chapter.md
+index a51aa9ee8fc5..6ee52215a4e1 100644
+--- a/doc/using/overlays.chapter.md
++++ b/doc/using/overlays.chapter.md
+@@ -24,7 +24,7 @@ The list of overlays is determined as follows.
+ 
+ 2.  Otherwise, if the Nix path entry `<nixpkgs-overlays>` exists, we look for overlays at that path, as described below.
+ 
+-    See the section on `NIX_PATH` in the Nix manual for more details on how to set a value for `<nixpkgs-overlays>.`
++    See the [section on `NIX_PATH`](https://nixos.org/manual/nix/stable/command-ref/env-common.html#env-NIX_PATH) in the Nix manual for more details on how to set a value for `<nixpkgs-overlays>.`
+ 
+ 3.  If one of `~/.config/nixpkgs/overlays.nix` and `~/.config/nixpkgs/overlays/` exists, then we look for overlays at that path, as described below. It is an error if both exist.
+ 
