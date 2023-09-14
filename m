@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cachier: init at 2.2.1
-Date: Thu, 14 Sep 2023 00:34:22 +0000
-Message-ID: <254252.merged.1694651662@nixpkgs.nixlore.dev>
-In-Reply-To: <254252@nixpkgs.nixlore.dev>
-References: <254252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electron: build from source
+Date: Thu, 14 Sep 2023 00:35:19 +0000
+Message-ID: <254423.rc1325206692@nixpkgs.nixlore.dev>
+In-Reply-To: <254423.patch.b74412f7419d@nixpkgs.nixlore.dev>
+References: <254423@nixpkgs.nixlore.dev> <254423.patch.b74412f7419d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254252
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254423#discussion_r1325206692
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cbf615833b056b3c43f425d172bf558e80a01df.
+> diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
+> @@ -0,0 +1,180 @@
+> [...]
+> +      yarn config --offline set yarn-offline-mirror $electronOfflineCache
+> +      fixup_yarn_lock yarn.lock
+> +      yarn install --offline --frozen-lockfile --ignore-scripts --no-progress --non-interactive
+> +    )
+> +
+> +    (
+> +      cd ..
+> +      PATH=$PATH:${lib.makeBinPath [ jq git ]}
+
+This is a neat idiom I never thought of :slightly_smiling_face:
