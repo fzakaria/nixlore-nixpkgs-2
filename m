@@ -1,46 +1,39 @@
-From: "RatCornu" <RatCornu@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] nixos/tachidesk-server: init at 0.7.0
-Date: Thu, 14 Sep 2023 00:03:26 +0000
-Message-ID: <255038@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] postgresqlPackages.periods: 1.2.1 -> 1.2.2
+Date: Thu, 14 Sep 2023 00:03:27 +0000
+Message-ID: <255038.patch.8c2d4fbc07e2@nixpkgs.nixlore.dev>
+In-Reply-To: <255038@nixpkgs.nixlore.dev>
+References: <255038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/8c2d4fbc07e2a11656fbd2e6dd3455b24a18271d
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/Suwayomi/Tachidesk-Server
-
-A free and open source manga reader server that runs extensions built for [Tachiyomi](https://tachiyomi.org/).
-
-Tested the program with different configurations on an headless server.
-
-Added a nixos module and a package called in the module.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/xocolatl/periods/compare/v1.2.1...v1.2.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255038
-base-commit: 29532219393a1b1c89871db5a1a3f85702de8923
+ pkgs/servers/sql/postgresql/ext/periods.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/periods.nix b/pkgs/servers/sql/postgresql/ext/periods.nix
+index 9ceabbe972a1..9a390e258daf 100644
+--- a/pkgs/servers/sql/postgresql/ext/periods.nix
++++ b/pkgs/servers/sql/postgresql/ext/periods.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "periods";
+-  version = "1.2.1";
++  version = "1.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "xocolatl";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-XAqjP8Cih+HzqlI8XjgCNzSVQSbaetLRvJReiwHdaIc=";
++    sha256 = "sha256-ezt+MtDqPM8OmJCD6oQTS644l+XHZoxuivq0PUIXOY8=";
+   };
+ 
+   buildInputs = [ postgresql ];
