@@ -1,73 +1,36 @@
-From: "maralorn" <mail@maralorn.de>
+From: "Deniz Alp Durmaz" <denalp@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/60] haskellPackages.reflex-dom: Backpin to unbreak
-Date: Thu, 14 Sep 2023 00:02:23 +0000
-Message-ID: <255037.patch.09b047f6b323@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/60] haskellPackages.patat: Fix build by patching commit relaxing bounds
+Date: Thu, 14 Sep 2023 00:02:24 +0000
+Message-ID: <255037.patch.316bc558ecdd@nixpkgs.nixlore.dev>
 In-Reply-To: <255037@nixpkgs.nixlore.dev>
 References: <255037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255037/commits/09b047f6b3236d73b27725131b8d5a1ab1242cdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255037/commits/316bc558ecdd93f8790a6270f8f16fe2c9266a86
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../configuration-hackage2nix/main.yaml       |  3 +++
- .../haskell-modules/hackage-packages.nix      | 22 +++++++++++++++++++
- 2 files changed, 25 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 17fdbb5bcad3..7c60d86faf9f 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -51,6 +51,9 @@ default-package-overrides:
-   # ghc-lib-parser-ex >= 9.6, but LTS-21 contains ghc-lib-parser-ex-9.4
-   - stylish-haskell < 0.14.5.0
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 625345a0db58..b0017c51ad74 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -316,7 +316,12 @@ self: super: {
  
-+  # 2023-09-17: reflex-dom 0.6.3.0 is broken https://github.com/reflex-frp/reflex-dom/issues/462
-+  - reflex-dom < 0.6.2.0
-+
-   # Only an older version of dependent-sum-template is compatible with ghc 9.4
-   # https://github.com/obsidiansystems/dependent-sum-template/issues/5
-   - dependent-sum-template < 0.1.2
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index f374c1321759..47474a21a469 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -249657,6 +249657,27 @@ self: {
-      }) {};
+   # Overriding the version pandoc dependency uses as the latest release has version bounds
+   # defined as >= 3.1  && < 3.2, can be removed once pandoc gets bumped by Stackage.
+-  patat = super.patat.override { pandoc = self.pandoc_3_1_8; };
++  #
++  # The patch can be removed once the commit being pulled is in a release.
++  patat = appendPatch (fetchpatch {
++    url = "https://github.com/jaspervdj/patat/pull/143/commits/cb5d5b6439204b5bd52939e42a11518ac81139fe.patch";
++    sha256 = "sha256-EPiyxziPtn2fAExKknI2uKUGahWCFnv7K8bpVkAgezQ=";
++  }) (super.patat.override { pandoc = self.pandoc_3_1_8; });
  
-   "reflex-dom" = callPackage
-+    ({ mkDerivation, base, bytestring, jsaddle-webkit2gtk, reflex
-+     , reflex-dom-core, text
-+     }:
-+     mkDerivation {
-+       pname = "reflex-dom";
-+       version = "0.6.1.1";
-+       sha256 = "0ykkzmzxiznd09sgmjwzmbrpnm8gr2bd57hzdl8avrr728bwj8ga";
-+       revision = "2";
-+       editedCabalFile = "0jcsl5miv1wz385kln4ap079sp54dcnc37f3kb93m5a52dwbjx4p";
-+       isLibrary = true;
-+       isExecutable = true;
-+       libraryHaskellDepends = [
-+         base bytestring jsaddle-webkit2gtk reflex reflex-dom-core text
-+       ];
-+       description = "Functional Reactive Web Apps with Reflex";
-+       license = lib.licenses.bsd3;
-+       badPlatforms = [ "aarch64-linux" ] ++ lib.platforms.darwin;
-+       maintainers = [ lib.maintainers.maralorn ];
-+     }) {};
-+
-+  "reflex-dom_0_6_3_1" = callPackage
-     ({ mkDerivation, base, bytestring, jsaddle-webkit2gtk, reflex
-      , reflex-dom-core, text
-      }:
-@@ -249672,6 +249693,7 @@ self: {
-        description = "Functional Reactive Web Apps with Reflex";
-        license = lib.licenses.bsd3;
-        badPlatforms = [ "aarch64-linux" ] ++ lib.platforms.darwin;
-+       hydraPlatforms = lib.platforms.none;
-        maintainers = [ lib.maintainers.maralorn ];
-      }) {};
- 
+   # http2 also overridden in all-packages.nix for mailctl.
+   # twain is currently only used by mailctl, so the .overrideScope shouldn't
