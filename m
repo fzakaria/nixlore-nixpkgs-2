@@ -1,36 +1,45 @@
-From: "Jacob Birkett" <spikespaz@outlook.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] tidal-hifi: 5.7.0 -> 5.7.1
-Date: Thu, 14 Sep 2023 00:04:52 +0000
-Message-ID: <255038.patch.032d2cffbb4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] ripsecrets: 0.1.6 -> 0.1.7
+Date: Thu, 14 Sep 2023 00:04:53 +0000
+Message-ID: <255038.patch.26cafb06eb52@nixpkgs.nixlore.dev>
 In-Reply-To: <255038@nixpkgs.nixlore.dev>
 References: <255038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/032d2cffbb4b02a8704695462761e86efe8ac1b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/26cafb06eb527e0a56188a28b665959ab1b337e4
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/tidal-hifi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/sirwart/ripsecrets/compare/v0.1.6...v0.1.7
 
-diff --git a/pkgs/applications/audio/tidal-hifi/default.nix b/pkgs/applications/audio/tidal-hifi/default.nix
-index 2c3b4283a6a1..557d43603786 100644
---- a/pkgs/applications/audio/tidal-hifi/default.nix
-+++ b/pkgs/applications/audio/tidal-hifi/default.nix
-@@ -36,11 +36,11 @@
+Changelog: https://github.com/sirwart/ripsecrets/blob/v0.1.7/CHANGELOG.md
+---
+ pkgs/by-name/ri/ripsecrets/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ri/ripsecrets/package.nix b/pkgs/by-name/ri/ripsecrets/package.nix
+index 7f0e4d275e37..d578a13eadaa 100644
+--- a/pkgs/by-name/ri/ripsecrets/package.nix
++++ b/pkgs/by-name/ri/ripsecrets/package.nix
+@@ -5,16 +5,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tidal-hifi";
--  version = "5.7.0";
-+  version = "5.7.1";
+ rustPlatform.buildRustPackage rec {
+   pname = "ripsecrets";
+-  version = "0.1.6";
++  version = "0.1.7";
  
-   src = fetchurl {
-     url = "https://github.com/Mastermindzh/tidal-hifi/releases/download/${finalAttrs.version}/tidal-hifi_${finalAttrs.version}_amd64.deb";
--    sha256 = "sha256-fA6zXmLfcZJt5/umdY4gdqGdbH3afsaanmK/i+Js5HQ=";
-+    sha256 = "sha256-7wBQgoglLS67aiQsF9iUeFoJDDqq0fJgu5BSyH+HI7M=";
+   src = fetchFromGitHub {
+     owner = "sirwart";
+     repo = "ripsecrets";
+     rev = "v${version}";
+-    hash = "sha256-p3421sQko/WulSNUxXpjsHPAtRoHHg61angfxJpoyFg=";
++    hash = "sha256-NDSMxIq6eBXOv/mI662vsIIOfWQEzQ5fDGznC4+gFyE=";
    };
  
-   nativeBuildInputs = [ autoPatchelfHook dpkg makeWrapper ];
+-  cargoHash = "sha256-DJkEhqW5DZOmoNiS4nw+i2G0+KN2d7FbBuKp7fdAwMk=";
++  cargoHash = "sha256-vp2gQUf6TWFkJ09STOlqlEB+jsGrVGAmix2eSgBDG/o=";
+ 
+   meta = with lib; {
+     description = "A command-line tool to prevent committing secret keys into your source code";
