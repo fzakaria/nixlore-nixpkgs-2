@@ -1,19 +1,27 @@
 From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openmw: 0.47.0 -> 0.48.0
-Date: Thu, 14 Sep 2023 21:14:23 +0000
-Message-ID: <245433.c1720161209@nixpkgs.nixlore.dev>
-In-Reply-To: <245433@nixpkgs.nixlore.dev>
-References: <245433@nixpkgs.nixlore.dev>
+Date: Thu, 14 Sep 2023 21:15:20 +0000
+Message-ID: <245433.rc1326524058@nixpkgs.nixlore.dev>
+In-Reply-To: <245433.rc1278591509@nixpkgs.nixlore.dev>
+References: <245433@nixpkgs.nixlore.dev> <245433.rc1278591509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245433#issuecomment-1720161209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245433#discussion_r1326524058
 X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have (force-)pushed a new iteration based on @peterhoeg's patch (thank you). I tried to integrate all the feedback everyone has provided so far.
+> diff --git a/pkgs/games/openmw/default.nix b/pkgs/games/openmw/default.nix
+> @@ -18,37 +18,14 @@
+> [...]
+> -      patches = [
+> -        (fetchpatch {
+> -          # For Darwin, OSG doesn't build some plugins as they're redundant with QuickTime.
+> -          # OpenMW doesn't like this, and expects them to be there. Apply their patch for it.
+> -          name = "darwin-osg-plugins-fix.patch";
+> -          url = "https://gitlab.com/OpenMW/openmw-dep/-/raw/0abe3c9c3858211028d881d7706813d606335f72/macos/osg.patch";
+> -          sha256 = "sha256-/CLRZofZHot8juH78VG1/qhTHPhy5DoPMN+oH8hC58U=";
+> -        })
 
-I am unable to test the Darwin-specific changes.
-
-Note: Surprisingly the hash for the source code archive has changed since the last update. I believe [PR#3321](https://gitlab.com/OpenMW/openmw/-/merge_requests/3321) is responsible for the change. The `0.48.0` tag and source code archives seem to have been updated.
+Alrighty then. I added it back and shortened the comment.
