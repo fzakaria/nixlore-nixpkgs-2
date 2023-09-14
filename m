@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] connman: 1.41 -> 1.42
-Date: Thu, 14 Sep 2023 08:40:35 +0000
-Message-ID: <250222.rc1325593202@nixpkgs.nixlore.dev>
+Date: Thu, 14 Sep 2023 10:27:21 +0000
+Message-ID: <250222.rc1325743105@nixpkgs.nixlore.dev>
 In-Reply-To: <250222.rc1318439081@nixpkgs.nixlore.dev>
 References: <250222@nixpkgs.nixlore.dev> <250222.rc1318439081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250222#discussion_r1325593202
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250222#discussion_r1325743105
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # dist tarball is broken, hence this patch as a workaround
 > +    ./create-libppp-compat.h.patch
 
-For next time, it's possible to tell fetchpatch to exclude/include specific files.
+didn't realise that, thanks.
