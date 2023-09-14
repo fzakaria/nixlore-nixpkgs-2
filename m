@@ -1,42 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] sqlfluff: 2.3.1 -> 2.3.2
-Date: Thu, 14 Sep 2023 00:05:06 +0000
-Message-ID: <255038.patch.fca42a058b89@nixpkgs.nixlore.dev>
-In-Reply-To: <255038@nixpkgs.nixlore.dev>
-References: <255038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.django_4: 4.2.4 -> 4.2.5
+Date: Thu, 14 Sep 2023 00:05:16 +0000
+Message-ID: <255039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/fca42a058b8987f7e9dee9d55b02f474de6c295f
-X-GitHub-Login: RatCornu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255039
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sqlfluff/sqlfluff/compare/refs/tags/2.3.1...2.3.2
+https://docs.djangoproject.com/en/4.2/releases/4.2.5/
 
-Changelog: https://github.com/sqlfluff/sqlfluff/blob/2.3.2/CHANGELOG.md
+Fixes: CVE-2023-41164
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/database/sqlfluff/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/database/sqlfluff/default.nix b/pkgs/development/tools/database/sqlfluff/default.nix
-index 14bb9ba345e5..d9ab45120857 100644
---- a/pkgs/development/tools/database/sqlfluff/default.nix
-+++ b/pkgs/development/tools/database/sqlfluff/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "sqlfluff";
--  version = "2.3.1";
-+  version = "2.3.2";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-olwvg/smXPDqKvSdpp30SEsHYWNQXU9ISbOmJH7MKLo=";
-+    hash = "sha256-buDDu5UQmO1ImWXzqwlFZHYbn2FUjAxs8KbQX+g/mvg=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+GitHub: https://github.com/NixOS/nixpkgs/pull/255039
+base-commit: 8b4206917dde8a6ef1d8a2c7b8e7b16ceff8160e
