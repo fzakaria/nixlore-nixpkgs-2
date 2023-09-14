@@ -1,55 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] elan: 2.0.1 -> 3.0.0
-Date: Thu, 14 Sep 2023 00:03:38 +0000
-Message-ID: <255038.patch.30274264bbfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] knot-dns: 3.3.0 -> 3.3.1
+Date: Thu, 14 Sep 2023 00:03:39 +0000
+Message-ID: <255038.patch.4dd5f89394b7@nixpkgs.nixlore.dev>
 In-Reply-To: <255038@nixpkgs.nixlore.dev>
 References: <255038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/30274264bbfe3fdbd982e199d01a4ac554293e0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/4dd5f89394b78fb4adcaba968b69af5edad19967
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/leanprover/elan/compare/v2.0.1...v3.0.0
-
-Changelog: https://github.com/leanprover/elan/blob/v3.0.0/CHANGELOG.md
+https://gitlab.nic.cz/knot/knot-dns/-/releases/v3.3.1
 ---
- pkgs/applications/science/logic/elan/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/servers/dns/knot-dns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/elan/default.nix b/pkgs/applications/science/logic/elan/default.nix
-index d08a342a28f1..b0df275085e6 100644
---- a/pkgs/applications/science/logic/elan/default.nix
-+++ b/pkgs/applications/science/logic/elan/default.nix
-@@ -3,16 +3,16 @@
+diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
+index dbe0840a0fad..7582ccdb954d 100644
+--- a/pkgs/servers/dns/knot-dns/default.nix
++++ b/pkgs/servers/dns/knot-dns/default.nix
+@@ -7,11 +7,11 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "elan";
--  version = "2.0.1";
-+  version = "3.0.0";
+ stdenv.mkDerivation rec {
+   pname = "knot-dns";
+-  version = "3.3.0";
++  version = "3.3.1";
  
-   src = fetchFromGitHub {
-     owner = "leanprover";
-     repo = "elan";
-     rev = "v${version}";
--    sha256 = "sha256-gnE0uISKfUqUdmrHI6F7nLOFcsQALjRy584nMRrC68w=";
-+    sha256 = "sha256-VrCEwAoWKhb1qfJUv3OreTzuKEVQADwZpEQIVEhjwHA=";
+   src = fetchurl {
+     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
+-    sha256 = "cf12ab736c512eb719a221cd3f65bb94f93ff2b477803d9474d1334af73c1533";
++    sha256 = "f3f4b1d49ec9b81113b14a38354b823bd4a470356ed7e8e555595b6fd1ac80c9";
    };
  
--  cargoHash = "sha256-rjxJ4bGep5OJUWME+EV5CqEsFY1SuoU07ANL0cbD+DU=";
-+  cargoHash = "sha256-SMKFSu5C5mc3U266hEa6RB3GH5te3jIrUZAzj3YNa2E=";
- 
-   nativeBuildInputs = [ pkg-config makeWrapper ];
- 
-@@ -61,7 +61,9 @@ rustPlatform.buildRustPackage rec {
-   meta = with lib; {
-     description = "Small tool to manage your installations of the Lean theorem prover";
-     homepage = "https://github.com/leanprover/elan";
-+    changelog = "https://github.com/leanprover/elan/blob/v${version}/CHANGELOG.md";
-     license = with licenses; [ asl20 /* or */ mit ];
-     maintainers = with maintainers; [ gebner ];
-+    mainProgram = "elan";
-   };
- }
+   outputs = [ "bin" "out" "dev" ];
