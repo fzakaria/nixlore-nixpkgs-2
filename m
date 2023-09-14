@@ -1,28 +1,40 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE.md: add extra referfence to pkgs/README.md
-Date: Wed, 13 Sep 2023 23:58:11 +0000
-Message-ID: <255026.c1718459146@nixpkgs.nixlore.dev>
-In-Reply-To: <255026@nixpkgs.nixlore.dev>
-References: <255026@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/60] haskellPackages: update stackage and hackage
+Date: Thu, 14 Sep 2023 00:01:59 +0000
+Message-ID: <255037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255026#issuecomment-1718459146
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255037
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the motivation for this? I don't see why this would be necessary 
+### This Merge
 
-\- Do this not that
-\- Why?
-\- It is in the pkgs/README.md
-\- I haven't seen it
+This PR is the regular merge of the `haskell-updates` branch into `master`.
 
-> Well, yes all these documents do have important information, but they should all be linked from CONTRIBUTING.md, I'd rather not have such links duplicated.
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
 
-A link into CONTRIBUTING.md? LGTM
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
 
-> Prime example is this very PR, for which none of the points apply :)
+### haskellPackages Workflow Summary
 
-Because, ehr, this PR does not require software compilation or installation...
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
+
+---
+
+This is the follow-up to #249708. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255037
+base-commit: 1486c62d2c0b3b06e9d9778bca88769e5ac11131
