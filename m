@@ -1,82 +1,44 @@
-From: "Sylkos" <sylkos49@gmail.com>
+From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jetbrains.rust-rover: init at 2023.2-EAP
-Date: Thu, 14 Sep 2023 19:26:02 +0000
-Message-ID: <255171.patch.7439363991e8@nixpkgs.nixlore.dev>
-In-Reply-To: <255171@nixpkgs.nixlore.dev>
-References: <255171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpsprune: add media type associations
+Date: Thu, 14 Sep 2023 19:27:33 +0000
+Message-ID: <255172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255171/commits/7439363991e816895dcbd202f8f3c84300365c30
-X-GitHub-Login: sylk0s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255172
+X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/jetbrains/default.nix             | 26 +++++++++++++++++++
- .../editors/jetbrains/versions.json           |  8 ++++++
- 2 files changed, 34 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 91b803babdab..cbfce81aeea6 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -291,6 +291,18 @@ let
-       };
-     });
- 
-+  buildRustRover = { pname, version, src, license, description, wmClass, buildNumber, ... }:
-+    (mkJetBrainsProduct {
-+      inherit pname version src wmClass jdk buildNumber;
-+      product = "RustRover";
-+      meta = with lib; {
-+        homepage = "https://www.jetbrains.com/rust/";
-+        inherit description license platforms;
-+        longDescription = description;
-+        maintainers = with maintainers; [];
-+      };
-+    });
-+
-   buildWebStorm = { pname, version, src, license, description, wmClass, buildNumber, ... }:
-     (mkJetBrainsProduct {
-       inherit pname version src wmClass jdk buildNumber;
-@@ -500,6 +512,20 @@ in
-     update-channel = products.ruby-mine.update-channel;
-   };
- 
-+  rust-rover = buildRustRover rec {
-+    pname = "rust-rover";
-+    version = products.rust-rover.version;
-+    buildNumber = products.rust-rover.build_number;
-+    description = "A cross-platform Rust IDE";
-+    license = lib.licenses.unfree;
-+    src = fetchurl {
-+      url = products.rust-rover.url;
-+      sha256 = products.rust-rover.sha256;
-+    };
-+    wmClass = "jetbrains-rustrover";
-+    update-channel = products.rust-rover.update-channel;
-+  };
-+
-   webstorm = buildWebStorm rec {
-     pname = "webstorm";
-     version = products.webstorm.version;
-diff --git a/pkgs/applications/editors/jetbrains/versions.json b/pkgs/applications/editors/jetbrains/versions.json
-index e9a33d819bd1..0d2a89b6f2c8 100644
---- a/pkgs/applications/editors/jetbrains/versions.json
-+++ b/pkgs/applications/editors/jetbrains/versions.json
-@@ -105,6 +105,14 @@
-       "url": "https://download.jetbrains.com/ruby/RubyMine-2023.2.2.tar.gz",
-       "build_number": "232.9921.48"
-     },
-+    "rust-rover": {
-+      "update-channel": "RustRover EAP",
-+      "url-template": "https://download.jetbrains.com/rustrover/RustRover-{version}.tar.gz",
-+      "version": "2023.2 EAP",
-+      "sha256": "5a51bcae179467e9c6440bc0c31bffd27c6fc58d593a0cbecd5aeb51508d27b6",
-+      "url": "https://download.jetbrains.com/rustrover/RustRover-232.9921.46.tar.gz",
-+      "build_number": "232.9921.46"
-+    },
-     "webstorm": {
-       "update-channel": "WebStorm RELEASE",
-       "url-template": "https://download.jetbrains.com/webstorm/WebStorm-{version}.tar.gz",
+Associate GpsPrune with GPX, KML, and KMZ files:
+
+> https://github.com/NixOS/nixpkgs/assets/1844746/30b7aa56-f215-4c63-886c-cfe13262508b
+
+> https://github.com/NixOS/nixpkgs/assets/1844746/cdbe0470-d071-41f4-bc52-1778f54c07b2
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nixpkgs-review rev gpsprune/media-type-associations`.
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255172
+base-commit: 2cd86bf59a9441072f9d557099d4b6385c3a4582
