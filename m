@@ -1,42 +1,35 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] uim: disable qt support
-Date: Thu, 14 Sep 2023 10:10:04 +0000
-Message-ID: <255091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] uim: disable qt support
+Date: Thu, 14 Sep 2023 10:10:05 +0000
+Message-ID: <255091.patch.b6cb58f768fb@nixpkgs.nixlore.dev>
+In-Reply-To: <255091@nixpkgs.nixlore.dev>
+References: <255091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255091/commits/b6cb58f768fb60deca8f48fc60314c6fb8b9aa73
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/174634 removed qt4 but enabled the (previosly disabled) qt5, breaking the build.
+https://github.com/NixOS/nixpkgs/pull/174634 removed qt4 but enabled
+the (previosly disabled) qt5, breaking the build.
 
-Disable QT5 again by disabling qt all together.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Disable qt5 again by disabling qt all together.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255091
-base-commit: 4ae2ac635d6a2561c32621f44b639168f2c5e6fc
+ pkgs/tools/inputmethods/uim/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/inputmethods/uim/default.nix b/pkgs/tools/inputmethods/uim/default.nix
+index 70d3e8e8725c..2903dc2625c0 100644
+--- a/pkgs/tools/inputmethods/uim/default.nix
++++ b/pkgs/tools/inputmethods/uim/default.nix
+@@ -6,7 +6,7 @@
+ , withGtk ? true
+ , withGtk2 ? withGtk, gtk2 ? null
+ , withGtk3 ? withGtk, gtk3 ? null
+-, withQt ? true
++, withQt ? false # Build with qt5 support is broken and qt4 support has been removed; no qt for now
+ , withQt5 ? withQt, qt5 ? null
+ , withLibnotify ? true, libnotify ? null
+ , withSqlite ? true, sqlite ? null
