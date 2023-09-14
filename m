@@ -1,154 +1,55 @@
-From: "dariof4" <dazedtank@gmail.com>
+From: "Samy Lahfa" <14914796+AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] nyxt: 3.6.0 -> 3.7.0
-Date: Thu, 14 Sep 2023 00:05:04 +0000
-Message-ID: <255038.patch.11bc24ed84d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] azure-cli : 2.51.0 -> 2.52.0
+Date: Thu, 14 Sep 2023 00:05:05 +0000
+Message-ID: <255038.patch.b4f55dee3556@nixpkgs.nixlore.dev>
 In-Reply-To: <255038@nixpkgs.nixlore.dev>
 References: <255038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/11bc24ed84d0f46819c5663351624a5a9e3906cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/b4f55dee35569892f13cab853f6b8312d4f50aed
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes since 3.6.0:
-https://nyxt.atlas.engineer/article/release-3.7.0.org
-https://nyxt.atlas.engineer/article/release-3.6.1.org
 ---
- .../networking/browsers/nyxt/default.nix      |  5 +-
- pkgs/development/lisp-modules/packages.nix    | 50 +++++++++++--------
- 2 files changed, 31 insertions(+), 24 deletions(-)
+ pkgs/tools/admin/azure-cli/default.nix         | 4 ++--
+ pkgs/tools/admin/azure-cli/python-packages.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/nyxt/default.nix b/pkgs/applications/networking/browsers/nyxt/default.nix
-index 6ed870aa9321..ecc75cd5cd30 100644
---- a/pkgs/applications/networking/browsers/nyxt/default.nix
-+++ b/pkgs/applications/networking/browsers/nyxt/default.nix
-@@ -3,7 +3,7 @@
- , glib, gdk-pixbuf, cairo
- , mailcap, pango, gtk3
- , glib-networking, gsettings-desktop-schemas
--, xclip, notify-osd, enchant
-+, xclip, wl-clipboard, notify-osd, enchant
- }:
+diff --git a/pkgs/tools/admin/azure-cli/default.nix b/pkgs/tools/admin/azure-cli/default.nix
+index 5d2485471735..df7fcdfbbb2a 100644
+--- a/pkgs/tools/admin/azure-cli/default.nix
++++ b/pkgs/tools/admin/azure-cli/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, lib, python3, fetchPypi, fetchFromGitHub, installShellFiles }:
  
- stdenv.mkDerivation rec {
-@@ -41,9 +41,8 @@ stdenv.mkDerivation rec {
-       cp -f $src/assets/nyxt_''${i}x''${i}.png "$out/share/icons/hicolor/''${i}x''${i}/apps/nyxt.png"
-     done
+ let
+-  version = "2.51.0";
++  version = "2.52.0";
  
--    # Need to suffix PATH with xclip to be able to copy/paste in Nyxt even if xclip/xsel/wl-clipboard are not in the user's PATH
-     mkdir -p $out/bin && makeWrapper $src/bin/nyxt $out/bin/nyxt \
--      --suffix PATH : ${lib.makeBinPath [ xclip ]} \
-+      --prefix PATH : ${lib.makeBinPath [ xclip wl-clipboard ]} \
-       --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "${GST_PLUGIN_SYSTEM_PATH_1_0}" \
-       --argv0 nyxt "''${gappsWrapperArgs[@]}"
-   '';
-diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
-index 0d665a1bfde7..fee30ca57346 100644
---- a/pkgs/development/lisp-modules/packages.nix
-+++ b/pkgs/development/lisp-modules/packages.nix
-@@ -218,18 +218,6 @@ let
-     };
+   src = fetchFromGitHub {
+     name = "azure-cli-${version}-src";
+     owner = "Azure";
+     repo = "azure-cli";
+     rev = "azure-cli-${version}";
+-    hash = "sha512-KjkR1YKvL5stfmIbrfzj9Ons4iYyiKQdLiRh7I7Dd43lvJwXaYLNjIYL5SOX3F3D9nmNxCb0qmYAQH0iEmyVjw==";
++    hash = "sha256-wa0LmBMv3eQIsWEKMAHks+TvBZmTdFepPGG5XQRvZXk=";
    };
  
--  cl-webkit2_3_5_9 = build-asdf-system {
--    inherit (super.cl-webkit2) pname systems nativeLibs lispLibs;
--    version = "3.5.9";
--
--    src = pkgs.fetchFromGitHub {
--      owner = "joachifm";
--      repo = "cl-webkit";
--      rev = "3.5.9";
--      sha256 = "sha256-YJo5ahL6+HLeJrxFBuZZjuK3OfA6DnAu82vvXMsNBgI=";
--    };
--  };
--
-   prompter = build-asdf-system {
-     pname = "prompter";
-     version = "0.1.0";
-@@ -258,12 +246,12 @@ let
+   # put packages that needs to be overridden in the py package scope
+diff --git a/pkgs/tools/admin/azure-cli/python-packages.nix b/pkgs/tools/admin/azure-cli/python-packages.nix
+index 392063126229..5c2867b9b555 100644
+--- a/pkgs/tools/admin/azure-cli/python-packages.nix
++++ b/pkgs/tools/admin/azure-cli/python-packages.nix
+@@ -289,8 +289,8 @@ let
+       azure-mgmt-containerregistry = overrideAzureMgmtPackage super.azure-mgmt-containerregistry "10.1.0" "zip"
+         "sha256-VrX9YfYNvlA8+eNqHCp35BAeQZzQKakZs7ZZKwT8oYc=";
  
-   nasdf = build-asdf-system {
-     pname = "nasdf";
--    version = "20230524-git";
-+    version = "20230911-git";
-     src = pkgs.fetchFromGitHub {
-       owner = "atlas-engineer";
-       repo = "ntemplate";
--      rev = "51a884f388ec526c32914093fcad6bb2434e3c14";
--      sha256 = "sha256-bjQPkiHAxhjsHCnWpCGMsmQlGDJFGtQEdevnhK2k+kY=";
-+      rev = "ab7a018f3a67a999c72710644b10b4545130c139";
-+      sha256 = "sha256-fXGh0h6CXLoBgK1jRxkSNyQVAY1gvi4iyHQBuzueR5Y=";
-     };
-   };
+-      azure-mgmt-monitor = (overrideAzureMgmtPackage super.azure-mgmt-monitor "5.0.0" "zip"
+-        "sha256-eL9KJowxTF7hZJQQQCNJZ7l+rKPFM8wP5vEigt3ZFGE=").overridePythonAttrs (attrs: {
++      azure-mgmt-monitor = (overrideAzureMgmtPackage super.azure-mgmt-monitor "6.0.2" "tar.gz"
++        "sha256-X/v1AOSZq3kSsbptJs7yZIDZrkEVMgGbt41yViGW4Hs=").overridePythonAttrs (attrs: {
+         propagatedBuildInputs = attrs.propagatedBuildInputs or [ ] ++ [ self.msrest ];
+       });
  
-@@ -370,7 +358,7 @@ let
- 
-   nyxt-gtk = build-asdf-system {
-     pname = "nyxt";
--    version = "3.6.0";
-+    version = "3.7.0";
- 
-     lispLibs = (with super; [
-       alexandria
-@@ -410,7 +398,6 @@ let
-       spinneret
-       slynk
-       trivia
--      trivial-clipboard
-       trivial-features
-       trivial-garbage
-       trivial-package-local-nicknames
-@@ -418,9 +405,31 @@ let
-       unix-opts
-       cluffer
-       cl-cffi-gtk
--      cl-gobject-introspection
-       quri
-       sqlite
-+      # TODO: Remove these overrides after quicklisp updates past the June 2023 release
-+      (trivial-clipboard.overrideAttrs (final: prev: {
-+        src = pkgs.fetchFromGitHub {
-+          owner = "snmsts";
-+          repo = "trivial-clipboard";
-+          rev = "6ddf8d5dff8f5c2102af7cd1a1751cbe6408377b";
-+          sha256 = "sha256-n15IuTkqAAh2c1OfNbZfCAQJbH//QXeH0Bl1/5OpFRM=";
-+        };}))
-+      (cl-gobject-introspection.overrideAttrs (final: prev: {
-+        src = pkgs.fetchFromGitHub {
-+          owner = "andy128k";
-+          repo = "cl-gobject-introspection";
-+          rev = "83beec4492948b52aae4d4152200de5d5c7ac3e9";
-+          sha256 = "sha256-g/FwWE+Rzmzm5Y+irvd1AJodbp6kPHJIFOFDPhaRlXc=";
-+        };}))
-+      (cl-webkit2.overrideAttrs (final: prev: {
-+        src = pkgs.fetchFromGitHub {
-+          owner = "joachifm";
-+          repo = "cl-webkit";
-+          rev = "66fd0700111586425c9942da1694b856fb15cf41";
-+          sha256 = "sha256-t/B9CvQTekEEsM/ZEp47Mn6NeZaTYFsTdRqclfX9BNg=";
-+        };
-+      }))
-     ]) ++ (with self; [
-       history-tree
-       nhooks
-@@ -432,7 +441,6 @@ let
-       nsymbols
-       nclasses
-       nfiles
--      cl-webkit2_3_5_9
-       swank
-       cl-containers
-     ]);
-@@ -440,8 +448,8 @@ let
-     src = pkgs.fetchFromGitHub {
-       owner = "atlas-engineer";
-       repo = "nyxt";
--      rev = "3.6.0";
--      sha256 = "sha256-DaPEKdYf5R+RS7VQzbdLSqZvEQfxjeGEdX8rwmHRLrY=";
-+      rev = "3.7.0";
-+      sha256 = "sha256-viiyO4fX3uyGuvojQ1rYYKBldRdVNzeJX1KYlYwfWVU=";
-     };
- 
-     nativeBuildInputs = [ pkgs.makeWrapper ];
