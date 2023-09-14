@@ -1,45 +1,88 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grype: 0.66.0 -> 0.68.0
-Date: Thu, 14 Sep 2023 21:52:23 +0000
-Message-ID: <255189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grype: 0.66.0 -> 0.68.0
+Date: Thu, 14 Sep 2023 21:52:24 +0000
+Message-ID: <255189.patch.30a7be48b3b2@nixpkgs.nixlore.dev>
+In-Reply-To: <255189@nixpkgs.nixlore.dev>
+References: <255189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255189/commits/30a7be48b3b24dcb9519c1016e0e421cd7aed182
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-change log: https://github.com/anchore/grype/releases/tag/v0.68.0
-
-diff: https://github.com/anchore/grype/compare/v0.66.0...v0.68.0
-
-override `buildGoModule` with `buildGo121Module` in `all-packages.nix` as as of https://github.com/anchore/grype/pull/1480 Grype uses Go 1.21.
-fixed `ldflags` after https://github.com/anchore/grype/pull/1437
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255189
-base-commit: 08f615eb1b3c5cf7481996f29c6092c7c891b15b
+ pkgs/tools/security/grype/default.nix | 18 +++++++++---------
+ pkgs/top-level/all-packages.nix       |  4 +++-
+ 2 files changed, 12 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/security/grype/default.nix b/pkgs/tools/security/grype/default.nix
+index 1654a903add2..3c89a5c0d468 100644
+--- a/pkgs/tools/security/grype/default.nix
++++ b/pkgs/tools/security/grype/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGoModule rec {
+   pname = "grype";
+-  version = "0.66.0";
++  version = "0.68.0";
+ 
+   src = fetchFromGitHub {
+     owner = "anchore";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-oZSXUwWucSyd2JYx0TkYfxgP6NZjjA2bhTrlOJSNh8c=";
++    hash = "sha256-im7dEKkWs63AUxLa659ceKremmubK7eM2rSskEEKiww=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -28,7 +28,7 @@ buildGoModule rec {
+ 
+   proxyVendor = true;
+ 
+-  vendorHash = "sha256-Ur68es1eXsIldXqZjBbtMoK2fjvTIZ+ae2cWaiNzfBg=";
++  vendorHash = "sha256-r/1UlU0DU5gSX1aW7Jdk7BR6+rt/4/88eYp5ycLI9Wk=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+@@ -45,18 +45,18 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X=github.com/anchore/grype/internal/version.version=${version}"
+-    "-X=github.com/anchore/grype/internal/version.gitDescription=v${version}"
+-    "-X=github.com/anchore/grype/internal/version.gitTreeState=clean"
++    "-X=main.version=${version}"
++    "-X=main.gitDescription=v${version}"
++    "-X=main.gitTreeState=clean"
+   ];
+ 
+   preBuild = ''
+     # grype version also displays the version of the syft library used
+     # we need to grab it from the go.sum and add an ldflag for it
+     SYFT_VERSION="$(grep "github.com/anchore/syft" go.sum -m 1 | awk '{print $2}')"
+-    ldflags+=" -X github.com/anchore/grype/internal/version.syftVersion=$SYFT_VERSION"
+-    ldflags+=" -X github.com/anchore/grype/internal/version.gitCommit=$(cat COMMIT)"
+-    ldflags+=" -X github.com/anchore/grype/internal/version.buildDate=$(cat SOURCE_DATE_EPOCH)"
++    ldflags+=" -X main.syftVersion=$SYFT_VERSION"
++    ldflags+=" -X main.gitCommit=$(cat COMMIT)"
++    ldflags+=" -X main.buildDate=$(cat SOURCE_DATE_EPOCH)"
+   '';
+ 
+   preCheck = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index df9a2696b204..7a328bbc92aa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8938,7 +8938,9 @@ with pkgs;
+ 
+   gssdp-tools = callPackage ../development/libraries/gssdp/tools.nix { };
+ 
+-  grype = callPackage ../tools/security/grype { };
++  grype = callPackage ../tools/security/grype {
++    buildGoModule = buildGo121Module;
++   };
+ 
+   gt5 = callPackage ../tools/system/gt5 { };
+ 
