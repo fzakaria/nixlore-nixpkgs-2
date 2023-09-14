@@ -1,39 +1,61 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] dooit: 2.0.0 -> 2.0.1
-Date: Thu, 14 Sep 2023 00:47:00 +0000
-Message-ID: <255047.patch.7254eeb1c98b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] dooit: add version test
+Date: Thu, 14 Sep 2023 00:47:01 +0000
+Message-ID: <255047.patch.c8c3149982e8@nixpkgs.nixlore.dev>
 In-Reply-To: <255047@nixpkgs.nixlore.dev>
 References: <255047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255047/commits/7254eeb1c98b0da21157ddb1b43332b5b677f2f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255047/commits/c8c3149982e838455412843c40cbf1f5d5d1213d
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/dooit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/dooit/default.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/misc/dooit/default.nix b/pkgs/tools/misc/dooit/default.nix
-index 0666c5b419a4..89dc5832edfa 100644
+index 89dc5832edfa..ab7db4a2cb7c 100644
 --- a/pkgs/tools/misc/dooit/default.nix
 +++ b/pkgs/tools/misc/dooit/default.nix
-@@ -5,14 +5,14 @@
+@@ -1,6 +1,8 @@
+ { lib
+ , fetchFromGitHub
++, dooit
+ , python3
++, testers
+ }:
  
  python3.pkgs.buildPythonApplication rec {
-   pname = "dooit";
--  version = "2.0.0";
-+  version = "2.0.1";
-   format = "pyproject";
+@@ -10,7 +12,7 @@ python3.pkgs.buildPythonApplication rec {
  
    src = fetchFromGitHub {
      owner = "kraanzu";
-     repo = pname;
+-    repo = pname;
++    repo = "dooit";
      rev = "v${version}";
--    hash = "sha256-Ipj3ltuewbMIUYRffxxPcJgIPxP5dJAkHpo14ZZKq+k=";
-+    hash = "sha256-iQAGD6zrBBd4fJONaB7to1OJpAJUO0zeA1xhVQZBkMc=";
+     hash = "sha256-iQAGD6zrBBd4fJONaB7to1OJpAJUO0zeA1xhVQZBkMc=";
    };
+@@ -28,9 +30,20 @@ python3.pkgs.buildPythonApplication rec {
+     tzlocal
+   ];
  
-   nativeBuildInputs = with python3.pkgs; [
++  # NOTE pyproject version was bumped after release tag 2.0.1 - remove after next release.
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "version = \"2.0.0\"" "version = \"2.0.1\""
++  '';
++
+   # No tests available
+   doCheck = false;
+ 
++  passthru.tests.version = testers.testVersion {
++    package = dooit;
++    command = "HOME=$(mktemp -d) dooit --version";
++  };
++
+   meta = with lib; {
+     description = "A TUI todo manager";
+     homepage = "https://github.com/kraanzu/dooit";
