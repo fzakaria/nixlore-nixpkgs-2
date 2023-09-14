@@ -1,15 +1,19 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocaml-protoc:_2.0.2_=E2=86=92_2.4?=
-Date: Thu, 14 Sep 2023 12:28:55 +0000
-Message-ID: <255066.merged.1694694535@nixpkgs.nixlore.dev>
-In-Reply-To: <255066@nixpkgs.nixlore.dev>
-References: <255066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] mullvad-browser: 12.5.3 -> 12.5.4
+Date: Thu, 14 Sep 2023 12:31:45 +0000
+Message-ID: <255106.c1719359948@nixpkgs.nixlore.dev>
+In-Reply-To: <255106@nixpkgs.nixlore.dev>
+References: <255106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255066
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255106#issuecomment-1719359948
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67f7fb56e2f50a705a7456fb297dcf3ccce57169.
+Result of `nixpkgs-review pr 255106` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- mullvad-browser
