@@ -1,30 +1,66 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fetchDebianPatch: do not assume `.patch` extension (v2)
-Date: Thu, 14 Sep 2023 19:59:12 +0000
-Message-ID: <255175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fetchDebianPatch: Require patch names with extensions
+Date: Thu, 14 Sep 2023 19:59:13 +0000
+Message-ID: <255175.patch.0cfc319f8362@nixpkgs.nixlore.dev>
+In-Reply-To: <255175@nixpkgs.nixlore.dev>
+References: <255175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255175/commits/0cfc319f8362df42e5471a75e2e39d41dd69d2e7
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Changed `fetchDebianPatch` to expect the `patch`'s full filename (incl. extension)
-- Consequently updated documentation and `pysimplesoap` derivation.
-- Use `fetchDebianPatch` in `pdfchain`
-
-This is another take on #253661, including the requested changes and necessary fixup.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Otherwise the fetcher is unuseable with patches
+whose filename (in Debian) doesn't end in `.patch`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255175
-base-commit: 2cd86bf59a9441072f9d557099d4b6385c3a4582
+ doc/builders/fetchers.chapter.md                | 4 ++--
+ pkgs/build-support/fetchdebianpatch/default.nix | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/doc/builders/fetchers.chapter.md b/doc/builders/fetchers.chapter.md
+index ba105764904c..22ddb3b52497 100644
+--- a/doc/builders/fetchers.chapter.md
++++ b/doc/builders/fetchers.chapter.md
+@@ -86,7 +86,7 @@ Most other fetchers return a directory rather than a single file.
+ ## `fetchDebianPatch` {#fetchdebianpatch}
+ 
+ A wrapper around `fetchpatch`, which takes:
+-- `patch` and `hash`: the patch's filename without the `.patch` suffix,
++- `patch` and `hash`: the patch's filename,
+   and its hash after normalization by `fetchpatch` ;
+ - `pname`: the Debian source package's name ;
+ - `version`: the upstream version number ;
+@@ -110,7 +110,7 @@ buildPythonPackage rec {
+     (fetchDebianPatch {
+       inherit pname version;
+       debianRevision = "5";
+-      name = "Add-quotes-to-SOAPAction-header-in-SoapClient";
++      name = "Add-quotes-to-SOAPAction-header-in-SoapClient.patch";
+       hash = "sha256-xA8Wnrpr31H8wy3zHSNfezFNjUJt1HbSXn3qUMzeKc0=";
+     })
+   ];
+diff --git a/pkgs/build-support/fetchdebianpatch/default.nix b/pkgs/build-support/fetchdebianpatch/default.nix
+index c058b416d381..8d8076bd59d6 100644
+--- a/pkgs/build-support/fetchdebianpatch/default.nix
++++ b/pkgs/build-support/fetchdebianpatch/default.nix
+@@ -1,8 +1,8 @@
+ { lib, fetchpatch }:
+ 
+ lib.makeOverridable (
+-  { pname, version, debianRevision ? null, patch, hash,
+-    area ? "main", name ? "${patch}.patch" }:
++  { pname, version, debianRevision ? null, area ? "main",
++    patch, name ? patch, hash }:
+   let
+     inherit (lib.strings) hasPrefix substring;
+     prefix =
+@@ -14,6 +14,6 @@ lib.makeOverridable (
+     inherit name hash;
+     url =
+       "https://sources.debian.org/data/${area}/${prefix}/"
+-      + "${pname}/${versionString}/debian/patches/${patch}.patch";
++      + "${pname}/${versionString}/debian/patches/${patch}";
+   }
+ )
