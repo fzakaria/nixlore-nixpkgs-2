@@ -1,40 +1,39 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "Ali Caglayan" <alizter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] coqPackages.{serapi: 8.17.0+0.17 -> 8.18.0+0.18, coq-lsp: 0.1.7+8.17 -> 0.1.8+8.18}
-Date: Thu, 14 Sep 2023 21:49:22 +0000
-Message-ID: <255187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] coqPackages.serapi: 8.17.0+0.17 -> 8.18.0+0.18
+Date: Thu, 14 Sep 2023 21:49:23 +0000
+Message-ID: <255187.patch.187178db2c17@nixpkgs.nixlore.dev>
+In-Reply-To: <255187@nixpkgs.nixlore.dev>
+References: <255187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255187/commits/187178db2c179ad239088f2ca03415500794f502
 X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update serapi and coq-lsp.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ali Caglayan <alizter@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255187
-base-commit: a241123ddd6778e3ed6dc5bd1e92a94fcde0144d
+ pkgs/development/coq-modules/serapi/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/coq-modules/serapi/default.nix b/pkgs/development/coq-modules/serapi/default.nix
+index b33c89aa63c1..acb7b11c4c34 100644
+--- a/pkgs/development/coq-modules/serapi/default.nix
++++ b/pkgs/development/coq-modules/serapi/default.nix
+@@ -2,6 +2,7 @@
+ 
+ let
+   release = {
++    "8.18.0+0.18.0".sha256 = "sha256-c+3yG9vcbek/uvQ27OOQGqqsIHU1VuQhQvNVOjfucbo=";
+     "8.17.0+0.17.0".sha256 = "sha256-I81qvaXpJfXcbFw8vyzYLzlnhPg1QD0lTqAFXhoZ0rI=";
+     "8.16.0+0.16.3".sha256 = "sha256-22Kawp8jAsgyBTppwN5vmN7zEaB1QfPs0qKxd6x/7Uc=";
+     "8.15.0+0.15.0".sha256 = "1vh99ya2dq6a8xl2jrilgs0rpj4j227qx8zvzd2v5xylx0p4bbrp";
+@@ -19,6 +20,7 @@ in
+ 
+   defaultVersion =  with versions;
+     lib.switch coq.version [
++      { case = isEq "8.18"; out = "8.18.0+0.18.0"; }
+       { case = isEq "8.17"; out = "8.17.0+0.17.0"; }
+       { case = isEq "8.16"; out = "8.16.0+0.16.3"; }
+       { case = isEq "8.15"; out = "8.15.0+0.15.0"; }
