@@ -1,46 +1,60 @@
-From: "pathway27" <pathway27@users.noreply.github.com>
+From: "Sreekara Chelamalla" <sreec@canva.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] bigeye-cli: init at 0.3.42
-Date: Thu, 14 Sep 2023 00:31:50 +0000
-Message-ID: <255043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] bigeye-cli-python: init at 0.3.42
+Date: Thu, 14 Sep 2023 00:31:51 +0000
+Message-ID: <255043.patch.c01b74d7c36e@nixpkgs.nixlore.dev>
+In-Reply-To: <255043@nixpkgs.nixlore.dev>
+References: <255043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255043/commits/c01b74d7c36e6fbb21b739e90a79becabe7f58af
 X-GitHub-Login: pathway27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Hey need some help with this interesting pypi package, any help to make it build and run would be appreciated!
-
-Right now I get
-```
-ModuleNotFoundError: No module named 'poetry'
-```
-Is there a way to automate installing all deps?
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255043
-base-commit: 9ef8374074b8a00f01547a09cd8bac4d0519e5d9
+ pkgs/tools/admin/bigeye-cli/default.nix | 21 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/tools/admin/bigeye-cli/default.nix
+
+diff --git a/pkgs/tools/admin/bigeye-cli/default.nix b/pkgs/tools/admin/bigeye-cli/default.nix
+new file mode 100644
+index 000000000000..a6bfc5dee71a
+--- /dev/null
++++ b/pkgs/tools/admin/bigeye-cli/default.nix
+@@ -0,0 +1,21 @@
++{ lib
++, python3
++, fetchPypi
++}:
++python3.pkgs.buildPythonApplication rec {
++  pname = "bigeye_cli";
++  version = "0.3.42";
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-NcSOnsEvyrqGmoFXiqdLCPoC62/Hwd2waiWtMwevUqY=";
++  };
++
++  meta = with lib; {
++    homepage = "https://pypi.org/project/bigeye-cli/";
++    description = "Bigeye CLI offers developer tools for maintaining your developer workspace.";
++    mainProgram = "bigeye";
++    maintainers = with maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ea85342a633d..ba130eca258c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15541,6 +15541,8 @@ with pkgs;
+ 
+   bfc = callPackage ../development/compilers/bfc { };
+ 
++  bigeye-cli = python3Packages.callPackage ../tools/admin/bigeye-cli { };
++
+   bigloo = callPackage ../development/compilers/bigloo { };
+ 
+   binaryen = callPackage ../development/compilers/binaryen {
