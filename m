@@ -1,17 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/system-path: Drop default Perl package
-Date: Thu, 14 Sep 2023 20:23:41 +0000
-Message-ID: <254942.c1720093613@nixpkgs.nixlore.dev>
-In-Reply-To: <254942@nixpkgs.nixlore.dev>
-References: <254942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-exporter-nextcloud: require either tokenFile or passwordFile
+Date: Thu, 14 Sep 2023 21:09:22 +0000
+Message-ID: <254563.rc1326518200@nixpkgs.nixlore.dev>
+In-Reply-To: <254563.rc1326117072@nixpkgs.nixlore.dev>
+References: <254563@nixpkgs.nixlore.dev> <254563.rc1326117072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254942#issuecomment-1720093613
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254563#discussion_r1326518200
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nano is imho a good idea to have available in NixOS by default, it's small and easy to use. I'm guessing not having an editor can be hard to recover from on NixOS installations if you forget to include one in your configuration.
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/nextcloud.nix b/nixos/modules/services/monitoring/prometheus/exporters/nextcloud.nix
+> @@ -58,12 +59,13 @@ in
+>            --addr ${cfg.listenAddress}:${toString cfg.port} \
+>            --timeout ${cfg.timeout} \
+>            --server ${cfg.url} \
+> -          ${if cfg.tokenFile == "" then ''
+> +          ${if cfg.passwordFile != null then ''
+>              --username ${cfg.username} \
 
-True, but I think it would be more appropriate to add it in the default configuration produced by `nixos-generate-config`, not here.
+I guess you're right, maybe marking it in the docs (as "unused with token auth") would be good though
