@@ -1,54 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rimgo: init at 1.2.0 & module
-Date: Thu, 14 Sep 2023 16:45:30 +0000
-Message-ID: <253548.rc1326252129@nixpkgs.nixlore.dev>
-In-Reply-To: <253548.patch.264cd9ebfa0d@nixpkgs.nixlore.dev>
-References: <253548@nixpkgs.nixlore.dev> <253548.patch.264cd9ebfa0d@nixpkgs.nixlore.dev>
+Subject: Re: nixos/grafana: false-positive warning about provisioning with secureJsonData
+Date: Thu, 14 Sep 2023 18:15:07 +0000
+Message-ID: <253190.c1719925101@nixpkgs.nixlore.dev>
+In-Reply-To: <253190@nixpkgs.nixlore.dev>
+References: <253190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253548#discussion_r1326252129
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253190#issuecomment-1719925101
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/rimgo/package.nix b/pkgs/by-name/ri/rimgo/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  preBuild = ''
-> +    ${tailwindcss}/bin/tailwindcss -i static/tailwind.css -o static/app.css -m
-> +  '';
-> +  ldflags = [
-> +    "-X codeberg.org/rimgo/rimgo/pages.VersionInfo=${version}"
-> +  ];
-> +  vendorHash = "sha256-u5N7aI9RIQ3EmiyHv0qhMcKkvmpp+5G7xbzdQcbhybs=";
-> +  meta = with lib; {
+@tilpner If I understand it correctly, X-Scope-OrgID causes a warning because it's defined via secureJsonData even though it shouldn't, correct?
 
-```suggestion
-  version = "1.2.0";
+> The value of that header in a Grafana data source is fixed, and not sensitive, yet resides in secureJsonData due to the required header value encoding scheme.
 
-  src = fetchFromGitea {
-    domain = "codeberg.org";
-    owner = "rimgo";
-    repo = "rimgo";
-    rev = "v${version}";
-    hash = "sha256-C878ABs978viVtIuv3fPn2F2anOg2GB/+f5jaCO13tc=";
-  };
+Just checked on of the Grafana deployments I have lying around and apparently it's there in `jsonData` rather than `secureJsonData`. If I understand you correctly, you claim that this is not possible, in your case at least.
 
-  nativeBuildInputs = [ tailwindcss ];
+Can you please clarify why that's the case? I have a feeling that I'm not entirely understanding your issue there.
 
-  preBuild = ''
-    tailwindcss -i static/tailwind.css -o static/app.css -m
-  '';
-
-  ldflags = [
-    "-s"
-    "-w"
-    "-X codeberg.org/rimgo/rimgo/pages.VersionInfo=${version}"
-  ];
-
-  vendorHash = "sha256-u5N7aI9RIQ3EmiyHv0qhMcKkvmpp+5G7xbzdQcbhybs=";
-
-  meta = with lib; {
-```
-some extra lines improve readability by a lot, putting tailwindcss into nativeBuildInputs fixes cross and adding -s -w reduces the binary size
+Right now it'd seem to me that adding that declaration to `jsonData` would solve the issue entirely.
