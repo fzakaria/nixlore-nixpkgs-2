@@ -1,15 +1,27 @@
-From: "meatballhat" <meatballhat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mastodon: generate and read yarn hash from dependencies dir
-Date: Thu, 14 Sep 2023 00:51:55 +0000
-Message-ID: <255009.c1718496993@nixpkgs.nixlore.dev>
-In-Reply-To: <255009@nixpkgs.nixlore.dev>
-References: <255009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bigeye-cli: init at 0.3.42
+Date: Thu, 14 Sep 2023 00:53:19 +0000
+Message-ID: <255043.rc1325213644@nixpkgs.nixlore.dev>
+In-Reply-To: <255043.patch.4aca9bab5897@nixpkgs.nixlore.dev>
+References: <255043@nixpkgs.nixlore.dev> <255043.patch.4aca9bab5897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255009#issuecomment-1718496993
-X-GitHub-Login: meatballhat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255043#discussion_r1325213644
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-following up with more "yarn sha256" ➡️ "yarn hash" shortly
+> diff --git a/pkgs/tools/admin/bigeye-cli/default.nix b/pkgs/tools/admin/bigeye-cli/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +    hash = "sha256-NcSOnsEvyrqGmoFXiqdLCPoC62/Hwd2waiWtMwevUqY=";
+> +  };
+> +
+> +  meta = with lib; {
+> +    homepage = "https://pypi.org/project/bigeye-cli/";
+> +    description = "Bigeye CLI offers developer tools for maintaining your developer workspace.";
+> +    mainProgram = "bigeye";
+> +    maintainers = with maintainers; [ ];
+
+Please add yourself.
