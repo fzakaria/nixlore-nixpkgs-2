@@ -1,17 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/system-path: convert environment.systemPackages to an attrset
-Date: Thu, 14 Sep 2023 12:46:13 +0000
-Message-ID: <255086.c1719385807@nixpkgs.nixlore.dev>
+Date: Thu, 14 Sep 2023 12:50:35 +0000
+Message-ID: <255086.c1719392744@nixpkgs.nixlore.dev>
 In-Reply-To: <255086@nixpkgs.nixlore.dev>
 References: <255086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255086#issuecomment-1719385807
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255086#issuecomment-1719392744
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, I removed the WIP label and converted to draft for now.
+I think the approach is really good. I've been discussing with some people that the systemPackages should be an overridable attrset but never acted on it, so I'm happy that someone else picked it up.
 
-I'd want to do a bit more tidying up before merging, but before spending more time on this I'd first like to know that people agree with the approach.
+ The attrset way of declaring a package is a little verbose, but I'd assume that most people are just using the list way, so its fine.
