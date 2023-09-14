@@ -1,31 +1,31 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] yabai: add khaneliman to maintainers
-Date: Thu, 14 Sep 2023 18:03:00 +0000
-Message-ID: <255158.patch.7770c3475663@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] yabai: chore remove unused input
+Date: Thu, 14 Sep 2023 18:03:01 +0000
+Message-ID: <255158.patch.836ea5bc5188@nixpkgs.nixlore.dev>
 In-Reply-To: <255158@nixpkgs.nixlore.dev>
 References: <255158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255158/commits/7770c3475663547287083070311d0fc8c86b0041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255158/commits/836ea5bc5188ad614c19bc394c2b853b2b1c63d6
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1ac67f7b20326281add6dbf9e43380f3c5f8954a)
+(cherry picked from commit 87456a91ccb4a241f58033004cc7807387bf4be2)
 ---
- pkgs/os-specific/darwin/yabai/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/os-specific/darwin/yabai/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
-index aaf16f61f485..340be74972b7 100644
+index 340be74972b7..cfa493daf67f 100644
 --- a/pkgs/os-specific/darwin/yabai/default.nix
 +++ b/pkgs/os-specific/darwin/yabai/default.nix
-@@ -41,6 +41,7 @@ let
-       cmacrae
-       shardy
-       ivar
-+      khaneliman
-     ];
-   };
- in
+@@ -3,7 +3,6 @@
+ , stdenvNoCC
+ , fetchFromGitHub
+ , fetchzip
+-, writeShellScript
+ , installShellFiles
+ , testers
+ , yabai
