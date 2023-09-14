@@ -1,15 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Storage issues on XPS 15 9560 due to kernel regression; failing cryptsetup
-Date: Thu, 14 Sep 2023 12:31:16 +0000
-Message-ID: <253418.c1719359217@nixpkgs.nixlore.dev>
-In-Reply-To: <253418@nixpkgs.nixlore.dev>
-References: <253418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire refactor
+Date: Thu, 14 Sep 2023 14:46:31 +0000
+Message-ID: <253326.c1719601116@nixpkgs.nixlore.dev>
+In-Reply-To: <253326@nixpkgs.nixlore.dev>
+References: <253326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253418#issuecomment-1719359217
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253326#issuecomment-1719601116
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream bug https://bugzilla.kernel.org/show_bug.cgi?id=217802
+That being said, I will open for analysis.
