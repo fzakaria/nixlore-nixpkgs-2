@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jacob Birkett" <spikespaz@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python310Packages.simplefix: 1.0.15 -> 1.0.16
-Date: Thu, 14 Sep 2023 00:04:51 +0000
-Message-ID: <255038.patch.64840e0da4fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] tidal-hifi: 5.7.0 -> 5.7.1
+Date: Thu, 14 Sep 2023 00:04:52 +0000
+Message-ID: <255038.patch.032d2cffbb4b@nixpkgs.nixlore.dev>
 In-Reply-To: <255038@nixpkgs.nixlore.dev>
 References: <255038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/64840e0da4fa18aa864e33b26462666fc50f71b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/032d2cffbb4b02a8704695462761e86efe8ac1b9
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/simplefix/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/tidal-hifi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/simplefix/default.nix b/pkgs/development/python-modules/simplefix/default.nix
-index 9a5ce3ec4c8c..1f90a3b0ef97 100644
---- a/pkgs/development/python-modules/simplefix/default.nix
-+++ b/pkgs/development/python-modules/simplefix/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/audio/tidal-hifi/default.nix b/pkgs/applications/audio/tidal-hifi/default.nix
+index 2c3b4283a6a1..557d43603786 100644
+--- a/pkgs/applications/audio/tidal-hifi/default.nix
++++ b/pkgs/applications/audio/tidal-hifi/default.nix
+@@ -36,11 +36,11 @@
  
- buildPythonPackage rec {
-   pname = "simplefix";
--  version = "1.0.15";
-+  version = "1.0.16";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tidal-hifi";
+-  version = "5.7.0";
++  version = "5.7.1";
  
-   src = fetchFromGitHub {
-     repo = "simplefix";
-     owner = "da4089";
--    rev = "v${version}";
--    hash = "sha256-GQHMotxNRuRv6zXhrD02T+aFgfYe3RnvUGADsBeSPbA=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-dkwmWCOeTAoeSY8+1wg7RWX/d57JWc8bGagzrEPMAIU=";
+   src = fetchurl {
+     url = "https://github.com/Mastermindzh/tidal-hifi/releases/download/${finalAttrs.version}/tidal-hifi_${finalAttrs.version}_amd64.deb";
+-    sha256 = "sha256-fA6zXmLfcZJt5/umdY4gdqGdbH3afsaanmK/i+Js5HQ=";
++    sha256 = "sha256-7wBQgoglLS67aiQsF9iUeFoJDDqq0fJgu5BSyH+HI7M=";
    };
  
-   checkPhase = ''
+   nativeBuildInputs = [ autoPatchelfHook dpkg makeWrapper ];
