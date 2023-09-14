@@ -1,25 +1,26 @@
-From: "jhackenberg" <jhackenberg@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Surrealist
-Date: Thu, 14 Sep 2023 22:11:23 +0000
-Message-ID: <255193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc12, gcc13: always mangle __FILE__ into invalid store path
+Date: Thu, 14 Sep 2023 22:12:18 +0000
+Message-ID: <255192.c1720222386@nixpkgs.nixlore.dev>
+In-Reply-To: <255192@nixpkgs.nixlore.dev>
+References: <255192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255193
-X-GitHub-Login: jhackenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255192#issuecomment-1720222386
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+And examples like `pipewire` reduced their closure down for about 20% (~90MB):
 
-Surrealist is a simple to use query playground and database explorer for [SurrealDB](https://surrealdb.com/). You can connect to any SurrealDB server and execute queries in a graphical interface, including table & variable auto completion, syntax highlighting, and much more. Switch to the explorer view to browse database tables, edit record contents, and traverse graph relationships. Use the designer view to create or modify your database schema, and manage logins and scopes with the authentication view.
-
-**Metadata**
-
-* homepage URL: https://surrealist.starlane.studio/
-* source URL: https://github.com/StarlaneStudios/Surrealist
-* license: mit
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/255193
+Before:
+```
+$ nix path-info -rsSh $(nix-build '<nixpkgs>' -A pipewire.out) | nl | tail -n1
+   219  /nix/store/ff0w34nr807in3b1swmqklxy9g9v5hg9-pipewire-0.3.79 1.4M  543.4M
+```
+After:
+```
+$ nix path-info -rsSh $(nix-build ~/n -A pipewire.out) | nl | tail -n1
+   207  /nix/store/hl4dffvc73nsh3zfbji0y7h9lcnrk14b-pipewire-0.3.79 1.3M  452.0M
+```
