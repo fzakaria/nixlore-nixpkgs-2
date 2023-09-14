@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "spikespaz" <spikespaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] prismlauncher: support for glfw-wayland at runtime
-Date: Thu, 14 Sep 2023 08:46:57 +0000
-Message-ID: <253218.rc1325601847@nixpkgs.nixlore.dev>
+Date: Thu, 14 Sep 2023 09:08:06 +0000
+Message-ID: <253218.rc1325634611@nixpkgs.nixlore.dev>
 In-Reply-To: <253218.rc1325529259@nixpkgs.nixlore.dev>
 References: <253218@nixpkgs.nixlore.dev> <253218.rc1325529259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253218#discussion_r1325601847
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253218#discussion_r1325634611
+X-GitHub-Login: spikespaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +# depending on the desktop environment used.
 > +, waylandSupport ? false
 
-`with` usually just means that something is shipped with something. Not necessarily that it replaces something.
+Done, I think we should be close to merge.
