@@ -1,42 +1,31 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.django_4: 4.2.4 -> 4.2.5
-Date: Thu, 14 Sep 2023 00:05:17 +0000
-Message-ID: <255039.patch.99176f9cd585@nixpkgs.nixlore.dev>
-In-Reply-To: <255039@nixpkgs.nixlore.dev>
-References: <255039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.mpi-hs*: fix mpich vs openmpi linking
+Date: Thu, 14 Sep 2023 00:07:06 +0000
+Message-ID: <254564.rc1325190369@nixpkgs.nixlore.dev>
+In-Reply-To: <254564.rc1321691265@nixpkgs.nixlore.dev>
+References: <254564@nixpkgs.nixlore.dev> <254564.rc1321691265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255039/commits/99176f9cd585dd5e2b8429afada60b512f00756b
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254564#discussion_r1325190369
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/4.2/releases/4.2.5/
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -1329,4 +1329,23 @@ self: super: builtins.intersectAttrs super {
+> [...]
+> +      executableSystemDepends = [ pkgs.mpi ];
+> +      testSystemDepends = with pkgs; [ mpi openssh mpiCheckPhaseHook ];
+> +      extraLibraries = [ pkgs.mpi ];
+> +      configureFlags = [
+> +        "--extra-include-dirs=${pkgs.mpi}/include"
+> +        "--extra-lib-dirs=${pkgs.mpi}/lib"
+> +        "-fopenmpi-debian" # This links against "-lmpi" and also works for MPICH
+> +      ];
 
-Fixes: CVE-2023-41164
----
- pkgs/development/python-modules/django/4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The easiest thing for us would be to get a new release on Hackage.
 
-diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
-index c3df9cf4aef0..d694ff7fb033 100644
---- a/pkgs/development/python-modules/django/4.nix
-+++ b/pkgs/development/python-modules/django/4.nix
-@@ -42,14 +42,14 @@
- 
- buildPythonPackage rec {
-   pname = "Django";
--  version = "4.2.4";
-+  version = "4.2.5";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.10";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fkIl7AZeDzVMz3NJoi0gneCcwcB0gyvp64TFHBeZxDI=";
-+    hash = "sha256-XlwclUj/t3lrSopHgumi5aPfNhUln8G/0+vHO2RhRsE=";
-   };
- 
-   patches = [
+Maybe you could ask to be a co-maintainer of the package?  That way you wouldn't have to ask the current maintainer for doing things like bumping versions, releasing to hackage, etc.
+
+If the maintainer doesn't want to do a release to hackage, then the alternative is to apply patches in Nixpkgs (but we try to avoid this when possible).
