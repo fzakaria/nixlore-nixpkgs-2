@@ -1,123 +1,40 @@
-From: "Antoine Viallon" <antoine@lesviallon.fr>
+From: "Intuinewin" <Intuinewin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.dns-lexicon: init at 3.14.1
-Date: Thu, 14 Sep 2023 09:47:35 +0000
-Message-ID: <255084.patch.a6d734cd8a2b@nixpkgs.nixlore.dev>
-In-Reply-To: <255084@nixpkgs.nixlore.dev>
-References: <255084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vault: 1.14.2 -> 1.14.3
+Date: Thu, 14 Sep 2023 09:50:23 +0000
+Message-ID: <255085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255084/commits/a6d734cd8a2be7f4acd1fc57f1901b9cca2dbe2a
-X-GitHub-Login: aviallon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255085
+X-GitHub-Login: Intuinewin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dns-lexicon/default.nix    | 84 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 86 insertions(+)
- create mode 100644 pkgs/development/python-modules/dns-lexicon/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/dns-lexicon/default.nix b/pkgs/development/python-modules/dns-lexicon/default.nix
-new file mode 100644
-index 000000000000..bef030ca604d
---- /dev/null
-+++ b/pkgs/development/python-modules/dns-lexicon/default.nix
-@@ -0,0 +1,84 @@
-+{ buildPythonPackage
-+, fetchFromGitHub
-+, poetry-core
-+, beautifulsoup4
-+, cryptography
-+, importlib-metadata
-+, pyyaml
-+, requests
-+, tldextract
-+, pytestCheckHook
-+, pytest-vcr
-+# Optional depedencies
-+, boto3
-+, localzone
-+, softlayer
-+, zeep
-+, dnspython
-+, oci
-+, lib
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "dns_lexicon";
-+  version = "3.14.1";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "Analogj";
-+    repo = "lexicon";
-+    rev = "v${version}";
-+    hash = "sha256-flK2G9mdUWMUACQPo6TqYZ388EacIqkq//tCzUS+Eo8=";
-+  };
-+
-+  nativeBuildInputs = [ poetry-core ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-vcr
-+  ] ++ passthru.optional-dependencies.full;
-+
-+  propagatedBuildInputs = [
-+    beautifulsoup4
-+    cryptography
-+    importlib-metadata
-+    pyyaml
-+    requests
-+    tldextract
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    route53 = [ boto3 ];
-+    localzone = [ localzone ];
-+    softlayer = [ softlayer ];
-+    ddns = [ dnspython ];
-+    duckdns = [ dnspython ];
-+    oci = [ oci ];
-+    full = [ boto3 localzone softlayer zeep dnspython oci ];
-+  };
-+
-+  pytestFlagsArray = [
-+    "tests/"
-+  ];
-+
-+  disabledTestPaths = [
-+    # Needs network access
-+    "tests/providers/test_auto.py"
-+
-+    # Needs network access (and an API token)
-+    "tests/providers/test_namecheap.py"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "lexicon"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Manipulate DNS records on various DNS providers in a standardized way";
-+    homepage = "https://github.com/AnalogJ/lexicon";
-+    changelog = "https://github.com/AnalogJ/lexicon/blob/v${version}/CHANGELOG.md";
-+    maintainers = with maintainers; [ aviallon ];
-+    license = with licenses; [ mit ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 01cf514cba7c..38d2ee679078 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3124,6 +3124,8 @@ self: super: with self; {
- 
-   dnspython = callPackage ../development/python-modules/dnspython { };
- 
-+  dns-lexicon = callPackage ../development/python-modules/dns-lexicon { };
-+
-   doc8 = callPackage ../development/python-modules/doc8 { };
- 
-   docformatter = callPackage ../development/python-modules/docformatter { };
+https://github.com/hashicorp/vault/releases/tag/v1.14.3
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255085
+base-commit: 11419311288d6b186e96b55b682cd9d4f2ff20a8
