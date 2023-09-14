@@ -1,47 +1,42 @@
-From: "apfelkuchen06" <apfelkuchen@hrnz.li>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feh: 3.9 -> 3.10
-Date: Thu, 14 Sep 2023 15:47:25 +0000
-Message-ID: <255138.patch.108a1e2d911d@nixpkgs.nixlore.dev>
-In-Reply-To: <255138@nixpkgs.nixlore.dev>
-References: <255138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-23.05] signal-desktop: 6.29.1 -> 6.30.2 (CVE-2023-4863, #254798)
+Date: Thu, 14 Sep 2023 15:51:48 +0000
+Message-ID: <255139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255138/commits/108a1e2d911dce9ab468a15a415065d7b64cecd2
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255139
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1dc01ca1cbb282f35b36652fc5efbf852f965fb5)
----
- pkgs/applications/graphics/feh/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
-index afa7234446d9..5ca19d5b41a1 100644
---- a/pkgs/applications/graphics/feh/default.nix
-+++ b/pkgs/applications/graphics/feh/default.nix
-@@ -5,21 +5,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "feh";
--  version = "3.9";
-+  version = "3.10";
- 
-   src = fetchFromGitHub {
-     owner = "derf";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-rgNC4M1TJ5EPeWmVHVzgaxTGLY7CYQf7uOsOn5bkwKE=";
-+    hash = "sha256-9NJ6zgQHcFJPmRlqJuCMXcKjLvDPUG+QvKGTJlWvWK4=";
-   };
- 
--  postPatch = ''
--    substituteInPlace test/feh.t \
--      --replace "WARNING:" "WARNING: While loading" \
--      --replace "Does not look like an image \(magic bytes missing\)" "Unknown error \(15\)"
--  '';
--
-   outputs = [ "out" "man" "doc" ];
- 
-   nativeBuildInputs = [ makeWrapper ];
+CVE-2023-4863, #254798
+
+master PR: #255129, cc @cmovcc
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255139
+base-commit: ef7ff2a5974052f0a1ec7706141aa7d9e4d23700
