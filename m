@@ -1,39 +1,47 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deepin.deepin-icon-theme: 2021.11.24 -> 2023.04.03
-Date: Thu, 14 Sep 2023 10:05:03 +0000
-Message-ID: <255087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deepin.deepin-icon-theme: 2021.11.24 -> 2023.04.03
+Date: Thu, 14 Sep 2023 10:05:04 +0000
+Message-ID: <255087.patch.f8ad7cd1ef5d@nixpkgs.nixlore.dev>
+In-Reply-To: <255087@nixpkgs.nixlore.dev>
+References: <255087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255087/commits/f8ad7cd1ef5df7087c15b8fe19b23c0cfae9f7a5
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/linuxdeepin/deepin-icon-theme/compare/2021.11.24...2023.04.03
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255087
-base-commit: 2f6fe7a29c04ad00b5d368f32102857282245da3
+ pkgs/desktops/deepin/artwork/deepin-icon-theme/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/deepin/artwork/deepin-icon-theme/default.nix b/pkgs/desktops/deepin/artwork/deepin-icon-theme/default.nix
+index 0cda82fdfcf2..dbb3dd5bf5ab 100644
+--- a/pkgs/desktops/deepin/artwork/deepin-icon-theme/default.nix
++++ b/pkgs/desktops/deepin/artwork/deepin-icon-theme/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "deepin-icon-theme";
+-  version = "2021.11.24";
++  version = "2023.04.03";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxdeepin";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-UC3PbqolcCbVrIEDqMovfJ4oeofMUGJag1A6u7X3Ml8=";
++    hash = "sha256-YRmpJr3tvBxomgb7yJPTqE3u4tXQKE5HHOP0CpjbQEg=";
+   };
+ 
+   makeFlags = [ "PREFIX=${placeholder "out"}" ];
+@@ -37,7 +37,7 @@ stdenvNoCC.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "Deepin Icon Theme provides the base icon themes on Deepin";
++    description = "Provides the base icon themes on deepin";
+     homepage = "https://github.com/linuxdeepin/deepin-icon-theme";
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
