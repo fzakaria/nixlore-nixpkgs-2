@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "meatballhat" <meatballhat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ztags: unstable-2023-08-29 -> unstable-2023-09-07
-Date: Thu, 14 Sep 2023 13:22:44 +0000
-Message-ID: <254970.merged.1694697764@nixpkgs.nixlore.dev>
-In-Reply-To: <254970@nixpkgs.nixlore.dev>
-References: <254970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mastodon: generate and read yarn hash from dependencies dir
+Date: Thu, 14 Sep 2023 13:36:57 +0000
+Message-ID: <255009.c1719470119@nixpkgs.nixlore.dev>
+In-Reply-To: <255009@nixpkgs.nixlore.dev>
+References: <255009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254970
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255009#issuecomment-1719470119
+X-GitHub-Login: meatballhat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 407c4acda970eacd51f25fc073e1b8585aa4d902.
+I'll be reworking the yarn hash to work more like [this](https://github.com/NixOS/nixpkgs/blob/407c4acda970eacd51f25fc073e1b8585aa4d902/pkgs/tools/admin/pgadmin/update.sh#L97-L100)
