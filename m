@@ -1,17 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: minimal documentation of supported platforms
-Date: Thu, 14 Sep 2023 13:12:23 +0000
-Message-ID: <254741.c1719427099@nixpkgs.nixlore.dev>
-In-Reply-To: <254741@nixpkgs.nixlore.dev>
-References: <254741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexamp: 4.8.2 -> 4.8.3
+Date: Thu, 14 Sep 2023 13:15:37 +0000
+Message-ID: <255041.r1626865894@nixpkgs.nixlore.dev>
+In-Reply-To: <255041@nixpkgs.nixlore.dev>
+References: <255041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254741#issuecomment-1719427099
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255041#pullrequestreview-1626865894
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @infinisil How strongly do you feel about your requests for changes? As it is, they are all part of a blocking review.
+Approved.
 
-The stylistic changes I don't care much about, but https://github.com/NixOS/nixpkgs/pull/254741#discussion_r1323679237 is more important.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
