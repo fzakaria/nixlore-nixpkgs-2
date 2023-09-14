@@ -1,31 +1,45 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] makeBinaryWrapper.extractCmd: fix use in cross compilation
-Date: Thu, 14 Sep 2023 21:52:15 +0000
-Message-ID: <255188.patch.c6e11d15ce14@nixpkgs.nixlore.dev>
-In-Reply-To: <255188@nixpkgs.nixlore.dev>
-References: <255188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grype: 0.66.0 -> 0.68.0
+Date: Thu, 14 Sep 2023 21:52:23 +0000
+Message-ID: <255189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255188/commits/c6e11d15ce14d96a4c64e6fa7e7b59f2c61f1b2b
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255189
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix b/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
-index 62ba3705be20..f364dd5de753 100644
---- a/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
-+++ b/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
-@@ -19,7 +19,7 @@ makeSetupHook {
-   passthru = {
-     # Extract the function call used to create a binary wrapper from its embedded docstring
-     extractCmd = writeShellScript "extract-binary-wrapper-cmd" ''
--      strings -dw "$1" | sed -n '/^makeCWrapper/,/^$/ p'
-+      ${cc.bintools.targetPrefix}strings -dw "$1" | sed -n '/^makeCWrapper/,/^$/ p'
-     '';
- 
-     tests = tests.makeBinaryWrapper;
+change log: https://github.com/anchore/grype/releases/tag/v0.68.0
+
+diff: https://github.com/anchore/grype/compare/v0.66.0...v0.68.0
+
+override `buildGoModule` with `buildGo121Module` in `all-packages.nix` as as of https://github.com/anchore/grype/pull/1480 Grype uses Go 1.21.
+fixed `ldflags` after https://github.com/anchore/grype/pull/1437
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255189
+base-commit: 08f615eb1b3c5cf7481996f29c6092c7c891b15b
