@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-{desktop,web}: 1.11.40 -> 1.11.42
-Date: Thu, 14 Sep 2023 16:29:32 +0000
-Message-ID: <254966.c1719775616@nixpkgs.nixlore.dev>
-In-Reply-To: <254966@nixpkgs.nixlore.dev>
-References: <254966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openexr_3: 3.1.10 -> 3.2.0
+Date: Thu, 14 Sep 2023 16:34:05 +0000
+Message-ID: <254764.c1719781868@nixpkgs.nixlore.dev>
+In-Reply-To: <254764@nixpkgs.nixlore.dev>
+References: <254764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254966#issuecomment-1719775616
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254764#issuecomment-1719781868
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #255143
+That works now for me for a haswell machine
