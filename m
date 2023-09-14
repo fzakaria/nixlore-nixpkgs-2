@@ -1,12 +1,12 @@
 From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zulip: Respect NIXOS_OZONE_WL to enable Wayland mode
-Date: Thu, 14 Sep 2023 07:28:28 +0000
-Message-ID: <255067.patch.6f89774b673b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_zulip:_5.10.0_=E2=86=92_5.10.2?=
+Date: Thu, 14 Sep 2023 07:28:29 +0000
+Message-ID: <255067.patch.4c5228596756@nixpkgs.nixlore.dev>
 In-Reply-To: <255067@nixpkgs.nixlore.dev>
 References: <255067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255067/commits/6f89774b673b05339aa93b017f89da8a802f7b2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255067/commits/4c52285967565c42c5bac3b1346841da627fcd67
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
- .../networking/instant-messengers/zulip/default.nix             | 2 ++
- 1 file changed, 2 insertions(+)
+ .../networking/instant-messengers/zulip/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/zulip/default.nix b/pkgs/applications/networking/instant-messengers/zulip/default.nix
-index f00caad30267..87c65b428d7f 100644
+index 87c65b428d7f..12ae864b8042 100644
 --- a/pkgs/applications/networking/instant-messengers/zulip/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/zulip/default.nix
-@@ -20,6 +20,8 @@ let
- in appimageTools.wrapType2 {
-   inherit pname version src;
+@@ -5,11 +5,11 @@
  
-+  runScript = "appimage-exec.sh -w ${appimageContents} -- \${NIXOS_OZONE_WL:+\${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}";
-+
-   extraInstallCommands = ''
-     mv "$out/bin/${pname}-${version}" "$out/bin/${pname}"
-     install -m 444 -D ${appimageContents}/zulip.desktop $out/share/applications/zulip.desktop
+ let
+   pname = "zulip";
+-  version = "5.10.0";
++  version = "5.10.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/zulip/zulip-desktop/releases/download/v${version}/Zulip-${version}-x86_64.AppImage";
+-    hash = "sha256-rfFEhoykCStFCyBasQV6Cpb5ey+wvQLMXloIR0A1z7g=";
++    hash = "sha256-lz9PiikIEgGWW1N5KeNJmtIRB+0zFjWsR92PY1r0+NU=";
+     name="${pname}-${version}.AppImage";
+   };
+ 
