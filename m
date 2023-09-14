@@ -1,68 +1,19 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/matrix-synapse: fix type of `settings.url_preview_url_blacklist`
-Date: Thu, 14 Sep 2023 15:39:07 +0000
-Message-ID: <255136.patch.8a3c21bd8292@nixpkgs.nixlore.dev>
-In-Reply-To: <255136@nixpkgs.nixlore.dev>
-References: <255136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: remove mention of X11 license variant
+Date: Thu, 14 Sep 2023 15:40:32 +0000
+Message-ID: <255081.c1719698255@nixpkgs.nixlore.dev>
+In-Reply-To: <255081@nixpkgs.nixlore.dev>
+References: <255081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255136/commits/8a3c21bd8292aaee9a01110d333bba93c53a4250
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255081#issuecomment-1719698255
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, it's supposed to be `listOf (attrsOf str)` because each
-list-item can match against multiple properties from `urlsplit`[1]. In
-fact, `listOf str` breaks URL previews at runtime:
+> @FRidh it seems you introduced the "permissive MIT/X11 license" formulation in [9217978](https://github.com/NixOS/nixpkgs/commit/92179785b60d9fd9e67ac5301e78b892b1b7a0c7), but the [X11 clause](https://github.com/NixOS/nixpkgs/blob/92179785b60d9fd9e67ac5301e78b892b1b7a0c7/COPYING) is not present in the license (it had a [different addition](https://github.com/NixOS/nixpkgs/blob/92179785b60d9fd9e67ac5301e78b892b1b7a0c7/COPYING), but that doesn't seem related to the X11 clause). Was this an oversight, and do you agree with removing reference to X11?
+> 
+> /cc @alyssais as per @roberth's suggestion
 
-    Sep 14 15:03:47 soost synapse[1100355]: synapse.http.server: [GET-116] Failed handle request via 'PreviewUrlResource': <XForwardedForRequest at 0x7f691bd5f730 method='GET' uri='/_matrix/media/r0/preview_url?url=<redacted>' clientproto='HTTP/1.1' site='8448'>
-                                            Traceback (most recent call last):
-                                              [...]
-                                              File "/nix/store/xk5yksbw09p6qwk0maq2cb2in3z6f4gn-matrix-synapse-1.91.2/lib/python3.10/site-packages/synapse/media/url_previewer.py", line 398, in _is_url_blocked
-                                                for attrib, pattern in entry.items():
-                                            AttributeError: 'str' object has no attribute 'items'
-
-To make sure that people aren't confused when upgrading their configs, I
-decided to work with `types.coercedTo` to "pretend" accepting the old
-type signature, but then throwing an error explaining what to do (and
-rejecting the broken configuration).
-
-[1] https://docs.python.org/3/library/urllib.parse.html#urllib.parse.urlsplit
----
- nixos/modules/services/matrix/synapse.nix | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
-index ef69a8adebb0..71f64d2fc4f8 100644
---- a/nixos/modules/services/matrix/synapse.nix
-+++ b/nixos/modules/services/matrix/synapse.nix
-@@ -630,8 +630,27 @@ in {
-             };
- 
-             url_preview_url_blacklist = mkOption {
--              type = types.listOf types.str;
-+              # FIXME revert to just `listOf (attrsOf str)` after some time(tm).
-+              type = types.listOf (
-+                types.coercedTo
-+                  types.str
-+                  (const (throw ''
-+                    Setting `config.services.matrix-synapse.settings.url_preview_url_blacklist`
-+                    to a list of strings has never worked. Due to a bug, this was the type accepted
-+                    by the module, but in practice it broke on runtime and as a result, no URL
-+                    preview worked anywhere if this was set.
-+
-+                    See https://matrix-org.github.io/synapse/latest/usage/configuration/config_documentation.html#url_preview_url_blacklist
-+                    on how to configure it properly.
-+                  ''))
-+                  (types.attrsOf types.str));
-               default = [];
-+              example = literalExpression ''
-+                [
-+                  { scheme = "http"; } # no http previews
-+                  { netloc = "www.acme.com"; path = "/foo"; } # block http(s)://www.acme.com/foo
-+                ]
-+              '';
-               description = lib.mdDoc ''
-                 Optional list of URL matches that the URL preview spider is
-                 denied from accessing.
+Probably, and I suppose yes.
