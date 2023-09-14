@@ -1,17 +1,27 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-rs: check that system libwebp was linked
-Date: Thu, 14 Sep 2023 02:02:44 +0000
-Message-ID: <254915.c1718634462@nixpkgs.nixlore.dev>
-In-Reply-To: <254915@nixpkgs.nixlore.dev>
-References: <254915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] qhyccd_sdk: init at 23.09.06
+Date: Thu, 14 Sep 2023 02:07:28 +0000
+Message-ID: <254714.rc1325259213@nixpkgs.nixlore.dev>
+In-Reply-To: <254714.rc1324283952@nixpkgs.nixlore.dev>
+References: <254714@nixpkgs.nixlore.dev> <254714.rc1324283952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254915#issuecomment-1718634462
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254714#discussion_r1325259213
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just realized, I forgot to say thank you for checking on this package!
+> diff --git a/pkgs/by-name/qh/qhyccd_sdk/package.nix b/pkgs/by-name/qh/qhyccd_sdk/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +
+> +    mkdir -p $out/sbin
+> +
+> +    substituteInPlace ./install.sh ./distclean.sh ./uninstall.sh \
+> +      --replace /lib/udev $out/lib/udev \
+> +      --replace /etc/udev $out/etc/udev \
+> +      --replace "cp -a sbin/fxload" "# cp -a /sbin/fxload" \
+> +      --replace /usr/local $out/usr/local \
 
-The libwebp thing seems a bit of an unfortunate mess of random vendoring and I appreciate your (and everyone's) work on it!
+actually this is right... i'm patching the install.sh to put everything in the $out directory also commenting out two lines
