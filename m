@@ -1,40 +1,54 @@
-From: "fabianpage" <fabianpage@users.noreply.github.com>
+From: "Fabian Page" <fabian.page@tegonal.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nvim-window-picker: init at 2023-07-29
-Date: Thu, 14 Sep 2023 06:08:50 +0000
-Message-ID: <255065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nvim-window-picker: init at 2023-07-29
+Date: Thu, 14 Sep 2023 06:08:51 +0000
+Message-ID: <255065.patch.10dbeddce2dc@nixpkgs.nixlore.dev>
+In-Reply-To: <255065@nixpkgs.nixlore.dev>
+References: <255065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255065/commits/10dbeddce2dc72aa3560f6cb1ccf857fe13913f6
 X-GitHub-Login: fabianpage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added neovim plugin [nvim-window-picker](https://github.com/s1n7ax/nvim-window-picker)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255065
-base-commit: 350cac13cf1b87f871e270c49ccfb4370ddbe8bc
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 31bde17bbcab..74ba0a473f2c 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -7700,6 +7700,18 @@ final: prev:
+     meta.homepage = "https://github.com/AckslD/nvim-whichkey-setup.lua/";
+   };
+ 
++  nvim-window-picker = buildVimPluginFrom2Nix {
++    pname = "nvim-window-picker";
++    version = "2023-07-29";
++    src = fetchFromGitHub {
++      owner = "s1n7ax";
++      repo = "nvim-window-picker";
++      rev = "1b1bb834b0acb9eebb11a61664efc665757f1ba2";
++      sha256 = "1ds2x5hnliw8c7zkqvmnij9bycnxgf3q0vnl0bzb7ki3jc2qg1r8";
++    };
++    meta.homepage = "https://github.com/s1n7ax/nvim-window-picker/";
++  };
++
+   nvim-yarp = buildVimPluginFrom2Nix {
+     pname = "nvim-yarp";
+     version = "2022-06-08";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 777d9b8da78f..6acfe7547082 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -646,6 +646,7 @@ https://github.com/kevinhwang91/nvim-ufo/,HEAD,
+ https://github.com/samjwill/nvim-unception/,HEAD,
+ https://github.com/kyazdani42/nvim-web-devicons/,,
+ https://github.com/AckslD/nvim-whichkey-setup.lua/,,
++https://github.com/s1n7ax/nvim-window-picker/,HEAD,
+ https://github.com/roxma/nvim-yarp/,,
+ https://github.com/haringsrob/nvim_context_vt/,,
+ https://github.com/neovim/nvimdev.nvim/,,
