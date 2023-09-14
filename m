@@ -1,17 +1,17 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libglvnd: 1.6.0 -> 1.7.0
-Date: Thu, 14 Sep 2023 18:40:07 +0000
-Message-ID: <255024.c1719957397@nixpkgs.nixlore.dev>
-In-Reply-To: <255024@nixpkgs.nixlore.dev>
-References: <255024@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
+Date: Thu, 14 Sep 2023 18:40:17 +0000
+Message-ID: <254798.c1719957582@nixpkgs.nixlore.dev>
+In-Reply-To: <254798@nixpkgs.nixlore.dev>
+References: <254798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255024#issuecomment-1719957397
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1719957582
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears that darwin never had the required assembly for full support and that was made explicit in the build a few months ago, added `badPlatforms` with a link to an active merge request for future updates.
+Got a match for "no memory during frame initialization." in `vscodium`:
 
-https://gitlab.freedesktop.org/glvnd/libglvnd/-/merge_requests/281
+/nix/store/z613gjk28c3q0ypjsdch9vshdlydc9fm-vscodium-1.82.0.23250/lib/vscode/codium
