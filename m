@@ -1,42 +1,42 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/system-path: convert environment.systemPackages to an attrset
-Date: Thu, 14 Sep 2023 13:21:17 +0000
-Message-ID: <255086.rc1325943672@nixpkgs.nixlore.dev>
-In-Reply-To: <255086.rc1325911315@nixpkgs.nixlore.dev>
-References: <255086@nixpkgs.nixlore.dev> <255086.rc1325911315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: allow udev-trigger to run on lxd containers with nesting
+Date: Thu, 14 Sep 2023 13:25:02 +0000
+Message-ID: <255116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255086#discussion_r1325943672
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255116
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
-> @@ -6,6 +6,34 @@
-> [...]
-> +  packagesByPrio = types.coercedTo
-> +    (types.listOf types.packageByPrio)
-> +    pkgsToAttrs
-> +    (types.attrsOf (types.submodule ( { lib, ... }: {
-> +      options = {
-> +        enable = lib.mkEnableOption "the package";
-> +        package = lib.mkOption {
-> +          type = types.packageByPrio;
+## Description of changes
 
-Oh, that makes me think that outputs should be an explicit option in of itself, maybe let's  have both syntaxes for packages like this:
+systemd-networkd does not work correctly inside an LXC/LXD container without systemd-udev-trigger
 
-```nix
-environment.systemPackages = {
-  inherit (pkgs) hello;
-  # The above gets coerced to the below
-  hello = {
-    enable = true;
-    package = pkgs.hello;
-    outputs.out = true;
-  };
-```
+I would prefer `nestedContainers` to be true by default, as my recommendation is that `security.nesting = true` should be applied to all NixOS containers in LXC/LXD, but I've left it disabled by default for now. This means users will need to explicitly enable this option to get a working systemd-networkd
 
-Where the `outputs` default to something derived from https://github.com/NixOS/nixpkgs/blob/3eab452b7a9e4068b6ff7cbd10f1b96dea4fa962/pkgs/build-support/buildenv/default.nix#L64-L67
+## Things done
 
-Then one can change the outputs that get installed by setting e.g. `environment.systemPackages.hello.outputs.bin = true`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255116
+base-commit: 407c4acda970eacd51f25fc073e1b8585aa4d902
