@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ayatana-indicators: init messaging indicator, module, test
-Date: Thu, 14 Sep 2023 17:23:14 +0000
-Message-ID: <243476.c1719856577@nixpkgs.nixlore.dev>
-In-Reply-To: <243476@nixpkgs.nixlore.dev>
-References: <243476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] systemd: 253.5 -> 254.3
+Date: Thu, 14 Sep 2023 17:36:35 +0000
+Message-ID: <243242.rc1326314598@nixpkgs.nixlore.dev>
+In-Reply-To: <243242.rc1326184068@nixpkgs.nixlore.dev>
+References: <243242@nixpkgs.nixlore.dev> <243242.rc1326184068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243476#issuecomment-1719856577
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243242#discussion_r1326314598
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -371,7 +368,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    # when cross-compiling.
+>    + ''
+>      shopt -s extglob
+> -    patchShebangs tools test src/!(rpm|kernel-install|ukify) src/kernel-install/test-kernel-install.sh
+> +    patchShebangs tools test src/!(rpm|ukify) src/kernel-install/test-kernel-install.sh
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2651
+[All the .install shell scripts.](https://github.com/systemd/systemd/tree/main/src/kernel-install)
