@@ -1,25 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] discourse: update 3.1.0.beta4 -> 3.1.0
-Date: Thu, 14 Sep 2023 14:55:50 +0000
-Message-ID: <250735.c1719618839@nixpkgs.nixlore.dev>
+Date: Thu, 14 Sep 2023 14:55:54 +0000
+Message-ID: <250735.c1719618963@nixpkgs.nixlore.dev>
 In-Reply-To: <250735@nixpkgs.nixlore.dev>
 References: <250735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250735#issuecomment-1719618839
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250735#issuecomment-1719618963
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+Added the backport label. IMO this does clearly qualify for a backport, as it updates from a beta release to a stable release.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-250735-to-release-23.05 origin/release-23.05
-cd .worktree/backport-250735-to-release-23.05
-git checkout -b backport-250735-to-release-23.05
-ancref=$(git merge-base 0987c80f48b63cfa0e9a12aafd99474079495ae5 bbdccb8eb9a4964f43c12e6eff8e35c714190f47)
-git cherry-pick -x $ancref..bbdccb8eb9a4964f43c12e6eff8e35c714190f47
-```
+~~Lets see whether the bot can backport this.~~ :cry:
