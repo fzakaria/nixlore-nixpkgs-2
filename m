@@ -1,20 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kitty terminfo
-Date: Thu, 14 Sep 2023 15:04:21 +0000
-Message-ID: <255121.c1719634346@nixpkgs.nixlore.dev>
-In-Reply-To: <255121@nixpkgs.nixlore.dev>
-References: <255121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: link, instead of just mentioning, Nix manual
+Date: Thu, 14 Sep 2023 15:08:25 +0000
+Message-ID: <255126.c1719641386@nixpkgs.nixlore.dev>
+In-Reply-To: <255126@nixpkgs.nixlore.dev>
+References: <255126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255121#issuecomment-1719634346
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255126#issuecomment-1719641386
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The kitty package in nixpkgs comes with the terminfo, but you need to configure your terminal to read them.
+> I don't know where in the Nix manual this is explained. I supposed it would be [here](https://nixos.org/manual/nix/stable/language/derivations)?
 
-```
-─❯ ls /nix/store/2grb5kjvjj405y1qmzmxjvz20vb5fpkk-kitty-0.29.2/lib/kitty/terminfo/
- kitty.termcap   kitty.terminfo   x
-```
+That's nowhere really explained as far as I can tell. Let's leave it for now.
