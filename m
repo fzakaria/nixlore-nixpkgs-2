@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] catppucin-catwalk: use system libwebp
-Date: Thu, 14 Sep 2023 15:53:26 +0000
-Message-ID: <254911.c1719719713@nixpkgs.nixlore.dev>
+Date: Thu, 14 Sep 2023 15:53:31 +0000
+Message-ID: <254911.c1719719846@nixpkgs.nixlore.dev>
 In-Reply-To: <254911@nixpkgs.nixlore.dev>
 References: <254911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254911#issuecomment-1719719713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254911#issuecomment-1719719846
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
