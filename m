@@ -1,25 +1,23 @@
-From: "kylejamesross" <kylejamesross@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: astrojs/language-server
-Date: Thu, 14 Sep 2023 21:31:21 +0000
-Message-ID: <255184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.reolink-aio: 0.7.9 -> 0.7.10
+Date: Thu, 14 Sep 2023 21:36:12 +0000
+Message-ID: <255178.c1720184589@nixpkgs.nixlore.dev>
+In-Reply-To: <255178@nixpkgs.nixlore.dev>
+References: <255178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255184
-X-GitHub-Login: kylejamesross
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255178#issuecomment-1720184589
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 255178` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The Astro language server, implement the [language server protocol](https://microsoft.github.io/language-server-protocol/)
+  5 packages built:
 
-**Metadata**
-
-* homepage URL: https://github.com/withastro/language-tools/tree/main/packages/language-server
-* source URL: https://github.com/withastro/language-tools/tree/main/packages/language-server
-* license: mit
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/255184
+- home-assistant-component-tests.reolink
+- python310Packages.reolink-aio
+- python310Packages.reolink-aio.dist
+- python311Packages.reolink-aio
+- python311Packages.reolink-aio.dist
