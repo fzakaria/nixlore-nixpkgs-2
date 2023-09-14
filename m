@@ -1,22 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pathway27" <pathway27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.amcrest: 1.9.7 -> 1.9.8
-Date: Thu, 14 Sep 2023 02:27:22 +0000
-Message-ID: <255019.c1718654889@nixpkgs.nixlore.dev>
-In-Reply-To: <255019@nixpkgs.nixlore.dev>
-References: <255019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bigeye-cli: init at 0.3.42
+Date: Thu, 14 Sep 2023 02:27:53 +0000
+Message-ID: <255043.rc1325275881@nixpkgs.nixlore.dev>
+In-Reply-To: <255043.rc1325215930@nixpkgs.nixlore.dev>
+References: <255043@nixpkgs.nixlore.dev> <255043.rc1325215930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255019#issuecomment-1718654889
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255043#discussion_r1325275881
+X-GitHub-Login: pathway27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 255019` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/admin/bigeye-cli/default.nix b/pkgs/tools/admin/bigeye-cli/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +}:
+> +python3.pkgs.buildPythonApplication rec {
+> +  pname = "bigeye_cli";
+> +  version = "0.3.42";
+> +  format = "pyproject";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
 
-  4 packages built:
-
-- python310Packages.amcrest
-- python310Packages.amcrest.dist
-- python311Packages.amcrest
-- python311Packages.amcrest.dist
+Ok I'll do this.
