@@ -1,29 +1,40 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "PuercoPop" <PuercoPop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uim: disable qt support
-Date: Thu, 14 Sep 2023 14:53:21 +0000
-Message-ID: <255091.rc1326083094@nixpkgs.nixlore.dev>
-In-Reply-To: <255091.rc1325756703@nixpkgs.nixlore.dev>
-References: <255091@nixpkgs.nixlore.dev> <255091.rc1325756703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruby: document extraConfigPaths option from bundlerEnv
+Date: Thu, 14 Sep 2023 14:54:08 +0000
+Message-ID: <255128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255091#discussion_r1326083094
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255128
+X-GitHub-Login: PuercoPop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/uim/default.nix b/pkgs/tools/inputmethods/uim/default.nix
-> @@ -6,7 +6,7 @@
->  , withGtk ? true
->  , withGtk2 ? withGtk, gtk2 ? null
->  , withGtk3 ? withGtk, gtk3 ? null
-> -, withQt ? true
-> +, withQt ? false # qt5 is broken and qt4 removed -> No qt support possible
+## Description of changes
 
-TBH the comment you phrased seems more confusing then explaining. First of all, there is no reference to qt4 in the expression. The `withQt` seems to me like an old argument that was replaced / superseded at some point by `withQt5`. Hence, I'd remove completely `withQt` in favor of `withQt5`. Hence I'd rephrase the comment as follows:
+Document bundlerEnv's extraConfigPath argument in the documentation about working with Ruby. This argument is meant for scenarios like the one described in #181693
 
-```
-# qt5 support is broken in uim
-```
+## Things done
 
-No need to mention qt4, and the word support is important here.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255128
+base-commit: c8430909172201d1e24688aeef57d5de624e196d
