@@ -1,20 +1,17 @@
-From: "pathway27" <pathway27@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bigeye-cli: init at 0.3.42
-Date: Thu, 14 Sep 2023 01:38:36 +0000
-Message-ID: <255043.c1718595353@nixpkgs.nixlore.dev>
-In-Reply-To: <255043@nixpkgs.nixlore.dev>
-References: <255043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-rs: check that system libwebp was linked
+Date: Thu, 14 Sep 2023 01:42:20 +0000
+Message-ID: <254915.c1718611211@nixpkgs.nixlore.dev>
+In-Reply-To: <254915@nixpkgs.nixlore.dev>
+References: <254915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255043#issuecomment-1718595353
-X-GitHub-Login: pathway27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254915#issuecomment-1718611211
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried some things and getting this now even though I added this package?
+> Ah it actually checks pkg-config first in all but the case where the Cargo static feature is enabled on the crate
 
-```
-    from pydantic_yaml import YamlModelMixin
-ImportError: cannot import name 'YamlModelMixin' from 'pydantic_yaml' (/nix/store/gb0p1n2j7sl8i7kh1kg880p8f6gawa3s-python3.10-pydantic_yaml-0.8.0/lib/python3.10/site-packages/pydantic_yaml/__init__.py)
-```
+Great, even better!
