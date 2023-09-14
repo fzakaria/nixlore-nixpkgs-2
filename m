@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] systemd: 253.5 -> 254.3
-Date: Thu, 14 Sep 2023 16:00:39 +0000
-Message-ID: <243242.rc1326184068@nixpkgs.nixlore.dev>
-In-Reply-To: <243242.patch.c56ec54ba53a@nixpkgs.nixlore.dev>
-References: <243242@nixpkgs.nixlore.dev> <243242.patch.c56ec54ba53a@nixpkgs.nixlore.dev>
+Date: Thu, 14 Sep 2023 17:21:28 +0000
+Message-ID: <243242.rc1326299012@nixpkgs.nixlore.dev>
+In-Reply-To: <243242.rc1326184068@nixpkgs.nixlore.dev>
+References: <243242@nixpkgs.nixlore.dev> <243242.rc1326184068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243242#discussion_r1326184068
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243242#discussion_r1326299012
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    patchShebangs tools test src/!(rpm|kernel-install|ukify) src/kernel-install/test-kernel-install.sh
 > +    patchShebangs tools test src/!(rpm|ukify) src/kernel-install/test-kernel-install.sh
 
-What was the reason for this change?  It broke cross compilation (because these scripts end up with a build bash shebang), and isn't mentioned in the commit message.
+My bad for not making this explicit. But for all I know, `kernel-install` is not a script anymore. It was rewritten in C. What am I missing?
