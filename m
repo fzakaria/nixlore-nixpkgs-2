@@ -1,12 +1,12 @@
 From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] electron_22: 22.3.22 -> 22.3.24 (CVE-2023-4863, #254798)
-Date: Thu, 14 Sep 2023 07:42:27 +0000
-Message-ID: <255069.patch.ae1a6f098f4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] electron_24: 24.8.1 -> 24.8.3 (CVE-2023-4863, #254798)
+Date: Thu, 14 Sep 2023 07:42:28 +0000
+Message-ID: <255069.patch.df28be367002@nixpkgs.nixlore.dev>
 In-Reply-To: <255069@nixpkgs.nixlore.dev>
 References: <255069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255069/commits/ae1a6f098f4cafbb891214f964ec40b06d2b5890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255069/commits/df28be367002d76d00dd8a83480af07ef8d6d74c
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,27 +17,27 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/tools/electron/binary/default.nix b/pkgs/development/tools/electron/binary/default.nix
-index 6b8a6d5a796b..839866e1f6e3 100644
+index 839866e1f6e3..9ef0145de778 100644
 --- a/pkgs/development/tools/electron/binary/default.nix
 +++ b/pkgs/development/tools/electron/binary/default.nix
-@@ -142,13 +142,13 @@ rec {
-     headers = "03mb1v5xzn2lp317r0mik9dx2nnxc7m26imygk13dgmafydd6aah";
+@@ -160,13 +160,13 @@ rec {
+     headers = "04k25z0d6xs2ar5mbbnr0phcs97kvxg28df3njhaniws6wf6qcmg";
    };
  
--  electron_22-bin = mkElectron "22.3.22" {
--    armv7l-linux = "763af3af1bd80be535c49e22e8f2a1a7f6377e6c6e3e4f754ccf351e971b775f";
--    aarch64-linux = "8ab1f1cf0008e7624ed38837b611187642e711a8975dd4fa89aaf44f7d6f85f4";
--    x86_64-linux = "782008ad1633637991230ded3bd897b7b664a9b63977e65c7b00c69edf5510b0";
--    x86_64-darwin = "e0bdff8d045e9bc1e972a82aecd7bc60c8b79e9f75a4752a706b8c6b3753143f";
--    aarch64-darwin = "f27834bf1b83f3ffce018fcb232b8593082100d35d27dbdfd55c5ebe4c0ec81b";
--    headers = "0r7vyvnbarvm718r9s2r8wspqrl86dbmav4r3f2jialkacrk36vq";
-+  electron_22-bin = mkElectron "22.3.24" {
-+    armv7l-linux = "bf986ec2e04c1f81a753dc17d71d231e16e0903d9114b1a73b1df0f18281d549";
-+    aarch64-linux = "055776ed281fa2db76a9e663677155b9631e4c6ac57c1e86938c789913c72fe7";
-+    x86_64-linux = "0c48912ff2bcbfe7e7c80eae76b82e2ba1e03cc872c0c6817faa560155447edd";
-+    x86_64-darwin = "a2adc99b44fbded082cbb5f1c49eceaf0c6f678c5ba951332b2c902b4fa7f63e";
-+    aarch64-darwin = "2ac36fdd664cb53c6cbc8ac67ac66e95e6418db4009636fbb865df97b711c818";
-+    headers = "1817viv29v1lgph9rcknm6rz64x6w2l8p0ng681644cv4m5gjsq1";
+-  electron_24-bin = mkElectron "24.8.1" {
+-    armv7l-linux = "ea4881fc28c05d0023607a785baf1fc1d04d3f7721f4828dec3165a667c98dfd";
+-    aarch64-linux = "0da70bdc89ea7fefa1d22a06444281463a9b93aa930a3785082c8d112f65b699";
+-    x86_64-linux = "2405d30b841cf5130c00820467565763c7d4b4af6deb61882316a65dae191f66";
+-    x86_64-darwin = "41e4eb5e4fa921bda8c4138c5d5f614d01c6a7e50977cce151a24b7c26bd6f97";
+-    aarch64-darwin = "12f461f6bcfee2f07c5063ae9c2da6f364bb5e7f0c1773ac224483824eb5f19f";
+-    headers = "1n7i77rrwa94gzk31gn6rsalzbjwyaycv5j8a9qxf3xsizr59nz5";
++  electron_24-bin = mkElectron "24.8.3" {
++    armv7l-linux = "93dc26ce72b2b4cafaf1c09091c23c764294a95da040b515963c5a269fc4112a";
++    aarch64-linux = "6684c37e427335818db146bb7b9c860be72ea582064fad349a54c62042676439";
++    x86_64-linux = "fcc2754fecdc6ffb814938ae7c806c8ab7d68c748d5906ae3e4b0f3d90eda2e1";
++    x86_64-darwin = "73f1913a9594057a47d473ff697c36ebb3d7d2fa012a24d301624af15fe9f251";
++    aarch64-darwin = "1b276595078b2733c33570a0d27309117711d176629580c09bd31e5e3edb21f2";
++    headers = "1rd0nww6gxvdzw6ja17gv5kd0wszjs9bcfspkp0iamsp5d9ixjf8";
    };
  
-   electron_23-bin = mkElectron "23.3.13" {
+   electron_25-bin = mkElectron "25.7.0" {
