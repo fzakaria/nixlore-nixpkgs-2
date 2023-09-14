@@ -1,40 +1,63 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build-support/php: prevent the creation of symlinks
-Date: Thu, 14 Sep 2023 17:40:40 +0000
-Message-ID: <255156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build-support/php: prevent the creation of symlinks
+Date: Thu, 14 Sep 2023 17:40:41 +0000
+Message-ID: <255156.patch.a2f8623363e1@nixpkgs.nixlore.dev>
+In-Reply-To: <255156@nixpkgs.nixlore.dev>
+References: <255156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255156/commits/a2f8623363e186271cbe2abae1bcac429d49c340
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The origin of this PR is the following PR: https://github.com/NixOS/nixpkgs/pull/254817
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Using symbolic links create issues on Darwin, therefore, using `makeWrapper` fix this.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255156
-base-commit: 2cd86bf59a9441072f9d557099d4b6385c3a4582
+ pkgs/build-support/php/hooks/composer-install-hook.sh | 2 +-
+ pkgs/build-support/php/hooks/default.nix              | 7 ++++---
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/php/hooks/composer-install-hook.sh b/pkgs/build-support/php/hooks/composer-install-hook.sh
+index 9f23b90fa401..bb6cb47e861b 100644
+--- a/pkgs/build-support/php/hooks/composer-install-hook.sh
++++ b/pkgs/build-support/php/hooks/composer-install-hook.sh
+@@ -106,7 +106,7 @@ composerInstallInstallHook() {
+     # Create symlinks for the binaries.
+     jq -r -c 'try .bin[]' composer.json | while read -r bin; do
+         mkdir -p "$out"/share/php/"${pname}" "$out"/bin
+-        ln -s "$out"/share/php/"${pname}"/"$bin" "$out"/bin/"$(basename "$bin")"
++        makeWrapper "$out"/share/php/"${pname}"/"$bin" "$out"/bin/"$(basename "$bin")"
+     done
+ 
+     echo "Finished composerInstallInstallHook"
+diff --git a/pkgs/build-support/php/hooks/default.nix b/pkgs/build-support/php/hooks/default.nix
+index 98198f012879..e7de98647c39 100644
+--- a/pkgs/build-support/php/hooks/default.nix
++++ b/pkgs/build-support/php/hooks/default.nix
+@@ -1,21 +1,22 @@
+ { makeSetupHook
+-, php
+ , jq
+ , moreutils
++, makeBinaryWrapper
++, php
+ }:
+ 
+ {
+   composerRepositoryHook = makeSetupHook
+     {
+       name = "composer-repository-hook.sh";
+-      propagatedBuildInputs = [ php jq moreutils ];
++      propagatedBuildInputs = [ jq moreutils php ];
+       substitutions = { };
+     } ./composer-repository-hook.sh;
+ 
+   composerInstallHook = makeSetupHook
+     {
+       name = "composer-install-hook.sh";
+-      propagatedBuildInputs = [ php jq moreutils ];
++      propagatedBuildInputs = [ jq makeBinaryWrapper moreutils php ];
+       substitutions = { };
+     } ./composer-install-hook.sh;
+ }
