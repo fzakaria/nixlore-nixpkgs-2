@@ -1,35 +1,68 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-rs: check that system libwebp was linked
-Date: Thu, 14 Sep 2023 01:16:29 +0000
-Message-ID: <254915.c1718513292@nixpkgs.nixlore.dev>
-In-Reply-To: <254915@nixpkgs.nixlore.dev>
-References: <254915@nixpkgs.nixlore.dev>
+Subject: `python3Packages.jaxlib` build failure on x86_64-linux as of `fce23b34`
+Date: Thu, 14 Sep 2023 01:22:17 +0000
+Message-ID: <255049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254915#issuecomment-1718513292
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255049
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, curiously enough, I cross-compiled gst-plugins-rs (x86_64-linux -> aarch64-linux) and it _does_ still link against system libwebpdemux.so, despite what the upstream libwebp-sys2 crate seems like it should be doing based on the `build.rs` 🤔
+
+## Issue description
+Build of `python3Packages.jaxlib` failed on x86_64-linux as of fce23b34d25ae83b83ee95879c51dce4c518b8c2. This is currently breaking `python3Packages.tensorflow-bin`.
 
 ```
-[lily@build01:~/nixpkgs]$ readelf -a /nix/store/23prbi00d4mqy2328mnn2jnmrgnxf0nb-gst-plugins-rs-aarch64-unknown-linux-gnu-0.11.0+fixup/lib/gstreamer-1.0/libgstrswebp.so | grep -i libwebpdemux.so
- 0x0000000000000001 (NEEDED)             Shared library: [libwebpdemux.so.2]
+error: builder for '/nix/store/d57nj2ly0ny4a8sb9hkxiq2pbjzgzl2r-bazel-build-jaxlib-0.4.14.drv' failed with exit code 1;
+       last 10 log lines:
+       > [2,693 / 5,409] Compiling llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp; 33s local ... (2 actions, 1 running)
+       > [2,693 / 5,409] Compiling llvm/lib/Transforms/Vectorize/SLPVectorizer.cpp; 34s local ... (2 actions running)
+       > ERROR: /build/output/external/onednn/BUILD.bazel:136:11: Compiling src/cpu/x64/gemm/s8x8s32/jit_avx_kernel_c_gemm_s8u8s32_kern_autogen.cpp failed: (Exit 1): gcc failed: error executing command (from target @onednn//:onednn_autogen) /nix/store/v1wa8ysdv5lc516fbh25m8ysigwv1k20-gcc-wrapper-12.3.0/bin/gcc -U_FORTIFY_SOURCE -fstack-protector -Wall -Wunused-but-set-parameter -Wno-free-nonheap-object -fno-omit-frame-pointer -g0 -O2 ... (remaining 167 arguments skipped)
+       > Target //jaxlib/tools:build_wheel failed to build
+       > Use --verbose_failures to see the command lines of failed build steps.
+       > INFO: Elapsed time: 2106.432s, Critical Path: 56.68s
+       > INFO: 2695 processes: 740 internal, 1955 local.
+       > FAILED: Build did NOT complete successfully
+       > ERROR: Build failed. Not running target
+       > 
+       For full logs, run 'nix log /nix/store/d57nj2ly0ny4a8sb9hkxiq2pbjzgzl2r-bazel-build-jaxlib-0.4.14.drv'.
+       note: build failure may have been caused by lack of free disk space
+error: 1 dependencies of derivation '/nix/store/p9dx0w9rbgkm8zps5rcn9lgxh5ss26fb-python3.10-jaxlib-0.4.14.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/76s33qd8m86hiv6d05l4j8lch903cxg5-python3.10-jax-0.4.14.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/g1dq8qxvjcl3srw8dykimzf89q3pbfjh-python3.10-tensorflow-gpu-2.13.0.drv' failed to build
 ```
 
-And indeed the symbols are dynamically loaded (i.e. it's not just unnecessarily marked "needed" for some reason in the ELF header)
+[full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/6179191940)
 
+python3Packages.tensorflow-bin maintainers cc: @jyp @abbradar
+python3Packages.jaxlib maintainers cc: @ndl
+Other cc: n/a
+
+### Steps to reproduce
+1. Checkout nixpkgs at commit fce23b34d25ae83b83ee95879c51dce4c518b8c2
+2. Run `nix-build -A python3Packages.jaxlib`
+
+## Technical details
 ```
-[lily@build01:~/nixpkgs]$ objdump -T /nix/store/23prbi00d4mqy2328mnn2jnmrgnxf0nb-gst-plugins-rs-aarch64-unknown-linux-gnu-0.11.0+fixup/lib/gstreamer-1.0/libgstrswebp.so | grep -i webp
-/nix/store/23prbi00d4mqy2328mnn2jnmrgnxf0nb-gst-plugins-rs-aarch64-unknown-linux-gnu-0.11.0+fixup/lib/gstreamer-1.0/libgstrswebp.so:     file format elf64-little
-0000000000000000      DF *UND*  0000000000000000  Base        WebPAnimDecoderDelete
-0000000000000000      DF *UND*  0000000000000000  Base        WebPAnimDecoderNewInternal
-0000000000000000      DF *UND*  0000000000000000  Base        WebPAnimDecoderGetInfo
-0000000000000000      DF *UND*  0000000000000000  Base        WebPAnimDecoderOptionsInitInternal
-0000000000000000      DF *UND*  0000000000000000  Base        WebPAnimDecoderHasMoreFrames
-0000000000000000      DF *UND*  0000000000000000  Base        WebPAnimDecoderGetNext
-00000000000117a0 g    DF .text  000000000000000c  Base        gst_plugin_rswebp_get_desc
-0000000000011748 g    DF .text  0000000000000058  Base        gst_plugin_rswebp_register
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.0-1041-azure, Ubuntu, 22.04.3 LTS (Jammy Jellyfish), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.16.1`
+ - nixpkgs: `/nix/store/rf791vzpx54akf05j0v0w2rmx72gz736-source`
 ```
+
+Contents of `~/.config/nixpkgs/config.nix`:
+```
+{ allowUnfree = true; cudaSupport = true; cudaCapabilities = ["8.0"]; }
+```
+
+## Misc.
+This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
+- [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/6179191940) that created this issue.
+- Internal tags: -7359835494221585623 -9164973058896159311
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/255049
