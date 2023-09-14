@@ -1,45 +1,83 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syft: 0.88.0 -> 0.90.0
-Date: Thu, 14 Sep 2023 13:11:41 +0000
-Message-ID: <255113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syft: 0.88.0 -> 0.90.0
+Date: Thu, 14 Sep 2023 13:11:42 +0000
+Message-ID: <255113.patch.2f5ec79c5a49@nixpkgs.nixlore.dev>
+In-Reply-To: <255113@nixpkgs.nixlore.dev>
+References: <255113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255113/commits/2f5ec79c5a4900ae68f6da79191cc1a5b4097475
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-change log: https://github.com/anchore/syft/releases/tag/v0.90.0
-
-diff: https://github.com/anchore/syft/compare/v0.88.0...v0.90.0
-
-changed `buildGoModule` to use `buildGo121Module` in `all-packages.nix` by overwriting the attribute as [Syft is now using go 1.21.1](https://github.com/anchore/syft/pull/2088)
-fixed the `installCheckPhase` by updating `ldflags` and `preBuild` ldflags after the pathing for them was changed in https://github.com/anchore/syft/pull/2001
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255113
-base-commit: 407c4acda970eacd51f25fc073e1b8585aa4d902
+ pkgs/tools/admin/syft/default.nix | 16 ++++++++--------
+ pkgs/top-level/all-packages.nix   |  4 +++-
+ 2 files changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/tools/admin/syft/default.nix b/pkgs/tools/admin/syft/default.nix
+index 0f823492d32c..845b7c707736 100644
+--- a/pkgs/tools/admin/syft/default.nix
++++ b/pkgs/tools/admin/syft/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "syft";
+-  version = "0.88.0";
++  version = "0.90.0";
+ 
+   src = fetchFromGitHub {
+     owner = "anchore";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-A9EYbZigG6TmyYhMjqhpZRaYnR7KzCJpaOBEEaSXWQ4=";
++    hash = "sha256-W1BLwoqo7sDRZ1LjAbfuuZpoJCWfAK8ekIFwfItkH4A=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -22,7 +22,7 @@ buildGoModule rec {
+   };
+   # hash mismatch with darwin
+   proxyVendor = true;
+-  vendorHash = "sha256-7KL/Z95Gg2Cy6oUIVS8KLS3DvQYcLCZaxgKbtzR1M1U=";
++  vendorHash = "sha256-TG292RncaL/4kfuM02huEaIAsuUj7vrTre2aFnjqx3Y=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -31,14 +31,14 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X github.com/anchore/syft/internal/version.version=${version}"
+-    "-X github.com/anchore/syft/internal/version.gitDescription=v${version}"
+-    "-X github.com/anchore/syft/internal/version.gitTreeState=clean"
++    "-X main.version=${version}"
++    "-X main.gitDescription=v${version}"
++    "-X main.gitTreeState=clean"
+   ];
+ 
+   preBuild = ''
+-    ldflags+=" -X github.com/anchore/syft/internal/version.gitCommit=$(cat COMMIT)"
+-    ldflags+=" -X github.com/anchore/syft/internal/version.buildDate=$(cat SOURCE_DATE_EPOCH)"
++    ldflags+=" -X main.gitCommit=$(cat COMMIT)"
++    ldflags+=" -X main.buildDate=$(cat SOURCE_DATE_EPOCH)"
+   '';
+ 
+   # tests require a running docker instance
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 11c1017db35b..46d01ed48f4b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13654,7 +13654,9 @@ with pkgs;
+ 
+   systrayhelper = callPackage ../tools/misc/systrayhelper { };
+ 
+-  syft = callPackage ../tools/admin/syft { };
++  syft = callPackage ../tools/admin/syft {
++    buildGoModule = buildGo121Module;
++  };
+ 
+   Sylk = callPackage ../applications/networking/Sylk { };
+ 
