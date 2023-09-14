@@ -1,101 +1,41 @@
-From: "Christoph Honal" <christoph.honal@web.de>
+From: "dritter" <dritter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nrf-command-line-tools: init at 10.23.2
-Date: Thu, 14 Sep 2023 21:43:15 +0000
-Message-ID: <255185.patch.9058bc4e8f11@nixpkgs.nixlore.dev>
-In-Reply-To: <255185@nixpkgs.nixlore.dev>
-References: <255185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jetbrains: 2023.2.1 -> 2023.2.2
+Date: Thu, 14 Sep 2023 21:48:04 +0000
+Message-ID: <255186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255185/commits/9058bc4e8f118f83f877c34a4c59f87bbf295d2d
-X-GitHub-Login: StarGate01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255186
+X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../nr/nrf-command-line-tools/package.nix     | 76 +++++++++++++++++++
- 1 file changed, 76 insertions(+)
- create mode 100755 pkgs/by-name/nr/nrf-command-line-tools/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/nr/nrf-command-line-tools/package.nix b/pkgs/by-name/nr/nrf-command-line-tools/package.nix
-new file mode 100755
-index 000000000000..09644c151378
---- /dev/null
-+++ b/pkgs/by-name/nr/nrf-command-line-tools/package.nix
-@@ -0,0 +1,76 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, autoPatchelfHook
-+, udev
-+, libusb1
-+, segger-jlink
-+}:
-+
-+let
-+  supported = {
-+    x86_64-linux = {
-+      name = "linux-amd64";
-+      hash = "sha256-zL9tXl2HsO8JZXEGsjg4+lDJJz30StOMH96rU7neDsg=";
-+    };
-+    aarch64-linux = {
-+      name = "linux-arm64";
-+      hash = "sha256-ACy3rXsvBZNVXdVkpP2AqrsoqKPliw6m9UUWrFOCBzs=";
-+    };
-+    armv7l-linux = {
-+      name = "linux-armhf";
-+      hash = "sha256-nD1pHL/SQqC7OlxuovWwvtnXKMmhfx5qFaF4ti8gh8g=";
-+    };
-+  };
-+
-+  platform = supported.${stdenv.system} or (throw "unsupported platform ${stdenv.system}");
-+
-+  version = "10.23.2";
-+
-+  url = let
-+    versionWithDashes = builtins.replaceStrings ["."] ["-"] version;
-+  in "https://nsscprodmedia.blob.core.windows.net/prod/software-and-other-downloads/desktop-software/nrf-command-line-tools/sw/versions-${lib.versions.major version}-x-x/${versionWithDashes}/nrf-command-line-tools-${version}_${platform.name}.tar.gz";
-+
-+in stdenv.mkDerivation {
-+  pname = "nrf-command-line-tools";
-+  inherit version;
-+
-+  src = fetchurl {
-+    inherit url;
-+    inherit (platform) hash;
-+  };
-+
-+  runtimeDependencies = [
-+    segger-jlink
-+  ];
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+  ];
-+
-+  buildInputs = [
-+    udev
-+    libusb1
-+  ];
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    rm -rf ./python
-+    mkdir -p $out
-+    cp -r * $out
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Nordic Semiconductor nRF Command Line Tools";
-+    homepage = "https://www.nordicsemi.com/Products/Development-tools/nRF-Command-Line-Tools";
-+    license = licenses.unfree;
-+    platforms = attrNames supported;
-+    maintainers = with maintainers; [ stargate01 ];
-+  };
-+}
+jetbrains.phpstorm: 2023.2.1 -> 2023.2.2
+jetbrains.rust-rover: 2023.2 -> 2023.2 EAP
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255186
+base-commit: c0c46b552a858f6c91a304c0de2d521fcfb0674d
