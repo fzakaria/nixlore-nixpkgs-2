@@ -1,43 +1,42 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python3Packages.livelossplot: 0.5.4 -> 0.5.5
-Date: Thu, 14 Sep 2023 00:04:58 +0000
-Message-ID: <255038.patch.d2bd26538f7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python3Packages.intake: 0.7.0 -> unstable-2023-08-24
+Date: Thu, 14 Sep 2023 00:04:59 +0000
+Message-ID: <255038.patch.f87429e5336f@nixpkgs.nixlore.dev>
 In-Reply-To: <255038@nixpkgs.nixlore.dev>
 References: <255038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/d2bd26538f7e45640627a3f711d6de12c0ff2ab3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/f87429e5336fff6ee082cae7c972007a982ba5c1
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/livelossplot/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/intake/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/livelossplot/default.nix b/pkgs/development/python-modules/livelossplot/default.nix
-index 74047e657dd1..dd7a19c22484 100644
---- a/pkgs/development/python-modules/livelossplot/default.nix
-+++ b/pkgs/development/python-modules/livelossplot/default.nix
-@@ -13,18 +13,15 @@
+diff --git a/pkgs/development/python-modules/intake/default.nix b/pkgs/development/python-modules/intake/default.nix
+index 46c7ab88248a..32fc92bf666e 100644
+--- a/pkgs/development/python-modules/intake/default.nix
++++ b/pkgs/development/python-modules/intake/default.nix
+@@ -26,7 +26,7 @@
  
  buildPythonPackage rec {
-   pname = "livelossplot";
--  version = "0.5.4";
-+  version = "0.5.5";
+   pname = "intake";
+-  version = "0.7.0";
++  version = "unstable-2023-08-24";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.6";
- 
--  # version number in source is wrong in this release
--  postPatch = ''substituteInPlace ${pname}/version.py --replace "0.5.3" "0.5.4"'';
--
+   disabled = pythonOlder "3.7";
+@@ -34,8 +34,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner  = "stared";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "IV6YAidoqVoKvpy+LNNHTPpobiDoGX59bHqJcBtaydk=";
-+    sha256 = "sha256-YU8vX4SubI6txmC/i5fOjcvWfuDFm8+SPmie8Eb1qRs=";
+     owner = pname;
+     repo = pname;
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-2LUblA8eVCOfVJ6BJayralNiv6EFt6MzR5ptKksVNA4=";
++    rev = "81b1567a2030adfb22b856b4f63cefe35de68983";
++    hash = "sha256-S2PoUN0Bao5VULfHhgbXXowopPLm/njAHO3dIM8ILno=";
    };
  
-   propagatedBuildInputs = [ bokeh ipython matplotlib numpy ];
+   propagatedBuildInputs = [
