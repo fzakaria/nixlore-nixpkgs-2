@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastcdr: init at 1.1.1
-Date: Thu, 14 Sep 2023 22:06:12 +0000
-Message-ID: <254630.c1720216424@nixpkgs.nixlore.dev>
-In-Reply-To: <254630@nixpkgs.nixlore.dev>
-References: <254630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] `lib.fileset.union`, `lib.fileset.unions`: init
+Date: Thu, 14 Sep 2023 22:13:56 +0000
+Message-ID: <255025.c1720223909@nixpkgs.nixlore.dev>
+In-Reply-To: <255025@nixpkgs.nixlore.dev>
+References: <255025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254630#issuecomment-1720216424
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255025#issuecomment-1720223909
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@roberth @fricklerhandwerk Thanks! I applied the suggestions
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2654
+Good catch on the stack overflow potential @roberth, indeed it does stack overflow with many files! I fixed that now and included a test case with `ulimit -s 100` that would break if `unions` was implemented recursively.
+
+I also added a benchmark for `unions` and discovered that it can be sped up by a factor of 12! (The benchmark now also measures time)
+
+I also opened two nixdoc issues:
+- https://github.com/nix-community/nixdoc/issues/75
+- https://github.com/nix-community/nixdoc/issues/76
