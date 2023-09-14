@@ -1,22 +1,22 @@
 From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djent: init at 1.0
-Date: Thu, 14 Sep 2023 08:47:22 +0000
-Message-ID: <245719.rc1325602404@nixpkgs.nixlore.dev>
-In-Reply-To: <245719@nixpkgs.nixlore.dev>
-References: <245719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hexbinhex: init at 1.1
+Date: Thu, 14 Sep 2023 08:48:06 +0000
+Message-ID: <245844.rc1325603356@nixpkgs.nixlore.dev>
+In-Reply-To: <245844@nixpkgs.nixlore.dev>
+References: <245844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245719#discussion_r1325602404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245844#discussion_r1325603356
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -40373,6 +40373,8 @@ with pkgs;
+> @@ -8900,6 +8900,8 @@ with pkgs;
 >  
->    djenrandom = callPackage ../tools/misc/djenrandom { };
+>    hex = callPackage ../tools/misc/hex { };
 >  
-> +  djent = callPackage ../by-name/dj/djent/package.nix { };
+> +  hexbinhex = callPackage ../tools/misc/hexbinhex { };
 
-Now that the package is in `by-name` we don't need this anymore. The package attribute is automatically constructed. One of the compelling benefits of the by-name approach is that we don't need all-packages anymore.
+Please move the package to by-name too and remove this. See comment on djent PR. Generally, all new packages should be in by-name.
