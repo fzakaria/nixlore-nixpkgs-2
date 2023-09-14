@@ -1,32 +1,56 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] cardinal: wrapped `CardinalMini`
-Date: Thu, 14 Sep 2023 00:03:53 +0000
-Message-ID: <255038.patch.75cf46ed7d69@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python310Packages.textnets: 0.8.8 -> 0.9.3
+Date: Thu, 14 Sep 2023 00:03:54 +0000
+Message-ID: <255038.patch.74ec80602bf9@nixpkgs.nixlore.dev>
 In-Reply-To: <255038@nixpkgs.nixlore.dev>
 References: <255038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/75cf46ed7d69218dbdca37c3a785920f18117ba2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038/commits/74ec80602bf9ea954b2e1ee92bbfaca286b218c7
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/jboynyc/textnets/blob/v0.9.3/HISTORY.rst
 ---
- pkgs/applications/audio/cardinal/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/textnets/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/cardinal/default.nix b/pkgs/applications/audio/cardinal/default.nix
-index ebf1f3ae2351..225970b8018e 100644
---- a/pkgs/applications/audio/cardinal/default.nix
-+++ b/pkgs/applications/audio/cardinal/default.nix
-@@ -76,6 +76,9 @@ stdenv.mkDerivation rec {
-     wrapProgram $out/bin/Cardinal \
-     --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libjack2 ]}
+diff --git a/pkgs/development/python-modules/textnets/default.nix b/pkgs/development/python-modules/textnets/default.nix
+index a63fa00e6400..c2e46990c114 100644
+--- a/pkgs/development/python-modules/textnets/default.nix
++++ b/pkgs/development/python-modules/textnets/default.nix
+@@ -12,6 +12,7 @@
+ , scipy
+ , setuptools
+ , spacy
++, spacy-lookups-data
+ , en_core_web_sm
+ , toolz
+ , tqdm
+@@ -20,14 +21,14 @@
  
-+    wrapProgram $out/bin/CardinalMini \
-+    --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libjack2 ]}
-+
-     # this doesn't work and is mainly just a test tool for the developers anyway.
-     rm -f $out/bin/CardinalNative
-   '';
+ buildPythonPackage rec {
+   pname = "textnets";
+-  version = "0.8.8";
++  version = "0.9.3";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-rjXEiaPYctrONIZz1Dd5OSDw5z8D2FPXi5TneKizFUQ=";
++    hash = "sha256-fx2S43IqpSMsfJow26jB/D27dyUFQ1PlXP1rbUIZPPQ=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -43,6 +44,7 @@ buildPythonPackage rec {
+     pandas
+     scipy
+     spacy
++    spacy-lookups-data
+     toolz
+     tqdm
+     wasabi
