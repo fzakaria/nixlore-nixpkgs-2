@@ -1,50 +1,54 @@
 From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/60] haskellPackages.jsaddle: Drop obsolete overrides
-Date: Thu, 14 Sep 2023 00:02:20 +0000
-Message-ID: <255037.patch.44197b751d1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/60] haskellPackages.jsaddle-webkit2gtk: Drop obsolete overrides
+Date: Thu, 14 Sep 2023 00:02:21 +0000
+Message-ID: <255037.patch.ed737c0c189d@nixpkgs.nixlore.dev>
 In-Reply-To: <255037@nixpkgs.nixlore.dev>
 References: <255037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255037/commits/44197b751d1d3abe45d3a56bd1a133e3d29504bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255037/commits/ed737c0c189d204684fad19f04ac00b945f66f7e
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix  | 21 -------------------
- 1 file changed, 21 deletions(-)
+ .../haskell-modules/configuration-common.nix  | 25 -------------------
+ 1 file changed, 25 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 69ec24e3c109..ddaaa35c63ba 100644
+index ddaaa35c63ba..b645db1b2a25 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2148,27 +2148,6 @@ self: super: {
-     sha256 = "sha256-AVQLvul3ufxGQyoXud05qauclNanf6kunip0oJ/9lWQ=";
-   }) (dontCheck super.yi-language);
+@@ -1476,31 +1476,6 @@ self: super: {
+     });
+   };
  
--  # 2022-03-16: Upstream is not bumping bounds https://github.com/ghcjs/jsaddle/issues/123
--  # 2023-07-14: Upstream is also not releasing fixes.
--  jsaddle = appendPatch
--    (fetchpatch {
--      name = "jsaddle-casemapping.patch";
--      url = "https://github.com/ghcjs/jsaddle/commit/f90df85fec84fcc4927bfb67452e31342f5aec1f.patch";
--      sha256 = "sha256-xCtDxpjZbus8VSeBUEV0OnJlcQKjeL1PbYSHnhpFuyI=";
--      relative = "jsaddle";
+-  jsaddle-webkit2gtk =
+-    appendPatches [
+-      (pkgs.fetchpatch {
+-        name = "jsaddle-webkit2gtk-ghc-9.2.patch";
+-        url = "https://github.com/ghcjs/jsaddle/commit/d2ce9e6be1dcba0ab417314a0b848012d1a47e03.diff";
+-        stripLen = 1;
+-        includes = [ "jsaddle-webkit2gtk.cabal" ];
+-        sha256 = "16pcs3l7s8shhcnrhi80bwjgy7w23csd9b8qpmc5lnxn4wxr4c2r";
+-      })
+-      (pkgs.fetchpatch {
+-        name = "jsaddle-webkit2gtk-ghc-9.6.patch";
+-        url = "https://github.com/ghcjs/jsaddle/commit/99b23dac8b4c5b23f5ed7963e681a46c1abdd1a5.patch";
+-        sha256 = "02rdifap9vzf6bhjp5siw68ghjrxh2phzd0kwjihf3hxi4a2xlp3";
+-        stripLen = 1;
+-        includes = [ "jsaddle-webkit2gtk.cabal" ];
+-      })
+-    ]
+-    (overrideCabal (old: {
+-      postPatch = old.postPatch or "" + ''
+-        sed -i 's/aeson.*,/aeson,/' jsaddle-webkit2gtk.cabal
+-        sed -i 's/text.*,/text,/' jsaddle-webkit2gtk.cabal
+-      '';
 -    })
--    (overrideCabal (drv: {
--    # lift conditional version constraint on ref-tf
--    postPatch = ''
--      sed -i 's/ref-tf.*,/ref-tf,/' jsaddle.cabal
--      sed -i 's/attoparsec.*,/attoparsec,/' jsaddle.cabal
--      sed -i 's/time.*,/time,/' jsaddle.cabal
--      sed -i 's/vector.*,/vector,/' jsaddle.cabal
--      sed -i 's/(!name)/(! name)/' src/Language/Javascript/JSaddle/Object.hs
--    '' + (drv.postPatch or "");
--    })
--    (doJailbreak super.jsaddle));
+-    super.jsaddle-webkit2gtk);
 -
-   # Tests need to lookup target triple x86_64-unknown-linux
-   # https://github.com/llvm-hs/llvm-hs/issues/334
-   llvm-hs = overrideCabal {
+   # 2022-03-16: lens bound can be loosened https://github.com/ghcjs/jsaddle-dom/issues/19
+   jsaddle-dom = overrideCabal (old: {
+     postPatch = old.postPatch or "" + ''
