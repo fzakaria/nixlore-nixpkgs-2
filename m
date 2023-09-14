@@ -1,12 +1,12 @@
 From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] systemd: 253.5 -> 254.3
-Date: Thu, 14 Sep 2023 17:43:58 +0000
-Message-ID: <243242.rc1326321780@nixpkgs.nixlore.dev>
+Date: Thu, 14 Sep 2023 17:50:29 +0000
+Message-ID: <243242.rc1326328657@nixpkgs.nixlore.dev>
 In-Reply-To: <243242.rc1326184068@nixpkgs.nixlore.dev>
 References: <243242@nixpkgs.nixlore.dev> <243242.rc1326184068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243242#discussion_r1326321780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243242#discussion_r1326328657
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    patchShebangs tools test src/!(rpm|kernel-install|ukify) src/kernel-install/test-kernel-install.sh
 > +    patchShebangs tools test src/!(rpm|ukify) src/kernel-install/test-kernel-install.sh
 
-Could it be related to this: https://github.com/NixOS/nixpkgs/pull/252874 ?
+~~Applying these patches seems to fix it.~~
