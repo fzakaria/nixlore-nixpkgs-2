@@ -1,40 +1,56 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] betterbird: 102.15.0-bb40 -> 102.15.1-bb41
-Date: Thu, 14 Sep 2023 17:34:11 +0000
-Message-ID: <255154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] betterbird: 102.15.0-bb40 -> 102.15.1-bb41
+Date: Thu, 14 Sep 2023 17:34:12 +0000
+Message-ID: <255154.patch.6a36d420f26d@nixpkgs.nixlore.dev>
+In-Reply-To: <255154@nixpkgs.nixlore.dev>
+References: <255154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255154/commits/6a36d420f26d60539bd7131bf34c3afadf7a79e4
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-#254798
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255154
-base-commit: fb0fd7a13fc377af080307e8e70c452b6b69b169
+ .../networking/mailreaders/betterbird/default.nix         | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/betterbird/default.nix b/pkgs/applications/networking/mailreaders/betterbird/default.nix
+index 2bf6cfbf6136..40292268a5bb 100644
+--- a/pkgs/applications/networking/mailreaders/betterbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/betterbird/default.nix
+@@ -12,13 +12,13 @@
+ let
+   thunderbird-unwrapped = thunderbirdPackages.thunderbird-102;
+ 
+-  version = "102.15.0";
++  version = "102.15.1";
+   majVer = lib.versions.major version;
+ 
+   betterbird-patches = fetchFromGitHub {
+     owner = "Betterbird";
+     repo = "thunderbird-patches";
+-    rev = "${version}-bb40";
++    rev = "${version}-bb41";
+     postFetch = ''
+       echo "Retrieving external patches"
+ 
+@@ -36,7 +36,7 @@ let
+       . ./external.sh
+       rm external.sh
+     '';
+-    hash = "sha256-7/JEcP76rp0hSSxzlIlHqkcxTSEJQswFhCoOLYntQ5I=";
++    hash = "sha256-fP763ec4B8LbivzmYHzQ4j39QMxWrymqI8chXfF3KX8=";
+   };
+ in ((buildMozillaMach {
+   pname = "betterbird";
+@@ -49,7 +49,7 @@ in ((buildMozillaMach {
+   src = fetchurl {
+     # https://download.cdn.mozilla.net/pub/thunderbird/releases/
+     url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
+-    sha512 = "11d4c77049c532753c9b693d69ab9a0bcd0eb13d49f87a511ad8ba680b70041ac6f64c5f9cd5dd44246d46e7695d9bd51146b1fe62b0b7c9fbc862eb53d5cfda";
++    hash = "sha256-og1Tu7PAHOqGs02jkHU291BCGuKDy1J+72v4Gsu4oDg=";
+   };
+ 
+   extraPostPatch = thunderbird-unwrapped.extraPostPatch or "" + /* bash */ ''
