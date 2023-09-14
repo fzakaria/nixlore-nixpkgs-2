@@ -1,40 +1,93 @@
-From: "clerie" <clerie@users.noreply.github.com>
+From: "clerie" <git@clerie.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.ywsd: init at 0.13.1
-Date: Thu, 14 Sep 2023 16:28:33 +0000
-Message-ID: <255142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.ywsd: init at 0.13.1
+Date: Thu, 14 Sep 2023 16:28:34 +0000
+Message-ID: <255142.patch.be498ef234bd@nixpkgs.nixlore.dev>
+In-Reply-To: <255142@nixpkgs.nixlore.dev>
+References: <255142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255142/commits/be498ef234bd3b8202c78623f627fba0ba55aa8d
 X-GitHub-Login: clerie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-ywsd requires an old sqlalchemy version, so I added an overridden on to the build inputs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255142
-base-commit: e5d8baafcdfb307c6438bf28f2fd7495fea9833d
+ .../python-modules/ywsd/default.nix           | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ywsd/default.nix
+
+diff --git a/pkgs/development/python-modules/ywsd/default.nix b/pkgs/development/python-modules/ywsd/default.nix
+new file mode 100644
+index 000000000000..427b1fc7e00e
+--- /dev/null
++++ b/pkgs/development/python-modules/ywsd/default.nix
+@@ -0,0 +1,54 @@
++{ lib
++, aiopg
++, aiohttp
++, buildPythonPackage
++, fetchFromGitHub
++, python-yate
++, pyyaml
++, sqlalchemy
++}:
++
++buildPythonPackage rec {
++  pname = "ywsd";
++  version = "0.13.1";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "eventphone";
++    repo = "ywsd";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-eNDRhnXQYnlxRJ5xfJ6nlYALoJd2ecdLmRTwBS2/H6A=";
++  };
++
++  propagatedBuildInputs = [
++    aiopg
++    aiohttp
++    python-yate
++    pyyaml
++    # ywsd requires sqlalchemy 1.4.x
++    (sqlalchemy.overridePythonAttrs (oldAttrs: rec {
++      version = "1.4.49";
++      src = fetchFromGitHub {
++        owner = "sqlalchemy";
++        repo = "sqlalchemy";
++        rev = "refs/tags/rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
++        hash = "sha256-v7xHfN8we7BZ1eQwrQ/jMnlWgxsmrdYPsHpAFeS9Fhg=";
++      };
++      doCheck = false;
++    }))
++  ];
++
++  # tests are officially not supported by upstream and require docker
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "ywsd"
++  ];
++
++  meta = with lib; {
++    description = "Yate routing engine for event telephone networks";
++    homepage = "https://github.com/eventphone/ywsd";
++    license = with licenses; [ agpl3 ];
++    maintainers = with maintainers; [ clerie ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 01cf514cba7c..ccdaa4fccb29 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14172,6 +14172,8 @@ self: super: with self; {
+ 
+   yubico-client = callPackage ../development/python-modules/yubico-client { };
+ 
++  ywsd = callPackage ../development/python-modules/ywsd { };
++
+   z3c-checkversions = callPackage ../development/python-modules/z3c-checkversions { };
+ 
+   z3 = (toPythonModule (pkgs.z3.override {
