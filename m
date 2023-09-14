@@ -1,19 +1,15 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tldr: fix repo redirect
-Date: Thu, 14 Sep 2023 18:43:58 +0000
-Message-ID: <255153.r1627547304@nixpkgs.nixlore.dev>
-In-Reply-To: <255153@nixpkgs.nixlore.dev>
-References: <255153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: re-exclude kernel-install from patchShebangs
+Date: Thu, 14 Sep 2023 18:44:52 +0000
+Message-ID: <255165.merged.1694717092@nixpkgs.nixlore.dev>
+In-Reply-To: <255165@nixpkgs.nixlore.dev>
+References: <255165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255153#pullrequestreview-1627547304
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255165
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This does in fact redirect. Strange that someone used the correct changelog URL but didn't update the repo.
-
-Reviewed-by: Lord-Valen <Lord-Valen@users.noreply.github.com>
+Merged into staging as b234bbff0f6884d868495dfd574b9b8a46771bdb.
