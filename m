@@ -1,38 +1,81 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libvlc: fix cross
-Date: Thu, 14 Sep 2023 08:36:37 +0000
-Message-ID: <255074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvlc: fix cross
+Date: Thu, 14 Sep 2023 08:36:38 +0000
+Message-ID: <255074.patch.f21a7dd967e2@nixpkgs.nixlore.dev>
+In-Reply-To: <255074@nixpkgs.nixlore.dev>
+References: <255074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255074/commits/f21a7dd967e23fb46dc108bcbe7baff4e9fabc9c
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255074
-base-commit: fcbfef1e431e5fcdd400a7650b04a11699ebdb38
+ pkgs/applications/video/vlc/default.nix | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
+index bb0a26e94fb3..13f8f40ed635 100644
+--- a/pkgs/applications/video/vlc/default.nix
++++ b/pkgs/applications/video/vlc/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , stdenv
++, pkgsBuildBuild
+ , fetchurl
+ , fetchpatch
+ , SDL
+@@ -110,12 +111,14 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     autoreconfHook
++    lua5
+     perl
+     pkg-config
+     removeReferencesTo
+     unzip
+     wrapGAppsHook
+   ]
++  ++ optional chromecastSupport protobuf
+   ++ optionals withQt5 [ wrapQtAppsHook ]
+   ++ optionals waylandSupport [
+     wayland
+@@ -204,7 +207,8 @@ stdenv.mkDerivation (finalAttrs: {
+   env = {
+     # vlc depends on a c11-gcc wrapper script which we don't have so we need to
+     # set the path to the compiler
+-    BUILDCC = "${stdenv.cc}/bin/gcc";
++    BUILDCC = "${pkgsBuildBuild.stdenv.cc}/bin/gcc";
++    PKG_CONFIG_WAYLAND_SCANNER_WAYLAND_SCANNER = "wayland-scanner";
+   } // lib.optionalAttrs (!stdenv.hostPlatform.isAarch) {
+     LIVE555_PREFIX = live555;
+   };
+@@ -227,6 +231,11 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = ''
+     substituteInPlace modules/text_renderer/freetype/platform_fonts.h --replace \
+       /usr/share/fonts/truetype/freefont ${freefont_ttf}/share/fonts/truetype
++  '' + lib.optionalString (!stdenv.hostPlatform.canExecute stdenv.buildPlatform) ''
++    # Upstream luac can't cross compile, so we have to install the lua
++    # sources, not bytecode:
++    # https://www.lua.org/wshop13/Jericke.pdf#page=39
++    substituteInPlace share/Makefile.am --replace $'.luac \\\n' $'.lua \\\n'
+   '';
+ 
+   enableParallelBuilding = true;
+@@ -240,9 +249,13 @@ stdenv.mkDerivation (finalAttrs: {
+   # - Touch plugins (plugins cache keyed off mtime and file size:
+   #     https://github.com/NixOS/nixpkgs/pull/35124#issuecomment-370552830
+   # - Remove references to the Qt development headers (used in error messages)
++  #
++  # pkgsBuildBuild is used here because buildPackages.libvlc somehow
++  # depends on a qt5.qttranslations that doesn't build, even though it
++  # should be the same as pkgsBuildBuild.qt5.qttranslations.
+   postFixup = ''
+     find $out/lib/vlc/plugins -exec touch -d @1 '{}' ';'
+-    $out/lib/vlc/vlc-cache-gen $out/vlc/plugins
++    ${if stdenv.buildPlatform.canExecute stdenv.hostPlatform then "$out" else pkgsBuildBuild.libvlc}/lib/vlc/vlc-cache-gen $out/vlc/plugins
+   '' + optionalString withQt5 ''
+     remove-references-to -t "${qtbase.dev}" $out/lib/vlc/plugins/gui/libqt_plugin.so
+   '';
