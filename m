@@ -1,15 +1,17 @@
-From: "dritter" <dritter@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: 2023.2.1 -> 2023.2.2
-Date: Thu, 14 Sep 2023 21:42:00 +0000
-Message-ID: <255010.c1720191175@nixpkgs.nixlore.dev>
-In-Reply-To: <255010@nixpkgs.nixlore.dev>
-References: <255010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastcdr: init at 1.1.1
+Date: Thu, 14 Sep 2023 22:06:12 +0000
+Message-ID: <254630.c1720216424@nixpkgs.nixlore.dev>
+In-Reply-To: <254630@nixpkgs.nixlore.dev>
+References: <254630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255010#issuecomment-1720191175
-X-GitHub-Login: dritter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254630#issuecomment-1720216424
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure. I'll do that in a separate PR, once the 2023.2.2 updates are done. :)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2654
