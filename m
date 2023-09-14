@@ -1,15 +1,29 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-with-addons: Fix eval when withConfigtool is false
-Date: Thu, 14 Sep 2023 10:20:00 +0000
-Message-ID: <254961.merged.1694686800@nixpkgs.nixlore.dev>
-In-Reply-To: <254961@nixpkgs.nixlore.dev>
-References: <254961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] `lib.fileset.union`, `lib.fileset.unions`: init
+Date: Thu, 14 Sep 2023 10:29:18 +0000
+Message-ID: <255025.rc1325745413@nixpkgs.nixlore.dev>
+In-Reply-To: <255025.patch.94e103ee3f20@nixpkgs.nixlore.dev>
+References: <255025@nixpkgs.nixlore.dev> <255025.patch.94e103ee3f20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254961
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255025#discussion_r1325745413
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c232fe0a65ca450756c895f95c76d260fa35211e.
+> diff --git a/lib/fileset/README.md b/lib/fileset/README.md
+> @@ -41,13 +41,21 @@ An attribute set with these values:
+> [...]
+>  
+>  - `_internalBase` (path):
+>    Any files outside of this path cannot influence the set of files.
+>    This is always a directory.
+>  
+> +- `_internalBaseRoot` (path):
+> +  The filesystem root of `_internalBase`, same as `(lib.path.splitRoot _internalBase).root`.
+> +  This is here because this needs to be computed anyways, and this computation shouldn't be duplicated.
+
+```suggestion
+  This is here because this needs to be computed anyway, and this computation shouldn't be duplicated.
+```
