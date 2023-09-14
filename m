@@ -1,15 +1,15 @@
-From: "jgonyea" <jgonyea@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ddev: init at 1.21.4
-Date: Mon, 21 Aug 2023 21:51:30 +0000
-Message-ID: <210579.c1687093633@nixpkgs.nixlore.dev>
-In-Reply-To: <210579@nixpkgs.nixlore.dev>
-References: <210579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flintlock: 0.4.0 -> 0.5.0
+Date: Thu, 14 Sep 2023 18:56:31 +0000
+Message-ID: <210591.closed.1694717791@nixpkgs.nixlore.dev>
+In-Reply-To: <210591@nixpkgs.nixlore.dev>
+References: <210591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210579#issuecomment-1687093633
-X-GitHub-Login: jgonyea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210591
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have nothing to add, except for thanks for all the work on getting this package working. I lacked the skills necessary to make this a proper release.  I'll be glad to help test once it goes live
+Closed without merging.
