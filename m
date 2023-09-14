@@ -1,19 +1,27 @@
-From: "KFearsoff" <KFearsoff@users.noreply.github.com>
+From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openvpn3: Add support for systemd-resolved
-Date: Thu, 14 Sep 2023 11:07:42 +0000
-Message-ID: <242371.r1626631538@nixpkgs.nixlore.dev>
-In-Reply-To: <242371@nixpkgs.nixlore.dev>
-References: <242371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] starruler2: init at 2022-08-30
+Date: Thu, 14 Sep 2023 14:02:57 +0000
+Message-ID: <242480.rc1326004723@nixpkgs.nixlore.dev>
+In-Reply-To: <242480.rc1324814878@nixpkgs.nixlore.dev>
+References: <242480@nixpkgs.nixlore.dev> <242480.rc1324814878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242371#pullrequestreview-1626631538
-X-GitHub-Login: KFearsoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242480#discussion_r1326004723
+X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/starruler2/engine.nix b/pkgs/games/starruler2/engine.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +  libXxf86vm,
+> +  openal,
+> +  which,
+> +  zlib,
+> +}:
+> +stdenv.mkDerivation {
+> +  pname = "starruler2-engine";
+> +  version = "2022-05-27";
 
-Seems like your suggestion is best. Also I tested building without systemd in inputs, and it built, but I'm not sure if it's really working, so let's leave it in inputs.
-
-Reviewed-by: KFearsoff <KFearsoff@users.noreply.github.com>
+Done.
