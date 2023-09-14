@@ -1,42 +1,37 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "Niko Cantero" <97130632+Nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] headphones-toolbox: 0.0.3 -> 0.0.4
-Date: Thu, 14 Sep 2023 13:11:42 +0000
-Message-ID: <255114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] headphones-toolbox: 0.0.3 -> 0.0.4
+Date: Thu, 14 Sep 2023 13:11:43 +0000
+Message-ID: <255114.patch.c3a136f28bf4@nixpkgs.nixlore.dev>
+In-Reply-To: <255114@nixpkgs.nixlore.dev>
+References: <255114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255114/commits/c3a136f28bf4e185378044af0f4afe4d535da24d
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Diff: https://github.com/george-norton/headphones-toolbox/compare/headphones-toolbox-beta-v4r2...headphones-toolbox-beta-v5
-
-Changelog: https://github.com/george-norton/headphones-toolbox/releases/tag/headphones-toolbox-beta-v5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255114
-base-commit: 924efe53136416abb7bd6faa4826ec8c756f3315
+ pkgs/by-name/he/headphones-toolbox/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/he/headphones-toolbox/package.nix b/pkgs/by-name/he/headphones-toolbox/package.nix
+index d0f01961e6b6..ceaa22bb66f7 100644
+--- a/pkgs/by-name/he/headphones-toolbox/package.nix
++++ b/pkgs/by-name/he/headphones-toolbox/package.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   name = "headphones-toolbox";
+-  version = "0.0.3";
++  version = "0.0.4";
+ 
+   src = fetchurl {
+-    url = "https://github.com/george-norton/headphones-toolbox/releases/download/headphones-toolbox-beta-v4r2/ploopy-headphones-toolbox_${finalAttrs.version}_amd64.deb";
+-    hash = "sha256-r+ybcD6koSIJ/6cck3RNXmf758sRnhS1Y4kaYCNbveA=";
++    url = "https://github.com/george-norton/headphones-toolbox/releases/download/headphones-toolbox-beta-v5/ploopy-headphones-toolbox_${finalAttrs.version}_amd64.deb";
++    hash = "sha256-47F/bTi7ctIbfRnYVbksYUsHmL+3KYWccNg5dKPGR/U=";
+   };
+ 
+   nativeBuildInputs = [
