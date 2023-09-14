@@ -1,27 +1,15 @@
-From: "0xbe7a" <0xbe7a@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pferd: 3.4.3 -> 3.5.0
-Date: Thu, 14 Sep 2023 10:13:53 +0000
-Message-ID: <255034.rc1325727941@nixpkgs.nixlore.dev>
-In-Reply-To: <255034.rc1325190699@nixpkgs.nixlore.dev>
-References: <255034@nixpkgs.nixlore.dev> <255034.rc1325190699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-with-addons: Fix eval when withConfigtool is false
+Date: Thu, 14 Sep 2023 10:20:00 +0000
+Message-ID: <254961.merged.1694686800@nixpkgs.nixlore.dev>
+In-Reply-To: <254961@nixpkgs.nixlore.dev>
+References: <254961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255034#discussion_r1325727941
-X-GitHub-Login: 0xbe7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254961
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pferd/default.nix b/pkgs/tools/misc/pferd/default.nix
-> @@ -5,14 +5,14 @@
-> [...]
-> -  version = "3.4.3";
-> +  version = "3.5.0";
->    format = "pyproject";
->  
->    src = fetchFromGitHub {
->      owner = "Garmelon";
->      repo = "PFERD";
-> -    rev = "refs/tags/v${version}";
-
-my bad, lost in rebase
+Merged into master as c232fe0a65ca450756c895f95c76d260fa35211e.
