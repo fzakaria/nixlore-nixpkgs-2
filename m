@@ -1,19 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: OpenUtau
-Date: Tue, 12 Sep 2023 10:54:53 +0000
-Message-ID: <236003.c1715499832@nixpkgs.nixlore.dev>
-In-Reply-To: <236003@nixpkgs.nixlore.dev>
-References: <236003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixStatic: Fix darwin.
+Date: Thu, 14 Sep 2023 07:56:20 +0000
+Message-ID: <235990.c1718948845@nixpkgs.nixlore.dev>
+In-Reply-To: <235990@nixpkgs.nixlore.dev>
+References: <235990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236003#issuecomment-1715499832
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235990#issuecomment-1718948845
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for adding OpenUtau to NixOS. Would the below statement be enough for redistribution?
+@anka-213 Internally, on any system, Nixpkgs considers static builds to be cross-compiling, since it invokes static libraries. If it weren't "cross-compiled", Nix would have to build a static _compiler_ and static _host_ libraries for configure-time and build-time tools as well, wasting precious space and time.
 
-I think that's probably sufficient, sure. Thank you for adding that! ❤️
-
-I'll update the package today in nixpkgs to remove the "unfree" bit
+On Darwin specifically, there is no stable syscall interface, meaning `libSystem.dylib` has to remain dynamically loaded, which requires a reference "cross `libSystem`"
