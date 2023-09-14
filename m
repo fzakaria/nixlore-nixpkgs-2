@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire refactor
-Date: Thu, 14 Sep 2023 06:29:18 +0000
-Message-ID: <253326.c1718838724@nixpkgs.nixlore.dev>
-In-Reply-To: <253326@nixpkgs.nixlore.dev>
-References: <253326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prismlauncher: support for glfw-wayland at runtime
+Date: Thu, 14 Sep 2023 07:53:17 +0000
+Message-ID: <253218.rc1325528366@nixpkgs.nixlore.dev>
+In-Reply-To: <253218.patch.67d39bf14948@nixpkgs.nixlore.dev>
+References: <253218@nixpkgs.nixlore.dev> <253218.patch.67d39bf14948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253326#issuecomment-1718838724
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253218#discussion_r1325528366
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's probably just timing out because it's trying to build on top of staging and not enough of it is cached. I like the change, FWIW.
+> diff --git a/pkgs/games/prismlauncher/wrapper.nix b/pkgs/games/prismlauncher/wrapper.nix
+> @@ -37,28 +59,38 @@ symlinkJoin {
+> [...]
+> +    if [ -n "$WAYLAND_DISPLAY" ]; then
+> +      export LD_LIBRARY_PATH=${lib.getLib glfw-wayland-minecraft}/lib:"$LD_LIBRARY_PATH"
+> +    fi
+> +  '';
+> +
+>    postBuild = ''
+> +    ${lib.optionalString waylandSupport ''
+> +      qtWrapperArgs+=(--run "$waylandPreExec")
+
+Why is this separate from the existing `qtWrapperArgs` below?
