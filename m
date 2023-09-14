@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexamp: 4.8.2 -> 4.8.3
-Date: Thu, 14 Sep 2023 13:15:45 +0000
-Message-ID: <255041.merged.1694697345@nixpkgs.nixlore.dev>
-In-Reply-To: <255041@nixpkgs.nixlore.dev>
-References: <255041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsx2: 1.7.4658 -> 1.7.5004
+Date: Thu, 14 Sep 2023 13:18:44 +0000
+Message-ID: <254914.r1626872711@nixpkgs.nixlore.dev>
+In-Reply-To: <254914@nixpkgs.nixlore.dev>
+References: <254914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255041
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254914#pullrequestreview-1626872711
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79e9d7e08cac9669ef6b8f0d8e5061c5da414a28.
+Approved.
+
+Reviewed-by: hrdinka <hrdinka@users.noreply.github.com>
