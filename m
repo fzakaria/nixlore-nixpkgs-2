@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitx-bin: init at 0.23
-Date: Thu, 14 Sep 2023 13:09:27 +0000
-Message-ID: <225130.r1626740185@nixpkgs.nixlore.dev>
-In-Reply-To: <225130@nixpkgs.nixlore.dev>
-References: <225130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s3scanner: init at 2.0.2
+Date: Fri, 15 Sep 2023 08:26:15 +0000
+Message-ID: <225164.c1720880838@nixpkgs.nixlore.dev>
+In-Reply-To: <225164@nixpkgs.nixlore.dev>
+References: <225164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225130#pullrequestreview-1626740185
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225164#issuecomment-1720880838
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this does not get merged before #244152, it would be nice if it could use `extractDarwinApp`.
+@Janik-Haag: Thanks a lot for your review! However, as the upstream switched to a rewrite in Go and I don't need this tool anymore, I would prefer closing this PR. Thank you anyways :)
