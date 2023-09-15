@@ -1,15 +1,19 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: Account for NIX_LDFLAGS and NIX_CFLAGS_LINK in linkType
-Date: Fri, 15 Sep 2023 10:04:05 +0000
-Message-ID: <253116.c1721013583@nixpkgs.nixlore.dev>
-In-Reply-To: <253116@nixpkgs.nixlore.dev>
-References: <253116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/tsm-client: migrate to freeform settings (RFC42)
+Date: Fri, 15 Sep 2023 14:30:52 +0000
+Message-ID: <253428.c1721378942@nixpkgs.nixlore.dev>
+In-Reply-To: <253428@nixpkgs.nixlore.dev>
+References: <253428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253116#issuecomment-1721013583
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253428#issuecomment-1721378942
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @rrbutani and others, can we progress this one?
+Updated branch:
+
+* rebased onto current `nixos-unstable`
+* version numbers in first commit updated to newest `tsm-client` version 8.1.20 (see also https://github.com/NixOS/nixpkgs/pull/255304 ).
+* package tests still pass (tested *also* with https://github.com/NixOS/nixpkgs/pull/255304 merged with the pull request at hand, i.e., with `tsm-client` 8.1.20.0).
