@@ -1,38 +1,51 @@
 From: "Adithya Nair" <adtya@adtya.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add adtya
-Date: Fri, 15 Sep 2023 19:59:21 +0000
-Message-ID: <255349.patch.2b40d526f95c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] flyctl: 0.1.90 -> 0.1.92
+Date: Fri, 15 Sep 2023 19:59:22 +0000
+Message-ID: <255349.patch.4001a95e1d37@nixpkgs.nixlore.dev>
 In-Reply-To: <255349@nixpkgs.nixlore.dev>
 References: <255349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255349/commits/2b40d526f95c0cb6405873d85cfacbd972ac7e9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255349/commits/4001a95e1d37442cd413ab3ffdfe5bf6f1522991
 X-GitHub-Login: adtya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/web/flyctl/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 12ea34f0fcb3..e04e51881216 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -448,6 +448,15 @@
-     githubId = 315003;
-     name = "Adam Saponara";
+diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
+index 8b720153226f..cea718dbe23b 100644
+--- a/pkgs/development/web/flyctl/default.nix
++++ b/pkgs/development/web/flyctl/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "flyctl";
+-  version = "0.1.90";
++  version = "0.1.92";
+ 
+   src = fetchFromGitHub {
+     owner = "superfly";
+     repo = "flyctl";
+     rev = "v${version}";
+-    hash = "sha256-dgfPhx2IJxkMji6nw+GSg1xHxyh3xjSr7KLdVv9PbUI=";
++    hash = "sha256-uW87hlSwHMJ6SIfranaH383EKwvewfNKbuGA4znVEeg=";
    };
-+  adtya = {
-+    email = "adtya@adtya.xyz";
-+    github = "adtya";
-+    githubId = 22346805;
-+    name = "Adithya Nair";
-+    keys = [{
-+      fingerprint = "51E4 F5AB 1B82 BE45 B422  9CC2 43A5 E25A A5A2 7849";
-+    }];
-+  };
-   aerialx = {
-     email = "aaron+nixos@aaronlindsay.com";
-     github = "AerialX";
+ 
+-  vendorHash = "sha256-DnTjkv3lPUNB1WIQ2ncUaafdUP+y1t0UfaPfV4PW7VM=";
++  vendorHash = "sha256-Y1merBgVui0Ot3gb2UbTiLmxlaI4egbsI6vQJgF4mCE=";
+ 
+   subPackages = [ "." ];
+ 
+@@ -58,6 +58,7 @@ buildGoModule rec {
+     downloadPage = "https://github.com/superfly/flyctl";
+     homepage = "https://fly.io/";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ aaronjanse jsierles techknowlogick viraptor ];
++    maintainers = with maintainers; [ aaronjanse adtya jsierles techknowlogick viraptor ];
++    mainProgram = "flyctl";
+   };
+ }
