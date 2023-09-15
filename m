@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-container: 2.30.0 -> 2.31.0
-Date: Fri, 15 Sep 2023 19:33:42 +0000
-Message-ID: <255324.c1721747930@nixpkgs.nixlore.dev>
-In-Reply-To: <255324@nixpkgs.nixlore.dev>
-References: <255324@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_zulip:_5.10.0_=E2=86=92_5.10.2?=
+Date: Fri, 15 Sep 2023 19:36:44 +0000
+Message-ID: <255067.c1721750921@nixpkgs.nixlore.dev>
+In-Reply-To: <255067@nixpkgs.nixlore.dev>
+References: <255067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255324#issuecomment-1721747930
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255067#issuecomment-1721750921
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 255324` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  4 packages built:
-
-- python310Packages.google-cloud-container
-- python310Packages.google-cloud-container.dist
-- python311Packages.google-cloud-container
-- python311Packages.google-cloud-container.dist
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2656
