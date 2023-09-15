@@ -1,42 +1,64 @@
-From: "mibmo" <mibmo@users.noreply.github.com>
+From: "mib" <mib@mib.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-monero-exporter: init at 0.0.2
-Date: Fri, 15 Sep 2023 15:17:30 +0000
-Message-ID: <255314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-monero-exporter: init at 0.0.2
+Date: Fri, 15 Sep 2023 15:17:31 +0000
+Message-ID: <255314.patch.818b6f8501aa@nixpkgs.nixlore.dev>
+In-Reply-To: <255314@nixpkgs.nixlore.dev>
+References: <255314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255314/commits/818b6f8501aa72aa5d30add64b5d914ea58f2b09
 X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds monero prometheus exporter package
-
-## Things done
-
-Made pkg then tested on x86_64 NixOS & aarch64 raspbian.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255314
-base-commit: 973d6ebcbf54f7030e10ef10bc0c5e7729cfc973
+ .../monitoring/prometheus/monero-exporter.nix | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/prometheus/monero-exporter.nix
+
+diff --git a/pkgs/servers/monitoring/prometheus/monero-exporter.nix b/pkgs/servers/monitoring/prometheus/monero-exporter.nix
+new file mode 100644
+index 000000000000..6818a45e212f
+--- /dev/null
++++ b/pkgs/servers/monitoring/prometheus/monero-exporter.nix
+@@ -0,0 +1,26 @@
++{ lib
++, fetchFromGitHub
++, buildGoModule
++}:
++buildGoModule rec {
++  pname = "monero-exporter";
++  version = "0.0.2";
++
++  src = fetchFromGitHub {
++    owner = "cirocosta";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-MIWsWpLuUKITrce5bsJSau5ssLWkDcbWkCIIRYfveAA=";
++  };
++
++  vendorHash = "sha256-xhay4gu4LIijXlNdeHsWO7n/uHrodLNoGJBj/JH7rgs=";
++
++  meta = with lib; {
++    description = "Prometheus exporter for Monero nodes";
++    homepage = "https://github.com/cirocosta/monero-exporter";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ mib ];
++    platforms = [ "x86_64-linux" "aarch64-linux" ];
++    mainProgram = "monero-exporter";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ec064e39fd7d..a1b68faf4135 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27347,6 +27347,7 @@ with pkgs;
+   prometheus-mikrotik-exporter = callPackage ../servers/monitoring/prometheus/mikrotik-exporter.nix { };
+   prometheus-minio-exporter = callPackage ../servers/monitoring/prometheus/minio-exporter { };
+   prometheus-modemmanager-exporter = callPackage ../servers/monitoring/prometheus/modemmanager-exporter.nix { };
++  prometheus-monero-exporter = callPackage ../servers/monitoring/prometheus/monero-exporter.nix { };
+   prometheus-mysqld-exporter = callPackage ../servers/monitoring/prometheus/mysqld-exporter.nix { };
+   prometheus-nats-exporter = callPackage ../servers/monitoring/prometheus/nats-exporter.nix { };
+   prometheus-nextcloud-exporter = callPackage ../servers/monitoring/prometheus/nextcloud-exporter.nix { };
