@@ -1,59 +1,46 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] coq: 8.17.1 -> 8.18.0
-Date: Fri, 15 Sep 2023 14:22:46 +0000
-Message-ID: <255303.patch.7c62a3beef5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] coqPackages.itauto: enable for Coq 8.18
+Date: Fri, 15 Sep 2023 14:22:47 +0000
+Message-ID: <255303.patch.90d8bd7fb843@nixpkgs.nixlore.dev>
 In-Reply-To: <255303@nixpkgs.nixlore.dev>
 References: <255303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255303/commits/7c62a3beef5f9afc98f250fc76e680a1407e9c85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255303/commits/90d8bd7fb8430e124f9e096c8d63222469259278
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/logic/coq/default.nix | 2 +-
- pkgs/top-level/all-packages.nix                 | 2 +-
- pkgs/top-level/coq-packages.nix                 | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/coq-modules/itauto/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-index 86111327f063..fe8180899c0a 100644
---- a/pkgs/applications/science/logic/coq/default.nix
-+++ b/pkgs/applications/science/logic/coq/default.nix
-@@ -55,7 +55,7 @@ let
-    "8.16.1".sha256   = "sha256-n7830+zfZeyYHEOGdUo57bH6bb2/SZs8zv8xJhV+iAc=";
-    "8.17.0".sha256   = "sha256-TGwm7S6+vkeZ8cidvp8pkiAd9tk008jvvPvYgfEOXhM=";
-    "8.17.1".sha256   = "sha256-x+RwkbxMg9aR0L3WSCtpIz8jwA5cJA4tXAtHMZb20y4=";
--   "8.18+rc1".sha256   = "sha256-TmV0lzfzhpSnBoVyfTfVFUyBrXpUWSnyN1Le7b8IPTs=";
-+   "8.18.0".sha256   = "sha256-WhiBs4nzPHQ0R24xAdM49kmxSCPOxiOVMA1iiMYunz4=";
-   };
-   releaseRev = v: "V${v}";
-   fetched = import ../../../../build-support/coq/meta-fetch/default.nix
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 929cdaf3ab50..8cc4fcc717c7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15720,7 +15720,7 @@ with pkgs;
+diff --git a/pkgs/development/coq-modules/itauto/default.nix b/pkgs/development/coq-modules/itauto/default.nix
+index 804fc8ee87e5..23bde1b1506f 100644
+--- a/pkgs/development/coq-modules/itauto/default.nix
++++ b/pkgs/development/coq-modules/itauto/default.nix
+@@ -5,6 +5,7 @@
+   owner = "fbesson";
+   domain = "gitlab.inria.fr";
  
-   comby = callPackage ../development/tools/comby { };
- 
--  inherit (coqPackages) compcert;
-+  inherit (coqPackages_8_17) compcert;
- 
-   computecpp-unwrapped = callPackage ../development/compilers/computecpp { };
-   computecpp = wrapCCWith rec {
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index 8280942d8b78..fe3eb9ebe85d 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -197,7 +197,7 @@ in rec {
-   coqPackages_8_16 = mkCoqPackages coq_8_16;
-   coqPackages_8_17 = mkCoqPackages coq_8_17;
-   coqPackages_8_18 = mkCoqPackages coq_8_18;
--  coqPackages = recurseIntoAttrs coqPackages_8_17;
-+  coqPackages = recurseIntoAttrs coqPackages_8_18;
-   coq = coqPackages.coq;
- 
- }
++  release."8.18.0".sha256 = "sha256-4mDDnKTeYrf27uRMkydQxO7j2tfgTFXOREW474d40eo=";
+   release."8.17.0".sha256 = "sha256-fgdnKchNT1Hyrq14gU8KWYnlSfg3qlsSw5A4+RoA26w=";
+   release."8.16.0".sha256 = "sha256-4zAUYGlw/pBcLPv2GroIduIlvbfi1+Vy+TdY8KLCqO4=";
+   release."8.15.0".sha256 = "sha256:10qpv4nx1p0wm9sas47yzsg9z22dhvizszfa21yff08a8fr0igya";
+@@ -12,6 +13,7 @@
+   release."8.13+no".sha256 = "sha256-gXoxtLcHPoyjJkt7WqvzfCMCQlh6kL2KtCGe3N6RC/A=";
+   inherit version;
+   defaultVersion = with lib.versions; lib.switch coq.coq-version [
++    { case = isEq "8.18"; out = "8.18.0"; }
+     { case = isEq "8.17"; out = "8.17.0"; }
+     { case = isEq "8.16"; out = "8.16.0"; }
+     { case = isEq "8.15"; out = "8.15.0"; }
+@@ -33,4 +35,7 @@
+ }).overrideAttrs (o: lib.optionalAttrs
+   (o.version == "dev" || lib.versionAtLeast o.version "8.16") {
+     propagatedBuildInputs = [ coq.ocamlPackages.findlib ];
++} // lib.optionalAttrs
++  (o.version == "dev" || lib.versionAtLeast o.version "8.18") {
++    nativeBuildInputs = with coq.ocamlPackages; [ ocaml findlib dune_3 ];
+ })
