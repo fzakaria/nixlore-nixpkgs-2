@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.ckcc-protocol: 1.3.2 -> 1.4.0
-Date: Fri, 15 Sep 2023 10:30:53 +0000
-Message-ID: <255205.merged.1694773853@nixpkgs.nixlore.dev>
-In-Reply-To: <255205@nixpkgs.nixlore.dev>
-References: <255205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.rns: 0.5.7 -> 0.5.8
+Date: Fri, 15 Sep 2023 10:32:26 +0000
+Message-ID: <255244.r1628669880@nixpkgs.nixlore.dev>
+In-Reply-To: <255244@nixpkgs.nixlore.dev>
+References: <255244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255244#pullrequestreview-1628669880
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a26d79a538c533ab3745ac4fe7b833844eb8464.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
