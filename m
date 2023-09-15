@@ -1,50 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.66 -> 9.2.68
-Date: Fri, 15 Sep 2023 11:17:02 +0000
-Message-ID: <255272.c1721104234@nixpkgs.nixlore.dev>
-In-Reply-To: <255272@nixpkgs.nixlore.dev>
-References: <255272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] grafana-loki,promtail: 2.9.0 -> 2.9.1
+Date: Fri, 15 Sep 2023 11:17:22 +0000
+Message-ID: <255274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255272#issuecomment-1721104234
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255274
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 255272` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
+https://github.com/grafana/loki/releases/tag/v2.9.1
 
-  32 packages built:
+There's also https://github.com/grafana/loki/releases/tag/v2.8.5, which we could do on 23.05, but that only seems to be a rebuild of the docker image.
 
-- python310Packages.ailment
-- python310Packages.ailment.dist
-- python310Packages.angr
-- python310Packages.angr.dist
-- python310Packages.angrcli
-- python310Packages.angrcli.dist
-- python310Packages.angrop
-- python310Packages.angrop.dist
-- python310Packages.archinfo
-- python310Packages.archinfo.dist
-- python310Packages.claripy
-- python310Packages.claripy.dist
-- python310Packages.cle
-- python310Packages.cle.dist
-- python310Packages.pyvex
-- python310Packages.pyvex.dist
-- python311Packages.ailment
-- python311Packages.ailment.dist
-- python311Packages.angr
-- python311Packages.angr.dist
-- python311Packages.angrcli
-- python311Packages.angrcli.dist
-- python311Packages.angrop
-- python311Packages.angrop.dist
-- python311Packages.archinfo
-- python311Packages.archinfo.dist
-- python311Packages.claripy
-- python311Packages.claripy.dist
-- python311Packages.cle
-- python311Packages.cle.dist
-- python311Packages.pyvex
-- python311Packages.pyvex.dist
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255274
+base-commit: 4ae2ac635d6a2561c32621f44b639168f2c5e6fc
