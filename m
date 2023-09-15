@@ -1,41 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "simonzkl" <simonzkl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python311Packages.angr: 9.2.66 -> 9.2.68
-Date: Fri, 15 Sep 2023 10:58:19 +0000
-Message-ID: <255272.patch.b0e6fe6d5192@nixpkgs.nixlore.dev>
-In-Reply-To: <255272@nixpkgs.nixlore.dev>
-References: <255272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {nickel,nls}: 1.1.1 -> 1.2.1
+Date: Fri, 15 Sep 2023 10:59:37 +0000
+Message-ID: <255266.rc1327135413@nixpkgs.nixlore.dev>
+In-Reply-To: <255266.patch.d51d392e7caf@nixpkgs.nixlore.dev>
+References: <255266@nixpkgs.nixlore.dev> <255266.patch.d51d392e7caf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255272/commits/b0e6fe6d519269b32b666bfe49cc2279c97585f0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255266#discussion_r1327135413
+X-GitHub-Login: simonzkl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/angr/compare/refs/tags/v9.2.66...v9.2.68
----
- pkgs/development/python-modules/angr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/nickel/default.nix b/pkgs/development/interpreters/nickel/default.nix
+> @@ -8,26 +8,33 @@
+> [...]
+>      rev = "refs/tags/${version}";
+> -    hash = "sha256-bG0vNfKQpFQHDBfokvTpfXgVmKg6u/BcIz139pLwwsE=";
+> +    hash = "sha256-iHHZ2CXle8edJoJDIOMrUNucTdhyNZpSKfAPUmnt6eI=";
+>    };
+>  
+> -  cargoHash = "sha256-qPKAozFXv94wgY99ugjsSuaN92SXZGgZwI2+7UlerHQ=";
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
 
-diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
-index 815d283a58ee..26a988a7632a 100644
---- a/pkgs/development/python-modules/angr/default.nix
-+++ b/pkgs/development/python-modules/angr/default.nix
-@@ -32,7 +32,7 @@
- 
- buildPythonPackage rec {
-   pname = "angr";
--  version = "9.2.66";
-+  version = "9.2.68";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-l/O+7M9f2HtIcXNd49+zr2Z0Cx/3mbXgZvqOyPlvJbk=";
-+    hash = "sha256-+RDsYDROIbcuXl5q45T6lFzDpObWduOK9paDBALbImg=";
-   };
- 
-   propagatedBuildInputs = [
+Any reason why we couldn't just use `"${src}/Cargo.lock"` here? I just followed what other packages do and the nixpkgs Rust manual also said to copy it into the source tree.
