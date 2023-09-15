@@ -1,40 +1,48 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocaml-ng.ocamlPackages=5F5=5F1.ocaml:_5.1.0-rc3_?= =?utf-8?q?=E2=86=92_5.1.0?=
-Date: Fri, 15 Sep 2023 07:00:08 +0000
-Message-ID: <255237@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocaml-ng.ocamlPackages=5F5=5F1.ocaml:_5.1.0-rc3_?= =?utf-8?q?=E2=86=92_5.1.0?=
+Date: Fri, 15 Sep 2023 07:00:09 +0000
+Message-ID: <255237.patch.460e931dac47@nixpkgs.nixlore.dev>
+In-Reply-To: <255237@nixpkgs.nixlore.dev>
+References: <255237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255237/commits/460e931dac471ad360cab0fddd1f08d5bdf68f5b
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://discuss.ocaml.org/t/ocaml-5-1-0-released/13021
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255237
-base-commit: 46688f8eb5cd6f1298d873d4d2b9cf245e09e88e
+ pkgs/development/compilers/ocaml/5.1.nix | 7 ++-----
+ pkgs/top-level/ocaml-packages.nix        | 2 +-
+ 2 files changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/compilers/ocaml/5.1.nix b/pkgs/development/compilers/ocaml/5.1.nix
+index e11887809d4e..9947eadb4963 100644
+--- a/pkgs/development/compilers/ocaml/5.1.nix
++++ b/pkgs/development/compilers/ocaml/5.1.nix
+@@ -1,9 +1,6 @@
+ import ./generic.nix {
+   major_version = "5";
+   minor_version = "1";
+-  patch_version = "0-rc3";
+-  src = fetchTarball {
+-    url = "https://caml.inria.fr/pub/distrib/ocaml-5.1/ocaml-5.1.0~rc3.tar.xz";
+-    sha256 = "sha256:0cbvdcsq1qh70mm116dcgk6y7d4g4nrypzq20k7i6ww7am1563d3";
+-  };
++  patch_version = "0";
++  sha256 = "sha256-bOjbOTqvwmTlr3McaPvrIJIKtq6E1b+TURllt0IzUas=";
+ }
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 4bd589ec7826..696143c8ab27 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1935,7 +1935,7 @@ in let inherit (pkgs) callPackage; in rec
+ 
+   ocamlPackages_5_1 = mkOcamlPackages (callPackage ../development/compilers/ocaml/5.1.nix { });
+ 
+-  ocamlPackages_latest = ocamlPackages_5_0;
++  ocamlPackages_latest = ocamlPackages_5_1;
+ 
+   ocamlPackages = ocamlPackages_4_14;
+ 
