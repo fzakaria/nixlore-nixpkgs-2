@@ -1,54 +1,78 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] recoll: 1.33.4 -> 1.35.0
-Date: Fri, 15 Sep 2023 08:42:41 +0000
-Message-ID: <255248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] recoll: 1.33.4 -> 1.35.0
+Date: Fri, 15 Sep 2023 08:42:42 +0000
+Message-ID: <255248.patch.46475b96c76f@nixpkgs.nixlore.dev>
+In-Reply-To: <255248@nixpkgs.nixlore.dev>
+References: <255248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255248/commits/46475b96c76fc5fce01781d3bdb65a13f5c47e98
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Release 1.35](https://www.lesbonscomptes.com/recoll/pages/release-1.35.html)
-
-    Change librecoll library installation location for better sharing, esp. with the KDE modules.
-
-    Multiple small enhancements and fixes.
-
-[Release 1.34](https://www.lesbonscomptes.com/recoll/pages/release-1.34.html)
-
-    Option for automatic expansion of probably misspelled queries.
-
-    Configuration parameter names are now independant of character case.
-
-    Other small improvements, esp. for processing audio files.
-
-https://www.lesbonscomptes.com/recoll/pages/release-history.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255248
-base-commit: ace5093e36ab1e95cb9463863491bee90d5a4183
+ pkgs/applications/search/recoll/default.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/search/recoll/default.nix b/pkgs/applications/search/recoll/default.nix
+index 3058d83bf58c..fdc8b6317a9d 100644
+--- a/pkgs/applications/search/recoll/default.nix
++++ b/pkgs/applications/search/recoll/default.nix
+@@ -3,6 +3,7 @@
+ , lib
+ , mkDerivation
+ , antiword
++, aspell
+ , bison
+ , catdoc
+ , catdvi
+@@ -27,6 +28,7 @@
+ , poppler_utils
+ , python3Packages
+ , qtbase
++, qttools
+ , unrtf
+ , untex
+ , unzip
+@@ -68,11 +70,11 @@ in
+ 
+ mkDerivation rec {
+   pname = "recoll";
+-  version = "1.33.4";
++  version = "1.35.0";
+ 
+   src = fetchurl {
+     url = "https://www.lesbonscomptes.com/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-ffD49sGYWYEWAFPRtpyDU/CYFvkrEDL21Ddq3QsXCvc=";
++    hash = "sha256-5msEeHCdrpPS0VMCVohYNllaFJJdXRn8laY6BNBt+UE=";
+   };
+ 
+   configureFlags = [
+@@ -102,18 +104,19 @@ mkDerivation rec {
+     ./fix-datadir.patch
+   ];
+ 
+-  nativeBuildInputs = lib.optionals withGui [
+-    qtbase
+-  ] ++ [
++  nativeBuildInputs = [
++    makeWrapper
+     pkg-config
++    which
++  ] ++ lib.optionals withGui [
++    qtbase
++    qttools
+   ] ++ lib.optionals withPython [
+     python3Packages.setuptools
+-  ] ++ [
+-    makeWrapper
+-    which
+   ];
+ 
+   buildInputs = [
++    aspell
+     bison
+     chmlib
+   ] ++ lib.optionals withPython [
