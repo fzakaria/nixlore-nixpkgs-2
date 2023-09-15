@@ -1,19 +1,15 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "mibmo" <mibmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] jetbrains-rust-rover: init at 232.9921.46(EAP)
-Date: Fri, 15 Sep 2023 18:16:09 +0000
-Message-ID: <255283.r1629497412@nixpkgs.nixlore.dev>
-In-Reply-To: <255283@nixpkgs.nixlore.dev>
-References: <255283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-monero-exporter: init at 0.0.2
+Date: Fri, 15 Sep 2023 18:20:29 +0000
+Message-ID: <255314.c1721672673@nixpkgs.nixlore.dev>
+In-Reply-To: <255314@nixpkgs.nixlore.dev>
+References: <255314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255283#pullrequestreview-1629497412
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255314#issuecomment-1721672673
+X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-A couple of places rust rover needs to be added to:
-- `jetbrains/plugins/tests.nix`
-- `FRIENDLY_TO_PLUGIN` in `jetbrains/plugins/update_plugins.py` (it maps to `RUST`)
+after further testing, it seems that the current monero daemon version & this plugin aren't actually compatible(???) - some rpc methods changed and it doesn't look like this monero-exporter will ever get updated. I was unable to find an up to date replacement, so i think it's best to close; then some working package can get the `prometheus-monero-exporter` package name too :)
