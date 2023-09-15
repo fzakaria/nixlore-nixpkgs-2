@@ -1,17 +1,27 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Rstudio 2023 09 0 463
-Date: Fri, 15 Sep 2023 20:18:31 +0000
-Message-ID: <252047.c1721814799@nixpkgs.nixlore.dev>
-In-Reply-To: <252047@nixpkgs.nixlore.dev>
-References: <252047@nixpkgs.nixlore.dev>
+Date: Fri, 15 Sep 2023 21:13:20 +0000
+Message-ID: <252047.rc1327793855@nixpkgs.nixlore.dev>
+In-Reply-To: <252047.rc1326634457@nixpkgs.nixlore.dev>
+References: <252047@nixpkgs.nixlore.dev> <252047.rc1326634457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252047#issuecomment-1721814799
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252047#discussion_r1327793855
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We need to confirm that quarto knitting and visual mode work in this build - both server and application modes. Neither worked for me when I tried this branch. I'll give it another try soon. Thanks, @Kupac for taking this further.
+> diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
+> @@ -61,17 +67,24 @@ let
+> [...]
+> +    sha256 = "sha256-ZpqOxwpqrFqwaR+SkEki9aZhTzsRLh9Rd1tYCC9uukk=";
+>    };
+>  
+>    panmirrorModules = mkYarnModules rec {
+>      inherit pname version;
+>      packageJSON = ./package.json;
+> -    yarnLock = "${src}/src/gwt/panmirror/src/editor/yarn.lock";
+> +    yarnLock = ./yarn.lock;
 
-Interesting. Knitting worked for me, but will try again. Visual mode never worked, and we agreed on Matrix that rstudio is already useful without it, so we should release without. Unless you have some ideas how to debug. I only see a spinning loading wheel.
+Yeah, that was me. I was fumbling through this yarn part, so you're welcome to do whatever works. There is some discussion on that here: https://github.com/NixOS/nixpkgs/pull/245269.
