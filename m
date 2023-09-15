@@ -1,41 +1,36 @@
-From: "aviallon" <aviallon@users.noreply.github.com>
+From: "Antoine Viallon" <antoine@lesviallon.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.certbot-dns-ovh: init at 2.6.0 (follows python3Packages.certbot)
-Date: Fri, 15 Sep 2023 21:11:23 +0000
-Message-ID: <255362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages: fix wrong ordering of certbot-dns-google in python-modules
+Date: Fri, 15 Sep 2023 21:11:24 +0000
+Message-ID: <255362.patch.f99f2a1a483b@nixpkgs.nixlore.dev>
+In-Reply-To: <255362@nixpkgs.nixlore.dev>
+References: <255362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255362/commits/f99f2a1a483bd90be4f623dc8e7fae2479218947
 X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-~~Blocked by: https://github.com/NixOS/nixpkgs/pull/255084 (needs to be merged first).~~
-After `dns-lexicon` is merged, we can finally add `certbot-dns-ovh` wirth some trivial additions.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255362
-base-commit: 8bb564a26f13d7cedc683eec66b84bcdcbd24b3f
+ pkgs/top-level/python-packages.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f76878628d68..cc01b17e6d17 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1849,11 +1849,12 @@ self: super: with self; {
+ 
+   certbot-dns-cloudflare = callPackage ../development/python-modules/certbot-dns-cloudflare { };
+ 
++  certbot-dns-google = callPackage ../development/python-modules/certbot-dns-google { };
++
+   certbot-dns-inwx = callPackage ../development/python-modules/certbot-dns-inwx { };
+ 
+   certbot-dns-rfc2136 = callPackage ../development/python-modules/certbot-dns-rfc2136 { };
+ 
+-  certbot-dns-google = callPackage ../development/python-modules/certbot-dns-google { };
+ 
+   certbot-dns-route53 = callPackage ../development/python-modules/certbot-dns-route53 { };
+ 
