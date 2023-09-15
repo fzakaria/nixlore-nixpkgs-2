@@ -1,25 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] buildMavenPackage: add offline build feature flag
-Date: Fri, 15 Sep 2023 08:31:15 +0000
-Message-ID: <255243.rc1326979705@nixpkgs.nixlore.dev>
-In-Reply-To: <255243.patch.b2c5d08055f6@nixpkgs.nixlore.dev>
-References: <255243@nixpkgs.nixlore.dev> <255243.patch.b2c5d08055f6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: add `mainProgram`
+Date: Fri, 15 Sep 2023 08:35:43 +0000
+Message-ID: <255100.merged.1694766943@nixpkgs.nixlore.dev>
+In-Reply-To: <255100@nixpkgs.nixlore.dev>
+References: <255100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255243#discussion_r1326979705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255100
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/apache-maven/build-package.nix b/pkgs/development/tools/build-managers/apache-maven/build-package.nix
-> @@ -26,13 +29,28 @@ let
->        maven
->      ];
->  
-> -    buildPhase = ''
-> -      runHook preBuild
-> +    buildPhase =
-> +      if buildOffline
-
-`lib.optionalString` can be used instead of `if ... then ''..'' else ''..''` here.
+Merged into master as 100f1e09fe5fff917ee5c4be1fd1243d00f9c0b6.
