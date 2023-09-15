@@ -1,78 +1,42 @@
-From: "kilianar" <mail@kilianar.de>
+From: "mibmo" <mibmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mpsolve: init at 3.2.1
-Date: Fri, 15 Sep 2023 15:14:55 +0000
-Message-ID: <255313.patch.d82f297d795f@nixpkgs.nixlore.dev>
-In-Reply-To: <255313@nixpkgs.nixlore.dev>
-References: <255313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus-monero-exporter: init at 0.0.2
+Date: Fri, 15 Sep 2023 15:17:30 +0000
+Message-ID: <255314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255313/commits/d82f297d795fb1c5aea8684ae78960d148479b37
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255314
+X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/math/mpsolve/default.nix          | 39 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/applications/science/math/mpsolve/default.nix
+## Description of changes
 
-diff --git a/pkgs/applications/science/math/mpsolve/default.nix b/pkgs/applications/science/math/mpsolve/default.nix
-new file mode 100644
-index 000000000000..e9b8a3185a85
---- /dev/null
-+++ b/pkgs/applications/science/math/mpsolve/default.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, gmp
-+, pkg-config
-+, qtbase
-+, wrapQtAppsHook
-+, gtk3
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "mpsolve";
-+  version = "3.2.1";
-+
-+  src = fetchurl {
-+    url = "https://numpi.dm.unipi.it/_media/software/mpsolve/mpsolve-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-PRFCiumrLgIPJMq/vNnk2bIuxXLPcK8NRP6Nrh1R544=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    gmp
-+    gtk3
-+    qtbase
-+  ];
-+
-+  meta = {
-+    homepage = "https://numpi.dm.unipi.it/scientific-computing-libraries/mpsolve/";
-+    description = "Multiprecision Polynomial Solver";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ kilianar ];
-+    mainProgram = "mpsolve";
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 929cdaf3ab50..9482a293dbc9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1291,6 +1291,8 @@ with pkgs;
- 
-   mokutil = callPackage ../tools/security/mokutil { };
- 
-+  mpsolve = libsForQt5.callPackage ../applications/science/math/mpsolve { };
-+
-   nixBufferBuilders = import ../build-support/emacs/buffer.nix { inherit lib writeText; inherit (emacs.pkgs) inherit-local; };
- 
-   nix-gitignore = callPackage ../build-support/nix-gitignore { };
+Adds monero prometheus exporter package
+
+## Things done
+
+Made pkg then tested on x86_64 NixOS & aarch64 raspbian.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255314
+base-commit: 973d6ebcbf54f7030e10ef10bc0c5e7729cfc973
