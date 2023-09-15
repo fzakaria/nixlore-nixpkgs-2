@@ -1,40 +1,68 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fh: 0.1.3 -> 0.1.4
-Date: Fri, 15 Sep 2023 14:12:25 +0000
-Message-ID: <255302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fh: 0.1.3 -> 0.1.4
+Date: Fri, 15 Sep 2023 14:12:26 +0000
+Message-ID: <255302.patch.676f94431d82@nixpkgs.nixlore.dev>
+In-Reply-To: <255302@nixpkgs.nixlore.dev>
+References: <255302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255302/commits/676f94431d82d0ccc408a4534fa6e22f03aca5ab
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/DeterminateSystems/fh/compare/v0.1.3...v0.1.4
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255302
-base-commit: 94e53969fc595901f63c243de99c00829b1a45d5
+ pkgs/tools/nix/fh/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/nix/fh/default.nix b/pkgs/tools/nix/fh/default.nix
+index e4368e58012b..cc1cb8861294 100644
+--- a/pkgs/tools/nix/fh/default.nix
++++ b/pkgs/tools/nix/fh/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , rustPlatform
+ , fetchFromGitHub
++, installShellFiles
+ , stdenv
+ , darwin
+ , gcc
+@@ -9,18 +10,19 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "fh";
+-  version = "0.1.3";
++  version = "0.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "DeterminateSystems";
+     repo = "fh";
+     rev = "v${version}";
+-    hash = "sha256-9dWd0syDzoyjnhVoOCazRVA4pAAXud+cxggVlxXzJFg=";
++    hash = "sha256-Fxwy+PagG9FYeURQxM0rV1Lx9T+SFt58d2HfiFD5XTc=";
+   };
+ 
+-  cargoHash = "sha256-GzS/grxiMlrpJ2OG5BSne4RmSMUXXjKiwYyW4Aj69gc=";
++  cargoHash = "sha256-WbwAW9+c9cemog5Mlb/Czc5VZwFkGLJZzSVckgomiDw=";
+ 
+   nativeBuildInputs = [
++    installShellFiles
+     rustPlatform.bindgenHook
+   ];
+ 
+@@ -33,6 +35,13 @@ rustPlatform.buildRustPackage rec {
+     NIX_CFLAGS_COMPILE = "-I${lib.getDev libcxx}/include/c++/v1";
+   };
+ 
++  postInstall = ''
++    installShellCompletion --cmd fh \
++      --bash <($out/bin/fh completion bash) \
++      --fish <($out/bin/fh completion fish) \
++      --zsh <($out/bin/fh completion zsh)
++  '';
++
+   meta = with lib; {
+     description = "The official FlakeHub CLI";
+     homepage = "https://github.com/DeterminateSystems/fh";
