@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "abscondment" <abscondment@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kustomize_4: init at 4.5.7
-Date: Fri, 15 Sep 2023 22:42:07 +0000
-Message-ID: <255225.rc1327842824@nixpkgs.nixlore.dev>
-In-Reply-To: <255225.patch.0259d84c22d5@nixpkgs.nixlore.dev>
-References: <255225@nixpkgs.nixlore.dev> <255225.patch.0259d84c22d5@nixpkgs.nixlore.dev>
+Date: Fri, 15 Sep 2023 22:49:05 +0000
+Message-ID: <255225.rc1327845216@nixpkgs.nixlore.dev>
+In-Reply-To: <255225.rc1327841310@nixpkgs.nixlore.dev>
+References: <255225@nixpkgs.nixlore.dev> <255225.rc1327841310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255225#discussion_r1327842824
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255225#discussion_r1327845216
+X-GitHub-Login: abscondment
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,15 +15,19 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/kustomize/4.nix b/pkgs/development/tools/kustomize/4.nix
 > @@ -0,0 +1,48 @@
 > [...]
-> +  ldflags = let t = "sigs.k8s.io/kustomize/api/provenance"; in
-> +    [
-> +      "-s"
-> +      "-X ${t}.version=${version}"
-> +      "-X ${t}.gitCommit=${rev}"
-> +    ];
-> +
-> +  src = fetchFromGitHub {
+> +    longDescription = ''
+> +      kustomize lets you customize raw, template-free YAML files for
+> +      multiple purposes, leaving the original YAML untouched and usable
+> +      as is.
+> +    '';
+> +    homepage = "https://github.com/kubernetes-sigs/kustomize";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ carlosdagos vdemeester periklis zaninime Chili-Man saschagrunert ];
 
-Usually this goes right after `version`.
+I don't know. This is how the default `kustomize` and `kustomize_3` do things:
 
-Refs: https://github.com/jtojnar/nixpkgs-hammering/blob/main/explanations/attribute-ordering.md
+https://github.com/NixOS/nixpkgs/blob/c3297458d89dc39f5375dec39db975989ed702d0/pkgs/development/tools/kustomize/3.nix#L38
+
+https://github.com/NixOS/nixpkgs/blob/c3297458d89dc39f5375dec39db975989ed702d0/pkgs/development/tools/kustomize/default.nix#L44
+
+If there's a way I should change these, let me know.
