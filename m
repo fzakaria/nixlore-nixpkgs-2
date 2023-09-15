@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocsparse: 5.4.3 -> 5.7.0
-Date: Fri, 15 Sep 2023 19:19:43 +0000
-Message-ID: <255345.patch.2338fb5e1246@nixpkgs.nixlore.dev>
-In-Reply-To: <255345@nixpkgs.nixlore.dev>
-References: <255345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] jetbrains-rust-rover: init at 232.9921.46(EAP)
+Date: Fri, 15 Sep 2023 19:20:28 +0000
+Message-ID: <255283.c1721734869@nixpkgs.nixlore.dev>
+In-Reply-To: <255283@nixpkgs.nixlore.dev>
+References: <255283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255345/commits/2338fb5e12466514bbd644466743736bed46c5a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255283#issuecomment-1721734869
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/rocsparse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/rocsparse/default.nix b/pkgs/development/libraries/rocsparse/default.nix
-index d821ee693880..a93d7a77bf26 100644
---- a/pkgs/development/libraries/rocsparse/default.nix
-+++ b/pkgs/development/libraries/rocsparse/default.nix
-@@ -18,7 +18,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rocsparse";
--  version = "5.4.3";
-+  version = "5.7.0";
- 
-   outputs = [
-     "out"
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "ROCmSoftwarePlatform";
-     repo = "rocSPARSE";
-     rev = "rocm-${finalAttrs.version}";
--    hash = "sha256-jzHD55c4rlPab5IAj2UzHTJI9MKhTfevsLthSZKOEzQ=";
-+    hash = "sha256-30q9bqgZJUaNrkMXTAG+Z34yjsQ5DpJP+WBcCiEmF58=";
-   };
- 
-   nativeBuildInputs = [
+The tests fail with
+```
+error: output '/nix/store/sc2l88n75cdp5z8z793vqsw5c2pg4jjk-rust-rover-with-plugins-2023.2' is not allowed to refer to the following paths:
+         /nix/store/lfi2c75d0pvar3c13jdi5sxy1nl3ycpn-rust-rover-2023.2
+```
