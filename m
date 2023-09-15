@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foonathan-memory: init at 0.7-3
-Date: Thu, 14 Sep 2023 22:06:11 +0000
-Message-ID: <254526.c1720216407@nixpkgs.nixlore.dev>
-In-Reply-To: <254526@nixpkgs.nixlore.dev>
-References: <254526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devbox: 0.5.11 -> 0.5.13
+Date: Fri, 15 Sep 2023 00:16:20 +0000
+Message-ID: <254508.merged.1694736980@nixpkgs.nixlore.dev>
+In-Reply-To: <254508@nixpkgs.nixlore.dev>
+References: <254508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254526#issuecomment-1720216407
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254508
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2654
+Merged into master as 823070963345e4994a607a927380d724c09c9dcc.
