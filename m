@@ -1,38 +1,147 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hop-cli: migrate to by-name
-Date: Fri, 15 Sep 2023 06:49:47 +0000
-Message-ID: <255235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hop-cli: migrate to by-name
+Date: Fri, 15 Sep 2023 06:49:48 +0000
+Message-ID: <255235.patch.32e1030ac64d@nixpkgs.nixlore.dev>
+In-Reply-To: <255235@nixpkgs.nixlore.dev>
+References: <255235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255235/commits/32e1030ac64d12e8ec8809eb2f451c7cdbae2c59
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255235
-base-commit: 46688f8eb5cd6f1298d873d4d2b9cf245e09e88e
+ pkgs/by-name/ho/hop-cli/package.nix  | 49 ++++++++++++++++++++++++++++
+ pkgs/tools/admin/hop-cli/default.nix | 49 ----------------------------
+ pkgs/top-level/all-packages.nix      |  4 ---
+ 3 files changed, 49 insertions(+), 53 deletions(-)
+ create mode 100644 pkgs/by-name/ho/hop-cli/package.nix
+ delete mode 100644 pkgs/tools/admin/hop-cli/default.nix
+
+diff --git a/pkgs/by-name/ho/hop-cli/package.nix b/pkgs/by-name/ho/hop-cli/package.nix
+new file mode 100644
+index 000000000000..6c710d205575
+--- /dev/null
++++ b/pkgs/by-name/ho/hop-cli/package.nix
+@@ -0,0 +1,49 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, openssl
++, stdenv
++, darwin
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "hop-cli";
++  version = "0.2.53";
++
++  src = fetchFromGitHub {
++    owner = "hopinc";
++    repo = "cli";
++    rev = "v${version}";
++    hash = "sha256-DyM8OEgO2OtD/PD/I6Ys2Yg0gQMB21OnjFdDkWKw+Io=";
++  };
++
++  cargoHash = "sha256-R6Dbje6OEndJxyWJ8cR/QcfdIBw88Vfbve+EYGozWNc=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    openssl
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.CoreServices
++    darwin.apple_sdk.frameworks.Security
++  ];
++
++  OPENSSL_NO_VENDOR = 1;
++
++  checkFlags = [
++    # This test fails on read-only filesystems
++    "--skip=commands::volumes::utils::test::test_parse_target_from_path_like"
++  ];
++
++  meta = with lib; {
++    mainProgram = "hop";
++    description = "Interact with Hop in your terminal";
++    homepage = "https://github.com/hopinc/cli";
++    changelog = "https://github.com/hopinc/cli/releases/tag/v${version}";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ techknowlogick ];
++  };
++}
+diff --git a/pkgs/tools/admin/hop-cli/default.nix b/pkgs/tools/admin/hop-cli/default.nix
+deleted file mode 100644
+index 794b5be90ef4..000000000000
+--- a/pkgs/tools/admin/hop-cli/default.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, pkg-config
+-, openssl
+-, stdenv
+-, CoreServices
+-, Security
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "hop-cli";
+-  version = "0.2.53";
+-
+-  src = fetchFromGitHub {
+-    owner = "hopinc";
+-    repo = "cli";
+-    rev = "v${version}";
+-    hash = "sha256-DyM8OEgO2OtD/PD/I6Ys2Yg0gQMB21OnjFdDkWKw+Io=";
+-  };
+-
+-  cargoHash = "sha256-R6Dbje6OEndJxyWJ8cR/QcfdIBw88Vfbve+EYGozWNc=";
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    openssl
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    CoreServices Security
+-  ];
+-
+-  OPENSSL_NO_VENDOR = 1;
+-
+-  checkFlags = [
+-    # This test fails on read-only filesystems
+-    "--skip=commands::volumes::utils::test::test_parse_target_from_path_like"
+-  ];
+-
+-  meta = with lib; {
+-    mainProgram = "hop";
+-    description = "Interact with Hop in your terminal";
+-    homepage = "https://github.com/hopinc/cli";
+-    changelog = "https://github.com/hopinc/cli/releases/tag/v${version}";
+-    license = licenses.mpl20;
+-    maintainers = with maintainers; [ techknowlogick ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 686ba1153771..df7d01272b44 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16360,10 +16360,6 @@ with pkgs;
+ 
+   hop = callPackage ../development/compilers/hop { };
+ 
+-  hop-cli = callPackage ../tools/admin/hop-cli {
+-    inherit (darwin.apple_sdk.frameworks) CoreServices Security;
+-  };
+-
+   falcon = callPackage ../development/interpreters/falcon {
+     stdenv = gcc10Stdenv;
+   };
