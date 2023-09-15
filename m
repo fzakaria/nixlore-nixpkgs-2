@@ -1,42 +1,29 @@
-From: "mibmo" <mibmo@users.noreply.github.com>
+From: "mib" <mib@mib.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monero-cli: set main program
-Date: Fri, 15 Sep 2023 20:01:44 +0000
-Message-ID: <255350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monero-cli: set mainProgram
+Date: Fri, 15 Sep 2023 20:01:45 +0000
+Message-ID: <255350.patch.a2ec498ff2d6@nixpkgs.nixlore.dev>
+In-Reply-To: <255350@nixpkgs.nixlore.dev>
+References: <255350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255350/commits/a2ec498ff2d67da20961dd62b02f0efafebf79df
 X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Set mainprogram such that monero-cli opens when running e.g. `nix run`
-
-## Things done
-
-Set the value & nix run it to see if it opens correctly.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255350
-base-commit: 6b827eb3390196be8bff6dc1d6e3c35bf54990b7
+ pkgs/applications/blockchains/monero-cli/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/blockchains/monero-cli/default.nix b/pkgs/applications/blockchains/monero-cli/default.nix
+index 8322a67dd5a1..4d07a964af18 100644
+--- a/pkgs/applications/blockchains/monero-cli/default.nix
++++ b/pkgs/applications/blockchains/monero-cli/default.nix
+@@ -73,5 +73,6 @@ stdenv.mkDerivation rec {
+     license     = licenses.bsd3;
+     platforms   = platforms.all;
+     maintainers = with maintainers; [ rnhmjoj ];
++    mainProgram = "monero-wallet-cli";
+   };
+ }
