@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "abscondment" <abscondment@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kustomize_4: init at 4.5.7
-Date: Fri, 15 Sep 2023 15:55:34 +0000
-Message-ID: <255225.rc1327499331@nixpkgs.nixlore.dev>
-In-Reply-To: <255225.patch.0259d84c22d5@nixpkgs.nixlore.dev>
-References: <255225@nixpkgs.nixlore.dev> <255225.patch.0259d84c22d5@nixpkgs.nixlore.dev>
+Date: Fri, 15 Sep 2023 15:58:29 +0000
+Message-ID: <255225.rc1327502378@nixpkgs.nixlore.dev>
+In-Reply-To: <255225.rc1327499331@nixpkgs.nixlore.dev>
+References: <255225@nixpkgs.nixlore.dev> <255225.rc1327499331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255225#discussion_r1327499331
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255225#discussion_r1327502378
+X-GitHub-Login: abscondment
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      "-X ${t}.version=${version}"
 > +      "-X ${t}.gitCommit=${src.rev}"
 
-`src.rev` is not equal to `rev`, if you have not noticed.
+@AndersonTorres ah, you're right. Bad copy from `default.nix` -- I've fixed it.
