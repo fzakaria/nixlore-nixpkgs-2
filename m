@@ -1,23 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] replxx: init at 0.0.4
-Date: Fri, 15 Sep 2023 12:53:27 +0000
-Message-ID: <255275.rc1327247874@nixpkgs.nixlore.dev>
-In-Reply-To: <255275.rc1327202142@nixpkgs.nixlore.dev>
-References: <255275@nixpkgs.nixlore.dev> <255275.rc1327202142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-anywhere: init at 1.0.0
+Date: Fri, 15 Sep 2023 12:57:04 +0000
+Message-ID: <255182.rc1327252061@nixpkgs.nixlore.dev>
+In-Reply-To: <255182.patch.ab6829d12e49@nixpkgs.nixlore.dev>
+References: <255182@nixpkgs.nixlore.dev> <255182.patch.ab6829d12e49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255275#discussion_r1327247874
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255182#discussion_r1327252061
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -34516,6 +34516,8 @@ with pkgs;
->  
->    rep-gtk = callPackage ../development/libraries/rep-gtk { };
->  
-> +  replxx = callPackage ../development/libraries/replxx { };
+> diff --git a/pkgs/by-name/ni/nixos-anywhere/package.nix b/pkgs/by-name/ni/nixos-anywhere/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  '';
 > +
+> +  meta = with lib; {
+> +    description = "Install nixos everywhere via ssh";
+> +    homepage = "https://github.com/numtide/nixos-anywhere";
+> +    license = licenses.mit;
+> +    platforms = platforms.all;
+> +    maintainers = teams.numtide.members;
 
-@Lurkki14  OK, I used the new way. Thanks
+What do you think of adding you, lassulus and phaer as maintainers instead?
