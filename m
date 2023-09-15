@@ -1,100 +1,102 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] taskw-ng: init at 0.2.6
-Date: Fri, 15 Sep 2023 21:05:12 +0000
-Message-ID: <255361.patch.0bde77132326@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] syncall: init at 1.8.5
+Date: Fri, 15 Sep 2023 21:05:13 +0000
+Message-ID: <255361.patch.f535df51b926@nixpkgs.nixlore.dev>
 In-Reply-To: <255361@nixpkgs.nixlore.dev>
 References: <255361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255361/commits/0bde771323267667ec2e31f3943e126e53297ede
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255361/commits/f535df51b9263d5053488b1cf42fceb3c31f8db9
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Takeover of taskw because the original maintainer of taskw seems to be
-AWOL.
+https://github.com/bergercookie/syncall
 
-https://github.com/bergercookie/taskw-ng
-Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
+Bi-directional synchronization between services such as Taskwarrior, Google Calendar, Notion, Asana, and more
+tooling.
 ---
- .../python-modules/taskw-ng/default.nix       | 56 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/taskw-ng/default.nix
+ pkgs/by-name/sy/syncall/package.nix | 73 +++++++++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/sy/syncall/package.nix
 
-diff --git a/pkgs/development/python-modules/taskw-ng/default.nix b/pkgs/development/python-modules/taskw-ng/default.nix
+diff --git a/pkgs/by-name/sy/syncall/package.nix b/pkgs/by-name/sy/syncall/package.nix
 new file mode 100644
-index 000000000000..28c15922d254
+index 000000000000..5ad793b672a2
 --- /dev/null
-+++ b/pkgs/development/python-modules/taskw-ng/default.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/by-name/sy/syncall/package.nix
+@@ -0,0 +1,73 @@
 +{ lib
-+, buildPythonPackage
++, python3
 +, fetchFromGitHub
-+, poetry-core
-+, poetry-dynamic-versioning
-+, kitchen
-+, packaging
-+, python-dateutil
-+, pytz
-+, taskwarrior
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "taskw-ng";
-+  version = "0.2.6";
-+  pyproject = true;
++python3.pkgs.buildPythonApplication rec {
++  pname = "syncall";
++  version = "1.8.5";
++  format = "pyproject";
 +
 +  src = fetchFromGitHub {
 +    owner = "bergercookie";
-+    repo = "taskw-ng";
++    repo = "syncall";
 +    rev = "v${version}";
-+    hash = "sha256-tlidTt0TzWnvfajYiIfvRv7OfakHY6zWAicmAwq/Z8w=";
++    hash = "sha256-f9WVZ1gpVG0wvIqoAkeaYBE4QsGXSqrYS4KyHy6S+0Q=";
 +  };
 +
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
-+      --replace-fail 'pytz = "^2023.3.post1"' 'pytz = "*"'
++    --replace-fail 'loguru = "^0.5.3"' 'loguru = "^0.7"' \
++    --replace-fail 'PyYAML = "~5.3.1"' 'PyYAML = "^6.0"' \
++    --replace-fail 'bidict = "^0.21.2"' 'bidict = "^0.23"' \
++    --replace-fail 'typing = "^3.7.4"' '''
 +  '';
 +
 +  nativeBuildInputs = [
-+    poetry-core
-+    poetry-dynamic-versioning
++    python3.pkgs.poetry-core
++    python3.pkgs.poetry-dynamic-versioning
 +  ];
 +
-+  propagatedBuildInputs = [
-+    kitchen
-+    packaging
++  propagatedBuildInputs = with python3.pkgs; [
++    bidict
++    bubop
++    click
++    item-synchronizer
++    loguru
 +    python-dateutil
-+    pytz
++    pyyaml
++    rfc3339
++    typing
++
++    # asana optional-dep
++    asana
++    # caldav optional-dep
++    caldav
++    icalendar
++    # fs optional-dep
++    xattr
++    # gkeep optional-dep
++    # gkeepapi is unavailable in nixpkgs
++    # google optional-dep
++    google-api-python-client
++    google-auth-oauthlib
++    # notion optional-dep
++    # FIXME: notion-client -- broken, doesn't build.
++    # taskwarrior optional-dep
++    taskw-ng
 +  ];
 +
-+  checkInputs = [
-+    taskwarrior
-+  ];
++  postInstall = ''
++    # We do not support gkeep
++    rm $out/bin/tw_gkeep_sync
++  '';
 +
-+  # TODO: doesn't pass because `can_use` fails and `task --version` seems not to be answering.
-+  # pythonImportsCheck = [ "taskw_ng" ];
++  pythonImportsCheck = [ "syncall" ];
 +
 +  meta = with lib; {
-+    description = "";
-+    homepage = "https://github.com/bergercookie/taskw-ng";
-+    changelog = "https://github.com/bergercookie/taskw-ng/blob/${src.rev}/CHANGELOG.rst";
-+    license = licenses.gpl3Only;
++    description = "Bi-directional synchronization between services such as Taskwarrior, Google Calendar, Notion, Asana, and more";
++    homepage = "https://github.com/bergercookie/syncall";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ raitobezarius ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ddbcb5857f66..7be2e66d9908 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14569,6 +14569,8 @@ self: super: with self; {
- 
-   taskw = callPackage ../development/python-modules/taskw { };
- 
-+  taskw-ng = callPackage ../development/python-modules/taskw-ng { };
-+
-   tatsu = callPackage ../development/python-modules/tatsu { };
- 
-   taxi = callPackage ../development/python-modules/taxi { };
