@@ -1,20 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `bootstrapFiles` should be updated periodically to avoid arcane bugs in stale binaries
-Date: Fri, 15 Sep 2023 10:11:15 +0000
-Message-ID: <253713.c1721022966@nixpkgs.nixlore.dev>
-In-Reply-To: <253713@nixpkgs.nixlore.dev>
-References: <253713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5: switch to cmake build
+Date: Fri, 15 Sep 2023 11:15:23 +0000
+Message-ID: <254028.c1721102185@nixpkgs.nixlore.dev>
+In-Reply-To: <254028@nixpkgs.nixlore.dev>
+References: <254028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253713#issuecomment-1721022966
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254028#issuecomment-1721102185
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another casualty of stale binaries:
+> Also I guess this better targets staging @markuskowa ?
 
-`gcc-8` (used in `bootstrapTools`) uses response files for a linker as soon as there are response files in it's inputs.
-`gcc-12` does not exhibit this behaviour. Normally it would not be an issue if `expand-response-params` would alsays be available. But it's not available in early bootstrap.
-
-This makes it harder to use response files unconditionally for things like https://github.com/NixOS/nixpkgs/pull/255192
+Yes staging is better, this is about 600-700 rebuilds and the change is not vital for security or bug fixing.
