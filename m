@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uim: disable qt support
-Date: Fri, 15 Sep 2023 11:31:02 +0000
-Message-ID: <255091.c1721122500@nixpkgs.nixlore.dev>
-In-Reply-To: <255091@nixpkgs.nixlore.dev>
-References: <255091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.censys: 2.2.5 -> 2.2.6
+Date: Fri, 15 Sep 2023 11:33:49 +0000
+Message-ID: <255268.merged.1694777629@nixpkgs.nixlore.dev>
+In-Reply-To: <255268@nixpkgs.nixlore.dev>
+References: <255268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255091#issuecomment-1721122500
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255268
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did test that the dead code compiles successfully and observed that binaries with `-qt5` are added to `result/bin`, so I think it is good enough for the moment.
+Merged into master as 3be1a40d18d20a629ce0441263a509acd6735aee.
