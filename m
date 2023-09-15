@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-unwrapped: 115.2.1 -> 115.2.2
-Date: Fri, 15 Sep 2023 07:37:22 +0000
-Message-ID: <255191.c1720818682@nixpkgs.nixlore.dev>
-In-Reply-To: <255191@nixpkgs.nixlore.dev>
-References: <255191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.pandoc: fix pandoc linking
+Date: Fri, 15 Sep 2023 07:40:53 +0000
+Message-ID: <255219.c1720822728@nixpkgs.nixlore.dev>
+In-Reply-To: <255219@nixpkgs.nixlore.dev>
+References: <255219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255191#issuecomment-1720818682
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255219#issuecomment-1720822728
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I was probably thinking of libvpx which is there as well.
+@ofborg build rPackages.pandoc
