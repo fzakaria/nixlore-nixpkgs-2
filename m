@@ -1,40 +1,40 @@
-From: "rsoeldner" <r.soeldner@gmail.com>
+From: "spacefault" <spacefault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] move to SRI format
-Date: Fri, 15 Sep 2023 09:08:39 +0000
-Message-ID: <255257.patch.fcdbe6ddbd52@nixpkgs.nixlore.dev>
-In-Reply-To: <255257@nixpkgs.nixlore.dev>
-References: <255257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osu-lazer-bin: 2023.815.0 -> 2023.914.0
+Date: Fri, 15 Sep 2023 09:16:45 +0000
+Message-ID: <255258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255257/commits/fcdbe6ddbd52baac0d201b8600a7a38267cff047
-X-GitHub-Login: rsoeldner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255258
+X-GitHub-Login: spacefault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/isabelle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This commit upgrades the osu-lazer-bin package from version 2023.815.0 to 2023.914.0. The release notes for this upgrade can be viewed here: https://github.com/ppy/osu/releases/tag/2023.914.0
 
-diff --git a/pkgs/applications/science/logic/isabelle/default.nix b/pkgs/applications/science/logic/isabelle/default.nix
-index 17a0532adf66..673ac03ed1ce 100644
---- a/pkgs/applications/science/logic/isabelle/default.nix
-+++ b/pkgs/applications/science/logic/isabelle/default.nix
-@@ -56,7 +56,7 @@ in stdenv.mkDerivation (finalAttrs: rec {
-       fetchurl
-         {
-           url = "https://isabelle.in.tum.de/website-${dirname}/dist/${dirname}_macos.tar.gz";
--          sha256 = "1x6pcngibmxsn27x1m6nmrm9gfz2ysg0j0l7jgzqsd675bcrcm6i";
-+          sha256 = "sha256-0VSW2SrHNI3/k4cCCZ724ruXaq7W1NCPsLrXFZ9l1/Q=";
-         }
-     else if stdenv.hostPlatform.isx86
-     then
-@@ -67,7 +67,7 @@ in stdenv.mkDerivation (finalAttrs: rec {
-     else
-       fetchurl {
-         url = "https://isabelle.in.tum.de/website-${dirname}/dist/${dirname}_linux_arm.tar.gz";
--        hash = "09s4cwygz465pmyqlf799a0mbbmlzhqj75xnk7raphqa92rp2g2g";
-+        hash = "sha256-Tzxxs0gKw6vymbaXIzH8tK5VgUrpOIp9vcWQ/zxnRCc=";
-       };
- 
-   nativeBuildInputs = [ java ];
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [X] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255258
+base-commit: f6401f26d06675f1c6ccfd0b5d2f676643dac68e
