@@ -1,15 +1,25 @@
-From: "Ashvith10" <Ashvith10@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkDerivation error message not helpful when `version` isn't present ("error: derivation name missing")
-Date: Sat, 02 Sep 2023 09:42:50 +0000
-Message-ID: <113520.c1703783496@nixpkgs.nixlore.dev>
-In-Reply-To: <113520@nixpkgs.nixlore.dev>
-References: <113520@nixpkgs.nixlore.dev>
+Subject: Re: ghdl-llvm is missing zlib at runtime
+Date: Fri, 15 Sep 2023 07:01:54 +0000
+Message-ID: <113401.c1720777871@nixpkgs.nixlore.dev>
+In-Reply-To: <113401@nixpkgs.nixlore.dev>
+References: <113401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113520#issuecomment-1703783496
-X-GitHub-Login: Ashvith10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113401#issuecomment-1720777871
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue still persists.
+Works in NixOS 23.05:
+
+```
+$ nix-shell -p ghdl-llvm
+$ ghdl -a hello.vhdl 
+$ ghdl -e hello_world
+$ ghdl -r hello_world
+Hello world!
+```
+
+With hello.vhdl from https://gritbub-ghdl.readthedocs.io/en/latest/using/QuickStartGuide.html.
