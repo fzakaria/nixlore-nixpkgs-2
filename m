@@ -1,46 +1,28 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gamescope: split vulkan layer into lib output
-Date: Fri, 15 Sep 2023 13:17:18 +0000
-Message-ID: <255293.patch.195521b85ab0@nixpkgs.nixlore.dev>
-In-Reply-To: <255293@nixpkgs.nixlore.dev>
-References: <255293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] BEAM docs: recommend `nix-shell -p` and `shell.nix` instead of `nix-env`
+Date: Fri, 15 Sep 2023 13:17:34 +0000
+Message-ID: <255131.rc1327277166@nixpkgs.nixlore.dev>
+In-Reply-To: <255131.rc1326215767@nixpkgs.nixlore.dev>
+References: <255131@nixpkgs.nixlore.dev> <255131.rc1326215767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255293/commits/195521b85ab0ada0af03eed648014f9efc884a6d
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255131#discussion_r1327277166
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/applications/window-managers/gamescope/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+> diff --git a/doc/languages-frameworks/beam.section.md b/doc/languages-frameworks/beam.section.md
+> @@ -44,10 +44,24 @@ There is also a `buildMix` helper, whose behavior is closer to that of `buildErl
+>  
+>  ## How to Install BEAM Packages {#how-to-install-beam-packages}
+>  
+> -BEAM builders are not registered at the top level, simply because they are not relevant to the vast majority of Nix users. To install any of those builders into your profile, refer to them by their attribute path `beamPackages.rebar3`:
+> +BEAM builders are not registered at the top level, simply because they are not relevant to the vast majority of Nix users.
+> +To use any of those builders into your environment, refer to them by their attribute path under `beamPackages`, e.g. `beamPackages.rebar3`:
+> +
+> +Example: Ephemeral shell
 
-diff --git a/pkgs/applications/window-managers/gamescope/default.nix b/pkgs/applications/window-managers/gamescope/default.nix
-index f94ee4eb2a22..e9edd10b2539 100644
---- a/pkgs/applications/window-managers/gamescope/default.nix
-+++ b/pkgs/applications/window-managers/gamescope/default.nix
-@@ -106,6 +106,8 @@ stdenv.mkDerivation {
-     libdisplay-info
-   ];
- 
-+  outputs = [ "out" "lib" ];
-+
-   postUnpack = ''
-     rm -rf source/subprojects/vkroots
-     ln -s ${vkroots} source/subprojects/vkroots
-@@ -114,7 +116,12 @@ stdenv.mkDerivation {
-   # --debug-layers flag expects these in the path
-   postInstall = ''
-     wrapProgram "$out/bin/gamescope" \
--     --prefix PATH : ${with xorg; lib.makeBinPath [xprop xwininfo]}
-+      --prefix PATH : ${with xorg; lib.makeBinPath [xprop xwininfo]}
-+
-+    # Install Vulkan layer in lib output
-+    install -d $lib/share/vulkan
-+    mv $out/share/vulkan/implicit_layer.d $lib/share/vulkan
-+    rm -r $out/share/vulkan
-   '';
- 
-   meta = with lib; {
+not just markdown headings, but example blocks: https://github.com/NixOS/nixpkgs/blob/3b1f3712a415f6bf8352f3bb457973daa8bce91d/doc/stdenv/stdenv.chapter.md?plain=1#L477-L480
+
+that way they'll appear in the list of examples.
