@@ -1,42 +1,22 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] browsr: 1.15.0 -> 1.16.0
-Date: Fri, 15 Sep 2023 17:10:39 +0000
-Message-ID: <255326.patch.c010807547ad@nixpkgs.nixlore.dev>
-In-Reply-To: <255326@nixpkgs.nixlore.dev>
-References: <255326@nixpkgs.nixlore.dev>
+Subject: Re: libcuda.so: driver mismatch on nixos-rebuild switch
+Date: Fri, 15 Sep 2023 17:11:10 +0000
+Message-ID: <255070.c1721597896@nixpkgs.nixlore.dev>
+In-Reply-To: <255070@nixpkgs.nixlore.dev>
+References: <255070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255326/commits/c010807547add8805f930810e647d2ee97db8ac0
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255070#issuecomment-1721597896
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/juftin/browsr/compare/v1.15.0...v1.16.0
+I understood that part, what I'm talking about is the more complex libraries like the vulkan driver which depends on other libraries. 
+So if libnvidia-vulkan* depends on `libgbm` and is loaded from boot, but something else is linked with a newer version of mesa which has a different version of `libgbm` then that can cause issues with dynamic loading.
 
-Changelog: https://github.com/juftin/browsr/releases/tag/v1.16.0
----
- pkgs/applications/file-managers/browsr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Mind you this exact thing would still happen in my solution when the version of the driver changes, but as long as the version remains the same the nvidia driver closure can be updated in sync with the rest of the system.
 
-diff --git a/pkgs/applications/file-managers/browsr/default.nix b/pkgs/applications/file-managers/browsr/default.nix
-index 409f1d1c5dfa..b26d20c65098 100644
---- a/pkgs/applications/file-managers/browsr/default.nix
-+++ b/pkgs/applications/file-managers/browsr/default.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "browsr";
--  version = "1.15.0";
-+  version = "1.16.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "juftin";
-     repo = "browsr";
-     rev = "v${version}";
--    hash = "sha256-v3DNk0wNG/TISP609YsVfgOFcr+ZOtdOXrm4j81dtLE=";
-+    hash = "sha256-Tb/7ek5aKFxv8g4jAmj9nQ909LiHqrAXJoeC9o6fwFM=";
-   };
- 
-   nativeBuildInputs = with python3.pkgs; [
+Essentially there are two ways the driver can cause issues:
+1. If the driver is newer than the kernel module, it stops working.
+2. If the driver closure is older than the system closure, it might include conflicting dynamic dependencies.
