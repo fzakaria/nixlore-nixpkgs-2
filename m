@@ -1,17 +1,27 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpsolve: init at 3.2.1
-Date: Fri, 15 Sep 2023 15:53:33 +0000
-Message-ID: <255313.r1629280114@nixpkgs.nixlore.dev>
-In-Reply-To: <255313@nixpkgs.nixlore.dev>
-References: <255313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kustomize_4: init at 4.5.7
+Date: Fri, 15 Sep 2023 15:55:34 +0000
+Message-ID: <255225.rc1327499331@nixpkgs.nixlore.dev>
+In-Reply-To: <255225.patch.0259d84c22d5@nixpkgs.nixlore.dev>
+References: <255225@nixpkgs.nixlore.dev> <255225.patch.0259d84c22d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255313#pullrequestreview-1629280114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255225#discussion_r1327499331
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/kustomize/4.nix b/pkgs/development/tools/kustomize/4.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  # rev is the commit of the tag, mainly for kustomize version command output
+> +  rev = "56d82a8378dfc8dc3b3b1085e5a6e67b82966bd7";
+> +
+> +  ldflags = let t = "sigs.k8s.io/kustomize/api/provenance"; in
+> +    [
+> +      "-s"
+> +      "-X ${t}.version=${version}"
+> +      "-X ${t}.gitCommit=${src.rev}"
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+`src.rev` is not equal to `rev`, if you have not noticed.
