@@ -1,38 +1,62 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpdocumentor: init at 3.4.1
-Date: Fri, 15 Sep 2023 09:03:57 +0000
-Message-ID: <255255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpdocumentor: init at 3.4.1
+Date: Fri, 15 Sep 2023 09:03:58 +0000
+Message-ID: <255255.patch.294d00100ba7@nixpkgs.nixlore.dev>
+In-Reply-To: <255255@nixpkgs.nixlore.dev>
+References: <255255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255255/commits/294d00100ba759e87985f95d5152182baac778a8
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255255
-base-commit: 7c2ddffb6137576ec1ce93fb090a350c1435387a
+ pkgs/by-name/ph/phpdocumentor/package.nix | 37 +++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/ph/phpdocumentor/package.nix
+
+diff --git a/pkgs/by-name/ph/phpdocumentor/package.nix b/pkgs/by-name/ph/phpdocumentor/package.nix
+new file mode 100644
+index 000000000000..3f2002a0da4a
+--- /dev/null
++++ b/pkgs/by-name/ph/phpdocumentor/package.nix
+@@ -0,0 +1,37 @@
++{ lib
++, php
++, fetchFromGitHub
++}:
++
++php.buildComposerProject (finalAttrs: {
++  pname = "phpdocumentor";
++  version = "3.4.1";
++
++  src = fetchFromGitHub {
++    owner = "phpDocumentor";
++    repo = "phpDocumentor";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-fNjix3pJDRCTWM3Xtn+AtZe4RJfgQ60kiJB9J9tC5t4=";
++  };
++
++  vendorHash = "sha256-rsBg2EHbvYLVr6haN1brHZFVjLDaxqdkNWf0HL3Eoy0=";
++
++  installPhase = ''
++    runHook preInstall
++
++    wrapProgram "$out/bin/phpdoc" \
++      --set-default APP_CACHE_DIR /tmp \
++      --set-default APP_LOG_DIR /tmp/log
++
++    runHook postInstall
++  '';
++
++  meta = {
++    changelog = "https://github.com/phpDocumentor/phpDocumentor/releases/tag/v${finalAttrs.version}";
++    description = "PHP documentation generator";
++    homepage = "https://phpdoc.org";
++    license = lib.licenses.mit;
++    mainProgram = "phpdoc";
++    maintainers = with lib.maintainers; [ drupol ];
++  };
++})
