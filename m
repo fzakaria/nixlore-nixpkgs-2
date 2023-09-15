@@ -1,15 +1,25 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "EthanHarp" <EthanHarp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink: 6.1.0 -> 6.2.0
-Date: Fri, 15 Sep 2023 23:34:29 +0000
-Message-ID: <255194.merged.1694820869@nixpkgs.nixlore.dev>
-In-Reply-To: <255194@nixpkgs.nixlore.dev>
-References: <255194@nixpkgs.nixlore.dev>
+Subject: Package request: rtcqs
+Date: Fri, 15 Sep 2023 23:36:51 +0000
+Message-ID: <255387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255194
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255387
+X-GitHub-Login: EthanHarp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60ca776380b61849e4c68fb17141196927d17d22.
+**Project description**
+
+rtcqs is a Python utility to analyze your system and detect possible bottlenecks that could have a negative impact on the performance of your system when working with Linux audio. It is heavily inspired by raboof's excellent [realtimeconfigquickscan](https://github.com/raboof/realtimeconfigquickscan) script.
+
+**Metadata**
+
+* homepage URL: https://codeberg.org/rtcqs/rtcqs
+* source URL: https://codeberg.org/rtcqs/rtcqs
+* license: mit,
+* platforms: python
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/255387
