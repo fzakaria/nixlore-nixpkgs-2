@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] staging-next-23.05 iteration 8 - 2023-09-13
-Date: Fri, 15 Sep 2023 04:57:20 +0000
-Message-ID: <254997.merged.1694753840@nixpkgs.nixlore.dev>
-In-Reply-To: <254997@nixpkgs.nixlore.dev>
-References: <254997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.opensearch-py: 2.2.0 -> 2.3.1
+Date: Fri, 15 Sep 2023 05:46:41 +0000
+Message-ID: <254926.r1628228898@nixpkgs.nixlore.dev>
+In-Reply-To: <254926@nixpkgs.nixlore.dev>
+References: <254926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254997
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254926#pullrequestreview-1628228898
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 360a7d31c30abefdc490d203f80e3221b7a24af2.
+Approved.
+
+The diff looks fine to me.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
