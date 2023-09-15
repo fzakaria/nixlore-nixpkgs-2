@@ -1,42 +1,119 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "mdarocha" <git@mdarocha.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nuget: 6.3.1.1 -> 6.6.1.2, move out of dotnetPackages
-Date: Fri, 15 Sep 2023 23:32:36 +0000
-Message-ID: <255386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nuget: move out of dotnet-packages and the dotnetPackages namespaces
+Date: Fri, 15 Sep 2023 23:32:37 +0000
+Message-ID: <255386.patch.8cc6699fd453@nixpkgs.nixlore.dev>
+In-Reply-To: <255386@nixpkgs.nixlore.dev>
+References: <255386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255386/commits/8cc6699fd45384e9c8528218d69e65ff664938cf
 X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Helps with #234775
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@NixOS/dotnet
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255386
-base-commit: 7db18a5b80b4900ce987a16b619ac90676c47027
+ pkgs/by-name/nu/nuget/package.nix  | 46 ++++++++++++++++++++++++++++++
+ pkgs/top-level/dotnet-packages.nix | 23 ++-------------
+ 2 files changed, 48 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/by-name/nu/nuget/package.nix
+
+diff --git a/pkgs/by-name/nu/nuget/package.nix b/pkgs/by-name/nu/nuget/package.nix
+new file mode 100644
+index 000000000000..304b98039130
+--- /dev/null
++++ b/pkgs/by-name/nu/nuget/package.nix
+@@ -0,0 +1,46 @@
++{ stdenv, fetchFromGitHub, makeWrapper, mono, lib }:
++
++stdenv.mkDerivation (attrs: {
++  pname = "Nuget";
++  version = "6.3.1.1";
++
++  src = fetchFromGitHub {
++    owner = "mono";
++    repo = "linux-packaging-nuget";
++    rev = "upstream/${attrs.version}.bin";
++    sha256 = "sha256-D7F4B23HK5ElY68PYKVDsyi8OF0DLqqUqQzj5CpMfkc=";
++  };
++
++  nativeBuildInputs = [
++    makeWrapper
++  ];
++
++  installPhase = ''
++    mkdir -p $out/lib/${attrs.pname}
++    cp -r . $out/lib/${attrs.pname}/
++
++    mkdir -p $out/bin
++    makeWrapper \
++      "${mono}/bin/mono" \
++      "$out/bin/nuget" \
++      --add-flags "$out/lib/${attrs.pname}/nuget.exe"
++  '';
++
++  meta = with lib; {
++    description = "A package manager for the .NET platform";
++    homepage = "https://www.mono-project.com/";
++    longDescription = ''
++      NuGet is the package manager for the .NET platform.
++      This derivation bundles the Mono NuGet CLI, which is mostly used by
++      older projects based on .NET Framework.
++
++      Newer .NET projects can use the dotnet CLI, which has most of this
++      packages functionality built-in.
++    '';
++    # https://learn.microsoft.com/en-us/nuget/resources/nuget-faq#what-is-the-license-for-nuget-exe-
++    license = licenses.mit;
++    sourceProvenance = [ sourceTypes.binaryBytecode ];
++    maintainers = [ maintainers.mdarocha ];
++    platforms = [ "x86_64-linux" ];
++  };
++})
+diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
+index 661603b2ba1f..89fba136259e 100644
+--- a/pkgs/top-level/dotnet-packages.nix
++++ b/pkgs/top-level/dotnet-packages.nix
+@@ -10,12 +10,14 @@
+ , mono
+ , overrides ? {}
+ , boogie
++, nuget
+ }:
+ 
+ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+   # ALIASES FOR MOVED PACKAGES
+ 
+   Boogie = boogie;
++  Nuget = nuget;
+ 
+   # BINARY PACKAGES
+ 
+@@ -168,27 +170,6 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+     outputFiles = [ "*" ];
+   };
+ 
+-  Nuget = buildDotnetPackage rec {
+-    pname = "Nuget";
+-    version = "6.3.1.1";
+-
+-    src = fetchFromGitHub {
+-      owner = "mono";
+-      repo = "linux-packaging-nuget";
+-      rev = "upstream/${version}.bin";
+-      sha256 = "sha256-D7F4B23HK5ElY68PYKVDsyi8OF0DLqqUqQzj5CpMfkc=";
+-    };
+-
+-    # configurePhase breaks the binary and results in
+-    # `File does not contain a valid CIL image.`
+-    dontConfigure = true;
+-    dontBuild = true;
+-    dontPlacateNuget = true;
+-
+-    outputFiles = [ "*" ];
+-    exeFiles = [ "nuget.exe" ];
+-  };
+-
+   Paket = fetchNuGet {
+     pname = "Paket";
+     version = "5.179.1";
