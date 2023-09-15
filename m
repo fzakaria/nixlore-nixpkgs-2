@@ -1,49 +1,17 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegraf: 1.27.4 -> 1.28.1
-Date: Fri, 15 Sep 2023 07:41:10 +0000
-Message-ID: <255242.patch.277c43c7fcfe@nixpkgs.nixlore.dev>
-In-Reply-To: <255242@nixpkgs.nixlore.dev>
-References: <255242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tea: migrate to by-name
+Date: Fri, 15 Sep 2023 07:44:16 +0000
+Message-ID: <255236.c1720826870@nixpkgs.nixlore.dev>
+In-Reply-To: <255236@nixpkgs.nixlore.dev>
+References: <255236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255242/commits/277c43c7fcfece9dc592cc8c82e78efe80016bd0
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255236#issuecomment-1720826870
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/influxdata/telegraf/compare/v1.27.4...v1.28.1
+> @Artturin thanks. I was a touch eager and was notified about this in another one of my PRs. I am holding off on any new PRs. Sorry for the noise.
 
-Changelog: https://github.com/influxdata/telegraf/blob/v1.28.1/CHANGELOG.md
----
- pkgs/servers/monitoring/telegraf/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
-index cfd723620cf9..52605250cff6 100644
---- a/pkgs/servers/monitoring/telegraf/default.nix
-+++ b/pkgs/servers/monitoring/telegraf/default.nix
-@@ -8,9 +8,7 @@
- 
- buildGoModule rec {
-   pname = "telegraf";
--  version = "1.27.4";
--
--  excludedPackages = "test";
-+  version = "1.28.1";
- 
-   subPackages = [ "cmd/telegraf" ];
- 
-@@ -18,10 +16,10 @@ buildGoModule rec {
-     owner = "influxdata";
-     repo = "telegraf";
-     rev = "v${version}";
--    hash = "sha256-HcNqvl8wWMMefrRl7cXgfE22+dzebhVmo7vKf0nEIyk=";
-+    hash = "sha256-ag5Hk/LAHS2XDZ0MUAycLfDLr9awMl3T+5NoQGUIl/w=";
-   };
- 
--  vendorHash = "sha256-z1HNOVsSdA5bf0iZcAhbXgv/IaFpHjfoe7rqMtmscQM=";
-+  vendorHash = "sha256-3hmYyUDlBPEcoM/1MhH6yoH/Kb21rITrAzy7APQpLqI=";
-   proxyVendor = true;
- 
-   ldflags = [
+If you'd like to help then you can do removals of darwin inherits in all-packages.nix, then more packages will be migrated automatically. One PR and commit will be ok.
