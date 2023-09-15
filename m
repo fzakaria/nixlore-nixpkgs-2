@@ -1,15 +1,15 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] jetbrains-rust-rover: init at 232.9921.46(EAP)
-Date: Fri, 15 Sep 2023 18:42:34 +0000
-Message-ID: <255283.c1721696370@nixpkgs.nixlore.dev>
-In-Reply-To: <255283@nixpkgs.nixlore.dev>
-References: <255283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel: fix cross-compilation
+Date: Fri, 15 Sep 2023 18:44:25 +0000
+Message-ID: <255331.c1721698723@nixpkgs.nixlore.dev>
+In-Reply-To: <255331@nixpkgs.nixlore.dev>
+References: <255331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255283#issuecomment-1721696370
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255331#issuecomment-1721698723
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The script automatically puts the update in its own commit, and calls the plugin update script
+Thanks!
