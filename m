@@ -1,15 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc12, gcc13: always mangle __FILE__ into invalid store path
-Date: Fri, 15 Sep 2023 06:26:41 +0000
-Message-ID: <255192.c1720744270@nixpkgs.nixlore.dev>
-In-Reply-To: <255192@nixpkgs.nixlore.dev>
-References: <255192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trufflehog: 3.54.4 -> 3.56.0
+Date: Fri, 15 Sep 2023 06:26:44 +0000
+Message-ID: <255233.c1720744314@nixpkgs.nixlore.dev>
+In-Reply-To: <255233@nixpkgs.nixlore.dev>
+References: <255233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255192#issuecomment-1720744270
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255233#issuecomment-1720744314
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems like a pretty safe change to me and will reduce closure size in (presumably) all sorts of places. My bash-foo is not up to speed, so I'll leave that to others.
+Result of `nixpkgs-review pr 255233` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- trufflehog
