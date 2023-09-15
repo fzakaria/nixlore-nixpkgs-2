@@ -1,15 +1,22 @@
-From: "Followin" <Followin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] jetbrains-rust-rover: init at 232.9921.46(EAP)
-Date: Fri, 15 Sep 2023 20:25:33 +0000
-Message-ID: <255283.c1721827179@nixpkgs.nixlore.dev>
-In-Reply-To: <255283@nixpkgs.nixlore.dev>
-References: <255283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-firestore: 2.11.1 -> 2.12.0
+Date: Fri, 15 Sep 2023 20:27:15 +0000
+Message-ID: <255327.c1721828761@nixpkgs.nixlore.dev>
+In-Reply-To: <255327@nixpkgs.nixlore.dev>
+References: <255327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255283#issuecomment-1721827179
-X-GitHub-Login: Followin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255327#issuecomment-1721828761
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup, found the way to run the required tests and changed patching of the whole plugins folder to patching the linker of required rust plugin shipped with the RustRover. It works and tests pass but I'm not sure it's the way to go about it though...
+Result of `nixpkgs-review pr 255327` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.google-cloud-firestore
+- python310Packages.google-cloud-firestore.dist
+- python311Packages.google-cloud-firestore
+- python311Packages.google-cloud-firestore.dist
