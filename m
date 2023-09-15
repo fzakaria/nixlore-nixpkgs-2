@@ -1,22 +1,24 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bigeye-cli: init at 0.3.42
-Date: Fri, 15 Sep 2023 19:46:33 +0000
-Message-ID: <255043.r1629613752@nixpkgs.nixlore.dev>
+Date: Fri, 15 Sep 2023 19:47:46 +0000
+Message-ID: <255043.c1721761681@nixpkgs.nixlore.dev>
 In-Reply-To: <255043@nixpkgs.nixlore.dev>
 References: <255043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255043#pullrequestreview-1629613752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255043#issuecomment-1721761681
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> > I assume bigeye-cli is incompatible with pydantic-yaml v1. You can use `packageOverrides` to use v0.
+> 
+> Tried it still getting same error:
+> 
+> ```
+>     from pydantic_yaml import YamlModelMixin
+> ImportError: cannot import name 'YamlModelMixin' from 'pydantic_yaml' (/nix/store/phm85h1ypm3fsz1zlrm0imhzvb56gbbl-python3.10-pydantic-yaml-0.8.1/lib/python3.10/site-packages/pydantic_yaml/__init__.py)
+> ```
 
-You have to use
-```
-python3.override {
-  packageOverrides = ...
-}
-```
+I don't know why. Might be worth asking upstream.
