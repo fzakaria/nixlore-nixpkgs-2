@@ -1,16 +1,22 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/system-path: Drop default Perl package
-Date: Fri, 15 Sep 2023 16:16:53 +0000
-Message-ID: <254942.c1721534204@nixpkgs.nixlore.dev>
-In-Reply-To: <254942@nixpkgs.nixlore.dev>
-References: <254942@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
+Date: Fri, 15 Sep 2023 16:34:33 +0000
+Message-ID: <254798.c1721555402@nixpkgs.nixlore.dev>
+In-Reply-To: <254798@nixpkgs.nixlore.dev>
+References: <254798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254942#issuecomment-1721534204
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1721555402
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using `nixos-generate-config` is a bit difficult imo… This would mean that existing systems would lose their installed nanos. We could bind that to the state version but I'd rather have this feature fully removed instead rahter than disabling it conditionally.
-Does anyone disagree with dropping the entire functionality, adding nano to the `nixos-generate-config`, and putting the now removed packages as the first bullet point in the changelog under breaking changes?
+I've ran a grep on ~200K Nix store paths from a full Hydra evaluation - here are the results: https://gist.github.com/delroth/a49ce318c4a2c28ec3d7c8bc4adb9b61
+
+Let's start categorizing that a bit and translating it into trackable tasks :) I've already listed all the SkiaSharp dependents. A few other categories I see:
+- CEF users
+- Vendored Electron users
+- Qt libs
+- Flutter
+- Go binaries (e.g. mautrix-whatsapp, but not sure what package the dep is coming from)
