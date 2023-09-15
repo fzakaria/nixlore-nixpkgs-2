@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.rns: 0.5.7 -> 0.5.8
-Date: Fri, 15 Sep 2023 10:32:32 +0000
-Message-ID: <255244.merged.1694773952@nixpkgs.nixlore.dev>
-In-Reply-To: <255244@nixpkgs.nixlore.dev>
-References: <255244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frr 8.5.1 -> 8.5.3
+Date: Fri, 15 Sep 2023 10:37:29 +0000
+Message-ID: <255261.c1721055078@nixpkgs.nixlore.dev>
+In-Reply-To: <255261@nixpkgs.nixlore.dev>
+References: <255261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255244
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255261#issuecomment-1721055078
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 573c1bf3516970ac0bfc75c453eb516fbc1bccf8.
+@kirillrdy master got some updates to frr in the meantime. I targeted master already with: #255250. So I think a backport label is of no use there. Can you give me some hint, which branch to target directly for a fix in an older nixos version, when no direct backport is useful?
