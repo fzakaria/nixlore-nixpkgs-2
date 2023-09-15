@@ -1,15 +1,15 @@
-From: "kototama" <kototama@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fish: fix completion generation for non-derivation packages
-Date: Wed, 13 Sep 2023 14:25:04 +0000
-Message-ID: <176886.c1717739702@nixpkgs.nixlore.dev>
-In-Reply-To: <176886@nixpkgs.nixlore.dev>
-References: <176886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: cargo: Use rustc and cargo built on Build for cross-compiling
+Date: Fri, 15 Sep 2023 00:03:19 +0000
+Message-ID: <176694.c1720304930@nixpkgs.nixlore.dev>
+In-Reply-To: <176694@nixpkgs.nixlore.dev>
+References: <176694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176886#issuecomment-1717739702
-X-GitHub-Login: kototama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176694#issuecomment-1720304930
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we get this merged?
+This doesn't appear to have fixed the linked issue, see https://github.com/NixOS/nixpkgs/issues/207435#issuecomment-1720304196. Ping @winterqt
