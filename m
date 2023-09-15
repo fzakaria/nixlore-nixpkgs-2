@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add khaneliman (unblock evaluation)
-Date: Fri, 15 Sep 2023 17:21:56 +0000
-Message-ID: <255328.merged.1694798516@nixpkgs.nixlore.dev>
-In-Reply-To: <255328@nixpkgs.nixlore.dev>
-References: <255328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-anywhere: init at 1.0.0
+Date: Fri, 15 Sep 2023 17:25:14 +0000
+Message-ID: <255182.rc1327593178@nixpkgs.nixlore.dev>
+In-Reply-To: <255182.rc1327252061@nixpkgs.nixlore.dev>
+References: <255182@nixpkgs.nixlore.dev> <255182.rc1327252061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255328
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255182#discussion_r1327593178
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as aaa11e7987f8c9c82a04654a910e86cfe9173808.
+> diff --git a/pkgs/by-name/ni/nixos-anywhere/package.nix b/pkgs/by-name/ni/nixos-anywhere/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Install nixos everywhere via ssh";
+> +    homepage = "https://github.com/numtide/nixos-anywhere";
+> +    license = licenses.mit;
+> +    platforms = platforms.all;
+> +    maintainers = teams.numtide.members;
+
+Done.
