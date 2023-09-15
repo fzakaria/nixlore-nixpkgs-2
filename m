@@ -1,27 +1,31 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "penguincoder" <penguincoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmw: 0.47.0 -> 0.48.0
-Date: Thu, 14 Sep 2023 21:15:20 +0000
-Message-ID: <245433.rc1326524058@nixpkgs.nixlore.dev>
-In-Reply-To: <245433.rc1278591509@nixpkgs.nixlore.dev>
-References: <245433@nixpkgs.nixlore.dev> <245433.rc1278591509@nixpkgs.nixlore.dev>
+Subject: Re: hugo on darwin can't download modules with openssl error, STORE routines::unregistered scheme
+Date: Fri, 15 Sep 2023 15:24:06 +0000
+Message-ID: <245185.c1721460075@nixpkgs.nixlore.dev>
+In-Reply-To: <245185@nixpkgs.nixlore.dev>
+References: <245185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245433#discussion_r1326524058
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245185#issuecomment-1721460075
+X-GitHub-Login: penguincoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/openmw/default.nix b/pkgs/games/openmw/default.nix
-> @@ -18,37 +18,14 @@
-> [...]
-> -      patches = [
-> -        (fetchpatch {
-> -          # For Darwin, OSG doesn't build some plugins as they're redundant with QuickTime.
-> -          # OpenMW doesn't like this, and expects them to be there. Apply their patch for it.
-> -          name = "darwin-osg-plugins-fix.patch";
-> -          url = "https://gitlab.com/OpenMW/openmw-dep/-/raw/0abe3c9c3858211028d881d7706813d606335f72/macos/osg.patch";
-> -          sha256 = "sha256-/CLRZofZHot8juH78VG1/qhTHPhy5DoPMN+oH8hC58U=";
-> -        })
+Hello! Thanks for doing some great digging here.
 
-Alrighty then. I added it back and shortened the comment.
+I have recently run into this error, and it was baffling me a bit, so I think it would be helpful to document the major pieces of evidence if it helps solve the problem.
+
+* I'm using this on mac
+* I don't have a `system` profile
+* I have a `default` and `per-user/$(whoami)` profile
+* I am not (yet) using `nix-darwin` (I'm new, I'll get there)
+* I _do_ have `/nix/var/nix/profiles/default/etc/ssl/certs/ca-bundle.crt`
+* `$NIX_SSL_CERT_FILE` is set to `/nix/var/nix/profiles/default/etc/ssl/certs/ca-bundle.crt`
+* I _do *not*_ have `/etc/ssl/certs/ca-certificates.crt`
+* I was using `node2nix` to generate a derivation for a private project
+* `git` could download from `https://registry.npmjs.org`
+* `git` failed with a similar issue when faced with `https://github.com` source
+* adding `pkgs.cacert` to the derivation that ran `node2nix` seems to resolve the issue
+
+I'm not sure why `registry.npmjs.org` worked when `github.com` did not, but anyone else runs into this issue, try adding `cacert` to the `nativeBuildInputs` in the derivation.
