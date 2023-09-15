@@ -1,29 +1,18 @@
-From: "abscondment" <abscondment@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kustomize_4: init at 4.5.7
-Date: Fri, 15 Sep 2023 22:50:29 +0000
-Message-ID: <255225.rc1327845668@nixpkgs.nixlore.dev>
-In-Reply-To: <255225.rc1327842824@nixpkgs.nixlore.dev>
-References: <255225@nixpkgs.nixlore.dev> <255225.rc1327842824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.debugpy: 1.6.7.post1 -> 1.8.0
+Date: Fri, 15 Sep 2023 22:54:54 +0000
+Message-ID: <255379.c1721976767@nixpkgs.nixlore.dev>
+In-Reply-To: <255379@nixpkgs.nixlore.dev>
+References: <255379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255225#discussion_r1327845668
-X-GitHub-Login: abscondment
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255379#issuecomment-1721976767
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/kustomize/4.nix b/pkgs/development/tools/kustomize/4.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  ldflags = let t = "sigs.k8s.io/kustomize/api/provenance"; in
-> +    [
-> +      "-s"
-> +      "-X ${t}.version=${version}"
-> +      "-X ${t}.gitCommit=${rev}"
-> +    ];
-> +
-> +  src = fetchFromGitHub {
+Couldn't build old 1.6.7.post1 version, since it doesn't support python 3.11, so I tried to bump it to 1.8.0 which supports it.
 
-I'm happy to rearrange it; I just started with the way `3.nix` and `default.nix` do things.
-
-Should I reorder all three files?
+While building the package, tests failed with the error message `[gw1] node down: Not properly terminated`.
+I saw this error message on debugpy's previous CI builds too, but their 1.8.0 CI passed. I'd appriciate any help with debugging this :)
