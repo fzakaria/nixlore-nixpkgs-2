@@ -1,21 +1,33 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gamescope: 3.12.3 -> 3.12.5
-Date: Fri, 15 Sep 2023 17:31:47 +0000
-Message-ID: <255293.c1721620073@nixpkgs.nixlore.dev>
-In-Reply-To: <255293@nixpkgs.nixlore.dev>
-References: <255293@nixpkgs.nixlore.dev>
+Subject: Re: libcuda.so: driver mismatch on nixos-rebuild switch
+Date: Fri, 15 Sep 2023 17:32:26 +0000
+Message-ID: <255070.c1721620759@nixpkgs.nixlore.dev>
+In-Reply-To: <255070@nixpkgs.nixlore.dev>
+References: <255070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255293#issuecomment-1721620073
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255070#issuecomment-1721620759
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> TL;DR; `XDG_DATA_DIRS`
+> But do we need to load `libnvidia-vulkan*` from "boot"?
 
-Ah, thanks, so that's how. I see now that any `systemPackage` with vulkan layers gets merged into `/run/current-system/sw/share/vulkan/implicit_layer.d`.
+Yup same issue as `libcuda`, almost all driver libraries will crash if the kernel module doesn't match.
 
->  I guess we could put it into lib?
+```console
+❯ find -L /run/opengl-driver/lib -name "lib*535*" -exec fgrep "API mismatch" {} +
+/nix/store/8mzvz6kk57p9aqdk72pq1adsl38bkzi6-gnugrep-3.7/bin/grep: /run/opengl-driver/lib/libcuda.so.535.86.05: binary file matches
+/nix/store/8mzvz6kk57p9aqdk72pq1adsl38bkzi6-gnugrep-3.7/bin/grep: /run/opengl-driver/lib/libnvcuvid.so.535.86.05: binary file matches
+/nix/store/8mzvz6kk57p9aqdk72pq1adsl38bkzi6-gnugrep-3.7/bin/grep: /run/opengl-driver/lib/libnvidia-allocator.so.535.86.05: binary file matches
+/nix/store/8mzvz6kk57p9aqdk72pq1adsl38bkzi6-gnugrep-3.7/bin/grep: /run/opengl-driver/lib/libnvidia-cfg.so.535.86.05: binary file matches
+/nix/store/8mzvz6kk57p9aqdk72pq1adsl38bkzi6-gnugrep-3.7/bin/grep: /run/opengl-driver/lib/libnvidia-eglcore.so.535.86.05: binary file matches
+/nix/store/8mzvz6kk57p9aqdk72pq1adsl38bkzi6-gnugrep-3.7/bin/grep: /run/opengl-driver/lib/libnvidia-glcore.so.535.86.05: binary file matches
+/nix/store/8mzvz6kk57p9aqdk72pq1adsl38bkzi6-gnugrep-3.7/bin/grep: /run/opengl-driver/lib/libnvidia-glsi.so.535.86.05: binary file matches
+/nix/store/8mzvz6kk57p9aqdk72pq1adsl38bkzi6-gnugrep-3.7/bin/grep: /run/opengl-driver/lib/libnvidia-ml.so.535.86.05: binary file matches
+/nix/store/8mzvz6kk57p9aqdk72pq1adsl38bkzi6-gnugrep-3.7/bin/grep: /run/opengl-driver/lib/libnvidia-opencl.so.535.86.05: binary file matches
+/nix/store/8mzvz6kk57p9aqdk72pq1adsl38bkzi6-gnugrep-3.7/bin/grep: /run/opengl-driver/lib/vdpau/libvdpau_nvidia.so.535.86.05: binary file matches
+```
 
-LGTM. And in another PR we can discuss how to add it to `programs.gamescope`. It could be `systemPackages`, could be appending to `programs.gamescope.env`, etc.
+the nvidia vulkan driver is actually `lib(GLX|EGL)_nvidia` which depend on `libnvidia-e?glcore`.
