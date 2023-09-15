@@ -1,59 +1,51 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.bubop: init at 0.1.12
-Date: Fri, 15 Sep 2023 21:05:10 +0000
-Message-ID: <255361.patch.1a88442d4a62@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.item-synchronizer: init at 1.1.5
+Date: Fri, 15 Sep 2023 21:05:11 +0000
+Message-ID: <255361.patch.7b6853a779a1@nixpkgs.nixlore.dev>
 In-Reply-To: <255361@nixpkgs.nixlore.dev>
 References: <255361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255361/commits/1a88442d4a62c90601a726f3b393de2901a02d9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255361/commits/7b6853a779a1601f66ae5948c203f1f466b23449
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bubop is a set of helper libraries for Bergercookie's program ecosystem
-which we will introduce later.
 ---
- .../python-modules/bubop/default.nix          | 52 +++++++++++++++++++
+ .../item-synchronizer/default.nix             | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/bubop/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/item-synchronizer/default.nix
 
-diff --git a/pkgs/development/python-modules/bubop/default.nix b/pkgs/development/python-modules/bubop/default.nix
+diff --git a/pkgs/development/python-modules/item-synchronizer/default.nix b/pkgs/development/python-modules/item-synchronizer/default.nix
 new file mode 100644
-index 000000000000..72c9737ce7b5
+index 000000000000..2f568499eb08
 --- /dev/null
-+++ b/pkgs/development/python-modules/bubop/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/item-synchronizer/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, poetry-core
-+, loguru
-+, python-dateutil
-+, pyyaml
-+, tqdm
-+, click
++, bidict
++, bubop
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "bubop";
-+  version = "0.1.12";
++  pname = "item-synchronizer";
++  version = "1.1.5";
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
 +    owner = "bergercookie";
-+    repo = "bubop";
++    repo = "item_synchronizer";
 +    rev = "v${version}";
-+    hash = "sha256-p4Mv73oX5bsYKby7l0nGon89KyAMIUhDAEKSTNB++Cw=";
++    hash = "sha256-+mviKtCLlJhYV576Q07kcFJvtls5qohKSrqZtBqE/s4=";
 +  };
 +
 +  postPatch = ''
-+    # Those versions seems to work with `bubop`.
-+    substituteInPlace pyproject.toml \
-+    --replace-fail 'loguru = "^0.5.3"' 'loguru = "^0.7"' \
-+    --replace-fail 'PyYAML = "~5.3.1"' 'PyYAML = "^6.0"'
++    substituteInPlace pyproject.toml --replace-fail 'bidict = "^0.21.4"' 'bidict = "^0.23"'
 +  '';
 +
 +  nativeBuildInputs = [
@@ -61,33 +53,30 @@ index 000000000000..72c9737ce7b5
 +  ];
 +
 +  propagatedBuildInputs = [
-+    loguru
-+    python-dateutil
-+    pyyaml
-+    tqdm
-+    click
++    bidict
++    bubop
 +  ];
 +
-+  pythonImportsCheck = [ "bubop" ];
++  pythonImportsCheck = [ "item_synchronizer" ];
 +
 +  meta = with lib; {
-+    description = "Bergercookie's Useful Bits Of Python; helper libraries for Bergercookie's programs";
-+    homepage = "https://github.com/bergercookie/bubop";
-+    changelog = "https://github.com/bergercookie/bubop/blob/${src.rev}/CHANGELOG.md";
++    description = "";
++    homepage = "https://github.com/bergercookie/item_synchronizer";
++    changelog = "https://github.com/bergercookie/item_synchronizer/blob/${src.rev}/CHANGELOG.md";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ raitobezarius ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 35c32ede2af1..de04a14fb837 100644
+index de04a14fb837..ddbcb5857f66 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1772,6 +1772,8 @@ self: super: with self; {
+@@ -5874,6 +5874,8 @@ self: super: with self; {
  
-   btsocket = callPackage ../development/python-modules/btsocket { };
+   itanium-demangler = callPackage ../development/python-modules/itanium-demangler { };
  
-+  bubop = callPackage ../development/python-modules/bubop { };
++  item-synchronizer = callPackage ../development/python-modules/item-synchronizer { };
 +
-   bucketstore = callPackage ../development/python-modules/bucketstore { };
+   itemadapter = callPackage ../development/python-modules/itemadapter { };
  
-   bugsnag = callPackage ../development/python-modules/bugsnag { };
+   itemdb = callPackage ../development/python-modules/itemdb { };
