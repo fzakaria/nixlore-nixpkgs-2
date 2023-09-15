@@ -1,36 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] freetype: 2.13.1 -> 2.13.2
+Subject: [PATCH 1/1] coreboot-toolchain: Unpin gnat
 Date: Fri, 15 Sep 2023 20:06:31 +0000
-Message-ID: <255351.patch.96d0f76cd5f5@nixpkgs.nixlore.dev>
-In-Reply-To: <255351@nixpkgs.nixlore.dev>
-References: <255351@nixpkgs.nixlore.dev>
+Message-ID: <255352.patch.f52c368f1700@nixpkgs.nixlore.dev>
+In-Reply-To: <255352@nixpkgs.nixlore.dev>
+References: <255352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255351/commits/96d0f76cd5f5fb331aa462a33f19ded41aa5f401
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255352/commits/f52c368f1700c810e16c5d918e09a87559c15509
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Gnat11 is currently broken, but I cannot find anywhere in coreboot's
+build instructions that gnat should be pinned at 11, so switch the
+toolchain from using gnat11 to gnat, which is currently version 12.
 ---
- pkgs/development/libraries/freetype/default.nix | 4 ++--
+ pkgs/development/tools/misc/coreboot-toolchain/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/freetype/default.nix b/pkgs/development/libraries/freetype/default.nix
-index 6e6989d9304e..71c1394104a3 100644
---- a/pkgs/development/libraries/freetype/default.nix
-+++ b/pkgs/development/libraries/freetype/default.nix
-@@ -28,11 +28,11 @@
+diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
+index 66eff5e2427c..6591651ee65b 100644
+--- a/pkgs/development/tools/misc/coreboot-toolchain/default.nix
++++ b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
+@@ -8,7 +8,7 @@ let
+     , flex
+     , getopt
+     , git
+-    , gnat11
++    , gnat
+     , gcc
+     , lib
+     , perl
+@@ -35,7 +35,7 @@ let
+       };
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freetype";
--  version = "2.13.1";
-+  version = "2.13.2";
+       nativeBuildInputs = [ bison curl git perl ];
+-      buildInputs = [ flex zlib (if withAda then gnat11 else gcc) ];
++      buildInputs = [ flex zlib (if withAda then gnat else gcc) ];
  
-   src = let inherit (finalAttrs) pname version; in fetchurl {
-     url = "mirror://savannah/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-6mfjsBmxEE0WZ6onT13DB9jL1gazmbwy3zCKd/GlZL8=";
-+    sha256 = "sha256-EpkcTlXFBt1/m3ZZM+Yv0r4uBtQhUF15UKEy5PG7SE0=";
-   };
- 
-   propagatedBuildInputs = [ zlib bzip2 brotli libpng ]; # needed when linking against freetype
+       enableParallelBuilding = true;
+       dontConfigure = true;
