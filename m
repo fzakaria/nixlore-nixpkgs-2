@@ -1,134 +1,38 @@
-From: "mdarocha" <git@mdarocha.pl>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] boogie: 2.15.7 -> 3.0.4 Also add install check to verify all dependencies (ie. z3) work
-Date: Fri, 15 Sep 2023 22:49:37 +0000
-Message-ID: <255378.patch.7006d97373cb@nixpkgs.nixlore.dev>
-In-Reply-To: <255378@nixpkgs.nixlore.dev>
-References: <255378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.debugpy: 1.6.7.post1 -> 1.8.0
+Date: Fri, 15 Sep 2023 22:50:18 +0000
+Message-ID: <255379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255378/commits/7006d97373cbaf64e522dd2673c6c2220ebf81a9
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255379
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/boogie/install-check-file.bpl | 61 +++++++++++++++++++
- pkgs/by-name/bo/boogie/package.nix            | 18 ++++--
- 2 files changed, 74 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/by-name/bo/boogie/install-check-file.bpl
+## Description of changes
 
-diff --git a/pkgs/by-name/bo/boogie/install-check-file.bpl b/pkgs/by-name/bo/boogie/install-check-file.bpl
-new file mode 100644
-index 000000000000..8548c612d06e
---- /dev/null
-+++ b/pkgs/by-name/bo/boogie/install-check-file.bpl
-@@ -0,0 +1,61 @@
-+// RUN: %parallel-boogie "%s" > "%t"
-+// RUN: %diff "%s.expect" "%t"
-+type X;
-+
-+function {:builtin "MapAdd"} mapadd([X]int, [X]int) : [X]int;
-+function {:builtin "MapSub"} mapsub([X]int, [X]int) : [X]int;
-+function {:builtin "MapMul"} mapmul([X]int, [X]int) : [X]int;
-+function {:builtin "MapDiv"} mapdiv([X]int, [X]int) : [X]int;
-+function {:builtin "MapMod"} mapmod([X]int, [X]int) : [X]int;
-+function {:builtin "MapConst"} mapconstint(int) : [X]int;
-+function {:builtin "MapConst"} mapconstbool(bool) : [X]bool;
-+function {:builtin "MapAnd"} mapand([X]bool, [X]bool) : [X]bool;
-+function {:builtin "MapOr"} mapor([X]bool, [X]bool) : [X]bool;
-+function {:builtin "MapNot"} mapnot([X]bool) : [X]bool;
-+function {:builtin "MapIte"} mapiteint([X]bool, [X]int, [X]int) : [X]int;
-+function {:builtin "MapIte"} mapitebool([X]bool, [X]bool, [X]bool) : [X]bool;
-+function {:builtin "MapLe"} maple([X]int, [X]int) : [X]bool;
-+function {:builtin "MapLt"} maplt([X]int, [X]int) : [X]bool;
-+function {:builtin "MapGe"} mapge([X]int, [X]int) : [X]bool;
-+function {:builtin "MapGt"} mapgt([X]int, [X]int) : [X]bool;
-+function {:builtin "MapEq"} mapeq([X]int, [X]int) : [X]bool;
-+function {:builtin "MapIff"} mapiff([X]bool, [X]bool) : [X]bool;
-+function {:builtin "MapImp"} mapimp([X]bool, [X]bool) : [X]bool;
-+
-+
-+
-+const FF: [X]bool;
-+axiom FF == mapconstbool(false);
-+
-+const TT: [X]bool;
-+axiom TT == mapconstbool(true);
-+
-+const MultisetEmpty: [X]int;
-+axiom MultisetEmpty == mapconstint(0);
-+
-+function {:inline} MultisetSingleton(x: X) : [X]int
-+{
-+  MultisetEmpty[x := 1]
-+}
-+
-+function {:inline} MultisetPlus(a: [X]int, b: [X]int) : [X]int
-+{
-+  mapadd(a, b)
-+}
-+
-+function {:inline} MultisetMinus(a: [X]int, b: [X]int)  : [X]int
-+{
-+  mapiteint(mapgt(a, b), mapsub(a, b), mapconstint(0))
-+}
-+
-+procedure foo() {
-+  var x: X;
-+
-+  assert FF != TT;
-+  assert mapnot(FF) == TT;
-+
-+  assert MultisetSingleton(x) != MultisetEmpty;
-+  assert MultisetPlus(MultisetEmpty, MultisetSingleton(x)) == MultisetSingleton(x);
-+  assert MultisetMinus(MultisetPlus(MultisetEmpty, MultisetSingleton(x)), MultisetSingleton(x)) == MultisetEmpty;
-+  assert MultisetMinus(MultisetEmpty, MultisetSingleton(x)) == MultisetEmpty;
-+}
-diff --git a/pkgs/by-name/bo/boogie/package.nix b/pkgs/by-name/bo/boogie/package.nix
-index 8f15c0631256..44811a33b637 100644
---- a/pkgs/by-name/bo/boogie/package.nix
-+++ b/pkgs/by-name/bo/boogie/package.nix
-@@ -2,22 +2,25 @@
- 
- buildDotnetModule rec {
-   pname = "Boogie";
--  version = "2.15.7";
-+  version = "3.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "boogie-org";
-     repo = "boogie";
-     rev = "v${version}";
--    sha256 = "16kdvkbx2zwj7m43cra12vhczbpj23wyrdnj0ygxf7np7c2aassp";
-+    sha256 = "sha256-yebThnIOpZ5crYsSZtbDj8Gn6DznTNJ4T/TsFR3gWvs=";
-   };
- 
-   projectFile = [ "Source/Boogie.sln" ];
-   nugetDeps = ./deps.nix;
- 
--  postInstall = ''
--      mkdir -pv "$out/lib/dotnet/${pname}"
--      ln -sv "${z3}/bin/z3" "$out/lib/dotnet/${pname}/z3.exe"
-+  executables = [ "BoogieDriver" ];
-+
-+  makeWrapperArgs = [
-+    "--prefix PATH : ${z3}/bin"
-+  ];
- 
-+  postInstall = ''
-       # so that this derivation can be used as a vim plugin to install syntax highlighting
-       vimdir=$out/share/vim-plugins/boogie
-       install -Dt $vimdir/syntax/ Util/vim/syntax/boogie.vim
-@@ -32,6 +35,11 @@ buildDotnetModule rec {
-       rm -f $out/bin/{Microsoft,NUnit3,System}.* "$out/bin"/*Tests
-   '';
- 
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    $out/bin/boogie ${./install-check-file.bpl}
-+  '';
-+
-   meta = with lib; {
-     description = "An intermediate verification language";
-     homepage = "https://github.com/boogie-org/boogie";
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255379
+base-commit: 16d09b1d22ec7c2c24972a6da8939f1278b5530c
