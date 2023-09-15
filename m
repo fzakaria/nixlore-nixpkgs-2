@@ -1,27 +1,44 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "0y2k" <0y2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {nickel,nls}: 1.1.1 -> 1.2.1
-Date: Fri, 15 Sep 2023 11:45:09 +0000
-Message-ID: <255266.rc1327176607@nixpkgs.nixlore.dev>
-In-Reply-To: <255266.rc1327135413@nixpkgs.nixlore.dev>
-References: <255266@nixpkgs.nixlore.dev> <255266.rc1327135413@nixpkgs.nixlore.dev>
+Subject: Build failure: uim
+Date: Fri, 15 Sep 2023 11:46:10 +0000
+Message-ID: <255277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255266#discussion_r1327176607
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255277
+X-GitHub-Login: 0y2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/nickel/default.nix b/pkgs/development/interpreters/nickel/default.nix
-> @@ -8,26 +8,33 @@
-> [...]
->      rev = "refs/tags/${version}";
-> -    hash = "sha256-bG0vNfKQpFQHDBfokvTpfXgVmKg6u/BcIz139pLwwsE=";
-> +    hash = "sha256-iHHZ2CXle8edJoJDIOMrUNucTdhyNZpSKfAPUmnt6eI=";
->    };
->  
-> -  cargoHash = "sha256-qPKAozFXv94wgY99ugjsSuaN92SXZGgZwI2+7UlerHQ=";
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
+### Steps To Reproduce
 
-When using `cargoHash` it'll use the `Cargo.lock` found in `src`. Was there a reason you replaced that with a local copy of `Cargo.lock`? Usually it's only needed when `Cargo.lock` is missing from the source or if it's broken/incompatible for some reason.
+Steps to reproduce the behavior:
+1. build uim
+
+### Build log
+```
+qtPreHook
+Error: wrapQtAppsHook is not used, and dontWrapQtApps is not set.
+```
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.128, NixOS, 23.11 (Tapir), 23.11pre520855.3e52e76b70d5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/255277
