@@ -1,40 +1,51 @@
-From: "spacefault" <spacefault@users.noreply.github.com>
+From: "spacefault" <74156492+spacefault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osu-lazer-bin: 2023.815.0 -> 2023.914.0
-Date: Fri, 15 Sep 2023 09:16:45 +0000
-Message-ID: <255258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osu-lazer-bin: 2023.815.0 -> 2023.914.0
+Date: Fri, 15 Sep 2023 09:16:46 +0000
+Message-ID: <255258.patch.5ace194d5de9@nixpkgs.nixlore.dev>
+In-Reply-To: <255258@nixpkgs.nixlore.dev>
+References: <255258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255258/commits/5ace194d5de989e86e38ebc12923c3d6f77acf2f
 X-GitHub-Login: spacefault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit upgrades the osu-lazer-bin package from version 2023.815.0 to 2023.914.0. The release notes for this upgrade can be viewed here: https://github.com/ppy/osu/releases/tag/2023.914.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [X] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This commit upgrades the osu-lazer-bin package from version 2023.815.0
+to 2023.914.0. The release notes for this upgrade can be viewed here:
+https://github.com/ppy/osu/releases/tag/2023.914.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255258
-base-commit: f6401f26d06675f1c6ccfd0b5d2f676643dac68e
+ pkgs/games/osu-lazer/bin.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/osu-lazer/bin.nix b/pkgs/games/osu-lazer/bin.nix
+index 0854b3861173..c1c9a61430e0 100644
+--- a/pkgs/games/osu-lazer/bin.nix
++++ b/pkgs/games/osu-lazer/bin.nix
+@@ -7,21 +7,21 @@
+ 
+ let
+   pname = "osu-lazer-bin";
+-  version = "2023.815.0";
++  version = "2023.914.0";
+   name = "${pname}-${version}";
+ 
+   osu-lazer-bin-src = {
+     aarch64-darwin = {
+       url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Apple.Silicon.zip";
+-      sha256 = "sha256-lijX8UOSWZPzQdA+DOPcgKW3PxKFbNtBSUrq903zx7E=";
++      sha256 = "sha256-F+KQmr6XQAwo/QXhRog5bH2pYmP47jBZ5+x/ehD0E3Y=";
+     };
+     x86_64-darwin = {
+       url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Intel.zip";
+-      sha256 = "sha256-XuQ82h/ebo7oWcWq4vUOguh6FUsWO+xFpz7Z++DjkzY=";
++      sha256 = "sha256-gdLL8awOJ29kyabKQ1qRuhIbtUFpVxo3Posg8WjTPJA=";
+     };
+     x86_64-linux = {
+       url = "https://github.com/ppy/osu/releases/download/${version}/osu.AppImage";
+-      sha256 = "sha256-wRWJQQ4rn3A8Dd53gPt62pOtd9KRmYXxuejd8RGOAdw=";
++      sha256 = "sha256-5hrzR1HkWjKpB8JmaOpc+hFg9o4bE+WXMKPBGdMWIFw=";
+     };
+   }.${stdenv.system} or (throw "${pname}-${version}: ${stdenv.system} is unsupported.");
+ 
