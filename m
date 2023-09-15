@@ -1,40 +1,83 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] frr: 8.5.2 -> 9.0.1
-Date: Fri, 15 Sep 2023 08:48:20 +0000
-Message-ID: <255250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] frr: 8.5.2 -> 9.0.1
+Date: Fri, 15 Sep 2023 08:48:21 +0000
+Message-ID: <255250.patch.18a38a140da0@nixpkgs.nixlore.dev>
+In-Reply-To: <255250@nixpkgs.nixlore.dev>
+References: <255250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255250/commits/18a38a140da0916dc39ef73fd519937572638801
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+frr series 9 adds first and foremost:
+- mgmtd: YANG-based daemon for frr configuration
+- reduced memory footprint
 
-Update frr to the most recent version. Neat side effect: includes fix for CVE-2023-38802.
+See: https://frrouting.org/release/9.0/
 
-## Things done
+Furthermore 9.0.1 contains important bug fixes, e.g. for
+CVE-2023-38802.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+See: https://frrouting.org/release/9.0.1/
 
+Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255250
-base-commit: 4ae2ac635d6a2561c32621f44b639168f2c5e6fc
+ pkgs/servers/frr/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/frr/default.nix b/pkgs/servers/frr/default.nix
+index 87fd2064a563..d6d016b5e4be 100644
+--- a/pkgs/servers/frr/default.nix
++++ b/pkgs/servers/frr/default.nix
+@@ -25,6 +25,7 @@
+ , python3
+ , readline
+ , rtrlib
++, protobufc
+ 
+ # tests
+ , nettools
+@@ -47,6 +48,7 @@
+ , rtadvSupport ? true
+ , irdpSupport ? true
+ , routeReplacementSupport ? true
++, mgmtdSupport ? true
+ 
+ # routing daemon options
+ , bgpdSupport ? true
+@@ -83,13 +85,13 @@ lib.warnIf (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform))
+ 
+ stdenv.mkDerivation rec {
+   pname = "frr";
+-  version = "8.5.2";
++  version = "9.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "FRRouting";
+     repo = pname;
+     rev = "${pname}-${version}";
+-    hash = "sha256-xJCaVh/PlV6WRv/JRHO/vzF72E6Ap8/RaqLnkYTnk14=";
++    hash = "sha256-o0AVx7sDRowQz6NpKPQThC8NcGA3QN8xFzfE0k4AIVg=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -114,6 +116,7 @@ stdenv.mkDerivation rec {
+     python3
+     readline
+     rtrlib
++    protobufc
+   ] ++ lib.optionals stdenv.isLinux [
+     libcap
+   ] ++ lib.optionals snmpSupport [
+@@ -149,6 +152,8 @@ stdenv.mkDerivation rec {
+     (lib.strings.enableFeature rtadvSupport "rtadv")
+     (lib.strings.enableFeature irdpSupport "irdp")
+     (lib.strings.enableFeature routeReplacementSupport "rr-semantics")
++    (lib.strings.enableFeature mgmtdSupport "mgmtd")
++
+     # routing protocols
+     (lib.strings.enableFeature bgpdSupport "bgpd")
+     (lib.strings.enableFeature ripdSupport "ripd")
