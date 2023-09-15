@@ -1,77 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mibmo" <mibmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-engineio: 4.6.1 -> 4.7.1
-Date: Fri, 15 Sep 2023 22:06:19 +0000
-Message-ID: <255368.c1721916610@nixpkgs.nixlore.dev>
-In-Reply-To: <255368@nixpkgs.nixlore.dev>
-References: <255368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swhkd: init at 1.2.2
+Date: Fri, 15 Sep 2023 22:09:05 +0000
+Message-ID: <255374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255368#issuecomment-1721916610
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255374
+X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 255368` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  14 packages failed to build:
+Add swhkd package
 
-- gdbgui
-- gdbgui.dist
-- onionshare
-- onionshare-gui
-- onionshare-gui.dist
-- onionshare.dist
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-- python310Packages.flask-socketio
-- python310Packages.flask-socketio.dist
-- python311Packages.flask-socketio
-- python311Packages.flask-socketio.dist
+## Things done
 
-  42 packages built:
+Created pkg then tested by running `swhks &` then creating a test config at `/etc/swhkd/swhkdrc` and running `pkexec swhkd`.
 
-- appdaemon
-- appdaemon.dist
-- home-assistant-component-tests.ambient_station
-- home-assistant-component-tests.control4
-- python310Packages.aioambient
-- python310Packages.aioambient.dist
-- python310Packages.pycontrol4
-- python310Packages.pycontrol4.dist
-- python310Packages.python-engineio
-- python310Packages.python-engineio.dist
-- python310Packages.python-socketio
-- python310Packages.python-socketio.dist
-- python310Packages.ripe-atlas-cousteau
-- python310Packages.ripe-atlas-cousteau.dist
-- python310Packages.sisyphus-control
-- python310Packages.sisyphus-control.dist
-- python310Packages.tago
-- python310Packages.tago.dist
-- python310Packages.tagoio-sdk
-- python310Packages.tagoio-sdk.dist
-- python310Packages.uptime-kuma-api
-- python310Packages.uptime-kuma-api.dist
-- python311Packages.aioambient
-- python311Packages.aioambient.dist
-- python311Packages.pycontrol4
-- python311Packages.pycontrol4.dist
-- python311Packages.python-engineio
-- python311Packages.python-engineio.dist
-- python311Packages.python-socketio
-- python311Packages.python-socketio.dist
-- python311Packages.ripe-atlas-cousteau
-- python311Packages.ripe-atlas-cousteau.dist
-- python311Packages.sisyphus-control
-- python311Packages.sisyphus-control.dist
-- python311Packages.tago
-- python311Packages.tago.dist
-- python311Packages.tagoio-sdk
-- python311Packages.tagoio-sdk.dist
-- python311Packages.uptime-kuma-api
-- python311Packages.uptime-kuma-api.dist
-- ripe-atlas-tools
-- ripe-atlas-tools.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255374
+base-commit: 6676e0c06743fb95b7b36dfbb92d96f64f27100e
