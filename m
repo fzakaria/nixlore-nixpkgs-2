@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "meatballhat" <meatballhat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fortran-fpm: init at 0.9.0
-Date: Mon, 11 Sep 2023 16:36:19 +0000
-Message-ID: <239035.c1714228128@nixpkgs.nixlore.dev>
-In-Reply-To: <239035@nixpkgs.nixlore.dev>
-References: <239035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: use fetchFromGitHub, fix shellcheck hints
+Date: Fri, 15 Sep 2023 03:43:54 +0000
+Message-ID: <238836.c1720441334@nixpkgs.nixlore.dev>
+In-Reply-To: <238836@nixpkgs.nixlore.dev>
+References: <238836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239035#issuecomment-1714228128
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238836#issuecomment-1720441334
+X-GitHub-Login: meatballhat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/2023-09-11-documentation-team-meeting-notes-79/32917/1
+@SuperSandro2000 If you happen to see this ❤️ Switching to assuming a source repo on github means that we can't use the update script with our [fork of glitch-soc on gitlab](https://gitlab.com/tootcat/glitch) What do you think about moving back to using `--url` (or supporting both 😬)? A very understandable answer would be "don't use this update script" 🙇🏼
