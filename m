@@ -1,17 +1,29 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] nixos/sudo: Add support for sudo-rs
-Date: Fri, 15 Sep 2023 18:02:46 +0000
-Message-ID: <253876.c1721653784@nixpkgs.nixlore.dev>
-In-Reply-To: <253876@nixpkgs.nixlore.dev>
-References: <253876@nixpkgs.nixlore.dev>
+Date: Fri, 15 Sep 2023 18:08:17 +0000
+Message-ID: <253876.rc1327631938@nixpkgs.nixlore.dev>
+In-Reply-To: <253876.rc1327307952@nixpkgs.nixlore.dev>
+References: <253876@nixpkgs.nixlore.dev> <253876.rc1327307952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253876#issuecomment-1721653784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253876#discussion_r1327631938
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (Note: an acceptable resolution here would also be to drop me from the maintainers set for sudo, and add yourself instead.)
+> diff --git a/nixos/tests/sudo.nix b/nixos/tests/sudo.nix
+> @@ -42,38 +46,70 @@ in
+> [...]
+> +            { groups = [ "barfoo" 1337 ]; commands = [ { command = "ALL"; options = [ "NOPASSWD" ]; } ]; }
+> +            { users = [ "test5" ]; commands = [ { command = "ALL"; options = [ "NOPASSWD" ]; } ]; runAs = "test1:barfoo"; }
+>            ];
+>          };
+>        };
+>  
+>      nodes.strict = { ... }: {
+> +      environment.systemPackages = [ pkgs.faketty ];
 
-I'm in much of the same boat, and would prefer not to end up maintaining `sudo` if I only use `sudo-rs` instead.  I'd probably do it if that's the most reasonable way forward, though.
+PS: That also goes to show that `sudo` doesn't read from or write to the PTY in its current tests, as otherwise either:
+- `sudo` would hang waiting for user input that was provided on stdin (via `echo` or such) not the PTY;
+- the test driver would break as its line-oriented protocol would be interspersed with `sudo` text output (to the PTY)
