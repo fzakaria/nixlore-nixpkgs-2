@@ -1,13 +1,13 @@
-From: "buffet" <buffet@users.noreply.github.com>
+From: "dacioromero" <dacioromero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add apl386 font
-Date: Wed, 16 Aug 2023 10:09:17 +0000
-Message-ID: <217195.closed.1692180557@nixpkgs.nixlore.dev>
-In-Reply-To: <217195@nixpkgs.nixlore.dev>
-References: <217195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] gnome-feeds: 0.16.2 -> 2.2.0
+Date: Fri, 15 Sep 2023 08:27:45 +0000
+Message-ID: <217060.closed.1694766465@nixpkgs.nixlore.dev>
+In-Reply-To: <217060@nixpkgs.nixlore.dev>
+References: <217060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217195
-X-GitHub-Login: buffet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217060
+X-GitHub-Login: dacioromero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
