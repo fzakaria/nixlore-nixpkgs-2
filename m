@@ -1,17 +1,16 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postfix: add systemd hardening directives
-Date: Fri, 15 Sep 2023 05:11:28 +0000
-Message-ID: <255227.c1720686621@nixpkgs.nixlore.dev>
-In-Reply-To: <255227@nixpkgs.nixlore.dev>
-References: <255227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/make-btrfs-fs: copy improvements from
+Date: Fri, 15 Sep 2023 05:16:25 +0000
+Message-ID: <255224.c1720690219@nixpkgs.nixlore.dev>
+In-Reply-To: <255224@nixpkgs.nixlore.dev>
+References: <255224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255227#issuecomment-1720686621
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255224#issuecomment-1720690219
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gentoo has used these directives for many years, but I'll leave this PR as draft until I have ran this PR against my mailserver ( https://gitlab.com/simple-nixos-mailserver/nixos-mailserver ) for a bit, and thought more about the suitability of each directive.
-
-Any early thoughts are appreciated! cc @tnias.
+Tested creating uncompressed and compressed images but did not test booting
+so there may be a problem with insufficient slack https://github.com/NixOS/nixpkgs/pull/125121
