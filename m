@@ -1,38 +1,73 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdlv: 1.8.0 -> 1.10.0
-Date: Fri, 15 Sep 2023 01:58:16 +0000
-Message-ID: <255209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdlv: 1.8.0 -> 1.10.0
+Date: Fri, 15 Sep 2023 01:58:17 +0000
+Message-ID: <255209.patch.08d41b73724b@nixpkgs.nixlore.dev>
+In-Reply-To: <255209@nixpkgs.nixlore.dev>
+References: <255209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255209/commits/08d41b73724b5dfd8efcf55d8dc05cfb25b7691d
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255209
-base-commit: c1bb79af498e4c548a551748053edb522ff4467a
+ pkgs/development/tools/gdlv/default.nix | 15 +++++++++++----
+ pkgs/top-level/all-packages.nix         |  2 +-
+ 2 files changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/gdlv/default.nix b/pkgs/development/tools/gdlv/default.nix
+index 7dfa53901c4d..0992dc90b686 100644
+--- a/pkgs/development/tools/gdlv/default.nix
++++ b/pkgs/development/tools/gdlv/default.nix
+@@ -2,25 +2,32 @@
+ , stdenv
+ , buildGoModule
+ , fetchFromGitHub
+-, OpenGL
++, Foundation
++, CoreGraphics
++, Metal
+ , AppKit
+ }:
+ 
+ buildGoModule rec {
+   pname = "gdlv";
+-  version = "1.8.0";
++  version = "1.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "aarzilli";
+     repo = "gdlv";
+     rev = "v${version}";
+-    sha256 = "sha256-G1/Wbz836yfGZ/1ArICrNbWU6eh4SHXDmo4FKkjUszY=";
++    hash = "sha256-OPsQOFwV6jIX4ZOVwJmpTeQUr/zkfkqCr86HmPhYarI=";
+   };
+ 
++  preBuild = lib.optionalString (stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "11.0") ''
++    export MACOSX_DEPLOYMENT_TARGET=10.15
++  '';
++
+   vendorHash = null;
++
+   subPackages = ".";
+ 
+-  buildInputs = lib.optionals stdenv.isDarwin [ OpenGL AppKit ];
++  buildInputs = lib.optionals stdenv.isDarwin [ Foundation CoreGraphics Metal AppKit ];
+ 
+   meta = with lib; {
+     description = "GUI frontend for Delve";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7ae170ccb912..3da7b8aa1cd4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28592,7 +28592,7 @@ with pkgs;
+   ginkgo = callPackage ../development/tools/ginkgo { };
+ 
+   gdlv = darwin.apple_sdk_11_0.callPackage ../development/tools/gdlv {
+-    inherit (darwin.apple_sdk_11_0.frameworks) OpenGL AppKit;
++    inherit (darwin.apple_sdk_11_0.frameworks) Foundation CoreGraphics Metal AppKit;
+   };
+ 
+   go-bindata = callPackage ../development/tools/go-bindata { };
