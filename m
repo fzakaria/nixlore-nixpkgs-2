@@ -1,38 +1,55 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Red Star Over Earth" <rs0vere@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] replxx: init at 0.0.4
-Date: Fri, 15 Sep 2023 11:28:03 +0000
-Message-ID: <255275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] replxx: init at 0.0.4
+Date: Fri, 15 Sep 2023 11:28:04 +0000
+Message-ID: <255275.patch.3fe6e9600394@nixpkgs.nixlore.dev>
+In-Reply-To: <255275@nixpkgs.nixlore.dev>
+References: <255275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255275/commits/3fe6e9600394433264aee8f5aecf63bd7d4b3363
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255275
-base-commit: 973d6ebcbf54f7030e10ef10bc0c5e7729cfc973
+ pkgs/by-name/re/replxx/package.nix | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/re/replxx/package.nix
+
+diff --git a/pkgs/by-name/re/replxx/package.nix b/pkgs/by-name/re/replxx/package.nix
+new file mode 100644
+index 000000000000..2e910855707b
+--- /dev/null
++++ b/pkgs/by-name/re/replxx/package.nix
+@@ -0,0 +1,30 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, enableStatic ? stdenv.hostPlatform.isStatic
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "replxx";
++  version = "0.0.4";
++
++  src = fetchFromGitHub {
++    owner = "AmokHuginnsson";
++    repo = "replxx";
++    rev = "release-${finalAttrs.version}";
++    hash = "sha256-WGiczMJ64YPq0DHKZRBDa7EGlRx7hPlpnk6zPdIVFh4=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  cmakeFlags = [ "-DBUILD_SHARED_LIBS=${if enableStatic then "OFF" else "ON"}" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/AmokHuginnsson/replxx";
++    description = "A readline and libedit replacement that supports UTF-8, syntax highlighting, hints and Windows and is BSD licensed";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ rs0vere ];
++    platforms = platforms.all;
++  };
++})
