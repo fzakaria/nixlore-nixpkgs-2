@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] puppeteer-cli: init
-Date: Fri, 08 Sep 2023 03:44:27 +0000
-Message-ID: <93321.c1711032932@nixpkgs.nixlore.dev>
-In-Reply-To: <93321@nixpkgs.nixlore.dev>
-References: <93321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/postfix: systemd sandbox
+Date: Fri, 15 Sep 2023 05:14:20 +0000
+Message-ID: <93305.c1720688792@nixpkgs.nixlore.dev>
+In-Reply-To: <93305@nixpkgs.nixlore.dev>
+References: <93305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93321#issuecomment-1711032932
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93305#issuecomment-1720688792
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds the missing meta attributes and adds @chessai as maintainer: https://github.com/NixOS/nixpkgs/pull/253749
+FWIW, I've proposed a smaller set of hardening directives in https://github.com/NixOS/nixpkgs/pull/255227, inspired by Gentoo's.
