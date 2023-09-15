@@ -1,40 +1,49 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] frr 8.5.1 -> 8.5.3
-Date: Fri, 15 Sep 2023 09:42:34 +0000
-Message-ID: <255261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] frr 8.5.1 -> 8.5.3
+Date: Fri, 15 Sep 2023 09:42:35 +0000
+Message-ID: <255261.patch.131292d95104@nixpkgs.nixlore.dev>
+In-Reply-To: <255261@nixpkgs.nixlore.dev>
+References: <255261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255261/commits/131292d9510401e73a879e54eed4bc168ccf7a52
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to include fixes for recent CVEs (CVE-2023-38802).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255261
-base-commit: d728a45aa5c68f8f819bf7b65633ef120baabdfa
+ pkgs/servers/frr/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/servers/frr/default.nix b/pkgs/servers/frr/default.nix
+index 858506b4e2b8..73c7c00e8dd7 100644
+--- a/pkgs/servers/frr/default.nix
++++ b/pkgs/servers/frr/default.nix
+@@ -33,23 +33,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "frr";
+-  version = "8.5.1";
++  version = "8.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "FRRouting";
+     repo = pname;
+     rev = "${pname}-${version}";
+-    hash = "sha256-dK6eVYj9OIVChnR90FDTB7ow93nLLNRaOG8YEXxh8UQ=";
++    hash = "sha256-icqZ4a0q4tzgW5O4QEpxzRfVo+UGBL15310DdBnVPF4=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2023-31490.patch";
+-      url = "https://github.com/FRRouting/frr/commit/06431bfa7570f169637ebb5898f0b0cc3b010802.patch";
+-      hash = "sha256-Ix+xOWXIjkbeIPGtddi4F2BNesx+U9uXP4b6LtCPYdM=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     autoreconfHook
+     bison
