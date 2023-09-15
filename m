@@ -1,40 +1,67 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mosh: build with latest protobuf
-Date: Fri, 15 Sep 2023 23:22:35 +0000
-Message-ID: <255384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mosh: build with latest protobuf
+Date: Fri, 15 Sep 2023 23:22:36 +0000
+Message-ID: <255384.patch.fd2b5eec41ba@nixpkgs.nixlore.dev>
+In-Reply-To: <255384@nixpkgs.nixlore.dev>
+References: <255384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255384/commits/fd2b5eec41baa276207f132547f5562e97359a38
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This also fixes cross-compilation.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255384
-base-commit: 4f6f715eb528ffd59874d7e7b9b5da1b59041ad5
+ pkgs/tools/networking/mosh/default.nix | 10 +++++++---
+ pkgs/top-level/all-packages.nix        |  4 +---
+ 2 files changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/networking/mosh/default.nix b/pkgs/tools/networking/mosh/default.nix
+index a89fd79f6726..7a19275e4e2a 100644
+--- a/pkgs/tools/networking/mosh/default.nix
++++ b/pkgs/tools/networking/mosh/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, zlib, protobuf, ncurses, pkg-config
+-, makeWrapper, perl, openssl, autoreconfHook, openssh, bash-completion
++, makeWrapper, perl, openssl, autoreconfHook, openssh, bash-completion, fetchpatch
+ , withUtempter ? stdenv.isLinux && !stdenv.hostPlatform.isMusl, libutempter }:
+ 
+ stdenv.mkDerivation rec {
+@@ -26,6 +26,12 @@ stdenv.mkDerivation rec {
+     ./mosh-client_path.patch
+     # Fix build with bash-completion 2.10
+     ./bash_completion_datadir.patch
++
++    # Fixes build with protobuf3 23.x
++    (fetchpatch {
++      url = "https://github.com/mobile-shell/mosh/commit/eee1a8cf413051c2a9104e8158e699028ff56b26.patch";
++      hash = "sha256-CouLHWSsyfcgK3k7CvTK3FP/xjdb1pfsSXYYQj3NmCQ=";
++    })
+   ];
+ 
+   postPatch = ''
+@@ -41,8 +47,6 @@ stdenv.mkDerivation rec {
+       wrapProgram $out/bin/mosh --prefix PERL5LIB : $PERL5LIB
+   '';
+ 
+-  CXXFLAGS = lib.optionalString stdenv.cc.isClang "-std=c++11";
+-
+   meta = with lib; {
+     homepage = "https://mosh.org/";
+     description = "Mobile shell (ssh replacement)";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7bff23916e78..19462204a112 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10918,9 +10918,7 @@ with pkgs;
+     electron = electron_22;
+   };
+ 
+-  mosh = callPackage ../tools/networking/mosh {
+-    protobuf = protobuf3_21;
+-  };
++  mosh = callPackage ../tools/networking/mosh { };
+ 
+   motrix = callPackage ../tools/networking/motrix { };
+ 
