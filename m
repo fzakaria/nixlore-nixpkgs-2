@@ -1,40 +1,48 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "P. R. d. O" <d.ol.rod@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tutanota-desktop: 3.115.2 -> 3.118.7
-Date: Fri, 15 Sep 2023 18:37:55 +0000
-Message-ID: <255335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tutanota-desktop: 3.115.2 -> 3.118.7
+Date: Fri, 15 Sep 2023 18:37:56 +0000
+Message-ID: <255335.patch.81ece58802e8@nixpkgs.nixlore.dev>
+In-Reply-To: <255335@nixpkgs.nixlore.dev>
+References: <255335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255335/commits/81ece58802e8dbdfe6fe031fe37c444b2c554345
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Current version on unstable is throwing a blank window. Also replacing `sha256` to `hash` and adding `changelog`, `mainProgram` to `meta`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255335
-base-commit: 1f832ad576664a67dbccf4de9a24050ee06b6221
+ .../networking/mailreaders/tutanota-desktop/default.nix     | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix b/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix
+index f5a2139b5325..1a7eaf22ae05 100644
+--- a/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix
++++ b/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix
+@@ -3,12 +3,12 @@ electron, libsecret }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "tutanota-desktop";
+-  version = "3.115.2";
++  version = "3.118.7";
+ 
+   src = fetchurl {
+     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/${pname}-${version}-unpacked-linux.tar.gz";
+     name = "tutanota-desktop-${version}.tar.gz";
+-    sha256 = "sha256-PdVvrb+sC8LF4tZXAHt2CevyoXhxTXJB01Fe64YI6BI=";
++    hash = "sha256-e62Wn8rfjX5HmlA3+D6NkZNw2jzx1fYEHC9R1tioQhc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -54,8 +54,10 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Tutanota official desktop client";
+     homepage = "https://tutanota.com/";
++    changelog = "https://github.com/tutao/tutanota/releases/tag/tutanota-desktop-release-${version}";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ wolfangaukang ];
++    mainProgram = "tutanota-desktop";
+     platforms = [ "x86_64-linux" ];
+   };
+ }
