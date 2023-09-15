@@ -1,15 +1,27 @@
-From: "Ashvith10" <Ashvith10@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: o3de
-Date: Fri, 15 Sep 2023 14:48:15 +0000
-Message-ID: <255307.c1721404833@nixpkgs.nixlore.dev>
-In-Reply-To: <255307@nixpkgs.nixlore.dev>
-References: <255307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] replxx: init at 0.0.4
+Date: Fri, 15 Sep 2023 14:57:46 +0000
+Message-ID: <255275.rc1327418189@nixpkgs.nixlore.dev>
+In-Reply-To: <255275.rc1327350920@nixpkgs.nixlore.dev>
+References: <255275@nixpkgs.nixlore.dev> <255275.rc1327350920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255307#issuecomment-1721404833
-X-GitHub-Login: Ashvith10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255275#discussion_r1327418189
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can try working on a derivation, but I'm not sure if I will be able to build this locally.
+> diff --git a/pkgs/by-name/re/replxx/package.nix b/pkgs/by-name/re/replxx/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "replxx";
+> +  version = "0.0.4";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "AmokHuginnsson";
+> +    repo = pname;
+
+I fixed, thanks
