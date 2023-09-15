@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.{serapi: 8.17.0+0.17 -> 8.18.0+0.18, coq-lsp: 0.1.7+8.17 -> 0.1.8+8.18}
-Date: Fri, 15 Sep 2023 14:12:45 +0000
-Message-ID: <255187.c1721351055@nixpkgs.nixlore.dev>
-In-Reply-To: <255187@nixpkgs.nixlore.dev>
-References: <255187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/environment: drop MOZ_PLUGIN_PATH
+Date: Fri, 15 Sep 2023 14:14:26 +0000
+Message-ID: <255295.merged.1694787266@nixpkgs.nixlore.dev>
+In-Reply-To: <255295@nixpkgs.nixlore.dev>
+References: <255295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255187#issuecomment-1721351055
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255295
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build coqPackages_8_18.coq-lsp
+Merged into master as e60b9d0330d5356fe4111b6ca4031950ee2f5d86.
