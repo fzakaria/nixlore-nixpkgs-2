@@ -1,24 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.censys: 2.2.5 -> 2.2.6
-Date: Fri, 15 Sep 2023 10:56:50 +0000
-Message-ID: <255268.c1721078032@nixpkgs.nixlore.dev>
-In-Reply-To: <255268@nixpkgs.nixlore.dev>
-References: <255268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpbench: init at 1.2.14
+Date: Fri, 15 Sep 2023 10:57:43 +0000
+Message-ID: <255253.rc1327133784@nixpkgs.nixlore.dev>
+In-Reply-To: <255253@nixpkgs.nixlore.dev>
+References: <255253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255268#issuecomment-1721078032
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255253#discussion_r1327133784
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 255268` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/misc/phpbench/default.nix b/pkgs/development/tools/misc/phpbench/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  # TODO: Open a PR against https://github.com/phpbench/phpbench
+> +  # Missing `composer.lock` from the repository.
+> +  composerLock = ./composer.lock;
+> +  vendorHash = "sha256-wA1V1jBsNaSYVkMtoUivbZTXHXafvMgEEtccCThTk3o=";
+> +
+> +  meta = {
+> +    description = "Command-line shell and Unix scripting interface for Drupal";
+> +    homepage = "https://github.com/drush-ops/drush";
 
-  6 packages built:
-
-- python310Packages.censys
-- python310Packages.censys.dist
-- python311Packages.censys
-- python311Packages.censys.dist
-- theharvester
-- theharvester.dist
+This homepage looks off :wink:
