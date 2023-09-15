@@ -1,55 +1,31 @@
-From: "mib" <mib@mib.dev>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prusa-slicer: use finalAttrs pattern
-Date: Fri, 15 Sep 2023 12:24:19 +0000
-Message-ID: <255287.patch.8038d9eb7826@nixpkgs.nixlore.dev>
-In-Reply-To: <255287@nixpkgs.nixlore.dev>
-References: <255287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ywsd: init at 0.13.1
+Date: Fri, 15 Sep 2023 12:25:05 +0000
+Message-ID: <255142.rc1327215375@nixpkgs.nixlore.dev>
+In-Reply-To: <255142.rc1326400411@nixpkgs.nixlore.dev>
+References: <255142@nixpkgs.nixlore.dev> <255142.rc1326400411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255287/commits/8038d9eb78264a4bca0b07622c558db81a62f325
-X-GitHub-Login: mibmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255142#discussion_r1327215375
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/prusa-slicer/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/ywsd/default.nix b/pkgs/development/python-modules/ywsd/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +      src = fetchFromGitHub {
+> +        owner = "sqlalchemy";
+> +        repo = "sqlalchemy";
+> +        rev = "refs/tags/rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
+> +        hash = "sha256-v7xHfN8we7BZ1eQwrQ/jMnlWgxsmrdYPsHpAFeS9Fhg=";
+> +      };
+> +      doCheck = false;
+> +    }))
 
-diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
-index 402162689caa..fb796eb95de3 100644
---- a/pkgs/applications/misc/prusa-slicer/default.nix
-+++ b/pkgs/applications/misc/prusa-slicer/default.nix
-@@ -67,7 +67,7 @@ let
-   });
-   wxGTK-override' = if wxGTK-override == null then wxGTK-prusa else wxGTK-override;
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "prusa-slicer";
-   version = "2.6.1";
- 
-@@ -105,7 +105,7 @@ stdenv.mkDerivation rec {
-     xorg.libX11
-   ] ++ lib.optionals withSystemd [
-     systemd
--  ] ++ nativeCheckInputs;
-+  ] ++ finalAttrs.nativeCheckInputs;
- 
-   doCheck = true;
-   nativeCheckInputs = [ gtest ];
-@@ -167,7 +167,7 @@ stdenv.mkDerivation rec {
-     owner = "prusa3d";
-     repo = "PrusaSlicer";
-     hash = "sha256-t5lnBL7SZVfyR680ZK29YXgE3pag+uVv4+BGJZq40/A=";
--    rev = "version_${version}";
-+    rev = "version_${finalAttrs.version}";
-   };
- 
-   cmakeFlags = [
-@@ -201,4 +201,4 @@ stdenv.mkDerivation rec {
-   } // lib.optionalAttrs (stdenv.isDarwin) {
-     mainProgram = "PrusaSlicer";
-   };
--}
-+})
+> Is there any other option for handling the dependency?
+
+Unfortunately, no.
+We can't add it as a library to nixpkgs unless upstream supports the current sqlalchemy.
+You can have personal flakes or overlays.
