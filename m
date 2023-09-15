@@ -1,42 +1,68 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] urlencode: init at 1.0.1
-Date: Fri, 15 Sep 2023 07:17:33 +0000
-Message-ID: <255241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] urlencode: init at 1.0.1
+Date: Fri, 15 Sep 2023 07:17:34 +0000
+Message-ID: <255241.patch.0001db975896@nixpkgs.nixlore.dev>
+In-Reply-To: <255241@nixpkgs.nixlore.dev>
+References: <255241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255241/commits/0001db97589615770225f04099b9a2543374ffc9
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+A CLI utility for URL-encoding and -decoding strings.
 
-[urldecode](https://github.com/dead10ck/urlencode) provides a command-line utility for URL encoding and decoding of its arguments or stdin.
-
-Motivation/closes #254710.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Input is either string arguments or stdin. That is,
+`urlencode 'foo bar'` prints the same as
+`echo 'foo bar' | urlencode`, that is, "foo%20bar".
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255241
-base-commit: 46688f8eb5cd6f1298d873d4d2b9cf245e09e88e
+ pkgs/tools/misc/urlencode/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/misc/urlencode/default.nix
+
+diff --git a/pkgs/tools/misc/urlencode/default.nix b/pkgs/tools/misc/urlencode/default.nix
+new file mode 100644
+index 000000000000..896f77398bd1
+--- /dev/null
++++ b/pkgs/tools/misc/urlencode/default.nix
+@@ -0,0 +1,24 @@
++{ fetchFromGitHub
++, lib
++, rustPlatform
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "urlencode";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "dead10ck";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-LvLUbtMPVbYZMUb9vWhTscYfZPtEM5GrZme3azvVlPE=";
++  };
++
++  cargoSha256 = "sha256-UPw+/wVOEM+kciOr70P+gdMCxtCKQ/SXsNAWA44v4v8=";
++
++  meta = with lib; {
++    description = "A CLI utility for URL-encoding or -decoding strings";
++    homepage = "https://github.com/dead10ck/urlencode";
++    license = licenses.mit;
++    maintainers = with maintainers; [ l0b0 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 686ba1153771..91d6d036fcb9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14304,6 +14304,8 @@ with pkgs;
+ 
+   urdfdom-headers = callPackage ../development/libraries/urdfdom-headers { };
+ 
++  urlencode = callPackage ../tools/misc/urlencode {};
++
+   uriparser = callPackage ../development/libraries/uriparser { };
+ 
+   urlscan = callPackage ../applications/misc/urlscan { };
