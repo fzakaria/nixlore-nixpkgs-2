@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "uvNikita" <uvNikita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.sentry-sdk: 1.30.0 -> 1.31.0
-Date: Fri, 15 Sep 2023 06:43:21 +0000
-Message-ID: <254990.merged.1694760201@nixpkgs.nixlore.dev>
-In-Reply-To: <254990@nixpkgs.nixlore.dev>
-References: <254990@nixpkgs.nixlore.dev>
+Subject: Re: webex: application doesn't start after some reboots
+Date: Fri, 15 Sep 2023 07:02:42 +0000
+Message-ID: <254950.c1720778740@nixpkgs.nixlore.dev>
+In-Reply-To: <254950@nixpkgs.nixlore.dev>
+References: <254950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254990
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254950#issuecomment-1720778740
+X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab4555e73ad69a9a7b239030bf12b2951b46f654.
+I know there is a problem with startup when the client tries to self-update and downloads new version into `~/.local/share/WebexLauncher`.
+
+Can you try deleting this folder and starting the client again? 
+
+```bash
+$ rm -rf ~/.local/share/WebexLauncher
+```
