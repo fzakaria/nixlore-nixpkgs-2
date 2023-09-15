@@ -1,41 +1,40 @@
 From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Hardened kernels from 2023-09-14
-Date: Fri, 15 Sep 2023 20:34:46 +0000
-Message-ID: <255358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux/hardened/patches/6.1: 6.1.52-hardened1 -> 6.1.53-hardened1
+Date: Fri, 15 Sep 2023 20:34:47 +0000
+Message-ID: <255358.patch.0c8e76e90433@nixpkgs.nixlore.dev>
+In-Reply-To: <255358@nixpkgs.nixlore.dev>
+References: <255358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255358/commits/0c8e76e9043307c71b4bff214c131f18686c95ef
 X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates to linux kernel versions 6.4.16-hardened1 and 6.1.53-hardened1.
-I just ran the update script in pkgs/os-specific/linux/kernel/hardened/update.py.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255358
-base-commit: fde40f170cae6ba541f91b9d48278e8a8702e55f
+ pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
+index c024f03dd0c4..57d25b997e9f 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/patches.json
++++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
+@@ -52,12 +52,12 @@
+     "6.1": {
+         "patch": {
+             "extra": "-hardened1",
+-            "name": "linux-hardened-6.1.52-hardened1.patch",
+-            "sha256": "1xp8m9d927g3nb8l6pc4xzm0yspxxa0kpiv6hi1x0cal5a1bwnb3",
+-            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.1.52-hardened1/linux-hardened-6.1.52-hardened1.patch"
++            "name": "linux-hardened-6.1.53-hardened1.patch",
++            "sha256": "1v8k4rb3f24cpzvng7nyxllypmi8dc4cv0yj2jfvr64pxr7vzlkw",
++            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.1.53-hardened1/linux-hardened-6.1.53-hardened1.patch"
+         },
+-        "sha256": "0lis73mxnl7hxz8lyja6sfgmbym944l3k1h7dab6b4mw1nckfxsn",
+-        "version": "6.1.52"
++        "sha256": "0zpdg3fcc12iyjhfs5w7cw75700z4i8m9jcg38mlzlhh92hf0msz",
++        "version": "6.1.53"
+     },
+     "6.4": {
+         "patch": {
