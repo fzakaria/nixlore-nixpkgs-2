@@ -1,15 +1,17 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "steve-chavez" <steve-chavez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phosh: 0.27.0 -> 0.30.0
-Date: Thu, 14 Sep 2023 02:04:28 +0000
-Message-ID: <248890.c1718635643@nixpkgs.nixlore.dev>
-In-Reply-To: <248890@nixpkgs.nixlore.dev>
-References: <248890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql_beta: init at version 16beta3
+Date: Fri, 15 Sep 2023 00:57:03 +0000
+Message-ID: <249030.c1720340151@nixpkgs.nixlore.dev>
+In-Reply-To: <249030@nixpkgs.nixlore.dev>
+References: <249030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248890#issuecomment-1718635643
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249030#issuecomment-1720340151
+X-GitHub-Login: steve-chavez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zhaofengli @chuangzhu , thoughts?
+PostgreSQL 16 was released today! https://www.postgresql.org/about/news/postgresql-16-released-2715/
+
+Guess we can just update the hashes/version and then it should be good to merge?
