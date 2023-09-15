@@ -1,15 +1,17 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules: Add declarationPositions
-Date: Fri, 15 Sep 2023 19:34:36 +0000
-Message-ID: <249243.c1721748792@nixpkgs.nixlore.dev>
-In-Reply-To: <249243@nixpkgs.nixlore.dev>
-References: <249243@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_libicns:_0.8.1_=E2=86=92_0.8.1-unstable-2022-04?= =?utf-8?q?-10?=
+Date: Fri, 15 Sep 2023 19:36:43 +0000
+Message-ID: <249410.c1721750903@nixpkgs.nixlore.dev>
+In-Reply-To: <249410@nixpkgs.nixlore.dev>
+References: <249410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249243#issuecomment-1721748792
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249410#issuecomment-1721750903
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth sorry I missed you at NixCon, I was running around with my hair metaphorically on fire on the hackday. I think this may be mergeable, or at least, I am not sure how to improve it further.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2656
