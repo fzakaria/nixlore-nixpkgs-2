@@ -1,40 +1,88 @@
-From: "abscondment" <abscondment@users.noreply.github.com>
+From: "Brendan Ribera" <bribera@axon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kustomize_4: init at 4.5.7
-Date: Fri, 15 Sep 2023 05:03:21 +0000
-Message-ID: <255225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kustomize_4: init at 4.5.7
+Date: Fri, 15 Sep 2023 05:03:22 +0000
+Message-ID: <255225.patch.0259d84c22d5@nixpkgs.nixlore.dev>
+In-Reply-To: <255225@nixpkgs.nixlore.dev>
+References: <255225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255225/commits/0259d84c22d5336201a576fed74d7bf10a58cdc4
 X-GitHub-Login: abscondment
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add kustomize_4 at v4.5.7 (https://github.com/kubernetes-sigs/kustomize/releases/tag/kustomize%2Fv4.5.7). The release of v5 introduced breaking changes (kubernetes-sigs/kustomize#5128), so some folks need to stay on v4.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Include a kustomize_4 build, since v5 introduced breaking changes (kubernetes-sigs/kustomize#5128)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255225
-base-commit: e3f328b0de306cc15bdd5a0c5a55e0ea1ca11b4a
+ pkgs/development/tools/kustomize/4.nix | 48 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/tools/kustomize/4.nix
+
+diff --git a/pkgs/development/tools/kustomize/4.nix b/pkgs/development/tools/kustomize/4.nix
+new file mode 100644
+index 000000000000..bb31aeefc39a
+--- /dev/null
++++ b/pkgs/development/tools/kustomize/4.nix
+@@ -0,0 +1,48 @@
++{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
++
++buildGoModule rec {
++  pname = "kustomize_4";
++  version = "4.5.7";
++
++  src = fetchFromGitHub {
++    owner = "kubernetes-sigs";
++    repo = "kustomize";
++    rev = "kustomize/v${version}";
++    hash = "sha256-AHDUwXcYkI04nOBY8jScf+OE6k9Z5OqzhtWExK1rrKg=";
++  };
++
++  # rev is the commit of the tag, mainly for kustomize version command output
++  rev = "56d82a8378dfc8dc3b3b1085e5a6e67b82966bd7";
++  ldflags = let t = "sigs.k8s.io/kustomize/api/provenance"; in
++    [
++      "-s"
++      "-X ${t}.version=${version}"
++      "-X ${t}.gitCommit=${rev}"
++    ];
++
++  # avoid finding test and development commands
++  modRoot = "kustomize";
++  proxyVendor = true;
++  vendorHash = "sha256-9+k0Me5alZDNC27Mx0Q6vp0B2SEa+Qy0FoLSr/Rahkc=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installShellCompletion --cmd kustomize \
++      --bash <($out/bin/kustomize completion bash) \
++      --fish <($out/bin/kustomize completion fish) \
++      --zsh <($out/bin/kustomize completion zsh)
++  '';
++
++  meta = with lib; {
++    description = "Customization of kubernetes YAML configurations";
++    longDescription = ''
++      kustomize lets you customize raw, template-free YAML files for
++      multiple purposes, leaving the original YAML untouched and usable
++      as is.
++    '';
++    homepage = "https://github.com/kubernetes-sigs/kustomize";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ carlosdagos vdemeester periklis zaninime Chili-Man saschagrunert ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 686ba1153771..0395ee3e8d1d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19747,6 +19747,8 @@ with pkgs;
+ 
+   kustomize_3 = callPackage ../development/tools/kustomize/3.nix { };
+ 
++  kustomize_4 = callPackage ../development/tools/kustomize/4.nix { };
++
+   kustomize-sops = callPackage ../development/tools/kustomize/kustomize-sops.nix { };
+ 
+   ktlint = callPackage ../development/tools/ktlint { };
