@@ -1,27 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kustomize_4: init at 4.5.7
-Date: Fri, 15 Sep 2023 22:37:43 +0000
-Message-ID: <255225.rc1327841310@nixpkgs.nixlore.dev>
-In-Reply-To: <255225.patch.0259d84c22d5@nixpkgs.nixlore.dev>
-References: <255225@nixpkgs.nixlore.dev> <255225.patch.0259d84c22d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.0.1 -> 1.0.2
+Date: Fri, 15 Sep 2023 22:38:24 +0000
+Message-ID: <255357.r1629798843@nixpkgs.nixlore.dev>
+In-Reply-To: <255357@nixpkgs.nixlore.dev>
+References: <255357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255225#discussion_r1327841310
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255357#pullrequestreview-1629798843
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/kustomize/4.nix b/pkgs/development/tools/kustomize/4.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    longDescription = ''
-> +      kustomize lets you customize raw, template-free YAML files for
-> +      multiple purposes, leaving the original YAML untouched and usable
-> +      as is.
-> +    '';
-> +    homepage = "https://github.com/kubernetes-sigs/kustomize";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ carlosdagos vdemeester periklis zaninime Chili-Man saschagrunert ];
+Approved.
 
-why?
+Reviewed-by: anmonteiro <anmonteiro@users.noreply.github.com>
