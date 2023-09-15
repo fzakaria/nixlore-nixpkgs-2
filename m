@@ -1,25 +1,17 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftshader: 2020-11-06 -> 2023-09-11
-Date: Fri, 15 Sep 2023 14:54:16 +0000
-Message-ID: <254661.c1721414555@nixpkgs.nixlore.dev>
-In-Reply-To: <254661@nixpkgs.nixlore.dev>
-References: <254661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby-modules: Allow the user to specify files the Gemfile depends on
+Date: Fri, 15 Sep 2023 14:58:15 +0000
+Message-ID: <254658.c1721421149@nixpkgs.nixlore.dev>
+In-Reply-To: <254658@nixpkgs.nixlore.dev>
+References: <254658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254661#issuecomment-1721414555
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254658#issuecomment-1721421149
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks :)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-On Fri, Sep 15, 2023 at 3:49 PM Artturi ***@***.***> wrote:
-
-> Merged #254661 into master.
->
-> —
-> Reply to this email directly, view it on GitHub, or unsubscribe.
-> You are receiving this because you authored the thread.Message ID:
-> ***@***.***>
->
+https://discourse.nixos.org/t/using-bundix-with-local-gems-or-rails-engines/14487/3
