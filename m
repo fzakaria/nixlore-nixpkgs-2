@@ -1,22 +1,27 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libcuda.so: driver mismatch on nixos-rebuild switch
-Date: Fri, 15 Sep 2023 17:11:10 +0000
-Message-ID: <255070.c1721597896@nixpkgs.nixlore.dev>
-In-Reply-To: <255070@nixpkgs.nixlore.dev>
-References: <255070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.azure-mgmt-maps: 2.0.0 -> 2.1.0
+Date: Fri, 15 Sep 2023 17:15:39 +0000
+Message-ID: <255318.c1721602475@nixpkgs.nixlore.dev>
+In-Reply-To: <255318@nixpkgs.nixlore.dev>
+References: <255318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255070#issuecomment-1721597896
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255318#issuecomment-1721602475
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I understood that part, what I'm talking about is the more complex libraries like the vulkan driver which depends on other libraries. 
-So if libnvidia-vulkan* depends on `libgbm` and is loaded from boot, but something else is linked with a newer version of mesa which has a different version of `libgbm` then that can cause issues with dynamic loading.
+Result of `nixpkgs-review pr 255318` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Mind you this exact thing would still happen in my solution when the version of the driver changes, but as long as the version remains the same the nvidia driver closure can be updated in sync with the rest of the system.
+  2 packages failed to build:
 
-Essentially there are two ways the driver can cause issues:
-1. If the driver is newer than the kernel module, it stops working.
-2. If the driver closure is older than the system closure, it might include conflicting dynamic dependencies.
+- azure-cli
+- azure-cli.dist
+
+  4 packages built:
+
+- python310Packages.azure-mgmt-maps
+- python310Packages.azure-mgmt-maps.dist
+- python311Packages.azure-mgmt-maps
+- python311Packages.azure-mgmt-maps.dist
