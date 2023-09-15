@@ -1,43 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.slack-sdk: 3.21.3 -> 3.22.0
-Date: Fri, 15 Sep 2023 13:25:41 +0000
-Message-ID: <255294.patch.528c9278aaf2@nixpkgs.nixlore.dev>
-In-Reply-To: <255294@nixpkgs.nixlore.dev>
-References: <255294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tldr: fix repo redirect
+Date: Fri, 15 Sep 2023 13:45:56 +0000
+Message-ID: <255153.r1628993504@nixpkgs.nixlore.dev>
+In-Reply-To: <255153@nixpkgs.nixlore.dev>
+References: <255153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255294/commits/528c9278aaf2f49062bed45d136c7e2d63289758
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255153#pullrequestreview-1628993504
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/slackapi/python-slack-sdk/compare/refs/tags/v3.21.3...v3.22.0
+Approved.
 
-Changelog: https://github.com/slackapi/python-slack-sdk/releases/tag/v3.22.0
----
- pkgs/development/python-modules/slack-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/slack-sdk/default.nix b/pkgs/development/python-modules/slack-sdk/default.nix
-index 433f9ad62a85..14211eadd65d 100644
---- a/pkgs/development/python-modules/slack-sdk/default.nix
-+++ b/pkgs/development/python-modules/slack-sdk/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "slack-sdk";
--  version = "3.21.3";
-+  version = "3.22.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "slackapi";
-     repo = "python-slack-sdk";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-begpT/DaDqOi8HZE10FCuIIv18KSU/i5G/Z5DXKUT7Y=";
-+    hash = "sha256-PRJgOAC1IJjQb1c4FAbpV8bxOPL9PTbAxNXo2MABRzc=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: Radvendii <Radvendii@users.noreply.github.com>
