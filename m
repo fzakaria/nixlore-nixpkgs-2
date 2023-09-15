@@ -1,38 +1,70 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.debugpy: 1.6.7.post1 -> 1.8.0
-Date: Fri, 15 Sep 2023 22:50:18 +0000
-Message-ID: <255379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.debugpy: 1.6.7.post1 -> 1.8.0
+Date: Fri, 15 Sep 2023 22:50:19 +0000
+Message-ID: <255379.patch.04b53be12571@nixpkgs.nixlore.dev>
+In-Reply-To: <255379@nixpkgs.nixlore.dev>
+References: <255379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255379/commits/04b53be12571675e9ddea719b420dc237c9b10f4
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255379
-base-commit: 16d09b1d22ec7c2c24972a6da8939f1278b5530c
+ .../python-modules/debugpy/default.nix        | 20 ++++++++-----------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/debugpy/default.nix b/pkgs/development/python-modules/debugpy/default.nix
+index 2a937c9f41a2..2cf365846246 100644
+--- a/pkgs/development/python-modules/debugpy/default.nix
++++ b/pkgs/development/python-modules/debugpy/default.nix
+@@ -20,18 +20,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "debugpy";
+-  version = "1.6.7.post1";
++  version = "1.8.0";
+   format = "setuptools";
+ 
+-  # Currently doesn't support 3.11:
+-  # https://github.com/microsoft/debugpy/issues/1107
+-  disabled = pythonOlder "3.7" || pythonAtLeast "3.11";
++  disabled = pythonOlder "3.8" || pythonAtLeast "3.13";
+ 
+   src = fetchFromGitHub {
+     owner = "microsoft";
+     repo = "debugpy";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-zsF6XUSAAKhwmUZkroRWvOBWXjTWzWuRYOhnYuN3KrY=";
++    hash = "sha256-FW1RDmj4sDBS0q08C82ErUd16ofxJxgVaxfykn/wVBA=";
+   };
+ 
+   patches = [
+@@ -50,13 +48,6 @@ buildPythonPackage rec {
+     # To avoid this issue, debugpy should be installed using python.withPackages:
+     # python.withPackages (ps: with ps; [ debugpy ])
+     ./fix-test-pythonpath.patch
+-
+-    # Support disabling process timeouts when set to 0
+-    # See https://github.com/microsoft/debugpy/pull/1286
+-    (fetchpatch {
+-      url = "https://github.com/microsoft/debugpy/commit/1569cc8319350afcc5ba8630660f599d514ac3bb.patch";
+-      hash = "sha256-v4GKLb2M20F1egAGtix9cTkSzBnvSgSSphSQST5p63w=";
+-    })
+   ] ++ lib.optionals stdenv.isLinux [
+     # Hard code GDB path (used to attach to process)
+     (substituteAll {
+@@ -121,6 +112,11 @@ buildPythonPackage rec {
+   disabledTests = [
+     # https://github.com/microsoft/debugpy/issues/1241
+     "test_flask_breakpoint_multiproc"
++
++    # DeprecationWarning: pkg_resources is deprecated as an API
++    # Supposedly fixed in https://github.com/microsoft/debugpy/pull/1374,
++    # but still fails for a nix build
++    "test_gevent"
+   ];
+ 
+   pythonImportsCheck = [
