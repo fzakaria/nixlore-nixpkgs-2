@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "clerie" <clerie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-unwrapped: 115.2.1 -> 115.2.2
-Date: Fri, 15 Sep 2023 06:30:21 +0000
-Message-ID: <255191.c1720747614@nixpkgs.nixlore.dev>
-In-Reply-To: <255191@nixpkgs.nixlore.dev>
-References: <255191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ywsd: init at 0.13.1
+Date: Fri, 15 Sep 2023 06:37:24 +0000
+Message-ID: <255142.rc1326862483@nixpkgs.nixlore.dev>
+In-Reply-To: <255142.rc1326400411@nixpkgs.nixlore.dev>
+References: <255142@nixpkgs.nixlore.dev> <255142.rc1326400411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255191#issuecomment-1720747614
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255142#discussion_r1326862483
+X-GitHub-Login: clerie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I'm not sure about videos in Thunderbird but merged to master and 23.05.
+> diff --git a/pkgs/development/python-modules/ywsd/default.nix b/pkgs/development/python-modules/ywsd/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +      src = fetchFromGitHub {
+> +        owner = "sqlalchemy";
+> +        repo = "sqlalchemy";
+> +        rev = "refs/tags/rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
+> +        hash = "sha256-v7xHfN8we7BZ1eQwrQ/jMnlWgxsmrdYPsHpAFeS9Fhg=";
+> +      };
+> +      doCheck = false;
+> +    }))
+
+Is this an application is a good question. At least I handle it as a module in practice. I load the database models and start it in another thread. Is there any other option for handling the dependency?
