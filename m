@@ -1,17 +1,15 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Collision between multiple packages' LICENSE file
-Date: Fri, 15 Sep 2023 05:56:05 +0000
-Message-ID: <254265.c1720718359@nixpkgs.nixlore.dev>
-In-Reply-To: <254265@nixpkgs.nixlore.dev>
-References: <254265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.23.0 -> 2.23.2
+Date: Fri, 15 Sep 2023 06:10:26 +0000
+Message-ID: <254510.merged.1694758226@nixpkgs.nixlore.dev>
+In-Reply-To: <254510@nixpkgs.nixlore.dev>
+References: <254510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254265#issuecomment-1720718359
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254510
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So now there is two questions:
- - why does HM treat this warning as an error?
- - why does the environment builder try to merge these files, even though they aren't in one of the special dirs (`bin`, `lib`, etc?)
+Merged into master as 52159a07f4b766051c8238ef9b7cda2dbe20c606.
