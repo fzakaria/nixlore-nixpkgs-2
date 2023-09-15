@@ -1,26 +1,42 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-unwrapped: 115.2.1 -> 115.2.2
-Date: Fri, 15 Sep 2023 07:23:02 +0000
-Message-ID: <255191.c1720801939@nixpkgs.nixlore.dev>
-In-Reply-To: <255191@nixpkgs.nixlore.dev>
-References: <255191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uim: disable qt support
+Date: Fri, 15 Sep 2023 07:24:39 +0000
+Message-ID: <255091.c1720803840@nixpkgs.nixlore.dev>
+In-Reply-To: <255091@nixpkgs.nixlore.dev>
+References: <255091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255191#issuecomment-1720801939
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255091#issuecomment-1720803840
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You might be thinking of webm ;)
+I too have no idea what is the purpose of this package. Secondly, before https://github.com/NixOS/nixpkgs/commit/308baf304984fb5bb94f0b69f4b4dc8d5030405d , qt5 support was never enabled, and for sure it did not work since forever. However It is not that hard to fix it, and I would also say that its not accurate to say that `qt5 support is broken in uim`. Hence I propose this change:
 
-15 Sept 2023 09:18:21 Vladimír Čunát ***@***.***>:
+```diff
+diff --git i/pkgs/tools/inputmethods/uim/default.nix w/pkgs/tools/inputmethods/uim/default.nix
+index 70d3e8e8725c..2ad8e60e8e92 100644
+--- i/pkgs/tools/inputmethods/uim/default.nix
++++ w/pkgs/tools/inputmethods/uim/default.nix
+@@ -44,6 +44,8 @@ stdenv.mkDerivation rec {
+ 
+     ruby # used by sigscheme build to generate function tables
+     librsvg # used by uim build to generate png pixmaps from svg
++  ] ++ lib.optionals withQt5 [
++    qt5.wrapQtAppsHook
+   ];
+ 
+   buildInputs = [
+@@ -52,7 +54,7 @@ stdenv.mkDerivation rec {
+   ++ lib.optional withAnthy anthy
+   ++ lib.optional withGtk2 gtk2
+   ++ lib.optional withGtk3 gtk3
+-  ++ lib.optionals withQt5 [ qt5.qtbase.bin qt5.qtbase.dev ]
++  ++ lib.optionals withQt5 [ qt5.qtbase qt5.qtx11extras ]
+   ++ lib.optional withLibnotify libnotify
+   ++ lib.optional withSqlite sqlite
+   ++ lib.optionals withNetworking [
+```
 
-> 
-> Oh, my bad. libwebp should be focused on images, not video.
-> 
-> —
-> Reply to this email directly, view it on GitHub[https://github.com/NixOS/nixpkgs/pull/255191#issuecomment-1720796122], or unsubscribe[https://github.com/notifications/unsubscribe-auth/AURNSZKJOMCDNZGHIZJIS6TX2P6LXANCNFSM6AAAAAA4Y5NBXM].
-> You are receiving this because you commented.
-> [Tracking image][https://github.com/notifications/beacon/AURNSZOW7TVABHXPC3BBS5TX2P6LXA5CNFSM6AAAAAA4Y5NBXOWGG33NNVSW45C7OR4XAZNMJFZXG5LFINXW23LFNZ2KUY3PNVWWK3TUL5UWJTTGSFB5U.gif]
->
+We can apply the above while still disabling qt5 support by default, while removing the comment near it - because it is not correct, and the truth is that for no particular reason we disable qt5 support by default.
