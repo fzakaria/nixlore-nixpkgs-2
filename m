@@ -1,41 +1,38 @@
-From: "adtya" <adtya@users.noreply.github.com>
+From: "Adithya Nair" <adtya@adtya.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flyctl: 0.1.90 -> 0.1.92
-Date: Fri, 15 Sep 2023 19:59:20 +0000
-Message-ID: <255349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add adtya
+Date: Fri, 15 Sep 2023 19:59:21 +0000
+Message-ID: <255349.patch.2b40d526f95c@nixpkgs.nixlore.dev>
+In-Reply-To: <255349@nixpkgs.nixlore.dev>
+References: <255349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255349/commits/2b40d526f95c0cb6405873d85cfacbd972ac7e9e
 X-GitHub-Login: adtya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Bump flyctl version fom 0.1.90 to 0.1.92
-
-changes: https://github.com/superfly/flyctl/compare/v0.1.90...v0.1.92
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255349
-base-commit: b4c7ba360fa1fda63889724063f4228073b2de27
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 12ea34f0fcb3..e04e51881216 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -448,6 +448,15 @@
+     githubId = 315003;
+     name = "Adam Saponara";
+   };
++  adtya = {
++    email = "adtya@adtya.xyz";
++    github = "adtya";
++    githubId = 22346805;
++    name = "Adithya Nair";
++    keys = [{
++      fingerprint = "51E4 F5AB 1B82 BE45 B422  9CC2 43A5 E25A A5A2 7849";
++    }];
++  };
+   aerialx = {
+     email = "aaron+nixos@aaronlindsay.com";
+     github = "AerialX";
