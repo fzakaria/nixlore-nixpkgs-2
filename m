@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodePackages.{triton,manta}: repackage using buildNpmPackage
-Date: Mon, 11 Sep 2023 00:02:08 +0000
-Message-ID: <230158.c1712978336@nixpkgs.nixlore.dev>
-In-Reply-To: <230158@nixpkgs.nixlore.dev>
-References: <230158@nixpkgs.nixlore.dev>
+Subject: Re: gegl: dev output leaks thread count and build timestamp
+Date: Fri, 15 Sep 2023 13:01:08 +0000
+Message-ID: <230278.c1721245683@nixpkgs.nixlore.dev>
+In-Reply-To: <230278@nixpkgs.nixlore.dev>
+References: <230278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230158#issuecomment-1712978336
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230278#issuecomment-1721245683
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teutat3s Can you make an upstream PR committing `package-lock.json` to their repo so we don't have to vendor 3k lines?
+Found upstream issue: https://gitlab.gnome.org/GNOME/gegl/-/issues/337
