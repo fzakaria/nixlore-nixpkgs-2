@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pkgs.formats: Add libconfig format generator
-Date: Fri, 15 Sep 2023 20:32:35 +0000
-Message-ID: <246115.rc1327763875@nixpkgs.nixlore.dev>
+Date: Fri, 15 Sep 2023 23:15:17 +0000
+Message-ID: <246115.rc1327854363@nixpkgs.nixlore.dev>
 In-Reply-To: <246115.rc1314328637@nixpkgs.nixlore.dev>
 References: <246115@nixpkgs.nixlore.dev> <246115.rc1314328637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246115#discussion_r1327763875
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246115#discussion_r1327854363
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +in
 > +  libconfig.generate "libconfig-test.cfg" expression
 
-It seems a bit superfluous to check the config text, given the test is already checking against the deserialised values.
-This could also be added in a follow up PR, but it's not essential. Can we go on?
+> given the test is already checking against the deserialised values
+
+Currently, we check whether the reference implementation can parse the generated file, not the parsed values themselves.
+
+[`javaProperties` also compares its values to an expected value](https://github.com/nixos/nixpkgs/tree/e56990880811a451abd32515698c712788be5720/pkgs/pkgs-lib/formats/java-properties/test/default.nix), and [so do these 'smaller'(?) formats](https://github.com/nixos/nixpkgs/blob/e56990880811a451abd32515698c712788be5720/pkgs/pkgs-lib/tests/formats.nix#L36-L253).
