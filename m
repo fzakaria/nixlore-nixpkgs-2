@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prefetch-npm-deps: add support for NIX_NPM_TOKENS env var
-Date: Thu, 14 Sep 2023 19:00:00 +0000
-Message-ID: <251066.c1719984004@nixpkgs.nixlore.dev>
-In-Reply-To: <251066@nixpkgs.nixlore.dev>
-References: <251066@nixpkgs.nixlore.dev>
+Subject: Re: espanso crashes on aarch64-darwin
+Date: Fri, 15 Sep 2023 20:29:02 +0000
+Message-ID: <251468.c1721830530@nixpkgs.nixlore.dev>
+In-Reply-To: <251468@nixpkgs.nixlore.dev>
+References: <251468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251066#issuecomment-1719984004
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251468#issuecomment-1721830530
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #255168
+How embarrassing, a dupe of my own issue: https://github.com/NixOS/nixpkgs/issues/247162
