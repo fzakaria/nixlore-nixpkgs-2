@@ -1,39 +1,24 @@
 From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Rstudio 2023 09 0 463
-Date: Sat, 16 Sep 2023 21:32:53 +0000
-Message-ID: <252047.rc1328011724@nixpkgs.nixlore.dev>
-In-Reply-To: <252047.rc1326634457@nixpkgs.nixlore.dev>
-References: <252047@nixpkgs.nixlore.dev> <252047.rc1326634457@nixpkgs.nixlore.dev>
+Date: Sat, 16 Sep 2023 21:55:02 +0000
+Message-ID: <252047.c1722324039@nixpkgs.nixlore.dev>
+In-Reply-To: <252047@nixpkgs.nixlore.dev>
+References: <252047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252047#discussion_r1328011724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252047#issuecomment-1722324039
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
-> @@ -61,17 +67,24 @@ let
-> [...]
-> +    sha256 = "sha256-ZpqOxwpqrFqwaR+SkEki9aZhTzsRLh9Rd1tYCC9uukk=";
->    };
->  
->    panmirrorModules = mkYarnModules rec {
->      inherit pname version;
->      packageJSON = ./package.json;
-> -    yarnLock = "${src}/src/gwt/panmirror/src/editor/yarn.lock";
-> +    yarnLock = ./yarn.lock;
+So here's my trace back on the quarto error:
 
-There's actually a node.js-related error, although it doesn't seem to be a problem. The OCD in me would still like it to go away. If anybody has ideas how to fix it, please don't hold back.
+It comes from [SessionQuarto.cpp](https://github.com/rstudio/rstudio/blob/1fb8c970fb212301ce2e91834f2b68deb7827169/src/cpp/session/modules/quarto/SessionQuarto.cpp#L125). Quarto version is actually detected later on in the function [readQuartoVersion](https://github.com/rstudio/rstudio/blob/1fb8c970fb212301ce2e91834f2b68deb7827169/src/cpp/session/modules/quarto/SessionQuarto.cpp#L94) by starting from the quarto binary path, going up 2 levels, and reading the share/version file. This is all in the nix derivation: so far so good.
 
-     [exec] Error: Cannot find module '/nix/store/gv66dg8gjckw42m0iwnyh9zx440da9bl-source/apps/panmirror/fuse'
-     [exec]     at Module._resolveFilename (node:internal/modules/cjs/loader:1077:15)
-     [exec]     at Module._load (node:internal/modules/cjs/loader:922:27)
-     [exec]     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:81:12)
-     [exec]     at node:internal/main/run_main_module:23:47 {
-     [exec]   code: 'MODULE_NOT_FOUND',
-     [exec]   requireStack: []
-     [exec] }
-     [exec] 
-     [exec] Node.js v18.17.1
-     [exec] Result: 1
+What we have here, is a user installed quarto (i.e. not bundled with rstudio). It can be detected in one of two ways.
+
+  1. [FilePath](https://github.com/rstudio/rstudio/blob/1fb8c970fb212301ce2e91834f2b68deb7827169/src/cpp/session/modules/quarto/SessionQuarto.cpp#L141C42-L141C53), which looks for quarto in ${PATH}. This is why symlinkJoin worked, because quarto was in the path
+  2. [RSTUDIO_QUARTO](https://github.com/rstudio/rstudio/blob/1fb8c970fb212301ce2e91834f2b68deb7827169/src/cpp/session/modules/quarto/SessionQuarto.cpp#L143) environment variable. If I start RStudio from this branch with setting RSTUDIO_QUARTO to the quarto binary path, the warning disappears.
+
+I think option 2 would be preferred, right? What would be the best way to achieve that? Is it OK to set this env var?  @nviets or @jbedo ?
