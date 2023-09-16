@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kmicklas" <kmicklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre-web: fix static environ method in tornado
-Date: Sat, 16 Sep 2023 12:41:37 +0000
-Message-ID: <253564.merged.1694868097@nixpkgs.nixlore.dev>
-In-Reply-To: <253564@nixpkgs.nixlore.dev>
-References: <253564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.mpvacious: 0.23 -> 0.24
+Date: Sat, 16 Sep 2023 14:27:23 +0000
+Message-ID: <253799.r1629969173@nixpkgs.nixlore.dev>
+In-Reply-To: <253799@nixpkgs.nixlore.dev>
+References: <253799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253564
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253799#pullrequestreview-1629969173
+X-GitHub-Login: kmicklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 990398921f677615c0732d704857484b84c6c888.
+Approved.
+
+Reviewed-by: kmicklas <kmicklas@users.noreply.github.com>
