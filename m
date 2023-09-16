@@ -1,16 +1,16 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildUBoot: supports Python scripts with their own environment
-Date: Sat, 16 Sep 2023 02:04:30 +0000
-Message-ID: <255403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildUBoot: supports Python scripts with their own environment
+Date: Sat, 16 Sep 2023 02:04:31 +0000
+Message-ID: <255403.patch.50c6120a3e14@nixpkgs.nixlore.dev>
+In-Reply-To: <255403@nixpkgs.nixlore.dev>
+References: <255403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255403/commits/50c6120a3e14a15b507f07237d4748c6ebacbba5
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 Sometimes, U-Boot has interesting Python scripts in tools/, the issue is
 that they rely on implicit dependencies described by their code itself.
@@ -19,29 +19,55 @@ For this, we offer an attribute set-style option to install Python scripts
 with specific dependencies.
 
 For example, you could do `pythonScriptsToInstall."tools/efivar.py" = python3.withPackages (ps: [ ps.pyopenssl ]);`
-which will be added in a next commit.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+which will be added in a next PR.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255403
-base-commit: b836f9a399439b36ae4812cd9c3085e65117a142
+ pkgs/misc/uboot/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index 9ac761601270..6c002851db6f 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -34,6 +34,7 @@ let
+     version ? null
+   , src ? null
+   , filesToInstall
++  , pythonScriptsToInstall ? { }
+   , installDir ? "$out"
+   , defconfig
+   , extraConfig ? ""
+@@ -52,6 +53,10 @@ let
+     ] ++ extraPatches;
+ 
+     postPatch = ''
++      ${lib.concatMapStrings (script: ''
++        substituteInPlace ${script} \
++        --replace "#!/usr/bin/env python3" "#!${pythonScriptsToInstall.${script}}/bin/python3"
++      '') (builtins.attrNames pythonScriptsToInstall)}
+       patchShebangs tools
+       patchShebangs arch/arm/mach-rockchip
+     '';
+@@ -105,12 +110,12 @@ let
+       runHook preInstall
+ 
+       mkdir -p ${installDir}
+-      cp ${lib.concatStringsSep " " filesToInstall} ${installDir}
++      cp ${lib.concatStringsSep " " (filesToInstall ++ builtins.attrNames pythonScriptsToInstall)} ${installDir}
+ 
+       mkdir -p "$out/nix-support"
+       ${lib.concatMapStrings (file: ''
+         echo "file binary-dist ${installDir}/${builtins.baseNameOf file}" >> "$out/nix-support/hydra-build-products"
+-      '') filesToInstall}
++      '') (filesToInstall ++ builtins.attrNames pythonScriptsToInstall)}
+ 
+       runHook postInstall
+     '';
+@@ -123,7 +128,7 @@ let
+       license = licenses.gpl2;
+       maintainers = with maintainers; [ bartsch dezgeg samueldr lopsided98 ];
+     } // extraMeta;
+-  } // removeAttrs args [ "extraMeta" ]));
++  } // removeAttrs args [ "extraMeta" "pythonScriptsToInstall" ]));
+ in {
+   inherit buildUBoot;
+ 
