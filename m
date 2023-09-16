@@ -1,15 +1,15 @@
-From: "rossabaker" <rossabaker@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyperlink: init at 0.1.31
-Date: Sat, 16 Sep 2023 19:27:06 +0000
-Message-ID: <255416.c1722299051@nixpkgs.nixlore.dev>
-In-Reply-To: <255416@nixpkgs.nixlore.dev>
-References: <255416@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_treewide:_sha512_=E2=86=92_hash?=
+Date: Sat, 16 Sep 2023 19:28:33 +0000
+Message-ID: <255512.c1722299285@nixpkgs.nixlore.dev>
+In-Reply-To: <255512@nixpkgs.nixlore.dev>
+References: <255512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255416#issuecomment-1722299051
-X-GitHub-Login: rossabaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255512#issuecomment-1722299285
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the reviews!  Squashed down to two commits.
+That sounds like it stems from a split in the community where to move on this topic (whether to prefer SRI and how strongly), which seems very much like that RFC.
