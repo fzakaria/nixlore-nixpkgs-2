@@ -1,56 +1,38 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krb5: 1.20.1 -> 1.21.2
-Date: Sat, 16 Sep 2023 14:08:44 +0000
-Message-ID: <255483.patch.63ed3ecdaf32@nixpkgs.nixlore.dev>
-In-Reply-To: <255483@nixpkgs.nixlore.dev>
-References: <255483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/zfs: fix tests on zfsUnstable
+Date: Sat, 16 Sep 2023 14:10:24 +0000
+Message-ID: <255484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255483/commits/63ed3ecdaf325ce94e77e221d2ce84630f76cb5e
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255484
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kerberos/krb5.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
-index aefbaa6d41df..89783fd13c8c 100644
---- a/pkgs/development/libraries/kerberos/krb5.nix
-+++ b/pkgs/development/libraries/kerberos/krb5.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, pkg-config, perl, bison, bootstrap_cmds
--, openssl, openldap, libedit, keyutils, libverto
-+, openssl, openldap, libedit, keyutils, libverto, darwin
- 
- # for passthru.tests
- , bind
-@@ -27,11 +27,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "${type}krb5";
--  version = "1.20.1";
-+  version = "1.21.2";
- 
-   src = fetchurl {
-     url = "https://kerberos.org/dist/krb5/${lib.versions.majorMinor version}/krb5-${version}.tar.gz";
--    sha256 = "sha256-cErtSbGetacXizSyhzYg7CmdsIdS1qhXT5XUGHmriFE=";
-+    sha256 = "sha256-lWCUGp2EPAJDpxsXp6xv4xx867W845g9t55Srn6FBJE=";
-   };
- 
-   outputs = [ "out" "dev" ];
-@@ -56,7 +56,11 @@ stdenv.mkDerivation rec {
-   buildInputs = [ openssl ]
-     ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.libc != "bionic" && !(stdenv.hostPlatform.useLLVM or false)) [ keyutils ]
-     ++ lib.optionals (!libOnly) [ openldap libedit ]
--    ++ lib.optionals withVerto [ libverto ];
-+    ++ lib.optionals withVerto [ libverto ]
-+    ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk; [
-+      libs.xpc
-+      frameworks.Kerberos
-+    ]);
- 
-   sourceRoot = "krb5-${version}/src";
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255484
+base-commit: 70c8a33a24c8f25d5bc1269747fb4d8b8e902d8f
