@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: 2.8.3 -> 2.8.4
-Date: Sat, 16 Sep 2023 14:27:15 +0000
-Message-ID: <255279.merged.1694874435@nixpkgs.nixlore.dev>
-In-Reply-To: <255279@nixpkgs.nixlore.dev>
-References: <255279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_3: preview1 -> preview2
+Date: Sat, 16 Sep 2023 14:28:40 +0000
+Message-ID: <255296.merged.1694874520@nixpkgs.nixlore.dev>
+In-Reply-To: <255296@nixpkgs.nixlore.dev>
+References: <255296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255279
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255296
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88e25a7a74282c256b682770c8bd6107fe476abb.
+Merged into master as f7699497f67942413eb8d486949f3038491f912a.
