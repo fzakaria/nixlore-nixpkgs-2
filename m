@@ -1,21 +1,27 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devpod: init at 0.4.1
-Date: Sat, 16 Sep 2023 17:52:15 +0000
-Message-ID: <251858.c1722281748@nixpkgs.nixlore.dev>
-In-Reply-To: <251858@nixpkgs.nixlore.dev>
-References: <251858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Rstudio 2023 09 0 463
+Date: Sat, 16 Sep 2023 21:30:38 +0000
+Message-ID: <252047.rc1328011478@nixpkgs.nixlore.dev>
+In-Reply-To: <252047.rc1326634457@nixpkgs.nixlore.dev>
+References: <252047@nixpkgs.nixlore.dev> <252047.rc1326634457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251858#issuecomment-1722281748
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252047#discussion_r1328011478
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> did you use it with docker provider?
+> diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
+> @@ -61,17 +67,24 @@ let
+> [...]
+> +    sha256 = "sha256-ZpqOxwpqrFqwaR+SkEki9aZhTzsRLh9Rd1tYCC9uukk=";
+>    };
+>  
+>    panmirrorModules = mkYarnModules rec {
+>      inherit pname version;
+>      packageJSON = ./package.json;
+> -    yarnLock = "${src}/src/gwt/panmirror/src/editor/yarn.lock";
+> +    yarnLock = ./yarn.lock;
 
-Yes, it has been working well (note: I use `DOCKER_PATH=podman`)
-
-> it is working because the binary is linked statically to the libc.
-
-Cgo is disabled, so no libc involved
+may be simply a copy of the lock file from before? @nviets do you remember how you got it?
