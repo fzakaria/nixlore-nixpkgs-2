@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.mpvacious: 0.23 -> 0.24
-Date: Sat, 16 Sep 2023 10:06:45 +0000
-Message-ID: <253799.c1722194719@nixpkgs.nixlore.dev>
-In-Reply-To: <253799@nixpkgs.nixlore.dev>
-References: <253799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 115.0.1901.188 -> 116.0.1938.76
+Date: Sat, 16 Sep 2023 10:34:41 +0000
+Message-ID: <253943.r1629945980@nixpkgs.nixlore.dev>
+In-Reply-To: <253943@nixpkgs.nixlore.dev>
+References: <253943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253799#issuecomment-1722194719
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253943#pullrequestreview-1629945980
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2659
+I browsed a bit with it, no particular issue.
+
+Result of `nixpkgs-review pr 253943` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- microsoft-edge
+- microsoft-edge-beta
+- microsoft-edge-dev
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
