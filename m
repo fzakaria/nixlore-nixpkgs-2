@@ -1,15 +1,15 @@
-From: "fin444" <fin444@users.noreply.github.com>
+From: "eldritch-cookie" <eldritch-cookie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onlyoffice-bin: 7.2.0 -> 7.4.1
-Date: Sat, 16 Sep 2023 16:15:30 +0000
-Message-ID: <246661.c1722262415@nixpkgs.nixlore.dev>
-In-Reply-To: <246661@nixpkgs.nixlore.dev>
-References: <246661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maptool: fix javascript evaluation
+Date: Sat, 16 Sep 2023 20:27:29 +0000
+Message-ID: <246830.c1722309411@nixpkgs.nixlore.dev>
+In-Reply-To: <246830@nixpkgs.nixlore.dev>
+References: <246830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246661#issuecomment-1722262415
-X-GitHub-Login: fin444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246830#issuecomment-1722309411
+X-GitHub-Login: eldritch-cookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@scvalex The problem does not occur on all Wayland systems, only on [wlroots](https://gitlab.freedesktop.org/wlroots/wlroots/#wlroots)-based compositors.
+ok it probably is a problem with the jar i've uncompressed the pkg.tar.zst and ran maptool with steam-run and it worked fine.
