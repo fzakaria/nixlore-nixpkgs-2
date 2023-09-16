@@ -1,28 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "phlip9" <phlip9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jna: add macos platforms
-Date: Fri, 15 Sep 2023 23:53:08 +0000
-Message-ID: <255007.rc1327869426@nixpkgs.nixlore.dev>
-In-Reply-To: <255007.patch.3b605d204dae@nixpkgs.nixlore.dev>
-References: <255007@nixpkgs.nixlore.dev> <255007.patch.3b605d204dae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sgx-sdk: 2.16 -> 2.21
+Date: Sat, 16 Sep 2023 00:56:52 +0000
+Message-ID: <254845.c1722086582@nixpkgs.nixlore.dev>
+In-Reply-To: <254845@nixpkgs.nixlore.dev>
+References: <254845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255007#discussion_r1327869426
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254845#issuecomment-1722086582
+X-GitHub-Login: phlip9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/java-modules/jna/default.nix b/pkgs/development/java-modules/jna/default.nix
-> @@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
->      description = "Java Native Access";
->      license = with licenses; [ lgpl21 asl20 ];
->      maintainers = with maintainers; [ nagy ];
-> -    platforms = platforms.linux;
-> +    platforms = platforms.linux ++ [ "x86_64-darwin" "aarch64-darwin" "i686-darwin" ];
+~~`ofborg` is skipping the automated tests b/c the nixpkgs config needs `permittedInsecurePackages = [ "openssl-1.1.1w" ];` or `NIXPKGS_ALLOW_INSECURE=1`. Is there some way to add one of these to the `ofborg` eval?~~
 
-
-```suggestion
-    platforms = platforms.linux ++ platforms.darwin;
-```
-
-Only extra value would be armv7
+EDIT: we've since updated OpenSSL to non-EOL v3
