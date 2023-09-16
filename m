@@ -1,37 +1,29 @@
-From: "wexder" <wexder@users.noreply.github.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] netclient: init at 0.21.0
-Date: Sat, 16 Sep 2023 10:36:27 +0000
-Message-ID: <244197.c1722200178@nixpkgs.nixlore.dev>
+Date: Sat, 16 Sep 2023 19:42:21 +0000
+Message-ID: <244197.rc1328001782@nixpkgs.nixlore.dev>
 In-Reply-To: <244197@nixpkgs.nixlore.dev>
 References: <244197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244197#issuecomment-1722200178
-X-GitHub-Login: wexder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244197#discussion_r1328001782
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ah, it was for `passthru.tests`. The actual problem:
->
-> ```
-> # golang.design/x/clipboard
-> vendor/golang.design/x/clipboard/clipboard_darwin.go:16:9: fatal error: 'Cocoa/Cocoa.h' file not found
-> #import <Cocoa/Cocoa.h>
->         ^~~~~~~~~~~~~~~
-> 1 error generated.
-> error: builder for '/nix/store/8qpa4gphzlvhbi1s6zcavml034zw4r1a-netclient-0.20.6.drv' failed with exit code 1;
->        last 10 log lines:
->        > Building subPackage ./config
->        > Building subPackage ./daemon
->        > Building subPackage ./firewall
->        > Building subPackage ./functions
->        > Building subPackage ./gui
->        > # golang.design/x/clipboard
->        > vendor/golang.design/x/clipboard/clipboard_darwin.go:16:9: fatal error: 'Cocoa/Cocoa.h' file not found
->        > #import <Cocoa/Cocoa.h>
->        >         ^~~~~~~~~~~~~~~
->        > 1 error generated.
->        For full logs, run 'nix log /nix/store/8qpa4gphzlvhbi1s6zcavml034zw4r1a-netclient-0.20.6.drv'.
-> ```
-@Lord-Valen  Can you please take a look if the buildInputs looks good. It makes sense to me to have it like this, but it might not be the correct way
+> diff --git a/pkgs/applications/networking/netclient/default.nix b/pkgs/applications/networking/netclient/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    repo = "netclient";
+> +    rev = "v${version}";
+> +    hash = "sha256-68/BmVoAFaIg4vgjzhedSBqm6H9VDu3M7JemfPEcpjQ=";
+> +  };
+> +
+> +  vendorHash = "sha256-CsW4tW6+INw93A7uXtHeVnxRrE5unHXhm2SOmQkJwYA=";
+> +
+> +  buildInputs = [ ] ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Cocoa
+
+```suggestion
+  buildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Cocoa
+```
