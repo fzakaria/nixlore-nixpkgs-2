@@ -1,65 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python311Packages.garminconnect: 0.1.55 -> 0.2.4
-Date: Sat, 16 Sep 2023 13:12:24 +0000
-Message-ID: <255470.patch.01c56051f886@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] sbt-extras: 2023-09-13 -> 2023-09-14
+Date: Sat, 16 Sep 2023 13:12:25 +0000
+Message-ID: <255470.patch.88cdc60f06b8@nixpkgs.nixlore.dev>
 In-Reply-To: <255470@nixpkgs.nixlore.dev>
 References: <255470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/01c56051f8865524c15ede9c16633ec61b6d1586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/88cdc60f06b8b7ab4e938598e6336d0d231f7d73
 X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/cyberjunky/python-garminconnect/releases/tag/0.2.4
 ---
- .../python-modules/garminconnect/default.nix      | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ .../development/tools/build-managers/sbt-extras/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/garminconnect/default.nix b/pkgs/development/python-modules/garminconnect/default.nix
-index 815b695ce1c2..0b7565164df9 100644
---- a/pkgs/development/python-modules/garminconnect/default.nix
-+++ b/pkgs/development/python-modules/garminconnect/default.nix
-@@ -2,14 +2,16 @@
- , buildPythonPackage
- , cloudscraper
- , fetchFromGitHub
-+, garth
-+, pdm-backend
- , pythonOlder
- , requests
- }:
+diff --git a/pkgs/development/tools/build-managers/sbt-extras/default.nix b/pkgs/development/tools/build-managers/sbt-extras/default.nix
+index 65469c37af3b..47772d955afb 100644
+--- a/pkgs/development/tools/build-managers/sbt-extras/default.nix
++++ b/pkgs/development/tools/build-managers/sbt-extras/default.nix
+@@ -3,14 +3,14 @@
  
- buildPythonPackage rec {
-   pname = "garminconnect";
--  version = "0.1.55";
--  format = "setuptools";
-+  version = "0.2.4";
-+  format = "pyproject";
+ stdenv.mkDerivation rec {
+   pname = "sbt-extras";
+-  rev = "2533707e47be067946572f4c83f3ba42036fa425";
+-  version = "2023-09-13";
++  rev = "99b0d2138b498b3d553c0b23d5d18cad3e40e028";
++  version = "2023-09-14";
  
-   disabled = pythonOlder "3.7";
- 
-@@ -17,15 +19,20 @@ buildPythonPackage rec {
-     owner = "cyberjunky";
-     repo = "python-garminconnect";
-     rev = "refs/tags/${version}";
--    hash = "sha256-YPLlrlV8UyoaNtE+LgX7jpZkR7jbSe/2WRR0v0cfACY=";
-+    hash = "sha256-C+LldV7TyyubaH8HVdFl7NnaPSLf4bzM03+r72vkOk8=";
+   src = fetchFromGitHub {
+     owner = "paulp";
+     repo = "sbt-extras";
+     inherit rev;
+-    sha256 = "k53jlbXf1VRdZQcTwpSeNJTcOCVoLWNzfEdEOVNPFsY=";
++    sha256 = "hejhCclA/HSyEC4MgX3h61fB8jsfIErGAnxqUrqNBLU=";
    };
  
-+  nativeBuildInputs = [
-+    pdm-backend
-+  ];
-+
-   propagatedBuildInputs = [
-     cloudscraper
-+    garth
-     requests
-   ];
- 
--  # Module has no tests
-+  # Tests require a token
-   doCheck = false;
- 
-   pythonImportsCheck = [
+   dontBuild = true;
