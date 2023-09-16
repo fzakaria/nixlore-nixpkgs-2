@@ -1,158 +1,31 @@
-From: "IanHollow" <72767437+IanHollow@users.noreply.github.com>
+From: "louib" <louib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams: 25255.703.3981.5698 -> 26304.1206.5384.1209
-Date: Sat, 12 Dec 2026 19:44:30 +0000
-Message-ID: <601497.patch.511e65e5c686@nixpkgs.nixlore.dev>
-In-Reply-To: <601497@nixpkgs.nixlore.dev>
-References: <601497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/virtualisation: allow configuring openssh root login on GCE
+Date: Sat, 16 Sep 2023 23:45:05 +0000
+Message-ID: <255556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601497/commits/511e65e5c686b8f9f70105f57f4e9a093d22fc0f
-X-GitHub-Login: IanHollow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255556
+X-GitHub-Login: louib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-6.2-sol)
----
- pkgs/by-name/te/teams/package.nix | 69 ++++++++++++++++---------------
- pkgs/by-name/te/teams/update.sh   | 28 +++++++++++++
- 2 files changed, 64 insertions(+), 33 deletions(-)
- create mode 100755 pkgs/by-name/te/teams/update.sh
+## Description of changes
 
-diff --git a/pkgs/by-name/te/teams/package.nix b/pkgs/by-name/te/teams/package.nix
-index 22bb6711d7e8..d71266734fe5 100644
---- a/pkgs/by-name/te/teams/package.nix
-+++ b/pkgs/by-name/te/teams/package.nix
-@@ -1,40 +1,19 @@
- {
-   lib,
--  stdenv,
-+  stdenvNoCC,
-   fetchurl,
-   xar,
-   pbzx,
-   cpio,
- }:
- 
--let
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "teams";
--  versions = {
--    darwin = "25255.703.3981.5698";
--  };
--  hashes = {
--    darwin = "sha256-p9tAvOJxoIO0d8z0qdfc4sokUNfaYKq2NtBHKOWYBM4=";
--  };
--  meta = {
--    description = "Microsoft Teams";
--    homepage = "https://teams.microsoft.com";
--    downloadPage = "https://teams.microsoft.com/downloads";
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    license = lib.licenses.unfree;
--    maintainers = with lib.maintainers; [ tricktron ];
--    platforms = [
--      "aarch64-darwin"
--    ];
--    mainProgram = "teams";
--  };
--in
--stdenv.mkDerivation {
--  inherit pname meta;
--  version = versions.darwin;
-+  version = "26304.1206.5384.1209";
- 
-   src = fetchurl {
--    url = "https://statics.teams.cdn.office.net/production-osx/${versions.darwin}/MicrosoftTeams.pkg";
--    hash = hashes.darwin;
-+    url = "https://statics.teams.cdn.office.net/production-osx/${finalAttrs.version}/MicrosoftTeams.pkg";
-+    hash = "sha256-UjwXOULxN134wo/pchcRMTy1ZFYlehgCU6gL8ndIvoM=";
-   };
- 
-   nativeBuildInputs = [
-@@ -43,21 +22,45 @@ stdenv.mkDerivation {
-     cpio
-   ];
- 
-+  strictDeps = true;
-+  sourceRoot = ".";
-   unpackPhase = ''
--    xar -xf $src
-+    runHook preUnpack
-+    xar -xf "$src"
-+    runHook postUnpack
-   '';
- 
-   dontPatch = true;
-   dontConfigure = true;
-   dontBuild = true;
-+  # Preserve the vendor's Developer ID signature and notarized bundle.
-+  dontFixup = true;
- 
-   installPhase = ''
-     runHook preInstall
--    workdir=$(pwd)
--    APP_DIR=$out/Applications
--    mkdir -p $APP_DIR
--    cd $APP_DIR
--    pbzx -n "$workdir/MicrosoftTeams_app.pkg/Payload" | cpio -idm
-+
-+    install -d "$out/Applications" "$out/bin"
-+    pbzx -n MicrosoftTeams_app.pkg/Payload | cpio -idm -D "$out/Applications"
-+    test -x "$out/Applications/Microsoft Teams.app/Contents/MacOS/MSTeams"
-+    ln -s "$out/Applications/Microsoft Teams.app/Contents/MacOS/MSTeams" "$out/bin/teams"
-+
-     runHook postInstall
-   '';
--}
-+
-+  passthru.updateScript = [
-+    ./update.sh
-+    finalAttrs.version
-+  ];
-+
-+  meta = {
-+    description = "Microsoft Teams";
-+    homepage = "https://teams.microsoft.com";
-+    downloadPage = "https://teams.microsoft.com/downloads";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ tricktron ];
-+    platforms = [ "aarch64-darwin" ];
-+    mainProgram = "teams";
-+    mainDarwinApp = "Microsoft Teams.app";
-+  };
-+})
-diff --git a/pkgs/by-name/te/teams/update.sh b/pkgs/by-name/te/teams/update.sh
-new file mode 100755
-index 000000000000..1e265c34cd0e
---- /dev/null
-+++ b/pkgs/by-name/te/teams/update.sh
-@@ -0,0 +1,28 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p coreutils curl git jq nix-update
-+# shellcheck shell=bash
-+
-+set -euo pipefail
-+
-+current_version="${UPDATE_NIX_OLD_VERSION:-${1:?expected current Teams version}}"
-+attr_path="${UPDATE_NIX_ATTR_PATH:-teams}"
-+config_url="https://config.teams.microsoft.com/config/v1/MicrosoftTeams/$current_version?environment=prod&audienceGroup=general&teamsRing=general&agent=TeamsBuilds"
-+
-+version=$(
-+  curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 30 "$config_url" |
-+    jq -er '.BuildSettings.WebView2Canary.macOS.latestVersion | select(type == "string" and test("^[0-9]+(\\.[0-9]+){3}$"))'
-+)
-+
-+if [[ "$version" == "$current_version" ]]; then
-+  exit 0
-+fi
-+
-+if ! printf '%s\n%s\n' "$current_version" "$version" | LC_ALL=C sort --version-sort --check=quiet; then
-+  printf 'Microsoft returned Teams %s, older than the pinned version %s.\n' "$version" "$current_version" >&2
-+  exit 1
-+fi
-+
-+# Fetch and hash the fixed macOS payload on the updater's system.
-+export NIXPKGS_ALLOW_UNFREE=1 NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
-+repo_root=$(git rev-parse --show-toplevel)
-+exec nix-update --file "$repo_root" --version "$version" "$attr_path"
+This commit makes the OpenSSH option `PermitRootLogin` available to be
+configured by other NixOS modules when using the Google Cloud Engine
+(GCE) NixOS image builder. Other options like `PasswordAuthentication`
+were already configurable, so I think it makes sense to make `PermitRootLogin`
+configurable as well is order to disable it completely, for example.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested basic functionality of all binary files (I deployed and tested the image with the setting to `"no"` and was able to connect)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255556
+base-commit: 1a6da131563b2134cf21d56471880d28d89d978d
