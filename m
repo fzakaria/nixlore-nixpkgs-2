@@ -1,15 +1,24 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "HalukHackali" <HalukHackali@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.transformers: 4.31.0 -> 4.33.2
-Date: Sat, 16 Sep 2023 08:53:14 +0000
-Message-ID: <255394.merged.1694854394@nixpkgs.nixlore.dev>
-In-Reply-To: <255394@nixpkgs.nixlore.dev>
-References: <255394@nixpkgs.nixlore.dev>
+Subject: Package request: Epson M105 Series Driver
+Date: Sat, 16 Sep 2023 08:53:22 +0000
+Message-ID: <255444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255394
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255444
+X-GitHub-Login: HalukHackali
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e051ccc048c472bfa10deadc8aeac6b1b88e41c.
+**Epson M105 Series Driver**
+Epson Inkjet Printer Driver for Linux
+
+**Metadata**
+
+* homepage URL: https://www.openprinting.org/printer/Epson/Epson-M105_Series
+* source URL: http://download.ebz.epson.net/dsc/op/stable/RPMS/x86_64/epson-inkjet-printer-201215w-1.0.0-1lsb3.2.x86_64.rpm
+* license: LGPL and SEIKO EPSON CORPORATION SOFTWARE LICENSE AGREEMENT (non-free software, [show license text](http://download.ebz.epson.net/dsc/op_license/se_terms_2_en.txt))
+* platforms: linux - x86 64 bit
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/255444
