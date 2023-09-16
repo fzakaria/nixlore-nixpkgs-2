@@ -1,18 +1,15 @@
-From: "samhh" <samhh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Librewolf can't be updated with update script
-Date: Fri, 15 Sep 2023 09:32:17 +0000
-Message-ID: <252276.c1720971325@nixpkgs.nixlore.dev>
-In-Reply-To: <252276@nixpkgs.nixlore.dev>
-References: <252276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gperf_3_0: fix build with clang 16
+Date: Sat, 16 Sep 2023 13:29:33 +0000
+Message-ID: <252245.merged.1694870973@nixpkgs.nixlore.dev>
+In-Reply-To: <252245@nixpkgs.nixlore.dev>
+References: <252245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252276#issuecomment-1720971325
-X-GitHub-Login: samhh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252245
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest version of Firefox, and therefore presumably Librewolf, includes a fix [^fix] for a critical security vulnerability [^vuln]. Could we possibly push this one release out manually?
-
-[^fix]: https://www.mozilla.org/en-US/firefox/117.0.1/releasenotes/
-[^vuln]: https://www.mozilla.org/en-US/security/advisories/mfsa2023-40/
+Merged into staging as 52504abc0e5d05fa7e58a18e34252e39114c9b5b.
