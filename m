@@ -1,51 +1,19 @@
-From: "Ross A. Baker" <ross@rossabaker.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hyperlink: init at 0.1.31
-Date: Sat, 16 Sep 2023 03:48:15 +0000
-Message-ID: <255416.patch.a2c1688ac44b@nixpkgs.nixlore.dev>
-In-Reply-To: <255416@nixpkgs.nixlore.dev>
-References: <255416@nixpkgs.nixlore.dev>
+Subject: Re: Krita fails to open, errors with Segmentation fault
+Date: Sat, 16 Sep 2023 03:51:46 +0000
+Message-ID: <255372.c1722124516@nixpkgs.nixlore.dev>
+In-Reply-To: <255372@nixpkgs.nixlore.dev>
+References: <255372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255416/commits/a2c1688ac44b114bfcf4a375ed40353b546147cc
-X-GitHub-Login: rossabaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255372#issuecomment-1722124516
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyperlink/package.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/by-name/hy/hyperlink/package.nix
+I tried running it with your nixpkgs version (with `nix run github:NixOS/nixpkgs/ace5093e36ab1e95cb9463863491bee90d5a4183#krita`) and it works for me.
 
-diff --git a/pkgs/by-name/hy/hyperlink/package.nix b/pkgs/by-name/hy/hyperlink/package.nix
-new file mode 100644
-index 000000000000..2d2ac51f30fe
---- /dev/null
-+++ b/pkgs/by-name/hy/hyperlink/package.nix
-@@ -0,0 +1,26 @@
-+{ rustPlatform
-+, lib
-+, fetchFromGitHub
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "hyperlink";
-+  version = "0.1.31";
-+
-+  src = fetchFromGitHub {
-+    owner = "untitaker";
-+    repo = "hyperlink";
-+    rev = version;
-+    hash = "sha256-ZmNw4NmDD0VWwnmNjxsA4y5gzVbTzshZLRYzaNJ4iGw=";
-+  };
-+
-+  cargoHash = "sha256-5j1Ziwk5uQNIKCRMZpJP4qR0tcyUUvT8i/KZbXq3WzI=";
-+
-+  meta = with lib; {
-+    description = "Very fast link checker for CI";
-+    homepage = "https://github.com/untitaker/hyperlink";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.rossabaker ];
-+    mainProgram = "hyperlink";
-+  };
-+}
+> Additionally, I noticed I can only get the program to actually run when I run it with sudo krita
+
+Maybe that's an indication of something is wrong with your normal user's environment. You say "Krita suddenly won't open anymore", can you verify if you can launch krita built from older nixpkgs version or not?
