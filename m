@@ -1,38 +1,127 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Nawk refactor
-Date: Sat, 16 Sep 2023 04:26:20 +0000
-Message-ID: <255421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nawk: migrate to by-name hierarchy
+Date: Sat, 16 Sep 2023 04:26:21 +0000
+Message-ID: <255421.patch.e19cbc57943b@nixpkgs.nixlore.dev>
+In-Reply-To: <255421@nixpkgs.nixlore.dev>
+References: <255421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255421/commits/e19cbc57943b9d63e22ec7ef069faf964ec71254
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255421
-base-commit: dc1834e25c1fce8df4be1938efb6166c7fa69eb1
+ pkgs/by-name/na/nawk/package.nix | 40 ++++++++++++++++++++++++++++++++
+ pkgs/tools/text/nawk/default.nix | 40 --------------------------------
+ pkgs/top-level/all-packages.nix  |  2 --
+ 3 files changed, 40 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/by-name/na/nawk/package.nix
+ delete mode 100644 pkgs/tools/text/nawk/default.nix
+
+diff --git a/pkgs/by-name/na/nawk/package.nix b/pkgs/by-name/na/nawk/package.nix
+new file mode 100644
+index 000000000000..756b5aa12e61
+--- /dev/null
++++ b/pkgs/by-name/na/nawk/package.nix
+@@ -0,0 +1,40 @@
++{ lib, stdenv, fetchFromGitHub, bison, buildPackages, installShellFiles }:
++
++stdenv.mkDerivation rec {
++  pname = "nawk";
++  version = "20230909";
++
++  src = fetchFromGitHub {
++    owner = "onetrueawk";
++    repo = "awk";
++    rev = version;
++    hash = "sha256-sBJ+ToFkhU5Ei84nqzbS0bUbsa+60iLSz2oeV5+PXEk=";
++  };
++
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
++  nativeBuildInputs = [ bison installShellFiles ];
++  makeFlags = [
++    "CC=${stdenv.cc.targetPrefix}cc"
++    "HOSTCC=${if stdenv.buildPlatform.isDarwin then "clang" else "cc"}"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 a.out "$out/bin/nawk"
++    installManPage awk.1
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "The one, true implementation of AWK";
++    longDescription = ''
++       This is the version of awk described in "The AWK Programming
++       Language", by Al Aho, Brian Kernighan, and Peter Weinberger
++       (Addison-Wesley, 1988, ISBN 0-201-07981-X).
++    '';
++    homepage = "https://www.cs.princeton.edu/~bwk/btl.mirror/";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.konimex ];
++    platforms = lib.platforms.all;
++  };
++}
+diff --git a/pkgs/tools/text/nawk/default.nix b/pkgs/tools/text/nawk/default.nix
+deleted file mode 100644
+index 756b5aa12e61..000000000000
+--- a/pkgs/tools/text/nawk/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, bison, buildPackages, installShellFiles }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "nawk";
+-  version = "20230909";
+-
+-  src = fetchFromGitHub {
+-    owner = "onetrueawk";
+-    repo = "awk";
+-    rev = version;
+-    hash = "sha256-sBJ+ToFkhU5Ei84nqzbS0bUbsa+60iLSz2oeV5+PXEk=";
+-  };
+-
+-  depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  nativeBuildInputs = [ bison installShellFiles ];
+-  makeFlags = [
+-    "CC=${stdenv.cc.targetPrefix}cc"
+-    "HOSTCC=${if stdenv.buildPlatform.isDarwin then "clang" else "cc"}"
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-    install -Dm755 a.out "$out/bin/nawk"
+-    installManPage awk.1
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    description = "The one, true implementation of AWK";
+-    longDescription = ''
+-       This is the version of awk described in "The AWK Programming
+-       Language", by Al Aho, Brian Kernighan, and Peter Weinberger
+-       (Addison-Wesley, 1988, ISBN 0-201-07981-X).
+-    '';
+-    homepage = "https://www.cs.princeton.edu/~bwk/btl.mirror/";
+-    license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.konimex ];
+-    platforms = lib.platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 19462204a112..6f303e3b1d81 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11026,8 +11026,6 @@ with pkgs;
+ 
+   navilu-font = callPackage ../data/fonts/navilu { stdenv = stdenvNoCC; };
+ 
+-  nawk = callPackage ../tools/text/nawk { };
+-
+   nbd = callPackage ../tools/networking/nbd { };
+   xnbd = callPackage ../tools/networking/xnbd { };
+ 
