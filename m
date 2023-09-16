@@ -1,117 +1,118 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "Majiir Paktu" <majiir@nabaal.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] nixos/pam: assemble rules from modular configuration
-Date: Sat, 16 Sep 2023 21:58:54 +0000
-Message-ID: <255547@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] nixos/pam: clean up rules
+Date: Sat, 16 Sep 2023 21:58:55 +0000
+Message-ID: <255547.patch.dd458977a005@nixpkgs.nixlore.dev>
+In-Reply-To: <255547@nixpkgs.nixlore.dev>
+References: <255547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255547/commits/dd458977a005ed068d8b2fe1664049b9092e2d22
 X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-Refactors the `security.pam` module to assemble `/etc/pam.d` files from modular rule configuration. Rules can now be modified, added, toggled, and reordered.
-
-## Problem statement
-
-The existing module is inflexible and does not allow a user to reconfigure the PAM stack:
-
-- Module arguments cannot be changed if there is not already a corresponding option.
-- Rule `control` settings cannot be changed.
-- Rules cannot be reordered.
-- New rules can only be added at the beginning or end of the stack.
-
-See [this Discourse thread](https://discourse.nixos.org/t/what-do-you-want-from-pam-security-pam-in-nixos/33265) for more discussion.
-
-## Design
-
-A rule set is defined for each `service` and `type` (`account`, `auth`, `password` or `session`). A rule set is now expressed as an attribute set of named rules:
-```nix
-{
-  security.pam.services.su.rules.auth = {
-    wheel = {
-      enable = true;
-      control = "required";
-      modulePath = "pam_wheel.so";
-      order = config.security.pam.services.su.rules.auth.unix.order - 10;
-    };
-  };
-}
-```
-The rule name (attribute key) can be used to merge multiple configurations of the same rule (e.g. to override a built-in rule).
-
-Rules have an `order` option which determines the order the rules are written to the PAM config files. Built-in rules are automatically assigned an `order` value based on their hard-coded position. Some kind of ordering mechanism is necessary because the rules are now configured in an attribute set.
-
-The new config options are hidden and marked experimental so that maintainers may freely modify the option design or the ordering of rules.
-
-## Example
-```nix
-{
-  security.pam.services = let
-    serviceCfg = service: {
-      rules.auth = {
-        unix = {
-          control = lib.mkForce "requisite";
-        };
-        rssh = {
-          order = config.security.pam.services.${service}.rules.auth.unix.order + 10;
-          control = "sufficient";
-          modulePath = "${pkgs.pam_rssh}/lib/libpam_rssh.so";
-          settings.auth_key_file = "/etc/rssh/authorized_keys";
-        };
-      };
-    };
-  in lib.flip lib.genAttrs serviceCfg [
-    "sudo"
-    "su"
-  ];
-}
-```
-This example configures the PAM stack in ways not currently possible:
-
-- The `pam_rssh` module is enabled and integrated into the existing service rules.
-- The `pam_unix` rule is changed from `requires` to `requisite`.
-- The `pam_rssh` rule is ordered after the `pam_unix` rule.
-- The `pam_rssh` module is passed an additional `auth_key_file` argument.
-
-Authentication section of the resulting `/etc/pam.d/sudo` file:
-```
-# Authentication management.
-auth requisite pam_unix.so likeauth try_first_pass # 11600
-auth sufficient /nix/store/cn5lccdcx38k81wjz42v63k8c82y2kkq-pam_rssh-1.1.0/lib/libpam_rssh.so auth_key_file=/etc/rssh/authorized_keys # 11610
-auth required pam_deny.so # 12400
-```
-## Review notes
-
-- Changes are best reviewed commit-by-commit.
-- Many of the commits can be reproduced with regex substitution.
-- None of the commits change the behavior of the resulting PAM rules.
-
-## Related work
-
-- https://github.com/NixOS/nixpkgs/issues/90640
-- https://github.com/NixOS/nixpkgs/pull/105098
-- https://github.com/NixOS/nixpkgs/pull/105319
-
-Since previous attempts lost steam and were abandoned, I'm hoping we can merge this smaller rework and iterate on the module design in subsequent PRs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] armv7l-linux (cross)
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-    - [x] `pam-file-contents`
-    - [x] `pam-oath-login`
-    - [x] `pam-u2f`
-    - [x] `pam-ussh`
-    - [x] `pam-zfs-key`
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Makes the rules more uniform in structure and style. This makes it
+easier to automate subsequent commits. No behavior changes.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255547
-base-commit: aae49a5cc79bef00b503792e4e467e01970774aa
+ nixos/modules/security/pam.nix | 38 ++++++++++++++--------------------
+ 1 file changed, 16 insertions(+), 22 deletions(-)
+
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index d83259ccbebc..a28ee276ce3a 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -484,14 +484,11 @@ let
+           optionalString cfg.mysqlAuth ''
+             account sufficient ${pkgs.pam_mysql}/lib/security/pam_mysql.so config_file=/etc/security/pam_mysql.conf
+           '' +
+-          optionalString (config.services.kanidm.enablePam) ''
++          optionalString config.services.kanidm.enablePam ''
+             account sufficient ${pkgs.kanidm}/lib/pam_kanidm.so ignore_unknown_user
+           '' +
+-          optionalString (config.services.sssd.enable && cfg.sssdStrictAccess==false) ''
+-            account sufficient ${pkgs.sssd}/lib/security/pam_sss.so
+-          '' +
+-          optionalString (config.services.sssd.enable && cfg.sssdStrictAccess) ''
+-            account [default=bad success=ok user_unknown=ignore] ${pkgs.sssd}/lib/security/pam_sss.so
++          optionalString config.services.sssd.enable ''
++            account ${if cfg.sssdStrictAccess then "[default=bad success=ok user_unknown=ignore]" else "sufficient"} ${pkgs.sssd}/lib/security/pam_sss.so
+           '' +
+           optionalString config.security.pam.krb5.enable ''
+             account sufficient ${pam_krb5}/lib/security/pam_krb5.so
+@@ -532,10 +529,9 @@ let
+           (let p11 = config.security.pam.p11; in optionalString cfg.p11Auth ''
+             auth ${p11.control} ${pkgs.pam_p11}/lib/security/pam_p11.so ${pkgs.opensc}/lib/opensc-pkcs11.so
+           '') +
+-          (let u2f = config.security.pam.u2f; in optionalString cfg.u2fAuth (''
+-              auth ${u2f.control} ${pkgs.pam_u2f}/lib/security/pam_u2f.so ${optionalString u2f.debug "debug"} ${optionalString (u2f.authFile != null) "authfile=${u2f.authFile}"} ''
+-                + ''${optionalString u2f.interactive "interactive"} ${optionalString u2f.cue "cue"} ${optionalString (u2f.appId != null) "appid=${u2f.appId}"} ${optionalString (u2f.origin != null) "origin=${u2f.origin}"}
+-          '')) +
++          (let u2f = config.security.pam.u2f; in optionalString cfg.u2fAuth ''
++            auth ${u2f.control} ${pkgs.pam_u2f}/lib/security/pam_u2f.so ${optionalString u2f.debug "debug"} ${optionalString (u2f.authFile != null) "authfile=${u2f.authFile}"} ${optionalString u2f.interactive "interactive"} ${optionalString u2f.cue "cue"} ${optionalString (u2f.appId != null) "appid=${u2f.appId}"} ${optionalString (u2f.origin != null) "origin=${u2f.origin}"}
++          '') +
+           optionalString cfg.usbAuth ''
+             auth sufficient ${pkgs.pam_usb}/lib/security/pam_usb.so
+           '' +
+@@ -593,13 +589,13 @@ let
+                 auth optional ${pkgs.pam_mount}/lib/security/pam_mount.so disable_interactive
+               '' +
+               optionalString cfg.enableKwallet ''
+-               auth optional ${pkgs.plasma5Packages.kwallet-pam}/lib/security/pam_kwallet5.so kwalletd=${pkgs.plasma5Packages.kwallet.bin}/bin/kwalletd5
++                auth optional ${pkgs.plasma5Packages.kwallet-pam}/lib/security/pam_kwallet5.so kwalletd=${pkgs.plasma5Packages.kwallet.bin}/bin/kwalletd5
+               '' +
+               optionalString cfg.enableGnomeKeyring ''
+                 auth optional ${pkgs.gnome.gnome-keyring}/lib/security/pam_gnome_keyring.so
+               '' +
+               optionalString cfg.gnupg.enable ''
+-                auth optional ${pkgs.pam_gnupg}/lib/security/pam_gnupg.so ${optionalString cfg.gnupg.storeOnly " store-only"}
++                auth optional ${pkgs.pam_gnupg}/lib/security/pam_gnupg.so ${optionalString cfg.gnupg.storeOnly "store-only"}
+               '' +
+               optionalString cfg.failDelay.enable ''
+                 auth optional ${pkgs.pam}/lib/security/pam_faildelay.so delay=${toString cfg.failDelay.delay}
+@@ -641,7 +637,8 @@ let
+           '' +
+           optionalString config.services.homed.enable ''
+             password sufficient ${config.systemd.package}/lib/security/pam_systemd_home.so
+-          '' + ''
++          '' +
++          ''
+             password sufficient pam_unix.so nullok yescrypt
+           '' +
+           optionalString config.security.pam.enableEcryptfs ''
+@@ -687,12 +684,9 @@ let
+           optionalString cfg.setLoginUid ''
+             session ${if config.boot.isContainer then "optional" else "required"} pam_loginuid.so
+           '' +
+-          optionalString cfg.ttyAudit.enable (concatStringsSep " \\\n  " ([
+-            "session required ${pkgs.pam}/lib/security/pam_tty_audit.so"
+-          ] ++ optional cfg.ttyAudit.openOnly "open_only"
+-          ++ optional (cfg.ttyAudit.enablePattern != null) "enable=${cfg.ttyAudit.enablePattern}"
+-          ++ optional (cfg.ttyAudit.disablePattern != null) "disable=${cfg.ttyAudit.disablePattern}"
+-          )) +
++          optionalString cfg.ttyAudit.enable ''
++            session required ${pkgs.pam}/lib/security/pam_tty_audit.so ${optionalString cfg.ttyAudit.openOnly "open_only"} ${optionalString (cfg.ttyAudit.enablePattern != null) "enable=${cfg.ttyAudit.enablePattern}"} ${optionalString (cfg.ttyAudit.disablePattern != null) "disable=${cfg.ttyAudit.disablePattern}"}
++          '' +
+           optionalString config.services.homed.enable ''
+             session required ${config.systemd.package}/lib/security/pam_systemd_home.so
+           '' +
+@@ -753,16 +747,16 @@ let
+           optionalString (cfg.enableAppArmor && config.security.apparmor.enable) ''
+             session optional ${pkgs.apparmor-pam}/lib/security/pam_apparmor.so order=user,group,default debug
+           '' +
+-          optionalString (cfg.enableKwallet) ''
++          optionalString cfg.enableKwallet ''
+             session optional ${pkgs.plasma5Packages.kwallet-pam}/lib/security/pam_kwallet5.so kwalletd=${pkgs.plasma5Packages.kwallet.bin}/bin/kwalletd5
+           '' +
+-          optionalString (cfg.enableGnomeKeyring) ''
++          optionalString cfg.enableGnomeKeyring ''
+             session optional ${pkgs.gnome.gnome-keyring}/lib/security/pam_gnome_keyring.so auto_start
+           '' +
+           optionalString cfg.gnupg.enable ''
+             session optional ${pkgs.pam_gnupg}/lib/security/pam_gnupg.so ${optionalString cfg.gnupg.noAutostart " no-autostart"}
+           '' +
+-          optionalString (config.virtualisation.lxc.lxcfs.enable) ''
++          optionalString config.virtualisation.lxc.lxcfs.enable ''
+             session optional ${pkgs.lxc}/lib/security/pam_cgfs.so -c all
+           ''
+         );
