@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pash: remove
-Date: Sat, 16 Sep 2023 02:56:23 +0000
-Message-ID: <255380.c1722115085@nixpkgs.nixlore.dev>
+Date: Sat, 16 Sep 2023 02:56:25 +0000
+Message-ID: <255380.c1722115096@nixpkgs.nixlore.dev>
 In-Reply-To: <255380@nixpkgs.nixlore.dev>
 References: <255380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255380#issuecomment-1722115085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255380#issuecomment-1722115096
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
