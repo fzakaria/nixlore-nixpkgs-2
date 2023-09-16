@@ -1,41 +1,76 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] celeste: 0.5.2 -> 0.5.8
-Date: Sat, 16 Sep 2023 21:45:21 +0000
-Message-ID: <255543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] celeste: 0.5.2 -> 0.5.8
+Date: Sat, 16 Sep 2023 21:45:22 +0000
+Message-ID: <255543.patch.9abe8e8ea26d@nixpkgs.nixlore.dev>
+In-Reply-To: <255543@nixpkgs.nixlore.dev>
+References: <255543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255543/commits/9abe8e8ea26d60a3488e3699b402dd0e02eb96d1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/hwittenborn/celeste/compare/v0.5.2...v0.5.8
 
 Changelog: https://github.com/hwittenborn/celeste/blob/v0.5.8/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255543
-base-commit: 4b095712aa99465a9f3f46feea2a815c83de00a5
+ .../networking/sync/celeste/default.nix       | 22 ++++---------------
+ 1 file changed, 4 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/applications/networking/sync/celeste/default.nix b/pkgs/applications/networking/sync/celeste/default.nix
+index 0e0b36263831..d7a83967450f 100644
+--- a/pkgs/applications/networking/sync/celeste/default.nix
++++ b/pkgs/applications/networking/sync/celeste/default.nix
+@@ -4,7 +4,6 @@
+ , rustPlatform
+ , fetchFromGitHub
+ , substituteAll
+-, fetchpatch
+ , pkg-config
+ , wrapGAppsHook4
+ , cairo
+@@ -20,25 +19,18 @@
+ , rclone
+ }:
+ 
+-let
+-  # https://github.com/trevyn/librclone/pull/8
+-  librclone-mismatched-types-patch = fetchpatch {
+-    name = "use-c_char-to-be-platform-independent.patch";
+-    url = "https://github.com/trevyn/librclone/commit/91fdf3fa5f5eea0dfd06981ba72e09034974fdad.patch";
+-    hash = "sha256-8YDyUNP/ISP5jCliT6UCxZ89fdRFud+6u6P29XdPy58=";
+-  };
+-in rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage rec {
+   pname = "celeste";
+-  version = "0.5.2";
++  version = "0.5.8";
+ 
+   src = fetchFromGitHub {
+     owner = "hwittenborn";
+     repo = "celeste";
+     rev = "v${version}";
+-    hash = "sha256-pFtyfKGPlwum/twGXi/e82BjINy6/MMvvmVfrwWHTQg=";
++    hash = "sha256-U/6aqQig+uuWj/B9CODnV6chxY+KfMH7DqnPtSTDSA0=";
+   };
+ 
+-  cargoHash = "sha256-wcgu4KApkn68Tpk3PQ9Tkxif++/8CmS4f8AOOpCA/X8=";
++  cargoHash = "sha256-69LK/oicfmSPbUGGzWV9kvXkHqMvEzCG8xCu61MxSdk=";
+ 
+   patches = [
+     (substituteAll {
+@@ -56,12 +48,6 @@ in rustPlatform.buildRustPackage rec {
+     substituteInPlace .cargo-checksum.json \
+       --replace $oldHash $(sha256sum build.rs | cut -d " " -f 1)
+     popd
+-    pushd $cargoDepsCopy/librclone
+-    oldHash=$(sha256sum src/lib.rs | cut -d " " -f 1)
+-    patch -p1 < ${librclone-mismatched-types-patch}
+-    substituteInPlace .cargo-checksum.json \
+-      --replace $oldHash $(sha256sum src/lib.rs | cut -d " " -f 1)
+-    popd
+   '';
+ 
+   # Cargo.lock is outdated
