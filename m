@@ -1,23 +1,15 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] coq: 8.17.1 -> 8.18.0
-Date: Sat, 16 Sep 2023 05:36:40 +0000
-Message-ID: <255303.rc1327908338@nixpkgs.nixlore.dev>
-In-Reply-To: <255303.rc1327800688@nixpkgs.nixlore.dev>
-References: <255303@nixpkgs.nixlore.dev> <255303.rc1327800688@nixpkgs.nixlore.dev>
+Date: Sat, 16 Sep 2023 05:38:40 +0000
+Message-ID: <255303.c1722143127@nixpkgs.nixlore.dev>
+In-Reply-To: <255303@nixpkgs.nixlore.dev>
+References: <255303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255303#discussion_r1327908338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255303#issuecomment-1722143127
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -15720,7 +15720,7 @@ with pkgs;
->  
->    comby = callPackage ../development/tools/comby { };
->  
-> -  inherit (coqPackages) compcert;
-> +  inherit (coqPackages_8_17) compcert;
-
-It is not available for Coq 8.18 yet.
+All checks went through successfully.
