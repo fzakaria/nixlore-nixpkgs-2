@@ -1,36 +1,22 @@
-From: "Aaron Bieber" <aaron@bolddaemon.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.phan: 5.4.1 -> 5.4.2
-Date: Sat, 16 Sep 2023 14:21:31 +0000
-Message-ID: <255486.patch.b78376b5d41b@nixpkgs.nixlore.dev>
-In-Reply-To: <255486@nixpkgs.nixlore.dev>
-References: <255486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pash: remove
+Date: Sat, 16 Sep 2023 14:21:36 +0000
+Message-ID: <255380.c1722240656@nixpkgs.nixlore.dev>
+In-Reply-To: <255380@nixpkgs.nixlore.dev>
+References: <255380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255486/commits/b78376b5d41b10822ab0f9acc0e2d2adf1a0141c
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255380#issuecomment-1722240656
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/phan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- I believe removals should be backported. Removing old and unmaintained software is good for a "long term support" release
+  - currently nixpkgs has no clear LTS policy, but I think 1 year is our current threshold
 
-diff --git a/pkgs/development/php-packages/phan/default.nix b/pkgs/development/php-packages/phan/default.nix
-index 570d96ac2df7..936853ab8a11 100644
---- a/pkgs/development/php-packages/phan/default.nix
-+++ b/pkgs/development/php-packages/phan/default.nix
-@@ -9,11 +9,11 @@ let
- in
- mkDerivation rec {
-   pname = "phan";
--  version = "5.4.1";
-+  version = "5.4.2";
- 
-   src = fetchurl {
-     url = "https://github.com/phan/phan/releases/download/${version}/phan.phar";
--    hash = "sha256-DJr1BWAfNI3hYvmBui5Dp+n7ec+f+gkOso21KEd6m8I=";
-+    hash = "sha256-9fpmsv2ia5ad+QtaicdZ0XpOZw7T5LWhfd2miYfSpWM=";
-   };
- 
-   dontUnpack = true;
+- pash is archived since 2019; therefore this modification in nixpkgs is at least 4 years and 8 releases too late.
+
+- since it is so old and unmaintained, it can be considereded a security concern, and security concerns are covered by backporting guidelines
+
+- powershell is supported by Nixpkgs since the latest stable, therefore people on stable channel can update their workflows to use powershell instead of pash
