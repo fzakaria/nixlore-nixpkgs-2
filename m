@@ -1,39 +1,85 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gettext-pseudolocale: init at 0-unstable-2023-03-15
-Date: Sat, 16 Sep 2023 14:35:47 +0000
-Message-ID: <255490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gettext-pseudolocale: init at 0-unstable-2023-03-15
+Date: Sat, 16 Sep 2023 14:35:48 +0000
+Message-ID: <255490.patch.ccd17a840509@nixpkgs.nixlore.dev>
+In-Reply-To: <255490@nixpkgs.nixlore.dev>
+References: <255490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255490/commits/ccd17a840509947af67394531ed068181814967a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Helps detecting untranslatable strings.
-
-https://gitlab.freedesktop.org/hadess/gettext-pseudolocale
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - Ran nonemast with this: ![nonemast-with-pseudolocale](https://github.com/NixOS/nixpkgs/assets/705123/f0962545-3362-4898-9d77-6b1ea8334656)
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255490
-base-commit: 624c20171e9473f114f91d6c08f8a4e49ca3752e
+ .../gettext-pseudolocale/default.nix          | 46 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/libraries/gettext-pseudolocale/default.nix
+
+diff --git a/pkgs/development/libraries/gettext-pseudolocale/default.nix b/pkgs/development/libraries/gettext-pseudolocale/default.nix
+new file mode 100644
+index 000000000000..0865359f61fc
+--- /dev/null
++++ b/pkgs/development/libraries/gettext-pseudolocale/default.nix
+@@ -0,0 +1,46 @@
++{ stdenv
++, lib
++, fetchFromGitLab
++, meson
++, ninja
++, pkg-config
++, glib
++, unstableGitUpdater
++}:
++
++stdenv.mkDerivation rec {
++  pname = "gettext-pseudolocale";
++  version = "0-unstable-2023-03-15";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "hadess";
++    repo = "gettext-pseudolocale";
++    rev = "2dc0491ea2ac016b8e8b746782595e56ae0c071b";
++    hash = "sha256-+uL8VjNjWCpt9i3SQ0FuMe160sAtSUQHT2IRxSIq0z4=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    glib
++  ];
++
++  doCheck = true;
++
++  passthru = {
++    updateScript = unstableGitUpdater { };
++  };
++
++  meta = with lib; {
++    description = "LD_PRELOAD library that hooks into gettext to highlight i18n bugs";
++    homepage = "https://gitlab.freedesktop.org/hadess/gettext-pseudolocale";
++    license = licenses.lgpl21Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ jtojnar ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b04a5fe03243..a29bb9cab1a3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21614,6 +21614,8 @@ with pkgs;
+ 
+   gettext = callPackage ../development/libraries/gettext { };
+ 
++  gettext-pseudolocale = callPackage ../development/libraries/gettext-pseudolocale { };
++
+   gf2x = callPackage ../development/libraries/gf2x { };
+ 
+   gd = callPackage ../development/libraries/gd {
