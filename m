@@ -1,40 +1,102 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "Steve Purcell" <steve@sanityinc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresql_16: init at 16.0
-Date: Sat, 16 Sep 2023 09:16:22 +0000
-Message-ID: <255446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresql_16: init at 16.0
+Date: Sat, 16 Sep 2023 09:16:23 +0000
+Message-ID: <255446.patch.ae5b96f3ab6a@nixpkgs.nixlore.dev>
+In-Reply-To: <255446@nixpkgs.nixlore.dev>
+References: <255446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255446/commits/ae5b96f3ab6aabb60809ab78c2c99f8dd51ee678
 X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-In the hope of helping the maintainers, here's an initial PR to add PostgreSQL 16, which was just released yesterday. Due to an upstream change (https://github.com/postgres/postgres/commit/11a0a8b529caeab101206ec4a33af95bb4445746), one of the existing patches was obsoleted, and required an alternate formulation.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255446
-base-commit: 74b1db5164643b0165a9ad32a372d581c6ce9a80
+ pkgs/servers/sql/postgresql/default.nix              | 12 +++++++++++-
+ .../patches/disable-normalize_exec_path.patch        | 12 ++++++++++++
+ pkgs/top-level/all-packages.nix                      |  4 ++++
+ 3 files changed, 27 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/servers/sql/postgresql/patches/disable-normalize_exec_path.patch
+
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 0074c6fd6f0a..a94712556a71 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -98,7 +98,8 @@ let
+       ++ lib.optionals jitSupport [ "--with-llvm" ];
+ 
+     patches = [
+-      ./patches/disable-resolve_symlinks.patch
++      (if atLeast "16" then ./patches/disable-normalize_exec_path.patch
++       else ./patches/disable-resolve_symlinks.patch)
+       ./patches/less-is-more.patch
+       ./patches/hardcode-pgxs-path.patch
+       ./patches/specify_pkglibdir_at_runtime.patch
+@@ -357,6 +358,15 @@ let
+       thisAttr = "postgresql_15";
+       inherit self;
+     };
++
++    postgresql_16 = self.callPackage generic {
++      version = "16.0";
++      psqlSchema = "16";
++      hash = "sha256-356CPrIjMEROHUjlLMZRNaZSpv2zzjJePwhUkzn1G5k=";
++      this = self.postgresql_16;
++      thisAttr = "postgresql_16";
++      inherit self;
++    };
+   };
+ 
+ in self:
+diff --git a/pkgs/servers/sql/postgresql/patches/disable-normalize_exec_path.patch b/pkgs/servers/sql/postgresql/patches/disable-normalize_exec_path.patch
+new file mode 100644
+index 000000000000..349fd4203348
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/patches/disable-normalize_exec_path.patch
+@@ -0,0 +1,12 @@
++--- a/src/common/exec.c
+++++ b/src/common/exec.c
++@@ -238,6 +238,9 @@
++ static int
++ normalize_exec_path(char *path)
++ {
+++	// On NixOS we *want* stuff relative to symlinks.
+++	return 0;
+++
++ 	/*
++ 	 * We used to do a lot of work ourselves here, but now we just let
++ 	 * realpath(3) do all the heavy lifting.
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d91b07108261..35e185fc8f6e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27300,12 +27300,14 @@ with pkgs;
+     postgresql_13
+     postgresql_14
+     postgresql_15
++    postgresql_16
+ 
+     postgresql_11_jit
+     postgresql_12_jit
+     postgresql_13_jit
+     postgresql_14_jit
+     postgresql_15_jit
++    postgresql_16_jit
+   ;
+   postgresql = postgresql_14.override { this = postgresql; };
+   postgresql_jit = postgresql_14_jit.override { this = postgresql_jit; };
+@@ -27315,11 +27317,13 @@ with pkgs;
+   postgresql12Packages = recurseIntoAttrs postgresql_12.pkgs;
+   postgresql13Packages = recurseIntoAttrs postgresql_13.pkgs;
+   postgresql15Packages = recurseIntoAttrs postgresql_15.pkgs;
++  postgresql16Packages = recurseIntoAttrs postgresql_16.pkgs;
+   postgresql11JitPackages = recurseIntoAttrs postgresql_11_jit.pkgs;
+   postgresql12JitPackages = recurseIntoAttrs postgresql_12_jit.pkgs;
+   postgresql13JitPackages = recurseIntoAttrs postgresql_13_jit.pkgs;
+   postgresql14JitPackages = recurseIntoAttrs postgresql_14_jit.pkgs;
+   postgresql15JitPackages = recurseIntoAttrs postgresql_15_jit.pkgs;
++  postgresql16JitPackages = recurseIntoAttrs postgresql_16_jit.pkgs;
+   postgresql14Packages = postgresqlPackages;
+ 
+   postgresql_jdbc = callPackage ../development/java-modules/postgresql_jdbc { };
