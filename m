@@ -1,45 +1,43 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
+From: "slenderq" <slenderq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-whatsapp: 0.10.0 -> 0.10.1
-Date: Sat, 16 Sep 2023 16:55:43 +0000
-Message-ID: <255504.patch.c8b64f21ba76@nixpkgs.nixlore.dev>
-In-Reply-To: <255504@nixpkgs.nixlore.dev>
-References: <255504@nixpkgs.nixlore.dev>
+Subject: RetroArch / Libretro Bios loading does not seem to work.
+Date: Sat, 16 Sep 2023 17:02:27 +0000
+Message-ID: <255505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255504/commits/c8b64f21ba7611ba123507cdd73735bd024df793
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255505
+X-GitHub-Login: slenderq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mautrix/whatsapp/releases/tag/v0.10.1
----
- pkgs/servers/mautrix-whatsapp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+I'm trying to emulate PS1 games. I have the correct bios (scph5501.bin) loaded to my .config/retroarch/system directory. 
 
-diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
-index 3f3de2dc2f16..1a0845e8752d 100644
---- a/pkgs/servers/mautrix-whatsapp/default.nix
-+++ b/pkgs/servers/mautrix-whatsapp/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "mautrix-whatsapp";
--  version = "0.10.0";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "whatsapp";
-     rev = "v${version}";
--    hash = "sha256-NbIDVBfh/6NXEvQhypOC5ToOq0EEkKKiMMahGJdXX0g=";
-+    hash = "sha256-I1qM1hq6bnBgbtfzgWvySairfr+Q6TthMIQM+Mregc8=";
-   };
- 
-   buildInputs = [ olm ];
- 
--  vendorHash = "sha256-5S5uq7CRixw6PvtE4xz+AWfS+VsKE4+JVZjfyXmvbsM=";
-+  vendorHash = "sha256-TH353K6BOTzFC/iPIf1S7rV0DSIxjJEg42ru5H8NbSE=";
- 
-   doCheck = false;
- 
+When I use any PS1 core, (tried with Beetle PSX, PCSX ReARMed, SwanStation) they all fail to load the bios on running a rom.
+
+Some games can still be played, but they may encounter issues with saving or any other features that rely on the bios.
+
+Each playstation core in the core settings correctly reports the presence of the appropriate firmware.
+
+I'm suspecting that there is some issue with the cores in the nix store.
+
+Perhaps the bios change needs to edit something in the actual core files?
+
+Anyone with more knowledge on how Retroarch works in Nixos have any ideas?
+
+
+### Notify maintainers
+@thiagokokada
+
+```
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.39, NixOS, 23.05 (Stoat), 23.05.2162.6da4bc6cb07`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/255505
