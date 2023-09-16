@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.aiopegelonline: init at 0.0.6
-Date: Fri, 15 Sep 2023 22:36:56 +0000
-Message-ID: <250625.merged.1694817416@nixpkgs.nixlore.dev>
-In-Reply-To: <250625@nixpkgs.nixlore.dev>
-References: <250625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] miniflux: 2.0.46 -> 2.0.47
+Date: Sat, 16 Sep 2023 12:34:27 +0000
+Message-ID: <250948.c1722220958@nixpkgs.nixlore.dev>
+In-Reply-To: <250948@nixpkgs.nixlore.dev>
+References: <250948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250625
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250948#issuecomment-1722220958
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48c5ac5ce0a143aeec468db6a27c25e4a9de52a3.
+Superseded by https://github.com/NixOS/nixpkgs/pull/255439
