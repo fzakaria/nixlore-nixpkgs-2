@@ -1,43 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-alertmanager: 0.25.0 -> 0.25.1
-Date: Sat, 16 Sep 2023 10:26:27 +0000
-Message-ID: <255454.patch.32e1ee1cb44b@nixpkgs.nixlore.dev>
-In-Reply-To: <255454@nixpkgs.nixlore.dev>
-References: <255454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] element-{desktop,web}: 1.11.42 -> 1.11.43
+Date: Sat, 16 Sep 2023 10:28:20 +0000
+Message-ID: <255453.merged.1694860100@nixpkgs.nixlore.dev>
+In-Reply-To: <255453@nixpkgs.nixlore.dev>
+References: <255453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255454/commits/32e1ee1cb44b197294ce2a1bdb3395dd5f9fdafa
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255453
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-40577.
-
-Changelog:
-https://github.com/prometheus/alertmanager/releases/tag/v0.25.1
----
- pkgs/servers/monitoring/prometheus/alertmanager.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/prometheus/alertmanager.nix b/pkgs/servers/monitoring/prometheus/alertmanager.nix
-index d7e6c01fe022..bb7e54ca0ae9 100644
---- a/pkgs/servers/monitoring/prometheus/alertmanager.nix
-+++ b/pkgs/servers/monitoring/prometheus/alertmanager.nix
-@@ -7,14 +7,14 @@
- 
- buildGoModule rec {
-   pname = "alertmanager";
--  version = "0.25.0";
-+  version = "0.25.1";
-   rev = "v${version}";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "prometheus";
-     repo = "alertmanager";
--    hash = "sha256-h87m3flE2GRAXMBgaAC+sOsPWEs7l9loQt6jGaSdXfQ=";
-+    hash = "sha256-K5v5iJDzqOzm4fzR/BT5ts29zFFKDu4HTPXb/RA5U/c=";
-   };
- 
-   vendorHash = "sha256-BX4mT0waYtKvNyOW3xw5FmXI8TLmv857YBFTnV7XXD8=";
+Merged into release-23.05 as b5c9776a96927fd83893880c8dc94b4d9af839f3.
