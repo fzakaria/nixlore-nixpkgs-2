@@ -1,15 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] element-{desktop,web}: 1.11.42 -> 1.11.43
-Date: Sat, 16 Sep 2023 10:28:20 +0000
-Message-ID: <255453.merged.1694860100@nixpkgs.nixlore.dev>
-In-Reply-To: <255453@nixpkgs.nixlore.dev>
-References: <255453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] robo: init at 4.0.4
+Date: Sat, 16 Sep 2023 10:34:15 +0000
+Message-ID: <255249.rc1327944490@nixpkgs.nixlore.dev>
+In-Reply-To: <255249@nixpkgs.nixlore.dev>
+References: <255249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255453
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255249#discussion_r1327944490
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as b5c9776a96927fd83893880c8dc94b4d9af839f3.
+> diff --git a/pkgs/development/tools/misc/robo/default.nix b/pkgs/development/tools/misc/robo/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    hash = "sha256-4sQc3ec34F5eBy9hquTqmzUgvFCTlml3LJdP39gPim4=";
+> +  };
+> +
+> +  vendorHash = "sha256-QX7AFtW6Vm9P0ABOuTs1U++nvWBzpvtxhTbK40zDYqc=";
+> +
+> +  meta = {
+> +    description = "Modern task runner for PHP";
+> +    homepage = "https://github.com/consolidation/robo";
+
+Would you consider adding the changelog attr ?
