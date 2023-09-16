@@ -1,46 +1,92 @@
-From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] albert: 0.22.0 -> 0.22.4
-Date: Sat, 16 Sep 2023 11:01:31 +0000
-Message-ID: <255458.patch.ea73e73fd164@nixpkgs.nixlore.dev>
-In-Reply-To: <255458@nixpkgs.nixlore.dev>
-References: <255458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.onnx: switch to protobuf 4.x
+Date: Sat, 16 Sep 2023 11:02:09 +0000
+Message-ID: <255077.c1722204966@nixpkgs.nixlore.dev>
+In-Reply-To: <255077@nixpkgs.nixlore.dev>
+References: <255077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255458/commits/ea73e73fd16435472c6bc1ab28afe6ec995de437
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255077#issuecomment-1722204966
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/albert/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 255077` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/albert/default.nix b/pkgs/applications/misc/albert/default.nix
-index 598086ff3178..c53226f82767 100644
---- a/pkgs/applications/misc/albert/default.nix
-+++ b/pkgs/applications/misc/albert/default.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "albert";
--  version = "0.22.0";
-+  version = "0.22.4";
- 
-   src = fetchFromGitHub {
-     owner = "albertlauncher";
-     repo = "albert";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-x5H7z0rwunfMwtihXEerc47Sdkl6IvSHfavXzXMLse0=";
-+    sha256 = "sha256-M5wMi/yH5c08Y7tpHpOulcz0utnnduGsR5z3EHeBecM=";
-     fetchSubmodules = true;
-   };
- 
-@@ -71,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/albertlauncher/albert/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ ericsagnes synthetica ];
-+    mainProgram = "albert";
-     platforms = platforms.linux;
-   };
- })
+  6 packages marked as broken and skipped:
+
+- piper-train
+- piper-train.dist
+- python310Packages.insightface
+- python310Packages.insightface.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+
+  65 packages failed to build:
+
+- aitrack
+- deface
+- deface.dist
+- easyocr (python310Packages.easyocr)
+- easyocr.dist (python310Packages.easyocr.dist)
+- livecaptions
+- migraphx
+- monado
+- obs-studio-plugins.obs-backgroundremoval
+- onnxruntime
+- onnxruntime.dev
+- onnxruntime.dist
+- opencomposite-helper
+- piper-phonemize
+- piper-tts
+- python310Packages.fastembed
+- python310Packages.fastembed.dist
+- python310Packages.ffcv
+- python310Packages.ffcv.dist
+- python310Packages.invisible-watermark
+- python310Packages.invisible-watermark.dist
+- python310Packages.mmcv
+- python310Packages.mmcv.dist
+- python310Packages.onnx
+- python310Packages.onnx.dist
+- python310Packages.onnxconverter-common
+- python310Packages.onnxconverter-common.dist
+- python310Packages.onnxmltools
+- python310Packages.onnxmltools.dist
+- python310Packages.onnxruntime
+- python310Packages.onnxruntime-tools
+- python310Packages.onnxruntime-tools.dist
+- python310Packages.onnxruntime.dist
+- python310Packages.paddle2onnx
+- python310Packages.paddle2onnx.dist
+- python310Packages.piper-phonemize
+- python310Packages.piper-phonemize.dist
+- python310Packages.pytorch-pfn-extras
+- python310Packages.pytorch-pfn-extras.dist
+- python310Packages.skl2onnx
+- python310Packages.skl2onnx.dist
+- python311Packages.easyocr
+- python311Packages.easyocr.dist
+- python311Packages.fastembed
+- python311Packages.fastembed.dist
+- python311Packages.invisible-watermark
+- python311Packages.invisible-watermark.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.onnx
+- python311Packages.onnx.dist
+- python311Packages.onnxconverter-common
+- python311Packages.onnxconverter-common.dist
+- python311Packages.onnxmltools
+- python311Packages.onnxmltools.dist
+- python311Packages.onnxruntime
+- python311Packages.onnxruntime-tools
+- python311Packages.onnxruntime-tools.dist
+- python311Packages.onnxruntime.dist
+- python311Packages.piper-phonemize
+- python311Packages.piper-phonemize.dist
+- python311Packages.pytorch-pfn-extras
+- python311Packages.pytorch-pfn-extras.dist
+- python311Packages.skl2onnx
+- python311Packages.skl2onnx.dist
