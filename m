@@ -1,28 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.objax: 1.6.0 -> 1.7.0
-Date: Sat, 16 Sep 2023 07:22:06 +0000
-Message-ID: <255310.rc1327919562@nixpkgs.nixlore.dev>
-In-Reply-To: <255310.rc1327839595@nixpkgs.nixlore.dev>
-References: <255310@nixpkgs.nixlore.dev> <255310.rc1327839595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.oci: 2.111.0 -> 2.112.1
+Date: Sat, 16 Sep 2023 07:22:14 +0000
+Message-ID: <255382.r1629920417@nixpkgs.nixlore.dev>
+In-Reply-To: <255382@nixpkgs.nixlore.dev>
+References: <255382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255310#discussion_r1327919562
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255382#pullrequestreview-1629920417
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/objax/default.nix b/pkgs/development/python-modules/objax/default.nix
-> @@ -12,13 +12,11 @@
-> [...]
-> +  version = "1.7.0";
->  
-> -  src = fetchFromGitHub {
-> -    owner = "google";
-> -    repo = "objax";
-> -    rev = "v${version}";
-> -    hash = "sha256-/6tZxVDe/3C53Re14odU9VA3mKvSj9X3/xt6bHFLHwQ=";
-> +  src = fetchPypi {
+Approved.
 
-Done !
-Issue: https://github.com/google/objax/issues/263
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
