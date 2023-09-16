@@ -1,36 +1,19 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krb5: 1.20.1 -> 1.20.2
-Date: Sat, 16 Sep 2023 23:20:27 +0000
-Message-ID: <255555.patch.912b9d03eeb0@nixpkgs.nixlore.dev>
-In-Reply-To: <255555@nixpkgs.nixlore.dev>
-References: <255555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] terminal-typeracer: 2.0.8 -> 2.1.3
+Date: Sat, 16 Sep 2023 23:24:33 +0000
+Message-ID: <255514.c1722339483@nixpkgs.nixlore.dev>
+In-Reply-To: <255514@nixpkgs.nixlore.dev>
+References: <255514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255555/commits/912b9d03eeb0af8a5db764eda09a13f1e3c78256
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255514#issuecomment-1722339483
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kerberos/krb5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 255514` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
-index aefbaa6d41df..08d0ffae8f9d 100644
---- a/pkgs/development/libraries/kerberos/krb5.nix
-+++ b/pkgs/development/libraries/kerberos/krb5.nix
-@@ -27,11 +27,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "${type}krb5";
--  version = "1.20.1";
-+  version = "1.20.2";
- 
-   src = fetchurl {
-     url = "https://kerberos.org/dist/krb5/${lib.versions.majorMinor version}/krb5-${version}.tar.gz";
--    sha256 = "sha256-cErtSbGetacXizSyhzYg7CmdsIdS1qhXT5XUGHmriFE=";
-+    sha256 = "sha256-fY1ofUKu01DCUly2mk/DqnkWlNpnYdzMHELC7neWtd0=";
-   };
- 
-   outputs = [ "out" "dev" ];
+  1 package built:
+
+- terminal-typeracer
