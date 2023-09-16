@@ -1,20 +1,38 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.onnx: switch to protobuf 4.x
-Date: Sat, 16 Sep 2023 15:33:01 +0000
-Message-ID: <255077.c1722254611@nixpkgs.nixlore.dev>
-In-Reply-To: <255077@nixpkgs.nixlore.dev>
-References: <255077@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_lunarml:_unstable-2023-08-25_=E2=86=92_unstable-202?= =?utf-8?q?3-09-16?=
+Date: Sat, 16 Sep 2023 15:36:06 +0000
+Message-ID: <255495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255077#issuecomment-1722254611
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255495
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@acairncross by adding cxxstandard to 17 to abseil, compilation succeeds.
-I am in favor of this change, it's weird, because protobuf is on c++14, but updating to latest protobuf is needed for mmcv fix and all the dependents. (@benxiao tried to fix mmcv but we ran into protobuf version incompatibilities).
+## Description of changes
 
-@jcwchen let me know if you are against it, but I vote for proceeding with c++17.
+## Things done
 
-(btw in the build failures, the mmcv failure is expected, it's missing a pybind11 dependency).
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255495
+base-commit: 6fb1efb2d718bd1403090bd3226ade13e25dd283
