@@ -1,43 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python311Packages.nats-py: 2.3.1 -> 2.4.0
-Date: Sat, 16 Sep 2023 13:12:38 +0000
-Message-ID: <255470.patch.420e775951bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python311Packages.pynws: 1.5.1 -> 1.6.0
+Date: Sat, 16 Sep 2023 13:12:39 +0000
+Message-ID: <255470.patch.378c9eb456ad@nixpkgs.nixlore.dev>
 In-Reply-To: <255470@nixpkgs.nixlore.dev>
 References: <255470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/420e775951bf77d90889a988f9b04ef155c779f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/378c9eb456adcc135c4d8b8bc60fe96024be1c74
 X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nats-io/nats.py/compare/refs/tags/v2.3.1...v2.4.0
-
-Changelog: https://github.com/nats-io/nats.py/releases/tag/v2.4.0
+Diff: https://github.com/MatthewFlamm/pynws/compare/v1.5.1...v1.6.0
 ---
- pkgs/development/python-modules/nats-py/default.nix | 4 ++--
+ pkgs/development/python-modules/pynws/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nats-py/default.nix b/pkgs/development/python-modules/nats-py/default.nix
-index 889017f006d9..b1de4350f500 100644
---- a/pkgs/development/python-modules/nats-py/default.nix
-+++ b/pkgs/development/python-modules/nats-py/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/pynws/default.nix b/pkgs/development/python-modules/pynws/default.nix
+index 4b9c70a044b6..edc9eb26440e 100644
+--- a/pkgs/development/python-modules/pynws/default.nix
++++ b/pkgs/development/python-modules/pynws/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "nats-py";
--  version = "2.3.1";
-+  version = "2.4.0";
-   format = "pyproject";
+   pname = "pynws";
+-  version = "1.5.1";
++  version = "1.6.0";
+   disabled = pythonOlder "3.6";
  
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "nats-io";
-     repo = "nats.py";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-vcTkQeaWBsPlPCp53VqI3inH0PkdxkKWDTW/vtrD/xw=";
-+    hash = "sha256-6t4BTUWjzTbegPvySv9Y6pQrRDwparuYb6rC+HOXWLo=";
+   src = fetchFromGitHub {
+     owner = "MatthewFlamm";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-Mq8kYS4p53gdSGF83AkSPecVizoEBbeKvyk7nCsRYdM=";
++    hash = "sha256-x56kfnmdVV0Fc7XSI60rrtEl4k3uzpIdZxTofUbkUHU=";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [
