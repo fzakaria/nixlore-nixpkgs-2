@@ -1,31 +1,17 @@
-From: "redxtech" <redxtech@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: mercury-browser-bin
-Date: Sat, 16 Sep 2023 01:14:29 +0000
-Message-ID: <255399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.pandoc: fix pandoc linking
+Date: Sat, 16 Sep 2023 01:16:12 +0000
+Message-ID: <255219.c1722091991@nixpkgs.nixlore.dev>
+In-Reply-To: <255219@nixpkgs.nixlore.dev>
+References: <255219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255399
-X-GitHub-Login: redxtech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255219#issuecomment-1722091991
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> @jbedo - thanks for this. Could this be related to the trouble we have had with the latest RStudio and knitting with quarto?
 
-Mercury is a firefox fork that implements patches that focus on speed, security, and privacy.
-
-**Highlights:**
-* Compiler optimizations include AVX, AES, LTO and PGO.
-* Learn more about these compiler optimizations and how they work [Here](https://thorium.rocks/optimizations).
-* [Patches and UI changes](https://github.com/Alex313031/Mercury/blob/main/docs/PATCHES.md) that enhance useability, and strengthen privacy/security.
-Many of these come from LibreWolf, Waterfox, PlasmaFox, and GNU IceCat
-
-**Metadata**
-
-* homepage URL: https://thorium.rocks/mercury
-* source URL: https://github.com/Alex313031/Mercury
-* license: MPL-2.0
-* platforms: unix, linux, (unsure if it will build on darwin, they don't release prebuilt binaries for it and I can't test it)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/255399
+Yes, I think this should resolve some of the issues but I haven't tested yet.
