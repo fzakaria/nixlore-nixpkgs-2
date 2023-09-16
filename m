@@ -1,43 +1,22 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "Net-Mist" <Net-Mist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zellij: 0.38.1 -> 0.38.2
-Date: Sat, 16 Sep 2023 08:17:12 +0000
-Message-ID: <255441.patch.a260fa6b4713@nixpkgs.nixlore.dev>
-In-Reply-To: <255441@nixpkgs.nixlore.dev>
-References: <255441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerfile-language-server-nodejs: fix build
+Date: Sat, 16 Sep 2023 08:25:03 +0000
+Message-ID: <255259.c1722175159@nixpkgs.nixlore.dev>
+In-Reply-To: <255259@nixpkgs.nixlore.dev>
+References: <255259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255441/commits/a260fa6b47133a8ee7228ee1736bfec35f1fb887
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255259#issuecomment-1722175159
+X-GitHub-Login: Net-Mist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/tools/misc/zellij/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@erdnaxe thanks for the tip. I've split the commit into 2
+After the push force:
 
-diff --git a/pkgs/tools/misc/zellij/default.nix b/pkgs/tools/misc/zellij/default.nix
-index cc69b4550ad0..670ad866dff8 100644
---- a/pkgs/tools/misc/zellij/default.nix
-+++ b/pkgs/tools/misc/zellij/default.nix
-@@ -15,16 +15,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zellij";
--  version = "0.38.1";
-+  version = "0.38.2";
- 
-   src = fetchFromGitHub {
-     owner = "zellij-org";
-     repo = "zellij";
-     rev = "v${version}";
--    hash = "sha256-3khMo5qMG0qonMnPvuErVYFohUrZLAkaxKZzkMHou8E=";
-+    hash = "sha256-rq7M4g+s44j9jh5GzOjOCBr7VK3m/EQej/Qcnp67NhY=";
-   };
- 
--  cargoHash = "sha256-d4UNkbp/ryN/VbK8VO8oYvZ1j6qHKeLRSDqgdT+zIeU=";
-+  cargoHash = "sha256-xK7lLgjVFUISo4stF6MgfgI4mT5qHuph70cyYaLYZ30=";
- 
-   nativeBuildInputs = [
-     mandown
+Result of `nixpkgs-review pr 255259` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dockerfile-language-server-nodejs
