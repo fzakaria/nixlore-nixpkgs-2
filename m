@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python310Packages.cloup: 3.0.1 -> 3.0.2
-Date: Sat, 16 Sep 2023 13:11:32 +0000
-Message-ID: <255470.patch.077e243626ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] moar: 1.16.1 -> 1.16.2
+Date: Sat, 16 Sep 2023 13:11:33 +0000
+Message-ID: <255470.patch.49f0ffe4fdb4@nixpkgs.nixlore.dev>
 In-Reply-To: <255470@nixpkgs.nixlore.dev>
 References: <255470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/077e243626acff23a4796a4f8b8b49df62b9878d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/49f0ffe4fdb4053c0a64bf86a1773b9ef87c3162
 X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cloup/default.nix | 4 ++--
+ pkgs/tools/misc/moar/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cloup/default.nix b/pkgs/development/python-modules/cloup/default.nix
-index d23b27833bfc..a05ea2d4e3b5 100644
---- a/pkgs/development/python-modules/cloup/default.nix
-+++ b/pkgs/development/python-modules/cloup/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/tools/misc/moar/default.nix b/pkgs/tools/misc/moar/default.nix
+index d301d5a0bcd9..01a283b09680 100644
+--- a/pkgs/tools/misc/moar/default.nix
++++ b/pkgs/tools/misc/moar/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "cloup";
--  version = "3.0.1";
-+  version = "3.0.2";
-   format = "setuptools";
+ buildGoModule rec {
+   pname = "moar";
+-  version = "1.16.1";
++  version = "1.16.2";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-4ItMwje7mlvY/4G6btSUmOIgDaw5InsWSOlXiCAo6ZM=";
-+    hash = "sha256-zBBZYQ2B2qCMxgflbHroGfqwEPGdGfPIdc7rZ1GDrPY=";
+   src = fetchFromGitHub {
+     owner = "walles";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-r1M47KYFJYhLX1HK0uPVkupghyoqdbhStgaquvC4MQI=";
++    hash = "sha256-PknHG0ODrR5YbaZgWdwt/PtNf+q1uyK5KYlrntYZT64=";
    };
  
-   nativeBuildInputs = [
+   vendorHash = "sha256-aFCv6VxHD1bOLhCHXhy4ubik8Z9uvU6AeqcMqIZI2Oo=";
