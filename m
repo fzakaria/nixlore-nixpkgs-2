@@ -1,45 +1,40 @@
-From: "Vonfry" <mail@vonfry.name>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] librime: 1.8.5 -> 1.9.0
-Date: Sat, 16 Sep 2023 13:11:28 +0000
-Message-ID: <255470.patch.33894a20809c@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python310Packages.textual: 0.36.0 -> 0.37.1
+Date: Sat, 16 Sep 2023 13:11:29 +0000
+Message-ID: <255470.patch.e8c237263b7e@nixpkgs.nixlore.dev>
 In-Reply-To: <255470@nixpkgs.nixlore.dev>
 References: <255470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/33894a20809c0e72145de84e98b2d75d0d125912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/e8c237263b7ec78e1d7fbecb972ce239595efc16
 X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/librime/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/textual/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/librime/default.nix b/pkgs/development/libraries/librime/default.nix
-index a1daa89ef787..3c0fb1fdff08 100644
---- a/pkgs/development/libraries/librime/default.nix
-+++ b/pkgs/development/libraries/librime/default.nix
-@@ -4,19 +4,20 @@
- let
-   copySinglePlugin = plug: "cp -r ${plug} plugins/${plug.name}";
-   copyPlugins = ''
-+    mkdir -p plugins
-     ${lib.concatMapStringsSep "\n" copySinglePlugin plugins}
-     chmod +w -R plugins/*
-   '';
- in
- stdenv.mkDerivation rec {
-   pname = "librime";
--  version = "1.8.5";
-+  version = "1.9.0";
+diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
+index 72999fc61845..e4be329b0a9b 100644
+--- a/pkgs/development/python-modules/textual/default.nix
++++ b/pkgs/development/python-modules/textual/default.nix
+@@ -22,7 +22,7 @@
  
-   src = fetchFromGitHub {
-     owner = "rime";
+ buildPythonPackage rec {
+   pname = "textual";
+-  version = "0.36.0";
++  version = "0.37.1";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+     owner = "Textualize";
      repo = pname;
-     rev = version;
--    sha256 = "sha256-FkkZIxSuqlFFOjABBpnE5ax2Vdo9tzP0prM7ATDIIdk=";
-+    sha256 = "sha256-4gEdltdm9A3FxwyZqgSyUWgQ934glinfKwHF8S05f5I=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-GH5GhXHA/6r3UNeM4YW+khyh1HnyUQBFcSNFaJwFz9c=";
++    hash = "sha256-4ehq36j2n2wRMgos5x4LQ0QeELpWAOgpgTxEWjqFLJs=";
    };
  
-   nativeBuildInputs = [ cmake pkg-config ];
+   nativeBuildInputs = [
