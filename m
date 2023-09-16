@@ -1,40 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python311Packages.gehomesdk: 0.5.20 -> 0.5.23
-Date: Sat, 16 Sep 2023 13:12:27 +0000
-Message-ID: <255470.patch.742ce579ba0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] chromium: 116.0.5845.187 -> 117.0.5938.88
+Date: Sat, 16 Sep 2023 13:12:28 +0000
+Message-ID: <255470.patch.e4514334bb72@nixpkgs.nixlore.dev>
 In-Reply-To: <255470@nixpkgs.nixlore.dev>
 References: <255470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/742ce579ba0a4ae3b65147e1a93dc27feecc474c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/e4514334bb72b7300eec9ec55a2140162a5cf2b6
 X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/simbaja/gehome/blob/master/CHANGELOG.md
----
- pkgs/development/python-modules/gehomesdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://chromereleases.googleblog.com/2023/09/stable-channel-update-for-desktop_12.html
+https://chromereleases.googleblog.com/2023/09/stable-channel-update-for-desktop_15.html
 
-diff --git a/pkgs/development/python-modules/gehomesdk/default.nix b/pkgs/development/python-modules/gehomesdk/default.nix
-index 81a8e3678272..7e1d88cde508 100644
---- a/pkgs/development/python-modules/gehomesdk/default.nix
-+++ b/pkgs/development/python-modules/gehomesdk/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "gehomesdk";
--  version = "0.5.20";
-+  version = "0.5.23";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-5nu7pewkxCZ/F6m7xOwvMwuhFsanQKHtdwGqNto3/zk=";
-+    hash = "sha256-6Xk7wAF0bZrHriSyDMnPfaPRBiVinHawj3nEqpwbUmo=";
+This update includes 11 security fixes.
+
+CVEs:
+CVE-2023-4863 CVE-2023-4900 CVE-2023-4901 CVE-2023-4902 CVE-2023-4903
+CVE-2023-4904 CVE-2023-4905 CVE-2023-4906 CVE-2023-4907 CVE-2023-4908
+CVE-2023-4909
+---
+ .../networking/browsers/chromium/upstream-info.nix   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 4df0ee191517..a4bf215d6656 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -35,15 +35,15 @@
+     };
+     deps = {
+       gn = {
+-        rev = "4bd1a77e67958fb7f6739bd4542641646f264e5d";
+-        sha256 = "14h9jqspb86sl5lhh6q0kk2rwa9zcak63f8drp7kb3r4dx08vzsw";
++        rev = "811d332bd90551342c5cbd39e133aa276022d7f8";
++        sha256 = "0jlg3d31p346na6a3yk0x29pm6b7q03ck423n5n6mi8nv4ybwajq";
+         url = "https://gn.googlesource.com/gn";
+-        version = "2023-06-09";
++        version = "2023-08-01";
+       };
+     };
+-    sha256 = "152lyrw8k36gbmf4fmfny4ajqh0523y5d48yrshbgwn5klmbhaji";
+-    sha256bin64 = "118sk39939d52srws2vgs1mfizpikswxh5ihd9x053vzn0aj8cfa";
+-    version = "116.0.5845.187";
++    sha256 = "01n9aqnilsjrbpv5kkx3c6nxs9p5l5lfwxj67hd5s5g4740di4a6";
++    sha256bin64 = "1dhgagphdzbd19gkc7vpl1hxc9vn0l7sxny346qjlmrwafqlhbgi";
++    version = "117.0.5938.88";
    };
- 
-   propagatedBuildInputs = [
+   ungoogled-chromium = {
+     deps = {
