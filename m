@@ -1,28 +1,32 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kustomize_4: init at 4.5.7
-Date: Sat, 16 Sep 2023 20:11:35 +0000
-Message-ID: <255225.rc1328004655@nixpkgs.nixlore.dev>
-In-Reply-To: <255225.rc1327841310@nixpkgs.nixlore.dev>
-References: <255225@nixpkgs.nixlore.dev> <255225.rc1327841310@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_jq_1.6_=E2=86=92_1.7?=
+Date: Sat, 16 Sep 2023 20:16:03 +0000
+Message-ID: <255527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255225#discussion_r1328004655
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255527
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/kustomize/4.nix b/pkgs/development/tools/kustomize/4.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    longDescription = ''
-> +      kustomize lets you customize raw, template-free YAML files for
-> +      multiple purposes, leaving the original YAML untouched and usable
-> +      as is.
-> +    '';
-> +    homepage = "https://github.com/kubernetes-sigs/kustomize";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ carlosdagos vdemeester periklis zaninime Chili-Man saschagrunert ];
+- Package name: jq
+- Latest released version: 1.7
 
-You are basically saying carlosdagos, vdemeester, periklis, @zaninime, Chili-Man and saschagrunert are maintainers of this package.
-Have you asked them to keep this?
+- Current version on the unstable channel: 1.6
+- Current version on the stable/release channel: 1.6
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@raskin @globin @artturin
+
+I tried to do the bump myself, but Nix complained about a circular dependency between outputs.
+the new sha is `sha256-QCoNaXXZRub05ITRqEMgQUoP+Ots9J0sEdFE1NNE22I=`, and the patch is not needed anymore.
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/255527
