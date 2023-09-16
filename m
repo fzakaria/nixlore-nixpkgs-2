@@ -1,31 +1,24 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kvmtool: fix mainProgram as lkvm instead of nvramtool
-Date: Sat, 16 Sep 2023 13:57:58 +0000
-Message-ID: <255478.patch.c06e06f34344@nixpkgs.nixlore.dev>
-In-Reply-To: <255478@nixpkgs.nixlore.dev>
-References: <255478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql_16: init at 16.0
+Date: Sat, 16 Sep 2023 13:59:17 +0000
+Message-ID: <255446.rc1327964648@nixpkgs.nixlore.dev>
+In-Reply-To: <255446.patch.ae5b96f3ab6a@nixpkgs.nixlore.dev>
+References: <255446@nixpkgs.nixlore.dev> <255446.patch.ae5b96f3ab6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255478/commits/c06e06f34344ba7d8c2029ee036c94f2930fdf76
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255446#discussion_r1327964648
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
----
- pkgs/applications/virtualization/kvmtool/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/servers/sql/postgresql/patches/disable-normalize_exec_path.patch b/pkgs/servers/sql/postgresql/patches/disable-normalize_exec_path.patch
+> @@ -0,0 +1,12 @@
+> +--- a/src/common/exec.c	2023-09-16 10:59:03
+> ++++ b/src/common/exec.c	2023-09-16 11:00:45
 
-diff --git a/pkgs/applications/virtualization/kvmtool/default.nix b/pkgs/applications/virtualization/kvmtool/default.nix
-index 111ed207a3eb..e7429f3312da 100644
---- a/pkgs/applications/virtualization/kvmtool/default.nix
-+++ b/pkgs/applications/virtualization/kvmtool/default.nix
-@@ -29,6 +29,6 @@ stdenv.mkDerivation {
-     license = licenses.gpl2Only;
-     maintainers = with maintainers; [ astro mfrw ];
-     platforms = [ "x86_64-linux" "aarch64-linux" ];
--    mainProgram = "nvramtool";
-+    mainProgram = "lkvm";
-   };
- }
+I think the dates aren't needed:
+```suggestion
+--- a/src/common/exec.c
++++ b/src/common/exec.c
+```
