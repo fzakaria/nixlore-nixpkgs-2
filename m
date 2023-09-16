@@ -1,17 +1,20 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_treewide:_sha512_=E2=86=92_hash?=
-Date: Sat, 16 Sep 2023 18:10:52 +0000
-Message-ID: <255512.rc1327993086@nixpkgs.nixlore.dev>
-In-Reply-To: <255512.rc1327992776@nixpkgs.nixlore.dev>
-References: <255512@nixpkgs.nixlore.dev> <255512.rc1327992776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] nano: fix tiny build
+Date: Sat, 16 Sep 2023 18:11:13 +0000
+Message-ID: <255515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255512#discussion_r1327993086
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255515
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+Bot-based backport to `release-23.05`, triggered by a label in #254895.
 
-Those are still the same hashes, just in SRI encoding rather than hex, but if it makes things easier for you I'll gladly revert the change on that file.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255515
+base-commit: 9a744f1e657e3cd9ef597511ec0838902697d3d5
