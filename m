@@ -1,45 +1,19 @@
-From: "figsoda" <figsoda@pm.me>
+From: "dani0854" <dani0854@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] biome: 1.2.1 -> 1.2.2
-Date: Sat, 16 Sep 2023 14:50:17 +0000
-Message-ID: <255491.patch.818a7517a100@nixpkgs.nixlore.dev>
-In-Reply-To: <255491@nixpkgs.nixlore.dev>
-References: <255491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfn-electron: init at 2.0.0
+Date: Sat, 16 Sep 2023 14:52:01 +0000
+Message-ID: <255489.c1722246425@nixpkgs.nixlore.dev>
+In-Reply-To: <255489@nixpkgs.nixlore.dev>
+References: <255489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255491/commits/818a7517a1008f32b1085a0815857dbd5ae91fed
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255489#issuecomment-1722246425
+X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/biomejs/biome/compare/cli/v1.2.1...cli/v1.2.2
+Result of `nixpkgs-review pr 255489` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/biomejs/biome/blob/cli/v1.2.2/CHANGELOG.md
----
- pkgs/development/tools/biome/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+  1 package built:
 
-diff --git a/pkgs/development/tools/biome/default.nix b/pkgs/development/tools/biome/default.nix
-index b067a25119b7..d92dee556c60 100644
---- a/pkgs/development/tools/biome/default.nix
-+++ b/pkgs/development/tools/biome/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "biome";
--  version = "1.2.1";
-+  version = "1.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "biomejs";
-     repo = "biome";
-     rev = "cli/v${version}";
--    hash = "sha256-/rIPIZX3w28xTn+UyAsB+lgfF0LDmxM92EofcPSCD+4=";
-+    hash = "sha256-WiyORFXS1kpOaMCbnPdr5ewa6D4ozFTIRSArVlA2FvY=";
-   };
- 
--  cargoHash = "sha256-5mX4RDACImjiU+nSuN9SzyibIMcUWYCAJfikX2gWIfg=";
-+  cargoHash = "sha256-s2CVEGYRzJgsg4soETStpaJ7GDNdJCBJ+Qbn88sFlDQ=";
- 
-   nativeBuildInputs = [
-     pkg-config
+- gfn-electron
