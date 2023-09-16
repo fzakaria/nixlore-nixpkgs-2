@@ -1,27 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.manuf: init at 1.1.5
-Date: Sat, 16 Sep 2023 00:26:44 +0000
-Message-ID: <255080.rc1327875722@nixpkgs.nixlore.dev>
-In-Reply-To: <255080.patch.9b49ad3bb898@nixpkgs.nixlore.dev>
-References: <255080@nixpkgs.nixlore.dev> <255080.patch.9b49ad3bb898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo: remove reference to buildPlatform awk
+Date: Sat, 16 Sep 2023 00:37:46 +0000
+Message-ID: <255393.r1629874259@nixpkgs.nixlore.dev>
+In-Reply-To: <255393@nixpkgs.nixlore.dev>
+References: <255393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255080#discussion_r1327875722
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255393#pullrequestreview-1629874259
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/manuf/default.nix b/pkgs/development/python-modules/manuf/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  passthru.tests = {
-> +    testMacAddress = runCommand "${pname}-test" {} ''
-> +      ${python3.pkgs.manuf}/bin/manuf BC:EE:7B:00:00:00 > $out
-> +      [ "$(cat $out | tr -d '\n')" = "Vendor(manuf='ASUSTekC', manuf_long='ASUSTek COMPUTER INC.', comment=None)" ]
-> +    '';
-> +  };
-> +
+Approved.
 
-Could you please enable pythonImportsCheck for the simple check?
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
