@@ -1,15 +1,18 @@
-From: "FavoritoHJS" <FavoritoHJS@users.noreply.github.com>
+From: "woojiq" <woojiq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jamesdsp: 2.6.0 -> 2.6.1
-Date: Sat, 16 Sep 2023 18:16:23 +0000
-Message-ID: <249346.c1722286210@nixpkgs.nixlore.dev>
-In-Reply-To: <249346@nixpkgs.nixlore.dev>
-References: <249346@nixpkgs.nixlore.dev>
+Subject: Re: Hardware acceleration not working on chromium based browsers
+Date: Sat, 16 Sep 2023 19:37:02 +0000
+Message-ID: <249152.c1722300841@nixpkgs.nixlore.dev>
+In-Reply-To: <249152@nixpkgs.nixlore.dev>
+References: <249152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249346#issuecomment-1722286210
-X-GitHub-Login: FavoritoHJS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249152#issuecomment-1722300841
+X-GitHub-Login: woojiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-requesting 23.05 backport, this patch fixes a bug that results in common, random crashes, see https://github.com/james34602/JamesDSPManager/issues/47
+I have this problem too, but it behaves very strangely. Sometimes when I turn on my laptop, chrome has hardware acceleration, but sometimes it doesn't. So I have to restart a few times (randomly actually) to get it to work. It is very strange what this could be connected with. It works on firefox, btw.
+P.S. I have a repo with dotfiles in case it matters.
+
+UPD: I found out that if I unload the *nvidia-drm* module (not all nvidia modules) it starts working correctly (although I have to kill wayland for that).
