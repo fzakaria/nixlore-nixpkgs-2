@@ -1,43 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python311Packages.hahomematic: 2023.9.0 -> 2023.9.1
-Date: Sat, 16 Sep 2023 13:12:34 +0000
-Message-ID: <255470.patch.884f6fb0cd43@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python311Packages.marshmallow-dataclass: 8.5.14 -> 8.6.0
+Date: Sat, 16 Sep 2023 13:12:35 +0000
+Message-ID: <255470.patch.fa5177141468@nixpkgs.nixlore.dev>
 In-Reply-To: <255470@nixpkgs.nixlore.dev>
 References: <255470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/884f6fb0cd436ad4d89740f1d1c78687b5e49ef1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/fa5177141468e458cb7f683459c68fd6eaeac710
 X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/danielperna84/hahomematic/compare/refs/tags/2023.9.0...2023.9.1
+Diff: https://github.com/lovasoa/marshmallow_dataclass/compare/refs/tags/v8.5.14...v8.6.0
 
-Changelog: https://github.com/danielperna84/hahomematic/releases/tag/2023.9.1
+Changelog: https://github.com/lovasoa/marshmallow_dataclass/blob/v8.6.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/hahomematic/default.nix | 4 ++--
+ .../python-modules/marshmallow-dataclass/default.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
-index c1bcfbc33899..b3ffdc65f4fb 100644
---- a/pkgs/development/python-modules/hahomematic/default.nix
-+++ b/pkgs/development/python-modules/hahomematic/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/marshmallow-dataclass/default.nix b/pkgs/development/python-modules/marshmallow-dataclass/default.nix
+index b2875289816b..2883b6b31add 100644
+--- a/pkgs/development/python-modules/marshmallow-dataclass/default.nix
++++ b/pkgs/development/python-modules/marshmallow-dataclass/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "hahomematic";
--  version = "2023.9.0";
-+  version = "2023.9.1";
-   format = "pyproject";
+   pname = "marshmallow-dataclass";
+-  version = "8.5.14";
++  version = "8.6.0";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.11";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "danielperna84";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-FM07+ORPFne+9gtruuKqp2EwPLF9py7zi9a6vehN2Yk=";
-+    hash = "sha256-EItguRqgf6oCKUPdW4cH5kGeZqn4Ke+7gVYhcYrhhjk=";
+   disabled = pythonOlder "3.6";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "lovasoa";
+     repo = "marshmallow_dataclass";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ckz2EQj8gtD+YxNCxisswfSu9FcD//ZeSZRrLBhrld0=";
++    hash = "sha256-+1bMo5D+7kbkZHcAvmgC1WxNk6Ba04iLccMqTKrxt80=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
