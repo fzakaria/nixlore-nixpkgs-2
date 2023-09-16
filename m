@@ -1,27 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "AsterLenas" <AsterLenas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpfm: Fix windows build
-Date: Sat, 16 Sep 2023 03:42:16 +0000
-Message-ID: <252982.rc1327897372@nixpkgs.nixlore.dev>
-In-Reply-To: <252982.rc1314008159@nixpkgs.nixlore.dev>
-References: <252982@nixpkgs.nixlore.dev> <252982.rc1314008159@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python-3.10-qtile-0.22.1
+Date: Sat, 16 Sep 2023 04:29:42 +0000
+Message-ID: <252769.c1722130938@nixpkgs.nixlore.dev>
+In-Reply-To: <252769@nixpkgs.nixlore.dev>
+References: <252769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252982#discussion_r1327897372
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252769#issuecomment-1722130938
+X-GitHub-Login: AsterLenas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libpfm/default.nix b/pkgs/development/libraries/libpfm/default.nix
-> @@ -1,24 +1,34 @@
-> [...]
-> +
->    makeFlags = [
->      "PREFIX=${placeholder "out"}"
->      "LDCONFIG=true"
->      "ARCH=${stdenv.hostPlatform.uname.processor}"
->      "SYS=${stdenv.hostPlatform.uname.system}"
-> -  ];
-> +  ] ++ lib.optional stdenv.hostPlatform.isWindows "SYS=WINDOWS"; # It must be capitalized
+> @Zemrod which display manager are you using? I tried that with Lightdm, but I get a black screen when I try to login, and then get dropped back to Lightdm after some seconds. I didn't find anything in the qtile logs, or in journalctl. Very strange. I did something similar to what you did, but with flakes
 
-Can you substituteInPlace WINDOWS to Windows in postPatch and add a comment that upstream is wrong.
+@Panadestein 
+i use startx instead of a DisplayManager
+
+but if you get thrown back into lightdm after a while, the qtile logs should show something
+i recommend asking in the discord or the forum, someone there can probably help you better
