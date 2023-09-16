@@ -1,120 +1,233 @@
 From: "Vikram Narayanan" <vikram186@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] keylime: init at v7.5.0
-Date: Sat, 16 Sep 2023 21:38:10 +0000
-Message-ID: <255540.patch.d859d4cfbb64@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/keylime: init keylime services
+Date: Sat, 16 Sep 2023 21:38:11 +0000
+Message-ID: <255540.patch.8e95db81aed5@nixpkgs.nixlore.dev>
 In-Reply-To: <255540@nixpkgs.nixlore.dev>
 References: <255540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255540/commits/d859d4cfbb64765bc384effaedeb5af1c740c051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255540/commits/8e95db81aed5a9b93b001fd2d28b3c25f573b829
 X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/keylime/default.nix | 79 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  4 ++
- 2 files changed, 83 insertions(+)
- create mode 100644 pkgs/tools/security/keylime/default.nix
+ nixos/modules/module-list.nix                 |   2 +
+ .../services/security/keylime-agent.nix       |  83 ++++++++++++++
+ nixos/modules/services/security/keylime.nix   | 103 ++++++++++++++++++
+ 3 files changed, 188 insertions(+)
+ create mode 100644 nixos/modules/services/security/keylime-agent.nix
+ create mode 100644 nixos/modules/services/security/keylime.nix
 
-diff --git a/pkgs/tools/security/keylime/default.nix b/pkgs/tools/security/keylime/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 84bc189bd55f..82306f766744 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1142,6 +1142,8 @@
+   ./services/security/hologram-server.nix
+   ./services/security/infnoise.nix
+   ./services/security/kanidm.nix
++  ./services/security/keylime.nix
++  ./services/security/keylime-agent.nix
+   ./services/security/munge.nix
+   ./services/security/nginx-sso.nix
+   ./services/security/oauth2_proxy.nix
+diff --git a/nixos/modules/services/security/keylime-agent.nix b/nixos/modules/services/security/keylime-agent.nix
 new file mode 100644
-index 000000000000..4e4f1d6982fb
+index 000000000000..2aeb20fc41c4
 --- /dev/null
-+++ b/pkgs/tools/security/keylime/default.nix
-@@ -0,0 +1,79 @@
-+{ lib
-+, python3Packages
-+, fetchFromGitHub
-+, tpm2-tools
-+, python3
-+, pkg-config
-+, swig
-+, efivar
-+, libssl
-+}:
++++ b/nixos/modules/services/security/keylime-agent.nix
+@@ -0,0 +1,83 @@
++{ config, lib, pkgs, ... }:
++with lib;
++let
++  cfg = config.services.keylime-agent;
++in
++{
++  options = {
++    services.keylime-agent = {
++      enable = mkOption {
++        default = false;
++        type = types.bool;
++        description = lib.mdDoc "Whether to enable keylime-agent service.";
++      };
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "keylime";
-+  version = "7.5.0";
-+  format = "setuptools";
++      stateDir = mkOption {
++        type = types.path;
++        default = "/var/lib/keylime/";
++        defaultText = literalExpression "/var/lib/keylime/";
++        description = lib.mdDoc "State directory for keylime";
++      };
 +
-+  src = fetchFromGitHub {
-+    owner = "keylime";
-+    repo = pname;
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-1lzLlyoNtIg21ximAr9f0Nj5MOIgXbnqLlAe3BUUKs8=";
++      user = mkOption {
++        type = types.str;
++        default = "keylime";
++        description = lib.mdDoc "User which runs keylime.";
++      };
++
++      group = mkOption {
++        type = types.str;
++        default = "tss";
++        description = lib.mdDoc "Group which runs keylime.";
++      };
++    };
 +  };
 +
-+  buildInputs = [ efivar libssl ];
++  config = mkIf cfg.enable {
++    environment.etc."keylime/agent.conf".source = "${pkgs.rust-keylime}/etc/keylime/agent.conf";
 +
-+  propagatedBuildInputs = [
-+    tpm2-tools
-+  ] ++ (with python3.pkgs; [
-+    cryptography
-+    tornado
-+    pyzmq
-+    pyyaml
-+    requests
-+    sqlalchemy
-+    alembic
-+    packaging
-+    psutil
-+    lark
-+    pyasn1
-+    pyasn1-modules
-+    jinja2
-+    gpgme
-+    jsonschema
-+    typing-extensions
-+  ]);
++    systemd.tmpfiles.rules = [
++      "d ${cfg.stateDir} 0770 ${cfg.user} ${cfg.group} - -"
++      "d ${cfg.stateDir}/cv_ca 0770 ${cfg.user} ${cfg.group} - -"
++    ];
 +
-+  postInstall = ''
-+    install -D keylime.conf $out/etc/keylime.conf
-+    install -D config/verifier.conf $out/etc/config/verifier.conf
-+    install -D config/tenant.conf $out/etc/config/tenant.conf
-+    install -D config/registrar.conf $out/etc/config/registrar.conf
-+    install -D config/ca.conf $out/etc/config/ca.conf
-+    install -D config/logging.conf $out/etc/config/logging.conf
++    systemd.services.keylime-agent = {
++      description = "Keylime configuration filesystem";
++      after = [ "network-online.target" "tpm2-abrmd.service" ];
++      wantedBy = [ "multi-user.target" ];
++      requires = [ "var-lib-keylime-secure.mount" "tpm2-abrmd.service" ];
++      unitConfig = {
++        StartLimitIntervalSec = 10;
++        StartLimitBurst = 5;
++      };
 +
-+    # for enabling tests
-+    substituteInPlace $out/lib/${python3.libPrefix}/site-packages/keylime/config.py --replace "libefivar.so.1" "${efivar.out}/lib/libefivar.so.1"
-+  '';
++      serviceConfig = {
++        Type = "simple";
++        ExecStart = "${pkgs.rust-keylime}/bin/keylime_agent";
++        TimeoutSec = 60;
++        Restart = "on-failure";
++        RestartSec = 120;
++        Environment="RUST_LOG=keylime_agent=info";
++      };
++    };
 +
-+  # TODO: Enable tests
-+  doCheck = false;
++    systemd.mounts = [
++      {
++        description = "Secure mount for keylime-agent";
++        what = "tmpfs";
++        where = "${cfg.stateDir}/secure";
++        type = "tmpfs";
++        options = "mode=0700,size=1m,uid=${cfg.user},gid=${cfg.group}";
++      }
++    ];
 +
-+  # TODO: tests are still broken
-+  preCheck = ''
-+    export KEYLIME_CONFIG=$out/etc/keylime.conf
-+  '';
++    users.users.keylime = {
++      description = "Keylime user";
++      group = "${cfg.group}";
++      isSystemUser = true;
++    };
 +
-+  checkInputs = [
-+    tpm2-tools
-+    efivar
-+  ];
-+
-+  meta = with lib; {
-+    description = "A CNCF Project to Bootstrap & Maintain Trust on the Edge/Cloud and IoT";
-+    homepage = "https://keylime.dev";
-+    license = with licenses; [ asl20 ];
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ arkivm ];
++    users.groups.tss = {};
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9193fc993d8d..057f89b8ba0d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2660,6 +2660,10 @@ with pkgs;
- 
-   image-analyzer = callPackage ../applications/emulators/cdemu/analyzer.nix { };
- 
-+  keylime = callPackage ../tools/security/keylime {
-+    libssl = openssl;
++
+diff --git a/nixos/modules/services/security/keylime.nix b/nixos/modules/services/security/keylime.nix
+new file mode 100644
+index 000000000000..a4d4af5d8aca
+--- /dev/null
++++ b/nixos/modules/services/security/keylime.nix
+@@ -0,0 +1,103 @@
++{ config, lib, pkgs, ... }:
++with lib;
++let
++  cfg = config.services.keylime;
++in
++{
++  options = {
++    services.keylime = {
++      enable = mkOption {
++        default = false;
++        type = types.bool;
++        description = lib.mdDoc "Whether to enable keylime services.";
++      };
++
++      registrar = {
++        enable = mkOption {
++          default = false;
++          type = types.bool;
++          description = lib.mdDoc "Whether to enable keylime-registrar service.";
++        };
++      };
++
++      verifier = {
++        enable = mkOption {
++          default = false;
++          type = types.bool;
++          description = lib.mdDoc "Whether to enable keylime-verifier service.";
++        };
++      };
++
++      user = mkOption {
++        type = types.str;
++        default = "keylime";
++        description = lib.mdDoc "User which runs keylime.";
++      };
++
++      group = mkOption {
++        type = types.str;
++        default = "keylime";
++        description = lib.mdDoc "Group which runs keylime.";
++      };
++    };
 +  };
 +
-   kega-fusion = pkgsi686Linux.callPackage ../applications/emulators/kega-fusion { };
- 
-   lambda-delta = callPackage ../applications/emulators/lambda-delta { };
++  config = mkIf cfg.enable (mkMerge [
++    {
++      environment.etc."keylime/tenant.conf".source = "${pkgs.keylime}/etc/config/tenant.conf";
++
++      users.users.keylime = {
++        description = "Keylime user";
++        extraGroups = [ "${cfg.group}" ];
++        isSystemUser = true;
++      };
++
++      users.groups.${cfg.group} = {};
++    }
++
++    (mkIf cfg.registrar.enable {
++      environment.etc."keylime/registrar.conf".source = "${pkgs.keylime}/etc/config/registrar.conf";
++      environment.etc."keylime/logging.conf".source = "${pkgs.keylime}/etc/config/logging.conf";
++
++      systemd.services."keylime-registrar" = {
++        description = "Keylime registrar service";
++        after = [ "network.target" ];
++        wantedBy = [ "default.target" ];
++        serviceConfig = {
++          User = "${cfg.user}";
++          Group = "${cfg.group}";
++          Restart = "on-failure";
++          ExecStart = "${pkgs.keylime}/bin/keylime_registrar";
++          TimeoutSec= 60;
++          RestartSec= 120;
++        };
++      };
++    })
++
++    (mkIf cfg.verifier.enable {
++      environment.etc."keylime/verifier.conf".source = "${pkgs.keylime}/etc/config/verifier.conf";
++      environment.etc."keylime/ca.conf".source = "${pkgs.keylime}/etc/config/ca.conf";
++      environment.etc."keylime/logging.conf".source = "${pkgs.keylime}/etc/config/logging.conf";
++
++      systemd.services."keylime-verifier" = {
++        description = "Keylime verifier service";
++        after = [ "network.target" ];
++        before = [ "keylime-registrar.service" ];
++        wantedBy = [ "default.target" ];
++        unitConfig = {
++          StartLimitIntervalSec = 10;
++          StartLimitBurst = 5;
++        };
++
++        serviceConfig = {
++          User = "${cfg.user}";
++          Group = "${cfg.group}";
++          Restart = "on-failure";
++          ExecStart = "${pkgs.keylime}/bin/keylime_verifier";
++          TimeoutSec= 60;
++          RestartSec= 120;
++        };
++      };
++    })
++  ]);
++}
