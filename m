@@ -1,43 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python311Packages.opower: 0.0.33 -> 0.0.34
-Date: Sat, 16 Sep 2023 13:11:37 +0000
-Message-ID: <255470.patch.e08636ec31f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] kubie: 0.21.2 -> 0.22.0
+Date: Sat, 16 Sep 2023 13:11:38 +0000
+Message-ID: <255470.patch.a12dd07376b7@nixpkgs.nixlore.dev>
 In-Reply-To: <255470@nixpkgs.nixlore.dev>
 References: <255470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/e08636ec31f16fb3504e5cb5a7cbcea115eb80ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/a12dd07376b7152ee74181ca5dcbfe8863a291ec
 X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tronikos/opower/compare/refs/tags/v0.0.33...v0.0.34
-
-Changelog: https://github.com/tronikos/opower/releases/tag/v0.0.34
 ---
- pkgs/development/python-modules/opower/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/kubie/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
-index 916a4c66b9fc..cafaf385a733 100644
---- a/pkgs/development/python-modules/opower/default.nix
-+++ b/pkgs/development/python-modules/opower/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/tools/kubie/default.nix b/pkgs/development/tools/kubie/default.nix
+index 508c1b4e72a9..5ec6c8abc825 100644
+--- a/pkgs/development/tools/kubie/default.nix
++++ b/pkgs/development/tools/kubie/default.nix
+@@ -2,16 +2,16 @@
  
- buildPythonPackage rec {
-   pname = "opower";
--  version = "0.0.33";
-+  version = "0.0.34";
-   format = "pyproject";
+ rustPlatform.buildRustPackage rec {
+   pname = "kubie";
+-  version = "0.21.2";
++  version = "0.22.0";
  
-   disabled = pythonOlder "3.9";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "tronikos";
-     repo = "opower";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-YZ9I+Pdfh7i8gtBYnVwIaJSRSG0uU+8hKSCSk391hzc=";
-+    hash = "sha256-VIw0FRFhZpd9R5/j8ejgfy1p8/R2Gv8Wtjc3PDA4bqo=";
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "sbstp";
+     repo = "kubie";
+-    sha256 = "sha256-fkIKb2fcml9E2sSJwhYPrqiThFgpNYh1CampQu8RT4k=";
++    sha256 = "sha256-gqCCUK9xJJq+phYBXJ8gSwU0jclRP6RgifPt/py1PG0=";
    };
  
-   pythonRemoveDeps = [
+-  cargoHash = "sha256-zZwSLMuuaQ8Ht6Ux/wrqB/VEHCvBqTQGvg+RSr8+AiQ=";
++  cargoHash = "sha256-usS3XZLY4SngEdpvpx+Dxywh7HR8uPgTJabXH5iNsuE=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
