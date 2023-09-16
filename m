@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] dooit: 1.0.1 -> 2.0.1
-Date: Sat, 16 Sep 2023 20:33:23 +0000
-Message-ID: <255047.rc1328006509@nixpkgs.nixlore.dev>
-In-Reply-To: <255047.patch.c8c3149982e8@nixpkgs.nixlore.dev>
-References: <255047@nixpkgs.nixlore.dev> <255047.patch.c8c3149982e8@nixpkgs.nixlore.dev>
+Date: Sat, 16 Sep 2023 20:35:11 +0000
+Message-ID: <255047.rc1328006687@nixpkgs.nixlore.dev>
+In-Reply-To: <255047.rc1328006509@nixpkgs.nixlore.dev>
+References: <255047@nixpkgs.nixlore.dev> <255047.rc1328006509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255047#discussion_r1328006509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255047#discussion_r1328006687
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    # No tests available
 
-The  package is missing a `pythonImportsCheck` test
+oh this is not a module
