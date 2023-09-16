@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] migra: init at 3.0.1647431138
-Date: Sat, 16 Sep 2023 16:58:44 +0000
-Message-ID: <253004.rc1327983909@nixpkgs.nixlore.dev>
-In-Reply-To: <253004.patch.6f66321bf79e@nixpkgs.nixlore.dev>
-References: <253004@nixpkgs.nixlore.dev> <253004.patch.6f66321bf79e@nixpkgs.nixlore.dev>
+Date: Sat, 16 Sep 2023 16:59:22 +0000
+Message-ID: <253004.rc1327983985@nixpkgs.nixlore.dev>
+In-Reply-To: <253004.rc1327983909@nixpkgs.nixlore.dev>
+References: <253004@nixpkgs.nixlore.dev> <253004.rc1327983909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253004#discussion_r1327983909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253004#discussion_r1327983985
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,13 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ./sql_import.patch
 > +  ];
 
-```suggestion
-  # enable PEP-517
-  postPatch = ''
-    cat <<"EOF" >> pyproject.toml
-    [build-system]
-    requires = ["poetry-core>=1.0.0"]
-    build-backend = "poetry.core.masonry.api"
-    EOF
-  '';
-```
+This should be an issue upstream, since the sdist in effect does not work
