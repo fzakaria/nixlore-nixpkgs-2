@@ -1,40 +1,69 @@
-From: "natto1784" <natto1784@users.noreply.github.com>
+From: "Amneesh Singh" <natto@weirdnatto.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cc-wrapper: add libcxxabi include flag for LLVM
-Date: Sat, 16 Sep 2023 14:30:00 +0000
-Message-ID: <255488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cc-wrapper: add libcxxabi include flag for LLVM
+Date: Sat, 16 Sep 2023 14:30:01 +0000
+Message-ID: <255488.patch.accafc0ed36b@nixpkgs.nixlore.dev>
+In-Reply-To: <255488@nixpkgs.nixlore.dev>
+References: <255488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255488/commits/accafc0ed36ba6da401e1abc9595f633fc7d4401
 X-GitHub-Login: natto1784
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Should fix https://github.com/NixOS/nixpkgs/issues/255487
+Removed workaround from llvm 16.
 
-## Things done
-Added `-isystem ${libcxxabi}/include/c++/v1` to `libcxx-cxxflags` for clang
+Fixes including cxxabi.h on llvm >=15 libcxxStdenv.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+```c
+int main() {}
+```
 
+```
+/nix/store/qwnvng0cbyx0bijm654jpmpl0516hfhx-libcxxabi-15.0.7-dev/include/cxxabi.h:20:10: fatal error: '__cxxabi_config.h' file not found
+```
+
+Before llvm 15 this used to work because `libcxx` copied the headers
+from `cxxabi` to it's own `include`, which was then picked up by the
+line above this one
+
+Alternative fix would be to copy all files from `${cxxabi.dev}/include/c++/v1` to `${cxxabi.dev}/include` so the cc-wrapper setup hook would pick them up, but that would depend on in cxxabi being in buildInputs.
+
+Signed-off-by: Amneesh Singh <natto@weirdnatto.in>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255488
-base-commit: 042238e3dd0ed28e8b9a7df73736089ebebb5060
+ pkgs/build-support/cc-wrapper/default.nix      | 1 +
+ pkgs/development/compilers/llvm/16/default.nix | 8 --------
+ 2 files changed, 1 insertion(+), 8 deletions(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index e1da3ceb5bc9..eef67154ef94 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -469,6 +469,7 @@ stdenv.mkDerivation {
+     ''
+     + optionalString (libcxx.isLLVM or false) ''
+       echo "-isystem ${lib.getDev libcxx}/include/c++/v1" >> $out/nix-support/libcxx-cxxflags
++      echo "-isystem ${lib.getDev libcxx.cxxabi}/include/c++/v1" >> $out/nix-support/libcxx-cxxflags
+       echo "-stdlib=libc++" >> $out/nix-support/libcxx-ldflags
+       echo "-l${libcxx.cxxabi.libName}" >> $out/nix-support/libcxx-ldflags
+     ''
+diff --git a/pkgs/development/compilers/llvm/16/default.nix b/pkgs/development/compilers/llvm/16/default.nix
+index 9dbe65ed68da..24dd31ea9fef 100644
+--- a/pkgs/development/compilers/llvm/16/default.nix
++++ b/pkgs/development/compilers/llvm/16/default.nix
+@@ -255,14 +255,6 @@ in let
+         [ "-rtlib=compiler-rt"
+           "-Wno-unused-command-line-argument"
+           "-B${targetLlvmLibraries.compiler-rt}/lib"
+-
+-          # Combat "__cxxabi_config.h not found". Maybe this could be fixed by
+-          # copying these headers into libcxx? Note that building libcxx
+-          # outside of monorepo isn't supported anymore, might be related to
+-          # https://github.com/llvm/llvm-project/issues/55632
+-          # ("16.0.3 libcxx, libcxxabi: circular build dependencies")
+-          # Looks like the machinery changed in https://reviews.llvm.org/D120727.
+-          "-I${lib.getDev targetLlvmLibraries.libcxx.cxxabi}/include/c++/v1"
+         ]
+         ++ lib.optional (!stdenv.targetPlatform.isWasm) "--unwindlib=libunwind"
+         ++ lib.optional
