@@ -1,41 +1,74 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.checksumdir: init at 1.2.0
-Date: Sat, 16 Sep 2023 16:04:43 +0000
-Message-ID: <255497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.checksumdir: init at 1.2.0
+Date: Sat, 16 Sep 2023 16:04:44 +0000
+Message-ID: <255497.patch.df76aa755138@nixpkgs.nixlore.dev>
+In-Reply-To: <255497@nixpkgs.nixlore.dev>
+References: <255497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255497/commits/df76aa7551389253206daa7d301f5ce6b9a2a5bd
 X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-We need to initialize `checksumdir` as package not application, because `mindsdb` imports functions directly from `checksumdir/__init__.py` here: https://github.com/mindsdb/mindsdb/blob/bfee9135e0ac537e3745f40db235414996f1487e/mindsdb/interfaces/storage/fs.py#L17
-
-Adding one of the requirements needed for https://github.com/NixOS/nixpkgs/issues/247089 . I want to separate `mindsdb` requirements initialization into separate PRs bacause adding it to `nixpkgs` requires more than 15 new packages. I believe this way it would be easier to review.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255497
-base-commit: 8ec182e5704dfdbc6540d281e2a3bac38e4fa836
+ .../python-modules/checksumdir/default.nix    | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/checksumdir/default.nix
+
+diff --git a/pkgs/development/python-modules/checksumdir/default.nix b/pkgs/development/python-modules/checksumdir/default.nix
+new file mode 100644
+index 000000000000..7492d168d8d9
+--- /dev/null
++++ b/pkgs/development/python-modules/checksumdir/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "checksumdir";
++  version = "1.2.0";
++  pyproject = true;
++
++  disable = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "to-mc";
++    repo = "checksumdir";
++    rev = version;
++    hash = "sha256-PO8sRGFQ1Dt/UYJuFH6Y3EaQVaS+4DJlOQtvF8ZmBWQ=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  doCheck = false; # Package does not contain tests
++  pythonImportsCheck = [ "checksumdir" ];
++
++  meta = with lib; {
++    description = "Simple package to compute a single deterministic hash of the file contents of a directory";
++    homepage = "https://github.com/to-mc/checksumdir";
++    license = licenses.mit;
++    maintainers = with maintainers; [ mbalatsko ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4cf1f0a21474..b8f4fc39f749 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1911,6 +1911,8 @@ self: super: with self; {
+ 
+   checkdmarc = callPackage ../development/python-modules/checkdmarc { };
+ 
++  checksumdir = callPackage ../development/python-modules/checksumdir { };
++
+   cheetah3 = callPackage ../development/python-modules/cheetah3 { };
+ 
+   cheroot = callPackage ../development/python-modules/cheroot { };
