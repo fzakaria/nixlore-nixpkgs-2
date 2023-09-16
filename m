@@ -1,108 +1,45 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Krita fails to open, errors with Segmentation fault
-Date: Sat, 16 Sep 2023 15:43:52 +0000
-Message-ID: <255372.c1722256710@nixpkgs.nixlore.dev>
-In-Reply-To: <255372@nixpkgs.nixlore.dev>
-References: <255372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cc-wrapper.sh, ld-wrapper.sh: unexpand @files
+Date: Sat, 16 Sep 2023 15:47:43 +0000
+Message-ID: <255496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255372#issuecomment-1722256710
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255496
+X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried running it with your nixpkgs version (with `nix run github:NixOS/nixpkgs/ace5093e36ab1e95cb9463863491bee90d5a4183#krita`) and it works for me.
-> 
-> > Additionally, I noticed I can only get the program to actually run when I run it with sudo krita
-> 
-> Maybe that's an indication of something is wrong with your normal user's environment. You say "Krita suddenly won't open anymore", can you verify if you can launch krita built from older nixpkgs version or not?
+When the initial invocation had an @file
 
-Nothing changed from my configs other than me updating from this old nixpkgs version to the current one I'm using. ~~I went back to the old one and Krita works there, but going back to the current one breaks it; so something definitely broke between those two versions of nixpkgs.~~ I stand corrected, it opened once on the old version but then stopped opening, still throwing that segmentation fault error. The issue occurs on both of my machines.
- https://github.com/NixOS/nixpkgs/compare/100a1550b0e7a64b960c625b656f9229bdef5f87...ace5093e36ab1e95cb9463863491bee90d5a4183
+To address https://github.com/NixOS/nixpkgs/issues/255359
 
-Old version (08-13-2023)
-```
-    "nixpkgs": {
-      "locked": {
-        "lastModified": 1691899779,
-        "narHash": "sha256-IBf4KVr/UQJlzrqB2/IHtlvmwsvyIVLPerSzCPU/6Xk=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "100a1550b0e7a64b960c625b656f9229bdef5f87",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs-lib": {
-      "locked": {
-        "lastModified": 1680397293,
-        "narHash": "sha256-wBpJ73+tJ8fZSWb4tzNbAVahC4HSo2QG3nICDy4ExBQ=",
-        "owner": "nix-community",
-        "repo": "nixpkgs.lib",
-        "rev": "b18d328214ca3c627d3cc3f51fd9d1397fdbcd7a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "nixpkgs.lib",
-        "type": "github"
-      }
-    },
-```
+## Description of changes
 
-Current (09-15-2023)
-```
-    "nixpkgs": {
-      "locked": {
-        "lastModified": 1694767346,
-        "narHash": "sha256-5uH27SiVFUwsTsqC5rs3kS7pBoNhtoy9QfTP9BmknGk=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "ace5093e36ab1e95cb9463863491bee90d5a4183",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs-howdy": {
-      "locked": {
-        "lastModified": 1690641608,
-        "narHash": "sha256-4mPSWiudHt8kIsUbJjYmh7jOzFgOet8tDXqCO5rjrWc=",
-        "owner": "fufexan",
-        "repo": "nixpkgs",
-        "rev": "960c966b99dfe3c9d4de5f1d436ee3a51d247eac",
-        "type": "github"
-      },
-      "original": {
-        "owner": "fufexan",
-        "ref": "howdy",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs-lib": {
-      "locked": {
-        "lastModified": 1680397293,
-        "narHash": "sha256-wBpJ73+tJ8fZSWb4tzNbAVahC4HSo2QG3nICDy4ExBQ=",
-        "owner": "nix-community",
-        "repo": "nixpkgs.lib",
-        "rev": "b18d328214ca3c627d3cc3f51fd9d1397fdbcd7a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "nixpkgs.lib",
-        "type": "github"
-      }
-    },
-```
+Export `NIX_RESPONSE_FILE_EXPANDED=1` when the original wrapper execution had an `@file`.
+cc-wrapper and ld-wrapper check if `$NIX_RESPONSE_FILE_EXPANDED >= 1` when deciding to make an `@file`.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255496
+base-commit: 1713d1a232f4c7a5219d38c64837adbe9f16a6a9
