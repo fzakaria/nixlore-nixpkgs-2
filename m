@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.geventhttpclient: 2.0.8 -> 2.0.9
-Date: Sun, 10 Sep 2023 12:08:00 +0000
-Message-ID: <232662.closed.1694347680@nixpkgs.nixlore.dev>
-In-Reply-To: <232662@nixpkgs.nixlore.dev>
-References: <232662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openobserve: init at 0.6.0
+Date: Sat, 16 Sep 2023 08:52:27 +0000
+Message-ID: <232891.c1722180611@nixpkgs.nixlore.dev>
+In-Reply-To: <232891@nixpkgs.nixlore.dev>
+References: <232891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232662
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232891#issuecomment-1722180611
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@dit7ya the latest release has removed the custom vrl dependency that was a problem for the build
+https://github.com/openobserve/openobserve/releases/tag/v0.5.3
+(I had an issue opened about it and upstream notified me).
+When you have a moment to update this, it should be good to go.
+If for any reason you can't continue this, I'm happy to take over.
