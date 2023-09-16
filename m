@@ -1,31 +1,20 @@
-From: "Dan Buch" <dan@meatballhat.com>
+From: "alxsimon" <alxsimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/redis: ensure conf var and conf run dirs exist
-Date: Sat, 16 Sep 2023 17:27:16 +0000
-Message-ID: <255509.patch.126d468df23a@nixpkgs.nixlore.dev>
-In-Reply-To: <255509@nixpkgs.nixlore.dev>
-References: <255509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.msprime: use pytestCheckHook
+Date: Sat, 16 Sep 2023 17:29:53 +0000
+Message-ID: <255471.r1629994163@nixpkgs.nixlore.dev>
+In-Reply-To: <255471@nixpkgs.nixlore.dev>
+References: <255471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255509/commits/126d468df23adebf21cb1f935e32b0ba4e47f45f
-X-GitHub-Login: meatballhat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255471#pullrequestreview-1629994163
+X-GitHub-Login: alxsimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-prior to `touch`'ing those files
----
- nixos/modules/services/databases/redis.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
-index 1464f4487e39..9746755335dd 100644
---- a/nixos/modules/services/databases/redis.nix
-+++ b/nixos/modules/services/databases/redis.nix
-@@ -349,6 +349,7 @@ in {
-           redisConfRun = "/run/${redisName name}/nixos.conf";
-           redisConfStore = redisConfig conf.settings;
-         in ''
-+          mkdir -p "$(dirname "${redisConfVar}")" "$(dirname "${redisConfRun}")"
-           touch "${redisConfVar}" "${redisConfRun}"
-           chown '${conf.user}' "${redisConfVar}" "${redisConfRun}"
-           chmod 0600 "${redisConfVar}" "${redisConfRun}"
+LGTM and built locally
+Thanks for tracking down the issue
+
+Reviewed-by: alxsimon <alxsimon@users.noreply.github.com>
