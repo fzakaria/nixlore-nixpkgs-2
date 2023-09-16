@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: 1.23.7 -> 1.24.0
-Date: Sat, 16 Sep 2023 08:18:16 +0000
-Message-ID: <254243.merged.1694852296@nixpkgs.nixlore.dev>
-In-Reply-To: <254243@nixpkgs.nixlore.dev>
-References: <254243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electron: build from source
+Date: Sat, 16 Sep 2023 08:47:19 +0000
+Message-ID: <254423.c1722179668@nixpkgs.nixlore.dev>
+In-Reply-To: <254423@nixpkgs.nixlore.dev>
+References: <254423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254243
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254423#issuecomment-1722179668
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7874b2433ebb10c1493632cd3e61b36eb80c8ab6.
+I am willing to press the merge button myself in a week or so, if nobody vetos ;)
