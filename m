@@ -1,23 +1,20 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyipma: 3.0.6 -> 3.0.7
-Date: Sat, 16 Sep 2023 16:15:33 +0000
-Message-ID: <255467.c1722262431@nixpkgs.nixlore.dev>
-In-Reply-To: <255467@nixpkgs.nixlore.dev>
-References: <255467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql_16: init at 16.0
+Date: Sat, 16 Sep 2023 16:19:30 +0000
+Message-ID: <255446.rc1327979960@nixpkgs.nixlore.dev>
+In-Reply-To: <255446.rc1327964648@nixpkgs.nixlore.dev>
+References: <255446@nixpkgs.nixlore.dev> <255446.rc1327964648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255467#issuecomment-1722262431
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255446#discussion_r1327979960
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 255467` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/sql/postgresql/patches/disable-normalize_exec_path.patch b/pkgs/servers/sql/postgresql/patches/disable-normalize_exec_path.patch
+> @@ -0,0 +1,12 @@
+> +--- a/src/common/exec.c	2023-09-16 10:59:03
+> ++++ b/src/common/exec.c	2023-09-16 11:00:45
 
-  5 packages built:
-
-- home-assistant-component-tests.ipma
-- python310Packages.pyipma
-- python310Packages.pyipma.dist
-- python311Packages.pyipma
-- python311Packages.pyipma.dist
+Ooh, sorry, I missed the `_16` — fixed now.
