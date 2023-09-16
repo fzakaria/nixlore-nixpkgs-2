@@ -1,36 +1,21 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt5.qtimageformats: unvendor libwebp
-Date: Sat, 16 Sep 2023 07:12:34 +0000
-Message-ID: <255432.patch.ae92db04ea23@nixpkgs.nixlore.dev>
-In-Reply-To: <255432@nixpkgs.nixlore.dev>
-References: <255432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.3.33 -> 6.3.34
+Date: Sat, 16 Sep 2023 07:12:57 +0000
+Message-ID: <255370.c1722160329@nixpkgs.nixlore.dev>
+In-Reply-To: <255370@nixpkgs.nixlore.dev>
+References: <255370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255432/commits/ae92db04ea231eeae2f3fea6cb77a85eeacd0696
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255370#issuecomment-1722160329
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was most likely affected by CVE-2023-4863.
+Result of `nixpkgs-review pr 255370` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This is a minimalist version of 72e396285b47b00 (from nixpkgs master),
-as I don't think we need to add extra functionality/formats on stable.
----
- pkgs/development/libraries/qt-5/modules/qtimageformats.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  3 packages built:
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtimageformats.nix b/pkgs/development/libraries/qt-5/modules/qtimageformats.nix
-index 52fa4d4ba8ff..f03da6e0d4c9 100644
---- a/pkgs/development/libraries/qt-5/modules/qtimageformats.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtimageformats.nix
-@@ -1,7 +1,7 @@
--{ qtModule, qtbase, libtiff }:
-+{ qtModule, qtbase, libtiff, libwebp }:
- 
- qtModule {
-   pname = "qtimageformats";
-   qtInputs = [ qtbase ];
--  propagatedBuildInputs = [ libtiff ];
-+  propagatedBuildInputs = [ libtiff libwebp ];
- }
+- metasploit
+- msfpc
+- social-engineer-toolkit
