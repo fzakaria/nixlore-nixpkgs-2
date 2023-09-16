@@ -1,23 +1,35 @@
-From: "algernon" <algernon@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] riemann_c_client: Optional TLS support & other changes
-Date: Fri, 15 Sep 2023 23:27:36 +0000
-Message-ID: <243131.c1722016144@nixpkgs.nixlore.dev>
+Date: Sat, 16 Sep 2023 14:46:31 +0000
+Message-ID: <243131.c1722245444@nixpkgs.nixlore.dev>
 In-Reply-To: <243131@nixpkgs.nixlore.dev>
 References: <243131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243131#issuecomment-1722016144
-X-GitHub-Login: algernon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243131#issuecomment-1722245444
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unit tests are very much welcome. Integration testing with the server on the other hand is better relegated to a `passthru.tests` test, if included at all, and isn't something we spend too much time on.
-> 
-> I'd say include the json dep. :)
+Result of `nixpkgs-review pr 243131` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done & done, force pushed the branch, with unit tests enabled & `withJSON` defaulting to true (can still be disabled).
+  6 packages built:
 
-> EDIT: i just noticed you reverted the version bump. Any specific reason?
+- `collectd`
+- `riemann_c_client`
+- `riemann_c_client.bin`
+- `riemann_c_client.dev`
+- `riemann_c_client.override (old: { withGnuTLS = true; })`
+- `riemann_c_client.override (old: { withWolfSSL = true; })`
+- `syslogng`
+- `syslogng.man`
 
-I didn't? I mean, it's still the same as current master: 2.1.1, the latest upstream version. This PR originally bumped the version, yes, along with the other changes. But another PR (#253007) has been merged meanwhile that did the version bump, so it's no longer relevant here.
+---
+
+- [x] package version fits guidelines
+- [x] package build on x86_64-linux
+- [x] executables tested on x86_64-linux
+- [x] all depending packages build
+- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [x] patches that are remotely available are fetched rather than vendored
