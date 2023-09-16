@@ -1,27 +1,27 @@
-From: "dani0854" <dani0854@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.manuf: init at 1.1.5
-Date: Sat, 16 Sep 2023 08:52:58 +0000
-Message-ID: <255080.rc1327934305@nixpkgs.nixlore.dev>
-In-Reply-To: <255080.rc1327875722@nixpkgs.nixlore.dev>
-References: <255080@nixpkgs.nixlore.dev> <255080.rc1327875722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyperlink: init at 0.1.31
+Date: Sat, 16 Sep 2023 08:53:12 +0000
+Message-ID: <255416.rc1327934312@nixpkgs.nixlore.dev>
+In-Reply-To: <255416.r1629936325@nixpkgs.nixlore.dev>
+References: <255416@nixpkgs.nixlore.dev> <255416.r1629936325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255080#discussion_r1327934305
-X-GitHub-Login: dani0854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255416#discussion_r1327934312
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/manuf/default.nix b/pkgs/development/python-modules/manuf/default.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/development/tools/hyperlink/default.nix b/pkgs/development/tools/hyperlink/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
 > +
-> +  passthru.tests = {
-> +    testMacAddress = runCommand "${pname}-test" {} ''
-> +      ${python3.pkgs.manuf}/bin/manuf BC:EE:7B:00:00:00 > $out
-> +      [ "$(cat $out | tr -d '\n')" = "Vendor(manuf='ASUSTekC', manuf_long='ASUSTek COMPUTER INC.', comment=None)" ]
-> +    '';
-> +  };
+> +  cargoHash = "sha256-5j1Ziwk5uQNIKCRMZpJP4qR0tcyUUvT8i/KZbXq3WzI=";
 > +
+> +  meta = with lib; {
+> +    description = "Very fast link checker for CI.";
+> +    homepage = "https://github.com/untitaker/hyperlink";
+> +    license = licenses.mit;
+> +    maintainers = [ maintainers.rossabaker ];
 
-Added `pythonImportsCheck`. But not sure if I did it correctly.
+Add `mainProgram = "hyperlink";`
