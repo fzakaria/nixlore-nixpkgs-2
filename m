@@ -1,36 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] altair: 5.2.1 -> 5.2.2
-Date: Sat, 16 Sep 2023 13:12:33 +0000
-Message-ID: <255470.patch.a01bdeaab7e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python311Packages.hahomematic: 2023.9.0 -> 2023.9.1
+Date: Sat, 16 Sep 2023 13:12:34 +0000
+Message-ID: <255470.patch.884f6fb0cd43@nixpkgs.nixlore.dev>
 In-Reply-To: <255470@nixpkgs.nixlore.dev>
 References: <255470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/a01bdeaab7e8bea0065c230581f6ae23eb538244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/884f6fb0cd436ad4d89740f1d1c78687b5e49ef1
 X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/danielperna84/hahomematic/compare/refs/tags/2023.9.0...2023.9.1
+
+Changelog: https://github.com/danielperna84/hahomematic/releases/tag/2023.9.1
 ---
- pkgs/development/tools/altair-graphql-client/default.nix | 4 ++--
+ pkgs/development/python-modules/hahomematic/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/altair-graphql-client/default.nix b/pkgs/development/tools/altair-graphql-client/default.nix
-index de8368d1377f..dad7c397c5b1 100644
---- a/pkgs/development/tools/altair-graphql-client/default.nix
-+++ b/pkgs/development/tools/altair-graphql-client/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
+index c1bcfbc33899..b3ffdc65f4fb 100644
+--- a/pkgs/development/python-modules/hahomematic/default.nix
++++ b/pkgs/development/python-modules/hahomematic/default.nix
+@@ -17,7 +17,7 @@
  
- let
-   pname = "altair";
--  version = "5.2.1";
-+  version = "5.2.2";
+ buildPythonPackage rec {
+   pname = "hahomematic";
+-  version = "2023.9.0";
++  version = "2023.9.1";
+   format = "pyproject";
  
-   src = fetchurl {
-     url = "https://github.com/imolorhe/altair/releases/download/v${version}/altair_${version}_x86_64_linux.AppImage";
--    sha256 = "sha256-bQbIct5+0KmD51oxotmWmC49tWuuSXkuRtybtr36bA8=";
-+    sha256 = "sha256-O6jWKRsYr1YDwcgwbzBFL8BqrwS1+C2ikEnvxya+S1Q=";
+   disabled = pythonOlder "3.11";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "danielperna84";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-FM07+ORPFne+9gtruuKqp2EwPLF9py7zi9a6vehN2Yk=";
++    hash = "sha256-EItguRqgf6oCKUPdW4cH5kGeZqn4Ke+7gVYhcYrhhjk=";
    };
  
-   appimageContents = appimageTools.extract { inherit pname version src; };
+   nativeBuildInputs = [
