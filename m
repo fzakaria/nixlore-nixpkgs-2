@@ -1,12 +1,12 @@
 From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] chromium: 116.0.5845.187 -> 117.0.5938.88
-Date: Sat, 16 Sep 2023 13:12:28 +0000
-Message-ID: <255470.patch.e4514334bb72@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] ungoogled-chromium: 116.0.5845.187 -> 117.0.5938.88
+Date: Sat, 16 Sep 2023 13:12:29 +0000
+Message-ID: <255470.patch.b677e255d993@nixpkgs.nixlore.dev>
 In-Reply-To: <255470@nixpkgs.nixlore.dev>
 References: <255470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/e4514334bb72b7300eec9ec55a2140162a5cf2b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/b677e255d9934a9ec9d4056d2f20543e9757daba
 X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,15 +22,28 @@ CVE-2023-4863 CVE-2023-4900 CVE-2023-4901 CVE-2023-4902 CVE-2023-4903
 CVE-2023-4904 CVE-2023-4905 CVE-2023-4906 CVE-2023-4907 CVE-2023-4908
 CVE-2023-4909
 ---
- .../networking/browsers/chromium/upstream-info.nix   | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../browsers/chromium/ungoogled-flags.toml       |  1 -
+ .../browsers/chromium/upstream-info.nix          | 16 ++++++++--------
+ 2 files changed, 8 insertions(+), 9 deletions(-)
 
+diff --git a/pkgs/applications/networking/browsers/chromium/ungoogled-flags.toml b/pkgs/applications/networking/browsers/chromium/ungoogled-flags.toml
+index 8578089ae41a..76a992fef3d0 100644
+--- a/pkgs/applications/networking/browsers/chromium/ungoogled-flags.toml
++++ b/pkgs/applications/networking/browsers/chromium/ungoogled-flags.toml
+@@ -4,7 +4,6 @@ clang_use_chrome_plugins=false
+ disable_fieldtrial_testing_config=true
+ enable_hangout_services_extension=false
+ enable_mdns=false
+-enable_mse_mpeg2ts_stream_parser=true
+ enable_nacl=false
+ enable_reading_list=false
+ enable_remoting=false
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 4df0ee191517..a4bf215d6656 100644
+index a4bf215d6656..d836ceca8d57 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -35,15 +35,15 @@
-     };
+@@ -48,18 +48,18 @@
+   ungoogled-chromium = {
      deps = {
        gn = {
 -        rev = "4bd1a77e67958fb7f6739bd4542641646f264e5d";
@@ -41,6 +54,12 @@ index 4df0ee191517..a4bf215d6656 100644
 -        version = "2023-06-09";
 +        version = "2023-08-01";
        };
+       ungoogled-patches = {
+-        rev = "116.0.5845.187-1";
+-        sha256 = "0br5lms6mxg2mg8ix5mkb79bg6wk5f2hn0xy1xc7gk9h3rl58is1";
++        rev = "117.0.5938.88-1";
++        sha256 = "1wz15ib56j8c84bgrbf0djk5wli49b1lvaqbg18pdclkp1mqy5w9";
+       };
      };
 -    sha256 = "152lyrw8k36gbmf4fmfny4ajqh0523y5d48yrshbgwn5klmbhaji";
 -    sha256bin64 = "118sk39939d52srws2vgs1mfizpikswxh5ihd9x053vzn0aj8cfa";
@@ -49,5 +68,4 @@ index 4df0ee191517..a4bf215d6656 100644
 +    sha256bin64 = "1dhgagphdzbd19gkc7vpl1hxc9vn0l7sxny346qjlmrwafqlhbgi";
 +    version = "117.0.5938.88";
    };
-   ungoogled-chromium = {
-     deps = {
+ }
