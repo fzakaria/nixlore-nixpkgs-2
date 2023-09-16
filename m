@@ -1,39 +1,54 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] update osmocon gsm suite
-Date: Sat, 16 Sep 2023 22:53:16 +0000
-Message-ID: <255554@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] libosmocore: 1.8.0 -> 1.9.0
+Date: Sat, 16 Sep 2023 22:53:17 +0000
+Message-ID: <255554.patch.eca7d3ef5b01@nixpkgs.nixlore.dev>
+In-Reply-To: <255554@nixpkgs.nixlore.dev>
+References: <255554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255554/commits/eca7d3ef5b012b7c0109bbeffc81f88437384b52
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-update osmocon libraries and GSM services.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255554
-base-commit: 56e7a14b08bb2d0b0f385c83ab0466788f25dc37
+ pkgs/servers/osmocom/libosmocore/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/osmocom/libosmocore/default.nix b/pkgs/servers/osmocom/libosmocore/default.nix
+index 843f6786464c..68904cc43d3f 100644
+--- a/pkgs/servers/osmocom/libosmocore/default.nix
++++ b/pkgs/servers/osmocom/libosmocore/default.nix
+@@ -4,6 +4,7 @@
+ , fetchFromGitHub
+ , gnutls
+ , libmnl
++, liburing
+ , libusb1
+ , lksctp-tools
+ , pcsclite
+@@ -14,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libosmocore";
+-  version = "1.8.0";
++  version = "1.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "osmocom";
+     repo = "libosmocore";
+     rev = version;
+-    hash = "sha256-xs8XI6xIUIZ7e0b+z4+FB6jNGY08t1wI4Ud8EHdi93I=";
++    hash = "sha256-rFV2Sf45nq0L+65vt9a9Qz6xRoL5jReQ03ASQAD3DDg=";
+   };
+ 
+   postPatch = ''
+@@ -40,6 +41,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     gnutls
++    liburing
+     libusb1
+     lksctp-tools
+     pcsclite
