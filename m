@@ -1,38 +1,51 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freefilesync: 12.5 -> 13.0
-Date: Sat, 16 Sep 2023 22:15:15 +0000
-Message-ID: <255551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freefilesync: 12.5 -> 13.0
+Date: Sat, 16 Sep 2023 22:15:16 +0000
+Message-ID: <255551.patch.1ef56d3ff7c3@nixpkgs.nixlore.dev>
+In-Reply-To: <255551@nixpkgs.nixlore.dev>
+References: <255551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255551/commits/1ef56d3ff7c35e613b6f45fc1a4236e0fd570991
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255551
-base-commit: bab209533ab4db585f820a21f706c949f1adc387
+ pkgs/applications/networking/freefilesync/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/freefilesync/default.nix b/pkgs/applications/networking/freefilesync/default.nix
+index 63c674c1a0ce..470dc77cad3c 100644
+--- a/pkgs/applications/networking/freefilesync/default.nix
++++ b/pkgs/applications/networking/freefilesync/default.nix
+@@ -15,18 +15,18 @@
+ , makeDesktopItem
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "freefilesync";
+-  version = "12.5";
++  version = "13.0";
+ 
+   src = fetchurl {
+-    url = "https://freefilesync.org/download/FreeFileSync_${version}_Source.zip";
++    url = "https://freefilesync.org/download/FreeFileSync_${finalAttrs.version}_Source.zip";
+     # The URL only redirects to the file on the second attempt
+     postFetch = ''
+       rm -f $out
+       tryDownload "$url"
+     '';
+-    hash = "sha256-KTN/HbNLP/+z5rryp3wDRo6c7l03vi6tUxCXZPMGUoM=";
++    hash = "sha256-E0lYKNCVtkdnhI3NPx8828Fz6sfmIm18KSC0NSWgHfQ=";
+   };
+ 
+   sourceRoot = ".";
+@@ -127,4 +127,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ wegank ];
+     platforms = platforms.linux;
+   };
+-}
++})
