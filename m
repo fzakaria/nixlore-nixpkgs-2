@@ -1,115 +1,39 @@
-From: "Danil Suetin" <suetin085@protonmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gfn-electron: init at 2.0.0
-Date: Sat, 16 Sep 2023 14:34:13 +0000
-Message-ID: <255489.patch.4a5729ce539e@nixpkgs.nixlore.dev>
-In-Reply-To: <255489@nixpkgs.nixlore.dev>
-References: <255489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gettext-pseudolocale: init at 0-unstable-2023-03-15
+Date: Sat, 16 Sep 2023 14:35:47 +0000
+Message-ID: <255490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255489/commits/4a5729ce539e9a2d8495c0fdd1d6cc215f5c77df
-X-GitHub-Login: dani0854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255490
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/gfn-electron/default.nix | 76 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 +
- 2 files changed, 78 insertions(+)
- create mode 100644 pkgs/games/gfn-electron/default.nix
+## Description of changes
 
-diff --git a/pkgs/games/gfn-electron/default.nix b/pkgs/games/gfn-electron/default.nix
-new file mode 100644
-index 000000000000..b40daf55072b
---- /dev/null
-+++ b/pkgs/games/gfn-electron/default.nix
-@@ -0,0 +1,76 @@
-+{ lib
-+, buildNpmPackage
-+, fetchFromGitHub
-+, makeWrapper
-+, gitUpdater
-+, electron_26
-+, imagemagick
-+}:
-+
-+let
-+  electron = electron_26;
-+in
-+buildNpmPackage rec {
-+  pname = "gfn-electron";
-+  version = "2.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "hmlendea";
-+    repo = "gfn-electron";
-+    rev = "v${version}";
-+    hash = "sha256-iypcQ2Nx+xrB9w8fXJ8I7gduPZ+95sdxLFbDBs//4bY=";
-+  };
-+
-+  npmDepsHash = "sha256-1k2pVVTlP9JpGv4U47aSGXldbCymOTTelUyMn+wXU9A=";
-+  makeCacheWritable = true;
-+  forceGitDeps = true;
-+
-+  npmFlags = [ "--ignore-scripts" ];
-+
-+  dontBuild = true;
-+
-+  nativeBuildInputs = [ imagemagick ];
-+
-+  buildInputs = [ electron ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/gfn-electron
-+    cp -r . $out/share/gfn-electron
-+
-+    mkdir $out/share/applications
-+    mv com.github.hmlendea.geforcenow-electron.desktop $out/share/applications/
-+    substituteInPlace \
-+        $out/share/applications/com.github.hmlendea.geforcenow-electron.desktop \
-+        --replace 'Exec=/opt/geforcenow-electron/geforcenow-electron' 'Exec=${pname}'
-+
-+    # Generate and install icon files
-+    for size in 16 32 48 64 72 96 128 192 512 1024; do
-+      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
-+      convert icon.png -sample "$size"x"$size" \
-+        -background white -gravity south -extent "$size"x"$size" \
-+        $out/share/icons/hicolor/"$size"x"$size"/apps/nvidia.png
-+    done
-+
-+    makeWrapper '${electron}/bin/electron' "$out/bin/gfn-electron" \
-+      --inherit-argv0 \
-+      --add-flags "$out/share/gfn-electron" \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland --ozone-platform-hint=auto}}"
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = gitUpdater {
-+    rev-prefix = "v";
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/hmlendea/gfn-electron";
-+    description = "Unofficial Linux Desktop client for Nvidia's GeForce NOW game streaming service";
-+    license = licenses.gpl3Only;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ dsuetin ];
-+    mainProgram = "gfn-electron";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6934627702a0..e47def44be18 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1819,6 +1819,8 @@ with pkgs;
- 
-   github-copilot-cli = callPackage ../tools/misc/github-copilot-cli { };
- 
-+  gfn-electron = callPackage ../games/gfn-electron { };
-+
-   gfshare = callPackage ../tools/security/gfshare { };
- 
-   gh-actions-cache = callPackage ../tools/misc/gh-actions-cache { };
+Helps detecting untranslatable strings.
+
+https://gitlab.freedesktop.org/hadess/gettext-pseudolocale
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - Ran nonemast with this: ![nonemast-with-pseudolocale](https://github.com/NixOS/nixpkgs/assets/705123/f0962545-3362-4898-9d77-6b1ea8334656)
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255490
+base-commit: 624c20171e9473f114f91d6c08f8a4e49ca3752e
