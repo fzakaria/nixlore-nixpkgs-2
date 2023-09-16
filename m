@@ -1,27 +1,16 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenvBootstrapTools: native aarch64-darwin build
-Date: Thu, 07 Sep 2023 01:23:46 +0000
-Message-ID: <202347.rc1317984159@nixpkgs.nixlore.dev>
-In-Reply-To: <202347.rc1317969665@nixpkgs.nixlore.dev>
-References: <202347@nixpkgs.nixlore.dev> <202347.rc1317969665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyrender: init at 0.1.45
+Date: Sat, 16 Sep 2023 16:37:53 +0000
+Message-ID: <202434.c1722266832@nixpkgs.nixlore.dev>
+In-Reply-To: <202434@nixpkgs.nixlore.dev>
+References: <202434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202347#discussion_r1317984159
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202434#issuecomment-1722266832
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-> @@ -204,98 +203,42 @@ in rec {
-> [...]
-> -      echo Unpacking the bootstrap tools...
-> -      $mkdir $out
-> -      $bzip2 -d < $tarball | (cd $out && $cpio -i)
-> -
-> -      # Set the ELF interpreter / RPATH in the bootstrap binaries.
-> -      echo Patching the tools...
-> +  bootstrapTools = derivation {
-> +    inherit system;
-
-https://github.com/NixOS/nixpkgs/pull/253759
+@ofborg build python310Packages.pyrender python311Packages.pyrender
+@ofborg build python310Packages.pyopengl python311Packages.pyopengl
