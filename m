@@ -1,15 +1,16 @@
-From: "adomixaszvers" <adomixaszvers@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xrdp: use patched xrdp sources when building xorgxrdp
-Date: Sat, 16 Sep 2023 09:52:43 +0000
-Message-ID: <250189.c1722192216@nixpkgs.nixlore.dev>
+Date: Sat, 16 Sep 2023 10:11:31 +0000
+Message-ID: <250189.c1722195571@nixpkgs.nixlore.dev>
 In-Reply-To: <250189@nixpkgs.nixlore.dev>
 References: <250189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250189#issuecomment-1722192216
-X-GitHub-Login: adomixaszvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250189#issuecomment-1722195571
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could this be backported to nixos-23.05?
+Successfully created backport PR for `release-23.05`:
+- #255452
