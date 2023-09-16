@@ -1,50 +1,67 @@
-From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] linux-kernel: Add HP drivers on 6.1+
-Date: Sat, 16 Sep 2023 13:11:11 +0000
-Message-ID: <255470@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] spotdl: 4.2.0 -> 4.2.1
+Date: Sat, 16 Sep 2023 13:11:12 +0000
+Message-ID: <255470.patch.c18a0599a8c7@nixpkgs.nixlore.dev>
+In-Reply-To: <255470@nixpkgs.nixlore.dev>
+References: <255470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/c18a0599a8c7436800cd99d4d104cb9c326c1029
 X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/spotDL/spotify-downloader/compare/refs/tags/v4.2.0...v4.2.1
 
-Added one line to the linux kernel build config.
-
-Similar to #127917, there was a change to the kernel config that moved the HP drivers to its own submenu (https://github.com/torvalds/linux/commit/6e9b8992b122cb12688bd259fc99e67d1be234eb).
-
-This change was introduced in 6.2 and was backported to 6.1.30 (https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.1.30) and 5.15.113 (https://cdn.kernel.org/pub/linux/kernel/v5.x/ChangeLog-5.15.113). I've set it on 6.1, since every subsequent v6.x version after 6.1.30 included this commit. Let me know if I should change that to 6.2 or 5.15.
-
-Arch added the line [here](https://gitlab.archlinux.org/archlinux/packaging/packages/linux/-/blame/main/config?page=10#L9048)
-
-The modules that compiles with this option are, `hp-wmi`, `hp_accel`, and `tc1100-wmi` on 6.1.30.
-
-My motivation for this change is the recently updated `hp-wmi` module, which enables driver support for my particular laptop (Omen 15-en0xxx), which includes the support for the Omen button and controlling EC thermal profiles on kernel 6.5.x.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`) (boots)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/spotDL/spotify-downloader/releases/tag/v4.2.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255470
-base-commit: 3bb223b1fb4dfc0d8288fed8237addf0f5cae287
+ pkgs/tools/audio/spotdl/default.nix | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/audio/spotdl/default.nix b/pkgs/tools/audio/spotdl/default.nix
+index 235ce6af4c3b..53fdbd677f75 100644
+--- a/pkgs/tools/audio/spotdl/default.nix
++++ b/pkgs/tools/audio/spotdl/default.nix
+@@ -20,7 +20,7 @@ let
+   };
+ in python.pkgs.buildPythonApplication rec {
+   pname = "spotdl";
+-  version = "4.2.0";
++  version = "4.2.1";
+ 
+   format = "pyproject";
+ 
+@@ -28,7 +28,7 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "spotDL";
+     repo = "spotify-downloader";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-miIDasbOKmfYESiEIlMxEUfPkLLBz4s1rX2eMz3MrzA=";
++    hash = "sha256-xKas3WO3uigY1iFfxIN3+d+5U31vM7cLv08oMef8trc=";
+   };
+ 
+   nativeBuildInputs = with python.pkgs; [
+@@ -84,21 +84,13 @@ in python.pkgs.buildPythonApplication rec {
+ 
+   disabledTests = [
+     # require networking
+-    "test_album_from_string"
+     "test_album_from_url"
+-    "test_album_length"
+-    "test_artist_from_string"
+-    "test_artist_from_url"
+     "test_convert"
+     "test_download_ffmpeg"
+     "test_download_song"
+-    "test_playlist_from_string"
+-    "test_playlist_from_url"
+-    "test_playlist_length"
+     "test_preload_song"
+-    "test_song_from_search_term"
+-    "test_song_from_url"
+-    "test_yt_search"
++    "test_ytm_get_results"
++    "test_ytm_search"
+   ];
+ 
+   makeWrapperArgs = [
