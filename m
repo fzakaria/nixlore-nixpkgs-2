@@ -1,54 +1,78 @@
-From: "Utku Demir" <me@utdemir.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Doc updates
-Date: Sat, 16 Sep 2023 00:44:43 +0000
-Message-ID: <255396.patch.705382450013@nixpkgs.nixlore.dev>
-In-Reply-To: <255396@nixpkgs.nixlore.dev>
-References: <255396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.transformers: 4.31.0 -> 4.33.2
+Date: Sat, 16 Sep 2023 00:46:01 +0000
+Message-ID: <255394.c1722083436@nixpkgs.nixlore.dev>
+In-Reply-To: <255394@nixpkgs.nixlore.dev>
+References: <255394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255396/commits/705382450013a8da38af9ac8bbc1beb3e1b06007
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255394#issuecomment-1722083436
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/builders/images/dockertools.section.md        | 8 +++++++-
- pkgs/build-support/docker/stream_layered_image.py | 2 +-
- 2 files changed, 8 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 255394` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/doc/builders/images/dockertools.section.md b/doc/builders/images/dockertools.section.md
-index 3ac4f224b5de..99e014d90039 100644
---- a/doc/builders/images/dockertools.section.md
-+++ b/doc/builders/images/dockertools.section.md
-@@ -151,10 +151,16 @@ Create a Docker image with many of the store paths being on their own layer to i
- 
- `created` _optional_
- 
--: Date and time the layers were created. Follows the same `now` exception supported by `buildImage`.
-+: Date and time the docker image is created. Follows the same `now` exception supported by `buildImage`.
- 
-     *Default:* `1970-01-01T00:00:01Z`
- 
-+`mtime` _optional_
-+
-+: Date and time set as the modification time of the files in the layers. Defaults to the value of `created`.
-+
-+    *Default:* `null`
-+
- `maxLayers` _optional_
- 
- : Maximum number of layers to create.
-diff --git a/pkgs/build-support/docker/stream_layered_image.py b/pkgs/build-support/docker/stream_layered_image.py
-index 2d0ff1762a79..0ca644ce10a5 100644
---- a/pkgs/build-support/docker/stream_layered_image.py
-+++ b/pkgs/build-support/docker/stream_layered_image.py
-@@ -326,7 +326,7 @@ def main():
-     )
- 
-     mtime = (
--        datetime.fromisoformat(conf["mtime"]) 
-+        datetime.fromisoformat(conf["mtime"])
-             if conf.get("mtime") # if mtime is specified and not falsey
-             else created
-     )
+  60 packages built:
+
+- khoj
+- khoj.dist
+- openai-whisper (python310Packages.openai-whisper)
+- openai-whisper.dist (python310Packages.openai-whisper.dist)
+- pentestgpt
+- pentestgpt.dist
+- python310Packages.accelerate
+- python310Packages.accelerate.dist
+- python310Packages.gradio
+- python310Packages.gradio.dist
+- python310Packages.k-diffusion
+- python310Packages.k-diffusion.dist
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python310Packages.manifest-ml
+- python310Packages.manifest-ml.dist
+- python310Packages.minichain
+- python310Packages.minichain.dist
+- python310Packages.openllm
+- python310Packages.openllm.dist
+- python310Packages.optimum
+- python310Packages.optimum.dist
+- python310Packages.peft
+- python310Packages.peft.dist
+- python310Packages.sentence-transformers
+- python310Packages.sentence-transformers.dist
+- python310Packages.shap
+- python310Packages.shap.dist
+- python310Packages.spacy-transformers
+- python310Packages.spacy-transformers.dist
+- python310Packages.stanza
+- python310Packages.stanza.dist
+- python310Packages.transformers
+- python310Packages.transformers.dist
+- python310Packages.txtai
+- python310Packages.txtai.dist
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.openllm
+- python311Packages.openllm.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
