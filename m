@@ -1,104 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python311Packages.garth: init at 0.4.25
-Date: Sat, 16 Sep 2023 13:12:15 +0000
-Message-ID: <255470.patch.30e1bb0d4d54@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] sbt: 1.9.4 -> 1.9.6
+Date: Sat, 16 Sep 2023 13:12:16 +0000
+Message-ID: <255470.patch.6d490538c6fc@nixpkgs.nixlore.dev>
 In-Reply-To: <255470@nixpkgs.nixlore.dev>
 References: <255470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/30e1bb0d4d5445f6d0ca5c4a3abc23afee3aed6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/6d490538c6fcf3efc06c97d9bc30ed41aab07174
 X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/garth/default.nix          | 65 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/garth/default.nix
+ pkgs/development/tools/build-managers/sbt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/garth/default.nix b/pkgs/development/python-modules/garth/default.nix
-new file mode 100644
-index 000000000000..1ffdff5c7edd
---- /dev/null
-+++ b/pkgs/development/python-modules/garth/default.nix
-@@ -0,0 +1,65 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pdm-backend
-+, pydantic
-+, pytest-vcr
-+, pytestCheckHook
-+, pythonOlder
-+, requests
-+, requests-oauthlib
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "garth";
-+  version = "0.4.25";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.9";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-n+vy9MCSBvxFOcD/jk2oPSa/bzf550mk+dZYSVa0rm0=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pdm-backend
-+  ];
-+
-+  propagatedBuildInputs = [
-+    pydantic
-+    requests
-+    requests-oauthlib
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytest-vcr
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "garth"
-+  ];
-+
-+  disabledTests = [
-+    # Tests require network access
-+    "test_client_request"
-+    "test_connectapi"
-+    "test_daily"
-+    "test_download"
-+    "test_exchange"
-+    "test_hrv_data_get"
-+    "test_login"
-+    "test_refresh_oauth2_token"
-+    "test_sleep_data"
-+    "test_username"
-+    "test_weekly"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Garmin SSO auth and connect client";
-+    homepage = "https://github.com/matin/garth";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4cf1f0a21474..f4c26a2ecce1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4191,6 +4191,8 @@ self: super: with self; {
+diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
+index 8165313ab8c8..3e78f7a47688 100644
+--- a/pkgs/development/tools/build-managers/sbt/default.nix
++++ b/pkgs/development/tools/build-managers/sbt/default.nix
+@@ -8,11 +8,11 @@
  
-   garminconnect = callPackage ../development/python-modules/garminconnect { };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sbt";
+-  version = "1.9.4";
++  version = "1.9.6";
  
-+  garth = callPackage ../development/python-modules/garth { };
-+
-   gassist-text = callPackage ../development/python-modules/gassist-text { };
+   src = fetchurl {
+     url = "https://github.com/sbt/sbt/releases/download/v${finalAttrs.version}/sbt-${finalAttrs.version}.tgz";
+-    hash = "sha256-aL0CJcKdo5ss+yW2dwqRn2nkdiG7JQESFSdC1/KauHA=";
++    hash = "sha256-kj15F8y5mp/ZhfSr/YHKrK7UIoTmfT92lsxSOefFlcs=";
+   };
  
-   gast = callPackage ../development/python-modules/gast { };
+   postPatch = ''
