@@ -1,36 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] lxgw-neoxihei: 1.104 -> 1.105
-Date: Sat, 16 Sep 2023 13:12:06 +0000
-Message-ID: <255470.patch.b0cda01cdb55@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] matcha-rss-digest: 0.6 -> 0.6.1
+Date: Sat, 16 Sep 2023 13:12:07 +0000
+Message-ID: <255470.patch.ee5b8f10e000@nixpkgs.nixlore.dev>
 In-Reply-To: <255470@nixpkgs.nixlore.dev>
 References: <255470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/b0cda01cdb55204374eff1ab585539a7b9301fb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470/commits/ee5b8f10e000d8c7912cb0ea206774a71326e576
 X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/lxgw-neoxihei/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/matcha-rss-digest/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/data/fonts/lxgw-neoxihei/default.nix b/pkgs/data/fonts/lxgw-neoxihei/default.nix
-index 5bb0924f0a12..5bc4b86c8ad1 100644
---- a/pkgs/data/fonts/lxgw-neoxihei/default.nix
-+++ b/pkgs/data/fonts/lxgw-neoxihei/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/applications/misc/matcha-rss-digest/default.nix b/pkgs/applications/misc/matcha-rss-digest/default.nix
+index 2a9c118d77a1..d25824fefc15 100644
+--- a/pkgs/applications/misc/matcha-rss-digest/default.nix
++++ b/pkgs/applications/misc/matcha-rss-digest/default.nix
+@@ -6,16 +6,16 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "lxgw-neoxihei";
--  version = "1.104";
-+  version = "1.105";
+ buildGoModule rec {
+   pname = "matcha-rss-digest";
+-  version = "0.6";
++  version = "0.6.1";
  
-   src = fetchurl {
-     url = "https://github.com/lxgw/LxgwNeoXiHei/releases/download/v${version}/LXGWNeoXiHei.ttf";
--    hash = "sha256-R2b3zc+BwX9RvabqxXbRRHV3kKh5G1bnGg0ZP4BnBMI=";
-+    hash = "sha256-rufBz5u6dV91oD211JuCUP2Km3RoFwkZ1OhRxyoGxpQ=";
+   src = fetchFromGitHub {
+     owner = "piqoni";
+     repo = "matcha";
+     rev = "v${version}";
+-    hash = "sha256-Zk85k2SllPR9zznLGevwH6hS1EEW2qEa9YXbSguRVeM=";
++    hash = "sha256-aW/a1rfq/pjRpJzoEfuj0JMnyFwQKPL1+Wxvh7wVbho=";
    };
  
-   dontUnpack = true;
+-  vendorHash = "sha256-Dw1z23DRG0OtakJfrgpTfd71F58KfGsqz215zK0XOdI=";
++  vendorHash = "sha256-bwl4/4yYm8TC3D+FgyXzhQg8SdNHyXQM9YCn8p8+DF0=";
+ 
+   meta = with lib; {
+     homepage = "https://github.com/piqoni/matcha";
