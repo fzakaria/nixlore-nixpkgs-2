@@ -1,15 +1,15 @@
-From: "Followin" <Followin@users.noreply.github.com>
+From: "rossabaker" <rossabaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] jetbrains-rust-rover: init at 232.9921.46(EAP)
-Date: Sat, 16 Sep 2023 19:24:38 +0000
-Message-ID: <255283.c1722298678@nixpkgs.nixlore.dev>
-In-Reply-To: <255283@nixpkgs.nixlore.dev>
-References: <255283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyperlink: init at 0.1.31
+Date: Sat, 16 Sep 2023 19:27:06 +0000
+Message-ID: <255416.c1722299051@nixpkgs.nixlore.dev>
+In-Reply-To: <255416@nixpkgs.nixlore.dev>
+References: <255416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255283#issuecomment-1722298678
-X-GitHub-Login: Followin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255416#issuecomment-1722299051
+X-GitHub-Login: rossabaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is that a different PR kind of issue or should it be addressed here before merging?
+Thanks for the reviews!  Squashed down to two commits.
