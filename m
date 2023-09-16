@@ -1,25 +1,95 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.phan: 5.4.1 -> 5.4.2
-Date: Sat, 16 Sep 2023 15:29:32 +0000
-Message-ID: <255486.c1722253881@nixpkgs.nixlore.dev>
-In-Reply-To: <255486@nixpkgs.nixlore.dev>
-References: <255486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.onnx: switch to protobuf 4.x
+Date: Sat, 16 Sep 2023 15:31:00 +0000
+Message-ID: <255077.c1722254215@nixpkgs.nixlore.dev>
+In-Reply-To: <255077@nixpkgs.nixlore.dev>
+References: <255077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255486#issuecomment-1722253881
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255077#issuecomment-1722254215
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want, you can use the new PHP/Composer builder and the new directory structure (_even if it will be done automatically at some point_).
+Result of `nixpkgs-review pr 255077` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Here's some examples on how to use the new PHP/Composer builder: 
+  6 packages marked as broken and skipped:
 
-- https://github.com/NixOS/nixpkgs/pull/255176
-- https://github.com/NixOS/nixpkgs/pull/255122
+- piper-train
+- piper-train.dist
+- python310Packages.insightface
+- python310Packages.insightface.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
 
-Use the new directory structure (https://youtu.be/vEpjHNZYwkA?si=NNAZTlG-nnGxemS5) in your PR, just like in:
+  16 packages failed to build:
 
-- https://github.com/NixOS/nixpkgs/pull/255249
-- https://github.com/NixOS/nixpkgs/pull/255255
+- python310Packages.mmcv
+- python310Packages.mmcv.dist
+- python310Packages.onnxconverter-common
+- python310Packages.onnxconverter-common.dist
+- python310Packages.onnxmltools
+- python310Packages.onnxmltools.dist
+- python310Packages.skl2onnx
+- python310Packages.skl2onnx.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.onnxconverter-common
+- python311Packages.onnxconverter-common.dist
+- python311Packages.onnxmltools
+- python311Packages.onnxmltools.dist
+- python311Packages.skl2onnx
+- python311Packages.skl2onnx.dist
+
+  49 packages built:
+
+- aitrack
+- deface
+- deface.dist
+- easyocr (python310Packages.easyocr)
+- easyocr.dist (python310Packages.easyocr.dist)
+- livecaptions
+- migraphx
+- monado
+- obs-studio-plugins.obs-backgroundremoval
+- onnxruntime
+- onnxruntime.dev
+- onnxruntime.dist
+- opencomposite-helper
+- piper-phonemize
+- piper-tts
+- python310Packages.fastembed
+- python310Packages.fastembed.dist
+- python310Packages.ffcv
+- python310Packages.ffcv.dist
+- python310Packages.invisible-watermark
+- python310Packages.invisible-watermark.dist
+- python310Packages.onnx
+- python310Packages.onnx.dist
+- python310Packages.onnxruntime
+- python310Packages.onnxruntime-tools
+- python310Packages.onnxruntime-tools.dist
+- python310Packages.onnxruntime.dist
+- python310Packages.paddle2onnx
+- python310Packages.paddle2onnx.dist
+- python310Packages.piper-phonemize
+- python310Packages.piper-phonemize.dist
+- python310Packages.pytorch-pfn-extras
+- python310Packages.pytorch-pfn-extras.dist
+- python311Packages.easyocr
+- python311Packages.easyocr.dist
+- python311Packages.fastembed
+- python311Packages.fastembed.dist
+- python311Packages.invisible-watermark
+- python311Packages.invisible-watermark.dist
+- python311Packages.onnx
+- python311Packages.onnx.dist
+- python311Packages.onnxruntime
+- python311Packages.onnxruntime-tools
+- python311Packages.onnxruntime-tools.dist
+- python311Packages.onnxruntime.dist
+- python311Packages.piper-phonemize
+- python311Packages.piper-phonemize.dist
+- python311Packages.pytorch-pfn-extras
+- python311Packages.pytorch-pfn-extras.dist
