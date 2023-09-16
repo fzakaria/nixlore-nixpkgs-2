@@ -1,48 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.jsonpath-ng: 1.5.3 -> 1.6.0
-Date: Sat, 16 Sep 2023 12:58:24 +0000
-Message-ID: <255455.c1722225098@nixpkgs.nixlore.dev>
-In-Reply-To: <255455@nixpkgs.nixlore.dev>
-References: <255455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firecracker: 1.4.0 -> 1.4.1
+Date: Sat, 16 Sep 2023 13:05:11 +0000
+Message-ID: <255469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255455#issuecomment-1722225098
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255469
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 255455` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 
-  30 packages built:
+## Description of changes
+Diff: https://github.com/firecracker-microvm/firecracker/compare/v1.4.0...v1.4.1
+Changelog: https://github.com/firecracker-microvm/firecracker/releases/tag/v1.4.1
 
-- autosuspend
-- autosuspend.dist
-- changedetection-io
-- changedetection-io.dist
-- home-assistant-cli
-- home-assistant-cli.dist
-- python310Packages.awswrangler
-- python310Packages.awswrangler.dist
-- python310Packages.jsonpath-ng
-- python310Packages.jsonpath-ng.dist
-- python310Packages.mqtt2influxdb
-- python310Packages.mqtt2influxdb.dist
-- python310Packages.pysim
-- python310Packages.pysim.dist
-- python310Packages.python-fx
-- python310Packages.python-fx.dist
-- python310Packages.qiling
-- python310Packages.qiling.dist
-- python311Packages.awswrangler
-- python311Packages.awswrangler.dist
-- python311Packages.jsonpath-ng
-- python311Packages.jsonpath-ng.dist
-- python311Packages.mqtt2influxdb
-- python311Packages.mqtt2influxdb.dist
-- python311Packages.pysim
-- python311Packages.pysim.dist
-- python311Packages.python-fx
-- python311Packages.python-fx.dist
-- python311Packages.qiling
-- python311Packages.qiling.dist
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255469
+base-commit: f1a88c096f46668209eb04be9b9a54d0b7a9e8da
