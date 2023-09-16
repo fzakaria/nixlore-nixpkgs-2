@@ -1,52 +1,50 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firecracker: 1.4.0 -> 1.4.1
-Date: Sat, 16 Sep 2023 13:05:12 +0000
-Message-ID: <255469.patch.525a187a5704@nixpkgs.nixlore.dev>
-In-Reply-To: <255469@nixpkgs.nixlore.dev>
-References: <255469@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] linux-kernel: Add HP drivers on 6.1+
+Date: Sat, 16 Sep 2023 13:11:11 +0000
+Message-ID: <255470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255469/commits/525a187a57049b82b31ca569636c7e9ddb437ba9
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470
+X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/firecracker-microvm/firecracker/compare/v1.4.0...v1.4.1
-Changelog: https://github.com/firecracker-microvm/firecracker/releases/tag/v1.4.1
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
----
- pkgs/applications/virtualization/firecracker/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/virtualization/firecracker/default.nix b/pkgs/applications/virtualization/firecracker/default.nix
-index b366a28e59a3..521936fac3c4 100644
---- a/pkgs/applications/virtualization/firecracker/default.nix
-+++ b/pkgs/applications/virtualization/firecracker/default.nix
-@@ -1,7 +1,7 @@
- { fetchurl, lib, stdenv }:
- 
- let
--  version = "1.4.0";
-+  version = "1.4.1";
-   # nixpkgs-update: no auto update
- 
-   suffix = {
-@@ -23,7 +23,7 @@ stdenv.mkDerivation {
- 
-   sourceRoot = ".";
-   src = dlbin {
--    x86_64-linux = "sha256-WSa8fd0OSPo1HFkH6i8cGMNH1df88xI6PCx39ONb73c=";
-+    x86_64-linux = "sha256-iSz0XlaJqsGICtoG23Y2jDkKU/GM6vPR3kcwsAcJ3X8=";
-     aarch64-linux = "sha256-eOsO/nbwKT50tC5g6INPELh2yVb5C3EGqNLQLT7IGBs=";
-   };
- 
-@@ -50,6 +50,8 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     description = "Secure, fast, minimal micro-container virtualization";
-     homepage = "http://firecracker-microvm.io";
-+    changelog = "https://github.com/firecracker-microvm/firecracker/releases/tag/v${version}";
-+    mainProgram = "firecracker";
-     license = licenses.asl20;
-     platforms = [ "x86_64-linux" "aarch64-linux" ];
-     maintainers = with maintainers; [ thoughtpolice endocrimes ];
+Added one line to the linux kernel build config.
+
+Similar to #127917, there was a change to the kernel config that moved the HP drivers to its own submenu (https://github.com/torvalds/linux/commit/6e9b8992b122cb12688bd259fc99e67d1be234eb).
+
+This change was introduced in 6.2 and was backported to 6.1.30 (https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.1.30) and 5.15.113 (https://cdn.kernel.org/pub/linux/kernel/v5.x/ChangeLog-5.15.113). I've set it on 6.1, since every subsequent v6.x version after 6.1.30 included this commit. Let me know if I should change that to 6.2 or 5.15.
+
+Arch added the line [here](https://gitlab.archlinux.org/archlinux/packaging/packages/linux/-/blame/main/config?page=10#L9048)
+
+The modules that compiles with this option are, `hp-wmi`, `hp_accel`, and `tc1100-wmi` on 6.1.30.
+
+My motivation for this change is the recently updated `hp-wmi` module, which enables driver support for my particular laptop (Omen 15-en0xxx), which includes the support for the Omen button and controlling EC thermal profiles on kernel 6.5.x.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`) (boots)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255470
+base-commit: 3bb223b1fb4dfc0d8288fed8237addf0f5cae287
