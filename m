@@ -1,49 +1,46 @@
-From: "stepech" <stepech@stepech.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: Remove stepech
-Date: Sat, 16 Sep 2023 21:46:20 +0000
-Message-ID: <255545.patch.ef702cfb68ad@nixpkgs.nixlore.dev>
-In-Reply-To: <255545@nixpkgs.nixlore.dev>
-References: <255545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] entr: fix cross-compilation
+Date: Sat, 16 Sep 2023 21:49:02 +0000
+Message-ID: <255546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255545/commits/ef702cfb68add75931e5a473c02af5ae021ebf1e
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255546
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3a39b2c727880a67b02e66f26ddaa21f3be9983e)
----
- maintainers/maintainer-list.nix             | 6 ------
- pkgs/tools/networking/burpsuite/default.nix | 2 +-
- 2 files changed, 1 insertion(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d44c47caf429..7d052d47676f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15104,12 +15104,6 @@
-       fingerprint = "5D8B FA8B 286A C2EF 6EE4  8598 F742 B72C 8926 1A51";
-     }];
-   };
--  stepech = {
--    name = "stepech";
--    github = "stepech";
--    githubId = 29132060;
--    matrix = "@stepech:matrix.org";
--  };
-   stephank = {
-     email = "nix@stephank.nl";
-     matrix = "@skochen:matrix.org";
-diff --git a/pkgs/tools/networking/burpsuite/default.nix b/pkgs/tools/networking/burpsuite/default.nix
-index 840890a12ed9..20470082000b 100644
---- a/pkgs/tools/networking/burpsuite/default.nix
-+++ b/pkgs/tools/networking/burpsuite/default.nix
-@@ -74,6 +74,6 @@ buildFHSEnv {
-     license = licenses.unfree;
-     platforms = jdk.meta.platforms;
-     hydraPlatforms = [ ];
--    maintainers = with maintainers; [ bennofs stepech ];
-+    maintainers = with maintainers; [ bennofs ];
-   };
- }
+Entr relies on the `TARGET_OS` env var for cross-compilation support. If it's not defined, it fallbacks to `uname` which obviously wont work.
+
+https://github.com/eradman/entr/blob/817075652ed51d517de261e63311ac63b979d74f/configure#L28
+
+Tested using:
+```
+nix build .#legacyPackages.x86_64-darwin.pkgsCross.aarch64-multiplatform.entr
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255546
+base-commit: 3e40037bf674bb1b9c1a4dbeb54cf40cf3c58072
