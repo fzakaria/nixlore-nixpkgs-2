@@ -1,70 +1,45 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: mkDerivation buildInputs and other depency attributes
-Date: Sat, 16 Sep 2023 23:14:34 +0000
-Message-ID: <255190.c1722337844@nixpkgs.nixlore.dev>
-In-Reply-To: <255190@nixpkgs.nixlore.dev>
-References: <255190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [23.05] krb5: 1.20.1 -> 1.20.2
+Date: Sat, 16 Sep 2023 23:20:26 +0000
+Message-ID: <255555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255190#issuecomment-1722337844
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255555
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  Although the existence of a “target platform” is arguably a historical mistake, it is a common one: examples of tools that suffer from it are GCC, Binutils, GHC and Autoconf. Nixpkgs tries to avoid sharing in the mistake where possible. Still, because the concept of a target platform is so ingrained, it is best to support it as is.
+## Description of changes
+https://nvd.nist.gov/vuln/detail/CVE-2023-36054
 
-So, it looks like nix replicated the exact same "mistake" it was trying to avoid.
+See #255483 for unstable.
 
-From what I can gather in this [thread](https://discourse.nixos.org/t/cant-wrap-my-head-around-derivation-dependencies/840/7), [GCC itself](https://gcc.gnu.org/onlinedocs/gccint/Configure-Terms.html) which is the formatted better in [stack overflow](https://stackoverflow.com/a/66178247) and [represented very well in wikipedia](https://en.wikipedia.org/wiki/Cross_compiler#Canadian_Cross)
+1.20.x doesn't look like it's vulnerable to CVE-2023-39975 because the early-free that causes that problem is performed outside the `cleanup` handler.
 
-![](https://upload.wikimedia.org/wikipedia/commons/c/cb/Example_of_Canadian_Cross%2C_scheme.svg)
+Also built `pkgsMusl`, `pkgsCross.aarch64-multiplatform`, `pkgsi686Linux` & `pkgsLLVM` variants.
 
-In GCC:
+## Things done
 
-- build platform: where GCC (the compiler) was built
-- host platform: where gcc will run
-- target platform: where the output of gcc will run
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Somehow nix took that concept and warped in an attempt to "correct a mistake" but somehow managed to make things even less understandable. From the [manual itself](https://nixos.org/manual/nixpkgs/stable/#ssec-cross-platform-parameters)
-
- - buildPlatform: platform on which a package is built
- - hostPlatform: platform on which a package will be run
- - targetPlatform: ???
-
-Put in a table:
-
-| **platform type** | **GCC**                                     | **nix**                    |
-|-------------------|---------------------------------------------|----------------------------|
-| build             | where compiler was built                    | where package is built     |
-| host              | where compiler runs to build an application | where the package will run |
-| target            | where the application will run              | ???                        |
-
------------------
-
-I'd suggest that if `nix` wants to "not repeat past mistakes", that it should really come up with better terms. I would **not** give old terms a new meaning, yet refer to the old meaning in the new definition.
-
-# Further issues
-
-## depsBuildBuild, depsTargetTarget, depsBuildTarget
-
-This naming build upon the scheme of `dep<host><target>` is extremely confusing. `<host>` can be "build" and `<target>` can be "build". It's completely unclear now if that refers to the `nix` definition of platform or the GCC definition of platform.
-
-## ["Theory of dependency categorization"](https://nixos.org/manual/nixpkgs/stable/#ssec-cross-dependency-categorization)
-
-It starts with
-
-> This is a rather philosophical description that isn’t very Nixpkgs-specific.
-
-IMO, this has no place in a manual. I wouldn't consult Bosch's handsaw manual to read about the theory of blades required to cut certain materials, their required angular momentum, blade material composition and physical characteristics, tooth shape and naming, philosophical musings about the craft of material science, yadayadayada.
-
----------
-
-It seems to me like the core problem of the dependencies section is the mixing of cross-compilation into bog-standard single-platform compilation. I'd argue, that the average package creator only cares about 2 things, namely which packages do I need to
-
-1. build my package
-2. run my package
-
-Therefore, I'd suggest as a first step using `buildDeps` and `runtimeDeps`, or even `devDeps`, `runtimeDeps`, and creating a `crossCompilation` option that takes an attrset with aaaall the complex options present today.
-
-I know I left out "propagated inputs". Do those apply to non-cross compilations? Haven't grokked that yet.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255555
+base-commit: 852c614c322b942cffc180424268c777e5a500dc
