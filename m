@@ -1,46 +1,42 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] ubootTools: add `efivar.py` as a tool
-Date: Sat, 16 Sep 2023 02:07:31 +0000
-Message-ID: <255404.patch.7f0139af343a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] buildUBoot: support EFI variable seeding
+Date: Sat, 16 Sep 2023 02:07:32 +0000
+Message-ID: <255404.patch.68334e679484@nixpkgs.nixlore.dev>
 In-Reply-To: <255404@nixpkgs.nixlore.dev>
 References: <255404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255404/commits/7f0139af343ad544f831ffd24b1b7429d97d890c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255404/commits/68334e6794849cb37c18cde030ec92ede8742a0b
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`efivar.py` enable a user to manipulate the EFI variable store on disk
-that U-Boot uses.
-
-This is useful to prepare a SecureBoot set of variables that can be seeded
-inside of U-Boot directly if you do not have a proper OP-TEE on your platform.
+It is now possible to pass a EFI variable seed to the buildUBoot.
 ---
  pkgs/misc/uboot/default.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 04eed0549a74..1ccc7e894cff 100644
+index 1ccc7e894cff..4a3f03cd4dce 100644
 --- a/pkgs/misc/uboot/default.nix
 +++ b/pkgs/misc/uboot/default.nix
-@@ -16,6 +16,7 @@
- , openssl
- , swig
- , which
-+, python3
- , armTrustedFirmwareAllwinner
- , armTrustedFirmwareAllwinnerH6
- , armTrustedFirmwareAllwinnerH616
-@@ -157,6 +158,10 @@ in {
-       "tools/mkenvimage"
-       "tools/mkimage"
-     ];
-+
-+    pythonScriptsToInstall = {
-+      "tools/efivar.py" = (python3.withPackages (ps: [ ps.pyopenssl ]));
-+    };
-   };
+@@ -39,6 +39,7 @@ let
+   , pythonScriptsToInstall ? { }
+   , installDir ? "$out"
+   , defconfig
++  , efiVariableSeed ? null
+   , extraConfig ? ""
+   , extraPatches ? []
+   , extraMakeFlags ? []
+@@ -108,6 +109,10 @@ let
+       make ${defconfig}
  
-   ubootA20OlinuxinoLime = buildUBoot {
+       cat $extraConfigPath >> .config
++      ${lib.optionalString (efiVariableSeed != null) ''
++        echo "CONFIG_EFI_VARIABLES_PRESEED=y" >> .config
++        cp ${efiVariableSeed} ubootefi.var
++      ''}
+ 
+       runHook postConfigure
+     '';
