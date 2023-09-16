@@ -1,15 +1,25 @@
-From: "Ashvith10" <Ashvith10@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: trace: warning: mdadm: Neither MAILADDR nor PROGRAM has been set. This will cause the `mdmon` service to crash.
-Date: Sat, 16 Sep 2023 17:10:48 +0000
-Message-ID: <254807.c1722273189@nixpkgs.nixlore.dev>
-In-Reply-To: <254807@nixpkgs.nixlore.dev>
-References: <254807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] furnace: 0.6pre9 -> 0.6pre16
+Date: Sat, 16 Sep 2023 17:10:50 +0000
+Message-ID: <254979.rc1327985201@nixpkgs.nixlore.dev>
+In-Reply-To: <254979.rc1327976450@nixpkgs.nixlore.dev>
+References: <254979@nixpkgs.nixlore.dev> <254979.rc1327976450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254807#issuecomment-1722273189
-X-GitHub-Login: Ashvith10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254979#discussion_r1327985201
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yu-re-ka I'm still not sure if I understand the new changes well enough: Is `boot.swraid.enable` a compulsory option in the `configuration.nix` file, starting from `23.11`? Because most general users don't want this enabled by default, right? So, naturally, wouldn't it make sense to false as the default value, so as to not use raid, and also avoid the warning?
+> diff --git a/pkgs/applications/audio/furnace/default.nix b/pkgs/applications/audio/furnace/default.nix
+> @@ -18,18 +18,22 @@
+>  , libjack2
+>  , withGUI ? true
+>  , Cocoa
+> +, portaudio
+> +, alsa-lib
+> +# Use GLES instead of GL
+> +, withGLES ? stdenv.hostPlatform.isAarch
+
+From personal experience with my own hardware, GLES support on ARM tends to be better than full GL support. Not sure what the situation is like on other drivers / SoCs / arches.
