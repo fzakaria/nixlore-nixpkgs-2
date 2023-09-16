@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `libsForQt5.qt5.qtimageformats`: add dependencies `jasper`, `libmng`, and `libwebp`
-Date: Sat, 16 Sep 2023 18:34:41 +0000
-Message-ID: <255044.c1722289669@nixpkgs.nixlore.dev>
-In-Reply-To: <255044@nixpkgs.nixlore.dev>
-References: <255044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dooit: 1.0.1 -> 2.0.1
+Date: Sat, 16 Sep 2023 20:33:23 +0000
+Message-ID: <255047.rc1328006509@nixpkgs.nixlore.dev>
+In-Reply-To: <255047.patch.c8c3149982e8@nixpkgs.nixlore.dev>
+References: <255047@nixpkgs.nixlore.dev> <255047.patch.c8c3149982e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255044#issuecomment-1722289669
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255047#discussion_r1328006509
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe, I don't care about terminology too much here, as long as the meaning is clear.  `nix-store` uses `--referrers-closure`
+> diff --git a/pkgs/tools/misc/dooit/default.nix b/pkgs/tools/misc/dooit/default.nix
+> @@ -5,34 +5,27 @@
+> [...]
+>      pyyaml
+> -    dateparser
+> +    textual
+>      tzlocal
+> -    appdirs
+>    ];
+>  
+>    # No tests available
+
+The  package is missing a `pythonImportsCheck` test
