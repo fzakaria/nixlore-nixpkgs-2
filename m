@@ -1,22 +1,36 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] jetbrains-rust-rover: init at 232.9921.46(EAP)
-Date: Sat, 16 Sep 2023 19:01:32 +0000
-Message-ID: <255283.c1722294758@nixpkgs.nixlore.dev>
-In-Reply-To: <255283@nixpkgs.nixlore.dev>
-References: <255283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dvc-studio-client: 0.13.0 -> 0.15.0
+Date: Sat, 16 Sep 2023 19:04:38 +0000
+Message-ID: <255494.r1630004003@nixpkgs.nixlore.dev>
+In-Reply-To: <255494@nixpkgs.nixlore.dev>
+References: <255494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255283#issuecomment-1722294758
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255494#pullrequestreview-1630004003
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The tests fail with
-> 
-> ```
-> error: output '/nix/store/sc2l88n75cdp5z8z793vqsw5c2pg4jjk-rust-rover-with-plugins-2023.2' is not allowed to refer to the following paths:
->          /nix/store/lfi2c75d0pvar3c13jdi5sxy1nl3ycpn-rust-rover-2023.2
-> ```
+Approved.
 
-turns out this is an error with plugin system/original build system and the ides have had incorrectly linked binaries for a while
+Result of `nixpkgs-review pr 255494` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages built:
+
+- dvc (python310Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python310Packages.dvc.dist)
+- python310Packages.dvc-studio-client
+- python310Packages.dvc-studio-client.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python311Packages.dvc
+- python311Packages.dvc-studio-client
+- python311Packages.dvc-studio-client.dist
+- python311Packages.dvc.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
