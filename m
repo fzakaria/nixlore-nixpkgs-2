@@ -1,49 +1,58 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] g4music: 3.2 -> 3.3
-Date: Sat, 16 Sep 2023 08:13:37 +0000
-Message-ID: <255440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] g4music: 3.2 -> 3.3
+Date: Sat, 16 Sep 2023 08:13:38 +0000
+Message-ID: <255440.patch.1af1d8b85525@nixpkgs.nixlore.dev>
+In-Reply-To: <255440@nixpkgs.nixlore.dev>
+References: <255440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255440/commits/1af1d8b85525228638631b0b553f1275ce0eac22
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-fixes the [broken build](https://hydra.nixos.org/build/235404163) (presumably due to the [vala update](https://github.com/NixOS/nixpkgs/pull/253080)).
-changelog: <https://gitlab.gnome.org/neithern/g4music/-/tags>
-- Make seek_bar auto width.
-- UI improvement and fixing.
-- Add translation: Ukrainian, Finnish, Indonesian, Basque.
-- Update translation: Spanish, French, German, Turkish, Russian.
-
-also added an update script for the sake of future releases. use it like:
-```sh
-$ nix-shell maintainers/scripts/update.nix --argstr package g4music
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255440
-base-commit: de54eea187841c1991a3fe908a954bdc9a889f1b
+ pkgs/applications/audio/g4music/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/g4music/default.nix b/pkgs/applications/audio/g4music/default.nix
+index 6cefefcb1d29..9063a8351a18 100644
+--- a/pkgs/applications/audio/g4music/default.nix
++++ b/pkgs/applications/audio/g4music/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , fetchFromGitLab
+ , desktop-file-utils
++, gitUpdater
+ , gobject-introspection
+ , gst_all_1
+ , gtk4
+@@ -14,14 +15,14 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "g4music";
+-  version = "3.2";
++  version = "3.3";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "neithern";
+     repo = "g4music";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-BlHOYD4sOmJPNMzM5QA97Ah1N9tIat0Y6qxN6c5pmsw=";
++    hash = "sha256-sajA8+G1frQA0p+8RK84hvh2P36JaarmSZx/sxMoFqo=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -44,6 +45,10 @@ stdenv.mkDerivation (finalAttrs: {
+     gstreamer
+   ]);
+ 
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "v";
++  };
++
+   meta = with lib; {
+     description = "A beautiful, fast, fluent, light weight music player written in GTK4";
+     homepage = "https://gitlab.gnome.org/neithern/g4music";
