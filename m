@@ -1,33 +1,26 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jimtcl: Fix cross compilation and allow disable of SDL
-Date: Sat, 16 Sep 2023 23:27:03 +0000
-Message-ID: <253638.rc1328020244@nixpkgs.nixlore.dev>
-In-Reply-To: <253638.patch.48926aa490da@nixpkgs.nixlore.dev>
-References: <253638@nixpkgs.nixlore.dev> <253638.patch.48926aa490da@nixpkgs.nixlore.dev>
+Date: Sat, 16 Sep 2023 23:30:59 +0000
+Message-ID: <253638.c1722340429@nixpkgs.nixlore.dev>
+In-Reply-To: <253638@nixpkgs.nixlore.dev>
+References: <253638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253638#discussion_r1328020244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253638#issuecomment-1722340429
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/jimtcl/default.nix b/pkgs/development/interpreters/jimtcl/default.nix
-> @@ -27,15 +30,16 @@ stdenv.mkDerivation rec {
->    nativeBuildInputs = [
->      pkg-config
->      asciidoc
-> -  ];
-> +  ] ++ (lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) buildPackages.jimtcl);
+> Look like that broke darwin
+> 
+> ```
+> timer-3.2 ERR TimerHandlerEventProc procedure: multiple timers
+> /private/tmp/nix-build-jimtcl-0.82.drv-0/source/tests/timer.test:61:Error test failure
+> Expected: {80 {80 240} {80 240 400}}
+> Got     : {80 {80 240 400} {80 240 400}}
+> ```
+> 
+> Looks like this could be a bug either in tcl or jimtcl. I guess we should report it upstream and meanwhile bootstrap through jimtcl like you did initially
 
-```suggestion
-  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [ 
-    jimtcl
-  ];
-```
-
-Splicing already gets us the buildPackages version, remember to remove the argument
-
-Is the package needed on all cross or only when build can't execute host
-
-The parentheses around optional/s blocks are unnecessary
+the error is still happening
