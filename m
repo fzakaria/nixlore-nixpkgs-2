@@ -1,38 +1,35 @@
-From: "Matt Melling" <mattmelling@fastmail.com>
+From: "acairncross" <acairncross@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudlog: 2.4.8 -> 2.4.9
-Date: Sat, 16 Sep 2023 21:05:47 +0000
-Message-ID: <255538.patch.04114d34a6b5@nixpkgs.nixlore.dev>
-In-Reply-To: <255538@nixpkgs.nixlore.dev>
-References: <255538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.onnx: switch to protobuf 4.x
+Date: Sat, 16 Sep 2023 21:06:49 +0000
+Message-ID: <255077.c1722316361@nixpkgs.nixlore.dev>
+In-Reply-To: <255077@nixpkgs.nixlore.dev>
+References: <255077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255538/commits/04114d34a6b58b792400ec33eb282a5ebb5dcd27
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255077#issuecomment-1722316361
+X-GitHub-Login: acairncross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/cloudlog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hm, it's not ideal that we don't really know why it works, but good that it does work.
 
-diff --git a/pkgs/applications/radio/cloudlog/default.nix b/pkgs/applications/radio/cloudlog/default.nix
-index 0a1216ec8a3b..b64771be55c2 100644
---- a/pkgs/applications/radio/cloudlog/default.nix
-+++ b/pkgs/applications/radio/cloudlog/default.nix
-@@ -8,13 +8,13 @@
+I've got a bit more of an idea of what was going wrong with `CMAKE_CXX_STANDARD 14` now, which is essentially that we're using abseil in a way that restricts the C++ standard that consumers of the library can use. #185865 and #196718 describe some of the problem. This patch, for example, makes the build with `CMAKE_CXX_STANDARD 14` succeed.
+
+```
+diff --git a/pkgs/development/libraries/abseil-cpp/202301.nix b/pkgs/development/libraries/abseil-cpp/202301.nix
+index da5f1fc029e1..6e7b10bdec19 100644
+--- a/pkgs/development/libraries/abseil-cpp/202301.nix
++++ b/pkgs/development/libraries/abseil-cpp/202301.nix
+@@ -32,6 +32,10 @@ stdenv.mkDerivation (finalAttrs: {
  
- stdenvNoCC.mkDerivation rec {
-   pname = "cloudlog";
--  version = "2.4.8";
-+  version = "2.4.9";
+   buildInputs = [ gtest ];
  
-   src = fetchFromGitHub {
-     owner = "magicbug";
-     repo = "Cloudlog";
-     rev = version;
--    sha256 = "sha256-LY8kTZooBzwrrruCjwdiNhxjrmIDV4N2HcfhbSSe6o4=";
-+    sha256 = "sha256-sygkddnSou1U2ZEwNhKvHCkFEl91pYSYOjbKPLqgGj4=";
-   };
- 
-   postPath = ''
++  postPatch = ''
++    substituteInPlace absl/base/options.h --replace 'ABSL_OPTION_USE_STD_STRING_VIEW 2' 'ABSL_OPTION_USE_STD_STRING_VIEW 0'
++  '';
++
+   meta = with lib; {
+     description = "An open-source collection of C++ code designed to augment the C++ standard library";
+     homepage = "https://abseil.io/";
+```
