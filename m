@@ -1,75 +1,42 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] debianutils: 5.8 -> 5.13
-Date: Sun, 17 Sep 2023 07:41:10 +0000
-Message-ID: <255605.patch.659721bf6ad9@nixpkgs.nixlore.dev>
-In-Reply-To: <255605@nixpkgs.nixlore.dev>
-References: <255605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.devolo-plc-api: 1.4.0 -> 1.4.1
+Date: Sun, 17 Sep 2023 07:44:27 +0000
+Message-ID: <255606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255605/commits/659721bf6ad9007c41af7fd924064a0bef6774cf
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255606
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a7393a3f58a47c8eb7526ee5ad36b197ad312928)
----
- pkgs/by-name/de/debianutils/package.nix | 32 +++++++++++++++++--------
- 1 file changed, 22 insertions(+), 10 deletions(-)
+Diff: https://github.com/2Fake/devolo_plc_api/compare/refs/tags/v1.4.0...v1.4.1
 
-diff --git a/pkgs/by-name/de/debianutils/package.nix b/pkgs/by-name/de/debianutils/package.nix
-index 4f5055cdc155..053c667d2ad3 100644
---- a/pkgs/by-name/de/debianutils/package.nix
-+++ b/pkgs/by-name/de/debianutils/package.nix
-@@ -1,29 +1,41 @@
- { lib
- , stdenv
--, fetchurl
-+, fetchFromGitLab
-+, autoreconfHook
-+, po4a
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "debianutils";
--  version = "5.8";
-+  version = "5.13";
- 
--  src = fetchurl {
--    url = "mirror://debian/pool/main/d/debianutils/debianutils_${finalAttrs.version}.orig.tar.gz";
--    hash = "sha256-WwhtJ+uQY95NdGdg0PrrQNlGT7hV/IqOf7k7A+/OxiI=";
-+  src = fetchFromGitLab {
-+    domain = "salsa.debian.org";
-+    owner = "debian";
-+    repo = "debianutils";
-+    rev = "debian/${finalAttrs.version}";
-+    hash = "sha256-h6swRil0sldRaZT7/LMEmV6Ah3zoppiHeGO3xTJlrac=";
-   };
- 
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    po4a
-+  ];
-+
-+  strictDeps = true;
-+
-   outputs = [ "out" "man" ];
- 
-   meta = {
-     homepage = "https://packages.debian.org/sid/debianutils";
-     description = "Miscellaneous utilities specific to Debian";
-     longDescription = ''
--       This package provides a number of small utilities which are used
--       primarily by the installation scripts of Debian packages, although you
--       may use them directly.
-+      This package provides a number of small utilities which are used primarily
-+      by the installation scripts of Debian packages, although you may use them
-+      directly.
- 
--       The specific utilities included are: add-shell installkernel ischroot
--       remove-shell run-parts savelog tempfile which
-+      The specific utilities included are: add-shell installkernel ischroot
-+      remove-shell run-parts savelog tempfile which
-     '';
-     license = with lib.licenses; [ gpl2Plus publicDomain smail ];
-     mainProgram = "ischroot";
+Changelog: https://github.com/2Fake/devolo_plc_api/releases/tag/v1.4.1
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255606
+base-commit: 7705d25f9e407e025f5649be7b214c0641ce0de9
