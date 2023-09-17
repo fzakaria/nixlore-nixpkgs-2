@@ -1,17 +1,30 @@
-From: "CathalMullan" <CathalMullan@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dioxus-cli: 0.4.0 -> 0.4.1
-Date: Sun, 17 Sep 2023 19:16:15 +0000
-Message-ID: <255589.r1630116297@nixpkgs.nixlore.dev>
-In-Reply-To: <255589@nixpkgs.nixlore.dev>
-References: <255589@nixpkgs.nixlore.dev>
+Subject: qt.platformTheme = "gnome" breaks tray icon in telegram when used outside of gnome
+Date: Sun, 17 Sep 2023 19:20:37 +0000
+Message-ID: <255736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255589#pullrequestreview-1630116297
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255736
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+When `qt.platformTheme` is set to `gnome`, an environment variable `QT_QPA_PLATFORMTHEME` is set to `gnome`. 
 
-Reviewed-by: CathalMullan <CathalMullan@users.noreply.github.com>
+For some apps it breaks things if this setting is used outside of Gnome environment. For example, Telegram won't show its tray icon when this variable is set but Gnome isn't running.
+
+Probably we need another option, like `qt.platformTheme = "wm"`, which would do the same job as `gnome` but won't set `QT_QPA_PLATFORMTHEME`.
+
+For now a quick workaround is:
+
+```nix
+  environment = {
+    extraInit = ''
+      unset QT_QPA_PLATFORMTHEME
+    '';
+  };
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/255736
