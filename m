@@ -1,42 +1,63 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3.pkgs.scipy: use pytestCheckHook && python3.pkgs.numpy: small cleanup
-Date: Sun, 17 Sep 2023 07:47:19 +0000
-Message-ID: <255607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.pkgs.numpy: use pytestCheckHook
+Date: Sun, 17 Sep 2023 07:47:20 +0000
+Message-ID: <255607.patch.7d77a5c129c7@nixpkgs.nixlore.dev>
+In-Reply-To: <255607@nixpkgs.nixlore.dev>
+References: <255607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255607/commits/7d77a5c129c704d47d19dd1ba3fd410aeec52de9
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to: #255262 .
+Related to: https://github.com/NixOS/nixpkgs/issues/255262 and a
+follow-up to https://github.com/NixOS/nixpkgs/pull/251923 :
 
-**Haven't tested this change yet.**, will undraft this when it is tested.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- The NOSE_EXCLUDE environment variable was removed due to being
+  unneeded, as upstream uses pytest for a long time now, and that
+  disabled test was removed since.
+- Support parallel testing with pytest-xdist
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255607
-base-commit: 1f815a33c3112f2f811cc54cc9f97d6a6aefadf2
+ pkgs/development/python-modules/numpy/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+index e571349f9ffb..3d1f9dfa5791 100644
+--- a/pkgs/development/python-modules/numpy/default.nix
++++ b/pkgs/development/python-modules/numpy/default.nix
+@@ -6,6 +6,7 @@
+ , gfortran
+ , hypothesis
+ , pytestCheckHook
++, pytest-xdist
+ , typing-extensions
+ , blas
+ , lapack
+@@ -94,10 +95,14 @@ in buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
++    # Parallelises tests a bit
++    pytest-xdist
+     hypothesis
+     typing-extensions
+   ];
+ 
++  # Getting import errors without this. A common issue in Nixpkgs, investigated
++  # at: https://github.com/NixOS/nixpkgs/issues/255262
+   preCheck = ''
+     cd "$out"
+   '';
+@@ -135,10 +140,6 @@ in buildPythonPackage rec {
+     inherit cfg;
+   };
+ 
+-  # Disable test
+-  # - test_large_file_support: takes a long time and can cause the machine to run out of disk space
+-  NOSE_EXCLUDE="test_large_file_support";
+-
+   meta = {
+     description = "Scientific tools for Python";
+     homepage = "https://numpy.org/";
