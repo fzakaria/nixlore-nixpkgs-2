@@ -1,17 +1,15 @@
-From: "evalexpr" <evalexpr@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] altair: 5.2.1 -> 5.2.2
-Date: Sun, 17 Sep 2023 12:31:35 +0000
-Message-ID: <255659.r1630077208@nixpkgs.nixlore.dev>
-In-Reply-To: <255659@nixpkgs.nixlore.dev>
-References: <255659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dvc-render: 0.5.3 -> 0.6.0
+Date: Sun, 17 Sep 2023 12:31:43 +0000
+Message-ID: <255617.merged.1694953903@nixpkgs.nixlore.dev>
+In-Reply-To: <255617@nixpkgs.nixlore.dev>
+References: <255617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255659#pullrequestreview-1630077208
-X-GitHub-Login: evalexpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255617
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: evalexpr <evalexpr@users.noreply.github.com>
+Merged into master as 4090bec95c2bccd40994163ef69e2202e0a3f316.
