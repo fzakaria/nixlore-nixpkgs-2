@@ -1,41 +1,46 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] polkit: 122 -> 123
-Date: Sun, 17 Sep 2023 12:01:49 +0000
-Message-ID: <255658.patch.80422d2aab52@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] cracklib: 2.9.8 -> 2.9.11
+Date: Sun, 17 Sep 2023 12:01:50 +0000
+Message-ID: <255658.patch.aa6dafe3d657@nixpkgs.nixlore.dev>
 In-Reply-To: <255658@nixpkgs.nixlore.dev>
 References: <255658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658/commits/80422d2aab525f8cf0363c991e80398edfe19078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658/commits/aa6dafe3d657c4162d0d84f3c2f77041281bb2c9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.freedesktop.org/polkit/polkit/-/compare/122...123
+Changes:
+https://github.com/cracklib/cracklib/releases/tag/v2.9.9
+https://github.com/cracklib/cracklib/releases/tag/v2.9.10
+https://github.com/cracklib/cracklib/releases/tag/v2.9.11
 ---
- pkgs/development/libraries/polkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/cracklib/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
-index a00b6bb07a54..b6de5b02c091 100644
---- a/pkgs/development/libraries/polkit/default.nix
-+++ b/pkgs/development/libraries/polkit/default.nix
-@@ -39,7 +39,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "polkit";
--  version = "122";
-+  version = "123";
+diff --git a/pkgs/development/libraries/cracklib/default.nix b/pkgs/development/libraries/cracklib/default.nix
+index 484af3337a09..ba5d96a95182 100644
+--- a/pkgs/development/libraries/cracklib/default.nix
++++ b/pkgs/development/libraries/cracklib/default.nix
+@@ -1,8 +1,8 @@
+-let version = "2.9.8"; in
++let version = "2.9.11"; in
+ { stdenv, lib, buildPackages, fetchurl, zlib, gettext
+ , wordlists ? [ (fetchurl {
+   url = "https://github.com/cracklib/cracklib/releases/download/v${version}/cracklib-words-${version}.gz";
+-  hash = "sha256-WLOCTIDdO6kIsMytUdbhZx4woj/u1gf7jmORR2i8T4U=";
++  hash = "sha256-popxGjE1c517Z+nzYLM/DU7M+b1/rE0XwNXkVqkcUXo=";
+ }) ]
+ }:
  
-   outputs = [ "bin" "dev" "out" ]; # small man pages in $bin
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
  
-@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
-     owner = "polkit";
-     repo = "polkit";
-     rev = version;
--    sha256 = "fLY8i8h4McAnwVt8dLOqbyHM7v3SkbWqATz69NkUudU=";
-+    hash = "sha256-/kjWkh6w2FYgtYWzw3g3GlWJKKpkJ3cqwfE0iDqJctw=";
+   src = fetchurl {
+     url = "https://github.com/${pname}/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
+-    hash = "sha256-H500OF6jqnzXwH+jiNwlgQrqnTwz4mDHE6Olhz1w44Y=";
++    hash = "sha256-yosEmjwtOyIloejRXWE3mOvHSOOVA4jtomlN5Qe6YCA=";
    };
  
-   patches = [
+   nativeBuildInputs = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) buildPackages.cracklib;
