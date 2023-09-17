@@ -1,40 +1,32 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llvmPackages_{15,16}.llvm: skip `googletest-timeout` lit test
-Date: Sun, 17 Sep 2023 16:27:09 +0000
-Message-ID: <255706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvmPackages_16.llvm: skip googletest-timeout lit test
+Date: Sun, 17 Sep 2023 16:27:10 +0000
+Message-ID: <255706.patch.29d1e0ccbfc0@nixpkgs.nixlore.dev>
+In-Reply-To: <255706@nixpkgs.nixlore.dev>
+References: <255706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255706/commits/29d1e0ccbfc0ddf47cd7aa0107e6d0156ef2be9f
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Timing-based tests can cause trouble on loaded or slow machines. These tend to fail on my macos 10.15 machine.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+timing-based tests can cause trouble on loaded or slow machines
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255706
-base-commit: 5b21c00c7742b164dd8876dd0edb6c0f76301495
+ pkgs/development/compilers/llvm/16/llvm/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/compilers/llvm/16/llvm/default.nix b/pkgs/development/compilers/llvm/16/llvm/default.nix
+index 8e676f5ad46d..022395ec203c 100644
+--- a/pkgs/development/compilers/llvm/16/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/16/llvm/default.nix
+@@ -221,6 +221,8 @@ in
+       --replace "PassBuilderCallbacksTest.cpp" ""
+     rm unittests/IR/PassBuilderCallbacksTest.cpp
+     rm test/tools/llvm-objcopy/ELF/mirror-permissions-unix.test
++    # timing-based tests are trouble
++    rm utils/lit/tests/googletest-timeout.py
+   '' + optionalString stdenv.hostPlatform.isMusl ''
+     patch -p1 -i ${../../TLI-musl.patch}
+     substituteInPlace unittests/Support/CMakeLists.txt \
