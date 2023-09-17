@@ -1,46 +1,70 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] cracklib: 2.9.8 -> 2.9.11
-Date: Sun, 17 Sep 2023 12:01:50 +0000
-Message-ID: <255658.patch.aa6dafe3d657@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] libGLU: 9.0.2 -> 9.0.3
+Date: Sun, 17 Sep 2023 12:01:51 +0000
+Message-ID: <255658.patch.706ffe10a174@nixpkgs.nixlore.dev>
 In-Reply-To: <255658@nixpkgs.nixlore.dev>
 References: <255658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658/commits/aa6dafe3d657c4162d0d84f3c2f77041281bb2c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658/commits/706ffe10a1748a253cfa3e1e62d5b5d0629f37b2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-https://github.com/cracklib/cracklib/releases/tag/v2.9.9
-https://github.com/cracklib/cracklib/releases/tag/v2.9.10
-https://github.com/cracklib/cracklib/releases/tag/v2.9.11
----
- pkgs/development/libraries/cracklib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+While at it added trivial updater.
 
-diff --git a/pkgs/development/libraries/cracklib/default.nix b/pkgs/development/libraries/cracklib/default.nix
-index 484af3337a09..ba5d96a95182 100644
---- a/pkgs/development/libraries/cracklib/default.nix
-+++ b/pkgs/development/libraries/cracklib/default.nix
-@@ -1,8 +1,8 @@
--let version = "2.9.8"; in
-+let version = "2.9.11"; in
- { stdenv, lib, buildPackages, fetchurl, zlib, gettext
- , wordlists ? [ (fetchurl {
-   url = "https://github.com/cracklib/cracklib/releases/download/v${version}/cracklib-words-${version}.gz";
--  hash = "sha256-WLOCTIDdO6kIsMytUdbhZx4woj/u1gf7jmORR2i8T4U=";
-+  hash = "sha256-popxGjE1c517Z+nzYLM/DU7M+b1/rE0XwNXkVqkcUXo=";
- }) ]
+Changes: https://cgit.freedesktop.org/mesa/glu/log/?h=glu-9.0.3
+---
+ .../libraries/mesa-glu/default.nix            | 22 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/mesa-glu/default.nix b/pkgs/development/libraries/mesa-glu/default.nix
+index b583eb93153a..dac12db94b62 100644
+--- a/pkgs/development/libraries/mesa-glu/default.nix
++++ b/pkgs/development/libraries/mesa-glu/default.nix
+@@ -1,19 +1,22 @@
+-{ lib, stdenv, fetchurl, pkg-config, libGL, ApplicationServices
++{ lib, stdenv, fetchurl
++, meson, ninja
++, pkg-config, libGL, ApplicationServices
+ , testers
++, gitUpdater
  }:
  
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "glu";
+-  version = "9.0.2";
++  version = "9.0.3";
  
-   src = fetchurl {
-     url = "https://github.com/${pname}/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
--    hash = "sha256-H500OF6jqnzXwH+jiNwlgQrqnTwz4mDHE6Olhz1w44Y=";
-+    hash = "sha256-yosEmjwtOyIloejRXWE3mOvHSOOVA4jtomlN5Qe6YCA=";
+   src = let
+     inherit (finalAttrs) pname version;
+   in fetchurl {
+     url = "https://mesa.freedesktop.org/archive/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-bnKA/1hcah2d/N8vykiSUWNLM3e/wzwp5AAkZqONAtQ=";
++    hash = "sha256-vUP+EvN0sRkusV/iDkX/RWubwmq1fw7ukZ+Wyg+KMw8=";
    };
  
-   nativeBuildInputs = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) buildPackages.cracklib;
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [ meson ninja pkg-config ];
+   propagatedBuildInputs = [ libGL ]
+     ++ lib.optional stdenv.isDarwin ApplicationServices;
+ 
+@@ -21,7 +24,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
+-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  passthru = {
++    tests = {
++      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    };
++    updateScript = gitUpdater {
++      # No nicer place to find latest release.
++      url = "https://gitlab.freedesktop.org/mesa/glu";
++    rev-prefix = "glu-";
++    };
++  };
+ 
+   meta = {
+     description = "OpenGL utility library";
