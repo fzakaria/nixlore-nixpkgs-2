@@ -1,55 +1,51 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Rahul Butani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tests.cc-wrapper.supported: add test for cxxabi header
-Date: Sun, 17 Sep 2023 21:26:53 +0000
-Message-ID: <255756.patch.14228d9104c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] llvmPackages_15.libcxx: specify `LIBCXX_CXX_ABI_{LIBRARY_PATH,INCLUDE_PATHS}` for all cxxabis
+Date: Sun, 17 Sep 2023 21:26:54 +0000
+Message-ID: <255756.patch.15f63a7ed40e@nixpkgs.nixlore.dev>
 In-Reply-To: <255756@nixpkgs.nixlore.dev>
 References: <255756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255756/commits/14228d9104c4797564c4ef1321cee3aef101b9a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255756/commits/15f63a7ed40eb1837f64b8dac267f866489985fa
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`#include <cxxabi.h>`
+Previously we only specified `LIBCXX_CXX_ABI_INCLUDE_PATHS` for
+`libcxxabi` and not for `libcxxrt` which causes `libcxx`'s build to
+fall back to looking in `/usr/include/c++/v1`: https://github.com/llvm/llvm-project/blob/aa656f6c2dec73faceeed21e15401d8f0c743c8b/libcxx/cmake/Modules/HandleLibCXXABI.cmake#L148-L151
 
-`/nix/store/02wpjmp2zjjxz13z7g599mniwi25zkcy-libcxxabi-16.0.6-dev/include/cxxabi.h:20:10: fatal error: '__cxxabi_config.h' file not found`
+We didn't set `LIBCXX_CXX_ABI_LIBRARY_PATH` (and this did not seem to be
+a problem; I think this gets defaulted elsewhere in the `libcxx` build)
+but it doesn't hurt to.
 ---
- pkgs/test/cc-wrapper/default.nix       | 7 +++++++
- pkgs/test/cc-wrapper/include-cxxabi.cc | 8 ++++++++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/test/cc-wrapper/include-cxxabi.cc
+ .../development/compilers/llvm/15/libcxx/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/test/cc-wrapper/default.nix b/pkgs/test/cc-wrapper/default.nix
-index 8809030989e6..74009c97980d 100644
---- a/pkgs/test/cc-wrapper/default.nix
-+++ b/pkgs/test/cc-wrapper/default.nix
-@@ -30,6 +30,13 @@ in stdenv.mkDerivation {
-     $CXX -o cxx-check ${./cxx-main.cc}
-     ${emulator} ./cxx-check
+diff --git a/pkgs/development/compilers/llvm/15/libcxx/default.nix b/pkgs/development/compilers/llvm/15/libcxx/default.nix
+index ed5f48e8c38f..2cda55a791c8 100644
+--- a/pkgs/development/compilers/llvm/15/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/15/libcxx/default.nix
+@@ -77,14 +77,16 @@ stdenv.mkDerivation rec {
  
-+    # test for https://github.com/NixOS/nixpkgs/issues/214524#issuecomment-1431745905
-+    # .../include/cxxabi.h:20:10: fatal error: '__cxxabi_config.h' file not found
-+    # in libcxxStdenv
-+    echo "checking whether cxxabi.h can be included... " >&2
-+    $CXX -o include-cxxabi ${./include-cxxabi.cc}
-+    ${emulator} ./include-cxxabi
-+
-     ${lib.optionalString (stdenv.isDarwin && stdenv.cc.isClang) ''
-       echo "checking whether compiler can build with CoreFoundation.framework... " >&2
-       mkdir -p foo/lib
-diff --git a/pkgs/test/cc-wrapper/include-cxxabi.cc b/pkgs/test/cc-wrapper/include-cxxabi.cc
-new file mode 100644
-index 000000000000..6ffc97e414a5
---- /dev/null
-+++ b/pkgs/test/cc-wrapper/include-cxxabi.cc
-@@ -0,0 +1,8 @@
-+#include <cxxabi.h>
-+#include <iostream>
-+
-+int main(int argc, char **argv)
-+{
-+  std::cerr << "ok" << std::endl;
-+  return 0;
-+}
+   cmakeFlags = let
+     # See: https://libcxx.llvm.org/BuildingLibcxx.html#cmdoption-arg-libcxx-cxx-abi-string
+-    libcxx_cxx_abi_opt = {
+-      "c++abi" = "system-libcxxabi";
+-      "cxxrt" = "libcxxrt";
++    # And: https://github.com/llvm/llvm-project/blob/aa656f6c2dec73faceeed21e15401d8f0c743c8b/libcxx/cmake/Modules/HandleLibCXXABI.cmake#L82-L180
++    libcxx_cxx_abi_options = {
++      "c++abi" = { name = "system-libcxxabi"; headers = "${cxxabi.dev}/include/c++/v1"; };
++      "cxxrt" = { name = "libcxxrt"; headers = "${cxxabi}/include"; };
+     }.${cxxabi.libName} or (throw "unknown cxxabi: ${cxxabi.libName} (${cxxabi.pname})");
+   in [
+     "-DLLVM_ENABLE_RUNTIMES=libcxx"
+-    "-DLIBCXX_CXX_ABI=${if headersOnly then "none" else libcxx_cxx_abi_opt}"
+-  ] ++ lib.optional (!headersOnly && cxxabi.libName == "c++abi") "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=${cxxabi.dev}/include/c++/v1"
++    "-DLIBCXX_CXX_ABI=${if headersOnly then "none" else libcxx_cxx_abi_options.name}"
++  ] ++ lib.optional (!headersOnly) "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=${libcxx_cxx_abi_options.headers}"
++    ++ lib.optional (!headersOnly) "-DLIBCXX_CXX_ABI_LIBRARY_PATH=${cxxabi}/lib"
+     ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
+     ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
+       "-DLIBCXX_USE_COMPILER_RT=ON"
