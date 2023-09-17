@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode: eamodio.gitlens can't load icons
-Date: Wed, 13 Sep 2023 20:22:03 +0000
-Message-ID: <218031.c1718266463@nixpkgs.nixlore.dev>
-In-Reply-To: <218031@nixpkgs.nixlore.dev>
-References: <218031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscenegraph: switch from OCE to OCC
+Date: Sun, 17 Sep 2023 12:30:11 +0000
+Message-ID: <217709.c1722466686@nixpkgs.nixlore.dev>
+In-Reply-To: <217709@nixpkgs.nixlore.dev>
+References: <217709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218031#issuecomment-1718266463
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217709#issuecomment-1722466686
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@CedricFinance thanks for the research! Do you think this is something we can substitute in our packaging? Or does it require an upstream fix?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2661
