@@ -1,50 +1,34 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linuxPackages.nvidia_x11_legacy340: fix up to kernel 6.6
-Date: Sun, 17 Sep 2023 20:38:39 +0000
-Message-ID: <255749.patch.762ad8efb4f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxPackages.nvidia_x11_legacy470: kernel 6.6 support
+Date: Sun, 17 Sep 2023 20:38:40 +0000
+Message-ID: <255749.patch.67bf9e4e998c@nixpkgs.nixlore.dev>
 In-Reply-To: <255749@nixpkgs.nixlore.dev>
 References: <255749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255749/commits/762ad8efb4f7a597af5e7e221febe31908bc9dee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255749/commits/67bf9e4e998c1e4818161ee7d868b7222502d9e5
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/nvidia-x11/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 24e0ed5adbb1..d3569782e418 100644
+index d3569782e418..ff37b362a819 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/default.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -125,8 +125,8 @@ rec {
-     aurPatches = fetchFromGitHub {
-       owner = "archlinux-jerry";
-       repo = "nvidia-340xx";
--      rev = "f472f9297fe2ae285b954cd3f88abd8e2e255e4f";
--      hash = "sha256-tMA69Wlhi14DMS3O3nfwMX3EiT8pKa6McLxFpAayoEI=";
-+      rev = "fa434fb5da47e9423db2b19577817eb8c65d2f4e";
-+      hash = "sha256-KeMTYHGuZSAPGnYaERZSMu/4lWyB25ZCIv4nJhXxABY=";
-     };
-     patchset = [
-       "0001-kernel-5.7.patch"
-@@ -142,6 +142,7 @@ rec {
-       "0011-kernel-6.0.patch"
-       "0012-kernel-6.2.patch"
-       "0013-kernel-6.3.patch"
-+      "0014-kernel-6.5.patch"
+@@ -106,6 +106,11 @@ rec {
+         url = "https://gist.github.com/joanbm/dfe8dc59af1c83e2530a1376b77be8ba/raw/37ff2b5ccf99f295ff958c9a44ca4ed4f42503b4/nvidia-470xx-fix-linux-6.5.patch";
+         hash = "sha256-s5r7nwuMva0BLy2qJBVKqNtnUN9am5+PptnVwNdzdbk=";
+       })
++      # source: https://gist.github.com/joanbm/2ec3c512a1ac21f5f5c6b3c1a4dbef35
++      (fetchpatch {
++        url = "https://gist.github.com/joanbm/2ec3c512a1ac21f5f5c6b3c1a4dbef35/raw/615feaefed2de3a28bd12fe9783894b84a7c86e4/nvidia-470xx-fix-linux-6.6.patch";
++        hash = "sha256-pOYlL5wYfeJsq9EX8zhn/CkNm4ZocNSns5N5pAuIuow=";
++      })
      ];
-   in generic {
-     version = "340.108";
-@@ -151,7 +152,7 @@ rec {
-     persistencedSha256 = "1ax4xn3nmxg1y6immq933cqzw6cj04x93saiasdc0kjlv0pvvnkn";
-     useGLVND = false;
- 
--    broken = kernel.kernelAtLeast "6.4";
-+    broken = kernel.kernelAtLeast "6.6";
-     patches = map (patch: "${aurPatches}/${patch}") patchset;
    };
- }
+ 
