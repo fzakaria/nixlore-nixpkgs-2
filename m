@@ -1,15 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] update osmocon gsm suite
-Date: Sun, 17 Sep 2023 13:36:01 +0000
-Message-ID: <255554.merged.1694957761@nixpkgs.nixlore.dev>
-In-Reply-To: <255554@nixpkgs.nixlore.dev>
-References: <255554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deploy-rs: unstable-2023-06-04 -> unstable-2023-09-12
+Date: Sun, 17 Sep 2023 13:50:25 +0000
+Message-ID: <255522.r1630084704@nixpkgs.nixlore.dev>
+In-Reply-To: <255522@nixpkgs.nixlore.dev>
+References: <255522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255554
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255522#pullrequestreview-1630084704
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ead030cc6e5ab9305d1f2bf6cba573863cbb8ff0.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
