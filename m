@@ -1,36 +1,25 @@
-From: "emilylange" <git@emilylange.de>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] chromium: temporarily work around stdenv/patchShebangs.sh bug
-Date: Sun, 17 Sep 2023 14:20:02 +0000
-Message-ID: <255690.patch.d1cb94bd1859@nixpkgs.nixlore.dev>
-In-Reply-To: <255690@nixpkgs.nixlore.dev>
-References: <255690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-helper: fix cargo hash
+Date: Sun, 17 Sep 2023 14:20:39 +0000
+Message-ID: <255651.rc1328100139@nixpkgs.nixlore.dev>
+In-Reply-To: <255651.patch.d86fa13fc54e@nixpkgs.nixlore.dev>
+References: <255651@nixpkgs.nixlore.dev> <255651.patch.d86fa13fc54e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255690/commits/d1cb94bd1859b4236de4576c7d4bdff0cdb36333
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255651#discussion_r1328100139
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit df39696f6b35b4e21cf15bb65518ee1b5f67ee3d)
----
- pkgs/applications/networking/browsers/chromium/common.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/tools/graphics/vulkan-helper/default.nix b/pkgs/tools/graphics/vulkan-helper/default.nix
+> @@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
+>      hash = "sha256-usbYNalA0r09LXR6eV2e/T1eMNV4LnhzYLzPJQ6XNKQ=";
+>    };
+>  
+> -  cargoSha256 = "sha256-s5QytuNhjZQhIDJtpeAW3J4op1t4nC+xD2i7Zf5mzfw=";
+> +  cargoSha256 = "sha256-fgB0vlbOhzGV1Sj180GCuTGZlVpAUlBUMAfsrG2FiuA=";
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index bb44bf54af73..c50f27f46440 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -241,6 +241,12 @@ let
-       # We need the fix for https://bugs.chromium.org/p/chromium/issues/detail?id=1254408:
-       base64 --decode ${clangFormatPython3} > buildtools/linux64/clang-format
- 
-+      # Add final newlines to scripts that do not end with one.
-+      # This is a temporary workaround until https://github.com/NixOS/nixpkgs/pull/255463 (or similar) has been merged,
-+      # as patchShebangs hard-crashes when it encounters files that contain only a shebang and do not end with a final
-+      # newline.
-+      find . -type f -perm -0100 -exec sed -i -e '$a\' {} +
-+
-       patchShebangs .
-       # Link to our own Node.js and Java (required during the build):
-       mkdir -p third_party/node/linux/node-linux-x64/bin
+```suggestion
+  cargoHash = "sha256-fgB0vlbOhzGV1Sj180GCuTGZlVpAUlBUMAfsrG2FiuA=";
+```
