@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "eldritch-cookie" <eldritch-cookie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.1.13-unstable-2023-08-02_?= =?utf-8?q?=E2=86=92_2.1.13-unstable-2023-08-25?=
-Date: Sun, 17 Sep 2023 20:45:35 +0000
-Message-ID: <252922.closed.1694983535@nixpkgs.nixlore.dev>
-In-Reply-To: <252922@nixpkgs.nixlore.dev>
-References: <252922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcs: 4.8.0 -> 5.15.0
+Date: Sun, 17 Sep 2023 22:02:41 +0000
+Message-ID: <252772.c1722579064@nixpkgs.nixlore.dev>
+In-Reply-To: <252772@nixpkgs.nixlore.dev>
+References: <252772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252922
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252772#issuecomment-1722579064
+X-GitHub-Login: eldritch-cookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@AndersonTorres pinging as i force pushed again, i've applied the fixes requested, rebased and made minor changes to update to 5.16.0 instead of 5.15.0, is the recommended way to change the go version a override like done here ? i was unable to find documentation on best practices to override go version
