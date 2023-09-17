@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "peterbecich" <peterbecich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Call for help: build failure: tensorflow
-Date: Sun, 17 Sep 2023 16:12:13 +0000
-Message-ID: <250245.c1722510182@nixpkgs.nixlore.dev>
-In-Reply-To: <250245@nixpkgs.nixlore.dev>
-References: <250245@nixpkgs.nixlore.dev>
+Subject: Re: Broken Haskell package `lsp_2_1_0_0` on `master`
+Date: Sun, 17 Sep 2023 22:00:42 +0000
+Message-ID: <250091.c1722578742@nixpkgs.nixlore.dev>
+In-Reply-To: <250091@nixpkgs.nixlore.dev>
+References: <250091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250245#issuecomment-1722510182
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250091#issuecomment-1722578742
+X-GitHub-Login: peterbecich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This succeeds now:
 
-https://discourse.nixos.org/t/rebuild-errors-with-attrsets-and-tensorflow/32927/3
+```
+$ nix search nixpkgs/master#haskellPackages lsp | grep 2.1.0.0    
+
+* legacyPackages.x86_64-linux.haskellPackages.lsp (2.1.0.0)
+
+
+$ nix build nixpkgs/master#haskellPackages.lsp          
+
+
+```
