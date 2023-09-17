@@ -1,41 +1,55 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pluggy: 1.2.0 -> 1.3.0
-Date: Sun, 17 Sep 2023 06:35:27 +0000
-Message-ID: <255592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pluggy: 1.2.0 -> 1.3.0
+Date: Sun, 17 Sep 2023 06:35:28 +0000
+Message-ID: <255592.patch.90b1bbbbac8d@nixpkgs.nixlore.dev>
+In-Reply-To: <255592@nixpkgs.nixlore.dev>
+References: <255592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255592/commits/90b1bbbbac8def5c78e1f640a8eb5594547aeda8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/pytest-dev/pluggy/compare/refs/tags/1.2.0...1.3.0
 
 Changelog: https://github.com/pytest-dev/pluggy/blob/refs/tags/1.3.0/CHANGELOG.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255592
-base-commit: 0181f1d78c24942558fe9c15cd2d0541a67c1aa1
+ pkgs/development/python-modules/pluggy/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pluggy/default.nix b/pkgs/development/python-modules/pluggy/default.nix
+index e6473e98a282..1128d1c69eaf 100644
+--- a/pkgs/development/python-modules/pluggy/default.nix
++++ b/pkgs/development/python-modules/pluggy/default.nix
+@@ -9,24 +9,23 @@
+ 
+ buildPythonPackage rec {
+   pname = "pluggy";
+-  version = "1.2.0";
++  version = "1.3.0";
++
++  disabled = pythonOlder "3.8";
++
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "pytest-dev";
+     repo = "pluggy";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-SzJu7ITdmUgusn8sz6fRBpxTMQncWIViP5NCAj4q4GM=";
++    hash = "sha256-jLasnqmATIOoheGu90Wo1+iTCwslYzNOKckqHIZDJec=";
+   };
+ 
+   nativeBuildInputs = [ setuptools-scm ];
+ 
+   env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ 
+-  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
+-    importlib-metadata
+-  ];
+-
+   # To prevent infinite recursion with pytest
+   doCheck = false;
+   passthru.tests = {
