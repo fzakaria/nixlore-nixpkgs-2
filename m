@@ -1,27 +1,20 @@
-From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrpc: init at 3.2.0
-Date: Sun, 17 Sep 2023 17:59:42 +0000
-Message-ID: <255574.rc1328124558@nixpkgs.nixlore.dev>
-In-Reply-To: <255574.rc1328041816@nixpkgs.nixlore.dev>
-References: <255574@nixpkgs.nixlore.dev> <255574.rc1328041816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] linuxPackages.apfs: 0.3.3 -> 0.3.4
+Date: Sun, 17 Sep 2023 18:01:42 +0000
+Message-ID: <255719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255574#discussion_r1328124558
-X-GitHub-Login: Anomalocaridid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255719
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/arrpc/default.nix b/pkgs/applications/networking/instant-messengers/arrpc/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  buildPhase = ''
-> +    runHook preBuildPhase
-> +    mkdir -p $out/bin
-> +
-> +    cat <<-EOF > $out/bin/arrpc
-> +      #!${runtimeShell}
-> +      ${nodejs}/bin/node $out/lib/node_modules/arrpc/src
-> +    EOF
+Bot-based backport to `release-23.05`, triggered by a label in #249534.
 
-Good thinking! Also it looks like they already merged it. Should I bump it to an unstable version and remove the patch or wait until a future release?
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255719
+base-commit: 8833b28779334d45b93b2e8646229ee55957f874
