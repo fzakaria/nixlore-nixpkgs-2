@@ -1,15 +1,15 @@
-From: "eldritch-cookie" <eldritch-cookie@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maptool: fix javascript evaluation
-Date: Sat, 16 Sep 2023 20:28:31 +0000
-Message-ID: <246830.c1722309594@nixpkgs.nixlore.dev>
+Date: Sun, 17 Sep 2023 01:16:29 +0000
+Message-ID: <246830.c1722359904@nixpkgs.nixlore.dev>
 In-Reply-To: <246830@nixpkgs.nixlore.dev>
 References: <246830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246830#issuecomment-1722309594
-X-GitHub-Login: eldritch-cookie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246830#issuecomment-1722359904
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can you test if you also can use frame5/dialog5/overlays? they don't seem to work on my computer
+Yeah, I can confirm that dialog5 doesn't work with the uber-JAR but does work with the individual JARs from the pkg.tar.zst, same as the js.eval stuff. I have a new derivation ready to go but it's blocked on #255208.
