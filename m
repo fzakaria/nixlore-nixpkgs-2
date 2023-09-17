@@ -1,15 +1,25 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tutanota-desktop: 3.115.2 -> 3.118.7
-Date: Sun, 17 Sep 2023 07:49:20 +0000
-Message-ID: <255335.merged.1694936960@nixpkgs.nixlore.dev>
+Date: Sun, 17 Sep 2023 07:49:53 +0000
+Message-ID: <255335.c1722417229@nixpkgs.nixlore.dev>
 In-Reply-To: <255335@nixpkgs.nixlore.dev>
 References: <255335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255335
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255335#issuecomment-1722417229
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76a56d724a09d88123c340b74e7e8e69d96393cd.
+Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-23.05
+git worktree add -d .worktree/backport-255335-to-release-23.05 origin/release-23.05
+cd .worktree/backport-255335-to-release-23.05
+git checkout -b backport-255335-to-release-23.05
+ancref=$(git merge-base 1f832ad576664a67dbccf4de9a24050ee06b6221 81ece58802e8dbdfe6fe031fe37c444b2c554345)
+git cherry-pick -x $ancref..81ece58802e8dbdfe6fe031fe37c444b2c554345
+```
