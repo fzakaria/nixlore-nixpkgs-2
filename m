@@ -1,24 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: ensure vhosts come after user-specified `cfg.extraConfig`
-Date: Sun, 17 Sep 2023 12:13:35 +0000
-Message-ID: <255264.rc1328086550@nixpkgs.nixlore.dev>
-In-Reply-To: <255264.rc1328052753@nixpkgs.nixlore.dev>
-References: <255264@nixpkgs.nixlore.dev> <255264.rc1328052753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] linux-kernel: Add HP drivers on 6.1+
+Date: Sun, 17 Sep 2023 12:20:02 +0000
+Message-ID: <255470.c1722464850@nixpkgs.nixlore.dev>
+In-Reply-To: <255470@nixpkgs.nixlore.dev>
+References: <255470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255264#discussion_r1328086550
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255470#issuecomment-1722464850
+X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
-> @@ -340,7 +340,7 @@ in
->        groups = config.users.groups;
->      }) acmeHosts;
->  
-> -    services.caddy.extraConfig = concatMapStringsSep "\n" mkVHostConf virtualHosts;
-> +    services.caddy.extraConfig = lib.mkAfter (concatMapStringsSep "\n" mkVHostConf virtualHosts);
-
-They could always use `lib.mkOrder` as an alternative, I guess, but I like your idea much more.
-Thanks!
+I've used my own nixpkgs fork in my nixos configuration flake (for the kernel only) - I'm able to load `hp-wmi` and everything seems to be working.
