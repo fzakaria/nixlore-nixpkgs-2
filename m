@@ -1,19 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netlistsvg: init at 1.0.2
-Date: Mon, 11 Sep 2023 00:42:53 +0000
-Message-ID: <247433.c1712996007@nixpkgs.nixlore.dev>
-In-Reply-To: <247433@nixpkgs.nixlore.dev>
-References: <247433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: support syncthing gui and api over unix sockets
+Date: Sun, 17 Sep 2023 01:33:41 +0000
+Message-ID: <247343.r1630028798@nixpkgs.nixlore.dev>
+In-Reply-To: <247343@nixpkgs.nixlore.dev>
+References: <247343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247433#issuecomment-1712996007
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247343#pullrequestreview-1630028798
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh, I'm able to resolve a lock for 1.0.2, but not for the master branch. Neither with node 18 nor 20. Any older node in nixpkgs is marked vulnerable.
+The implementation is a bit indirect. `curlAddress` relies on the precise context in which its used later in the module. It could break if someone made a seemingly innocuous change, e.g. quoting the address in the `curl` command.
 
-Their CI, which last ran four months ago, used node 14 and managed to install the deps.
-
-I don't think I can merge a lock which only applies to an old version tag...
+You could improve this by creating a function to generate the curl arguments for a call to a given API path.
