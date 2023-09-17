@@ -1,40 +1,32 @@
-From: "clkamp" <clkamp@users.noreply.github.com>
+From: =?utf-8?q?Christian_L=C3=BCtke_Stetzkamp?= <christian@lkamp.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fmt: 10.1.0 -> 10.1.1
-Date: Sun, 17 Sep 2023 11:09:43 +0000
-Message-ID: <255646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fmt: 10.1.0 -> 10.1.1
+Date: Sun, 17 Sep 2023 11:09:44 +0000
+Message-ID: <255646.patch.093b9608ce05@nixpkgs.nixlore.dev>
+In-Reply-To: <255646@nixpkgs.nixlore.dev>
+References: <255646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255646/commits/093b9608ce050113ec071e0494a87350c25de85f
 X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@jeroendehaas
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255646
-base-commit: 5148520bfab61f99fd25fb9ff7bfbb50dad3c9db
+ pkgs/development/libraries/fmt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/fmt/default.nix b/pkgs/development/libraries/fmt/default.nix
+index 0796febe4ae1..e2677bdea25d 100644
+--- a/pkgs/development/libraries/fmt/default.nix
++++ b/pkgs/development/libraries/fmt/default.nix
+@@ -67,7 +67,7 @@ in
+   };
+ 
+   fmt_10 = generic {
+-    version = "10.1.0";
+-    sha256 = "sha256-t/Mcl3n2dj8UEnptQh4YgpvWrxSYN3iGPZ3LKwzlPAg=";
++    version = "10.1.1";
++    sha256 = "sha256-H9+1lEaHM12nzXSmo9m8S6527t+97e6necayyjCPm1A=";
+   };
+ }
