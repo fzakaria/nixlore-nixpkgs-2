@@ -1,36 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dominiktr" <dominiktr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twitterBootstrap: 5.3.1 -> 5.3.2
-Date: Sun, 17 Sep 2023 10:36:48 +0000
-Message-ID: <255642.patch.6dff71c2110f@nixpkgs.nixlore.dev>
-In-Reply-To: <255642@nixpkgs.nixlore.dev>
-References: <255642@nixpkgs.nixlore.dev>
+Subject: Secure Boot support
+Date: Sun, 17 Sep 2023 10:47:49 +0000
+Message-ID: <255643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255642/commits/6dff71c2110f9b178e1287761712876f0822739e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255643
+X-GitHub-Login: dominiktr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/twitter-bootstrap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm unable to run an installer due to the lack of Secure Boot support. I'm aware of post-installation workarounds; however, I use Windows 11 with BitLocker enabled. Therefore, I would prefer not to turn off Secure Boot at all.
 
-diff --git a/pkgs/development/web/twitter-bootstrap/default.nix b/pkgs/development/web/twitter-bootstrap/default.nix
-index aad89980645d..86b35decf676 100644
---- a/pkgs/development/web/twitter-bootstrap/default.nix
-+++ b/pkgs/development/web/twitter-bootstrap/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bootstrap";
--  version = "5.3.1";
-+  version = "5.3.2";
- 
-   src = fetchurl {
-     url = "https://github.com/twbs/bootstrap/releases/download/v${finalAttrs.version}/bootstrap-${finalAttrs.version}-dist.zip";
--    hash = "sha256-SfxkgJujf07f2vq0ViDhjGgRDCeg32L0RKDHHTWBp6Q=";
-+    hash = "sha256-hUlReGqLkaBeQ9DyIATFyddhdeFv1vUNeTnnsBhMPgk=";
-   };
- 
-   nativeBuildInputs = [ unzip ];
+Are there plans to officially implement Secure Boot in the installer? If so, when can I expect it?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/255643
