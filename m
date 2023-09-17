@@ -1,82 +1,46 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.simple-websocket: init at 0.9.0
-Date: Sun, 17 Sep 2023 19:09:55 +0000
-Message-ID: <255732.patch.f073c3b584aa@nixpkgs.nixlore.dev>
-In-Reply-To: <255732@nixpkgs.nixlore.dev>
-References: <255732@nixpkgs.nixlore.dev>
+Subject: tensorflow: inappropriate dependency on keras
+Date: Sun, 17 Sep 2023 19:10:52 +0000
+Message-ID: <255733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255732/commits/f073c3b584aa5e7df4a2963cd3ed12784e6b1b6b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255733
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../simple-websocket/default.nix              | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/simple-websocket/default.nix
+### Describe the bug
+`tensorflow` currently depends on `keras`. However, the current `keras` codebase expects `tensorflow` to be installed in order to build the TF API (see https://github.com/keras-team/keras/blob/master/BUILD#L95 and https://github.com/keras-team/keras/blob/master/keras/api/generator_wrapper.py#L17). Therefore, attempts to build `keras` from source would lead to a circular dependency.
 
-diff --git a/pkgs/development/python-modules/simple-websocket/default.nix b/pkgs/development/python-modules/simple-websocket/default.nix
-new file mode 100644
-index 000000000000..a72bf1591a81
---- /dev/null
-+++ b/pkgs/development/python-modules/simple-websocket/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
-+, setuptools
-+, wheel
-+, wsproto
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "simple-websocket";
-+  version = "0.9.0";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "miguelgrinberg";
-+    repo = "simple-websocket";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-pGPHS3MbDZgXBOtsZ87ULlkGdHHfaOSDLTNN4l5wKhE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+    wheel
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    wsproto
-+  ];
-+
-+  pythonImportsCheck = [
-+    "simple_websocket"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Simple WebSocket server and client for Python";
-+    homepage = "https://github.com/miguelgrinberg/simple-websocket";
-+    changelog = "https://github.com/miguelgrinberg/simple-websocket/blob/${version}/CHANGES.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4cf1f0a21474..9f3f69bebae9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11888,6 +11888,8 @@ self: super: with self; {
- 
-   simple-salesforce = callPackage ../development/python-modules/simple-salesforce { };
- 
-+  simple-websocket = callPackage ../development/python-modules/simple-websocket { };
-+
-   simple-websocket-server = callPackage ../development/python-modules/simple-websocket-server { };
- 
-   simplisafe-python = callPackage ../development/python-modules/simplisafe-python { };
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Setup a fresh `nix` system
+2. Run `nix-build --dry-run -A python310Packages.tensorflow`
+3. See `keras` among the dependencies
+
+### Expected behavior
+`keras` is not among the (direct or transitive) dependencies.
+
+### Additional context
+I'm not sure why there is the `keras` dependency at all. But `pkgs/development/python-modules/tensorflow/default.nix` currently implements a short test using `keras`. If this is the only reason, I would suggest to remove that test, and to re-add it in the `keras` package and/or to write another test that doesn't need `keras`.
+
+### Notify maintainers
+
+@abbradar 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.0-83-generic, Ubuntu, 22.04.3 LTS (Jammy Jellyfish), nobuild`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.6.0`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/root/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/255733
