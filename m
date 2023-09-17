@@ -1,46 +1,86 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [backport 23.05] matrix-appservice-discord: 3.1.1 -> 4.0.0
-Date: Sun, 17 Sep 2023 13:23:17 +0000
-Message-ID: <255677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-appservice-discord: 3.1.1 -> 4.0.0
+Date: Sun, 17 Sep 2023 13:23:18 +0000
+Message-ID: <255677.patch.aca6b805e26e@nixpkgs.nixlore.dev>
+In-Reply-To: <255677@nixpkgs.nixlore.dev>
+References: <255677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255677/commits/aca6b805e26ec2eed99ef2b6873850f4fb820ed7
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Backport of:
-https://github.com/NixOS/nixpkgs/pull/255431#issuecomment-1722250054
-
 This release contains compatibility fixes for Synapse 1.90.0+ and
 NodeJS 20.
 
 (cherry picked from commit d1e79831b1a133e633745b9e824ebda7b11c02e5)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255677
-base-commit: 5d017a8822e0907fb96f7700a319f9fe2434de02
+ .../matrix-appservice-discord/package.json       | 16 ++++++++--------
+ pkgs/servers/matrix-appservice-discord/pin.json  |  6 +++---
+ 2 files changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/servers/matrix-appservice-discord/package.json b/pkgs/servers/matrix-appservice-discord/package.json
+index d382f29c686a..f2ea8a3d924d 100644
+--- a/pkgs/servers/matrix-appservice-discord/package.json
++++ b/pkgs/servers/matrix-appservice-discord/package.json
+@@ -1,11 +1,11 @@
+ {
+   "name": "matrix-appservice-discord",
+-  "version": "3.1.1",
++  "version": "4.0.0",
+   "description": "A bridge between Matrix and Discord",
+   "main": "discordas.js",
+   "engines": {
+     "npm": "please-use-yarn",
+-    "node": ">=16 <=18"
++    "node": ">=18 <=20"
+   },
+   "scripts": {
+     "test": "mocha -r ts-node/register test/config.ts test/test_*.ts test/**/test_*.ts",
+@@ -13,8 +13,8 @@
+     "coverage": "tsc && nyc mocha build/test/config.js build/test",
+     "build": "tsc",
+     "postinstall": "yarn build",
+-    "start": "yarn build && node ./build/src/discordas.js -c config.yaml",
+-    "debug": "yarn build && node --inspect ./build/src/discordas.js -c config.yaml",
++    "start": "node ./build/src/discordas.js",
++    "debug": "node --inspect ./build/src/discordas.js",
+     "addbot": "node ./build/tools/addbot.js",
+     "adminme": "node ./build/tools/adminme.js",
+     "usertool": "node ./build/tools/userClientTools.js",
+@@ -40,16 +40,16 @@
+   },
+   "homepage": "https://github.com/Half-Shot/matrix-appservice-discord#readme",
+   "dependencies": {
+-    "@mx-puppet/matrix-discord-parser": "0.1.10",
+-    "better-discord.js": "github:matrix-org/better-discord.js#5024781db755259e88abe915630b7d5b3ba5f48f",
+-    "better-sqlite3": "^7.1.0",
++    "@mx-puppet/better-discord.js": "^12.5.1",
++    "@mx-puppet/matrix-discord-parser": "^0.1.10",
++    "better-sqlite3": "^8.6.0",
+     "command-line-args": "^5.1.1",
+     "command-line-usage": "^6.1.0",
+     "escape-html": "^1.0.3",
+     "escape-string-regexp": "^4.0.0",
+     "js-yaml": "^3.14.0",
+     "marked": "^1.2.2",
+-    "matrix-appservice-bridge": "^5.0.0",
++    "matrix-appservice-bridge": "^9.0.1",
+     "mime": "^2.4.6",
+     "p-queue": "^6.4.0",
+     "pg-promise": "^10.5.6",
+diff --git a/pkgs/servers/matrix-appservice-discord/pin.json b/pkgs/servers/matrix-appservice-discord/pin.json
+index 57b7ffd28a2c..95135ec18ec4 100644
+--- a/pkgs/servers/matrix-appservice-discord/pin.json
++++ b/pkgs/servers/matrix-appservice-discord/pin.json
+@@ -1,5 +1,5 @@
+ {
+-  "version": "3.1.1",
+-  "srcSha256": "g681w7RD96/xKP+WnIyY4bcVHVQhysgDPZo4TgCRiuY=",
+-  "yarnSha256": "0cm9yprj0ajmrdpap3p2lx3xrrkar6gghlxnj9127ks6p5c1ji3r"
++  "version": "4.0.0",
++  "srcSha256": "UyRMMbnX4aJVv8oQfgn/rkZT1cRATtcgFj4fXszDKqo=",
++  "yarnSha256": "11zw1nkvsplnsiddyi1nb9zgdxn1mkh24nlcvaa69rpsjns9rj5k"
+ }
