@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.dnfile: 0.13.0 -> 0.14.1
-Date: Sun, 17 Sep 2023 08:04:55 +0000
-Message-ID: <255612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.dnfile: 0.13.0 -> 0.14.1
+Date: Sun, 17 Sep 2023 08:04:56 +0000
+Message-ID: <255612.patch.d0d198f0be8e@nixpkgs.nixlore.dev>
+In-Reply-To: <255612@nixpkgs.nixlore.dev>
+References: <255612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255612/commits/d0d198f0be8e0a2e3b030531fb3db941b6ce93d0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,48 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/malwarefrank/dnfile/compare/refs/tags/v0.13.0...v0.14.1
 
 Changelog: https://github.com/malwarefrank/dnfile/blob/v0.14.1/HISTORY.rst
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255612
-base-commit: 204057ee53cf3616864e5a5cc0e4fa73abc5f2a6
+ .../python-modules/dnfile/default.nix          | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dnfile/default.nix b/pkgs/development/python-modules/dnfile/default.nix
+index 0f589b7d95ac..232927aace70 100644
+--- a/pkgs/development/python-modules/dnfile/default.nix
++++ b/pkgs/development/python-modules/dnfile/default.nix
+@@ -4,27 +4,27 @@
+ , pefile
+ , pytestCheckHook
+ , pythonOlder
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "dnfile";
+-  version = "0.13.0";
+-  format = "setuptools";
++  version = "0.14.1";
++  format = "pyproject";
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "malwarefrank";
+-    repo = pname;
++    repo = "dnfile";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-TH30gEoxXkaDac6hJsGQFWzwDeqzdZ19HK8i/3Dlh8k=";
++    hash = "sha256-5xkoG7c9Piwrv+9qour7MZ+rabdngtd05b0T+AU8tSo=";
+     fetchSubmodules = true;
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "pytest-runner" ""
+-  '';
++  nativeBuildInputs = [
++    setuptools
++  ];
+ 
+   propagatedBuildInputs = [
+     pefile
