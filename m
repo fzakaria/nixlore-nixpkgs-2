@@ -1,38 +1,104 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.garminconnect: 0.1.55 -> 0.2.4
-Date: Sun, 17 Sep 2023 11:22:01 +0000
-Message-ID: <255649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.garth: init at 0.4.25
+Date: Sun, 17 Sep 2023 11:22:02 +0000
+Message-ID: <255649.patch.30e1bb0d4d54@nixpkgs.nixlore.dev>
+In-Reply-To: <255649@nixpkgs.nixlore.dev>
+References: <255649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255649/commits/30e1bb0d4d5445f6d0ca5c4a3abc23afee3aed6a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255649
-base-commit: 5148520bfab61f99fd25fb9ff7bfbb50dad3c9db
+ .../python-modules/garth/default.nix          | 65 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/garth/default.nix
+
+diff --git a/pkgs/development/python-modules/garth/default.nix b/pkgs/development/python-modules/garth/default.nix
+new file mode 100644
+index 000000000000..1ffdff5c7edd
+--- /dev/null
++++ b/pkgs/development/python-modules/garth/default.nix
+@@ -0,0 +1,65 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pdm-backend
++, pydantic
++, pytest-vcr
++, pytestCheckHook
++, pythonOlder
++, requests
++, requests-oauthlib
++}:
++
++buildPythonPackage rec {
++  pname = "garth";
++  version = "0.4.25";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-n+vy9MCSBvxFOcD/jk2oPSa/bzf550mk+dZYSVa0rm0=";
++  };
++
++  nativeBuildInputs = [
++    pdm-backend
++  ];
++
++  propagatedBuildInputs = [
++    pydantic
++    requests
++    requests-oauthlib
++  ];
++
++  nativeCheckInputs = [
++    pytest-vcr
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "garth"
++  ];
++
++  disabledTests = [
++    # Tests require network access
++    "test_client_request"
++    "test_connectapi"
++    "test_daily"
++    "test_download"
++    "test_exchange"
++    "test_hrv_data_get"
++    "test_login"
++    "test_refresh_oauth2_token"
++    "test_sleep_data"
++    "test_username"
++    "test_weekly"
++  ];
++
++  meta = with lib; {
++    description = "Garmin SSO auth and connect client";
++    homepage = "https://github.com/matin/garth";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4cf1f0a21474..f4c26a2ecce1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4191,6 +4191,8 @@ self: super: with self; {
+ 
+   garminconnect = callPackage ../development/python-modules/garminconnect { };
+ 
++  garth = callPackage ../development/python-modules/garth { };
++
+   gassist-text = callPackage ../development/python-modules/gassist-text { };
+ 
+   gast = callPackage ../development/python-modules/gast { };
