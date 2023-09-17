@@ -1,15 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox wrapper: fix merging of policies files
-Date: Sat, 16 Sep 2023 23:26:36 +0000
-Message-ID: <253440.c1722339801@nixpkgs.nixlore.dev>
-In-Reply-To: <253440@nixpkgs.nixlore.dev>
-References: <253440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve: 18.1.4 -> 18.5.1
+Date: Sun, 17 Sep 2023 02:01:44 +0000
+Message-ID: <253231.r1630030454@nixpkgs.nixlore.dev>
+In-Reply-To: <253231@nixpkgs.nixlore.dev>
+References: <253231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253440#issuecomment-1722339801
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253231#pullrequestreview-1630030454
+X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping
+Approved.
+
+LGTM! Works as expected on new version
+
+Reviewed-by: jshcmpbll <jshcmpbll@users.noreply.github.com>
