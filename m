@@ -1,62 +1,42 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] katriawm: 23.06 -> 23.08
-Date: Sun, 17 Sep 2023 00:03:35 +0000
-Message-ID: <255558.patch.dc316f0dea68@nixpkgs.nixlore.dev>
-In-Reply-To: <255558@nixpkgs.nixlore.dev>
-References: <255558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sic-image-cli: 0.22.3 -> 0.22.4
+Date: Sun, 17 Sep 2023 00:05:15 +0000
+Message-ID: <255559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255558/commits/dc316f0dea68e6a39f29ff67d2d478de2659df93
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255559
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/katriawm/package.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+Diff: https://github.com/foresterre/sic/compare/v0.22.3...v0.22.4
 
-diff --git a/pkgs/by-name/ka/katriawm/package.nix b/pkgs/by-name/ka/katriawm/package.nix
-index 74bd269285c2..aef32a4d380c 100644
---- a/pkgs/by-name/ka/katriawm/package.nix
-+++ b/pkgs/by-name/ka/katriawm/package.nix
-@@ -9,14 +9,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "katriawm";
--  version = "23.06";
-+  version = "23.08";
- 
-   src = fetchzip {
--    name = finalAttrs.pname + "-" + finalAttrs.version;
-     url = "https://www.uninformativ.de/git/katriawm/archives/katriawm-v${finalAttrs.version}.tar.gz";
--    hash = "sha256-4vdBX5biakoxiOyz7DPNgkLxlzi27kZ9rC20g+pn3N4=";
-+    hash = "sha256-IWviLboZz421/Amz/QG4o8jYaG8Y/l5PvmvXfK5nzJE=";
-   };
- 
-+  sourceRoot = "${finalAttrs.src.name}/src";
-+
-   nativeBuildInputs = [
-     pkg-config
-   ];
-@@ -27,9 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
-     libXrandr
-   ];
- 
--  preBuild = ''
--    cd src
--  '';
-+  outputs = [ "out" "man" ];
-+
-+  strictDeps = true;
- 
-   installFlags = [ "prefix=$(out)" ];
- 
-@@ -37,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://www.uninformativ.de/git/katriawm/file/README.html";
-     description = "A non-reparenting, dynamic window manager with decorations";
-     license = lib.licenses.mit;
-+    mainProgram = "katriawm";
-     maintainers = [ lib.maintainers.AndersonTorres ];
-     inherit (libX11.meta) platforms;
-   };
+Changelog: https://github.com/foresterre/sic/blob/v0.22.4/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255559
+base-commit: 22910e85d3109b998afeb3f8d3aa454a70930854
