@@ -1,15 +1,15 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeBinaryWrapper: protect wildcards in flags
-Date: Sun, 17 Sep 2023 01:19:32 +0000
-Message-ID: <255208.c1722360290@nixpkgs.nixlore.dev>
-In-Reply-To: <255208@nixpkgs.nixlore.dev>
-References: <255208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 1.4.11 -> 1.4.13
+Date: Sun, 17 Sep 2023 01:40:06 +0000
+Message-ID: <255434.merged.1694914806@nixpkgs.nixlore.dev>
+In-Reply-To: <255434@nixpkgs.nixlore.dev>
+References: <255434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255208#issuecomment-1722360290
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255434
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should this be a staging PR? I've never done one of those; based on the number of rebuilds OfBorg reports it seems like probably yes? But also this is not really a package and I don't know if staging is for changes like this.
+Merged into master as 59e3ceebffcaaea038062d5365fc64e0dd39da4f.
