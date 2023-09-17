@@ -1,22 +1,15 @@
-From: "jsoo1" <jsoo1@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper.sh, ld-wrapper.sh: unexpand @files
-Date: Sun, 17 Sep 2023 15:06:57 +0000
-Message-ID: <255496.rc1328105307@nixpkgs.nixlore.dev>
-In-Reply-To: <255496.rc1328100834@nixpkgs.nixlore.dev>
-References: <255496@nixpkgs.nixlore.dev> <255496.rc1328100834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {nickel,nls}: 1.1.1 -> 1.2.1
+Date: Sun, 17 Sep 2023 15:14:03 +0000
+Message-ID: <255266.merged.1694963643@nixpkgs.nixlore.dev>
+In-Reply-To: <255266@nixpkgs.nixlore.dev>
+References: <255266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255496#discussion_r1328105307
-X-GitHub-Login: jsoo1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255266
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/wrapper-common/utils.bash b/pkgs/build-support/wrapper-common/utils.bash
-> @@ -123,6 +123,7 @@ expandResponseParams() {
->      local arg
->      for arg in "$@"; do
->          if [[ "$arg" == @* ]]; then
-> +            export NIX_RESPONSE_FILE_EXPANDED=1
-
-Or the variables could be unified under `NIX_USE_RESPONSE_FILE`?
+Merged into master as 8144a83583ec19d0c53eeffd7e00ed85682375ce.
