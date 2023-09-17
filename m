@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/swraid: only warn if swraid was explicitly enabled
-Date: Sun, 17 Sep 2023 13:29:37 +0000
-Message-ID: <255426.c1722477877@nixpkgs.nixlore.dev>
-In-Reply-To: <255426@nixpkgs.nixlore.dev>
-References: <255426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] update osmocon gsm suite
+Date: Sun, 17 Sep 2023 13:36:01 +0000
+Message-ID: <255554.merged.1694957761@nixpkgs.nixlore.dev>
+In-Reply-To: <255554@nixpkgs.nixlore.dev>
+References: <255554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255426#issuecomment-1722477877
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255554
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good catch, thanks!
+Merged into master as ead030cc6e5ab9305d1f2bf6cba573863cbb8ff0.
