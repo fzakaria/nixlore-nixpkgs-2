@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "evalexpr" <evalexpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.garminconnect: 0.1.55 -> 0.2.4
-Date: Sun, 17 Sep 2023 12:31:22 +0000
-Message-ID: <255649.merged.1694953882@nixpkgs.nixlore.dev>
-In-Reply-To: <255649@nixpkgs.nixlore.dev>
-References: <255649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] altair: 5.2.1 -> 5.2.2
+Date: Sun, 17 Sep 2023 12:31:35 +0000
+Message-ID: <255659.r1630077208@nixpkgs.nixlore.dev>
+In-Reply-To: <255659@nixpkgs.nixlore.dev>
+References: <255659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255649
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255659#pullrequestreview-1630077208
+X-GitHub-Login: evalexpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cfd4f1bca84ce8546913b9f6333c1cf40bed4a2.
+Approved.
+
+Reviewed-by: evalexpr <evalexpr@users.noreply.github.com>
