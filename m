@@ -1,27 +1,46 @@
-From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrpc: init at 3.2.0
-Date: Sun, 17 Sep 2023 18:36:04 +0000
-Message-ID: <255574.rc1328128647@nixpkgs.nixlore.dev>
-In-Reply-To: <255574.rc1328041816@nixpkgs.nixlore.dev>
-References: <255574@nixpkgs.nixlore.dev> <255574.rc1328041816@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_one=5Fgadget:_1.7.2_=E2=86=92_1.8.1?=
+Date: Sun, 17 Sep 2023 18:37:13 +0000
+Message-ID: <255730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255574#discussion_r1328128647
-X-GitHub-Login: Anomalocaridid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255730
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/arrpc/default.nix b/pkgs/applications/networking/instant-messengers/arrpc/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  buildPhase = ''
-> +    runHook preBuildPhase
-> +    mkdir -p $out/bin
-> +
-> +    cat <<-EOF > $out/bin/arrpc
-> +      #!${runtimeShell}
-> +      ${nodejs}/bin/node $out/lib/node_modules/arrpc/src
-> +    EOF
+## Description of changes
+Update one_gadget and wrap to include binutils. This fixes #255628.
 
-Okay. In that case, I will keep the patch and the current version.
+There is no changelog, but looking through the commits it seems to be internal changes, dependency updates, and support for newer libc builds.
+
+## Things done
+
+* Ran the updateScript to update to the newest version
+* Wrap one_gadget with binutils, so that no other packages are required
+
+I should have wrapped the program since the beginning but had not noticed because I had binutils in my systemPackages at the time.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255730
+base-commit: 90b8bd9024e144cb11e085b20e9ba86f57ba2879
