@@ -1,39 +1,45 @@
 From: "skykanin" <3789764+skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] singeli: unstable-2023-04-27 -> unstable-2023-09-12
-Date: Sun, 17 Sep 2023 11:24:26 +0000
-Message-ID: <255650.patch.2ed30f1d354a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cbqn: 0.3.0 -> 0.4.0
+Date: Sun, 17 Sep 2023 11:24:27 +0000
+Message-ID: <255650.patch.5025e477b95c@nixpkgs.nixlore.dev>
 In-Reply-To: <255650@nixpkgs.nixlore.dev>
 References: <255650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255650/commits/2ed30f1d354af7a3ccbc24f2a7f2fc16bd757321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255650/commits/5025e477b95cafbc3e272ab06493c3bb6c57642d
 X-GitHub-Login: skykanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/bqn/cbqn/singeli.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/interpreters/bqn/cbqn/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/bqn/cbqn/singeli.nix b/pkgs/development/interpreters/bqn/cbqn/singeli.nix
-index fafbc875a795..af7eeb89a0e9 100644
---- a/pkgs/development/interpreters/bqn/cbqn/singeli.nix
-+++ b/pkgs/development/interpreters/bqn/cbqn/singeli.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/interpreters/bqn/cbqn/default.nix b/pkgs/development/interpreters/bqn/cbqn/default.nix
+index bcc58315ebb6..33e964ddeedb 100644
+--- a/pkgs/development/interpreters/bqn/cbqn/default.nix
++++ b/pkgs/development/interpreters/bqn/cbqn/default.nix
+@@ -23,13 +23,13 @@ assert genBytecode -> ((bqn-path != null) && (mbqn-source != null));
  
- stdenvNoCC.mkDerivation {
-   pname = "singeli";
--  version = "unstable-2023-04-27";
-+  version = "unstable-2023-09-12";
+ stdenv.mkDerivation rec {
+   pname = "cbqn" + lib.optionalString (!genBytecode) "-standalone";
+-  version = "0.3.0";
++  version = "0.4.0";
  
    src = fetchFromGitHub {
-     owner = "mlochbaum";
-     repo = "Singeli";
--    rev = "853ab1a06ae8d8603f228d8e784fa319cc401459";
--    hash = "sha256-X/NnufvakihJAE9H7geuuDS7Tv9l7tgLKdRgXC4ZX4A=";
-+    rev = "49a6a90d83992171a2db749e9f7fd400ec65ef2c";
-+    hash = "sha256-9Dc6yrrXV6P9s1uwGlXB+ZBquOLejWe41k0TSpJGDgE=";
+     owner = "dzaima";
+     repo = "CBQN";
+     rev = "v${version}";
+-    hash = "sha256-LoxwNxuadbYJgIkr1+bZoErTc9WllN2siAsKnxoom3Y=";
++    hash = "sha256-jS60phZMrpGa+GVzZSGZwVVtW9RBp/oHRIYP/pXRU2I=";
    };
  
-   dontConfigure = true;
+   nativeBuildInputs = [
+@@ -127,5 +127,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ AndersonTorres sternenseemann synthetica shnarazk detegr ];
+     platforms = platforms.all;
++    mainProgram = "cbqn";
+   };
+ }
