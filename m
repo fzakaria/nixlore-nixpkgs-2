@@ -1,46 +1,84 @@
 From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] nixos/dolphin: init
-Date: Sun, 17 Sep 2023 13:08:21 +0000
-Message-ID: <255675@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] nixos/dolphin: init
+Date: Sun, 17 Sep 2023 13:08:22 +0000
+Message-ID: <255675.patch.d54190feb2bc@nixpkgs.nixlore.dev>
+In-Reply-To: <255675@nixpkgs.nixlore.dev>
+References: <255675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255675/commits/d54190feb2bcc3afa00aa779a6744876685a8ff3
 X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add a convenient option to install Dolphin in other desktop environment. In my case that's Hyprland and (previously) Sway.
-
-When only the `dolphin` package is installed, it has broken theme, and hamburger button->Show Panels->Terminal will tell you it actually needs `konsole` package despite there is nothing in the UI to show this feature is broken. It is subpar compared to how dolphin is presented in a normal KDE install, and makes adapting it in other desktop environment difficult, since there is no documentation for it.
-
-The included options are picked from my personal [`nixos-config`](https://github.com/MakiseKurisu/nixos-config/blob/main/modules/desktop.nix), and is tested with this patch:
-
-[dolphin.patch.zip](https://github.com/NixOS/nixpkgs/files/12642882/dolphin.patch.zip)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255675
-base-commit: 079d3ab954099e12f247ac0f1be0169126964866
+ nixos/modules/module-list.nix      |  1 +
+ nixos/modules/programs/dolphin.nix | 46 ++++++++++++++++++++++++++++++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 nixos/modules/programs/dolphin.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index d9e95b8207f2..04519772e3b4 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -168,6 +168,7 @@
+   ./programs/digitalbitbox/default.nix
+   ./programs/direnv.nix
+   ./programs/dmrconfig.nix
++  ./programs/dolphin.nix
+   ./programs/droidcam.nix
+   ./programs/dublin-traceroute.nix
+   ./programs/ecryptfs.nix
+diff --git a/nixos/modules/programs/dolphin.nix b/nixos/modules/programs/dolphin.nix
+new file mode 100644
+index 000000000000..cd0f51595cbb
+--- /dev/null
++++ b/nixos/modules/programs/dolphin.nix
+@@ -0,0 +1,46 @@
++{ config, pkgs, lib, ... }:
++
++with lib;
++
++{
++  meta.maintainers = with maintainers; [ MakiseKurisu ];
++
++  # interface
++  options.programs.dolphin = {
++    enable = mkEnableOption (mdDoc ''
++      Dolphin, the KDE file manager.
++
++      This option will install additional depencencies to mimic the experience
++      of Dolphin in a normal KDE Plasma setup
++    '');
++  };
++
++  # implementation
++  config = mkIf config.programs.dolphin.enable {
++
++    environment = {
++
++      # This is needed to have Konsole colorscheme files available in Dolphin
++      pathsToLink = [
++        "/share/konsole"
++      ];
++
++      # This is needed to select the Breeze theme
++      variables = {
++        QT_STYLE_OVERRIDE = "breeze";
++      };
++
++      systemPackages = with pkgs.libsForQt5; [
++        dolphin
++        konsole # for terminal panel
++        breeze-qt5 # for theme
++        breeze-icons # for icons
++      ];
++    };
++
++    services = {
++      udisks2.enable = true; # for mounting hard drives
++    };
++
++  };
++}
