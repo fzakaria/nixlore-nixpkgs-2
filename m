@@ -1,15 +1,22 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pydata-sphinx-theme: 0.13.3 -> 0.14.0
-Date: Sun, 17 Sep 2023 14:45:50 +0000
-Message-ID: <255297.merged.1694961950@nixpkgs.nixlore.dev>
-In-Reply-To: <255297@nixpkgs.nixlore.dev>
-References: <255297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper.sh, ld-wrapper.sh: unexpand @files
+Date: Sun, 17 Sep 2023 15:06:57 +0000
+Message-ID: <255496.rc1328105307@nixpkgs.nixlore.dev>
+In-Reply-To: <255496.rc1328100834@nixpkgs.nixlore.dev>
+References: <255496@nixpkgs.nixlore.dev> <255496.rc1328100834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255297
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255496#discussion_r1328105307
+X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a88110984d8bb2653ffe2abb57d18eabf3d7284.
+> diff --git a/pkgs/build-support/wrapper-common/utils.bash b/pkgs/build-support/wrapper-common/utils.bash
+> @@ -123,6 +123,7 @@ expandResponseParams() {
+>      local arg
+>      for arg in "$@"; do
+>          if [[ "$arg" == @* ]]; then
+> +            export NIX_RESPONSE_FILE_EXPANDED=1
+
+Or the variables could be unified under `NIX_USE_RESPONSE_FILE`?
