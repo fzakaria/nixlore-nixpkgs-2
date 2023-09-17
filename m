@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] maturin: 1.2.2 -> 1.2.3
-Date: Sun, 17 Sep 2023 12:00:54 +0000
-Message-ID: <255658.patch.db8f2d6e5830@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] re2: 2023-08-01 -> 2023-09-01
+Date: Sun, 17 Sep 2023 12:00:55 +0000
+Message-ID: <255658.patch.57e995b37696@nixpkgs.nixlore.dev>
 In-Reply-To: <255658@nixpkgs.nixlore.dev>
 References: <255658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658/commits/db8f2d6e5830630f9600e7bb9b904c2ad943bb7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658/commits/57e995b37696119a23726c122a1c4928cf214058
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/maturin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/re2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/maturin/default.nix b/pkgs/development/tools/rust/maturin/default.nix
-index 8780b8892fa1..4b66ecfa4674 100644
---- a/pkgs/development/tools/rust/maturin/default.nix
-+++ b/pkgs/development/tools/rust/maturin/default.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/development/libraries/re2/default.nix b/pkgs/development/libraries/re2/default.nix
+index adaef49976a7..c5f74854f77c 100644
+--- a/pkgs/development/libraries/re2/default.nix
++++ b/pkgs/development/libraries/re2/default.nix
+@@ -13,13 +13,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "maturin";
--  version = "1.2.2";
-+  version = "1.2.3";
+ stdenv.mkDerivation rec {
+   pname = "re2";
+-  version = "2023-08-01";
++  version = "2023-09-01";
  
    src = fetchFromGitHub {
-     owner = "PyO3";
-     repo = "maturin";
-     rev = "v${version}";
--    hash = "sha256-uaDTL6dfH+zqjMbLtgLaZRe91mDuyKA0afw+3LFF+1U=";
-+    hash = "sha256-hxtT5cL1PTXkTXGB0nVPhMI8Vlqrk4q2MHW0KGosFwc=";
+     owner = "google";
+     repo = "re2";
+     rev = version;
+-    hash = "sha256-RexwqNR/Izf2Rzu1cvMw+le6C4EmL4CeWCOc+vXUBZQ=";
++    hash = "sha256-dCEkwjIs8ITVUZ4N0+qeGoShGNqKkdvJ88teyGKN6pg=";
    };
  
--  cargoHash = "sha256-DF8O3YrHr0tBStnmnUUUF4QaZcoXYCCweZoEig4etQA=";
-+  cargoHash = "sha256-IZWh/Bp9TdB+flc1PXVkwrIdOr83TFk6X6O5M0FVaO4=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ Security libiconv ];
- 
+   outputs = [ "out" "dev" ];
