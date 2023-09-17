@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pocket-updater-utility: 2.31.0 -> 2.37.0
-Date: Sun, 17 Sep 2023 02:04:04 +0000
-Message-ID: <253899.c1722368651@nixpkgs.nixlore.dev>
-In-Reply-To: <253899@nixpkgs.nixlore.dev>
-References: <253899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/frp: init frp module with a test
+Date: Sun, 17 Sep 2023 06:37:19 +0000
+Message-ID: <253995.merged.1694932639@nixpkgs.nixlore.dev>
+In-Reply-To: <253995@nixpkgs.nixlore.dev>
+References: <253995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253899#issuecomment-1722368651
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253995
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2660
+Merged into master as b53e5a64791d77aef7d8d644b14acc1048cbbf8a.
