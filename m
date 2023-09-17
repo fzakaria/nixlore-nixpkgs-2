@@ -1,41 +1,38 @@
-From: =?utf-8?q?=E7=89=A7=E7=80=AC=E7=B4=85=E8=8E=89=E6=A0=96?= <MakiseKurisu@users.noreply.github.com>
+From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] Apply suggestions from code review
-Date: Sun, 17 Sep 2023 13:08:29 +0000
-Message-ID: <255675.patch.0e624d24d997@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] Allow user to override udisks2 status
+Date: Sun, 17 Sep 2023 13:08:30 +0000
+Message-ID: <255675.patch.f7181d150dc6@nixpkgs.nixlore.dev>
 In-Reply-To: <255675@nixpkgs.nixlore.dev>
 References: <255675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255675/commits/0e624d24d9975fa9f79151c0de5b060e3701895f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255675/commits/f7181d150dc6844f5767c832440f99ad7c07da80
 X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: h7x4 <h7x4@nani.wtf>
 ---
- nixos/modules/programs/dolphin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/programs/dolphin.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
 diff --git a/nixos/modules/programs/dolphin.nix b/nixos/modules/programs/dolphin.nix
-index f32738ce53bc..b4caf65f029d 100644
+index b4caf65f029d..d4a552fd2ed0 100644
 --- a/nixos/modules/programs/dolphin.nix
 +++ b/nixos/modules/programs/dolphin.nix
-@@ -29,7 +29,7 @@ in
-       description = mdDoc ''
-         Set the style for Dolphin.
+@@ -83,14 +83,7 @@ in
+         "/share/konsole"
+       ];
  
--        This option should be used with `stylePackages` together.
-+        This option should be used together with {option}`stylePackages`.
-       '';
-     };
- 
-@@ -48,7 +48,7 @@ in
-       description = mdDoc ''
-         Style packages for Dolphin.
- 
--        This option should be used with `style` together.
-+        This option should be used together with {option}`style`.
-       '';
-     };
- 
+-      systemPackages = [
+-        pkgs.dolphin-stylized
+-        libsForQt5.konsole # for terminal panel
+-      ] ++ cfg.extraPackages
+-      ++ cfg.stylePackages;
+-    };
+-
+     # for mounting hard drives
+-    services.udisks2.enable = true;
++    services.udisks2.enable = lib.mkDefault true;
+   };
+ }
