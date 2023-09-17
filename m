@@ -1,36 +1,32 @@
-From: "Philipp Mildenberger" <philipp@mildenberger.me>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwig-studio5: 5.0.4 -> 5.0.7
-Date: Sun, 17 Sep 2023 11:46:29 +0000
-Message-ID: <255656.patch.771000e5bd98@nixpkgs.nixlore.dev>
-In-Reply-To: <255656@nixpkgs.nixlore.dev>
-References: <255656@nixpkgs.nixlore.dev>
+Subject: feature request: fetchZip: repack option to recompress the output
+Date: Sun, 17 Sep 2023 11:47:43 +0000
+Message-ID: <255657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255656/commits/771000e5bd9835ed5884b0985a9bb32bcd144c89
-X-GitHub-Login: Philipp-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255657
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Some fetched source (such as `kicad.libraries.packages3d.src`) is rather large (~1GB download, ~5.5GB uncompressed).
+Even though the package that uses it may discard or compress a lot of that (down to ~1.6GB total size of `packages3d`),
+the intermediate step of the fetcher can unnecessarily hit Hydra's 3GB output limit.
 
-diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
-index 75aef2b27924..ac58eed5fa89 100644
---- a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
-+++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
-@@ -27,11 +27,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bitwig-studio";
--  version = "5.0.4";
-+  version = "5.0.7";
- 
-   src = fetchurl {
-     url = "https://downloads.bitwig.com/stable/${version}/${pname}-${version}.deb";
--    sha256 = "sha256-IkhUkKO+Ay1WceZNekII6aHLOmgcgGfx0hGo5ldFE5Y=";
-+    sha256 = "sha256-jsHGUAVRUiz9soffW1PvF6UUGzbGhltaKtEW5ynq/Xk=";
-   };
- 
-   nativeBuildInputs = [ dpkg makeWrapper wrapGAppsHook ];
+### Suggested solution(s?)
+Unpacking the fetched archive is still necessary because the fetched archive's hash may not be stable.
+We can however repack it for the `unpackPhase` of a consuming `mkDerivation` to unpack it.
+
+This would break compatibility with `nix-prefetch-url`,
+but may be side-stepped by using [nix-prefetch](https://github.com/msteen/nix-prefetch) which appears to reuse the nixpkgs implementation of each fetcher.
+
+### Notify maintainers
+@Ericson2314  as a code owner of nixpkgs internals
+@oxij as a recent active contributor to fetchZip (which is where i think this feature needs to be implemented)
+@SuperSandro2000 as someone who added a bunch of features to fetchFromGitLab
+none of you are probably the right people, but maybe one of you knows who to ping :)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/255657
