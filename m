@@ -1,73 +1,39 @@
 From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ungoogled-chromium: 116.0.5845.187 -> 117.0.5938.88
-Date: Sun, 17 Sep 2023 14:20:00 +0000
-Message-ID: <255690.patch.e454a67256c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] chromedriver: 115.0.5790.98 -> 117.0.5938.88
+Date: Sun, 17 Sep 2023 14:20:01 +0000
+Message-ID: <255690.patch.31b5569ad5f7@nixpkgs.nixlore.dev>
 In-Reply-To: <255690@nixpkgs.nixlore.dev>
 References: <255690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255690/commits/e454a67256c9e28b7b586287106144c0b5e0178a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255690/commits/31b5569ad5f794ac53907917003ad6504b2761bb
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2023/09/stable-channel-update-for-desktop_12.html
-https://chromereleases.googleblog.com/2023/09/stable-channel-update-for-desktop_15.html
-
-This update includes 11 security fixes.
-
-CVEs:
-CVE-2023-4863 CVE-2023-4900 CVE-2023-4901 CVE-2023-4902 CVE-2023-4903
-CVE-2023-4904 CVE-2023-4905 CVE-2023-4906 CVE-2023-4907 CVE-2023-4908
-CVE-2023-4909
-
-(cherry picked from commit b677e255d9934a9ec9d4056d2f20543e9757daba)
+(cherry picked from commit c62013004e42033c5f11cfff99d3ce5d0d1f09be)
 ---
- .../browsers/chromium/ungoogled-flags.toml       |  1 -
- .../browsers/chromium/upstream-info.nix          | 16 ++++++++--------
- 2 files changed, 8 insertions(+), 9 deletions(-)
+ .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/ungoogled-flags.toml b/pkgs/applications/networking/browsers/chromium/ungoogled-flags.toml
-index 8578089ae41a..76a992fef3d0 100644
---- a/pkgs/applications/networking/browsers/chromium/ungoogled-flags.toml
-+++ b/pkgs/applications/networking/browsers/chromium/ungoogled-flags.toml
-@@ -4,7 +4,6 @@ clang_use_chrome_plugins=false
- disable_fieldtrial_testing_config=true
- enable_hangout_services_extension=false
- enable_mdns=false
--enable_mse_mpeg2ts_stream_parser=true
- enable_nacl=false
- enable_reading_list=false
- enable_remoting=false
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 47dd2990b983..24cbab64e369 100644
+index 24cbab64e369..749a158260a0 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -48,18 +48,18 @@
-   ungoogled-chromium = {
+@@ -27,11 +27,11 @@
+   };
+   stable = {
+     chromedriver = {
+-      sha256_darwin = "1c41cb7zh13ny4xvpwy7703cnjrkmqxd3n8zpja7n6a38mi8mgsk";
++      sha256_darwin = "0phhcqid7wjw923qdi65zql3fid25swwszksgnw3b8fgz67jn955";
+       sha256_darwin_aarch64 =
+-        "1kliszw10jnnlhzi8jrdzjq0r7vfn6ksk1spsh2rfn2hmghccv2d";
+-      sha256_linux = "1797qmb213anvp9lmrkj6wmfdwkdfswmshmk1816zankw5dl883j";
+-      version = "115.0.5790.98";
++        "00fwq8slvjm6c7krgwjd4mxhkkrp23n4icb63qlvi2hy06gfj4l6";
++      sha256_linux = "0ws8ch1j2hzp483vr0acvam1zxmzg9d37x6gqdwiqwgrk6x5pvkh";
++      version = "117.0.5938.88";
+     };
      deps = {
        gn = {
--        rev = "4bd1a77e67958fb7f6739bd4542641646f264e5d";
--        sha256 = "14h9jqspb86sl5lhh6q0kk2rwa9zcak63f8drp7kb3r4dx08vzsw";
-+        rev = "811d332bd90551342c5cbd39e133aa276022d7f8";
-+        sha256 = "0jlg3d31p346na6a3yk0x29pm6b7q03ck423n5n6mi8nv4ybwajq";
-         url = "https://gn.googlesource.com/gn";
--        version = "2023-06-09";
-+        version = "2023-08-01";
-       };
-       ungoogled-patches = {
--        rev = "116.0.5845.187-1";
--        sha256 = "0br5lms6mxg2mg8ix5mkb79bg6wk5f2hn0xy1xc7gk9h3rl58is1";
-+        rev = "117.0.5938.88-1";
-+        sha256 = "1wz15ib56j8c84bgrbf0djk5wli49b1lvaqbg18pdclkp1mqy5w9";
-       };
-     };
--    sha256 = "152lyrw8k36gbmf4fmfny4ajqh0523y5d48yrshbgwn5klmbhaji";
--    sha256bin64 = "118sk39939d52srws2vgs1mfizpikswxh5ihd9x053vzn0aj8cfa";
--    version = "116.0.5845.187";
-+    sha256 = "01n9aqnilsjrbpv5kkx3c6nxs9p5l5lfwxj67hd5s5g4740di4a6";
-+    sha256bin64 = "1dhgagphdzbd19gkc7vpl1hxc9vn0l7sxny346qjlmrwafqlhbgi";
-+    version = "117.0.5938.88";
-   };
- }
