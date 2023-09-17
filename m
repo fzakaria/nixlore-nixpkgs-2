@@ -1,21 +1,36 @@
-From: "dixslyf" <dixslyf@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: trace: warning: mdadm: Neither MAILADDR nor PROGRAM has been set. This will cause the `mdmon` service to crash.
-Date: Sun, 17 Sep 2023 00:27:56 +0000
-Message-ID: <254807.c1722351771@nixpkgs.nixlore.dev>
-In-Reply-To: <254807@nixpkgs.nixlore.dev>
-References: <254807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zitadel: init at 2.37.2; nixos/zitadel: init
+Date: Sun, 17 Sep 2023 02:15:15 +0000
+Message-ID: <254896.rc1328032223@nixpkgs.nixlore.dev>
+In-Reply-To: <254896.patch.d42213db1393@nixpkgs.nixlore.dev>
+References: <254896@nixpkgs.nixlore.dev> <254896.patch.d42213db1393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254807#issuecomment-1722351771
-X-GitHub-Login: dixslyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254896#discussion_r1328032223
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @yu-re-ka I'm still not sure if I understand the new changes well enough: Is `boot.swraid.enable` a compulsory option in the `configuration.nix` file, starting from `23.11`? Because most general users don't want this enabled by default, right? So, naturally, wouldn't it make sense to false as the default value, so as to not use raid, and also avoid the warning?
+> diff --git a/nixos/modules/services/web-apps/zitadel.nix b/nixos/modules/services/web-apps/zitadel.nix
+> @@ -0,0 +1,223 @@
+> [...]
+> +
+> +  settingsFormat = pkgs.formats.yaml { };
+> +in {
+> +  options.services.zitadel =
+> +    let inherit (lib) mdDoc mkEnableOption mkOption mkPackageOptionMD types;
+> +    in {
+> +      enable = mkEnableOption
+> +        (mdDoc "ZITADEL, a user and identity access management platform.");
 
-No, it's not a compulsory option. It's just enabled by default if your `system.stateVersion` is _older_ than `23.11`. If it's `23.11` or higher, then it's disabled by default.
+I believe the `mdDoc` is no longer necessary.  Based on my cursory understanding it was only added as a transitional function and now it's just a synonym for `id`.
 
-The PR that resolves this issue makes it so that the warning only shows if `boot.swraid` was enabled explicitly (and some minimal configuration for `mdadm.conf` is missing).
+```suggestion
+    let inherit (lib) mkEnableOption mkOption mkPackageOptionMD types;
+    in {
+      enable = mkEnableOption
+        "ZITADEL, a user and identity access management platform.";
+```
 
-If your configuration's `boot.swraid` is enabled by default (because your `system.stateVersion` is older than `23.11`), you can explicitly disable it _if_ you are sure that your system doesn't require it.
+Same comment for all of the other `md` utilities (like `mkPackageOptionMD`, which you can now replace with `mkPackageOption`)
