@@ -1,44 +1,40 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.gradio-client: 0.5.0 -> 0.5.1
-Date: Sun, 17 Sep 2023 20:44:54 +0000
-Message-ID: <255751.patch.97889ed42355@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.gradio: 3.43.1 -> 3.44.4
+Date: Sun, 17 Sep 2023 20:44:55 +0000
+Message-ID: <255751.patch.1e3bc0e076e5@nixpkgs.nixlore.dev>
 In-Reply-To: <255751@nixpkgs.nixlore.dev>
 References: <255751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255751/commits/97889ed423553a287addc82f3c24fc1ec0803c78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255751/commits/1e3bc0e076e52cfdfafaff4ee952d4b89086e9b7
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gradio-app/gradio/compare/ba4c6d9e65138c97062d1757d2a588c4fc449daa...51a0a2e5578329d77c507725feb2c9c30b59deb7
 ---
- pkgs/development/python-modules/gradio/client.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/gradio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gradio/client.nix b/pkgs/development/python-modules/gradio/client.nix
-index ce866a67b4cc..cb75ac0d2d33 100644
---- a/pkgs/development/python-modules/gradio/client.nix
-+++ b/pkgs/development/python-modules/gradio/client.nix
-@@ -41,7 +41,7 @@ in
+diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
+index c09b55496bef..79c1d51ecca5 100644
+--- a/pkgs/development/python-modules/gradio/default.nix
++++ b/pkgs/development/python-modules/gradio/default.nix
+@@ -53,7 +53,7 @@
  
  buildPythonPackage rec {
-   pname = "gradio_client";
--  version = "0.5.0";
-+  version = "0.5.1";
+   pname = "gradio";
+-  version = "3.43.1";
++  version = "3.44.4";
    format = "pyproject";
  
-   disabled = pythonOlder "3.8";
-@@ -51,9 +51,9 @@ buildPythonPackage rec {
-     owner = "gradio-app";
-     repo = "gradio";
-     #rev = "refs/tags/v${gradio.version}";
--    rev = "ba4c6d9e65138c97062d1757d2a588c4fc449daa"; # v3.43.1 is not tagged...
-+    rev = "51a0a2e5578329d77c507725feb2c9c30b59deb7"; # v3.44.4 is not tagged...
-     sparseCheckout = [ "client/python" ];
--    hash = "sha256-savka4opyZKSWPeBqc2LZqvwVXLYIZz5dS1OWJSwvHo=";
-+    hash = "sha256-lCr2kL20IeyoHMYg5iJh2HnrSDOFJmJRAVvXUA++aQw=";
+   disabled = pythonOlder "3.7";
+@@ -62,7 +62,7 @@ buildPythonPackage rec {
+   # and has more frequent releases compared to github tags
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-a8eHw8jedrse1dpgup9BL60oXx4wvOk8X5z5DP1DWOs=";
++    hash = "sha256-4JThK9XpkU9QyFY9WWwlQz7bqTLv8nlRikNhP74hlBY=";
    };
-   prePatch = ''
-     cd client/python
+ 
+   # fix packaging.ParserSyntaxError, which can't handle comments
