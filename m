@@ -1,39 +1,36 @@
-From: "Philipp-M" <Philipp-M@users.noreply.github.com>
+From: "Philipp Mildenberger" <philipp@mildenberger.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitwig-studio5: 5.0.4 -> 5.0.7
-Date: Sun, 17 Sep 2023 11:46:28 +0000
-Message-ID: <255656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitwig-studio5: 5.0.4 -> 5.0.7
+Date: Sun, 17 Sep 2023 11:46:29 +0000
+Message-ID: <255656.patch.771000e5bd98@nixpkgs.nixlore.dev>
+In-Reply-To: <255656@nixpkgs.nixlore.dev>
+References: <255656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255656/commits/771000e5bd9835ed5884b0985a9bb32bcd144c89
 X-GitHub-Login: Philipp-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Couldn't wait for the bot to update this package, so I updated it manually
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255656
-base-commit: b4dbea193aec9cf05e63b2a1cb3aa5b23477cb8d
+ pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
+index 75aef2b27924..ac58eed5fa89 100644
+--- a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
++++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
+@@ -27,11 +27,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bitwig-studio";
+-  version = "5.0.4";
++  version = "5.0.7";
+ 
+   src = fetchurl {
+     url = "https://downloads.bitwig.com/stable/${version}/${pname}-${version}.deb";
+-    sha256 = "sha256-IkhUkKO+Ay1WceZNekII6aHLOmgcgGfx0hGo5ldFE5Y=";
++    sha256 = "sha256-jsHGUAVRUiz9soffW1PvF6UUGzbGhltaKtEW5ynq/Xk=";
+   };
+ 
+   nativeBuildInputs = [ dpkg makeWrapper wrapGAppsHook ];
