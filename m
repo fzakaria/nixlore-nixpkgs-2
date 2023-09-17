@@ -1,42 +1,38 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] davinci-resolve: 18.6.2 -> 18.6.3
-Date: Sun, 17 Sep 2023 03:04:13 +0000
-Message-ID: <255577.patch.304b1bd67999@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] davinci-resolve: fix runtime error
+Date: Sun, 17 Sep 2023 03:04:14 +0000
+Message-ID: <255577.patch.f1361c508956@nixpkgs.nixlore.dev>
 In-Reply-To: <255577@nixpkgs.nixlore.dev>
 References: <255577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255577/commits/304b1bd679990e76922162011137b8bd8588305d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255577/commits/f1361c508956058c5c7de49604cca4769bb45a49
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See https://github.com/NixOS/nixpkgs/issues/265476
+
+This is a hack that effectively undoes
+https://github.com/NixOS/nixpkgs/pull/263201 for just this derivation.
+Really we should probably be doing a ton of autoPatchelf or something to
+patch in our libs. Alas, this is “good enough” to un-break for now, I
+think.
 ---
- pkgs/applications/video/davinci-resolve/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/video/davinci-resolve/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
-index bc932b2e604d..c7cd775ea7bf 100644
+index c7cd775ea7bf..82f6f42ac0df 100644
 --- a/pkgs/applications/video/davinci-resolve/default.nix
 +++ b/pkgs/applications/video/davinci-resolve/default.nix
-@@ -31,7 +31,7 @@ let
-   davinci = (
-     stdenv.mkDerivation rec {
-       pname = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
--      version = "18.6.2";
-+      version = "18.6.3";
- 
-       nativeBuildInputs = [
-         (appimage-run.override { buildFHSEnv = buildFHSEnvChroot; } )
-@@ -52,8 +52,8 @@ let
-           outputHashAlgo = "sha256";
-           outputHash =
-             if studioVariant
--            then "sha256-GlaTu52XzIy0gJDMvi9jQjeCMfhtOk8yLwDwspcB6rI="
--            else "sha256-621CqN1XoiMFgfkuE7Vr4hE2QIC4F5A/wUPVaP5cScM=";
-+            then "sha256-OX8PyMhfl0jRdXBNsjlwkCAh8XUNJv8HEbmyAdjIv18="
-+            else "sha256-PNzdVxGgXIHM2vi3ChHx67TQBFlCYBOZCiFkDi/RSu4=";
- 
-           impureEnvVars = lib.fetchers.proxyImpureEnvVars;
- 
+@@ -242,7 +242,7 @@ buildFHSEnv {
+     ''
+     export QT_XKB_CONFIG_ROOT="${xkeyboard_config}/share/X11/xkb"
+     export QT_PLUGIN_PATH="${davinci}/libs/plugins:$QT_PLUGIN_PATH"
+-    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:${davinci}/libs
++    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib:/usr/lib32:${davinci}/libs
+     ${davinci}/bin/resolve
+     ''
+   }";
