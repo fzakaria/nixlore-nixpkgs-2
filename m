@@ -1,31 +1,53 @@
-From: "Emily" <vcs@emily.moe>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] libbsd: enable tests
-Date: Sun, 17 Sep 2023 12:00:36 +0000
-Message-ID: <255658.patch.935c3fe4062f@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] xdg-utils: enable cross compilation
+Date: Sun, 17 Sep 2023 12:00:37 +0000
+Message-ID: <255658.patch.a227fd1fe78e@nixpkgs.nixlore.dev>
 In-Reply-To: <255658@nixpkgs.nixlore.dev>
 References: <255658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658/commits/935c3fe4062fbf52f70b0ddc263f70d1a37c5edb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658/commits/a227fd1fe78ec19e7d823ef808830e86a705fc12
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+native build produces binaries with `#!${bash}/bin/sh` as shebang.
+seems to be a consequence of nixpkgs using bash in the builder, and
+`patchShebangs` sees that. OTOH cross builds would get `#!/bin/sh` because
+the builder's bash isn't eligible as a runtime shebang. i can't say
+which is most "correct" in the context of this tool, but shipping bash
+in `buildInputs` where `patchShebangs` can see it at least gets us *consistency*.
 ---
- pkgs/development/libraries/libbsd/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/X11/xdg-utils/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libbsd/default.nix b/pkgs/development/libraries/libbsd/default.nix
-index 1925d60f960b..5943d697f6f1 100644
---- a/pkgs/development/libraries/libbsd/default.nix
-+++ b/pkgs/development/libraries/libbsd/default.nix
-@@ -26,6 +26,8 @@ stdenv.mkDerivation {
+diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
+index 35557ce447f1..ed8b1363d5f8 100644
+--- a/pkgs/tools/X11/xdg-utils/default.nix
++++ b/pkgs/tools/X11/xdg-utils/default.nix
+@@ -2,6 +2,7 @@
+ , file, libxslt, docbook_xml_dtd_412, docbook_xsl, xmlto
+ , w3m, gnugrep, gnused, coreutils, xset, perlPackages
+ , mimiSupport ? false, gawk
++, bash
+ , glib
+ , withXdgOpenUsePortalPatch ? true }:
  
-   enableParallelBuilding = true;
+@@ -48,6 +49,9 @@ stdenv.mkDerivation rec {
+   # just needed when built from git
+   nativeBuildInputs = [ libxslt docbook_xml_dtd_412 docbook_xsl xmlto w3m ];
  
-+  doCheck = true;
++  # explicitly provide a runtime shell so patchShebangs is consistent across build platforms
++  buildInputs = [ bash ];
 +
-   nativeBuildInputs = [ autoreconfHook ];
-   propagatedBuildInputs = [ libmd ];
- 
+   postInstall = lib.optionalString mimiSupport ''
+     cp ${mimisrc}/xdg-open $out/bin/xdg-open
+   '' + ''
+@@ -83,6 +87,5 @@ stdenv.mkDerivation rec {
+     license = if mimiSupport then licenses.gpl2 else licenses.free;
+     maintainers = [ maintainers.eelco ];
+     platforms = platforms.all;
+-    broken = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
+   };
+ }
