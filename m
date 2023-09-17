@@ -1,57 +1,50 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] sublime-merge: sync with sublime4
-Date: Sun, 17 Sep 2023 09:10:16 +0000
-Message-ID: <255623.patch.ad9071e1fab4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/4]_sublime-merge:_2083_=E2=86=92_2091?=
+Date: Sun, 17 Sep 2023 09:10:17 +0000
+Message-ID: <255623.patch.20c99185beac@nixpkgs.nixlore.dev>
 In-Reply-To: <255623@nixpkgs.nixlore.dev>
 References: <255623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255623/commits/ad9071e1fab46095a46d8db6f01156af4ce984d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255623/commits/20c99185beac6e1d2eb7dd088a62ed4fc92c8c80
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/sublime-merge/common.nix    | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/applications/version-management/sublime-merge/common.nix | 3 ++-
+ .../applications/version-management/sublime-merge/default.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/version-management/sublime-merge/common.nix b/pkgs/applications/version-management/sublime-merge/common.nix
-index 998b1793c187..8d3ae117a61d 100644
+index 8d3ae117a61d..1011b6f550ea 100644
 --- a/pkgs/applications/version-management/sublime-merge/common.nix
 +++ b/pkgs/applications/version-management/sublime-merge/common.nix
-@@ -15,7 +15,15 @@ let
+@@ -8,9 +8,10 @@
+ let
+   pnameBase = "sublime-merge";
+   packageAttribute = "sublime-merge${lib.optionalString dev "-dev"}";
+-  binaries = [ "sublime_merge" "crash_reporter" "git-credential-sublime" "ssh-askpass-sublime" ];
++  binaries = [ "sublime_merge" crashHandlerBinary "git-credential-sublime" "ssh-askpass-sublime" ];
+   primaryBinary = "sublime_merge";
+   primaryBinaryAliases = [ "smerge" ];
++  crashHandlerBinary = if lib.versionAtLeast buildVersion "2086" then "crash_handler" else "crash_reporter";
+   downloadUrl = arch: "https://download.sublimetext.com/sublime_merge_build_${buildVersion}_${arch}.tar.xz";
    versionUrl = "https://www.sublimemerge.com/${if dev then "dev" else "download"}";
    versionFile = builtins.toString ./default.nix;
+diff --git a/pkgs/applications/version-management/sublime-merge/default.nix b/pkgs/applications/version-management/sublime-merge/default.nix
+index 01bd8b3573ff..d443d98683d9 100644
+--- a/pkgs/applications/version-management/sublime-merge/default.nix
++++ b/pkgs/applications/version-management/sublime-merge/default.nix
+@@ -4,8 +4,8 @@ let
+   common = opts: callPackage (import ./common.nix opts);
+ in {
+   sublime-merge = common {
+-    buildVersion = "2083";
+-    x64sha256 = "bWHbP8j228jUDr1XDLRciq7hcET6o6Udr/lLODXRudc=";
++    buildVersion = "2091";
++    x64sha256 = "T5g6gHgl9xGytEOsh3VuB08IrbDvMu24o/1edCGmfd4=";
+   } {};
  
--  libPath = lib.makeLibraryPath [ xorg.libX11 glib gtk3 cairo pango curl ];
-+  neededLibraries = [
-+    xorg.libX11
-+    glib
-+    gtk3
-+    cairo
-+    pango
-+    curl
-+  ];
-+
-   redirects = [ "/usr/bin/pkexec=${pkexecPath}" "/bin/true=${coreutils}/bin/true" ];
- in let
-   binaryPackage = stdenv.mkDerivation rec {
-@@ -35,7 +43,7 @@ in let
-       for binary in ${ builtins.concatStringsSep " " binaries }; do
-         patchelf \
-           --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
--          --set-rpath ${libPath}:${libGL}/lib:${stdenv.cc.cc.lib}/lib${lib.optionalString stdenv.is64bit "64"} \
-+          --set-rpath ${lib.makeLibraryPath neededLibraries}:${libGL}/lib:${stdenv.cc.cc.lib}/lib${lib.optionalString stdenv.is64bit "64"} \
-           $binary
-       done
- 
-@@ -109,7 +117,7 @@ in stdenv.mkDerivation (rec {
-   passthru = {
-     updateScript =
-       let
--        script = writeShellScript "${pnameBase}-update-script" ''
-+        script = writeShellScript "${packageAttribute}-update-script" ''
-           set -o errexit
-           PATH=${lib.makeBinPath [ common-updater-scripts curl gnugrep ]}
- 
+   sublime-merge-dev = common {
