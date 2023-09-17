@@ -1,17 +1,17 @@
-From: "StefanSchroeder" <StefanSchroeder@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] ttfsample: init at 0.3.0
-Date: Thu, 14 Sep 2023 19:50:55 +0000
-Message-ID: <234661.c1720050863@nixpkgs.nixlore.dev>
-In-Reply-To: <234661@nixpkgs.nixlore.dev>
-References: <234661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flat-remix-icon-theme: disable fixup to improve build time
+Date: Sun, 17 Sep 2023 12:30:10 +0000
+Message-ID: <235050.c1722466684@nixpkgs.nixlore.dev>
+In-Reply-To: <235050@nixpkgs.nixlore.dev>
+References: <235050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234661#issuecomment-1720050863
-X-GitHub-Login: StefanSchroeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235050#issuecomment-1722466684
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Adding yourself to the `maintainer-list.nix` should be a separate commit
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
- @proofconstruction I don't know how to do that after the fact. Please advise.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2661
