@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubie: 0.21.2 -> 0.22.0
-Date: Sun, 17 Sep 2023 07:18:44 +0000
-Message-ID: <255599.patch.a12dd07376b7@nixpkgs.nixlore.dev>
-In-Reply-To: <255599@nixpkgs.nixlore.dev>
-References: <255599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ttls: 1.6.1 -> 1.7.0
+Date: Sun, 17 Sep 2023 07:18:52 +0000
+Message-ID: <255564.r1630048862@nixpkgs.nixlore.dev>
+In-Reply-To: <255564@nixpkgs.nixlore.dev>
+References: <255564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255599/commits/a12dd07376b7152ee74181ca5dcbfe8863a291ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255564#pullrequestreview-1630048862
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/kubie/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/kubie/default.nix b/pkgs/development/tools/kubie/default.nix
-index 508c1b4e72a9..5ec6c8abc825 100644
---- a/pkgs/development/tools/kubie/default.nix
-+++ b/pkgs/development/tools/kubie/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "kubie";
--  version = "0.21.2";
-+  version = "0.22.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "sbstp";
-     repo = "kubie";
--    sha256 = "sha256-fkIKb2fcml9E2sSJwhYPrqiThFgpNYh1CampQu8RT4k=";
-+    sha256 = "sha256-gqCCUK9xJJq+phYBXJ8gSwU0jclRP6RgifPt/py1PG0=";
-   };
- 
--  cargoHash = "sha256-zZwSLMuuaQ8Ht6Ux/wrqB/VEHCvBqTQGvg+RSr8+AiQ=";
-+  cargoHash = "sha256-usS3XZLY4SngEdpvpx+Dxywh7HR8uPgTJabXH5iNsuE=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
