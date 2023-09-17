@@ -1,19 +1,30 @@
-From: "Philipp-M" <Philipp-M@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio5: 5.0.4 -> 5.0.7
-Date: Sun, 17 Sep 2023 11:52:53 +0000
-Message-ID: <255656.c1722459808@nixpkgs.nixlore.dev>
-In-Reply-To: <255656@nixpkgs.nixlore.dev>
-References: <255656@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2023-09-17
+Date: Sun, 17 Sep 2023 12:00:27 +0000
+Message-ID: <255658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255656#issuecomment-1722459808
-X-GitHub-Login: Philipp-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 255656` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+##### Helpful links
 
-  1 package built:
+- workflow docs: https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/253854
+- - - 
+##### Mass breakages
+(will be edited based on progress)
 
-- bitwig-studio
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255658
+base-commit: 962321fcc3e6e8f689266ccf46161b2642bdebd7
