@@ -1,23 +1,15 @@
-From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrpc: init at 3.2.0
-Date: Sun, 17 Sep 2023 17:17:31 +0000
-Message-ID: <255574.rc1328119927@nixpkgs.nixlore.dev>
-In-Reply-To: <255574.rc1328118404@nixpkgs.nixlore.dev>
-References: <255574@nixpkgs.nixlore.dev> <255574.rc1328118404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.05] chromium,ungoogled-chromium,chromedriver: 116.0.5845.187/96 -> 117.0.5938.88
+Date: Sun, 17 Sep 2023 17:18:36 +0000
+Message-ID: <255696.merged.1694971116@nixpkgs.nixlore.dev>
+In-Reply-To: <255696@nixpkgs.nixlore.dev>
+References: <255696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255574#discussion_r1328119927
-X-GitHub-Login: Anomalocaridid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255696
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -42338,4 +42338,6 @@ with pkgs;
->    ssl-proxy = callPackage ../tools/networking/ssl-proxy { };
->  
->    code-maat = callPackage ../development/tools/code-maat {};
-> +
-> +  arrpc = callPackage ../by-name/ar/arrpc {};
-
-Done
+Merged into release-23.05 as d6274e5a50df8f3c1c8a617cf98ac0d1ae7a00a8.
