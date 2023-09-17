@@ -1,36 +1,41 @@
-From: "emilylange" <git@emilylange.de>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] chromium: temporarily work around stdenv/patchShebangs.sh bug
-Date: Sun, 17 Sep 2023 14:45:20 +0000
-Message-ID: <255696.patch.95ee3b768c16@nixpkgs.nixlore.dev>
-In-Reply-To: <255696@nixpkgs.nixlore.dev>
-References: <255696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] distrobox: refactor code
+Date: Sun, 17 Sep 2023 14:46:35 +0000
+Message-ID: <255697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255696/commits/95ee3b768c16bd2e9f5c95af0232b45c08f71d6f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255697
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit df39696f6b35b4e21cf15bb65518ee1b5f67ee3d)
----
- pkgs/applications/networking/browsers/chromium/common.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Description of changes
+Refactor code:
+- Use rec-less, overlay-style overridable recursive attributes (as per #119942);
+- Replace sha256 with hash
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index bb44bf54af73..c50f27f46440 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -241,6 +241,12 @@ let
-       # We need the fix for https://bugs.chromium.org/p/chromium/issues/detail?id=1254408:
-       base64 --decode ${clangFormatPython3} > buildtools/linux64/clang-format
- 
-+      # Add final newlines to scripts that do not end with one.
-+      # This is a temporary workaround until https://github.com/NixOS/nixpkgs/pull/255463 (or similar) has been merged,
-+      # as patchShebangs hard-crashes when it encounters files that contain only a shebang and do not end with a final
-+      # newline.
-+      find . -type f -perm -0100 -exec sed -i -e '$a\' {} +
-+
-       patchShebangs .
-       # Link to our own Node.js and Java (required during the build):
-       mkdir -p third_party/node/linux/node-linux-x64/bin
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255697
+base-commit: 6a88110984d8bb2653ffe2abb57d18eabf3d7284
