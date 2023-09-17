@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyswitchbot: 0.39.1 -> 0.40.0
-Date: Sun, 17 Sep 2023 04:22:16 +0000
-Message-ID: <255582.patch.c092d9aa95f2@nixpkgs.nixlore.dev>
-In-Reply-To: <255582@nixpkgs.nixlore.dev>
-References: <255582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solc: 0.8.19 -> 0.8.21
+Date: Sun, 17 Sep 2023 04:23:40 +0000
+Message-ID: <255581.c1722388213@nixpkgs.nixlore.dev>
+In-Reply-To: <255581@nixpkgs.nixlore.dev>
+References: <255581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255582/commits/c092d9aa95f2e4f26938a7a2ab59218320854a0d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255581#issuecomment-1722388213
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyswitchbot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 255581` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pyswitchbot/default.nix b/pkgs/development/python-modules/pyswitchbot/default.nix
-index 5ea2ebb98405..73a7a012c793 100644
---- a/pkgs/development/python-modules/pyswitchbot/default.nix
-+++ b/pkgs/development/python-modules/pyswitchbot/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyswitchbot";
--  version = "0.39.1";
-+  version = "0.40.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "Danielhiversen";
-     repo = "pySwitchbot";
-     rev = "refs/tags/${version}";
--    hash = "sha256-wrn57mluIvUYBXOxw4NTFuq0UuOQwtC/WRWhfQpyRTA=";
-+    hash = "sha256-ST1UwgmlKhnLqr/cIvZRpNEYjxv9URInmkVbi6GA7/c=";
-   };
- 
-   propagatedBuildInputs = [
+  1 package built:
+
+- solc
