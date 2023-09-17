@@ -1,27 +1,21 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] heroic: 2.9.1 -> 2.9.2
-Date: Sun, 17 Sep 2023 08:05:45 +0000
-Message-ID: <255537.rc1328060146@nixpkgs.nixlore.dev>
-In-Reply-To: <255537.rc1328059520@nixpkgs.nixlore.dev>
-References: <255537@nixpkgs.nixlore.dev> <255537.rc1328059520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeBinaryWrapper: protect wildcards in flags
+Date: Sun, 17 Sep 2023 08:22:45 +0000
+Message-ID: <255208.r1630054255@nixpkgs.nixlore.dev>
+In-Reply-To: <255208@nixpkgs.nixlore.dev>
+References: <255208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255537#discussion_r1328060146
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255208#pullrequestreview-1630054255
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/vulkan-helper/default.nix b/pkgs/tools/graphics/vulkan-helper/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    addOpenGLRunpath
-> +  ];
-> +
-> +  postFixup = ''
-> +    patchelf --add-rpath ${vulkan-loader}/lib $out/bin/vulkan-helper
-> +    addOpenGLRunpath $out/bin/vulkan-helper
+Approved.
 
-Fun.
+The makeBinaryWrapper CLI is wrong: it should only take one flag per `--add-flags` argument, so as to allow whitespace. This is different from the makeWrapper CLI, which expects shell expressions so you can always pass quoted strings.
+
+Nevertheless this change is obviously good.
+
+Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
