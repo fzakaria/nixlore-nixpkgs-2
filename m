@@ -1,36 +1,88 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] libmodplug: fix build with clang 16
-Date: Sun, 17 Sep 2023 12:00:57 +0000
-Message-ID: <255658.patch.9db1e83c07dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python3Packages.scipy: support for disabling tests
+Date: Sun, 17 Sep 2023 12:00:58 +0000
+Message-ID: <255658.patch.7fc80bcd4e5b@nixpkgs.nixlore.dev>
 In-Reply-To: <255658@nixpkgs.nixlore.dev>
 References: <255658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658/commits/9db1e83c07dd7006889deb839ceb83e8b0102101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658/commits/7fc80bcd4e5b1a5fb314d08a9a9a054e4ec875bd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove usage of the register storage class, which is not allowed in
-C++17 (the default for clang 16).
----
- pkgs/development/libraries/libmodplug/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Adapt the logic from pytestCheckHook to the custom check phase used by
+scipy.
 
-diff --git a/pkgs/development/libraries/libmodplug/default.nix b/pkgs/development/libraries/libmodplug/default.nix
-index 69c36dc718cb..334dfa9d8015 100644
---- a/pkgs/development/libraries/libmodplug/default.nix
-+++ b/pkgs/development/libraries/libmodplug/default.nix
-@@ -9,6 +9,11 @@ stdenv.mkDerivation rec {
-     sha256 = "1pnri98a603xk47smnxr551svbmgbzcw018mq1k6srbrq6kaaz25";
-   };
+Co-authored-by: Doron Behar <doron.behar@gmail.com>
+---
+ .../python-modules/scipy/default.nix          | 39 +++++++++++++++++--
+ 1 file changed, 36 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
+index e58a165f5cca..79d5a6688bb0 100644
+--- a/pkgs/development/python-modules/scipy/default.nix
++++ b/pkgs/development/python-modules/scipy/default.nix
+@@ -14,7 +14,7 @@
+ , pythran
+ , wheel
+ , nose
+-, pytest
++, pytestCheckHook
+ , pytest-xdist
+ , numpy
+ , pybind11
+@@ -107,7 +107,11 @@ in buildPythonPackage {
  
-+  # Unfortunately, upstream appears inactive and the patches from the fork don’t apply cleanly.
-+  # Modify `src/fastmix.cpp` to remove usage of the register storage class, which is
-+  # not allowed in C++17 and is an error in clang 16.
-+  prePatch = "substituteInPlace src/fastmix.cpp --replace 'register ' ''";
+   __darwinAllowLocalNetworking = true;
+ 
+-  nativeCheckInputs = [ nose pytest pytest-xdist ];
++  nativeCheckInputs = [
++    nose
++    pytestCheckHook
++    pytest-xdist
++  ];
+ 
+   doCheck = !(stdenv.isx86_64 && stdenv.isDarwin);
+ 
+@@ -145,9 +149,38 @@ in buildPythonPackage {
+ 
+   checkPhase = ''
+     runHook preCheck
 +
-   outputs = [ "out" "dev" ];
- 
-   preConfigure = ''
++    # Adapted from pytestCheckHook because scipy uses a custom check phase.
++    # It needs to pass `$args` as a Python list to `scipy.test` rather than as
++    # arguments to pytest on the command-line.
++    args=""
++    if [ -n "$disabledTests" ]; then
++      disabledTestsString=$(_pytestComputeDisabledTestsString "''${disabledTests[@]}")
++      args+="'-k','$disabledTestsString'"
++    fi
++
++    if [ -n "''${disabledTestPaths-}" ]; then
++        eval "disabledTestPaths=($disabledTestPaths)"
++    fi
++
++    for path in ''${disabledTestPaths[@]}; do
++      if [ ! -e "$path" ]; then
++        echo "Disabled tests path \"$path\" does not exist. Aborting"
++        exit 1
++      fi
++      args+="''${args:+,}'--ignore=\"$path\"'"
++    done
++    args+="''${args:+,}$(printf \'%s\', "''${pytestFlagsArray[@]}")"
++    args=''${args%,}
++
+     pushd "$out"
+     export OMP_NUM_THREADS=$(( $NIX_BUILD_CORES / 4 ))
+-    ${python.interpreter} -c "import scipy, sys; sys.exit(scipy.test('fast', verbose=10, parallel=$NIX_BUILD_CORES) != True)"
++    ${python.interpreter} -c "import scipy, sys; sys.exit(scipy.test(
++        'fast',
++        verbose=10,
++        extra_argv=[$args],
++        parallel=$NIX_BUILD_CORES
++    ) != True)"
+     popd
+     runHook postCheck
+   '';
