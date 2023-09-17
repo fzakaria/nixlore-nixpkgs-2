@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcsfuse: 1.0.1 -> 1.1.0
-Date: Sun, 17 Sep 2023 20:34:03 +0000
-Message-ID: <255748.patch.cdaeac035476@nixpkgs.nixlore.dev>
-In-Reply-To: <255748@nixpkgs.nixlore.dev>
-References: <255748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linuxPackages.nvidia_x11_{legacy340,legacy470}: add patches for recent kernels
+Date: Sun, 17 Sep 2023 20:38:38 +0000
+Message-ID: <255749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255748/commits/cdaeac035476696c50b7db9be4bba06e615096f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255749
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/gcsfuse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/filesystems/gcsfuse/default.nix b/pkgs/tools/filesystems/gcsfuse/default.nix
-index 63cfcbf8e687..e9cb2d8912b1 100644
---- a/pkgs/tools/filesystems/gcsfuse/default.nix
-+++ b/pkgs/tools/filesystems/gcsfuse/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "gcsfuse";
--  version = "1.0.1";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "googlecloudplatform";
-     repo = "gcsfuse";
-     rev = "v${version}";
--    hash = "sha256-9RqvEETRwcyK59AIWRgT3YNMu9MYZGD9rr5vyzTn0xg=";
-+    hash = "sha256-fMKFQheFlSwz4ik1tgLheZGkS55LHq3nncOmvgY/TqM=";
-   };
- 
--  vendorHash = "sha256-oTELdPPkKBQFBIRhjns6t3wj84RQhDVOi95seNyeeR0=";
-+  vendorHash = "sha256-bgZgYbQN6Dg4uHp29tazJ9un9fR1o9mYp8R8ZHtAs9Q=";
- 
-   subPackages = [ "." "tools/mount_gcsfuse" ];
- 
+- 340 branch:
+  - update https://github.com/archlinux-jerry/nvidia-340xx patches
+- 470 branch:
+  - add https://gist.github.com/joanbm/2ec3c512a1ac21f5f5c6b3c1a4dbef35 for kernel 6.6
+
+In addition I believe the proprietary driver by itself is not affected by the `symbol_get` changes in the 6.6 kernel, but it only affects their other modules that are supposed to hook into the gpu driver: https://github.com/NVIDIA/gds-nvidia-fs/commit/fe75b1ba88d070ebc0c6f60dd8eb342307bf07e5
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255749
+base-commit: e2dda8236301ee1bf7db6a3cba2fbee8bfcf4bed
