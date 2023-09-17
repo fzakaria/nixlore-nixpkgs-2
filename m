@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ulogd: add support for multiple logging stacks
-Date: Sun, 17 Sep 2023 20:44:37 +0000
-Message-ID: <255321.rc1328142419@nixpkgs.nixlore.dev>
+Date: Sun, 17 Sep 2023 20:45:06 +0000
+Message-ID: <255321.rc1328142450@nixpkgs.nixlore.dev>
 In-Reply-To: <255321.rc1327703718@nixpkgs.nixlore.dev>
 References: <255321@nixpkgs.nixlore.dev> <255321.rc1327703718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255321#discussion_r1328142419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255321#discussion_r1328142450
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  '';
 > +  testScript = lib.readFile ./ulogd.py;
 
-In that case, please create a ulogd folder and move the stuff in there, do not put it in the global namespace.
+(I'm not really convinced by the tooling argument, you need the header injection to know about the objects being manipulated and their types, but whatever…)
