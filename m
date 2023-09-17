@@ -1,17 +1,16 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: add libcxxabi include flag for LLVM
-Date: Sun, 17 Sep 2023 22:51:16 +0000
-Message-ID: <255488.c1722588220@nixpkgs.nixlore.dev>
-In-Reply-To: <255488@nixpkgs.nixlore.dev>
-References: <255488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neofetch: remove
+Date: Sun, 17 Sep 2023 23:07:28 +0000
+Message-ID: <255419.c1722591382@nixpkgs.nixlore.dev>
+In-Reply-To: <255419@nixpkgs.nixlore.dev>
+References: <255419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255488#issuecomment-1722588220
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255419#issuecomment-1722591382
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@natto1784 do you want to re-sign the first commit before merge.
-
-CC @pwaller
+How about we don't just straight up remove one of the most well-known and used linux packages
+at the very least have a warning for a while before throwing
