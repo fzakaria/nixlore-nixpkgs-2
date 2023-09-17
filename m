@@ -1,33 +1,37 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] linux_xanmod: remove explicit pstate flag
-Date: Sun, 17 Sep 2023 13:46:12 +0000
-Message-ID: <255683.patch.f8f4cb2b2665@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] linux_xanmod: remove explicit FUTEX flags
+Date: Sun, 17 Sep 2023 13:46:13 +0000
+Message-ID: <255683.patch.5cd89013b60f@nixpkgs.nixlore.dev>
 In-Reply-To: <255683@nixpkgs.nixlore.dev>
 References: <255683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255683/commits/f8f4cb2b2665c9bc6aecb143f96c49034df46299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255683/commits/5cd89013b60fb433324d8e0a823ef10a8c45de10
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's default now when >= 5.17 which all xanmod kernels are
+These control the regular futex functionality which always on by default in any
+sane distro kernel config because almost everything uses futexes.
+
+Futex2 (which we actually want) is enabled by default when CONFIG_FUTEX.
 ---
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 4a97d8f6ecf8..9a95522df84c 100644
+index 9a95522df84c..a3a603caa4a4 100644
 --- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -26,9 +26,6 @@ let
-     };
+@@ -34,10 +34,6 @@ let
+       NET_SCH_DEFAULT = yes;
+       DEFAULT_FQ_PIE = yes;
  
-     structuredExtraConfig = with lib.kernel; {
--      # AMD P-state driver
--      X86_AMD_PSTATE = lib.mkOverride 60 yes;
+-      # Futex WAIT_MULTIPLE implementation for Wine / Proton Fsync.
+-      FUTEX = yes;
+-      FUTEX_PI = yes;
 -
-       # Google's BBRv3 TCP congestion Control
-       TCP_CONG_BBR = yes;
-       DEFAULT_BBR = yes;
+       # WineSync driver for fast kernel-backed Wine
+       WINESYNC = module;
+ 
