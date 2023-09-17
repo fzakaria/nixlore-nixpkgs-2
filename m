@@ -1,15 +1,20 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: add zstandard python module
-Date: Sun, 17 Sep 2023 18:11:09 +0000
-Message-ID: <255557.merged.1694974269@nixpkgs.nixlore.dev>
-In-Reply-To: <255557@nixpkgs.nixlore.dev>
-References: <255557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] blender: add zstandard python module
+Date: Sun, 17 Sep 2023 18:11:41 +0000
+Message-ID: <255722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255557
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255722
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 787d246a0bf612b003ec428dcc79f551328b5434.
+Bot-based backport to `release-23.05`, triggered by a label in #255557.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255722
+base-commit: 966305244f32dcf377fc7a433c0fa5bf49d3550b
