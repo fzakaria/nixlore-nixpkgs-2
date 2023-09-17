@@ -1,21 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] chromium: Fix the chromedriver version
-Date: Sun, 17 Sep 2023 14:44:07 +0000
-Message-ID: <255692.c1722492809@nixpkgs.nixlore.dev>
-In-Reply-To: <255692@nixpkgs.nixlore.dev>
-References: <255692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kotsu: init at 0.3.3
+Date: Sun, 17 Sep 2023 14:44:08 +0000
+Message-ID: <255695.c1722492816@nixpkgs.nixlore.dev>
+In-Reply-To: <255695@nixpkgs.nixlore.dev>
+References: <255695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255692#issuecomment-1722492809
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255695#issuecomment-1722492816
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 255692` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- chromedriver
-- selendroid
-- selenium-server-standalone
+Result of `nixpkgs-review pr 255695` on x86_64-linux:
+```
+2 packages built:
+python310Packages.kotsu python311Packages.kotsu
+```
