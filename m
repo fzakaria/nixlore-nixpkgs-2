@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bottles: fix GStreamer on 32 bit apps
-Date: Sun, 17 Sep 2023 17:30:18 +0000
-Message-ID: <248898.c1722525626@nixpkgs.nixlore.dev>
-In-Reply-To: <248898@nixpkgs.nixlore.dev>
-References: <248898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic: Add more GStreamer plugins
+Date: Sun, 17 Sep 2023 17:30:19 +0000
+Message-ID: <248928.c1722525628@nixpkgs.nixlore.dev>
+In-Reply-To: <248928@nixpkgs.nixlore.dev>
+References: <248928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248898#issuecomment-1722525626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248928#issuecomment-1722525628
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
