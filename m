@@ -1,41 +1,71 @@
 From: "Ometic" <Ometic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] badlion-client: init at 3.15.0
-Date: Sun, 17 Sep 2023 15:48:41 +0000
-Message-ID: <255703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] badlion-client: init at 3.15.0
+Date: Sun, 17 Sep 2023 15:48:42 +0000
+Message-ID: <255703.patch.778f5353045c@nixpkgs.nixlore.dev>
+In-Reply-To: <255703@nixpkgs.nixlore.dev>
+References: <255703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255703/commits/778f5353045c4e0356f68240cde75eedfb65235f
 X-GitHub-Login: Ometic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Badlion client is a popular all-in-one minecraft client
-
-[Homepage](https://client.badlion.net/)
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255703
-base-commit: ed5e926ec4b6438ef7e19f0ab2eb82bd342084d7
+ pkgs/games/badlion-client/default.nix | 32 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/games/badlion-client/default.nix
+
+diff --git a/pkgs/games/badlion-client/default.nix b/pkgs/games/badlion-client/default.nix
+new file mode 100644
+index 000000000000..6772557a3ea5
+--- /dev/null
++++ b/pkgs/games/badlion-client/default.nix
+@@ -0,0 +1,32 @@
++{ lib, fetchurl, appimageTools }:
++
++let
++  pname = "badlion-client";
++  version = "3.15.0";
++
++  src = fetchurl {
++    url = "https://client-updates-cdn77.badlion.net/BadlionClient";
++    hash = "sha256-HqMgY9+Xnp4uSTWr//REZGv3p7ivwLX97vxGD5wqu9E=";
++  };
++
++  appimageContents = appimageTools.extract { inherit pname version src; };
++in
++  appimageTools.wrapType2 rec {
++    inherit pname version src;
++
++    extraInstallCommands = ''
++      mv $out/bin/{${pname}-${version},${pname}}
++      install -Dm444 ${appimageContents}/BadlionClient.desktop $out/share/applications/BadlionClient.desktop
++      install -Dm444 ${appimageContents}/BadlionClient.png $out/share/pixmaps/BadlionClient.png
++      substituteInPlace $out/share/applications/BadlionClient.desktop \
++        --replace 'Exec=AppRun --no-sandbox %U' 'Exec=badlion-client'
++    '';
++
++    meta = with lib; {
++      description = "The Most Complete All-In-One Mod Library for Minecraft with 100+ Mods, FPS Improvements, and more";
++      homepage = "https://client.badlion.net";
++      license = with licenses; [ unfree ];
++      maintainers = with maintainers; [];
++      platforms = platforms.linux;
++    };
++  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6e794f8e139d..7885402683c6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -334,6 +334,8 @@ with pkgs;
+ 
+   bada-bib = callPackage ../applications/science/misc/bada-bib { };
+ 
++  badlion-client = callPackage ../games/badlion-client {};
++
+   banana-accounting = callPackage ../applications/office/banana-accounting { };
+ 
+   beebeep = libsForQt5.callPackage ../applications/office/beebeep { };
