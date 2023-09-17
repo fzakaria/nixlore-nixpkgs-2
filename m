@@ -1,48 +1,65 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] davinci-resolve: 18.5.1 -> 18.6.2; add studio variant; various improvements
-Date: Sun, 17 Sep 2023 03:04:05 +0000
-Message-ID: <255577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] davinci-resolve: 18.5.1 -> 18.6
+Date: Sun, 17 Sep 2023 03:04:06 +0000
+Message-ID: <255577.patch.b8698e3189c5@nixpkgs.nixlore.dev>
+In-Reply-To: <255577@nixpkgs.nixlore.dev>
+References: <255577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255577/commits/b8698e3189c5bef890d02cc326cac5b75dbbc160
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Without libXt, shows popup on launch:
 
-See individual commit messages for details and caveats.
+> Unable to load plugin: USD.plugin
+>
+> libXt.so.6: cannot open shared object file: No such file or directory
 
-## Things done
-
-Tested both free and studio. Tested studio activation. Tested that app starts and can load existing project and various functionality. Using Nvidia GPU.
-
-The Studio download is a bit flaky and sometimes fails with
-
-> curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)
-
-but works eventually.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+ultimately launches okay without it, but some feature would probably be
+broken.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255577
-base-commit: 2cc73b2b7cabeb0639e55e39b24b572adb8298ed
+ pkgs/applications/video/davinci-resolve/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
+index 2c168912253f..e3430d7c0e0d 100644
+--- a/pkgs/applications/video/davinci-resolve/default.nix
++++ b/pkgs/applications/video/davinci-resolve/default.nix
+@@ -28,7 +28,7 @@ let
+   davinci = (
+     stdenv.mkDerivation rec {
+       pname = "davinci-resolve";
+-      version = "18.5.1";
++      version = "18.6";
+ 
+       nativeBuildInputs = [
+         (appimage-run.override { buildFHSEnv = buildFHSEnvChroot; } )
+@@ -47,7 +47,7 @@ let
+         rec {
+           outputHashMode = "recursive";
+           outputHashAlgo = "sha256";
+-          outputHash = "sha256-AZ869hA/WeCf3sxhdDOzD/q30P1NaD18TheBtS1ammQ=";
++          outputHash = "sha256-Rxe5ZiLpZbEf6yh7vdIrdjULqE8gyPRarMDDZiWwJCE=";
+ 
+           impureEnvVars = lib.fetchers.proxyImpureEnvVars;
+ 
+@@ -57,7 +57,7 @@ let
+           SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+ 
+           # Get linux.downloadId from HTTP response on https://www.blackmagicdesign.com/products/davinciresolve
+-          DOWNLOADID = "defc1c6789b7475b9ee4a42daf9ba61d";
++          DOWNLOADID = "cebf954f05a74eaeae6b6b14bcca7971";
+           REFERID = "263d62f31cbb49e0868005059abcb0c9";
+           SITEURL = "https://www.blackmagicdesign.com/api/register/us/download/${DOWNLOADID}";
+ 
+@@ -201,6 +201,7 @@ buildFHSEnv {
+     xorg.libXinerama
+     xorg.libXrandr
+     xorg.libXrender
++    xorg.libXt
+     xorg.libXtst
+     xorg.libXxf86vm
+     xorg.libxcb
