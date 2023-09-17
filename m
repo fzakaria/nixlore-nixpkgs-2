@@ -1,77 +1,38 @@
-From: "peacememories" <peacememories@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: pkgsStatic.lmdb
-Date: Sun, 17 Sep 2023 09:53:38 +0000
-Message-ID: <255634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasmtime: 12.0.1 -> 12.0.2
+Date: Sun, 17 Sep 2023 09:54:14 +0000
+Message-ID: <255635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255634
-X-GitHub-Login: peacememories
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255635
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. Run `nix-build '<nixpkgs>' -A pkgsStatic.lmdb`
+## Things done
 
-alternatively (the output is the same)
-
-1. Run `nix-build -E '(with import <nixpkgs> { system = "x86_64-linux"; }; pkgsStatic.lmdb)'`
-
-### Build log
-```
-unpacking sources
-unpacking source archive /nix/store/4n9fq724aqaivhv8myrizzd75qqs7di1-source
-source root is source
-patching sources
-applying patch /nix/store/vfsz428k08c21cnrh67yw2xc950z01wh-hardcoded-compiler.patch
-patching file Makefile
-applying patch /nix/store/33p9ajg7n3k71p7xkn2kxhghgis2rc8g-bin-ext.patch
-patching file Makefile
-updateAutotoolsGnuConfigScriptsPhase
-configuring
-no configure script, doing nothing
-building
-build flags: SHELL=/nix/store/8fv91097mbh5049i9rglc73dx6kjg3qk-bash-5.2-p15/bin/bash prefix=\$\(out\) CC=x86_64-unknown-linux-musl-cc AR=x86_64-unknown-linux-musl-ar
-x86_64-unknown-linux-musl-cc -pthread -O2 -g -W -Wall -Wno-unused-parameter -Wbad-function-cast -Wuninitialized   -c mdb.c
-x86_64-unknown-linux-musl-cc -pthread -O2 -g -W -Wall -Wno-unused-parameter -Wbad-function-cast -Wuninitialized   -c midl.c
-x86_64-unknown-linux-musl-ar rs liblmdb.a mdb.o midl.o
-x86_64-unknown-linux-musl-ar: creating liblmdb.a
-x86_64-unknown-linux-musl-cc -pthread -O2 -g -W -Wall -Wno-unused-parameter -Wbad-function-cast -Wuninitialized  -fPIC  -c mdb.c -o mdb.lo
-x86_64-unknown-linux-musl-cc -pthread -O2 -g -W -Wall -Wno-unused-parameter -Wbad-function-cast -Wuninitialized  -fPIC  -c midl.c -o midl.lo
-x86_64-unknown-linux-musl-cc  -pthread -shared -o liblmdb.so mdb.lo midl.lo 
-/nix/store/i2p87r479cr697b4v3g2565ymghnqi8y-x86_64-unknown-linux-musl-binutils-2.40/bin/x86_64-unknown-linux-musl-ld: /nix/store/qx7k00a837fad50z9cgxjhp8vawm6s4k-x86_64-unknown-linux-musl-stage-final-gcc-12.2.0/lib/gcc/x86_64-unknown-linux-musl/12.2.0/crtbeginT.o: relocation R_X86_64_32 against hidden symbol `__TMC_END__' can not be used when making a shared object
-/nix/store/i2p87r479cr697b4v3g2565ymghnqi8y-x86_64-unknown-linux-musl-binutils-2.40/bin/x86_64-unknown-linux-musl-ld: failed to set dynamic section sizes: bad value
-collect2: error: ld returned 1 exit status
-make: *** [Makefile:70: liblmdb.so] Error 1
-```
-### Additional context
-
-Found this while trying to build `pkgsStatic.murmur` on my mac
-
-I also tested this running on my nixos work computer instead of via a remote builder and got the same result.
-
-### Notify maintainers
-
-@jb55
-@vcunat
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 22.6.0, macOS 13.5.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.13.5`
- - channels(<user>): `"darwin, home-manager-23.05.tar.gz"`
- - channels(root): `"nixpkgs-23.05-darwin"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
-Though the actual building is done by a remote builder with `x86_64-linux`.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/255634
+GitHub: https://github.com/NixOS/nixpkgs/pull/255635
+base-commit: 9e5673226d271dfd35ddd167b828620ec2e86afe
