@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dantleech" <dantleech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gamescope: 3.12.3 -> 3.12.5
-Date: Sun, 17 Sep 2023 15:21:43 +0000
-Message-ID: <255293.merged.1694964103@nixpkgs.nixlore.dev>
-In-Reply-To: <255293@nixpkgs.nixlore.dev>
-References: <255293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpbench: init at 1.2.14
+Date: Sun, 17 Sep 2023 15:22:55 +0000
+Message-ID: <255253.c1722500639@nixpkgs.nixlore.dev>
+In-Reply-To: <255253@nixpkgs.nixlore.dev>
+References: <255253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255293
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255253#issuecomment-1722500639
+X-GitHub-Login: dantleech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8479c55bdef61e6ad2d1c194e66dc0a9ccddaa23.
+> Now we're getting into the weeds here
+
+So I think it makes sense now. By [default](https://getcomposer.org/doc/articles/composer-platform-dependencies.md#what-are-platform-dependencies) composer will use the current PHP interpreters version to resolve packages, but you can override this with by [declaring the platform](https://getcomposer.org/doc/06-config.md#platform), so in theory that should produce reproducible lock file, in this case I guess I should set it to 7.4 (or give the package a long-overdue bump to PHP 8.0 or 8.1). I should probably also set an upper limit on the supported PHP version (i.e. `<8.3`)
