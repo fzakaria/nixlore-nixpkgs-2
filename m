@@ -1,65 +1,80 @@
 From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] Override dolphin to keep the environment clean
-Date: Sun, 17 Sep 2023 13:08:31 +0000
-Message-ID: <255675.patch.02d2ebab3d42@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] HACK: add preliminary kate support
+Date: Sun, 17 Sep 2023 13:08:32 +0000
+Message-ID: <255675.patch.16b907f242b5@nixpkgs.nixlore.dev>
 In-Reply-To: <255675@nixpkgs.nixlore.dev>
 References: <255675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255675/commits/02d2ebab3d42c5e1b53780e39c2efe55318d6cf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255675/commits/16b907f242b5396c809439dd4dea788a4f607487
 X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/dolphin.nix | 29 +++++++++++++++++++----------
- 1 file changed, 19 insertions(+), 10 deletions(-)
+ nixos/modules/programs/dolphin.nix | 27 ++++++++++++++++++++++-----
+ 1 file changed, 22 insertions(+), 5 deletions(-)
 
 diff --git a/nixos/modules/programs/dolphin.nix b/nixos/modules/programs/dolphin.nix
-index d4a552fd2ed0..81b7cc05ba6e 100644
+index 81b7cc05ba6e..5832af54e884 100644
 --- a/nixos/modules/programs/dolphin.nix
 +++ b/nixos/modules/programs/dolphin.nix
-@@ -5,11 +5,21 @@ with lib;
- let
+@@ -6,12 +6,12 @@ let
    cfg = config.programs.dolphin;
  
--  # This is needed to select the custom theme
--  dolphin-stylized = pkgs.writeShellScriptBin "dolphin" ''
--    export QT_STYLE_OVERRIDE="${cfg.style}"
--    exec -a ${lib.getExe pkgs.libsForQt5.dolphin}
--  '';
-+  dolphin-stylized = pkgs.libsForQt5.dolphin.overrideAttrs (finalAttrs: previousAttrs: {
-+    buildInputs = (previousAttrs.buildInputs or []) ++ [
+   dolphin-stylized = pkgs.libsForQt5.dolphin.overrideAttrs (finalAttrs: previousAttrs: {
+-    buildInputs = (previousAttrs.buildInputs or []) ++ [
++    buildInputs = (previousAttrs.buildInputs or [ ]) ++ [
+       pkgs.libsForQt5.konsole # for terminal panel
+     ] ++ cfg.extraPackages
+-    ++ cfg.stylePackages;
++      ++ cfg.stylePackages;
+ 
+-    nativeBuildInputs = (previousAttrs.nativeBuildInputs or []) ++ [
++    nativeBuildInputs = (previousAttrs.nativeBuildInputs or [ ]) ++ [
+       pkgs.makeBinaryWrapper
+     ];
+ 
+@@ -20,6 +20,22 @@ let
+       wrapProgram $out/bin/dolphin --set-default QT_STYLE_OVERRIDE "${cfg.style}"
+     '';
+   });
++
++  kate-stylized = pkgs.libsForQt5.kate.overrideAttrs (finalAttrs: previousAttrs: {
++    buildInputs = (previousAttrs.buildInputs or [ ]) ++ [
 +      pkgs.libsForQt5.konsole # for terminal panel
 +    ] ++ cfg.extraPackages
-+    ++ cfg.stylePackages;
++      ++ cfg.stylePackages;
 +
-+    nativeBuildInputs = (previousAttrs.nativeBuildInputs or []) ++ [
++    nativeBuildInputs = (previousAttrs.nativeBuildInputs or [ ]) ++ [
 +      pkgs.makeBinaryWrapper
 +    ];
 +
 +    # This is needed to select the custom theme
 +    postInstall = ''
-+      wrapProgram $out/bin/dolphin --set-default QT_STYLE_OVERRIDE "${cfg.style}"
++      wrapProgram $out/bin/kate --set-default QT_STYLE_OVERRIDE "${cfg.style}"
 +    '';
 +  });
  in
  {
    meta.maintainers = with maintainers; [ MakiseKurisu ];
-@@ -77,11 +87,10 @@ in
-   };
+@@ -46,8 +62,8 @@ in
+     stylePackages = mkOption {
+       type = with types; listOf package;
+       default = with pkgs.libsForQt5; [
+-          breeze-qt5
+-          breeze-icons
++        breeze-qt5
++        breeze-icons
+       ];
+       defaultText = literalExpression ''
+         with pkgs.libsForQt5; [
+@@ -90,6 +106,7 @@ in
  
-   config = mkIf cfg.enable {
--    environment = {
--      # This is needed to have Konsole colorscheme files available in Dolphin
--      pathsToLink = [
--        "/share/konsole"
--      ];
-+
-+    environment.systemPackages = [
-+      dolphin-stylized
-+    ];
+     environment.systemPackages = [
+       dolphin-stylized
++      kate-stylized
+     ];
  
      # for mounting hard drives
-     services.udisks2.enable = lib.mkDefault true;
