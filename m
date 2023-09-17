@@ -1,40 +1,50 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] todoman: 4.3.1 -> 4.3.2
-Date: Sun, 17 Sep 2023 14:16:49 +0000
-Message-ID: <255689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] todoman: 4.3.1 -> 4.3.2
+Date: Sun, 17 Sep 2023 14:16:50 +0000
+Message-ID: <255689.patch.0063c5a5b649@nixpkgs.nixlore.dev>
+In-Reply-To: <255689@nixpkgs.nixlore.dev>
+References: <255689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255689/commits/0063c5a5b649f3f060ff9d8fc9ce10df8a93af77
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Changelog: https://github.com/pimutils/todoman/blob/v4.3.2/CHANGELOG.rst
 Also adds myself as maintainer
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255689
-base-commit: 0200b78493ba8d8de19767906302261b26f7d815
+ pkgs/applications/office/todoman/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/office/todoman/default.nix b/pkgs/applications/office/todoman/default.nix
+index 10334d6c4157..813c29e1ef50 100644
+--- a/pkgs/applications/office/todoman/default.nix
++++ b/pkgs/applications/office/todoman/default.nix
+@@ -9,14 +9,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "todoman";
+-  version = "4.3.1";
++  version = "4.3.2";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "pimutils";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-pa1zzu0ITJObzhSmohjgiGTCoautXrY+SQQ3hxEtQcE=";
++    hash = "sha256-dxyI9ypZZBouTUF72wzvi7j+CeoQ9JNSiXrVeV7ForY=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -92,7 +92,7 @@ python3.pkgs.buildPythonApplication rec {
+     '';
+     changelog = "https://github.com/pimutils/todoman/raw/v${version}/CHANGELOG.rst";
+     license = licenses.isc;
+-    maintainers = with maintainers; [ leenaars ];
++    maintainers = with maintainers; [ leenaars antonmosich ];
+     mainProgram = "todo";
+   };
+ }
