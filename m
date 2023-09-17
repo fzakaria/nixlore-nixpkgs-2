@@ -1,17 +1,17 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/pacemaker: updates to allow ocf:heartbeat:IPaddr2 to function
-Date: Tue, 05 Sep 2023 16:19:29 +0000
-Message-ID: <208298.r1611433888@nixpkgs.nixlore.dev>
-In-Reply-To: <208298@nixpkgs.nixlore.dev>
-References: <208298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Cura 5.2.1
+Date: Sun, 17 Sep 2023 21:40:05 +0000
+Message-ID: <208124.c1722575181@nixpkgs.nixlore.dev>
+In-Reply-To: <208124@nixpkgs.nixlore.dev>
+References: <208124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208298#pullrequestreview-1611433888
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208124#issuecomment-1722575181
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+What's the status of this? Is there anything in particular that someone can help with?
 
-Reviewed-by: astro <astro@users.noreply.github.com>
+I tried the appimage workaround described in https://github.com/NixOS/nixpkgs/issues/186570#issuecomment-1627797219 but the performance is very poor.
