@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emscripten tries to write to /nix/store
-Date: Fri, 15 Sep 2023 01:53:14 +0000
-Message-ID: <139943.c1720376304@nixpkgs.nixlore.dev>
-In-Reply-To: <139943@nixpkgs.nixlore.dev>
-References: <139943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/testing: factor out VM functionality
+Date: Sun, 17 Sep 2023 12:32:52 +0000
+Message-ID: <139788.c1722467174@nixpkgs.nixlore.dev>
+In-Reply-To: <139788@nixpkgs.nixlore.dev>
+References: <139788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139943#issuecomment-1720376304
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139788#issuecomment-1722467174
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/improving-an-emscripten-yarn-dev-shell-flake/33045/1
+I'm interested in this PR. @mkenigs do you have time to fix the merge conflicts?
