@@ -1,73 +1,44 @@
-From: "dbrgn" <dbrgn@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Seafile: Cannot set background image
-Date: Sun, 17 Sep 2023 13:52:28 +0000
-Message-ID: <255686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qgis: 3.32.2 -> 3.32.3
+Date: Sun, 17 Sep 2023 13:53:32 +0000
+Message-ID: <255687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255686
-X-GitHub-Login: dbrgn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255687
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-I set up Seafile on NixOS, behind Nginx. Logging in works, but I cannot change the background image ("Read-only file system"):
+Update QGIS to latest bug fix release.
 
-```
-2023-09-17 13:43:42,372 [ERROR] django.request:224 log_response Internal Server Error: /api/v2.1/admin/login-background-image/
-Traceback (most recent call last):
-  File "/nix/store/iwrmnsam0ykal6dg1930j46kvms2ik61-python3.10-django-3.2.20/lib/python3.10/site-packages/django/core/handlers/exception.py", line 47, in inner
-    response = get_response(request)
-  File "/nix/store/iwrmnsam0ykal6dg1930j46kvms2ik61-python3.10-django-3.2.20/lib/python3.10/site-packages/django/core/handlers/base.py", line 181, in _get_response
-    response = wrapped_callback(request, *callback_args, **callback_kwargs)
-  File "/nix/store/iwrmnsam0ykal6dg1930j46kvms2ik61-python3.10-django-3.2.20/lib/python3.10/site-packages/django/views/decorators/csrf.py", line 54, in wrapped_view
-    return view_func(*args, **kwargs)
-  File "/nix/store/iwrmnsam0ykal6dg1930j46kvms2ik61-python3.10-django-3.2.20/lib/python3.10/site-packages/django/views/generic/base.py", line 70, in view
-    return self.dispatch(request, *args, **kwargs)
-  File "/nix/store/pcad5bx38hfsmhcjah4gvcbir3nbzn3a-python3.10-djangorestframework-3.14.0/lib/python3.10/site-packages/rest_framework/views.py", line 509, in dispatch
-    response = self.handle_exception(exc)
-  File "/nix/store/pcad5bx38hfsmhcjah4gvcbir3nbzn3a-python3.10-djangorestframework-3.14.0/lib/python3.10/site-packages/rest_framework/views.py", line 469, in handle_exception
-    self.raise_uncaught_exception(exc)
-  File "/nix/store/pcad5bx38hfsmhcjah4gvcbir3nbzn3a-python3.10-djangorestframework-3.14.0/lib/python3.10/site-packages/rest_framework/views.py", line 480, in raise_uncaught_exception
-    raise exc
-  File "/nix/store/pcad5bx38hfsmhcjah4gvcbir3nbzn3a-python3.10-djangorestframework-3.14.0/lib/python3.10/site-packages/rest_framework/views.py", line 506, in dispatch
-    response = handler(request, *args, **kwargs)
-  File "/nix/store/3rmpp955gs5rwxrfv8cnwjpw97g6by62-seahub-9.0.10/seahub/api2/endpoints/admin/login_bg_image.py", line 42, in post
-    os.makedirs(SEAHUB_DATA_ROOT)
-  File "/nix/store/bc45k1n0pkrdkr3xa6w84w1xhkl1kkyp-python3-3.10.12/lib/python3.10/os.py", line 225, in makedirs
-    mkdir(name, mode)
-OSError: [Errno 30] Read-only file system: '/nix/store/3rmpp955gs5rwxrfv8cnwjpw97g6by62-seahub-9.0.10/seahub/../../../seahub-data'
-```
+Changelog:  https://github.com/qgis/QGIS/compare/final-3_32_2%5E...final-3_32_3
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Go to /sys/web-settings/
-2. Change "Login Background Image"
+This PR was tested using QGIS NixOS test implemented in [#252001](https://github.com/NixOS/nixpkgs/pull/252001).
 
-### Expected behavior
+## Things done
 
-I should be able to set the login background image either through a file upload, or through a nix config variable.
-
-### Notify maintainers
-
-@greizgh @schmittlauch 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-# nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.42, NixOS, 23.05 (Stoat), 23.05.20230830.8418899`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(root): `""`
- - nixpkgs: `not found`
-```
-
-(I guess nix-shell -p doesn't work because I'm using flakes.)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/255686
+GitHub: https://github.com/NixOS/nixpkgs/pull/255687
+base-commit: 9b64f2a39df331643f1fec2d3fb9003e1d75f5fe
