@@ -1,19 +1,29 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solc: 0.8.19 -> 0.8.21
-Date: Sun, 17 Sep 2023 04:23:40 +0000
-Message-ID: <255581.c1722388213@nixpkgs.nixlore.dev>
-In-Reply-To: <255581@nixpkgs.nixlore.dev>
-References: <255581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrpc: init at 3.2.0
+Date: Sun, 17 Sep 2023 04:25:35 +0000
+Message-ID: <255574.rc1328041786@nixpkgs.nixlore.dev>
+In-Reply-To: <255574@nixpkgs.nixlore.dev>
+References: <255574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255581#issuecomment-1722388213
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255574#discussion_r1328041786
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 255581` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/instant-messengers/arrpc/default.nix b/pkgs/applications/networking/instant-messengers/arrpc/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    # release: 3.2.0
+> +    rev = "9c3e981437b75606c74ef058c67d1a8c083ce49a";
+> +    hash = "sha256-tsO58q6tqqXCJLjZmLQGt1VtKsuoqWmh5SlnuDtJafg=";
+> +  };
+> +
+> +  npmDepsHash = "sha256-vxx0w6UjwxIK4cgpivtjNbIgkb4wKG4ijSHdP/FeQZ4=";
+> +
+> +  buildPhase = ''
 
-  1 package built:
-
-- solc
+```suggestion
+  postInstall = ''
+```
