@@ -1,40 +1,101 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "LuoChen" <luochen1990@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/microbin: init
-Date: Sun, 17 Sep 2023 10:36:16 +0000
-Message-ID: <255641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/microbin: init
+Date: Sun, 17 Sep 2023 10:36:17 +0000
+Message-ID: <255641.patch.32a04e9a8486@nixpkgs.nixlore.dev>
+In-Reply-To: <255641@nixpkgs.nixlore.dev>
+References: <255641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255641/commits/32a04e9a84860ee22bbc8fa61819fb7a7fe36c7c
 X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-add module for microbin
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255641
-base-commit: 02aceb0307296483a5d8aa9118e186bed9f6d323
+ nixos/modules/module-list.nix                 |  1 +
+ .../services/web-apps/microbin/default.nix    | 63 +++++++++++++++++++
+ 2 files changed, 64 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/microbin/default.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 05cf792e3fcb..28328eefde56 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1251,6 +1251,7 @@
+   ./services/web-apps/mattermost.nix
+   ./services/web-apps/mediawiki.nix
+   ./services/web-apps/meme-bingo-web.nix
++  ./services/web-apps/microbin/default.nix
+   ./services/web-apps/miniflux.nix
+   ./services/web-apps/monica.nix
+   ./services/web-apps/moodle.nix
+diff --git a/nixos/modules/services/web-apps/microbin/default.nix b/nixos/modules/services/web-apps/microbin/default.nix
+new file mode 100644
+index 000000000000..858cf780b580
+--- /dev/null
++++ b/nixos/modules/services/web-apps/microbin/default.nix
+@@ -0,0 +1,63 @@
++{ config, pkgs, lib, ... }:
++{
++  options.services.microbin = with lib; {
++    enable = lib.mkOption {
++      type = types.bool;
++      default = false;
++      description = "Enable Microbin service";
++    };
++    user = lib.mkOption {
++      type = types.str;
++      default = "microbin";
++      description = "The user for Microbin service";
++    };
++    group = lib.mkOption {
++      type = types.str;
++      default = "microbin";
++      description = "The group for Microbin service";
++    };
++    dataDir = lib.mkOption {
++      type = types.str;
++      default = "/var/lib/microbin";
++      description = "The directory where Microbin data is stored";
++    };
++    cli-args = mkOption {
++      type = types.str;
++      description = "See https://microbin.eu/documentation/";
++      example = ''
++        --port 8080 --highlightsyntax --gc-days 100 --qr --no-listing --wide --no-eternal-pasta
++      '';
++    };
++  };
++
++  config = let
++    cfg = config.services.microbin;
++  in lib.mkIf (cfg.enable) {
++
++    systemd.services.microbin = {
++      description = "Microbin Service";
++      after = [ "network.target" ];
++      serviceConfig = {
++        User = cfg.user;
++        Group = cfg.group;
++        WorkingDirectory = cfg.dataDir;
++        ExecStart = "${pkgs.microbin}/bin/microbin ${cfg.cli-args}";
++      };
++      wantedBy = [ "multi-user.target" ];
++    };
++
++    users.users.${cfg.user} = {
++      isSystemUser = true;
++      description = "Microbin User";
++      group = cfg.group;
++      home = cfg.dataDir;
++      createHome = true;
++      homeMode = "770";
++    };
++    users.groups.${cfg.group} = {};
++  };
++
++  meta = {
++    maintainers = with lib.maintainers; [ luochen1990 ];
++  };
++}
