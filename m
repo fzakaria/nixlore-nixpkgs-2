@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sozu: 0.15.3 -> 0.15.4
-Date: Sun, 17 Sep 2023 08:02:24 +0000
-Message-ID: <255284.c1722419242@nixpkgs.nixlore.dev>
+Date: Sun, 17 Sep 2023 08:02:42 +0000
+Message-ID: <255284.c1722419287@nixpkgs.nixlore.dev>
 In-Reply-To: <255284@nixpkgs.nixlore.dev>
 References: <255284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255284#issuecomment-1722419242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255284#issuecomment-1722419287
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
