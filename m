@@ -1,60 +1,39 @@
-From: "honnip" <me@honnip.page>
+From: "Philipp-M" <Philipp-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] pretendard: 1.3.7 -> 1.3.8
-Date: Sun, 17 Sep 2023 11:38:47 +0000
-Message-ID: <255655.patch.85848f01ec99@nixpkgs.nixlore.dev>
-In-Reply-To: <255655@nixpkgs.nixlore.dev>
-References: <255655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitwig-studio5: 5.0.4 -> 5.0.7
+Date: Sun, 17 Sep 2023 11:46:28 +0000
+Message-ID: <255656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255655/commits/85848f01ec996ac02575a3d4c3be0a24146e5b6a
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255656
+X-GitHub-Login: Philipp-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/pretendard/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Description of changes
+Couldn't wait for the bot to update this package, so I updated it manually
 
-diff --git a/pkgs/data/fonts/pretendard/default.nix b/pkgs/data/fonts/pretendard/default.nix
-index 7d902660e291..8c4cbd103735 100644
---- a/pkgs/data/fonts/pretendard/default.nix
-+++ b/pkgs/data/fonts/pretendard/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenvNoCC, fetchzip }:
- 
- let
--  version = "1.3.7";
-+  version = "1.3.8";
- 
-   mkPretendard = { pname, typeface, hash }:
-     stdenvNoCC.mkDerivation {
-@@ -35,24 +35,24 @@ in
-   pretendard = mkPretendard {
-     pname = "pretendard";
-     typeface = "Pretendard";
--    hash = "sha256-p5yu0EcLp8dnj9aeQqAVL7jLD0eu/Er47D8NP8GqulY=";
-+    hash = "sha256-Re4Td9uA8Qn/xv39Bo9i3gShYWQ1mRX44Vyx7/i4xwI=";
-   };
- 
-   pretendard-gov = mkPretendard {
-     pname = "pretendard-gov";
-     typeface = "PretendardGOV";
--    hash = "sha256-gXI1S+zOKaM25OgMS0yYOrXuTxzLiIxp0dnB5lhtzyA=";
-+    hash = "sha256-GQv/Ia91QgXZwFX+WdE7aRFUJFWhCMLFY86gu4Ii2w8=";
-   };
- 
-   pretendard-jp = mkPretendard {
-     pname = "pretendard-jp";
-     typeface = "PretendardJP";
--    hash = "sha256-QM0Dd+Jh+K+uJB3nJXCkwoR8p/aNW5CpjlM81VR61Lc=";
-+    hash = "sha256-7OLInF1XUQxyHyb9a0zyfCLZrdcxMTM2QeBe3lwLJ0A=";
-   };
- 
-   pretendard-std = mkPretendard {
-     pname = "pretendard-std";
-     typeface = "PretendardStd";
--    hash = "sha256-UH4xgjf0blDX1djg0SC5sgpz3gTq1MsPoYOkYjJi+tI=";
-+    hash = "sha256-DCR6KUAblVjhapqMn2p0nzndEJm4OCawGV3nAWZvSBs=";
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255656
+base-commit: b4dbea193aec9cf05e63b2a1cb3aa5b23477cb8d
