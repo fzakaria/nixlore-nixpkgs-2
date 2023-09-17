@@ -1,45 +1,15 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python3Packages.scipy: disable failing tests on aarch64-darwin
-Date: Sun, 17 Sep 2023 12:00:59 +0000
-Message-ID: <255658.patch.422ef0420f6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] Merge staging-next into staging
+Date: Sun, 17 Sep 2023 12:01:00 +0000
+Message-ID: <255658.patch.8fb691cfb29e@nixpkgs.nixlore.dev>
 In-Reply-To: <255658@nixpkgs.nixlore.dev>
 References: <255658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658/commits/422ef0420f6fe2183b9c20084662a2d9090386b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658/commits/8fb691cfb29e01b9a08404e66a24a4d7a3448231
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some tests fail on aarch64-darwin when SciPy is built with a newer
-compiler (such as clang 16). This is not yet fixed upstream, so disable
-them until they work again.
-
-See https://github.com/scipy/scipy/issues/18308
----
- pkgs/development/python-modules/scipy/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index 79d5a6688bb0..7312e53ed413 100644
---- a/pkgs/development/python-modules/scipy/default.nix
-+++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -113,6 +113,17 @@ in buildPythonPackage {
-     pytest-xdist
-   ];
- 
-+  # The following tests are broken on aarch64-darwin with newer compilers and library versions.
-+  # See https://github.com/scipy/scipy/issues/18308
-+  disabledTests = lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
-+    "test_a_b_neg_int_after_euler_hypergeometric_transformation"
-+    "test_dst4_definition_ortho"
-+    "test_load_mat4_le"
-+    "hyp2f1_test_case47"
-+    "hyp2f1_test_case3"
-+    "test_uint64_max"
-+  ];
-+
-   doCheck = !(stdenv.isx86_64 && stdenv.isDarwin);
- 
-   preConfigure = ''
+[nixlore: commit 8fb691cfb29e01b9a08404e66a24a4d7a3448231 is a merge and has no patch of its own.]
