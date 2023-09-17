@@ -1,38 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] qpdf: 11.5.0 -> 11.6.1
-Date: Sun, 17 Sep 2023 12:02:00 +0000
-Message-ID: <255658.patch.ad1eacd27921@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] systemdMinimal: expose `withRepart` flag and disable it
+Date: Sun, 17 Sep 2023 12:02:01 +0000
+Message-ID: <255658.patch.18b500811c26@nixpkgs.nixlore.dev>
 In-Reply-To: <255658@nixpkgs.nixlore.dev>
 References: <255658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658/commits/ad1eacd27921118f800e8ddccdb73a5b40f00f2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658/commits/18b500811c2676bb2da63594403e581c7c899206
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+systemd-repart relies on cryptsetup to perform LUKS operations,
+therefore, it's not suitable for systemdMinimal.
 ---
- pkgs/development/libraries/qpdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/systemd/default.nix | 3 +++
+ pkgs/top-level/all-packages.nix            | 1 +
+ 2 files changed, 4 insertions(+)
 
-diff --git a/pkgs/development/libraries/qpdf/default.nix b/pkgs/development/libraries/qpdf/default.nix
-index 838657f48bbe..d80309f2b16b 100644
---- a/pkgs/development/libraries/qpdf/default.nix
-+++ b/pkgs/development/libraries/qpdf/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 338f0c7463c0..ca04180cbcb8 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -92,6 +92,7 @@
+ , withCompression ? true  # adds bzip2, lz4, xz and zstd
+ , withCoredump ? true
+ , withCryptsetup ? true
++, withRepart ? true
+ , withDocumentation ? true
+ , withEfi ? stdenv.hostPlatform.isEfi
+ , withFido2 ? true
+@@ -146,6 +147,7 @@ assert withCoredump -> withCompression;
+ assert withHomed -> withCryptsetup;
+ assert withHomed -> withPam;
+ assert withUkify -> withEfi;
++assert withRepart -> withCryptsetup;
  
- stdenv.mkDerivation rec {
-   pname = "qpdf";
--  version = "11.5.0";
-+  version = "11.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "qpdf";
-     repo = "qpdf";
-     rev = "v${version}";
--    hash = "sha256-lojvsCgBsT7wVRLWfkeOduEYUG7ztI/uryM0WueWiL0=";
-+    hash = "sha256-QXRzvSMi6gKISJo44KIjTYENNqxh1yDhUUhEZa8uz6Q=";
-   };
- 
-   nativeBuildInputs = [ cmake perl ];
+ let
+   wantCurl = withRemote || withImportd;
+@@ -498,6 +500,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dlibidn2=${lib.boolToString withLibidn2}"
+     "-Dfirstboot=${lib.boolToString withFirstboot}"
+     "-Dsysusers=${lib.boolToString withSysusers}"
++    "-Drepart=${lib.boolToString withRepart}"
+     "-Dquotacheck=false"
+     "-Dldconfig=false"
+     "-Dsmack=true"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8daf93956be1..bbfc1c4662c7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28973,6 +28973,7 @@ with pkgs;
+     withCompression = false;
+     withCoredump = false;
+     withCryptsetup = false;
++    withRepart = false;
+     withDocumentation = false;
+     withEfi = false;
+     withFido2 = false;
