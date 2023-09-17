@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] itamae: init at 1.14.1
-Date: Sun, 17 Sep 2023 02:29:44 +0000
-Message-ID: <216251.merged.1694917784@nixpkgs.nixlore.dev>
-In-Reply-To: <216251@nixpkgs.nixlore.dev>
-References: <216251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/howdy: init
+Date: Sun, 17 Sep 2023 13:30:09 +0000
+Message-ID: <216245.c1722478013@nixpkgs.nixlore.dev>
+In-Reply-To: <216245@nixpkgs.nixlore.dev>
+References: <216245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216251
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-1722478013
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e445b7a19aa4dadb07f4e28a906ed35b42a7545.
+The IR package now works (mostly)! I can actually run the configure command, and it goes go through the process of configuring the driver. However when I tell it to save, it says "CRITICAL: Impossible to write driver in etc/linux-enable-ir-emitter/pci-0000:00:14.0-usb-0:6:1.2-video-index0-emitter0.driver: iostream error"
