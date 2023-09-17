@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] furnace: 0.6pre9 -> 0.6pre16
-Date: Sun, 17 Sep 2023 15:26:58 +0000
-Message-ID: <255425.closed.1694964418@nixpkgs.nixlore.dev>
-In-Reply-To: <255425@nixpkgs.nixlore.dev>
-References: <255425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hysteria: 2.0.0 -> 2.0.2
+Date: Sun, 17 Sep 2023 15:33:59 +0000
+Message-ID: <255485.merged.1694964839@nixpkgs.nixlore.dev>
+In-Reply-To: <255485@nixpkgs.nixlore.dev>
+References: <255485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255485
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 446e0a2dc0cbdf4fcde22c104a918515bf742515.
