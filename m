@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pynws: 1.5.1 -> 1.6.0
-Date: Sun, 17 Sep 2023 14:28:59 +0000
-Message-ID: <255661.merged.1694960939@nixpkgs.nixlore.dev>
-In-Reply-To: <255661@nixpkgs.nixlore.dev>
-References: <255661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] chromium: Fix the chromedriver version
+Date: Sun, 17 Sep 2023 14:29:54 +0000
+Message-ID: <255692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255661
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255692
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb12353834ff0d05088da5bf02e47b385d9451d0.
+Bot-based backport to `release-23.05`, triggered by a label in #251760.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255692
+base-commit: 5d017a8822e0907fb96f7700a319f9fe2434de02
