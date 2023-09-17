@@ -1,105 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.0.289 -> 0.0.290
-Date: Sun, 17 Sep 2023 20:43:14 +0000
-Message-ID: <255375.c1722564485@nixpkgs.nixlore.dev>
-In-Reply-To: <255375@nixpkgs.nixlore.dev>
-References: <255375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ulogd: add support for multiple logging stacks
+Date: Sun, 17 Sep 2023 20:44:37 +0000
+Message-ID: <255321.rc1328142419@nixpkgs.nixlore.dev>
+In-Reply-To: <255321.rc1327703718@nixpkgs.nixlore.dev>
+References: <255321@nixpkgs.nixlore.dev> <255321.rc1327703718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255375#issuecomment-1722564485
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255321#discussion_r1328142419
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure what happened the last time
+> diff --git a/nixos/tests/ulogd.nix b/nixos/tests/ulogd.nix
+> @@ -30,53 +29,28 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+> [...]
+> -        _, echo_request_packets = machine.execute("tcpdump -r /var/log/ulogd.pcap icmp[0] == 8 and host 127.0.0.1")
+> -        expected, actual = 5*2, len(echo_request_packets.splitlines())
+> -        assert expected == actual, f"Expected {expected} packets, got: {actual}"
+> -        _, echo_reply_packets = machine.execute("tcpdump -r /var/log/ulogd.pcap icmp[0] == 0 and host 127.0.0.1")
+> -        expected, actual = 5*2, len(echo_reply_packets.splitlines())
+> -        assert expected == actual, f"Expected {expected} packets, got: {actual}"
+> -  '';
+> +  testScript = lib.readFile ./ulogd.py;
 
-Result of `nixpkgs-review pr 255375` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- unstructured-api
-
-  81 packages built:
-
-- baserow
-- baserow.dist
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- emacsPackages.lsp-bridge
-- irrd
-- irrd.dist
-- lektor
-- lektor.dist
-- nbqa
-- nbqa.dist
-- paperless-ngx
-- python310Packages.altair
-- python310Packages.altair.dist
-- python310Packages.anywidget
-- python310Packages.anywidget.dist
-- python310Packages.bentoml
-- python310Packages.bentoml.dist
-- python310Packages.dirty-equals
-- python310Packages.dirty-equals.dist
-- python310Packages.gradio
-- python310Packages.gradio-client
-- python310Packages.gradio-client.dist
-- python310Packages.gradio.dist
-- python310Packages.openllm
-- python310Packages.openllm-client
-- python310Packages.openllm-client.dist
-- python310Packages.openllm-core
-- python310Packages.openllm-core.dist
-- python310Packages.openllm.dist
-- python310Packages.pydantic-core
-- python310Packages.pydantic-core.dist
-- python310Packages.pytest-examples
-- python310Packages.pytest-examples.dist
-- python310Packages.python-lsp-ruff
-- python310Packages.python-lsp-ruff.dist
-- streamlit (python310Packages.streamlit)
-- streamlit.dist (python310Packages.streamlit.dist)
-- python310Packages.unstructured-api-tools
-- python310Packages.unstructured-api-tools.dist
-- python310Packages.vega
-- python310Packages.vega.dist
-- python310Packages.watchfiles
-- python310Packages.watchfiles.dist
-- python311Packages.altair
-- python311Packages.altair.dist
-- python311Packages.anywidget
-- python311Packages.anywidget.dist
-- python311Packages.bentoml
-- python311Packages.bentoml.dist
-- python311Packages.dirty-equals
-- python311Packages.dirty-equals.dist
-- python311Packages.gradio
-- python311Packages.gradio-client
-- python311Packages.gradio-client.dist
-- python311Packages.gradio.dist
-- python311Packages.openllm
-- python311Packages.openllm-client
-- python311Packages.openllm-client.dist
-- python311Packages.openllm-core
-- python311Packages.openllm-core.dist
-- python311Packages.openllm.dist
-- python311Packages.pydantic-core
-- python311Packages.pydantic-core.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.streamlit
-- python311Packages.streamlit.dist
-- python311Packages.unstructured-api-tools
-- python311Packages.unstructured-api-tools.dist
-- python311Packages.vega
-- python311Packages.vega.dist
-- python311Packages.watchfiles
-- python311Packages.watchfiles.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
-- strictdoc
-- strictdoc.dist
+In that case, please create a ulogd folder and move the stuff in there, do not put it in the global namespace.
