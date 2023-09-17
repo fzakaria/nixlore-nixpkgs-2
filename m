@@ -1,165 +1,85 @@
-From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.gluonts: init at 0.13.5
-Date: Sun, 17 Sep 2023 13:46:09 +0000
-Message-ID: <255682.patch.1006dcd76a0a@nixpkgs.nixlore.dev>
-In-Reply-To: <255682@nixpkgs.nixlore.dev>
-References: <255682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] linux_xanmod, linux_xanmod_latest: cleanup extra config
+Date: Sun, 17 Sep 2023 13:46:11 +0000
+Message-ID: <255683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255682/commits/1006dcd76a0a126b020fa9c941c300676f9d278e
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255683
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/gluonts/default.nix        | 126 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 128 insertions(+)
- create mode 100644 pkgs/development/python-modules/gluonts/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/gluonts/default.nix b/pkgs/development/python-modules/gluonts/default.nix
-new file mode 100644
-index 000000000000..8766daa4da83
---- /dev/null
-+++ b/pkgs/development/python-modules/gluonts/default.nix
-@@ -0,0 +1,126 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, numpy
-+, pandas
-+, pydantic
-+, tqdm
-+, toolz
-+, typing-extensions
-+, pyarrow
-+, torch
-+, pytorch-lightning
-+, protobuf
-+, scipy
-+, flask
-+, orjson
-+, prophet
-+, cpflows
-+, holidays
-+, numba
-+, statsmodels
-+, waitress
-+, scikit-learn
-+, pytestCheckHook
-+, flaky
-+, pytest-timeout
-+, ujson
-+, requests
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "gluonts";
-+  version = "0.13.5";
-+  format = "pyproject";
-+
-+  disable = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "awslabs";
-+    repo = "gluonts";
-+    rev = "v${version}";
-+    hash = "sha256-wVrgGM39t+CQfolTE5gKZQQQqRPijdPNj5fbET2NeaU=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    numpy
-+    pandas
-+    pydantic
-+    tqdm
-+    toolz
-+    typing-extensions
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    anomaly-evaluation = [
-+      numba
-+      scikit-learn
-+    ];
-+    arrow = [
-+      pyarrow
-+    ];
-+    artificial-dataset = [
-+      holidays
-+    ];
-+    cpflows = [
-+      cpflows
-+    ];
-+    # [mxnet] extension is not supported, because mxnet is broken on numpy>=1.24:
-+    # https://github.com/awslabs/gluonts/issues/2509
-+    # mxnet = [
-+    #   numpy
-+    #   mxnet
-+    # ];
-+    Prophet = [
-+      prophet
-+    ];
-+    # [R] extension is ommited for now, feel free to add it
-+    pro = [
-+      orjson
-+    ];
-+    shell = [
-+      flask
-+      waitress
-+    ];
-+    torch = [
-+      torch
-+      pytorch-lightning
-+      protobuf
-+      scipy
-+    ];
-+  };
-+
-+  preCheck = ''
-+    # .gluonts is created in home directory, in build time default $HOME is not writable
-+    export HOME=$(mktemp -d)
-+  '';
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    flaky
-+    pytest-timeout
-+    ujson
-+    requests
-+  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
-+
-+  disabledTestPaths = [
-+    # touches internet
-+    "test/ev/test_metrics_compared_to_previous_approach.py"
-+
-+    # [R] extension tests
-+    "test/ext/r_forecast"
-+
-+    # [mxnet] extension tests
-+    "test/mx"
-+  ];
-+
-+  pythonImportsCheck = [ "gluonts" ];
-+
-+  meta = with lib; {
-+    description = "Probabilistic time series modeling in Python";
-+    homepage = "https://github.com/awslabs/gluonts";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ mbalatsko ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a06f46f9afb5..faaaa472351f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4446,6 +4446,8 @@ self: super: with self; {
- 
-   glom = callPackage ../development/python-modules/glom { };
- 
-+  gluonts = callPackage ../development/python-modules/gluonts { };
-+
-   glymur = callPackage ../development/python-modules/glymur { };
- 
-   gmpy2 = callPackage ../development/python-modules/gmpy2 { };
+In light of the discussion in https://github.com/NixOS/nixpkgs/pull/249861, I took another look at xanmod kernel options and tried to match them up with the upstream options/what upstream claims to modify.
+
+# Xanmod claims on the website checklist
+
+- [ ] Core and Process Scheduling, Load Balancing, Caching, Virtual
+  Memory Manager and CPUFreq Governor optimized for heavy workloads.
+  - We took over `HZ_500`; that can't be all the "Core and Process
+    Scheduling" optimisation, right?
+- No idea what "load balancing" even means here
+  - No difference in `VM_*` config
+  - CPUFreq seems pretty much default? Our drivers are modules rather
+    than yes but I don't think that's significant
+- [x] Full multi-core block layer runqueue requests for high I/O
+  throughput.
+  - On by default?
+- [x] AMD's P-state CPPC driver for Zen2/3/4 processors
+  - Enabled by default
+- [ ] Intel's SMT task migration scheduler rework
+  - Not configurable?
+- [x] Futex waitv and legacy WAITMULTIPLE implementation for
+  Wine / Proton Fsync support.
+  - Included in regular futex
+- [ ] Cloudflare's TCP collapse processing for high throughput and low
+  latency
+  - Not configurable?
+- [x] Google's Multigenerational LRU framework
+  - Enabled by default
+- [x] Google's BBRv3 TCP congestion control
+  - Enabled via config
+- [x] Netfilter nftables RFC3489 full-cone NAT support
+  - Default
+- [x] Netfilter FLOWOFFLOAD target to speed up processing of packets
+  - Default
+- [x] WineSync driver for fast kernel-backed Wine
+  - Already enabled in our xanmod kernel
+- [ ] PCIe ACS Override for bypassing IOMMU groups support
+  - Not configurable?
+- [ ] Graysky's additional GCC and Clang CPU options
+  - Don't care? We've got our own and compiler optimisations in the
+    kernel have always been questionable at best
+- [ ] Clear Linux patchset
+  - Not configurable?
+- [x] Android Binder IPC driver as module for Waydroid.
+  - Default
+
+As you can see, many of these options aren't entirely cleared up yet. It'd be great if @xanmod themself could chime in. Especially about the "Core and Process Scheduling, Load Balancing, Caching, Virtual Memory Manager and CPUFreq Governor" optimisations as I believe they're core to the xanmod formula and rather hard to extract.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255683
+base-commit: 5b21c00c7742b164dd8876dd0edb6c0f76301495
