@@ -1,27 +1,17 @@
 From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Rstudio 2023 09 0 463
-Date: Sat, 16 Sep 2023 22:58:21 +0000
-Message-ID: <252047.rc1328018207@nixpkgs.nixlore.dev>
-In-Reply-To: <252047.rc1326634457@nixpkgs.nixlore.dev>
-References: <252047@nixpkgs.nixlore.dev> <252047.rc1326634457@nixpkgs.nixlore.dev>
+Date: Sun, 17 Sep 2023 02:44:44 +0000
+Message-ID: <252047.c1722374724@nixpkgs.nixlore.dev>
+In-Reply-To: <252047@nixpkgs.nixlore.dev>
+References: <252047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252047#discussion_r1328018207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252047#issuecomment-1722374724
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
-> @@ -61,17 +67,24 @@ let
-> [...]
-> +    sha256 = "sha256-ZpqOxwpqrFqwaR+SkEki9aZhTzsRLh9Rd1tYCC9uukk=";
->    };
->  
->    panmirrorModules = mkYarnModules rec {
->      inherit pname version;
->      packageJSON = ./package.json;
-> -    yarnLock = "${src}/src/gwt/panmirror/src/editor/yarn.lock";
-> +    yarnLock = ./yarn.lock;
+Great detective work! Based on [the logic](https://github.com/rstudio/rstudio/blob/1fb8c970fb212301ce2e91834f2b68deb7827169/src/cpp/session/modules/quarto/SessionQuarto.cpp#L154) you found in the source, RSTUDIO_QUARTO overrides Option 1.
 
-See my original PR for how to get the lock file. Someone explains there
+If we went with Option 1, could we bump the PATH setting into rPackages.quarto so it would decouple the RStudio build from the library builds? Then only rstudioWrapper would rebuild when we update rPackages.quarto instead of the entire RStudio package. @jbedo - what do you think?
