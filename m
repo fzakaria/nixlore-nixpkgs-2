@@ -1,66 +1,41 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/tests/deconz: init
-Date: Sun, 17 Sep 2023 18:21:50 +0000
-Message-ID: <255726.patch.ecdb0f5a3b30@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] deconz: add NixOS test to passthru.tests
+Date: Sun, 17 Sep 2023 18:21:51 +0000
+Message-ID: <255726.patch.410df7e7608d@nixpkgs.nixlore.dev>
 In-Reply-To: <255726@nixpkgs.nixlore.dev>
 References: <255726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255726/commits/ecdb0f5a3b3013e4f1cf468370c537e5cf80001d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255726/commits/410df7e7608d16b8c42a1138f83f4cf5d4126349
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/deconz.nix    | 28 ++++++++++++++++++++++++++++
- 2 files changed, 29 insertions(+)
- create mode 100644 nixos/tests/deconz.nix
+ pkgs/servers/deconz/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 3f19ed548121..5cc43a2bf959 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -216,6 +216,7 @@ in {
-   darling = handleTest ./darling.nix {};
-   dae = handleTest ./dae.nix {};
-   dconf = handleTest ./dconf.nix {};
-+  deconz = handleTest ./deconz.nix {};
-   deepin = handleTest ./deepin.nix {};
-   deluge = handleTest ./deluge.nix {};
-   dendrite = handleTest ./matrix/dendrite.nix {};
-diff --git a/nixos/tests/deconz.nix b/nixos/tests/deconz.nix
-new file mode 100644
-index 000000000000..cbe721ba4925
---- /dev/null
-+++ b/nixos/tests/deconz.nix
-@@ -0,0 +1,28 @@
-+import ./make-test-python.nix ({ pkgs, lib, ... }:
-+let
-+  httpPort = 800;
-+in
-+{
-+  name = "deconz";
-+
-+  meta.maintainers = with lib.maintainers; [
-+    bjornfor
-+  ];
-+
-+  nodes.machine = { config, pkgs, lib, ... }: {
-+    nixpkgs.config.allowUnfree = true;
-+    services.deconz = {
-+      enable = true;
-+      inherit httpPort;
-+      extraArgs = [
-+        "--dbg-err=2"
-+        "--dbg-info=2"
-+      ];
-+    };
+diff --git a/pkgs/servers/deconz/default.nix b/pkgs/servers/deconz/default.nix
+index 0b0d9840f016..7f5d60b153f8 100644
+--- a/pkgs/servers/deconz/default.nix
++++ b/pkgs/servers/deconz/default.nix
+@@ -11,6 +11,7 @@
+ , makeWrapper
+ , gzip
+ , gnutar
++, nixosTests
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -73,6 +74,10 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  passthru = {
++    tests = { inherit (nixosTests) deconz; };
 +  };
 +
-+  testScript = ''
-+    machine.wait_for_unit("deconz.service")
-+    machine.succeed("curl -sfL http://localhost:${toString httpPort}")
-+  '';
-+})
+   meta = with lib; {
+     description = "Manage Zigbee network with ConBee, ConBee II or RaspBee hardware";
+     homepage = "https://www.dresden-elektronik.com/wireless/software/deconz.html";
