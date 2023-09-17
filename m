@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] debianutils: 5.8 -> 5.13
-Date: Sun, 17 Sep 2023 12:09:49 +0000
-Message-ID: <255605.closed.1694952589@nixpkgs.nixlore.dev>
-In-Reply-To: <255605@nixpkgs.nixlore.dev>
-References: <255605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] celluloid: 0.25 -> 0.26
+Date: Sun, 17 Sep 2023 12:10:32 +0000
+Message-ID: <255570.closed.1694952632@nixpkgs.nixlore.dev>
+In-Reply-To: <255570@nixpkgs.nixlore.dev>
+References: <255570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255570
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
