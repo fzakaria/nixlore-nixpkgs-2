@@ -1,15 +1,15 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3scanner: init at 2.0.2
-Date: Fri, 15 Sep 2023 08:26:15 +0000
-Message-ID: <225164.closed.1694766375@nixpkgs.nixlore.dev>
-In-Reply-To: <225164@nixpkgs.nixlore.dev>
-References: <225164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bring gnat6 back
+Date: Sun, 17 Sep 2023 22:12:25 +0000
+Message-ID: <225191.c1722580983@nixpkgs.nixlore.dev>
+In-Reply-To: <225191@nixpkgs.nixlore.dev>
+References: <225191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225164
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225191#issuecomment-1722580983
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've uploaded the gnat4.1 tarball to a repo I control and have updated the PR to use it instead of mirror based off from gentoo. I'd really like to see the repo under nixos' umbrella instead though, thoughts on doing so?
