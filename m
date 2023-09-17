@@ -1,53 +1,47 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] taglib: 0.13.0 -> 0.13.1
-Date: Sun, 17 Sep 2023 12:00:28 +0000
-Message-ID: <255658.patch.d75f9285f735@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] perlPackages.FileBaseDir: 0.08 -> 0.09
+Date: Sun, 17 Sep 2023 12:00:29 +0000
+Message-ID: <255658.patch.b60fb55a38c0@nixpkgs.nixlore.dev>
 In-Reply-To: <255658@nixpkgs.nixlore.dev>
 References: <255658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658/commits/d75f9285f735e06462bab3dd149cc99bbbe691c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658/commits/b60fb55a38c021ec8f8c545fd59c6ef279ce6e6c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/taglib/taglib/releases/tag/v1.13.1
 ---
- pkgs/development/libraries/taglib/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/taglib/default.nix b/pkgs/development/libraries/taglib/default.nix
-index 0fb207e4e0f7..6eaab9623417 100644
---- a/pkgs/development/libraries/taglib/default.nix
-+++ b/pkgs/development/libraries/taglib/default.nix
-@@ -7,20 +7,26 @@
- 
- stdenv.mkDerivation rec {
-   pname = "taglib";
--  version = "1.13";
-+  version = "1.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "taglib";
-     repo = "taglib";
-     rev = "v${version}";
--    sha256 = "sha256-DRALRH+/7c2lBvCpLp8hop3Xxsf76F1q8L7F9qehqQA=";
-+    hash = "sha256-QX0EpHGT36UsgIfRf5iALnwxe0jjLpZvCTbk8vSMFF4=";
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 55c88c176b12..2ed373b4d9bc 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -9171,19 +9171,15 @@ with self; {
+     };
    };
  
-   nativeBuildInputs = [ cmake ];
- 
-   buildInputs = [ zlib ];
- 
--  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
-+  cmakeFlags = [
-+    "-DBUILD_SHARED_LIBS=ON"
-+    # Workaround unconditional ${prefix} until upstream is fixed:
-+    #   https://github.com/taglib/taglib/issues/1098
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://taglib.org/";
+-  FileBaseDir = buildPerlModule {
+-    version = "0.08";
++  FileBaseDir = buildPerlPackage {
++    version = "0.09";
+     pname = "File-BaseDir";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/K/KI/KIMRYAN/File-BaseDir-0.08.tar.gz";
+-      hash = "sha256-wGX80+LyKudpk3vMlxuR+AKU1QCfrBQL+6g799NTBeM=";
++      url = "mirror://cpan/authors/id/P/PL/PLICEASE/File-BaseDir-0.09.tar.gz";
++      hash = "sha256-bab3KBVirI8R7xo69q7bUcQRgrYPHxIs7QB579kpZ9k=";
+     };
+-    configurePhase = ''
+-      runHook preConfigure
+-      perl Build.PL PREFIX="$out" prefix="$out"
+-    '';
+     propagatedBuildInputs = [ IPCSystemSimple ];
+-    buildInputs = [ FileWhich ];
++    nativeCheckInputs = [ FileWhich ];
+     meta = {
+       description = "Use the Freedesktop.org base directory specification";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
