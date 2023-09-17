@@ -1,43 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.confection: 0.1.1 -> 0.1.3
-Date: Sun, 17 Sep 2023 07:40:42 +0000
-Message-ID: <255604.patch.664e682617e0@nixpkgs.nixlore.dev>
-In-Reply-To: <255604@nixpkgs.nixlore.dev>
-References: <255604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] debianutils: 5.8 -> 5.13
+Date: Sun, 17 Sep 2023 07:41:08 +0000
+Message-ID: <255605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255604/commits/664e682617e0f8d38cc1316b6a04fa08b5c09451
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255605
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/explosion/confection/compare/refs/tags/v0.1.1...v0.1.3
+Bot-based backport to `release-23.05`, triggered by a label in #255411.
 
-Changelog: https://github.com/explosion/confection/releases/tag/v0.1.3
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/development/python-modules/confection/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/confection/default.nix b/pkgs/development/python-modules/confection/default.nix
-index d4b3152c3b46..30ed7f3c682e 100644
---- a/pkgs/development/python-modules/confection/default.nix
-+++ b/pkgs/development/python-modules/confection/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "confection";
--  version = "0.1.1";
-+  version = "0.1.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "explosion";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-OpUMx8hcTnBdaATzRXBICwF6eAGsdyA0jFvX4nVBiM4=";
-+    hash = "sha256-PJbFv+5bT4+oF7PRAO6AGnjRhjNudiJEkPFgGSmuI8c=";
-   };
- 
-   propagatedBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/255605
+base-commit: 596611941a74be176b98aeba9328aa9d01b8b322
