@@ -1,15 +1,15 @@
-From: "ca5ua1" <ca5ua1@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] responder: init at 3.1.3.0
-Date: Fri, 15 Sep 2023 11:03:00 +0000
-Message-ID: <241754.c1721085687@nixpkgs.nixlore.dev>
-In-Reply-To: <241754@nixpkgs.nixlore.dev>
-References: <241754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages: 11 -> 16 on Darwin and Linux
+Date: Sun, 17 Sep 2023 23:36:12 +0000
+Message-ID: <241692.c1722598792@nixpkgs.nixlore.dev>
+In-Reply-To: <241692@nixpkgs.nixlore.dev>
+References: <241692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241754#issuecomment-1721085687
-X-GitHub-Login: ca5ua1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241692#issuecomment-1722598792
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Samba authentification doesn't get captured while using git version works as it should be
+How frequently should I be rebasing this PR? Some of the fixes have been merged.
