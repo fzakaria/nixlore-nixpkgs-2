@@ -1,36 +1,40 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] autoconf-archive: 2022.09.03 -> 2023.02.20
-Date: Sun, 17 Sep 2023 12:00:31 +0000
-Message-ID: <255658.patch.fce5f0a11411@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] inputplug: mark broken on Darwin
+Date: Sun, 17 Sep 2023 12:00:32 +0000
+Message-ID: <255658.patch.f01288ec4ee1@nixpkgs.nixlore.dev>
 In-Reply-To: <255658@nixpkgs.nixlore.dev>
 References: <255658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658/commits/fce5f0a11411d638ce466aeead5089dd0a10f654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658/commits/f01288ec4ee16d0410ab32e2a72bfbc3966b6bd7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/autoconf-archive/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/X11/inputplug/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/tools/misc/autoconf-archive/default.nix b/pkgs/development/tools/misc/autoconf-archive/default.nix
-index 9b5ca5de570f..3fbfabcee265 100644
---- a/pkgs/development/tools/misc/autoconf-archive/default.nix
-+++ b/pkgs/development/tools/misc/autoconf-archive/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/tools/X11/inputplug/default.nix b/pkgs/tools/X11/inputplug/default.nix
+index 031b73994b62..e6bf334cf4c0 100644
+--- a/pkgs/tools/X11/inputplug/default.nix
++++ b/pkgs/tools/X11/inputplug/default.nix
+@@ -4,6 +4,7 @@
+ , libbsd
+ , pkg-config
+ , rustPlatform
++, stdenv
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "autoconf-archive";
--  version = "2022.09.03";
-+  version = "2023.02.20";
- 
-   src = fetchurl {
-     url = "mirror://gnu/autoconf-archive/autoconf-archive-${version}.tar.xz";
--    sha256 = "sha256-4HRU8A2MrnkHvtQtB0d5iSeAmUdoTZTDcgek1joy9CM=";
-+    hash = "sha256-cdQEhHmuKPH1eUYZw9ct+cAd9JscYo74X943WW3DGjM=";
+ rustPlatform.buildRustPackage rec {
+@@ -29,6 +30,9 @@ rustPlatform.buildRustPackage rec {
+     description = "Monitor XInput events and run arbitrary scripts on hierarchy change events";
+     homepage = "https://github.com/andrewshadura/inputplug";
+     license = licenses.mit;
++    platforms = platforms.unix;
++    # `daemon(3)` is deprecated on macOS and `pidfile-rs` needs updating
++    broken = stdenv.isDarwin;
+     maintainers = with maintainers; [ jecaro ];
    };
- 
-   strictDeps = true;
+ }
