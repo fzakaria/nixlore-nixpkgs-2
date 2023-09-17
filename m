@@ -1,23 +1,27 @@
-From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] arrpc: init at 3.2.0
-Date: Sun, 17 Sep 2023 16:58:00 +0000
-Message-ID: <255574.rc1328117672@nixpkgs.nixlore.dev>
-In-Reply-To: <255574.rc1328041902@nixpkgs.nixlore.dev>
-References: <255574@nixpkgs.nixlore.dev> <255574.rc1328041902@nixpkgs.nixlore.dev>
+Date: Sun, 17 Sep 2023 17:03:40 +0000
+Message-ID: <255574.rc1328118316@nixpkgs.nixlore.dev>
+In-Reply-To: <255574.rc1328041816@nixpkgs.nixlore.dev>
+References: <255574@nixpkgs.nixlore.dev> <255574.rc1328041816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255574#discussion_r1328117672
-X-GitHub-Login: Anomalocaridid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255574#discussion_r1328118316
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -42338,4 +42338,6 @@ with pkgs;
->    ssl-proxy = callPackage ../tools/networking/ssl-proxy { };
->  
->    code-maat = callPackage ../development/tools/code-maat {};
+> diff --git a/pkgs/applications/networking/instant-messengers/arrpc/default.nix b/pkgs/applications/networking/instant-messengers/arrpc/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  buildPhase = ''
+> +    runHook preBuildPhase
+> +    mkdir -p $out/bin
 > +
-> +  arrpc = callPackage ../applications/networking/instant-messengers/arrpc {};
+> +    cat <<-EOF > $out/bin/arrpc
+> +      #!${runtimeShell}
+> +      ${nodejs}/bin/node $out/lib/node_modules/arrpc/src
+> +    EOF
 
-Done. ~~Although I am not sure why this part is not marked "Outdated." Especially since this change is visible in "Commits" and "Files Changed"~~
+How about making a PR and using `fetchpatch` in the expression?
