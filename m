@@ -1,73 +1,105 @@
-From: "ngkz" <ngkz@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OneGadget is broken
-Date: Sun, 17 Sep 2023 09:34:31 +0000
-Message-ID: <255628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbt: 1.9.4 -> 1.9.6
+Date: Sun, 17 Sep 2023 09:36:07 +0000
+Message-ID: <255629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255628
-X-GitHub-Login: ngkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255629
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-```
-$ one_gadget
-/nix/store/cjmlbffwifr1sw765gn1ypyfh2bpjbvz-ruby3.1.4-elftools-1.1.0/lib/ruby/gems/3.1.0/gems/elftools-1.1.0/lib/elftools/structs.rb:28:in `new': wrong number of arguments (given 1, expected 0) (ArgumentError)
-	from /nix/store/wxc8srw97v2zz4lqrp6ckz59xcvhlln0-ruby3.1.4-bindata-2.4.4/lib/ruby/gems/3.1.0/gems/bindata-2.4.4/lib/bindata/dsl.rb:286:in `block in override_new_in_class'
-	from /nix/store/wxc8srw97v2zz4lqrp6ckz59xcvhlln0-ruby3.1.4-bindata-2.4.4/lib/ruby/gems/3.1.0/gems/bindata-2.4.4/lib/bindata/dsl.rb:283:in `block in override_new_in_class'
-	from /nix/store/cjmlbffwifr1sw765gn1ypyfh2bpjbvz-ruby3.1.4-elftools-1.1.0/lib/ruby/gems/3.1.0/gems/elftools-1.1.0/lib/elftools/note.rb:17:in `<module:Note>'
-	from /nix/store/cjmlbffwifr1sw765gn1ypyfh2bpjbvz-ruby3.1.4-elftools-1.1.0/lib/ruby/gems/3.1.0/gems/elftools-1.1.0/lib/elftools/note.rb:13:in `<module:ELFTools>'
-	from /nix/store/cjmlbffwifr1sw765gn1ypyfh2bpjbvz-ruby3.1.4-elftools-1.1.0/lib/ruby/gems/3.1.0/gems/elftools-1.1.0/lib/elftools/note.rb:4:in `<top (required)>'
-	from <internal:/nix/store/v001jk4sximy2fn9c704dj64a2vwfxsm-ruby-3.1.4/lib/ruby/3.1.0/rubygems/core_ext/kernel_require.rb>:37:in `require'
-	from <internal:/nix/store/v001jk4sximy2fn9c704dj64a2vwfxsm-ruby-3.1.4/lib/ruby/3.1.0/rubygems/core_ext/kernel_require.rb>:37:in `require'
-	from /nix/store/cjmlbffwifr1sw765gn1ypyfh2bpjbvz-ruby3.1.4-elftools-1.1.0/lib/ruby/gems/3.1.0/gems/elftools-1.1.0/lib/elftools/sections/note_section.rb:1:in `<top (required)>'
-	from <internal:/nix/store/v001jk4sximy2fn9c704dj64a2vwfxsm-ruby-3.1.4/lib/ruby/3.1.0/rubygems/core_ext/kernel_require.rb>:37:in `require'
-	from <internal:/nix/store/v001jk4sximy2fn9c704dj64a2vwfxsm-ruby-3.1.4/lib/ruby/3.1.0/rubygems/core_ext/kernel_require.rb>:37:in `require'
-	from /nix/store/cjmlbffwifr1sw765gn1ypyfh2bpjbvz-ruby3.1.4-elftools-1.1.0/lib/ruby/gems/3.1.0/gems/elftools-1.1.0/lib/elftools/sections/sections.rb:6:in `<top (required)>'
-	from <internal:/nix/store/v001jk4sximy2fn9c704dj64a2vwfxsm-ruby-3.1.4/lib/ruby/3.1.0/rubygems/core_ext/kernel_require.rb>:37:in `require'
-	from <internal:/nix/store/v001jk4sximy2fn9c704dj64a2vwfxsm-ruby-3.1.4/lib/ruby/3.1.0/rubygems/core_ext/kernel_require.rb>:37:in `require'
-	from /nix/store/cjmlbffwifr1sw765gn1ypyfh2bpjbvz-ruby3.1.4-elftools-1.1.0/lib/ruby/gems/3.1.0/gems/elftools-1.1.0/lib/elftools/elf_file.rb:4:in `<top (required)>'
-	from <internal:/nix/store/v001jk4sximy2fn9c704dj64a2vwfxsm-ruby-3.1.4/lib/ruby/3.1.0/rubygems/core_ext/kernel_require.rb>:37:in `require'
-	from <internal:/nix/store/v001jk4sximy2fn9c704dj64a2vwfxsm-ruby-3.1.4/lib/ruby/3.1.0/rubygems/core_ext/kernel_require.rb>:37:in `require'
-	from /nix/store/cjmlbffwifr1sw765gn1ypyfh2bpjbvz-ruby3.1.4-elftools-1.1.0/lib/ruby/gems/3.1.0/gems/elftools-1.1.0/lib/elftools.rb:2:in `<top (required)>'
-	from <internal:/nix/store/v001jk4sximy2fn9c704dj64a2vwfxsm-ruby-3.1.4/lib/ruby/3.1.0/rubygems/core_ext/kernel_require.rb>:37:in `require'
-	from <internal:/nix/store/v001jk4sximy2fn9c704dj64a2vwfxsm-ruby-3.1.4/lib/ruby/3.1.0/rubygems/core_ext/kernel_require.rb>:37:in `require'
-	from /nix/store/5dn18yjwdbzdwga4wy4lmvqsr3k4yw6b-ruby3.1.4-one_gadget-1.7.2/lib/ruby/gems/3.1.0/gems/one_gadget-1.7.2/lib/one_gadget/helper.rb:8:in `<top (required)>'
-	from <internal:/nix/store/v001jk4sximy2fn9c704dj64a2vwfxsm-ruby-3.1.4/lib/ruby/3.1.0/rubygems/core_ext/kernel_require.rb>:37:in `require'
-	from <internal:/nix/store/v001jk4sximy2fn9c704dj64a2vwfxsm-ruby-3.1.4/lib/ruby/3.1.0/rubygems/core_ext/kernel_require.rb>:37:in `require'
-	from /nix/store/5dn18yjwdbzdwga4wy4lmvqsr3k4yw6b-ruby3.1.4-one_gadget-1.7.2/lib/ruby/gems/3.1.0/gems/one_gadget-1.7.2/lib/one_gadget/logger.rb:5:in `<top (required)>'
-	from <internal:/nix/store/v001jk4sximy2fn9c704dj64a2vwfxsm-ruby-3.1.4/lib/ruby/3.1.0/rubygems/core_ext/kernel_require.rb>:37:in `require'
-	from <internal:/nix/store/v001jk4sximy2fn9c704dj64a2vwfxsm-ruby-3.1.4/lib/ruby/3.1.0/rubygems/core_ext/kernel_require.rb>:37:in `require'
-	from /nix/store/5dn18yjwdbzdwga4wy4lmvqsr3k4yw6b-ruby3.1.4-one_gadget-1.7.2/lib/ruby/gems/3.1.0/gems/one_gadget-1.7.2/lib/one_gadget/cli.rb:5:in `<top (required)>'
-	from <internal:/nix/store/v001jk4sximy2fn9c704dj64a2vwfxsm-ruby-3.1.4/lib/ruby/3.1.0/rubygems/core_ext/kernel_require.rb>:37:in `require'
-	from <internal:/nix/store/v001jk4sximy2fn9c704dj64a2vwfxsm-ruby-3.1.4/lib/ruby/3.1.0/rubygems/core_ext/kernel_require.rb>:37:in `require'
-	from /nix/store/45xjfq6477jyznxrpzr49ivlyidx7kp4-one_gadget-1.7.2/lib/ruby/gems/3.1.0/gems/one_gadget-1.7.2/bin/one_gadget:4:in `<top (required)>'
-	from /run/current-system/sw/bin/one_gadget:35:in `load'
-	from /run/current-system/sw/bin/one_gadget:35:in `<main>'
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. start one_gadget
+Automatic update generated by [nixpkgs-update](https://github.com/ryantm/nixpkgs-update) tools. This update was made based on information from https://github.com/sbt/sbt/releases.
 
-### Expected behavior
-OneGadget works without error
+meta.description for sbt is: A build tool for Scala, Java and more
 
-### Notify maintainers
-@artemist
-@nicknovitski
+meta.homepage for sbt is: https://www.scala-sbt.org/
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m" 
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.52, NixOS, 23.05 (Stoat), 23.05.20230915.360a7d3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - nixpkgs: `/nix/store/zxh6mqr25a59giy1a0ca37njv92lv9hy-source`
-```
+###### Updates performed
+- Version update
+
+###### To inspect upstream changes
+
+- [Release on GitHub](https://github.com/sbt/sbt/releases/tag/v1.9.6)
+
+- [Compare changes on GitHub](https://github.com/sbt/sbt/compare/v1.9.4...v1.9.6)
+
+###### Impact
+
+**Checks done** (click to expand)
+---
+
+- built on NixOS
+- The tests defined in `passthru.tests`, if any, passed
+- found 1.9.6 with grep in /nix/store/h3qbil13wlsmqxcicqpcd1wmriylmh3k-sbt-1.9.6
+- found 1.9.6 in filename of file in /nix/store/h3qbil13wlsmqxcicqpcd1wmriylmh3k-sbt-1.9.6
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/255628
+
+**Rebuild report** (if merged into master) (click to expand)
+```
+3 total rebuild path(s)
+
+3 package rebuild(s)
+
+First fifty rebuilds by attrpath
+sbt
+sbt-with-scala-native
+simpleBuildTool
+```
+**Instructions to test this update** (click to expand)
+---
+
+Either **download from Cachix**:
+```
+nix-store -r /nix/store/h3qbil13wlsmqxcicqpcd1wmriylmh3k-sbt-1.9.6 \
+  --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
+  --option trusted-public-keys '
+  nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  '
+```
+(The Cachix cache is only trusted for this store-path realization.)
+For the Cachix download to work, your user must be in the `trusted-users` list or you can use `sudo` since root is effectively trusted.
+
+Or, **build yourself**:
+```
+nix-build -A sbt https://github.com/r-ryantm/nixpkgs/archive/6d490538c6fcf3efc06c97d9bc30ed41aab07174.tar.gz
+```
+Or:
+```
+nix build github:r-ryantm/nixpkgs/6d490538c6fcf3efc06c97d9bc30ed41aab07174#sbt
+```
+After you've downloaded or built it, look at the files and if there are any, run the binaries:
+```
+ls -la /nix/store/h3qbil13wlsmqxcicqpcd1wmriylmh3k-sbt-1.9.6
+ls -la /nix/store/h3qbil13wlsmqxcicqpcd1wmriylmh3k-sbt-1.9.6/bin
+```
+---
+
+### Pre-merge build results
+
+We have automatically built all packages that will get rebuilt due to
+this change.
+
+This gives evidence on whether the upgrade will break dependent packages.
+Note sometimes packages show up as _failed to build_ independent of the
+change, simply because they are already broken on the target branch.
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- sbt
+- sbt-with-scala-native
+
+---
+
+###### Maintainer pings
+
+cc @NeQuissimus @kashw2 for [testing](https://github.com/ryantm/nixpkgs-update/blob/master/doc/nixpkgs-maintainer-faq.md#r-ryantm-opened-a-pr-for-my-package-what-do-i-do).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255629
+base-commit: 9f0e5916c8bd9c04dd788abf8c923f385fff217d
