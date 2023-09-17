@@ -1,34 +1,45 @@
-From: "maxeonyx" <maxeonyx@users.noreply.github.com>
+From: "KyleSanderson" <KyleSanderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update request: pythonPackages.debugpy
-Date: Sun, 17 Sep 2023 21:41:09 +0000
-Message-ID: <255758@nixpkgs.nixlore.dev>
+Subject: ethtool can't set options for coalesce or ring sizes
+Date: Sun, 17 Sep 2023 21:42:56 +0000
+Message-ID: <255759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255758
-X-GitHub-Login: maxeonyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255759
+X-GitHub-Login: KyleSanderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-debugpy is an implementation of the Debug Adapter Protocol for Python.
+### Describe the bug
+There's no way to set these critical networking features on a NIC using nix.
 
-**Metadata**
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Look for coalesce.
+2. Find nothing.
 
-homepage URL: https://pypi.org/project/debugpy/
-source URL: https://github.com/microsoft/debugpy
-license: mit
-platforms: unix, linux, darwin
+### Expected behavior
+The ability to set -G and -K options in a configuration file.
 
-**Update details**
+### Screenshots
+If applicable, add screenshots to help explain your problem.
 
-Upstream has updated and has changed the supported python versions. The [issue mentioned in the code](https://github.com/microsoft/debugpy/issues/1107) has been fixed.
+### Additional context
+These options are critical for networking performance.
 
-v 1.7.0 Adds 3.11 support https://github.com/microsoft/debugpy/releases/tag/v1.7.0'
-v 1.8.0 Drops 3.7 Support https://github.com/microsoft/debugpy/releases/tag/v1.8.0
+### Notify maintainers
+@Ericson2314 @infinisil @roberth @vcunat 
 
-See the nix package definition here
-https://github.com/NixOS/nixpkgs/blob/b6fb0591e004cb6ffa47ab4edee06da8a38f9500/pkgs/development/python-modules/debugpy/default.nix#L25-L30
+### Metadata
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.52, NixOS, 23.05 (Stoat), 23.05.3427.e5f018cf150e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/255758
+GitHub: https://github.com/NixOS/nixpkgs/issues/255759
