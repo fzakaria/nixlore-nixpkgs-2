@@ -1,19 +1,22 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {nickel,nls}: 1.1.1 -> 1.2.1
-Date: Sun, 17 Sep 2023 14:20:42 +0000
-Message-ID: <255266.r1630087716@nixpkgs.nixlore.dev>
-In-Reply-To: <255266@nixpkgs.nixlore.dev>
-References: <255266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper.sh, ld-wrapper.sh: unexpand @files
+Date: Sun, 17 Sep 2023 14:26:50 +0000
+Message-ID: <255496.rc1328100834@nixpkgs.nixlore.dev>
+In-Reply-To: <255496.patch.849378dc87a7@nixpkgs.nixlore.dev>
+References: <255496@nixpkgs.nixlore.dev> <255496.patch.849378dc87a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255266#pullrequestreview-1630087716
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255496#discussion_r1328100834
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/wrapper-common/utils.bash b/pkgs/build-support/wrapper-common/utils.bash
+> @@ -123,6 +123,7 @@ expandResponseParams() {
+>      local arg
+>      for arg in "$@"; do
+>          if [[ "$arg" == @* ]]; then
+> +            export NIX_RESPONSE_FILE_EXPANDED=1
 
-LGTM & works on my test nickel file.
-
-Reviewed-by: felschr <felschr@users.noreply.github.com>
+It's not clear why a new environment variable is used here instead of setting `NIX_LD_USE_RESPONSE_FILE=1`
