@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terragrunt: 0.50.16 -> 0.50.17
-Date: Sun, 17 Sep 2023 08:42:16 +0000
-Message-ID: <255619.patch.9c7e69910443@nixpkgs.nixlore.dev>
-In-Reply-To: <255619@nixpkgs.nixlore.dev>
-References: <255619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dvc-render: 0.5.3 -> 0.6.0
+Date: Sun, 17 Sep 2023 08:47:57 +0000
+Message-ID: <255617.c1722427366@nixpkgs.nixlore.dev>
+In-Reply-To: <255617@nixpkgs.nixlore.dev>
+References: <255617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255619/commits/9c7e69910443998e74538723db0479053d9b8404
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255617#issuecomment-1722427366
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/terragrunt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 255617` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/terragrunt/default.nix b/pkgs/applications/networking/cluster/terragrunt/default.nix
-index ce5178602485..adc1b508d862 100644
---- a/pkgs/applications/networking/cluster/terragrunt/default.nix
-+++ b/pkgs/applications/networking/cluster/terragrunt/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "terragrunt";
--  version = "0.50.16";
-+  version = "0.50.17";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-YhPn1DTw4/hdDksD2epV7JsD5Jj+pWIh/Uwn79r0mh4=";
-+    hash = "sha256-N/6l2hFb8jlq6NdGShXgr2BijOfWpfVziVFQRkz0Cu8=";
-   };
- 
-   vendorHash = "sha256-HWcm8y8bySMV3ue1RpxiXfYyV33cXGFII1/d+XD2Iro=";
+  14 packages built:
+
+- dvc (python310Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python310Packages.dvc.dist)
+- python310Packages.dvc-render
+- python310Packages.dvc-render.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python311Packages.dvc
+- python311Packages.dvc-render
+- python311Packages.dvc-render.dist
+- python311Packages.dvc.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
