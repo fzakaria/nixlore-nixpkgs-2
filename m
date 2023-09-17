@@ -1,49 +1,61 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] systemd: 254-rc3 -> 254
-Date: Sun, 17 Sep 2023 12:02:05 +0000
-Message-ID: <255658.patch.202da6443bdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] systemd: introduce `withBootloader` for sd-boot, sd-stub, sd-addon
+Date: Sun, 17 Sep 2023 12:02:06 +0000
+Message-ID: <255658.patch.1ea060a2b843@nixpkgs.nixlore.dev>
 In-Reply-To: <255658@nixpkgs.nixlore.dev>
 References: <255658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658/commits/202da6443bdc7c245bbd931efe2becdfafdcd8a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658/commits/1ea060a2b843eb171d371db7e28694fce24f608e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Instead of relying blindly on `withEfi` which may not always be relevant.
 ---
- pkgs/os-specific/linux/systemd/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/systemd/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix            | 1 +
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 464188116861..633c98dbb16e 100644
+index 633c98dbb16e..d342cbb2a95d 100644
 --- a/pkgs/os-specific/linux/systemd/default.nix
 +++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -152,13 +152,13 @@ assert withRepart -> withCryptsetup;
+@@ -88,6 +88,7 @@
+ , withAnalyze ? true
+ , withApparmor ? true
+ , withAudit ? true
++, withBootloader ? true # compiles systemd-boot, assumes EFI is available.
+ , withCompression ? true  # adds bzip2, lz4, xz and zstd
+ , withCoredump ? true
+ , withCryptsetup ? true
+@@ -148,6 +149,7 @@ assert withHomed -> withCryptsetup;
+ assert withHomed -> withPam;
+ assert withUkify -> withEfi;
+ assert withRepart -> withCryptsetup;
++assert withBootloader -> withEfi;
+ 
  let
    wantCurl = withRemote || withImportd;
-   wantGcrypt = withResolved || withImportd;
--  version = "254-rc3";
-+  version = "254";
+@@ -534,7 +536,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dman=true"
  
-   # Bump this variable on every (major) version change. See below (in the meson options list) for why.
-   # command:
-   #  $ curl -s https://api.github.com/repos/systemd/systemd/releases/latest | \
-   #     jq '.created_at|strptime("%Y-%m-%dT%H:%M:%SZ")|mktime'
--  releaseTimestamp = "1676488940";
-+  releaseTimestamp = "1690536449";
- in
- stdenv.mkDerivation (finalAttrs: {
-   inherit pname version;
-@@ -168,8 +168,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "systemd";
-     repo = "systemd";
--    rev = "v254-rc3";
--    hash = "sha256-7f2yP2tJ15JRasq8JtDL8IFOOFiAJEuKzW5lKScdInM=";
-+    rev = "v254";
-+    hash = "sha256-Im+sUChxaZZ8gm9itsU+hUlVbqUqIeuWuuJDr9pHvPU=";
+     "-Defi=${lib.boolToString withEfi}"
+-    "-Dbootloader=${lib.boolToString withEfi}"
++    "-Dbootloader=${lib.boolToString withBootloader}"
+ 
+     "-Dukify=${lib.boolToString withUkify}"
+   ] ++ lib.optionals (withShellCompletions == false) [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bbfc1c4662c7..95cefc28c902 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29001,6 +29001,7 @@ with pkgs;
+     withTpm2Tss = false;
+     withUserDb = false;
+     withUkify = false;
++    withBootloader = false;
    };
- 
-   # On major changes, or when otherwise required, you *must* reformat the patches,
+   systemdStage1 = systemdMinimal.override {
+     pname = "systemd-stage-1";
