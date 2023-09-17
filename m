@@ -1,45 +1,38 @@
-From: "KyleSanderson" <KyleSanderson@users.noreply.github.com>
+From: "Elinvention" <Elinvention@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ethtool can't set options for coalesce or ring sizes
-Date: Sun, 17 Sep 2023 21:42:56 +0000
-Message-ID: <255759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-studio-plugins.obs-pipewire-audio-capture: 1.1.0 -> 1.1.1
+Date: Sun, 17 Sep 2023 21:43:59 +0000
+Message-ID: <255760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255759
-X-GitHub-Login: KyleSanderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255760
+X-GitHub-Login: Elinvention
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-There's no way to set these critical networking features on a NIC using nix.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Look for coalesce.
-2. Find nothing.
+## Things done
 
-### Expected behavior
-The ability to set -G and -K options in a configuration file.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-These options are critical for networking performance.
-
-### Notify maintainers
-@Ericson2314 @infinisil @roberth @vcunat 
-
-### Metadata
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.52, NixOS, 23.05 (Stoat), 23.05.3427.e5f018cf150e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/255759
+GitHub: https://github.com/NixOS/nixpkgs/pull/255760
+base-commit: b6fb0591e004cb6ffa47ab4edee06da8a38f9500
