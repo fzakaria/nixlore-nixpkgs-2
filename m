@@ -1,34 +1,17 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lmdb: don't attempt the .so if static, as it would fail
-Date: Sun, 17 Sep 2023 14:33:38 +0000
-Message-ID: <255693.patch.02c62932808d@nixpkgs.nixlore.dev>
-In-Reply-To: <255693@nixpkgs.nixlore.dev>
-References: <255693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.05] chromium,ungoogled-chromium,chromedriver: 116.0.5845.187/96 -> 117.0.5938.88 [WIP]
+Date: Sun, 17 Sep 2023 14:34:12 +0000
+Message-ID: <255690.c1722490910@nixpkgs.nixlore.dev>
+In-Reply-To: <255690@nixpkgs.nixlore.dev>
+References: <255690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255693/commits/02c62932808d5f3af6bf23018e865637a72b924e
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255690#issuecomment-1722490910
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lmdb/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Closing in favor of #251760 and another automated backport of #255653 (that will be triggered after #251760).
 
-diff --git a/pkgs/development/libraries/lmdb/default.nix b/pkgs/development/libraries/lmdb/default.nix
-index 21f07337fab4..99296b63a727 100644
---- a/pkgs/development/libraries/lmdb/default.nix
-+++ b/pkgs/development/libraries/lmdb/default.nix
-@@ -17,6 +17,11 @@ stdenv.mkDerivation rec {
-   patches = [ ./hardcoded-compiler.patch ./bin-ext.patch ];
-   patchFlags = [ "-p3" ];
- 
-+  # Don't attempt the .so if static, as it would fail.
-+  postPatch = lib.optionalString stdenv.hostPlatform.isStatic ''
-+    sed 's/^ILIBS\>.*/ILIBS = liblmdb.a/' -i Makefile
-+  '';
-+
-   outputs = [ "bin" "out" "dev" ];
- 
-   buildInputs = lib.optional stdenv.hostPlatform.isWindows windows.pthreads;
+See https://github.com/NixOS/nixpkgs/pull/255653#issuecomment-1722488459
