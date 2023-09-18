@@ -1,42 +1,37 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmlformat: install license to a unique place
-Date: Mon, 18 Sep 2023 19:46:58 +0000
-Message-ID: <255957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmlformat: install license to a unique place
+Date: Mon, 18 Sep 2023 19:46:59 +0000
+Message-ID: <255957.patch.3d26f2703041@nixpkgs.nixlore.dev>
+In-Reply-To: <255957@nixpkgs.nixlore.dev>
+References: <255957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255957/commits/3d26f2703041e7513ab3e65e61638cfd20f1c01c
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"/LICENSE" is a common file path in packages. Installing multiple packages providing files with the same path will cause collision warnings or errors.
-
-Fixes #254265, but there are still other packages suffering from this issue.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+"/LICENSE" is a common file path in packages. Installing multiple
+packages providing files with the same path will cause collision
+warnings or errors.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255957
-base-commit: ca5179dc74d50b9c238ac9bfa65ebb687f1763b8
+ pkgs/tools/text/xml/xmlformat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/xml/xmlformat/default.nix b/pkgs/tools/text/xml/xmlformat/default.nix
+index 380baa906c27..c4e8b3d3ddcb 100644
+--- a/pkgs/tools/text/xml/xmlformat/default.nix
++++ b/pkgs/tools/text/xml/xmlformat/default.nix
+@@ -14,9 +14,9 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
++    mkdir -p $out/bin $out/usr/share/$pname
+     cp ./xmlformat.pl $out/bin/xmlformat
+-    cp ./LICENSE $out/
++    cp ./LICENSE $out/usr/share/$pname
+   '';
+ 
+   meta = {
