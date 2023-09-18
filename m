@@ -1,43 +1,22 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] staruml: use `finalAttrs` pattern
-Date: Mon, 18 Sep 2023 20:53:49 +0000
-Message-ID: <255968.patch.45a3bafb6c71@nixpkgs.nixlore.dev>
-In-Reply-To: <255968@nixpkgs.nixlore.dev>
-References: <255968@nixpkgs.nixlore.dev>
+Subject: Re: Segmentation fault in update-desktop-database
+Date: Mon, 18 Sep 2023 20:57:30 +0000
+Message-ID: <255953.c1724403933@nixpkgs.nixlore.dev>
+In-Reply-To: <255953@nixpkgs.nixlore.dev>
+References: <255953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255968/commits/45a3bafb6c715e84c5664bf329fda5d516a26746
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255953#issuecomment-1724403933
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/staruml/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`$ nix build .#nixosConfigurations.testutil.config.system.build.toplevel` also works for me.
 
-diff --git a/pkgs/tools/misc/staruml/default.nix b/pkgs/tools/misc/staruml/default.nix
-index 6160d2159a49..388a407a52b7 100644
---- a/pkgs/tools/misc/staruml/default.nix
-+++ b/pkgs/tools/misc/staruml/default.nix
-@@ -23,12 +23,12 @@ let
-     cups
-   ];
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   version = "6.0.1";
-   pname = "staruml";
- 
-   src = fetchurl {
--      url = "https://files.staruml.io/releases-v6/StarUML_${version}_amd64.deb";
-+      url = "https://files.staruml.io/releases-v6/StarUML_${finalAttrs.version}_amd64.deb";
-       sha256 = "sha256-LxulOfYjdJrDjRL661S0W9slIXvhLc+kXZN6e3TfXVs=";
-     };
- 
-@@ -76,4 +76,4 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ kashw2 ];
-     platforms = [ "x86_64-linux" ];
-   };
--}
-+})
+> Sep 18 16:02:49 blank kernel: update-desktop-[2367595]: segfault at 0 ip 00007ffff7ecd001 sp 00007fffffff7290 error 6 in libglib-2.0.so.0.7600.4[7ffff7e9c000+97000] likely on CPU 16 (core 4, socket 0)
+> Sep 18 16:02:49 blank kernel: Code: 48 89 ef e8 11 fe ff ff 48 85 db 75 ec 48 8b 7d 08 48 85 ff 74 0d e8 9e 7b ff ff 48 c7 45 08 00 00 00 00 48 83 7d 00 00 74 00 <00> 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+
+Sequence of zeroes looks suspicious. `+97000` (or `00007ffff7ecd001`)  is probably exacly a page start. Might be truncated file on disk or corrupted page cache?
+
++1 for running `$ nix-store --verify --check-contents` at least for `glib` or at least rebooting and checking if it still happens.
