@@ -1,105 +1,38 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: buildBunModule
-Date: Mon, 18 Sep 2023 13:37:26 +0000
-Message-ID: <255890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasmer: disable tests
+Date: Mon, 18 Sep 2023 13:38:31 +0000
+Message-ID: <255891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255890
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255891
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## Description of changes
 
-https://bun.sh/ is a great project, however we still don't have a build system for it in nixpkgs.
-This issue is to discuss how to solve this.
-Discussion is continued from an initial PR https://github.com/NixOS/nixpkgs/pull/221981
+## Things done
 
-**Metadata**
-
-* homepage URL: https://bun.sh/
-
-how do build a bun project today with a nix expression (this is rough, and so can't be accepted as it into nixpkgs, but should help you get something running until we figure everything out).
-Currently I'm using the following to build a bun project.
-
-```
-        node_modules = with pkgs; stdenv.mkDerivation {
-          pname = "document-search-node_modules";
-          version = "0.0.1";
-          impureEnvVars = lib.fetchers.proxyImpureEnvVars
-            ++ [ "GIT_PROXY_COMMAND" "SOCKS_SERVER" ];
-          src = ./.;
-          nativeBuildInputs = [ bun ];
-          buildInputs = [ nodejs-slim_latest ];
-          dontConfigure = true;
-          buildPhase = ''
-            bun install --no-progress --frozen-lockfile
-          '';
-          installPhase = ''
-            mkdir -p $out/node_modules
-
-            cp -R ./node_modules $out
-          '';
-          outputHash = if stdenv.isLinux then "sha256-vNPLtQVDLeR+TenFM0SIQ7rminT3fOUN98obaibeEW4=" else "sha256-nkPbmg/kG8Id8nGYz2x0drarDD/1qsCPL4Dgg21tmNw=";
-          outputHashAlgo = "sha256";
-          outputHashMode = "recursive";
-        };
-        document-search = with pkgs; stdenv.mkDerivation {
-          pname = "document-search";
-          version = "0.0.1";
-          src = ./.;
-          nativeBuildInputs = [ makeBinaryWrapper ];
-          buildInputs = [ bun ];
-
-          configurePhase = ''
-            runHook preConfigure
-
-            # node modules need to be copied to substitute for reference
-            # substitution step cannot be done before otherwise
-            # nix complains about unallowed reference in FOD
-            cp -R ${node_modules}/node_modules .
-            # bun installs .bin package with a usr bin env ref to node
-            # replace any ref for bin that are used
-            substituteInPlace node_modules/.bin/vite \
-              --replace "/usr/bin/env node" "${nodejs-slim_latest}/bin/node"
-
-            runHook postConfigure
-          '';
-
-          env.UNSTRUCTURED_API_KEY = "REPLACE_ME_UNSTRUCTURED_API_KEY";
-          env.HUGGINGFACE_API_TOKEN = "REPLACE_ME_HUGGINGFACE_API_TOKEN";
-
-          buildPhase = ''
-            runHook preBuild
-
-            bun run build
-
-            runHook postBuild
-          '';
-
-          installPhase = ''
-            runHook preInstall
-
-            mkdir -p $out/bin
-            ln -s ${node_modules}/node_modules $out
-            cp -R ./build/* $out
-
-            makeBinaryWrapper ${bun}/bin/bun $out/bin/document-search \
-              # bun is referenced naked in the package.json generated script
-              --prefix PATH : ${lib.makeBinPath [ bun ]} \
-              --add-flags "run --prefer-offline --no-install --cwd $out start"
-
-            runHook postInstall
-          '';
-        };
-```
-keep in mind this is just an example (it's a sveltekit project using vite, so your mileage may vary).
-
-
-Challenges ahead.
-- I'm not 100% sure the `bun --install` command is fully reproducible. we should potentially confirm that with upstream (even with a lockfile).
-- Building the node_modules directory, should we rely on bun, or should we `bun install --yarn` and try to parse the yarn.lock v1 file to contruct the node_modules directory. (in the above example, I'm just using bun, but I'm not sure this can be relied on).
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/255890
+GitHub: https://github.com/NixOS/nixpkgs/pull/255891
+base-commit: 344dc929817a592ab598a3f71a10ddab56391e21
