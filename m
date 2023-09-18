@@ -1,15 +1,17 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mergerfs: 2.36.0 -> 2.37.0
-Date: Mon, 18 Sep 2023 20:45:59 +0000
-Message-ID: <254317.merged.1695069959@nixpkgs.nixlore.dev>
-In-Reply-To: <254317@nixpkgs.nixlore.dev>
-References: <254317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jamulus: 3.8.2 -> 3.10.0
+Date: Mon, 18 Sep 2023 21:44:00 +0000
+Message-ID: <254380.r1632027122@nixpkgs.nixlore.dev>
+In-Reply-To: <254380@nixpkgs.nixlore.dev>
+References: <254380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254380#pullrequestreview-1632027122
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70117a33bd50c54daab60c2e09bf841223deb238.
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
