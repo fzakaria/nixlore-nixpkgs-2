@@ -1,19 +1,31 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "natto1784" <natto1784@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kustomize_4: init at 4.5.7
-Date: Mon, 18 Sep 2023 01:03:58 +0000
-Message-ID: <255225.c1722631974@nixpkgs.nixlore.dev>
-In-Reply-To: <255225@nixpkgs.nixlore.dev>
-References: <255225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: add libcxxabi include flag for LLVM
+Date: Mon, 18 Sep 2023 01:12:51 +0000
+Message-ID: <255488.c1722636468@nixpkgs.nixlore.dev>
+In-Reply-To: <255488@nixpkgs.nixlore.dev>
+References: <255488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255225#issuecomment-1722631974
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255488#issuecomment-1722636468
+X-GitHub-Login: natto1784
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First line of your commit message should be "kustomize_4: init at 4.5.7" (see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions).
+> Let's do this
+> 
+> TODO remove now should be unnecessary postInstalls from all libcxxabi's
 
-It's not just stylistic, the CI runs on whatever package name is specified in the commit message so it hasn't tried building your new package :-)
+Assuming this is redundant
+```nix
+ install -m 644 ../../${pname}/include/${if stdenv.isDarwin then "*" else "cxxabi.h"} "$dev/include"
+```
+I am curious as to why is everything installed from the $src itself for darwin but not other platforms
 
-Manual run for now: @ofborg build kustomize_4
+
+
+> @natto1784 do you want to re-sign the first commit before merge.
+> 
+> CC @pwaller
+
+Oh yeah sure
