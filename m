@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gradio: 3.43.1 -> 3.44.4
-Date: Mon, 18 Sep 2023 20:34:21 +0000
-Message-ID: <255751.c1724331525@nixpkgs.nixlore.dev>
-In-Reply-To: <255751@nixpkgs.nixlore.dev>
-References: <255751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tarpaulin: 0.26.1 -> 0.27.0
+Date: Mon, 18 Sep 2023 20:35:26 +0000
+Message-ID: <255681.merged.1695069326@nixpkgs.nixlore.dev>
+In-Reply-To: <255681@nixpkgs.nixlore.dev>
+References: <255681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255751#issuecomment-1724331525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255681
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.gradio python3Packages.gradio.passthru.tests
+Merged into master as 5fb75be28e478cdb49d1d4f5c5136fb140e521bd.
