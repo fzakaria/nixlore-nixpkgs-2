@@ -1,15 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis: add nixos tests
-Date: Mon, 18 Sep 2023 06:49:39 +0000
-Message-ID: <252001.c1722839367@nixpkgs.nixlore.dev>
-In-Reply-To: <252001@nixpkgs.nixlore.dev>
-References: <252001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.numpy: use pytestCheckHook & disable failing tests
+Date: Mon, 18 Sep 2023 07:25:12 +0000
+Message-ID: <251923.c1722876723@nixpkgs.nixlore.dev>
+In-Reply-To: <251923@nixpkgs.nixlore.dev>
+References: <251923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252001#issuecomment-1722839367
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251923#issuecomment-1722876723
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sikmir , are you OK with merging this PR as it is now ?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2666
