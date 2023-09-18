@@ -1,15 +1,19 @@
-From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/dolphin: init
-Date: Mon, 18 Sep 2023 16:07:11 +0000
-Message-ID: <255675.c1723816660@nixpkgs.nixlore.dev>
-In-Reply-To: <255675@nixpkgs.nixlore.dev>
-References: <255675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels: patch out nvme regression on 2017ish Dell laptops
+Date: Mon, 18 Sep 2023 16:08:53 +0000
+Message-ID: <255824.c1723819406@nixpkgs.nixlore.dev>
+In-Reply-To: <255824@nixpkgs.nixlore.dev>
+References: <255824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255675#issuecomment-1723816660
-X-GitHub-Login: MakiseKurisu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255824#issuecomment-1723819406
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll check the thumbnails package tomorrow. Also I think `kio-extras` is required for smb and nfs, which are kinda expected in today's environment, so I'm leaning to make them enabled as default now since that's 2 out of 3.
+> > Inclined to accept this since OpenSUSE has also reverted, but I'm a bit nervous that this was reported a month ago and still nothing has happened upstream AFAICT?
+> 
+> I think that one of their hands isn't talking to the other, probably because lkml is a pain so the users and packagers didn't write in the thread. They could probably use a message reiterating that opensuse reverted downstream, including the bugzilla link, and that it is not just one weird hardware combo and happens to all copies of that laptop model.
+
+How about submitting a revert patch upstream, pointing this out, and linking to the previous LKML and Bugzilla discussion?
