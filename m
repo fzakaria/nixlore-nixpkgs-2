@@ -1,43 +1,51 @@
-From: "cmoog" <cmoog@users.noreply.github.com>
+From: "Charlie Moog" <moogcharlie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] coder: fix broken pkg
-Date: Mon, 18 Sep 2023 20:19:14 +0000
-Message-ID: <255964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] coder: fix broken pkg, bump version
+Date: Mon, 18 Sep 2023 20:19:15 +0000
+Message-ID: <255964.patch.9072618e0142@nixpkgs.nixlore.dev>
+In-Reply-To: <255964@nixpkgs.nixlore.dev>
+References: <255964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255964/commits/9072618e0142eb73d89af4faa8688f456093a6ce
 X-GitHub-Login: cmoog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Fix the `coder` package derivation.
-- Remove `broken` label.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @kylecarbs
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255964
-base-commit: 2e747749950c71c8523d01102cb8696ef348e138
+ pkgs/development/tools/coder/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/coder/default.nix b/pkgs/development/tools/coder/default.nix
+index 48e47dd06631..5e07b8a5bae9 100644
+--- a/pkgs/development/tools/coder/default.nix
++++ b/pkgs/development/tools/coder/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildGoModule rec {
+   pname = "coder";
+-  version = "0.17.1";
++  version = "2.1.5";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+@@ -49,8 +49,10 @@ buildGoModule rec {
+     fixup_yarn_lock yarn.lock
+ 
+     # node-gyp tries to download always the headers and fails: https://github.com/NixOS/nixpkgs/issues/195404
+-    yarn remove --offline jest-canvas-mock canvas
++    # playwright tries to download Chrome and fails
++    yarn remove --offline jest-canvas-mock canvas @playwright/test playwright
+ 
++    export PATH=$PATH:$(pwd)/node_modules/.bin
+     NODE_ENV=production node node_modules/.bin/vite build
+ 
+     popd
+@@ -84,7 +86,5 @@ buildGoModule rec {
+     homepage = "https://coder.com";
+     license = lib.licenses.agpl3;
+     maintainers = [ lib.maintainers.ghuntley lib.maintainers.urandom ];
+-    # Failed to download Chromium 109.0.5414.46
+-    broken = true; # At 2023-03-30
+   };
+ }
