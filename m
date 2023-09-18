@@ -1,42 +1,54 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitui: 0.24.2 -> 0.24.3
-Date: Mon, 18 Sep 2023 01:37:49 +0000
-Message-ID: <255793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitui: 0.24.2 -> 0.24.3
+Date: Mon, 18 Sep 2023 01:37:50 +0000
+Message-ID: <255793.patch.7f5c8e202304@nixpkgs.nixlore.dev>
+In-Reply-To: <255793@nixpkgs.nixlore.dev>
+References: <255793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255793/commits/7f5c8e202304525044efb7cd570c3798f0a871f7
 X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
-
-## Description of changes
-
-## Things done
 Diff: https://github.com/extrawurst/gitui/compare/v0.24.2...v0.24.3
 Changelog: https://github.com/extrawurst/gitui/blob/v0.24.3/CHANGELOG.md
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255793
-base-commit: 44d14bee4bab76ded86caa12b49b5ae7fbeab671
+ pkgs/applications/version-management/gitui/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gitui/default.nix b/pkgs/applications/version-management/gitui/default.nix
+index 1d03427ecc49..257d7fd4aacc 100644
+--- a/pkgs/applications/version-management/gitui/default.nix
++++ b/pkgs/applications/version-management/gitui/default.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "gitui";
+-  version = "0.24.2";
++  version = "0.24.3";
+ 
+   src = fetchFromGitHub {
+     owner = "extrawurst";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-sqYG27TImVpsoG0PH5AQrAyFTHOXOJnWEqG9RxLbkLo=";
++    hash = "sha256-mT5toF4mKRP0dlwlfKHjmFFQJ/cWSb2vwg1uZbhZRhI=";
+   };
+ 
+-  cargoHash = "sha256-Dlvr+lwCj68CSa2G2lc4dNShCfj56h9FqA9UZUOq+IQ=";
++  cargoHash = "sha256-8j0NtJB2ErrpljPHSMRD/4IGZuqA8wLuzPnuQqxaXRg=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+@@ -47,7 +47,7 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "Blazing fast terminal-ui for Git written in Rust";
+     homepage = "https://github.com/extrawurst/gitui";
+-    changelog = "https://github.com/extrawurst/gitui/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/extrawurst/gitui/blob/v${version}/CHANGELOG.md";
+     mainProgram = "gitui";
+     license = licenses.mit;
+     maintainers = with maintainers; [ Br1ght0ne yanganto mfrw ];
