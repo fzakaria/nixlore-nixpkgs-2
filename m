@@ -1,15 +1,15 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmw: 0.47.0 -> 0.48.0
-Date: Sun, 17 Sep 2023 07:40:38 +0000
-Message-ID: <245433.c1722415852@nixpkgs.nixlore.dev>
-In-Reply-To: <245433@nixpkgs.nixlore.dev>
-References: <245433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP: python3Packages.torch: migrate to setupCudaHook
+Date: Mon, 18 Sep 2023 13:32:00 +0000
+Message-ID: <245516.c1723417343@nixpkgs.nixlore.dev>
+In-Reply-To: <245516@nixpkgs.nixlore.dev>
+References: <245516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245433#issuecomment-1722415852
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245516#issuecomment-1723417343
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested OpenMW on linux (x86-64) with both AMD (mesa) and Nvidia (proprietary). They both work, including the new shader thing and lua. Didn’t tested collada thought.
+Superseded by the much more thorough implementation in https://github.com/NixOS/nixpkgs/pull/249259!
