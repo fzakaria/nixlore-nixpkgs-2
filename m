@@ -1,40 +1,41 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_ocamlPackages.batteries:_3.6.0_=E2=86=92_3.7.1?=
-Date: Mon, 18 Sep 2023 06:58:00 +0000
-Message-ID: <255822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ocamlPackages.telegraml: prepare for batteries 3.7.1
+Date: Mon, 18 Sep 2023 06:58:01 +0000
+Message-ID: <255822.patch.443321aed249@nixpkgs.nixlore.dev>
+In-Reply-To: <255822@nixpkgs.nixlore.dev>
+References: <255822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255822/commits/443321aed24916a572c67c7cb0d678c3aff9ec0d
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/ocaml-batteries-team/batteries-included/blob/v3.7.1/ChangeLog
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255822
-base-commit: 5efaf495d0e33cc39d10ef6842436dd278420a60
+ pkgs/development/ocaml-modules/telegraml/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/telegraml/default.nix b/pkgs/development/ocaml-modules/telegraml/default.nix
+index 1aca2da2974c..d58e6adfe2e5 100644
+--- a/pkgs/development/ocaml-modules/telegraml/default.nix
++++ b/pkgs/development/ocaml-modules/telegraml/default.nix
+@@ -10,7 +10,6 @@
+ buildDunePackage rec {
+   pname = "telegraml";
+   version = "unstable-2021-06-17";
+-  duneVersion = "3";
+ 
+   src = fetchFromGitHub {
+     owner = "nv-vn";
+@@ -19,6 +18,10 @@ buildDunePackage rec {
+     sha256 = "sha256-2bMHARatwl8Zl/fWppvwbH6Ut+igJVKzwyQb8Q4gem4=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace src/dune --replace batteries batteries.unthreaded
++  '';
++
+   propagatedBuildInputs = [
+     batteries
+     cohttp-lwt-unix
