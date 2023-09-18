@@ -1,219 +1,204 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] minimal-bootstrap.musl11: init at 1.1.24
-Date: Mon, 18 Sep 2023 02:24:20 +0000
-Message-ID: <255797.patch.913e70d77b67@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] minimal-bootstrap.tinycc-musl: init at 0.9.27
+Date: Mon, 18 Sep 2023 02:24:21 +0000
+Message-ID: <255797.patch.d999a493b031@nixpkgs.nixlore.dev>
 In-Reply-To: <255797@nixpkgs.nixlore.dev>
 References: <255797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255797/commits/913e70d77b67722a5b3bd42f21b9ea4cc02046e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255797/commits/d999a493b031e766b785c37731b45690451cf869
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/minimal-bootstrap/default.nix       |   7 ++
- .../linux/minimal-bootstrap/musl/1.1.nix      | 116 ++++++++++++++++++
- .../linux/minimal-bootstrap/musl/common.nix   |  13 ++
- .../linux/minimal-bootstrap/musl/default.nix  |  12 +-
- 4 files changed, 138 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/musl/1.1.nix
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/musl/common.nix
+ .../linux/minimal-bootstrap/default.nix       |   5 +
+ .../linux/minimal-bootstrap/tinycc/musl.nix   | 155 ++++++++++++++++++
+ 2 files changed, 160 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix
 
 diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index 55900f86d21c..b0a6a30a13d4 100644
+index b0a6a30a13d4..d13e7ae63bab 100644
 --- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
 +++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -144,6 +144,13 @@ lib.makeScope
-     mes = lib.recurseIntoAttrs (callPackage ./mes { });
-     mes-libc = callPackage ./mes/libc.nix { };
+@@ -162,6 +162,10 @@ lib.makeScope
  
-+    musl11 = callPackage ./musl/1.1.nix {
+     tinycc-bootstrappable = lib.recurseIntoAttrs (callPackage ./tinycc/bootstrappable.nix { });
+     tinycc-mes = lib.recurseIntoAttrs (callPackage ./tinycc/mes.nix { });
++    tinycc-musl = lib.recurseIntoAttrs (callPackage ./tinycc/musl.nix {
 +      bash = bash_2_05;
-+      tinycc = tinycc-mes;
-+      gnused = gnused-mes;
-+      gawk = gawk-mes;
-+    };
-+
-     musl = callPackage ./musl {
-       gcc = gcc46;
-       gawk = gawk-mes;
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/1.1.nix b/pkgs/os-specific/linux/minimal-bootstrap/musl/1.1.nix
++      musl = musl11;
++    });
+ 
+     xz = callPackage ./xz {
+       bash = bash_2_05;
+@@ -194,6 +198,7 @@ lib.makeScope
+       echo ${mes.compiler.tests.get-version}
+       echo ${musl.tests.hello-world}
+       echo ${tinycc-mes.compiler.tests.chain}
++      echo ${tinycc-musl.compiler.tests.hello-world}
+       echo ${xz.tests.get-version}
+       mkdir ''${out}
+     '';
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix
 new file mode 100644
-index 000000000000..ee551d7da65f
+index 000000000000..6debf25c36b0
 --- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/musl/1.1.nix
-@@ -0,0 +1,116 @@
-+{ lib
-+, buildPlatform
-+, hostPlatform
-+, fetchurl
-+, bash
-+, tinycc
-+, gnumake
-+, gnupatch
-+, gnused
-+, gnugrep
-+, gawk
-+, gnutar
-+, gzip
-+}:
++++ b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix
+@@ -0,0 +1,155 @@
++# Build steps adapted from https://github.com/fosslinux/live-bootstrap/blob/1bc4296091c51f53a5598050c8956d16e945b0f5/sysa/tcc-0.9.27/tcc-musl-pass1.sh
++#
++# SPDX-FileCopyrightText: 2021-22 fosslinux <fosslinux@aussies.space>
++#
++# SPDX-License-Identifier: GPL-3.0-or-later
 +
++{ lib
++, fetchurl
++, callPackage
++, bash
++, tinycc-bootstrappable
++, musl
++, gnupatch
++, gnutar
++, bzip2
++}:
 +let
-+  inherit (import ./common.nix { inherit lib; }) pname meta;
-+  version = "1.1.24";
++  pname = "tinycc-musl";
++  version = "0.9.27";
 +
 +  src = fetchurl {
-+    url = "https://musl.libc.org/releases/musl-${version}.tar.gz";
-+    hash = "sha256-E3DJqBKyzyp9koAlEMygBYzDfmanvt1wBR8KNAFQIqM=";
++    url = "https://download.savannah.gnu.org/releases/tinycc/tcc-${version}.tar.bz2";
++    hash = "sha256-3iOvePypDOMt/y3UWzQysjNHQLubt7Bb9g/b/Dls65w=";
 +  };
 +
 +  # Thanks to the live-bootstrap project!
-+  # See https://github.com/fosslinux/live-bootstrap/blob/d98f97e21413efc32c770d0356f1feda66025686/sysa/musl-1.1.24/musl-1.1.24.sh
-+  liveBootstrap = "https://github.com/fosslinux/live-bootstrap/raw/d98f97e21413efc32c770d0356f1feda66025686/sysa/musl-1.1.24";
++  # See https://github.com/fosslinux/live-bootstrap/blob/424aa5be38a3023aa6842883a3954599b1597986/sysa/tcc-0.9.27/tcc-musl-pass1.sh
++  liveBootstrap = "https://github.com/fosslinux/live-bootstrap/raw/424aa5be38a3023aa6842883a3954599b1597986/sysa/tcc-0.9.27";
 +  patches = [
 +    (fetchurl {
-+      url = "${liveBootstrap}/patches/avoid_set_thread_area.patch";
-+      hash = "sha256-TsbBZXk4/KMZG9EKi7cF+sullVXrxlizLNH0UHGXsPs=";
++      url = "${liveBootstrap}/patches/ignore-duplicate-symbols.patch";
++      hash = "sha256-6Js8HkzjYlA8ETxeEYRWu+03OJI60NvR5h1QPkcMTlQ=";
 +    })
 +    (fetchurl {
-+      url = "${liveBootstrap}/patches/avoid_sys_clone.patch";
-+      hash = "sha256-/ZmH64J57MmbxdfQ4RNjamAiBdkImMTlHsHdgV4gMj4=";
++      url = "${liveBootstrap}/patches/ignore-static-inside-array.patch";
++      hash = "sha256-IF4RevLGjzRBuYqhuyG7+x6SVljzMAsYRKicNsmtbDY=";
 +    })
 +    (fetchurl {
-+      url = "${liveBootstrap}/patches/fenv.patch";
-+      hash = "sha256-vMVGjoN4deAJW5gsSqA207SJqAbvhrnOsGK49DdEiTI=";
-+    })
-+    (fetchurl {
-+      url = "${liveBootstrap}/patches/makefile.patch";
-+      hash = "sha256-03iYBAUnsrEdLIIhhhq5mM6BGnPn2EfUmIHu51opxbw=";
-+    })
-+    (fetchurl {
-+      url = "${liveBootstrap}/patches/musl_weak_symbols.patch";
-+      hash = "sha256-/d9a2eUkpe9uyi1ye6T4CiYc9MR3FZ9na0Gb90+g4v0=";
-+    })
-+    (fetchurl {
-+      url = "${liveBootstrap}/patches/set_thread_area.patch";
-+      hash = "sha256-RIZYqbbRSx4X/0iFUhriwwBRmoXVR295GNBUjf2UrM0=";
-+    })
-+    (fetchurl {
-+      url = "${liveBootstrap}/patches/sigsetjmp.patch";
-+      hash = "sha256-wd2Aev1zPJXy3q933aiup5p1IMKzVJBquAyl3gbK4PU=";
-+    })
-+    # FIXME: this patch causes the build to fail
-+    # (fetchurl {
-+    #   url = "${liveBootstrap}/patches/stdio_flush_on_exit.patch";
-+    #   hash = "sha256-/z5ze3h3QTysay8nRvyvwPv3pmTcKptdkBIaMCoeLDg=";
-+    # })
-+    (fetchurl {
-+      url = "${liveBootstrap}/patches/va_list.patch";
-+      hash = "sha256-UmcMIl+YCi3wIeVvjbsCyqFlkyYsM4ECNwTfXP+s7vg=";
++      url = "${liveBootstrap}/patches/static-link.patch";
++      hash = "sha256-gX/hJ9a/0Zg29KIBUme+mOA8WrPQvp0SvojP8DN9mSI=";
 +    })
 +  ];
-+in
-+bash.runCommand "${pname}-${version}" {
-+  inherit pname version meta;
-+
-+  nativeBuildInputs = [
-+    tinycc.compiler
-+    gnumake
-+    gnupatch
-+    gnused
-+    gnugrep
-+    gawk
-+    gnutar
-+    gzip
-+  ];
-+} ''
-+  # Unpack
-+  tar xzf ${src}
-+  cd musl-${version}
-+
-+  # Patch
-+  ${lib.concatMapStringsSep "\n" (f: "patch -Np0 -i ${f}") patches}
-+  # tcc does not support complex types
-+  rm -rf src/complex
-+  # Configure fails without this
-+  mkdir -p /dev
-+  # https://github.com/ZilchOS/bootstrap-from-tcc/blob/2e0c68c36b3437386f786d619bc9a16177f2e149/using-nix/2a3-intermediate-musl.nix
-+  sed -i 's|/bin/sh|${bash}/bin/bash|' \
-+    tools/*.sh
-+  chmod 755 tools/*.sh
-+  # patch popen/system to search in PATH instead of hardcoding /bin/sh
-+  sed -i 's|posix_spawn(&pid, "/bin/sh",|posix_spawnp(\&pid, "sh",|' \
-+    src/stdio/popen.c src/process/system.c
-+  sed -i 's|execl("/bin/sh", "sh", "-c",|execlp("sh", "-c",|'\
-+    src/misc/wordexp.c
-+
-+  # Configure
-+  bash ./configure \
-+    --prefix=$out \
-+    --build=${buildPlatform.config} \
-+    --host=${hostPlatform.config} \
-+    --disable-shared \
-+    CC=tcc
-+
-+  # Build
-+  make AR="tcc -ar" RANLIB=true CFLAGS="-DSYSCALL_NO_TLS"
-+
-+  # Install
-+  make install
-+  cp ${tinycc.libs}/lib/libtcc1.a $out/lib
-+''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/common.nix b/pkgs/os-specific/linux/minimal-bootstrap/musl/common.nix
-new file mode 100644
-index 000000000000..52db5f947425
---- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/musl/common.nix
-@@ -0,0 +1,13 @@
-+{ lib }:
-+
-+{
-+  pname = "musl";
 +
 +  meta = with lib; {
-+    description = "An efficient, small, quality libc implementation";
-+    homepage = "https://musl.libc.org";
-+    license = licenses.mit;
-+    maintainers = teams.minimal-bootstrap.members;
-+    platforms = platforms.unix;
-+  };
++      description = "Small, fast, and embeddable C compiler and interpreter";
++      homepage = "http://savannah.nongnu.org/projects/tinycc";
++      license = licenses.lgpl21Only;
++      maintainers = teams.minimal-bootstrap.members;
++      platforms = [ "i686-linux" ];
++    };
++
++  tinycc-musl = bash.runCommand "${pname}-${version}" {
++    inherit pname version meta;
++
++    nativeBuildInputs = [
++      tinycc-bootstrappable.compiler
++      gnupatch
++      gnutar
++      bzip2
++    ];
++  } ''
++    # Unpack
++    cp ${src} tinycc.tar.bz2
++    bunzip2 tinycc.tar.bz2
++    tar xf tinycc.tar
++    rm tinycc.tar
++    cd tcc-${version}
++
++    # Patch
++    ${lib.concatMapStringsSep "\n" (f: "patch -Np0 -i ${f}") patches}
++
++    # Configure
++    touch config.h
++
++    # Build
++    # We first have to recompile using tcc-0.9.26 as tcc-0.9.27 is not self-hosting,
++    # but when linked with musl it is.
++    ln -s ${musl}/lib/libtcc1.a ./libtcc1.a
++
++    tcc -v \
++      -static \
++      -o tcc-musl \
++      -D TCC_TARGET_I386=1 \
++      -D CONFIG_TCCDIR=\"\" \
++      -D CONFIG_TCC_CRTPREFIX=\"{B}\" \
++      -D CONFIG_TCC_ELFINTERP=\"/musl/loader\" \
++      -D CONFIG_TCC_LIBPATHS=\"{B}\" \
++      -D CONFIG_TCC_SYSINCLUDEPATHS=\"${musl}/include\" \
++      -D TCC_LIBGCC=\"libc.a\" \
++      -D TCC_LIBTCC1=\"libtcc1.a\" \
++      -D CONFIG_TCC_STATIC=1 \
++      -D CONFIG_USE_LIBGCC=1 \
++      -D TCC_VERSION=\"0.9.27\" \
++      -D ONE_SOURCE=1 \
++      -B . \
++      -B ${tinycc-bootstrappable.libs}/lib \
++      tcc.c
++    # libtcc1.a
++    rm -f libtcc1.a
++    tcc -c -D HAVE_CONFIG_H=1 lib/libtcc1.c
++    tcc -ar cr libtcc1.a libtcc1.o
++
++    # Rebuild tcc-musl with itself
++    ./tcc-musl \
++      -v \
++      -static \
++      -o tcc-musl \
++      -D TCC_TARGET_I386=1 \
++      -D CONFIG_TCCDIR=\"\" \
++      -D CONFIG_TCC_CRTPREFIX=\"{B}\" \
++      -D CONFIG_TCC_ELFINTERP=\"/musl/loader\" \
++      -D CONFIG_TCC_LIBPATHS=\"{B}\" \
++      -D CONFIG_TCC_SYSINCLUDEPATHS=\"${musl}/include\" \
++      -D TCC_LIBGCC=\"libc.a\" \
++      -D TCC_LIBTCC1=\"libtcc1.a\" \
++      -D CONFIG_TCC_STATIC=1 \
++      -D CONFIG_USE_LIBGCC=1 \
++      -D TCC_VERSION=\"0.9.27\" \
++      -D ONE_SOURCE=1 \
++      -B . \
++      -B ${musl}/lib \
++      tcc.c
++    # libtcc1.a
++    rm -f libtcc1.a
++    ./tcc-musl -c -D HAVE_CONFIG_H=1 lib/libtcc1.c
++    ./tcc-musl -ar cr libtcc1.a libtcc1.o
++
++    # Install
++    install -D tcc-musl $out/bin/tcc
++    install -Dm444 libtcc1.a $out/lib/libtcc1.a
++  '';
++in
++{
++  compiler = bash.runCommand "${pname}-${version}-compiler" {
++    inherit pname version meta;
++    passthru.tests.hello-world = result:
++      bash.runCommand "${pname}-simple-program-${version}" {} ''
++        cat <<EOF >> test.c
++        #include <stdio.h>
++        int main() {
++          printf("Hello World!\n");
++          return 0;
++        }
++        EOF
++        ${result}/bin/tcc -v -static -B${musl}/lib -o test test.c
++        ./test
++        mkdir $out
++      '';
++    passthru.tinycc-musl = tinycc-musl;
++  } "install -D ${tinycc-musl}/bin/tcc $out/bin/tcc";
++
++  libs = bash.runCommand "${pname}-${version}-libs" {
++    inherit pname version meta;
++  } "install -D ${tinycc-musl}/lib/libtcc1.a $out/lib/libtcc1.a";
 +}
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/musl/default.nix
-index c252d60328e9..3bd69f4c3478 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/musl/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/musl/default.nix
-@@ -13,7 +13,7 @@
- , gzip
- }:
- let
--  pname = "musl";
-+  inherit (import ./common.nix { inherit lib; }) pname meta;
-   version = "1.2.4";
- 
-   src = fetchurl {
-@@ -22,7 +22,7 @@ let
-   };
- in
- bash.runCommand "${pname}-${version}" {
--  inherit pname version;
-+  inherit pname version meta;
- 
-   nativeBuildInputs = [
-     gcc
-@@ -50,14 +50,6 @@ bash.runCommand "${pname}-${version}" {
-         ./test
-         mkdir $out
-       '';
--
--  meta = with lib; {
--    description = "An efficient, small, quality libc implementation";
--    homepage = "https://musl.libc.org";
--    license = licenses.mit;
--    maintainers = teams.minimal-bootstrap.members;
--    platforms = platforms.unix;
--  };
- } ''
-   # Unpack
-   tar xzf ${src}
