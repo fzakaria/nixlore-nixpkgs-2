@@ -1,42 +1,53 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kanata: add default value, doc and warning for devices
-Date: Mon, 18 Sep 2023 05:57:38 +0000
-Message-ID: <255813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kanata: add default value, doc and warning for devices
+Date: Mon, 18 Sep 2023 05:57:39 +0000
+Message-ID: <255813.patch.c5ba4c687ebe@nixpkgs.nixlore.dev>
+In-Reply-To: <255813@nixpkgs.nixlore.dev>
+References: <255813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255813/commits/c5ba4c687ebef2c7286416814ff80552cc0177c4
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- [X] Waiting for user confirmation
-
-Fixes #255809
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255813
-base-commit: 9dd23c11a01782e49b8de2731a5bf5663b079bb0
+ nixos/modules/services/hardware/kanata.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/hardware/kanata.nix b/nixos/modules/services/hardware/kanata.nix
+index 7d544050130b..aac20c6c760e 100644
+--- a/nixos/modules/services/hardware/kanata.nix
++++ b/nixos/modules/services/hardware/kanata.nix
+@@ -9,8 +9,14 @@ let
+     options = {
+       devices = mkOption {
+         type = types.listOf types.str;
++        default = [ ];
+         example = [ "/dev/input/by-id/usb-0000_0000-event-kbd" ];
+-        description = mdDoc "Paths to keyboard devices.";
++        description = mdDoc ''
++          Paths to keyboard devices.
++
++          An empty list, the default value, lets kanata detect which
++          input devices are keyboards and intercept them all.
++        '';
+       };
+       config = mkOption {
+         type = types.lines;
+@@ -162,6 +168,14 @@ in
+   };
+ 
+   config = mkIf cfg.enable {
++    warnings =
++      let
++        keyboardsWithEmptyDevices = filterAttrs (name: keyboard: keyboard.devices == [ ]) cfg.keyboards;
++        existEmptyDevices = length (attrNames keyboardsWithEmptyDevices) > 0;
++        moreThanOneKeyboard = length (attrNames cfg.keyboards) > 1;
++      in
++      optional (existEmptyDevices && moreThanOneKeyboard) "One device can only be intercepted by one kanata instance.  Setting services.kanata.keyboards.${head (attrNames keyboardsWithEmptyDevices)}.devices = [ ] and using more than one services.kanata.keyboards may cause a race condition.";
++
+     hardware.uinput.enable = true;
+ 
+     systemd.services = mapAttrs' mkService cfg.keyboards;
