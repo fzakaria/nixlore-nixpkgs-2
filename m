@@ -1,18 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_44_=E2=86=92_45?=
-Date: Mon, 18 Sep 2023 06:49:32 +0000
-Message-ID: <247766.c1722839259@nixpkgs.nixlore.dev>
-In-Reply-To: <247766@nixpkgs.nixlore.dev>
-References: <247766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pagefind: init at 1.0.3
+Date: Mon, 18 Sep 2023 08:13:58 +0000
+Message-ID: <247773.merged.1695024838@nixpkgs.nixlore.dev>
+In-Reply-To: <247773@nixpkgs.nixlore.dev>
+References: <247773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766#issuecomment-1722839259
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247773
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[xdg-desktop-portal-dde](https://github.com/linuxdeepin/xdg-desktop-portal-dde)  is still under development，NixOS DDE use `xdg-desktop-portal-gtk.override { buildPortalsInGnome = false; }` now
-
-
-Upd: https://github.com/linuxdeepin/xdg-desktop-portal-dde/pull/39
+Merged into master as fe806f61369a4e5ff0386a05e609b4762d3043f5.
