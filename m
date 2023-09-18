@@ -1,74 +1,60 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/39] sile: use finalAttrs in mkDerivation
-Date: Mon, 18 Sep 2023 14:13:23 +0000
-Message-ID: <255902.patch.8517339929df@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/39] pplatex: use finalAttrs in mkDerivation; reformat
+Date: Mon, 18 Sep 2023 14:13:24 +0000
+Message-ID: <255902.patch.316948ef98f2@nixpkgs.nixlore.dev>
 In-Reply-To: <255902@nixpkgs.nixlore.dev>
 References: <255902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255902/commits/8517339929df4d6dd0ef4b04fc0e7c144a32b164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255902/commits/316948ef98f2f1d487228c365fd415ba783cafc6
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/sile/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ .../tools/typesetting/tex/pplatex/default.nix | 21 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/sile/default.nix b/pkgs/tools/typesetting/sile/default.nix
-index 22ac034c1225..7c436ac419b2 100644
---- a/pkgs/tools/typesetting/sile/default.nix
-+++ b/pkgs/tools/typesetting/sile/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
+diff --git a/pkgs/tools/typesetting/tex/pplatex/default.nix b/pkgs/tools/typesetting/tex/pplatex/default.nix
+index 8e0c65bf346c..89d08b43e845 100644
+--- a/pkgs/tools/typesetting/tex/pplatex/default.nix
++++ b/pkgs/tools/typesetting/tex/pplatex/default.nix
+@@ -1,6 +1,12 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, pcre }:
 +{ lib
 +, stdenv
- , darwin
- , fetchurl
- , makeWrapper
-@@ -43,12 +44,12 @@ let
-   ]);
- in
++, fetchFromGitHub
++, cmake
++, pkg-config
++, pcre
++}:
  
--stdenv.mkDerivation rec {
+-stdenv.mkDerivation {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "sile";
-   version = "0.14.11";
+   pname = "pplatex";
+   version = "unstable-2023-04-18";
  
-   src = fetchurl {
--    url = "https://github.com/sile-typesetter/sile/releases/download/v${version}/${pname}-${version}.tar.xz";
-+    url = "https://github.com/sile-typesetter/sile/releases/download/v${finalAttrs.version}/sile-${finalAttrs.version}.tar.xz";
-     sha256 = "sha256-JXlgiK1XyZZSe5QXz06zwEAnVYhiIZhhIaBmfxAgRS4=";
+@@ -11,9 +17,14 @@ stdenv.mkDerivation {
+     sha256 = "sha256-wPPJBn/UfmTWsD5JOg6po83Qn4qlpwgsPUV3iJzw5KU=";
    };
  
-@@ -76,14 +77,14 @@ stdenv.mkDerivation rec {
-     inherit luaEnv;
-     # Copied from Makefile.am
-     tests.test = lib.optionalAttrs (!(stdenv.isDarwin && stdenv.isAarch64)) (
--      runCommand "${pname}-test"
-+      runCommand "sile-test"
-         {
-           nativeBuildInputs = [ poppler_utils sile ];
--          inherit FONTCONFIG_FILE;
-+          inherit (finalAttrs) FONTCONFIG_FILE;
-         } ''
-         output=$(mktemp -t selfcheck-XXXXXX.pdf)
-         echo "<sile>foo</sile>" | sile -o $output -
--        pdfinfo $output | grep "SILE v${version}" > $out
-+        pdfinfo $output | grep "SILE v${finalAttrs.version}" > $out
-       '');
-   };
+-  nativeBuildInputs = [ cmake pkg-config ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
  
-@@ -132,9 +133,9 @@ stdenv.mkDerivation rec {
-       such as InDesign.
-     '';
-     homepage = "https://sile-typesetter.org";
--    changelog = "https://github.com/sile-typesetter/sile/raw/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/sile-typesetter/sile/raw/v${finalAttrs.version}/CHANGELOG.md";
+-  buildInputs = [ pcre ];
++  buildInputs = [
++    pcre
++  ];
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -29,4 +40,4 @@ stdenv.mkDerivation {
+     maintainers = [ maintainers.srgom maintainers.doronbehar ];
      platforms = platforms.unix;
-     maintainers = with maintainers; [ doronbehar alerque ];
-     license = licenses.mit;
    };
 -}
 +})
