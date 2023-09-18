@@ -1,40 +1,82 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.azure-storage-queue: 12.6.0 -> 12.7.1
-Date: Mon, 18 Sep 2023 16:23:42 +0000
-Message-ID: <255922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.azure-storage-queue: 12.6.0 -> 12.7.1
+Date: Mon, 18 Sep 2023 16:23:43 +0000
+Message-ID: <255922.patch.017a7431a5c7@nixpkgs.nixlore.dev>
+In-Reply-To: <255922@nixpkgs.nixlore.dev>
+References: <255922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255922/commits/017a7431a5c79c09e308b12dd55677a5dbdac933
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-storage-queue_12.7.1/sdk/storage/azure-storage-queue/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255922
-base-commit: 5b0fe246b3191ed7fb62424d588e6251ee09c3ee
+ .../azure-storage-queue/default.nix           | 34 ++++++++++++++-----
+ 1 file changed, 25 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/azure-storage-queue/default.nix b/pkgs/development/python-modules/azure-storage-queue/default.nix
+index c98609a6df78..0990203d42dd 100644
+--- a/pkgs/development/python-modules/azure-storage-queue/default.nix
++++ b/pkgs/development/python-modules/azure-storage-queue/default.nix
+@@ -1,33 +1,49 @@
+ { lib
++, azure-core
+ , buildPythonPackage
++, cryptography
+ , fetchPypi
+-, azure-common
+-, azure-storage-common
+-, msrest
++, isodate
++, pythonOlder
++, typing-extensions
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "azure-storage-queue";
+-  version = "12.6.0";
++  version = "12.7.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-GaAfHYYLXll4nhcnzmrsTwkDrFYwelZMT6d3+zi2tQ0=";
+-    extension = "zip";
++    hash = "sha256-zBt5z13ZRxB1xMLA3xEWf7mSoil43JLl8q46w0n/avY=";
+   };
+ 
+   propagatedBuildInputs = [
+-    azure-common
+-    azure-storage-common
+-    msrest
++    azure-core
++    cryptography
++    isodate
++    typing-extensions
+   ];
+ 
++  passthru.optional-dependencies = {
++    aio = [
++      azure-core
++    ] ++ azure-core.optional-dependencies.aio;
++  };
++
+   # has no tests
+   doCheck = false;
+ 
++  pythonImportsCheck = [
++    "azure.storage.queue"
++  ];
++
+   meta = with lib; {
+     description = "Client library for Microsoft Azure Storage services containing the queue service APIs";
+     homepage = "https://github.com/Azure/azure-sdk-for-python";
++    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-storage-queue_${version}/sdk/storage/azure-storage-queue/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ cmcdragonkai ];
+   };
