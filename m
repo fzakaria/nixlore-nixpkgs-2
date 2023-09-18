@@ -1,44 +1,37 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/39] mailreaders: use finalAttrs in mkDerivation
-Date: Mon, 18 Sep 2023 14:12:52 +0000
-Message-ID: <255902.patch.d25f59db5119@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/39] mswatch: use finalAttrs in mkDerivation
+Date: Mon, 18 Sep 2023 14:12:53 +0000
+Message-ID: <255902.patch.8ec2af293de6@nixpkgs.nixlore.dev>
 In-Reply-To: <255902@nixpkgs.nixlore.dev>
 References: <255902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255902/commits/d25f59db51199a16a40622a0eba8cdce97c5fa47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255902/commits/8ec2af293de666e257f8d7c26cfb0c3c30ce9f4a
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/mailreaders/imapfilter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/mailreaders/mswatch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/imapfilter.nix b/pkgs/applications/networking/mailreaders/imapfilter.nix
-index d0072a00c5a6..3a9e2db3ecd8 100644
---- a/pkgs/applications/networking/mailreaders/imapfilter.nix
-+++ b/pkgs/applications/networking/mailreaders/imapfilter.nix
-@@ -1,13 +1,13 @@
- { lib, stdenv, fetchFromGitHub, openssl, lua, pcre2 }:
+diff --git a/pkgs/applications/networking/mailreaders/mswatch/default.nix b/pkgs/applications/networking/mailreaders/mswatch/default.nix
+index 2706b9c4597f..f7ba4bb1bf12 100644
+--- a/pkgs/applications/networking/mailreaders/mswatch/default.nix
++++ b/pkgs/applications/networking/mailreaders/mswatch/default.nix
+@@ -8,7 +8,7 @@
+ , glib
+ }:
  
--stdenv.mkDerivation rec {
+-stdenv.mkDerivation {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "imapfilter";
-   version = "2.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "lefcha";
-     repo = "imapfilter";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-nHKZ3skRbDhKWocaw5mbaRnZC37FxFIVd08iFgrEA0s=";
-   };
-   makeFlags = [
-@@ -24,4 +24,4 @@ stdenv.mkDerivation rec {
-     platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ doronbehar ];
+   pname = "mswatch";
+   # Stable release won't compile successfully
+   version = "unstable-2018-11-21";
+@@ -35,4 +35,4 @@ stdenv.mkDerivation {
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ doronbehar ];
    };
 -}
 +})
