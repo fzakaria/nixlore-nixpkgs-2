@@ -1,23 +1,29 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.debugpy: 1.6.7.post1 -> 1.8.0
-Date: Mon, 18 Sep 2023 16:30:54 +0000
-Message-ID: <255379.c1723903120@nixpkgs.nixlore.dev>
+Date: Mon, 18 Sep 2023 16:32:26 +0000
+Message-ID: <255379.c1723905852@nixpkgs.nixlore.dev>
 In-Reply-To: <255379@nixpkgs.nixlore.dev>
 References: <255379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255379#issuecomment-1723903120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255379#issuecomment-1723905852
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kira-bruneau I was testing if it works by running `nix-shell -I nixpkgs=/path/to/my/nixpkgs/fork -p python311Packages.debugpy --run "python -m debugpy"`, and it throws a new warning (old version has no warnings), is this a packaging issue?:
+Another thing, that is maybe unrelated to this PR and should be an issue but: I'm pretty sure a few days ago I could install debugpy like this:
+```nix
+environment.systemPackages = with pkgs; [
+  python3
+  python310Packages.debugpy
+];
 ```
-0.01s - Debugger warning: It seems that frozen modules are being used, which may
-0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
-0.00s - to python to disable frozen modules.
-0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
-debugpy 1.8.0
-See https://aka.ms/debugpy for documentation.
+and run it with `python -m debugpy`. But this doesn't work now: `/home/user/.nix-profile/bin/python: No module named debugpy`.
+
+Currently I can use debugpy like this, but putting every python package in the same file is inconvenient:
+```
+environment.systemPackages = with pkgs; [
+  (python311.withPackages(ps: with ps; [ debugpy ]))
+];
 ```
