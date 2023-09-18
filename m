@@ -1,24 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_lightningcss:_1.21.8_=E2=86=92_1.22.0?=
-Date: Mon, 18 Sep 2023 20:57:30 +0000
-Message-ID: <255857.rc1329272487@nixpkgs.nixlore.dev>
-In-Reply-To: <255857.patch.b271eb8aabdf@nixpkgs.nixlore.dev>
-References: <255857@nixpkgs.nixlore.dev> <255857.patch.b271eb8aabdf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.intake: unstable-2023-08-24 -> 0.7.0
+Date: Mon, 18 Sep 2023 21:06:17 +0000
+Message-ID: <255872.rc1329279827@nixpkgs.nixlore.dev>
+In-Reply-To: <255872.rc1328947958@nixpkgs.nixlore.dev>
+References: <255872@nixpkgs.nixlore.dev> <255872.rc1328947958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255857#discussion_r1329272487
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255872#discussion_r1329279827
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/lightningcss/default.nix b/pkgs/development/tools/lightningcss/default.nix
-> @@ -36,6 +36,7 @@ rustPlatform.buildRustPackage rec {
->      changelog = "https://github.com/parcel-bundler/lightningcss/releases/tag/v${version}";
->      license = licenses.mpl20;
->      maintainers = with maintainers; [ toastal ];
-> +    meta.mainProgram = pname;
+> diff --git a/pkgs/development/python-modules/intake/default.nix b/pkgs/development/python-modules/intake/default.nix
+> @@ -26,16 +25,16 @@
+> [...]
+>    src = fetchFromGitHub {
+> -    owner = pname;
+> -    repo = pname;
+> -    rev = "81b1567a2030adfb22b856b4f63cefe35de68983";
+> -    hash = "sha256-S2PoUN0Bao5VULfHhgbXXowopPLm/njAHO3dIM8ILno=";
+> +    owner = "intake";
+> +    repo = "intake";
+> +    rev = version;
 
-```suggestion
-    mainProgram = "lightningcss";
-```
+Done !
