@@ -1,267 +1,51 @@
-From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openjdk1{2,3,4,5,6,8}: quickfix, add images build
-Date: Mon, 18 Sep 2023 21:12:07 +0000
-Message-ID: <255971.patch.f665e00a4bda@nixpkgs.nixlore.dev>
-In-Reply-To: <255971@nixpkgs.nixlore.dev>
-References: <255971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mattermost: 7.10.3 -> 7.10.5
+Date: Mon, 18 Sep 2023 21:23:06 +0000
+Message-ID: <255972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255971/commits/f665e00a4bda6a7785059d3f482e0d4e1b30c752
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255972
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-buildFlags doesn't properly take and need to be manually applied in postBuild,
-in some cases.. harfbuzz is also unreliantly thrown.
+## Description of changes
 
-Mark 1{3,4} as broken.
+Changelog: https://docs.mattermost.com/install/self-managed-changelog.html#release-v7-10-feature-release
+
+This version bump fixes these security issues:
+* CVE-2023-4105
+* CVE-2023-4106
+* CVE-2023-4107
+* CVE-2023-4108
+* CVE-2023-4478
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+FYI:
+* Mattermost maintainers: @ryantm @numinit @Kranzes
+* @LeSuisse, author of previous mattermost security bump: https://github.com/NixOS/nixpkgs/pull/242223
+
 ---
- pkgs/development/compilers/openjdk/12.nix | 11 ++++++++---
- pkgs/development/compilers/openjdk/13.nix | 13 +++++++++----
- pkgs/development/compilers/openjdk/14.nix | 13 +++++++++----
- pkgs/development/compilers/openjdk/15.nix | 11 ++++++++---
- pkgs/development/compilers/openjdk/16.nix | 11 ++++++++---
- pkgs/development/compilers/openjdk/18.nix |  6 ++++++
- 6 files changed, 48 insertions(+), 17 deletions(-)
-
-diff --git a/pkgs/development/compilers/openjdk/12.nix b/pkgs/development/compilers/openjdk/12.nix
-index e717a910f703..ab0696e172c0 100644
---- a/pkgs/development/compilers/openjdk/12.nix
-+++ b/pkgs/development/compilers/openjdk/12.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, bash, pkg-config, autoconf, cpio, file, which, unzip
--, zip, perl, cups, freetype, harfbuzz, alsa-lib, libjpeg, giflib, libpng, zlib, lcms2
-+, zip, perl, cups, freetype, alsa-lib, libjpeg, giflib, libpng, zlib, lcms2
- , libX11, libICE, libXrender, libXext, libXt, libXtst, libXi, libXinerama
- , libXcursor, libXrandr, fontconfig, openjdk11-bootstrap, fetchpatch
- , setJavaClassPath
-@@ -27,7 +27,7 @@ let
- 
-     nativeBuildInputs = [ pkg-config autoconf unzip ];
-     buildInputs = [
--      cpio file which zip perl zlib cups freetype harfbuzz alsa-lib libjpeg giflib
-+      cpio file which zip perl zlib cups freetype alsa-lib libjpeg giflib
-       libpng zlib lcms2 libX11 libICE libXrender libXext libXtst libXt libXtst
-       libXi libXinerama libXcursor libXrandr fontconfig openjdk-bootstrap
-     ] ++ lib.optionals (!headless && enableGnome2) [
-@@ -67,7 +67,6 @@ let
-       "--enable-unlimited-crypto"
-       "--with-native-debug-symbols=internal"
-       "--with-freetype=system"
--      "--with-harfbuzz=system"
-       "--with-libjpeg=system"
-       "--with-giflib=system"
-       "--with-libpng=system"
-@@ -96,6 +95,12 @@ let
- 
-     buildFlags = [ "all" ];
- 
-+    postBuild = ''
-+      cd build/linux*
-+      make images
-+      cd -
-+    '';
-+
-     installPhase = ''
-       mkdir -p $out/lib
- 
-diff --git a/pkgs/development/compilers/openjdk/13.nix b/pkgs/development/compilers/openjdk/13.nix
-index b012459ba046..5d5d9f774771 100644
---- a/pkgs/development/compilers/openjdk/13.nix
-+++ b/pkgs/development/compilers/openjdk/13.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, bash, pkg-config, autoconf, cpio, file, which, unzip
--, zip, perl, cups, freetype, harfbuzz, alsa-lib, libjpeg, giflib, libpng, zlib, lcms2
-+, zip, perl, cups, freetype, alsa-lib, libjpeg, giflib, libpng, zlib, lcms2
- , libX11, libICE, libXrender, libXext, libXt, libXtst, libXi, libXinerama
- , libXcursor, libXrandr, fontconfig, openjdk13-bootstrap, fetchpatch
- , setJavaClassPath
-@@ -27,7 +27,7 @@ let
- 
-     nativeBuildInputs = [ pkg-config autoconf unzip ];
-     buildInputs = [
--      cpio file which zip perl zlib cups freetype harfbuzz alsa-lib libjpeg giflib
-+      cpio file which zip perl zlib cups freetype alsa-lib libjpeg giflib
-       libpng zlib lcms2 libX11 libICE libXrender libXext libXtst libXt libXtst
-       libXi libXinerama libXcursor libXrandr fontconfig openjdk-bootstrap
-     ] ++ lib.optionals (!headless && enableGnome2) [
-@@ -72,7 +72,6 @@ let
-       "--enable-unlimited-crypto"
-       "--with-native-debug-symbols=internal"
-       "--with-freetype=system"
--      "--with-harfbuzz=system"
-       "--with-libjpeg=system"
-       "--with-giflib=system"
-       "--with-libpng=system"
-@@ -101,6 +100,12 @@ let
- 
-     buildFlags = [ "all" ];
- 
-+    postBuild = ''
-+      cd build/linux*
-+      make images
-+      cd -
-+    '';
-+
-     installPhase = ''
-       mkdir -p $out/lib
- 
-@@ -161,7 +166,7 @@ let
- 
-     disallowedReferences = [ openjdk-bootstrap ];
- 
--    meta = import ./meta.nix lib version;
-+    meta = (import ./meta.nix lib version) // { broken = true; };
- 
-     passthru = {
-       architecture = "";
-diff --git a/pkgs/development/compilers/openjdk/14.nix b/pkgs/development/compilers/openjdk/14.nix
-index 0f4f17d078e5..348fd3996c9f 100644
---- a/pkgs/development/compilers/openjdk/14.nix
-+++ b/pkgs/development/compilers/openjdk/14.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, bash, pkg-config, autoconf, cpio, file, which, unzip
--, zip, perl, cups, freetype, harfbuzz, alsa-lib, libjpeg, giflib, libpng, zlib, lcms2
-+, zip, perl, cups, freetype, alsa-lib, libjpeg, giflib, libpng, zlib, lcms2
- , libX11, libICE, libXrender, libXext, libXt, libXtst, libXi, libXinerama
- , libXcursor, libXrandr, fontconfig, openjdk14-bootstrap
- , setJavaClassPath
-@@ -27,7 +27,7 @@ let
- 
-     nativeBuildInputs = [ pkg-config autoconf unzip ];
-     buildInputs = [
--      cpio file which zip perl zlib cups freetype harfbuzz alsa-lib libjpeg giflib
-+      cpio file which zip perl zlib cups freetype alsa-lib libjpeg giflib
-       libpng zlib lcms2 libX11 libICE libXrender libXext libXtst libXt libXtst
-       libXi libXinerama libXcursor libXrandr fontconfig openjdk-bootstrap
-     ] ++ lib.optionals (!headless && enableGnome2) [
-@@ -67,7 +67,6 @@ let
-       "--enable-unlimited-crypto"
-       "--with-native-debug-symbols=internal"
-       "--with-freetype=system"
--      "--with-harfbuzz=system"
-       "--with-libjpeg=system"
-       "--with-giflib=system"
-       "--with-libpng=system"
-@@ -96,6 +95,12 @@ let
- 
-     buildFlags = [ "all" ];
- 
-+    postBuild = ''
-+      cd build/linux*
-+      make images
-+      cd -
-+    '';
-+
-     installPhase = ''
-       mkdir -p $out/lib
- 
-@@ -157,7 +162,7 @@ let
- 
-     disallowedReferences = [ openjdk-bootstrap ];
- 
--    meta = import ./meta.nix lib version;
-+    meta = (import ./meta.nix lib version) // { broken = true; };
- 
-     passthru = {
-       architecture = "";
-diff --git a/pkgs/development/compilers/openjdk/15.nix b/pkgs/development/compilers/openjdk/15.nix
-index c20a7579f02c..2447b0783ca4 100644
---- a/pkgs/development/compilers/openjdk/15.nix
-+++ b/pkgs/development/compilers/openjdk/15.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, bash, pkg-config, autoconf, cpio, file, which, unzip
--, zip, perl, cups, freetype, harfbuzz, alsa-lib, libjpeg, giflib, libpng, zlib, lcms2
-+, zip, perl, cups, freetype, alsa-lib, libjpeg, giflib, libpng, zlib, lcms2
- , libX11, libICE, libXrender, libXext, libXt, libXtst, libXi, libXinerama
- , libXcursor, libXrandr, fontconfig, openjdk15-bootstrap
- , setJavaClassPath
-@@ -30,7 +30,7 @@ let
- 
-     nativeBuildInputs = [ pkg-config autoconf unzip zip file which ];
-     buildInputs = [
--      cpio perl zlib cups freetype harfbuzz alsa-lib libjpeg giflib
-+      cpio perl zlib cups freetype alsa-lib libjpeg giflib
-       libpng zlib lcms2 libX11 libICE libXrender libXext libXtst libXt libXtst
-       libXi libXinerama libXcursor libXrandr fontconfig openjdk-bootstrap
-     ] ++ lib.optionals (!headless && enableGnome2) [
-@@ -70,7 +70,6 @@ let
-       "--enable-unlimited-crypto"
-       "--with-native-debug-symbols=internal"
-       "--with-freetype=system"
--      "--with-harfbuzz=system"
-       "--with-libjpeg=system"
-       "--with-giflib=system"
-       "--with-libpng=system"
-@@ -98,6 +97,12 @@ let
- 
-     buildFlags = [ "all" ];
- 
-+    postBuild = ''
-+      cd build/linux*
-+      make images
-+      cd -
-+    '';
-+
-     installPhase = ''
-       mkdir -p $out/lib
- 
-diff --git a/pkgs/development/compilers/openjdk/16.nix b/pkgs/development/compilers/openjdk/16.nix
-index 507dff508894..4b0874a03a41 100644
---- a/pkgs/development/compilers/openjdk/16.nix
-+++ b/pkgs/development/compilers/openjdk/16.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, fetchFromGitHub, bash, pkg-config, autoconf, cpio
--, file, which, unzip, zip, perl, cups, freetype, harfbuzz, alsa-lib, libjpeg, giflib
-+, file, which, unzip, zip, perl, cups, freetype, alsa-lib, libjpeg, giflib
- , libpng, zlib, lcms2, libX11, libICE, libXrender, libXext, libXt, libXtst
- , libXi, libXinerama, libXcursor, libXrandr, fontconfig, openjdk16-bootstrap
- , setJavaClassPath
-@@ -31,7 +31,7 @@ let
- 
-     nativeBuildInputs = [ pkg-config autoconf unzip ];
-     buildInputs = [
--      cpio file which zip perl zlib cups freetype harfbuzz alsa-lib libjpeg giflib
-+      cpio file which zip perl zlib cups freetype alsa-lib libjpeg giflib
-       libpng zlib lcms2 libX11 libICE libXrender libXext libXtst libXt libXtst
-       libXi libXinerama libXcursor libXrandr fontconfig openjdk-bootstrap
-     ] ++ lib.optionals (!headless && enableGnome2) [
-@@ -74,7 +74,6 @@ let
-       "--enable-unlimited-crypto"
-       "--with-native-debug-symbols=internal"
-       "--with-freetype=system"
--      "--with-harfbuzz=system"
-       "--with-libjpeg=system"
-       "--with-giflib=system"
-       "--with-libpng=system"
-@@ -102,6 +101,12 @@ let
- 
-     buildFlags = [ "all" ];
- 
-+    postBuild = ''
-+      cd build/linux*
-+      make images
-+      cd -
-+    '';
-+
-     installPhase = ''
-       mkdir -p $out/lib
- 
-diff --git a/pkgs/development/compilers/openjdk/18.nix b/pkgs/development/compilers/openjdk/18.nix
-index 551354889173..2c496721be07 100644
---- a/pkgs/development/compilers/openjdk/18.nix
-+++ b/pkgs/development/compilers/openjdk/18.nix
-@@ -109,6 +109,12 @@ let
- 
-     buildFlags = [ "images" ];
- 
-+    postBuild = ''
-+      cd build/linux*
-+      make images
-+      cd -
-+    '';
-+
-     installPhase = ''
-       mkdir -p $out/lib
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/255972
+base-commit: 84863007421fe887aec1d2e9600aa1e436fd98d7
