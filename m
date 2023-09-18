@@ -1,19 +1,27 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
-Date: Mon, 18 Sep 2023 20:54:46 +0000
-Message-ID: <254798.c1724397451@nixpkgs.nixlore.dev>
-In-Reply-To: <254798@nixpkgs.nixlore.dev>
-References: <254798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chatterino7: init at 7.4.5
+Date: Mon, 18 Sep 2023 21:15:55 +0000
+Message-ID: <254627.rc1329292390@nixpkgs.nixlore.dev>
+In-Reply-To: <254627.rc1322782225@nixpkgs.nixlore.dev>
+References: <254627@nixpkgs.nixlore.dev> <254627.rc1322782225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1724397451
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254627#discussion_r1329292390
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @delroth I had already reported the issue to mautrix-whatsapp in private to lessen the chance of exploitation (they use the webp dependency to decode webp images and are thus vulnerable). I've had no response yet though.
+> diff --git a/pkgs/applications/networking/instant-messengers/chatterino7/default.nix b/pkgs/applications/networking/instant-messengers/chatterino7/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  buildInputs = [ qtbase qtsvg qtmultimedia qtimageformats qttools boost openssl libsecret ];
+> +
+> +  postInstall = lib.optionalString stdenv.isDarwin ''
+> +    mkdir -p "$out/Applications"
+> +    mv bin/chatterino.app "$out/Applications/"
+> +  '' + ''
+> +    mkdir -p $out/share/icons/hicolor/256x256/apps
+> +    cp $src/resources/icon.png $out/share/icons/hicolor/256x256/apps/chatterino.png
 
-Heh, I don't think there's much value in reporting this in private (and making coordination/tracking harder) given that it's a publicly disclosed vulnerability already. I noticed you said you'd talk to upstream but couldn't find any trace of that, so I went ahead and filed that bug...
-
-Sorry for stepping on your toes - it's hard for me to know exactly how actively maintainers are going to handle the remediation by themselves, so I've been proactive in making sure upstream issues are filed when I don't see one
+no, you can just leave it as is then
