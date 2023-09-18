@@ -1,237 +1,219 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rc: migrate to by-name
-Date: Mon, 18 Sep 2023 17:34:58 +0000
-Message-ID: <255936.patch.c47380d2bac6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] elvish: refactor
+Date: Mon, 18 Sep 2023 17:34:59 +0000
+Message-ID: <255936.patch.deaa7c4e4d55@nixpkgs.nixlore.dev>
 In-Reply-To: <255936@nixpkgs.nixlore.dev>
 References: <255936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255936/commits/c47380d2bac6bffa43781d0d0274be5885995673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255936/commits/deaa7c4e4d550a6f973e31bef7e1fa969b963cf5
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- move installCheck to passthru.tests
+- migrate to by-name
 ---
- pkgs/by-name/rc/rc/package.nix  | 95 +++++++++++++++++++++++++++++++++
- pkgs/shells/rc/default.nix      | 95 ---------------------------------
- pkgs/top-level/all-packages.nix |  2 -
- 3 files changed, 95 insertions(+), 97 deletions(-)
- create mode 100644 pkgs/by-name/rc/rc/package.nix
- delete mode 100644 pkgs/shells/rc/default.nix
+ pkgs/by-name/el/elvish/package.nix            | 53 +++++++++++++++
+ .../el/elvish/tests/expect-version.elv        |  8 +++
+ .../el/elvish/tests/expect-version.nix        | 25 +++++++
+ pkgs/shells/elvish/default.nix                | 68 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 86 insertions(+), 70 deletions(-)
+ create mode 100644 pkgs/by-name/el/elvish/package.nix
+ create mode 100644 pkgs/by-name/el/elvish/tests/expect-version.elv
+ create mode 100644 pkgs/by-name/el/elvish/tests/expect-version.nix
+ delete mode 100644 pkgs/shells/elvish/default.nix
 
-diff --git a/pkgs/by-name/rc/rc/package.nix b/pkgs/by-name/rc/rc/package.nix
+diff --git a/pkgs/by-name/el/elvish/package.nix b/pkgs/by-name/el/elvish/package.nix
 new file mode 100644
-index 000000000000..1e1e968e7333
+index 000000000000..0069dad4f0c6
 --- /dev/null
-+++ b/pkgs/by-name/rc/rc/package.nix
-@@ -0,0 +1,95 @@
++++ b/pkgs/by-name/el/elvish/package.nix
+@@ -0,0 +1,53 @@
 +{ lib
-+, stdenv
++, buildGoModule
 +, fetchFromGitHub
-+, pkgsStatic
-+, byacc
-+, ed
-+, ncurses
-+, readline
-+, installShellFiles
-+, historySupport ? true
-+, readlineSupport ? true
-+, lineEditingLibrary ? if (stdenv.hostPlatform.isDarwin
-+                           || stdenv.hostPlatform.isStatic)
-+                       then "null"
-+                       else "readline"
++, callPackage
 +}:
 +
-+assert lib.elem lineEditingLibrary [ "null" "edit" "editline" "readline" "vrl" ];
-+assert !(lib.elem lineEditingLibrary [ "edit" "editline" "vrl" ]); # broken
-+assert (lineEditingLibrary == "readline") -> readlineSupport;
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rc";
-+  version = "unstable-2023-06-14";
++let
++  pname = "elvish";
++  version = "0.19.2";
++in
++buildGoModule {
++  inherit pname version;
 +
 +  src = fetchFromGitHub {
-+    owner = "rakitzis";
-+    repo = "rc";
-+    rev = "4aaba1a9cb9fdbb8660696a87850836ffdb09599";
-+    hash = "sha256-Yql3mt7hTO2W7wTfPje+X2zBGTHiNXGGXYORJewJIM8=";
++    owner = "elves";
++    repo = "elvish";
++    rev = "v${version}";
++    hash = "sha256-eCPJXCgmMvrJ2yVqYgXHXJWb6Ec0sutc91LNs4yRBYk=";
 +  };
 +
-+  outputs = [ "out" "man" ];
++  vendorHash = "sha256-VMI20IP1jVkUK3rJm35szaFDfZGEEingUEL/xfVJ1cc=";
 +
-+  # TODO: think on a less ugly fixup
-+  postPatch = ''
-+    ed -v -s Makefile << EOS
-+    # - remove reference to now-inexistent git index file
-+    /version.h:/ s| .git/index||
-+    # - manually insert the git revision string
-+    /v=/ c
-+    ${"\t"}v=${builtins.substring 0 7 finalAttrs.src.rev}
-+    .
-+    /\.git\/index:/ d
-+    w
-+    q
-+    EOS
-+  '';
++  subPackages = [ "cmd/elvish" ];
 +
-+  nativeBuildInputs = [
-+    byacc
-+    ed
-+    installShellFiles
-+  ];
-+
-+  buildInputs = [
-+    ncurses
-+  ]
-+  ++ lib.optionals readlineSupport [
-+    readline
++  ldflags = [
++    "-s"
++    "-w"
++    "-X src.elv.sh/pkg/buildinfo.Version==${version}"
 +  ];
 +
 +  strictDeps = true;
 +
-+  makeFlags  = [
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+    "PREFIX=${placeholder "out"}"
-+    "MANPREFIX=${placeholder "man"}/share/man"
-+    "CPPFLAGS=\"-DSIGCLD=SIGCHLD\""
-+    "EDIT=${lineEditingLibrary}"
-+  ];
-+
-+  buildFlags = [
-+    "all"
-+  ] ++ lib.optionals historySupport [
-+    "history"
-+  ];
-+
-+  postInstall = lib.optionalString historySupport ''
-+    installManPage history.1
-+  '';
++  doCheck = false;
 +
 +  passthru = {
-+    shellPath = "/bin/rc";
-+    tests.static = pkgsStatic.rc;
++    shellPath = "/bin/elvish";
++    tests = {
++      expectVersion = callPackage ./tests/expect-version.nix { };
++    };
 +  };
 +
 +  meta = {
-+    homepage = "https://github.com/rakitzis/rc";
-+    description = "The Plan 9 shell";
-+    license = [ lib.licenses.zlib ];
-+    mainProgram = "rc";
-+    maintainers = with lib.maintainers; [ ramkromberg AndersonTorres ];
-+    platforms = lib.platforms.unix;
++    homepage = "https://elv.sh/";
++    description = "A friendly and expressive command shell";
++    longDescription = ''
++      Elvish is a friendly interactive shell and an expressive programming
++      language. It runs on Linux, BSDs, macOS and Windows. Despite its pre-1.0
++      status, it is already suitable for most daily interactive use.
++    '';
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
 +  };
-+})
-diff --git a/pkgs/shells/rc/default.nix b/pkgs/shells/rc/default.nix
++}
+diff --git a/pkgs/by-name/el/elvish/tests/expect-version.elv b/pkgs/by-name/el/elvish/tests/expect-version.elv
+new file mode 100644
+index 000000000000..72f8c081f61b
+--- /dev/null
++++ b/pkgs/by-name/el/elvish/tests/expect-version.elv
+@@ -0,0 +1,8 @@
++fn expect {|key expected|
++  var actual = $buildinfo[$key]
++  if (not-eq $actual $expected) {
++    fail '$buildinfo['$key']: expected '(to-string $expected)', got '(to-string $actual)
++  }
++}
++
++expect version @version@
+diff --git a/pkgs/by-name/el/elvish/tests/expect-version.nix b/pkgs/by-name/el/elvish/tests/expect-version.nix
+new file mode 100644
+index 000000000000..406f2131199d
+--- /dev/null
++++ b/pkgs/by-name/el/elvish/tests/expect-version.nix
+@@ -0,0 +1,25 @@
++{ lib
++, stdenv
++, elvish
++, substituteAll
++}:
++
++stdenv.mkDerivation {
++  pname = "elvish-simple-test";
++  inherit (elvish) version;
++
++  nativeBuildInputs = [ elvish ];
++
++  dontInstall = true;
++
++  buildCommand = ''
++    elvish ${substituteAll {
++      src = ./expect-version.elv;
++      inherit (elvish) version;
++    }}
++
++    touch $out
++  '';
++
++  meta.timeout = 10;
++}
+diff --git a/pkgs/shells/elvish/default.nix b/pkgs/shells/elvish/default.nix
 deleted file mode 100644
-index 1e1e968e7333..000000000000
---- a/pkgs/shells/rc/default.nix
+index 1bd0c138c9c0..000000000000
+--- a/pkgs/shells/elvish/default.nix
 +++ /dev/null
-@@ -1,95 +0,0 @@
+@@ -1,68 +0,0 @@
 -{ lib
--, stdenv
+-, buildGoModule
 -, fetchFromGitHub
--, pkgsStatic
--, byacc
--, ed
--, ncurses
--, readline
--, installShellFiles
--, historySupport ? true
--, readlineSupport ? true
--, lineEditingLibrary ? if (stdenv.hostPlatform.isDarwin
--                           || stdenv.hostPlatform.isStatic)
--                       then "null"
--                       else "readline"
+-, runCommand
 -}:
 -
--assert lib.elem lineEditingLibrary [ "null" "edit" "editline" "readline" "vrl" ];
--assert !(lib.elem lineEditingLibrary [ "edit" "editline" "vrl" ]); # broken
--assert (lineEditingLibrary == "readline") -> readlineSupport;
--stdenv.mkDerivation (finalAttrs: {
--  pname = "rc";
--  version = "unstable-2023-06-14";
+-let
+-  pname = "elvish";
+-  version = "0.19.2";
+-  shellPath = "/bin/elvish";
+-in
+-buildGoModule {
+-  inherit pname version;
 -
 -  src = fetchFromGitHub {
--    owner = "rakitzis";
--    repo = "rc";
--    rev = "4aaba1a9cb9fdbb8660696a87850836ffdb09599";
--    hash = "sha256-Yql3mt7hTO2W7wTfPje+X2zBGTHiNXGGXYORJewJIM8=";
+-    owner = "elves";
+-    repo = "elvish";
+-    rev = "v${version}";
+-    hash = "sha256-eCPJXCgmMvrJ2yVqYgXHXJWb6Ec0sutc91LNs4yRBYk=";
 -  };
 -
--  outputs = [ "out" "man" ];
+-  vendorHash = "sha256-VMI20IP1jVkUK3rJm35szaFDfZGEEingUEL/xfVJ1cc=";
 -
--  # TODO: think on a less ugly fixup
--  postPatch = ''
--    ed -v -s Makefile << EOS
--    # - remove reference to now-inexistent git index file
--    /version.h:/ s| .git/index||
--    # - manually insert the git revision string
--    /v=/ c
--    ${"\t"}v=${builtins.substring 0 7 finalAttrs.src.rev}
--    .
--    /\.git\/index:/ d
--    w
--    q
--    EOS
--  '';
+-  subPackages = [ "cmd/elvish" ];
 -
--  nativeBuildInputs = [
--    byacc
--    ed
--    installShellFiles
--  ];
--
--  buildInputs = [
--    ncurses
--  ]
--  ++ lib.optionals readlineSupport [
--    readline
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X src.elv.sh/pkg/buildinfo.Version==${version}"
 -  ];
 -
 -  strictDeps = true;
 -
--  makeFlags  = [
--    "CC=${stdenv.cc.targetPrefix}cc"
--    "PREFIX=${placeholder "out"}"
--    "MANPREFIX=${placeholder "man"}/share/man"
--    "CPPFLAGS=\"-DSIGCLD=SIGCHLD\""
--    "EDIT=${lineEditingLibrary}"
--  ];
+-  doCheck = false;
+-  doInstallCheck = true;
+-  installCheckPhase = ''
+-    runHook preInstallCheck
 -
--  buildFlags = [
--    "all"
--  ] ++ lib.optionals historySupport [
--    "history"
--  ];
+-    $out${shellPath} -c "
+-      fn expect {|key expected|
+-        var actual = \$buildinfo[\$key]
+-        if (not-eq \$actual \$expected) {
+-          fail '\$buildinfo['\$key']: expected '(to-string \$expected)', got '(to-string \$actual)
+-        }
+-      }
 -
--  postInstall = lib.optionalString historySupport ''
--    installManPage history.1
+-      expect version ${version}
+-    "
+-
+-    runHook postInstallCheck
 -  '';
 -
 -  passthru = {
--    shellPath = "/bin/rc";
--    tests.static = pkgsStatic.rc;
+-    inherit shellPath;
 -  };
 -
 -  meta = {
--    homepage = "https://github.com/rakitzis/rc";
--    description = "The Plan 9 shell";
--    license = [ lib.licenses.zlib ];
--    mainProgram = "rc";
--    maintainers = with lib.maintainers; [ ramkromberg AndersonTorres ];
--    platforms = lib.platforms.unix;
+-    homepage = "https://elv.sh/";
+-    description = "A friendly and expressive command shell";
+-    longDescription = ''
+-      Elvish is a friendly interactive shell and an expressive programming
+-      language. It runs on Linux, BSDs, macOS and Windows. Despite its pre-1.0
+-      status, it is already suitable for most daily interactive use.
+-    '';
+-    license = lib.licenses.bsd2;
+-    maintainers = with lib.maintainers; [ vrthra AndersonTorres ];
 -  };
--})
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cbe07564505f..c38f608c822f 100644
+index c38f608c822f..ee6c03e3fae1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12561,8 +12561,6 @@ with pkgs;
+@@ -3749,8 +3749,6 @@ with pkgs;
  
-   ratt = callPackage ../applications/misc/ratt { };
+   sedutil = callPackage ../tools/security/sedutil { };
  
--  rc = callPackage ../shells/rc { };
+-  elvish = callPackage ../shells/elvish { };
 -
-   rc-9front = callPackage ../shells/rc-9front { };
+   emplace = callPackage ../tools/package-management/emplace { };
  
-   rcon = callPackage ../tools/networking/rcon { };
+   enchive = callPackage ../tools/security/enchive { };
