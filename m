@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: Fix github account names
-Date: Mon, 18 Sep 2023 00:43:11 +0000
-Message-ID: <255785.c1722623162@nixpkgs.nixlore.dev>
-In-Reply-To: <255785@nixpkgs.nixlore.dev>
-References: <255785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] blender: add zstandard python module
+Date: Mon, 18 Sep 2023 00:44:33 +0000
+Message-ID: <255722.merged.1694997873@nixpkgs.nixlore.dev>
+In-Reply-To: <255722@nixpkgs.nixlore.dev>
+References: <255722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255785#issuecomment-1722623162
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255722
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Must've grepped from a subdirectory, my bad. I think we can remove these maintainers still, if they can't contribute through GitHub any longer.
+Merged into release-23.05 as a3ac468d42bea661e89dd8255ddb65d2b1ec81fd.
