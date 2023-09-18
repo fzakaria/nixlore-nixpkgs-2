@@ -1,42 +1,52 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] figma-linux: use `finalAttrs` pattern
-Date: Mon, 18 Sep 2023 06:19:27 +0000
-Message-ID: <255815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] figma-linux: use `finalAttrs` pattern
+Date: Mon, 18 Sep 2023 06:19:28 +0000
+Message-ID: <255815.patch.047fd08cecaf@nixpkgs.nixlore.dev>
+In-Reply-To: <255815@nixpkgs.nixlore.dev>
+References: <255815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255815/commits/047fd08cecafa89072692498c8f1ee7c7dbf61a6
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-moves from recursive attribute sets to `finallAttrs` pattern in derivation
-added myself as a maintainer of figma
-this change should come with 0 rebuilds
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255815
-base-commit: 5efaf495d0e33cc39d10ef6842436dd278420a60
+ pkgs/applications/graphics/figma-linux/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/graphics/figma-linux/default.nix b/pkgs/applications/graphics/figma-linux/default.nix
+index 9f6407f71739..36725edf5062 100644
+--- a/pkgs/applications/graphics/figma-linux/default.nix
++++ b/pkgs/applications/graphics/figma-linux/default.nix
+@@ -8,12 +8,12 @@
+ , ...
+ }:
+ with lib;
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "figma-linux";
+   version = "0.10.0";
+ 
+   src = fetchurl {
+-    url = "https://github.com/Figma-Linux/figma-linux/releases/download/v${version}/figma-linux_${version}_linux_amd64.deb";
++    url = "https://github.com/Figma-Linux/figma-linux/releases/download/v${finalAttrs.version}/figma-linux_${finalAttrs.version}_linux_amd64.deb";
+     sha256 = "sha256-+xiXEwSSxpt1/Eu9g57/L+Il/Av+a/mgGBQl/4LKR74=";
+   };
+ 
+@@ -65,7 +65,7 @@ stdenv.mkDerivation rec {
+ 
+   postFixup = ''
+     substituteInPlace $out/share/applications/figma-linux.desktop \
+-          --replace "Exec=/opt/figma-linux/figma-linux" "Exec=$out/bin/${pname}"
++          --replace "Exec=/opt/figma-linux/figma-linux" "Exec=$out/bin/${finalAttrs.pname}"
+   '';
+ 
+   meta = {
+@@ -75,4 +75,4 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ ercao ];
+   };
+-}
++})
