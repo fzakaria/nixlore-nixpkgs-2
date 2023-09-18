@@ -1,19 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitui: 0.24.2 -> 0.24.3
-Date: Mon, 18 Sep 2023 08:34:12 +0000
-Message-ID: <255793.c1722971172@nixpkgs.nixlore.dev>
-In-Reply-To: <255793@nixpkgs.nixlore.dev>
-References: <255793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.osc: 1.3.0 -> 1.3.1
+Date: Mon, 18 Sep 2023 08:35:32 +0000
+Message-ID: <255840.r1630536461@nixpkgs.nixlore.dev>
+In-Reply-To: <255840@nixpkgs.nixlore.dev>
+References: <255840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255793#issuecomment-1722971172
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255840#pullrequestreview-1630536461
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 255793` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- gitui
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
