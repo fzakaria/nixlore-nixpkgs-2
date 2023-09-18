@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Responder: can't get SMB related events
-Date: Mon, 18 Sep 2023 13:07:55 +0000
-Message-ID: <255281.c1723374841@nixpkgs.nixlore.dev>
-In-Reply-To: <255281@nixpkgs.nixlore.dev>
-References: <255281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 3.115.2 -> 3.118.7
+Date: Mon, 18 Sep 2023 13:11:33 +0000
+Message-ID: <255335.c1723381230@nixpkgs.nixlore.dev>
+In-Reply-To: <255335@nixpkgs.nixlore.dev>
+References: <255335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255281#issuecomment-1723374841
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255335#issuecomment-1723381230
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest tagged release (3.1.3.0) is shipped. While looking at the commit log of Responder there were a lot of changes in the last 12 months. We could give it a try running with one of the latest commits.
+Fixes vendored libwebp vulnerability.
+
+ https://github.com/tutao/tutanota/releases/tag/tutanota-desktop-release-3.118.7
+
+Please make sure to reference the changelog in future package bumps, as requested by CONTRIBUTING.md.
