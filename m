@@ -1,15 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: backlight-auto
-Date: Mon, 18 Sep 2023 17:41:42 +0000
-Message-ID: <255798.c1724075915@nixpkgs.nixlore.dev>
-In-Reply-To: <255798@nixpkgs.nixlore.dev>
-References: <255798@nixpkgs.nixlore.dev>
+Subject: Re: `python-matter-server` missing runtime dependencies in nixpkgs-unstable.
+Date: Mon, 18 Sep 2023 17:44:39 +0000
+Message-ID: <255774.c1724079864@nixpkgs.nixlore.dev>
+In-Reply-To: <255774@nixpkgs.nixlore.dev>
+References: <255774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255798#issuecomment-1724075915
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255774#issuecomment-1724079864
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Author is on it re both of these things, btw! I would just give him a day or two.
+Usernames in `maintainer-list.nix` do not always match GitHub's usernames. Notifying the whole team should probably work.
