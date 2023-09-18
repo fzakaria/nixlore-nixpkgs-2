@@ -1,42 +1,42 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] skhd: add version test
-Date: Mon, 18 Sep 2023 00:13:04 +0000
-Message-ID: <255781.patch.5d1d568ce60d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] sketchybar: add version test
+Date: Mon, 18 Sep 2023 00:13:05 +0000
+Message-ID: <255781.patch.82fc5f41b350@nixpkgs.nixlore.dev>
 In-Reply-To: <255781@nixpkgs.nixlore.dev>
 References: <255781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255781/commits/5d1d568ce60d79d19622e2e2c58ba2480f64f845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255781/commits/82fc5f41b350d71f0e7a7ed24a811e51fb935c9a
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/skhd/default.nix | 6 ++++++
+ pkgs/os-specific/darwin/sketchybar/default.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/os-specific/darwin/skhd/default.nix b/pkgs/os-specific/darwin/skhd/default.nix
-index be70e1c8bcd7..fa6e1aa01e9f 100644
---- a/pkgs/os-specific/darwin/skhd/default.nix
-+++ b/pkgs/os-specific/darwin/skhd/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , Carbon
- , Cocoa
+diff --git a/pkgs/os-specific/darwin/sketchybar/default.nix b/pkgs/os-specific/darwin/sketchybar/default.nix
+index b2b4186b7eb8..069fac3d59f1 100644
+--- a/pkgs/os-specific/darwin/sketchybar/default.nix
++++ b/pkgs/os-specific/darwin/sketchybar/default.nix
+@@ -9,6 +9,7 @@
+ , IOKit
+ , MediaRemote
+ , SkyLight
 +, testers
  }:
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -31,6 +32,11 @@ stdenv.mkDerivation (finalAttrs: {
-     substituteInPlace $out/Library/LaunchDaemons/org.nixos.skhd.plist --subst-var out
+ let
+@@ -53,6 +54,11 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
    '';
  
 +  passthru.tests.version = testers.testVersion {
 +    package = finalAttrs.finalPackage;
-+    version = "skhd-v${finalAttrs.version}";
++    version = "sketchybar-v${finalAttrs.version}";
 +  };
 +
    meta = {
-     description = "Simple hotkey daemon for macOS";
-     homepage = "https://github.com/koekeishiya/skhd";
+     description = "A highly customizable macOS status bar replacement";
+     homepage = "https://github.com/FelixKratz/SketchyBar";
