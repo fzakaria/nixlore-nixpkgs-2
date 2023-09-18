@@ -1,17 +1,19 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utm: 4.2.5 -> 4.3.5
-Date: Mon, 18 Sep 2023 15:14:07 +0000
-Message-ID: <255871.r1631314971@nixpkgs.nixlore.dev>
-In-Reply-To: <255871@nixpkgs.nixlore.dev>
-References: <255871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cntb: init at 1.4.6
+Date: Mon, 18 Sep 2023 15:14:54 +0000
+Message-ID: <255854.c1723675342@nixpkgs.nixlore.dev>
+In-Reply-To: <255854@nixpkgs.nixlore.dev>
+References: <255854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255871#pullrequestreview-1631314971
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255854#issuecomment-1723675342
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@AndersonTorres there was written "all checks are passed" but apparently it was because some of them (which were failing) were "neutral" (why?)
 
-Reviewed-by: rrbutani <rrbutani@users.noreply.github.com>
+Anyway fixed (I hope), I was experimenting with a fork and when I came back to the upstream source I restored only the `hash` but not the `rev` attribute. So it was even working on my computer!
+
+Also, do you prefer if I avoid using `rec`? Usually I prefer using `let` but I `rec` seems to be widely used on `nix`
