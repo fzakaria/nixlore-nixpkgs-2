@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] p3x-onenote: 2024.10.110 -> 2024.10.117
-Date: Mon, 18 Sep 2023 18:21:18 +0000
-Message-ID: <255942.patch.e37a638890f4@nixpkgs.nixlore.dev>
-In-Reply-To: <255942@nixpkgs.nixlore.dev>
-References: <255942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eza: v0.12.0 -> v0.13.0
+Date: Mon, 18 Sep 2023 18:25:14 +0000
+Message-ID: <255943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255942/commits/e37a638890f45f2e0c94816f88b2ce81c3faed99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255943
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/p3/p3x-onenote/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
+Changelog: https://github.com/eza-community/eza/releases/tag/v0.13.0
 
-diff --git a/pkgs/by-name/p3/p3x-onenote/package.nix b/pkgs/by-name/p3/p3x-onenote/package.nix
-index 02a3640a696b..a10c9de5ef66 100644
---- a/pkgs/by-name/p3/p3x-onenote/package.nix
-+++ b/pkgs/by-name/p3/p3x-onenote/package.nix
-@@ -8,7 +8,7 @@
- 
- let
-   pname = "p3x-onenote";
--  version = "2024.10.110";
-+  version = "2024.10.117";
- 
-   plat =
-     {
-@@ -22,7 +22,7 @@ let
-     {
-       aarch64-linux = "sha256-rBoSdbZhOnpX7mr7Uz5XuO5PB4PKcNMPQP9NqCwiIBc=";
-       armv7l-linux = "sha256-8XZ3dpYgHCpo5HjDF4R+U5bO6Fidsf0PlEhOoRB1JA0=";
--      x86_64-linux = "sha256-vn9XCKC68AzxvmjxoH4MynwUG+U/g0JmLjANDFS5kNI=";
-+      x86_64-linux = "sha256-+VxNxSn4awChWZfsICSiyhoTkEjSz4Ft/Wrech1dY14=";
-     }
-     .${stdenv.hostPlatform.system};
- 
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255943
+base-commit: e21717896d4afbade366f5bb53b36af6214cdc9c
