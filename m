@@ -1,17 +1,24 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] team-list.nix: nixos-modules -> module-system
-Date: Mon, 18 Sep 2023 16:07:30 +0000
-Message-ID: <255905.c1723817199@nixpkgs.nixlore.dev>
-In-Reply-To: <255905@nixpkgs.nixlore.dev>
-References: <255905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.appthreat-vulnerability-db: 5.4.1 -> 5.4.2
+Date: Mon, 18 Sep 2023 16:10:21 +0000
+Message-ID: <255915.c1723821814@nixpkgs.nixlore.dev>
+In-Reply-To: <255915@nixpkgs.nixlore.dev>
+References: <255915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255905#issuecomment-1723817199
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255915#issuecomment-1723821814
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @alyssais @Ericson2314 @infinisil, what do you think the scope should be? Should we do this, or do we want this team to be about NixOS instead, and de-emphasize the module system part? In that case we could have two teams.
+Result of `nixpkgs-review pr 255915` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It's news to me that this team even exists, let alone that I'm on it.  While you're here, could you just remove me?
+  6 packages built:
+
+- appthreat-depscan
+- appthreat-depscan.dist
+- python310Packages.appthreat-vulnerability-db
+- python310Packages.appthreat-vulnerability-db.dist
+- python311Packages.appthreat-vulnerability-db
+- python311Packages.appthreat-vulnerability-db.dist
