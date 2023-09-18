@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cockatrice: 2021-02-03-Development-2.8.1-beta -> 2023-09-14-Release-2.9.0
-Date: Mon, 18 Sep 2023 11:57:42 +0000
-Message-ID: <255870.patch.f0aab9d21bca@nixpkgs.nixlore.dev>
-In-Reply-To: <255870@nixpkgs.nixlore.dev>
-References: <255870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] utm: 4.2.5 -> 4.3.5
+Date: Mon, 18 Sep 2023 12:00:33 +0000
+Message-ID: <255871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255870/commits/f0aab9d21bcad40872392599d56bf2595407fc2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255871
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/cockatrice/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/games/cockatrice/default.nix b/pkgs/games/cockatrice/default.nix
-index 1388d830a9e7..0d8b925faa2b 100644
---- a/pkgs/games/cockatrice/default.nix
-+++ b/pkgs/games/cockatrice/default.nix
-@@ -4,13 +4,13 @@
- 
- mkDerivation rec {
-   pname = "cockatrice";
--  version = "2021-02-03-Development-2.8.1-beta";
-+  version = "2023-09-14-Release-2.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "Cockatrice";
-     repo = "Cockatrice";
-     rev = version;
--    sha256 = "0g1d7zq4lh4jf08mvvgp6m2r2gdvy4y1mhf46c0s8607h2l8vavh";
-+    sha256 = "sha256-mzYh0qRKiHY64LnoOfF4kDEO06IW1SrCqEiOlu81Fso=";
-   };
- 
-   buildInputs = [
+https://github.com/utmapp/UTM/releases/tag/v4.3.5
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255871
+base-commit: 7209fa9d85db2fc8d21bc9aaaebf0eb61ef6735c
