@@ -1,15 +1,50 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qtkeychain: fix build on x86_64-darwin
-Date: Mon, 18 Sep 2023 19:37:41 +0000
-Message-ID: <255911.merged.1695065861@nixpkgs.nixlore.dev>
-In-Reply-To: <255911@nixpkgs.nixlore.dev>
-References: <255911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keepass: 2.53.1 -> 2.54
+Date: Mon, 18 Sep 2023 19:41:51 +0000
+Message-ID: <255955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255911
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255955
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 110ad0ed8f8f75e39225c626686951e4fbea0683.
+## Description of changes
+
+Changelog: https://keepass.info/news/n230603_2.54.html
+
+This release fixes https://nvd.nist.gov/vuln/detail/CVE-2023-32784
+
+The patch changes are just whitespace changes that allow the patch to apply after whitespace changes in upstream source.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+FYI:
+* keepass maintainers: @evelant, @obadz
+* @dotlambda, author of last two keepass version bumps:
+    * https://github.com/NixOS/nixpkgs/pull/214677
+    * https://github.com/NixOS/nixpkgs/pull/215548
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255955
+base-commit: 110ad0ed8f8f75e39225c626686951e4fbea0683
