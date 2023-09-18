@@ -1,42 +1,46 @@
-From: "EtienneBruines" <EtienneBruines@users.noreply.github.com>
+From: "Etienne Bruines" <e.bruines@q-mex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nomad_1_6: 1.6.1 -> 1.6.2
-Date: Mon, 18 Sep 2023 07:06:42 +0000
-Message-ID: <255823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nomad_1_6: 1.6.1 -> 1.6.2
+Date: Mon, 18 Sep 2023 07:06:43 +0000
+Message-ID: <255823.patch.4902bf5db2f7@nixpkgs.nixlore.dev>
+In-Reply-To: <255823@nixpkgs.nixlore.dev>
+References: <255823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255823/commits/4902bf5db2f71e6fbc1fef22d6401f56a237f1b4
 X-GitHub-Login: EtienneBruines
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update Nomad to 1.6.2.
-
-This version of Nomad requires Go 1.21 (or more specifically, one of the dependencies does). Since I wanted to keep other versions of Nomad as-is, I updated the Go version only for the `nomad_1_6` package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Notes: https://github.com/hashicorp/nomad/releases/tag/v1.6.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255823
-base-commit: 5efaf495d0e33cc39d10ef6842436dd278420a60
+ pkgs/applications/networking/cluster/nomad/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
+index b9bb93249a25..c973a20ad537 100644
+--- a/pkgs/applications/networking/cluster/nomad/default.nix
++++ b/pkgs/applications/networking/cluster/nomad/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildGoModule
+ , buildGo120Module
++, buildGo121Module
+ , fetchFromGitHub
+ , nixosTests
+ , installShellFiles
+@@ -73,10 +74,10 @@ rec {
+   };
+ 
+   nomad_1_6 = generic {
+-    buildGoModule = buildGo120Module;
+-    version = "1.6.1";
+-    sha256 = "sha256-RsyGUaLteGiNf0PTkKLcjHTevhKb/mNx2JORpXhHJMw=";
+-    vendorHash = "sha256-Y3O7ADzZPlLWFbXSYBcI6b5MAhMD0UnkhQxO9VJMpOY=";
++    buildGoModule = buildGo121Module;
++    version = "1.6.2";
++    sha256 = "sha256-Q0RyO9FZWGxWgVmTU07/pw5P4Ebcwcednq8TDmshuAk=";
++    vendorHash = "sha256-XCuWhKuBtSPTK8fXwgjMKMjwLnl1KWZKSJ4Ih9XDIDc=";
+     passthru.tests.nomad = nixosTests.nomad;
+     preCheck = ''
+       export PATH="$PATH:$NIX_BUILD_TOP/go/bin"
