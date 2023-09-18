@@ -1,76 +1,68 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python3Packages.cadquery: mark broken
-Date: Mon, 18 Sep 2023 16:48:41 +0000
-Message-ID: <255928.patch.8c0a9c12b1b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python3Packages.pythonocc-core: remove unused `smesh` dependency
+Date: Mon, 18 Sep 2023 16:48:42 +0000
+Message-ID: <255928.patch.cc12dbf5bb95@nixpkgs.nixlore.dev>
 In-Reply-To: <255928@nixpkgs.nixlore.dev>
 References: <255928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255928/commits/8c0a9c12b1b35b43ff44a82534f0557c9236159b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255928/commits/cc12dbf5bb951bbbb2f0a5d3646967a03290e46c
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs update and fixed dependencies (nontrivial) to work with recent
-Python and with opencascade-occt and recent pythonocc-core.
-(Note the package already didn't build due to the Python 3.8 upper
-bound.)
+Use of `smesh` was removed in version 7.4.0 as per the NEWS file.
 ---
- pkgs/development/python-modules/cadquery/default.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ .../python-modules/pythonocc-core/default.nix       | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cadquery/default.nix b/pkgs/development/python-modules/cadquery/default.nix
-index 15142e3d80e4..1eb8f73b7a77 100644
---- a/pkgs/development/python-modules/cadquery/default.nix
-+++ b/pkgs/development/python-modules/cadquery/default.nix
-@@ -5,12 +5,11 @@
- , pythonAtLeast
- , fetchFromGitHub
- , pyparsing
--, opencascade
-+, opencascade-occt
- , stdenv
- , python
+diff --git a/pkgs/development/python-modules/pythonocc-core/default.nix b/pkgs/development/python-modules/pythonocc-core/default.nix
+index 7873574b0a1b..cedf05029c9c 100644
+--- a/pkgs/development/python-modules/pythonocc-core/default.nix
++++ b/pkgs/development/python-modules/pythonocc-core/default.nix
+@@ -1,4 +1,7 @@
+-{ lib, stdenv, python, fetchFromGitHub
++{ lib
++, stdenv
++, python
++, fetchFromGitHub
  , cmake
- , swig
+ , Cocoa
+ , fontconfig
+@@ -11,7 +14,6 @@
+ , libXmu
+ , opencascade-occt
+ , rapidjson
 -, smesh
- , freetype
- , libGL
- , libGLU
-@@ -42,8 +41,7 @@ let
+ , swig4
+ }:
  
-     buildInputs = [
-       python
--      opencascade
--      smesh
-+      opencascade-occt
-       freetype
-       libGL
-       libGLU
-@@ -57,9 +55,6 @@ let
-     cmakeFlags = [
-       "-Wno-dev"
-       "-DPYTHONOCC_INSTALL_DIRECTORY=${placeholder "out"}/${python.sitePackages}/OCC"
--      "-DSMESH_INCLUDE_PATH=${smesh}/include/smesh"
--      "-DSMESH_LIB_PATH=${smesh}/lib"
--      "-DPYTHONOCC_WRAP_SMESH=TRUE"
-     ];
-   });
+@@ -34,7 +36,7 @@ stdenv.mkDerivation rec {
  
-@@ -76,7 +71,7 @@ in
-     };
+   nativeBuildInputs = [ cmake swig4 ];
+   buildInputs = [
+-    python opencascade-occt smesh
++    python opencascade-occt
+     freetype libGL libGLU libX11 libXext libXmu libXi
+     fontconfig rapidjson
+   ] ++ lib.optionals stdenv.isDarwin [ Cocoa ];
+@@ -42,10 +44,6 @@ stdenv.mkDerivation rec {
+   cmakeFlags = [
+     "-Wno-dev"
+     "-DPYTHONOCC_INSTALL_DIRECTORY=${placeholder "out"}/${python.sitePackages}/OCC"
+-
+-    "-DSMESH_INCLUDE_PATH=${smesh}/include/smesh"
+-    "-DSMESH_LIB_PATH=${smesh}/lib"
+-    "-DPYTHONOCC_WRAP_SMESH=TRUE"
+   ];
  
-     buildInputs = [
--      opencascade
-+      opencascade-occt
-     ];
- 
-     propagatedBuildInputs = [
-@@ -99,5 +94,6 @@ in
-       homepage = "https://github.com/CadQuery/cadquery";
-       license = licenses.asl20;
-       maintainers = with maintainers; [ marcus7070 ];
-+      broken = true;
-     };
-   }
+   passthru = {
+@@ -57,6 +55,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Python wrapper for the OpenCASCADE 3D modeling kernel";
+     homepage = "https://github.com/tpaviot/pythonocc-core";
++    changelog = "https://github.com/tpaviot/pythonocc-core/releases/tag/${version}";
+     license = licenses.lgpl3;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ gebner ];
