@@ -1,22 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fsagbuya" <fsagbuya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.simplefix: 1.0.16 -> 1.0.17
-Date: Mon, 18 Sep 2023 08:01:15 +0000
-Message-ID: <255782.c1722921486@nixpkgs.nixlore.dev>
-In-Reply-To: <255782@nixpkgs.nixlore.dev>
-References: <255782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outputcheck: init at 0.4.2
+Date: Mon, 18 Sep 2023 08:03:10 +0000
+Message-ID: <255738.rc1328368793@nixpkgs.nixlore.dev>
+In-Reply-To: <255738.rc1328289620@nixpkgs.nixlore.dev>
+References: <255738@nixpkgs.nixlore.dev> <255738.rc1328289620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255782#issuecomment-1722921486
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255738#discussion_r1328368793
+X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 255782` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ou/outputcheck/package.nix b/pkgs/by-name/ou/outputcheck/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    hash = "sha256-QAlX+dmDKawnEzxtn9TToEmsA9jjzwO04l4bLM3fR/g=";
+> +  };
+> +
+> +  # Fix deprecated 'U' mode in python 3.11
+> +  # https://github.com/python/cpython/blob/3.11/Doc/library/functions.rst?plain=1#L1386
+> +  postPatch = ''
+> +    substituteInPlace OutputCheck/Driver.py \
+> +      --replace "argparse.FileType('rU')" "argparse.FileType('r')"
 
-  4 packages built:
-
-- python310Packages.simplefix
-- python310Packages.simplefix.dist
-- python311Packages.simplefix
-- python311Packages.simplefix.dist
+Okay will return it back then.
