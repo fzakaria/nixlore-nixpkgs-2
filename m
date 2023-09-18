@@ -1,23 +1,24 @@
-From: "jsoo1" <jsoo1@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper.sh, ld-wrapper.sh: unexpand @files
-Date: Mon, 18 Sep 2023 16:07:22 +0000
-Message-ID: <255496.rc1328959748@nixpkgs.nixlore.dev>
-In-Reply-To: <255496.rc1328100834@nixpkgs.nixlore.dev>
-References: <255496@nixpkgs.nixlore.dev> <255496.rc1328100834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.debugpy: 1.6.7.post1 -> 1.8.0
+Date: Mon, 18 Sep 2023 16:09:06 +0000
+Message-ID: <255379.c1723819792@nixpkgs.nixlore.dev>
+In-Reply-To: <255379@nixpkgs.nixlore.dev>
+References: <255379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255496#discussion_r1328959748
-X-GitHub-Login: jsoo1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255379#issuecomment-1723819792
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/wrapper-common/utils.bash b/pkgs/build-support/wrapper-common/utils.bash
-> @@ -123,6 +123,7 @@ expandResponseParams() {
->      local arg
->      for arg in "$@"; do
->          if [[ "$arg" == @* ]]; then
-> +            export NIX_RESPONSE_FILE_EXPANDED=1
+Result of `nixpkgs-review pr 255379` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Actually it looks like the distinction is important on darwin where `ld64` may not support response files:
-https://github.com/NixOS/nixpkgs/blob/f81112bbb0f357b80333300c4702ff7538096156/pkgs/stdenv/darwin/default.nix#L511
+  6 packages built:
+
+- home-assistant-component-tests.debugpy
+- python310Packages.debugpy
+- python310Packages.debugpy.dist
+- python311Packages.debugpy
+- python311Packages.debugpy.dist
+- vscode-extensions.ms-python.python
