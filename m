@@ -1,64 +1,45 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/39] sqlitecpp: use finalAttrs in mkDerivation; reformat
-Date: Mon, 18 Sep 2023 14:13:15 +0000
-Message-ID: <255902.patch.0ccdf050604e@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/39] tweeny: use finalAttrs in mkDerivation
+Date: Mon, 18 Sep 2023 14:13:16 +0000
+Message-ID: <255902.patch.382cfd6cc152@nixpkgs.nixlore.dev>
 In-Reply-To: <255902@nixpkgs.nixlore.dev>
 References: <255902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255902/commits/0ccdf050604e63edb16fc126edf79c5f4dbf0b8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255902/commits/382cfd6cc152369f4baca40856c6ae3086a748b6
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/sqlitecpp/default.nix           | 25 +++++++++++++------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/tweeny/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/sqlitecpp/default.nix b/pkgs/development/libraries/sqlitecpp/default.nix
-index 8c9e3cba5dfb..e2c0b4ec35b9 100644
---- a/pkgs/development/libraries/sqlitecpp/default.nix
-+++ b/pkgs/development/libraries/sqlitecpp/default.nix
-@@ -1,18 +1,29 @@
--{ lib, stdenv, fetchFromGitHub, cmake, sqlite, gtest }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, sqlite
-+, gtest
-+}:
+diff --git a/pkgs/development/libraries/tweeny/default.nix b/pkgs/development/libraries/tweeny/default.nix
+index 0afc82321d8c..257b966808d2 100644
+--- a/pkgs/development/libraries/tweeny/default.nix
++++ b/pkgs/development/libraries/tweeny/default.nix
+@@ -4,14 +4,14 @@
+ , cmake
+ }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "sqlitecpp";
-   version = "3.3.1";
+   pname = "tweeny";
+   version = "3.2.0";
  
    src = fetchFromGitHub {
-     owner = "SRombauts";
--    repo = pname;
--    rev = version;
-+    repo = "sqlitecpp";
-+    rev = finalAttrs.version;
-     sha256 = "sha256-8l1JRaE7w9vJ4bCSLGAk9zwYHDFeKkBi9pE5fUJfLRc=";
+     owner = "mobius3";
+     repo = "tweeny";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     sha256 = "sha256-VmvOMK+FjYZXKH9kPUT2L7pmJMPSr5eXptCcoGWK+qo=";
    };
  
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [ sqlite gtest ];
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+  buildInputs = [
-+    sqlite
-+    gtest
-+  ];
-   doCheck = true;
- 
-   cmakeFlags = [
-@@ -27,4 +38,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix;
-     maintainers = [ maintainers.jbedo maintainers.doronbehar ];
+@@ -28,4 +28,4 @@ stdenv.mkDerivation rec {
+     maintainers = [ maintainers.doronbehar ];
+     platforms = with platforms; darwin ++ linux;
    };
 -}
 +})
