@@ -1,39 +1,65 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt6.qtgrpc: add patch for protobuf 23 support
-Date: Mon, 18 Sep 2023 13:50:43 +0000
-Message-ID: <255895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt6.qtgrpc: add patch for protobuf 23 support
+Date: Mon, 18 Sep 2023 13:50:44 +0000
+Message-ID: <255895.patch.7efb824dac86@nixpkgs.nixlore.dev>
+In-Reply-To: <255895@nixpkgs.nixlore.dev>
+References: <255895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255895/commits/7efb824dac868bb23a1529ca83e12c9ca15403af
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fixes https://github.com/NixOS/nixpkgs/issues/255884
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255895
-base-commit: 0278fbc28d9661ec6e5db7e3aa099d3325c106fa
+ pkgs/development/libraries/qt-6/default.nix        | 11 ++++++++++-
+ pkgs/development/libraries/qt-6/modules/qtgrpc.nix |  2 ++
+ 2 files changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+index d0c298e51926..0dd6cd75df08 100644
+--- a/pkgs/development/libraries/qt-6/default.nix
++++ b/pkgs/development/libraries/qt-6/default.nix
+@@ -3,6 +3,7 @@
+ , stdenv
+ , fetchurl
+ , fetchpatch
++, fetchpatch2
+ , makeSetupHook
+ , makeWrapper
+ , gst_all_1
+@@ -104,7 +105,15 @@ let
+       qtdatavis3d = callPackage ./modules/qtdatavis3d.nix { };
+       qtdeclarative = callPackage ./modules/qtdeclarative.nix { };
+       qtdoc = callPackage ./modules/qtdoc.nix { };
+-      qtgrpc = callPackage ./modules/qtgrpc.nix { };
++      qtgrpc = callPackage ./modules/qtgrpc.nix {
++        patches = [
++          (fetchpatch2 {
++            # fix compatibility with protobuf 23
++            url = "https://gitlab.archlinux.org/archlinux/packaging/packages/qt6-grpc/-/raw/d6b33bd915dc6e63b30db2cd29150d55b289d7ed/protobuf-23.patch";
++            hash = "sha256-KQAcrjQ3rK9pDQUOUK6AS4ej8YvtRv9WZOxby31Y5r4=";
++          })
++        ];
++      };
+       qthttpserver = callPackage ./modules/qthttpserver.nix { };
+       qtimageformats = callPackage ./modules/qtimageformats.nix { };
+       qtlanguageserver = callPackage ./modules/qtlanguageserver.nix { };
+diff --git a/pkgs/development/libraries/qt-6/modules/qtgrpc.nix b/pkgs/development/libraries/qt-6/modules/qtgrpc.nix
+index f2623dd3d566..877dd2371c27 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtgrpc.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtgrpc.nix
+@@ -3,10 +3,12 @@
+ , qtdeclarative
+ , protobuf
+ , grpc
++, patches ? []
+ }:
+ 
+ qtModule {
+   pname = "qtgrpc";
+   qtInputs = [ qtbase qtdeclarative ];
+   buildInputs = [ protobuf grpc ];
++  inherit patches;
+ }
