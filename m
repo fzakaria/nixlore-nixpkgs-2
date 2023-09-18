@@ -1,30 +1,44 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] monkeysAudio: add meta.mainProgram
-Date: Mon, 18 Sep 2023 10:50:16 +0000
-Message-ID: <255859.patch.742f2ff317ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] monkeysAudio: give stdenv.mkDerivation a function
+Date: Mon, 18 Sep 2023 10:50:17 +0000
+Message-ID: <255859.patch.90036927a909@nixpkgs.nixlore.dev>
 In-Reply-To: <255859@nixpkgs.nixlore.dev>
 References: <255859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255859/commits/742f2ff317ff984124958f856684b95a0fed9063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255859/commits/90036927a909c7e9f77560970b2d7d4de4d72698
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/monkeys-audio/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/audio/monkeys-audio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/audio/monkeys-audio/default.nix b/pkgs/applications/audio/monkeys-audio/default.nix
-index b5553e0a6005..e0d3504bdbcd 100644
+index e0d3504bdbcd..bb11921823ca 100644
 --- a/pkgs/applications/audio/monkeys-audio/default.nix
 +++ b/pkgs/applications/audio/monkeys-audio/default.nix
-@@ -21,6 +21,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "APE codec and decompressor";
-     platforms = platforms.linux;
-+    mainProgram = "mac";
-     # This is not considered a GPL license, but it seems rather free although
-     # it's not standard, see a quote of it:
-     # https://github.com/NixOS/nixpkgs/pull/171682#issuecomment-1120260551
+@@ -4,13 +4,13 @@
+ , cmake
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   version = "10.22";
+   pname = "monkeys-audio";
+ 
+   src = fetchzip {
+     url = "https://monkeysaudio.com/files/MAC_${
+-      builtins.concatStringsSep "" (lib.strings.splitString "." version)}_SDK.zip";
++      builtins.concatStringsSep "" (lib.strings.splitString "." finalAttrs.version)}_SDK.zip";
+     sha256 = "sha256-JmDH9IudtuJdu1kSDI1RNaYiIgmPgH4RT2Myz9ihQH4=";
+     stripRoot = false;
+   };
+@@ -28,4 +28,4 @@ stdenv.mkDerivation rec {
+     license = licenses.free;
+     maintainers = with maintainers; [ doronbehar ];
+   };
+-}
++})
