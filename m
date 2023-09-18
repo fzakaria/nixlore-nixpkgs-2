@@ -1,15 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: 2.308.0 -> 2.309.0
-Date: Mon, 18 Sep 2023 22:33:18 +0000
-Message-ID: <255898.merged.1695076398@nixpkgs.nixlore.dev>
-In-Reply-To: <255898@nixpkgs.nixlore.dev>
-References: <255898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support/php/composer-local-repo-plugin: 1.0.0 -> 1.0.2
+Date: Mon, 18 Sep 2023 22:38:33 +0000
+Message-ID: <255875.r1632080496@nixpkgs.nixlore.dev>
+In-Reply-To: <255875@nixpkgs.nixlore.dev>
+References: <255875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255898
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255875#pullrequestreview-1632080496
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10f5e2ef0ec1a7e830aceb3ad16cd606a87addcb.
+Approved.
+
+I could confirm that the bug is fixed now
+
+Reviewed-by: DavHau <DavHau@users.noreply.github.com>
