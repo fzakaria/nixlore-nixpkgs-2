@@ -1,51 +1,54 @@
-From: "Ludovico Piero" <lewdovico@gnuweeb.org>
+From: "lamarios" <lamarios@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webcord-vencord: override electron to use electron_24
-Date: Mon, 18 Sep 2023 03:26:17 +0000
-Message-ID: <255802.patch.8fd63b1c8c59@nixpkgs.nixlore.dev>
-In-Reply-To: <255802@nixpkgs.nixlore.dev>
-References: <255802@nixpkgs.nixlore.dev>
+Subject: Mounting NFS volumes stopped working
+Date: Mon, 18 Sep 2023 03:34:42 +0000
+Message-ID: <255803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255802/commits/8fd63b1c8c59412d72a0185c2493ae120d13d9aa
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255803
+X-GitHub-Login: lamarios
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest Webcord update changed to downgrade Electron to version 25,
-which unfortunately resulted in a segfault when launching Webcord-Vencord on Wayland.
-Therefore, we decided to revert the downgrade for now.
-It's possible that this issue will be resolved in Electron version 27
----
- .../webcord/webcord-vencord/default.nix             | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+### Describe the bug
+Mounting NFS volumes stopped working without configuration change other than updates.
 
-diff --git a/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/default.nix b/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/default.nix
-index 47e067345547..c92539d5ae94 100644
---- a/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/default.nix
-@@ -2,9 +2,9 @@
- , substituteAll
- , lib
- , vencord-web-extension
-+, electron_24
- }:
--
--webcord.overrideAttrs (old: {
-+(webcord.overrideAttrs (old: {
-   pname = "webcord-vencord";
- 
-   patches = (old.patches or [ ]) ++ [
-@@ -18,4 +18,11 @@ webcord.overrideAttrs (old: {
-     description = "Webcord with Vencord web extension";
-     maintainers = with maintainers; [ FlafyDev NotAShelf ];
-   };
--})
-+})).override {
-+  /*
-+    Latest Webcord update changed to downgrade Electron to version 25,
-+    which unfortunately resulted in a segfault when launching `webcord-vencord` on Wayland.
-+    Therefore, we decided to revert the downgrade for now.
-+  */
-+  electron_25 = electron_24;
-+}
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Get updated system as of 2023-09-18 from stable
+2. Try to mount a nfs volume
+3.  Get the error
+```
+sudo mount.nfs 192.168.7.2:/volume/xxx/xxx /mnt/test
+Failed to start rpc-statd.service: Unit rpc-statd.service not found.
+mount.nfs: rpc.statd is not running but is required for remote locking.
+mount.nfs: Either use '-o nolock' to keep locks local, or start statd.
+mount.nfs: an incorrect mount option was specified
+
+```
+
+### Expected behavior
+The volume to be mounted
+
+
+### Notify maintainers
+
+@abbradar 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.3, NixOS, 23.05 (Stoat), 23.05.3580.5d017a8822e0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - channels(root): `"home-manager-23.05.tar.gz, nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/255803
