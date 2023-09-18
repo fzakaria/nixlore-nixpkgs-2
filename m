@@ -1,29 +1,29 @@
-From: "Jack Maloney" <jack@maloney.ai>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] less: add meta.mainProgram
-Date: Mon, 18 Sep 2023 22:13:13 +0000
-Message-ID: <255980.patch.eb89ebaa823d@nixpkgs.nixlore.dev>
-In-Reply-To: <255980@nixpkgs.nixlore.dev>
-References: <255980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: define default C&C++ versions for compilers
+Date: Mon, 18 Sep 2023 22:14:07 +0000
+Message-ID: <255979.rc1329332906@nixpkgs.nixlore.dev>
+In-Reply-To: <255979.patch.ec8c7b7516d5@nixpkgs.nixlore.dev>
+References: <255979@nixpkgs.nixlore.dev> <255979.patch.ec8c7b7516d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255980/commits/eb89ebaa823d6815d2bf0372d684d079667dcec0
-X-GitHub-Login: jmmaloney4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255979#discussion_r1329332906
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/less/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/libraries/protobuf/generic-v3-cmake.nix b/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
+> @@ -80,6 +80,8 @@ let
+>        "-Dprotobuf_ABSL_PROVIDER=package"
+>      ] ++ lib.optionals (!stdenv.targetPlatform.isStatic) [
+>        "-Dprotobuf_BUILD_SHARED_LIBS=ON"
+> +    ] ++ lib.optionals (stdenv.cc.cc.defaultCxxStandard < 14) [
+> +      "-DCMAKE_CXX_STANDARD=14"
 
-diff --git a/pkgs/tools/misc/less/default.nix b/pkgs/tools/misc/less/default.nix
-index 76b057235360..4e75e16b233f 100644
---- a/pkgs/tools/misc/less/default.nix
-+++ b/pkgs/tools/misc/less/default.nix
-@@ -33,5 +33,6 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix;
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ eelco dtzWill ];
-+    mainProgram = "less";
-   };
- }
+```suggestion
+    ] ++ lib.optionals (stdenv.cc.cc.defaultCxxStandard < 14) [
+      "-DCMAKE_CXX_STANDARD=14"
+```
+What??
+
+How can `stdenv.cc.cc.defaultCxxStandard` be less than 14 but `-DCMAKE_CXX_STANDARD`  be 14?
