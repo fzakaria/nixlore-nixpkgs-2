@@ -1,40 +1,107 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.google-cloud-dataproc: 5.5.0 -> 5.5.1
-Date: Mon, 18 Sep 2023 16:58:27 +0000
-Message-ID: <255931.patch.d9dda8f4ba7e@nixpkgs.nixlore.dev>
-In-Reply-To: <255931@nixpkgs.nixlore.dev>
-References: <255931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.azure-storage-queue: 12.6.0 -> 12.7.1
+Date: Mon, 18 Sep 2023 16:59:00 +0000
+Message-ID: <255922.c1723994104@nixpkgs.nixlore.dev>
+In-Reply-To: <255922@nixpkgs.nixlore.dev>
+References: <255922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255931/commits/d9dda8f4ba7e148998db866a47302dca28334546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255922#issuecomment-1723994104
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-dataproc/blob/v5.5.1/CHANGELOG.md
----
- .../python-modules/google-cloud-dataproc/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 255922` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-dataproc/default.nix b/pkgs/development/python-modules/google-cloud-dataproc/default.nix
-index 9732cfe2a6a1..70ad01460836 100644
---- a/pkgs/development/python-modules/google-cloud-dataproc/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-dataproc/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-dataproc";
--  version = "5.5.0";
-+  version = "5.5.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-XYjEmBMCkCUxKvAF2KNXwG72C6TMszLikFvLtnjJf14=";
-+    hash = "sha256-+tfaWdOR/sFfGih71x1VznI3gZ2quQ4h1rEUCFHZ1DQ=";
-   };
- 
-   propagatedBuildInputs = [
+  89 packages built:
+
+- baserow
+- baserow.dist
+- dvc (python310Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python310Packages.dvc.dist)
+- paperless-ngx
+- python310Packages.azure-storage-queue
+- python310Packages.azure-storage-queue.dist
+- python310Packages.celery
+- python310Packages.celery-redbeat
+- python310Packages.celery-redbeat.dist
+- python310Packages.celery-singleton
+- python310Packages.celery-singleton.dist
+- python310Packages.celery.dist
+- python310Packages.django-celery-beat
+- python310Packages.django-celery-beat.dist
+- python310Packages.django-celery-email
+- python310Packages.django-celery-email.dist
+- python310Packages.django-celery-results
+- python310Packages.django-celery-results.dist
+- python310Packages.django-google-analytics-app
+- python310Packages.django-google-analytics-app.dist
+- python310Packages.django-health-check
+- python310Packages.django-health-check.dist
+- python310Packages.django-raster
+- python310Packages.django-raster.dist
+- python310Packages.djmail
+- python310Packages.djmail.dist
+- python310Packages.dvc-task
+- python310Packages.dvc-task.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python310Packages.flower
+- python310Packages.flower.dist
+- python310Packages.kombu
+- python310Packages.kombu.dist
+- python311Packages.azure-storage-queue
+- python311Packages.azure-storage-queue.dist
+- python311Packages.celery
+- python311Packages.celery-redbeat
+- python311Packages.celery-redbeat.dist
+- python311Packages.celery-singleton
+- python311Packages.celery-singleton.dist
+- python311Packages.celery.dist
+- python311Packages.django-celery-beat
+- python311Packages.django-celery-beat.dist
+- python311Packages.django-celery-email
+- python311Packages.django-celery-email.dist
+- python311Packages.django-celery-results
+- python311Packages.django-celery-results.dist
+- python311Packages.django-google-analytics-app
+- python311Packages.django-google-analytics-app.dist
+- python311Packages.django-health-check
+- python311Packages.django-health-check.dist
+- python311Packages.django-raster
+- python311Packages.django-raster.dist
+- python311Packages.djmail
+- python311Packages.djmail.dist
+- python311Packages.dvc
+- python311Packages.dvc-task
+- python311Packages.dvc-task.dist
+- python311Packages.dvc.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- python311Packages.flower
+- python311Packages.flower.dist
+- python311Packages.kombu
+- python311Packages.kombu.dist
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist
