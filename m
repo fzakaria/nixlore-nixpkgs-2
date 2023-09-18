@@ -1,34 +1,33 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dtw-python: init at 1.3.0
-Date: Mon, 18 Sep 2023 03:10:21 +0000
-Message-ID: <255501.rc1328213145@nixpkgs.nixlore.dev>
-In-Reply-To: <255501.patch.163ae47dcce7@nixpkgs.nixlore.dev>
-References: <255501@nixpkgs.nixlore.dev> <255501.patch.163ae47dcce7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydateinfer: init at 0.3.0
+Date: Mon, 18 Sep 2023 03:19:04 +0000
+Message-ID: <255506.rc1328218604@nixpkgs.nixlore.dev>
+In-Reply-To: <255506.patch.9ed019d23558@nixpkgs.nixlore.dev>
+References: <255506@nixpkgs.nixlore.dev> <255506.patch.9ed019d23558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255501#discussion_r1328213145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255506#discussion_r1328218604
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dtw-python/default.nix b/pkgs/development/python-modules/dtw-python/default.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/pkgs/development/python-modules/pydateinfer/default.nix b/pkgs/development/python-modules/pydateinfer/default.nix
+> @@ -0,0 +1,51 @@
 > [...]
-> +    numpy
-> +  ];
+> +    repo = "dateinfer";
+> +    rev = "0.3.0,"; # yes the comma is required, this is correct name of git tag
+> +    hash = "sha256-0gy7wfT/uMTmpdIF2OPGVeUh+4yqJSI2Ebif0Lf/DLM=";
+> +  };
 > +
-> +  # We need to run tests after installation, because tests expect package to be installed and have all c files compiled
-> +  nativeCheckInputs = [ pytest ];
-> +  postInstall = ''
-> +    pytest
-> +  '';
+> +  patches = [
+> +    ./fix_examples_path_in_tests.patch
+> +  ];
 
-I think this problem is related to #255262.
-Can we use pytestCheckHook with
+Can we replace it with
 ```
 preCheck = ''
-  cd $out
-''
+  cd dateinfer
+'';
 ```
-here?
+?
