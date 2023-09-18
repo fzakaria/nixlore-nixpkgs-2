@@ -1,38 +1,85 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.libclang: init at 16.0.6
-Date: Mon, 18 Sep 2023 21:31:45 +0000
-Message-ID: <255974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.libclang: init at 16.0.6
+Date: Mon, 18 Sep 2023 21:31:46 +0000
+Message-ID: <255974.patch.a756d983d42d@nixpkgs.nixlore.dev>
+In-Reply-To: <255974@nixpkgs.nixlore.dev>
+References: <255974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255974/commits/a756d983d42d64d80430fe1d0e6c066adf66082d
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255974
-base-commit: 9b331a0ae55afbaeb3369d2e36c397b981c5ff28
+ .../python-modules/libclang-pip/default.nix   | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/libclang-pip/default.nix
+
+diff --git a/pkgs/development/python-modules/libclang-pip/default.nix b/pkgs/development/python-modules/libclang-pip/default.nix
+new file mode 100644
+index 000000000000..f2f6f535f095
+--- /dev/null
++++ b/pkgs/development/python-modules/libclang-pip/default.nix
+@@ -0,0 +1,46 @@
++{ stdenvNoCC
++, lib
++, buildPythonPackage
++, fetchPypi
++}:
++
++let
++  supported-platforms = {
++    x86_64-linux = "manylinux2010_x86_64";
++    x86_64-darwin = "macosx_10_9_x86_64";
++    aarch64-darwin = "macosx_11_0_arm64";
++    aarch64-linux = "manylinux2014_aarch64";
++  };
++
++  platform = let
++    os = if stdenvNoCC.isDarwin then "darwin" else "linux";
++    arch = if stdenvNoCC.isAarch64 then "aarch64" else "x86_64";
++  in "${arch}-${os}";
++
++in buildPythonPackage rec {
++  # libclang is reserved by clang package
++  pname = "libclan-pip";
++  version = "16.0.6";
++  format = "wheel";
++
++  src = fetchPypi {
++    inherit version format;
++
++    pname = "libclang";
++    platform = supported-platforms.${platform};
++    sha256 = {
++      x86_64-linux = "sha256-nc3HMJOXiLi2n/1tXXX+U2bj7gB/Hjapl5nsCwwAFJI=";
++      x86_64-darwin = "sha256-2p5H68PwptkPsWnvJfn7zSm0pO+XqLDj46F4AK8UI/Q=";
++      aarch64-darwin = "sha256-4aWtHoleVEPiBVaMhcBLRgjk6XPa5C9N/Zy0bIHRSGs=";
++      aarch64-linux = "sha256-gTBIISBQBHagJxcfjzyN/CU2tZFxbupx/F2iLK4TExs=";
++    }.${platform};
++  };
++
++  meta = {
++    description = "Clang Python Bindings, mirrored from the official LLVM repo";
++    homepage = "https://github.com/sighingnow/libclang";
++    license = lib.licenses.asl20-llvm;
++    maintainers = with lib.maintainers; [ sigmanificient ];
++    platforms = builtins.attrNames supported-platforms;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cd10caec3cd3..b2dced5ddd7d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6001,6 +6001,8 @@ self: super: with self; {
+     inherit (pkgs) libasyncns;
+   };
+ 
++  libclang-pip = callPackage ../development/python-modules/libclang-pip { };
++
+   libcloud = callPackage ../development/python-modules/libcloud { };
+ 
+   libcst = callPackage ../development/python-modules/libcst { };
