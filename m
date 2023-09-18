@@ -1,42 +1,39 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] sketchybar: add version test
-Date: Mon, 18 Sep 2023 00:13:05 +0000
-Message-ID: <255781.patch.82fc5f41b350@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] ranger: add version test
+Date: Mon, 18 Sep 2023 00:13:06 +0000
+Message-ID: <255781.patch.22db8eca41d4@nixpkgs.nixlore.dev>
 In-Reply-To: <255781@nixpkgs.nixlore.dev>
 References: <255781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255781/commits/82fc5f41b350d71f0e7a7ed24a811e51fb935c9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255781/commits/22db8eca41d4fac4501f9193f24cc68f8c6a274b
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/sketchybar/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/file-managers/ranger/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/darwin/sketchybar/default.nix b/pkgs/os-specific/darwin/sketchybar/default.nix
-index b2b4186b7eb8..069fac3d59f1 100644
---- a/pkgs/os-specific/darwin/sketchybar/default.nix
-+++ b/pkgs/os-specific/darwin/sketchybar/default.nix
-@@ -9,6 +9,7 @@
- , IOKit
- , MediaRemote
- , SkyLight
-+, testers
- }:
- 
- let
-@@ -53,6 +54,11 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
+diff --git a/pkgs/applications/file-managers/ranger/default.nix b/pkgs/applications/file-managers/ranger/default.nix
+index 96d43dc8f247..4906a06123c8 100644
+--- a/pkgs/applications/file-managers/ranger/default.nix
++++ b/pkgs/applications/file-managers/ranger/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, python3Packages, file, less, highlight, w3m
++{ lib, fetchFromGitHub, python3Packages, file, less, highlight, w3m, ranger, testers
+ , imagePreviewSupport ? true
+ , neoVimSupport ? true
+ , improvedEncodingDetection ? true
+@@ -49,6 +49,10 @@ python3Packages.buildPythonApplication rec {
+       --replace "set preview_images false" "set preview_images true"
    '';
  
 +  passthru.tests.version = testers.testVersion {
-+    package = finalAttrs.finalPackage;
-+    version = "sketchybar-v${finalAttrs.version}";
++    package = ranger;
 +  };
 +
-   meta = {
-     description = "A highly customizable macOS status bar replacement";
-     homepage = "https://github.com/FelixKratz/SketchyBar";
+   meta =  with lib; {
+     description = "File manager with minimalistic curses interface";
+     homepage = "https://ranger.github.io/";
