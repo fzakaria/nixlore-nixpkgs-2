@@ -1,42 +1,54 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/39] treewide: use finalAttrs in all packages I maintain
-Date: Mon, 18 Sep 2023 14:12:45 +0000
-Message-ID: <255902@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/39] mpd-touch-screen-gui: use finalAttrs in mkDerivation; reformat
+Date: Mon, 18 Sep 2023 14:12:46 +0000
+Message-ID: <255902.patch.8aec9ceaf1da@nixpkgs.nixlore.dev>
+In-Reply-To: <255902@nixpkgs.nixlore.dev>
+References: <255902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255902/commits/8aec9ceaf1daedc9fe413abaeb683abe09eabeff
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bring some modernity to packages I maintain.
-
-No substantial change is expected from this PR, though ofborg will report about changed paths, due to some packages changing order of their inputs. If CI is completely green, I'll merge this.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255902
-base-commit: 4fc8d8b9ace09c69ba791cb0615d54b1f1bb6053
+ pkgs/applications/audio/mpd-touch-screen-gui/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/audio/mpd-touch-screen-gui/default.nix b/pkgs/applications/audio/mpd-touch-screen-gui/default.nix
+index 482fe8f66f4c..ce00cb2bd03e 100644
+--- a/pkgs/applications/audio/mpd-touch-screen-gui/default.nix
++++ b/pkgs/applications/audio/mpd-touch-screen-gui/default.nix
+@@ -1,8 +1,8 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, autoreconfHook
+ , pkg-config
++, autoreconfHook
+ , SDL2
+ , SDL2_ttf
+ , SDL2_image
+@@ -14,13 +14,13 @@
+ , dejavu_fonts
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "mpd-touch-screen-gui";
+   version = "unstable-2022-12-30";
+ 
+   src = fetchFromGitHub {
+     owner = "muesli4";
+-    repo = pname;
++    repo = "mpd-touch-screen-gui";
+     rev = "156eaebede89da2b83a98d8f9dfa46af12282fb4";
+     sha256 = "sha256-vr/St4BghrndjUQ0nZI/uJq+F/MjEj6ulc4DYwQ/pgU=";
+   };
+@@ -60,4 +60,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ doronbehar ];
+     platforms = platforms.all;
+   };
+-}
++})
