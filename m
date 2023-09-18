@@ -1,40 +1,47 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pot: 2.3.0 -> 2.4.2
-Date: Mon, 18 Sep 2023 11:01:54 +0000
-Message-ID: <255862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pot: 2.3.0 -> 2.4.2
+Date: Mon, 18 Sep 2023 11:01:55 +0000
+Message-ID: <255862.patch.e57121b8cad3@nixpkgs.nixlore.dev>
+In-Reply-To: <255862@nixpkgs.nixlore.dev>
+References: <255862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255862/commits/e57121b8cad3c9a7a387f1bd818fa259bbf1bc21
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/pot-app/pot-desktop/compare/2.3.0...2.4.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255862
-base-commit: 7aa7cf612fce4c9e2b97ad567e5d13257da13e3b
+ pkgs/applications/misc/pot/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/pot/default.nix b/pkgs/applications/misc/pot/default.nix
+index ff919b44cd53..bb907e30df0c 100644
+--- a/pkgs/applications/misc/pot/default.nix
++++ b/pkgs/applications/misc/pot/default.nix
+@@ -23,13 +23,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pot";
+-  version = "2.3.0";
++  version = "2.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "pot-app";
+     repo = "pot-desktop";
+     rev = version;
+-    hash = "sha256-KVrm7KEpIIahd/QU1HUJ2VkfECttcY5pRCHsYHS5svM=";
++    hash = "sha256-n12uO5QbD/HgD5Rq5d+TQ8j8Gn5hl6wTi27TqFmunIM=";
+   };
+ 
+   sourceRoot = "${src.name}/src-tauri";
+@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
+ 
+     dontFixup = true;
+     outputHashMode = "recursive";
+-    outputHash = "sha256-iHFzv8dMC0TT6PtMJmL0EufZ8TnbyjmsoBH3Z8U48D0=";
++    outputHash = "sha256-/5bB4czTPS3ZM9f7NBIHbwd95BqY2dRwKaBOWVsef04=";
+   };
+ 
+   cargoDeps = rustPlatform.importCargoLock {
