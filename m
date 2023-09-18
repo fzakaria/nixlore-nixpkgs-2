@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels: patch out nvme regression on 2017ish Dell laptops
-Date: Mon, 18 Sep 2023 08:18:20 +0000
-Message-ID: <255824.c1722948539@nixpkgs.nixlore.dev>
-In-Reply-To: <255824@nixpkgs.nixlore.dev>
-References: <255824@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.pyqtgraph 0.13.3
+Date: Mon, 18 Sep 2023 08:19:00 +0000
+Message-ID: <255825.c1722949427@nixpkgs.nixlore.dev>
+In-Reply-To: <255825@nixpkgs.nixlore.dev>
+References: <255825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255824#issuecomment-1722948539
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255825#issuecomment-1722949427
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inclined to accept this since OpenSUSE has also reverted, but I'm a bit nervous that this was reported a month ago and still nothing has happened upstream AFAICT?
+I wish there were a better way to do this, but we may need to patch pyopengl like https://github.com/NixOS/nixpkgs/pull/202434
