@@ -1,46 +1,55 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/39] mlterm: use finalAttrs in mkDerivation
-Date: Mon, 18 Sep 2023 14:13:00 +0000
-Message-ID: <255902.patch.a93f1f6a909f@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/39] video-trimmer: use finalAttrs in mkDerivation
+Date: Mon, 18 Sep 2023 14:13:01 +0000
+Message-ID: <255902.patch.930900e31b94@nixpkgs.nixlore.dev>
 In-Reply-To: <255902@nixpkgs.nixlore.dev>
 References: <255902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255902/commits/a93f1f6a909f36b2f2db0be0902267310640ff4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255902/commits/930900e31b943712e9b5b0dd3565f6ee73adb702
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/terminal-emulators/mlterm/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/video/video-trimmer/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
-index dce5ad9d063a..3614046f6846 100644
---- a/pkgs/applications/terminal-emulators/mlterm/default.nix
-+++ b/pkgs/applications/terminal-emulators/mlterm/default.nix
-@@ -96,14 +96,14 @@ let
-   in
-     lib.withFeatureAs (commaSepList != "") featureName commaSepList
-   ;
--in stdenv.mkDerivation rec {
-+in stdenv.mkDerivation (finalAttrs: {
-   pname = "mlterm";
-   version = "3.9.3";
+diff --git a/pkgs/applications/video/video-trimmer/default.nix b/pkgs/applications/video/video-trimmer/default.nix
+index a0ca4b5b1906..d61f30de1be5 100644
+--- a/pkgs/applications/video/video-trimmer/default.nix
++++ b/pkgs/applications/video/video-trimmer/default.nix
+@@ -16,21 +16,21 @@
+ , ffmpeg-full
+ }:
  
-   src = fetchFromGitHub {
-     owner = "arakiken";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "video-trimmer";
+   version = "0.8.1";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "YaLTeR";
 -    repo = pname;
--    rev = version;
-+    repo = "mlterm";
-+    rev = finalAttrs.version;
-     sha256 = "sha256-gfs5cdwUUwSBWwJJSaxrQGWJvLkI27RMlk5QvDALEDg=";
+-    rev = "v${version}";
++    repo = "video-trimmer";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-nr0PAvp4wlswQBNN2LLyYQMpk3IIleHf3+978XhUGGQ=";
    };
  
-@@ -217,4 +217,4 @@ in stdenv.mkDerivation rec {
-     platforms = platforms.all;
-     mainProgram = desktopBinary;
+   cargoDeps = rustPlatform.fetchCargoTarball {
+-    inherit src;
+-    name = "${pname}-${version}";
++    inherit (finalAttrs) src;
++    name = "${finalAttrs.pname}-${finalAttrs.version}";
+     hash = "sha256-YFbLMpQbHUtxRrBVarcoIeDsvc26NWc1YhMeCaLgJAc=";
+   };
+ 
+@@ -74,4 +74,4 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
    };
 -}
 +})
