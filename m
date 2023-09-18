@@ -1,15 +1,26 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels: patch out nvme regression on 2017ish Dell laptops
-Date: Mon, 18 Sep 2023 18:13:29 +0000
-Message-ID: <255824.c1724132959@nixpkgs.nixlore.dev>
-In-Reply-To: <255824@nixpkgs.nixlore.dev>
-References: <255824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: add version tests
+Date: Mon, 18 Sep 2023 18:16:20 +0000
+Message-ID: <255781.rc1329113723@nixpkgs.nixlore.dev>
+In-Reply-To: <255781.patch.9830d92e3c39@nixpkgs.nixlore.dev>
+References: <255781@nixpkgs.nixlore.dev> <255781.patch.9830d92e3c39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255824#issuecomment-1724132959
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255781#discussion_r1329113723
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I have sent off a patch into [this very specific ether](https://lore.kernel.org/lkml/20230918170831.1677690-3-lists@jade.fyi/). You have been cc'd :)
+> diff --git a/pkgs/applications/misc/1password/default.nix b/pkgs/applications/misc/1password/default.nix
+> @@ -63,6 +63,11 @@ stdenv.mkDerivation {
+>      $out/bin/${mainProgram} --version
+>    '';
+>  
+> +  passthru.tests.version = testers.testVersion {
+> +    package = _1password;
+> +    version = "${version}";
+
+this is the default
+```suggestion
+```
