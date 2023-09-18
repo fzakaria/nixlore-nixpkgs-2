@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pipewire 0.3.80
-Date: Mon, 18 Sep 2023 08:50:59 +0000
-Message-ID: <255104.c1722996133@nixpkgs.nixlore.dev>
-In-Reply-To: <255104@nixpkgs.nixlore.dev>
-References: <255104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blast: 2.14.0 -> 2.14.1
+Date: Mon, 18 Sep 2023 08:55:25 +0000
+Message-ID: <255413.r1630571377@nixpkgs.nixlore.dev>
+In-Reply-To: <255413@nixpkgs.nixlore.dev>
+References: <255413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255104#issuecomment-1722996133
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255413#pullrequestreview-1630571377
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Better fix in https://github.com/NixOS/nixpkgs/pull/255843
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
