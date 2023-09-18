@@ -1,25 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: ianny
-Date: Mon, 18 Sep 2023 13:51:18 +0000
-Message-ID: <255896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qc: 0.5.0 -> 0.5.1
+Date: Mon, 18 Sep 2023 13:52:11 +0000
+Message-ID: <255894.r1631120412@nixpkgs.nixlore.dev>
+In-Reply-To: <255894@nixpkgs.nixlore.dev>
+References: <255894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255896
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255894#pullrequestreview-1631120412
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Simple, light-weight, easy to use, and effective [Linux](https://en.wikipedia.org/wiki/Linux) [Wayland](https://en.wikipedia.org/wiki/Wayland_(protocol)) desktop utility helps preventing [repetitive strain injuries](https://en.wikipedia.org/wiki/Repetitive_strain_injury) by keeping track of usage patterns and periodically informing user to take breaks.
-
-**Metadata**
-
-* homepage URL: https://github.com/zefr0x/ianny
-* source URL: https://github.com/zefr0x/ianny
-* license: gpl3.0,
-* platforms:  linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/255896
+checks are currently disabled can you add a comment on why that is? IIRC qc just dosn't have tests
