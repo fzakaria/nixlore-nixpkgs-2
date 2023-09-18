@@ -1,17 +1,81 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
-Date: Mon, 18 Sep 2023 04:07:30 +0000
-Message-ID: <254798.c1722725637@nixpkgs.nixlore.dev>
-In-Reply-To: <254798@nixpkgs.nixlore.dev>
-References: <254798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: update
+Date: Mon, 18 Sep 2023 04:11:01 +0000
+Message-ID: <255032.c1722727674@nixpkgs.nixlore.dev>
+In-Reply-To: <255032@nixpkgs.nixlore.dev>
+References: <255032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1722725637
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255032#issuecomment-1722727674
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@delroth do you recommend moving FluffyChat from stable -> a git commit temporarily?
+Result of `nixpkgs-review pr 255032` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-By the way, flutter itself seems to have a bad vendored version. Need to push out 3.13.4.
+  3 packages marked as broken and skipped:
+
+- code-server
+- mx-puppet-discord
+- oni2
+
+  57 packages failed to build:
+
+- balena-cli
+- bat-extras.prettybat
+- commitlint
+- concurrently
+- create-cycle-app
+- discourse
+- discourseAllPlugins
+- documenso
+- elmPackages.elm-doc-preview
+- elmPackages.elm-pages
+- elmPackages.elm-spa
+- emacsPackages.lsp-bridge
+- fast-cli
+- graphite-cli
+- homepage-dashboard
+- imapnotify
+- joplin
+- lighthouse
+- lv_img_conv
+- mastodon-bot
+- matrix-appservice-irc
+- node2nix
+- nodehun
+- pm2
+- postcss-cli
+- pot
+- pscid
+- pulp
+- pyright
+- shepherd
+- snyk
+- teck-programmer
+- theLoungePlugins.plugins.closepms
+- theLoungePlugins.plugins.giphy
+- theLoungePlugins.themes.flat-blue
+- theLoungePlugins.themes.flat-dark
+- uppy-companion
+- vimPlugins.coc-clangd
+- vimPlugins.coc-css
+- vimPlugins.coc-git
+- vimPlugins.coc-go
+- vimPlugins.coc-json
+- vimPlugins.coc-markdownlint
+- vimPlugins.coc-metals
+- vimPlugins.coc-prettier
+- vimPlugins.coc-pyright
+- vimPlugins.coc-snippets
+- vimPlugins.coc-stylelint
+- vimPlugins.coc-texlab
+- vimPlugins.coc-toml
+- vimPlugins.coc-tslint
+- vimPlugins.coc-vetur
+- vimPlugins.coc-yank
+- vscode-extensions.ms-python.vscode-pylance
+- vscode-extensions.rust-lang.rust-analyzer
+- wasm-text-gen
+- wrangler
