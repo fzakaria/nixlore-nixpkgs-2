@@ -1,31 +1,18 @@
-From: "Sophie Taylor" <sophie@spacekitteh.moe>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Fix otelcol vendor hash
-Date: Mon, 18 Sep 2023 21:08:58 +0000
-Message-ID: <255969.patch.d733b4e072e3@nixpkgs.nixlore.dev>
-In-Reply-To: <255969@nixpkgs.nixlore.dev>
-References: <255969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimix-cursor-theme: init at 2020-02-24
+Date: Mon, 18 Sep 2023 21:09:58 +0000
+Message-ID: <255963.r1631963090@nixpkgs.nixlore.dev>
+In-Reply-To: <255963@nixpkgs.nixlore.dev>
+References: <255963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255969/commits/d733b4e072e3a367eceb6edb6253739fc8512619
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255963#pullrequestreview-1631963090
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/opentelemetry-collector/contrib.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/tools/misc/opentelemetry-collector/contrib.nix b/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-index d66b0439166d..e928544d240a 100644
---- a/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-+++ b/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-@@ -19,7 +19,7 @@ buildGoModule rec {
- 
-   # proxy vendor to avoid hash missmatches between linux and macOS
-   proxyVendor = true;
--  vendorHash = "sha256-t6DOt5x6EY6fwsnqgHnvcjWBBKSiLYE9fKqFnso7JV8=";
-+  vendorHash = "sha256-o/51Z2Zmdza3pNZa0u3j4uG46orE9S7pUsZOXjHKrnI=";
- 
-   # there is a nested go.mod
-   sourceRoot = "${src.name}/cmd/otelcontribcol";
+* package should be added under the `pkgs/by-name` hierarchy, or you need to add to `pkgs/top-level/all-packages.nix`
+* adding to maintainer list should be a separate commit (comes first)
