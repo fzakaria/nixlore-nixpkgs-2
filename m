@@ -1,147 +1,122 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] nixos/postgresql: make ensureDatabases more complete
-Date: Mon, 18 Sep 2023 20:04:39 +0000
-Message-ID: <255961.patch.d2d0fe9a77bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] nixos/postgresql: clean up ensure database and user code
+Date: Mon, 18 Sep 2023 20:04:40 +0000
+Message-ID: <255961.patch.54da3498dbac@nixpkgs.nixlore.dev>
 In-Reply-To: <255961@nixpkgs.nixlore.dev>
 References: <255961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255961/commits/d2d0fe9a77bd908ed5b744dea610ca4e66004a1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255961/commits/54da3498dbacdf957ed0a5ae42a6e0202ea1a255
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Specifically, this commit makes it possible to set various database
-parameters beside just the name.
+This reorganizes the ensure code generation to make the code a bit
+less dense and also do general cleanups.
+
+Most importantly, the order is changed to first create users, then
+databases, and finally clauses and grants. This allows the database
+creation to refer to new users as owners.
+
+Co-authored-by: Sefa Eyeoglu <contact@scrumplex.net>
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- .../modules/services/databases/postgresql.nix | 102 +++++++++++++++++-
- 1 file changed, 99 insertions(+), 3 deletions(-)
+ .../modules/services/databases/postgresql.nix | 70 +++++++++++--------
+ 1 file changed, 39 insertions(+), 31 deletions(-)
 
 diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-index 2d4ef0563182..839174d4303e 100644
+index 839174d4303e..b856e912bb3a 100644
 --- a/nixos/modules/services/databases/postgresql.nix
 +++ b/nixos/modules/services/databases/postgresql.nix
-@@ -141,7 +141,88 @@ in
-       };
- 
-       ensureDatabases = mkOption {
--        type = types.listOf types.str;
-+        type = let
-+          databaseType = types.submodule {
-+            options = {
-+              name = mkOption {
-+                type = types.str;
-+                description = lib.mdDoc ''
-+                  Name of the database to ensure.
-+                '';
-+              };
+@@ -619,7 +619,7 @@ in
+             addS = n: p: optional (p != null) "${n} '${p}'";
+             addL = n: p: optional (p != null) "${n} ${toString p}";
+           in
+-            escapeShellArg (concatStringsSep " " (
++            concatStringsSep " " (
+               [ "CREATE DATABASE \"${ps.name}\"" ]
+               ++ addS "OWNER" ps.owner
+               ++ addS "TEMPLATE" ps.template
+@@ -628,7 +628,43 @@ in
+               ++ addS "LC_CTYPE" ps.lcCtype
+               ++ addL "ALLOW_CONNECTIONS" ps.allowConnections
+               ++ addL "CONNECTION LIMIT" ps.connectionLimit
+-              ++ addL "IS_TEMPLATE" ps.isTemplate));
++              ++ addL "IS_TEMPLATE" ps.isTemplate);
 +
-+              owner = mkOption {
-+                type = types.nullOr types.str;
-+                default = null;
-+                example = "db_user";
-+                description = lib.mdDoc ''
-+                  Name of the user that should own the new database.
-+                '';
-+              };
++          # Run a single SQL command.
++          psqlCmd = cmd: "$PSQL -tA <<< ${escapeShellArg cmd}";
 +
-+              template = mkOption {
-+                type = types.nullOr types.str;
-+                default = null;
-+                example = "template0";
-+                description = lib.mdDoc ''
-+                  Name of the template to use for the new database.
-+                '';
-+              };
++          ensureDatabases = map (database: ''
++              ${psqlCmd "SELECT 1 FROM pg_database WHERE datname = '${database.name}'"} \
++                | grep -q 1 \
++                || ${psqlCmd (createDatabase database)}
++            '') cfg.ensureDatabases;
 +
-+              encoding = mkOption {
-+                type = types.nullOr types.str;
-+                default = null;
-+                example = "UTF8";
-+                description = lib.mdDoc ''
-+                  Name of the encoding to use for the new database.
-+                '';
-+              };
++          ensureUsers = map (user: ''
++              ${psqlCmd "SELECT 1 FROM pg_roles WHERE rolname='${user.name}'"} \
++                | grep -q 1 \
++                || ${psqlCmd "CREATE USER \"${user.name}\""}
++            '') cfg.ensureUsers;
 +
-+              lcCollate = mkOption {
-+                type = types.nullOr types.str;
-+                default = null;
-+                example = "sv_SE.utf8";
-+                description = lib.mdDoc ''
-+                  Collation order to use for the new database.
-+                '';
-+              };
++          mkUserClause = clause: grant: "${optionalString (!grant) "no"}${clause}";
 +
-+              lcCtype = mkOption {
-+                type = types.nullOr types.str;
-+                default = null;
-+                example = "sv_SE.utf8";
-+                description = lib.mdDoc ''
-+                  Character classification to use for the new database.
-+                '';
-+              };
++          ensureUserClauses = map (user: let
++              filteredClauses = filterAttrs (_: v: v != null) user.ensureClauses;
++              clauses = mapAttrsToList mkUserClause filteredClauses;
++            in ''
++              ${psqlCmd "ALTER ROLE \"${user.name}\" ${concatStringsSep " " clauses}" []}
++            '') cfg.ensureUsers;
 +
-+              allowConnections = mkOption {
-+                type = types.nullOr types.bool;
-+                default = null;
-+                description = lib.mdDoc ''
-+                  Whether connections are allowed to the new database.
-+                '';
-+              };
++          ensureUserGrant = user: mapAttrsToList (database: permission: ''
++              ${psqlCmd "GRANT ${permission} ON ${database} TO \"${user.name}\""}
++            '') user.ensurePermissions;
 +
-+              connectionLimit = mkOption {
-+                type = types.nullOr types.ints.unsigned;
-+                default = null;
-+                description = lib.mdDoc ''
-+                  The number of connections that are allowed to the new
-+                  database. The value `null` indicates no limit.
-+                '';
-+              };
++          ensureUserGrants = concatMap ensureUserGrant cfg.ensureUsers;
 +
-+              isTemplate = mkOption {
-+                type = types.nullOr types.bool;
-+                default = null;
-+                description = lib.mdDoc ''
-+                  Whether this database is a template.
-+                '';
-+              };
-+            };
-+          };
-+        in types.listOf (types.coercedTo types.str (n: { name = n; }) databaseType);
-         default = [];
-         description = lib.mdDoc ''
-           Ensures that the specified databases exist.
-@@ -533,7 +614,22 @@ in
-           '';
- 
-         # Wait for PostgreSQL to be ready to accept connections.
--        postStart =
-+        postStart = let
-+          createDatabase = ps: let
-+            addS = n: p: optional (p != null) "${n} '${p}'";
-+            addL = n: p: optional (p != null) "${n} ${toString p}";
-+          in
-+            escapeShellArg (concatStringsSep " " (
-+              [ "CREATE DATABASE \"${ps.name}\"" ]
-+              ++ addS "OWNER" ps.owner
-+              ++ addS "TEMPLATE" ps.template
-+              ++ addS "ENCODING" ps.encoding
-+              ++ addS "LC_COLLATE" ps.lcCollate
-+              ++ addS "LC_CTYPE" ps.lcCtype
-+              ++ addL "ALLOW_CONNECTIONS" ps.allowConnections
-+              ++ addL "CONNECTION LIMIT" ps.connectionLimit
-+              ++ addL "IS_TEMPLATE" ps.isTemplate));
-+        in
++          # Makes sure the specified users and databases are available. Note, we
++          # first create the users then the databases to be able to set the
++          # database owner to the newly created user. Finally we set user clauses
++          # and grants so that we can refer to both newly created users and databases.
++          ensures = concatStrings (ensureUsers ++ ensureDatabases ++ ensureUserClauses ++ ensureUserGrants);
+         in
            ''
              PSQL="psql --port=${toString cfg.port}"
- 
-@@ -550,7 +646,7 @@ in
+@@ -644,35 +680,7 @@ in
+               ''}
+               rm -f "${cfg.dataDir}/.first_startup"
              fi
-           '' + optionalString (cfg.ensureDatabases != []) ''
-             ${concatMapStrings (database: ''
--              $PSQL -tAc "SELECT 1 FROM pg_database WHERE datname = '${database}'" | grep -q 1 || $PSQL -tAc 'CREATE DATABASE "${database}"'
-+              $PSQL -tAc "SELECT 1 FROM pg_database WHERE datname = '${database.name}'" | grep -q 1 || $PSQL -tAc ${createDatabase database}
-             '') cfg.ensureDatabases}
-           '' + ''
-             ${
+-          '' + optionalString (cfg.ensureDatabases != []) ''
+-            ${concatMapStrings (database: ''
+-              $PSQL -tAc "SELECT 1 FROM pg_database WHERE datname = '${database.name}'" | grep -q 1 || $PSQL -tAc ${createDatabase database}
+-            '') cfg.ensureDatabases}
+-          '' + ''
+-            ${
+-              concatMapStrings
+-              (user:
+-                let
+-                  userPermissions = concatStringsSep "\n"
+-                    (mapAttrsToList
+-                      (database: permission: ''$PSQL -tAc 'GRANT ${permission} ON ${database} TO "${user.name}"' '')
+-                      user.ensurePermissions
+-                    );
+-
+-                  filteredClauses = filterAttrs (name: value: value != null) user.ensureClauses;
+-
+-                  clauseSqlStatements = attrValues (mapAttrs (n: v: if v then n else "no${n}") filteredClauses);
+-
+-                  userClauses = ''$PSQL -tAc 'ALTER ROLE "${user.name}" ${concatStringsSep " " clauseSqlStatements}' '';
+-                in ''
+-                  $PSQL -tAc "SELECT 1 FROM pg_roles WHERE rolname='${user.name}'" | grep -q 1 || $PSQL -tAc 'CREATE USER "${user.name}"'
+-                  ${userPermissions}
+-                  ${userClauses}
+-                ''
+-              )
+-              cfg.ensureUsers
+-            }
+-          '';
++          '' + ensures;
+ 
+         serviceConfig = mkMerge [
+           { ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
