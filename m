@@ -1,42 +1,36 @@
-From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lf: 30 -> 31
-Date: Mon, 18 Sep 2023 04:41:06 +0000
-Message-ID: <255806.patch.e405a284a8d3@nixpkgs.nixlore.dev>
-In-Reply-To: <255806@nixpkgs.nixlore.dev>
-References: <255806@nixpkgs.nixlore.dev>
+Subject: Re: k3s: data corruption on ordinary system shutdown
+Date: Mon, 18 Sep 2023 04:54:52 +0000
+Message-ID: <255783.c1722755209@nixpkgs.nixlore.dev>
+In-Reply-To: <255783@nixpkgs.nixlore.dev>
+References: <255783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255806/commits/e405a284a8d31ec6ef7c8309e13e1b4c072f9f44
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255783#issuecomment-1722755209
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/file-managers/lf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for the quick response and additional info, appreciated!
+I'm still not sure I completely follow or see any issue here though
 
-diff --git a/pkgs/applications/file-managers/lf/default.nix b/pkgs/applications/file-managers/lf/default.nix
-index 0ef56e8a2bd1..9caf29a5a9a4 100644
---- a/pkgs/applications/file-managers/lf/default.nix
-+++ b/pkgs/applications/file-managers/lf/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "lf";
--  version = "30";
-+  version = "31";
- 
-   src = fetchFromGitHub {
-     owner = "gokcehan";
-     repo = "lf";
-     rev = "r${version}";
--    hash = "sha256-hlhmnkPm1x7uJMwUM/B02rXLffsXFbkxXYITKD3BERY=";
-+    hash = "sha256-Tuk/4R/gGtSY+4M/+OhQCbhXftZGoxZ0SeLIwYjTLA4=";
-   };
- 
--  vendorHash = "sha256-DYReTxH4SHnJERbiE6rOp5XqzN3NRbICt5iNeX8Jgt8=";
-+  vendorHash = "sha256-PVvHrXfMN6ZSWqd5GJ08VaeKaHrFsz6FKdDoe0tk2BE=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+> The containers all operate as if they crashed
+
+To me, that sounds like it's working as intended so far for a default k8s setup.
+
+Have you set the k8s [graceful node shutdown](https://kubernetes.io/docs/concepts/architecture/nodes/#graceful-node-shutdown) options (off by default) for the kubelet? I think enabling them is what's supposed to make pods terminate on kubelet shutdown in more cases.
+
+I don't use those options personally, so I can't say they do work for the nixos package of k3s, but without those set, I think it's more or less expected behavior for pods to not shutdown gracefully on node termination.
+
+> with sqlite taking the brunt of the damage
+
+Can you explain what you mean there? sqlite on XFS shouldn't become corrupted, even with an unexpected powerloss.
+
+Is it becoming corrupted where k3s can't read it anymore on restart? Something else?
+
+> Same goes with applications reporting back their network state on shutdown, which cannot happen when this corruption happens
+
+That's application-specific logic running on k3s, right? K8s in general doesn't guarantee graceful shutdown of pods (it can't, you might pull the plug on the machine), so it seems like that logic would need to handle this case anyway somehow.
+
+Is there other k3s data-loss or corruption you can be more specific about, for example "After a restart, running this 'k3s kubectl' command gives an error, or presents corrupt data'", or "k3s or containerd refuses to launch with this error"?
