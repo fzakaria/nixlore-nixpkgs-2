@@ -1,46 +1,47 @@
-From: "Etienne Bruines" <e.bruines@q-mex.net>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomad_1_6: 1.6.1 -> 1.6.2
-Date: Mon, 18 Sep 2023 07:06:43 +0000
-Message-ID: <255823.patch.4902bf5db2f7@nixpkgs.nixlore.dev>
-In-Reply-To: <255823@nixpkgs.nixlore.dev>
-References: <255823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxKernel.kernels: patch out nvme regression on 2017ish Dell laptops
+Date: Mon, 18 Sep 2023 07:06:47 +0000
+Message-ID: <255824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255823/commits/4902bf5db2f71e6fbc1fef22d6401f56a237f1b4
-X-GitHub-Login: EtienneBruines
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255824
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notes: https://github.com/hashicorp/nomad/releases/tag/v1.6.2
----
- pkgs/applications/networking/cluster/nomad/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
-index b9bb93249a25..c973a20ad537 100644
---- a/pkgs/applications/networking/cluster/nomad/default.nix
-+++ b/pkgs/applications/networking/cluster/nomad/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildGoModule
- , buildGo120Module
-+, buildGo121Module
- , fetchFromGitHub
- , nixosTests
- , installShellFiles
-@@ -73,10 +74,10 @@ rec {
-   };
- 
-   nomad_1_6 = generic {
--    buildGoModule = buildGo120Module;
--    version = "1.6.1";
--    sha256 = "sha256-RsyGUaLteGiNf0PTkKLcjHTevhKb/mNx2JORpXhHJMw=";
--    vendorHash = "sha256-Y3O7ADzZPlLWFbXSYBcI6b5MAhMD0UnkhQxO9VJMpOY=";
-+    buildGoModule = buildGo121Module;
-+    version = "1.6.2";
-+    sha256 = "sha256-Q0RyO9FZWGxWgVmTU07/pw5P4Ebcwcednq8TDmshuAk=";
-+    vendorHash = "sha256-XCuWhKuBtSPTK8fXwgjMKMjwLnl1KWZKSJ4Ih9XDIDc=";
-     passthru.tests.nomad = nixosTests.nomad;
-     preCheck = ''
-       export PATH="$PATH:$NIX_BUILD_TOP/go/bin"
+Fixes #253418
+
+I have personally tested kernel 6.1 and confirmed that my machine now boots
+again (yay!). I will set off the rest of them building overnight but may not
+get around to actually validating on hardware very soon.
+
+This is the regression this patches around:
+https://bugzilla.kernel.org/show_bug.cgi?id=217802
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255824
+base-commit: 5efaf495d0e33cc39d10ef6842436dd278420a60
