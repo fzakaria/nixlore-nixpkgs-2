@@ -1,15 +1,22 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pomerium: 0.22.2 -> 0.23.0
-Date: Mon, 18 Sep 2023 12:10:23 +0000
-Message-ID: <255864.merged.1695039023@nixpkgs.nixlore.dev>
-In-Reply-To: <255864@nixpkgs.nixlore.dev>
-References: <255864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.intake: unstable-2023-08-24 -> 0.7.0
+Date: Mon, 18 Sep 2023 12:16:27 +0000
+Message-ID: <255872.c1723290409@nixpkgs.nixlore.dev>
+In-Reply-To: <255872@nixpkgs.nixlore.dev>
+References: <255872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255864
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255872#issuecomment-1723290409
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa1f7844f9d347398fa394b74ba36ed59566eb1c.
+Result of `nixpkgs-review pr 255872` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.intake
+- python310Packages.intake.dist
+- python311Packages.intake
+- python311Packages.intake.dist
