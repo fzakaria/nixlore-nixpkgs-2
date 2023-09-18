@@ -1,70 +1,73 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/39] syncthingtray: use stdenv.mkDerivation with a function; reformat
-Date: Mon, 18 Sep 2023 14:12:48 +0000
-Message-ID: <255902.patch.17192eab735e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/39] ocrfeeder: use finalAttrs in mkDerivation; reformat
+Date: Mon, 18 Sep 2023 14:12:49 +0000
+Message-ID: <255902.patch.0de0838c4fe3@nixpkgs.nixlore.dev>
 In-Reply-To: <255902@nixpkgs.nixlore.dev>
 References: <255902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255902/commits/17192eab735e843793f48d5485a21668b8454eb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255902/commits/0de0838c4fe3f692fbd6880747e9244efb6d3e64
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/syncthingtray/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../graphics/ocrfeeder/default.nix            | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/misc/syncthingtray/default.nix b/pkgs/applications/misc/syncthingtray/default.nix
-index 627f09979638..c464fddcc702 100644
---- a/pkgs/applications/misc/syncthingtray/default.nix
-+++ b/pkgs/applications/misc/syncthingtray/default.nix
-@@ -11,6 +11,7 @@
- , qtutilities
- , qtforkawesome
- , boost
-+, wrapQtAppsHook
- , cmake
- , kio
- , plasma-framework
-@@ -29,14 +30,14 @@ https://github.com/NixOS/nixpkgs/issues/199596#issuecomment-1310136382 */
- , autostartExecPath ? "syncthingtray"
+diff --git a/pkgs/applications/graphics/ocrfeeder/default.nix b/pkgs/applications/graphics/ocrfeeder/default.nix
+index 1c473d2c41f6..25df4c69c66c 100644
+--- a/pkgs/applications/graphics/ocrfeeder/default.nix
++++ b/pkgs/applications/graphics/ocrfeeder/default.nix
+@@ -1,27 +1,27 @@
+ { lib, stdenv
+ , fetchurl
+ , pkg-config
+-, gtk3
+-, gtkspell3
+-, isocodes
+-, goocanvas2
++, wrapGAppsHook
+ , intltool
+ , itstool
+ , libxml2
++, gobject-introspection
++, gtk3
++, goocanvas2
++, gtkspell3
++, isocodes
+ , gnome
+ , python3
+-, gobject-introspection
+-, wrapGAppsHook
+ , tesseract4
+ , extraOcrEngines ? [] # other supported engines are: ocrad gocr cuneiform
  }:
  
--mkDerivation rec {
+-stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   version = "1.4.6";
-   pname = "syncthingtray";
+   pname = "ocrfeeder";
+   version = "0.8.5";
  
-   src = fetchFromGitHub {
-     owner = "Martchus";
-     repo = "syncthingtray";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-/HAqO0eVFt4YLGeTbZSZcH2pOojvykukAGTBHZTfKLQ=";
+   src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    url = "mirror://gnome/sources/${finalAttrs.pname}/${lib.versions.majorMinor finalAttrs.version}/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
+     sha256 = "sha256-sD0qWUndguJzTw0uy0FIqupFf4OX6dTFvcd+Mz+8Su0=";
    };
  
-@@ -54,6 +55,7 @@ mkDerivation rec {
-   ;
+@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
+   ] ++ extraOcrEngines);
  
-   nativeBuildInputs = [
-+    wrapQtAppsHook
-     cmake
-     qttools
-   ]
-@@ -64,7 +66,7 @@ mkDerivation rec {
-   # Don't test on Darwin because output is .app
-   doInstallCheck = !stdenv.isDarwin;
-   installCheckPhase = ''
--    $out/bin/syncthingtray --help | grep ${version}
-+    $out/bin/syncthingtray --help | grep ${finalAttrs.version}
+   preFixup = ''
+-    gappsWrapperArgs+=(--prefix PATH : "${enginesPath}")
++    gappsWrapperArgs+=(--prefix PATH : "${finalAttrs.enginesPath}")
+     gappsWrapperArgs+=(--set ISO_CODES_DIR "${isocodes}/share/xml/iso-codes")
    '';
  
-   cmakeFlags = [
-@@ -85,4 +87,4 @@ mkDerivation rec {
-     maintainers = with maintainers; [ doronbehar ];
-     platforms = platforms.linux ++ platforms.darwin;
+@@ -70,4 +70,4 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
    };
 -}
 +})
