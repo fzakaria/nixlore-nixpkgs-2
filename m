@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k8sgpt: 0.3.14 -> 0.3.15
-Date: Mon, 18 Sep 2023 14:05:07 +0000
-Message-ID: <255739.merged.1695045907@nixpkgs.nixlore.dev>
-In-Reply-To: <255739@nixpkgs.nixlore.dev>
-References: <255739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grass: code cleanup
+Date: Mon, 18 Sep 2023 14:05:35 +0000
+Message-ID: <255735.r1631157234@nixpkgs.nixlore.dev>
+In-Reply-To: <255735@nixpkgs.nixlore.dev>
+References: <255735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255735#pullrequestreview-1631157234
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cec4463ab591fed46d054ae81c60395fde072aeb.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
