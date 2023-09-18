@@ -1,69 +1,42 @@
-From: "crabdancing" <crabdancing@users.noreply.github.com>
+From: "evrim" <evrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Seems impossible to configure kanata with universal keyboard settings, via current implementation of `services.kanata`
-Date: Mon, 18 Sep 2023 05:22:11 +0000
-Message-ID: <255809@nixpkgs.nixlore.dev>
+Subject: python3 "Found duplicated packages in closure"
+Date: Mon, 18 Sep 2023 05:34:05 +0000
+Message-ID: <255810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255809
-X-GitHub-Login: crabdancing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255810
+X-GitHub-Login: evrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-A clear and concise description of what the bug is.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1.
+Hi there,
 
-Try to configure `kanata` to work on all keyboards. Note that, although this is a common use case, trying to do so with the exposed API leads to errors. For instance:
-```nix
-    services.kanata = {
-      enable = true;
-      keyboards.default.config = ''
-        (defsrc
-          grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
-          tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
-          caps a    s    d    f    g    h    j    k    l    ;    '    ret
-          lsft z    x    c    v    b    n    m    ,    .    /    rsft
-          lctl lmet lalt           spc            ralt rmet rctl)
-  
-        (deflayer qwerty
-          grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
-          tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
-          @cap a    s    d    f    g    h    j    k    l    ;    '    ret
-          lsft z    x    c    v    b    n    m    ,    .    /    rsft
-          lctl lmet lalt           spc            ralt rmet rctl)
-  
-        (defalias
-          ;; tap within 100ms for capslk, hold more than 100ms for lctl
-          cap (tap-hold 100 100 caps lctl))
-      '';
-    };
+I've been having difficulties with the master lately. 
+
+Basically I had this custom python3.override that applies a patch to cython = super.cython.overridePythonAttrs(old: { patches = old.patches ++ [ ./some.interpreter.hack.patch ]; }); but lately unrelated packages started failing.
+
+For example, here is a log for pyopenssl:
+
 ```
-This code throws the following
+/nix/store/q2zpnf017gccs9w9mb0ikdqhkf0k5v82-catch_conflicts.py:1: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+  import pkg_resources
+Found duplicated packages in closure for dependency 'sphinx': 
+  sphinx 5.3.0 (/nix/store/jwkrn9p7i0r5kkdpc39c9ywfzbmvmvd0-python3.10-sphinx-5.3.0/lib/python3.10/site-packages)
+  sphinx 5.3.0 (/nix/store/7l4cj4g6ysi1dmz2yxl6nsq8abgiipai-python3.10-sphinx-5.3.0/lib/python3.10/site-packages)
+Found duplicated packages in closure for dependency 'snowballstemmer': 
+  snowballstemmer 2.2.0 (/nix/store/l5246ajqbmc48q792rf9xg3sqi0syfry-python3.10-snowballstemmer-2.2.0/lib/python3.10/site-packages)
+  snowballstemmer 2.2.0 (/nix/store/zcrf0d6by8dyrs1zmqwixrbkxpr2gpkk-python3.10-snowballstemmer-2.2.0/lib/python3.10/site-packages)
+Found duplicated packages in closure for dependency 'PyStemmer': 
+  PyStemmer 2.2.0 (/nix/store/r33m03rghvpqgz75zc8gxsgkk3w9klz2-python3.10-pystemmer-2.2.0/lib/python3.10/site-packages)
+  PyStemmer 2.2.0 (/nix/store/hh3pcdmca80bdvjg38s2ri9f448wvkg5-python3.10-pystemmer-2.2.0/lib/python3.10/site-packages)
 ```
-       error: The option `services.kanata.keyboards.default.devices' is used but not defined.
-Error: Failed to do switch
-```
-### Expected behavior
 
-It's expected to have some way of declaratively configuring kanata, such that a given configuration block works for _all_ keyboards.
+Any ideas? No idea why it happens or how to approach the problem.
 
-### Notify maintainers
-
-@jian-lin
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.52, NixOS, 23.05 (Stoat), 23.05.20230915.360a7d3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+thnx.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/255809
+GitHub: https://github.com/NixOS/nixpkgs/issues/255810
