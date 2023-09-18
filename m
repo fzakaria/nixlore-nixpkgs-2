@@ -1,137 +1,69 @@
-From: "Jack Connors" <jack.connors@protonmail.com>
+From: "crabdancing" <crabdancing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] catppuccin-sddm: init at unstable-2023-08-08
-Date: Mon, 18 Sep 2023 05:20:29 +0000
-Message-ID: <255808.patch.6518ca2f6e57@nixpkgs.nixlore.dev>
-In-Reply-To: <255808@nixpkgs.nixlore.dev>
-References: <255808@nixpkgs.nixlore.dev>
+Subject: Seems impossible to configure kanata with universal keyboard settings, via current implementation of `services.kanata`
+Date: Mon, 18 Sep 2023 05:22:11 +0000
+Message-ID: <255809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255808/commits/6518ca2f6e57ee27876fef6f1e72b40cad0fbd04
-X-GitHub-Login: GiggleSquid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255809
+X-GitHub-Login: crabdancing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/catppuccin-sddm/default.nix | 98 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 100 insertions(+)
- create mode 100644 pkgs/data/themes/catppuccin-sddm/default.nix
+### Describe the bug
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/data/themes/catppuccin-sddm/default.nix b/pkgs/data/themes/catppuccin-sddm/default.nix
-new file mode 100644
-index 000000000000..9980f67895d0
---- /dev/null
-+++ b/pkgs/data/themes/catppuccin-sddm/default.nix
-@@ -0,0 +1,98 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, qtsvg
-+, qtquickcontrols2
-+, qtgraphicaleffects
-+, flavor ? "mocha"
-+, themeConfig ? { }
-+}:
-+
-+let
-+  customToString = x:
-+    if builtins.isInt x then toString x
-+    else if builtins.isBool x then "\"${lib.boolToString x}\""
-+    else "\"${toString x}\"";
-+  configLines = lib.mapAttrsToList (name: value: lib.nameValuePair name value) themeConfig;
-+  configureTheme = ''
-+    for style_dir in src/catppuccin-{latte,frappe,macchiato,mocha}; do
-+      cp $style_dir/theme.conf $style_dir/theme.conf.orig
-+      ${lib.concatMapStringsSep "\n"
-+        (configLine: ''
-+          grep -q '^${configLine.name}=' $style_dir/theme.conf || echo '${configLine.name}=' >> "$style_dir/theme.conf"
-+          sed -i -e 's/^${configLine.name}=.*$/${configLine.name}=${lib.escape [ "/" "&" "\\"] (customToString configLine.value)}/' $style_dir/theme.conf
-+        '')
-+        configLines}
-+    done
-+  '';
-+
-+  validFlavors = [ "latte" "frappe" "macchiato" "mocha" ];
-+  pname = "catppuccin-sddm";
-+in
-+
-+lib.checkListOfEnum "${pname}: flavor" validFlavors [ flavor ]
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  inherit pname;
-+  version = "unstable-2023-08-08";
-+
-+  src = fetchFromGitHub {
-+    owner = "catppuccin";
-+    repo = "sddm";
-+    rev = "7fc67d1027cdb7f4d833c5d23a8c34a0029b0661";
-+    hash = "sha256-SjYwyUvvx/ageqVH5MmYmHNRKNvvnF3DYMJ/f2/L+Go=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    qtsvg
-+    qtquickcontrols2
-+    qtgraphicaleffects
-+  ];
-+
-+  dontWrapQtApps = true;
-+
-+  preInstall = configureTheme;
-+
-+  postInstall = ''
-+    mkdir -p $out/share/sddm/themes
-+
-+    mv src/catppuccin-${flavor} $out/share/sddm/themes/catppuccin-${flavor}
-+  '';
-+
-+  postFixup = ''
-+    mkdir -p $out/nix-support
-+
-+    echo ${qtsvg} >> $out/nix-support/propagated-user-env-packages
-+    echo ${qtquickcontrols2} >> $out/nix-support/propagated-user-env-packages
-+    echo ${qtgraphicaleffects} >> $out/nix-support/propagated-user-env-packages
-+  '';
-+
-+  meta = with lib; {
-+    license = licenses.mit;
-+    maintainers = with lib.maintainers; [ gigglesquid ];
-+    platforms = platforms.linux;
-+    homepage = "https://github.com/catppuccin/sddm";
-+    description = "Soothing pastel theme for SDDM";
-+     longDescription = ''
-+       Installs one of the Latte, Frappé, Macchiato, or Mocha flavors, including dependencies via propagated-user-env-packages.
-+       Defaults to Mocha flavor.
-+
-+       Available SDDM themes: `catppuccin-latte` `catppuccin-frappe` `catppuccin-macchiato` `catppuccin-mocha`.
-+
-+      `flavor` can be set to select the catppuccin flavor to install
-+       Valid values are: `latte` `frappe` `macchiato` `mocha`.
-+
-+      `themeConfig` can be set to adjust vaulues as per https://github.com/catppuccin/sddm#configuration.
-+       All values should be strings with the exception of FontSize, which should be an int (Bools can also be bools).
-+       ---
-+       Example:
-+       ```
-+       environment.systemPackages = with pkgs; [
-+         (catppuccin-sddm { flavor = "mocha"; themeConfig = { Font = "Some Other Font"; FontSize = 10; ClockEnabled = "false"; }; })
-+       ];
-+
-+       services.xserver.displayManager.sddm.theme = "catppuccin-mocha";
-+       ```
-+    '';
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9cf0a108884c..addf7d087209 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -437,6 +437,8 @@ with pkgs;
- 
-   catppuccin-plymouth = callPackage ../data/themes/catppuccin-plymouth { };
- 
-+  catppuccin-sddm = libsForQt5.callPackage ../data/themes/catppuccin-sddm { };
-+
-   catppuccin-sddm-corners = callPackage ../data/themes/catppuccin-sddm-corners { };
- 
-   btdu = callPackage ../tools/misc/btdu { };
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1.
+
+Try to configure `kanata` to work on all keyboards. Note that, although this is a common use case, trying to do so with the exposed API leads to errors. For instance:
+```nix
+    services.kanata = {
+      enable = true;
+      keyboards.default.config = ''
+        (defsrc
+          grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+          tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+          caps a    s    d    f    g    h    j    k    l    ;    '    ret
+          lsft z    x    c    v    b    n    m    ,    .    /    rsft
+          lctl lmet lalt           spc            ralt rmet rctl)
+  
+        (deflayer qwerty
+          grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+          tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+          @cap a    s    d    f    g    h    j    k    l    ;    '    ret
+          lsft z    x    c    v    b    n    m    ,    .    /    rsft
+          lctl lmet lalt           spc            ralt rmet rctl)
+  
+        (defalias
+          ;; tap within 100ms for capslk, hold more than 100ms for lctl
+          cap (tap-hold 100 100 caps lctl))
+      '';
+    };
+```
+This code throws the following
+```
+       error: The option `services.kanata.keyboards.default.devices' is used but not defined.
+Error: Failed to do switch
+```
+### Expected behavior
+
+It's expected to have some way of declaratively configuring kanata, such that a given configuration block works for _all_ keyboards.
+
+### Notify maintainers
+
+@jian-lin
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.52, NixOS, 23.05 (Stoat), 23.05.20230915.360a7d3`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/255809
