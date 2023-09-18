@@ -1,43 +1,68 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.intake: unstable-2023-08-24 -> 0.7.0
-Date: Mon, 18 Sep 2023 12:01:14 +0000
-Message-ID: <255872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.intake: unstable-2023-08-24 -> 0.7.0
+Date: Mon, 18 Sep 2023 12:01:15 +0000
+Message-ID: <255872.patch.54d991232fac@nixpkgs.nixlore.dev>
+In-Reply-To: <255872@nixpkgs.nixlore.dev>
+References: <255872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255872/commits/54d991232fac3646682dfa5f0650c87126116b68
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Get back to stable release of `intake`.
-Now builds fine.
-
-cc @veprbl
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255872
-base-commit: 6273c3e5b73deda107c0d16539f421446f5a43e5
+ .../development/python-modules/intake/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/intake/default.nix b/pkgs/development/python-modules/intake/default.nix
+index 77301db1d5fd..d4f9c66806ce 100644
+--- a/pkgs/development/python-modules/intake/default.nix
++++ b/pkgs/development/python-modules/intake/default.nix
+@@ -11,7 +11,6 @@
+ , jinja2
+ , msgpack
+ , msgpack-numpy
+-, numpy
+ , pandas
+ , panel
+ , pyarrow
+@@ -26,16 +25,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "intake";
+-  version = "unstable-2023-08-24";
++  version = "0.7.0";
+   format = "setuptools";
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
+-    rev = "81b1567a2030adfb22b856b4f63cefe35de68983";
+-    hash = "sha256-PygLrZz8ssHUrzGt2A7HxidvA2IVY94edVLjSp4jLI4=";
++    owner = "intake";
++    repo = "intake";
++    rev = "refs/tags/${version}";
++    hash = "sha256-LK4abwPViEFJZ10bbRofF2aw2Mj0dliKwX6dFy93RVQ=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -89,12 +88,14 @@ buildPythonPackage rec {
+   disabledTests = [
+     # Disable tests which touch network
+     "http"
++    "test_address_flag"
+     "test_dir"
+     "test_discover"
+     "test_filtered_compressed_cache"
+     "test_flatten_flag"
+     "test_get_dir"
+     "test_pagination"
++    "test_port_flag"
+     "test_read_part_compressed"
+     "test_read_partition"
+     "test_read_pattern"
