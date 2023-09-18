@@ -1,39 +1,39 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] lazygit: add version test
-Date: Mon, 18 Sep 2023 00:13:07 +0000
-Message-ID: <255781.patch.86d40b5620e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] lazydocker: add version test
+Date: Mon, 18 Sep 2023 00:13:08 +0000
+Message-ID: <255781.patch.b9e9f8479b14@nixpkgs.nixlore.dev>
 In-Reply-To: <255781@nixpkgs.nixlore.dev>
 References: <255781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255781/commits/86d40b5620e6ecbe31d85bab279cc420c57d35f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255781/commits/b9e9f8479b14cdc5435fe01e375e7bdcc081743a
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/lazygit/default.nix | 6 +++++-
+ pkgs/tools/misc/lazydocker/default.nix | 6 +++++-
  1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/lazygit/default.nix b/pkgs/development/tools/lazygit/default.nix
-index a28d4774c12c..97233ab11582 100644
---- a/pkgs/development/tools/lazygit/default.nix
-+++ b/pkgs/development/tools/lazygit/default.nix
+diff --git a/pkgs/tools/misc/lazydocker/default.nix b/pkgs/tools/misc/lazydocker/default.nix
+index 8c45351b385c..33ac06306558 100644
+--- a/pkgs/tools/misc/lazydocker/default.nix
++++ b/pkgs/tools/misc/lazydocker/default.nix
 @@ -1,4 +1,4 @@
 -{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub, lazygit, testers }:
++{ lib, buildGoModule, fetchFromGitHub, lazydocker, testers }:
  
  buildGoModule rec {
-   pname = "lazygit";
-@@ -16,6 +16,10 @@ buildGoModule rec {
+   pname = "lazydocker";
+@@ -21,6 +21,10 @@ buildGoModule rec {
  
-   ldflags = [ "-X main.version=${version}" "-X main.buildSource=nix" ];
+   ldflags = [ "-s" "-w" "-X main.version=${version}" ];
  
 +  passthru.tests.version = testers.testVersion {
-+    package = lazygit;
++    package = lazydocker;
 +  };
 +
    meta = with lib; {
-     description = "Simple terminal UI for git commands";
-     homepage = "https://github.com/jesseduffield/lazygit";
+     description = "A simple terminal UI for both docker and docker-compose";
+     homepage = "https://github.com/jesseduffield/lazydocker";
