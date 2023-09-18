@@ -1,27 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.skorch: 0.14.0 -> 0.15.0
-Date: Mon, 18 Sep 2023 01:18:01 +0000
-Message-ID: <255709.rc1328184004@nixpkgs.nixlore.dev>
-In-Reply-To: <255709.rc1328134117@nixpkgs.nixlore.dev>
-References: <255709@nixpkgs.nixlore.dev> <255709.rc1328134117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcsfuse: 1.0.1 -> 1.1.0
+Date: Mon, 18 Sep 2023 01:18:06 +0000
+Message-ID: <255748.r1630181711@nixpkgs.nixlore.dev>
+In-Reply-To: <255748@nixpkgs.nixlore.dev>
+References: <255748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255709#discussion_r1328184004
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255748#pullrequestreview-1630181711
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/skorch/default.nix b/pkgs/development/python-modules/skorch/default.nix
-> @@ -2,28 +2,46 @@
-> [...]
-> +  propagatedBuildInputs = [
-> +    numpy
-> +    torch
-> +    scikit-learn
-> +    scipy
-> +    tabulate
-> +    tqdm
-> +  ];
+Approved.
 
-I'm fine with this
+Reviewed-by: aaronjheng <aaronjheng@users.noreply.github.com>
