@@ -1,41 +1,40 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildNpmPackage: give a hint when npm prune fails
-Date: Mon, 18 Sep 2023 23:36:49 +0000
-Message-ID: <255984.patch.30992a8c51b2@nixpkgs.nixlore.dev>
-In-Reply-To: <255984@nixpkgs.nixlore.dev>
-References: <255984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vintagestory: 1.18.10 -> 1.18.12
+Date: Mon, 18 Sep 2023 23:47:24 +0000
+Message-ID: <255985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255984/commits/30992a8c51b2b257a00464fc27935c023773e06d
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255985
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Lily Foster <lily@lily.flowers>
----
- .../node/build-npm-package/hooks/npm-install-hook.sh  | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+see: https://www.vintagestory.at/blog.html/news/v1181112-leaky-world-reload-plug-r366/
 
-diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
-index 64ddcbd567fc..903dbc7eef0c 100644
---- a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
-+++ b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
-@@ -34,7 +34,16 @@ npmInstallHook() {
- 
-     if [ ! -d "$nodeModulesPath" ]; then
-         if [ -z "${dontNpmPrune-}" ]; then
--            npm prune --omit=dev --no-save ${npmWorkspace+--workspace=$npmWorkspace} $npmPruneFlags "${npmPruneFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"
-+            if ! npm prune --omit=dev --no-save ${npmWorkspace+--workspace=$npmWorkspace} $npmPruneFlags "${npmPruneFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"; then
-+              echo
-+              echo
-+              echo "ERROR: npm prune step failed"
-+              echo
-+              echo 'If npm tried to download additional dependencies above, try setting `dontNpmPrune = true`.'
-+              echo
-+
-+              exit 1
-+            fi
-         fi
- 
-         find node_modules -maxdepth 1 -type d -empty -delete
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255985
+base-commit: 0ed41137b76534003507b55dfe214ae56c30e021
