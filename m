@@ -1,40 +1,53 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build-support/php/composer-local-repo-plugin: 1.0.0 -> 1.0.2
-Date: Mon, 18 Sep 2023 12:21:46 +0000
-Message-ID: <255875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build-support/php/composer-local-repo-plugin: 1.0.0 -> 1.0.2
+Date: Mon, 18 Sep 2023 12:21:47 +0000
+Message-ID: <255875.patch.6e55577f33e5@nixpkgs.nixlore.dev>
+In-Reply-To: <255875@nixpkgs.nixlore.dev>
+References: <255875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255875/commits/6e55577f33e5dab722409fd88c0e506623f83748
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also fix https://github.com/NixOS/nixpkgs/issues/255860
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255875
-base-commit: aa1f7844f9d347398fa394b74ba36ed59566eb1c
+ pkgs/build-support/php/hooks/composer-install-hook.sh      | 2 +-
+ pkgs/build-support/php/pkgs/composer-local-repo-plugin.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/php/hooks/composer-install-hook.sh b/pkgs/build-support/php/hooks/composer-install-hook.sh
+index bb6cb47e861b..86d17d0f50f7 100644
+--- a/pkgs/build-support/php/hooks/composer-install-hook.sh
++++ b/pkgs/build-support/php/hooks/composer-install-hook.sh
+@@ -41,7 +41,7 @@ composerInstallBuildHook() {
+ 
+     # Since this file cannot be generated in the composer-repository-hook.sh
+     # because the file contains hardcoded nix store paths, we generate it here.
+-    composer-local-repo-plugin --no-ansi build-local-repo -p "${composerRepository}" > packages.json
++    composer-local-repo-plugin --no-ansi build-local-repo -m "${composerRepository}" .
+ 
+     # Remove all the repositories of type "composer"
+     # from the composer.json file.
+diff --git a/pkgs/build-support/php/pkgs/composer-local-repo-plugin.nix b/pkgs/build-support/php/pkgs/composer-local-repo-plugin.nix
+index 67edbf1f44f9..f4f1cc1ff72e 100644
+--- a/pkgs/build-support/php/pkgs/composer-local-repo-plugin.nix
++++ b/pkgs/build-support/php/pkgs/composer-local-repo-plugin.nix
+@@ -27,13 +27,13 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "composer-local-repo-plugin";
+-  version = "1.0.0";
++  version = "1.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = "composer-local-repo-plugin";
+     rev = finalAttrs.version;
+-    hash = "sha256-sjWV4JXK8YJ5XLASMPipKlk9u57352wIDV2PPFIP+sk=";
++    hash = "sha256-L1DPAINlYiC/HdcgDpI72OI58v8LWfhZVuS1vtNDnEw=";
+   };
+ 
+   COMPOSER_CACHE_DIR = "/dev/null";
