@@ -1,41 +1,46 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "Patrizio Bekerle" <patrizio@bekerle.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qc: 0.5.0 -> 0.5.1
-Date: Mon, 18 Sep 2023 13:43:35 +0000
-Message-ID: <255894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qc: 0.5.0 -> 0.5.1
+Date: Mon, 18 Sep 2023 13:43:36 +0000
+Message-ID: <255894.patch.802456973b5b@nixpkgs.nixlore.dev>
+In-Reply-To: <255894@nixpkgs.nixlore.dev>
+References: <255894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255894/commits/802456973b5bd0cb4a77ce6ff08445d17abfca44
 X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- The last selected command is now only stored when there actually was a command selected and
-  the dialog wasn't quit without selecting a command (for [#9](https://github.com/qownnotes/qc/issues/9))
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255894
-base-commit: 4c34c942d495a3a6ecab12d29c1ff46f20ea62db
+ pkgs/development/tools/qc/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/qc/default.nix b/pkgs/development/tools/qc/default.nix
+index 9be03518e5b6..786ab73758a8 100644
+--- a/pkgs/development/tools/qc/default.nix
++++ b/pkgs/development/tools/qc/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "qc";
+-  version = "0.5.0";
++  version = "0.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "qownnotes";
+     repo = "qc";
+     rev = "v${version}";
+-    hash = "sha256-lNS2wrjG70gi6mpIYMvuusuAJL3LkAVh8za+KnBTioc=";
++    hash = "sha256-SrvcRF2yRGGPTk835ykG+NH9WPoc/bXO5tSj43Q7T3g=";
+   };
+ 
+   vendorHash = "sha256-7t5rQliLm6pMUHhtev/kNrQ7AOvmA/rR93SwNQhov6o=";
+@@ -17,6 +17,7 @@ buildGoModule rec {
+     "-s" "-w" "-X=github.com/qownnotes/qc/cmd.version=${version}"
+   ];
+ 
++  # There are no automated tests
+   doCheck = false;
+ 
+   subPackages = [ "." ];
