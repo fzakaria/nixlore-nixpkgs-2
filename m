@@ -1,15 +1,20 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Seems impossible to configure kanata with universal keyboard settings, via current implementation of `services.kanata`
-Date: Mon, 18 Sep 2023 05:49:53 +0000
-Message-ID: <255809.c1722789834@nixpkgs.nixlore.dev>
-In-Reply-To: <255809@nixpkgs.nixlore.dev>
-References: <255809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] heroic: specify electron version to match upstream
+Date: Mon, 18 Sep 2023 05:51:25 +0000
+Message-ID: <255811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255809#issuecomment-1722789834
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255811
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does setting `services.kanata.keyboards.default.devices = [ ]` work for you?
+Bot-based backport to `release-23.05`, triggered by a label in #254075.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255811
+base-commit: 4d2bff6897a5434eef9bd958c7e89c96dec569e0
