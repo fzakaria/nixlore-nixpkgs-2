@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: 1.5.1 -> 1.6.1
-Date: Mon, 18 Sep 2023 05:48:44 +0000
-Message-ID: <255788.merged.1695016124@nixpkgs.nixlore.dev>
-In-Reply-To: <255788@nixpkgs.nixlore.dev>
-References: <255788@nixpkgs.nixlore.dev>
+Subject: Re: Seems impossible to configure kanata with universal keyboard settings, via current implementation of `services.kanata`
+Date: Mon, 18 Sep 2023 05:49:53 +0000
+Message-ID: <255809.c1722789834@nixpkgs.nixlore.dev>
+In-Reply-To: <255809@nixpkgs.nixlore.dev>
+References: <255809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255788
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255809#issuecomment-1722789834
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e320dbb76b87794d78a9e447ab5982734b19100.
+Does setting `services.kanata.keyboards.default.devices = [ ]` work for you?
