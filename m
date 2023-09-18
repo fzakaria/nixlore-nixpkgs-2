@@ -1,27 +1,17 @@
-From: "wexder" <wexder@users.noreply.github.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] netclient: init at 0.21.0
-Date: Sun, 17 Sep 2023 19:51:14 +0000
-Message-ID: <244197.rc1328136628@nixpkgs.nixlore.dev>
-In-Reply-To: <244197.rc1328001782@nixpkgs.nixlore.dev>
-References: <244197@nixpkgs.nixlore.dev> <244197.rc1328001782@nixpkgs.nixlore.dev>
+Date: Mon, 18 Sep 2023 01:32:33 +0000
+Message-ID: <244197.r1630187038@nixpkgs.nixlore.dev>
+In-Reply-To: <244197@nixpkgs.nixlore.dev>
+References: <244197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244197#discussion_r1328136628
-X-GitHub-Login: wexder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244197#pullrequestreview-1630187038
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/netclient/default.nix b/pkgs/applications/networking/netclient/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    repo = "netclient";
-> +    rev = "v${version}";
-> +    hash = "sha256-68/BmVoAFaIg4vgjzhedSBqm6H9VDu3M7JemfPEcpjQ=";
-> +  };
-> +
-> +  vendorHash = "sha256-CsW4tW6+INw93A7uXtHeVnxRrE5unHXhm2SOmQkJwYA=";
-> +
-> +  buildInputs = [ ] ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Cocoa
+Approved.
 
-Thought this would be your suggestion. Anyway it's done
+Reviewed-by: Lord-Valen <Lord-Valen@users.noreply.github.com>
