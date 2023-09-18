@@ -1,34 +1,42 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmdb: don't attempt the .so if static, as it would fail
-Date: Mon, 18 Sep 2023 13:29:57 +0000
-Message-ID: <255693.c1723413684@nixpkgs.nixlore.dev>
-In-Reply-To: <255693@nixpkgs.nixlore.dev>
-References: <255693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] tutanota-desktop: 3.112.6 -> 3.118.7
+Date: Mon, 18 Sep 2023 13:31:04 +0000
+Message-ID: <255888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255693#issuecomment-1723413684
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255888
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Sun, Sep 17, 2023 at 04:23:40PM +0200, Vladimír Čunát wrote:
->---
-> pkgs/development/libraries/lmdb/default.nix | 5 +++++
-> 1 file changed, 5 insertions(+)
->
->diff --git a/pkgs/development/libraries/lmdb/default.nix b/pkgs/development/libraries/lmdb/default.nix
->index 21f07337fab4d5..99296b63a72798 100644
->--- a/pkgs/development/libraries/lmdb/default.nix
->+++ b/pkgs/development/libraries/lmdb/default.nix
->@@ -17,6 +17,11 @@ stdenv.mkDerivation rec {
->   patches = [ ./hardcoded-compiler.patch ./bin-ext.patch ];
->   patchFlags = [ "-p3" ];
->
->+  # Don't attempt the .so if static, as it would fail.
->+  postPatch = lib.optionalString stdenv.hostPlatform.isStatic ''
->+    sed 's/^ILIBS\>.*/ILIBS = liblmdb.a/' -i Makefile
->+  '';
->+
+## Description of changes
 
-LGTM
+Backport of https://github.com/NixOS/nixpkgs/pull/255335
+Related to https://github.com/NixOS/nixpkgs/issues/254798
+Changelog: https://github.com/tutao/tutanota/releases/tag/tutanota-desktop-release-3.118.7
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255888
+base-commit: 49872e5a160b2af833a7db9a4e1c591527f8b1be
