@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] ghostscript: add patch for CVE-2023-38559
-Date: Mon, 18 Sep 2023 19:47:38 +0000
-Message-ID: <254253.closed.1695066458@nixpkgs.nixlore.dev>
-In-Reply-To: <254253@nixpkgs.nixlore.dev>
-References: <254253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: fix darwin errors on macOS 13
+Date: Mon, 18 Sep 2023 20:06:43 +0000
+Message-ID: <254495.merged.1695067603@nixpkgs.nixlore.dev>
+In-Reply-To: <254495@nixpkgs.nixlore.dev>
+References: <254495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254253
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254495
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as c2027e9dae190743b40190d1cb736b6378813406.
