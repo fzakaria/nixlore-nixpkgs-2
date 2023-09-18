@@ -1,16 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "AlekSi" <AlekSi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tuxedo-rs: init at 0.2.2
-Date: Sun, 17 Sep 2023 23:05:28 +0000
-Message-ID: <231384.c1722590920@nixpkgs.nixlore.dev>
-In-Reply-To: <231384@nixpkgs.nixlore.dev>
-References: <231384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/fastnetmon-advanced: init
+Date: Mon, 18 Sep 2023 09:00:53 +0000
+Message-ID: <231065.c1723010390@nixpkgs.nixlore.dev>
+In-Reply-To: <231065@nixpkgs.nixlore.dev>
+References: <231065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231384#issuecomment-1722590920
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231065#issuecomment-1723010390
+X-GitHub-Login: AlekSi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@figsoda (sorry for the ping)
-Is there anything in the way of getting this merged?
+FerretDB v1.10 added full support for the SQLite backend. We specifically tested it with FastNetMon. It would be nice to switch that PR to use SQLite.
