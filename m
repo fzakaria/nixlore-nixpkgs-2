@@ -1,25 +1,26 @@
-From: "gianmarcogg03" <gianmarcogg03@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Warfork
-Date: Mon, 18 Sep 2023 22:04:50 +0000
-Message-ID: <255978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colorized-logs: init at 2.6
+Date: Mon, 18 Sep 2023 22:05:55 +0000
+Message-ID: <255975.rc1329328467@nixpkgs.nixlore.dev>
+In-Reply-To: <255975.patch.73f0733f92da@nixpkgs.nixlore.dev>
+References: <255975@nixpkgs.nixlore.dev> <255975.patch.73f0733f92da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255978
-X-GitHub-Login: gianmarcogg03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255975#discussion_r1329328467
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/by-name/co/colorized-logs/package.nix b/pkgs/by-name/co/colorized-logs/package.nix
+> @@ -0,0 +1,35 @@
+> +{ cmake
+> +, fetchFromGitHub
+> +, lib
+> +, stdenv
+> +, ...
 
-A demanding fast paced first person shooter with a focus on speed, aim, movement, and above all competitive play.
+```suggestion
+```
 
-**Metadata**
-
-* homepage URL: https://warfork.com
-* source URL: https://github.com/TeamForbiddenLLC (several repos for the engine, textures, etc.)
-* license: GPLv2 (engine), CC0 and CC BY SA 3.0 US (several assets)
-* platforms: Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/255978
+**Do not** use ellipsis
