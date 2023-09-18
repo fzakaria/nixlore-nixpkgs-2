@@ -1,34 +1,44 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colorized-logs: init at 2.6
-Date: Mon, 18 Sep 2023 22:08:51 +0000
-Message-ID: <255975.rc1329330087@nixpkgs.nixlore.dev>
-In-Reply-To: <255975.patch.73f0733f92da@nixpkgs.nixlore.dev>
-References: <255975@nixpkgs.nixlore.dev> <255975.patch.73f0733f92da@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: define default C&C++ versions for compilers
+Date: Mon, 18 Sep 2023 22:09:00 +0000
+Message-ID: <255979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255975#discussion_r1329330087
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255979
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/colorized-logs/package.nix b/pkgs/by-name/co/colorized-logs/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  ];
-> +
-> +  src = fetchFromGitHub {
-> +    inherit owner;
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    hash = "sha256-QiZeIYeIWA3C7wYi2G2EItdW+jLjVrCbIYllur/RtY8=";
-> +  };
+## Description of changes
 
-```suggestion
-  src = fetchFromGitHub {
-    owner = "kilobyte";
-    repo = "colorized-logs";
-    rev = "v${version}";
-    hash = "sha256-QiZeIYeIWA3C7wYi2G2EItdW+jLjVrCbIYllur/RtY8=";
-  };
-```
+The variables `defaultCStandard` and `defaultCXXStandard` make the defaults of the `-std` option known to Nix. This knowledge can be used to decide whether that option must be passed explictly for packages with specific standard requirements.
+
+Usage is demonstrated in `protobuf` and `grpc`.
+
+This should not cause any rebuilds.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255979
+base-commit: d30d4b9ca3f058121252e3e9149befdcba98dd5a
