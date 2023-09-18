@@ -1,46 +1,46 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/39] lammps: use finalAttrs in mkDerivation
-Date: Mon, 18 Sep 2023 14:12:59 +0000
-Message-ID: <255902.patch.8d301bc95d04@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/39] mlterm: use finalAttrs in mkDerivation
+Date: Mon, 18 Sep 2023 14:13:00 +0000
+Message-ID: <255902.patch.a93f1f6a909f@nixpkgs.nixlore.dev>
 In-Reply-To: <255902@nixpkgs.nixlore.dev>
 References: <255902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255902/commits/8d301bc95d04410629e69a83bbb245b10b9e7535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255902/commits/a93f1f6a909f36b2f2db0be0902267310640ff4a
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/molecular-dynamics/lammps/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/terminal-emulators/mlterm/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/science/molecular-dynamics/lammps/default.nix b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-index 580dbb679680..f11e9bdeeb13 100644
---- a/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-+++ b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-@@ -43,7 +43,7 @@
- , extraBuildInputs ? []
- }:
+diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
+index dce5ad9d063a..3614046f6846 100644
+--- a/pkgs/applications/terminal-emulators/mlterm/default.nix
++++ b/pkgs/applications/terminal-emulators/mlterm/default.nix
+@@ -96,14 +96,14 @@ let
+   in
+     lib.withFeatureAs (commaSepList != "") featureName commaSepList
+   ;
+-in stdenv.mkDerivation rec {
++in stdenv.mkDerivation (finalAttrs: {
+   pname = "mlterm";
+   version = "3.9.3";
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   # LAMMPS has weird versioning converted to ISO 8601 format
-   version = "2Aug2023";
-   pname = "lammps";
-@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
    src = fetchFromGitHub {
-     owner = "lammps";
-     repo = "lammps";
--    rev = "stable_${version}";
-+    rev = "stable_${finalAttrs.version}";
-     hash = "sha256-6T4YAa4iN3pJpODGPW+faR16xxyYYdkHLavtiPUbZ4o=";
+     owner = "arakiken";
+-    repo = pname;
+-    rev = version;
++    repo = "mlterm";
++    rev = finalAttrs.version;
+     sha256 = "sha256-gfs5cdwUUwSBWwJJSaxrQGWJvLkI27RMlk5QvDALEDg=";
    };
-   preConfigure = ''
-@@ -117,4 +117,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ maintainers.costrouc maintainers.doronbehar ];
-     mainProgram = "lmp";
+ 
+@@ -217,4 +217,4 @@ in stdenv.mkDerivation rec {
+     platforms = platforms.all;
+     mainProgram = desktopBinary;
    };
 -}
 +})
