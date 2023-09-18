@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] heroic: specify electron version to match upstream
-Date: Mon, 18 Sep 2023 06:59:50 +0000
-Message-ID: <255811.closed.1695020390@nixpkgs.nixlore.dev>
-In-Reply-To: <255811@nixpkgs.nixlore.dev>
-References: <255811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.skorch: 0.14.0 -> 0.15.0
+Date: Mon, 18 Sep 2023 07:01:14 +0000
+Message-ID: <255709.rc1328311399@nixpkgs.nixlore.dev>
+In-Reply-To: <255709.rc1328184134@nixpkgs.nixlore.dev>
+References: <255709@nixpkgs.nixlore.dev> <255709.rc1328184134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255811
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255709#discussion_r1328311399
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/skorch/default.nix b/pkgs/development/python-modules/skorch/default.nix
+> @@ -41,6 +59,10 @@ buildPythonPackage rec {
+>    ] ++ lib.optionals stdenv.isDarwin [
+>      # there is a problem with the compiler selection
+>      "test_fit_and_predict_with_compile"
+> +  ] ++ lib.optionals (python.pythonVersion == "3.11") [
+
+Indeed ! (`pythonAtLeast` though).
