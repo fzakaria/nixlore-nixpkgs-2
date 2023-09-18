@@ -1,44 +1,22 @@
-From: "devvythelopper" <devvythelopper@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: localectl cannot find keyboard mapping list
-Date: Mon, 18 Sep 2023 09:19:16 +0000
-Message-ID: <254523.c1723038356@nixpkgs.nixlore.dev>
-In-Reply-To: <254523@nixpkgs.nixlore.dev>
-References: <254523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.tensorflow: 2.11.1 -> 2.13.0
+Date: Mon, 18 Sep 2023 10:40:41 +0000
+Message-ID: <254362.c1723155724@nixpkgs.nixlore.dev>
+In-Reply-To: <254362@nixpkgs.nixlore.dev>
+References: <254362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254523#issuecomment-1723038356
-X-GitHub-Login: devvythelopper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254362#issuecomment-1723155724
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-while trying to figure this out I found this issue (https://github.com/NixOS/nixpkgs/issues/19629) and apparently you have to set
-
-`services.xserver.exportConfiguration = true;`
-
-which is what I tried to do. But then, thanks to my selection of desktop and windowmanager, I got
-
+on aarch64-darwin
 ```
-The option `services.xserver.exportConfiguration' has conflicting definition values:
-       - In `./desktop.nix': true
-       - In `./nixpkgs/nixos/modules/services/x11/extra-layouts.nix': false
+tensorflow> [16,170 / 17,407] Compiling tensorflow/core/kernels/cwise_op_div.cc; 1339s processwrapper-sandbox ... (8 actions, 7 running)
+tensorflow> ERROR: /private/tmp/nix-build-tensorflow-2.13.0.drv-0/source/tensorflow/BUILD:1134:21: declared output 'tensorflow/libtensorflow_framework.2.dylib' is a dangling symbolic link
+tensorflow> ERROR: /private/tmp/nix-build-tensorflow-2.13.0.drv-0/source/tensorflow/BUILD:1134:21: Executing genrule //tensorflow:libtensorflow_framework.2.dylib_sym failed: not all outputs were created or valid
 ```
-
-apparently extra-layout sets it to
-
-```
-services.xserver = {
-      xkbDir = "${xkb_patched}/etc/X11/xkb";
-      exportConfiguration = config.services.xserver.displayManager.startx.enable
-        || config.services.xserver.displayManager.sx.enable;
-    };
-```
-
-apparently startx or sx is not enabled in my configuration. but I don't want to override it with `mkForce`, I want to enable it as `mkDefault`... so I think extra-layouts.nix should allow graceful overriding by being changed to:
-
-```
-exportConfiguration = lib.mkOtionDefault (config.services.xserver.displayManager.startx.enable
-        || config.services.xserver.displayManager.sx.enable);
-```
-
-and maybe we need better documentation?
+I think this issue is related, but I'm not sure how to fix it.
+https://github.com/tensorflow/tensorflow/issues/61398
