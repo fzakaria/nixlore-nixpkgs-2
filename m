@@ -1,33 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/networkmanager: default firewallBackend to nftables, remove firewallBackend
-Date: Thu, 14 Sep 2023 14:21:07 +0000
-Message-ID: <240918.c1719551556@nixpkgs.nixlore.dev>
+Date: Mon, 18 Sep 2023 12:28:12 +0000
+Message-ID: <240918.c1723307847@nixpkgs.nixlore.dev>
 In-Reply-To: <240918@nixpkgs.nixlore.dev>
 References: <240918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240918#issuecomment-1719551556
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240918#issuecomment-1723307847
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-automatic detection simply checks if the nft executable exists and then uses nft right away, which i assume will always be the case in nixos since we patch the path in
+I think people can still opt out of nftables by overwriting the `iptables` binary to the legacy one. At least the example in `networking.firewall.package` mentions it as an example. This is probably not tested at all, and not sure if it's worthwhile putting in that work still.
 
-meaning the effective default is nftables.
-
-will it be more or less confusing if we set this explicitly?
-can legacy iptables even still be enabled? otherwise we might want to get rid of the firewallBackend
-
-````
-static NMFirewallBackend
-_firewall_backend_detect(void)
-{
-    if (g_file_test(NFT_PATH, G_FILE_TEST_IS_EXECUTABLE))
-        return NM_FIREWALL_BACKEND_NFTABLES;
-    if (g_file_test(IPTABLES_PATH, G_FILE_TEST_IS_EXECUTABLE))
-        return NM_FIREWALL_BACKEND_IPTABLES;
-
-    return NM_FIREWALL_BACKEND_NFTABLES;
-}
-```
+I'd probably just remove the `networking.networkmanager.firewallBackend`option entirely, and keep the autodetection code in NetworkManager itself.
