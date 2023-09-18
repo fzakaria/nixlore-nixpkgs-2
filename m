@@ -1,17 +1,15 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php.packages.{box,castor}: build from source
-Date: Mon, 18 Sep 2023 07:54:42 +0000
-Message-ID: <255731.c1722912620@nixpkgs.nixlore.dev>
-In-Reply-To: <255731@nixpkgs.nixlore.dev>
-References: <255731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outputcheck: init at 0.4.2
+Date: Mon, 18 Sep 2023 07:57:34 +0000
+Message-ID: <255738.r1630467735@nixpkgs.nixlore.dev>
+In-Reply-To: <255738@nixpkgs.nixlore.dev>
+References: <255738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255731#issuecomment-1722912620
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255738#pullrequestreview-1630467735
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems like I broke the castor completions, I'll look into it later
-
-That's what I wanted to ask, you removed the small part to init castor before running the install shell completion part.
+upstream has quite a lot of tests so you probably want to run them in the checkPhase https://github.com/stp/OutputCheck/tree/master/tests
