@@ -1,37 +1,23 @@
-From: "sheeaza" <sheeaza@users.noreply.github.com>
+From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update overrides.nix, compile leaderf vim plugin
-Date: Mon, 18 Sep 2023 15:59:34 +0000
-Message-ID: <255316.rc1328950686@nixpkgs.nixlore.dev>
-In-Reply-To: <255316.rc1328023836@nixpkgs.nixlore.dev>
-References: <255316@nixpkgs.nixlore.dev> <255316.rc1328023836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper.sh, ld-wrapper.sh: unexpand @files
+Date: Mon, 18 Sep 2023 16:07:22 +0000
+Message-ID: <255496.rc1328959748@nixpkgs.nixlore.dev>
+In-Reply-To: <255496.rc1328100834@nixpkgs.nixlore.dev>
+References: <255496@nixpkgs.nixlore.dev> <255496.rc1328100834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255316#discussion_r1328950686
-X-GitHub-Login: sheeaza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255496#discussion_r1328959748
+X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -1629,6 +1629,17 @@ self: super: {
-> [...]
-> +    buildInputs = [ python3 ];
-> +    # rm */build/ to prevent dependencies on gcc
-> +    # strip the *.so to keep files small
-> +    buildPhase = ''
-> +      patchShebangs .
-> +      ./install.sh
-> +      rm autoload/leaderf/fuzzyMatch_C/build/ -r
-> +      find ./ -type f -name '*.so' -exec strip '{}' \; 2>/dev/null
+> diff --git a/pkgs/build-support/wrapper-common/utils.bash b/pkgs/build-support/wrapper-common/utils.bash
+> @@ -123,6 +123,7 @@ expandResponseParams() {
+>      local arg
+>      for arg in "$@"; do
+>          if [[ "$arg" == @* ]]; then
+> +            export NIX_RESPONSE_FILE_EXPANDED=1
 
-Ok, it seems I take something wrong, there do exist $out dir, I have updated my patch to this.
-```nix
-    buildPhase = ''
-      patchShebangs .
-      ./install.sh
-      rm autoload/leaderf/fuzzyMatch_C/build/ -r
-    '';
-    stripDebugList = [ "autoload/leaderf/python" ];
-  };
-```
-And I also check the *.so size is reduced from 80k to 30k, as expect.
+Actually it looks like the distinction is important on darwin where `ld64` may not support response files:
+https://github.com/NixOS/nixpkgs/blob/f81112bbb0f357b80333300c4702ff7538096156/pkgs/stdenv/darwin/default.nix#L511
