@@ -1,15 +1,25 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gegl: dev output leaks thread count and build timestamp
-Date: Fri, 15 Sep 2023 13:01:08 +0000
-Message-ID: <230278.c1721245683@nixpkgs.nixlore.dev>
-In-Reply-To: <230278@nixpkgs.nixlore.dev>
-References: <230278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gegl: fix reproducibility issue
+Date: Mon, 18 Sep 2023 11:34:10 +0000
+Message-ID: <230429.rc1328588588@nixpkgs.nixlore.dev>
+In-Reply-To: <230429.rc1186817489@nixpkgs.nixlore.dev>
+References: <230429@nixpkgs.nixlore.dev> <230429.rc1186817489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230278#issuecomment-1721245683
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230429#discussion_r1328588588
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found upstream issue: https://gitlab.gnome.org/GNOME/gegl/-/issues/337
+> diff --git a/pkgs/development/libraries/gegl/default.nix b/pkgs/development/libraries/gegl/default.nix
+> @@ -47,6 +47,10 @@ stdenv.mkDerivation rec {
+>      sha256 = "CkzbQWNeQGoISc0NPwPK99l8q4qhPShwfVMtAInVYSY=";
+>    };
+>  
+> +  patches = [
+> +    ./reproducibility_fix.patch
+
+> its pretty reasonable to tune the thread count/cache size to the machine running it and it only becomes a problem when you care about reproducibility
+
+Tuning to the thread count/cache size of the machine running it can definitely be helpful. When it's determined at compile-time, though (which is likely for most other distro's, not just NixOS), it's optimizing for the thread count/cache size of the build machine. That doesn't really seem helpful, regardless of whether you care about reproducibility :) .
