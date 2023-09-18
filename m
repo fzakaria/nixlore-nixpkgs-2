@@ -1,25 +1,17 @@
-From: "bryce-hoehn" <bryce-hoehn@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Kindletool
-Date: Mon, 18 Sep 2023 17:19:55 +0000
-Message-ID: <255935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: add meta.mainProgram
+Date: Mon, 18 Sep 2023 17:20:19 +0000
+Message-ID: <255932.r1631618931@nixpkgs.nixlore.dev>
+In-Reply-To: <255932@nixpkgs.nixlore.dev>
+References: <255932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255935
-X-GitHub-Login: bryce-hoehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255932#pullrequestreview-1631618931
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
- A tool for creating & extracting Kindle updates and more 
-
-**Metadata**
-
-* homepage URL: https://github.com/NiLuJe/KindleTool
-* source URL: https://github.com/NiLuJe/KindleTool
-* license: GPL3
-* platforms: unix, linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/255935
+Reviewed-by: roberth <roberth@users.noreply.github.com>
