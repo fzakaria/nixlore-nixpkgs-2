@@ -1,42 +1,29 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snazy: 0.52.0 -> 0.52.1
+Subject: Deprecate `meta.outputsToInstall`
 Date: Mon, 18 Sep 2023 14:51:02 +0000
-Message-ID: <255908@nixpkgs.nixlore.dev>
+Message-ID: <255909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255908
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255909
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/chmouel/snazy/compare/0.52.0...0.52.1
+### Describe the bug
 
-Changelog: https://github.com/chmouel/snazy/releases/tag/0.52.1
+`outputsToInstall` apparently is a hack around things going on in `nix-env` that may have spilled into Nixpkgs somewhen in the past. Currently it's only used in a very few place in Nixpkgs, some of which decidedly _remove_ the attribute from the derivation.
 
-## Description of changes
+## References
 
-## Things done
+https://nixos.org/manual/nixpkgs/unstable/#sec-multiple-outputs-installing-nix-env
+https://nixos.org/manual/nix/unstable/command-ref/nix-env/install
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+### Expected behavior
+
+That thing should not exist, as it would break reasonable assumptions about how `nix-env` may work but doesn't.
+
+@infinisil this may be something for the Nixpkgs Architecture Team to decide.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255908
-base-commit: 16d09b1d22ec7c2c24972a6da8939f1278b5530c
+GitHub: https://github.com/NixOS/nixpkgs/issues/255909
