@@ -1,15 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `perlPackages.Testutf8` fails when cross-compiling
-Date: Sun, 27 Aug 2023 17:01:03 +0000
-Message-ID: <198548.c1694714939@nixpkgs.nixlore.dev>
-In-Reply-To: <198548@nixpkgs.nixlore.dev>
-References: <198548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] isabelle-emacs: init at 2022
+Date: Mon, 18 Sep 2023 10:13:28 +0000
+Message-ID: <198234.c1723116053@nixpkgs.nixlore.dev>
+In-Reply-To: <198234@nixpkgs.nixlore.dev>
+References: <198234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198548#issuecomment-1694714939
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198234#issuecomment-1723116053
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is now preventing NixOS cross-compilation due to #246772.
+Long outdated and does not actually need changes to nixpkgs
