@@ -1,18 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cudaPackages.nccl: verify static NCCL detection via CMake functions as expected
-Date: Mon, 18 Sep 2023 12:25:50 +0000
-Message-ID: <255876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-firmware: 20230809 -> unstable-2023-09-16
+Date: Mon, 18 Sep 2023 12:26:30 +0000
+Message-ID: <255869.c1723305375@nixpkgs.nixlore.dev>
+In-Reply-To: <255869@nixpkgs.nixlore.dev>
+References: <255869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255876
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255869#issuecomment-1723305375
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-              not necessarily a blocker but should we report this upstream
-
-_Originally posted by @samuela in https://github.com/NixOS/nixpkgs/pull/249259#discussion_r1323635031_
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/255876
+We are on a released version though?
