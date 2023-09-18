@@ -1,29 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "neunenak" <neunenak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mrsqm: init at 0.0.4
-Date: Mon, 18 Sep 2023 03:42:09 +0000
-Message-ID: <255532.rc1328225747@nixpkgs.nixlore.dev>
-In-Reply-To: <255532.patch.32558a617a6a@nixpkgs.nixlore.dev>
-References: <255532@nixpkgs.nixlore.dev> <255532.patch.32558a617a6a@nixpkgs.nixlore.dev>
+Subject: Re: protonmail-bridge GUI missing
+Date: Mon, 18 Sep 2023 03:50:44 +0000
+Message-ID: <255523.c1722716886@nixpkgs.nixlore.dev>
+In-Reply-To: <255523@nixpkgs.nixlore.dev>
+References: <255523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255532#discussion_r1328225747
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255523#issuecomment-1722716886
+X-GitHub-Login: neunenak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mrsqm/default.nix b/pkgs/development/python-modules/mrsqm/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    numpy
-> +  ];
-> +
-> +  doCheck = false; # Package has no tests
-> +  pythonImportsCheck = [ "mrsqm" ];
-> +
-> +  meta = with lib; {
-> +    description = "MrSQM (Multiple Representations Sequence Miner) is a time series classifier.";
+> Hi @neunenak, yes unfortunately there is no support for the gui in nixpkgs atm
 
-```suggestion
-    description = "MrSQM (Multiple Representations Sequence Miner) is a time series classifier";
-```
+Hm, this is surprising - is there any reason it's difficult to provide GUI support in nixpkgs? Is this a deliberate decision?
