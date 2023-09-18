@@ -1,13 +1,13 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pgrok: 1.3.4 -> 1.4.0
-Date: Mon, 18 Sep 2023 10:45:53 +0000
-Message-ID: <250809.rc1328542856@nixpkgs.nixlore.dev>
+Date: Mon, 18 Sep 2023 10:58:41 +0000
+Message-ID: <250809.rc1328555022@nixpkgs.nixlore.dev>
 In-Reply-To: <250809.rc1320512289@nixpkgs.nixlore.dev>
 References: <250809@nixpkgs.nixlore.dev> <250809.rc1320512289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250809#discussion_r1328542856
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250809#discussion_r1328555022
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +if [[ "$UPDATE_NIX_OLD_VERSION" == "$TARGET_VERSION" ]]; then
 
-I don't think you can run update scripts like this?
-When I run `nix-shell maintainers/scripts/update.nix --argstr package pgrok` it works fine.
-I also don't see how that should be invalid bash syntax
+TIL, I never used the `maintainers/scripts/update.nix` before :see_no_evil: 
+Sorry for the trouble
