@@ -1,46 +1,17 @@
-From: "Patrizio Bekerle" <patrizio@bekerle.com>
+From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qc: 0.5.0 -> 0.5.1
-Date: Mon, 18 Sep 2023 13:43:36 +0000
-Message-ID: <255894.patch.802456973b5b@nixpkgs.nixlore.dev>
-In-Reply-To: <255894@nixpkgs.nixlore.dev>
-References: <255894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/dolphin: init
+Date: Mon, 18 Sep 2023 13:44:26 +0000
+Message-ID: <255675.c1723444537@nixpkgs.nixlore.dev>
+In-Reply-To: <255675@nixpkgs.nixlore.dev>
+References: <255675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255894/commits/802456973b5bd0cb4a77ce6ff08445d17abfca44
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255675#issuecomment-1723444537
+X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/qc/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Right now I only include the bare minimal to have anything that already comes with a UI element works. For example I believe `dolphin-plugins` will only add version control commands *after* it is installed. I did not install any of them (as shown in my nixos-config) and did not observe any visual inconsistency.
 
-diff --git a/pkgs/development/tools/qc/default.nix b/pkgs/development/tools/qc/default.nix
-index 9be03518e5b6..786ab73758a8 100644
---- a/pkgs/development/tools/qc/default.nix
-+++ b/pkgs/development/tools/qc/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "qc";
--  version = "0.5.0";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "qownnotes";
-     repo = "qc";
-     rev = "v${version}";
--    hash = "sha256-lNS2wrjG70gi6mpIYMvuusuAJL3LkAVh8za+KnBTioc=";
-+    hash = "sha256-SrvcRF2yRGGPTk835ykG+NH9WPoc/bXO5tSj43Q7T3g=";
-   };
- 
-   vendorHash = "sha256-7t5rQliLm6pMUHhtev/kNrQ7AOvmA/rR93SwNQhov6o=";
-@@ -17,6 +17,7 @@ buildGoModule rec {
-     "-s" "-w" "-X=github.com/qownnotes/qc/cmd.version=${version}"
-   ];
- 
-+  # There are no automated tests
-   doCheck = false;
- 
-   subPackages = [ "." ];
+How about adding an `extraPackages` option with example listing those 3 packages?
