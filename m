@@ -1,42 +1,92 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pomerium: 0.22.2 -> 0.23.0
-Date: Mon, 18 Sep 2023 11:22:08 +0000
-Message-ID: <255864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pomerium: 0.22.2 -> 0.23.0
+Date: Mon, 18 Sep 2023 11:22:09 +0000
+Message-ID: <255864.patch.1547629c6e7c@nixpkgs.nixlore.dev>
+In-Reply-To: <255864@nixpkgs.nixlore.dev>
+References: <255864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255864/commits/1547629c6e7cf63497899f8f3e14b24756be652b
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Supersedes #251081 (merge conflict)
-
-- update package ([Changelog](https://github.com/pomerium/pomerium/releases/tag/v0.23.0))
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255864
-base-commit: 2de6950437b49cff820135c76ee39061359cdf69
+ pkgs/servers/http/pomerium/default.nix  |  6 +++---
+ pkgs/servers/http/pomerium/package.json | 12 ++++++------
+ pkgs/servers/http/pomerium/yarn-hash    |  2 +-
+ 3 files changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/servers/http/pomerium/default.nix b/pkgs/servers/http/pomerium/default.nix
+index d1632c97d027..29167c79f847 100644
+--- a/pkgs/servers/http/pomerium/default.nix
++++ b/pkgs/servers/http/pomerium/default.nix
+@@ -14,15 +14,15 @@ let
+ in
+ buildGoModule rec {
+   pname = "pomerium";
+-  version = "0.22.2";
++  version = "0.23.0";
+   src = fetchFromGitHub {
+     owner = "pomerium";
+     repo = "pomerium";
+     rev = "v${version}";
+-    sha256 = "sha256-EcAzj2VLbBPu5afKZcf2fGBbw2kTOYGgSemD70msrqw=";
++    hash = "sha256-3q/dizGTuwg0GsyBklx9jPIfarDhAxIzXz7x8zFK0Ic=";
+   };
+ 
+-  vendorHash = "sha256-xe8as7OY1+tTSqgpwk2Q1jcBnn89latJpMyx4KG7zg8=";
++  vendorHash = "sha256-fJg1fcnLQII5sybuamZBE5CHSOEg+zlee4Pvzt8yyA0=";
+ 
+   ui = mkYarnPackage {
+     inherit version;
+diff --git a/pkgs/servers/http/pomerium/package.json b/pkgs/servers/http/pomerium/package.json
+index 37227248672c..c19dd62fc5ff 100644
+--- a/pkgs/servers/http/pomerium/package.json
++++ b/pkgs/servers/http/pomerium/package.json
+@@ -24,16 +24,16 @@
+   "dependencies": {
+     "@babel/core": "^7.0.0",
+     "@emotion/react": "^11.7.1",
+-    "@emotion/styled": "^11.6.0",
++    "@emotion/styled": "^11.11.0",
+     "@fontsource/dm-mono": "^4.5.2",
+-    "@fontsource/dm-sans": "^4.5.1",
++    "@fontsource/dm-sans": "^5.0.3",
+     "@mui/icons-material": "^5.3.1",
+     "@mui/material": "^5.4.0",
+     "luxon": "^2.5.2",
+-    "markdown-to-jsx": "^7.1.7",
++    "markdown-to-jsx": "^7.2.1",
+     "react": "^17.0.2",
+     "react-dom": "^17.0.2",
+-    "react-feather": "^2.0.9"
++    "react-feather": "^2.0.10"
+   },
+   "devDependencies": {
+     "@trivago/prettier-plugin-sort-imports": "2.0.4",
+@@ -42,14 +42,14 @@
+     "@types/react": "^17.0.34",
+     "@types/react-dom": "^17.0.11",
+     "@typescript-eslint/eslint-plugin": "^5.10.2",
+-    "@typescript-eslint/parser": "^5.10.2",
++    "@typescript-eslint/parser": "^5.59.11",
+     "esbuild": "^0.13.12",
+     "eslint": "7.32.0",
+     "eslint-config-prettier": "^8.3.0",
+     "eslint-plugin-react": "^7.28.0",
+     "prettier": "^2.4.1",
+     "ts-node": "^10.4.0",
+-    "typescript": "^4.4.4"
++    "typescript": "^5.1.3"
+   },
+   "prettier": {
+     "importOrder": [
+diff --git a/pkgs/servers/http/pomerium/yarn-hash b/pkgs/servers/http/pomerium/yarn-hash
+index fec5f1f3c7e8..77b9664cec92 100644
+--- a/pkgs/servers/http/pomerium/yarn-hash
++++ b/pkgs/servers/http/pomerium/yarn-hash
+@@ -1 +1 @@
+-085nghha82q30b3vgzs76xsa85kbxqk7mjrknxxc5z7awrjhdmkb
++0l9byvq09wjz66020nnzanfg2fhhg7bsvpi9rmip0zymgc1dc2z8
