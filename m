@@ -1,40 +1,60 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goss,dgoss: 0.4.1 -> 0.4.2
-Date: Mon, 18 Sep 2023 19:06:31 +0000
-Message-ID: <255950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goss,dgoss: 0.4.1 -> 0.4.2
+Date: Mon, 18 Sep 2023 19:06:32 +0000
+Message-ID: <255950.patch.79f57f7d4750@nixpkgs.nixlore.dev>
+In-Reply-To: <255950@nixpkgs.nixlore.dev>
+References: <255950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255950/commits/79f57f7d475070cbceed07ec119ae8b8036ddfa2
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/goss-org/goss/releases/tag/v0.4.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255950
-base-commit: e21717896d4afbade366f5bb53b36af6214cdc9c
+ pkgs/tools/misc/dgoss/default.nix | 4 ++--
+ pkgs/tools/misc/goss/default.nix  | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/dgoss/default.nix b/pkgs/tools/misc/dgoss/default.nix
+index 3c5c2ff8bbab..0ca97c9f63f1 100644
+--- a/pkgs/tools/misc/dgoss/default.nix
++++ b/pkgs/tools/misc/dgoss/default.nix
+@@ -9,13 +9,13 @@
+ 
+ resholve.mkDerivation rec {
+   pname = "dgoss";
+-  version = "0.4.1";
++  version = "0.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "goss-org";
+     repo = "goss";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-dpMTUBMEG5tDi7E6ZRg1KHqIj5qDlvwfwJEgq/5z7RE=";
++    hash = "sha256-FDn1OETkYIpMenk8QAAHvfNZcSzqGl5xrD0fAZPVmRM=";
+   };
+ 
+   dontConfigure = true;
+diff --git a/pkgs/tools/misc/goss/default.nix b/pkgs/tools/misc/goss/default.nix
+index ef3d60aa0756..6de2e664427b 100644
+--- a/pkgs/tools/misc/goss/default.nix
++++ b/pkgs/tools/misc/goss/default.nix
+@@ -10,13 +10,13 @@ buildGoModule rec {
+   pname = "goss";
+ 
+   # Don't forget to update dgoss to the same version.
+-  version = "0.4.1";
++  version = "0.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "goss-org";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-dpMTUBMEG5tDi7E6ZRg1KHqIj5qDlvwfwJEgq/5z7RE=";
++    hash = "sha256-FDn1OETkYIpMenk8QAAHvfNZcSzqGl5xrD0fAZPVmRM=";
+   };
+ 
+   vendorHash = "sha256-n+k7f9e2iqf4KrcDkzX0CWk+Bq2WE3dyUEid4PTP1FA=";
