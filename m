@@ -1,54 +1,45 @@
-From: "K900" <me@0upti.me>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pipewire: backport patch to build with webrtc-audio-processing 0.3, use it where 1.x isn't available
-Date: Mon, 18 Sep 2023 08:22:52 +0000
-Message-ID: <255843.patch.eedc27d96e07@nixpkgs.nixlore.dev>
-In-Reply-To: <255843@nixpkgs.nixlore.dev>
-References: <255843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protobuf: build with c++14
+Date: Mon, 18 Sep 2023 08:25:33 +0000
+Message-ID: <255844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255843/commits/eedc27d96e07c72ee1447d2017bf0522c208a838
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255844
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pipewire/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index e01c2ed6485c..1e66d1573fc5 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -22,6 +22,7 @@
- , libsndfile
- , vulkan-headers
- , vulkan-loader
-+, webrtc-audio-processing
- , webrtc-audio-processing_1
- , ncurses
- , readline # meson can't find <7 as those versions don't have a .pc file
-@@ -115,6 +116,12 @@ let
-       ./0090-pipewire-config-template-paths.patch
-       # Place SPA data files in lib output to avoid dependency cycles
-       ./0095-spa-data-dir.patch
-+
-+      # backport fix for building with webrtc-audio-processing 0.3 on platforms where we don't have 1.x
-+      (fetchpatch {
-+        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/1f1c308c9766312e684f0b53fc2d1422c7414d31.patch";
-+        hash = "sha256-ECM7/84G99yzXsg5A2DkFnXFGJSV9lz3vD0IRSzR8vU=";
-+      })
-     ];
- 
-     strictDeps = true;
-@@ -142,9 +149,9 @@ let
-       udev
-       vulkan-headers
-       vulkan-loader
--      webrtc-audio-processing_1
-       tinycompress
-     ] ++ (if enableSystemd then [ systemd ] else [ eudev ])
-+    ++ (if lib.meta.availableOn stdenv.hostPlatform webrtc-audio-processing_1 then [ webrtc-audio-processing_1 ] else [ webrtc-audio-processing ])
-     ++ lib.optionals gstreamerSupport [ gst_all_1.gst-plugins-base gst_all_1.gstreamer ]
-     ++ lib.optionals libcameraSupport [ libcamera libdrm ]
-     ++ lib.optional ffmpegSupport ffmpeg
+the [readme](https://github.com/protocolbuffers/protobuf/blob/v24.3/cmake/README.md?plain=1#L15-L17) explicitely states that protobuf should be built with c++14.
+I was wondering if this was a discussion that was made before.
+Is there a reason not to ?
+should we use c++17 ? I'm not sure if it will have some impacts downstream ?
+(I know that if this is merged, it will have to be merged on staging, but I'm opening this PR to discuss the idea).
+@acairncross is the one who noticed it.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255844
+base-commit: 8cc83c5efe3ab0e8f7646fe6e27a1dfbea28eed0
