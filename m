@@ -1,15 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "mkenigs" <mkenigs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/testing: factor out VM functionality
-Date: Sun, 17 Sep 2023 17:28:20 +0000
-Message-ID: <139788.c1722525269@nixpkgs.nixlore.dev>
+Date: Mon, 18 Sep 2023 19:41:10 +0000
+Message-ID: <139788.c1724259483@nixpkgs.nixlore.dev>
 In-Reply-To: <139788@nixpkgs.nixlore.dev>
 References: <139788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139788#issuecomment-1722525269
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139788#issuecomment-1724259483
+X-GitHub-Login: mkenigs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd really like to see a version of this that really provides two different backends. Factoring out code without having a demonstrator for at least one other backend makes this all very hypothetical. We don't even have to merge it all in one step, but I'd really like to see it work first. Discussing code changes on a demonstrator is better.
+I'd be happy to fix merge conflicts. If we need to add another backend before merging that might take me a while. @minijackson is there a particular backend you're interested in? @danielfullmer I think you're also interested, is there a backend you have in mind or any existing work you have?
