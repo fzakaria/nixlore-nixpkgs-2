@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openraPackages.engines.playtest: init at 20230808
-Date: Mon, 18 Sep 2023 18:34:55 +0000
-Message-ID: <249479.c1724163485@nixpkgs.nixlore.dev>
-In-Reply-To: <249479@nixpkgs.nixlore.dev>
-References: <249479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.libpcap: init at 1.11.0b7
+Date: Mon, 18 Sep 2023 21:42:04 +0000
+Message-ID: <249532.r1632025089@nixpkgs.nixlore.dev>
+In-Reply-To: <249532@nixpkgs.nixlore.dev>
+References: <249532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249479#issuecomment-1724163485
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249532#pullrequestreview-1632025089
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1102
+Reviewed-by: wegank <wegank@users.noreply.github.com>
