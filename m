@@ -1,27 +1,15 @@
 From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.mrsqm: init at 0.0.4
-Date: Mon, 18 Sep 2023 07:37:59 +0000
-Message-ID: <255532.rc1328341779@nixpkgs.nixlore.dev>
-In-Reply-To: <255532.rc1328225747@nixpkgs.nixlore.dev>
-References: <255532@nixpkgs.nixlore.dev> <255532.rc1328225747@nixpkgs.nixlore.dev>
+Date: Mon, 18 Sep 2023 07:39:11 +0000
+Message-ID: <255532.c1722893762@nixpkgs.nixlore.dev>
+In-Reply-To: <255532@nixpkgs.nixlore.dev>
+References: <255532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255532#discussion_r1328341779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255532#issuecomment-1722893762
 X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mrsqm/default.nix b/pkgs/development/python-modules/mrsqm/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    numpy
-> +  ];
-> +
-> +  doCheck = false; # Package has no tests
-> +  pythonImportsCheck = [ "mrsqm" ];
-> +
-> +  meta = with lib; {
-> +    description = "MrSQM (Multiple Representations Sequence Miner) is a time series classifier.";
-
-fixed
+@GrahamcOfBorg build python310Packages.mrsqm python311Packages.mrsqm
