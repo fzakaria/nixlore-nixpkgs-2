@@ -1,44 +1,36 @@
-From: "Scott Worley" <scottworley@scottworley.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] htmldoc: 1.9.16 -> 1.9.17
-Date: Mon, 18 Sep 2023 18:36:18 +0000
-Message-ID: <255945.patch.dd4281be50ac@nixpkgs.nixlore.dev>
-In-Reply-To: <255945@nixpkgs.nixlore.dev>
-References: <255945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fluffychat: 1.13.0 -> 1.14.1
+Date: Mon, 18 Sep 2023 18:49:34 +0000
+Message-ID: <255946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255945/commits/dd4281be50acf3eff62f95e909aae76c6874af00
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255946
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/htmldoc/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/tools/typesetting/htmldoc/default.nix b/pkgs/tools/typesetting/htmldoc/default.nix
-index 911d3eba87e9..02a1a97010c5 100644
---- a/pkgs/tools/typesetting/htmldoc/default.nix
-+++ b/pkgs/tools/typesetting/htmldoc/default.nix
-@@ -1,17 +1,17 @@
--{ lib, stdenv, testers, fetchFromGitHub, zlib, libpng, libjpeg, SystemConfiguration, Foundation, pkg-config, htmldoc }:
-+{ lib, stdenv, testers, fetchFromGitHub, zlib, cups, libpng, libjpeg, SystemConfiguration, Foundation, pkg-config, htmldoc }:
- 
- stdenv.mkDerivation rec {
-   pname = "htmldoc";
--  version = "1.9.16";
-+  version = "1.9.17";
-   src = fetchFromGitHub {
-     owner = "michaelrsweet";
-     repo = "htmldoc";
-     rev = "v${version}";
--    sha256 = "117cj5sfzl18gan53ld8lxb0wycizcp9jcakcs3nsvnss99rw3a6";
-+    sha256 = "1qq45l1vxxa970cm0wjvgj0w88hd4vsisa85pf5i54yvfzf11sqw";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ zlib libpng libjpeg ]
-+  buildInputs = [ zlib cups libpng libjpeg ]
-     ++ lib.optionals stdenv.isDarwin [ Foundation SystemConfiguration ];
- 
-   # do not generate universal binary on Darwin
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255946
+base-commit: e21717896d4afbade366f5bb53b36af6214cdc9c
