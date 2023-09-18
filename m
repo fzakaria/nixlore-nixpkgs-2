@@ -1,45 +1,129 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pytensor: 2.11.3 -> 2.17.1
-Date: Mon, 18 Sep 2023 13:02:12 +0000
-Message-ID: <255882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pytensor: 2.11.3 -> 2.17.1
+Date: Mon, 18 Sep 2023 13:02:13 +0000
+Message-ID: <255882.patch.87e84b2c7fc0@nixpkgs.nixlore.dev>
+In-Reply-To: <255882@nixpkgs.nixlore.dev>
+References: <255882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255882/commits/87e84b2c7fc07815ee95972a92ce0c984f6d8903
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update `pytensor` to the latest version.
-Changelog: https://github.com/pymc-devs/pytensor/releases/tag/rel-2.17.0
-
-Note: the package does not build currently because tensorboard is broken.
-
-cc @bcdarwin
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255882
-base-commit: b84b384401e403d99ff999d63b4c52c2c0ce3667
+ .../python-modules/pytensor/default.nix       | 53 +++++++++++--------
+ 1 file changed, 32 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytensor/default.nix b/pkgs/development/python-modules/pytensor/default.nix
+index a3257131ac1a..ad48c11a5def 100644
+--- a/pkgs/development/python-modules/pytensor/default.nix
++++ b/pkgs/development/python-modules/pytensor/default.nix
+@@ -1,40 +1,51 @@
+-{ stdenv
+-, lib
++{ lib
+ , buildPythonPackage
+-, cons
++, fetchFromGitHub
+ , cython
++, versioneer
++, cons
+ , etuples
+-, fetchFromGitHub
+ , filelock
+-, jax
+-, jaxlib
+ , logical-unification
+ , minikanren
++, numpy
++, scipy
++, typing-extensions
++, jax
++, jaxlib
+ , numba
+ , numba-scipy
+-, numpy
++, pytest-mock
+ , pytestCheckHook
+ , pythonOlder
+-, scipy
+-, typing-extensions
++# Tensorflow is currently (2023/10/04) broken.
++# Thus, we don't provide this optional test dependency.
++# , tensorflow-probability
++, stdenv
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pytensor";
+-  version = "2.11.3";
+-  format = "setuptools";
++  version = "2.17.1";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "pymc-devs";
+-    repo = pname;
++    repo = "pytensor";
+     rev = "refs/tags/rel-${version}";
+-    hash = "sha256-4GDur8S19i8pZkywKHZUelmd2e0jZmC5HzF7o2esDl4=";
++    hash = "sha256-OG7ZvXJOTQzSpMoj94K9JwG6ZQRQSSp+k2slkK6BJ9I=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "versioneer[toml]==0.28" "versioneer[toml]"
++  '';
++
+   nativeBuildInputs = [
+     cython
++    versioneer
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -48,19 +59,18 @@ buildPythonPackage rec {
+     typing-extensions
+   ];
+ 
+-  checkInputs = [
++  nativeCheckInputs = [
+     jax
+     jaxlib
+     numba
+     numba-scipy
++    pytest-mock
+     pytestCheckHook
++    # Tensorflow is currently (2023/10/04) broken.
++    # Thus, we don't provide this optional test dependency.
++    # tensorflow-probability
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "--durations=50" ""
+-  '';
+-
+   preBuild = ''
+     export HOME=$(mktemp -d)
+   '';
+@@ -76,13 +86,14 @@ buildPythonPackage rec {
+     "test_logsumexp_benchmark"
+     "test_scan_multiple_output"
+     "test_vector_taps_benchmark"
++    # Temporarily disabled because of broken tensorflow-probability
++    "test_tfp_ops"
+   ];
+ 
+   disabledTestPaths = [
+     # Don't run the most compute-intense tests
+     "tests/scan/"
+     "tests/tensor/"
+-    "tests/sandbox/"
+     "tests/sparse/sandbox/"
+   ];
+ 
