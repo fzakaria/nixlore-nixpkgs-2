@@ -1,28 +1,42 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimix-cursor-theme: init at 2020-02-24
-Date: Mon, 18 Sep 2023 21:33:38 +0000
-Message-ID: <255963.rc1329307356@nixpkgs.nixlore.dev>
-In-Reply-To: <255963.rc1329278927@nixpkgs.nixlore.dev>
-References: <255963@nixpkgs.nixlore.dev> <255963.rc1329278927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] colorized-logs: init at 2.6
+Date: Mon, 18 Sep 2023 21:38:27 +0000
+Message-ID: <255975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255963#discussion_r1329307356
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255975
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/vimix-cursor-theme/default.nix b/pkgs/data/icons/vimix-cursor-theme/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    mkdir -p            $out/share/icons/Vimix-cursors{,-white}
-> +
-> +    cp -r dist/*        $out/share/icons/Vimix-cursors
-> +    cp -r dist-white/*  $out/share/icons/Vimix-cursors-white
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "An x-cursor theme inspired by Materia design and based on capitaine-cursors.";
+## Description of changes
 
-~~seems like a typo based on https://github.com/vinceliuice/vimix-gtk-themes#readme by the same creator~~ ah they mention materia as well, nvm
-either way, period at the end should be removed
+Packages `colorized-logs`, a set of tools for working with, well, colorized logs.
+
+Upstream does have some tests (<https://github.com/kilobyte/colorized-logs/tree/v2.6/tests>) but I don't know what the best way to hook them up to Nix would be.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/255975
+base-commit: 10f5e2ef0ec1a7e830aceb3ad16cd606a87addcb
