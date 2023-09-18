@@ -1,17 +1,19 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cntb: init at 1.4.6
-Date: Mon, 18 Sep 2023 19:16:18 +0000
-Message-ID: <255854.c1724226517@nixpkgs.nixlore.dev>
-In-Reply-To: <255854@nixpkgs.nixlore.dev>
-References: <255854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtgrpc: add patch for protobuf 23 support
+Date: Mon, 18 Sep 2023 19:25:16 +0000
+Message-ID: <255895.r1631817419@nixpkgs.nixlore.dev>
+In-Reply-To: <255895@nixpkgs.nixlore.dev>
+References: <255895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255854#issuecomment-1724226517
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255895#pullrequestreview-1631817419
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It makes definitely sense.
+Approved.
 
-But why now it still says "2 neutral checks"? If I click on those checks they are still referring to the previous failure even if I force pushed now. I can understand that probably there is a longer queue for `darwin` but shouldn't it say something like "queued" instead of referencing the old failed check?
+Saw this problem too when trying to build qt6.full
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
