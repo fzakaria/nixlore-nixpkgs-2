@@ -1,19 +1,17 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
-Date: Mon, 18 Sep 2023 11:11:34 +0000
-Message-ID: <254798.c1723197212@nixpkgs.nixlore.dev>
-In-Reply-To: <254798@nixpkgs.nixlore.dev>
-References: <254798@nixpkgs.nixlore.dev>
+Subject: Re: Please restore versioned ArangoDB package(s)
+Date: Mon, 18 Sep 2023 12:09:56 +0000
+Message-ID: <254866.c1723281207@nixpkgs.nixlore.dev>
+In-Reply-To: <254866@nixpkgs.nixlore.dev>
+References: <254866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1723197212
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254866#issuecomment-1723281207
+X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @delroth do you recommend moving FluffyChat from stable -> a git commit temporarily?
-> 
-> By the way, flutter itself seems to have a bad vendored version. Need to push out 3.13.4.
+@jsoo1 I created my own version at https://github.com/pvgoran/nixpkgs/commits/arango-versioned , please review and use these changes if you are OK with them.
 
-If cherry-picking the patch is an option it's probably less invasive, if upstream is planning a release in the next 2-3 days I think I wouldn't mind waiting too. If neither of these options apply (or if you don't mind bumping twice in rapid succession if upstream pushes a new release) going to an unstable version SGTM.
+The `updateScript` stuff gave me some doubts. The standard updaters (such as `gitUpdater`) update to a latest version, even if it's a next major or minor version. However, such update would make a versioned attribute like `arangodb_3_10` point to a wrong version (such as 3.11.x), and a maintainer would have to notice such change and make necessary corrections. The update script that I put together only updates within the given major.minor.* versions (for example, from 3.10.5.2 to 3.10.10). This way, a maintainer would need to monitor the upstream for new minor versions and add them (semi-)manually, but this doesn't sound that bad to me.
