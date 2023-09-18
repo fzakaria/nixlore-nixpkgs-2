@@ -1,27 +1,35 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outputcheck: init at 0.4.2
+Subject: [PATCH 4/4] perlPackages.ImageMagick: 7.1.0-0 -> 7.1.1-18
 Date: Mon, 18 Sep 2023 06:30:33 +0000
-Message-ID: <255738.rc1328289620@nixpkgs.nixlore.dev>
-In-Reply-To: <255738.patch.44f22143b7cb@nixpkgs.nixlore.dev>
-References: <255738@nixpkgs.nixlore.dev> <255738.patch.44f22143b7cb@nixpkgs.nixlore.dev>
+Message-ID: <255817.patch.30750a3fa42d@nixpkgs.nixlore.dev>
+In-Reply-To: <255817@nixpkgs.nixlore.dev>
+References: <255817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255738#discussion_r1328289620
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255817/commits/30750a3fa42d6e76490d4a8db6a95fd119c3cf99
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ou/outputcheck/package.nix b/pkgs/by-name/ou/outputcheck/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    hash = "sha256-QAlX+dmDKawnEzxtn9TToEmsA9jjzwO04l4bLM3fR/g=";
-> +  };
-> +
-> +  # Fix deprecated 'U' mode in python 3.11
-> +  # https://github.com/python/cpython/blob/3.11/Doc/library/functions.rst?plain=1#L1386
-> +  postPatch = ''
-> +    substituteInPlace OutputCheck/Driver.py \
-> +      --replace "argparse.FileType('rU')" "argparse.FileType('r')"
+---
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I'm not sure if upstream will respond, but how about submitting an issue or PR?
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index f960bf8bd59f..7366501121d6 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -19868,10 +19868,10 @@ with self; {
+   PerlMagick = ImageMagick; # added 2021-08-02
+   ImageMagick = buildPerlPackage rec {
+     pname = "Image-Magick";
+-    version = "7.1.0-0";
++    version = "7.1.1-18";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JC/JCRISTY/Image-Magick-${version}.tar.gz";
+-      hash = "sha256-+QyXXL4hRFd3xA0ZwXt/eQI9MGTvj6vPNIz4JlS8Fus=";
++      hash = "sha256-42mvGP4FkY/YfPOh/jRiUFWdDk+S2oB0Jfqv30AAlxw=";
+     };
+     buildInputs = [ pkgs.imagemagick ];
+     preConfigure =
