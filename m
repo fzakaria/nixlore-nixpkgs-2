@@ -1,40 +1,44 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] utm: 4.2.5 -> 4.3.5
-Date: Mon, 18 Sep 2023 12:00:33 +0000
-Message-ID: <255871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] utm: 4.2.5 -> 4.3.5
+Date: Mon, 18 Sep 2023 12:00:34 +0000
+Message-ID: <255871.patch.d368bcfc4bf9@nixpkgs.nixlore.dev>
+In-Reply-To: <255871@nixpkgs.nixlore.dev>
+References: <255871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255871/commits/d368bcfc4bf9c62252ddf9469b1b29cac5572234
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/utmapp/UTM/releases/tag/v4.3.5
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255871
-base-commit: 7209fa9d85db2fc8d21bc9aaaebf0eb61ef6735c
+ pkgs/os-specific/darwin/utm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/utm/default.nix b/pkgs/os-specific/darwin/utm/default.nix
+index 2a9879085b0c..d3aea9209727 100644
+--- a/pkgs/os-specific/darwin/utm/default.nix
++++ b/pkgs/os-specific/darwin/utm/default.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "utm";
+-  version = "4.2.5";
++  version = "4.3.5";
+ 
+   src = fetchurl {
+     url = "https://github.com/utmapp/UTM/releases/download/v${version}/UTM.dmg";
+-    hash = "sha256-T3TA+CwddNtUL80xASRCSczGA2LLTwPEA2+jnc9m6jY=";
++    hash = "sha256-aDIjf4TqhSIgYaJulI5FgXxlNiZ1qcNY+Typ7+S5Hc8=";
+   };
+ 
+   nativeBuildInputs = [ undmg makeWrapper ];
+@@ -62,6 +62,6 @@ stdenvNoCC.mkDerivation rec {
+     license = licenses.asl20;
+     platforms = platforms.darwin; # 11.3 is the minimum supported version as of UTM 4.
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    maintainers = with maintainers; [ rrbutani ];
++    maintainers = with maintainers; [ rrbutani wegank ];
+   };
+ }
