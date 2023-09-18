@@ -1,36 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outputcheck: init at 0.4.2
-Date: Mon, 18 Sep 2023 10:43:32 +0000
-Message-ID: <255738.rc1328540686@nixpkgs.nixlore.dev>
-In-Reply-To: <255738.patch.44f22143b7cb@nixpkgs.nixlore.dev>
-References: <255738@nixpkgs.nixlore.dev> <255738.patch.44f22143b7cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monkeysAudio: 10.20 -> 10.22
+Date: Mon, 18 Sep 2023 10:48:36 +0000
+Message-ID: <255712.merged.1695034116@nixpkgs.nixlore.dev>
+In-Reply-To: <255712@nixpkgs.nixlore.dev>
+References: <255712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255738#discussion_r1328540686
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255712
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ou/outputcheck/package.nix b/pkgs/by-name/ou/outputcheck/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    echo ${version} > RELEASE-VERSION
-> +  '';
-> +
-> +  nativeCheckInputs = [ lit ];
-> +
-> +  checkPhase = ''
-> +    lit tests/
-> +  '';
-
-nit
-```suggestion
-  checkPhase = ''
-    runHook preCheck
-  
-    lit tests/
-  
-    runHook postCheck
-  '';
-```
+Merged into master as e8ba3656f9d88640a645d879d37e34dde2b36248.
