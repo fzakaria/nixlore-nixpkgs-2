@@ -1,12 +1,12 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/3]_betterbird:_102.12.0-bb37_=E2=86=92_102.14.0-bb39?=
-Date: Mon, 18 Sep 2023 22:29:43 +0000
-Message-ID: <255981.patch.7c431df7cc3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] betterbird: 102.14.0-bb39 -> 102.15.0-bb40
+Date: Mon, 18 Sep 2023 22:29:44 +0000
+Message-ID: <255981.patch.9f9421015ced@nixpkgs.nixlore.dev>
 In-Reply-To: <255981@nixpkgs.nixlore.dev>
 References: <255981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255981/commits/7c431df7cc3dcfa57963eacdc9b24fbc4de6390e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255981/commits/9f9421015cedc0c3d1d3adb2d0dac1eef68eb94b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,22 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/mailreaders/betterbird/default.nix b/pkgs/applications/networking/mailreaders/betterbird/default.nix
-index d08bd5dfcc4a..9c63f3f37cad 100644
+index 9c63f3f37cad..e3810dc80617 100644
 --- a/pkgs/applications/networking/mailreaders/betterbird/default.nix
 +++ b/pkgs/applications/networking/mailreaders/betterbird/default.nix
 @@ -12,13 +12,13 @@
  let
    thunderbird-unwrapped = thunderbirdPackages.thunderbird-102;
  
--  version = "102.12.0";
-+  version = "102.14.0";
+-  version = "102.14.0";
++  version = "102.15.0";
    majVer = lib.versions.major version;
  
    betterbird-patches = fetchFromGitHub {
      owner = "Betterbird";
      repo = "thunderbird-patches";
--    rev = "${version}-bb37";
-+    rev = "${version}-bb39";
+-    rev = "${version}-bb39";
++    rev = "${version}-bb40";
      postFetch = ''
        echo "Retrieving external patches"
  
@@ -40,8 +40,8 @@ index d08bd5dfcc4a..9c63f3f37cad 100644
        . ./external.sh
        rm external.sh
      '';
--    sha256 = "sha256-LH0dgWqariutfaOCPIUZrHzZ8oCbZF1VaaKQIQS4aL8=";
-+    hash = "sha256-O9nGlJs3OziQLbdbdt3eFRHvk1A9cdEsbKDtsZrnY5Q=";
+-    hash = "sha256-O9nGlJs3OziQLbdbdt3eFRHvk1A9cdEsbKDtsZrnY5Q=";
++    hash = "sha256-7/JEcP76rp0hSSxzlIlHqkcxTSEJQswFhCoOLYntQ5I=";
    };
  in ((buildMozillaMach {
    pname = "betterbird";
@@ -49,8 +49,8 @@ index d08bd5dfcc4a..9c63f3f37cad 100644
    src = fetchurl {
      # https://download.cdn.mozilla.net/pub/thunderbird/releases/
      url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--    sha512 = "303787a8f22a204e48784d54320d5f4adaeeeedbe4c2294cd26ad75792272ffc9453be7f0ab1434214b61a2cc46982c23c4fd447c4d80d588df4a7800225ddee";
-+    sha512 = "4ae3f216833aec55421f827d55bc1b5fc2f0ad4fefecb27724a5be3318c351df24d30a4897b924e733ed2e3995be284b6d135049d46001143fb1c961fefc1830";
+-    sha512 = "4ae3f216833aec55421f827d55bc1b5fc2f0ad4fefecb27724a5be3318c351df24d30a4897b924e733ed2e3995be284b6d135049d46001143fb1c961fefc1830";
++    sha512 = "11d4c77049c532753c9b693d69ab9a0bcd0eb13d49f87a511ad8ba680b70041ac6f64c5f9cd5dd44246d46e7695d9bd51146b1fe62b0b7c9fbc862eb53d5cfda";
    };
  
    extraPostPatch = thunderbird-unwrapped.extraPostPatch or "" + /* bash */ ''
