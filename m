@@ -1,24 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: add version tests
-Date: Mon, 18 Sep 2023 18:23:07 +0000
-Message-ID: <255781.rc1329122343@nixpkgs.nixlore.dev>
-In-Reply-To: <255781.rc1329114806@nixpkgs.nixlore.dev>
-References: <255781@nixpkgs.nixlore.dev> <255781.rc1329114806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cntb: init at 1.4.6
+Date: Mon, 18 Sep 2023 19:09:21 +0000
+Message-ID: <255854.c1724216230@nixpkgs.nixlore.dev>
+In-Reply-To: <255854@nixpkgs.nixlore.dev>
+References: <255854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255781#discussion_r1329122343
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255854#issuecomment-1724216230
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/lazydocker/default.nix b/pkgs/tools/misc/lazydocker/default.nix
-> @@ -21,6 +21,11 @@ buildGoModule rec {
->  
->    ldflags = [ "-s" "-w" "-X main.version=${version}" ];
->  
-> +  passthru.tests.version = testers.testVersion {
-> +    package = lazydocker;
-> +    version = "Version: ${version}";
+Ofborg usually does a quick syntax check before running the code. If it founds syntax errors (e.g. mismatched parens) it emits red marks.
 
-Yes, it searches full words that matches `version`
+The grey marks occur at "runtime", in which the code truly runs: fetch source code, patch, compilation, installation...
+
+Nix the language does not control this, it just delegates it to the inferior OS.
