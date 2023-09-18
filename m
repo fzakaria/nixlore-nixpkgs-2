@@ -1,23 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] treewide: use finalAttrs in all packages I maintain
-Date: Mon, 18 Sep 2023 18:15:50 +0000
-Message-ID: <255902.rc1329113243@nixpkgs.nixlore.dev>
-In-Reply-To: <255902.patch.a0913132c49d@nixpkgs.nixlore.dev>
-References: <255902@nixpkgs.nixlore.dev> <255902.patch.a0913132c49d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.azure-storage-queue: 12.6.0 -> 12.7.1
+Date: Mon, 18 Sep 2023 18:16:04 +0000
+Message-ID: <255922.merged.1695060964@nixpkgs.nixlore.dev>
+In-Reply-To: <255922@nixpkgs.nixlore.dev>
+References: <255922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255902#discussion_r1329113243
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255922
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/octave/default.nix b/pkgs/development/interpreters/octave/default.nix
-> @@ -105,18 +102,16 @@ let
->      inherit lib stdenv fetchurl newScope;
->      octave = self;
->    };
-> -
->    wrapOctave = callPackage ./wrap-octave.nix {
-
-Eval fails because self is used here.
+Merged into master as 8f918dff11807866539a72f60d8d9262374403e2.
