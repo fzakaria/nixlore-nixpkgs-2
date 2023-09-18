@@ -1,27 +1,21 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2023-08-18
-Date: Fri, 15 Sep 2023 20:01:36 +0000
-Message-ID: <249861.rc1327729928@nixpkgs.nixlore.dev>
-In-Reply-To: <249861.rc1297903625@nixpkgs.nixlore.dev>
-References: <249861@nixpkgs.nixlore.dev> <249861.rc1297903625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: 2.39.1 -> 2.39.2
+Date: Mon, 18 Sep 2023 19:18:10 +0000
+Message-ID: <249924.c1724229021@nixpkgs.nixlore.dev>
+In-Reply-To: <249924@nixpkgs.nixlore.dev>
+References: <249924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249861#discussion_r1327729928
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249924#issuecomment-1724229021
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-> @@ -29,9 +29,9 @@ let
->        # AMD P-state driver
->        X86_AMD_PSTATE = lib.mkOverride 60 yes;
->  
-> -      # Google's BBRv2 TCP congestion Control
-> -      TCP_CONG_BBR2 = yes;
-> -      DEFAULT_BBR2 = yes;
-> +      # Google's BBRv3 TCP congestion Control
+I've bisected a segmentation fault in `update-desktop-database` to this commit. 
 
-Sorry for the late reply but yes, I will take a look this weekend @Kranzes.
+`system-path> /build/.attr-0l2nkwhif96f51f4amnlf414lhl4rv9vh8iffyp431v6s28gsr90: line 22:    31 Segmentation fault      (core dumped) /nix/store/723nhfsks9yhm1dig5pbldjivglnnj1m-desktop-file-utils-0.26/bin/update-desktop-database $out/share/applications`
 
-@xanmod could you tell us whether there is some base config that you build upon so that we can gather the set of xanmod-specific config flags? Diffing our config against xanmod contains a lot of noise from things we just do differently in the regular kernel options.
+triggering it seems as simple as adding helix to environment.systemPackages (or any other package that has a desktop application file, such as `fish`)
+
+edit: opened linked issue
