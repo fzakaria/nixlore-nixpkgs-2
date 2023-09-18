@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup-hooks/strip: add stripExclude
-Date: Mon, 04 Sep 2023 21:37:17 +0000
-Message-ID: <218783.merged.1693863437@nixpkgs.nixlore.dev>
-In-Reply-To: <218783@nixpkgs.nixlore.dev>
-References: <218783@nixpkgs.nixlore.dev>
+Subject: Re: buildRustCrate + strip produces invalid rlib on Darwin
+Date: Mon, 18 Sep 2023 14:10:54 +0000
+Message-ID: <218712.c1723507724@nixpkgs.nixlore.dev>
+In-Reply-To: <218712@nixpkgs.nixlore.dev>
+References: <218712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218783
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/218712#issuecomment-1723507724
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 31c9deb4f72b5cf63af4f60a700816e2c293ce8d.
+Created a PR to (finally) fix this https://github.com/NixOS/nixpkgs/pull/255900
