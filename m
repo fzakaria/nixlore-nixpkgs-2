@@ -1,69 +1,54 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/39] libsForQt5.pulseaudio-qt: use finalAttrs in mkDerivation; reformat
-Date: Mon, 18 Sep 2023 14:13:11 +0000
-Message-ID: <255902.patch.687791e98811@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/39] qrupdate: use finalAttrs in mkDerivation; reformat
+Date: Mon, 18 Sep 2023 14:13:12 +0000
+Message-ID: <255902.patch.e176f329eeb2@nixpkgs.nixlore.dev>
 In-Reply-To: <255902@nixpkgs.nixlore.dev>
 References: <255902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255902/commits/687791e9881197809722eab1d663211b839547ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255902/commits/e176f329eeb2e1ae98c1d2a822017440fc21b513
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/pulseaudio-qt/default.nix       | 22 ++++++++++---------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/qrupdate/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/pulseaudio-qt/default.nix b/pkgs/development/libraries/pulseaudio-qt/default.nix
-index c1ba89f05842..9605b5875ec3 100644
---- a/pkgs/development/libraries/pulseaudio-qt/default.nix
-+++ b/pkgs/development/libraries/pulseaudio-qt/default.nix
-@@ -1,29 +1,31 @@
--{ mkDerivation
-+{ stdenv
+diff --git a/pkgs/development/libraries/qrupdate/default.nix b/pkgs/development/libraries/qrupdate/default.nix
+index bc4263928078..12531286d33d 100644
+--- a/pkgs/development/libraries/qrupdate/default.nix
++++ b/pkgs/development/libraries/qrupdate/default.nix
+@@ -1,21 +1,21 @@
+ { stdenv
  , lib
- , fetchurl
+ , fetchFromGitHub
+-, gfortran
+-, blas
  , cmake
--, extra-cmake-modules
- , pkg-config
-+, extra-cmake-modules
-+, wrapQtAppsHook
- , pulseaudio
+ , lapack
+ , which
++, gfortran
++, blas
  }:
  
--mkDerivation rec {
+-stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "pulseaudio-qt";
-   version = "1.3.0";
+   pname = "qrupdate";
+   version = "1.1.5";
  
-   src = fetchurl {
--    url = "mirror://kde/stable/${pname}/${pname}-${lib.versions.majorMinor version}.tar.xz";
-+    url = "mirror://kde/stable/${finalAttrs.pname}/${finalAttrs.pname}-${lib.versions.majorMinor finalAttrs.version}.tar.xz";
-     sha256 = "1i4yb0v1mmhih8c2i61hybg6q60qys3pc5wbjb7a0vwl1mihgsxw";
+   src = fetchFromGitHub {
+     owner = "mpimd-csc";
+     repo = "qrupdate-ng";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-dHxLPrN00wwozagY2JyfZkD3sKUD2+BcnbjNgZepzFg=";
    };
  
--  buildInputs = [
--    pulseaudio
--  ];
--
-   nativeBuildInputs = [
--    pkg-config
-     cmake
-+    pkg-config
-     extra-cmake-modules
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    pulseaudio
-   ];
- 
-   meta = with lib; {
-@@ -32,4 +34,4 @@ mkDerivation rec {
-     license     = with licenses; [ lgpl2 ];
+@@ -49,4 +49,4 @@ stdenv.mkDerivation rec {
      maintainers = with maintainers; [ doronbehar ];
+     platforms = platforms.unix;
    };
 -}
 +})
