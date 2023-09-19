@@ -1,17 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-hypervisor: disable vmm tests
-Date: Tue, 19 Sep 2023 14:33:36 +0000
-Message-ID: <256054.r1633462460@nixpkgs.nixlore.dev>
-In-Reply-To: <256054@nixpkgs.nixlore.dev>
-References: <256054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter: 3.13.0 -> 3.13.4
+Date: Tue, 19 Sep 2023 14:42:43 +0000
+Message-ID: <255944.c1725785244@nixpkgs.nixlore.dev>
+In-Reply-To: <255944@nixpkgs.nixlore.dev>
+References: <255944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256054#pullrequestreview-1633462460
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255944#issuecomment-1725785244
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+@ofborg build flutter
