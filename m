@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-ninja: init at 0.22.2
-Date: Tue, 19 Sep 2023 14:14:51 +0000
-Message-ID: <255088.merged.1695132891@nixpkgs.nixlore.dev>
-In-Reply-To: <255088@nixpkgs.nixlore.dev>
-References: <255088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] buildMavenPackage: add offline build feature flag
+Date: Tue, 19 Sep 2023 14:22:40 +0000
+Message-ID: <255243.c1725708560@nixpkgs.nixlore.dev>
+In-Reply-To: <255243@nixpkgs.nixlore.dev>
+References: <255243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255088
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255243#issuecomment-1725708560
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b5ab8341e33322e5b66fb46ce23d724050f6606.
+@wegank @figsoda Now that I think about it: It would probably make even more sense to refactor the `mvn depedencies:go-offline` command into a fetcher analogously to the [fetchCargoTarball](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/rust.section.md#vendoring-of-dependencies-vendoring-of-dependencies) fetcher.
+
+Edit: I quickly drew up a pull request with that idea here https://github.com/NixOS/nixpkgs/pull/256176 so you can better understand what I mean.
