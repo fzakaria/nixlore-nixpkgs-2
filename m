@@ -1,15 +1,17 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rio: 0.0.18 -> 0.0.19
-Date: Tue, 19 Sep 2023 16:34:25 +0000
-Message-ID: <256123.c1726048580@nixpkgs.nixlore.dev>
-In-Reply-To: <256123@nixpkgs.nixlore.dev>
-References: <256123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] MATE updates 2023-09-19
+Date: Tue, 19 Sep 2023 16:42:31 +0000
+Message-ID: <256109.r1633754358@nixpkgs.nixlore.dev>
+In-Reply-To: <256109@nixpkgs.nixlore.dev>
+References: <256109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256123#issuecomment-1726048580
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256109#pullrequestreview-1633754358
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@colemickens indeed. Dropped the `-t` option. Seems good now.
+Approved.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
