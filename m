@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
-Date: Sun, 10 Sep 2023 14:04:28 +0000
-Message-ID: <108063.c1712823477@nixpkgs.nixlore.dev>
-In-Reply-To: <108063@nixpkgs.nixlore.dev>
-References: <108063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rkvm: init at ...
+Date: Tue, 19 Sep 2023 17:45:26 +0000
+Message-ID: <108288.c1726213495@nixpkgs.nixlore.dev>
+In-Reply-To: <108288@nixpkgs.nixlore.dev>
+References: <108288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#issuecomment-1712823477
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108288#issuecomment-1726213495
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+I'm abandoning this. I'm happy doing everything from a single machine nowadays. If someone else wants to pick, please see @peterhoeg's comment, since I'll probably prune this branch soon.
