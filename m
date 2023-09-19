@@ -1,36 +1,41 @@
-From: "sielicki" <sielicki@users.noreply.github.com>
+From: "Nicholas Sielicki" <nix@opensource.nslick.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxPackages.ena: bump 2.8.9 -> 2.9.1, set priority.
-Date: Tue, 19 Sep 2023 00:58:04 +0000
-Message-ID: <255995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages.ena: shadow in-tree install dir, set priority
+Date: Tue, 19 Sep 2023 00:58:05 +0000
+Message-ID: <255995.patch.3d7e1e82f93f@nixpkgs.nixlore.dev>
+In-Reply-To: <255995@nixpkgs.nixlore.dev>
+References: <255995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255995/commits/3d7e1e82f93fd356fa392855b5d692c7da285c47
 X-GitHub-Login: sielicki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+ensure that the out-of-tree/backport module (this drv) takes
+precedence over the ko that is potentially included in
+linuxPackages_*.kernel
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/255995
-base-commit: 28c306a5ce8910b9ed688d672d7224131ea34f94
+ pkgs/os-specific/linux/ena/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/ena/default.nix b/pkgs/os-specific/linux/ena/default.nix
+index b6ed869a71f5..cbb78cf8cfc3 100644
+--- a/pkgs/os-specific/linux/ena/default.nix
++++ b/pkgs/os-specific/linux/ena/default.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
+     $STRIP -S ena.ko
+-    dest=$out/lib/modules/${kernel.modDirVersion}/misc
++    dest=$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/ethernet/amazon/ena/
+     mkdir -p $dest
+     cp ena.ko $dest/
+     xz $dest/ena.ko
+@@ -43,5 +43,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2Only;
+     maintainers = with maintainers; [ eelco sielicki ];
+     platforms = platforms.linux;
++    priority = -1;
+   };
+ }
