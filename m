@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.batteries:_3.6.0_=E2=86=92_3.7.1?=
-Date: Tue, 19 Sep 2023 15:05:14 +0000
-Message-ID: <255822.merged.1695135914@nixpkgs.nixlore.dev>
-In-Reply-To: <255822@nixpkgs.nixlore.dev>
-References: <255822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.svg2tikz: 1.2.0 -> 2.1.0
+Date: Tue, 19 Sep 2023 15:31:26 +0000
+Message-ID: <255597.merged.1695137486@nixpkgs.nixlore.dev>
+In-Reply-To: <255597@nixpkgs.nixlore.dev>
+References: <255597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255822
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255597
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5164552aa4b8d4125673dd1673250088a3f0f0f0.
+Merged into master as bc142d260ad2f05e2a5e655cff6f0500ce4c66d9.
