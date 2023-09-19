@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "moonshxne" <moonshxne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch: add descriptive messages when marked broken
-Date: Mon, 18 Sep 2023 23:35:18 +0000
-Message-ID: <255904.merged.1695080118@nixpkgs.nixlore.dev>
-In-Reply-To: <255904@nixpkgs.nixlore.dev>
-References: <255904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commit-mono: 1.136 -> 1.138
+Date: Tue, 19 Sep 2023 00:04:51 +0000
+Message-ID: <255672.c1724642806@nixpkgs.nixlore.dev>
+In-Reply-To: <255672@nixpkgs.nixlore.dev>
+References: <255672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255904
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255672#issuecomment-1724642806
+X-GitHub-Login: moonshxne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ed41137b76534003507b55dfe214ae56c30e021.
+@yoav-lavi A reminder to please review this commit? Looking forward to using the latest Commit Mono from `nixpkgs`!
