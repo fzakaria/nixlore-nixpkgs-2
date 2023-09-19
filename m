@@ -1,20 +1,25 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mautrix-facebook:_unstable_=E2=86=92_0.5.1?=
-Date: Tue, 19 Sep 2023 23:16:33 +0000
-Message-ID: <256201.c1726669004@nixpkgs.nixlore.dev>
-In-Reply-To: <256201@nixpkgs.nixlore.dev>
-References: <256201@nixpkgs.nixlore.dev>
+Subject: Package request: neondb
+Date: Tue, 19 Sep 2023 23:45:10 +0000
+Message-ID: <256202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256201#issuecomment-1726669004
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256202
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 256201` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  2 packages built:
+Neon is a serverless open-source alternative to AWS Aurora Postgres. It separates storage and compute and substitutes the PostgreSQL storage layer by redistributing data across a cluster of nodes.
 
-- mautrix-facebook
-- mautrix-facebook.dist
+**Metadata**
+
+* homepage URL: https://neon.tech/
+* source URL: https://github.com/neondatabase/neon
+* license: [Apache Standard License 2.0](https://github.com/neondatabase/neon/blob/main/LICENSE) (asl20)
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/256202
