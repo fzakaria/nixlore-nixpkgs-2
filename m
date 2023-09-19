@@ -1,15 +1,19 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpsprune: add media type associations
-Date: Mon, 18 Sep 2023 22:28:27 +0000
-Message-ID: <255172.c1724548008@nixpkgs.nixlore.dev>
-In-Reply-To: <255172@nixpkgs.nixlore.dev>
-References: <255172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreboot-toolchain: Unpin gnat
+Date: Tue, 19 Sep 2023 02:37:03 +0000
+Message-ID: <255352.r1632313843@nixpkgs.nixlore.dev>
+In-Reply-To: <255352@nixpkgs.nixlore.dev>
+References: <255352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255172#issuecomment-1724548008
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255352#pullrequestreview-1632313843
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thanks!
+Approved.
+
+Yeah, at the moment there is no need to pin it to version 11. Thanks, looks good to me.
+
+Reviewed-by: felixsinger <felixsinger@users.noreply.github.com>
