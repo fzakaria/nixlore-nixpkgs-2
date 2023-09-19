@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mysql_jdbc: 8.0.33 -> 8.1.0
-Date: Tue, 19 Sep 2023 07:22:41 +0000
-Message-ID: <256047.patch.c30f7457af2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mysql_jdbc: update homepage
+Date: Tue, 19 Sep 2023 07:22:42 +0000
+Message-ID: <256047.patch.a47bd714b20b@nixpkgs.nixlore.dev>
 In-Reply-To: <256047@nixpkgs.nixlore.dev>
 References: <256047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256047/commits/c30f7457af2c08cb99a2e2e7ab6a269a76a8b3b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256047/commits/a47bd714b20bcff84159dfbdbd327a158ae9b6e9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/mysql/jdbc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/sql/mysql/jdbc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/sql/mysql/jdbc/default.nix b/pkgs/servers/sql/mysql/jdbc/default.nix
-index e1082480efb6..e2905995f1f1 100644
+index e2905995f1f1..69a7893ed7c2 100644
 --- a/pkgs/servers/sql/mysql/jdbc/default.nix
 +++ b/pkgs/servers/sql/mysql/jdbc/default.nix
-@@ -2,11 +2,11 @@
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "mysql-connector-java";
--  version = "8.0.33";
-+  version = "8.1.0";
- 
-   src = fetchurl {
-     url = "https://dev.mysql.com/get/Downloads/Connector-J/mysql-connector-j-${version}.zip";
--    sha256 = "sha256-k3jft7sM2xrc88mdhltxtm+SZcRAn6B4EvglMyJyX4Y=";
-+    sha256 = "sha256-xFYvNbb5cj6xrMHAnTzGLC8v5fxqRcmZhf4haK3wtUk=";
-   };
- 
-   installPhase = ''
+   meta = with lib; {
+     description = "MySQL Connector/J";
+-    homepage = "https://dev.mysql.com/doc/connector-j/8.0/en/";
++    homepage = "https://dev.mysql.com/doc/connector-j/8.1/en/";
+     maintainers = with maintainers; [ ];
+     platforms = platforms.unix;
+     license = licenses.gpl2;
