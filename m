@@ -1,19 +1,27 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graph-cli: fix runtime crash, 0.1.18 -> 0.1.19
-Date: Thu, 14 Sep 2023 13:39:57 +0000
-Message-ID: <218533.r1626920275@nixpkgs.nixlore.dev>
-In-Reply-To: <218533@nixpkgs.nixlore.dev>
-References: <218533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add boot.initrd.unl0kr
+Date: Tue, 19 Sep 2023 00:45:28 +0000
+Message-ID: <218441.rc1329424495@nixpkgs.nixlore.dev>
+In-Reply-To: <218441.patch.69e24a579c9a@nixpkgs.nixlore.dev>
+References: <218441@nixpkgs.nixlore.dev> <218441.patch.69e24a579c9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218533#pullrequestreview-1626920275
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218441#discussion_r1329424495
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/system/boot/unl0kr.nix b/nixos/modules/system/boot/unl0kr.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +        assertion = cfg.enable -> config.boot.initrd.systemd.enable;
+> +        message = "boot.initrd.unl0kr is only supported with boot.initrd.systemd.";
+> +      }
+> +    ];
+> +    boot.initrd.availableKernelModules = [
+> +      "evdev" # for entering pw
+> +      "bochs"
+> +    ];
 
-Changes LGTM and they do indeed resolve the issue
-
-Reviewed-by: kilianar <kilianar@users.noreply.github.com>
+Are these hardware-specific?
