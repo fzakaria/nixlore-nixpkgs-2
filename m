@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dumpasn1: init at 20230207.0.0
-Date: Sun, 17 Sep 2023 15:44:11 +0000
-Message-ID: <248522.c1722504688@nixpkgs.nixlore.dev>
-In-Reply-To: <248522@nixpkgs.nixlore.dev>
-References: <248522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/amd.sev: add `hardware.cpu.amd.sevGuest` option
+Date: Tue, 19 Sep 2023 08:54:58 +0000
+Message-ID: <248372.c1725092902@nixpkgs.nixlore.dev>
+In-Reply-To: <248372@nixpkgs.nixlore.dev>
+References: <248372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248522#issuecomment-1722504688
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248372#issuecomment-1725092902
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm open for changing the versioning, but I think it should still reflect the version of the config in a way. My mirror also [tags code/config versions individually](https://github.com/katexochen/dumpasn1/tags) to preserve this information.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2674
