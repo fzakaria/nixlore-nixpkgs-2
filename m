@@ -1,15 +1,24 @@
-From: "TomMD" <TomMD@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `pkgsCross.gnu64.bash` fails to build on `x86_64-linux`
-Date: Mon, 18 Sep 2023 21:23:13 +0000
-Message-ID: <243164.c1724474035@nixpkgs.nixlore.dev>
-In-Reply-To: <243164@nixpkgs.nixlore.dev>
-References: <243164@nixpkgs.nixlore.dev>
+Subject: Re: ```flutter build ios``` fails
+Date: Tue, 19 Sep 2023 20:30:37 +0000
+Message-ID: <243448.c1726425247@nixpkgs.nixlore.dev>
+In-Reply-To: <243448@nixpkgs.nixlore.dev>
+References: <243448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243164#issuecomment-1724474035
-X-GitHub-Login: TomMD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243448#issuecomment-1726425247
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This particular issue might be fixed by https://github.com/NixOS/nixpkgs/pull/238154. Regardless, it is not a problem with latest nixpkgs.
+Seeing this on aarch64-darwin trying to build <https://github.com/CCExtractor/taskwarrior-flutter>
+
+No luck manually setting the build cache:
+```bash
+export FLUTTER_CACHE_DIR=$(nix build --print-out-paths --no-link ~/git/nixpkgs#flutter)/bin/cache
+```
+When I run `flutter build ios` (or `pod install` directly), I still get:
+```
+/nix/store/g027qas0q79r3ha8hyrh2ml7d4acij1p-flutter-3.13.0-unwrapped/bin/cache/artifacts/engine/ios/Flutter.xcframework must exist. If you're running pod install manually, make sure "flutter precache --ios" is executed first
+```
