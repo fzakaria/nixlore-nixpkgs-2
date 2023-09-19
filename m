@@ -1,42 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.pyvista: add changelog to meta
-Date: Tue, 19 Sep 2023 22:11:55 +0000
-Message-ID: <256193.patch.55b5a919d318@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.pyvista: disabled unsupported Python releases
+Date: Tue, 19 Sep 2023 22:11:56 +0000
+Message-ID: <256193.patch.679bc9c9a536@nixpkgs.nixlore.dev>
 In-Reply-To: <256193@nixpkgs.nixlore.dev>
 References: <256193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256193/commits/55b5a919d3180d641098123ac0ee2246f25a2138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256193/commits/679bc9c9a5360036343f90dcb771d4127a8f2f39
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyvista/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyvista/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/python-modules/pyvista/default.nix b/pkgs/development/python-modules/pyvista/default.nix
-index 7904dcc5dc34..0da9d8c91f17 100644
+index 0da9d8c91f17..d6c4ac175127 100644
 --- a/pkgs/development/python-modules/pyvista/default.nix
 +++ b/pkgs/development/python-modules/pyvista/default.nix
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+@@ -6,6 +6,7 @@
+ , numpy
+ , pillow
+ , pooch
++, pythonOlder
+ , scooby
+ , vtk
+ }:
+@@ -15,6 +16,8 @@ buildPythonPackage rec {
+   version = "0.42.2";
+   format = "setuptools";
+ 
++  disabled = pythonOlder "3.8";
++
    src = fetchFromGitHub {
      owner = pname;
      repo = pname;
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-i+09vjp6m9CSEbWcvj2TCnOb408xw5Gli1en6FTYZH4=";
-   };
- 
-@@ -40,8 +40,9 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
--    homepage = "https://pyvista.org";
-     description = "Easier Pythonic interface to VTK";
-+    homepage = "https://pyvista.org";
-+    changelog = "https://github.com/pyvista/pyvista/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ wegank ];
-   };
