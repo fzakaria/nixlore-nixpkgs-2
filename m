@@ -1,15 +1,15 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter: 3.13.0 -> 3.13.4
-Date: Tue, 19 Sep 2023 04:28:46 +0000
-Message-ID: <255944.c1724814595@nixpkgs.nixlore.dev>
-In-Reply-To: <255944@nixpkgs.nixlore.dev>
-References: <255944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nsjail: run newuidmap/newgidmap from PATH
+Date: Tue, 19 Sep 2023 04:29:52 +0000
+Message-ID: <255988.c1724815281@nixpkgs.nixlore.dev>
+In-Reply-To: <255988@nixpkgs.nixlore.dev>
+References: <255988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255944#issuecomment-1724814595
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255988#issuecomment-1724815281
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build fluffychat firmware-updater
+Also, the PATH version allows to specify «root can use uidmaps but non-root cannot», as it works now.
