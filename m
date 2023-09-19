@@ -1,41 +1,51 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pipewire: disable socket activation by default
-Date: Tue, 19 Sep 2023 13:07:31 +0000
-Message-ID: <256110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pipewire: disable socket activation by default
+Date: Tue, 19 Sep 2023 13:07:32 +0000
+Message-ID: <256110.patch.8946084c47c3@nixpkgs.nixlore.dev>
+In-Reply-To: <256110@nixpkgs.nixlore.dev>
+References: <256110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256110/commits/8946084c47c3269a112b788b4d047362330758cd
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 In order to successfully connect bluetooth audio devices, pipewire must be running already which it might not when socketActivation is enabled.
 -> disabling socketActivation is a better default as it provides the more stable user experience
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256110
-base-commit: d0120f0ed63ecbb71817388f174040855800e139
+ nixos/doc/manual/release-notes/rl-2311.section.md     | 2 ++
+ nixos/modules/services/desktops/pipewire/pipewire.nix | 3 ++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 58d98b0f0ca4..cf03ad68f280 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -284,6 +284,8 @@ The module update takes care of the new config syntax and the data itself (user
+ 
+ - New `boot.bcache.enable` (default enabled) allows completely removing `bcache` mount support.
+ 
++- `services.pipewire.socketActivation` is now disabled by default, as some bluetooth audio devices had trouble connecting if the service is not already running.
++
+ ## Nixpkgs internals {#sec-release-23.11-nixpkgs-internals}
+ 
+ - The use of `sourceRoot = "source";`, `sourceRoot = "source/subdir";`, and similar lines in package derivations using the default `unpackPhase` is deprecated as it requires `unpackPhase` to always produce a directory named "source". Use `sourceRoot = src.name`, `sourceRoot = "${src.name}/subdir";`, or `setSourceRoot = "sourceRoot=$(echo */subdir)";` or similar instead.
+diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
+index ae695baf42c6..46749ca5de20 100644
+--- a/nixos/modules/services/desktops/pipewire/pipewire.nix
++++ b/nixos/modules/services/desktops/pipewire/pipewire.nix
+@@ -35,10 +35,11 @@ in {
+       };
+ 
+       socketActivation = mkOption {
+-        default = true;
++        default = false;
+         type = types.bool;
+         description = lib.mdDoc ''
+           Automatically run pipewire when connections are made to the pipewire socket.
++          Enabling this option may introduce connection issues with bluetooth audio devices.
+         '';
+       };
+ 
