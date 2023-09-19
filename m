@@ -1,40 +1,86 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "Samuel Tardieu" <sam@rfc1149.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] android-tools: 34.0.1 -> 34.0.4
-Date: Tue, 19 Sep 2023 11:51:01 +0000
-Message-ID: <256092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] android-tools: 34.0.1 -> 34.0.4
+Date: Tue, 19 Sep 2023 11:51:02 +0000
+Message-ID: <256092.patch.48ed94664e9f@nixpkgs.nixlore.dev>
+In-Reply-To: <256092@nixpkgs.nixlore.dev>
+References: <256092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256092/commits/48ed94664e9f8307e569a44ab3bd8e569b493bd6
 X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The patch for linking with private `abseil-cpp` has been removed because
+it is present in the upstream version already.
 
-[Diff 34.0.1 -> 34.0.4](https://github.com/nmeum/android-tools/compare/34.0.1...34.0.4)
+`ninja` has been added to the dependencies as building with `cmake`+`ninja`
+is faster than with `cmake`+`make`.
 
-## Things done
+The `-mod=vendor` go flag has been removed as the vendored version of
+`boringssl` cannot be built as-is:
 
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+```
+go: inconsistent vendoring in /build/android-tools-34.0.4/vendor/boringssl:
+        golang.org/x/crypto@v0.6.0: is explicitly required in go.mod,
+          but not marked as explicit in vendor/modules.txt
+        golang.org/x/net@v0.7.0: is explicitly required in go.mod,
+          but not marked as explicit in vendor/modules.txt
+        golang.org/x/sys@v0.5.0: is explicitly required in go.mod,
+          but not marked as explicit in vendor/modules.txt
+        golang.org/x/term@v0.5.0: is explicitly required in go.mod,
+          but not marked as explicit in vendor/modules.txt
+```
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256092
-base-commit: 5abf8d7114cccaafa7e6767ac822ec281ba1dd49
+ pkgs/tools/misc/android-tools/default.nix | 24 ++++-------------------
+ 1 file changed, 4 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/tools/misc/android-tools/default.nix b/pkgs/tools/misc/android-tools/default.nix
+index 6276d50c73d4..891bea3fe474 100644
+--- a/pkgs/tools/misc/android-tools/default.nix
++++ b/pkgs/tools/misc/android-tools/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl
+-, cmake, pkg-config, perl, go, python3
++, cmake, ninja, pkg-config, perl, go, python3
+ , protobuf, zlib, gtest, brotli, lz4, zstd, libusb1, pcre2
+ }:
+ 
+@@ -9,33 +9,17 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "android-tools";
+-  version = "34.0.1";
++  version = "34.0.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/nmeum/android-tools/releases/download/${version}/android-tools-${version}.tar.xz";
+-    hash = "sha256-YCNOy8oZoXp+L0akWBlg1kW3xVuHDZJKIUlMdqb1SOw=";
++    hash = "sha256-eiL/nOqB/0849WBoeFjo+PtzNiRBJZfjzBqwJi+No6E=";
+   };
+ 
+-  patches = [
+-    # Fix building with newer protobuf versions.
+-    (fetchurl {
+-      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/android-tools/-/raw/295ad7d5cb1e3b4c75bd40281d827f9168bbaa57/protobuf-23.patch";
+-      hash = "sha256-KznGgZdYT6e5wG3gtfJ6i93bYfp/JFygLW/ZzvXUA0Y=";
+-    })
+-  ];
+-
+-  # Fix linking with private abseil-cpp libraries.
+-  postPatch = ''
+-    sed -i '/^find_package(Protobuf REQUIRED)$/i find_package(protobuf CONFIG)' vendor/CMakeLists.txt
+-  '';
+-
+-  nativeBuildInputs = [ cmake pkg-config perl go ];
++  nativeBuildInputs = [ cmake ninja pkg-config perl go ];
+   buildInputs = [ protobuf zlib gtest brotli lz4 zstd libusb1 pcre2 ];
+   propagatedBuildInputs = [ pythonEnv ];
+ 
+-  # Don't try to fetch any Go modules via the network:
+-  GOFLAGS = [ "-mod=vendor" ];
+-
+   preConfigure = ''
+     export GOCACHE=$TMPDIR/go-cache
+   '';
