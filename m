@@ -1,15 +1,17 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go, buildGoModule, buildGoPackage: default to 1.21
-Date: Tue, 19 Sep 2023 20:35:50 +0000
-Message-ID: <254878.c1726431501@nixpkgs.nixlore.dev>
-In-Reply-To: <254878@nixpkgs.nixlore.dev>
-References: <254878@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_systemd-lib:_add_name_to_X-{Reloads,Restart}-Tr?= =?utf-8?q?iggers_to_easily_ident=E2=80=A6?=
+Date: Tue, 19 Sep 2023 21:31:06 +0000
+Message-ID: <255008.r1634234418@nixpkgs.nixlore.dev>
+In-Reply-To: <255008@nixpkgs.nixlore.dev>
+References: <255008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254878#issuecomment-1726431501
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255008#pullrequestreview-1634234418
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zowoq do you mind if I push force your branch to match my base branch? It's been building for over 24h right now and I'd like to avoid having to rebuild for the list of broken ones, but I have started testing with my own commit not noticing your PR.
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
