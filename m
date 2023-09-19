@@ -1,40 +1,40 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] prometheus-systemd-exporter: Added build_info version
-Date: Tue, 19 Sep 2023 21:22:16 +0000
-Message-ID: <256186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prometheus-systemd-exporter: Added ldflags to include version into build_info metric.
+Date: Tue, 19 Sep 2023 21:22:17 +0000
+Message-ID: <256186.patch.84ccee3f731e@nixpkgs.nixlore.dev>
+In-Reply-To: <256186@nixpkgs.nixlore.dev>
+References: <256186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256186/commits/84ccee3f731e2166f0b535bc78fe021a6d0ca23b
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added version information with `ldflags` and updated metadata to point at new repo location.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: #256135
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256186
-base-commit: 7fe7acd413bc03c08bb2bfcbea060f62465e86b2
+ .../servers/monitoring/prometheus/systemd-exporter.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/servers/monitoring/prometheus/systemd-exporter.nix b/pkgs/servers/monitoring/prometheus/systemd-exporter.nix
+index e0f93332547e..835433e59619 100644
+--- a/pkgs/servers/monitoring/prometheus/systemd-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/systemd-exporter.nix
+@@ -13,6 +13,16 @@ buildGoModule rec {
+     sha256 = "sha256-q6rnD8JCtB1zTkUfZt6f2Uyo91uFi3HYI7WFlZdzpBM=";
+   };
+ 
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/prometheus/common/version.Version=${version}"
++    "-X github.com/prometheus/common/version.Revision=unknown"
++    "-X github.com/prometheus/common/version.Branch=unknown"
++    "-X github.com/prometheus/common/version.BuildUser=nix@nixpkgs"
++    "-X github.com/prometheus/common/version.BuildDate=unknown"
++  ];
++
+   passthru.tests = { inherit (nixosTests.prometheus-exporters) systemd; };
+ 
+   meta = with lib; {
