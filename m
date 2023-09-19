@@ -1,40 +1,82 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.flask-compress: 1.13 -> 1.14
-Date: Tue, 19 Sep 2023 14:39:41 +0000
-Message-ID: <256133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.flask-compress: 1.13 -> 1.14
+Date: Tue, 19 Sep 2023 14:39:42 +0000
+Message-ID: <256133.patch.8c6c3fbf8f7e@nixpkgs.nixlore.dev>
+In-Reply-To: <256133@nixpkgs.nixlore.dev>
+References: <256133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256133/commits/8c6c3fbf8f7edff795dabdf5eb127b272a2d6f4d
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/colour-science/flask-compress/compare/v1.13...v1.14
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256133
-base-commit: 79a23c6c0841d49cad98ec952bb8b830f670e0ee
+ .../python-modules/flask-compress/default.nix | 24 ++++++++++++++-----
+ 1 file changed, 18 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/flask-compress/default.nix b/pkgs/development/python-modules/flask-compress/default.nix
+index 2868ac81c0ab..fe2371149523 100644
+--- a/pkgs/development/python-modules/flask-compress/default.nix
++++ b/pkgs/development/python-modules/flask-compress/default.nix
+@@ -1,29 +1,38 @@
+ { lib
+-, fetchPypi
++, fetchFromGitHub
+ , buildPythonPackage
++, isPyPy
++, setuptools
+ , setuptools-scm
+ , flask
+ , brotli
++, brotlicffi
+ , pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "1.13";
++  version = "1.14";
+   pname = "Flask-Compress";
+   format = "pyproject";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-7pbxi/mwDy3rTjQGykoFCTqoDi7wV4Ulo7TTLs3/Ep0=";
++  src = fetchFromGitHub {
++    owner = "colour-science";
++    repo = "flask-compress";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-eP6i4h+O4vkjlhfy3kyB+PY7iHVzOnRBRD8lj5yHehU=";
+   };
+ 
+   nativeBuildInputs = [
++    setuptools
+     setuptools-scm
+   ];
+ 
+   propagatedBuildInputs = [
+     flask
++  ] ++ lib.optionals (!isPyPy) [
+     brotli
++  ] ++ lib.optionals isPyPy [
++    brotlicffi
+   ];
+ 
+   nativeCheckInputs = [
+@@ -34,10 +43,13 @@ buildPythonPackage rec {
+     "flask_compress"
+   ];
+ 
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
+   meta = with lib; {
+-    description = "Compress responses in your Flask app with gzip";
++    description = "Compress responses in your Flask app with gzip, deflate or brotli";
+     homepage = "https://github.com/colour-science/flask-compress";
+     changelog = "https://github.com/colour-science/flask-compress/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
++    maintainers = with maintainers; [ nickcao ];
+   };
+ }
