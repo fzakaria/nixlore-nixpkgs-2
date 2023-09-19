@@ -1,38 +1,42 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bloat: unstable-2022-12-17 -> unstable-2023-09-18
-Date: Tue, 19 Sep 2023 08:35:34 +0000
-Message-ID: <256059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bloat: unstable-2022-12-17 -> unstable-2023-09-18
+Date: Tue, 19 Sep 2023 08:35:35 +0000
+Message-ID: <256059.patch.d9d1ed167583@nixpkgs.nixlore.dev>
+In-Reply-To: <256059@nixpkgs.nixlore.dev>
+References: <256059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256059/commits/d9d1ed167583941a009035c50669ab29c7eb4a2a
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256059
-base-commit: 9b331a0ae55afbaeb3369d2e36c397b981c5ff28
+ pkgs/servers/bloat/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/bloat/default.nix b/pkgs/servers/bloat/default.nix
+index bbafb591824f..8db0a2ed962a 100644
+--- a/pkgs/servers/bloat/default.nix
++++ b/pkgs/servers/bloat/default.nix
+@@ -6,15 +6,15 @@
+ 
+ buildGoModule {
+   pname = "bloat";
+-  version = "unstable-2022-12-17";
++  version = "unstable-2023-09-18";
+ 
+   src = fetchgit {
+     url = "git://git.freesoftwareextremist.com/bloat";
+-    rev = "5147897c6c8ba3428ea6998f77241182ee8caa24";
+-    sha256 = "sha256-/sSRzAAWO/KtXOD3lQsqaXc+lOuN7MJqbfASueLYBQk=";
++    rev = "e50f12b6158ffae6b0b59f2902798ae86d263b5d";
++    hash = "sha256-vejk2f/FC0gS8t16u37pVgp2qzaGRXfcEYzqyP+QbGY=";
+   };
+ 
+-  vendorSha256 = null;
++  vendorHash = null;
+ 
+   postInstall = ''
+     mkdir -p $out/share/bloat
