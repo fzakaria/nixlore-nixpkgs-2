@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Nextcloud updates
-Date: Tue, 19 Sep 2023 10:08:16 +0000
-Message-ID: <255917.c1725211956@nixpkgs.nixlore.dev>
-In-Reply-To: <255917@nixpkgs.nixlore.dev>
-References: <255917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] olivetin: init at 2023.03.25
+Date: Tue, 19 Sep 2023 10:15:36 +0000
+Message-ID: <256045.c1725222720@nixpkgs.nixlore.dev>
+In-Reply-To: <256045@nixpkgs.nixlore.dev>
+References: <256045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255917#issuecomment-1725211956
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256045#issuecomment-1725222720
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #256073
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/error-building-go-package/32740/2
