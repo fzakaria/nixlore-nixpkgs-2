@@ -1,17 +1,15 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] controku: init at 1.1.0
-Date: Tue, 19 Sep 2023 21:38:41 +0000
-Message-ID: <256009.c1726537711@nixpkgs.nixlore.dev>
-In-Reply-To: <256009@nixpkgs.nixlore.dev>
-References: <256009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-compass: 1.39.3 -> 1.39.4
+Date: Tue, 19 Sep 2023 22:32:43 +0000
+Message-ID: <256004.merged.1695162763@nixpkgs.nixlore.dev>
+In-Reply-To: <256004@nixpkgs.nixlore.dev>
+References: <256004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256009#issuecomment-1726537711
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256004
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see, I had read through CONTRIBUTING but had missed that specific information. I see it there now, and will fix it before marking it ready again.
-
-You say it doesn't fit CONTRIBUTING in any way: is there more that I've missed? I guess maybe there's formatting changes needed, I'll look at that too. Like I said, this is my first time adding a new package: what's obvious to you is probably not obvious to me.
+Merged into master as 6ce42a3d2119d23a22284d6b4bad3b12e08141b9.
