@@ -1,15 +1,27 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: php.composer (with xml extension)
-Date: Tue, 19 Sep 2023 06:46:17 +0000
-Message-ID: <255860.closed.1695105977@nixpkgs.nixlore.dev>
-In-Reply-To: <255860@nixpkgs.nixlore.dev>
-References: <255860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xonotic: init
+Date: Tue, 19 Sep 2023 06:49:05 +0000
+Message-ID: <255602.rc1329649283@nixpkgs.nixlore.dev>
+In-Reply-To: <255602.rc1328274672@nixpkgs.nixlore.dev>
+References: <255602@nixpkgs.nixlore.dev> <255602.rc1328274672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255860
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255602#discussion_r1329649283
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/games/xonotic.nix b/nixos/modules/services/games/xonotic.nix
+> @@ -0,0 +1,197 @@
+> [...]
+> +, ...
+> +}:
+> +
+> +let
+> +  cfg = config.services.xonotic;
+> +
+> +  serverCfg = pkgs.writeText "xonotic-server.cfg" (
+> +    (if cfg.prependConfig != null then cfg.prependConfig else "")
+
+Simple is good.
