@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces: stop wrapping ping with cap_net_raw
-Date: Tue, 19 Sep 2023 18:07:21 +0000
-Message-ID: <253764.c1726245166@nixpkgs.nixlore.dev>
-In-Reply-To: <253764@nixpkgs.nixlore.dev>
-References: <253764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains-toolbox: 2.0.2.16660 -> 2.0.3.17006
+Date: Tue, 19 Sep 2023 19:49:06 +0000
+Message-ID: <253835.merged.1695152946@nixpkgs.nixlore.dev>
+In-Reply-To: <253835@nixpkgs.nixlore.dev>
+References: <253835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253764#issuecomment-1726245166
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253835
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently it's implementation dependent, but in principle it does not require CAP_NET_RAW or other capabilities: https://bugzilla.redhat.com/show_bug.cgi?id=1165898#c3
+Merged into master as 7013dbac50079ee159bd2e2003962967d7b560b7.
