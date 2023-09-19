@@ -1,38 +1,43 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] atlassian-confluence: 7.19.12 -> 7.19.14
-Date: Tue, 19 Sep 2023 21:12:57 +0000
-Message-ID: <256185.patch.26f3d4397b63@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] atlassian-jira: 9.6.0 -> 9.11.1
+Date: Tue, 19 Sep 2023 21:12:58 +0000
+Message-ID: <256185.patch.891a43bab2ce@nixpkgs.nixlore.dev>
 In-Reply-To: <256185@nixpkgs.nixlore.dev>
 References: <256185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256185/commits/26f3d4397b636c121956e0fc8c54e58ad8e7a827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256185/commits/891a43bab2cefc3b614992583c451b7801c006bf
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-22512.
-ChangeLog: https://confluence.atlassian.com/doc/issues-resolved-in-7-19-14-1289421565.html
+No release notes for 9.11.1 so far.
+For 9.11.0: https://confluence.atlassian.com/jirasoftware/issues-resolved-in-9-11-0-1282244702.html
+
+However, the 9.6 series hat its last release in January 2023[1], so
+going to the latest 9.x release with recent patch-level releases.
+
+[1] https://www.atlassian.com/de/software/jira/update
 ---
- pkgs/servers/atlassian/confluence.nix | 4 ++--
+ pkgs/servers/atlassian/jira.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/atlassian/confluence.nix b/pkgs/servers/atlassian/confluence.nix
-index 2225ca02b26b..f677ce61ac55 100644
---- a/pkgs/servers/atlassian/confluence.nix
-+++ b/pkgs/servers/atlassian/confluence.nix
-@@ -15,11 +15,11 @@ in
- optionalWarning (crowdProperties != null) "Using `crowdProperties` is deprecated!"
- (stdenvNoCC.mkDerivation rec {
-   pname = "atlassian-confluence";
--  version = "7.19.12";
-+  version = "7.19.14";
+diff --git a/pkgs/servers/atlassian/jira.nix b/pkgs/servers/atlassian/jira.nix
+index ae15331db1f1..dbbbbe9944b6 100644
+--- a/pkgs/servers/atlassian/jira.nix
++++ b/pkgs/servers/atlassian/jira.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "atlassian-jira";
+-  version = "9.6.0";
++  version = "9.11.1";
  
    src = fetchurl {
-     url = "https://product-downloads.atlassian.com/software/confluence/downloads/${pname}-${version}.tar.gz";
--    sha256 = "sha256-59JOZWKhHPtz9NFiGreFHAOgIL5aB227j6nC1XyofvE=";
-+    sha256 = "sha256-Z4a4YZO9UnZSAZYB0FHRsX8QwX0ju3SeISsQquyA+w0=";
+     url = "https://product-downloads.atlassian.com/software/jira/downloads/atlassian-jira-software-${version}.tar.gz";
+-    sha256 = "sha256-J4AT8fmSFVR45wyxDKZ3QgDyc5yz5TiJbEGFbfJB/Zo=";
++    sha256 = "sha256-ertaJrURAMViQ5WVa8JgCu9vlTNwGVRiPTt7grIrgZQ=";
    };
  
-   buildPhase = ''
+   nativeBuildInputs = [ makeWrapper ];
