@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox gets wrong timezone on NixOS
-Date: Tue, 12 Sep 2023 18:37:39 +0000
-Message-ID: <238025.closed.1694543859@nixpkgs.nixlore.dev>
-In-Reply-To: <238025@nixpkgs.nixlore.dev>
-References: <238025@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages:_fixes_for_OCaml_=E2=89=A5_5.0?=
+Date: Tue, 19 Sep 2023 08:29:43 +0000
+Message-ID: <237711.c1725055783@nixpkgs.nixlore.dev>
+In-Reply-To: <237711@nixpkgs.nixlore.dev>
+References: <237711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238025
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237711#issuecomment-1725055783
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Can this be closed?
