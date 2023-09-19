@@ -1,25 +1,15 @@
-From: "Chapped1888" <Chapped1888@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Luastatus
-Date: Tue, 19 Sep 2023 04:40:32 +0000
-Message-ID: <256021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter: 3.13.0 -> 3.13.4
+Date: Tue, 19 Sep 2023 04:46:15 +0000
+Message-ID: <255944.c1724824911@nixpkgs.nixlore.dev>
+In-Reply-To: <255944@nixpkgs.nixlore.dev>
+References: <255944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256021
-X-GitHub-Login: Chapped1888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255944#issuecomment-1724824911
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-luastatus is a universal status bar content generator
-
-**Metadata**
-
-* homepage URL: No Homepage
-* source URL: https://github.com/shdown/luastatus
-* license: GPL-3.0
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/256021
+@ofborg build flutter
