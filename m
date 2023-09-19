@@ -1,34 +1,42 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemd_exporter: missing version in _build_info metric
-Date: Tue, 19 Sep 2023 14:51:53 +0000
-Message-ID: <256135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dnscontrol: 4.4.0 -> 4.4.1
+Date: Tue, 19 Sep 2023 14:54:12 +0000
+Message-ID: <256136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256135
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256136
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Diff: https://github.com/StackExchange/dnscontrol/compare/v4.4.0...v4.4.1
 
-Exporters running the output of this package report back to Prometheus:
+Changelog: https://github.com/StackExchange/dnscontrol/releases/tag/v4.4.1
 
-```
-systemd_exporter_build_info{goversion="go1.20.8"} 1
-```
+## Description of changes
 
-However if I download and run the binary provided in the upstream tarball, this is reported instead:
+## Things done
 
-```
-systemd_exporter_build_info{branch="HEAD",goversion="go1.18.4",revision="46a98612ae97d0da72d85cef3d52cede8f18c432",version="0.5.0"} 1
-```
-
-Looks like this needs the [same ldflags that node_exporter uses](https://github.com/NixOS/nixpkgs/blob/386cd5948a2990b75c3883a04097a606791def2b/pkgs/servers/monitoring/prometheus/node-exporter.nix#L27).
-
-### Notify maintainers
-
-@chkno
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/256135
+GitHub: https://github.com/NixOS/nixpkgs/pull/256136
+base-commit: f9a5d84f4aadc1f0150a95db9e453b95bcd2c671
