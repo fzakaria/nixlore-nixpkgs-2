@@ -1,56 +1,38 @@
-From: "flexwie" <flexwie@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: azure-cli
-Date: Tue, 19 Sep 2023 07:52:54 +0000
-Message-ID: <256050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mosquitto: 2.0.17 -> 2.0.18
+Date: Tue, 19 Sep 2023 07:59:15 +0000
+Message-ID: <256051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256050
-X-GitHub-Login: flexwie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256051
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. add `azure-cli` to your shell or home-manager configuration.
-2. Build
+## Things done
 
-### Build log
-```
-error: builder for '/nix/store/4lid9k6f945w6pqkqa4fzag6yr98j6hi-python3.10-fabric-3.0.0.drv' failed with exit code 1;
-       last 10 log lines:
-       >   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
-       >   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
-       >   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
-       >   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
-       >   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-       >   File "/nix/store/pxz18izhy02l1hvkqy1pl8p0d3ini86h-python3.10-fabric-3.0.0/lib/python3.10/site-packages/fabric/__init__.py", line 3, in <module>
-       >     from .connection import Config, Connection
-       >   File "/nix/store/pxz18izhy02l1hvkqy1pl8p0d3ini86h-python3.10-fabric-3.0.0/lib/python3.10/site-packages/fabric/connection.py", line 9, in <module>
-       >     from decorator import decorator
-       > ModuleNotFoundError: No module named 'decorator'
-```
-### Additional context
-
-I tried to install the `decorator` package in my shell but that didn't help.
-
-### Notify maintainers
-
-@jonringer
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.0.0, macOS 14.0`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/Users/flexwie/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/256050
+GitHub: https://github.com/NixOS/nixpkgs/pull/256051
+base-commit: 5883b305e7e0a32938805d3646f1ebd7e11aaab0
