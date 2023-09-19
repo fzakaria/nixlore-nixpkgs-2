@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: optipng appears to corrupt files larger than 8MB, likely due to being built with the wrong version of libpng
-Date: Mon, 18 Sep 2023 22:19:03 +0000
-Message-ID: <253780.closed.1695075543@nixpkgs.nixlore.dev>
-In-Reply-To: <253780@nixpkgs.nixlore.dev>
-References: <253780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5: switch to cmake build
+Date: Tue, 19 Sep 2023 09:15:28 +0000
+Message-ID: <254028.merged.1695114928@nixpkgs.nixlore.dev>
+In-Reply-To: <254028@nixpkgs.nixlore.dev>
+References: <254028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253780
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254028
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as d2288fcd37ebdaeb05a4dd512cb82076d7603581.
