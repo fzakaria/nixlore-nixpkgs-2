@@ -1,42 +1,27 @@
-From: "Donovan Glover" <donovan@dglover.co>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprland-autoname-workspaces: 1.1.10 -> 1.1.11
-Date: Tue, 19 Sep 2023 14:11:30 +0000
-Message-ID: <256128.patch.144c0e2b0819@nixpkgs.nixlore.dev>
-In-Reply-To: <256128@nixpkgs.nixlore.dev>
-References: <256128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openmvg: unstable-2022-12-30 -> 2.1
+Date: Tue, 19 Sep 2023 14:13:35 +0000
+Message-ID: <256126.rc1330204178@nixpkgs.nixlore.dev>
+In-Reply-To: <256126.patch.91414c639fe1@nixpkgs.nixlore.dev>
+References: <256126@nixpkgs.nixlore.dev> <256126.patch.91414c639fe1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256128/commits/144c0e2b0819055d61eb14bf4ae2b72e209de096
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256126#discussion_r1330204178
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/hyprland-autoname-workspaces/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/science/misc/openmvg/default.nix b/pkgs/applications/science/misc/openmvg/default.nix
+> @@ -1,34 +1,60 @@
+> [...]
+>    src = fetchFromGitHub {
+>      owner = "openmvg";
+>      repo = "openmvg";
+> -    rev = "e1bbfe801986cd7171f36443a1573b0f69f3702d";
+> -    sha256 = "sha256-DngfmejNFw5pogTo7Ec5aUey2LUQIojvJybLmtCfvVY=";
+> +    rev = "d67601b7a70b28f95d444893fe6420fd4cce232e";
+> +    sha256 = "sha256-jyrrj1d07U2LyA+NDN+SJ0eM+qIRsqKvHi+EF69m2Es=";
+>      fetchSubmodules = true;
 
-diff --git a/pkgs/applications/misc/hyprland-autoname-workspaces/default.nix b/pkgs/applications/misc/hyprland-autoname-workspaces/default.nix
-index abd18f8eac9e..0798aadf2f7a 100644
---- a/pkgs/applications/misc/hyprland-autoname-workspaces/default.nix
-+++ b/pkgs/applications/misc/hyprland-autoname-workspaces/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "hyprland-autoname-workspaces";
--  version = "1.1.10";
-+  version = "1.1.11";
- 
-   src = fetchFromGitHub {
-     owner = "hyprland-community";
-     repo = "hyprland-autoname-workspaces";
-     rev = version;
--    hash = "sha256-I0ELCexJxZgbTLzO4GtvOtaIghzVND8kgOFmlQ0oca8=";
-+    hash = "sha256-x9MXp2MZtrnVI3W+6xo34uUHuRnpVeXS+3vbyti1p24=";
-   };
- 
--  cargoHash = "sha256-MmWYsYRxrcEtL+efK1yCzq5b+PsrsrG1flSXn2kGdYs=";
-+  cargoHash = "sha256-mSUtFZvq5+rumefJ6I9C6YzRzu64oJ/bTwaa+rrFlL4=";
- 
-   meta = with lib; {
-     description = "Automatically rename workspaces with icons of started applications";
+Since we are no longer using vendored dependencies, we don't need the submodules right?
