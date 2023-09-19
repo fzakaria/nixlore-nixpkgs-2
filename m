@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-crev: 0.24.3 -> 0.25.0
-Date: Tue, 19 Sep 2023 05:53:05 +0000
-Message-ID: <256029.patch.42cfdd46b35f@nixpkgs.nixlore.dev>
-In-Reply-To: <256029@nixpkgs.nixlore.dev>
-References: <256029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: define default C&C++ versions for compilers
+Date: Tue, 19 Sep 2023 05:55:43 +0000
+Message-ID: <255979.rc1329608528@nixpkgs.nixlore.dev>
+In-Reply-To: <255979.rc1329332906@nixpkgs.nixlore.dev>
+References: <255979@nixpkgs.nixlore.dev> <255979.rc1329332906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256029/commits/42cfdd46b35f4a5ad58d9eed4eb0761ea3a76984
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255979#discussion_r1329608528
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-crev/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/protobuf/generic-v3-cmake.nix b/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
+> @@ -80,6 +80,8 @@ let
+>        "-Dprotobuf_ABSL_PROVIDER=package"
+>      ] ++ lib.optionals (!stdenv.targetPlatform.isStatic) [
+>        "-Dprotobuf_BUILD_SHARED_LIBS=ON"
+> +    ] ++ lib.optionals (stdenv.cc.cc.defaultCxxStandard < 14) [
+> +      "-DCMAKE_CXX_STANDARD=14"
 
-diff --git a/pkgs/development/tools/rust/cargo-crev/default.nix b/pkgs/development/tools/rust/cargo-crev/default.nix
-index a4ac31210796..fa824ae613da 100644
---- a/pkgs/development/tools/rust/cargo-crev/default.nix
-+++ b/pkgs/development/tools/rust/cargo-crev/default.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-crev";
--  version = "0.24.3";
-+  version = "0.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "crev-dev";
-     repo = "cargo-crev";
-     rev = "v${version}";
--    sha256 = "sha256-CCTG58dwO9gYe0WSUXFeaBSgvZ7pbX9S3B3hzabzkjo=";
-+    sha256 = "sha256-Lt8ubK96ntcQJEnQ37nF8N4gJ8nmphwkbM6KJor13lo=";
-   };
- 
--  cargoHash = "sha256-p2qAWAZ1Y0GI0t9wHmn5Ww3o5vXpA6rsA/D7HD2x6o0=";
-+  cargoHash = "sha256-cYhzEVHpi7qMCU9fe3wxOQGX6YssJIeo4onLUBtqN6A=";
- 
-   preCheck = ''
-     export HOME=$(mktemp -d)
+If the default is newer than 14 some of the dependencies are not API compatible (cough, abseil, cough), so that approach doesn't work.
