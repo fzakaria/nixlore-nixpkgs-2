@@ -1,61 +1,40 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pony-corral: 0.7.0 -> 0.8.0
-Date: Tue, 19 Sep 2023 22:38:34 +0000
-Message-ID: <256200.patch.532f5babb827@nixpkgs.nixlore.dev>
-In-Reply-To: <256200@nixpkgs.nixlore.dev>
-References: <256200@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_mautrix-facebook:_unstable_=E2=86=92_0.5.1?=
+Date: Tue, 19 Sep 2023 23:11:02 +0000
+Message-ID: <256201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256200/commits/532f5babb827b485a6922178c75afda63cffa106
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256201
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/ponyc/pony-corral.nix            | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+Note that the changelog references a security fix. This is not relevant to NixOS as the vulnerable dependency was updated separately from this package.
 
-diff --git a/pkgs/development/compilers/ponyc/pony-corral.nix b/pkgs/development/compilers/ponyc/pony-corral.nix
-index ce785e5d140d..81bf2b0aebc5 100644
---- a/pkgs/development/compilers/ponyc/pony-corral.nix
-+++ b/pkgs/development/compilers/ponyc/pony-corral.nix
-@@ -5,18 +5,20 @@
- , nix-update-script
- }:
- 
--stdenv.mkDerivation ( rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "corral";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "ponylang";
--    repo = pname;
--    rev = "f31353a9ec9cd7eab6ee89079ae6a782192fd4b5";
--    hash = "sha256-jTx/7iFvmwOdjGVf/6NUy+FTkv6Mkv8DeotJ67pvmtc=";
-+    repo = "corral";
-+    rev = finalAttrs.version;
-+    hash = "sha256-+pHg5BFHlScC1suad0/3RqKAnxoEVZNUNj1EDLvbsfA=";
-   };
- 
--  buildInputs = [ ponyc ];
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ ponyc ];
- 
-   installFlags = [ "prefix=${placeholder "out"}" "install" ];
- 
-@@ -25,9 +27,9 @@ stdenv.mkDerivation ( rec {
-   meta = with lib; {
-     description = "Corral is a dependency management tool for ponylang (ponyc)";
-     homepage = "https://www.ponylang.io";
--    changelog = "https://github.com/ponylang/corral/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/ponylang/corral/blob/${finalAttrs.version}/CHANGELOG.md";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ redvers ];
--    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-+    inherit (ponyc.meta) platforms;
-   };
- })
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256201
+base-commit: 18399968318e143a462d30a43134a449fb29dd89
