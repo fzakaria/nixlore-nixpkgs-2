@@ -1,15 +1,17 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.type-infer: init at 0.0.15
-Date: Tue, 19 Sep 2023 17:14:00 +0000
-Message-ID: <256148.c1726115192@nixpkgs.nixlore.dev>
-In-Reply-To: <256148@nixpkgs.nixlore.dev>
-References: <256148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.1.7 -> 4.1.8
+Date: Tue, 19 Sep 2023 17:15:35 +0000
+Message-ID: <256147.r1633818027@nixpkgs.nixlore.dev>
+In-Reply-To: <256147@nixpkgs.nixlore.dev>
+References: <256147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256148#issuecomment-1726115192
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256147#pullrequestreview-1633818027
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dependency of https://github.com/NixOS/nixpkgs/issues/247089
+Approved.
+
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
