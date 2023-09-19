@@ -1,37 +1,25 @@
-From: "nyanotech" <nyanotechnology@gmail.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ansible-lint: 6.19.0 -> 6.20.0
-Date: Tue, 19 Sep 2023 21:53:01 +0000
-Message-ID: <256191.patch.2a7bd72b8c1e@nixpkgs.nixlore.dev>
-In-Reply-To: <256191@nixpkgs.nixlore.dev>
-References: <256191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grpc: add missing whitespace in aarch64-darwin NIX_CFLAGS_COMPILE
+Date: Tue, 19 Sep 2023 21:58:54 +0000
+Message-ID: <256057.rc1330749228@nixpkgs.nixlore.dev>
+In-Reply-To: <256057.rc1330483282@nixpkgs.nixlore.dev>
+References: <256057@nixpkgs.nixlore.dev> <256057.rc1330483282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256191/commits/2a7bd72b8c1e52cde1f49feb2e8178dedd3de9bf
-X-GitHub-Login: nyanotech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256057#discussion_r1330749228
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/ansible/lint.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
+> @@ -94,8 +94,13 @@ stdenv.mkDerivation rec {
+>      export LD_LIBRARY_PATH=$(pwd)''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH
+>    '';
+>  
+> -  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=unknown-warning-option"
+> -    + lib.optionalString stdenv.isAarch64 "-Wno-error=format-security";
+> +  env.NIX_CFLAGS_COMPILE = lib.concatStringsSep " " (
+> +    [ ] ++ lib.lists.optionals stdenv.cc.isClang [
 
-diff --git a/pkgs/tools/admin/ansible/lint.nix b/pkgs/tools/admin/ansible/lint.nix
-index 617c600c55ce..bbdde0e60f72 100644
---- a/pkgs/tools/admin/ansible/lint.nix
-+++ b/pkgs/tools/admin/ansible/lint.nix
-@@ -6,12 +6,12 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "ansible-lint";
--  version = "6.19.0";
-+  version = "6.20.0";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-JsOqEkljatkIRJ7yBL4KBDpa8R6jvUWUnI5KaA8hfn4=";
-+    hash = "sha256-7BO/LrZUd/Rkq468YiNVKr/mjLP2WD3JEdhGAP0ZGts=";
-   };
- 
-   postPatch = ''
+Good point, thanks!
