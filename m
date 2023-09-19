@@ -1,62 +1,38 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] compcert: add aarch64 support
-Date: Tue, 19 Sep 2023 08:51:53 +0000
-Message-ID: <256063.patch.af8ba45d29d8@nixpkgs.nixlore.dev>
-In-Reply-To: <256063@nixpkgs.nixlore.dev>
-References: <256063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pouf: 0.5.1 -> 0.6.3
+Date: Tue, 19 Sep 2023 08:59:17 +0000
+Message-ID: <256064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256063/commits/af8ba45d29d8c82f892730dd1ada918966cf559f
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256064
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../coq-modules/compcert/default.nix          | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/coq-modules/compcert/default.nix b/pkgs/development/coq-modules/compcert/default.nix
-index ebb227f29279..4e25aeaec2e7 100644
---- a/pkgs/development/coq-modules/compcert/default.nix
-+++ b/pkgs/development/coq-modules/compcert/default.nix
-@@ -5,7 +5,20 @@
- , version ? null
- }:
- 
--let compcert = mkCoqDerivation rec {
-+let
-+
-+# https://compcert.org/man/manual002.html
-+targets = {
-+  x86_64-linux = "x86_64-linux";
-+  aarch64-linux = "aarch64-linux";
-+  x86_64-darwin = "x86_64-macos";
-+  aarch64-darwin = "aarch64-macos";
-+};
-+
-+target = targets.${stdenv.hostPlatform.system}
-+  or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+
-+compcert = mkCoqDerivation {
- 
-   pname = "compcert";
-   owner = "AbsInt";
-@@ -49,7 +62,7 @@ let compcert = mkCoqDerivation rec {
-     -coqdevdir $lib/lib/coq/${coq.coq-version}/user-contrib/compcert/ \
-     -toolprefix ${tools}/bin/ \
-     -use-external-Flocq \
--    ${if stdenv.isDarwin then "x86_64-macosx" else "x86_64-linux"}
-+    ${target}
-   '';
- 
-   installTargets = "documentation install";
-@@ -80,7 +93,7 @@ let compcert = mkCoqDerivation rec {
-     description = "Formally verified C compiler";
-     homepage    = "https://compcert.org";
-     license     = licenses.inria-compcert;
--    platforms   = [ "x86_64-linux" "x86_64-darwin" ];
-+    platforms   = builtins.attrNames targets;
-     maintainers = with maintainers; [ thoughtpolice jwiegley vbgl ];
-   };
- }; in
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256064
+base-commit: cc55ef9d55254e44cfe9a49ecbccb67412838227
