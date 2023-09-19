@@ -1,15 +1,29 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] linux/hardened/patches/6.5: init at 6.5.3-hardened1
-Date: Tue, 19 Sep 2023 07:25:00 +0000
-Message-ID: <256046.merged.1695108300@nixpkgs.nixlore.dev>
-In-Reply-To: <256046@nixpkgs.nixlore.dev>
-References: <256046@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_kitty_0.29.2_=E2=86=92_0.30.0?=
+Date: Tue, 19 Sep 2023 07:25:26 +0000
+Message-ID: <256048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256046
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256048
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as cd4eae319db14d02e1a2ec6330c6896673ff06c9.
+- Package name: kitty
+- Latest released version: 0.29.2
+
+- Current version on the unstable channel: 0.29.2
+- Current version on the stable/release channel: 0.28.1
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@Luflosi @tex @rvolosatovs @adamcstephens
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/256048
