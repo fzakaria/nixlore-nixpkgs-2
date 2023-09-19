@@ -1,31 +1,17 @@
-From: "sochotnicky" <sochotnicky@users.noreply.github.com>
+From: "TerrorJack" <TerrorJack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_adi1090x-plymouth-themes_2020-12-28_=E2=86=92_1?= =?utf-8?q?.0?=
-Date: Tue, 19 Sep 2023 09:29:12 +0000
-Message-ID: <256068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] HentaiAtHome: 1.6.1 -> 1.6.2
+Date: Tue, 19 Sep 2023 09:32:29 +0000
+Message-ID: <256062.r1632832635@nixpkgs.nixlore.dev>
+In-Reply-To: <256062@nixpkgs.nixlore.dev>
+References: <256062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256068
-X-GitHub-Login: sochotnicky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256062#pullrequestreview-1632832635
+X-GitHub-Login: TerrorJack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: adi1090x-plymouth-themes
-- Latest released version: v1.0 (yay)
+Approved.
 
-- Current version on the unstable channel: 2020-12-28
-- Current version on the stable/release channel: 2020-12-28
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-There's been a few fixes added recently and the release is fairly fresh but I thought I'd create this
-
-**Notify maintainers**
-@slwst
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/256068
+Reviewed-by: TerrorJack <TerrorJack@users.noreply.github.com>
