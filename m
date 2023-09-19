@@ -1,31 +1,44 @@
-From: "Jeremy" <jtbx@duck.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dtools: add jtbx to meta.maintainers
-Date: Tue, 19 Sep 2023 18:46:07 +0000
-Message-ID: <256165.patch.9a2d9bbd809a@nixpkgs.nixlore.dev>
-In-Reply-To: <256165@nixpkgs.nixlore.dev>
-References: <256165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dub: 1.30.0 -> 1.33.0
+Date: Tue, 19 Sep 2023 18:46:08 +0000
+Message-ID: <256166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256165/commits/9a2d9bbd809abbd57fb53a9c69b60d3aa649a165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256166
 X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/dtools/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/dtools/default.nix b/pkgs/development/tools/dtools/default.nix
-index 143ee86807a9..4d64760d39ff 100644
---- a/pkgs/development/tools/dtools/default.nix
-+++ b/pkgs/development/tools/dtools/default.nix
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
-     description = "Ancillary tools for the D programming language compiler";
-     homepage = "https://github.com/dlang/tools";
-     license = lib.licenses.boost;
--    maintainers = with maintainers; [ ThomasMader ];
-+    maintainers = with maintainers; [ ThomasMader jtbx ];
-     platforms = lib.platforms.unix;
-   };
- }
+https://github.com/dlang/dub/releases/tag/v1.33.0
+
+One of the newer tests, `use-c-sources`, fails, so I added it to the list of already failing tests.
+
+Added myself to meta.maintainers also.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256166
+base-commit: 8ec182e5704dfdbc6540d281e2a3bac38e4fa836
