@@ -1,42 +1,36 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "Matt Moriarity" <matt@mattmoriarity.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] controku: init at 1.1.0
-Date: Tue, 19 Sep 2023 02:40:46 +0000
-Message-ID: <256009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add mjm
+Date: Tue, 19 Sep 2023 02:40:47 +0000
+Message-ID: <256009.patch.206a1589087a@nixpkgs.nixlore.dev>
+In-Reply-To: <256009@nixpkgs.nixlore.dev>
+References: <256009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256009/commits/206a1589087a51bc424262c333912111abee4c82
 X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add package for [controku](https://github.com/benthetechguy/), a Python library and GTK3 app for controlling Roku TVs.
-
-Also add `ssdpy`, a dependency library used to discover TVs on the network.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256009
-base-commit: c7e822d38f9ab82f44ba2370111959cbb3644e0a
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 879108f607ee..07d294be3c60 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11542,6 +11542,13 @@
+     githubId = 1001112;
+     name = "Marcin Janczyk";
+   };
++  mjm = {
++    email = "matt@mattmoriarity.com";
++    github = "mjm";
++    githubId = 1181;
++    matrix = "@mjm:beeper.com";
++    name = "Matt Moriarity";
++  };
+   mjp = {
+     email = "mike@mythik.co.uk";
+     github = "MikePlayle";
