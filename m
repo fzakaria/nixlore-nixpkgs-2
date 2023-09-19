@@ -1,15 +1,17 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: 0.0.18 -> 0.0.19
-Date: Tue, 19 Sep 2023 15:34:47 +0000
-Message-ID: <256120.c1725903866@nixpkgs.nixlore.dev>
-In-Reply-To: <256120@nixpkgs.nixlore.dev>
-References: <256120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bandwhich: unstable-2023-09-11 -> 0.21.0
+Date: Tue, 19 Sep 2023 15:36:19 +0000
+Message-ID: <256105.r1633610330@nixpkgs.nixlore.dev>
+In-Reply-To: <256105@nixpkgs.nixlore.dev>
+References: <256105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256120#issuecomment-1725903866
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256105#pullrequestreview-1633610330
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do you mean?
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
