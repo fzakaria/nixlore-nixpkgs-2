@@ -1,15 +1,15 @@
-From: "flexwie" <flexwie@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: azure-cli
-Date: Tue, 19 Sep 2023 12:12:47 +0000
-Message-ID: <256050.c1725394062@nixpkgs.nixlore.dev>
-In-Reply-To: <256050@nixpkgs.nixlore.dev>
-References: <256050@nixpkgs.nixlore.dev>
+Subject: Re: Package request: anyrun
+Date: Tue, 19 Sep 2023 12:41:30 +0000
+Message-ID: <255958.c1725436680@nixpkgs.nixlore.dev>
+In-Reply-To: <255958@nixpkgs.nixlore.dev>
+References: <255958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256050#issuecomment-1725394062
-X-GitHub-Login: flexwie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255958#issuecomment-1725436680
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get the same error on `https://nixos.org/channels/nixpkgs-unstable`, is this still not the correct channel?
+@teto You have to compile it if you add the flake and the Cachix currently doesn't work. I rather added it to nixpkgs because it way more dependent here.
