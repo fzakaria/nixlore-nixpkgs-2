@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.scrapy: 2.10.1 -> 2.11.0
-Date: Tue, 19 Sep 2023 21:33:20 +0000
-Message-ID: <256141.merged.1695159200@nixpkgs.nixlore.dev>
-In-Reply-To: <256141@nixpkgs.nixlore.dev>
-References: <256141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.4.41 -> 2.4.42
+Date: Tue, 19 Sep 2023 21:33:47 +0000
+Message-ID: <256184.c1726532753@nixpkgs.nixlore.dev>
+In-Reply-To: <256184@nixpkgs.nixlore.dev>
+References: <256184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256141
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256184#issuecomment-1726532753
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bb631055d4ab701f7ca51aaa2a387c1ca08c5a3.
+Result of `nixpkgs-review pr 256184` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- checkov
+- checkov.dist
