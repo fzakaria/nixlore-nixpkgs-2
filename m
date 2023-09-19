@@ -1,57 +1,46 @@
 From: "wingdeans" <wingdeans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: web-ext fails to start
-Date: Tue, 19 Sep 2023 19:55:46 +0000
-Message-ID: <256174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] web-ext: build with NODE_ENV=production
+Date: Tue, 19 Sep 2023 20:01:14 +0000
+Message-ID: <256175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256175
 X-GitHub-Login: wingdeans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Running web-ext results in an error due to not being able to find `git-rev-sync`. This is due to a branch that only runs when web-ext is built with `NODE_ENV=development`. This bug was introduced in #250477 with the switch away from the npm registry. A simple fix exports `NODE_ENV=production` as part of the `preBuild` hook.
+## Description of changes
 
-Here is the relevant line from the `program.js` in the nix store:
+Fixes #256174
+
+Setting `NODE_ENV` as an attribute results in this error:
 ```js
-const defaultGlobalEnv = "development" || 'development';
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'shelljs' imported from /build/source/scripts/bu>
 ```
+Instead it is set in the `preBuild` hook, just before it is needed.
 
-Here is the same line from the npm registry (used by the old nix package):
-```js
-const defaultGlobalEnv = "production" || 'development';
-```
+## Things done
 
-### Steps To Reproduce
-Reproduce by running any web-ext command:
-```js
-$ web-ext --help
-node:internal/errors:496
-    ErrorCaptureStackTrace(err);
-    ^
-
-Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'git-rev-sync' imported from /nix/store/pzqvm774id8cj7nslvpbd4lwywapmpbn-web-ext-7.6.2/lib/node_modules/web-ext/lib/program.js
-    at new NodeError (node:internal/errors:405:5)
-    at packageResolve (node:internal/modules/esm/resolve:887:9)
-    at moduleResolve (node:internal/modules/esm/resolve:936:20)
-    at defaultResolve (node:internal/modules/esm/resolve:1129:11)
-    at nextResolve (node:internal/modules/esm/loader:163:28)
-    at ESMLoader.resolve (node:internal/modules/esm/loader:835:30)
-    at ESMLoader.getModuleJob (node:internal/modules/esm/loader:424:18)
-    at ESMLoader.import (node:internal/modules/esm/loader:524:22)
-    at importModuleDynamically (node:internal/modules/esm/translators:110:35)
-    at importModuleDynamicallyCallback (node:internal/process/esm_loader:35:14) {
-  code: 'ERR_MODULE_NOT_FOUND'
-}
-```
-
-### Expected behavior
-Output of fixed web-ext:
-```
-$ web-ext --help
-Usage: web-ext.js [options] command
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/256174
+GitHub: https://github.com/NixOS/nixpkgs/pull/256175
+base-commit: 514b109a314498c66dad5c1982423f692253cdd2
