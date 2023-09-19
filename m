@@ -1,57 +1,39 @@
-From: "Bouke van der Bijl" <i@bou.ke>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lemon-graph: fix C++17 build
-Date: Tue, 19 Sep 2023 14:10:08 +0000
-Message-ID: <256126.patch.c5f2f03426be@nixpkgs.nixlore.dev>
-In-Reply-To: <256126@nixpkgs.nixlore.dev>
-References: <256126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openssl: 3.0.10 -> 3.0.11
+Date: Tue, 19 Sep 2023 14:10:13 +0000
+Message-ID: <256127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256126/commits/c5f2f03426be8903a3ca4ff404752c7e67650035
-X-GitHub-Login: bouk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256127
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/lemon-graph/default.nix |  5 +++++
- .../libraries/lemon-graph/remove-register.patch   | 15 +++++++++++++++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/libraries/lemon-graph/remove-register.patch
+## Description of changes
+https://github.com/openssl/openssl/blob/openssl-3.0/NEWS.md#major-changes-between-openssl-3010-and-openssl-3011-19-sep-2023
+Fixes CVE-2023-4807
 
-diff --git a/pkgs/development/libraries/lemon-graph/default.nix b/pkgs/development/libraries/lemon-graph/default.nix
-index 81c21bb68d69..ae071a727133 100644
---- a/pkgs/development/libraries/lemon-graph/default.nix
-+++ b/pkgs/development/libraries/lemon-graph/default.nix
-@@ -18,6 +18,11 @@ stdenv.mkDerivation rec {
-   # error: no viable conversion from ...
-   doCheck = !stdenv.isDarwin;
- 
-+  patches = [
-+    # error: ISO C++17 does not allow 'register' storage class specifier
-+    ./remove-register.patch
-+  ];
-+
-   meta = with lib; {
-     homepage = "https://lemon.cs.elte.hu/trac/lemon";
-     description = "Efficient library for combinatorial optimization tasks on graphs and networks";
-diff --git a/pkgs/development/libraries/lemon-graph/remove-register.patch b/pkgs/development/libraries/lemon-graph/remove-register.patch
-new file mode 100644
-index 000000000000..002e832035bf
---- /dev/null
-+++ b/pkgs/development/libraries/lemon-graph/remove-register.patch
-@@ -0,0 +1,15 @@
-+diff --git a/lemon/random.h b/lemon/random.h
-+index 8de74ede8a..f9861f3916 100644
-+--- a/lemon/random.h
-++++ b/lemon/random.h
-+@@ -249,8 +249,8 @@ namespace lemon {
-+ 
-+         current = state + length;
-+ 
-+-        register Word *curr = state + length - 1;
-+-        register long num;
-++        Word *curr = state + length - 1;
-++        long num;
-+ 
-+         num = length - shift;
-+         while (num--) {
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256127
+base-commit: 4c24a3a4f0f17dcfbbcb20f1e69040559fbf18a0
