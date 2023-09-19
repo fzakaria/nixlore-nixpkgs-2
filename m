@@ -1,17 +1,23 @@
 From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Rstudio 2023 09 0 463
-Date: Tue, 19 Sep 2023 07:01:38 +0000
-Message-ID: <252047.c1724938024@nixpkgs.nixlore.dev>
-In-Reply-To: <252047@nixpkgs.nixlore.dev>
-References: <252047@nixpkgs.nixlore.dev>
+Subject: Re: Package request: quarto for darwin
+Date: Tue, 19 Sep 2023 08:35:17 +0000
+Message-ID: <251957.c1725063775@nixpkgs.nixlore.dev>
+In-Reply-To: <251957@nixpkgs.nixlore.dev>
+References: <251957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252047#issuecomment-1724938024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251957#issuecomment-1725063775
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->On the panmirror issues: I'm inclined to strip all this out and accept visual mode will be broken for the moment. What do you think?
+@sagikazarmark that’s great! Since there’s no difference between the packages, could you open the PR to get this latest version of quarto on nixpkgs? Also by adding this line     
 
-Personally, I would be ok with this. I think that not having visual mode will likely affect no one for the time being. We’ll see how we can deal with this later, or maybe try to get some help from Posit as @nviets suggested.
+https://github.com/b-rodrigues/nixpkgs/blob/1a5bf733d96e5ea458aee52dc487b7350115d5aa/pkgs/development/libraries/quarto/default.nix#L87
+
+ so that it builds on all platforms (and also adding "aarch64")
+
+I can do it too if you prefer
+
+Cheers
