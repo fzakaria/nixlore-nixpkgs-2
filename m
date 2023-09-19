@@ -1,44 +1,44 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-23.05] libcef: 112.3.0 -> 116.0.24
-Date: Tue, 19 Sep 2023 01:24:35 +0000
-Message-ID: <256003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcef: 112.3.0 -> 116.0.24
+Date: Tue, 19 Sep 2023 01:24:36 +0000
+Message-ID: <256003.patch.734f5d117c8a@nixpkgs.nixlore.dev>
+In-Reply-To: <256003@nixpkgs.nixlore.dev>
+References: <256003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256003/commits/734f5d117c8a00d24c061de0b817dd3d587a1745
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Similarly to web browsers, this needs to always be kept up to date on stable for security reasons (pretty much always new vulns being patched in each release).
-
-master: #256001
-
-This time it's for #254798, but we should make sure this always stays up to date in the future.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256003
-base-commit: 9d69377350cacf8ef1494313f291540abbcc2505
+ pkgs/development/libraries/libcef/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/libcef/default.nix b/pkgs/development/libraries/libcef/default.nix
+index 3d3fe36b45b5..63c72b7a8ced 100644
+--- a/pkgs/development/libraries/libcef/default.nix
++++ b/pkgs/development/libraries/libcef/default.nix
+@@ -66,16 +66,16 @@ let
+       projectArch = "x86_64";
+     };
+   };
+-  platforms."aarch64-linux".sha256 = "0qn412iv3sl843vwx38c5wc9nwf0sx34a4x78qkdn17wjbrfjj79";
+-  platforms."x86_64-linux".sha256 = "02vipzdcmq5cvpmra44r82z8y9d53yqpnymsc2mfk98fvkvgz2j9";
++  platforms."aarch64-linux".sha256 = "0q7bd44zj8m493pqviw3xhnygls5p7dvwafgvsflkwn1jzxjbjgg";
++  platforms."x86_64-linux".sha256 = "1gc7rc8x7lrz05dqgzd3yzhvqh4j63495d7b23cwhpyzq2viwgyg";
+ 
+   platformInfo = builtins.getAttr stdenv.targetPlatform.system platforms;
+ in
+ stdenv.mkDerivation rec {
+   pname = "cef-binary";
+-  version = "112.3.0";
+-  gitRevision = "b09c4ca";
+-  chromiumVersion = "112.0.5615.165";
++  version = "116.0.24";
++  gitRevision = "5332865";
++  chromiumVersion = "116.0.5845.190";
+ 
+   src = fetchurl {
+     url = "https://cef-builds.spotifycdn.com/cef_binary_${version}+g${gitRevision}+chromium-${chromiumVersion}_${platformInfo.platformStr}_minimal.tar.bz2";
