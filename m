@@ -1,23 +1,29 @@
-From: "NiklasGollenstede" <NiklasGollenstede@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/syncoid: enable N:N dataset mappings
-Date: Tue, 19 Sep 2023 09:24:26 +0000
-Message-ID: <236729.r1632492953@nixpkgs.nixlore.dev>
-In-Reply-To: <236729@nixpkgs.nixlore.dev>
-References: <236729@nixpkgs.nixlore.dev>
+Date: Tue, 19 Sep 2023 22:19:22 +0000
+Message-ID: <236729.rc1330761853@nixpkgs.nixlore.dev>
+In-Reply-To: <236729.rc1329630660@nixpkgs.nixlore.dev>
+References: <236729@nixpkgs.nixlore.dev> <236729.rc1329630660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236729#pullrequestreview-1632492953
-X-GitHub-Login: NiklasGollenstede
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236729#discussion_r1330761853
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was directed here from/by https://github.com/NixOS/nixpkgs/pull/208121#issuecomment-1724570209 (thanks!).
+> diff --git a/nixos/modules/services/backup/syncoid.nix b/nixos/modules/services/backup/syncoid.nix
+> @@ -138,21 +67,19 @@ in
+> [...]
+>          for available permissions.
+>        '';
+>      };
+> 
+>      localTargetAllow = mkOption {
+>        type = types.listOf types.str;
+> -      default = [ "change-key" "compression" "create" "mount" "mountpoint" "receive" "rollback" ];
+> +      default = [ "change-key" "compression" "create" "destroy" "mount" "mountpoint" "receive" "rollback" ];
 
-Generally, I am a big fan of statelessness (and thus DynamicUser, etc).
-I do though share the concern about the permission delegation to ephemeral users (https://github.com/NixOS/nixpkgs/pull/147559#pullrequestreview-887964206). (Unfortunately) ZFS needs this to be done in a stateful manner, which is inherently conflicting DynamicUser.
-(Also unfortunately,) I don't think that the explanations in https://github.com/NixOS/nixpkgs/pull/147559#issuecomment-1046445837 are sufficient.
-Systemd usually picking the same same UID for the same user is (as far as I can tell) _entirely_ implementation detail. The hashing stuff quite clearly is, and also the StateDirectory stuff is only to ensure that the service is able to access that directory. There are other ways to ensure that (dynamic filesystem UID remapping), and systemd might change to completely random UIDs in the future (without breaking any promised APIs). And (if not already) I could quite imagine that systemd will allow any system user to define and spawn DynamicUser units, giving them a decent chance to acquire a previously used ID.
+There is an existing discussion of this change in https://github.com/NixOS/nixpkgs/issues/216614, and I don't think anyone has brought up this point. I've always been wary of the destroy permission as well, but I had previously thought it was mostly harmless in `localTargetAllow` because I hadn't considered the pull backup case.
 
-Now, since ZFSs permissions (in this scenario) are only stateful in case of abrupt reboots, I could imagine a one-shot-at-boot service that removes all permissions issued to UIDs in systemd's dynamic UID range from all (potentially affected) datasets.
-If that seems too brute-force, one could also save the last-used UID in a custom (service and dataset specific) ZFS property and only remove permissions issued to that UID (on boot or next main unit start).
+The main argument for making it part of the defaults is that syncoid's default configuration (without `--no-sync-snap`) has to destroy a snapshot each time it runs.
