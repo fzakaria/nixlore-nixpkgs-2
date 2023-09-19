@@ -1,15 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloat: unstable-2022-12-17 -> unstable-2023-09-18
-Date: Tue, 19 Sep 2023 13:02:10 +0000
-Message-ID: <256059.merged.1695128530@nixpkgs.nixlore.dev>
-In-Reply-To: <256059@nixpkgs.nixlore.dev>
-References: <256059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cilium-cli: 0.15.7 -> 0.15.8
+Date: Tue, 19 Sep 2023 13:06:30 +0000
+Message-ID: <256084.r1633223238@nixpkgs.nixlore.dev>
+In-Reply-To: <256084@nixpkgs.nixlore.dev>
+References: <256084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256059
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256084#pullrequestreview-1633223238
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64b42a581599165d2126f60cd3aaaadd550d5011.
+Approved.
+
+tested on existing cluster
+
+Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
