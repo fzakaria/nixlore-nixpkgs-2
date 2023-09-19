@@ -1,70 +1,40 @@
-From: "toastal" <toastal@posteo.net>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_soupault:_4.6.0_=E2=86=92_4.7.0?=
+Subject: [PATCH 1/2] snagboot: 1.1 -> 1.2
 Date: Tue, 19 Sep 2023 17:27:42 +0000
-Message-ID: <256151.patch.66630bd13571@nixpkgs.nixlore.dev>
-In-Reply-To: <256151@nixpkgs.nixlore.dev>
-References: <256151@nixpkgs.nixlore.dev>
+Message-ID: <256152.patch.38e2b5ec4ac6@nixpkgs.nixlore.dev>
+In-Reply-To: <256152@nixpkgs.nixlore.dev>
+References: <256152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256151/commits/66630bd13571b967202f411f5e2237e0b95a68c9
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256152/commits/38e2b5ec4ac666452cd7058d33c7abaffbf1f9a9
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
 ---
- pkgs/tools/typesetting/soupault/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/misc/snagboot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
-index f3fa8b67ba7c..e2b69cc7b86b 100644
---- a/pkgs/tools/typesetting/soupault/default.nix
-+++ b/pkgs/tools/typesetting/soupault/default.nix
-@@ -9,35 +9,34 @@
- let
-   pname = "soupault";
+diff --git a/pkgs/applications/misc/snagboot/default.nix b/pkgs/applications/misc/snagboot/default.nix
+index 35ac8b28aa99..94c5a747492a 100644
+--- a/pkgs/applications/misc/snagboot/default.nix
++++ b/pkgs/applications/misc/snagboot/default.nix
+@@ -10,14 +10,14 @@
  
--  version = "4.6.0";
-+  version = "4.7.0";
- in
- ocamlPackages.buildDunePackage {
-   inherit pname version;
+ python3.pkgs.buildPythonApplication rec {
+   pname = "snagboot";
+-  version = "1.1";
++  version = "1.2";
+   format = "pyproject";
  
-   minimalOCamlVersion = "4.13";
- 
--  duneVersion = "3";
--
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "PataphysicalSociety";
-     repo = pname;
-     rev = version;
--    sha256 = "MblwVacfK9CfoO0TEND+bqdi7iQayBOJKKOhzE7oiVk=";
-+    sha256 = "nwXyOwDUbkMnyHPrvCvmToyONdbg5kJm2mt5rWrB6HA=";
+   src = fetchFromGitHub {
+     owner = "bootlin";
+     repo = "snagboot";
+     rev = "v${version}";
+-    hash = "sha256-MU6LzjH6s2MS7T3u1OUeJ5ZmWgL0otA/q0ylwTNH4fA=";
++    hash = "sha256-OuHY5+2puZAERtwmXduUW5Wjus6KeQLJLcGcl48umLA=";
    };
  
-   patches = lib.lists.optional
-     (lib.strings.versionAtLeast "2.0.0" ocamlPackages.camomile.version)
-     (fetchpatch {
-       name = "camomile-1_x";
--      url = "https://files.baturin.org/software/soupault/soupault-4.6.0-camomile-1.x.patch";
--      sha256 = "J5RGyLDDVRzf6MLLI+73lqClxoovcPD2ZFawk+f6cE4=";
-+      url = "https://files.baturin.org/software/soupault/soupault-4.7.0-camomile-1.x.patch";
-+      sha256 = "V7+OUjXqWtXwjUa35MlY9iyAlqOkst9Th7DgfDXkXZg=";
-     });
- 
-   buildInputs = with ocamlPackages; [
-     base64
-     camomile
-     containers
-+    csv
-     digestif
-     ezjsonm
-     fileutils
-@@ -66,5 +65,6 @@ ocamlPackages.buildDunePackage {
-     changelog = "https://codeberg.org/PataphysicalSociety/soupault/src/branch/main/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ toastal ];
-+    mainProgram = "soupault";
-   };
- }
+   passthru = {
