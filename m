@@ -1,42 +1,46 @@
-From: "huantian" <davidtianli@gmail.com>
+From: "YtvwlD" <YtvwlD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webcord: 4.4.0 -> 4.4.1
-Date: Tue, 19 Sep 2023 17:46:39 +0000
-Message-ID: <256158.patch.6f0b2c7d31d1@nixpkgs.nixlore.dev>
-In-Reply-To: <256158@nixpkgs.nixlore.dev>
-References: <256158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/sysctl: Stop disabling yama by default
+Date: Tue, 19 Sep 2023 17:47:06 +0000
+Message-ID: <256159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256158/commits/6f0b2c7d31d16c897924c0bf0e908871752a39f6
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256159
+X-GitHub-Login: YtvwlD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/webcord/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/webcord/default.nix b/pkgs/applications/networking/instant-messengers/webcord/default.nix
-index f4ae642c79e5..6417153c0939 100644
---- a/pkgs/applications/networking/instant-messengers/webcord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/webcord/default.nix
-@@ -13,16 +13,16 @@
- 
- buildNpmPackage rec {
-   pname = "webcord";
--  version = "4.4.0";
-+  version = "4.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "SpacingBat3";
-     repo = "WebCord";
-     rev = "v${version}";
--    hash = "sha256-Kiw3pebjH9Pz5oi6Gbjxrjd/kvozapLNqfWLVuTXF/I=";
-+    hash = "sha256-g9UJANYs5IlKAeRc27oNOfdD3uD3nrG5Ecp+AbbsXLE=";
-   };
- 
--  npmDepsHash = "sha256-CPGfhV8VXbpX9UB5oQhI+IwFWPgYq2dGnSuyByMNGg4=";
-+  npmDepsHash = "sha256-SSlSLZs97LDtL7OyfCtEGZjDVfsn5KKUgRNyL8J5M5g=";
- 
-   nativeBuildInputs = [
-     copyDesktopItems
+Yama is a LSM which restricts debugging. This prevents processes from snooping on another. It can be easily disabled with sysctl.
+
+This was initially included in #14392 and disabled by default by 86721a5f78718caf10c578e9501f8b4d19c0eb44.
+
+This has been part of the hardened configuration, but many other distros ship this for quite some time (Ubuntu for about ten years), so I'd say it might make sense to enable this per default.
+
+## Things done
+
+This is just a configuration change. I changed this in the configuration of a NixOS VM and it kept working.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256159
+base-commit: 2e7758c1187c4afc7a90332ff6a396555c276f3b
