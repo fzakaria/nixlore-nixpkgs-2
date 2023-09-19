@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20230914-1 -> 20230919
-Date: Tue, 19 Sep 2023 22:46:27 +0000
-Message-ID: <256177.merged.1695163587@nixpkgs.nixlore.dev>
-In-Reply-To: <256177@nixpkgs.nixlore.dev>
-References: <256177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Mojolicious: 9.26 -> 9.34
+Date: Tue, 19 Sep 2023 23:01:00 +0000
+Message-ID: <256179.r1634320395@nixpkgs.nixlore.dev>
+In-Reply-To: <256179@nixpkgs.nixlore.dev>
+References: <256179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256177
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256179#pullrequestreview-1634320395
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc0603ff638b4aac8d77fd7fbe29edd65be57faf.
+Approved.
+
+LGTM, thanks
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
