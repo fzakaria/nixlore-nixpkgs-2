@@ -1,27 +1,21 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/network-interfaces: stop wrapping ping with cap_net_raw
-Date: Tue, 19 Sep 2023 15:36:46 +0000
-Message-ID: <253764.rc1330332239@nixpkgs.nixlore.dev>
-In-Reply-To: <253764.rc1320720732@nixpkgs.nixlore.dev>
-References: <253764@nixpkgs.nixlore.dev> <253764.rc1320720732@nixpkgs.nixlore.dev>
+Date: Tue, 19 Sep 2023 15:56:15 +0000
+Message-ID: <253764.c1725941526@nixpkgs.nixlore.dev>
+In-Reply-To: <253764@nixpkgs.nixlore.dev>
+References: <253764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253764#discussion_r1330332239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253764#issuecomment-1725941526
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-> @@ -1385,14 +1385,6 @@ in
-> [...]
-> -      ping = {
-> -        owner = "root";
-> -        group = "root";
-> -        capabilities = "cap_net_raw+p";
-> -        source = "${pkgs.iputils.out}/bin/ping";
-> -      };
-> -    };
->      security.apparmor.policies."bin.ping".profile = lib.mkIf config.security.apparmor.policies."bin.ping".enable (lib.mkAfter ''
+This PR changes home-assistant.nix and pkgs/servers/monitoring/plugins/default.nix.  Reviews for them would be appreciated.
 
-done
+@ofborg test systemd home-assistant
+
+I find files to change using `rg apparmor ping` and `rg wrappers ping`.
+
+I do not change wrappers for other ping variants.  I test `fping` and `cnping` and both of them do not work without wrapping.
