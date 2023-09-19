@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mibmo" <mibmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langid: init at 1.1.6
-Date: Tue, 19 Sep 2023 12:30:59 +0000
-Message-ID: <255499.rc1330050515@nixpkgs.nixlore.dev>
-In-Reply-To: <255499.patch.646b6a141576@nixpkgs.nixlore.dev>
-References: <255499@nixpkgs.nixlore.dev> <255499.patch.646b6a141576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swhkd: init at 1.2.2
+Date: Tue, 19 Sep 2023 12:41:31 +0000
+Message-ID: <255374.c1725436710@nixpkgs.nixlore.dev>
+In-Reply-To: <255374@nixpkgs.nixlore.dev>
+References: <255374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255499#discussion_r1330050515
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255374#issuecomment-1725436710
+X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langid/default.nix b/pkgs/development/python-modules/langid/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "langid";
-> +  version = "1.1.6";
-> +  format = "setuptools";
-> +
-> +  src = fetchPypi { # use PyPi as source, github repository does not contain tags or release branches
+> Tested it out and its working great for me! Would you be planning to add polkit rules and services so that it can be started automatically on boot? 
 
-FYI normally we write comments above the line they belong to
+I've not done any work with Polkit, but I am writing a module for it :) I can't decide whether it should be nixos or home-manager though; afaik swhks has to run as your specific user and that just seems more suitable for HM.
+
+If you need it ASAP, I can push my work somewhere :)
