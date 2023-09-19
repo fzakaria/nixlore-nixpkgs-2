@@ -1,47 +1,46 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pouf: 0.5.1 -> 0.6.3
-Date: Tue, 19 Sep 2023 08:59:18 +0000
-Message-ID: <256064.patch.3b3270942cf7@nixpkgs.nixlore.dev>
-In-Reply-To: <256064@nixpkgs.nixlore.dev>
-References: <256064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] procps4: Init at 4.0.4
+Date: Tue, 19 Sep 2023 09:07:53 +0000
+Message-ID: <256065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256064/commits/3b3270942cf74a9d8f0dd3174f7cc61d6b3e6582
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256065
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/pouf/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/pouf/default.nix b/pkgs/tools/misc/pouf/default.nix
-index 6b4f812bf3b2..9206e16463ed 100644
---- a/pkgs/tools/misc/pouf/default.nix
-+++ b/pkgs/tools/misc/pouf/default.nix
-@@ -5,16 +5,21 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "pouf";
--  version = "0.5.1";
-+  version = "0.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "mothsart";
-     repo = pname;
-     rev = version;
--    sha256 = "1zz91r37d6nqvdy29syq853krqdkigiqihwz7ww9kvagfvzvdh13";
-+    hash = "sha256-tW86b9a7u1jyfmHjwjs+5DaUujRZH+VhGQsj0CBj0yk=";
-   };
- 
--  cargoSha256 = "1ikm9fqi37jznln2xsyzfm625lv8kwjzanpm3wglx2s1k1jkmcy9";
-+  cargoHash = "sha256-rVJAaeg27SdM8cTx12rKLIGEYtXUhLHXUYpT78oVNlo=";
-+
-+  # Cargo.lock is outdated.
-+  preConfigure = ''
-+    cargo update --offline
-+  '';
- 
-   postInstall = "make PREFIX=$out copy-data";
- 
+procps 3.x is no longer maintained.  For example, https://nvd.nist.gov/vuln/detail/CVE-2023-4016 is fixed in 4.0.4, but not in any 3.x branch.
+
+Eventually, we may want to move procps-3.x to `procps3` and make `procps` point at procps-4.x, but that's for the future.  For now, just get started by making procps 4.x available.
+
+FYI:
+* @wineee, author of pevious PR contemplating a procps4: https://github.com/NixOS/nixpkgs/pull/201194/files
+* @typetetris, maintainer of procps (3.x).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256065
+base-commit: 9b331a0ae55afbaeb3369d2e36c397b981c5ff28
