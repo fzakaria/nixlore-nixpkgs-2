@@ -1,15 +1,15 @@
-From: "flexwie" <flexwie@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: azure-cli
-Date: Tue, 19 Sep 2023 18:29:25 +0000
-Message-ID: <256050.closed.1695148165@nixpkgs.nixlore.dev>
-In-Reply-To: <256050@nixpkgs.nixlore.dev>
-References: <256050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkgmap: 4910 -> 4912
+Date: Tue, 19 Sep 2023 18:54:27 +0000
+Message-ID: <256017.merged.1695149667@nixpkgs.nixlore.dev>
+In-Reply-To: <256017@nixpkgs.nixlore.dev>
+References: <256017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256050
-X-GitHub-Login: flexwie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256017
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as bab580c699c0648c85e5f2b9e9cb2dcc14cde16b.
