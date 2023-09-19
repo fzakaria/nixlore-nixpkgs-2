@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.devito: 4.8.1 -> 4.8.2
-Date: Tue, 19 Sep 2023 06:46:02 +0000
-Message-ID: <256016.merged.1695105962@nixpkgs.nixlore.dev>
-In-Reply-To: <256016@nixpkgs.nixlore.dev>
-References: <256016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] jna: add macos platforms
+Date: Tue, 19 Sep 2023 06:47:24 +0000
+Message-ID: <256043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256016
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256043
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97d620de08a51a04f463209e2e1d5a4b1dbb970d.
+Bot-based backport to `release-23.05`, triggered by a label in #255007.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256043
+base-commit: 9d69377350cacf8ef1494313f291540abbcc2505
