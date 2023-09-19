@@ -1,15 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/hardened/patches/6.5: init at 6.5.3-hardened1
-Date: Tue, 19 Sep 2023 07:09:14 +0000
-Message-ID: <256010.merged.1695107354@nixpkgs.nixlore.dev>
-In-Reply-To: <256010@nixpkgs.nixlore.dev>
-References: <256010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] linux/hardened/patches/6.5: init at 6.5.3-hardened1
+Date: Tue, 19 Sep 2023 07:09:51 +0000
+Message-ID: <256046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256010
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256046
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90040cd36a1c01cf407f93315b268c1ead75e494.
+Bot-based backport to `release-23.05`, triggered by a label in #256010.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256046
+base-commit: 53d337b63c8f9d7e0f8709cae0008a9655bee33e
