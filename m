@@ -1,25 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.68.0 -> 0.68.1
-Date: Tue, 19 Sep 2023 21:30:59 +0000
-Message-ID: <256049.c1726529806@nixpkgs.nixlore.dev>
-In-Reply-To: <256049@nixpkgs.nixlore.dev>
-References: <256049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] controku: init at 1.1.0
+Date: Tue, 19 Sep 2023 21:38:41 +0000
+Message-ID: <256009.c1726537711@nixpkgs.nixlore.dev>
+In-Reply-To: <256009@nixpkgs.nixlore.dev>
+References: <256009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256049#issuecomment-1726529806
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256009#issuecomment-1726537711
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+I see, I had read through CONTRIBUTING but had missed that specific information. I see it there now, and will fix it before marking it ready again.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-256049-to-release-23.05 origin/release-23.05
-cd .worktree/backport-256049-to-release-23.05
-git checkout -b backport-256049-to-release-23.05
-ancref=$(git merge-base 4f474548a17898b05d10af0c0d3562f55cfd51a4 fdce1f549f128dbcb9d946f5166034ed132ee445)
-git cherry-pick -x $ancref..fdce1f549f128dbcb9d946f5166034ed132ee445
-```
+You say it doesn't fit CONTRIBUTING in any way: is there more that I've missed? I guess maybe there's formatting changes needed, I'll look at that too. Like I said, this is my first time adding a new package: what's obvious to you is probably not obvious to me.
