@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fh: 0.1.4 -> 0.1.5
-Date: Tue, 19 Sep 2023 17:41:16 +0000
-Message-ID: <256156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fh: 0.1.4 -> 0.1.5
+Date: Tue, 19 Sep 2023 17:41:17 +0000
+Message-ID: <256156.patch.7096c7760f49@nixpkgs.nixlore.dev>
+In-Reply-To: <256156@nixpkgs.nixlore.dev>
+References: <256156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256156/commits/7096c7760f491f96a03538e2d99ecb73d27ff8c5
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,39 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/DeterminateSystems/fh/compare/v0.1.4...v0.1.5
 
 Changelog: https://github.com/DeterminateSystems/fh/releases/tag/v0.1.5
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256156
-base-commit: 5ba549eafcf3e33405e5f66decd1a72356632b96
+ pkgs/tools/nix/fh/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/nix/fh/default.nix b/pkgs/tools/nix/fh/default.nix
+index cc1cb8861294..9ee82ba6aa12 100644
+--- a/pkgs/tools/nix/fh/default.nix
++++ b/pkgs/tools/nix/fh/default.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "fh";
+-  version = "0.1.4";
++  version = "0.1.5";
+ 
+   src = fetchFromGitHub {
+     owner = "DeterminateSystems";
+     repo = "fh";
+     rev = "v${version}";
+-    hash = "sha256-Fxwy+PagG9FYeURQxM0rV1Lx9T+SFt58d2HfiFD5XTc=";
++    hash = "sha256-DWuGtjwz3cIR1IxJV8Kwm7vn2LijGGuPX8TOcwFvWXc=";
+   };
+ 
+-  cargoHash = "sha256-WbwAW9+c9cemog5Mlb/Czc5VZwFkGLJZzSVckgomiDw=";
++  cargoHash = "sha256-vZJRDVraDMSzBpZ8W6EENySJz44dkWdejSuvaYTFs6Q=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+@@ -45,6 +45,7 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "The official FlakeHub CLI";
+     homepage = "https://github.com/DeterminateSystems/fh";
++    changelog = "https://github.com/DeterminateSystems/fh/releases/tag/${src.rev}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ figsoda ];
+     mainProgram = "fh";
