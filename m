@@ -1,15 +1,17 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "tlaurion" <tlaurion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mindsdb
-Date: Sat, 16 Sep 2023 14:40:27 +0000
-Message-ID: <247089.c1722244315@nixpkgs.nixlore.dev>
-In-Reply-To: <247089@nixpkgs.nixlore.dev>
-References: <247089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calamares-nixos-extensions 0.3.12 -> 0.3.13
+Date: Tue, 19 Sep 2023 16:32:15 +0000
+Message-ID: <247163.c1726045248@nixpkgs.nixlore.dev>
+In-Reply-To: <247163@nixpkgs.nixlore.dev>
+References: <247163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247089#issuecomment-1722244315
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247163#issuecomment-1726045248
+X-GitHub-Login: tlaurion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change requires adding a loooot of packages. It would take a while, but I'll be working on that
+@vlinkz ping?
+
+Fixes vuln https://github.com/NixOS/calamares-nixos-extensions/security/advisories/GHSA-3rvf-24q2-24ww
