@@ -1,15 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: anyrun
-Date: Tue, 19 Sep 2023 12:41:30 +0000
-Message-ID: <255958.c1725436680@nixpkgs.nixlore.dev>
-In-Reply-To: <255958@nixpkgs.nixlore.dev>
-References: <255958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter: 3.13.0 -> 3.13.4
+Date: Tue, 19 Sep 2023 12:49:30 +0000
+Message-ID: <255944.c1725450378@nixpkgs.nixlore.dev>
+In-Reply-To: <255944@nixpkgs.nixlore.dev>
+References: <255944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255958#issuecomment-1725436680
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255944#issuecomment-1725450378
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto You have to compile it if you add the flake and the Cachix currently doesn't work. I rather added it to nixpkgs because it way more dependent here.
+@ofborg build flutter
