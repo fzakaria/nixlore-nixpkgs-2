@@ -1,15 +1,20 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glslang: 12.3.1 -> 13.1.1
-Date: Tue, 19 Sep 2023 17:39:26 +0000
-Message-ID: <256154.c1726205833@nixpkgs.nixlore.dev>
-In-Reply-To: <256154@nixpkgs.nixlore.dev>
-References: <256154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] prismlauncher: include libusb1 as a runtime dependency
+Date: Tue, 19 Sep 2023 17:39:46 +0000
+Message-ID: <256155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256154#issuecomment-1726205833
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256155
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, this is why I had to rebuild mesa. My bad, I should target this at staging.
+Bot-based backport to `release-23.05`, triggered by a label in #256124.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256155
+base-commit: 7e1289e29083903de38b916c39a6e510e57caabd
