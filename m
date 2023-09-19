@@ -1,22 +1,40 @@
-From: "CRTified" <CRTified@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sshd: Specify connection parameters for configuration validation
-Date: Tue, 19 Sep 2023 13:46:15 +0000
-Message-ID: <256090.c1725614104@nixpkgs.nixlore.dev>
-In-Reply-To: <256090@nixpkgs.nixlore.dev>
-References: <256090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] got: 0.92 -> 0.93
+Date: Tue, 19 Sep 2023 13:47:42 +0000
+Message-ID: <256122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256090#issuecomment-1725614104
-X-GitHub-Login: CRTified
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256122
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, to summarize: This PR is fine as is, but could be improved by two things:
+add meta.changelog
 
-The first thing are the remaining `Match` criterias. I've just tested *all* criterias and apparently it's only `LocalAddress` and `LocalPort` that are sensitive in the check. All other values are also highly dynamic (user, remote address and so on), so I could imagine (but I did **not** verify this with upstream source code) that they are actually treated differently.
+## Description of changes
 
-I'll update the test case (i.e., add a "large" `extraConfig` section) and force-push it in a minute, feedback on whether this suffices is highly desired.
+## Things done
 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-The other thing to optimize is parallelization/off-loading the validation into a separate derivation. I'll check it out and report back.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256122
+base-commit: 9927c1108ce5c3e6c26800c49bd44d35da735bde
