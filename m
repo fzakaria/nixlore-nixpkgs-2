@@ -1,29 +1,20 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.29.2 -> 0.30.0
-Date: Tue, 19 Sep 2023 23:30:38 +0000
-Message-ID: <256072.rc1330801571@nixpkgs.nixlore.dev>
-In-Reply-To: <256072.rc1330609290@nixpkgs.nixlore.dev>
-References: <256072@nixpkgs.nixlore.dev> <256072.rc1330609290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftrace: 0.18.1 -> 0.19.0
+Date: Tue, 19 Sep 2023 23:40:04 +0000
+Message-ID: <256104.c1726684017@nixpkgs.nixlore.dev>
+In-Reply-To: <256104@nixpkgs.nixlore.dev>
+References: <256104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256072#discussion_r1330801571
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256104#issuecomment-1726684017
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
-> @@ -225,6 +226,11 @@ buildPythonApplication rec {
->      runHook postInstall
->    '';
->  
-> +  disabledTests = [
-> +    # Assertion Error on x86_64-darwin
-> +    "test_transfer_send"
-> +  ];
+Result of `nixpkgs-review pr 256104` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Didn't notice this first time around, was just trying to get Ofborg to run it to see if it would pass before heading to bed as I don't have access to a machine running that architecture.
+  2 packages built:
 
-I'd be happy to work on the required changes to move disabling tests out of `preCheck` and into `disabledTests` in the future. 
-
-For now though, I've moved the disabled test to `preCheck` in https://github.com/NixOS/nixpkgs/pull/256072/commits/d9bd88aaf6c37a46a36f9bf090c72c26123fdcaf
+- bpftrace (linuxKernel.packages.hardkernel_4_14.bpftrace ,linuxKernel.packages.linux_4_14.bpftrace ,linuxKernel.packages.linux_4_14_hardened.bpftrace ,linuxKernel.packages.linux_4_19.bpftrace ,linuxKernel.packages.linux_4_19_hardened.bpftrace ,linuxKernel.packages.linux_5_10.bpftrace ,linuxKernel.packages.linux_5_10_hardened.bpftrace ,linuxKernel.packages.linux_5_15.bpftrace ,linuxKernel.packages.linux_5_15_hardened.bpftrace ,linuxKernel.packages.linux_5_4.bpftrace ,linuxKernel.packages.linux_5_4_hardened.bpftrace ,linuxKernel.packages.linux_6_1.bpftrace ,linuxKernel.packages.linux_6_1_hardened.bpftrace ,linuxKernel.packages.linux_6_4.bpftrace ,linuxKernel.packages.linux_6_4_hardened.bpftrace ,linuxKernel.packages.linux_6_5.bpftrace ,linuxKernel.packages.linux_6_5_hardened.bpftrace ,linuxKernel.packages.linux_hardened.bpftrace ,linuxKernel.packages.linux_latest_libre.bpftrace ,linuxKernel.packages.linux_libre.bpftrace ,linuxKernel.packages.linux_lqx.bpftrace ,linuxKernel.packages.linux_testing_bcachefs.bpftrace ,linuxKernel.packages.linux_xanmod.bpftrace ,linuxKernel.packages.linux_xanmod_latest.bpftrace ,linuxKernel.packages.linux_xanmod_stable.bpftrace ,linuxKernel.packages.linux_zen.bpftrace ,linuxPackages-libre.bpftrace ,linuxPackages.bpftrace ,linuxPackages_4_14_hardened.bpftrace ,linuxPackages_4_19_hardened.bpftrace ,linuxPackages_5_10_hardened.bpftrace ,linuxPackages_5_15_hardened.bpftrace ,linuxPackages_5_4_hardened.bpftrace ,linuxPackages_6_1_hardened.bpftrace ,linuxPackages_6_4_hardened.bpftrace ,linuxPackages_6_5_hardened.bpftrace ,linuxPackages_hardened.bpftrace ,linuxPackages_hardkernel_latest.bpftrace ,linuxPackages_latest-libre.bpftrace ,linuxPackages_latest.bpftrace ,linuxPackages_lqx.bpftrace ,linuxPackages_testing_bcachefs.bpftrace ,linuxPackages_xanmod.bpftrace ,linuxPackages_xanmod_latest.bpftrace ,linuxPackages_xanmod_stable.bpftrace ,linuxPackages_zen.bpftrace)
+- bpftrace.man (linuxKernel.packages.hardkernel_4_14.bpftrace.man ,linuxKernel.packages.linux_4_14.bpftrace.man ,linuxKernel.packages.linux_4_14_hardened.bpftrace.man ,linuxKernel.packages.linux_4_19.bpftrace.man ,linuxKernel.packages.linux_4_19_hardened.bpftrace.man ,linuxKernel.packages.linux_5_10.bpftrace.man ,linuxKernel.packages.linux_5_10_hardened.bpftrace.man ,linuxKernel.packages.linux_5_15.bpftrace.man ,linuxKernel.packages.linux_5_15_hardened.bpftrace.man ,linuxKernel.packages.linux_5_4.bpftrace.man ,linuxKernel.packages.linux_5_4_hardened.bpftrace.man ,linuxKernel.packages.linux_6_1.bpftrace.man ,linuxKernel.packages.linux_6_1_hardened.bpftrace.man ,linuxKernel.packages.linux_6_4.bpftrace.man ,linuxKernel.packages.linux_6_4_hardened.bpftrace.man ,linuxKernel.packages.linux_6_5.bpftrace.man ,linuxKernel.packages.linux_6_5_hardened.bpftrace.man ,linuxKernel.packages.linux_hardened.bpftrace.man ,linuxKernel.packages.linux_latest_libre.bpftrace.man ,linuxKernel.packages.linux_libre.bpftrace.man ,linuxKernel.packages.linux_lqx.bpftrace.man ,linuxKernel.packages.linux_testing_bcachefs.bpftrace.man ,linuxKernel.packages.linux_xanmod.bpftrace.man ,linuxKernel.packages.linux_xanmod_latest.bpftrace.man ,linuxKernel.packages.linux_xanmod_stable.bpftrace.man ,linuxKernel.packages.linux_zen.bpftrace.man ,linuxPackages-libre.bpftrace.man ,linuxPackages.bpftrace.man ,linuxPackages_4_14_hardened.bpftrace.man ,linuxPackages_4_19_hardened.bpftrace.man ,linuxPackages_5_10_hardened.bpftrace.man ,linuxPackages_5_15_hardened.bpftrace.man ,linuxPackages_5_4_hardened.bpftrace.man ,linuxPackages_6_1_hardened.bpftrace.man ,linuxPackages_6_4_hardened.bpftrace.man ,linuxPackages_6_5_hardened.bpftrace.man ,linuxPackages_hardened.bpftrace.man ,linuxPackages_hardkernel_latest.bpftrace.man ,linuxPackages_latest-libre.bpftrace.man ,linuxPackages_latest.bpftrace.man ,linuxPackages_lqx.bpftrace.man ,linuxPackages_testing_bcachefs.bpftrace.man ,linuxPackages_xanmod.bpftrace.man ,linuxPackages_xanmod_latest.bpftrace.man ,linuxPackages_xanmod_stable.bpftrace.man ,linuxPackages_zen.bpftrace.man)
