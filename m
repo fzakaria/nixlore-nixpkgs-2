@@ -1,38 +1,42 @@
-From: "dantefromhell" <90508808+dantefromhell@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anytype: 0.34.3 -> 0.35.0
-Date: Tue, 19 Sep 2023 01:09:27 +0000
-Message-ID: <256000.patch.c73b804bcae4@nixpkgs.nixlore.dev>
-In-Reply-To: <256000@nixpkgs.nixlore.dev>
-References: <256000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcef: 116.0.21 -> 116.0.24
+Date: Tue, 19 Sep 2023 01:15:27 +0000
+Message-ID: <256001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256000/commits/c73b804bcae4c04a74e9b4a82ee3117250bce1ea
-X-GitHub-Login: dantefromhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256001
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/anytype/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/misc/anytype/default.nix b/pkgs/applications/misc/anytype/default.nix
-index c7cfbe53d2de..6ce84f4b1fd6 100644
---- a/pkgs/applications/misc/anytype/default.nix
-+++ b/pkgs/applications/misc/anytype/default.nix
-@@ -2,13 +2,13 @@
- 
- let
-   pname = "anytype";
--  version = "0.34.3";
-+  version = "0.35.0";
-   name = "Anytype-${version}";
-   nameExecutable = pname;
-   src = fetchurl {
-     url = "https://anytype-release.fra1.cdn.digitaloceanspaces.com/Anytype-${version}.AppImage";
-     name = "Anytype-${version}.AppImage";
--    sha256 = "sha256-YJMpCEQ6eJYISGeYgvS6TcQwU2eD6fjgHrHRKA6CQJU=";
-+    sha256 = "sha256-0jtGB4vuG1LyI6mrXPJfRfUT8xkCtL/jDjVTaIIkPIQ=";
-   };
-   appimageContents = appimageTools.extractType2 { inherit name src; };
- in
+Based on chromium 116.0.5845.190 which is patched for CVE-2023-4863 (as opposed to prev. 116.0.5845.181, which is not).
+
+Ref #254798
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256001
+base-commit: 1ab0c3013048ad2cd8d3e57c1f473f44bff94f5c
