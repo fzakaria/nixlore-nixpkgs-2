@@ -1,27 +1,15 @@
-From: "aviallon" <aviallon@users.noreply.github.com>
+From: "eikef" <eikef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.dns-lexicon: init at 3.14.1 and add aviallon to maintainers
-Date: Tue, 19 Sep 2023 19:46:31 +0000
-Message-ID: <255084.rc1330628479@nixpkgs.nixlore.dev>
-In-Reply-To: <255084.rc1327873519@nixpkgs.nixlore.dev>
-References: <255084@nixpkgs.nixlore.dev> <255084.rc1327873519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tlp fix NetworkManager RDW dispatcher script location
+Date: Tue, 19 Sep 2023 20:11:02 +0000
+Message-ID: <255377.c1726402908@nixpkgs.nixlore.dev>
+In-Reply-To: <255377@nixpkgs.nixlore.dev>
+References: <255377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255084#discussion_r1330628479
-X-GitHub-Login: aviallon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255377#issuecomment-1726402908
+X-GitHub-Login: eikef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dns-lexicon/default.nix b/pkgs/development/python-modules/dns-lexicon/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    tldextract
-> +  ];
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-+h1xt5vH49BWsKqxoRFg1X18Uk6qUPQwNVLWr/L/5RQ=";
-> +  };
-> +
-
-Done, thank you!
+@abbradar @lovesegfault I hope it's OK to ping you on this tlp module update (since you are listed as the maintainers for the tlp package); it being my first contribution I am unsure as to the exact etiquette, so feedback if this is not the way (tm) would be appreciated :)
