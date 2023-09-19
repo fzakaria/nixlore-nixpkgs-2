@@ -1,30 +1,27 @@
-From: "KyleSanderson" <KyleSanderson@users.noreply.github.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: data corruption on ordinary system shutdown
-Date: Tue, 19 Sep 2023 03:35:14 +0000
-Message-ID: <255783.c1724784489@nixpkgs.nixlore.dev>
-In-Reply-To: <255783@nixpkgs.nixlore.dev>
-References: <255783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xonotic: init
+Date: Tue, 19 Sep 2023 03:56:45 +0000
+Message-ID: <255602.rc1329548283@nixpkgs.nixlore.dev>
+In-Reply-To: <255602.rc1328274672@nixpkgs.nixlore.dev>
+References: <255602@nixpkgs.nixlore.dev> <255602.rc1328274672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255783#issuecomment-1724784489
-X-GitHub-Login: KyleSanderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255602#discussion_r1329548283
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-[Unit]
-Description=rke2-cleanup
-DefaultDependencies=no
-Before=shutdown.target
+> diff --git a/nixos/modules/services/games/xonotic.nix b/nixos/modules/services/games/xonotic.nix
+> @@ -0,0 +1,197 @@
+> [...]
+> +, ...
+> +}:
+> +
+> +let
+> +  cfg = config.services.xonotic;
+> +
+> +  serverCfg = pkgs.writeText "xonotic-server.cfg" (
+> +    (if cfg.prependConfig != null then cfg.prependConfig else "")
 
-[Service]
-Type=oneshot
-ExecStart=/usr/local/bin/rke2-killall.sh
-TimeoutStartSec=0
-
-[Install]
-WantedBy=shutdown.target
-```
-
-Then you change the requires on the production service to point to the mounts. Obviously there's better solutions.
+I went the `toString` route since it seems more to-the-point than the other two ways. Feel free to unresolve if you'd prefer not to use `toString` for this.
