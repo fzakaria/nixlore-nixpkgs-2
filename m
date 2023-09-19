@@ -1,15 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metadata-cleaner: 2.5.0 -> 2.5.4
-Date: Tue, 19 Sep 2023 15:32:19 +0000
-Message-ID: <255573.merged.1695137539@nixpkgs.nixlore.dev>
-In-Reply-To: <255573@nixpkgs.nixlore.dev>
-References: <255573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyocr: 1.7.0 -> 1.7.1
+Date: Tue, 19 Sep 2023 15:39:12 +0000
+Message-ID: <255883.r1633617361@nixpkgs.nixlore.dev>
+In-Reply-To: <255883@nixpkgs.nixlore.dev>
+References: <255883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255573
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255883#pullrequestreview-1633617361
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9f4bee155111a607f9707ec5c6bc540200bef92.
+Approved.
+
+Diff: https://github.com/JaidedAI/EasyOCR/compare/v1.7.0...v1.7.1
+
+No packaging related changes.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
