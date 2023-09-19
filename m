@@ -1,41 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] proj: 9.2.1 -> 9.3.0
-Date: Tue, 19 Sep 2023 05:43:59 +0000
-Message-ID: <256027.patch.637e6a109736@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.pyproj: 3.6.0 -> 3.6.1
+Date: Tue, 19 Sep 2023 05:44:00 +0000
+Message-ID: <256027.patch.1797809cc992@nixpkgs.nixlore.dev>
 In-Reply-To: <256027@nixpkgs.nixlore.dev>
 References: <256027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256027/commits/637e6a109736b6b1c0a20a8eef3707b1a53641d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256027/commits/1797809cc992ac7d0a6f262787210d699f5b8e3d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/OSGeo/PROJ/compare/9.2.1...9.3.0
+Diff: https://github.com/pyproj4/pyproj/compare/refs/tags/3.6.0...3.6.1
 
-Changelog: https://github.com/OSGeo/PROJ/blob/9.3.0/NEWS
+Changelog: https://github.com/pyproj4/pyproj/blob/refs/tags/3.6.1/docs/history.rst
 ---
- pkgs/development/libraries/proj/default.nix | 4 ++--
+ pkgs/development/python-modules/pyproj/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/proj/default.nix b/pkgs/development/libraries/proj/default.nix
-index 2f4f5fc23825..ce1f74f0b153 100644
---- a/pkgs/development/libraries/proj/default.nix
-+++ b/pkgs/development/libraries/proj/default.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/development/python-modules/pyproj/default.nix b/pkgs/development/python-modules/pyproj/default.nix
+index e65313c753ef..0d77ed937cf1 100644
+--- a/pkgs/development/python-modules/pyproj/default.nix
++++ b/pkgs/development/python-modules/pyproj/default.nix
+@@ -17,14 +17,14 @@
  
- stdenv.mkDerivation (finalAttrs: rec {
-   pname = "proj";
--  version = "9.2.1";
-+  version = "9.3.0";
+ buildPythonPackage rec {
+   pname = "pyproj";
+-  version = "3.6.0";
++  version = "3.6.1";
+   disabled = pythonOlder "3.9";
  
    src = fetchFromGitHub {
-     owner = "OSGeo";
-     repo = "PROJ";
-     rev = version;
--    hash = "sha256-cUnnJ9gOh65xBbfamfDkN7ajRdRLO5nUXRLeaBBMchg=";
-+    hash = "sha256-M1KUXzht4qIjPfHxvzPr7XUnisMwtbegKp18XQjNYHg=";
+     owner = "pyproj4";
+     repo = "pyproj";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-XMJg1azsvMtVnKuIulrrZ1Of3CFk2/EgQjkN1g0FpmQ=";
++    hash = "sha256-ynAhu89VpvtQJRkIeVyffQHhd+OvWSiZzaI/7nd6fXA=";
    };
  
-   patches = [
+   # force pyproj to use ${proj}
