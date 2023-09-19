@@ -1,20 +1,65 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] smooth: unvendor all the things
-Date: Tue, 19 Sep 2023 21:00:43 +0000
-Message-ID: <256182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smooth: unvendor all the things
+Date: Tue, 19 Sep 2023 21:00:44 +0000
+Message-ID: <256182.patch.79f5c8771e89@nixpkgs.nixlore.dev>
+In-Reply-To: <256182@nixpkgs.nixlore.dev>
+References: <256182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256182/commits/79f5c8771e89a8d8882a4fd3f4c38f48450a872b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #255994.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 11c29642f03f26adc9ef64303da2e841d37fcf6c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256182
-base-commit: 02e0a7b7ecb02306fc1ef7d94fd590cb9b0c00d4
+ pkgs/development/libraries/smooth/default.nix | 21 +++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/smooth/default.nix b/pkgs/development/libraries/smooth/default.nix
+index 52d125a8801e..bc4a5601dc45 100644
+--- a/pkgs/development/libraries/smooth/default.nix
++++ b/pkgs/development/libraries/smooth/default.nix
+@@ -3,9 +3,17 @@
+ , fetchFromGitHub
+ , pkg-config
+ 
+-, gtk3
++, bzip2
+ , curl
++, fribidi
++, gtk3
++, iconv
++, libcpuid
++, libjpeg
++, libpng
++, libwebp
+ , libxml2
++, zlib
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -25,12 +33,21 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [
+     "prefix=$(out)"
++    "config=systemlibbz2,systemlibcpuid,systemlibcurl,systemlibfribidi,systemlibiconv,systemlibjpeg,systemlibpng,systemlibwebp,systemlibxml2,systemzlib"
+   ];
+ 
+   buildInputs = [
+-    gtk3
++    bzip2
+     curl
++    fribidi
++    gtk3
++    iconv
++    libcpuid
++    libjpeg
++    libpng
++    libwebp
+     libxml2
++    zlib
+   ];
+ 
+   meta = with lib; {
