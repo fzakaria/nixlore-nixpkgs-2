@@ -1,99 +1,46 @@
-From: "Scott Worley" <scottworley@scottworley.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] procps4: Init at 4.0.4
-Date: Tue, 19 Sep 2023 09:07:54 +0000
-Message-ID: <256065.patch.e5ee2e443b79@nixpkgs.nixlore.dev>
-In-Reply-To: <256065@nixpkgs.nixlore.dev>
-References: <256065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graphviz: 8.1.0 -> 9.0.0
+Date: Tue, 19 Sep 2023 09:20:17 +0000
+Message-ID: <256066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256065/commits/e5ee2e443b7958fd41da50fcac5e645b26ca5062
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256066
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/procps-ng/4.nix | 60 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/os-specific/linux/procps-ng/4.nix
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/procps-ng/4.nix b/pkgs/os-specific/linux/procps-ng/4.nix
-new file mode 100644
-index 000000000000..66a0b4411772
---- /dev/null
-+++ b/pkgs/os-specific/linux/procps-ng/4.nix
-@@ -0,0 +1,60 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, ncurses
-+, pkg-config
-+
-+  # `ps` with systemd support is able to properly report different
-+  # attributes like unit name, so we want to have it on linux.
-+, withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
-+, systemd
-+
-+  # procps is mostly Linux-only. Most commands require a running Linux
-+  # system (or very similar like that found in Cygwin). The one
-+  # exception is ‘watch’ which is portable enough to run on pretty much
-+  # any UNIX-compatible system.
-+, watchOnly ? !(stdenv.isLinux || stdenv.isCygwin)
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "procps";
-+  version = "4.0.4";
-+
-+  # The project's releases are on SF, but git repo on gitlab.
-+  src = fetchurl {
-+    url = "mirror://sourceforge/procps-ng/procps-ng-${version}.tar.xz";
-+    sha256 = "sha256-IocNb+skeK22F85PCaeHrdry0mDFqKp7F9iJqWLF5C4=";
-+  };
-+
-+  buildInputs = [ ncurses ]
-+    ++ lib.optional withSystemd systemd;
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  makeFlags = [ "usrbin_execdir=$(out)/bin" ]
-+    ++ lib.optionals watchOnly [ "watch" "PKG_LDFLAGS=" ];
-+
-+  enableParallelBuilding = true;
-+
-+  # Too red
-+  configureFlags = [ "--disable-modern-top" ]
-+    ++ lib.optional withSystemd "--with-systemd"
-+    ++ lib.optional stdenv.hostPlatform.isMusl "--disable-w"
-+    ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+    "ac_cv_func_malloc_0_nonnull=yes"
-+    "ac_cv_func_realloc_0_nonnull=yes"
-+  ];
-+
-+  installPhase = lib.optionalString watchOnly ''
-+    install -m 0755 -D watch $out/bin/watch
-+    install -m 0644 -D watch.1 $out/share/man/man1/watch.1
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://gitlab.com/procps-ng/procps";
-+    description = "Utilities that give information about processes using the /proc filesystem";
-+    priority = 11; # less than coreutils, which also provides "kill" and "uptime"
-+    license = licenses.gpl2;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ chkno ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e201b1d4e946..10f1e820f583 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28828,6 +28828,8 @@ with pkgs;
-     then callPackage ../os-specific/linux/procps-ng { }
-     else unixtools.procps;
- 
-+  procps4 = callPackage ../os-specific/linux/procps-ng/4.nix { };
-+
-   procdump = callPackage ../os-specific/linux/procdump { };
- 
-   prototool = callPackage ../development/tools/prototool { };
+fixes https://github.com/NixOS/nixpkgs/issues/255938
+
+changelog https://gitlab.com/graphviz/graphviz/-/blob/9.0.0/CHANGELOG.md?ref_type=tags
+
+I am still running nixpkgs-review but I guess others can start looking at this
+
+EDIT: 10340 packages updated  ... so we'll see if I manage to build it locally
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256066
+base-commit: d2288fcd37ebdaeb05a4dd512cb82076d7603581
