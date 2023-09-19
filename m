@@ -1,15 +1,22 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicedb: 1.23.0 -> 1.25.0
-Date: Tue, 19 Sep 2023 02:55:20 +0000
-Message-ID: <255849.merged.1695092120@nixpkgs.nixlore.dev>
-In-Reply-To: <255849@nixpkgs.nixlore.dev>
-References: <255849@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_lightningcss:_1.21.8_=E2=86=92_1.22.0?=
+Date: Tue, 19 Sep 2023 03:19:52 +0000
+Message-ID: <255857.rc1329529732@nixpkgs.nixlore.dev>
+In-Reply-To: <255857.rc1329272487@nixpkgs.nixlore.dev>
+References: <255857@nixpkgs.nixlore.dev> <255857.rc1329272487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255849
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255857#discussion_r1329529732
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d9a02acc8827d32219e044d43be9ec2f5a8e9c4.
+> diff --git a/pkgs/development/tools/lightningcss/default.nix b/pkgs/development/tools/lightningcss/default.nix
+> @@ -36,6 +36,7 @@ rustPlatform.buildRustPackage rec {
+>      changelog = "https://github.com/parcel-bundler/lightningcss/releases/tag/v${version}";
+>      license = licenses.mpl20;
+>      maintainers = with maintainers; [ toastal ];
+> +    meta.mainProgram = pname;
+
+Derp. Fixed.
