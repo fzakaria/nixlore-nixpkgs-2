@@ -1,15 +1,19 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: add shell completions
-Date: Tue, 19 Sep 2023 11:42:12 +0000
-Message-ID: <256091.c1725339085@nixpkgs.nixlore.dev>
-In-Reply-To: <256091@nixpkgs.nixlore.dev>
-References: <256091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cilium-cli: 0.15.7 -> 0.15.8
+Date: Tue, 19 Sep 2023 11:42:21 +0000
+Message-ID: <256084.r1633047985@nixpkgs.nixlore.dev>
+In-Reply-To: <256084@nixpkgs.nixlore.dev>
+References: <256084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256091#issuecomment-1725339085
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256084#pullrequestreview-1633047985
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bitcoin
+Approved.
+
+Diff LGTM
+
+Reviewed-by: qjoly <qjoly@users.noreply.github.com>
