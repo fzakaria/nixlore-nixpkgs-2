@@ -1,43 +1,19 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] atlassian-jira: 9.6.0 -> 9.11.1
-Date: Tue, 19 Sep 2023 21:12:58 +0000
-Message-ID: <256185.patch.891a43bab2ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atlassian-confluence: 7.19.12 -> 7.19.14 (CVE-2023-22512), atlassian-jira: 9.6.0 -> 9.11.1
+Date: Tue, 19 Sep 2023 21:21:47 +0000
+Message-ID: <256185.r1634217975@nixpkgs.nixlore.dev>
 In-Reply-To: <256185@nixpkgs.nixlore.dev>
 References: <256185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256185/commits/891a43bab2cefc3b614992583c451b7801c006bf
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256185#pullrequestreview-1634217975
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No release notes for 9.11.1 so far.
-For 9.11.0: https://confluence.atlassian.com/jirasoftware/issues-resolved-in-9-11-0-1282244702.html
+Approved.
 
-However, the 9.6 series hat its last release in January 2023[1], so
-going to the latest 9.x release with recent patch-level releases.
+LGTM, didn't build
 
-[1] https://www.atlassian.com/de/software/jira/update
----
- pkgs/servers/atlassian/jira.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/atlassian/jira.nix b/pkgs/servers/atlassian/jira.nix
-index ae15331db1f1..dbbbbe9944b6 100644
---- a/pkgs/servers/atlassian/jira.nix
-+++ b/pkgs/servers/atlassian/jira.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "atlassian-jira";
--  version = "9.6.0";
-+  version = "9.11.1";
- 
-   src = fetchurl {
-     url = "https://product-downloads.atlassian.com/software/jira/downloads/atlassian-jira-software-${version}.tar.gz";
--    sha256 = "sha256-J4AT8fmSFVR45wyxDKZ3QgDyc5yz5TiJbEGFbfJB/Zo=";
-+    sha256 = "sha256-ertaJrURAMViQ5WVa8JgCu9vlTNwGVRiPTt7grIrgZQ=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
