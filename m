@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-rust-crate: add stripExclude for .rlib
-Date: Tue, 19 Sep 2023 11:42:56 +0000
-Message-ID: <255900.c1725340043@nixpkgs.nixlore.dev>
-In-Reply-To: <255900@nixpkgs.nixlore.dev>
-References: <255900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-firmware: 20230809 -> unstable-2023-09-16
+Date: Tue, 19 Sep 2023 12:00:40 +0000
+Message-ID: <255869.c1725368979@nixpkgs.nixlore.dev>
+In-Reply-To: <255869@nixpkgs.nixlore.dev>
+References: <255869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255900#issuecomment-1725340043
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255869#issuecomment-1725368979
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2675
+There's a stable tag now, can you update to that?
