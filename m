@@ -1,40 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] linux/hardened/patches/6.4: 6.4.15-hardened1 -> 6.4.16-hardened1
-Date: Tue, 19 Sep 2023 11:27:35 +0000
-Message-ID: <256089.patch.7629da1298d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Kernel updates for 2023-09-19
+Date: Tue, 19 Sep 2023 11:28:20 +0000
+Message-ID: <256089.c1725319011@nixpkgs.nixlore.dev>
 In-Reply-To: <256089@nixpkgs.nixlore.dev>
 References: <256089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256089/commits/7629da1298d85379466acf80cad36e701cc6aaa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256089#issuecomment-1725319011
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 783353d6da0d..594b303a25a8 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -62,12 +62,12 @@
-     "6.4": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-6.4.15-hardened1.patch",
--            "sha256": "1r6c1yzr0cmfhqv0qirj9nbc2hgmmh43mwal1gmyhk5qisq7h1rf",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.4.15-hardened1/linux-hardened-6.4.15-hardened1.patch"
-+            "name": "linux-hardened-6.4.16-hardened1.patch",
-+            "sha256": "10lydnnhhq9ynng1gfaqh1mncsb0dmr27zzcbygs1xigy2bl70n9",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.4.16-hardened1/linux-hardened-6.4.16-hardened1.patch"
-         },
--        "sha256": "1phlx375ln5pslw5vjqm029cdv6pzf4ang10xlrf90x5sb4fgy93",
--        "version": "6.4.15"
-+        "sha256": "0zgj1z97jyx7wf12zrnlcp0mj4cl43ais9qsy6dh1jwylf2fq9ln",
-+        "version": "6.4.16"
-     },
-     "6.5": {
-         "patch": {
+@TredwellGit @NeQuissimus something weird in this update: 5.10.186-rt is just gone from the FTP. Might be worth asking around?
