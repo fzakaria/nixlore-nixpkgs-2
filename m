@@ -1,123 +1,20 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.Mojolicious: 9.26 -> 9.34
-Date: Tue, 19 Sep 2023 20:55:27 +0000
-Message-ID: <256179.c1726453484@nixpkgs.nixlore.dev>
-In-Reply-To: <256179@nixpkgs.nixlore.dev>
-References: <256179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] hydron: mark as vulnerable to CVE-2023-4863
+Date: Tue, 19 Sep 2023 20:59:40 +0000
+Message-ID: <256181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256179#issuecomment-1726453484
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256181
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.05`, triggered by a label in #255959.
 
-  105 packages built:
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- abcde
-- convos
-- convos.devdoc
-- get_iplayer
-- get_iplayer.man
-- perl536Packages.JSONValidator
-- perl536Packages.JSONValidator.devdoc
-- perl536Packages.LinkEmbedder
-- perl536Packages.LinkEmbedder.devdoc
-- perl536Packages.Minion
-- perl536Packages.Minion.devdoc
-- perl536Packages.MinionBackendSQLite
-- perl536Packages.MinionBackendSQLite.devdoc
-- perl536Packages.MinionBackendmysql
-- perl536Packages.MinionBackendmysql.devdoc
-- perl536Packages.MojoIOLoopDelay
-- perl536Packages.MojoIOLoopDelay.devdoc
-- perl536Packages.MojoIOLoopForkCall
-- perl536Packages.MojoIOLoopForkCall.devdoc
-- perl536Packages.MojoJWT
-- perl536Packages.MojoJWT.devdoc
-- perl536Packages.MojoPg
-- perl536Packages.MojoPg.devdoc
-- perl536Packages.MojoRedis
-- perl536Packages.MojoRedis.devdoc
-- perl536Packages.MojoSAML
-- perl536Packages.MojoSAML.devdoc
-- perl536Packages.MojoSQLite
-- perl536Packages.MojoSQLite.devdoc
-- perl536Packages.MojoUserAgentCached
-- perl536Packages.MojoUserAgentCached.devdoc
-- perl536Packages.Mojolicious
-- perl536Packages.Mojolicious.devdoc
-- perl536Packages.MojoliciousPluginAssetPack
-- perl536Packages.MojoliciousPluginAssetPack.devdoc
-- perl536Packages.MojoliciousPluginGravatar
-- perl536Packages.MojoliciousPluginGravatar.devdoc
-- perl536Packages.MojoliciousPluginMail
-- perl536Packages.MojoliciousPluginMail.devdoc
-- perl536Packages.MojoliciousPluginOpenAPI
-- perl536Packages.MojoliciousPluginOpenAPI.devdoc
-- perl536Packages.MojoliciousPluginStatus
-- perl536Packages.MojoliciousPluginStatus.devdoc
-- perl536Packages.MojoliciousPluginSyslog
-- perl536Packages.MojoliciousPluginSyslog.devdoc
-- perl536Packages.MojoliciousPluginTextExceptions
-- perl536Packages.MojoliciousPluginTextExceptions.devdoc
-- perl536Packages.MojoliciousPluginWebpack
-- perl536Packages.MojoliciousPluginWebpack.devdoc
-- perl536Packages.Mojomysql
-- perl536Packages.Mojomysql.devdoc
-- perl536Packages.MusicBrainz
-- perl536Packages.MusicBrainz.devdoc
-- perl536Packages.OpenAPIClient
-- perl536Packages.OpenAPIClient.devdoc
-- perl538Packages.JSONValidator
-- perl538Packages.JSONValidator.devdoc
-- perl538Packages.LinkEmbedder
-- perl538Packages.LinkEmbedder.devdoc
-- perl538Packages.Minion
-- perl538Packages.Minion.devdoc
-- perl538Packages.MinionBackendSQLite
-- perl538Packages.MinionBackendSQLite.devdoc
-- perl538Packages.MinionBackendmysql
-- perl538Packages.MinionBackendmysql.devdoc
-- perl538Packages.MojoIOLoopDelay
-- perl538Packages.MojoIOLoopDelay.devdoc
-- perl538Packages.MojoIOLoopForkCall
-- perl538Packages.MojoIOLoopForkCall.devdoc
-- perl538Packages.MojoJWT
-- perl538Packages.MojoJWT.devdoc
-- perl538Packages.MojoPg
-- perl538Packages.MojoPg.devdoc
-- perl538Packages.MojoRedis
-- perl538Packages.MojoRedis.devdoc
-- perl538Packages.MojoSAML
-- perl538Packages.MojoSAML.devdoc
-- perl538Packages.MojoSQLite
-- perl538Packages.MojoSQLite.devdoc
-- perl538Packages.MojoUserAgentCached
-- perl538Packages.MojoUserAgentCached.devdoc
-- perl538Packages.Mojolicious
-- perl538Packages.Mojolicious.devdoc
-- perl538Packages.MojoliciousPluginAssetPack
-- perl538Packages.MojoliciousPluginAssetPack.devdoc
-- perl538Packages.MojoliciousPluginGravatar
-- perl538Packages.MojoliciousPluginGravatar.devdoc
-- perl538Packages.MojoliciousPluginMail
-- perl538Packages.MojoliciousPluginMail.devdoc
-- perl538Packages.MojoliciousPluginOpenAPI
-- perl538Packages.MojoliciousPluginOpenAPI.devdoc
-- perl538Packages.MojoliciousPluginStatus
-- perl538Packages.MojoliciousPluginStatus.devdoc
-- perl538Packages.MojoliciousPluginSyslog
-- perl538Packages.MojoliciousPluginSyslog.devdoc
-- perl538Packages.MojoliciousPluginTextExceptions
-- perl538Packages.MojoliciousPluginTextExceptions.devdoc
-- perl538Packages.MojoliciousPluginWebpack
-- perl538Packages.MojoliciousPluginWebpack.devdoc
-- perl538Packages.Mojomysql
-- perl538Packages.Mojomysql.devdoc
-- perl538Packages.MusicBrainz
-- perl538Packages.MusicBrainz.devdoc
-- perl538Packages.OpenAPIClient
-- perl538Packages.OpenAPIClient.devdoc
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256181
+base-commit: 02e0a7b7ecb02306fc1ef7d94fd590cb9b0c00d4
