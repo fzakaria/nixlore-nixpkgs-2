@@ -1,25 +1,49 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "FavoritoHJS" <FavoritoHJS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: neondb
-Date: Tue, 19 Sep 2023 23:45:10 +0000
-Message-ID: <256202@nixpkgs.nixlore.dev>
+Subject: shotcut crashes extremely often when selecting video
+Date: Tue, 19 Sep 2023 23:49:54 +0000
+Message-ID: <256203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256202
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256203
+X-GitHub-Login: FavoritoHJS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+### Describe the bug
+when selecting individual items from the playlist in shotcut the program often crashes.
 
-Neon is a serverless open-source alternative to AWS Aurora Postgres. It separates storage and compute and substitutes the PostgreSQL storage layer by redistributing data across a cluster of nodes.
+on my machine this also happens with kdenlive, probably similar cause. not reported there because i can get someone else to reproduce shotcut but not bothered with kdenlive.
 
-**Metadata**
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Get Shotcut
+2. Place videos on the playlist
+3. Select another video
 
-* homepage URL: https://neon.tech/
-* source URL: https://github.com/neondatabase/neon
-* license: [Apache Standard License 2.0](https://github.com/neondatabase/neon/blob/main/LICENSE) (asl20)
-* platforms: linux, darwin
+### Expected behavior
+The program to not crash.
+
+### Additional context
+i wonder if this is related to the ffmpeg 6 update. if so, i'll bet ya most packages importing ffmpeg that have (or one of its dependencies had been) updated recently-ish can (and will!) be broken in a similar manner
+
+### Notify maintainers
+
+@turion @cillianderoiste @woffs @peti 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.6, NixOS, 23.05 (Stoat), 23.05.2422.391e8db1f06`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"nixos-23.05"`
+ - channels(hjs): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/256202
+GitHub: https://github.com/NixOS/nixpkgs/issues/256203
