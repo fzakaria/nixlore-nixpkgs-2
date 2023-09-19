@@ -1,15 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: add desktop file, icon
-Date: Tue, 19 Sep 2023 14:30:51 +0000
-Message-ID: <252814.closed.1695133851@nixpkgs.nixlore.dev>
-In-Reply-To: <252814@nixpkgs.nixlore.dev>
-References: <252814@nixpkgs.nixlore.dev>
+Subject: Re: systemd-mkswap mkswap binary not available
+Date: Tue, 19 Sep 2023 21:38:55 +0000
+Message-ID: <252991.c1726537961@nixpkgs.nixlore.dev>
+In-Reply-To: <252991@nixpkgs.nixlore.dev>
+References: <252991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252814
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252991#issuecomment-1726537961
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@flokli Should we close this issue or backport it first?
