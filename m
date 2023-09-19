@@ -1,49 +1,42 @@
-From: "FavoritoHJS" <FavoritoHJS@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: shotcut crashes extremely often when selecting video
-Date: Tue, 19 Sep 2023 23:49:54 +0000
-Message-ID: <256203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.edk2-pytool-library: 0.17.0 -> 0.18.0
+Date: Tue, 19 Sep 2023 23:51:07 +0000
+Message-ID: <256204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256203
-X-GitHub-Login: FavoritoHJS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256204
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-when selecting individual items from the playlist in shotcut the program often crashes.
+Diff: https://github.com/tianocore/edk2-pytool-library/compare/v0.17.0...v0.18.0
 
-on my machine this also happens with kdenlive, probably similar cause. not reported there because i can get someone else to reproduce shotcut but not bothered with kdenlive.
+Changelog: https://github.com/tianocore/edk2-pytool-library/releases/tag/v0.18.0
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Get Shotcut
-2. Place videos on the playlist
-3. Select another video
+## Description of changes
 
-### Expected behavior
-The program to not crash.
+## Things done
 
-### Additional context
-i wonder if this is related to the ffmpeg 6 update. if so, i'll bet ya most packages importing ffmpeg that have (or one of its dependencies had been) updated recently-ish can (and will!) be broken in a similar manner
-
-### Notify maintainers
-
-@turion @cillianderoiste @woffs @peti 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.6, NixOS, 23.05 (Stoat), 23.05.2422.391e8db1f06`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos-23.05"`
- - channels(hjs): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/256203
+GitHub: https://github.com/NixOS/nixpkgs/pull/256204
+base-commit: 18399968318e143a462d30a43134a449fb29dd89
