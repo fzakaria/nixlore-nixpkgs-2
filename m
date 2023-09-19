@@ -1,15 +1,25 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmw: 0.47.0 -> 0.48.0
-Date: Tue, 19 Sep 2023 15:29:40 +0000
-Message-ID: <245433.r1633575537@nixpkgs.nixlore.dev>
-In-Reply-To: <245433@nixpkgs.nixlore.dev>
-References: <245433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromiumDev: 116.0.5845.42 -> 117.0.5897.3
+Date: Tue, 19 Sep 2023 17:17:12 +0000
+Message-ID: <245094.c1726145378@nixpkgs.nixlore.dev>
+In-Reply-To: <245094@nixpkgs.nixlore.dev>
+References: <245094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245433#pullrequestreview-1633575537
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245094#issuecomment-1726145378
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't really test this out on Darwin because Mesa is [broken](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/mesa/default.nix#L378-L379) there.
+Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-23.05
+git worktree add -d .worktree/backport-245094-to-release-23.05 origin/release-23.05
+cd .worktree/backport-245094-to-release-23.05
+git checkout -b backport-245094-to-release-23.05
+ancref=$(git merge-base 52cffb412a90515ac5d8afea8afca7736be190bf c0bc16904cc9025ee0a2dcbb439ca53d9c001df8)
+git cherry-pick -x $ancref..c0bc16904cc9025ee0a2dcbb439ca53d9c001df8
+```
