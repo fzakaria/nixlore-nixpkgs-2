@@ -1,38 +1,64 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] page: 4.6.0 -> 4.6.3
-Date: Tue, 19 Sep 2023 09:27:02 +0000
-Message-ID: <256067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] page: 4.6.0 -> 4.6.3
+Date: Tue, 19 Sep 2023 09:27:03 +0000
+Message-ID: <256067.patch.f0ae112052aa@nixpkgs.nixlore.dev>
+In-Reply-To: <256067@nixpkgs.nixlore.dev>
+References: <256067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256067/commits/f0ae112052aa942742880f8a0d7e1b069bf31831
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256067
-base-commit: 71c3bba7687e9c4cffb54ac2241d66037338cb99
+ pkgs/tools/misc/page/default.nix | 21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/misc/page/default.nix b/pkgs/tools/misc/page/default.nix
+index 1468b350f5f8..b1da229f1e86 100644
+--- a/pkgs/tools/misc/page/default.nix
++++ b/pkgs/tools/misc/page/default.nix
+@@ -1,26 +1,35 @@
+-{ lib, rustPlatform, fetchFromGitHub, installShellFiles }:
++{ lib, rustPlatform, fetchFromGitHub, fetchpatch, installShellFiles }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "page";
+-  version = "4.6.0";
++  version = "4.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "I60R";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-iK8XRPT/0PG3szIRkHvUIdgJC1XsuBbDKk25RvwSViQ=";
++    hash = "sha256-uNdtgx9/9+KOfQvHiKNrT8NFWtR2tfJuI2bMwywBC/4=";
+   };
+ 
++  cargoHash = "sha256-ctYQMBAdSUfEek2vcCa3gnI9N6ZG9b+VvtAzT20jlXY=";
++
++  cargoPatches = [
++    # Cargo.lock is outdated.
++    # https://github.com/I60R/page/pull/45.
++    (fetchpatch {
++      url = "https://github.com/I60R/page/commit/83f936b64620ba74043c1db31207b4366c0f7e3d.patch";
++      hash = "sha256-qA5oP4K/6eG0A+syVNb1izl+bnYll5V6sWM3LVFTb4o=";
++    })
++  ];
++
+   nativeBuildInputs = [ installShellFiles ];
+   postInstall = ''
+-    completions_dir=$(find "target" -name "shell_completions" -type d -printf "%T+\t%p\n" | sort | awk 'NR==1{print $2}')
++    completions_dir=$(find "target" -name "assets" -type d -printf "%T+\t%p\n" | sort | awk 'NR==1{print $2}')
+     installShellCompletion --bash $completions_dir/page.bash
+     installShellCompletion --fish $completions_dir/page.fish
+     installShellCompletion --zsh $completions_dir/_page
+   '';
+ 
+-  cargoSha256 = "sha256-OZvsZijrIeVxqf58P16Woanf0JsJIENX72n28wMtq14=";
+-
+   meta = with lib; {
+     description = "Use neovim as pager";
+     homepage = "https://github.com/I60R/page";
