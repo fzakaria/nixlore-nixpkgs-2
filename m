@@ -1,15 +1,15 @@
-From: "steve-chavez" <steve-chavez@users.noreply.github.com>
+From: "hybras" <hybras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql_beta: init at version 16beta3
-Date: Mon, 18 Sep 2023 17:33:17 +0000
-Message-ID: <249030.closed.1695058397@nixpkgs.nixlore.dev>
-In-Reply-To: <249030@nixpkgs.nixlore.dev>
-References: <249030@nixpkgs.nixlore.dev>
+Subject: Re: asciidoctor-with-extensions: Remove asciidoctor-rouge gem
+Date: Tue, 19 Sep 2023 22:14:25 +0000
+Message-ID: <248806.c1726613052@nixpkgs.nixlore.dev>
+In-Reply-To: <248806@nixpkgs.nixlore.dev>
+References: <248806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249030
-X-GitHub-Login: steve-chavez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248806#issuecomment-1726613052
+X-GitHub-Login: hybras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sorry, I'm not sure why this was marked reopened.
