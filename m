@@ -1,27 +1,20 @@
-From: "jzbor" <jzbor@users.noreply.github.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: uutils-coreutils-noprefix
-Date: Tue, 19 Sep 2023 17:16:11 +0000
-Message-ID: <256149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.type-infer: init at 0.0.15
+Date: Tue, 19 Sep 2023 17:20:09 +0000
+Message-ID: <256148.c1726166110@nixpkgs.nixlore.dev>
+In-Reply-To: <256148@nixpkgs.nixlore.dev>
+References: <256148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256149
-X-GitHub-Login: jzbor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256148#issuecomment-1726166110
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 256148` on x86_64-linux:
 
-The alternative coreutils package from uutils is already packaged, although with a prefix infront of the binaries. It is possible to override the `prefix` argument, however this results in long build times as it is not covered by hydra builds. It would be nice to have a package available without the prefix, as a replacement for GNU's coreutils. I know it is not ready to be used on a system level as it is not 1:1 compatible with GNU (yet), however I have been using it just fine for the last couple of months in my user session (with home-manager).
-
-@siraben @SuperSandro2000 
-
-**Metadata**
-
-* homepage URL: https://github.com/uutils/coreutils
-* source URL: https://github.com/uutils/coreutils
-* license: mit
-* platforms:  linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/256149
+```
+2 packages built:
+python310Packages.type-infer python311Packages.type-infer
+```
