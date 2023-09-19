@@ -1,15 +1,17 @@
-From: "CRTified" <CRTified@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sshd: Specify connection parameters for configuration validation
-Date: Tue, 19 Sep 2023 16:15:23 +0000
-Message-ID: <256090.c1726019500@nixpkgs.nixlore.dev>
-In-Reply-To: <256090@nixpkgs.nixlore.dev>
-References: <256090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.1.7 -> 4.1.8
+Date: Tue, 19 Sep 2023 16:21:25 +0000
+Message-ID: <256147.r1633715329@nixpkgs.nixlore.dev>
+In-Reply-To: <256147@nixpkgs.nixlore.dev>
+References: <256147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256090#issuecomment-1726019500
-X-GitHub-Login: CRTified
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256147#pullrequestreview-1633715329
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've dropped the `exit 1` now. I'd assume that it should fail, too, but I simply looked at other instances for `system.checks` usage and found it in use there.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
