@@ -1,15 +1,16 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-jenkins: 1.7.0 -> 1.8.0
-Date: Mon, 18 Sep 2023 13:33:07 +0000
-Message-ID: <241872.closed.1695043987@nixpkgs.nixlore.dev>
-In-Reply-To: <241872@nixpkgs.nixlore.dev>
-References: <241872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages: 11 -> 16 on Darwin and Linux
+Date: Tue, 19 Sep 2023 16:35:07 +0000
+Message-ID: <241692.c1726049639@nixpkgs.nixlore.dev>
+In-Reply-To: <241692@nixpkgs.nixlore.dev>
+References: <241692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241872
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241692#issuecomment-1726049639
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+LLVM 17 is here 🎉 
+_Just a tangent; no impact on this PR expected whatsoever._
