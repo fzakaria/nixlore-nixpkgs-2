@@ -1,21 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/network-interfaces: stop wrapping ping with cap_net_raw
-Date: Tue, 19 Sep 2023 15:56:15 +0000
-Message-ID: <253764.c1725941526@nixpkgs.nixlore.dev>
+Date: Tue, 19 Sep 2023 15:58:49 +0000
+Message-ID: <253764.c1725945944@nixpkgs.nixlore.dev>
 In-Reply-To: <253764@nixpkgs.nixlore.dev>
 References: <253764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253764#issuecomment-1725941526
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253764#issuecomment-1725945944
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR changes home-assistant.nix and pkgs/servers/monitoring/plugins/default.nix.  Reviews for them would be appreciated.
+The home-assistant test has coverage for wake_on_lan, so running the test should be sufficient.
 
-@ofborg test systemd home-assistant
-
-I find files to change using `rg apparmor ping` and `rg wrappers ping`.
-
-I do not change wrappers for other ping variants.  I test `fping` and `cnping` and both of them do not work without wrapping.
+Thanks for this change, it looks good. Just wondering if it is complete. :grin:
