@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsjail: run newuidmap/newgidmap from PATH
-Date: Tue, 19 Sep 2023 00:13:03 +0000
-Message-ID: <255988.c1724648857@nixpkgs.nixlore.dev>
-In-Reply-To: <255988@nixpkgs.nixlore.dev>
-References: <255988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zpaqfranz: init at 58.9
+Date: Tue, 19 Sep 2023 00:15:33 +0000
+Message-ID: <255976.r1632189285@nixpkgs.nixlore.dev>
+In-Reply-To: <255976@nixpkgs.nixlore.dev>
+References: <255976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255988#issuecomment-1724648857
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255976#pullrequestreview-1632189285
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could it call newuidmap/newgidmap from PATH? That way it works on both NixOS and non-NixOS.
+Approved.
+
+Reviewed-by: lucasew <lucasew@users.noreply.github.com>
