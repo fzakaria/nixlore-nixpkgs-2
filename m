@@ -1,23 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] gitlab: 16.3.3 -> 16.3.4
-Date: Tue, 19 Sep 2023 11:31:14 +0000
-Message-ID: <256083.c1725324557@nixpkgs.nixlore.dev>
-In-Reply-To: <256083@nixpkgs.nixlore.dev>
-References: <256083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitcoin: add shell completions
+Date: Tue, 19 Sep 2023 11:33:12 +0000
+Message-ID: <256091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256083#issuecomment-1725324557
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256091
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 256083` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- gitaly
-- gitlab
-- gitlab-ee
-- gitlab-pages
-- gitlab-workhorse
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256091
+base-commit: 85fd87463918c383c46f8725b96eea6e63cf5d4f
