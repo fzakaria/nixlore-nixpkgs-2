@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: 1.4.2 -> 1.4.3
-Date: Tue, 19 Sep 2023 01:48:16 +0000
-Message-ID: <254954.merged.1695088096@nixpkgs.nixlore.dev>
-In-Reply-To: <254954@nixpkgs.nixlore.dev>
-References: <254954@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_systemd-lib:_add_name_to_X-{Reloads,Restart}-Tr?= =?utf-8?q?iggers_to_easily_ident=E2=80=A6?=
+Date: Tue, 19 Sep 2023 02:08:26 +0000
+Message-ID: <255008.r1632283923@nixpkgs.nixlore.dev>
+In-Reply-To: <255008@nixpkgs.nixlore.dev>
+References: <255008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254954
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255008#pullrequestreview-1632283923
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e924d116ce5138ea9efec1448289c7c0898e6e18.
+Approved.
+
+Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>
