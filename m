@@ -1,39 +1,80 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sid3425" <sid3425@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reaper: 6.81 -> 6.82
-Date: Tue, 19 Sep 2023 09:52:06 +0000
-Message-ID: <256070.patch.3dba9d65a639@nixpkgs.nixlore.dev>
-In-Reply-To: <256070@nixpkgs.nixlore.dev>
-References: <256070@nixpkgs.nixlore.dev>
+Subject: Screen doesn't wake up from sleep on Plasma Wayland with Nvidia dGPU
+Date: Tue, 19 Sep 2023 10:03:15 +0000
+Message-ID: <256071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256070/commits/3dba9d65a639ca493128a3132abfb8788b6e140e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256071
+X-GitHub-Login: sid3425
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/reaper/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+I have an Nvidia dedicated GPU in my laptop, and while I have setup hybrid graphics properly, my laptop does not wake from sleep if I am using the Wayland session of KDE Plasma. The backlight powers on, but nothing shows on the display, eventually requiring a force reboot. However with X11 sleep/wake functionality works just fine.
 
-diff --git a/pkgs/applications/audio/reaper/default.nix b/pkgs/applications/audio/reaper/default.nix
-index 0ddebe704f0a..7c9e90fe9a1b 100644
---- a/pkgs/applications/audio/reaper/default.nix
-+++ b/pkgs/applications/audio/reaper/default.nix
-@@ -25,13 +25,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "reaper";
--  version = "6.81";
-+  version = "6.82";
- 
-   src = fetchurl {
-     url = url_for_platform version stdenv.hostPlatform.qemuArch;
-     hash = {
--      x86_64-linux = "sha256-Zzt/g96yAztE0NjVa4uaWXBckSvnGxP0K87Hmq82Mi0=";
--      aarch64-linux = "sha256-PNUUm7xNpPRyQaZm9YDXysJ1yo/IzxUz+kqI6/Z6fpo=";
-+      x86_64-linux = "sha256-2vtkOodMj0JGLQQn4a+XHxodHQqpnSW1ea7v6aC9sHo=";
-+      aarch64-linux = "sha256-FBNfXTnxqq22CnFrE2zvf6kDy/p/+SXOzqz7JS3IdG8=";
-     }.${stdenv.hostPlatform.system};
-   };
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+Putting laptop with dedicated Nvidia GPU to sleep in Plasma Wayland and waking it up does not display anything on the screen.
+
+### Expected behavior
+The laptop should resume from sleep and display should load.
+
+### Additional context
+I created a separate nix configuration linked to my main configuration.nix file to handle hybrid graphics. The code of the graphics related nix file is as follows:
+``` 
+{ config, lib, pkgs, ... }:
+
+let
+  nvidia-offload = pkgs.writeShellScriptBin "nvidia-offload" ''
+    export __NV_PRIME_RENDER_OFFLOAD=1
+    export __NV_PRIME_RENDER_OFFLOAD_PROVIDER=NVIDIA-G0
+    export __GLX_VENDOR_LIBRARY_NAME=nvidia
+    export __VK_LAYER_NV_optimus=NVIDIA_only
+    exec "$@"
+  '';
+
+in {
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware = {
+    opengl = {
+      enable = true;
+      driSupport = true;
+      driSupport32Bit = true;
+    };
+    nvidia = {
+      modesetting.enable = true;
+      powerManagement.enable = true;
+      open = false;
+      nvidiaSettings = true;
+      package = config.boot.kernelPackages.nvidiaPackages.stable;
+      prime = {
+        offload = {
+          enable = true;
+          enableOffloadCmd = true;
+        };
+        amdgpuBusId = "PCI:5:0:0";
+        nvidiaBusId = "PCI:1:0:0";
+      };
+    };
+  };
+}
+```
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.1.53, NixOS, 23.05 (Stoat), 23.05.3580.5d017a8822e0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - channels(sid): `""`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/256071
