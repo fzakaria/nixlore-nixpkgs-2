@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-toolchain: Unpin gnat
-Date: Tue, 19 Sep 2023 21:30:19 +0000
-Message-ID: <255352.merged.1695159019@nixpkgs.nixlore.dev>
-In-Reply-To: <255352@nixpkgs.nixlore.dev>
-References: <255352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-anywhere: init at 1.0.0
+Date: Tue, 19 Sep 2023 21:31:04 +0000
+Message-ID: <255182.c1726529884@nixpkgs.nixlore.dev>
+In-Reply-To: <255182@nixpkgs.nixlore.dev>
+References: <255182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255352
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255182#issuecomment-1726529884
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccd211c6bedeec5b29c3dc9c1d286ae7610965f4.
+https://github.com/NixOS/nixpkgs/pull/256188
