@@ -1,15 +1,15 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zwave-js: module init, zwave-js-server: init at 1.33.0
-Date: Mon, 18 Sep 2023 14:30:13 +0000
-Message-ID: <230380.c1723546167@nixpkgs.nixlore.dev>
-In-Reply-To: <230380@nixpkgs.nixlore.dev>
-References: <230380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pyzmq: 24.0.1 -> 25.0.2
+Date: Wed, 20 Sep 2023 23:45:05 +0000
+Message-ID: <230222.c1728562365@nixpkgs.nixlore.dev>
+In-Reply-To: <230222@nixpkgs.nixlore.dev>
+References: <230222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230380#issuecomment-1723546167
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230222#issuecomment-1728562365
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda thanks, this should be ready for another look.
+Update is part of #251878.
