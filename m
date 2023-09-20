@@ -1,39 +1,55 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_osm2pgsql:_1.9.0_=E2=86=92_1.9.2?=
-Date: Wed, 20 Sep 2023 21:14:13 +0000
-Message-ID: <256375@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_osm2pgsql:_1.9.0_=E2=86=92_1.9.2?=
+Date: Wed, 20 Sep 2023 21:14:14 +0000
+Message-ID: <256375.patch.e2e53d45437d@nixpkgs.nixlore.dev>
+In-Reply-To: <256375@nixpkgs.nixlore.dev>
+References: <256375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256375/commits/e2e53d45437d74653256bb8c6bd8d89294f57024
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-* [Changelog](https://github.com/openstreetmap/osm2pgsql/releases)
-* New GH organisation: https://osm2pgsql.org/news/2023/09/20/new-github-organisation.html
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256375
-base-commit: 1af9be60b2ebed1396dd6e5ae2afe3328f9d175b
+ pkgs/tools/misc/osm2pgsql/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/osm2pgsql/default.nix b/pkgs/tools/misc/osm2pgsql/default.nix
+index 5f4ff20e5d9b..2cc2ba926ef5 100644
+--- a/pkgs/tools/misc/osm2pgsql/default.nix
++++ b/pkgs/tools/misc/osm2pgsql/default.nix
+@@ -9,6 +9,7 @@
+ , boost
+ , cimg
+ , postgresql
++, python3
+ , withLuaJIT ? false
+ , lua
+ , luajit
+@@ -21,13 +22,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "osm2pgsql";
+-  version = "1.9.0";
++  version = "1.9.2";
+ 
+   src = fetchFromGitHub {
+-    owner = "openstreetmap";
++    owner = "osm2pgsql-dev";
+     repo = "osm2pgsql";
+     rev = finalAttrs.version;
+-    hash = "sha256-ZIjT4uKJas5RgxcMSoR8hWCM9pdu3hSzWwfIn1ZvU8Y=";
++    hash = "sha256-RzJpaOEpgKm2IN6CK2Z67CUG0WU2ELvCpGhdQehjGKU=";
+   };
+ 
+   postPatch = ''
+@@ -49,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+     potrace
+     proj
+     protozero
++    (python3.withPackages (p: with p; [ psycopg2 pyosmium ]))
+     zlib
+   ] ++ lib.optional withLuaJIT luajit
+     ++ lib.optional (!withLuaJIT) lua;
