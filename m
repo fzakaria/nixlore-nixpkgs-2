@@ -1,40 +1,75 @@
-From: "bouk" <bouk@users.noreply.github.com>
+From: "Bouke van der Bijl" <i@bou.ke>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openmvs: add CUDA support
-Date: Wed, 20 Sep 2023 09:44:08 +0000
-Message-ID: <256284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openmvs: add CUDA support
+Date: Wed, 20 Sep 2023 09:44:09 +0000
+Message-ID: <256284.patch.77f607340424@nixpkgs.nixlore.dev>
+In-Reply-To: <256284@nixpkgs.nixlore.dev>
+References: <256284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256284/commits/77f6073404249c45748b46062d6a7245cb39d69d
 X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Testing it also requires OpenCV to be compiled with CUDA support, not sure if I should add an override for the opencv dependency to do so
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256284
-base-commit: 1c373309167023a33712481e9bdaa0c03db16edd
+ .../science/misc/openmvs/default.nix          | 23 ++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/misc/openmvs/default.nix b/pkgs/applications/science/misc/openmvs/default.nix
+index 35f46f7a4552..81c5ce6a7f65 100644
+--- a/pkgs/applications/science/misc/openmvs/default.nix
++++ b/pkgs/applications/science/misc/openmvs/default.nix
+@@ -18,6 +18,10 @@
+ , stdenv
+ , vcg
+ , zstd
++, config
++, cudaSupport ? config.cudaSupport
++, cudatoolkit
++, addOpenGLRunpath
+ }:
+ 
+ let
+@@ -38,7 +42,11 @@ stdenv.mkDerivation rec {
+   };
+ 
+   # SSE is enabled by default
+-  cmakeFlags = lib.optional (!stdenv.isx86_64) "-DOpenMVS_USE_SSE=OFF";
++  cmakeFlags = lib.optionals (!stdenv.isx86_64) [
++    "-DOpenMVS_USE_SSE=OFF"
++  ] ++ lib.optionals cudaSupport [
++    "-DCMAKE_LIBRARY_PATH=${cudatoolkit}/lib/stubs"
++  ];
+ 
+   buildInputs = [
+     boostWithZstd
+@@ -55,9 +63,13 @@ stdenv.mkDerivation rec {
+     opencv
+     openmp
+     vcg
++  ] ++ lib.optionals cudaSupport [
++    cudatoolkit
+   ];
+ 
+-  nativeBuildInputs = [ cmake pkg-config ];
++  nativeBuildInputs = [ cmake pkg-config ] ++ lib.optionals cudaSupport [
++    addOpenGLRunpath
++  ];
+ 
+   postInstall = ''
+     mv $out/bin/OpenMVS/* $out/bin
+@@ -65,7 +77,12 @@ stdenv.mkDerivation rec {
+     rm $out/bin/Tests
+   '';
+ 
+-  doCheck = true;
++  postFixup = lib.optionalString cudaSupport ''
++    addOpenGLRunpath $out/bin/*
++  '';
++
++  # We can't run the tests because they require the opengl run path to be available
++  doCheck = !cudaSupport;
+   checkPhase = ''
+     runHook preCheck
+     ctest
