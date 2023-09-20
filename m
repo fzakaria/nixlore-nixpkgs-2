@@ -1,45 +1,95 @@
-From: "axelf4" <axelf4@users.noreply.github.com>
+From: "Axel Forsman" <axel@axelf.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] croaring: 0.2.61 -> 2.0.3
-Date: Wed, 20 Sep 2023 15:02:00 +0000
-Message-ID: <256317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] croaring: 0.2.61 -> 2.0.3
+Date: Wed, 20 Sep 2023 15:02:01 +0000
+Message-ID: <256317.patch.912071c4cafc@nixpkgs.nixlore.dev>
+In-Reply-To: <256317@nixpkgs.nixlore.dev>
+References: <256317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256317/commits/912071c4cafcf09ca99b7865f82ba3152648960f
 X-GitHub-Login: axelf4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog: https://github.com/RoaringBitmap/CRoaring/releases
-Full Changelog: https://github.com/RoaringBitmap/CRoaring/compare/v0.2.61...v1.3.0
-
-According to the changelog there are no breaking changes; CRoaring does not use SemVer.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @orivej
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256317
-base-commit: 8a6c901e87e424fcb6c1aa1e348bb7e4987b142a
+ .../libraries/croaring/default.nix            | 32 +++++++++++++------
+ .../libraries/croaring/fix-pkg-config.patch   | 14 ++++++++
+ 2 files changed, 36 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/development/libraries/croaring/fix-pkg-config.patch
+
+diff --git a/pkgs/development/libraries/croaring/default.nix b/pkgs/development/libraries/croaring/default.nix
+index 5c1afcbf1365..88643c00195a 100644
+--- a/pkgs/development/libraries/croaring/default.nix
++++ b/pkgs/development/libraries/croaring/default.nix
+@@ -1,28 +1,40 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake }:
++{ lib, stdenv, fetchFromGitHub, cmake }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "croaring";
+-  version = "0.2.61";
++  version = "2.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "RoaringBitmap";
+     repo = "CRoaring";
+     rev = "v${version}";
+-    sha256 = "14y8iwv6b6gg7hgs00yqg8rwx4vwbb1zs2s99lxa51zx9vp1alcn";
++    hash = "sha256-WaFyJ/6zstJ05e3vfrwhaZKQsjRAEvVTs688Hw0fr94=";
+   };
+ 
+-  patches = fetchpatch {
+-    url = "https://github.com/RoaringBitmap/CRoaring/commit/8d8c60736f506b2b8f1c365148a8a541b26a55f2.patch";
+-    sha256 = "1y2mbn4i8lj3lkn5s8zziyr9pl1fq9hndzz9c01dkv3s8sn7f55s";
+-  };
++  # roaring.pc.in cannot handle absolute CMAKE_INSTALL_*DIRs, nor
++  # overridden CMAKE_INSTALL_FULL_*DIRs. With Nix, they are guaranteed
++  # to be absolute so the following patch suffices (see #144170).
++  patches = [ ./fix-pkg-config.patch ];
+ 
+   nativeBuildInputs = [ cmake ];
+ 
++  doCheck = true;
++
++  preConfigure = ''
++    mkdir -p dependencies/.cache
++    ln -s ${fetchFromGitHub {
++      owner = "clibs";
++      repo = "cmocka";
++      rev = "f5e2cd7";
++      hash = "sha256-Oq0nFsZhl8IF7kQN/LgUq8VBy+P7gO98ep/siy5A7Js=";
++    }} dependencies/.cache/cmocka
++  '';
++
+   meta = with lib; {
+     description = "Compressed bitset library for C and C++";
+-    homepage = "http://roaringbitmap.org/";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ orivej ];
++    homepage = "https://roaringbitmap.org/";
++    license = with licenses; [ asl20 mit ];
++    maintainers = [ maintainers.orivej ];
+     platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/libraries/croaring/fix-pkg-config.patch b/pkgs/development/libraries/croaring/fix-pkg-config.patch
+new file mode 100644
+index 000000000000..f5cfcf308cf8
+--- /dev/null
++++ b/pkgs/development/libraries/croaring/fix-pkg-config.patch
+@@ -0,0 +1,14 @@
++diff --git a/roaring.pc.in b/roaring.pc.in
++index e3b2391..c29adc3 100644
++--- a/roaring.pc.in
+++++ b/roaring.pc.in
++@@ -1,7 +1,7 @@
++ prefix=@CMAKE_INSTALL_PREFIX@
++ exec_prefix=${prefix}
++-libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
++-includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
+++libdir=@CMAKE_INSTALL_FULL_LIBDIR@
+++includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
++ 
++ Name: roaring
++ Description: Roaring bitmap implementation in C
