@@ -1,60 +1,15 @@
-From: "Morgan Jones" <me@numin.it>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] binsort: init at 0.4-1
-Date: Wed, 20 Sep 2023 06:54:27 +0000
-Message-ID: <256254.patch.15eb417c0a27@nixpkgs.nixlore.dev>
-In-Reply-To: <256254@nixpkgs.nixlore.dev>
-References: <256254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] mautrix-whatsapp: 0.10.1 -> 0.10.2
+Date: Wed, 20 Sep 2023 06:57:58 +0000
+Message-ID: <256209.merged.1695193078@nixpkgs.nixlore.dev>
+In-Reply-To: <256209@nixpkgs.nixlore.dev>
+References: <256209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256254/commits/15eb417c0a2794654cdb39041804a0347120c159
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256209
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/binsort/package.nix | 35 +++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/bi/binsort/package.nix
-
-diff --git a/pkgs/by-name/bi/binsort/package.nix b/pkgs/by-name/bi/binsort/package.nix
-new file mode 100644
-index 000000000000..edb41c642268
---- /dev/null
-+++ b/pkgs/by-name/bi/binsort/package.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "binsort";
-+  version = "0.4-1";
-+
-+  src = fetchurl {
-+    url = "http://neoscientists.org/~tmueller/binsort/download/binsort-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-l9T0LlDslxCgZYf8NrbsRly7bREOTGwptLteeg3TNRg=";
-+  };
-+
-+  makeFlags = [
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    cp binsort $out/bin/
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Sort files by binary similarity";
-+    homepage = "http://neoscientists.org/~tmueller/binsort/";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ numinit ];
-+    platforms = platforms.unix;
-+  };
-+})
+Merged into release-23.05 as 7295eeef8685c7ae31646554320dcda74f365168.
