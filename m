@@ -1,88 +1,62 @@
-From: "Thibault Gagnaux" <thibault.gagnaux@bit.admin.ch>
+From: "Thibault Gagnaux" <tgagnaux@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] lemminx: init at 0.27.0
-Date: Wed, 20 Sep 2023 05:33:22 +0000
-Message-ID: <256243.patch.8146feabcaf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] chore: add comment on manual mvn artifacts
+Date: Wed, 20 Sep 2023 05:33:23 +0000
+Message-ID: <256243.patch.1c164c931f63@nixpkgs.nixlore.dev>
 In-Reply-To: <256243@nixpkgs.nixlore.dev>
 References: <256243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256243/commits/8146feabcaf289c626ec2c08ec08d1c46ddc2452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256243/commits/1c164c931f63e2a3be90cfb1fa12d3b0da8b7e1d
 X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../language-servers/lemminx/default.nix      | 49 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/tools/language-servers/lemminx/default.nix
+ .../tools/build-managers/apache-maven/build-package.nix  | 4 ++--
+ .../tools/language-servers/lemminx/default.nix           | 9 +++++++--
+ 2 files changed, 9 insertions(+), 4 deletions(-)
 
+diff --git a/pkgs/development/tools/build-managers/apache-maven/build-package.nix b/pkgs/development/tools/build-managers/apache-maven/build-package.nix
+index f083095a97bc..6d990a699add 100644
+--- a/pkgs/development/tools/build-managers/apache-maven/build-package.nix
++++ b/pkgs/development/tools/build-managers/apache-maven/build-package.nix
+@@ -12,7 +12,7 @@
+ , mvnHash ? ""
+ , mvnFetchExtraArgs ? { }
+ , mvnDepsParameters ? ""
+-, manualMvnArtifactIds ? [ ]
++, manualMvnArtifacts ? [ ]
+ , mvnParameters ? ""
+ , ...
+ } @args:
+@@ -36,7 +36,7 @@ let
+ 
+         mvn dependency:go-offline -Dmaven.repo.local=$out/.m2 ${mvnDepsParameters}
+ 
+-        for artifactId in ${builtins.toString manualMvnArtifactIds}
++        for artifactId in ${builtins.toString manualMvnArtifacts}
+         do
+           echo "downloading manual $artifactId"
+           mvn dependency:get -Dartifact="$artifactId" -Dmaven.repo.local=$out/.m2
 diff --git a/pkgs/development/tools/language-servers/lemminx/default.nix b/pkgs/development/tools/language-servers/lemminx/default.nix
-new file mode 100644
-index 000000000000..e7d90716bdb3
---- /dev/null
+index e7d90716bdb3..ed39131d5105 100644
+--- a/pkgs/development/tools/language-servers/lemminx/default.nix
 +++ b/pkgs/development/tools/language-servers/lemminx/default.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib, fetchFromGitHub, makeWrapper, jre, maven
-+}:
+@@ -19,9 +19,14 @@ maven.buildMavenPackage rec {
+   buildOffline = true;
+   mvnDepsParameters = "-Dmaven.gitcommitid.skip=true";
+   mvnParameters = "-Dmaven.gitcommitid.skip=true -DskipTests";
+-  #manualMvnArtifactIds = [
 +
-+maven.buildMavenPackage rec {
-+  pname = "lemminx";
-+  version = "0.27.0";
++  # not needed for lemminx because we will disable tests as they are depending
++  # on the .git folder which makes the package not deterministic. Just here
++  # to showcase the usage.
 +
-+  src = fetchFromGitHub {
-+    owner = "eclipse";
-+    repo = "lemminx";
-+    rev = version;
-+
-+    hash = "sha256-8pHTfncM7N+IGB6NHQOZBqBKs6xKol9pvLDAbKTpPw4=";
-+  };
-+
-+  mvnHash = "sha256-PVWqqdNiKc6anYYF8v5PaB/HfIcJI/3FFqxS4AERWXg=";
-+
-+  buildOffline = true;
-+  mvnDepsParameters = "-Dmaven.gitcommitid.skip=true";
-+  mvnParameters = "-Dmaven.gitcommitid.skip=true -DskipTests";
-+  #manualMvnArtifactIds = [
-+  #  "org.apache.maven.surefire:surefire-junit-platform:3.1.2"
-+  #  "org.junit.platform:junit-platform-launcher:1.9.3"
-+  #];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/share
-+    ls org.eclipse.lemminx/target
-+    install -Dm644 org.eclipse.lemminx/target/org.eclipse.lemminx-uber.jar \
-+      $out/share
-+
-+    makeWrapper ${jre}/bin/java $out/bin/lemminx \
-+      --add-flags "-jar $out/share/org.eclipse.lemminx-uber.jar"
-+
-+    runHook postInstall
-+  '';
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  meta = with lib; {
-+    description = "XML Language Server";
-+    homepage = "https://github.com/eclipse/lemminx";
-+    license = licenses.epl20;
-+    maintainers = with maintainers; [ tricktron ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9cf0a108884c..1e142b8e152e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10347,6 +10347,8 @@ with pkgs;
++  #manualMvnArtifacts = [
+   #  "org.apache.maven.surefire:surefire-junit-platform:3.1.2"
+-  #  "org.junit.platform:junit-platform-launcher:1.9.3"
++  #  "org.junit.platfo:rm:junit-platform-launcher:1.9.3"
+   #];
  
-   leela = callPackage ../tools/graphics/leela { };
- 
-+  lemminx = callPackage ../development/tools/language-servers/lemminx { };
-+
-   lemmeknow = callPackage ../tools/misc/lemmeknow { };
- 
-   lemmy-help = callPackage ../tools/misc/lemmy-help { };
+   installPhase = ''
