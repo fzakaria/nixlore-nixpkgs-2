@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Write meta attribute as JSON into the derivation
-Date: Wed, 20 Sep 2023 13:36:01 +0000
-Message-ID: <256296.c1727748520@nixpkgs.nixlore.dev>
-In-Reply-To: <256296@nixpkgs.nixlore.dev>
-References: <256296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "[Backport release-23.05] chromium,ungoogled-chromium,chromedriver: 116.0.5845.187/96 -> 117.0.5938.88"
+Date: Wed, 20 Sep 2023 13:37:51 +0000
+Message-ID: <256291.merged.1695217071@nixpkgs.nixlore.dev>
+In-Reply-To: <256291@nixpkgs.nixlore.dev>
+References: <256291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256296#issuecomment-1727748520
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256291
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this feature is important, implement it properly in Nix. No need to wait for CA derivations.
+Merged into release-23.05 as b727a9d81b8aec808aa1c6a014467200e7b7c40b.
