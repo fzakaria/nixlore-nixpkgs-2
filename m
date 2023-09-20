@@ -1,25 +1,20 @@
-From: "gmemstr" <gmemstr@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentofu: init at v1.6.0-alpha1
-Date: Wed, 20 Sep 2023 15:41:51 +0000
-Message-ID: <256307.c1727978944@nixpkgs.nixlore.dev>
-In-Reply-To: <256307@nixpkgs.nixlore.dev>
-References: <256307@nixpkgs.nixlore.dev>
+Subject: Consider removing old C & C++ compilers (gcc48, gcc49, clang_5)
+Date: Wed, 20 Sep 2023 15:45:58 +0000
+Message-ID: <256320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256307#issuecomment-1727978944
-X-GitHub-Login: gmemstr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256320
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems that opentofu can be packaged with terraform.overrideAttrs ...? That way, maintainers don't have to review hundreds of lines of code.
+`nixpkgs` has some pretty old C and C++ compilers, particularly `gcc48`, `gcc49`, and `clang_5`.
 
-The expectation I have is that opentofu is going to diverge from Terraform in a way that means the overrides added would end up making more sense as  a new package/splitting off. I'm not against merging the two but I'm a little cautious about this.
+Afaict none of them are used anywhere.
 
-> Probably tag some of them in this PR?
+There was an attempt to remove `gcc49` in #77985, but it was ultimately kept. One argument in favor of keeping the gccs around was `mobile-nixos`, but that does not seem to use them any more.
 
-I left a comment in the associated issue that should hopefully reach their inboxes, but I may as well pull them in here as well @marsam @zowoq @techknowlogick
-
-> Use version = "unstable-2023-XX-XX", according to [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md?rgh-link-date=2023-09-20T15%3A30%3A56Z#package-naming).
-
-Done! :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/256320
