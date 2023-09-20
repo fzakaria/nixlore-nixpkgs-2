@@ -1,15 +1,15 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydateinfer: init at 0.3.0
-Date: Wed, 20 Sep 2023 19:10:46 +0000
-Message-ID: <255506.c1728289085@nixpkgs.nixlore.dev>
-In-Reply-To: <255506@nixpkgs.nixlore.dev>
-References: <255506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] albert: 0.22.0 -> 0.22.4
+Date: Wed, 20 Sep 2023 20:32:07 +0000
+Message-ID: <255458.merged.1695241927@nixpkgs.nixlore.dev>
+In-Reply-To: <255458@nixpkgs.nixlore.dev>
+References: <255458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255506#issuecomment-1728289085
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255458
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada oops my bad, good catch! Deleted!
+Merged into master as 0c583433b118577a125c1be3ddd0d2d6d2e97491.
