@@ -1,27 +1,15 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.seasonal: init at 0.3.1
-Date: Wed, 20 Sep 2023 19:25:18 +0000
-Message-ID: <256348.rc1332081803@nixpkgs.nixlore.dev>
-In-Reply-To: <256348.patch.5e6b138f309e@nixpkgs.nixlore.dev>
-References: <256348@nixpkgs.nixlore.dev> <256348.patch.5e6b138f309e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunwait: 2020-10-26 -> 0.9.1
+Date: Wed, 20 Sep 2023 19:26:26 +0000
+Message-ID: <256267.merged.1695237986@nixpkgs.nixlore.dev>
+In-Reply-To: <256267@nixpkgs.nixlore.dev>
+References: <256267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256348#discussion_r1332081803
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256267
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/seasonal/default.nix b/pkgs/development/python-modules/seasonal/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  version = "0.3.1";
-> +  format = "setuptools";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "welch";
-> +    repo = "seasonal";
-> +    # There are no tags or releases, but this commit corresponds to the 0.3.1 version
-> +    # PyPI project contains only a wheel
-
-I truly believe that this is a better and safer way to go, as we are able to run tests
+Merged into master as ba606221c291c1f1780378d4fbb2f0fbbce09f06.
