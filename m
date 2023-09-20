@@ -1,19 +1,15 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alice-vision: init at 3.0.0, add 3.1.0
-Date: Wed, 20 Sep 2023 06:33:18 +0000
-Message-ID: <256115.rc1331067871@nixpkgs.nixlore.dev>
-In-Reply-To: <256115.rc1330616865@nixpkgs.nixlore.dev>
-References: <256115@nixpkgs.nixlore.dev> <256115.rc1330616865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchMvnDeps: init
+Date: Wed, 20 Sep 2023 06:38:15 +0000
+Message-ID: <256176.c1727059221@nixpkgs.nixlore.dev>
+In-Reply-To: <256176@nixpkgs.nixlore.dev>
+References: <256176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256115#discussion_r1331067871
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256176#issuecomment-1727059221
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nanoflann/generic-cmake.nix b/pkgs/development/libraries/nanoflann/generic-cmake.nix
-> @@ -0,0 +1,54 @@
-> +{ lib
-
-Good idea, thanks for the pointer!
+What I'm thinking is that since we don't have a setupHook in maven, anyone using `mvnDeps = fetchMvnDeps ...` would have to provide an explicit `buildPhase` applying `maven` on `mvnDeps`. This seems strictly worse than the equivalent in Rust or #255243, where the derivation of [the lemminx package](https://github.com/tricktron/nixpkgs/blob/de51d3734670e0682673376aee46db50703213a2/pkgs/development/tools/language-servers/lemminx/default.nix#L23-L30) is much cleaner than in #256243.
