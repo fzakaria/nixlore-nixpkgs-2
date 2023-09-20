@@ -1,27 +1,27 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tensorflow: 2.11.1 -> 2.13.0
-Date: Wed, 20 Sep 2023 23:27:11 +0000
-Message-ID: <255998.rc1332280324@nixpkgs.nixlore.dev>
+Date: Wed, 20 Sep 2023 23:27:26 +0000
+Message-ID: <255998.rc1332280437@nixpkgs.nixlore.dev>
 In-Reply-To: <255998.patch.b44bcba394c3@nixpkgs.nixlore.dev>
 References: <255998@nixpkgs.nixlore.dev> <255998.patch.b44bcba394c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255998#discussion_r1332280324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255998#discussion_r1332280437
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-> @@ -328,10 +332,29 @@ let
+> @@ -395,18 +418,30 @@ let
 > [...]
-> +      ./pybind11_protobuf_python_runtime_dep.patch
-> +    ];
-> +
->      postPatch = ''
->        # bazel 3.3 should work just as well as bazel 3.1
->        rm -f .bazelversion
->        patchShebangs .
-> +      # pull newer pybind11_protobuf
+> -      aarch64-linux = "sha256-z2d45fqHz5HW+qkv3fR9hMg3sEwUzJfxF54vng85bHk=";
+> -      x86_64-darwin = "sha256-AAvuz8o6ZRkaSYMgaep74lDDQcxOupDCX4vRaK/jnCU=";
+> -      aarch64-darwin = "sha256-kexRSvfQqb92ZRuUqAO070RnUUBidAqghiA7Y8do9vc=";
+> +        then "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+> +        else "sha256-bMo7tUxeAYMFXcrgv3WDlvxaeiP0jWo0rn8yg78mXDU=";
+> +      aarch64-linux = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+> +      x86_64-darwin = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+> +      aarch64-darwin = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
 
-let's avoid putting comments in nix strings. they unnecessarily affect nix drv hashes
+leaving a note that we'll need to fix the rest of these before merging ofc!
