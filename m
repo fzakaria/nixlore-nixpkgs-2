@@ -1,17 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-systemd-exporter: Added build_info version
-Date: Wed, 20 Sep 2023 18:48:43 +0000
-Message-ID: <256186.r1636296453@nixpkgs.nixlore.dev>
-In-Reply-To: <256186@nixpkgs.nixlore.dev>
-References: <256186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ktfmt: init at 0.46
+Date: Wed, 20 Sep 2023 18:55:30 +0000
+Message-ID: <256117.rc1332053904@nixpkgs.nixlore.dev>
+In-Reply-To: <256117.rc1331879866@nixpkgs.nixlore.dev>
+References: <256117@nixpkgs.nixlore.dev> <256117.rc1331879866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256186#pullrequestreview-1636296453
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256117#discussion_r1332053904
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/ktfmt/default.nix b/pkgs/development/tools/ktfmt/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    hash = "sha256-OIbJ+J5LX6SPv5tuAiY66v/edeM7nFPHj90GXV6zaxw=";
+> +  };
+> +
+> +  mvnHash = "sha256-pzMjkkdkbVqVxZPW2I0YWPl5/l6+SyNkhd6gkm9Uoyc=";
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  installPhase = ''
+> +    mkdir -p $out/bin $out/share/ktfmt
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+-D already creates the parent dirs
