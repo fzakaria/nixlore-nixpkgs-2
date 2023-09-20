@@ -1,19 +1,23 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "DolceTriade" <DolceTriade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Bazel doesn't include diff
-Date: Wed, 20 Sep 2023 21:26:57 +0000
-Message-ID: <249846.c1728449599@nixpkgs.nixlore.dev>
+Date: Wed, 20 Sep 2023 22:52:39 +0000
+Message-ID: <249846.c1728525343@nixpkgs.nixlore.dev>
 In-Reply-To: <249846@nixpkgs.nixlore.dev>
 References: <249846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249846#issuecomment-1728449599
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249846#issuecomment-1728525343
+X-GitHub-Login: DolceTriade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have recently come across a target that needs `cmp` and found this issue.
+So, I found this workaround to this https://github.com/DolceTriade/blade/blob/main/nix/bazel/env.nix:
 
-It's neat to add `diffutils`, but is there a nice way to add arbitrary paths to a specific Bazel invocation? I have a build script (GMP, pulled in as a dependency of the `rug` crate), which expects `gnum4`. I don't expect this to be a Bazel dependency, but I need to make `m4` available to this dependency.
+Essentially instead of using `--incompatible_strict_action_env`, which hardcodes `$PATH`, we specify our own `--action_env=PATH=/nix/store/pathtobuildenv`.
 
-Having some environment variable like `NIX_BAZEL_EXTRA_PATH` or whatever would be helpful here.
+We accomplish this using a shell hook https://github.com/DolceTriade/blade/blob/main/flake.nix#L57 and loading the generated file in the .bazelrc: https://github.com/DolceTriade/blade/blob/main/.bazelrc#L7
+
+It's more flexible than modifying this every time.
+
+One thing to note is that Bazel has a bug around setting environments in actions and some actions hard code the PATH to /usr/bin (rules_go for example), and in those instances, it will fail to find the proper binaries. You can work around this there as well if you use rules_nixpkgs, by adding these deps to your go toolchain.
