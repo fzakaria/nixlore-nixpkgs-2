@@ -1,15 +1,15 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Certain packages do not respect the `NIXOS_OZONE_WL` environment variable
-Date: Wed, 20 Sep 2023 22:30:40 +0000
-Message-ID: <256401.c1728509078@nixpkgs.nixlore.dev>
-In-Reply-To: <256401@nixpkgs.nixlore.dev>
-References: <256401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [23.05] got: 0.88 -> 0.93
+Date: Wed, 20 Sep 2023 22:36:40 +0000
+Message-ID: <256403.c1728513738@nixpkgs.nixlore.dev>
+In-Reply-To: <256403@nixpkgs.nixlore.dev>
+References: <256403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256401#issuecomment-1728509078
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256403#issuecomment-1728513738
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If any other packages are exhibiting this behavior please let me know on this issue.
+thanks for manually backporting, looks good to me running nixpkgs review to check building.
