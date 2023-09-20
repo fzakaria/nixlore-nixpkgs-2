@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fx: 30.0.2 -> 30.0.3
-Date: Wed, 20 Sep 2023 14:39:27 +0000
-Message-ID: <256314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fx: 30.0.2 -> 30.0.3
+Date: Wed, 20 Sep 2023 14:39:28 +0000
+Message-ID: <256314.patch.659e2e5f7e88@nixpkgs.nixlore.dev>
+In-Reply-To: <256314@nixpkgs.nixlore.dev>
+References: <256314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256314/commits/659e2e5f7e883440e3c59cdd0584d2a21e589bfd
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,40 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/antonmedv/fx/compare/30.0.2...30.0.3
 
 Changelog: https://github.com/antonmedv/fx/releases/tag/30.0.3
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256314
-base-commit: 6706ab69cdca8357fa4abf1192c92188626890da
+ pkgs/development/tools/fx/default.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/fx/default.nix b/pkgs/development/tools/fx/default.nix
+index f0694a6b95a5..872485d8450d 100644
+--- a/pkgs/development/tools/fx/default.nix
++++ b/pkgs/development/tools/fx/default.nix
+@@ -1,25 +1,16 @@
+-{ lib, buildGoModule, fetchFromGitHub, fetchpatch }:
++{ lib, buildGoModule, fetchFromGitHub }:
+ 
+ buildGoModule rec {
+   pname = "fx";
+-  version = "30.0.2";
++  version = "30.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "antonmedv";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-dpIkWgABATDyG3pCdeDKVar53eBHFP3f9XNKkTrr96c=";
++    hash = "sha256-bTXxzGf7mXQ0VfAQhaKAOYtOVAEVC71R3eRJej0zfJs=";
+   };
+ 
+-  patches = [
+-    # fix failing test
+-    (fetchpatch {
+-      name = "fix-dig-test.patch";
+-      url = "https://github.com/antonmedv/fx/commit/adf3775828157d903e3f32ab4023fe750fa85e68.patch";
+-      hash = "sha256-/6UfI0IW/+ZbgXi3W6BRTfVPko7V4s/NnaunvLDcw2A=";
+-    })
+-  ];
+-
+   vendorHash = "sha256-FyV3oaI4MKl0LKJf23XIeUmvFsa1DvQw2pq5Heza3Ws=";
+ 
+   meta = with lib; {
