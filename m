@@ -1,17 +1,15 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "siph" <siph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord: krisp module doesn't load
-Date: Mon, 18 Sep 2023 16:25:42 +0000
-Message-ID: <195512.c1723881457@nixpkgs.nixlore.dev>
-In-Reply-To: <195512@nixpkgs.nixlore.dev>
-References: <195512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zscroll: 1.0 -> 2.0.1
+Date: Wed, 20 Sep 2023 00:36:00 +0000
+Message-ID: <195400.c1726718104@nixpkgs.nixlore.dev>
+In-Reply-To: <195400@nixpkgs.nixlore.dev>
+References: <195400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195512#issuecomment-1723881457
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195400#issuecomment-1726718104
+X-GitHub-Login: siph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It wasn't quoted, I fixed it.
-
-Thank you! I gave it try again but now it's saying the flake doesn't provide the attributes `apps.x86_64-linux.default`, `defaultApp.x86_64-linux`, `packages.x86_64-linux.default`, and `defaultPackage.x86_64-linux`
+I totally forgot about this and it got updated in the meantime: #229336.
