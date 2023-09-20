@@ -1,30 +1,32 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "hpfr" <hpfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: set mainProgram
-Date: Wed, 20 Sep 2023 05:17:23 +0000
-Message-ID: <256239.patch.4ed27ad63b3a@nixpkgs.nixlore.dev>
-In-Reply-To: <256239@nixpkgs.nixlore.dev>
-References: <256239@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_bandwhich_v0.20.0_=E2=86=92_v0.21.0?=
+Date: Wed, 20 Sep 2023 05:19:51 +0000
+Message-ID: <256240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256239/commits/4ed27ad63b3adb11ec993887b527e3d7158fa33f
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256240
+X-GitHub-Login: hpfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/deno/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+[First release in almost three years](https://github.com/imsnif/bandwhich/releases/tag/v0.21.0). The current version crashes on unstable.
 
-diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index 85439eec63eb..f068c3e8d5f8 100644
---- a/pkgs/development/web/deno/default.nix
-+++ b/pkgs/development/web/deno/default.nix
-@@ -80,6 +80,7 @@ rustPlatform.buildRustPackage rec {
-       bash or python.
-     '';
-     license = licenses.mit;
-+    mainProgram = "deno";
-     maintainers = with maintainers; [ jk ];
-     platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
-   };
+- Package name: bandwhich
+- Latest released version: v0.21.0
+
+- Current version on the unstable channel: v.0.20.0
+- Current version on the stable/release channel: v0.20.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+bandwhich)
+
+**Notify maintainers**
+
+@Br1ght0ne @figsoda
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/256240
