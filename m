@@ -1,46 +1,57 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [23.05] mindustry: 143.1 -> 146
-Date: Wed, 20 Sep 2023 07:56:18 +0000
-Message-ID: <256271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mindustry: 143.1 -> 144.3
+Date: Wed, 20 Sep 2023 07:56:19 +0000
+Message-ID: <256271.patch.6c430052d5cd@nixpkgs.nixlore.dev>
+In-Reply-To: <256271@nixpkgs.nixlore.dev>
+References: <256271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256271/commits/6c430052d5cd105850a5e5d93fd0c03f4c2f9706
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Backport mindustry updates to stable:
-* https://github.com/NixOS/nixpkgs/pull/233553
-* https://github.com/NixOS/nixpkgs/pull/238707
-* https://github.com/NixOS/nixpkgs/pull/235879
-* https://github.com/NixOS/nixpkgs/pull/253481
-
-We want to keep the stable branch up to date because Mindustry has a multi-player mode that requires client and server have the same version in order to connect.  The public servers are running 146.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 2e831c6c8a2fac898b0babc8ad00ed7170bd8b2c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256271
-base-commit: d7611d0322984df20bc6d955f2f7131344a385b8
+ pkgs/games/mindustry/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
+index 7af27af26bc1..b8c661f7f483 100644
+--- a/pkgs/games/mindustry/default.nix
++++ b/pkgs/games/mindustry/default.nix
+@@ -37,7 +37,7 @@
+ 
+ let
+   pname = "mindustry";
+-  version = "143.1";
++  version = "144.3";
+   buildVersion = makeBuildVersion version;
+ 
+   selectedGlew = if enableWayland then glew-egl else glew;
+@@ -46,13 +46,13 @@ let
+     owner = "Anuken";
+     repo = "Mindustry";
+     rev = "v${version}";
+-    hash = "sha256-p6HxccLg+sjFW+ZGGTfo5ZvOIs6lKjub88kX/iaBres=";
++    hash = "sha256-IXwrBaj0gweaaHefO/LyqEW4a3fBLfySSYPHBhRMVo8=";
+   };
+   Arc = fetchFromGitHub {
+     owner = "Anuken";
+     repo = "Arc";
+     rev = "v${version}";
+-    hash = "sha256-fbFjelwqBRadcUmbW3/oDnhmNAjTj660qB5WwXugIIU=";
++    hash = "sha256-nH/sHRWMdX6ieh2EWfD0wAn87E2ZkqZX+9zt2vKYPcE=";
+   };
+   soloud = fetchFromGitHub {
+     owner = "Anuken";
+@@ -131,7 +131,7 @@ let
+         | sh
+     '';
+     outputHashMode = "recursive";
+-    outputHash = "sha256-uxnW5AqX6PazqHJYLuF/By5qpev8Se+992jCyacogSY=";
++    outputHash = "sha256-vZc8T7Hk1DLHYgqj8zxKUP2NPXumRxuheMk21Sh2TZY=";
+   };
+ 
+ in
