@@ -1,56 +1,135 @@
-From: "6t8k" <6t8k@users.noreply.github.com>
+From: "6t8k" <58048945+6t8k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fuse3: 3.11.0 -> 3.16.2
-Date: Wed, 20 Sep 2023 14:17:49 +0000
-Message-ID: <256312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fuse3: 3.11.0 -> 3.16.1
+Date: Wed, 20 Sep 2023 14:17:50 +0000
+Message-ID: <256312.patch.dd4f12ef27f0@nixpkgs.nixlore.dev>
+In-Reply-To: <256312@nixpkgs.nixlore.dev>
+References: <256312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256312/commits/dd4f12ef27f088642725f6cc254515642a27ba32
 X-GitHub-Login: 6t8k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/libfuse/libfuse/blob/fuse-3.16.2/ChangeLog.rst#libfuse-3162-2023-10-10
-https://github.com/libfuse/libfuse/compare/fuse-3.11.0...fuse-3.16.2
-
----
+https://github.com/libfuse/libfuse/blob/fuse-3.16.1/ChangeLog.rst#libfuse-3161-2023-08-08
 
 One change can be expected to break some setups:
-- Unsupported mount options are no longer silently accepted [[commit](https://github.com/libfuse/libfuse/commit/dba6b3983af34f30de01cf532dff0b66f0ed6045)]
 
-For example, `sshfs` built against the present libfuse 3.11.0,
+- Unsupported mount options are no longer silently accepted [1]
+
+For example, sshfs built against the present libfuse 3.11.0,
 
 `$ sshfs 127.0.0.1:/home/test/testdir /home/test/sshfs_mnt -o atime`
 
-terminates successfully (with the mount point established), while when built against 3.16.1, it outputs the error message ``fuse: unknown option(s): `-o atime'`` and terminates with exit status 1.
-
-libfuse 3.12.0 introduced a new API version [[commit](https://github.com/libfuse/libfuse/commit/30a126c5f9009e8ff8e369c563eb941679bec252)]. From what I can tell, since file system implementations are supposed to define themselves the FUSE API version they want to be compiled against (failing that, nixpkgs would have to set it via a build parameter and keep it in sync with upstream), this is supposed to come into play on an opt-in basis only, and the change should be fully backwards-compatible to current derivations that (directly) depend on `fuse3`.
-
-## Things done
-
-Tested using `sshfs`.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+terminates successfully (with the mount point established), while when
+built against 3.16.1, it outputs the error message `fuse: unknown
+option(s): `-o atime'` and terminates with exit status 1.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256312
-base-commit: 3d9ca9d8e3e1590e5b5813a67285bbd1f50b0266
+ pkgs/os-specific/linux/fuse/common.nix        |  5 +++--
+ pkgs/os-specific/linux/fuse/default.nix       |  6 ++---
+ .../fuse3-Do-not-set-FUSERMOUNT_DIR.patch     |  5 +++--
+ .../linux/fuse/fuse3-install.patch            | 22 ++++++++++---------
+ 4 files changed, 21 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/fuse/common.nix b/pkgs/os-specific/linux/fuse/common.nix
+index bbd871a1b9ae..f4b8bfc5661a 100644
+--- a/pkgs/os-specific/linux/fuse/common.nix
++++ b/pkgs/os-specific/linux/fuse/common.nix
+@@ -1,4 +1,4 @@
+-{ version, sha256Hash }:
++{ version, hash }:
+ 
+ { lib, stdenv, fetchFromGitHub, fetchpatch
+ , fusePackages, util-linux, gettext, shadow
+@@ -17,7 +17,7 @@ in stdenv.mkDerivation rec {
+     owner = "libfuse";
+     repo = "libfuse";
+     rev = "${pname}-${version}";
+-    sha256 = sha256Hash;
++    inherit hash;
+   };
+ 
+   preAutoreconf = "touch config.rpath";
+@@ -48,6 +48,7 @@ in stdenv.mkDerivation rec {
+   mesonFlags = lib.optionals isFuse3 [
+     "-Dudevrulesdir=/udev/rules.d"
+     "-Duseroot=false"
++    "-Dinitscriptdir="
+   ];
+ 
+   preConfigure = ''
+diff --git a/pkgs/os-specific/linux/fuse/default.nix b/pkgs/os-specific/linux/fuse/default.nix
+index 6aa3e46d4e1a..62d61ee1084c 100644
+--- a/pkgs/os-specific/linux/fuse/default.nix
++++ b/pkgs/os-specific/linux/fuse/default.nix
+@@ -7,11 +7,11 @@ let
+ in {
+   fuse_2 = mkFuse {
+     version = "2.9.9";
+-    sha256Hash = "1yxxvm58c30pc022nl1wlg8fljqpmwnchkywic3r74zirvlcq23n";
++    hash = "sha256-dgjM6M7xk5MHi9xPyCyvF0vq0KM8UCsEYBcMhkrdvfs=";
+   };
+ 
+   fuse_3 = mkFuse {
+-    version = "3.11.0";
+-    sha256Hash = "1wx80xxlvjn0wxhmkr1g91vwrgxssyzds1hizzxc2xrd4kjh9dfb";
++    version = "3.16.1";
++    hash = "sha256-9UYrZ+aYwoa7OmsmUGvOW9uBzTw+p+ugjTMiQIHQ804=";
+   };
+ }
+diff --git a/pkgs/os-specific/linux/fuse/fuse3-Do-not-set-FUSERMOUNT_DIR.patch b/pkgs/os-specific/linux/fuse/fuse3-Do-not-set-FUSERMOUNT_DIR.patch
+index 903f30325df2..582d3eb0dec8 100644
+--- a/pkgs/os-specific/linux/fuse/fuse3-Do-not-set-FUSERMOUNT_DIR.patch
++++ b/pkgs/os-specific/linux/fuse/fuse3-Do-not-set-FUSERMOUNT_DIR.patch
+@@ -1,12 +1,13 @@
++diff --git a/lib/meson.build b/lib/meson.build
+ --- a/lib/meson.build
+ +++ b/lib/meson.build
+ @@ -37,8 +37,7 @@ libfuse = library('fuse3', libfuse_sources, version: meson.project_version(),
+                    soversion: '3', include_directories: include_dirs,
+                    dependencies: deps, install: true,
+                    link_depends: 'fuse_versionscript',
+--                  c_args: [ '-DFUSE_USE_VERSION=35',
++-                  c_args: [ '-DFUSE_USE_VERSION=312',
+ -                            '-DFUSERMOUNT_DIR="@0@"'.format(fusermount_path) ],
+-+                  c_args: [ '-DFUSE_USE_VERSION=35' ],
+++                  c_args: [ '-DFUSE_USE_VERSION=312' ],
+                    link_args: ['-Wl,--version-script,' + meson.current_source_dir()
+                                + '/fuse_versionscript' ])
+  
+diff --git a/pkgs/os-specific/linux/fuse/fuse3-install.patch b/pkgs/os-specific/linux/fuse/fuse3-install.patch
+index 147bcb439fb8..769e3088664c 100644
+--- a/pkgs/os-specific/linux/fuse/fuse3-install.patch
++++ b/pkgs/os-specific/linux/fuse/fuse3-install.patch
+@@ -1,18 +1,20 @@
+---- a/util/install_helper.sh	2019-07-10 12:00:15.984840142 +0200
+-+++ b/util/install_helper.sh	2019-07-10 12:28:56.343011401 +0200
+-@@ -37,10 +37,10 @@
+- fi
++--- a/util/install_helper.sh	2023-08-26 22:12:11.028651669 +0200
+++++ b/util/install_helper.sh	2023-08-26 22:38:03.165058694 +0200
++@@ -39,12 +39,12 @@
+  
+- install -D -m 644 "${MESON_SOURCE_ROOT}/util/udev.rules" \
++ if [ "${udevrulesdir}" != "" ]; then
++     install -D -m 644 "${MESON_SOURCE_ROOT}/util/udev.rules" \
+ -        "${DESTDIR}${udevrulesdir}/99-fuse3.rules"
+ +        "${sysconfdir}${udevrulesdir}/99-fuse3.rules"
++ fi
+  
+- install -D -m 755 "${MESON_SOURCE_ROOT}/util/init_script" \
+--        "${DESTDIR}/etc/init.d/fuse3"
+-+        "${sysconfdir}/init.d/fuse3"
+- 
++ if [ "$initscriptdir" != "" ]; then
++     install -D -m 755 "${MESON_SOURCE_ROOT}/util/init_script" \
++-            "${DESTDIR}${initscriptdir}/fuse3"
+++            "${sysconfdir}${initscriptdir}/fuse3"
+  
+- if test -x /usr/sbin/update-rc.d && test -z "${DESTDIR}"; then
++     if test -x /usr/sbin/update-rc.d && test -z "${DESTDIR}"; then
++         /usr/sbin/update-rc.d fuse3 start 34 S . start 41 0 6 . || /bin/true
+ diff --git a/util/meson.build b/util/meson.build
+ index aa0e734..06d4378 100644
+ --- a/util/meson.build
