@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfspeedtest: init at 1.1.2
-Date: Wed, 20 Sep 2023 04:59:25 +0000
-Message-ID: <251020.merged.1695185965@nixpkgs.nixlore.dev>
-In-Reply-To: <251020@nixpkgs.nixlore.dev>
-References: <251020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgrok: 1.3.4 -> 1.4.0
+Date: Wed, 20 Sep 2023 19:32:05 +0000
+Message-ID: <250809.c1728314203@nixpkgs.nixlore.dev>
+In-Reply-To: <250809@nixpkgs.nixlore.dev>
+References: <250809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251020
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250809#issuecomment-1728314203
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97695cf250db2b0aba23fdd0cbf3cdd7a98200d2.
+We can't just vendor 5k lines for every package.
