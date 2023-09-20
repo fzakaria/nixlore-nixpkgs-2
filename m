@@ -1,25 +1,15 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Juris-M
-Date: Wed, 20 Sep 2023 18:09:24 +0000
-Message-ID: <256340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.composer: 2.6.2 -> 2.6.3
+Date: Wed, 20 Sep 2023 18:10:21 +0000
+Message-ID: <256315.c1728214094@nixpkgs.nixlore.dev>
+In-Reply-To: <256315@nixpkgs.nixlore.dev>
+References: <256315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256340
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256315#issuecomment-1728214094
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Fork of Zotero which supports a larger variety of legal and multilingual citations.
-
-**Metadata**
-
-* homepage URL: https://juris-m.github.io/
-* source URL: https://github.com/Juris-M/zotero
-* license: agpl3Only
-* platforms: unix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/256340
+@GrahamcOfBorg build phpPackages.composer
