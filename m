@@ -1,51 +1,23 @@
-From: "Vincent Haupert" <vincent@yaxi.tech>
+From: "6t8k" <6t8k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] azure-static-sites-client: use `libssl.so.3`
-Date: Wed, 20 Sep 2023 15:50:49 +0000
-Message-ID: <256321.patch.5deccfba8d88@nixpkgs.nixlore.dev>
-In-Reply-To: <256321@nixpkgs.nixlore.dev>
-References: <256321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fuse3: 3.11.0 -> 3.16.2
+Date: Wed, 20 Sep 2023 15:55:54 +0000
+Message-ID: <256312.rc1331864732@nixpkgs.nixlore.dev>
+In-Reply-To: <256312.rc1331796668@nixpkgs.nixlore.dev>
+References: <256312@nixpkgs.nixlore.dev> <256312.rc1331796668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256321/commits/5deccfba8d8871ce60aad574f584ff6ee6f80545
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256312#discussion_r1331864732
+X-GitHub-Login: 6t8k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/azure-static-sites-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/linux/fuse/common.nix b/pkgs/os-specific/linux/fuse/common.nix
+> @@ -17,7 +17,7 @@ in stdenv.mkDerivation rec {
+>      owner = "libfuse";
+>      repo = "libfuse";
+>      rev = "${pname}-${version}";
+> -    sha256 = sha256Hash;
+> +    hash = hash;
 
-diff --git a/pkgs/development/tools/azure-static-sites-client/default.nix b/pkgs/development/tools/azure-static-sites-client/default.nix
-index b11504bfb1ed..5ac8f971cf35 100644
---- a/pkgs/development/tools/azure-static-sites-client/default.nix
-+++ b/pkgs/development/tools/azure-static-sites-client/default.nix
-@@ -6,7 +6,7 @@
- , icu70
- , libkrb5
- , lttng-ust
--, openssl_1_1
-+, openssl
- , zlib
- , azure-static-sites-client
-   # "latest", "stable" or "backup"
-@@ -37,9 +37,9 @@ stdenv.mkDerivation {
-   buildInputs = [
-     curl
-     icu70
--    openssl_1_1
-     libkrb5
-     lttng-ust
-+    openssl
-     stdenv.cc.cc.lib
-     zlib
-   ];
-@@ -58,7 +58,7 @@ stdenv.mkDerivation {
- 
-     patchelf --add-needed 'libgssapi_krb5.so' \
-              --add-needed 'liblttng-ust.so'   \
--             --add-needed 'libssl.so.1.1'     \
-+             --add-needed 'libssl.so.3'     \
-              "$out/bin/StaticSitesClient"
- 
-     runHook postInstall
+Thank you!
