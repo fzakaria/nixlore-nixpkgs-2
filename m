@@ -1,41 +1,43 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluej: set meta.mainProgram and reduce size of built derivation
-Date: Wed, 20 Sep 2023 08:36:41 +0000
-Message-ID: <256276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluej: set meta.mainProgram and reduce size of built derivation
+Date: Wed, 20 Sep 2023 08:36:42 +0000
+Message-ID: <256276.patch.2f0a232bf540@nixpkgs.nixlore.dev>
+In-Reply-To: <256276@nixpkgs.nixlore.dev>
+References: <256276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256276/commits/2f0a232bf540ebfeac6d3cca1110c14e060f319a
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-The bundled jdk and javafx are not used (they don't even work on NixOS), but they are quite big, so remove them from the final built output. I noticed they could be removed while working on https://github.com/NixOS/nixpkgs/pull/256275/.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The bundled jdk and javafx are not used (they don't even work on NixOS), but
+they are quite big, so remove them from the final built output.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256276
-base-commit: b1adee2f9396e4101e70fe31d04010d3489d9be5
+ pkgs/applications/editors/bluej/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/applications/editors/bluej/default.nix b/pkgs/applications/editors/bluej/default.nix
+index 7980cf386e2b..ddcb002db5d1 100644
+--- a/pkgs/applications/editors/bluej/default.nix
++++ b/pkgs/applications/editors/bluej/default.nix
+@@ -35,6 +35,10 @@ stdenv.mkDerivation rec {
+     mkdir -p $out
+     cp -r usr/* $out
+ 
++    rm -r $out/share/bluej/jdk
++    rm -r $out/share/bluej/javafx
++    rm -r $out/share/bluej/javafx-*.jar
++
+     makeWrapper ${openjdk}/bin/java $out/bin/bluej \
+       "''${gappsWrapperArgs[@]}" \
+       --add-flags "-Dawt.useSystemAAFontSettings=on -Xmx512M \
+@@ -49,6 +53,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.bluej.org/";
+     sourceProvenance = with sourceTypes; [ binaryBytecode ];
+     license = licenses.gpl2ClasspathPlus;
++    mainProgram = pname;
+     maintainers = with maintainers; [ chvp ];
+     platforms = platforms.linux;
+   };
