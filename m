@@ -1,15 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] albert: 0.22.0 -> 0.22.4
-Date: Wed, 20 Sep 2023 14:01:30 +0000
-Message-ID: <253924.c1727796808@nixpkgs.nixlore.dev>
-In-Reply-To: <253924@nixpkgs.nixlore.dev>
-References: <253924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre-web: fix static environ method in tornado
+Date: Wed, 20 Sep 2023 14:53:07 +0000
+Message-ID: <253564.c1727891697@nixpkgs.nixlore.dev>
+In-Reply-To: <253564@nixpkgs.nixlore.dev>
+References: <253564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253924#issuecomment-1727796808
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253564#issuecomment-1727891697
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #255458
+@renesat I confirmed that it works well, thank you for this patch, that is very helpful :)
