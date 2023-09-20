@@ -1,26 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.hyperpyyaml: fix
-Date: Wed, 20 Sep 2023 10:51:30 +0000
-Message-ID: <256286.c1727485176@nixpkgs.nixlore.dev>
-In-Reply-To: <256286@nixpkgs.nixlore.dev>
-References: <256286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyschlage: 2023.9.0 -> 2023.9.1
+Date: Wed, 20 Sep 2023 10:51:32 +0000
+Message-ID: <256257.c1727485236@nixpkgs.nixlore.dev>
+In-Reply-To: <256257@nixpkgs.nixlore.dev>
+References: <256257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256286#issuecomment-1727485176
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256257#issuecomment-1727485236
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 256286` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 256257` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages built:
+  5 packages built:
 
-- python310Packages.hyperpyyaml
-- python310Packages.hyperpyyaml.dist
-- python310Packages.speechbrain
-- python310Packages.speechbrain.dist
-- python311Packages.hyperpyyaml
-- python311Packages.hyperpyyaml.dist
-- python311Packages.speechbrain
-- python311Packages.speechbrain.dist
+- home-assistant-component-tests.schlage
+- python310Packages.pyschlage
+- python310Packages.pyschlage.dist
+- python311Packages.pyschlage
+- python311Packages.pyschlage.dist
