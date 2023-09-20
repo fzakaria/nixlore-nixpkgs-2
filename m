@@ -1,17 +1,25 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Write meta attribute as JSON into the derivation
-Date: Wed, 20 Sep 2023 15:17:25 +0000
-Message-ID: <256296.c1727935545@nixpkgs.nixlore.dev>
-In-Reply-To: <256296@nixpkgs.nixlore.dev>
-References: <256296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fuse3: 3.11.0 -> 3.16.2
+Date: Wed, 20 Sep 2023 15:19:09 +0000
+Message-ID: <256312.rc1331796668@nixpkgs.nixlore.dev>
+In-Reply-To: <256312.patch.dd4f12ef27f0@nixpkgs.nixlore.dev>
+References: <256312@nixpkgs.nixlore.dev> <256312.patch.dd4f12ef27f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256296#issuecomment-1727935545
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256312#discussion_r1331796668
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Or maybe even keep it in "source" derivations and not in "package" derivations.
+> diff --git a/pkgs/os-specific/linux/fuse/common.nix b/pkgs/os-specific/linux/fuse/common.nix
+> @@ -17,7 +17,7 @@ in stdenv.mkDerivation rec {
+>      owner = "libfuse";
+>      repo = "libfuse";
+>      rev = "${pname}-${version}";
+> -    sha256 = sha256Hash;
+> +    hash = hash;
 
-Given the package drv, we can almost always identify the src, unpack it, and scan the result for licenses. No new drv needed, probably gets you 95% coverage with a simple script. Seems like a perfect fit for @domenkozar's "make it work" stage.
+```suggestion
+    inherit hash;
+```
