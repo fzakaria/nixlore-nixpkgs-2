@@ -1,31 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "kip93" <kip93@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: python3 "Found duplicated packages in closure"
-Date: Wed, 20 Sep 2023 06:58:23 +0000
-Message-ID: <255810.c1727082256@nixpkgs.nixlore.dev>
+Date: Wed, 20 Sep 2023 07:05:46 +0000
+Message-ID: <255810.c1727095057@nixpkgs.nixlore.dev>
 In-Reply-To: <255810@nixpkgs.nixlore.dev>
 References: <255810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255810#issuecomment-1727082256
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255810#issuecomment-1727095057
+X-GitHub-Login: kip93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe what you're doing isn't changing pythonForBuild too. Are you using `packageOverrides` like the docs show?
+The reason for me creating that PR was because of wrapt failing to cross compile due to the sphinx hook, so I tested that it both compiled and cross compiled. Plus beautiful soup since I removed the explicit workaround. So it's not the package themselves that are failing here.
 
-Please post a reproducer which can be run in the nixpkgs dir
-
-```nix
-{ pkgs ? import ./. { } }:
-
-...
-``` 
-
-
-
-Could be because of https://github.com/NixOS/nixpkgs/commit/a3916398458f9dee7efb6cc12bc2b1d28980d38e
-
-will have to be investigated with nix-diff
-
-CC @kip93
+From what I can see, wrapt uses sphinx-rtd-theme, which that propagates sphinx. So does the hook. So now you have 2 inputs propagating the same dependency. That's probably where the confusion is coming from?
