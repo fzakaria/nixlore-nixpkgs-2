@@ -1,15 +1,17 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfdyndns: v0.0.4 -> v0.0.5
-Date: Tue, 19 Sep 2023 17:42:00 +0000
-Message-ID: <252450.closed.1695145320@nixpkgs.nixlore.dev>
-In-Reply-To: <252450@nixpkgs.nixlore.dev>
-References: <252450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bcachefs: 2023-06-28 -> 2023-09-12
+Date: Wed, 20 Sep 2023 09:49:05 +0000
+Message-ID: <252348.c1727371346@nixpkgs.nixlore.dev>
+In-Reply-To: <252348@nixpkgs.nixlore.dev>
+References: <252348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252450
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252348#issuecomment-1727371346
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I have a 6.5 version here if anyone wants to try testing it with encryption https://github.com/YellowOnion/nur-bcachefs/
+
+it's also worth mentioning that bcachefs is now in `linux-next`. So we can probably get rid of the extra kernel with 6.7.
