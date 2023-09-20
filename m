@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: IPTSD commands missing, and `/dev/ipts/0` does not exist when building with surface pro kernel
-Date: Tue, 19 Sep 2023 05:45:52 +0000
-Message-ID: <240612.c1724864999@nixpkgs.nixlore.dev>
-In-Reply-To: <240612@nixpkgs.nixlore.dev>
-References: <240612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/networkmanager: default firewallBackend to nftables, remove firewallBackend
+Date: Wed, 20 Sep 2023 10:05:34 +0000
+Message-ID: <240918.c1727398116@nixpkgs.nixlore.dev>
+In-Reply-To: <240918@nixpkgs.nixlore.dev>
+References: <240918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240612#issuecomment-1724864999
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240918#issuecomment-1727398116
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would a module that only works with flakes or only works without be acceptable?
+>I'd probably just remove the networking.networkmanager.firewallBackendoption entirely, and keep the autodetection code in NetworkManager itself.
+
+So it should only use nftables then (see other comment)? I'll edit that then
