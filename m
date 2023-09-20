@@ -1,15 +1,15 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "gmemstr" <gmemstr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.seasonal: init at 0.3.1
-Date: Wed, 20 Sep 2023 19:31:47 +0000
-Message-ID: <256348.c1728313827@nixpkgs.nixlore.dev>
-In-Reply-To: <256348@nixpkgs.nixlore.dev>
-References: <256348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentofu: init at v1.6.0-alpha1
+Date: Wed, 20 Sep 2023 19:32:09 +0000
+Message-ID: <256307.c1728314266@nixpkgs.nixlore.dev>
+In-Reply-To: <256307@nixpkgs.nixlore.dev>
+References: <256307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256348#issuecomment-1728313827
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256307#issuecomment-1728314266
+X-GitHub-Login: gmemstr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dependency of https://github.com/NixOS/nixpkgs/issues/247089
+I'm down for simplifying. I was going off what the Terraform package did (`terraform_1`). To be clear, we'd just be removing the `_unstable` suffix? @xfix
