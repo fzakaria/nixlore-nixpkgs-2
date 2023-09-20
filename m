@@ -1,44 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodePackages.@forge/cli: mark unfree
-Date: Wed, 20 Sep 2023 23:09:05 +0000
-Message-ID: <256408.patch.5a44fa1ca2a8@nixpkgs.nixlore.dev>
-In-Reply-To: <256408@nixpkgs.nixlore.dev>
-References: <256408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i2pd: sync module logLevel option with upstream
+Date: Wed, 20 Sep 2023 23:10:20 +0000
+Message-ID: <256409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256408/commits/5a44fa1ca2a86dbddfcc73412199a1069b90b416
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256409
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1f3c7482577e890bf54f71b357810e3da64595dd)
----
- pkgs/development/node-packages/overrides.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Add critical and none loglevels, see contrib/i2pd.conf and https://github.com/PurpleI2P/i2pd/pull/1910/
 
-diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
-index a3095963cc71..b6b09d8db3be 100644
---- a/pkgs/development/node-packages/overrides.nix
-+++ b/pkgs/development/node-packages/overrides.nix
-@@ -27,7 +27,7 @@ final: prev: {
-     buildInputs = [ final.node-gyp-build ];
-   };
- 
--  "@forge/cli" = prev."@forge/cli".override {
-+  "@forge/cli" = prev."@forge/cli".override (old: {
-     nativeBuildInputs = [ pkgs.pkg-config ];
-     buildInputs = with pkgs; [
-       libsecret
-@@ -37,7 +37,10 @@ final: prev: {
-       darwin.apple_sdk.frameworks.AppKit
-       darwin.apple_sdk.frameworks.Security
-     ];
--  };
-+    meta = old.meta // {
-+      license = lib.licenses.unfree; # unlicensed
-+    };
-+  });
- 
-   "@medable/mdctl-cli" = prev."@medable/mdctl-cli".override (oldAttrs: {
-     nativeBuildInputs = with pkgs; with darwin.apple_sdk.frameworks; [
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256409
+base-commit: 272be73a8ff53ecf0d49586b9f2a4b60b06e561a
