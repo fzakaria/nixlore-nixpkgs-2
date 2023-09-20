@@ -1,83 +1,64 @@
-From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pycatch22: init at 0.4.3
-Date: Wed, 20 Sep 2023 14:37:08 +0000
-Message-ID: <256313.patch.c14a11b76f0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.pycatch22: use new parameter
+Date: Wed, 20 Sep 2023 14:37:09 +0000
+Message-ID: <256313.patch.5587474b0930@nixpkgs.nixlore.dev>
 In-Reply-To: <256313@nixpkgs.nixlore.dev>
 References: <256313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256313/commits/c14a11b76f0d471cc6ac43ee71dda93e0662727d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256313/commits/5587474b0930cb39e8127afbdcde0f92a1b851da
 X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pycatch22/default.nix      | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/pycatch22/default.nix
+ .../python-modules/pycatch22/default.nix         | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pycatch22/default.nix b/pkgs/development/python-modules/pycatch22/default.nix
-new file mode 100644
-index 000000000000..885701ee6033
---- /dev/null
+index 885701ee6033..5fea89e740a3 100644
+--- a/pkgs/development/python-modules/pycatch22/default.nix
 +++ b/pkgs/development/python-modules/pycatch22/default.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, setuptools
-+, pandas
-+}:
+@@ -3,21 +3,26 @@
+ , fetchFromGitHub
+ , setuptools
+ , pandas
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pycatch22";
+   version = "0.4.3";
+-  format = "pyproject";
++  pyproject = true;
 +
-+buildPythonPackage rec {
-+  pname = "pycatch22";
-+  version = "0.4.3";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "DynamicsAndNeuralSystems";
-+    repo = "pycatch22";
-+    rev = "v${version}";
-+    hash = "sha256-wjMklOzU9I3Y2HdZ+rOTiffoKda+6X9zwDsmB+HXrSY=";
-+  };
-+
-+  nativeBuildInputs = [ setuptools ];
-+
-+  nativeCheckInputs = [
-+    pandas
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "DynamicsAndNeuralSystems";
+     repo = "pycatch22";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-wjMklOzU9I3Y2HdZ+rOTiffoKda+6X9zwDsmB+HXrSY=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  nativeBuildInputs = [
++    setuptools
 +  ];
-+
-+  # This packages does not have real tests
-+  # But we can run this file as smoketest
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    python tests/testing.py
-+
-+    runHook postCheck
-+  '';
-+  pythonImportsCheck = [ "pycatch22" ];
-+
-+  meta = with lib; {
-+    description = "Python implementation of catch22";
-+    homepage = "https://github.com/DynamicsAndNeuralSystems/pycatch22";
-+    changelog = "https://github.com/DynamicsAndNeuralSystems/pycatch22/releases/tag/v${version}";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ mbalatsko ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a9863e844878..7590375f4ed1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8939,6 +8939,8 @@ self: super: with self; {
  
-   pycarwings2 = callPackage ../development/python-modules/pycarwings2 { };
+   nativeCheckInputs = [
+     pandas
+@@ -32,7 +37,10 @@ buildPythonPackage rec {
  
-+  pycatch22 = callPackage ../development/python-modules/pycatch22 { };
+     runHook postCheck
+   '';
+-  pythonImportsCheck = [ "pycatch22" ];
 +
-   pycategories = callPackage ../development/python-modules/pycategories { };
++  pythonImportsCheck = [
++    "pycatch22"
++  ];
  
-   pycddl = callPackage ../development/python-modules/pycddl { };
+   meta = with lib; {
+     description = "Python implementation of catch22";
