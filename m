@@ -1,13 +1,13 @@
-From: "93221" <93221@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] geph.{cli,gui}: 4.7.8 -> 4.10.1
-Date: Wed, 20 Sep 2023 03:55:46 +0000
-Message-ID: <221156.rc1330947627@nixpkgs.nixlore.dev>
+Date: Wed, 20 Sep 2023 06:22:21 +0000
+Message-ID: <221156.rc1331057441@nixpkgs.nixlore.dev>
 In-Reply-To: <221156.rc1303665410@nixpkgs.nixlore.dev>
 References: <221156@nixpkgs.nixlore.dev> <221156.rc1303665410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221156#discussion_r1330947627
-X-GitHub-Login: 93221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221156#discussion_r1331057441
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,18 @@ Content-Transfer-Encoding: 8bit
 > +      outputHash = "sha256-iQsCgx1J+Rd706jtG7X0/bXPP4GuugCV1T8cUl+xabM=";
 >      };
 
-> We've had issues before where even things as dumb as structured parsers (e.g. jq or yq) subtly changed their output and broke any FOD fetchers that were transforming data with them. So when we create fetchers that always output a stable format, we don't have to care when pnpm or jq or anything updates
+> Good point! If you are worrying about jq changing the output format we can minimize the json after sorting the items.
 
-Good point! If you are worrying about jq changing the output format we can minimize the json after sorting the items.
+Jq's compact output (`-c`) should be fine there, I don't expect that to change
 
-> Pinning versions sorta helps, but then we're having to maintain old versions for not much reason when we can have purpose-built code where versions no longer matter (edit: to be clear, we do sometimes use original tooling when creating FODs, like with cargo, but those projects also generally explicitly promise a future-proof reproducible output, which I can't tell is the case with pnpm)
+> It's not easier to maintain a custom fetcher though. It's not enough to output a stable FOD, it must also work. But a home-made fetcher usually doesn't work in some cases. It's hard to write a fetcher.
 
-It's not easier to maintain a custom fetcher though. It's not enough to output a stable FOD, it must also work. But a home-made fetcher usually doesn't work in some cases. It's hard to write a correct fetcher.
+If they have trouble working with the upstream tooling (e.g. in some of the npm problems we've had), it's almost universally because the upstream tooling couldn't work reproducibly in that case anyway
 
-> As for unblocking this PR, would you be open to just switching it back to the package-lock.json approach for now and work on the pnpm fetcher in a new PR?
+I've unfortunately been personally bitten enough times by custom and complex FODs in derivations like this one that I've become wary :/
 
-It should work, yes. But It's generally against the principle that we should avoid adding large lock files into this repo. And it means I need to use different packages from upstream.
+> It should work, yes. But It's generally against the principle that we should avoid adding large lock files into this repo. And it means I need to use different packages from upstream.
+
+If you're going to be this against changing it, I can still review this as-is and don't mind much. It's just going to take a bit longer to do so
+
+I'll try to carve out extra time in the next few days to verify FOD reproducibility here (and for pot, which seemed to have been merged without verification...), since unlike input-addressed derivations, FODs have a hard requirement on byte-for-byte reproducibility
