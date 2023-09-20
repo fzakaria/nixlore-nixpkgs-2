@@ -1,21 +1,25 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Write meta attribute as JSON into the derivation
-Date: Wed, 20 Sep 2023 13:42:36 +0000
-Message-ID: <256296.c1727761620@nixpkgs.nixlore.dev>
-In-Reply-To: <256296@nixpkgs.nixlore.dev>
-References: <256296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-synapse: refactor assertions for missing listener resources
+Date: Wed, 20 Sep 2023 13:48:46 +0000
+Message-ID: <256289.rc1331665954@nixpkgs.nixlore.dev>
+In-Reply-To: <256289.rc1331462851@nixpkgs.nixlore.dev>
+References: <256289@nixpkgs.nixlore.dev> <256289.rc1331462851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256296#issuecomment-1727761620
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256289#discussion_r1331665954
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If this feature is important, implement it properly in Nix. No need to wait for CA derivations.
+> diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
+> @@ -937,6 +936,13 @@ in {
+>  
+>    config = mkIf cfg.enable {
+>      assertions = [
+> +      {
+> +        assertion = lib.any (listenerSupportsResource "client") cfg.settings.listeners;
 
-I like to split improvements into three phases:
+So it just occurred to me that this will also fix `registerNewMatrixUser` when using workers (and not serving `client` from the main process anymore).
 
-1) make it work (here comes the benefit)
-2) make it correct (fix the bugs)
-3) make it fast (CA derivations / Nix allowing derivation inputs not impacting hashing)
+Fixed, thanks!
