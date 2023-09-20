@@ -1,38 +1,40 @@
-From: "wietsedv" <wietsedv@users.noreply.github.com>
+From: "Wietse" <wietsedv@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] readarr: 0.3.3.2171 -> 0.3.5.2217
-Date: Wed, 20 Sep 2023 12:39:19 +0000
-Message-ID: <256298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] readarr: 0.3.3.2171 -> 0.3.5.2217
+Date: Wed, 20 Sep 2023 12:39:20 +0000
+Message-ID: <256298.patch.a0f2f961545a@nixpkgs.nixlore.dev>
+In-Reply-To: <256298@nixpkgs.nixlore.dev>
+References: <256298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256298/commits/a0f2f961545af7687b546c10cbebd0f226d9f22f
 X-GitHub-Login: wietsedv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256298
-base-commit: b570cc35e4a3912ffb8c4caf4d8b8c90a8f1de99
+ pkgs/servers/readarr/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/readarr/default.nix b/pkgs/servers/readarr/default.nix
+index 609d0cacddf2..82d86bea10e2 100644
+--- a/pkgs/servers/readarr/default.nix
++++ b/pkgs/servers/readarr/default.nix
+@@ -8,13 +8,13 @@ let
+     x86_64-darwin = "x64";
+   }."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   hash = {
+-    x64-linux_hash = "sha256-0q+MHdNRzq7gmv5jiArU1q+1UBWNZx0JRgiIy2pnIAc=";
+-    arm64-linux_hash = "sha256-NtbzzbWfEE1thyGOuJhTYXPxhTpw9lqXcvvlfmvCMqM=";
+-    x64-osx_hash = "sha256-oz2Sbvr8fky0mpBUXRKYki3UL0ewA/a2hEtPISBV8Ko=";
++    x64-linux_hash = "sha256-CkbgY/ZP9Eh+Ivxk/BEZFuurBpoxM5tpdn0ul2oFIgU=";
++    arm64-linux_hash = "sha256-EXiWRfrsazHhZwMS08Ol0vA9N+Gho5x/03xbqOm5OQ0=";
++    x64-osx_hash = "sha256-/LaoVBlvl0c3SfPoaV089UNcy7eIUIzLl/whyN3n8vc=";
+   }."${arch}-${os}_hash";
+ in stdenv.mkDerivation rec {
+   pname = "readarr";
+-  version = "0.3.3.2171";
++  version = "0.3.5.2217";
+ 
+   src = fetchurl {
+     url = "https://github.com/Readarr/Readarr/releases/download/v${version}/Readarr.develop.${version}.${os}-core-${arch}.tar.gz";
