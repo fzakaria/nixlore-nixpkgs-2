@@ -1,33 +1,43 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.nvim-navic: add nvim-lspconfig dependency
-Date: Wed, 20 Sep 2023 08:41:11 +0000
-Message-ID: <256277.patch.d012bf8b6ce0@nixpkgs.nixlore.dev>
-In-Reply-To: <256277@nixpkgs.nixlore.dev>
-References: <256277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.coffea: 2023.6.0.rc1 -> 2023.7.0.rc0
+Date: Wed, 20 Sep 2023 08:43:58 +0000
+Message-ID: <256278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256277/commits/d012bf8b6ce0954b390e76beb455bcfc13af1725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256278
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 942de58bed18..a9957976f417 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -866,6 +866,10 @@ self: super: {
-     passthru.python3Dependencies = [ python3.pkgs.mwclient ];
-   };
- 
-+  nvim-navic = super.nvim-navic.overrideAttrs {
-+    dependencies = with self; [ nvim-lspconfig ];
-+  };
-+
-   nvim-spectre = super.nvim-spectre.overrideAttrs {
-     dependencies = with self; [ plenary-nvim ];
-   };
+Update `coffea`.
+Changelog: https://github.com/CoffeaTeam/coffea/releases/tag/v2023.7.0.rc0
+
+cc @veprbl
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256278
+base-commit: b1adee2f9396e4101e70fe31d04010d3489d9be5
