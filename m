@@ -1,117 +1,42 @@
-From: "Scott Worley" <scottworley@scottworley.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keepass: 2.53.1 -> 2.54
-Date: Wed, 20 Sep 2023 21:27:33 +0000
-Message-ID: <256379.patch.b2eaa4a3b7e6@nixpkgs.nixlore.dev>
-In-Reply-To: <256379@nixpkgs.nixlore.dev>
-References: <256379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [23.05] trafficserver: add patches for CVE-2022-47185 & CVE-2023-33934
+Date: Wed, 20 Sep 2023 21:28:29 +0000
+Message-ID: <256380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256379/commits/b2eaa4a3b7e6a0f75df9c7c55e3c2b13302c2583
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256380
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1bca401e4a65efb3fb66b054bbeaf66be26aa3cb)
----
- pkgs/applications/misc/keepass/default.nix    |  4 +-
- .../applications/misc/keepass/fix-paths.patch | 61 +++++++++----------
- 2 files changed, 32 insertions(+), 33 deletions(-)
+## Description of changes
+https://nvd.nist.gov/vuln/detail/CVE-2022-47185
+https://nvd.nist.gov/vuln/detail/CVE-2023-33934
 
-diff --git a/pkgs/applications/misc/keepass/default.nix b/pkgs/applications/misc/keepass/default.nix
-index 022eba1fd6cb..2a0b423c2da6 100644
---- a/pkgs/applications/misc/keepass/default.nix
-+++ b/pkgs/applications/misc/keepass/default.nix
-@@ -4,11 +4,11 @@ let
-   inherit (builtins) add length readFile replaceStrings unsafeDiscardStringContext toString map;
- in buildDotnetPackage rec {
-   pname = "keepass";
--  version = "2.53.1";
-+  version = "2.54";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/keepass/KeePass-${version}-Source.zip";
--    hash = "sha256-R7KWxlxrhl55nOaDNYwA/cJJl+kd5ZYy6eZVqyrxxnM=";
-+    hash = "sha256-fDXT4XxoJfPV8tU8uL94bnL//zKlvXGS9EzNls52kJg=";
-   };
- 
-   sourceRoot = ".";
-diff --git a/pkgs/applications/misc/keepass/fix-paths.patch b/pkgs/applications/misc/keepass/fix-paths.patch
-index 5d367b0a8266..b574716b0f2a 100644
---- a/pkgs/applications/misc/keepass/fix-paths.patch
-+++ b/pkgs/applications/misc/keepass/fix-paths.patch
-@@ -53,44 +53,43 @@ index af02803..8a32c9d 100644
-  
-  			int iSep = str.IndexOf(':');
- diff --git a/KeePass/Util/ClipboardUtil.Unix.cs b/KeePass/Util/ClipboardUtil.Unix.cs
--index ab49ee2..7f6c50f 100644
- --- a/KeePass/Util/ClipboardUtil.Unix.cs
- +++ b/KeePass/Util/ClipboardUtil.Unix.cs
--@@ -62,7 +62,7 @@ namespace KeePass.Util
-- 			//	"-out -selection clipboard");
-- 			// if(str != null) return str;
-+@@ -65,7 +65,7 @@
-+ 				//	"-out -selection clipboard");
-+ 				// if(str != null) return str;
-  
---			string str = NativeLib.RunConsoleApp("xsel",
--+			string str = NativeLib.RunConsoleApp("@xsel@",
-- 				"--output --clipboard", null, XSelFlags);
-- 			if(str != null) return str;
-+-				string str = NativeLib.RunConsoleApp("xsel",
-++				string str = NativeLib.RunConsoleApp("@xsel@",
-+ 					"--output --clipboard", null, XSelFlags);
-+ 				if(str != null) return str;
-+ 			}
-+@@ -93,10 +93,10 @@
-+ 				if(string.IsNullOrEmpty(str))
-+ 				{
-+ 					// xsel with an empty input can hang, thus use --clear
-+-					if(NativeLib.RunConsoleApp("xsel", "--clear --primary",
-++					if(NativeLib.RunConsoleApp("@xsel@", "--clear --primary",
-+ 						null, XSelFlags) != null)
-+ 					{
-+-						NativeLib.RunConsoleApp("xsel", "--clear --clipboard",
-++						NativeLib.RunConsoleApp("@xsel@", "--clear --clipboard",
-+ 							null, XSelFlags);
-+ 						return;
-+ 					}
-+@@ -107,10 +107,10 @@
-+ 				}
-  
--@@ -83,10 +83,10 @@ namespace KeePass.Util
-- 			if(string.IsNullOrEmpty(str))
-- 			{
-- 				// xsel with an empty input can hang, thus use --clear
---				if(NativeLib.RunConsoleApp("xsel", "--clear --primary",
--+				if(NativeLib.RunConsoleApp("@xsel@", "--clear --primary",
-- 					null, XSelFlags) != null)
-+ 				// xsel does not support --primary and --clipboard together
-+-				if(NativeLib.RunConsoleApp("xsel", "--input --primary",
-++				if(NativeLib.RunConsoleApp("@xsel@", "--input --primary",
-+ 					str, XSelFlags) != null)
-  				{
---					NativeLib.RunConsoleApp("xsel", "--clear --clipboard",
--+					NativeLib.RunConsoleApp("@xsel@", "--clear --clipboard",
-- 						null, XSelFlags);
-+-					NativeLib.RunConsoleApp("xsel", "--input --clipboard",
-++					NativeLib.RunConsoleApp("@xsel@", "--input --clipboard",
-+ 						str, XSelFlags);
-  					return;
-  				}
--@@ -97,10 +97,10 @@ namespace KeePass.Util
-- 			}
-- 
-- 			// xsel does not support --primary and --clipboard together
---			if(NativeLib.RunConsoleApp("xsel", "--input --primary",
--+			if(NativeLib.RunConsoleApp("@xsel@", "--input --primary",
-- 				str, XSelFlags) != null)
-- 			{
---				NativeLib.RunConsoleApp("xsel", "--input --clipboard",
--+				NativeLib.RunConsoleApp("@xsel@", "--input --clipboard",
-- 					str, XSelFlags);
-- 				return;
-- 			}
- diff --git a/KeePassLib/Native/ClipboardU.cs b/KeePassLib/Native/ClipboardU.cs
- index 291c51d..3c76380 100644
- --- a/KeePassLib/Native/ClipboardU.cs
+See #255716 for unstable.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256380
+base-commit: 81122565d7e8cb02536fa2bbcf4573c2a770d967
