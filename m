@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio: 2023-08-16T20-17-30Z -> 2023-09-07T02-05-02Z
-Date: Wed, 20 Sep 2023 19:47:38 +0000
-Message-ID: <255613.merged.1695239258@nixpkgs.nixlore.dev>
-In-Reply-To: <255613@nixpkgs.nixlore.dev>
-References: <255613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.scipy: use pytestCheckHook && python3.pkgs.numpy: small cleanup
+Date: Wed, 20 Sep 2023 19:48:44 +0000
+Message-ID: <255607.c1728334461@nixpkgs.nixlore.dev>
+In-Reply-To: <255607@nixpkgs.nixlore.dev>
+References: <255607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255613
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255607#issuecomment-1728334461
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fc8d8b9ace09c69ba791cb0615d54b1f1bb6053.
+I built scipy locally, and tests seem to take long, but I'm not sure. Having another eye on this would be nice. `pytest-xdist` is used, and `-m not\\ slow` is also used, like in Numpy.
