@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Betterbird stable
-Date: Wed, 20 Sep 2023 20:31:32 +0000
-Message-ID: <255981.merged.1695241892@nixpkgs.nixlore.dev>
-In-Reply-To: <255981@nixpkgs.nixlore.dev>
-References: <255981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jax: remove pytest-xdist
+Date: Wed, 20 Sep 2023 20:34:39 +0000
+Message-ID: <255992.c1728389246@nixpkgs.nixlore.dev>
+In-Reply-To: <255992@nixpkgs.nixlore.dev>
+References: <255992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255981
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255992#issuecomment-1728389246
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 81122565d7e8cb02536fa2bbcf4573c2a770d967.
+i'll go ahead and merge tomorrow unless anyone objects?
