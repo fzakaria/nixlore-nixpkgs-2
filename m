@@ -1,38 +1,79 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.azure-mgmt-iothub: 2.4.0 -> 3.0.0
-Date: Wed, 20 Sep 2023 09:12:41 +0000
-Message-ID: <256280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.azure-mgmt-iothub: 2.4.0 -> 3.0.0
+Date: Wed, 20 Sep 2023 09:12:42 +0000
+Message-ID: <256280.patch.aa09384630fb@nixpkgs.nixlore.dev>
+In-Reply-To: <256280@nixpkgs.nixlore.dev>
+References: <256280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256280/commits/aa09384630fb9a35e340395da98112e334a22518
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-iothub_3.0.0/sdk/iothub/azure-mgmt-iothub/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256280
-base-commit: 0807f6cbd3a421319536167780084430ca6ae9ff
+ .../azure-mgmt-iothub/default.nix             | 26 +++++++++++--------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/azure-mgmt-iothub/default.nix b/pkgs/development/python-modules/azure-mgmt-iothub/default.nix
+index e4e3ae6374c9..8890f65af3af 100644
+--- a/pkgs/development/python-modules/azure-mgmt-iothub/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-iothub/default.nix
+@@ -1,40 +1,44 @@
+ { lib
+-, buildPythonPackage
+-, fetchPypi
+-, msrest
+-, msrestazure
+ , azure-common
+ , azure-mgmt-core
+-, azure-mgmt-nspkg
++, buildPythonPackage
++, fetchPypi
++, isodate
+ , pythonOlder
++, typing-extensions
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "azure-mgmt-iothub";
+-  version = "2.4.0";
++  version = "3.0.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    extension = "zip";
+-    hash = "sha256-enpNE5kVyGK+ctrGt1gt6633rNvT9FM76kSQ7prb1Wo=";
++    hash = "sha256-2vIfyYxoo1PsYWMYwOYr4EyNaJmWC+jCy/mRZzrItyI=";
+   };
+ 
+   propagatedBuildInputs = [
+     azure-common
+     azure-mgmt-core
+-    msrest
+-    msrestazure
++    isodate
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    typing-extensions
+   ];
+ 
+-  # has no tests
++  # Module has no tests
+   doCheck = false;
+ 
++  pythonImportsCheck = [
++    "azure.mgmt.iothub"
++  ];
++
+   meta = with lib; {
+     description = "This is the Microsoft Azure IoTHub Management Client Library";
+     homepage = "https://github.com/Azure/azure-sdk-for-python";
++    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-iothub_${version}/sdk/iothub/azure-mgmt-iothub/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ maxwilson ];
+   };
