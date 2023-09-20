@@ -1,15 +1,17 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftrace: 0.18.1 -> 0.19.0
-Date: Wed, 20 Sep 2023 20:25:34 +0000
-Message-ID: <256104.merged.1695241534@nixpkgs.nixlore.dev>
-In-Reply-To: <256104@nixpkgs.nixlore.dev>
-References: <256104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.29.2 -> 0.30.0
+Date: Wed, 20 Sep 2023 20:35:54 +0000
+Message-ID: <256072.r1636460690@nixpkgs.nixlore.dev>
+In-Reply-To: <256072@nixpkgs.nixlore.dev>
+References: <256072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256104
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256072#pullrequestreview-1636460690
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7089ca91e81d37ac90555bd488531254a6ef6bee.
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
