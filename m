@@ -1,57 +1,42 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "puckipedia" <puckipedia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Certain packages do not respect the `NIXOS_OZONE_WL` environment variable
-Date: Wed, 20 Sep 2023 22:14:37 +0000
-Message-ID: <256401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] perlPackages.SDL: fix on perl >= 5.38.0
+Date: Wed, 20 Sep 2023 22:15:43 +0000
+Message-ID: <256402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256401
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256402
+X-GitHub-Login: puckipedia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A few electron applications do not use `NIXOS_OZONE_WL` environment variable to change settings.
-This causes a black screen when using these packages on wayland.
 
-Packages I have found not to work:
+## Description of changes
+Fixes #255381
 
-- postman
-- beekeeper-studio
+Uses patch not otherwise applied upstream yet.
 
-This was made known to me by @redyf on Discord.
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-`nix-shell -p beekeeper-studio`
-`beekeeper-studio`
-Black screen.
-
-### Expected behavior
-![image](https://github.com/NixOS/nixpkgs/assets/67164465/1bef5f3a-72ea-4ecf-aa2e-5d4631fb3cfa)
-
-### Screenshots
-![image](https://github.com/NixOS/nixpkgs/assets/67164465/12859d43-8cd5-4b02-9f97-7fa0637ad09d)
-
-### Additional context
-A temporary work around is to run the application with the `--use-gl=desktop` flag.
-
-### Notify maintainers
-
-I will work on this myself.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.52, NixOS, 23.11 (Tapir), 23.11.20230914.f2ea252`
- - multi-user?: `yes`
- - sandbox: `relaxed`
- - version: `nix-env (Nix) 2.17.0`
- - channels(iogamaster): `""`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/256401
+GitHub: https://github.com/NixOS/nixpkgs/pull/256402
+base-commit: 7f4576050458ca26a6b936b66fc572d8b8028c92
