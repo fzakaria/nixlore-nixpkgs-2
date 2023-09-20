@@ -1,30 +1,26 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord-vencord: override electron to use electron_24
-Date: Wed, 20 Sep 2023 07:08:34 +0000
-Message-ID: <255802.c1727098686@nixpkgs.nixlore.dev>
-In-Reply-To: <255802@nixpkgs.nixlore.dev>
-References: <255802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-sddm: init at unstable-2023-08-08
+Date: Wed, 20 Sep 2023 07:22:02 +0000
+Message-ID: <255808.c1727116154@nixpkgs.nixlore.dev>
+In-Reply-To: <255808@nixpkgs.nixlore.dev>
+References: <255808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255802#issuecomment-1727098686
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255808#issuecomment-1727116154
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks good.
-> 
-> Though, is this closed by #256158?
+Bloody hell, after a debacle with rebasing to squash and accidentally picking commits.
 
-Nope
-```console
-[nix-shell:~/.cache/nixpkgs-review/pr-256158]$ ./results/webcord-vencord/bin/webcord --enable-features=UseOzonePlatform --ozone-platform=wayland --enable-features=WebRTCPipeWireCapturer --enable-wayland-ime
-[50768:0920/160713.285294:FATAL:gpu_init.cc(495)] Passthrough is not supported, GL is egl, ANGLE is
-[WebSocket] ポート6464にてListenしています。
-[アップデート] アプリケーションは最新です！
-[GPU:133] crashed
-[50825:0920/160714.049269:FATAL:gpu_init.cc(495)] Passthrough is not supported, GL is egl, ANGLE is
-[GPU:133] crashed
-[50848:0920/160714.666973:FATAL:gpu_init.cc(495)] Passthrough is not supported, GL is egl, ANGLE is
-[GPU:133] crashed
-```
+This is a great idea, I don't know why I didn't think to do that
+
+> Instead of downloading all of them, I think it would be nice if you could specify the theme like you can in these other catppuccin SDDM PRs: https://github.com/NixOS/nixpkgs/pull/234800 https://github.com/NixOS/nixpkgs/pull/240990
+
+
+The flavor selection option has been implemented, I've also updated the long description with the changes.
+
+Also fixed the typo you pointed out and removed unstable from the pname
+
+I'm ngl, I never actually checked if there were existing PRs for this. That's my bad, but I think this one has taken good things from the other two, and also the theme config from [sent's PR for the Chili SDDM theme](https://github.com/NixOS/nixpkgs/pull/224352) was the something that i beleive was missing from the other two catppuccin-sddm PRs
