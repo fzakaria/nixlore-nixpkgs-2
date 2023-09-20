@@ -1,24 +1,44 @@
-From: "TomMD" <TomMD@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PAM integration does not allow per-application configuration
-Date: Wed, 20 Sep 2023 18:19:37 +0000
-Message-ID: <256342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oculante: 0.7.5 -> 0.7.6
+Date: Wed, 20 Sep 2023 18:27:05 +0000
+Message-ID: <256343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256342
-X-GitHub-Login: TomMD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256343
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-PAM can be configured per-application by writing specific configs in files usually at `/etc/pam.d/<app>`. NixOS's pam integration concatenates all PAM settings together into one file and soft links that file as `/etc/pam.d/...` such as `sudo` and `login`.
+Bump oculante to latest stable release.
 
-The impact is less configurable system.  For example, you can't have `pam_u2f` as `sufficent` for sudo while having it as `required` for login.
+This pulls in `smitahy-client-toolkit 0.16.1` which resolves issues for certain wayland users (sway-tip, plasma 6).
 
-### Notify maintainers
+see: https://github.com/woelper/oculante/issues/225
 
-Maintainer unknown but maybe @tensor5
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/256342
+GitHub: https://github.com/NixOS/nixpkgs/pull/256343
+base-commit: 008c18a71c0052996010f63b1ac322bf3f10270f
