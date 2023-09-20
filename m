@@ -1,41 +1,28 @@
-From: "Yaya" <github@uwu.is>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bind: 9.18.18 -> 9.18.19
-Date: Wed, 20 Sep 2023 22:00:22 +0000
-Message-ID: <256396.patch.b0c03e168476@nixpkgs.nixlore.dev>
-In-Reply-To: <256396@nixpkgs.nixlore.dev>
-References: <256396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mypy-boto3-s3: 1.28.36 -> 1.28.52
+Date: Wed, 20 Sep 2023 22:06:23 +0000
+Message-ID: <256395.c1728488776@nixpkgs.nixlore.dev>
+In-Reply-To: <256395@nixpkgs.nixlore.dev>
+References: <256395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256396/commits/b0c03e1684769d5e7a30c4e7bb944aa62c8201d2
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256395#issuecomment-1728488776
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://downloads.isc.org/isc/bind9/cur/9.18/CHANGES
-https://downloads.isc.org/isc/bind9/9.18.19/doc/arm/html/notes.html#notes-for-bind-9-18-19
+Result of `nixpkgs-review pr 256395` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixes CVE-2023-3341
-Fixes CVE-2023-4236
----
- pkgs/servers/dns/bind/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  10 packages built:
 
-diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
-index ac5637ed52c2..7c67e87b5446 100644
---- a/pkgs/servers/dns/bind/default.nix
-+++ b/pkgs/servers/dns/bind/default.nix
-@@ -24,11 +24,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bind";
--  version = "9.18.18";
-+  version = "9.18.19";
- 
-   src = fetchurl {
-     url = "https://downloads.isc.org/isc/bind9/${version}/${pname}-${version}.tar.xz";
--    hash = "sha256-1zXNwSemxXCb3kdbW/FvohM/Nv26IC98PDfRNOUZIWA=";
-+    hash = "sha256-EV4JwFQ5vrreHScu2gj6iOs7YBKe3vaQWIyHpNJ2Esw=";
-   };
- 
-   outputs = [ "out" "lib" "dev" "man" "dnsutils" "host" ];
+- python310Packages.dependency-injector
+- python310Packages.dependency-injector.dist
+- python310Packages.mypy-boto3-s3
+- python310Packages.mypy-boto3-s3.dist
+- python311Packages.dependency-injector
+- python311Packages.dependency-injector.dist
+- python311Packages.mypy-boto3-s3
+- python311Packages.mypy-boto3-s3.dist
+- toil
+- toil.dist
