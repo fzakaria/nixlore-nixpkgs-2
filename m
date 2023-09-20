@@ -1,27 +1,19 @@
-From: "ghostbuster91" <ghostbuster91@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ktfmt: init at 0.46
-Date: Wed, 20 Sep 2023 19:45:32 +0000
-Message-ID: <256117.rc1332099900@nixpkgs.nixlore.dev>
-In-Reply-To: <256117.rc1331879866@nixpkgs.nixlore.dev>
-References: <256117@nixpkgs.nixlore.dev> <256117.rc1331879866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mimir: 2.9.0 -> 2.10.0
+Date: Wed, 20 Sep 2023 20:03:18 +0000
+Message-ID: <256058.c1728351677@nixpkgs.nixlore.dev>
+In-Reply-To: <256058@nixpkgs.nixlore.dev>
+References: <256058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256117#discussion_r1332099900
-X-GitHub-Login: ghostbuster91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256058#issuecomment-1728351677
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ktfmt/default.nix b/pkgs/development/tools/ktfmt/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    hash = "sha256-OIbJ+J5LX6SPv5tuAiY66v/edeM7nFPHj90GXV6zaxw=";
-> +  };
-> +
-> +  mvnHash = "sha256-pzMjkkdkbVqVxZPW2I0YWPl5/l6+SyNkhd6gkm9Uoyc=";
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +  installPhase = ''
-> +    mkdir -p $out/bin $out/share/ktfmt
+Result of `nixpkgs-review pr 256058` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-done
+  1 package built:
+
+- mimir
