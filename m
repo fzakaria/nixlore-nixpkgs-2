@@ -1,15 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spruce: 1.30.2 -> 1.31.0
-Date: Wed, 20 Sep 2023 13:13:40 +0000
-Message-ID: <256236.merged.1695215620@nixpkgs.nixlore.dev>
-In-Reply-To: <256236@nixpkgs.nixlore.dev>
-References: <256236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-c-sdkutils: 0.1.11 -> 0.1.12
+Date: Wed, 20 Sep 2023 13:15:47 +0000
+Message-ID: <256228.r1635617700@nixpkgs.nixlore.dev>
+In-Reply-To: <256228@nixpkgs.nixlore.dev>
+References: <256228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256228#pullrequestreview-1635617700
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff71d1353858b21a87c2ec003b2c17060d05f1a0.
+Approved.
+
+The only change is [aws_profile: reduce logging verbosity of the ~/.aws/profile parser](https://github.com/awslabs/aws-c-sdkutils/commit/a6fd80cf7c163062d31abb28f309e47330fbfc17)
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
