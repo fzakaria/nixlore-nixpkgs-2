@@ -1,23 +1,25 @@
-From: "6t8k" <6t8k@users.noreply.github.com>
+From: "nadrog" <nadrog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fuse3: 3.11.0 -> 3.16.2
-Date: Wed, 20 Sep 2023 15:55:54 +0000
-Message-ID: <256312.rc1331864732@nixpkgs.nixlore.dev>
-In-Reply-To: <256312.rc1331796668@nixpkgs.nixlore.dev>
-References: <256312@nixpkgs.nixlore.dev> <256312.rc1331796668@nixpkgs.nixlore.dev>
+Subject: Package request: SignalK (server)
+Date: Wed, 20 Sep 2023 16:00:55 +0000
+Message-ID: <256322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256312#discussion_r1331864732
-X-GitHub-Login: 6t8k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256322
+X-GitHub-Login: nadrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/fuse/common.nix b/pkgs/os-specific/linux/fuse/common.nix
-> @@ -17,7 +17,7 @@ in stdenv.mkDerivation rec {
->      owner = "libfuse";
->      repo = "libfuse";
->      rev = "${pname}-${version}";
-> -    sha256 = sha256Hash;
-> +    hash = hash;
+**Project description**
 
-Thank you!
+Signal K Server is a server application that runs on a central hub in a boat. If you use or develop marine electronics, Signal K Server has something to offer for you.
+
+**Metadata**
+
+* homepage URL: http://signalk.org/
+* source URL: https://github.com/SignalK/signalk-server
+* license: Apache License 2.0 (https://github.com/SignalK/signalk-server/blob/master/LICENSE)
+* platforms: nodejs, Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/256322
