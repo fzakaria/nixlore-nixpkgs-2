@@ -1,121 +1,65 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] lib.fileset.traceVal: init
-Date: Wed, 20 Sep 2023 23:58:51 +0000
-Message-ID: <256417.patch.704452f29cc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] lib.fileset: Mention trace functions in the file set evaluation error
+Date: Wed, 20 Sep 2023 23:58:52 +0000
+Message-ID: <256417.patch.5bbe67bf67b5@nixpkgs.nixlore.dev>
 In-Reply-To: <256417@nixpkgs.nixlore.dev>
 References: <256417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256417/commits/704452f29cc632f1d9fbc651993eed5d69ee8549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256417/commits/5bbe67bf67b5728bf2c0ed8228853c661a39606d
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/fileset/default.nix | 54 +++++++++++++++++++++++++++++++++++++++++
- lib/fileset/tests.sh    | 14 +++++++++++
- 2 files changed, 68 insertions(+)
+ lib/fileset/README.md    | 1 -
+ lib/fileset/internal.nix | 4 +++-
+ lib/fileset/tests.sh     | 8 ++++++--
+ 3 files changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
-index 8eee7cf70003..eb3b8dcb1d9b 100644
---- a/lib/fileset/default.nix
-+++ b/lib/fileset/default.nix
-@@ -282,6 +282,12 @@ If a directory does not recursively contain any file, it is omitted from the sto
-     This function is only intended for debugging purposes.
-     The exact tracing format is unspecified and may change.
+diff --git a/lib/fileset/README.md b/lib/fileset/README.md
+index 2ef7b81e8850..d4c80e9433e4 100644
+--- a/lib/fileset/README.md
++++ b/lib/fileset/README.md
+@@ -207,6 +207,5 @@ Here's a list of places in the library that need to be updated in the future:
+ - > The file set library is currently somewhat limited but is being expanded to include more functions over time.
  
-+    This function takes a final argument to return.
-+    In comparison, [`traceVal`](#function-library-lib.fileset.traceVal) returns
-+    the given file set argument.
-+
-+    This variant is useful for tracing file sets in the Nix repl.
-+
-     Type:
-       trace :: FileSet -> Any -> Any
+   in [the manual](../../doc/functions/fileset.section.md)
+-- Once a tracing function exists, `__noEval` in [internal.nix](./internal.nix) should mention it
+ - If/Once a function to convert `lib.sources` values into file sets exists, the `_coerce` and `toSource` functions should be updated to mention that function in the error when such a value is passed
+ - If/Once a function exists that can optionally include a path depending on whether it exists, the error message for the path not existing in `_coerce` should mention the new function
+diff --git a/lib/fileset/internal.nix b/lib/fileset/internal.nix
+index ebfe69b010de..d18e37e9d6e6 100644
+--- a/lib/fileset/internal.nix
++++ b/lib/fileset/internal.nix
+@@ -106,7 +106,9 @@ rec {
+   ];
  
-@@ -312,4 +318,52 @@ If a directory does not recursively contain any file, it is omitted from the sto
-       (_printFileset actualFileset)
-       (x: x);
+   _noEvalMessage = ''
+-    lib.fileset: Directly evaluating a file set is not supported. Use `lib.fileset.toSource` to turn it into a usable source instead.'';
++    lib.fileset: Directly evaluating a file set is not supported.
++      To turn it into a usable source, use `lib.fileset.toSource`.
++      To pretty-print the contents, use `lib.fileset.trace` or `lib.fileset.traceVal`.'';
  
-+  /*
-+    Incrementally evaluate and trace a file set in a pretty way.
-+    This function is only intended for debugging purposes.
-+    The exact tracing format is unspecified and may change.
-+
-+    This function returns the given file set.
-+    In comparison, [`trace`](#function-library-lib.fileset.trace) takes another argument to return.
-+
-+    This variant is useful for tracing file sets passed as arguments to other functions.
-+
-+    Type:
-+      traceVal :: FileSet -> FileSet
-+
-+    Example:
-+      toSource {
-+        root = ./.;
-+        fileset = traceVal (unions [
-+          ./Makefile
-+          ./src
-+          ./tests/run.sh
-+        ]);
-+      }
-+      =>
-+      trace: /home/user/src/myProject
-+      trace: - Makefile (regular)
-+      trace: - src (all files in directory)
-+      trace: - tests
-+      trace:   - run.sh (regular)
-+      "/nix/store/...-source"
-+  */
-+  traceVal =
-+    /*
-+    The file set to trace and return.
-+
-+    This argument can also be a path,
-+    which gets [implicitly coerced to a file set](#sec-fileset-path-coercion).
-+    */
-+    fileset:
-+    let
-+      # "fileset" would be a better name, but that would clash with the argument name,
-+      # and we cannot change that because of https://github.com/nix-community/nixdoc/issues/76
-+      actualFileset = _coerce "lib.fileset.traceVal: argument" fileset;
-+    in
-+    seq
-+      (_printFileset actualFileset)
-+      # We could also return the original fileset argument here,
-+      # but that would then duplicate work for consumers of the fileset, because then they have to coerce it again
-+      actualFileset;
- }
+   # The empty file set without a base path
+   _emptyWithoutBase = {
 diff --git a/lib/fileset/tests.sh b/lib/fileset/tests.sh
-index 1b70ad433d93..80fa21961ffb 100755
+index 80fa21961ffb..6c6379d07349 100755
 --- a/lib/fileset/tests.sh
 +++ b/lib/fileset/tests.sh
-@@ -130,6 +130,17 @@ expectTrace() {
+@@ -327,8 +327,12 @@ expectFailure 'toSource { root = ./.; fileset = "/some/path"; }' 'lib.fileset.to
+ expectFailure 'toSource { root = ./.; fileset = ./a; }' 'lib.fileset.toSource: `fileset` \('"$work"'/a\) does not exist.'
  
-     actualTrace=$(sed -n 's/^trace: //p' "$tmp/stderrTrace")
+ # File sets cannot be evaluated directly
+-expectFailure 'union ./. ./.' 'lib.fileset: Directly evaluating a file set is not supported. Use `lib.fileset.toSource` to turn it into a usable source instead.'
+-expectFailure '_emptyWithoutBase' 'lib.fileset: Directly evaluating a file set is not supported. Use `lib.fileset.toSource` to turn it into a usable source instead.'
++expectFailure 'union ./. ./.' 'lib.fileset: Directly evaluating a file set is not supported.
++\s*To turn it into a usable source, use `lib.fileset.toSource`.
++\s*To pretty-print the contents, use `lib.fileset.trace` or `lib.fileset.traceVal`.'
++expectFailure '_emptyWithoutBase' 'lib.fileset: Directly evaluating a file set is not supported.
++\s*To turn it into a usable source, use `lib.fileset.toSource`.
++\s*To pretty-print the contents, use `lib.fileset.trace` or `lib.fileset.traceVal`.'
  
-+    nix-instantiate --eval --show-trace >/dev/null 2>"$tmp"/stderrTraceVal \
-+        --expr "$prefixExpression traceVal ($expr)" || true
-+
-+    actualTraceVal=$(sed -n 's/^trace: //p' "$tmp/stderrTraceVal")
-+
-+    # Test that traceVal returns the same trace as trace
-+    if [[ "$actualTrace" != "$actualTraceVal" ]]; then
-+        cat "$tmp"/stderrTrace >&2
-+        die "$expr traced this for lib.fileset.trace:\n\n$actualTrace\n\nand something different for lib.fileset.traceVal:\n\n$actualTraceVal"
-+    fi
-+
-     if [[ "$actualTrace" != "$expectedTrace" ]]; then
-         cat "$tmp"/stderrTrace >&2
-         die "$expr should have traced this:\n\n$expectedTrace\n\nbut this was actually traced:\n\n$actualTrace"
-@@ -541,6 +552,9 @@ checkFileset 'unions (mapAttrsToList (name: _: ./. + "/${name}/a") (builtins.rea
- # The second trace argument is returned
- expectEqual 'trace ./. "some value"' 'builtins.trace "(empty)" "some value"'
- 
-+# The fileset traceVal argument is returned
-+expectEqual 'traceVal ./.' 'builtins.trace "(empty)" (_create ./. "directory")'
-+
- # The tracing happens before the final argument is needed
- expectEqual 'trace ./.' 'builtins.trace "(empty)" (x: x)'
- 
+ # Past versions of the internal representation are supported
+ expectEqual '_coerce "<tests>: value" { _type = "fileset"; _internalVersion = 0; _internalBase = ./.; }' \
