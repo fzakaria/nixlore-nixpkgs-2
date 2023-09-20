@@ -1,38 +1,66 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.composer: 2.6.2 -> 2.6.3
-Date: Wed, 20 Sep 2023 14:53:12 +0000
-Message-ID: <256315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.composer: 2.6.2 -> 2.6.3
+Date: Wed, 20 Sep 2023 14:53:13 +0000
+Message-ID: <256315.patch.c8b9e229e124@nixpkgs.nixlore.dev>
+In-Reply-To: <256315@nixpkgs.nixlore.dev>
+References: <256315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256315/commits/c8b9e229e1242c9bd55fd45819fdf59b7cce2a78
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256315
-base-commit: f101c60a41e15b5bc69d89749fb148915fc97b4c
+ pkgs/build-support/php/pkgs/composer-phar.nix      | 4 ++--
+ pkgs/development/php-packages/composer/default.nix | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/build-support/php/pkgs/composer-phar.nix b/pkgs/build-support/php/pkgs/composer-phar.nix
+index 41cba03f4f5d..3efd9098d6df 100644
+--- a/pkgs/build-support/php/pkgs/composer-phar.nix
++++ b/pkgs/build-support/php/pkgs/composer-phar.nix
+@@ -14,11 +14,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "composer-phar";
+-  version = "2.6.2";
++  version = "2.6.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/composer/composer/releases/download/${finalAttrs.version}/composer.phar";
+-    hash = "sha256-iMhNSlP88cJ9Z2Lh1da3DVfG3J0uIxT9Cdv4a/YeGu8=";
++    hash = "sha256-5Yo5DKwN9FzPWj2VrpT6I57e2LeQf6LI91LwIDBPybE=";
+   };
+ 
+   dontUnpack = true;
+diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+index 2dce4b8e93df..d4ce6fc256c3 100644
+--- a/pkgs/development/php-packages/composer/default.nix
++++ b/pkgs/development/php-packages/composer/default.nix
+@@ -4,13 +4,13 @@ php.buildComposerProject (finalAttrs: {
+   composer = callPackage ../../../build-support/php/pkgs/composer-phar.nix { };
+ 
+   pname = "composer";
+-  version = "2.6.2";
++  version = "2.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "composer";
+     repo = "composer";
+     rev = finalAttrs.version;
+-    hash = "sha256-tNc0hP41aRk7MmeWXCd73uHxK9pk1tCWyjiSO568qbE=";
++    hash = "sha256-yzpkdtfok22yMvRdv4jYrd8x8MgNZbSDOsg+sVl/JqE=";
+   };
+ 
+   nativeBuildInputs = [ makeBinaryWrapper ];
+@@ -20,7 +20,7 @@ php.buildComposerProject (finalAttrs: {
+       --prefix PATH : ${lib.makeBinPath [ _7zz cacert curl git unzip xz ]}
+   '';
+ 
+-  vendorHash = "sha256-V6C4LxEfXNWH/pCKATv1gf8f6/a0s/xu5j5bNJUNmnA=";
++  vendorHash = "sha256-SG5RsKaP7zqJY2vjvULuNdf7w6tAGh7/dlxx2Pkfj2A=";
+ 
+   meta = {
+     changelog = "https://github.com/composer/composer/releases/tag/${finalAttrs.version}";
