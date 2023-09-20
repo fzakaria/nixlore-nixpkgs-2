@@ -1,26 +1,22 @@
-From: "42fh" <42fh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: MLX42
-Date: Wed, 20 Sep 2023 22:10:00 +0000
-Message-ID: <256400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-secret-manager: 2.16.3 -> 2.16.4
+Date: Wed, 20 Sep 2023 22:11:12 +0000
+Message-ID: <256366.c1728493079@nixpkgs.nixlore.dev>
+In-Reply-To: <256366@nixpkgs.nixlore.dev>
+References: <256366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256400
-X-GitHub-Login: 42fh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256366#issuecomment-1728493079
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-graphics library
+Result of `nixpkgs-review pr 256366` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-MLX42 is a performant, easy to use, cross-platform, minimal windowing graphics library to create graphical applications without having to work directly with the native windowing framework of the given operating system.
+  4 packages built:
 
-**Metadata**
-
-* homepage URL: https://github.com/codam-coding-college/MLX42
-* source URL: https://github.com/codam-coding-college/MLX42
-* license: GPL-2.0
-* platforms: Linux, MacOS, Windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/256400
+- python310Packages.google-cloud-secret-manager
+- python310Packages.google-cloud-secret-manager.dist
+- python311Packages.google-cloud-secret-manager
+- python311Packages.google-cloud-secret-manager.dist
