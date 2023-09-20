@@ -1,40 +1,25 @@
-From: "Pavel Sobolev" <paveloom@riseup.net>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cppcheck: 2.12.0 -> 2.12.1
-Date: Wed, 20 Sep 2023 08:28:27 +0000
-Message-ID: <256274.patch.de00fcd7cf72@nixpkgs.nixlore.dev>
-In-Reply-To: <256274@nixpkgs.nixlore.dev>
-References: <256274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Systemd stage 1 testing backdoor
+Date: Wed, 20 Sep 2023 08:31:09 +0000
+Message-ID: <256226.rc1331241071@nixpkgs.nixlore.dev>
+In-Reply-To: <256226.rc1331011273@nixpkgs.nixlore.dev>
+References: <256226@nixpkgs.nixlore.dev> <256226.rc1331011273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256274/commits/de00fcd7cf72ec2ea6134833989236c40f2ef063
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256226#discussion_r1331241071
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/cppcheck/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
+> @@ -1236,3 +1236,14 @@ def release(self) -> None:
+>      def run_callbacks(self) -> None:
+>          for callback in self.callbacks:
+>              callback()
+> +
+> +    def switch_root(self) -> None:
 
-diff --git a/pkgs/development/tools/analysis/cppcheck/default.nix b/pkgs/development/tools/analysis/cppcheck/default.nix
-index 2eda925c2d57..5dc77fff1634 100644
---- a/pkgs/development/tools/analysis/cppcheck/default.nix
-+++ b/pkgs/development/tools/analysis/cppcheck/default.nix
-@@ -14,7 +14,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cppcheck";
--  version = "2.12.0";
-+  version = "2.12.1";
- 
-   outputs = [ "out" "man" ];
- 
-@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "danmar";
-     repo = "cppcheck";
-     rev = finalAttrs.version;
--    hash = "sha256-Rfm63ERmTsmmH8W6aiBMx+NiQjzGuoWHqHRRqWishhw=";
-+    hash = "sha256-I1z4OZaWUD1sqPf7Z0ISoRl5mrGTFq0l5u2ct29fOmQ=";
-   };
- 
-   nativeBuildInputs = [
+The code looks overly specific. If there is just this one test that needs it, i'd rather have this code in the test as a helper function.
+
+We already have other code that does `self.connected = false`, so this part can be considered as already part of the outer interface.
