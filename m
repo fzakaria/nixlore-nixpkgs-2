@@ -1,15 +1,29 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cntb: init at 1.4.6
-Date: Wed, 20 Sep 2023 11:03:44 +0000
-Message-ID: <255854.r1635319314@nixpkgs.nixlore.dev>
-In-Reply-To: <255854@nixpkgs.nixlore.dev>
-References: <255854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-sddm: init at unstable-2023-08-08
+Date: Wed, 20 Sep 2023 12:23:35 +0000
+Message-ID: <255808.rc1331549899@nixpkgs.nixlore.dev>
+In-Reply-To: <255808.patch.6518ca2f6e57@nixpkgs.nixlore.dev>
+References: <255808@nixpkgs.nixlore.dev> <255808.patch.6518ca2f6e57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255854#pullrequestreview-1635319314
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255808#discussion_r1331549899
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/data/themes/catppuccin-sddm/default.nix b/pkgs/data/themes/catppuccin-sddm/default.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +
+> +  validFlavors = [ "latte" "frappe" "macchiato" "mocha" ];
+> +  pname = "catppuccin-sddm";
+> +in
+> +
+> +lib.checkListOfEnum "${pname}: flavor" validFlavors [ flavor ]
+> +
+> +stdenv.mkDerivation {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
