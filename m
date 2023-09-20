@@ -1,48 +1,38 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotify: 1.2.11.916.geb595a67 -> 1.2.13.661.ga588f749
-Date: Wed, 20 Sep 2023 17:43:31 +0000
-Message-ID: <256335.patch.ec9c5e493d02@nixpkgs.nixlore.dev>
-In-Reply-To: <256335@nixpkgs.nixlore.dev>
-References: <256335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] holochain-launcher: bump to beta-2 0.11.2
+Date: Wed, 20 Sep 2023 17:43:52 +0000
+Message-ID: <256336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256335/commits/ec9c5e493d0249c9dfe4674c6628498e702848e4
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256336
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/spotify/linux.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/audio/spotify/linux.nix b/pkgs/applications/audio/spotify/linux.nix
-index cbb229066175..239d03268245 100644
---- a/pkgs/applications/audio/spotify/linux.nix
-+++ b/pkgs/applications/audio/spotify/linux.nix
-@@ -14,14 +14,14 @@ let
-   # If an update breaks things, one of those might have valuable info:
-   # https://aur.archlinux.org/packages/spotify/
-   # https://community.spotify.com/t5/Desktop-Linux
--  version = "1.2.11.916.geb595a67";
-+  version = "1.2.13.661.ga588f749";
-   # To get the latest stable revision:
-   # curl -H 'X-Ubuntu-Series: 16' 'https://api.snapcraft.io/api/v1/snaps/details/spotify?channel=stable' | jq '.download_url,.version,.last_updated'
-   # To get general information:
-   # curl -H 'Snap-Device-Series: 16' 'https://api.snapcraft.io/v2/snaps/info/spotify' | jq '.'
-   # More examples of api usage:
-   # https://github.com/canonical-websites/snapcraft.io/blob/master/webapp/publisher/snaps/views.py
--  rev = "67";
-+  rev = "68";
- 
-   deps = [
-     alsa-lib
-@@ -84,7 +84,7 @@ stdenv.mkDerivation {
-   # https://community.spotify.com/t5/Desktop-Linux/Redistribute-Spotify-on-Linux-Distributions/td-p/1695334
-   src = fetchurl {
-     url = "https://api.snapcraft.io/api/v1/snaps/download/pOBIoZ2LrCB3rDohMxoYGnbN14EHOgD7_${rev}.snap";
--    hash = "sha512-PVqf2oigdqIrttC2tYYzSGXwOk6FLKjgIkaOPdNSCoHeoxRyHiblS6kwlgPgj2ZYjwBe6JcOc+zL+AX/cOidyg==";
-+    hash = "sha512-THGSRx0sGOVEB6bOHWHiy1G0Acq0hUa94tG/v+i5DA+CluI58pqj8gYQ61k/ACLJXTUyM8SA92C8DK1Go18X8w==";
-   };
- 
-   nativeBuildInputs = [ wrapGAppsHook makeShellWrapper squashfsTools ];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256336
+base-commit: fc66242d50cf5a4cc221b0a9a7bb4e03242ef58c
