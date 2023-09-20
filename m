@@ -1,116 +1,95 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/tests/systemd-initrd-networkd: Use initrdBackdoor
-Date: Wed, 20 Sep 2023 03:42:20 +0000
-Message-ID: <256226.patch.8900b027c73c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos/tests/systemd-initrd-networkd-ssh: Test with backdoor not LUKS
+Date: Wed, 20 Sep 2023 03:42:21 +0000
+Message-ID: <256226.patch.b41cbee0fd25@nixpkgs.nixlore.dev>
 In-Reply-To: <256226@nixpkgs.nixlore.dev>
 References: <256226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256226/commits/8900b027c73c389e4f3802225a790ef91e7a907f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256226/commits/b41cbee0fd2531b00369c787b20f5b20f94cfc15
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/systemd-initrd-networkd.nix | 65 +++++++++++++------------
- 1 file changed, 33 insertions(+), 32 deletions(-)
+ nixos/tests/systemd-initrd-networkd-ssh.nix | 52 ++++++---------------
+ 1 file changed, 13 insertions(+), 39 deletions(-)
 
-diff --git a/nixos/tests/systemd-initrd-networkd.nix b/nixos/tests/systemd-initrd-networkd.nix
-index 22a570520545..9c4ddb6e4b36 100644
---- a/nixos/tests/systemd-initrd-networkd.nix
-+++ b/nixos/tests/systemd-initrd-networkd.nix
-@@ -9,16 +9,28 @@ with import ../lib/testing-python.nix { inherit system pkgs; };
- let
-   inherit (lib.maintainers) elvishjerricco;
+diff --git a/nixos/tests/systemd-initrd-networkd-ssh.nix b/nixos/tests/systemd-initrd-networkd-ssh.nix
+index 6aaa6c828f7b..d4c168f40e29 100644
+--- a/nixos/tests/systemd-initrd-networkd-ssh.nix
++++ b/nixos/tests/systemd-initrd-networkd-ssh.nix
+@@ -4,34 +4,16 @@ import ./make-test-python.nix ({ lib, ... }: {
  
-+  common = {
-+    boot.initrd.systemd = {
-+      enable = true;
-+      network.wait-online.timeout = 10;
-+      network.wait-online.anyInterface = true;
-+      targets.network-online.requiredBy = [ "initrd.target" ];
-+      services.systemd-networkd-wait-online.requiredBy =
-+        [ "network-online.target" ];
-+      initrdBin = [ pkgs.iproute2 pkgs.iputils pkgs.gnugrep ];
-+    };
-+    testing.initrdBackdoor = true;
-+    boot.initrd.network.enable = true;
-+  };
-+
-   mkFlushTest = flush: script: makeTest {
-     name = "systemd-initrd-network-${lib.optionalString (!flush) "no-"}flush";
-     meta.maintainers = [ elvishjerricco ];
- 
-     nodes.machine = {
--      boot.initrd.systemd.enable = true;
--      boot.initrd.network = {
--        enable = true;
--        flushBeforeStage2 = flush;
+   nodes = {
+     server = { config, pkgs, ... }: {
+-      environment.systemPackages = [ pkgs.cryptsetup ];
+-      boot.loader.systemd-boot.enable = true;
+-      boot.loader.timeout = 0;
+-      virtualisation = {
+-        emptyDiskImages = [ 4096 ];
+-        useBootLoader = true;
+-        # Booting off the encrypted disk requires an available init script from
+-        # the Nix store
+-        mountHostNixStore = true;
+-        useEFIBoot = true;
 -      };
-+      imports = [ common ];
-+
-+      boot.initrd.network.flushBeforeStage2 = flush;
-       systemd.services.check-flush = {
-         requiredBy = ["multi-user.target"];
-         before = ["network-pre.target" "multi-user.target"];
-@@ -31,6 +43,13 @@ let
-     };
- 
-     testScript = ''
-+      machine.wait_for_unit("network-online.target")
-+      machine.succeed(
-+          "ip addr | grep 10.0.2.15",
-+          "ping -c1 10.0.2.2",
-+      )
-+      machine.switch_root()
-+
-       machine.wait_for_unit("multi-user.target")
-     '';
-   };
-@@ -40,36 +59,18 @@ in {
-     name = "systemd-initrd-network";
-     meta.maintainers = [ elvishjerricco ];
- 
--    nodes.machine = {
--      boot.initrd.network.enable = true;
 -
--      boot.initrd.systemd = {
--        enable = true;
--        # Enable network-online to fail the test in case of timeout
--        network.wait-online.timeout = 10;
--        network.wait-online.anyInterface = true;
--        targets.network-online.requiredBy = [ "initrd.target" ];
--        services.systemd-networkd-wait-online.requiredBy =
--          [ "network-online.target" ];
--
--          initrdBin = [ pkgs.iproute2 pkgs.iputils pkgs.gnugrep ];
--          services.check = {
--            requiredBy = [ "initrd.target" ];
--            before = [ "initrd.target" ];
--            after = [ "network-online.target" ];
--            serviceConfig.Type = "oneshot";
--            path = [ pkgs.iproute2 pkgs.iputils pkgs.gnugrep ];
--            script = ''
--              ip addr | grep 10.0.2.15 || exit 1
--              ping -c1 10.0.2.2 || exit 1
--            '';
+-      specialisation.encrypted-root.configuration = {
+-        virtualisation.rootDevice = "/dev/mapper/root";
+-        virtualisation.fileSystems."/".autoFormat = true;
+-        boot.initrd.luks.devices = lib.mkVMOverride {
+-          root.device = "/dev/vdb";
+-        };
+-        boot.initrd.systemd.enable = true;
+-        boot.initrd.network = {
++      testing.initrdBackdoor = true;
++      boot.initrd.systemd.enable = true;
++      boot.initrd.systemd.contents."/etc/msg".text = "foo";
++      boot.initrd.network = {
++        enable = true;
++        ssh = {
+           enable = true;
+-          ssh = {
+-            enable = true;
+-            authorizedKeys = [ (lib.readFile ./initrd-network-ssh/id_ed25519.pub) ];
+-            port = 22;
+-            # Terrible hack so it works with useBootLoader
+-            hostKeys = [ { outPath = "${./initrd-network-ssh/ssh_host_ed25519_key}"; } ];
 -          };
--      };
--    };
-+    nodes.machine = common;
++          authorizedKeys = [ (lib.readFile ./initrd-network-ssh/id_ed25519.pub) ];
++          port = 22;
++          hostKeys = [ ./initrd-network-ssh/ssh_host_ed25519_key ];
+         };
+       };
+     };
+@@ -63,24 +45,16 @@ import ./make-test-python.nix ({ lib, ... }: {
+         status, _ = client.execute("nc -z server 22")
+         return status == 0
  
-     testScript = ''
--      machine.wait_for_unit("multi-user.target")
-+      machine.wait_for_unit("network-online.target")
-+      machine.succeed(
-+          "ip addr | grep 10.0.2.15",
-+          "ping -c1 10.0.2.2",
-+      )
-+      machine.switch_root()
-+
-       # Make sure the systemd-network user was set correctly in initrd
-+      machine.wait_for_unit("multi-user.target")
-       machine.succeed("[ $(stat -c '%U,%G' /run/systemd/netif/links) = systemd-network,systemd-network ]")
-       machine.succeed("ip addr show >&2")
-       machine.succeed("ip route show >&2")
+-    server.wait_for_unit("multi-user.target")
+-    server.succeed(
+-        "echo somepass | cryptsetup luksFormat --type=luks2 /dev/vdb",
+-        "bootctl set-default nixos-generation-1-specialisation-encrypted-root.conf",
+-        "sync",
+-    )
+-    server.shutdown()
+-    server.start()
+-
+     client.wait_for_unit("network.target")
+     with client.nested("waiting for SSH server to come up"):
+         retry(ssh_is_up)
+ 
+-    client.succeed(
+-        "echo somepass | ssh -i /etc/sshKey -o UserKnownHostsFile=/etc/knownHosts server 'systemd-tty-ask-password-agent' & exit"
++    msg = client.succeed(
++        "ssh -i /etc/sshKey -o UserKnownHostsFile=/etc/knownHosts server 'cat /etc/msg'"
+     )
++    assert "foo" in msg
+ 
++    server.switch_root()
+     server.wait_for_unit("multi-user.target")
+-    server.succeed("mount | grep '/dev/mapper/root on /'")
+   '';
+ })
