@@ -1,43 +1,49 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "Rhys Davies" <rhys@memes.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] microsoft-edge: 116.0.1938.76 -> 117.0.2045.35
-Date: Wed, 20 Sep 2023 03:09:28 +0000
-Message-ID: <256223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microsoft-edge: 116.0.1938.76 -> 117.0.2045.35
+Date: Wed, 20 Sep 2023 03:09:29 +0000
+Message-ID: <256223.patch.f068a99a6525@nixpkgs.nixlore.dev>
+In-Reply-To: <256223@nixpkgs.nixlore.dev>
+References: <256223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256223/commits/f068a99a6525711f8abb49e0a23382cac26e9db0
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Changelog: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel
-
-Includes fixes for [CVE-2023-4863](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-4863) which the chromium team have seen in the wild
-
-other security patches: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnotes-security#september-15-2023
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256223
-base-commit: 48ebccddd80f0c63cd79cd425d6dbd1a3c1d8159
+ .../networking/browsers/microsoft-edge/default.nix   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
+index 9ef09ebe13d4..48c3d0f68378 100644
+--- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
++++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
+@@ -1,20 +1,20 @@
+ {
+   stable = import ./browser.nix {
+     channel = "stable";
+-    version = "116.0.1938.76";
++    version = "117.0.2045.35";
+     revision = "1";
+-    sha256 = "sha256-zSnNgnpsxR2sRgoG+Vi2K3caaVUPLiJJ9d+EjjIzu7Y=";
++    sha256 = "sha256-2am+TLZC024mpxOk6GLB0TZY+Kfnm/CyH8sMBLod1Js=";
+   };
+   beta = import ./browser.nix {
+     channel = "beta";
+-    version = "117.0.2045.21";
++    version = "117.0.2045.31";
+     revision = "1";
+-    sha256 = "sha256-vsZy9WGlT4Yqf/tHmsgZV8Pj7D0nmhmziKYGrRj7Bi0=";
++    sha256 = "sha256-Nee99jE6kswYfmZlMjv4EV4HDz1l+9YhhWHonhe2uUM=";
+   };
+   dev = import ./browser.nix {
+     channel = "dev";
+-    version = "118.0.2060.1";
++    version = "118.0.2088.9";
+     revision = "1";
+-    sha256 = "sha256-OKjCmULPjYuoumqAqivyCFzHSR1IOutEIWTqXtDgMhM=";
++    sha256 = "sha256-JNIccQrdLpiEItgt4Lh0eZQgnXE+5Lx3vGDjzm5sKWM=";
+   };
+ }
