@@ -1,20 +1,52 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make postman and beekeeper-studio follow NIXOS_OZONE_WL env var
-Date: Wed, 20 Sep 2023 23:44:39 +0000
-Message-ID: <256415.c1728562118@nixpkgs.nixlore.dev>
-In-Reply-To: <256415@nixpkgs.nixlore.dev>
-References: <256415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] `lib.fileset.trace`, `lib.fileset.traceVal`: init
+Date: Wed, 20 Sep 2023 23:58:45 +0000
+Message-ID: <256417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256415#issuecomment-1728562118
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256417
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@redyf
-Please test on your machine,
+## Description of changes
 
-```console
-nix run github:IogaMaster/nixpkgs#beekeeper-studio
+Another split-off from [the main file set combinators PR](https://github.com/NixOS/nixpkgs/pull/222981). This one adds two functions for debugging file sets:
+- `lib.fileset.trace`: Trace a file set and return a value
+  ```nix
+  trace (unions [ ./Makefile ./src ./tests/run.sh ]) null
+  ```
+- `lib.fileset.traceVal`: Same, but it returns the file set itself
+  ```nix
+  toSource {
+    root = ./.;
+    fileset = traceVal (unions [
+      ./Makefile
+      ./src
+      ./tests/run.sh
+    ]);
+  }
+  ```
+
+These both print the file set like this:
 ```
+trace: /home/user/src/myProject
+trace: - Makefile (regular)
+trace: - src (all files in directory)
+trace: - tests
+trace:   - run.sh (regular)
+```
+
+This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+## Things done
+
+- [x] Implementation
+  - [x] Tested
+  - [x] Commented
+- [x] Added user documentation
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256417
+base-commit: 91782588964678a13e7aa4b90910964d9db56314
