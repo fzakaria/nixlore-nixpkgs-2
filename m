@@ -1,15 +1,15 @@
-From: "Thesola10" <Thesola10@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross-compiling to Darwin with llvmPackages_15 causes infinite recursion on cctools
-Date: Fri, 15 Sep 2023 06:29:21 +0000
-Message-ID: <219866.closed.1694759361@nixpkgs.nixlore.dev>
-In-Reply-To: <219866@nixpkgs.nixlore.dev>
-References: <219866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aioairq: 0.2.4 -> 0.3.0
+Date: Wed, 20 Sep 2023 23:39:48 +0000
+Message-ID: <220044.c1728559011@nixpkgs.nixlore.dev>
+In-Reply-To: <220044@nixpkgs.nixlore.dev>
+References: <220044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219866
-X-GitHub-Login: Thesola10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220044#issuecomment-1728559011
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Update is part of #251878.
