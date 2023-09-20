@@ -1,71 +1,88 @@
-From: "Thibault Gagnaux" <tgagnaux@gmail.com>
+From: "Thibault Gagnaux" <thibault.gagnaux@bit.admin.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] buildMavenPackage: hide offline build behind feature flag
-Date: Wed, 20 Sep 2023 05:33:21 +0000
-Message-ID: <256243.patch.d73fac03a81b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] lemminx: init at 0.27.0
+Date: Wed, 20 Sep 2023 05:33:22 +0000
+Message-ID: <256243.patch.8146feabcaf2@nixpkgs.nixlore.dev>
 In-Reply-To: <256243@nixpkgs.nixlore.dev>
 References: <256243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256243/commits/d73fac03a81b7c9d373238358965a5a4bac5b432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256243/commits/8146feabcaf289c626ec2c08ec08d1c46ddc2452
 X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The feature flags allows for packages to opt in and should not
-break current packages.
 ---
- .../apache-maven/build-package.nix            | 30 ++++++++++++-------
- 1 file changed, 20 insertions(+), 10 deletions(-)
+ .../language-servers/lemminx/default.nix      | 49 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/tools/language-servers/lemminx/default.nix
 
-diff --git a/pkgs/development/tools/build-managers/apache-maven/build-package.nix b/pkgs/development/tools/build-managers/apache-maven/build-package.nix
-index 45abbb5db1d9..f083095a97bc 100644
---- a/pkgs/development/tools/build-managers/apache-maven/build-package.nix
-+++ b/pkgs/development/tools/build-managers/apache-maven/build-package.nix
-@@ -5,6 +5,7 @@
- 
- { src
- , sourceRoot ? null
-+, buildOffline ? false
- , patches ? [ ]
- , pname
- , version
-@@ -28,19 +29,28 @@ let
-       maven
-     ];
- 
--    buildPhase = ''
--      runHook preBuild
-+    buildPhase =
-+      if buildOffline
-+      then ''
-+        runHook preBuild
- 
--      mvn dependency:go-offline -Dmaven.repo.local=$out/.m2 ${mvnDepsParameters}
-+        mvn dependency:go-offline -Dmaven.repo.local=$out/.m2 ${mvnDepsParameters}
- 
--      for artifactId in ${builtins.toString manualMvnArtifactIds}
--      do
--        echo "downloading manual $artifactId"
--        mvn dependency:get -Dartifact="$artifactId" -Dmaven.repo.local=$out/.m2
--      done
-+        for artifactId in ${builtins.toString manualMvnArtifactIds}
-+        do
-+          echo "downloading manual $artifactId"
-+          mvn dependency:get -Dartifact="$artifactId" -Dmaven.repo.local=$out/.m2
-+        done
- 
--      runHook postBuild
--    '';
-+        runHook postBuild
-+      ''
-+      else ''
-+        runHook preBuild
+diff --git a/pkgs/development/tools/language-servers/lemminx/default.nix b/pkgs/development/tools/language-servers/lemminx/default.nix
+new file mode 100644
+index 000000000000..e7d90716bdb3
+--- /dev/null
++++ b/pkgs/development/tools/language-servers/lemminx/default.nix
+@@ -0,0 +1,49 @@
++{
++  lib, fetchFromGitHub, makeWrapper, jre, maven
++}:
 +
-+        mvn package -Dmaven.repo.local=$out/.m2 ${mvnDepsParameters}
++maven.buildMavenPackage rec {
++  pname = "lemminx";
++  version = "0.27.0";
 +
-+        runHook postBuild
-+      '';
++  src = fetchFromGitHub {
++    owner = "eclipse";
++    repo = "lemminx";
++    rev = version;
++
++    hash = "sha256-8pHTfncM7N+IGB6NHQOZBqBKs6xKol9pvLDAbKTpPw4=";
++  };
++
++  mvnHash = "sha256-PVWqqdNiKc6anYYF8v5PaB/HfIcJI/3FFqxS4AERWXg=";
++
++  buildOffline = true;
++  mvnDepsParameters = "-Dmaven.gitcommitid.skip=true";
++  mvnParameters = "-Dmaven.gitcommitid.skip=true -DskipTests";
++  #manualMvnArtifactIds = [
++  #  "org.apache.maven.surefire:surefire-junit-platform:3.1.2"
++  #  "org.junit.platform:junit-platform-launcher:1.9.3"
++  #];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/share
++    ls org.eclipse.lemminx/target
++    install -Dm644 org.eclipse.lemminx/target/org.eclipse.lemminx-uber.jar \
++      $out/share
++
++    makeWrapper ${jre}/bin/java $out/bin/lemminx \
++      --add-flags "-jar $out/share/org.eclipse.lemminx-uber.jar"
++
++    runHook postInstall
++  '';
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  meta = with lib; {
++    description = "XML Language Server";
++    homepage = "https://github.com/eclipse/lemminx";
++    license = licenses.epl20;
++    maintainers = with maintainers; [ tricktron ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9cf0a108884c..1e142b8e152e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10347,6 +10347,8 @@ with pkgs;
  
-     # keep only *.{pom,jar,sha1,nbm} and delete all ephemeral files with lastModified timestamps inside
-     installPhase = ''
+   leela = callPackage ../tools/graphics/leela { };
+ 
++  lemminx = callPackage ../development/tools/language-servers/lemminx { };
++
+   lemmeknow = callPackage ../tools/misc/lemmeknow { };
+ 
+   lemmy-help = callPackage ../tools/misc/lemmy-help { };
