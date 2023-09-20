@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/system-path: convert environment.systemPackages to an attrset
-Date: Wed, 20 Sep 2023 11:37:35 +0000
-Message-ID: <255086.rc1331498769@nixpkgs.nixlore.dev>
+Date: Wed, 20 Sep 2023 11:41:58 +0000
+Message-ID: <255086.rc1331503625@nixpkgs.nixlore.dev>
 In-Reply-To: <255086.rc1327329898@nixpkgs.nixlore.dev>
 References: <255086@nixpkgs.nixlore.dev> <255086.rc1327329898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255086#discussion_r1331498769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255086#discussion_r1331503625
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,15 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +      pkgsToAttrs
 > +      (types.coercedTo
 
-I might have been unclear with my suggestion. I meant to construct the type as
+Regarding the `pkg.name` problem, I'd be happy to give them really bad names, such as the drv hash, so that overridability is only possible when the original definition has an explicit attribute name.
 
-```nix
-coercedTo
-  (listOf package)
-  pkgsToAttrs
-  (attrsOf t)
-```
-
-where `t` is the logic below, except treating a single package at a time.
-
-The issue you're describing seems to be about `pkgsToAttrs`, which I didn't mean to touch.
+Suppose NixOS switches to `sudo-rs` by default, while using the list syntax. That would break all configs that have an override on `sudo`.
+I'd say lists are bad, and explicit is good, so let's make people use the attrset syntax if they want to use this overriding feature.
