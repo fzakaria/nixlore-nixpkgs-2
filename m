@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ppsspp: 1.16 -> 1.16.1
-Date: Wed, 20 Sep 2023 00:54:33 +0000
-Message-ID: <256035.merged.1695171273@nixpkgs.nixlore.dev>
-In-Reply-To: <256035@nixpkgs.nixlore.dev>
-References: <256035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.fritzconnection: 1.13.1 -> 1.13.2
+Date: Wed, 20 Sep 2023 02:22:15 +0000
+Message-ID: <255925.merged.1695176535@nixpkgs.nixlore.dev>
+In-Reply-To: <255925@nixpkgs.nixlore.dev>
+References: <255925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256035
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255925
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e0c30e9e961edc6434113123a5418883341ba81.
+Merged into master as c143c9d2f16f7607d6ffa79d0bcaec54f085aec7.
