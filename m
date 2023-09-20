@@ -1,15 +1,15 @@
-From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luastatus: init at 0.6.0
-Date: Wed, 20 Sep 2023 18:35:25 +0000
-Message-ID: <256033.r1636274807@nixpkgs.nixlore.dev>
-In-Reply-To: <256033@nixpkgs.nixlore.dev>
-References: <256033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Betterbird stable
+Date: Wed, 20 Sep 2023 20:31:32 +0000
+Message-ID: <255981.merged.1695241892@nixpkgs.nixlore.dev>
+In-Reply-To: <255981@nixpkgs.nixlore.dev>
+References: <255981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256033#pullrequestreview-1636274807
-X-GitHub-Login: TheBrainScrambler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255981
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into release-23.05 as 81122565d7e8cb02536fa2bbcf4573c2a770d967.
