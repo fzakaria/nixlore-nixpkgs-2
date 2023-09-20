@@ -1,49 +1,22 @@
-From: "Rhys Davies" <rhys@memes.nz>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 116.0.1938.76 -> 117.0.2045.35
-Date: Wed, 20 Sep 2023 03:09:29 +0000
-Message-ID: <256223.patch.f068a99a6525@nixpkgs.nixlore.dev>
-In-Reply-To: <256223@nixpkgs.nixlore.dev>
-References: <256223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ray: clean up
+Date: Wed, 20 Sep 2023 03:11:46 +0000
+Message-ID: <256222.rc1330924498@nixpkgs.nixlore.dev>
+In-Reply-To: <256222.patch.55f819840cd2@nixpkgs.nixlore.dev>
+References: <256222@nixpkgs.nixlore.dev> <256222.patch.55f819840cd2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256223/commits/f068a99a6525711f8abb49e0a23382cac26e9db0
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256222#discussion_r1330924498
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/microsoft-edge/default.nix   | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -11114,7 +11114,7 @@ self: super: with self; {
+>  
+>    rawkit = callPackage ../development/python-modules/rawkit { };
+>  
+> -  ray = callPackage ../development/python-modules/ray { redis = pkgs.redis; };
 
-diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-index 9ef09ebe13d4..48c3d0f68378 100644
---- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-+++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-@@ -1,20 +1,20 @@
- {
-   stable = import ./browser.nix {
-     channel = "stable";
--    version = "116.0.1938.76";
-+    version = "117.0.2045.35";
-     revision = "1";
--    sha256 = "sha256-zSnNgnpsxR2sRgoG+Vi2K3caaVUPLiJJ9d+EjjIzu7Y=";
-+    sha256 = "sha256-2am+TLZC024mpxOk6GLB0TZY+Kfnm/CyH8sMBLod1Js=";
-   };
-   beta = import ./browser.nix {
-     channel = "beta";
--    version = "117.0.2045.21";
-+    version = "117.0.2045.31";
-     revision = "1";
--    sha256 = "sha256-vsZy9WGlT4Yqf/tHmsgZV8Pj7D0nmhmziKYGrRj7Bi0=";
-+    sha256 = "sha256-Nee99jE6kswYfmZlMjv4EV4HDz1l+9YhhWHonhe2uUM=";
-   };
-   dev = import ./browser.nix {
-     channel = "dev";
--    version = "118.0.2060.1";
-+    version = "118.0.2088.9";
-     revision = "1";
--    sha256 = "sha256-OKjCmULPjYuoumqAqivyCFzHSR1IOutEIWTqXtDgMhM=";
-+    sha256 = "sha256-JNIccQrdLpiEItgt4Lh0eZQgnXE+5Lx3vGDjzm5sKWM=";
-   };
- }
+Are you sure `redis` is supposed to be the Python library?
