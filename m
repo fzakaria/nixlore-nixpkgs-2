@@ -1,27 +1,17 @@
-From: "Chili-Man" <Chili-Man@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kustomize_4: init at 4.5.7
-Date: Wed, 20 Sep 2023 21:51:00 +0000
-Message-ID: <255225.rc1332219537@nixpkgs.nixlore.dev>
-In-Reply-To: <255225.rc1327841310@nixpkgs.nixlore.dev>
-References: <255225@nixpkgs.nixlore.dev> <255225.rc1327841310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] segger-jlink: init at 794a, nrfconnect: init at 4.3.0, nrf-command-line-tools: init at 10.23.2
+Date: Wed, 20 Sep 2023 22:02:28 +0000
+Message-ID: <255185.c1728485170@nixpkgs.nixlore.dev>
+In-Reply-To: <255185@nixpkgs.nixlore.dev>
+References: <255185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255225#discussion_r1332219537
-X-GitHub-Login: Chili-Man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255185#issuecomment-1728485170
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/kustomize/4.nix b/pkgs/development/tools/kustomize/4.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    longDescription = ''
-> +      kustomize lets you customize raw, template-free YAML files for
-> +      multiple purposes, leaving the original YAML untouched and usable
-> +      as is.
-> +    '';
-> +    homepage = "https://github.com/kubernetes-sigs/kustomize";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ carlosdagos vdemeester periklis zaninime Chili-Man saschagrunert ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@abscondment   I'm fine either way and I suspect the others will probably reach the same way. I'm onboard with keeping line with what's already done to be consistent  so that there's less friction.
+https://discourse.nixos.org/t/nrfconnect-package-wrongly-removed/33261/2
