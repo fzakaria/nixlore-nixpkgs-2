@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "KyleSanderson" <KyleSanderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-23.05] chromium,ungoogled-chromium,chromedriver: 116.0.5845.187/96 -> 117.0.5938.88
-Date: Tue, 19 Sep 2023 23:51:21 +0000
-Message-ID: <255696.c1726690552@nixpkgs.nixlore.dev>
-In-Reply-To: <255696@nixpkgs.nixlore.dev>
-References: <255696@nixpkgs.nixlore.dev>
+Subject: Re: k3s: data corruption on ordinary system shutdown
+Date: Wed, 20 Sep 2023 00:02:08 +0000
+Message-ID: <255783.c1726696871@nixpkgs.nixlore.dev>
+In-Reply-To: <255783@nixpkgs.nixlore.dev>
+References: <255783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255696#issuecomment-1726690552
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255783#issuecomment-1726696871
+X-GitHub-Login: KyleSanderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyone tested this?  It won't build on Hydra repeatedly:
-https://hydra.nixos.org/build/235844127
-https://hydra.nixos.org/build/235843722#tabs-buildsteps
+https://github.com/NixOS/nixpkgs/issues/255768 there is this bug as well with a classic switch. The kill, although brutal, would help there as well.
