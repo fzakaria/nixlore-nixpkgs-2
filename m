@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [23.05] got: 0.88 -> 0.93
-Date: Wed, 20 Sep 2023 22:47:23 +0000
-Message-ID: <256403.c1728521438@nixpkgs.nixlore.dev>
-In-Reply-To: <256403@nixpkgs.nixlore.dev>
-References: <256403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Systemd stage 1 testing backdoor
+Date: Wed, 20 Sep 2023 22:48:22 +0000
+Message-ID: <256226.c1728522159@nixpkgs.nixlore.dev>
+In-Reply-To: <256226@nixpkgs.nixlore.dev>
+References: <256226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256403#issuecomment-1728521438
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256226#issuecomment-1728522159
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-waiting for ofborg to finish before merging
+There we go. Documentation improved, and some tests have been improved using this new feature.
