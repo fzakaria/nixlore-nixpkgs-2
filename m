@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.garminconnect: 0.2.4 -> 0.2.6, python311Packages.garth: 0.4.25 -> 0.4.26
-Date: Wed, 20 Sep 2023 06:20:24 +0000
-Message-ID: <256183.c1727039919@nixpkgs.nixlore.dev>
-In-Reply-To: <256183@nixpkgs.nixlore.dev>
-References: <256183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alice-vision: init at 3.0.0, add 3.1.0
+Date: Wed, 20 Sep 2023 06:33:18 +0000
+Message-ID: <256115.rc1331067871@nixpkgs.nixlore.dev>
+In-Reply-To: <256115.rc1330616865@nixpkgs.nixlore.dev>
+References: <256115@nixpkgs.nixlore.dev> <256115.rc1330616865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256183#issuecomment-1727039919
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256115#discussion_r1331067871
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/development/libraries/nanoflann/generic-cmake.nix b/pkgs/development/libraries/nanoflann/generic-cmake.nix
+> @@ -0,0 +1,54 @@
+> +{ lib
+
+Good idea, thanks for the pointer!
