@@ -1,39 +1,15 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyngrok: 6.1.2 -> 7.0.0
-Date: Wed, 20 Sep 2023 20:28:43 +0000
-Message-ID: <256357.patch.6b8d5090eba5@nixpkgs.nixlore.dev>
-In-Reply-To: <256357@nixpkgs.nixlore.dev>
-References: <256357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312: 3.12.0rc2 -> 3.12.0rc3
+Date: Wed, 20 Sep 2023 20:30:50 +0000
+Message-ID: <256213.merged.1695241850@nixpkgs.nixlore.dev>
+In-Reply-To: <256213@nixpkgs.nixlore.dev>
+References: <256213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256357/commits/6b8d5090eba54ae885e8b96ee9845e4e285d2a3d
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256213
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyngrok/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyngrok/default.nix b/pkgs/development/python-modules/pyngrok/default.nix
-index 12121e242270..251c08f02608 100644
---- a/pkgs/development/python-modules/pyngrok/default.nix
-+++ b/pkgs/development/python-modules/pyngrok/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyngrok";
--  version = "6.1.2";
-+  version = "7.0.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-9fT2fnntBQ7y+c52tuqHM7iVAqoLgwAs6izmuZRUNiI=";
-+    hash = "sha256-YOE9t/W4LsZqBFMbJRbyB6oQqrqW02iecqQYR6yZfV8=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 093b47090f40b2924898a2a7648bec60c7d32539.
