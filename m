@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd-autopilot: 0.4.15 -> 0.4.16
-Date: Wed, 20 Sep 2023 16:30:54 +0000
-Message-ID: <255315.merged.1695227454@nixpkgs.nixlore.dev>
-In-Reply-To: <255315@nixpkgs.nixlore.dev>
-References: <255315@nixpkgs.nixlore.dev>
+Subject: Re: Update in 23.11 broke mono font
+Date: Wed, 20 Sep 2023 16:44:44 +0000
+Message-ID: <255492.c1728098841@nixpkgs.nixlore.dev>
+In-Reply-To: <255492@nixpkgs.nixlore.dev>
+References: <255492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255315
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255492#issuecomment-1728098841
+X-GitHub-Login: StillerHarpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d1229a1a1771f30f73738bc6d772521668177d5.
+My store was corrupt. After repairing I can't reproduce the issue.
