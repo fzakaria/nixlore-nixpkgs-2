@@ -1,15 +1,27 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-exporter-nextcloud: require either tokenFile or passwordFile
-Date: Wed, 20 Sep 2023 20:33:11 +0000
-Message-ID: <254563.merged.1695241991@nixpkgs.nixlore.dev>
-In-Reply-To: <254563@nixpkgs.nixlore.dev>
-References: <254563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] `lib.fileset.union`, `lib.fileset.unions`: init
+Date: Wed, 20 Sep 2023 20:34:00 +0000
+Message-ID: <255025.rc1332145871@nixpkgs.nixlore.dev>
+In-Reply-To: <255025.patch.94e103ee3f20@nixpkgs.nixlore.dev>
+References: <255025@nixpkgs.nixlore.dev> <255025.patch.94e103ee3f20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254563
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255025#discussion_r1332145871
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69ecad6acbef29514ddeed18a6f8316d8b0c2021.
+> diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
+> @@ -105,27 +154,131 @@ The only way to change which files get added to the store is by changing the `fi
+> [...]
+> +    let
+> +      # Annotate the elements with context, used by _coerceMany for better errors
+> +      annotated = imap0 (i: el: {
+> +        context = "element ${toString i}";
+> +        value = el;
+> +      }) arg;
+> +
+> +      filesets = _coerceMany "lib.fileset.unions" annotated;
+
+These bindings are only used once. Are you sure the earlier renaming is necessary?
