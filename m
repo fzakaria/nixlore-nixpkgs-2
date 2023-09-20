@@ -1,19 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "gmemstr" <gmemstr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sudo-rs tracking issue
-Date: Wed, 20 Sep 2023 13:49:05 +0000
-Message-ID: <253465.c1727773654@nixpkgs.nixlore.dev>
-In-Reply-To: <253465@nixpkgs.nixlore.dev>
-References: <253465@nixpkgs.nixlore.dev>
+Subject: Re: Package request: opentofu
+Date: Wed, 20 Sep 2023 14:10:59 +0000
+Message-ID: <253469.c1727814939@nixpkgs.nixlore.dev>
+In-Reply-To: <253469@nixpkgs.nixlore.dev>
+References: <253469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253465#issuecomment-1727773654
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253469#issuecomment-1727814939
+X-GitHub-Login: gmemstr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Another minor difference: It looks like sudo-rs does not support wildcards in arguments, opting to interpret them as literal wildcards instead
-
-According to https://github.com/memorysafety/sudo-rs/issues/333 it still works in the config, where it's necesarry.
-
-In the shell, resolving wildcards should be the shell's responsibility. Bash will likely already do it for you if you un-quote the argument.
+Pull request has been opened, if the current Terraform maintainers are okay with it I can add them to the maintainers section of the new package. Otherwise more than happy to take responsibility for it.
