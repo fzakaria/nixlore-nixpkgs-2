@@ -1,15 +1,21 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow: 2.11.1 -> 2.13.0
-Date: Wed, 20 Sep 2023 12:21:56 +0000
-Message-ID: <255998.c1727615484@nixpkgs.nixlore.dev>
-In-Reply-To: <255998@nixpkgs.nixlore.dev>
-References: <255998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-23.05] github-runner: 2.307.1 -> 2.309.0
+Date: Wed, 20 Sep 2023 13:49:20 +0000
+Message-ID: <255987.c1727774105@nixpkgs.nixlore.dev>
+In-Reply-To: <255987@nixpkgs.nixlore.dev>
+References: <255987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255998#issuecomment-1727615484
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255987#issuecomment-1727774105
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package is now on par with the pre-PR situation when it comes to syslib usage (apart from `lmdb`, which has been dropped upstream).
+We should really really auto-backport these!
+
+NixOS 23.05  is currently failing with:
+
+```
+Runner version v2.307.1 is deprecated and cannot receive messages.
+```
