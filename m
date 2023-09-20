@@ -1,20 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quartus-prime-lite : 20.1.1.720 -> 22.1std.0.915
-Date: Wed, 06 Sep 2023 12:19:54 +0000
-Message-ID: <204401.r1613197367@nixpkgs.nixlore.dev>
-In-Reply-To: <204401@nixpkgs.nixlore.dev>
-References: <204401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cryptonite: fix compilation with avx
+Date: Wed, 20 Sep 2023 08:34:32 +0000
+Message-ID: <204239.c1727237288@nixpkgs.nixlore.dev>
+In-Reply-To: <204239@nixpkgs.nixlore.dev>
+References: <204239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204401#pullrequestreview-1613197367
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204239#issuecomment-1727237288
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-From https://github.com/NixOS/nixpkgs/pull/204401#issuecomment-1444569696:
-
-> This update results in a core dump for quartus.
-> vsim (aka: QuestaSim) still works fine.
+What are we doing now that the repository is archived for a crypto those security relevant package?
