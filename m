@@ -1,23 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] session-desktop: 1.11.0 -> 1.11.3
-Date: Wed, 20 Sep 2023 18:07:38 +0000
-Message-ID: <254952.r1636235041@nixpkgs.nixlore.dev>
-In-Reply-To: <254952@nixpkgs.nixlore.dev>
-References: <254952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] `lib.fileset.union`, `lib.fileset.unions`: init
+Date: Wed, 20 Sep 2023 18:38:10 +0000
+Message-ID: <255025.c1728249006@nixpkgs.nixlore.dev>
+In-Reply-To: <255025@nixpkgs.nixlore.dev>
+References: <255025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254952#pullrequestreview-1636235041
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255025#issuecomment-1728249006
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hi !
-
-Thanks for your contribution.
-
-I've left one very minor comment, as soon as it is fixed, I'll merge this.
-
-Don't forget that your PR must only contain one commit, you might need to rebase your changes.
+I'm fairly happy with this now, do you want to take a closer look @roberth?
