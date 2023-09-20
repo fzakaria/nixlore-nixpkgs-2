@@ -1,16 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ktfmt: init at 0.46
-Date: Wed, 20 Sep 2023 16:10:37 +0000
-Message-ID: <256117.c1728046868@nixpkgs.nixlore.dev>
-In-Reply-To: <256117@nixpkgs.nixlore.dev>
-References: <256117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-manta: 5.3.2 -> 5.4.1
+Date: Wed, 20 Sep 2023 16:18:37 +0000
+Message-ID: <256160.rc1331891487@nixpkgs.nixlore.dev>
+In-Reply-To: <256160.rc1331676148@nixpkgs.nixlore.dev>
+References: <256160@nixpkgs.nixlore.dev> <256160.rc1331676148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256117#issuecomment-1728046868
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256160#discussion_r1331891487
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also the commit message should be `ktfmt: init at 0.46`, as per https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
-same with the PR title
+> diff --git a/pkgs/tools/admin/manta/default.nix b/pkgs/tools/admin/manta/default.nix
+> @@ -1,41 +1,35 @@
+> [...]
+>  buildNpmPackage rec {
+> -  pname = "manta";
+> -  inherit (source) version;
+> -
+> -  src = fetchurl {
+> -    url = "https://registry.npmjs.org/${pname}/-/${source.filename}";
+> -    hash = source.integrity;
+> +  pname = "node-manta";
+
+That sounds like an issue with @ofborg. cc @cole-h
