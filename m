@@ -1,40 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.google-cloud-language: 2.11.0 -> 2.11.1
-Date: Wed, 20 Sep 2023 21:02:05 +0000
-Message-ID: <256367.patch.67578c9193f3@nixpkgs.nixlore.dev>
-In-Reply-To: <256367@nixpkgs.nixlore.dev>
-References: <256367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.scikit-posthocs: init at 0.7.0
+Date: Wed, 20 Sep 2023 21:02:09 +0000
+Message-ID: <256345.rc1332179904@nixpkgs.nixlore.dev>
+In-Reply-To: <256345.rc1332161475@nixpkgs.nixlore.dev>
+References: <256345@nixpkgs.nixlore.dev> <256345.rc1332161475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256367/commits/67578c9193f3402d053d8c1703a72bc165e293ad
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256345#discussion_r1332179904
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-language/blob/v2.11.1/CHANGELOG.md
----
- .../python-modules/google-cloud-language/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/scikit-posthocs/default.nix b/pkgs/development/python-modules/scikit-posthocs/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +  ];
+> +  pythonImportsCheck = [ "scikit_posthocs" ];
+> +
+> +  meta = with lib; {
+> +    description = "Multiple Pairwise Comparisons (Post Hoc) Tests in Python";
+> +    homepage = "https://github.com/maximtrp/scikit-posthocs";
 
-diff --git a/pkgs/development/python-modules/google-cloud-language/default.nix b/pkgs/development/python-modules/google-cloud-language/default.nix
-index 7b6096557320..a07053ea9172 100644
---- a/pkgs/development/python-modules/google-cloud-language/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-language/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-language";
--  version = "2.11.0";
-+  version = "2.11.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ldI19QPZBOiFQRfpKO82rJMMJIJfy4QAw/NoqQj9vhQ=";
-+    hash = "sha256-XxhECfBAwMcwV8JhbmvS6G5FrrZGGA0ZwYnfSqPQLbo=";
-   };
- 
-   propagatedBuildInputs = [
+fixed
