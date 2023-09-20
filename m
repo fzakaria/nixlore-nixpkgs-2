@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hishtory: 0.208 -> 0.215
-Date: Wed, 20 Sep 2023 00:45:28 +0000
-Message-ID: <256210.patch.4d53f8dd796f@nixpkgs.nixlore.dev>
-In-Reply-To: <256210@nixpkgs.nixlore.dev>
-References: <256210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.identify: 2.5.28 -> 2.5.29
+Date: Wed, 20 Sep 2023 00:45:48 +0000
+Message-ID: <256198.r1634387106@nixpkgs.nixlore.dev>
+In-Reply-To: <256198@nixpkgs.nixlore.dev>
+References: <256198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256210/commits/4d53f8dd796f317c9feacce1c9aea44ddf5a04c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256198#pullrequestreview-1634387106
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/hishtory/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/shells/hishtory/default.nix b/pkgs/shells/hishtory/default.nix
-index 818dd4b11281..1d5256e401ac 100644
---- a/pkgs/shells/hishtory/default.nix
-+++ b/pkgs/shells/hishtory/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "hishtory";
--  version = "0.208";
-+  version = "0.215";
- 
-   src = fetchFromGitHub {
-     owner = "ddworken";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-TEto5lLH5nwqJ9PaYKrYCNW4/zrIICANQlGmqwDbOm4=";
-+    hash = "sha256-XDxAzMQjtCfufWnEO5NXP8Zv823a85qYhkZcEZKxIXs=";
-   };
- 
--  vendorHash = "sha256-FodgIELV5JbqP3h/mIDDYARZcols9ZEtVREW1853EOI=";
-+  vendorHash = "sha256-aXHqPk8iBMbe0NlsY3ZR7iozBGCAKlOOQ23FAD/5hL8=";
- 
-   ldflags = [ "-X github.com/ddworken/hishtory/client/lib.Version=${version}" ];
- 
+Result of `nixpkgs-review pr 256198` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- pre-commit
+- pre-commit.dist
+- python310Packages.identify
+- python310Packages.identify.dist
+- python311Packages.identify
+- python311Packages.identify.dist
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
