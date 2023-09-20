@@ -1,27 +1,17 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scikit-posthocs: init at 0.7.0
-Date: Wed, 20 Sep 2023 20:53:34 +0000
-Message-ID: <256345.rc1332170721@nixpkgs.nixlore.dev>
-In-Reply-To: <256345.rc1332165127@nixpkgs.nixlore.dev>
-References: <256345@nixpkgs.nixlore.dev> <256345.rc1332165127@nixpkgs.nixlore.dev>
+Subject: Re: clang -std=c++11 does not find C++ headers
+Date: Wed, 20 Sep 2023 20:59:40 +0000
+Message-ID: <256360.c1728417668@nixpkgs.nixlore.dev>
+In-Reply-To: <256360@nixpkgs.nixlore.dev>
+References: <256360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256345#discussion_r1332170721
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256360#issuecomment-1728417668
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/seaborn-data/default.nix b/pkgs/tools/misc/seaborn-data/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    meta = with lib; {
-> +      description = "Data repository for seaborn examples.";
-> +      homepage = "https://github.com/mwaskom/seaborn-data";
-> +      platforms = platforms.all;
-> +      maintainers = with maintainers; [ mbalatsko ];
-> +    };
-> +  };
-> +  makeNltkDataPackage = {pname, hash}:
+Still not sure whether or not this is working as intended, but it seems that explicitly passing something like `-isystem /nix/store/nrc9pw6a2kf5rm6indqyj4yvk3bb6wwb-libcxx-11.1.0-dev/include/c++/v1` to `clang` solves the issue.
 
-I think, that a lot of packages could benefit now or in the future from it. It will not be used by only one package, it is official `seaborn` repo for datasets, from which `seaborn.download` downloads data
+It still doesn't solve the issue with Bazel's auto-configured toolchain, since it would not recognise the `/nix/store/…` path as a system include path and wouldn't add it, not even as a user-defined `--cxxopt` since it is outside the execution root.
