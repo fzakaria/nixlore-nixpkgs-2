@@ -1,18 +1,17 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Rstudio 2023 09 0 463
-Date: Wed, 20 Sep 2023 02:24:16 +0000
-Message-ID: <252047.c1726785342@nixpkgs.nixlore.dev>
-In-Reply-To: <252047@nixpkgs.nixlore.dev>
-References: <252047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/calibre-web: add package and enableKepubify options
+Date: Wed, 20 Sep 2023 11:51:42 +0000
+Message-ID: <251597.c1727572613@nixpkgs.nixlore.dev>
+In-Reply-To: <251597@nixpkgs.nixlore.dev>
+References: <251597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252047#issuecomment-1726785342
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251597#issuecomment-1727572613
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-There might be more things wrong with visual mode but panmirror is
-completely broken currently. Fixing it requires some knowledge about
-node, yarn and how these are handled in nixpkgs.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1107
