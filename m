@@ -1,17 +1,22 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mounting NFS volumes stopped working
-Date: Wed, 20 Sep 2023 02:01:30 +0000
-Message-ID: <255803.c1726771082@nixpkgs.nixlore.dev>
-In-Reply-To: <255803@nixpkgs.nixlore.dev>
-References: <255803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kotsu: init at 0.3.3
+Date: Wed, 20 Sep 2023 02:31:40 +0000
+Message-ID: <255695.c1726789839@nixpkgs.nixlore.dev>
+In-Reply-To: <255695@nixpkgs.nixlore.dev>
+References: <255695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255803#issuecomment-1726771082
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255695#issuecomment-1726789839
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am guessing it will be fixed in upstream soonish, will it be fixed in NixOS like the gentoo folks did?
+Result of `nixpkgs-review pr 255695` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-For now, I have confirmed the above patch works on my configuration: nevivurn/nixos-config@97b957e3b27f20c35fbcdf9dbd83ba13364bd1ac
+  4 packages built:
+
+- python310Packages.kotsu
+- python310Packages.kotsu.dist
+- python311Packages.kotsu
+- python311Packages.kotsu.dist
