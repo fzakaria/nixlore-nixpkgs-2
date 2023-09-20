@@ -1,43 +1,42 @@
-From: "Robert Gerus" <ar@is-a.cat>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python3.pkgs.amaranth-soc: 2021-12-10 -> 2023-09-15
-Date: Wed, 20 Sep 2023 21:40:35 +0000
-Message-ID: <256390.patch.e4a2ec015116@nixpkgs.nixlore.dev>
-In-Reply-To: <256390@nixpkgs.nixlore.dev>
-References: <256390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.yaramod: 3.20.1 -> 3.20.2
+Date: Wed, 20 Sep 2023 21:44:26 +0000
+Message-ID: <256391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256390/commits/e4a2ec015116d71b77f19bfcf7a66c8b1e31cc8e
-X-GitHub-Login: arachnist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256391
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-old version failed to build against updated amaranth
----
- pkgs/development/python-modules/amaranth-soc/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/avast/yaramod/compare/refs/tags/v3.20.1...v3.20.2
 
-diff --git a/pkgs/development/python-modules/amaranth-soc/default.nix b/pkgs/development/python-modules/amaranth-soc/default.nix
-index e90137ba22b7..685d63414ec5 100644
---- a/pkgs/development/python-modules/amaranth-soc/default.nix
-+++ b/pkgs/development/python-modules/amaranth-soc/default.nix
-@@ -8,15 +8,15 @@
- 
- buildPythonPackage rec {
-   pname = "amaranth-soc";
--  version = "unstable-2021-12-10";
-+  version = "unstable-2023-09-15";
-   # python setup.py --version
--  realVersion = "0.1.dev49+g${lib.substring 0 7 src.rev}";
-+  realVersion = "0.1.dev70+g${lib.substring 0 7 src.rev}";
- 
-   src = fetchFromGitHub {
-     owner = "amaranth-lang";
-     repo = "amaranth-soc";
--    rev = "217d4ea76ad3b3bbf146980d168bc7b3b9d95a18";
--    sha256 = "dMip82L7faUn16RDeG3NgMv0nougpwTwDWLX0doD2YA=";
-+    rev = "cce8a79a37498f4d5900be21a295ba77e51e6c9d";
-+    sha256 = "sha256-hfkJaqICuy3iSTwLM9lbUPvSMDBLW8GdxqswyAOsowo=";
-   };
- 
-   nativeBuildInputs = [ setuptools-scm ];
+Changelog: https://github.com/avast/yaramod/blob/v3.20.2/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256391
+base-commit: 6cecfa12b554955b0e837b9efa391b9787bf64aa
