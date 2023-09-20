@@ -1,15 +1,15 @@
-From: "meatballhat" <meatballhat@users.noreply.github.com>
+From: "anthr76" <anthr76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: use fetchFromGitHub, fix shellcheck hints
-Date: Sat, 16 Sep 2023 00:19:16 +0000
-Message-ID: <238836.c1722074536@nixpkgs.nixlore.dev>
-In-Reply-To: <238836@nixpkgs.nixlore.dev>
-References: <238836@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Teradici PCoIP Client
+Date: Wed, 20 Sep 2023 01:58:18 +0000
+Message-ID: <239042.c1726768887@nixpkgs.nixlore.dev>
+In-Reply-To: <239042@nixpkgs.nixlore.dev>
+References: <239042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238836#issuecomment-1722074536
-X-GitHub-Login: meatballhat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239042#issuecomment-1726768887
+X-GitHub-Login: anthr76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 yep! I'll do that. Thank you ❤️
+I'm willing to have a bounty to see this packaged in Nix
