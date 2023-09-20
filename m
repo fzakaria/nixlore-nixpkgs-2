@@ -1,15 +1,17 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/calibre-web: add package and enableKepubify options
-Date: Wed, 20 Sep 2023 20:35:17 +0000
-Message-ID: <251597.merged.1695242117@nixpkgs.nixlore.dev>
-In-Reply-To: <251597@nixpkgs.nixlore.dev>
-References: <251597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Rstudio 2023 09 0 463
+Date: Wed, 20 Sep 2023 20:49:59 +0000
+Message-ID: <252047.c1728406884@nixpkgs.nixlore.dev>
+In-Reply-To: <252047@nixpkgs.nixlore.dev>
+References: <252047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251597
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252047#issuecomment-1728406884
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 829514e2da892da804b9526094b6530f1b124d8a.
+> On the panmirror issues: I'm inclined to strip all this out and accept visual mode will be broken for the moment. What do you think?
+
+Absolutely. If it compiles, I'm all for it. But how does one do this?
