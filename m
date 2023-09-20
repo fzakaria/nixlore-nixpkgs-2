@@ -1,43 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.ismartgate: 5.0.0 -> 5.0.1
-Date: Wed, 20 Sep 2023 21:08:26 +0000
-Message-ID: <256374.patch.a5e86bb4445b@nixpkgs.nixlore.dev>
-In-Reply-To: <256374@nixpkgs.nixlore.dev>
-References: <256374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.jaxtyping: 0.2.21 -> 0.2.22
+Date: Wed, 20 Sep 2023 21:09:52 +0000
+Message-ID: <256361.rc1332189291@nixpkgs.nixlore.dev>
+In-Reply-To: <256361.patch.7a93f2fba162@nixpkgs.nixlore.dev>
+References: <256361@nixpkgs.nixlore.dev> <256361.patch.7a93f2fba162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256374/commits/a5e86bb4445b86b8bbb2f0ddd6bc06cf3e246be1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256361#discussion_r1332189291
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bdraco/ismartgate/compare/refs/tags/v5.0.0...v5.0.1
+> diff --git a/pkgs/development/python-modules/jaxtyping/default.nix b/pkgs/development/python-modules/jaxtyping/default.nix
+> @@ -16,14 +16,14 @@
+>  let
+>    self = buildPythonPackage rec {
+>      pname = "jaxtyping";
+> -    version = "0.2.21";
+> -    format = "pyproject";
+> +    version = "0.2.22";
+> +    pyproject = true;
 
-Changelog: https://github.com/bdraco/ismartgate/releases/tag/v5.0.1
----
- pkgs/development/python-modules/ismartgate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ismartgate/default.nix b/pkgs/development/python-modules/ismartgate/default.nix
-index c0200c676541..1a61b002aa3a 100644
---- a/pkgs/development/python-modules/ismartgate/default.nix
-+++ b/pkgs/development/python-modules/ismartgate/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "ismartgate";
--  version = "5.0.0";
-+  version = "5.0.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "bdraco";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-o2yzMxrF0WB6MbeL1Tuf0Sq4wS4FDIWZZx1x2rvwLmY=";
-+    hash = "sha256-mfiHoli0ldw/E1SrtOBpDO8ZTC0wTeaoSZ2nPnx5EaQ=";
-   };
- 
-   postPatch = ''
+did the recommended way of doing this change? i was under the impression that `format = "pyproject";` was still the way to go?
