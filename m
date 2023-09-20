@@ -1,15 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nawk: 20230909 -> 20230911
-Date: Wed, 20 Sep 2023 03:09:45 +0000
-Message-ID: <254806.merged.1695179385@nixpkgs.nixlore.dev>
+Date: Wed, 20 Sep 2023 03:11:02 +0000
+Message-ID: <254806.c1726817722@nixpkgs.nixlore.dev>
 In-Reply-To: <254806@nixpkgs.nixlore.dev>
 References: <254806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254806#issuecomment-1726817722
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96e42dafe922c8ff2a7604ed3874275efddadd1a.
+I need to think about creating test files for awk.
