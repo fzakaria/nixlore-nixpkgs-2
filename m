@@ -1,15 +1,16 @@
-From: "KyleSanderson" <KyleSanderson@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: data corruption on ordinary system shutdown
-Date: Wed, 20 Sep 2023 00:02:08 +0000
-Message-ID: <255783.c1726696871@nixpkgs.nixlore.dev>
-In-Reply-To: <255783@nixpkgs.nixlore.dev>
-References: <255783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cntb: init at 1.4.6
+Date: Wed, 20 Sep 2023 01:34:43 +0000
+Message-ID: <255854.c1726753501@nixpkgs.nixlore.dev>
+In-Reply-To: <255854@nixpkgs.nixlore.dev>
+References: <255854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255783#issuecomment-1726696871
-X-GitHub-Login: KyleSanderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255854#issuecomment-1726753501
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/255768 there is this bug as well with a classic switch. The kill, although brutal, would help there as well.
+This is too strange. Why the same source code generates different hashes in different OSes? It deserves a bug report.
+Since it is working OK on x86_64, I suggest you set `meta.broken = stdenv.isDarwin;` and open a bug report to Nixpkgs later.
