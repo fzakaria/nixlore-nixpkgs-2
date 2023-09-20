@@ -1,66 +1,32 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Thibault Gagnaux" <tgagnaux@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] buildMavenPackage: refactor
-Date: Wed, 20 Sep 2023 05:33:24 +0000
-Message-ID: <256243.patch.f7ceda88a51c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] buildMavenPackage: use mvnParameters as before
+Date: Wed, 20 Sep 2023 05:33:25 +0000
+Message-ID: <256243.patch.85b4f35e4d00@nixpkgs.nixlore.dev>
 In-Reply-To: <256243@nixpkgs.nixlore.dev>
 References: <256243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256243/commits/f7ceda88a51c642bb67fa3dead3c454498ef5e95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256243/commits/85b4f35e4d00453772f8b4fb297a54f70ccd6dbc
 X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Otherwise it is not a feature flag and it may break current packages.
 ---
- .../apache-maven/build-package.nix            | 37 ++++++++-----------
- 1 file changed, 15 insertions(+), 22 deletions(-)
+ .../tools/build-managers/apache-maven/build-package.nix         | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/build-managers/apache-maven/build-package.nix b/pkgs/development/tools/build-managers/apache-maven/build-package.nix
-index 6d990a699add..c9d0157d7b15 100644
+index c9d0157d7b15..e069b5a4daaa 100644
 --- a/pkgs/development/tools/build-managers/apache-maven/build-package.nix
 +++ b/pkgs/development/tools/build-managers/apache-maven/build-package.nix
-@@ -29,28 +29,21 @@ let
-       maven
-     ];
- 
--    buildPhase =
--      if buildOffline
--      then ''
--        runHook preBuild
--
--        mvn dependency:go-offline -Dmaven.repo.local=$out/.m2 ${mvnDepsParameters}
--
--        for artifactId in ${builtins.toString manualMvnArtifacts}
--        do
--          echo "downloading manual $artifactId"
--          mvn dependency:get -Dartifact="$artifactId" -Dmaven.repo.local=$out/.m2
--        done
--
--        runHook postBuild
--      ''
--      else ''
--        runHook preBuild
--
--        mvn package -Dmaven.repo.local=$out/.m2 ${mvnDepsParameters}
--
--        runHook postBuild
--      '';
-+    buildPhase = ''
-+      runHook preBuild
-+    '' + lib.optionalString buildOffline ''
-+      mvn dependency:go-offline -Dmaven.repo.local=$out/.m2 ${mvnDepsParameters}
-+
-+      for artifactId in ${builtins.toString manualMvnArtifacts}
-+      do
-+        echo "downloading manual $artifactId"
-+        mvn dependency:get -Dartifact="$artifactId" -Dmaven.repo.local=$out/.m2
-+      done
-+    '' + lib.optionalString (!buildOffline) ''
-+      mvn package -Dmaven.repo.local=$out/.m2 ${mvnDepsParameters}
-+    '' + ''
-+      runHook postBuild
-+    '';
- 
-     # keep only *.{pom,jar,sha1,nbm} and delete all ephemeral files with lastModified timestamps inside
-     installPhase = ''
+@@ -40,7 +40,7 @@ let
+         mvn dependency:get -Dartifact="$artifactId" -Dmaven.repo.local=$out/.m2
+       done
+     '' + lib.optionalString (!buildOffline) ''
+-      mvn package -Dmaven.repo.local=$out/.m2 ${mvnDepsParameters}
++      mvn package -Dmaven.repo.local=$out/.m2 ${mvnParameters}
+     '' + ''
+       runHook postBuild
+     '';
