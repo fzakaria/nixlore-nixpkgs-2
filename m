@@ -1,76 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.azure-eventgrid: 4.13.0 -> 4.14.0
-Date: Wed, 20 Sep 2023 07:24:45 +0000
-Message-ID: <256268.patch.bb4b96b06228@nixpkgs.nixlore.dev>
-In-Reply-To: <256268@nixpkgs.nixlore.dev>
-References: <256268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.azure-data-tables: 12.4.3 -> 12.4.4
+Date: Wed, 20 Sep 2023 07:26:24 +0000
+Message-ID: <256269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256268/commits/bb4b96b062285f73aed0c916772eefbf5aa08fce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256269
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-eventgrid_4.14.0/sdk/eventgrid/azure-eventgrid/CHANGELOG.md
----
- .../azure-eventgrid/default.nix               | 21 ++++++++++---------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/azure-eventgrid/default.nix b/pkgs/development/python-modules/azure-eventgrid/default.nix
-index 3913fc84b3f7..56d27d60d26f 100644
---- a/pkgs/development/python-modules/azure-eventgrid/default.nix
-+++ b/pkgs/development/python-modules/azure-eventgrid/default.nix
-@@ -1,34 +1,34 @@
- { lib
--, buildPythonPackage
--, fetchPypi
--, msrest
- , azure-common
- , azure-core
--, msrestazure
-+, buildPythonPackage
-+, fetchPypi
-+, isodate
- , pythonOlder
-+, typing-extensions
- }:
- 
- buildPythonPackage rec {
-   pname = "azure-eventgrid";
--  version = "4.13.0";
-+  version = "4.14.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    extension = "zip";
--    hash = "sha256-Za/cyt/tCvzLTfIgS5Ifjbb9jPtdCojNzzI5WeBiO6I=";
-+    hash = "sha256-Nati9XRCNJgt/cmhj2t1l+oijsR6SC1UVZ35VANd0l8=";
-   };
- 
-   propagatedBuildInputs = [
-     azure-common
-     azure-core
--    msrest
--    msrestazure
-+    isodate
-+  ]  ++ lib.optionals (pythonOlder "3.8") [
-+    typing-extensions
-   ];
- 
--  # has no tests
-+  # Module has no tests
-   doCheck = false;
- 
-   pythonImportsCheck = [
-@@ -38,6 +38,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "A fully-managed intelligent event routing service that allows for uniform event consumption using a publish-subscribe model";
-     homepage = "https://github.com/Azure/azure-sdk-for-python";
-+    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-eventgrid_${version}/sdk/eventgrid/azure-eventgrid/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ maxwilson ];
-   };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256269
+base-commit: 8acedb7656bedb347dc5b6b673fa4c497a8838a1
