@@ -1,34 +1,37 @@
-From: "noisersup" <patryk@kwiatek.xyz>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glasgow: include udev rules
-Date: Wed, 20 Sep 2023 19:10:28 +0000
-Message-ID: <256347.patch.5bad0006488b@nixpkgs.nixlore.dev>
-In-Reply-To: <256347@nixpkgs.nixlore.dev>
-References: <256347@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_libosmium:_2.19.0_=E2=86=92_2.20.0,_osmium-tool?= =?utf-8?q?:_1.15.0_=E2=86=92_1.16.0?=
+Date: Wed, 20 Sep 2023 19:17:50 +0000
+Message-ID: <256339.c1728297816@nixpkgs.nixlore.dev>
+In-Reply-To: <256339@nixpkgs.nixlore.dev>
+References: <256339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256347/commits/5bad0006488b270a8e83d92d9c2eb90b88f53796
-X-GitHub-Login: noisersup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256339#issuecomment-1728297816
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/glasgow/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Result of `nixpkgs-review pr 256339` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/glasgow/default.nix b/pkgs/tools/misc/glasgow/default.nix
-index a2c8019e190d..6db7296b64db 100644
---- a/pkgs/tools/misc/glasgow/default.nix
-+++ b/pkgs/tools/misc/glasgow/default.nix
-@@ -52,6 +52,11 @@ python3.pkgs.buildPythonApplication rec {
-   # installCheck tries to build_ext again
-   doInstallCheck = false;
- 
-+  postInstall = ''
-+    mkdir -p $out/etc/udev/rules.d
-+    cp $src/config/99-glasgow.rules $out/etc/udev/rules.d
-+  '';
-+
-   checkPhase = ''
-     ${python3.interpreter} -W ignore::DeprecationWarning test.py
-   '';
+  7 packages built:
+
+- libosmium
+- osm2pgsql
+- osmium-tool
+- python310Packages.pyosmium
+- python310Packages.pyosmium.dist
+- python311Packages.pyosmium
+- python311Packages.pyosmium.dist
+
+Result of `nixpkgs-review pr 256339` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- libosmium
+- osm2pgsql
+- osmium-tool
+- python310Packages.pyosmium
+- python310Packages.pyosmium.dist
+- python311Packages.pyosmium
+- python311Packages.pyosmium.dist
