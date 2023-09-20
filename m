@@ -1,39 +1,40 @@
-From: "rhododendrox" <rhododendrox@gmail.com>
+From: "romulous75" <romulous75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimiv-qt: 0.8.0 -> 0.9.0
-Date: Wed, 20 Sep 2023 04:36:54 +0000
-Message-ID: <256232.patch.86e0717fc672@nixpkgs.nixlore.dev>
-In-Reply-To: <256232@nixpkgs.nixlore.dev>
-References: <256232@nixpkgs.nixlore.dev>
+Subject: Sending a large amount of data over ssh results in "Input/output error"
+Date: Wed, 20 Sep 2023 04:37:12 +0000
+Message-ID: <256234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256232/commits/86e0717fc672bc9d5c1e0effb563d386c78481ca
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256234
+X-GitHub-Login: romulous75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6635d9b938a671b792770c2fe6f71d958011dd13)
----
- pkgs/applications/graphics/vimiv-qt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/applications/graphics/vimiv-qt/default.nix b/pkgs/applications/graphics/vimiv-qt/default.nix
-index 1b0b2a1516f0..f85a4f150b92 100644
---- a/pkgs/applications/graphics/vimiv-qt/default.nix
-+++ b/pkgs/applications/graphics/vimiv-qt/default.nix
-@@ -7,13 +7,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "vimiv-qt";
--  version = "0.8.0";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "karlch";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1pj3gak7nxkw9r9m71zsfvcaq8dk9crbk5rz4n7pravxkl5hs2bg";
-+    sha256 = "sha256-28sk5qDVmrgXYX2wm5G8zv564vG6GwxNp+gjrFHCRfU=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles qt5.wrapQtAppsHook python3.pkgs.setuptools ];
+The following is a command that I've used many times on xubuntu without error.
+
+`zfs send -c "somefs@snapshotName" | zstdmt -9 | pv | ssh root@servername "cat > /dir/target.file.zfs.zst"`
+
+But on nixos-23.05 I get an "Input/output error" after above 32GBs of data (compressed). The target FS has 4TB free.
+
+Possibly relates to https://github.com/NixOS/nix/issues/2794
+
+**Steps To Reproduce**
+
+Make a zfs snapshot and try to send it over ssh with the above command
+
+**Expected behavior**
+
+The command should exit 0
+
+**`nix-env --version` output**
+
+nix-env (Nix) 2.13.5
+
+**Network Hardware**
+
+Intel 540-T2 10Gbit nic (driver ixgbe)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/256234
