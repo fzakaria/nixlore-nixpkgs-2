@@ -1,17 +1,17 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-sddm: init at unstable-2023-08-08
-Date: Wed, 20 Sep 2023 13:16:44 +0000
-Message-ID: <255808.c1727711116@nixpkgs.nixlore.dev>
-In-Reply-To: <255808@nixpkgs.nixlore.dev>
-References: <255808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.intake: unstable-2023-08-24 -> 0.7.0
+Date: Wed, 20 Sep 2023 13:32:26 +0000
+Message-ID: <255872.r1635656905@nixpkgs.nixlore.dev>
+In-Reply-To: <255872@nixpkgs.nixlore.dev>
+References: <255872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255808#issuecomment-1727711116
-X-GitHub-Login: GiggleSquid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255872#pullrequestreview-1635656905
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Just something to future-proof
+Approved.
 
-finalAttrs is another good shout. I've implemented this change
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
