@@ -1,43 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pyschlage: 2023.9.0 -> 2023.9.1
-Date: Wed, 20 Sep 2023 07:00:08 +0000
-Message-ID: <256257.patch.f1ac6769e7d8@nixpkgs.nixlore.dev>
-In-Reply-To: <256257@nixpkgs.nixlore.dev>
-References: <256257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pyoverkiz: 1.10.1 -> 1.11.0
+Date: Wed, 20 Sep 2023 07:00:16 +0000
+Message-ID: <256258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256257/commits/f1ac6769e7d8d96363160dff8a71bddc99e3d906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256258
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dknowles2/pyschlage/compare/refs/tags/2023.9.0...2023.9.1
+Diff: https://github.com/iMicknl/python-overkiz-api/compare/refs/tags/v1.10.1...v1.11.0
 
-Changelog: https://github.com/dknowles2/pyschlage/releases/tag/2023.9.1
+Changelog: https://github.com/iMicknl/python-overkiz-api/releases/tag/v1.11.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/pyschlage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyschlage/default.nix b/pkgs/development/python-modules/pyschlage/default.nix
-index 45ba38aed42b..886747e3161b 100644
---- a/pkgs/development/python-modules/pyschlage/default.nix
-+++ b/pkgs/development/python-modules/pyschlage/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyschlage";
--  version = "2023.9.0";
-+  version = "2023.9.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "dknowles2";
-     repo = "pyschlage";
-     rev = "refs/tags/${version}";
--    hash = "sha256-4uYUEx6OcUMG8nS/PqZK5hHFQd/7pTGIix2it8pleuY=";
-+    hash = "sha256-HFgQXMUmjWW5syBwtCunQ/TeulPwtF48Nesy9iZ3hlU=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+GitHub: https://github.com/NixOS/nixpkgs/pull/256258
+base-commit: 6a1b459f0b2e53859a5bad712b59a834e0702e13
