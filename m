@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages: 11 -> 16 on Darwin and Linux
-Date: Tue, 19 Sep 2023 16:35:07 +0000
-Message-ID: <241692.c1726049639@nixpkgs.nixlore.dev>
-In-Reply-To: <241692@nixpkgs.nixlore.dev>
-References: <241692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jsonpointer: 2.3 -> 2.4
+Date: Wed, 20 Sep 2023 23:46:17 +0000
+Message-ID: <241652.c1728563065@nixpkgs.nixlore.dev>
+In-Reply-To: <241652@nixpkgs.nixlore.dev>
+References: <241652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241692#issuecomment-1726049639
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241652#issuecomment-1728563065
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LLVM 17 is here 🎉 
-_Just a tangent; no impact on this PR expected whatsoever._
+Update is part of #251878.
