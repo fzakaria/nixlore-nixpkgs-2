@@ -1,43 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.yaramod: 3.20.1 -> 3.20.2
-Date: Wed, 20 Sep 2023 21:44:27 +0000
-Message-ID: <256391.patch.2bf37b45d091@nixpkgs.nixlore.dev>
-In-Reply-To: <256391@nixpkgs.nixlore.dev>
-References: <256391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mediawriter: 5.0.7 -> 5.0.8
+Date: Wed, 20 Sep 2023 21:52:33 +0000
+Message-ID: <256392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256391/commits/2bf37b45d09128a2eec67f591409ef5ade719bf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256392
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/avast/yaramod/compare/refs/tags/v3.20.1...v3.20.2
+Diff: https://github.com/FedoraQt/MediaWriter/compare/refs/tags/5.0.7...5.0.8
 
-Changelog: https://github.com/avast/yaramod/blob/v3.20.2/CHANGELOG.md
+Changelog: https://github.com/FedoraQt/MediaWriter/releases/tag/5.0.8
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/yaramod/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/yaramod/default.nix b/pkgs/development/python-modules/yaramod/default.nix
-index 83f1f87c2c5d..1f459858dfa0 100644
---- a/pkgs/development/python-modules/yaramod/default.nix
-+++ b/pkgs/development/python-modules/yaramod/default.nix
-@@ -20,7 +20,7 @@ let
- in
-   buildPythonPackage rec {
-     pname = "yaramod";
--    version = "3.20.1";
-+    version = "3.20.2";
-     format = "setuptools";
- 
-     disabled = pythonOlder "3.7";
-@@ -29,7 +29,7 @@ in
-       owner = "avast";
-       repo = pname;
-       rev = "refs/tags/v${version}";
--      hash = "sha256-je4BBJ34VcA8pkvIBXfqrHAhWF+DdakSqeFma3mHpWo=";
-+      hash = "sha256-OLsTvG+qaUJlKdHwswGBifzoT/uNunrrVWQg7hJxkhE=";
-     };
- 
-     postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/256392
+base-commit: 7f4576050458ca26a6b936b66fc572d8b8028c92
