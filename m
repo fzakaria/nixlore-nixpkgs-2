@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.google-cloud-websecurityscanner: 1.12.2 -> 1.12.3
-Date: Wed, 20 Sep 2023 21:03:10 +0000
-Message-ID: <256371.patch.965d5ee39500@nixpkgs.nixlore.dev>
-In-Reply-To: <256371@nixpkgs.nixlore.dev>
-References: <256371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] baudline: Use https for url
+Date: Wed, 20 Sep 2023 21:03:40 +0000
+Message-ID: <256332.merged.1695243820@nixpkgs.nixlore.dev>
+In-Reply-To: <256332@nixpkgs.nixlore.dev>
+References: <256332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256371/commits/965d5ee395001d9c91915f2f6c04638126783f56
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256332
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-websecurityscanner/blob/v1.12.3/CHANGELOG.md
----
- .../google-cloud-websecurityscanner/default.nix               | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-cloud-websecurityscanner/default.nix b/pkgs/development/python-modules/google-cloud-websecurityscanner/default.nix
-index 1ad657a827b6..8804ad810aaa 100644
---- a/pkgs/development/python-modules/google-cloud-websecurityscanner/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-websecurityscanner/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-websecurityscanner";
--  version = "1.12.2";
-+  version = "1.12.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-C2WQmyQjoe2t6RZ8HtnNkzN3V8FuYQwgtlhCOwaHNt8=";
-+    hash = "sha256-zu4e4MTpc24p5ZWeRfVQwX0brciaz80FDGbxy6UppEA=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 29f3cfda4ceea5081159e87cdbf000f1827676e8.
