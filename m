@@ -1,16 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/matrix-synapse: refactor assertions for missing listener resources
-Date: Wed, 20 Sep 2023 10:48:22 +0000
-Message-ID: <256289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/matrix-synapse: refactor assertions for missing listener resources
+Date: Wed, 20 Sep 2023 10:48:23 +0000
+Message-ID: <256289.patch.d004375485fd@nixpkgs.nixlore.dev>
+In-Reply-To: <256289@nixpkgs.nixlore.dev>
+References: <256289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256289/commits/d004375485fd4bcb0532ff2ca5eef3639bf1f9e0
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 While reviewing other changes related to synapse I rediscovered the
 `lib.findFirst (...) (lib.last resources)` hack to find a listener
@@ -46,33 +46,95 @@ configured, e.g. by
 an `attribute ... missing` error will be thrown while evaluating the
 worker assertion.
 
-[1] NixOS#158605 (comment)
+[1] https://github.com/NixOS/nixpkgs/pull/158605#discussion_r815500487
 [2] This also means that `registerNewMatrixUser` will still work if you
     offload the entire `client` traffic to a worker.
 [3] And getting a useful error message is way better for debugging in such a
     case than `value is null while a set was expected`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256289
-base-commit: 97d231c76ca57b89ea4ca639c2ea20609213adf8
+ nixos/modules/services/matrix/synapse.nix | 39 +++++++++++++----------
+ 1 file changed, 23 insertions(+), 16 deletions(-)
+
+diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
+index 554e9ca2ecc3..5cce36f41e50 100644
+--- a/nixos/modules/services/matrix/synapse.nix
++++ b/nixos/modules/services/matrix/synapse.nix
+@@ -15,26 +15,26 @@ let
+     usePostgresql && (!(args ? host) || (elem args.host [ "localhost" "127.0.0.1" "::1" ]));
+   hasWorkers = cfg.workers != { };
+ 
++  listenerSupportsResource = resource: listener:
++    lib.any ({ names, ... }: builtins.elem resource names) listener.resources;
++
++  clientListener = findFirst
++    (listenerSupportsResource "client")
++    null
++    (cfg.settings.listeners
++      ++ concatMap ({ worker_listeners, ... }: worker_listeners) (attrValues cfg.workers));
++
+   registerNewMatrixUser =
+     let
+-      isIpv6 = x: lib.length (lib.splitString ":" x) > 1;
+-      listener =
+-        lib.findFirst (
+-          listener: lib.any (
+-            resource: lib.any (
+-              name: name == "client"
+-            ) resource.names
+-          ) listener.resources
+-        ) (lib.last cfg.settings.listeners) cfg.settings.listeners;
+-        # FIXME: Handle cases with missing client listener properly,
+-        # don't rely on lib.last, this will not work.
++      isIpv6 = hasInfix ":";
+ 
+       # add a tail, so that without any bind_addresses we still have a useable address
+-      bindAddress = head (listener.bind_addresses ++ [ "127.0.0.1" ]);
+-      listenerProtocol = if listener.tls
++      bindAddress = head (clientListener.bind_addresses ++ [ "127.0.0.1" ]);
++      listenerProtocol = if clientListener.tls
+         then "https"
+         else "http";
+     in
++    assert assertMsg (clientListener != null) "No client listener found in synapse or one of its workers";
+     pkgs.writeShellScriptBin "matrix-synapse-register_new_matrix_user" ''
+       exec ${cfg.package}/bin/register_new_matrix_user \
+         $@ \
+@@ -44,7 +44,7 @@ let
+             "[${bindAddress}]"
+           else
+             "${bindAddress}"
+-        }:${builtins.toString listener.port}/"
++        }:${builtins.toString clientListener.port}/"
+     '';
+ 
+   defaultExtras = [
+@@ -937,6 +937,13 @@ in {
+ 
+   config = mkIf cfg.enable {
+     assertions = [
++      {
++        assertion = clientListener != null;
++        message = ''
++          At least one listener which serves the `client` resource via HTTP is required
++          by synapse in `services.matrix-synapse.settings.listeners` or in one of the workers!
++        '';
++      }
+       {
+         assertion = hasLocalPostgresDB -> config.services.postgresql.enable;
+         message = ''
+@@ -969,13 +976,13 @@ in {
+               (
+                 listener:
+                   listener.port == main.port
+-                  && (lib.any (resource: builtins.elem "replication" resource.names) listener.resources)
++                  && listenerSupportsResource "replication" listener
+                   && (lib.any (bind: bind == main.host || bind == "0.0.0.0" || bind == "::") listener.bind_addresses)
+               )
+               null
+               cfg.settings.listeners;
+           in
+-          hasWorkers -> (listener != null);
++          hasWorkers -> (cfg.settings.instance_map ? main && listener != null);
+         message = ''
+           Workers for matrix-synapse require setting `services.matrix-synapse.settings.instance_map.main`
+           to any listener configured in `services.matrix-synapse.settings.listeners` with a `"replication"`
