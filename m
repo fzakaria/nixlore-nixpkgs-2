@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.azure-servicebus: 7.11.1 -> 7.11.2
-Date: Wed, 20 Sep 2023 20:51:24 +0000
-Message-ID: <256288.merged.1695243084@nixpkgs.nixlore.dev>
-In-Reply-To: <256288@nixpkgs.nixlore.dev>
-References: <256288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.scikit-posthocs: init at 0.7.0
+Date: Wed, 20 Sep 2023 20:52:13 +0000
+Message-ID: <256345.rc1332169590@nixpkgs.nixlore.dev>
+In-Reply-To: <256345.rc1332165127@nixpkgs.nixlore.dev>
+References: <256345@nixpkgs.nixlore.dev> <256345.rc1332165127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256288
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256345#discussion_r1332169590
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8dd05c4c439c1ddba7221d9a45245d76ae24372.
+> diff --git a/pkgs/tools/misc/seaborn-data/default.nix b/pkgs/tools/misc/seaborn-data/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    meta = with lib; {
+> +      description = "Data repository for seaborn examples.";
+> +      homepage = "https://github.com/mwaskom/seaborn-data";
+> +      platforms = platforms.all;
+> +      maintainers = with maintainers; [ mbalatsko ];
+> +    };
+> +  };
+> +  makeNltkDataPackage = {pname, hash}:
+
+Oh it is really late, I see that I have to go sleeping. I'll rename it, thanks!
