@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.plaid-python: 15.5.0 -> 16.0.0
-Date: Wed, 20 Sep 2023 06:18:02 +0000
-Message-ID: <256251.patch.9bcc37b63980@nixpkgs.nixlore.dev>
-In-Reply-To: <256251@nixpkgs.nixlore.dev>
-References: <256251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnstwist: 20230509 -> 20230918
+Date: Wed, 20 Sep 2023 06:23:05 +0000
+Message-ID: <256250.c1727042847@nixpkgs.nixlore.dev>
+In-Reply-To: <256250@nixpkgs.nixlore.dev>
+References: <256250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256251/commits/9bcc37b63980f0343ce9d76709274bacbf56bf4e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256250#issuecomment-1727042847
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plaid-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 256250` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/plaid-python/default.nix b/pkgs/development/python-modules/plaid-python/default.nix
-index a449edd308b6..6064eb500678 100644
---- a/pkgs/development/python-modules/plaid-python/default.nix
-+++ b/pkgs/development/python-modules/plaid-python/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "plaid-python";
--  version = "15.5.0";
-+  version = "16.0.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-zI3fOd1IcnXS5moM3mHl/1qzrAHnxoVrFg1GBCqiA10=";
-+    hash = "sha256-FoZTfTPKidY0VPHYui25ArFm/MBIC7Ynwo9TyMT7st4=";
-   };
- 
-   propagatedBuildInputs = [
+  2 packages built:
+
+- dnstwist
+- dnstwist.dist
