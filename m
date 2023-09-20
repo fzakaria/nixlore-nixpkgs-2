@@ -1,17 +1,15 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] keepass: 2.53.1 -> 2.54
-Date: Wed, 20 Sep 2023 22:28:55 +0000
-Message-ID: <256379.r1636594310@nixpkgs.nixlore.dev>
-In-Reply-To: <256379@nixpkgs.nixlore.dev>
-References: <256379@nixpkgs.nixlore.dev>
+Subject: Re: Certain packages do not respect the `NIXOS_OZONE_WL` environment variable
+Date: Wed, 20 Sep 2023 22:30:40 +0000
+Message-ID: <256401.c1728509078@nixpkgs.nixlore.dev>
+In-Reply-To: <256401@nixpkgs.nixlore.dev>
+References: <256401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256379#pullrequestreview-1636594310
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256401#issuecomment-1728509078
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: chkno <chkno@users.noreply.github.com>
+If any other packages are exhibiting this behavior please let me know on this issue.
