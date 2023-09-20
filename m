@@ -1,15 +1,15 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: opentofu
-Date: Wed, 20 Sep 2023 12:31:38 +0000
-Message-ID: <253469.c1727630414@nixpkgs.nixlore.dev>
-In-Reply-To: <253469@nixpkgs.nixlore.dev>
-References: <253469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tempita: change owner for fetching sources
+Date: Wed, 20 Sep 2023 13:02:32 +0000
+Message-ID: <253385.c1727685300@nixpkgs.nixlore.dev>
+In-Reply-To: <253385@nixpkgs.nixlore.dev>
+References: <253385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253469#issuecomment-1727630414
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253385#issuecomment-1727685300
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.theregister.com/2023/09/20/terraform_fork_opentf_opentofu/
+@ofborg build python310Packages.tempita python311Packages.tempita
