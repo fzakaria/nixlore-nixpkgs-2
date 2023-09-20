@@ -1,38 +1,42 @@
-From: "wietsedv" <wietsedv@users.noreply.github.com>
+From: "Wietse" <wietsedv@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mautrix-discord: 0.6.1 -> 0.6.2
-Date: Wed, 20 Sep 2023 12:54:13 +0000
-Message-ID: <256300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mautrix-discord: 0.6.1 -> 0.6.2
+Date: Wed, 20 Sep 2023 12:54:14 +0000
+Message-ID: <256300.patch.9b7ac46eb6d2@nixpkgs.nixlore.dev>
+In-Reply-To: <256300@nixpkgs.nixlore.dev>
+References: <256300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256300/commits/9b7ac46eb6d26961eb4f6827f633e6af8664f483
 X-GitHub-Login: wietsedv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256300
-base-commit: b570cc35e4a3912ffb8c4caf4d8b8c90a8f1de99
+ pkgs/servers/mautrix-discord/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/mautrix-discord/default.nix b/pkgs/servers/mautrix-discord/default.nix
+index f089cb66956e..f2273fa0ec0a 100644
+--- a/pkgs/servers/mautrix-discord/default.nix
++++ b/pkgs/servers/mautrix-discord/default.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule rec {
+   pname = "mautrix-discord";
+-  version = "0.6.1";
++  version = "0.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mautrix";
+     repo = "discord";
+     rev = "v${version}";
+-    hash = "sha256-rs7wWlQMc79Vls+cqPPo+lRzYAGye4WcKKz+9EXlEBo=";
++    hash = "sha256-194AB7r63gijTyeh8mn5N/AgVBeh39YMwdmvuAi3c9k=";
+   };
+ 
+-  vendorHash = "sha256-ZI1+Tfru2OfnqLnaaiDL08OtSmbMBiRDvkL39+jhhmI=";
++  vendorHash = "sha256-389ewqgpdFNRGAyka+oumx0RVadCSt1BXsXxIGTQwW0=";
+ 
+   ldflags = [ "-s" "-w" ];
+ 
