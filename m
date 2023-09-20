@@ -1,15 +1,30 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.pyvista: 0.42.1 -> 0.42.2
-Date: Wed, 20 Sep 2023 13:55:00 +0000
-Message-ID: <256193.merged.1695218100@nixpkgs.nixlore.dev>
-In-Reply-To: <256193@nixpkgs.nixlore.dev>
-References: <256193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-manta: 5.3.2 -> 5.4.1
+Date: Wed, 20 Sep 2023 13:55:42 +0000
+Message-ID: <256160.rc1331676148@nixpkgs.nixlore.dev>
+In-Reply-To: <256160.patch.adbb5944ad11@nixpkgs.nixlore.dev>
+References: <256160@nixpkgs.nixlore.dev> <256160.patch.adbb5944ad11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256193
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256160#discussion_r1331676148
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e953cd6f15e3044e71f2f0140f211f60ce7f9c14.
+> diff --git a/pkgs/tools/admin/manta/default.nix b/pkgs/tools/admin/manta/default.nix
+> @@ -1,41 +1,35 @@
+> [...]
+>  buildNpmPackage rec {
+> -  pname = "manta";
+> -  inherit (source) version;
+> -
+> -  src = fetchurl {
+> -    url = "https://registry.npmjs.org/${pname}/-/${source.filename}";
+> -    hash = source.integrity;
+> +  pname = "node-manta";
+
+```suggestion
+  pname = "manta";
+```
+Pnames don't need to be unique.
