@@ -1,38 +1,83 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.ray: clean up
-Date: Wed, 20 Sep 2023 03:09:05 +0000
-Message-ID: <256222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.ray: clean up
+Date: Wed, 20 Sep 2023 03:09:06 +0000
+Message-ID: <256222.patch.55f819840cd2@nixpkgs.nixlore.dev>
+In-Reply-To: <256222@nixpkgs.nixlore.dev>
+References: <256222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256222/commits/55f819840cd2a50a23d64b199f90685240e6938c
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256222
-base-commit: 94a42157f48abfe2c27b1afadd3bf8f94334f08d
+ pkgs/development/python-modules/ray/default.nix | 6 ------
+ pkgs/top-level/python-packages.nix              | 2 +-
+ 2 files changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ray/default.nix b/pkgs/development/python-modules/ray/default.nix
+index 702be7d2f1b0..3893ad842fdb 100644
+--- a/pkgs/development/python-modules/ray/default.nix
++++ b/pkgs/development/python-modules/ray/default.nix
+@@ -4,7 +4,6 @@
+ , aiosignal
+ , attrs
+ , autoPatchelfHook
+-, buildBazelPackage
+ , buildPythonPackage
+ , fetchPypi
+ , click
+@@ -18,7 +17,6 @@
+ , frozenlist
+ , fsspec
+ , gpustat
+-, grpc
+ , grpcio
+ , gym
+ , jsonschema
+@@ -32,7 +30,6 @@
+ , pandas
+ , py-spy
+ , prometheus-client
+-, protobuf3_20
+ , psutil
+ , pyarrow
+ , pydantic
+@@ -41,14 +38,12 @@
+ , pythonOlder
+ , pythonRelaxDepsHook
+ , pyyaml
+-, redis
+ , requests
+ , scikit-image
+ , scipy
+ , setproctitle
+ , smart-open
+ , starlette
+-, stdenv
+ , tabulate
+ , tensorboardx
+ , uvicorn
+@@ -144,7 +139,6 @@ buildPythonPackage rec {
+     packaging
+     py-spy
+     prometheus-client
+-    protobuf3_20
+     psutil
+     pydantic
+     pyyaml
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 52f58a04875c..78d7fc4b140f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11114,7 +11114,7 @@ self: super: with self; {
+ 
+   rawkit = callPackage ../development/python-modules/rawkit { };
+ 
+-  ray = callPackage ../development/python-modules/ray { redis = pkgs.redis; };
++  ray = callPackage ../development/python-modules/ray { };
+ 
+   razdel = callPackage ../development/python-modules/razdel { };
+ 
