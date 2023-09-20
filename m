@@ -1,23 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyoverkiz: 1.10.1 -> 1.11.0
-Date: Wed, 20 Sep 2023 10:51:25 +0000
-Message-ID: <256258.c1727485008@nixpkgs.nixlore.dev>
-In-Reply-To: <256258@nixpkgs.nixlore.dev>
-References: <256258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.hyperpyyaml: fix
+Date: Wed, 20 Sep 2023 10:51:30 +0000
+Message-ID: <256286.c1727485176@nixpkgs.nixlore.dev>
+In-Reply-To: <256286@nixpkgs.nixlore.dev>
+References: <256286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256258#issuecomment-1727485008
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256286#issuecomment-1727485176
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 256258` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 256286` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages built:
+  8 packages built:
 
-- home-assistant-component-tests.overkiz
-- python310Packages.pyoverkiz
-- python310Packages.pyoverkiz.dist
-- python311Packages.pyoverkiz
-- python311Packages.pyoverkiz.dist
+- python310Packages.hyperpyyaml
+- python310Packages.hyperpyyaml.dist
+- python310Packages.speechbrain
+- python310Packages.speechbrain.dist
+- python311Packages.hyperpyyaml
+- python311Packages.hyperpyyaml.dist
+- python311Packages.speechbrain
+- python311Packages.speechbrain.dist
