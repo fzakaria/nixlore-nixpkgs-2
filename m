@@ -1,42 +1,40 @@
-From: "puckipedia" <puckipedia@users.noreply.github.com>
+From: "Puck Meerburg" <puck@puckipedia.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] perlPackages.SDL: fix on perl >= 5.38.0
-Date: Wed, 20 Sep 2023 22:15:43 +0000
-Message-ID: <256402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.SDL: fix on perl >= 5.38.0
+Date: Wed, 20 Sep 2023 22:15:44 +0000
+Message-ID: <256402.patch.73afddd2a5f4@nixpkgs.nixlore.dev>
+In-Reply-To: <256402@nixpkgs.nixlore.dev>
+References: <256402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256402/commits/73afddd2a5f4d15067a4aa08dbf755530763d62b
 X-GitHub-Login: puckipedia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This applies the patch from [1], fixing the most important game in
+nixpkgs.
 
-## Description of changes
-Fixes #255381
-
-Uses patch not otherwise applied upstream yet.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[1]: https://github.com/PerlGameDev/SDL/pull/304
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256402
-base-commit: 7f4576050458ca26a6b936b66fc572d8b8028c92
+ pkgs/top-level/perl-packages.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 8193fd271b1d..16e0d438deb4 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -21442,6 +21442,13 @@ with self; {
+       url = "mirror://cpan/authors/id/F/FR/FROGGS/SDL-2.548.tar.gz";
+       hash = "sha256-JSoZK/qcIHCkiDcH0TnDpF2cRRjM1moeaZtbeVm9T7U=";
+     };
++    patches = [
++      # https://github.com/PerlGameDev/SDL/pull/304
++      (fetchpatch {
++        url = "https://github.com/PerlGameDev/SDL/commit/d734d03862d7dcc776bd2fa3ba662cdd5879b32e.patch";
++        hash = "sha256-YjtnAbJxCvx5QckiatZjD8v7dKefG3DCnXeLaNnEO8U=";
++      })
++    ];
+     perlPreHook = "export LD=$CC";
+     preCheck = "rm t/core_audiospec.t";
+     buildInputs = [ pkgs.SDL pkgs.SDL_gfx pkgs.SDL_mixer pkgs.SDL_image pkgs.SDL_ttf pkgs.SDL_Pango pkgs.SDL_net AlienSDL CaptureTiny TestDeep TestDifferences TestException TestMost TestWarn ];
