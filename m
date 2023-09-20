@@ -1,17 +1,124 @@
-From: "stehessel" <stehessel@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocm: 0.1.67 -> 0.1.68
-Date: Wed, 20 Sep 2023 09:17:29 +0000
-Message-ID: <256238.r1635159291@nixpkgs.nixlore.dev>
-In-Reply-To: <256238@nixpkgs.nixlore.dev>
-References: <256238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-navic: add nvim-lspconfig dependency
+Date: Wed, 20 Sep 2023 09:19:04 +0000
+Message-ID: <256277.c1727319090@nixpkgs.nixlore.dev>
+In-Reply-To: <256277@nixpkgs.nixlore.dev>
+References: <256277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256238#pullrequestreview-1635159291
-X-GitHub-Login: stehessel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256277#issuecomment-1727319090
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 256277` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: stehessel <stehessel@users.noreply.github.com>
+  106 packages built:
+
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.Coqtail
+- vimPlugins.LeaderF
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.aerial-nvim
+- vimPlugins.ale
+- vimPlugins.asyncrun-vim
+- vimPlugins.asynctasks-vim
+- vimPlugins.barbecue-nvim
+- vimPlugins.blamer-nvim
+- vimPlugins.bufferline-nvim
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.com-cloudedmountain-ide-neovim
+- vimPlugins.completion-treesitter
+- vimPlugins.dashboard-nvim
+- vimPlugins.diffview-nvim
+- vimPlugins.efmls-configs-nvim
+- vimPlugins.elixir-tools-nvim
+- vimPlugins.flash-nvim
+- vimPlugins.flutter-tools-nvim
+- vimPlugins.fuzzy-nvim
+- vimPlugins.fzf-hoogle-vim
+- vimPlugins.fzf-lua
+- vimPlugins.fzf-vim
+- vimPlugins.git-blame-nvim
+- vimPlugins.git-conflict-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.gruvbox-community
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.image-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.lspsaga-nvim
+- vimPlugins.luasnip
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.multicursors-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neotest-haskell
+- vimPlugins.neotest-rspec
+- vimPlugins.neotest-rust
+- vimPlugins.nightfox-nvim
+- vimPlugins.nvim-autopairs
+- vimPlugins.nvim-bqf
+- vimPlugins.nvim-cokeline
+- vimPlugins.nvim-jdtls
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-metals
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.agda
+- vimPlugins.nvim-treesitter-parsers.apex
+- vimPlugins.nvim-treesitter-parsers.awk
+- vimPlugins.nvim-treesitter-parsers.haskell_persistent
+- vimPlugins.nvim-treesitter-parsers.luadoc
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.soql
+- vimPlugins.nvim-treesitter-parsers.sosl
+- vimPlugins.nvim-treesitter-parsers.ssh_config
+- vimPlugins.nvim-treesitter-parsers.textproto
+- vimPlugins.nvim-treesitter-parsers.wing
+- vimPlugins.nvim-ufo
+- vimPlugins.octo-nvim
+- vimPlugins.oil-nvim
+- vimPlugins.orgmode
+- vimPlugins.otter-nvim
+- vimPlugins.overseer-nvim
+- vimPlugins.playground
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.ssr
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-file-browser-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.typst-vim
+- vimPlugins.unison
+- vimPlugins.urlview-nvim
+- vimPlugins.vim-dadbod-ui
+- vimPlugins.vim-flake8
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-fzf-coauthorship
+- vimPlugins.vim-lsp-settings
+- vimPlugins.vim-pony
+- vimPlugins.vim-tmux-navigator
+- vimPlugins.vim-zettel
+- vimPlugins.vimtex
+- vimPlugins.wiki-vim
