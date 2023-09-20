@@ -1,31 +1,40 @@
-From: "Olli Helenius" <liff@iki.fi>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fend: add liff as a maintainer
-Date: Wed, 20 Sep 2023 17:41:51 +0000
-Message-ID: <256334.patch.fdf790bbe444@nixpkgs.nixlore.dev>
-In-Reply-To: <256334@nixpkgs.nixlore.dev>
-References: <256334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify: 1.2.11.916.geb595a67 -> 1.2.13.661.ga588f749
+Date: Wed, 20 Sep 2023 17:43:30 +0000
+Message-ID: <256335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256334/commits/fdf790bbe4449b8459a7ae3f3a3b5805782887f0
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256335
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fend/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/fend/default.nix b/pkgs/tools/misc/fend/default.nix
-index 46277cbb8121..d2b945850f3e 100644
---- a/pkgs/tools/misc/fend/default.nix
-+++ b/pkgs/tools/misc/fend/default.nix
-@@ -64,7 +64,7 @@ rustPlatform.buildRustPackage rec {
-     description = "Arbitrary-precision unit-aware calculator";
-     homepage = "https://github.com/printfn/fend";
-     license = licenses.mit;
--    maintainers = with maintainers; [ djanatyn ];
-+    maintainers = with maintainers; [ djanatyn liff ];
-     mainProgram = "fend";
-   };
- }
+Updated to the latest version available on snapcraft: https://snapcraft.io/spotify
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256335
+base-commit: 3c969a76e912fdcbaf0923b553f362974affd9fa
