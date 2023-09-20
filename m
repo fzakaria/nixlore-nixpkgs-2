@@ -1,88 +1,90 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/28] nix-required-mounts: print -> logging
-Date: Wed, 20 Sep 2023 04:16:39 +0000
-Message-ID: <256230.patch.6a6b6ac3590a@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/28] nixos/nix-required-mounts: allow passing extra arguments to the hook
+Date: Wed, 20 Sep 2023 04:16:40 +0000
+Message-ID: <256230.patch.927b15ed6db1@nixpkgs.nixlore.dev>
 In-Reply-To: <256230@nixpkgs.nixlore.dev>
 References: <256230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256230/commits/6a6b6ac3590abc8020d4fbb332296703551ea867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256230/commits/927b15ed6db1e7da9f35e0f4a3ae85293cac5454
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nix_required_mounts.py                    | 26 ++++++++++---------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+ .../modules/programs/nix-required-mounts.nix  | 22 +++++++++++++++----
+ .../ni/nix-required-mounts/package.nix        |  6 +++--
+ 2 files changed, 22 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py
-index 72ca086d63b5..6f05ee913a5a 100644
---- a/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py
-+++ b/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py
-@@ -8,8 +8,8 @@ from argparse import ArgumentParser
- from collections import deque
- from itertools import chain
- from pathlib import Path
--from sys import stderr
- from typing import Deque, Dict, List, Set, Tuple, TypeAlias, TypedDict
-+import logging
+diff --git a/nixos/modules/programs/nix-required-mounts.nix b/nixos/modules/programs/nix-required-mounts.nix
+index b3c11a51f6fc..98ab819af55e 100644
+--- a/nixos/modules/programs/nix-required-mounts.nix
++++ b/nixos/modules/programs/nix-required-mounts.nix
+@@ -3,9 +3,6 @@
+ let
+   cfg = config.programs.nix-required-mounts;
+   package = pkgs.nix-required-mounts;
+-  overridenPackage = package.override {
+-    inherit (cfg) allowedPatterns;
+-  };
  
- Glob: TypeAlias = str
- PathString: TypeAlias = str
-@@ -46,6 +46,7 @@ parser.add_argument(
-     default="conditional",
-     help="Whether to print the final empty line",
- )
-+parser.add_argument("-v", "--verbose", action="count", default=0)
+   Mount = with lib;
+     types.submodule {
+@@ -86,9 +83,26 @@ in
+         example.require-ipfs.paths = [ "/ipfs" ];
+         example.require-ipfs.onFeatures = [ "ifps" ];
+       };
++    extraWrapperArgs = lib.mkOption {
++      type = with lib.types; listOf str;
++      default = [ ];
++      description =
++        lib.mdDoc
++          "List of extra arguments (such as `--add-flags -v`) to pass to the hook's wrapper";
++    };
++    package = lib.mkOption {
++      type = lib.types.package;
++      default = package.override {
++        inherit (cfg)
++          allowedPatterns
++          extraWrapperArgs;
++      };
++      description = lib.mdDoc "The final package with the final config applied";
++      internal = true;
++    };
+   };
+   config = lib.mkIf cfg.enable (lib.mkMerge [
+-    { nix.settings.pre-build-hook = lib.getExe overridenPackage; }
++    { nix.settings.pre-build-hook = lib.getExe cfg.package; }
+     (lib.mkIf cfg.presets.nvidia-gpu.enable {
+       nix.settings.system-features = cfg.allowedPatterns.nvidia-gpu.onFeatures;
+       programs.nix-required-mounts.allowedPatterns = {
+diff --git a/pkgs/by-name/ni/nix-required-mounts/package.nix b/pkgs/by-name/ni/nix-required-mounts/package.nix
+index 8f5ad450a21c..e674539fb909 100644
+--- a/pkgs/by-name/ni/nix-required-mounts/package.nix
++++ b/pkgs/by-name/ni/nix-required-mounts/package.nix
+@@ -16,12 +16,13 @@
+   }
+ , buildPackages
+ , callPackage
++, extraWrapperArgs ? [ ]
+ , formats
+ , lib
++, makeWrapper
+ , nix
+ , nixosTests
+ , python3Packages
+-, makeWrapper
+ , runCommand
+ }:
  
+@@ -47,7 +48,8 @@ python3Packages.buildPythonApplication
+   postFixup = ''
+     wrapProgram $out/bin/${pname} \
+       --add-flags "--patterns ${allowedPatternsPath}" \
+-      --add-flags "--nix-exe ${lib.getExe nix}"
++      --add-flags "--nix-exe ${lib.getExe nix}" \
++      ${builtins.concatStringsSep " " extraWrapperArgs}
+   '';
  
- def symlink_parents(p: Path) -> List[Path]:
-@@ -93,17 +94,22 @@ def validate_mounts(pattern: Pattern) -> List[Tuple[PathString, PathString, bool
- 
- def entrypoint():
-     args = parser.parse_args()
-+
-+    VERBOSITY_LEVELS = [logging.ERROR, logging.INFO, logging.DEBUG]
-+
-+    level_index = min(args.verbose, len(VERBOSITY_LEVELS) - 1)
-+    logging.basicConfig(level=VERBOSITY_LEVELS[level_index])
-+
-     drv_path = args.derivation_path
- 
-     with open(args.patterns, "r") as f:
-         allowed_patterns = json.load(f)
- 
-     if not Path(drv_path).exists():
--        print(
--            f"[E] {drv_path} doesn't exist."
-+        logging.error(
-+            f"{drv_path} doesn't exist."
-             " Cf. https://github.com/NixOS/nix/issues/9272"
-             " Exiting the hook",
--            file=stderr,
-         )
- 
-     proc = subprocess.run(
-@@ -117,17 +123,13 @@ def entrypoint():
-     try:
-         parsed_drv = json.loads(proc.stdout)
-     except json.JSONDecodeError:
--        print(
--            "[E] Couldn't parse the output of"
-+        logging.error(
-+            "Couldn't parse the output of"
-             "`nix show-derivation`"
-             f". Expected JSON, observed: {proc.stdout}",
--            file=stderr,
--        )
--        print(
--            textwrap.indent(proc.stdout.decode("utf8"), prefix=" " * 4),
--            file=stderr,
-         )
--        print("[I] Exiting the nix-required-binds hook", file=stderr)
-+        logging.error(textwrap.indent(proc.stdout.decode("utf8"), prefix=" " * 4))
-+        logging.info("Exiting the nix-required-binds hook")
-         return
-     [canon_drv_path] = parsed_drv.keys()
- 
+   passthru = {
