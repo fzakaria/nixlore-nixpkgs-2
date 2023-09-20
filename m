@@ -1,40 +1,35 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ocamlPackages.zelus{,-gtk}: init at 2.2
-Date: Wed, 20 Sep 2023 23:17:03 +0000
-Message-ID: <256411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] licenses: add inria-zelus
+Date: Wed, 20 Sep 2023 23:17:04 +0000
+Message-ID: <256411.patch.79dc25b48dde@nixpkgs.nixlore.dev>
+In-Reply-To: <256411@nixpkgs.nixlore.dev>
+References: <256411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256411/commits/79dc25b48dde3af3a4b21323713cd21f90803fa7
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://zelus.di.ens.fr
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256411
-base-commit: 38b9119cff44baf766a3b3dba5e9d61bfe348301
+ lib/licenses.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 0fd641085374..980cce8712b2 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -615,6 +615,12 @@ in mkLicense lset) ({
+     free     = false;
+   };
+ 
++  inria-zelus = {
++    fullName = "INRIA Non-Commercial License Agreement for the Zélus compiler";
++    url = "https://github.com/INRIA/zelus/raw/829f2b97cba93b0543a9ca0272269e6b8fdad356/LICENSE";
++    free = false;
++  };
++
+   ipa = {
+     spdxId = "IPA";
+     fullName = "IPA Font License";
