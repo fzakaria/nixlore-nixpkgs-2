@@ -1,63 +1,38 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ocamlPackages.zelus-gtk: init at 2.2
-Date: Wed, 20 Sep 2023 23:17:06 +0000
-Message-ID: <256411.patch.bc1d216bb2c2@nixpkgs.nixlore.dev>
-In-Reply-To: <256411@nixpkgs.nixlore.dev>
-References: <256411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nushell: 0.84.0 -> 0.85.0
+Date: Wed, 20 Sep 2023 23:30:09 +0000
+Message-ID: <256412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256411/commits/bc1d216bb2c25e049435901f900c333a6f27498a
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256412
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/zelus-gtk/default.nix       | 24 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/zelus-gtk/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/zelus-gtk/default.nix b/pkgs/development/ocaml-modules/zelus-gtk/default.nix
-new file mode 100644
-index 000000000000..c0e0e586066a
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/zelus-gtk/default.nix
-@@ -0,0 +1,24 @@
-+{ buildDunePackage
-+, zelus
-+, lablgtk
-+}:
-+
-+buildDunePackage {
-+  pname = "zelus-gtk";
-+  inherit (zelus) version src postPatch;
-+
-+  minimalOCamlVersion = "4.08.1";
-+
-+  nativeBuildInputs = [
-+    zelus
-+  ];
-+
-+  buildInputs = [
-+    lablgtk
-+  ];
-+
-+  meta = {
-+    description = "Zelus GTK library";
-+    inherit (zelus.meta) homepage license maintainers;
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 82dacd87a0d3..19dadc316045 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1882,6 +1882,8 @@ let
- 
-     zelus = callPackage ../development/ocaml-modules/zelus { };
- 
-+    zelus-gtk = callPackage ../development/ocaml-modules/zelus-gtk { };
-+
-     zmq = callPackage ../development/ocaml-modules/zmq { };
- 
-     zmq-lwt = callPackage ../development/ocaml-modules/zmq/lwt.nix { };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256412
+base-commit: 272be73a8ff53ecf0d49586b9f2a4b60b06e561a
