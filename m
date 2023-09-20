@@ -1,26 +1,27 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luastatus: init at 0.6.0
-Date: Wed, 20 Sep 2023 22:22:53 +0000
-Message-ID: <256033.rc1332238574@nixpkgs.nixlore.dev>
-In-Reply-To: <256033.rc1332033519@nixpkgs.nixlore.dev>
-References: <256033@nixpkgs.nixlore.dev> <256033.rc1332033519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tensorflow: 2.11.1 -> 2.13.0
+Date: Wed, 20 Sep 2023 23:27:11 +0000
+Message-ID: <255998.rc1332280324@nixpkgs.nixlore.dev>
+In-Reply-To: <255998.patch.b44bcba394c3@nixpkgs.nixlore.dev>
+References: <255998@nixpkgs.nixlore.dev> <255998.patch.b44bcba394c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256033#discussion_r1332238574
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255998#discussion_r1332280324
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/luastatus/package.nix b/pkgs/by-name/lu/luastatus/package.nix
-> @@ -0,0 +1,77 @@
-> +{ lib
-> +, stdenv
-> +, fetchFromGitHub
-> +# Native Build Inputs
-> +, cmake
-> +, pkg-config
-> +, makeWrapper
-> +# Dependencies
+> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+> @@ -328,10 +332,29 @@ let
+> [...]
+> +      ./pybind11_protobuf_python_runtime_dep.patch
+> +    ];
+> +
+>      postPatch = ''
+>        # bazel 3.3 should work just as well as bazel 3.1
+>        rm -f .bazelversion
+>        patchShebangs .
+> +      # pull newer pybind11_protobuf
 
-fixed in https://github.com/NixOS/nixpkgs/pull/256033/commits/a303b8979d8f94e8bbe55741dfc716312b687328
+let's avoid putting comments in nix strings. they unnecessarily affect nix drv hashes
