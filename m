@@ -1,15 +1,27 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgrok: 1.3.4 -> 1.4.0
-Date: Thu, 21 Sep 2023 12:31:33 +0000
-Message-ID: <250809.c1729474076@nixpkgs.nixlore.dev>
-In-Reply-To: <250809@nixpkgs.nixlore.dev>
-References: <250809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.horizon-eda: init at 2.5.0
+Date: Thu, 21 Sep 2023 19:10:45 +0000
+Message-ID: <250633.rc1333497155@nixpkgs.nixlore.dev>
+In-Reply-To: <250633.patch.4c6208810136@nixpkgs.nixlore.dev>
+References: <250633@nixpkgs.nixlore.dev> <250633.patch.4c6208810136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250809#issuecomment-1729474076
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250633#discussion_r1333497155
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also don't like to vendor 5k lines but stopping package updates because of that seams like a bad idea. And I don't think you can expect a package maintainer to improve the tooling to update there package. Also reverting the change now feels like a bad idea since the changes are in the git history now anyways. Also why specifically this package. If you want this to change I would suggest you create a discourse post and create some public discussion around the topic.
+> diff --git a/pkgs/applications/science/electronics/horizon-eda/default.nix b/pkgs/applications/science/electronics/horizon-eda/default.nix
+> @@ -1,75 +1,33 @@
+> [...]
+>  
+> +let
+> +  base = callPackage ./base.nix { };
+> +in
+>  stdenv.mkDerivation rec {
+> -  pname = "horizon-eda";
+> -  version = "2.5.0";
+> +  inherit (base) pname version src meta CASROOT;
+
+With this formulation you're not adding yourself as a maintainer. Unless @guserav want to take upon himself the maintainership I'd assume you intended to add yourself?
