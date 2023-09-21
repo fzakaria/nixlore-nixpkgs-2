@@ -1,50 +1,35 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/57] sampler: use sri hash
-Date: Thu, 21 Sep 2023 11:33:16 +0000
-Message-ID: <256481.patch.ebd2594d9464@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/57] terminal-parrot: use sri hash
+Date: Thu, 21 Sep 2023 11:33:17 +0000
+Message-ID: <256481.patch.c91d5e3df989@nixpkgs.nixlore.dev>
 In-Reply-To: <256481@nixpkgs.nixlore.dev>
 References: <256481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/ebd2594d9464d9520554db860eb0d421870dd769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/c91d5e3df9899740ded2332f3273d0a9c354a3f9
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/sampler/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/terminal-parrot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/sampler/default.nix b/pkgs/applications/misc/sampler/default.nix
-index bea22977097a..e5e090e7da4d 100644
---- a/pkgs/applications/misc/sampler/default.nix
-+++ b/pkgs/applications/misc/sampler/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub, fetchpatch, darwin, libiconv, alsa-lib, stdenv }:
-+{ lib, buildGoModule, fetchFromGitHub, fetchpatch, darwin, alsa-lib, stdenv }:
- 
- buildGoModule rec {
-   pname = "sampler";
-@@ -8,18 +8,18 @@ buildGoModule rec {
-     owner = "sqshq";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1lanighxhnn28dfzils7i55zgxbw2abd6y723mq7x9wg1aa2bd0z";
-+    hash = "sha256-H7QllAqPp35wHeJ405YSfPX3S4lH0/hdQ8Ja2OGLVtE=";
+diff --git a/pkgs/applications/misc/terminal-parrot/default.nix b/pkgs/applications/misc/terminal-parrot/default.nix
+index b44b4bd0a703..f0b4d20b1a76 100644
+--- a/pkgs/applications/misc/terminal-parrot/default.nix
++++ b/pkgs/applications/misc/terminal-parrot/default.nix
+@@ -8,10 +8,10 @@ buildGoModule rec {
+     owner = "jmhobbs";
+     repo = "terminal-parrot";
+     rev = version;
+-    sha256 = "1b4vr4s1zpkpf5kc1r2kdlp3hf88qp1f7h05g8kd62zf4sfbj722";
++    hash = "sha256-Qhy5nCbuC9MmegXA48LFCDk4Lm1T5MBmcXfeHzTJm6w=";
    };
  
-   patches = [
-     # fix build with go 1.17
-     (fetchpatch {
-       url = "https://github.com/sqshq/sampler/commit/97a4a0ebe396a780d62f50f112a99b27044e832b.patch";
--      sha256 = "1czns7jc85mzdf1mg874jimls8x32l35x3lysxfgfah7cvvwznbk";
-+      hash = "sha256-c9nP92YHKvdc156OXgYVoyNNa5TkoFeDa78WxOTR9rM=";
-     })
-   ];
- 
--  vendorSha256 = "02cfzqadpsk2vkzsp7ciji9wisjza0yp35pw42q44navhbzcb4ji";
-+  vendorHash = "sha256-UZLF/oJbWUKwIPyWcT1QX+rIU5SRnav/3GLq2xT+jgk=";
+-  vendorSha256 = "1qalnhhq3fmyzj0hkzc5gk9wbypr558mz3ik5msw7fid68k2i48c";
++  vendorHash = "sha256-DJEoJjItusN1LTOOX1Ep+frF03yF/QmB/L66gSG0VOE=";
  
    doCheck = false;
  
