@@ -1,32 +1,20 @@
-From: "Haseeb Majid" <hello@haseebmajid.dev>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/editors/vim/plugins/overrides.nix
-Date: Thu, 21 Sep 2023 21:58:10 +0000
-Message-ID: <256584.patch.bae2d623a9f5@nixpkgs.nixlore.dev>
-In-Reply-To: <256584@nixpkgs.nixlore.dev>
-References: <256584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] mastodon: 4.1.8 -> 4.1.9
+Date: Thu, 21 Sep 2023 22:06:29 +0000
+Message-ID: <256585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256584/commits/bae2d623a9f5b9f3d61eafe5d9e6aecac597a8ed
-X-GitHub-Login: hmajid2301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256585
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: figsoda <figsoda@pm.me>
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-23.05`, triggered by a label in #256495.
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index e04f470c3ffb..5ed23d110f5f 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -851,7 +851,7 @@ self: super: {
-   };
- 
-   nvim-navbuddy = super.nvim-navbuddy.overrideAttrs {
--    dependencies = with self; [ nvim-lspconfig nvim-navic  ];
-+    dependencies = with self; [ nui-nvim nvim-lspconfig nvim-navic ];
-   };
- 
-   vim-mediawiki-editor = super.vim-mediawiki-editor.overrideAttrs {
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256585
+base-commit: 43257a0d289e9f3fd5e3ad0dd022e911d9781a37
