@@ -1,42 +1,84 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iouyap: remove
-Date: Thu, 21 Sep 2023 08:51:52 +0000
-Message-ID: <256460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iouyap: remove
+Date: Thu, 21 Sep 2023 08:51:53 +0000
+Message-ID: <256460.patch.1644a804b7aa@nixpkgs.nixlore.dev>
+In-Reply-To: <256460@nixpkgs.nixlore.dev>
+References: <256460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256460/commits/1644a804b7aa07a941b2649413b1ec0ed36a9281
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[iouyap](https://github.com/GNS3/iouyap) has been deprecated, now unmaintained since Jun 24, 2020. It has been replaced by [uBridge](https://github.com/GNS3/ubridge).
-
-Since iouyap is not used in gns3 anymore and in nixpkgs, we can safely remove it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256460
-base-commit: 8ace65ff3d7696b7a03ea9583b39df27b3153984
+ pkgs/tools/networking/iouyap/default.nix | 32 ------------------------
+ pkgs/top-level/aliases.nix               |  1 +
+ pkgs/top-level/all-packages.nix          |  2 --
+ 3 files changed, 1 insertion(+), 34 deletions(-)
+ delete mode 100644 pkgs/tools/networking/iouyap/default.nix
+
+diff --git a/pkgs/tools/networking/iouyap/default.nix b/pkgs/tools/networking/iouyap/default.nix
+deleted file mode 100644
+index d2754469fade..000000000000
+--- a/pkgs/tools/networking/iouyap/default.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, bison, flex }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "iouyap";
+-  version = "0.97";
+-
+-  src = fetchFromGitHub {
+-    owner = "GNS3";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "028s9kx67b9x7gwzg0fhc6546diw4n0x4kk1xhl3v7hbsz3wdh6s";
+-  };
+-
+-  buildInputs = [ bison flex ];
+-
+-  # Workaround build failure on -fno-common toolchains like upstream
+-  # gcc-10. Otherwise build fails as:
+-  #   ld: netmap.o:(.bss+0x20): multiple definition of `sizecheck'; iouyap.o:(.bss+0x20): first defined here
+-  env.NIX_CFLAGS_COMPILE = "-fcommon";
+-
+-  installPhase = ''
+-    install -D -m555 iouyap $out/bin/iouyap;
+-  '';
+-
+-  meta = with lib; {
+-    description = "Bridge IOU to UDP, TAP and Ethernet";
+-    inherit (src.meta) homepage;
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ primeos ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 85c66e4bbbbf..9b69263ffa11 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -787,6 +787,7 @@ mapAliases ({
+   interfacer = throw "interfacer is deprecated and archived by upstream"; # Added 2022-04-05
+   inter-ui = inter; # Added 2021-03-27
+   iops = throw "iops was removed: upstream is gone"; # Added 2022-02-06
++  iouyap = throw "'iouyap' is deprecated and archived by upstream, use 'ubridge' instead"; # Added 2023-09-21
+   ipfs = kubo; # Added 2022-09-27
+   ipfs-migrator-all-fs-repo-migrations = kubo-migrator-all-fs-repo-migrations; # Added 2022-09-27
+   ipfs-migrator-unwrapped = kubo-migrator-unwrapped; # Added 2022-09-27
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3dabd1bcd623..13e61d0612bd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9417,8 +9417,6 @@ with pkgs;
+ 
+   ior = callPackage ../tools/system/ior { };
+ 
+-  iouyap = callPackage ../tools/networking/iouyap { };
+-
+   ioztat = callPackage ../tools/filesystems/ioztat { };
+ 
+   ip2location = callPackage ../tools/networking/ip2location { };
