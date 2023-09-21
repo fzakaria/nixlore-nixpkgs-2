@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-tado: 0.16.0 -> 0.17.2
-Date: Thu, 21 Sep 2023 06:42:34 +0000
-Message-ID: <251634.closed.1695278554@nixpkgs.nixlore.dev>
-In-Reply-To: <251634@nixpkgs.nixlore.dev>
-References: <251634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] microbin: add service
+Date: Thu, 21 Sep 2023 07:30:12 +0000
+Message-ID: <251996.r1637110504@nixpkgs.nixlore.dev>
+In-Reply-To: <251996@nixpkgs.nixlore.dev>
+References: <251996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251634
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251996#pullrequestreview-1637110504
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
++1 to the package and the systemd hardening.
+
+Is there a way to configure this module in a [RFC42](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) style, rather than introducing options for each configuration variable?
