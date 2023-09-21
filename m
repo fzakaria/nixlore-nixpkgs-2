@@ -1,26 +1,22 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/system-path: convert environment.systemPackages to an attrset
-Date: Thu, 21 Sep 2023 16:37:21 +0000
-Message-ID: <255086.c1729928687@nixpkgs.nixlore.dev>
+Date: Thu, 21 Sep 2023 16:47:27 +0000
+Message-ID: <255086.c1729947423@nixpkgs.nixlore.dev>
 In-Reply-To: <255086@nixpkgs.nixlore.dev>
 References: <255086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255086#issuecomment-1729928687
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255086#issuecomment-1729947423
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How would you go about overriding an existing package from systemPackages now? They don't have names that you can use to reference to them.
+> > Lists are pretty bad for overriding
 
-Depends how they are being added. If I'm adding to the list directly myself:
-```nix
-environment.systemPackages = [
-  (pkgs._7zz.override {enableUnfree = true;})
-];
-```
+This is a general observation in the context of a single option. If all modules that define the option provide their own mechanisms to customize it, that would be fine. (And with `systemPackages` they usually do, but this was meant to be a general observation.)
 
-If I'm using a module, then I hope that the module exposes a `.package` option where I can set such an overridden package.
+> Do you have any examples how they are bad for overriding, and how a set would be any better?
 
-Maybe we are talking about different things?
+As mentioned, with attrsets, the attribute is an unambiguous key that you can use to do a `lib.mkForce`.
+Lists also have keys - integers instead of strings - but these aren't unambiguous in a module system context, because of definition merging. If you have two modules that each contribute definitions to the option, the overriding module would need global knowledge about all modules to figure out the right key to override. Furthermore, the `listOf t` type has a merge operator that isn't commutative, so it would also couple to the order of `imports` and the import resolution algorithm (which currently performs strange reversals...)
