@@ -1,27 +1,30 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i3bar-river: init at 0.1.3
-Date: Thu, 21 Sep 2023 22:53:50 +0000
-Message-ID: <256425.rc1333673851@nixpkgs.nixlore.dev>
-In-Reply-To: <256425.patch.f84c8cce4d13@nixpkgs.nixlore.dev>
-References: <256425@nixpkgs.nixlore.dev> <256425.patch.f84c8cce4d13@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv3,opencv4: disable some unnecessary vendoring on Darwin
+Date: Thu, 21 Sep 2023 22:57:10 +0000
+Message-ID: <256444.rc1333675671@nixpkgs.nixlore.dev>
+In-Reply-To: <256444.patch.c32c0dd64a32@nixpkgs.nixlore.dev>
+References: <256444@nixpkgs.nixlore.dev> <256444.patch.c32c0dd64a32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256425#discussion_r1333673851
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256444#discussion_r1333675671
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/i3/i3bar-river/package.nix b/pkgs/by-name/i3/i3bar-river/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
+> diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+> @@ -424,6 +424,17 @@ stdenv.mkDerivation {
+>    ] ++ lib.optionals stdenv.isDarwin [
+>      "-DWITH_OPENCL=OFF"
+>      "-DWITH_LAPACK=OFF"
 > +
-> +  meta = with lib; {
-> +    description = "A port of i3bar for river";
-> +    homepage = "https://github.com/MaxVerevkin/i3bar-river";
-> +    license = licenses.gpl3Only;
-> +    mainProgram = "i3bar-river";
-> +    platforms = platforms.unix;
-> +  };
+> +    # Disable unnecessary vendoring that's enabled by default only for Darwin.
+> +    # Note that the opencvFlag feature flags listed above still take
+> +    # precedence, so we can safely list everything here.
+> +    "-DBUILD_ZLIB=ON"
 
-No maintainer?
+I'm confused. https://docs.opencv.org/4.x/db/d05/tutorial_config_reference.html, section
+
+> Options naming conventions
+
+Suggests `-DBUILD_XYZ=ON` _enables_ the "3rdparty library" (which is what opencv seem to call bundled libraries)
