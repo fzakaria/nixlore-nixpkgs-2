@@ -1,25 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] engage: 0.1.2 -> 0.1.3
-Date: Thu, 21 Sep 2023 13:58:55 +0000
-Message-ID: <254460.c1729643995@nixpkgs.nixlore.dev>
-In-Reply-To: <254460@nixpkgs.nixlore.dev>
-References: <254460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_21: install from distpack archive
+Date: Thu, 21 Sep 2023 22:29:20 +0000
+Message-ID: <254497.c1730406384@nixpkgs.nixlore.dev>
+In-Reply-To: <254497@nixpkgs.nixlore.dev>
+References: <254497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254460#issuecomment-1729643995
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254497#issuecomment-1730406384
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-254460-to-release-23.05 origin/release-23.05
-cd .worktree/backport-254460-to-release-23.05
-git checkout -b backport-254460-to-release-23.05
-ancref=$(git merge-base 7ec9d1f52dfc1bb04a8f73096aa64ce8e99ccc78 2c5f722cfc65ae5a57c896598f6b0137af35ff22)
-git cherry-pick -x $ancref..2c5f722cfc65ae5a57c896598f6b0137af35ff22
-```
+I'll revert this in https://github.com/NixOS/nixpkgs/pull/256588 for now.
