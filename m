@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] invidious: unstable-2023-08-25 -> unstable-2023-09-18
-Date: Thu, 21 Sep 2023 06:41:06 +0000
-Message-ID: <256443.c1728944837@nixpkgs.nixlore.dev>
-In-Reply-To: <256443@nixpkgs.nixlore.dev>
-References: <256443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc48: remove
+Date: Thu, 21 Sep 2023 06:41:53 +0000
+Message-ID: <256328.c1728945613@nixpkgs.nixlore.dev>
+In-Reply-To: <256328@nixpkgs.nixlore.dev>
+References: <256328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256443#issuecomment-1728944837
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256328#issuecomment-1728945613
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 256443` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- invidious
+Usually "NixOS" word is used, but de-facto the whole thing is released, as I see it.  For example, we have `nixpkgs-23.05-darwin` which is certainly far removed from NixOS.  I'm not sure if it's formalized somewhere.
