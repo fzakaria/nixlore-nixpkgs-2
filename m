@@ -1,38 +1,35 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/57] paperlike-go: use sri hash
-Date: Thu, 21 Sep 2023 11:33:38 +0000
-Message-ID: <256481.patch.ec0032fce1fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/57] docui: use sri hash
+Date: Thu, 21 Sep 2023 11:33:39 +0000
+Message-ID: <256481.patch.faf793b7289f@nixpkgs.nixlore.dev>
 In-Reply-To: <256481@nixpkgs.nixlore.dev>
 References: <256481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/ec0032fce1fc9c79a0246c0685f922f2322bd3e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/faf793b7289fe02f0e21e5779f21b1079843f70f
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/paperlike-go/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/docui/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/paperlike-go/default.nix b/pkgs/tools/misc/paperlike-go/default.nix
-index 0278fb1f791d..63390f427d40 100644
---- a/pkgs/tools/misc/paperlike-go/default.nix
-+++ b/pkgs/tools/misc/paperlike-go/default.nix
-@@ -11,12 +11,12 @@ buildGoModule {
-     owner = "leoluk";
-     repo = "paperlike-go";
-     rev = "bd658d88ea9a3b21e1b301b96253abab7cf56d79";
--    sha256 = "1h0n2n5w5pn3r08qf6hbmiib5m71br27y66ki9ajnaa890377qaj";
-+    hash = "sha256-UuFzBkhIKStVitMYf0Re4dSyYqwLGocRyMPewosVFsA=";
+diff --git a/pkgs/tools/misc/docui/default.nix b/pkgs/tools/misc/docui/default.nix
+index dd4dd26efa25..122bc20279ba 100644
+--- a/pkgs/tools/misc/docui/default.nix
++++ b/pkgs/tools/misc/docui/default.nix
+@@ -8,10 +8,10 @@ buildGoModule rec {
+     owner = "skanehira";
+     repo = "docui";
+     rev = version;
+-    sha256 = "0jya0wdp8scjmsr44krdbbb8q4gplf44gsng1nyn12a6ldqzayxl";
++    hash = "sha256-tHv1caNGiWC9Dc/qR4ij9xGM1lotT0KyrpJpdBsHyks=";
    };
  
--  subPackages = [ "cmd/paperlike-cli" ];
-+  vendorHash = "sha256-OfTeJd3VS/WoUpyPY7XfQZWLrvS+vqPPgeL2Hd0HtgI=";
+-  vendorSha256 = "1ggdczvv03lj0g6cq26vrk1rba6pk0805n85w9hkbjx9c4r3j577";
++  vendorHash = "sha256-5xQ5MmGpyzVh4gXZAhCY16iVw8zbCMzMA5IOsPdn7b0=";
  
--  vendorSha256 = "00mn0zfivxp2h77s7gmyyjp8p5a1vysn73wwaalgajymvljxxx1r";
-+  subPackages = [ "cmd/paperlike-cli" ];
- 
-   meta = {
-     description = "paperlike-go is a Linux Go library and CLI utility to control a Dasung Paperlike display via I2C DDC.";
+   meta = with lib; {
+     description = "TUI Client for Docker";
