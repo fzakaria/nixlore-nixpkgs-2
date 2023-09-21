@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libkiwix: 12.0.0 -> 12.1.1
-Date: Wed, 20 Sep 2023 14:12:57 +0000
-Message-ID: <246700.merged.1695219177@nixpkgs.nixlore.dev>
-In-Reply-To: <246700@nixpkgs.nixlore.dev>
-References: <246700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.faadelays: 0.0.7 -> 2023.8.0
+Date: Thu, 21 Sep 2023 00:15:02 +0000
+Message-ID: <246991.c1728582167@nixpkgs.nixlore.dev>
+In-Reply-To: <246991@nixpkgs.nixlore.dev>
+References: <246991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246700
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246991#issuecomment-1728582167
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f050244fd2cbc8707eb9b7af11feddfba9c32c1.
+Update is part of #251878.
