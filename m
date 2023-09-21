@@ -1,21 +1,27 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sysctl: Stop disabling yama by default
-Date: Thu, 21 Sep 2023 06:13:54 +0000
-Message-ID: <256159.c1728917110@nixpkgs.nixlore.dev>
-In-Reply-To: <256159@nixpkgs.nixlore.dev>
-References: <256159@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_soupault:_4.6.0_=E2=86=92_4.7.0?=
+Date: Thu, 21 Sep 2023 06:14:56 +0000
+Message-ID: <256151.rc1332522836@nixpkgs.nixlore.dev>
+In-Reply-To: <256151.patch.66630bd13571@nixpkgs.nixlore.dev>
+References: <256151@nixpkgs.nixlore.dev> <256151.patch.66630bd13571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256159#issuecomment-1728917110
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256151#discussion_r1332522836
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 to hardening improvements, but looks like this PR might benefit from discussion from those with context on "ptrace_scope"-by-default: cc @abbradar @edolstra @aneeshusa .
+> diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
+> @@ -9,35 +9,36 @@
+> [...]
+>  in
+>  ocamlPackages.buildDunePackage {
+>    inherit pname version;
+>  
+>    minimalOCamlVersion = "4.13";
+>  
+> -  duneVersion = "3";
+> +  flambdaSupport = true;
 
-As the PR notes in the release notes, this could be disruptive to debugging workflows.
-
-> This has been part of the hardened configuration, but many other distros ship this for quite some time (Ubuntu for about ten years), so I'd say it might make sense to enable this per default.
-
-Citation: https://wiki.ubuntu.com/Security/Features.
+This is dead code, right?
