@@ -1,27 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-navic: add nvim-lspconfig dependency
-Date: Thu, 21 Sep 2023 17:26:50 +0000
-Message-ID: <256277.rc1333392468@nixpkgs.nixlore.dev>
-In-Reply-To: <256277@nixpkgs.nixlore.dev>
-References: <256277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox-bin: cleanup, use autoPatchelfHook
+Date: Thu, 21 Sep 2023 17:29:27 +0000
+Message-ID: <256292.rc1333394995@nixpkgs.nixlore.dev>
+In-Reply-To: <256292.rc1333383195@nixpkgs.nixlore.dev>
+References: <256292@nixpkgs.nixlore.dev> <256292.rc1333383195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256277#discussion_r1333392468
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256292#discussion_r1333394995
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-> @@ -1167,7 +1167,7 @@ https://github.com/junegunn/vim-plug/,,
->  https://github.com/powerman/vim-plugin-AnsiEsc/,,
->  https://github.com/hasundue/vim-pluto/,HEAD,
->  https://github.com/sheerun/vim-polyglot/,,
-> -https://github.com/jakwings/vim-pony/,,
-> +https://github.com/jmcomets/vim-pony/,,
+> diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+> @@ -1,44 +1,12 @@
+> [...]
+> -, nss
+> -, pango
+> -, pipewire
+> +, libva
+>  , pciutils
+> -, heimdal
+> -, libpulseaudio
+> -, systemd
 
-That looks like a different plugin
-
-https://web.archive.org/web/20220914015233/https://github.com/jakwings/vim-pony
-
-Seems like 9bf526ee410377838431d5541e7c50572054dbc4 doesn't need the update to work, so maybe the updates can just be removed?
+They're either not required or propagated by one of the other inputs (mostly GTK). I think I've checked every use of dlopen in the Firefox code, and if anything is found to be missing, we can always add it.
