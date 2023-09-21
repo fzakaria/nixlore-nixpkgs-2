@@ -1,37 +1,21 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxd-unwrapped: 5.17 -> 5.18
-Date: Thu, 21 Sep 2023 13:12:25 +0000
-Message-ID: <256494.patch.70940eb40a44@nixpkgs.nixlore.dev>
-In-Reply-To: <256494@nixpkgs.nixlore.dev>
-References: <256494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/{sudo,-rs}: revert sudo-rs, make own module
+Date: Thu, 21 Sep 2023 13:19:17 +0000
+Message-ID: <256491.r1637815569@nixpkgs.nixlore.dev>
+In-Reply-To: <256491@nixpkgs.nixlore.dev>
+References: <256491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256494/commits/70940eb40a440c48267e809ac86d7e1c20aeebc2
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256491#pullrequestreview-1637815569
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/canonical/lxd/releases/tag/lxd-5.18
----
- pkgs/tools/admin/lxd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
-index 5e123ff6685b..cc5550395feb 100644
---- a/pkgs/tools/admin/lxd/default.nix
-+++ b/pkgs/tools/admin/lxd/default.nix
-@@ -18,11 +18,11 @@
- 
- buildGoModule rec {
-   pname = "lxd-unwrapped";
--  version = "5.17";
-+  version = "5.18";
- 
-   src = fetchurl {
-     url = "https://github.com/canonical/lxd/releases/download/lxd-${version}/lxd-${version}.tar.gz";
--    hash = "sha256-21pw8Q8UYjuxdaKzNXoTanxxyTNRXXbuerIZPIQK4yg=";
-+    hash = "sha256-4F4q+jnypE4I2/5D65UT3NRpdJertSRni8JvHkpTFVI=";
-   };
- 
-   vendorHash = null;
+I think this direction is a lot more productive than the "quick! merge it before it bitrots" approach that we saw in https://github.com/NixOS/nixpkgs/pull/253876, good.
+
+However, I'm wondering what happened to the manual changes: Comparing https://github.com/NixOS/nixpkgs/pull/256472/files#diff-3aa4af7420bc171f80cd8160cba96b688adbb702eb283f20e86cc4d2d81df42a with this, it looks like this PR may still have the (now wrong) updates to the nixos manual. But it's hard to tell because we're mixing revert and replacement here.
+
+So I'm wondering if it wouldn't make more sense to rebase this on https://github.com/NixOS/nixpkgs/pull/256472, if only to get a cleaner diff for review. But at the very least, this PR should probably also update the nixos manual.
