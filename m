@@ -1,54 +1,38 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] lib.fileset: Don't use ulimit for testing tracing
-Date: Wed, 20 Sep 2023 23:58:54 +0000
-Message-ID: <256417.patch.5b4e53a30074@nixpkgs.nixlore.dev>
-In-Reply-To: <256417@nixpkgs.nixlore.dev>
-References: <256417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lib: add cmakeOption and cmakeBool
+Date: Thu, 21 Sep 2023 00:03:09 +0000
+Message-ID: <256418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256417/commits/5b4e53a30074a98621681142b4698f7c45ebc716
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256418
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/fileset/tests.sh | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/lib/fileset/tests.sh b/lib/fileset/tests.sh
-index d1780af79e69..2dec97ab953d 100755
---- a/lib/fileset/tests.sh
-+++ b/lib/fileset/tests.sh
-@@ -689,18 +689,23 @@ rm -rf -- *
- # `(all files in directory)` should only be used if there's at least one file (otherwise it would be `(empty)`)
- # and this should be determined without doing a full search
- #
--# Create a 100 level deep path, which would cause a stack overflow with the below limit
--# if recursed into to figure out if the current directory is empty
--mkdir -p "b/$(seq -s/ 100)"
--# But that can be avoided by short-circuiting if the file a (here intentionally ordered before b) is checked first.
-+# a is intentionally ordered first here in order to allow triggering the short-circuit behavior
-+# We then check that b is not read
- # In a more realistic scenario, some directories might need to be recursed into,
- # but a file would be quickly found to trigger the short-circuit.
- touch a
--(
--    # Locally limit the stack to 100 * 1024 bytes, this would cause a stack overflow if the short-circuiting isn't implemented
--    ulimit -s 100
-+mkdir b
-+# We don't have lambda's in bash unfortunately,
-+# so we just define a function instead and then pass its name
-+# shellcheck disable=SC2317
-+run() {
-+    # This shouldn't read b/
-     expectTrace './.' "$work"' (all files in directory)'
--)
-+    # Remove all files immediately after, triggering delete_self events for all of them
-+    rmdir b
-+}
-+# Runs the function while checking that b isn't read
-+withFileMonitor run b
- rm -rf -- *
- 
- # Partially included directories trace entries as they are evaluated
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256418
+base-commit: 56c409f4a91e83b02f07fc5ba56f274bb4358485
