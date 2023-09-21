@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifcopenshell: 210410 -> 0.7.0a9
-Date: Sun, 17 Sep 2023 12:30:12 +0000
-Message-ID: <217656.c1722466689@nixpkgs.nixlore.dev>
-In-Reply-To: <217656@nixpkgs.nixlore.dev>
-References: <217656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teller: init at 1.5.6
+Date: Thu, 21 Sep 2023 07:00:52 +0000
+Message-ID: <217653.c1728968755@nixpkgs.nixlore.dev>
+In-Reply-To: <217653@nixpkgs.nixlore.dev>
+References: <217653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217656#issuecomment-1722466689
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217653#issuecomment-1728968755
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Looks like you wasn't the only person who wanted this package! I see https://github.com/NixOS/nixpkgs/pull/240185 has added teller and has been merged. Sorry no one got around to reviewing this.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2661
+I'll close this as obsolete.
