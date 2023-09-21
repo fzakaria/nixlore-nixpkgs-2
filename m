@@ -1,40 +1,37 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] mkl: use top-level cctools
-Date: Thu, 21 Sep 2023 22:34:46 +0000
-Message-ID: <256590.patch.fc2ddcec31ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] mongodb-{5_0,6_0}: use top-level cctools
+Date: Thu, 21 Sep 2023 22:34:47 +0000
+Message-ID: <256590.patch.19eb02072466@nixpkgs.nixlore.dev>
 In-Reply-To: <256590@nixpkgs.nixlore.dev>
 References: <256590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/fc2ddcec31ab274f13748c00f5495d8378830cfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/19eb02072466e5fe42802bde71ca56d86688914b
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/science/math/mkl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
-index 90e6c05da77d..607b6c89e40d 100644
---- a/pkgs/development/libraries/science/math/mkl/default.nix
-+++ b/pkgs/development/libraries/science/math/mkl/default.nix
-@@ -5,7 +5,7 @@
- , fetchurl
- , rpmextract
- , _7zz
--, darwin
-+, cctools
- , validatePkgConfig
- , enableStatic ? stdenv.hostPlatform.isStatic
- }:
-@@ -72,7 +72,7 @@ in stdenvNoCC.mkDerivation ({
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 711ebf991bae..08dc1ce19ff0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26154,14 +26154,12 @@ with pkgs;
+   mongodb-5_0 = callPackage ../servers/nosql/mongodb/5.0.nix {
+     sasl = cyrus_sasl;
+     boost = boost179.override { enableShared = false; };
+-    inherit (darwin) cctools;
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+   };
  
-   nativeBuildInputs = [ validatePkgConfig ] ++ (if stdenvNoCC.isDarwin
-     then
--      [ _7zz darwin.cctools ]
-+      [ _7zz cctools ]
-     else
-       [ rpmextract ]);
- 
+   mongodb-6_0 = darwin.apple_sdk_11_0.callPackage ../servers/nosql/mongodb/6.0.nix {
+     sasl = cyrus_sasl;
+     boost = boost178.override { enableShared = false; };
+-    inherit (darwin) cctools;
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+     stdenv = if stdenv.isDarwin then
+       darwin.apple_sdk_11_0.stdenv.override (old: {
