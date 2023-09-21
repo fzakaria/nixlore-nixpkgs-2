@@ -1,32 +1,17 @@
-From: "Thibault Gagnaux" <tgagnaux@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lemminx: disable flaky DocumentLifecycleParticipantTest
-Date: Thu, 21 Sep 2023 07:13:52 +0000
-Message-ID: <256447.patch.b50b8c68e3f4@nixpkgs.nixlore.dev>
-In-Reply-To: <256447@nixpkgs.nixlore.dev>
-References: <256447@nixpkgs.nixlore.dev>
+Subject: Re: replaceStdenv & pyhton & old gccStdenv & gcc10Stdenv
+Date: Thu, 21 Sep 2023 07:16:01 +0000
+Message-ID: <256433.c1728988952@nixpkgs.nixlore.dev>
+In-Reply-To: <256433@nixpkgs.nixlore.dev>
+References: <256433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256447/commits/b50b8c68e3f4323f54e5bc0e308dfdac7a1bd151
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256433#issuecomment-1728988952
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lemminx/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+The fact that the error is coming from the standard bootstrapping(`pkgs/stdenv/linux/default.nix`) means that it's replacing the version earlier than the custom stage
 
-diff --git a/pkgs/by-name/le/lemminx/package.nix b/pkgs/by-name/le/lemminx/package.nix
-index a8385f5cdb48..fe078ba84acf 100644
---- a/pkgs/by-name/le/lemminx/package.nix
-+++ b/pkgs/by-name/le/lemminx/package.nix
-@@ -55,7 +55,8 @@ maven.buildMavenPackage rec {
-     !XMLSchemaCompletionExtensionsTest,
-     !XMLSchemaDiagnosticsTest,
-     !MissingChildElementCodeActionTest,
--    !XSDValidationExternalResourcesTest"
-+    !XSDValidationExternalResourcesTest,
-+    !DocumentLifecycleParticipantTest"
-   ];
- 
-   installPhase = ''
+The `default-gcc-version = 10;` should be added here https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/custom/default.nix  so it's the last stage and does not cause bootstrapping changes , just add it above or below the stdenv override.
