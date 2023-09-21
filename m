@@ -1,15 +1,21 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_soupault:_4.6.0_=E2=86=92_4.7.0?=
-Date: Thu, 21 Sep 2023 05:40:26 +0000
-Message-ID: <256151.c1728887233@nixpkgs.nixlore.dev>
-In-Reply-To: <256151@nixpkgs.nixlore.dev>
-References: <256151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscontrol: 4.4.0 -> 4.4.1
+Date: Thu, 21 Sep 2023 05:47:59 +0000
+Message-ID: <256136.r1636948143@nixpkgs.nixlore.dev>
+In-Reply-To: <256136@nixpkgs.nixlore.dev>
+References: <256136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256151#issuecomment-1728887233
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256136#pullrequestreview-1636948143
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl you free for a review?
+Approved.
+
+LGTM.
+
+This PR builds, and I was able to use it to push my domains managed by dnscontrol. Code LGTM too.
+
+Reviewed-by: tomfitzhenry <tomfitzhenry@users.noreply.github.com>
