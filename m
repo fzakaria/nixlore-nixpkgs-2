@@ -1,19 +1,24 @@
-From: "RicArch97" <RicArch97@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: uwufetch: Aborts with buffer overflow
-Date: Thu, 21 Sep 2023 22:15:30 +0000
-Message-ID: <256531.c1730370765@nixpkgs.nixlore.dev>
-In-Reply-To: <256531@nixpkgs.nixlore.dev>
-References: <256531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-coreutils-noprefix: init at 0.0.20
+Date: Thu, 21 Sep 2023 22:16:38 +0000
+Message-ID: <256510.rc1333652261@nixpkgs.nixlore.dev>
+In-Reply-To: <256510.patch.544a62c5a52f@nixpkgs.nixlore.dev>
+References: <256510@nixpkgs.nixlore.dev> <256510.patch.544a62c5a52f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256531#issuecomment-1730370765
-X-GitHub-Login: RicArch97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256510#discussion_r1333652261
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds like an issue with the package, so in that case it's always a better idea to post an issue there.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7798,6 +7798,8 @@ with pkgs;
+>      inherit (darwin.apple_sdk.frameworks) Security;
+>    };
+>  
+> +  uutils-coreutils-noprefix = uutils-coreutils.override { prefix = ""; };
 
-And it looks like there already has one: https://github.com/TheDarkBug/uwufetch/issues/235
+Does `prefix = null` work?
 
-So it seems that a workaround for now is to use the `libfetch-rewrite` branch. You can create an overlay for the package and change the src to that.
+https://github.com/NixOS/nixpkgs/blob/05a907557826942cdf601c96d3dea0e8d4924491/pkgs/tools/misc/uutils-coreutils/default.nix#L39
