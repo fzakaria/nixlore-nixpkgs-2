@@ -1,89 +1,38 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "ctem" <ctem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] vpcs: refactor
-Date: Thu, 21 Sep 2023 08:49:02 +0000
-Message-ID: <256458.patch.058b5e4f2054@nixpkgs.nixlore.dev>
-In-Reply-To: <256458@nixpkgs.nixlore.dev>
-References: <256458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ardour: 7.4 -> 7.5
+Date: Thu, 21 Sep 2023 08:49:46 +0000
+Message-ID: <256459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256458/commits/058b5e4f2054307e60a8306685aaa4376f8154d3
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256459
+X-GitHub-Login: ctem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/vpcs/default.nix           | 43 +++++++++++--------
- 1 file changed, 26 insertions(+), 17 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/virtualization/vpcs/default.nix b/pkgs/applications/virtualization/vpcs/default.nix
-index be3e8002d934..c1bce1f9bc7f 100644
---- a/pkgs/applications/virtualization/vpcs/default.nix
-+++ b/pkgs/applications/virtualization/vpcs/default.nix
-@@ -1,29 +1,38 @@
--{ lib, stdenv, fetchFromGitHub, testers, vpcs }:
--
--stdenv.mkDerivation rec {
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, testers
-+, vpcs
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "vpcs";
-   version = "0.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "GNS3";
--    repo = pname;
--    rev = "v${version}";
-+    repo = "vpcs";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-OKi4sC4fmKtkJkkpHZ6OfeIDaBafVrJXGXh1R6gLPFY=";
-   };
- 
--  postPatch = ''
--    substituteInPlace src/Makefile.osx \
--      --replace "gcc" "${stdenv.cc.targetPrefix}cc"
--  '';
-+  sourceRoot = "${finalAttrs.src.name}/src";
- 
--  buildPhase = ''(
--    cd src
--    ./mk.sh ${stdenv.buildPlatform.linuxArch}
--  )'';
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    MKOPT="CC=${stdenv.cc.targetPrefix}cc" ./mk.sh ${stdenv.buildPlatform.linuxArch}
-+
-+    runHook postBuild
-+  '';
- 
-   installPhase = ''
--    install -D -m555 src/vpcs $out/bin/vpcs;
--    install -D -m444 man/vpcs.1 $out/share/man/man1/vpcs.1;
-+    runHook preInstall
-+
-+    install -D -m555 vpcs $out/bin/vpcs
-+    install -D -m444 ../man/vpcs.1 $out/share/man/man1/vpcs.1
-+
-+    runHook postInstall
-   '';
- 
-   enableParallelBuilding = true;
-@@ -42,10 +51,10 @@ stdenv.mkDerivation rec {
-       ping/traceroute them, or ping/traceroute the other hosts/routers from the
-       VPCS when you study the Cisco routers in the dynamips.
-     '';
--    inherit (src.meta) homepage;
-+    inherit (finalAttrs.src.meta) homepage;
-     license = licenses.bsd2;
-     platforms = platforms.linux ++ platforms.darwin;
-     mainProgram = "vpcs";
-     maintainers = with maintainers; [ anthonyroussel ];
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256459
+base-commit: 8ace65ff3d7696b7a03ea9583b39df27b3153984
