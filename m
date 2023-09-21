@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.chart-studio: 5.16.1 -> 5.17.0
-Date: Thu, 21 Sep 2023 17:26:23 +0000
-Message-ID: <256542.patch.6fa3318bf1f1@nixpkgs.nixlore.dev>
-In-Reply-To: <256542@nixpkgs.nixlore.dev>
-References: <256542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-navic: add nvim-lspconfig dependency
+Date: Thu, 21 Sep 2023 17:26:50 +0000
+Message-ID: <256277.rc1333392468@nixpkgs.nixlore.dev>
+In-Reply-To: <256277@nixpkgs.nixlore.dev>
+References: <256277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256542/commits/6fa3318bf1f1c7b1c63b5abe476edf6330d3af0d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256277#discussion_r1333392468
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/chart-studio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+> @@ -1167,7 +1167,7 @@ https://github.com/junegunn/vim-plug/,,
+>  https://github.com/powerman/vim-plugin-AnsiEsc/,,
+>  https://github.com/hasundue/vim-pluto/,HEAD,
+>  https://github.com/sheerun/vim-polyglot/,,
+> -https://github.com/jakwings/vim-pony/,,
+> +https://github.com/jmcomets/vim-pony/,,
 
-diff --git a/pkgs/development/python-modules/chart-studio/default.nix b/pkgs/development/python-modules/chart-studio/default.nix
-index 1632d41fee67..5f8117c6e586 100644
---- a/pkgs/development/python-modules/chart-studio/default.nix
-+++ b/pkgs/development/python-modules/chart-studio/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "chart-studio";
--  version = "5.16.1";
-+  version = "5.17.0";
- 
-   # chart-studio was split from plotly
-   src = fetchFromGitHub {
-     owner = "plotly";
-     repo = "plotly.py";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-R94fmkz9cydOHKQbXMBR47OCdHHsR25uGiGszcr7AQQ=";
-+    hash = "sha256-Vaa/MgauSoSpzNtRVXq3fQSVqMYzLTqDtIbiHBgrXQY=";
-   };
- 
-   sourceRoot = "${src.name}/packages/python/chart-studio";
+That looks like a different plugin
+
+https://web.archive.org/web/20220914015233/https://github.com/jakwings/vim-pony
+
+Seems like 9bf526ee410377838431d5541e7c50572054dbc4 doesn't need the update to work, so maybe the updates can just be removed?
