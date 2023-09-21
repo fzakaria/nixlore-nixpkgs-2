@@ -1,15 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: Make configurePlatforms control env vars instead
-Date: Thu, 21 Sep 2023 04:34:26 +0000
-Message-ID: <240637.closed.1695270866@nixpkgs.nixlore.dev>
-In-Reply-To: <240637@nixpkgs.nixlore.dev>
-References: <240637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/networkmanager: default firewallBackend to nftables, remove firewallBackend
+Date: Thu, 21 Sep 2023 10:38:19 +0000
+Message-ID: <240918.rc1332852414@nixpkgs.nixlore.dev>
+In-Reply-To: <240918.patch.7fd7b57ddc11@nixpkgs.nixlore.dev>
+References: <240918@nixpkgs.nixlore.dev> <240918.patch.7fd7b57ddc11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240637
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240918#discussion_r1332852414
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -217,6 +217,7 @@
+>    order, or relying on `mkBefore` and `mkAfter`, but may impact users calling
+>    `mkOrder n` with n ≤ 400.
+>  
+> +- `networking.networkmanager.firewallBackend` was removed as nixos is now using iptables-nftables-compat even when using iptables, therefore Networkmanager now uses the nftables backend unchangably.
+
+```suggestion
+- `networking.networkmanager.firewallBackend` was removed as nixos is now using iptables-nftables-compat even when using iptables, therefore Networkmanager now uses the nftables backend unconditionally.
+```
