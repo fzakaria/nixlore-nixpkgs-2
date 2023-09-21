@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] symbolicator: 23.9.0 -> 23.9.1
-Date: Thu, 21 Sep 2023 03:23:09 +0000
-Message-ID: <256431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] symbolicator: 23.9.0 -> 23.9.1
+Date: Thu, 21 Sep 2023 03:23:10 +0000
+Message-ID: <256431.patch.3e811005e061@nixpkgs.nixlore.dev>
+In-Reply-To: <256431@nixpkgs.nixlore.dev>
+References: <256431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256431/commits/3e811005e06193d6843cb794bfaca0f862f48c1f
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,122 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/getsentry/symbolicator/compare/23.9.0...23.9.1
 
 Changelog: https://github.com/getsentry/symbolicator/blob/23.9.1/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256431
-base-commit: 0a36180095e482d6a4ebd0bebf91118b7ba1b1d9
+ pkgs/by-name/sy/symbolicator/Cargo.lock  | 20 ++++++++++----------
+ pkgs/by-name/sy/symbolicator/package.nix |  4 ++--
+ 2 files changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/sy/symbolicator/Cargo.lock b/pkgs/by-name/sy/symbolicator/Cargo.lock
+index 4a0cb402dfd6..25fa9ef7959e 100644
+--- a/pkgs/by-name/sy/symbolicator/Cargo.lock
++++ b/pkgs/by-name/sy/symbolicator/Cargo.lock
+@@ -3044,7 +3044,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "process-event"
+-version = "23.9.0"
++version = "23.9.1"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -4314,7 +4314,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "symbolicator"
+-version = "23.9.0"
++version = "23.9.1"
+ dependencies = [
+  "anyhow",
+  "axum",
+@@ -4350,7 +4350,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "symbolicator-crash"
+-version = "23.9.0"
++version = "23.9.1"
+ dependencies = [
+  "bindgen",
+  "cmake",
+@@ -4358,7 +4358,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "symbolicator-service"
+-version = "23.9.0"
++version = "23.9.1"
+ dependencies = [
+  "anyhow",
+  "apple-crash-report-parser",
+@@ -4415,7 +4415,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "symbolicator-sources"
+-version = "23.9.0"
++version = "23.9.1"
+ dependencies = [
+  "anyhow",
+  "aws-types",
+@@ -4430,7 +4430,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "symbolicator-stress"
+-version = "23.9.0"
++version = "23.9.1"
+ dependencies = [
+  "anyhow",
+  "axum",
+@@ -4450,7 +4450,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "symbolicator-test"
+-version = "23.9.0"
++version = "23.9.1"
+ dependencies = [
+  "axum",
+  "humantime",
+@@ -4468,7 +4468,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "symbolicli"
+-version = "23.9.0"
++version = "23.9.1"
+ dependencies = [
+  "anyhow",
+  "clap",
+@@ -4491,7 +4491,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "symsorter"
+-version = "23.9.0"
++version = "23.9.1"
+ dependencies = [
+  "anyhow",
+  "chrono",
+@@ -5239,7 +5239,7 @@ checksum = "ca6ad05a4870b2bf5fe995117d3728437bd27d7cd5f06f13c17443ef369775a1"
+ 
+ [[package]]
+ name = "wasm-split"
+-version = "23.9.0"
++version = "23.9.1"
+ dependencies = [
+  "anyhow",
+  "clap",
+diff --git a/pkgs/by-name/sy/symbolicator/package.nix b/pkgs/by-name/sy/symbolicator/package.nix
+index a7ac6aacc495..15114ccff239 100644
+--- a/pkgs/by-name/sy/symbolicator/package.nix
++++ b/pkgs/by-name/sy/symbolicator/package.nix
+@@ -11,13 +11,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "symbolicator";
+-  version = "23.9.0";
++  version = "23.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "getsentry";
+     repo = "symbolicator";
+     rev = version;
+-    hash = "sha256-odlxslhSsalWbgouzq/1Gyn/5hekoW0dtgshz1vxsg8=";
++    hash = "sha256-QsU9hxBF7Te3vO6in/nWn6hYbovI1jOWYXB6PcqWGTA=";
+     fetchSubmodules = true;
+   };
+ 
