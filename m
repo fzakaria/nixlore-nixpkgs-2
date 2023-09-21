@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headscale: fix reacting to SIGTERM
-Date: Thu, 21 Sep 2023 20:47:42 +0000
-Message-ID: <254934.c1730277830@nixpkgs.nixlore.dev>
-In-Reply-To: <254934@nixpkgs.nixlore.dev>
-References: <254934@nixpkgs.nixlore.dev>
+Subject: Re: `rocm-llvm-llvm` build failure on x86_64-linux as of `7a65d13e`
+Date: Thu, 21 Sep 2023 21:43:31 +0000
+Message-ID: <254646.c1730341393@nixpkgs.nixlore.dev>
+In-Reply-To: <254646@nixpkgs.nixlore.dev>
+References: <254646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254934#issuecomment-1730277830
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254646#issuecomment-1730341393
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Itd probably be best to fetchPatch the merged commit or wait for the next release if thats set to happen swiftly
+builds fine for me on master as of 42efd8d7124b00e50aa7aafa6925118ce3afc74e
