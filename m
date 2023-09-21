@@ -1,35 +1,38 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/57] pg_flame: use sri hash
-Date: Thu, 21 Sep 2023 11:33:37 +0000
-Message-ID: <256481.patch.02b56bdaaee9@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/57] paperlike-go: use sri hash
+Date: Thu, 21 Sep 2023 11:33:38 +0000
+Message-ID: <256481.patch.ec0032fce1fc@nixpkgs.nixlore.dev>
 In-Reply-To: <256481@nixpkgs.nixlore.dev>
 References: <256481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/02b56bdaaee9be5482a6920e16d107048a50365f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/ec0032fce1fc9c79a0246c0685f922f2322bd3e6
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/pg_flame/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/paperlike-go/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/pg_flame/default.nix b/pkgs/tools/misc/pg_flame/default.nix
-index ca58e2a65700..f35706bfc674 100644
---- a/pkgs/tools/misc/pg_flame/default.nix
-+++ b/pkgs/tools/misc/pg_flame/default.nix
-@@ -8,10 +8,10 @@ buildGoModule rec {
-     owner = "mgartner";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1a03vxqnga83mhjp7pkl0klhkyfaby7ncbwm45xbl8c7s6zwhnw2";
-+    hash = "sha256-glvIv9GHIbp6IZUvZo9fyvkJ6QR03nMlrAOpZ3HfA6g=";
+diff --git a/pkgs/tools/misc/paperlike-go/default.nix b/pkgs/tools/misc/paperlike-go/default.nix
+index 0278fb1f791d..63390f427d40 100644
+--- a/pkgs/tools/misc/paperlike-go/default.nix
++++ b/pkgs/tools/misc/paperlike-go/default.nix
+@@ -11,12 +11,12 @@ buildGoModule {
+     owner = "leoluk";
+     repo = "paperlike-go";
+     rev = "bd658d88ea9a3b21e1b301b96253abab7cf56d79";
+-    sha256 = "1h0n2n5w5pn3r08qf6hbmiib5m71br27y66ki9ajnaa890377qaj";
++    hash = "sha256-UuFzBkhIKStVitMYf0Re4dSyYqwLGocRyMPewosVFsA=";
    };
  
--  vendorSha256 = "1rkx20winh66y2m7i7q13jpr83044i2d1pfd5p5l5kkpsix5mra5";
-+  vendorHash = "sha256-ReVaetR3zkLLLc3d0EQkBAyUrxwBn3iq8MZAGzkQfeY=";
+-  subPackages = [ "cmd/paperlike-cli" ];
++  vendorHash = "sha256-OfTeJd3VS/WoUpyPY7XfQZWLrvS+vqPPgeL2Hd0HtgI=";
  
-   meta = with lib; {
-     description = "Flamegraph generator for Postgres EXPLAIN ANALYZE output";
+-  vendorSha256 = "00mn0zfivxp2h77s7gmyyjp8p5a1vysn73wwaalgajymvljxxx1r";
++  subPackages = [ "cmd/paperlike-cli" ];
+ 
+   meta = {
+     description = "paperlike-go is a Linux Go library and CLI utility to control a Dasung Paperlike display via I2C DDC.";
