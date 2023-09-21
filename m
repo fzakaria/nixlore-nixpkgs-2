@@ -1,40 +1,69 @@
-From: "ktrinh-anduril" <ktrinh-anduril@users.noreply.github.com>
+From: "ktrinh" <ktrinh@anduril.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uboot: added more installed tools
-Date: Thu, 21 Sep 2023 04:06:03 +0000
-Message-ID: <256434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uboot: add more installed tools
+Date: Thu, 21 Sep 2023 04:06:04 +0000
+Message-ID: <256434.patch.857511ced148@nixpkgs.nixlore.dev>
+In-Reply-To: <256434@nixpkgs.nixlore.dev>
+References: <256434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256434/commits/857511ced14800f488e69e25ef479e3c6bb9c9d1
 X-GitHub-Login: ktrinh-anduril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added more tools to be installed to $out as part of `ubootTools`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256434
-base-commit: 670182de729294664672addedf6ecef2095037c5
+ pkgs/misc/uboot/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index 9ac761601270..0ae376ab2046 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -2,6 +2,8 @@
+ , lib
+ , bc
+ , bison
++, coreutils-full
++, netcat
+ , dtc
+ , fetchFromGitHub
+ , fetchpatch
+@@ -10,6 +12,7 @@
+ , gnutls
+ , installShellFiles
+ , libuuid
++, makeWrapper
+ , meson-tools
+ , ncurses
+ , openssl
+@@ -64,6 +67,7 @@ let
+       flex
+       installShellFiles
+       openssl
++      makeWrapper # to wrap tools scripts
+       (buildPackages.python3.withPackages (p: [
+         p.libfdt
+         p.setuptools # for pkg_resources
+@@ -139,6 +143,9 @@ in {
+ 
+     postInstall = ''
+       installManPage doc/*.1
++
++      wrapProgram $out/bin/netconsole --prefix PATH : ${lib.makeBinPath [ coreutils-full netcat ]}
++      wrapProgram $out/bin/jtagconsole --prefix PATH : ${lib.makeBinPath [ coreutils-full netcat ]}
+     '';
+     filesToInstall = [
+       "tools/dumpimage"
+@@ -146,6 +153,11 @@ in {
+       "tools/kwboot"
+       "tools/mkenvimage"
+       "tools/mkimage"
++      "tools/mkeficapsule"
++      "tools/fit_check_sign"
++      "tools/fdt_add_pubkey"
++      "tools/netconsole"
++      "tools/jtagconsole"
+     ];
+   };
+ 
