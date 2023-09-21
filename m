@@ -1,40 +1,115 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] autoPatchelfHook: add `patchelfFlags` option
-Date: Thu, 21 Sep 2023 15:52:35 +0000
-Message-ID: <256525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] autoPatchelfHook: add `patchelfFlags` option
+Date: Thu, 21 Sep 2023 15:52:36 +0000
+Message-ID: <256525.patch.10cb2bd443b6@nixpkgs.nixlore.dev>
+In-Reply-To: <256525@nixpkgs.nixlore.dev>
+References: <256525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256525/commits/10cb2bd443b6ef50a1b9c5f5ef1e6db7d93cde62
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This may be useful to enable things like https://github.com/NixOS/patchelf/pull/521 on a per-package basis.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This may be useful. Eventually. Maybe.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256525
-base-commit: c3c657409a16395db3184938d3ee102036c4b959
+ .../setup-hooks/auto-patchelf.py              | 20 +++++++++++++------
+ .../setup-hooks/auto-patchelf.sh              |  4 +++-
+ 2 files changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.py b/pkgs/build-support/setup-hooks/auto-patchelf.py
+index 965384b876fc..261f55854808 100644
+--- a/pkgs/build-support/setup-hooks/auto-patchelf.py
++++ b/pkgs/build-support/setup-hooks/auto-patchelf.py
+@@ -174,7 +174,7 @@ class Dependency:
+     found: bool = False     # Whether it was found somewhere
+ 
+ 
+-def auto_patchelf_file(path: Path, runtime_deps: list[Path], append_rpaths: List[Path] = []) -> list[Dependency]:
++def auto_patchelf_file(path: Path, runtime_deps: list[Path], append_rpaths: List[Path] = [], extra_args: List[str] = []) -> list[Dependency]:
+     try:
+         with open_elf(path) as elf:
+ 
+@@ -213,7 +213,7 @@ def auto_patchelf_file(path: Path, runtime_deps: list[Path], append_rpaths: List
+     if file_is_dynamic_executable:
+         print("setting interpreter of", path)
+         subprocess.run(
+-                ["patchelf", "--set-interpreter", interpreter_path.as_posix(), path.as_posix()],
++                ["patchelf", "--set-interpreter", interpreter_path.as_posix(), path.as_posix()] + extra_args,
+                 check=True)
+         rpath += runtime_deps
+ 
+@@ -250,7 +250,7 @@ def auto_patchelf_file(path: Path, runtime_deps: list[Path], append_rpaths: List
+     if rpath:
+         print("setting RPATH to:", rpath_str)
+         subprocess.run(
+-                ["patchelf", "--set-rpath", rpath_str, path.as_posix()],
++                ["patchelf", "--set-rpath", rpath_str, path.as_posix()] + extra_args,
+                 check=True)
+ 
+     return dependencies
+@@ -262,7 +262,8 @@ def auto_patchelf(
+         runtime_deps: List[Path],
+         recursive: bool = True,
+         ignore_missing: List[str] = [],
+-        append_rpaths: List[Path] = []) -> None:
++        append_rpaths: List[Path] = [],
++        extra_args: List[str] = []) -> None:
+ 
+     if not paths_to_patch:
+         sys.exit("No paths to patch, stopping.")
+@@ -275,7 +276,7 @@ def auto_patchelf(
+     dependencies = []
+     for path in chain.from_iterable(glob(p, '*', recursive) for p in paths_to_patch):
+         if not path.is_symlink() and path.is_file():
+-            dependencies += auto_patchelf_file(path, runtime_deps, append_rpaths)
++            dependencies += auto_patchelf_file(path, runtime_deps, append_rpaths, extra_args)
+ 
+     missing = [dep for dep in dependencies if not dep.found]
+ 
+@@ -333,6 +334,12 @@ def main() -> None:
+         type=Path,
+         help="Paths to append to all runtime paths unconditionally",
+     )
++    parser.add_argument(
++        "--extra-args",
++        nargs="*",
++        type=str,
++        help="Extra arguments to pass to patchelf"
++    )
+ 
+     print("automatically fixing dependencies for ELF files")
+     args = parser.parse_args()
+@@ -344,7 +351,8 @@ def main() -> None:
+         args.runtime_dependencies,
+         args.recursive,
+         args.ignore_missing,
+-        append_rpaths=args.append_rpaths)
++        append_rpaths=args.append_rpaths,
++        extra_args=args.extra_args)
+ 
+ 
+ interpreter_path: Path  = None # type: ignore
+diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+index 0625565606f3..371389df427b 100644
+--- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
++++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+@@ -63,6 +63,7 @@ autoPatchelf() {
+ 
+     local appendRunpathsArray=($appendRunpaths)
+     local runtimeDependenciesArray=($runtimeDependencies)
++    local patchelfFlagsArray=($patchelfFlags)
+     @pythonInterpreter@ @autoPatchelfScript@                            \
+         ${norecurse:+--no-recurse}                                      \
+         --ignore-missing "${ignoreMissingDepsArray[@]}"                 \
+@@ -70,7 +71,8 @@ autoPatchelf() {
+         --libs "${autoPatchelfLibs[@]}"                                 \
+                "${extraAutoPatchelfLibs[@]}"                            \
+         --runtime-dependencies "${runtimeDependenciesArray[@]/%//lib}"  \
+-        --append-rpaths "${appendRunpathsArray[@]}"
++        --append-rpaths "${appendRunpathsArray[@]}"                     \
++        --extra-args "${patchelfFlagsArray[@]}"
+ }
+ 
+ # XXX: This should ultimately use fixupOutputHooks but we currently don't have
