@@ -1,17 +1,17 @@
-From: "ErrorNoInternet" <ErrorNoInternet@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: AstrillVPN
-Date: Wed, 20 Sep 2023 15:26:55 +0000
-Message-ID: <247071.c1727952871@nixpkgs.nixlore.dev>
-In-Reply-To: <247071@nixpkgs.nixlore.dev>
-References: <247071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] standardnotes: 3.173.4 -> 3.173.20, stop using nixpkgs electron
+Date: Thu, 21 Sep 2023 07:24:30 +0000
+Message-ID: <247061.c1729002240@nixpkgs.nixlore.dev>
+In-Reply-To: <247061@nixpkgs.nixlore.dev>
+References: <247061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247071#issuecomment-1727952871
-X-GitHub-Login: ErrorNoInternet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247061#issuecomment-1729002240
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran strace on the binary and found the `--noasproxycheck` flag, which allowed me to at least get past that error and log in. I haven't been able to connect yet, I'll update with more info later.
+https://github.com/NixOS/nixpkgs/pull/241831 showed some benefits from using the nixpkgs's electron, rather than standardnotes's. Is it worth investigating why standardnotes with nixpkgs's electron has this issue, or filing upstream somewhere? cc @squalus 
 
-Update 1: It seems like `asproxy` needs to be owned by root and have the setuid bit (`chmod u+s asproxy`), since asproxy is the one calling iptables (at least for OpenWeb). Haven't been able to reach the internet yet, but it connects without errors that I can see.
+FWIW, https://github.com/NixOS/nixpkgs/pull/245140 has since updated the package from 3.166.9 to 3.167.2.
