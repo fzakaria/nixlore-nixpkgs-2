@@ -1,37 +1,38 @@
-From: "Azat Bahawi" <azat@bahawi.net>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] grc: add support for absolute store paths
-Date: Thu, 21 Sep 2023 21:45:56 +0000
-Message-ID: <256581.patch.028231c095f7@nixpkgs.nixlore.dev>
-In-Reply-To: <256581@nixpkgs.nixlore.dev>
-References: <256581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: fix update script
+Date: Thu, 21 Sep 2023 21:47:53 +0000
+Message-ID: <256582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256581/commits/028231c095f796e6c5960f40ca441d232318bbea
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256582
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add support for absolute paths from Nix store. This will allow grc to
-apply configs to direct execution of
-`/nix/store/*-package-1.0.0/bin/hello` paths and not just PATH
-expansion.
----
- pkgs/tools/misc/grc/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/grc/default.nix b/pkgs/tools/misc/grc/default.nix
-index 9ce006500956..19e926c5caf6 100644
---- a/pkgs/tools/misc/grc/default.nix
-+++ b/pkgs/tools/misc/grc/default.nix
-@@ -21,6 +21,10 @@ buildPythonApplication rec {
-       substituteInPlace $f \
-         --replace /usr/local/ $out/
-     done
-+
-+    # Support for absolute store paths.
-+    substituteInPlace grc.conf \
-+      --replace "^([/\w\.]+\/)" "^([/\w\.\-]+\/)"
-   '';
- 
-   nativeBuildInputs = [ installShellFiles ];
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256582
+base-commit: 42efd8d7124b00e50aa7aafa6925118ce3afc74e
