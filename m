@@ -1,70 +1,44 @@
-From: "Cyril Cohen" <cohen@crans.org>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adding vscoq language server
-Date: Thu, 21 Sep 2023 15:26:00 +0000
-Message-ID: <256515.patch.bca341baba58@nixpkgs.nixlore.dev>
-In-Reply-To: <256515@nixpkgs.nixlore.dev>
-References: <256515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] harlequin: init at v1.0.1
+Date: Thu, 21 Sep 2023 15:27:36 +0000
+Message-ID: <256516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256515/commits/bca341baba58f8cb1e1bb55a722a7025c01b83f5
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256516
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscoq-language-server/default.nix         | 32 +++++++++++++++++++
- pkgs/top-level/coq-packages.nix               |  1 +
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/coq-modules/vscoq-language-server/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/coq-modules/vscoq-language-server/default.nix b/pkgs/development/coq-modules/vscoq-language-server/default.nix
-new file mode 100644
-index 000000000000..e70094b994eb
---- /dev/null
-+++ b/pkgs/development/coq-modules/vscoq-language-server/default.nix
-@@ -0,0 +1,32 @@
-+{ metaFetch, mkCoqDerivation, coq, lib, glib, gnome, wrapGAppsHook,
-+  version ? null }:
-+
-+let ocamlPackages = coq.ocamlPackages;
-+    defaultVersion = lib.switch coq.coq-version [
-+      { case = "8.18"; out = "2.0.3+coq8.18"; }
-+    ] null;
-+    location = { domain = "github.com"; owner = "coq-community"; repo = "vscoq"; };
-+    fetch = metaFetch ({
-+      release."2.0.3+coq8.18".sha256 = "sha256-VXhHCP6Ni5/OcsgoI1EbJfYCpXzwkuR8kbbKrl6dfjU=";
-+      release."2.0.3+coq8.18".rev = "v2.0.3+coq8.18";
-+      inherit location; });
-+    fetched = fetch (if version != null then version else defaultVersion);
-+in
-+ocamlPackages.buildDunePackage {
-+  pname = "vscoq-language-server";
-+  inherit (fetched) version;
-+  src = "${fetched.src}/language-server";
-+  buildInputs =
-+    [ coq glib gnome.adwaita-icon-theme wrapGAppsHook ] ++
-+    (with ocamlPackages; [ findlib
-+      lablgtk3-sourceview3 yojson zarith ppx_inline_test
-+      ppx_assert ppx_sexp_conv ppx_deriving ppx_import sexplib
-+      ppx_yojson_conv lsp sel ]);
-+
-+  meta = with lib; {
-+    description = "Language server for the vscoq vscode/codium extension";
-+    homepage = "https://github.com/coq-community/vscoq";
-+    maintainers = with maintainers; [ cohencyril ];
-+    license = licenses.mit;
-+  } // optionalAttrs (fetched.broken or false) { coqFilter = true; broken = true; };
-+}
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index fed85970d9bb..4a79bee73fdf 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -125,6 +125,7 @@ let
-       vcfloat = callPackage ../development/coq-modules/vcfloat {};
-       Velisarios = callPackage ../development/coq-modules/Velisarios {};
-       Verdi = callPackage ../development/coq-modules/Verdi {};
-+      vscoq-language-server = callPackage ../development/coq-modules/vscoq-language-server {};
-       VST = callPackage ../development/coq-modules/VST ((lib.optionalAttrs
-         (lib.versionAtLeast self.coq.version "8.14") {
-           compcert = self.compcert.override {
+Adds the TUI DuckDB IDE "harlequin", see https://harlequin.sh/
+
+This is a Python program which builds with Poetry, and some additional necessary overrides have been added for poetry2nix, but also [merged upstream](https://github.com/nix-community/poetry2nix/pull/1319) so that a future sync won't break things here.
+
+Feedback in the meantime is welcome.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256516
+base-commit: 948c4d7de20fe8d8386c6c0bf94844f351fbad0b
