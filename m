@@ -1,12 +1,12 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] lp_solve: use top-level cctools
-Date: Thu, 21 Sep 2023 22:34:40 +0000
-Message-ID: <256590.patch.4fb7db07700c@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] macdylibbundler: use top-level cctools
+Date: Thu, 21 Sep 2023 22:34:41 +0000
+Message-ID: <256590.patch.2520e95da03e@nixpkgs.nixlore.dev>
 In-Reply-To: <256590@nixpkgs.nixlore.dev>
 References: <256590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/4fb7db07700c420e6bdbbdc5935f5879d2c64e5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/2520e95da03e911729a497d06e1ab06072f10f58
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cc00dbed87f2..3d5ea8bdbe6c 100644
+index 3d5ea8bdbe6c..1c88f8825004 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7994,7 +7994,7 @@ with pkgs;
-   lpd8editor = libsForQt5.callPackage ../applications/audio/lpd8editor {};
+@@ -32585,7 +32585,7 @@ with pkgs;
  
-   lp_solve = callPackage ../applications/science/math/lp_solve {
--    inherit (darwin) cctools autoSignDarwinBinariesHook;
-+    inherit (darwin) autoSignDarwinBinariesHook;
-   };
+   mac = callPackage ../development/libraries/mac { };
  
-   fabric-installer = callPackage ../tools/games/minecraft/fabric-installer { };
+-  macdylibbundler = callPackage ../development/tools/misc/macdylibbundler { inherit (darwin) cctools; };
++  macdylibbundler = callPackage ../development/tools/misc/macdylibbundler { };
+ 
+   magic-wormhole = with python3Packages; toPythonApplication magic-wormhole;
+ 
