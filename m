@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pgvector: 0.2.1 -> 0.2.2
-Date: Thu, 21 Sep 2023 04:17:08 +0000
-Message-ID: <256385.merged.1695269828@nixpkgs.nixlore.dev>
-In-Reply-To: <256385@nixpkgs.nixlore.dev>
-References: <256385@nixpkgs.nixlore.dev>
+Subject: Re: xfce4-terminal ignores configuration files, discards gui settings
+Date: Thu, 21 Sep 2023 04:24:20 +0000
+Message-ID: <256428.c1728744119@nixpkgs.nixlore.dev>
+In-Reply-To: <256428@nixpkgs.nixlore.dev>
+References: <256428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256385
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256428#issuecomment-1728744119
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c9bd7bc6dab14fb6c7fcf3cd141553c8da68dd6.
+Docs could be added to `nixos/doc/manual/configuration/xfce.chapter.md` about using xfce programs outside of xfce the de and mentioning some good keywords
+
+and then linking to it from the wiki https://nixos.wiki/wiki/Xfce so that it shows up on google better because the manual doesn't seem to show up well
