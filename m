@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python311Packages.pathos: 0.3.0 -> 0.3.1, python311Packages.dill: 0.3.6 -> 0.3.7
-Date: Thu, 21 Sep 2023 00:04:44 +0000
-Message-ID: <251584.closed.1695254684@nixpkgs.nixlore.dev>
-In-Reply-To: <251584@nixpkgs.nixlore.dev>
-References: <251584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-tado: 0.16.0 -> 0.17.2
+Date: Thu, 21 Sep 2023 06:42:31 +0000
+Message-ID: <251634.c1728946244@nixpkgs.nixlore.dev>
+In-Reply-To: <251634@nixpkgs.nixlore.dev>
+References: <251634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251634#issuecomment-1728946244
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Update is part of #251878.
