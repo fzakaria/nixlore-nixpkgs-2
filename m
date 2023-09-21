@@ -1,43 +1,43 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/57] kubeprompt: use sri hash
-Date: Thu, 21 Sep 2023 11:33:59 +0000
-Message-ID: <256481.patch.214984c77536@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/57] gopkgs: use sri hash
+Date: Thu, 21 Sep 2023 11:34:00 +0000
+Message-ID: <256481.patch.25460e45eade@nixpkgs.nixlore.dev>
 In-Reply-To: <256481@nixpkgs.nixlore.dev>
 References: <256481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/214984c77536bb9a23ee1b056d6a2722808b0233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/25460e45eadee289c1785d5bce9665880f64432a
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/kubeprompt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/gopkgs/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/kubeprompt/default.nix b/pkgs/development/tools/kubeprompt/default.nix
-index 3624a45f9340..28f628389d29 100644
---- a/pkgs/development/tools/kubeprompt/default.nix
-+++ b/pkgs/development/tools/kubeprompt/default.nix
-@@ -8,17 +8,17 @@ buildGoModule rec {
-     owner = "jlesquembre";
-     repo = pname;
-     rev = version;
--    sha256 = "0ib61af6fwsl35gmid9jj0fp8zxgzrw4qk32r03hxzkh9g7r3kla";
-+    hash = "sha256-is6Rz0tw/g4HyGJMTHj+r390HZAytVhfGVRzZ5wKZkU=";
+diff --git a/pkgs/development/tools/gopkgs/default.nix b/pkgs/development/tools/gopkgs/default.nix
+index a5413c6a9c05..7b57354e3ea7 100644
+--- a/pkgs/development/tools/gopkgs/default.nix
++++ b/pkgs/development/tools/gopkgs/default.nix
+@@ -4,16 +4,16 @@ buildGoModule rec {
+   pname = "gopkgs";
+   version = "2.1.2";
+ 
+-  subPackages = [ "cmd/gopkgs" ];
+-
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "uudashr";
+     repo = "gopkgs";
+-    sha256 = "1jak1bg6k5iasscw68ra875k59k3iqhka2ykabsd427k1j3mypln";
++    hash = "sha256-ll5fhwzzCNL0UtMLNSGOY6Yyy0EqI8OZ1iqWad4KU8k=";
    };
  
-+  vendorHash = "sha256-UUMulGnqfIshN2WIejZgwrWWlywj5TpnAQ4A5/d0NCE=";
+-  vendorSha256 = "1pwsc488ldw039by8nqpni801zry7dnf0rx4hhd73xpv2w7s8n2r";
++  vendorHash = "sha256-WVikDxf79nEahKRn4Gw7Pv8AULQXW+RXGoA3ihBhmt8=";
 +
-   ldflags = [
-     "-w"
-     "-s"
-     "-X github.com/jlesquembre/kubeprompt/pkg/version.Version=${version}"
-   ];
++  subPackages = [ "cmd/gopkgs" ];
  
--  vendorSha256 = "089lfkvyf00f05kkmr935jbrddf2c0v7m2356whqnz7ad6a2whsi";
--
    doCheck = false;
  
-   meta = with lib; {
