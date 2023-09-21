@@ -1,43 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.msgpack: 1.0.6 -> 1.0.7
-Date: Thu, 21 Sep 2023 13:47:54 +0000
-Message-ID: <256497.patch.54068e71ebb3@nixpkgs.nixlore.dev>
-In-Reply-To: <256497@nixpkgs.nixlore.dev>
-References: <256497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv3,opencv4: disable some unnecessary vendoring on Darwin
+Date: Thu, 21 Sep 2023 13:51:31 +0000
+Message-ID: <256444.c1729629407@nixpkgs.nixlore.dev>
+In-Reply-To: <256444@nixpkgs.nixlore.dev>
+References: <256444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256497/commits/54068e71ebb343c74c4e51dd39382aa3c6b158d9
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256444#issuecomment-1729629407
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/msgpack/msgpack-python/compare/refs/tags/v1.0.6...v1.0.7
+Maintainers, I think I'm going to need your help here:
 
-Changelog: https://github.com/msgpack/msgpack-python/blob/v1.0.7/ChangeLog.rst
----
- pkgs/development/python-modules/msgpack/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- opencv4 tests seem to randomly fail on x86_64-linux? It [passed](https://logs.ofborg.org/?key=nixos/nixpkgs.256444&attempt_id=dcd64869-2c54-49fd-9f59-a2e22e9ea94d) in one ofborg invocation, [didn't pass](https://logs.ofborg.org/?key=nixos/nixpkgs.256444&attempt_id=f2b58913-14e1-457f-b884-5e0ba483e853) in the other, even though there isn't even a diff caused by this PR on x86_64-linux.
+- `opencv4-tests` fails on Darwin with this PR even though `opencv4` itself builds fine, and I don't have access to a Darwin host to debug this further.
 
-diff --git a/pkgs/development/python-modules/msgpack/default.nix b/pkgs/development/python-modules/msgpack/default.nix
-index 4c70742b4a21..f519ebb89c48 100644
---- a/pkgs/development/python-modules/msgpack/default.nix
-+++ b/pkgs/development/python-modules/msgpack/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "msgpack";
--  version = "1.0.6";
-+  version = "1.0.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "msgpack";
-     repo = "msgpack-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-x2/upux5CnHBoP0OjN6ffSJxOAhqDs+zWx0MeXVn8XA=";
-+    hash = "sha256-ayEyvKiTYPdhy4puUjtyGIR+jsTXd2HRINaAYxQGTZM=";
-   };
- 
-   nativeBuildInputs = [
+In case this wasn't clear in the PR description, this is CVE-2023-4863 remediation related.
