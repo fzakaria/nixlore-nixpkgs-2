@@ -1,99 +1,62 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "genebean" <genebean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] localproxy: use protobuf3_21
-Date: Thu, 21 Sep 2023 02:14:13 +0000
-Message-ID: <256427.patch.d2b4c7cec59a@nixpkgs.nixlore.dev>
-In-Reply-To: <256427@nixpkgs.nixlore.dev>
-References: <256427@nixpkgs.nixlore.dev>
+Subject: xfce4-terminal ignores configuration files, discards gui settings
+Date: Thu, 21 Sep 2023 02:14:18 +0000
+Message-ID: <256428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256427/commits/d2b4c7cec59a78eb00a2638acf042cc3ec45510b
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256428
+X-GitHub-Login: genebean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/localproxy/default.nix         | 33 ++++++++++---------
- .../libraries/protobuf/generic-v3-cmake.nix   |  3 +-
- 2 files changed, 19 insertions(+), 17 deletions(-)
+### Describe the bug
+xfce4-terminal discards any change made to its settings/preference app (reopening shows everything reset). None of the locations that [the upstream docs](https://docs.xfce.org/apps/xfce4-terminal/advanced) say should be used for a settings file seem to have one and the default location under .config is ignored. The result is that it seems it is impossible to customize the application. 
 
-diff --git a/pkgs/applications/networking/localproxy/default.nix b/pkgs/applications/networking/localproxy/default.nix
-index ed2817ed10a4..019da4695124 100644
---- a/pkgs/applications/networking/localproxy/default.nix
-+++ b/pkgs/applications/networking/localproxy/default.nix
-@@ -3,37 +3,38 @@
- , fetchFromGitHub
- , cmake
- , openssl
--, protobuf3_19
-+, protobuf3_21
- , catch2
- , boost181
- , icu
- }:
- let
-   boost = boost181.override { enableStatic = true; };
-+  protobuf = protobuf3_21.override { enableShared = false; };
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "localproxy";
-   version = "3.1.0";
- 
--    src = fetchFromGitHub {
--      owner = "aws-samples";
--      repo = "aws-iot-securetunneling-localproxy";
--      rev = "v${finalAttrs.version}";
--      hash = "sha256-ec72bvBkRBj4qlTNfzNPeQt02OfOPA8y2PoejHpP9cY=";
--    };
-+  src = fetchFromGitHub {
-+    owner = "aws-samples";
-+    repo = "aws-iot-securetunneling-localproxy";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-ec72bvBkRBj4qlTNfzNPeQt02OfOPA8y2PoejHpP9cY=";
-+  };
- 
-   nativeBuildInputs = [ cmake ];
- 
--  buildInputs = [ openssl protobuf3_19 catch2 boost icu ];
-+  buildInputs = [ openssl protobuf catch2 boost icu ];
- 
-   # causes redefinition of _FORTIFY_SOURCE
-   hardeningDisable = [ "fortify3" ];
- 
--    meta = with lib; {
--      description = "AWS IoT Secure Tunneling Local Proxy Reference Implementation C++";
--      homepage = "https://github.com/aws-samples/aws-iot-securetunneling-localproxy";
--      license = licenses.asl20;
--      maintainers = with maintainers; [spalf];
--      platforms = platforms.unix;
--    };
--  })
-+  meta = with lib; {
-+    description = "AWS IoT Secure Tunneling Local Proxy Reference Implementation C++";
-+    homepage = "https://github.com/aws-samples/aws-iot-securetunneling-localproxy";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ spalf ];
-+    platforms = platforms.unix;
-+  };
-+})
-diff --git a/pkgs/development/libraries/protobuf/generic-v3-cmake.nix b/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
-index 53cbfab1fb24..dd31aba434ce 100644
---- a/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
-+++ b/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
-@@ -16,6 +16,7 @@
-   # downstream dependencies
- , python3
- , grpc
-+, enableShared ? !stdenv.hostPlatform.isStatic
- 
- , ...
- }:
-@@ -74,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags = [
-     "-Dprotobuf_USE_EXTERNAL_GTEST=ON"
-     "-Dprotobuf_ABSL_PROVIDER=package"
--  ] ++ lib.optionals (!stdenv.targetPlatform.isStatic) [
-+  ] ++ lib.optionals enableShared [
-     "-Dprotobuf_BUILD_SHARED_LIBS=ON"
-   ]
-   # Tests fail to build on 32-bit platforms; fixed in 3.22
+### Steps To Reproduce
+
+#### GUI only
+Steps to reproduce the behavior:
+1. Install xfce4-terminal 
+2. Open settings dialog
+3. Change something 
+4. Close dialogue 
+5. Observe the setting change does not take effect 
+6. Open dialogue 
+7. See your change reverted
+
+#### text based 
+1. Place a configuration file at ~/.config/xfce4/terminal/terminalrc
+2. Open the app
+3. Observe that your settings are ignored 
+4. Open preferences
+5. Observe the settings in your config are not reflected in the dialogue 
+
+### Expected behavior
+
+I expect the preferences dialogue to be usable and I expect the terminalrc file to be honored 
+
+### Additional context
+
+I posted about this at https://discourse.nixos.org/t/unable-to-change-settings-in-xfce4-terminal/33084 and on Mastodon. The latter resulted in another user confirming the issue. 
+
+### Notify maintainers
+
+@Artturin @muscaln @romildo 
+
+### Metadata
+
+```console
+╔ ☕  rainbow-planet ~
+╚ᐅ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.52, NixOS, 23.11 (Tapir), 23.11.20230911.bb446a1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/256428
