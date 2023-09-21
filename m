@@ -1,52 +1,81 @@
-From: "evrim" <evrim@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: replaceStdenv & pyhton & old gccStdenv & gcc10Stdenv
-Date: Thu, 21 Sep 2023 07:40:15 +0000
-Message-ID: <256433.c1729024835@nixpkgs.nixlore.dev>
-In-Reply-To: <256433@nixpkgs.nixlore.dev>
-References: <256433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.tldextract: 3.5.0 -> 3.6.0
+Date: Thu, 21 Sep 2023 07:40:27 +0000
+Message-ID: <256256.c1729025084@nixpkgs.nixlore.dev>
+In-Reply-To: <256256@nixpkgs.nixlore.dev>
+References: <256256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256433#issuecomment-1729024835
-X-GitHub-Login: evrim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256256#issuecomment-1729025084
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure what do you mean.
+Result of `nixpkgs-review pr 256256` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-{ lib                                                                                                                                                                                                                                        
-, localSystem, crossSystem, config, overlays, crossOverlays ? []                                                                                                                                                                             
-}:                                                                                                                                                                                                                                           
-                                                                                                                                                                                                                                             
-assert crossSystem == localSystem;                                                                                                                                                                                                           
-                                                                                                                                                                                                                                             
-let                                                                                                                                                                                                                                          
-  overlaysNew = [                                                                                                                                                                                                                            
-    (self: super: {                                                                                                                                                                                                                          
-      default-gcc-version = 10;                                                                                                                                                                                                              
-    })                                                                                                                                                                                                                                       
-  ] ++ overlays;                                                                                                                                                                                                                             
-  bootStages = import ../. {                                                                                                                                                                                                                 
-    inherit lib localSystem crossSystem;# overlays;                                                                                                                                                                                          
-    overlays = overlaysNew;                                                                                                                                                                                                                  
-    # Remove config.replaceStdenv to ensure termination.                                                                                                                                                                                     
-    config = builtins.removeAttrs config [ "replaceStdenv" ];                                                                                                                                                                                
-  };                                                                                                                                                                                                                                         
-                                                                                                                                                                                                                                             
-in bootStages ++ [                                                                                                                                                                                                                           
-                                                                                                                                                                                                                                             
-  # Additional stage, built using custom stdenv                                                                                                                                                                                              
-  (vanillaPackages: {                                                                                                                                                                                                                        
-    inherit config;                                                                                                                                                                                                                          
-    overlays = overlaysNew;                                                                                                                                                                                                                  
-    stdenv =                                                                                                                                                                                                                                 
-      assert vanillaPackages.hostPlatform == localSystem;                                                                                                                                                                                    
-      assert vanillaPackages.targetPlatform == localSystem;                                                                                                                                                                                  
-      config.replaceStdenv { pkgs = vanillaPackages; };                                                                                                                                                                                      
-  })                                                                                                                                                                                                                                         
-                                                                                                                                                                                                                                             
-]     
-```
+  63 packages built:
 
-If I add only to vanillaPackages at the end, it does have no effect apparently. If I add to bootStages, it'll recompile the world as you find unnecessary. (it'll require a libgcc fix too)
+- cloudhunter
+- corsair (python310Packages.corsair-scan)
+- corsair.dist (python310Packages.corsair-scan.dist)
+- ghauri
+- ghauri.dist
+- ioccheck
+- ioccheck.dist
+- lexicon
+- lexicon.dist
+- python310Packages.asyncwhois
+- python310Packages.asyncwhois.dist
+- python310Packages.certauth
+- python310Packages.certauth.dist
+- python310Packages.scrapy
+- python310Packages.scrapy-deltafetch
+- python310Packages.scrapy-deltafetch.dist
+- python310Packages.scrapy-fake-useragent
+- python310Packages.scrapy-fake-useragent.dist
+- python310Packages.scrapy-splash
+- python310Packages.scrapy-splash.dist
+- python310Packages.scrapy.dist
+- python310Packages.shodan
+- python310Packages.shodan.dist
+- python310Packages.surt
+- python310Packages.surt.dist
+- python310Packages.tldextract
+- python310Packages.tldextract.dist
+- python310Packages.warcio
+- python310Packages.warcio.dist
+- python310Packages.wsgiprox
+- python310Packages.wsgiprox.dist
+- python311Packages.asyncwhois
+- python311Packages.asyncwhois.dist
+- python311Packages.certauth
+- python311Packages.certauth.dist
+- python311Packages.corsair-scan
+- python311Packages.corsair-scan.dist
+- python311Packages.scrapy
+- python311Packages.scrapy-deltafetch
+- python311Packages.scrapy-deltafetch.dist
+- python311Packages.scrapy-fake-useragent
+- python311Packages.scrapy-fake-useragent.dist
+- python311Packages.scrapy-splash
+- python311Packages.scrapy-splash.dist
+- python311Packages.scrapy.dist
+- python311Packages.shodan
+- python311Packages.shodan.dist
+- python311Packages.surt
+- python311Packages.surt.dist
+- python311Packages.tldextract
+- python311Packages.tldextract.dist
+- python311Packages.warcio
+- python311Packages.warcio.dist
+- python311Packages.wsgiprox
+- python311Packages.wsgiprox.dist
+- qutebrowser
+- qutebrowser.dist
+- sewer
+- sewer.dist
+- theharvester
+- theharvester.dist
+- wtfis
+- wtfis.dist
