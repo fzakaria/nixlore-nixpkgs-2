@@ -1,15 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: frozen-bubble
-Date: Thu, 21 Sep 2023 11:58:38 +0000
-Message-ID: <255381.closed.1695297518@nixpkgs.nixlore.dev>
-In-Reply-To: <255381@nixpkgs.nixlore.dev>
-References: <255381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-vm-tools: Move from rec to finalAttrs
+Date: Thu, 21 Sep 2023 12:25:50 +0000
+Message-ID: <255180.r1637693276@nixpkgs.nixlore.dev>
+In-Reply-To: <255180@nixpkgs.nixlore.dev>
+References: <255180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255381
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255180#pullrequestreview-1637693276
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
