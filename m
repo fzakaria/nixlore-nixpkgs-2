@@ -1,72 +1,44 @@
-From: "Ludovico Piero" <lewdovico@gnuweeb.org>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samrewritten: init at unstable-2023-05-23
-Date: Thu, 21 Sep 2023 08:47:50 +0000
-Message-ID: <256457.patch.ac9413a5cf5b@nixpkgs.nixlore.dev>
-In-Reply-To: <256457@nixpkgs.nixlore.dev>
-References: <256457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] vpcs: 0.8.2 -> 0.8.3, enable darwin support
+Date: Thu, 21 Sep 2023 08:48:55 +0000
+Message-ID: <256458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256457/commits/ac9413a5cf5b9ffcd3c2ef7b41781477507f0dc2
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256458
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/samrewritten/package.nix | 47 ++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/sa/samrewritten/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/sa/samrewritten/package.nix b/pkgs/by-name/sa/samrewritten/package.nix
-new file mode 100644
-index 000000000000..de0c4e985727
---- /dev/null
-+++ b/pkgs/by-name/sa/samrewritten/package.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, unstableGitUpdater
-+, curl
-+, gtkmm3
-+, glibmm
-+, gnutls
-+, yajl
-+, pkg-config
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "samrewritten";
-+  version = "unstable-2023-05-23";
-+
-+  src = fetchFromGitHub {
-+    owner = "PaulCombal";
-+    repo = "SamRewritten";
-+    # The latest release is too old, use latest commit instead
-+    rev = "39d524a72678a226bf9140db6b97641f554563c3";
-+    hash = "sha256-sS/lVY5EWXdTOg7cDWPbi/n5TNt+pRAF1x7ZEaYG4wM=";
-+  };
-+
-+  makeFlags = [ "PREFIX=$(out)" ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    curl
-+    gtkmm3
-+    glibmm
-+    gnutls
-+    yajl
-+  ];
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  meta = {
-+    description = "Steam Achievement Manager For Linux. Rewritten in C++";
-+    homepage = "https://github.com/PaulCombal/SamRewritten";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ ludovicopiero ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+* vpcs: 0.8.2 -> 0.8.3
+* vpcs: enable darwin support
+* vpcs: add anthonyroussel (myself) to maintainers
+* vpcs: add passthru.tests.version
+* vpcs: add meta.mainProgram
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256458
+base-commit: 3b49077fbe5f783047edb21e8d69354d5a2a80c8
