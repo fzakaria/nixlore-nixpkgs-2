@@ -1,35 +1,38 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/57] prometheus-mail-exporter: use sri hash
-Date: Thu, 21 Sep 2023 11:33:49 +0000
-Message-ID: <256481.patch.2dd3322990e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/57] prometheus-fritzbox-exporter: use sri hash
+Date: Thu, 21 Sep 2023 11:33:50 +0000
+Message-ID: <256481.patch.467098a5b118@nixpkgs.nixlore.dev>
 In-Reply-To: <256481@nixpkgs.nixlore.dev>
 References: <256481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/2dd3322990e9000ae014357b94715c21916c5036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/467098a5b1188e276494f0d37fa0b79bdc5c733d
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/prometheus/mail-exporter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/monitoring/prometheus/fritzbox-exporter.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/mail-exporter.nix b/pkgs/servers/monitoring/prometheus/mail-exporter.nix
-index 2d995ba52932..ae13becd0aed 100644
---- a/pkgs/servers/monitoring/prometheus/mail-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/mail-exporter.nix
-@@ -8,10 +8,10 @@ buildGoModule {
-     owner = "cherti";
-     repo = "mailexporter";
-     rev = "f5a552c736ac40ccdc0110d2e9a71619c1cd6862";
--    sha256 = "0y7sg9qrd7q6g5gi65sjvw6byfmk2ph0a281wjc9cr4pd25xkciz";
-+    hash = "sha256-P7LZi2iXZJaY5AEJBeAVszq/DN9SFxNfeQaflnF6+ng=";
+diff --git a/pkgs/servers/monitoring/prometheus/fritzbox-exporter.nix b/pkgs/servers/monitoring/prometheus/fritzbox-exporter.nix
+index 0a852b35ecb4..99d306f9710d 100644
+--- a/pkgs/servers/monitoring/prometheus/fritzbox-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/fritzbox-exporter.nix
+@@ -8,12 +8,12 @@ buildGoModule rec {
+     rev = "fd36539bd7db191b3734e17934b5f1e78e4e9829";
+     owner = "mxschmitt";
+     repo = "fritzbox_exporter";
+-    sha256 = "0w9gdcnfc61q6mzm95i7kphsf1rngn8rb6kz1b6knrh5d8w61p1n";
++    hash = "sha256-NtxgOGoFZjvNCn+alZF9Ngen4Z0nllR/NTgY5ixrL3E=";
    };
  
--  vendorSha256 = "1hwahk8v3qnmyn6bwk9l2zpr0k7p2w7zjzxmjwgjyx429g9rzqs0";
-+  vendorHash = "sha256-QOOf00uCdC8fl7V/+Q8X90yQ7xc0Tb6M9dXisdGEisM=";
+-  subPackages = [ "cmd/exporter" ];
++  vendorHash = "sha256-VhQAEVxRJjIzFP67LUKhfGxdUbTQB7UCK8/JKwpoy0w=";
  
-   nativeBuildInputs = [ installShellFiles ];
+-  vendorSha256 = "0k6bd052pjfg5c1ba1yhni8msv3wl512vfzy2hrk49jibh8h052n";
++  subPackages = [ "cmd/exporter" ];
+ 
+   passthru.tests = { inherit (nixosTests.prometheus-exporters) fritzbox; };
  
