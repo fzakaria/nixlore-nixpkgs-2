@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ogre: 14.0.1 -> 14.1.0
-Date: Thu, 21 Sep 2023 08:28:03 +0000
-Message-ID: <256199.merged.1695284883@nixpkgs.nixlore.dev>
-In-Reply-To: <256199@nixpkgs.nixlore.dev>
-References: <256199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pycatch22: init at 0.4.3
+Date: Thu, 21 Sep 2023 08:36:04 +0000
+Message-ID: <256313.c1729111591@nixpkgs.nixlore.dev>
+In-Reply-To: <256313@nixpkgs.nixlore.dev>
+References: <256313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256199
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256313#issuecomment-1729111591
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13526b82c2d87009ac9a1433595ab014c00bb91b.
+@GrahamcOfBorg build python310Packages.pycatch22 python311Packages.pycatch22
