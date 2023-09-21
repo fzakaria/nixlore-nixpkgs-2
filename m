@@ -1,18 +1,26 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/network-interfaces: stop wrapping ping with cap_net_raw
-Date: Thu, 21 Sep 2023 11:04:16 +0000
-Message-ID: <253764.c1729345068@nixpkgs.nixlore.dev>
-In-Reply-To: <253764@nixpkgs.nixlore.dev>
-References: <253764@nixpkgs.nixlore.dev>
+Date: Thu, 21 Sep 2023 11:38:38 +0000
+Message-ID: <253764.rc1332917784@nixpkgs.nixlore.dev>
+In-Reply-To: <253764.rc1330385908@nixpkgs.nixlore.dev>
+References: <253764@nixpkgs.nixlore.dev> <253764.rc1330385908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253764#issuecomment-1729345068
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253764#discussion_r1332917784
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uhm, RFC4620 is pretty useful, however it's default enabled only on some BSDs and it's very obscure.
-I don't even know about a Linux implementation. `ping -e` seems even more rare.
+> diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+> @@ -477,11 +477,6 @@ in {
+>            "xiaomi_ble"
+>            "yalexs_ble"
+>          ];
+> -        componentsUsingPing = [
+> -          # Components that require the capset syscall for the ping wrapper
+> -          "ping"
+> -          "wake_on_lan"
+> -        ];
 
-I think it should be ok to require root in such cases, but other may not agree.
+Thanks for researching that.
