@@ -1,15 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rust: hooks: fix cross compilation
-Date: Mon, 18 Sep 2023 01:48:59 +0000
-Message-ID: <247442.c1722656322@nixpkgs.nixlore.dev>
-In-Reply-To: <247442@nixpkgs.nixlore.dev>
-References: <247442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems: add qemu's funky custom name for mips n32
+Date: Thu, 21 Sep 2023 00:06:24 +0000
+Message-ID: <247288.merged.1695254784@nixpkgs.nixlore.dev>
+In-Reply-To: <247288@nixpkgs.nixlore.dev>
+References: <247288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247442#issuecomment-1722656322
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247288
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me as well
+Merged into master as aeaa0a7be952f8d6ab15a22a46ec88ecf61ab308.
