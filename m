@@ -1,31 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/synapse: add support for workers, cleanup
-Date: Thu, 21 Sep 2023 15:29:38 +0000
-Message-ID: <241973.c1729817419@nixpkgs.nixlore.dev>
-In-Reply-To: <241973@nixpkgs.nixlore.dev>
-References: <241973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: init at 3.71.16
+Date: Thu, 21 Sep 2023 21:08:26 +0000
+Message-ID: <241992.c1730304937@nixpkgs.nixlore.dev>
+In-Reply-To: <241992@nixpkgs.nixlore.dev>
+References: <241992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241973#issuecomment-1729817419
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241992#issuecomment-1730304937
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I got it working:
+I learned that we do have stable URLs. We use todesktop, and according to https://www.todesktop.com/docs/recipes/download-links-from-your-website you can just use:
 
-```diff
-diff --git machines/hydrogen/configuration.nix machines/hydrogen/configuration.nix
-index d608888..d693698 100644
---- machines/hydrogen/configuration.nix
-+++ machines/hydrogen/configuration.nix
-@@ -1012,7 +1012,7 @@
-           })
-         ];
-         log_config = pkgs.writeText "synapse-log_config.yaml"
--          (lib.readFile (pkgs.path + "/nixos/modules/services/matrix/synapse-log_config.yaml") + ''
-+          (lib.readFile (options.services.matrix-synapse.settings.type.getSubOptions {}).log_config.default + /* yaml */ ''
-             loggers:
-               synapse.http.matrixfederationclient:
-                 level: ERROR
-```
+https://download.beeper.com/versions/3.77.21/linux/appImage/x64
+
+to download the appimage for any version.
+
+For future releases, we should utilize that.
