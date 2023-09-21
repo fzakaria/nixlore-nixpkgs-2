@@ -1,40 +1,39 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gp-saml-gui: Update to 0.1+20230507
-Date: Thu, 21 Sep 2023 14:29:40 +0000
-Message-ID: <256503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gp-saml-gui: Update to 20230507
+Date: Thu, 21 Sep 2023 14:29:41 +0000
+Message-ID: <256503.patch.5310f01582df@nixpkgs.nixlore.dev>
+In-Reply-To: <256503@nixpkgs.nixlore.dev>
+References: <256503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256503/commits/5310f01582dfcfa170a0c32d0dd552ccd0d41f73
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The project seem to have not increased its 0.1 version; I am not sure I followed the right Nixpkgs convention in this case.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256503
-base-commit: d9c6fcb483ae66621c1dd382cdd939493b8712d0
+ pkgs/tools/networking/gp-saml-gui/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/gp-saml-gui/default.nix b/pkgs/tools/networking/gp-saml-gui/default.nix
+index 3e343b3715d3..8a7ad11a2fe7 100644
+--- a/pkgs/tools/networking/gp-saml-gui/default.nix
++++ b/pkgs/tools/networking/gp-saml-gui/default.nix
+@@ -12,13 +12,13 @@
+ }:
+ buildPythonPackage rec {
+   pname = "gp-saml-gui";
+-  version = "0.1";
++  version = "0.1+20230507-${lib.strings.substring 0 7 src.rev}";
+ 
+   src = fetchFromGitHub {
+     owner = "dlenski";
+     repo = "gp-saml-gui";
+-    rev = "085d3276e17e1094e22e5d49545e273147598eb4";
+-    sha256 = "sha256-5vIfgDaHE3T+euLliEyXe+Xikf5VyW3b9C2GapWx278=";
++    rev = "258f47cdc4a8ed57a1eef16667f6cad0d1cb49b1";
++    sha256 = "sha256-g10S8C32mnOymCmGNdM8gmGpYn5/ObMJK3g6amKtQmI=";
+   };
+ 
+   buildInputs = lib.optional stdenv.isLinux glib-networking;
