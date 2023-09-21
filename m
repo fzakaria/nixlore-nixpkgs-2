@@ -1,40 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pathos: 0.3.0 -> 0.3.1
-Date: Thu, 21 Sep 2023 11:47:34 +0000
-Message-ID: <256486.patch.44b7a3e6d40d@nixpkgs.nixlore.dev>
-In-Reply-To: <256486@nixpkgs.nixlore.dev>
-References: <256486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Write meta attribute as JSON into the derivation
+Date: Thu, 21 Sep 2023 11:48:37 +0000
+Message-ID: <256296.c1729409563@nixpkgs.nixlore.dev>
+In-Reply-To: <256296@nixpkgs.nixlore.dev>
+References: <256296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256486/commits/44b7a3e6d40dcbb4c279fb081a09d7fb45181109
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256296#issuecomment-1729409563
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pathos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pathos/default.nix b/pkgs/development/python-modules/pathos/default.nix
-index 6f60593054b1..febd24ef5768 100644
---- a/pkgs/development/python-modules/pathos/default.nix
-+++ b/pkgs/development/python-modules/pathos/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pathos";
--  version = "0.3.0";
-+  version = "0.3.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "uqfoundation";
-     repo = pname;
-     rev = "refs/tags/pathos-${version}";
--    hash = "sha256-Jc7pMVjOUSaZydRh87FsHivEAXpX9v6EbZNkHwPeq/Q=";
-+    hash = "sha256-uQv1t3TRbvoQv86wNOdc5k0cgKt9kvnw5/DGbbbE46w=";
-   };
- 
-   propagatedBuildInputs = [
+This could be handled by improving the string context mechanism. That way we don't "pollute" the drv files.
+- https://github.com/NixOS/nix/issues/4677
