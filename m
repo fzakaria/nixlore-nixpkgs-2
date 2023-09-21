@@ -1,22 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/system-path: convert environment.systemPackages to an attrset
-Date: Thu, 21 Sep 2023 16:47:27 +0000
-Message-ID: <255086.c1729947423@nixpkgs.nixlore.dev>
-In-Reply-To: <255086@nixpkgs.nixlore.dev>
-References: <255086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc12, gcc13: always mangle __FILE__ into invalid store path
+Date: Thu, 21 Sep 2023 18:43:44 +0000
+Message-ID: <255192.c1730115407@nixpkgs.nixlore.dev>
+In-Reply-To: <255192@nixpkgs.nixlore.dev>
+References: <255192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255086#issuecomment-1729947423
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255192#issuecomment-1730115407
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Lists are pretty bad for overriding
+Response files would not help shorter term either: https://trofi.github.io/posts/299-maximum-argument-count-on-linux-and-in-gcc.html
 
-This is a general observation in the context of a single option. If all modules that define the option provide their own mechanisms to customize it, that would be fine. (And with `systemPackages` they usually do, but this was meant to be a general observation.)
-
-> Do you have any examples how they are bad for overriding, and how a set would be any better?
-
-As mentioned, with attrsets, the attribute is an unambiguous key that you can use to do a `lib.mkForce`.
-Lists also have keys - integers instead of strings - but these aren't unambiguous in a module system context, because of definition merging. If you have two modules that each contribute definitions to the option, the overriding module would need global knowledge about all modules to figure out the right key to override. Furthermore, the `listOf t` type has a merge operator that isn't commutative, so it would also couple to the order of `imports` and the import resolution algorithm (which currently performs strange reversals...)
+It might be simpler to patch `gcc` and `clang` directly until response file infrastructure is ready.
