@@ -1,92 +1,270 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] xorg-xserver: fix build with LLVM libunwind
-Date: Thu, 21 Sep 2023 22:35:22 +0000
-Message-ID: <256590.patch.d057f765d756@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] darwin.binutils: refactor and clean up
+Date: Thu, 21 Sep 2023 22:35:23 +0000
+Message-ID: <256590.patch.d470622fa12b@nixpkgs.nixlore.dev>
 In-Reply-To: <256590@nixpkgs.nixlore.dev>
 References: <256590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/d057f765d7565577720db2edec9816e52e87b0be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/d470622fa12b3940a8b04283caf9c9c6b78e706b
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Update darwin.binutils based on darwin.cctools-llvm. It works
+essentially in the same way, simplifying the derivation. The support for
+providing both assemblers is handled in a separate commit. Additionally,
+unlike cctools-llvm, the lists of tools are provided as passthru
+attributes: `cctools_cmds` and `llvm_cmds`.
 ---
- pkgs/servers/x11/xorg/darwin/libunwind.patch | 53 ++++++++++++++++++++
- pkgs/servers/x11/xorg/overrides.nix          |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/servers/x11/xorg/darwin/libunwind.patch
+ pkgs/os-specific/darwin/binutils/default.nix | 185 ++++++++++---------
+ pkgs/top-level/darwin-packages.nix           |  17 +-
+ 2 files changed, 99 insertions(+), 103 deletions(-)
 
-diff --git a/pkgs/servers/x11/xorg/darwin/libunwind.patch b/pkgs/servers/x11/xorg/darwin/libunwind.patch
-new file mode 100644
-index 000000000000..af63f325d000
---- /dev/null
-+++ b/pkgs/servers/x11/xorg/darwin/libunwind.patch
-@@ -0,0 +1,53 @@
-+diff -ur a/os/backtrace.c b/os/backtrace.c
-+--- a/os/backtrace.c	2024-04-12 13:17:00.000000000 -0400
-++++ b/os/backtrace.c	2024-05-17 21:02:02.049859348 -0400
-+@@ -40,6 +40,40 @@
-+ #endif
-+ #include <dlfcn.h>
-+ 
-++static const char* unw_strerror(int error_code)
-++{
-++    switch (error_code) {
-++    case UNW_ESUCCESS:
-++        return "no error";
-++    case UNW_EUNSPEC:
-++        return "unspecified (general) error";
-++    case UNW_ENOMEM:
-++        return "out of memory";
-++    case UNW_EBADREG:
-++        return "bad register number";
-++    case UNW_EREADONLYREG:
-++        return "attempt to write read-only register";
-++    case UNW_ESTOPUNWIND:
-++        return "stop unwinding";
-++    case UNW_EINVALIDIP:
-++        return "invalid IP";
-++    case UNW_EBADFRAME:
-++        return "bad frame";
-++    case UNW_EINVAL:
-++        return "unsupported operation or bad value";
-++    case UNW_EBADVERSION:
-++        return "unwind info has unsupported version";
-++    case UNW_ENOINFO:
-++        return "no unwind info found";
-++#if defined(_LIBUNWIND_TARGET_AARCH64) && !defined(_LIBUNWIND_IS_NATIVE_ONLY)
-++    case UNW_ECROSSRASIGNING:
-++        return "cross unwind with return address signing";
-++#endif
-++    default:
-++        return "unknown error occurred";
-++    }
-++}
-++
-+ void
-+ xorg_backtrace(void)
-+ {
-+@@ -53,7 +87,7 @@
-+     const char *filename;
-+     Dl_info dlinfo;
-+ 
-+-    pip.unwind_info = NULL;
-++    pip.unwind_info = 0;
-+     ret = unw_getcontext(&context);
-+     if (ret) {
-+         ErrorFSigSafe("unw_getcontext failed: %s [%d]\n", unw_strerror(ret),
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index a6d7d7e6a7f0..8033c0668fc6 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -864,6 +864,8 @@ self: super:
-           })
-           ./darwin/bundle_main.patch
-           ./darwin/stub.patch
-+          # Fixes incompatibility with LLVM libunwind
-+          ./darwin/libunwind.patch
-         ];
+diff --git a/pkgs/os-specific/darwin/binutils/default.nix b/pkgs/os-specific/darwin/binutils/default.nix
+index 78c510f7da4c..91fedae9feaf 100644
+--- a/pkgs/os-specific/darwin/binutils/default.nix
++++ b/pkgs/os-specific/darwin/binutils/default.nix
+@@ -1,108 +1,119 @@
+-{ lib, stdenv, makeWrapper, binutils-unwrapped, cctools, llvm, clang-unwrapped, dualAs ? false }:
+-
+-# Make sure both underlying packages claim to have prepended their binaries
+-# with the same targetPrefix.
+-assert binutils-unwrapped.targetPrefix == cctools.targetPrefix;
++{
++  lib,
++  stdenvNoCC,
++  cctools,
++  clang-unwrapped,
++  ld64,
++  llvm,
++  llvm-manpages,
++  makeWrapper,
++  enableManpages ? stdenvNoCC.targetPlatform == stdenvNoCC.hostPlatform,
++}:
  
-         postPatch = attrs.postPatch + ''
+ let
+-  inherit (binutils-unwrapped) targetPrefix;
+-  cmds = [
+-    "ar" "ranlib" "as" "install_name_tool"
+-    "ld" "strip" "otool" "lipo" "nm" "strings" "size"
++  inherit (stdenvNoCC) targetPlatform hostPlatform;
++  targetPrefix = lib.optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}-";
++
++  llvm_cmds = [
++    "addr2line"
++    "ar"
++    "c++filt"
++    "dsymutil"
++    "nm"
++    "objcopy"
++    "objdump"
++    "otool"
++    "size"
++    "strings"
++    "strip"
++  ];
++
++  cctools_cmds = [
+     "codesign_allocate"
++    "gprof"
++    "ranlib"
++    # Use the cctools versions because the LLVM ones can crash or fail when the cctools ones don’t.
++    # Revisit when LLVM is updated to LLVM 18 on Darwin.
++    "lipo"
++    "install_name_tool"
+   ];
+-  isCCToolsLLVM = lib.getName cctools == "cctools-llvm";
+-in
+ 
+-# TODO: loop over targetPrefixed binaries too
+-stdenv.mkDerivation {
+-  pname = "${targetPrefix}cctools-binutils-darwin" + lib.optionalString dualAs "-dualas";
++  linkManPages =
++    pkg: source: target:
++    lib.optionalString enableManpages ''
++      sourcePath=${pkg}/share/man/man1/${source}.1.gz
++      targetPath=''${!outputMan}/share/man/man1/${target}.1.gz
++
++      if [ -f "$sourcePath" ]; then
++        mkdir -p "$(dirname "$targetPath")"
++        ln -s "$sourcePath" "$targetPath"
++      fi
++    '';
++in
++stdenvNoCC.mkDerivation {
++  pname = "${targetPrefix}cctools-binutils-darwin";
+   inherit (cctools) version;
+-  outputs = [ "out" "man" ];
++
++  outputs = [ "out" ] ++ lib.optional enableManpages "man";
++
++  strictDeps = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
+   buildCommand = ''
+     mkdir -p $out/bin $out/include
+ 
+-    ln -s ${binutils-unwrapped.out}/bin/${targetPrefix}c++filt $out/bin/${targetPrefix}c++filt
+-
+-    # We specifically need:
+-    # - ld: binutils doesn't provide it on darwin
+-    # - as: as above
+-    # - ar: the binutils one produces .a files that the cctools ld doesn't like
+-    # - ranlib: for compatibility with ar
+-    # - otool: we use it for some of our name mangling
+-    # - install_name_tool: we use it to rewrite stuff in our bootstrap tools
+-    # - strip: the binutils one seems to break mach-o files
+-    # - lipo: gcc build assumes it exists
+-    # - nm: the gnu one doesn't understand many new load commands
+-    for i in ${lib.concatStringsSep " " (map (e: targetPrefix + e) cmds)}; do
+-      ln -sf "${cctools}/bin/$i" "$out/bin/$i"
+-    done
++    for tool in ${toString llvm_cmds}; do
++      # Translate between LLVM and traditional tool names (e.g., `c++filt` versus `cxxfilt`).
++      cctoolsTool=''${tool//-/_}
++      llvmTool=''${tool//++/xx}
+ 
+-    ln -s ${llvm}/bin/dsymutil $out/bin/dsymutil
++      # Some tools aren’t prefixed (like `dsymutil`).
++      llvmPath="${lib.getBin llvm}/bin"
++      if [ -e "$llvmPath/llvm-$llvmTool" ]; then
++        llvmTool=llvm-$llvmTool
++      elif [ -e "$llvmPath/${targetPrefix}$llvmTool" ]; then
++        llvmTool=${targetPrefix}$llvmTool
++      fi
+ 
+-    ln -s ${binutils-unwrapped.out}/share $out/share
++      ln -s "$llvmPath/$llvmTool" "$out/bin/${targetPrefix}$cctoolsTool"
++      ${linkManPages llvm-manpages "$llvmTool" "$cctoolsTool"}
++    done
+ 
+-    mkdir -p "$man"/share/man/man{1,5}
+-    for i in ${lib.concatStringsSep " " cmds}; do
+-      for path in "${cctools.man}"/share/man/man?/$i.*; do
+-        dest_path="$man''${path#${cctools.man}}"
+-        ln -sv "$path" "$dest_path"
+-      done
++    for tool in ${toString cctools_cmds}; do
++      ln -s "${lib.getBin cctools}/bin/${targetPrefix}$tool" "$out/bin/${targetPrefix}$tool"
++      ${linkManPages (lib.getMan cctools) "$tool" "$tool"}
+     done
+-  ''
+-  + lib.optionalString (!isCCToolsLLVM) (
+-    # cctools-port has a `libexec` folder for `as`, but cctools-llvm uses the clang
+-    # assembler on both platforms. Only link it when cctools is cctools-port.
+-    ''
+-      ln -s ${cctools}/libexec $out/libexec
+-    ''
+-    # cctools-llvm uses the LLVM assembler on both architectures, so use the assembler
+-    # from that instead of relinking it.
+-    #
+-    # On aarch64-darwin we must use clang, because "as" from cctools just doesn't
+-    # handle the arch. Proxying calls to clang produces quite a bit of warnings,
+-    # and using clang directly here is a better option than relying on cctools.
+-    # On x86_64-darwin the Clang version is too old to support this mode.
+-    + lib.optionalString stdenv.isAarch64 ''
+-      rm $out/bin/${targetPrefix}as
+-      makeWrapper "${clang-unwrapped}/bin/clang" "$out/bin/${targetPrefix}as" \
+-        --add-flags "-x assembler -integrated-as -c"
+-    ''
+-    # x86-64 Darwin gnat-bootstrap emits assembly
+-    # with MOVQ as the mnemonic for quadword interunit moves
+-    # such as `movq %rbp, %xmm0`.
+-    # The clang integrated assembler recognises this as valid,
+-    # but unfortunately the cctools-port GNU assembler does not;
+-    # it instead uses MOVD as the mnemonic.
+-    # The assembly that a GCC build emits is determined at build time
+-    # and cannot be changed afterwards.
+-    #
+-    # To build GNAT on x86-64 Darwin, therefore,
+-    # we need both the clang _and_ the cctools-port assemblers to be available:
+-    # the former to build at least the stage1 compiler,
+-    # and the latter at least to be detectable
+-    # as the target for the final compiler.
+-    #
+-    # We choose to match the Aarch64 case above,
+-    # wrapping the clang integrated assembler as `as`.
+-    # It then seems sensible to wrap the cctools GNU assembler as `gas`.
+-    #
+-    + lib.optionalString (stdenv.isx86_64 && dualAs) ''
+-      mv $out/bin/${targetPrefix}as $out/bin/${targetPrefix}gas
+-      makeWrapper "${clang-unwrapped}/bin/clang" "$out/bin/${targetPrefix}as" \
+-        --add-flags "-x assembler -integrated-as -c"
+-    ''
+-  );
+-
+-  nativeBuildInputs = lib.optionals (!isCCToolsLLVM && (stdenv.isAarch64 || dualAs)) [ makeWrapper ];
++    ${
++      # These unprefixed because some tools expect to invoke them without it when cross-compiling to Darwin:
++      # - clang needs `dsymutil` when building with debug information;
++      # - meson needs `lipo` when cross-compiling to Darwin; and
++      # - meson also needs `install_name_tool` and `otool` when performing rpath cleanup on installation.
++      lib.optionalString (targetPrefix != "") ''
++        for bintool in dsymutil install_name_tool lipo otool; do
++          ln -s "$out/bin/${targetPrefix}$bintool" "$out/bin/$bintool"
++        done
++      ''
++    }
++    # Use the clang-integrated assembler. `as` in cctools is deprecated upstream and no longer built in nixpkgs.
++    makeWrapper "${lib.getBin clang-unwrapped}/bin/clang" "$out/bin/${targetPrefix}as" \
++      --add-flags "-x assembler -integrated-as -c"
++
++    ln -s '${lib.getBin ld64}/bin/${targetPrefix}ld' "$out/bin/${targetPrefix}ld"
++    ${linkManPages (lib.getMan ld64) "ld" "ld"}
++    ${linkManPages (lib.getMan ld64) "ld-classic" "ld-classic"}
++    ${linkManPages (lib.getMan ld64) "ld64" "ld64"}
++  '';
++
++  __structuredAttrs = true;
+ 
+   passthru = {
+-    inherit targetPrefix;
+-    isCCTools = true;
++    inherit cctools_cmds llvm_cmds targetPrefix;
++    isCCTools = true; # The fact ld64 is used instead of lld is why this isn’t `isLLVM`.
+   };
+ 
+   meta = {
+-    maintainers = with lib.maintainers; [ matthewbauer ];
++    maintainers = with lib.maintainers; [ reckenrode ];
+     priority = 10;
+   };
+ }
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index 2a233cf4a056..ad5f17a48d1d 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -83,8 +83,7 @@ impure-cmds // appleSourcePackages // chooseLibs // {
+   };
+ 
+   binutils-unwrapped = callPackage ../os-specific/darwin/binutils {
+-    inherit (pkgs) binutils-unwrapped;
+-    inherit (pkgs.llvmPackages) llvm clang-unwrapped;
++    inherit (pkgs.llvmPackages) clang-unwrapped llvm llvm-manpages;
+   };
+ 
+   # x86-64 Darwin gnat-bootstrap emits assembly
+@@ -126,20 +125,6 @@ impure-cmds // appleSourcePackages // chooseLibs // {
+     bintools = self.binutils-unwrapped;
+   };
+ 
+-  cctools = self.cctools-llvm;
+-
+-  cctools-apple = callPackage ../os-specific/darwin/cctools/apple.nix {
+-    stdenv = if stdenv.isDarwin then stdenv else pkgs.libcxxStdenv;
+-  };
+-
+-  cctools-llvm = callPackage ../os-specific/darwin/cctools/llvm.nix {
+-    stdenv = if stdenv.isDarwin then stdenv else pkgs.libcxxStdenv;
+-  };
+-
+-  cctools-port = callPackage ../os-specific/darwin/cctools/port.nix {
+-    stdenv = if stdenv.isDarwin then stdenv else pkgs.libcxxStdenv;
+-  };
+-
+   # TODO(@connorbaker): See https://github.com/NixOS/nixpkgs/issues/229389.
+   cf-private = self.apple_sdk.frameworks.CoreFoundation;
+ 
