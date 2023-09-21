@@ -1,40 +1,31 @@
-From: "hexchen" <hexchen@users.noreply.github.com>
+From: "hexchen" <hexchen@lilwit.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus: fix blackbox exporter
-Date: Thu, 21 Sep 2023 00:52:44 +0000
-Message-ID: <256421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus: fix blackbox exporter
+Date: Thu, 21 Sep 2023 00:52:45 +0000
+Message-ID: <256421.patch.9b32b5307cbd@nixpkgs.nixlore.dev>
+In-Reply-To: <256421@nixpkgs.nixlore.dev>
+References: <256421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256421/commits/9b32b5307cbdefe3b2c6a2a9c2244f301d3d159d
 X-GitHub-Login: hexchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixed the blackbox exporter. For some reason, `checkConfigLocation` always returned true instead of the file path, leading it to be coerced into `1` by escapeShellArg. This made the blackbox exporter always fail to run.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256421
-base-commit: ff7daa56614b083d3a87e2872917b676e9ba62a6
+ .../services/monitoring/prometheus/exporters/blackbox.nix       | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/blackbox.nix b/nixos/modules/services/monitoring/prometheus/exporters/blackbox.nix
+index 66eaed51d2ea..407bff1d62de 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/blackbox.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/blackbox.nix
+@@ -21,7 +21,7 @@ let
+       throw
+       "${logPrefix}: configuration file must not reside within /tmp - it won't be visible to the systemd service."
+     else
+-      true;
++      file;
+   checkConfig = file:
+     pkgs.runCommand "checked-blackbox-exporter.conf" {
+       preferLocalBuild = true;
