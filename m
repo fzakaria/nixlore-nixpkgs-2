@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wolfssl: 5.5.4 -> 5.6.3
-Date: Wed, 20 Sep 2023 23:06:16 +0000
-Message-ID: <239027.c1728535060@nixpkgs.nixlore.dev>
-In-Reply-To: <239027@nixpkgs.nixlore.dev>
-References: <239027@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Teradici PCoIP Client
+Date: Thu, 21 Sep 2023 00:52:13 +0000
+Message-ID: <239042.c1728605934@nixpkgs.nixlore.dev>
+In-Reply-To: <239042@nixpkgs.nixlore.dev>
+References: <239042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239027#issuecomment-1728535060
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239042#issuecomment-1728605934
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed libubox & ustream bumps as they have now been superseded.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nix-bounties-rewarding-people-who-package-maintain-with/26711/16
