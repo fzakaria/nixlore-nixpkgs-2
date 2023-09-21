@@ -1,33 +1,112 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proj: 9.2.1 -> 9.3.0
-Date: Thu, 21 Sep 2023 07:13:13 +0000
-Message-ID: <256027.c1728985097@nixpkgs.nixlore.dev>
-In-Reply-To: <256027@nixpkgs.nixlore.dev>
-References: <256027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] treewide: use finalAttrs in all packages I maintain
+Date: Thu, 21 Sep 2023 08:19:01 +0000
+Message-ID: <255902.c1729080980@nixpkgs.nixlore.dev>
+In-Reply-To: <255902@nixpkgs.nixlore.dev>
+References: <255902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256027#issuecomment-1728985097
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255902#issuecomment-1729080980
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On `staging-next` #255658 this update would fix the build of `proj`, probably by this line
-https://github.com/OSGeo/PROJ/blob/9.3.0/NEWS#L76
+Result of `nixpkgs-review pr 255902` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-/build/source/test/unit/test_io.cpp:16597: Failure
-Expected equality of these values:
-  ellps->exportToJSON(&(JSONFormatter::create()->setSchema("foo")))
-    Which is: "{\n  \"$schema\": \"foo\",\n  \"type\": \"Ellipsoid\",\n  \"name\": \"WGS 84\",\n  \"semi_major_axis\": 6378137,\n  \"inverse_flattening\": 298.257223563,\n  \"id\": {\n    \"authority\": \"EPSG\",\n    \"code\": \"abc\",\n    \"version\": 9.800000000000001,\n    \"authority_citation\": \"my citation\",\n    \"uri\": \"my uri\"\n  }\n}"
-  json
-    Which is: "{\n  \"$schema\": \"foo\",\n  \"type\": \"Ellipsoid\",\n  \"name\": \"WGS 84\",\n  \"semi_major_axis\": 6378137,\n  \"inverse_flattening\": 298.257223563,\n  \"id\": {\n    \"authority\": \"EPSG\",\n    \"code\": \"abc\",\n    \"version\": 9.8,\n    \"authority_citation\": \"my citation\",\n    \"uri\": \"my uri\"\n  }\n}"
-With diff:
-@@ -8,5 +8,5 @@
-     \"authority\": \"EPSG\",
-     \"code\": \"abc\",
--    \"version\": 9.800000000000001,
-+    \"version\": 9.8,
-     \"authority_citation\": \"my citation\",
-     \"uri\": \"my uri\"
-```
+  8 packages marked as broken and skipped:
+
+- octavePackages.fem-fenics
+- octavePackages.image-acquisition
+- octavePackages.level-set
+- octavePackages.parallel
+- octavePackages.sparsersb
+- octavePackages.tisean
+- octavePackages.vibes
+- octavePackages.vrml
+
+  83 packages built:
+
+- gama
+- jupyter-all
+- jupyter-all.dist
+- librsb
+- libsForQt5.kdeconnect-kde (plasma5Packages.kdeconnect-kde)
+- libsForQt5.kpeoplevcard (plasma5Packages.kpeoplevcard)
+- libsForQt5.plasma-dialer (plasma5Packages.plasma-dialer)
+- libsForQt5.plasma-phonebook (plasma5Packages.plasma-phonebook)
+- libsForQt5.pulseaudio-qt (plasma5Packages.pulseaudio-qt)
+- minc_widgets
+- octave
+- octaveFull
+- octavePackages.arduino
+- octavePackages.audio
+- octavePackages.bim
+- octavePackages.bsltl
+- octavePackages.cgi
+- octavePackages.communications
+- octavePackages.control
+- octavePackages.data-smoothing
+- octavePackages.database
+- octavePackages.dataframe
+- octavePackages.dicom
+- octavePackages.divand
+- octavePackages.doctest
+- octavePackages.econometrics
+- octavePackages.financial
+- octavePackages.fits
+- octavePackages.fpl
+- octavePackages.fuzzy-logic-toolkit
+- octavePackages.ga
+- octavePackages.general
+- octavePackages.generate_html
+- octavePackages.geometry
+- octavePackages.gsl
+- octavePackages.image
+- octavePackages.instrument-control
+- octavePackages.interval
+- octavePackages.io
+- octavePackages.linear-algebra
+- octavePackages.lssa
+- octavePackages.ltfat
+- octavePackages.mapping
+- octavePackages.matgeom
+- octavePackages.miscellaneous
+- octavePackages.msh
+- octavePackages.mvn
+- octavePackages.nan
+- octavePackages.ncarray
+- octavePackages.netcdf
+- octavePackages.nurbs
+- octavePackages.ocl
+- octavePackages.octclip
+- octavePackages.octproj
+- octavePackages.optics
+- octavePackages.optim
+- octavePackages.optiminterp
+- octavePackages.quaternion
+- octavePackages.queueing
+- octavePackages.signal
+- octavePackages.sockets
+- octavePackages.splines
+- octavePackages.statistics
+- octavePackages.stk
+- octavePackages.strings
+- octavePackages.struct
+- octavePackages.symbolic
+- octavePackages.tsa
+- octavePackages.video
+- octavePackages.windows
+- octavePackages.zeromq
+- openems
+- python310Packages.python-csxcad
+- python310Packages.python-csxcad.dist
+- python310Packages.python-openems
+- python310Packages.python-openems.dist
+- python311Packages.python-csxcad
+- python311Packages.python-csxcad.dist
+- python311Packages.python-openems
+- python311Packages.python-openems.dist
+- syncthingtray
+- syncthingtray-minimal
+- vpv
