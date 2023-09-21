@@ -1,38 +1,35 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/57] libwg: use sri hash
-Date: Thu, 21 Sep 2023 11:34:10 +0000
-Message-ID: <256481.patch.058731801f9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/57] timew-sync-server: use sri hash
+Date: Thu, 21 Sep 2023 11:34:11 +0000
+Message-ID: <256481.patch.1f6e59970e2c@nixpkgs.nixlore.dev>
 In-Reply-To: <256481@nixpkgs.nixlore.dev>
 References: <256481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/058731801f9d231dfa64f596b2f01e9fa0228f98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/1f6e59970e2ca71626b75303403bc2872537e98b
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/mullvad/libwg.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/applications/misc/timew-sync-server/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mullvad/libwg.nix b/pkgs/applications/networking/mullvad/libwg.nix
-index 0ed9599963ef..2f852e3a25bd 100644
---- a/pkgs/applications/networking/mullvad/libwg.nix
-+++ b/pkgs/applications/networking/mullvad/libwg.nix
-@@ -1,6 +1,5 @@
- { lib
- , buildGoModule
--, fetchFromGitHub
- , mullvad
- }:
- buildGoModule {
-@@ -13,7 +12,7 @@ buildGoModule {
+diff --git a/pkgs/applications/misc/timew-sync-server/default.nix b/pkgs/applications/misc/timew-sync-server/default.nix
+index 8fb6bb3a1043..04c9cfad1af1 100644
+--- a/pkgs/applications/misc/timew-sync-server/default.nix
++++ b/pkgs/applications/misc/timew-sync-server/default.nix
+@@ -8,10 +8,10 @@ buildGoModule rec {
+     owner = "timewarrior-synchronize";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "GaDcnPJBcDJ3AQaHzifDgdl0QT4GSbAOIqp4RrAcO3M=";
++    hash = "sha256-GaDcnPJBcDJ3AQaHzifDgdl0QT4GSbAOIqp4RrAcO3M=";
+   };
  
-   sourceRoot = "${mullvad.src.name}/wireguard/libwg";
+-  vendorSha256 = "iROqiRWkHG6N6kivUmgmu6sg14JDdG4f98BdR7CL1gs=";
++  vendorHash = "sha256-iROqiRWkHG6N6kivUmgmu6sg14JDdG4f98BdR7CL1gs=";
  
--  vendorSha256 = "QNde5BqkSuqp3VJQOhn7aG6XknRDZQ62PE3WGhEJ5LU=";
-+  vendorHash = "sha256-QNde5BqkSuqp3VJQOhn7aG6XknRDZQ62PE3WGhEJ5LU=";
- 
-   # XXX: hack to make the ar archive go to the correct place
-   # This is necessary because passing `-o ...` to `ldflags` does not work
+   meta = with lib; {
+     homepage = "https://github.com/timewarrior-synchronize/timew-sync-server";
