@@ -1,17 +1,15 @@
-From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dae: fix override existed config issue
-Date: Thu, 21 Sep 2023 09:25:49 +0000
-Message-ID: <254582.r1637360642@nixpkgs.nixlore.dev>
-In-Reply-To: <254582@nixpkgs.nixlore.dev>
-References: <254582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] `lib.fileset.union`, `lib.fileset.unions`: init
+Date: Thu, 21 Sep 2023 09:49:57 +0000
+Message-ID: <255025.merged.1695289797@nixpkgs.nixlore.dev>
+In-Reply-To: <255025@nixpkgs.nixlore.dev>
+References: <255025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254582#pullrequestreview-1637360642
-X-GitHub-Login: zzzsyyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255025
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zzzsyyy <zzzsyyy@users.noreply.github.com>
+Merged into master as 5c97f01a9dcc53b2cbf6ccb91322ba028d2d00ac.
