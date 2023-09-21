@@ -1,17 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [23.05] got: 0.88 -> 0.93
-Date: Thu, 21 Sep 2023 06:16:51 +0000
-Message-ID: <256403.c1728919682@nixpkgs.nixlore.dev>
-In-Reply-To: <256403@nixpkgs.nixlore.dev>
-References: <256403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] nodePackages.@forge/cli: mark unfree
+Date: Thu, 21 Sep 2023 06:18:55 +0000
+Message-ID: <256408.merged.1695277135@nixpkgs.nixlore.dev>
+In-Reply-To: <256408@nixpkgs.nixlore.dev>
+References: <256408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256403#issuecomment-1728919682
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256408
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the inspiration to manually backport got and for already merging this PR, @fabianhjr, very much appreciated!
-
-Do you have a rough idea/guesstimate as to when this change may appear on [`nixpkgs-23.05-darwin`](https://github.com/nixOS/nixpkgs/tree/nixpkgs-23.05-darwin)?
+Merged into release-23.05 as 4d47d21c9325162d87a7badf556bddf82a83b1d5.
