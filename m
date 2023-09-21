@@ -1,35 +1,35 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/57] shadowsocks-v2ray-plugin: use sri hash
-Date: Thu, 21 Sep 2023 11:33:33 +0000
-Message-ID: <256481.patch.dc200a9b818b@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/57] pixiecore: use sri hash
+Date: Thu, 21 Sep 2023 11:33:34 +0000
+Message-ID: <256481.patch.da09d62c1a6c@nixpkgs.nixlore.dev>
 In-Reply-To: <256481@nixpkgs.nixlore.dev>
 References: <256481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/dc200a9b818b0f599fe5580d0def19e22ecceb0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/da09d62c1a6ccfb1d157e5660f3b502a72b81733
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/shadowsocks-v2ray-plugin/default.nix | 4 ++--
+ pkgs/tools/networking/pixiecore/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/shadowsocks-v2ray-plugin/default.nix b/pkgs/tools/networking/shadowsocks-v2ray-plugin/default.nix
-index 24aaebe9d02c..12117252abf6 100644
---- a/pkgs/tools/networking/shadowsocks-v2ray-plugin/default.nix
-+++ b/pkgs/tools/networking/shadowsocks-v2ray-plugin/default.nix
-@@ -12,10 +12,10 @@ buildGoModule rec {
-     owner = "shadowsocks";
-     repo = "v2ray-plugin";
-     rev = "v${version}";
--    sha256 = "0aq445gnqk9dxs1hkw7rvk86wg0iyiy0h740lvyh6d9zsqhf61wb";
-+    hash = "sha256-iwfjINY/NQP9poAcCHz0ETxu0Nz58AmD7i1NbF8hBCs=";
+diff --git a/pkgs/tools/networking/pixiecore/default.nix b/pkgs/tools/networking/pixiecore/default.nix
+index 371d39193f36..f1249cfb8286 100644
+--- a/pkgs/tools/networking/pixiecore/default.nix
++++ b/pkgs/tools/networking/pixiecore/default.nix
+@@ -9,10 +9,10 @@ buildGoModule rec {
+     owner = "danderson";
+     repo = "netboot";
+     inherit rev;
+-    sha256 = "14dslmx3gk08h9gqfjw5y27x7d2c6r8ir7mjd7l9ybysagpzr02a";
++    hash = "sha256-SoD871PaL5/oabKeHFE2TLTTj/CFS4dfggjMN3qlupE=";
    };
  
--  vendorSha256 = "0vzd9v33p4a32f5ic9ir4g5ckis06wpdf07a649h9qalimxnvzfz";
-+  vendorHash = "sha256-3/1te41U4QQTMeoA1y43QMfJyiM5JhaLE0ORO8ZO7W8=";
+-  vendorSha256 = "08n3m6fkwh8jmmzky3ygij4gxlcqidqk5ywi8ki8bkyzzs2lqaw7";
++  vendorHash = "sha256-hytMhf7fz4XiRJH7MnGLmNH+iIzPDz9/rRJBPp2pwyI=";
  
-   meta = with lib; {
-     description = "Yet another SIP003 plugin for shadowsocks, based on v2ray";
+   doCheck = false;
+ 
