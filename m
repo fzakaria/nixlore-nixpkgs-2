@@ -1,38 +1,45 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fluxcd: fix update script
-Date: Thu, 21 Sep 2023 21:43:52 +0000
-Message-ID: <256580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fluxcd: fix update script
+Date: Thu, 21 Sep 2023 21:43:53 +0000
+Message-ID: <256580.patch.e3ea6e8b2c54@nixpkgs.nixlore.dev>
+In-Reply-To: <256580@nixpkgs.nixlore.dev>
+References: <256580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256580/commits/e3ea6e8b2c541b20622c9f5adcaf713c646a4269
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256580
-base-commit: 42efd8d7124b00e50aa7aafa6925118ce3afc74e
+ pkgs/applications/networking/cluster/fluxcd/update.sh | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/fluxcd/update.sh b/pkgs/applications/networking/cluster/fluxcd/update.sh
+index 8c80ef9fda34..f252d587daaf 100755
+--- a/pkgs/applications/networking/cluster/fluxcd/update.sh
++++ b/pkgs/applications/networking/cluster/fluxcd/update.sh
+@@ -21,16 +21,17 @@ if [ ! "$OLD_VERSION" = "$LATEST_VERSION" ]; then
+     setKV version ${LATEST_VERSION}
+     setKV sha256 ${SHA256}
+     setKV manifestsSha256 ${SPEC_SHA256}
+-    setKV vendorSha256 "0000000000000000000000000000000000000000000000000000" # The same as lib.fakeSha256
++    setKV vendorHash "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" # The same as lib.fakeHash
+ 
+     set +e
+-    VENDOR_SHA256=$(nix-build --no-out-link -A fluxcd $NIXPKGS_PATH 2>&1 >/dev/null | grep "got:" | cut -d':' -f2 | sed 's| ||g')
++    VENDOR_HASH=$(nix-build --no-out-link -A fluxcd $NIXPKGS_PATH 2>&1 >/dev/null | grep "got:" | cut -d':' -f2 | sed 's| ||g')
++    VENDOR_HASH=$(nix hash to-sri --type sha256 $VENDOR_HASH)
+     set -e
+ 
+-    if [ -n "${VENDOR_SHA256:-}" ]; then
+-        setKV vendorSha256 ${VENDOR_SHA256}
++    if [ -n "${VENDOR_HASH:-}" ]; then
++        setKV vendorHash ${VENDOR_HASH}
+     else
+-        echo "Update failed. VENDOR_SHA256 is empty."
++        echo "Update failed. VENDOR_HASH is empty."
+         exit 1
+     fi
+ 
