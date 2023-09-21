@@ -1,30 +1,33 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python3Packages.tensorflow: use top-level cctools
-Date: Thu, 21 Sep 2023 22:35:07 +0000
-Message-ID: <256590.patch.10ef50dbb201@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python3Packages.tensorflow-probability: use top-level cctools
+Date: Thu, 21 Sep 2023 22:35:08 +0000
+Message-ID: <256590.patch.bdf594e2a0a7@nixpkgs.nixlore.dev>
 In-Reply-To: <256590@nixpkgs.nixlore.dev>
 References: <256590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/10ef50dbb20186997753b31fdd9620e0bad5f2c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/bdf594e2a0a754e3303ded77a16ebe0d749b02c6
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c2c232cd06bb..34cf9d84ff4e 100644
+index 34cf9d84ff4e..9deb7c43afc6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14930,7 +14930,6 @@ self: super: with self; {
-     };
-   in
-   callPackage ../development/python-modules/tensorflow {
+@@ -14956,9 +14956,7 @@ self: super: with self; {
+ 
+   tensorflow-metadata = callPackage ../development/python-modules/tensorflow-metadata { };
+ 
+-  tensorflow-probability = callPackage ../development/python-modules/tensorflow-probability {
 -    inherit (pkgs.darwin) cctools;
-     inherit (pkgs.config) cudaSupport;
-     inherit (pkgs.darwin.apple_sdk.frameworks) Foundation Security;
-     flatbuffers-core = pkgs.flatbuffers;
+-  };
++  tensorflow-probability = callPackage ../development/python-modules/tensorflow-probability { };
+ 
+   tensorflow = self.tensorflow-build;
+ 
