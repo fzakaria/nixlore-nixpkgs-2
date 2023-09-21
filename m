@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.bleak-retry-connector: 3.1.3 -> 3.2.1
-Date: Thu, 21 Sep 2023 12:02:02 +0000
-Message-ID: <255826.merged.1695297722@nixpkgs.nixlore.dev>
-In-Reply-To: <255826@nixpkgs.nixlore.dev>
-References: <255826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.scipy: use pytestCheckHook && python3.pkgs.numpy: small cleanup
+Date: Thu, 21 Sep 2023 12:23:23 +0000
+Message-ID: <255607.rc1332967372@nixpkgs.nixlore.dev>
+In-Reply-To: <255607.patch.7d77a5c129c7@nixpkgs.nixlore.dev>
+References: <255607@nixpkgs.nixlore.dev> <255607.patch.7d77a5c129c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255826
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255607#discussion_r1332967372
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3647d492b8836ce4c17e5b477fce02aba66486ef.
+> diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+> @@ -102,10 +103,14 @@ in buildPythonPackage rec {
+>  
+>    nativeCheckInputs = [
+>      pytestCheckHook
+> +    # Parallelises tests a bit
+
+```suggestion
+```
