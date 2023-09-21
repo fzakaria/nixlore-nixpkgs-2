@@ -1,39 +1,35 @@
-From: "nicegamer7" <nicegamer7@users.noreply.github.com>
+From: "Kermina Awad" <kerminaawad@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] i3bar-river: init at 0.1.3
-Date: Thu, 21 Sep 2023 01:49:59 +0000
-Message-ID: <256425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add nicegamer7
+Date: Thu, 21 Sep 2023 01:50:00 +0000
+Message-ID: <256425.patch.b986ca402962@nixpkgs.nixlore.dev>
+In-Reply-To: <256425@nixpkgs.nixlore.dev>
+References: <256425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256425/commits/b986ca402962db428b01fff35cc29f71de63a631
 X-GitHub-Login: nicegamer7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-A port of i3bar for river, though I'm pretty sure it works on most Wayland compositors.
-https://github.com/MaxVerevkin/i3bar-river
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256425
-base-commit: 48b203ad2fe920868cbace5c0b8cfb2ac2bdf8c1
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9f4e4aaa9771..b0b622b3c562 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12372,6 +12372,12 @@
+       fingerprint = "7BC1 77D9 C222 B1DC FB2F  0484 C061 089E FEBF 7A35";
+     }];
+   };
++  nicegamer7 = {
++    name = "Kermina Awad";
++    email = "kerminaawad@gmail.com";
++    github = "nicegamer7";
++    githubId = 8083772;
++  };
+   nickcao = {
+     name = "Nick Cao";
+     email = "nickcao@nichi.co";
