@@ -1,40 +1,54 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] dl-librescore: use top-level cctools
-Date: Thu, 21 Sep 2023 22:34:16 +0000
-Message-ID: <256590.patch.b7805d45d616@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] dotnet: get dwarfdump from ld64
+Date: Thu, 21 Sep 2023 22:34:17 +0000
+Message-ID: <256590.patch.89f325cae81b@nixpkgs.nixlore.dev>
 In-Reply-To: <256590@nixpkgs.nixlore.dev>
 References: <256590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/b7805d45d6161768716280c4199ade9f6317e3ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/89f325cae81b2f95953982febd976d5d8a4898c1
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/audio/dl-librescore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/dotnet/vmr.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/audio/dl-librescore/default.nix b/pkgs/tools/audio/dl-librescore/default.nix
-index 3f9a652bde47..4c3a11b07f03 100644
---- a/pkgs/tools/audio/dl-librescore/default.nix
-+++ b/pkgs/tools/audio/dl-librescore/default.nix
-@@ -3,7 +3,7 @@
- , buildNpmPackage
- , fetchFromGitHub
- , python3
--, darwin
-+, cctools
- }:
+diff --git a/pkgs/development/compilers/dotnet/vmr.nix b/pkgs/development/compilers/dotnet/vmr.nix
+index 3638da1117e9..0b7931cb411d 100644
+--- a/pkgs/development/compilers/dotnet/vmr.nix
++++ b/pkgs/development/compilers/dotnet/vmr.nix
+@@ -17,6 +17,7 @@
+ , glibcLocales
+ , ensureNewerSourcesForZipFilesHook
+ , darwin
++, ld64
+ , xcbuild
+ , swiftPackages
+ , openssl
+@@ -42,7 +43,6 @@ let
+     isDarwin
+     buildPlatform
+     targetPlatform;
+-  inherit (darwin) cctools;
+   inherit (swiftPackages) apple_sdk swift;
  
- buildNpmPackage rec {
-@@ -31,7 +31,7 @@ buildNpmPackage rec {
-   nativeBuildInputs = [
-     python3
-   ] ++ lib.optionals stdenv.isDarwin [
--    darwin.cctools
-+    cctools
-   ];
+   releaseManifest = lib.importJSON releaseManifestFile;
+@@ -54,13 +54,13 @@ let
  
-   meta = {
+   sigtool = callPackage ./sigtool.nix {};
+ 
+-  # we need dwarfdump from cctools, but can't have e.g. 'ar' overriding stdenv
++  # we need dwarfdump from ld64
+   dwarfdump = stdenvNoCC.mkDerivation {
+     name = "dwarfdump-wrapper";
+     dontUnpack = true;
+     installPhase = ''
+       mkdir -p "$out/bin"
+-      ln -s "${cctools}/bin/dwarfdump" "$out/bin"
++      ln -s "${ld64}/bin/dwarfdump" "$out/bin"
+     '';
+   };
+ 
