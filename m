@@ -1,23 +1,42 @@
-From: "hexchen" <hexchen@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus: fix blackbox exporter
-Date: Thu, 21 Sep 2023 08:51:00 +0000
-Message-ID: <256421.rc1332710075@nixpkgs.nixlore.dev>
-In-Reply-To: <256421.rc1332554836@nixpkgs.nixlore.dev>
-References: <256421@nixpkgs.nixlore.dev> <256421.rc1332554836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iouyap: remove
+Date: Thu, 21 Sep 2023 08:51:52 +0000
+Message-ID: <256460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256421#discussion_r1332710075
-X-GitHub-Login: hexchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256460
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/blackbox.nix b/nixos/modules/services/monitoring/prometheus/exporters/blackbox.nix
-> @@ -21,7 +21,7 @@ let
->        throw
->        "${logPrefix}: configuration file must not reside within /tmp - it won't be visible to the systemd service."
->      else
-> -      true;
-> +      file;
+## Description of changes
 
-Yeah, the check does seem weird. I did not look into it in close detail, mostly just wanted to get this fixed; might send a follow-up PR to (partially) rewrite the module.
+[iouyap](https://github.com/GNS3/iouyap) has been deprecated, now unmaintained since Jun 24, 2020. It has been replaced by [uBridge](https://github.com/GNS3/ubridge).
+
+Since iouyap is not used in gns3 anymore and in nixpkgs, we can safely remove it.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256460
+base-commit: 8ace65ff3d7696b7a03ea9583b39df27b3153984
