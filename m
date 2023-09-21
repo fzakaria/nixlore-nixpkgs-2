@@ -1,27 +1,21 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_osm2pgsql:_1.9.0_=E2=86=92_1.9.2?=
-Date: Thu, 21 Sep 2023 21:35:53 +0000
-Message-ID: <256375.rc1333626559@nixpkgs.nixlore.dev>
-In-Reply-To: <256375.rc1333624557@nixpkgs.nixlore.dev>
-References: <256375@nixpkgs.nixlore.dev> <256375.rc1333624557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types.stringLike: init
+Date: Thu, 21 Sep 2023 21:47:40 +0000
+Message-ID: <256353.r1638754480@nixpkgs.nixlore.dev>
+In-Reply-To: <256353@nixpkgs.nixlore.dev>
+References: <256353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256375#discussion_r1333626559
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256353#pullrequestreview-1638754480
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/osm2pgsql/default.nix b/pkgs/tools/misc/osm2pgsql/default.nix
-> @@ -21,13 +21,13 @@
-> [...]
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "osm2pgsql";
-> -  version = "1.9.0";
-> +  version = "1.9.2";
->  
->    src = fetchFromGitHub {
-> -    owner = "openstreetmap";
-> +    owner = "osm2pgsql-dev";
+Changes requested.
 
-Added to PR description
+I think we should have more descriptive types than this, "string-like" is too arbitrary, mainly just based on what Nix builtins consider strings. This doesn't really have a coherent meaning in e.g. a NixOS system.
+
+For the issue you linked, it seems like a path type specifically for runtime paths would be better, e.g. `types.runtimePath`. You might also want to allow relative paths, `types.relativePath` or `types.subpath` (see also [`lib.path.subpath.normalise`](https://nixos.org/manual/nixpkgs/unstable#function-library-lib.path.subpath.normalise) and [`lib.path.subpath.isValid`](https://nixos.org/manual/nixpkgs/unstable#function-library-lib.path.subpath.isValid)). If you need to accept both, this could be `either runtimePath relativePath`. These are just some quick ideas, and other use cases might have other types that would be more fitting. It would be great to spend some time to think about this.
+
+And in any case, there should be [docs](https://nixos.org/manual/nixos/stable/#sec-option-types) and [tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests/modules.sh) for any new types.
