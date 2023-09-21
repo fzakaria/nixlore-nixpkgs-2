@@ -1,27 +1,19 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "zookatron" <zookatron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: feature request: fetchZip: repack option to recompress the output
-Date: Thu, 21 Sep 2023 14:58:55 +0000
-Message-ID: <255657.c1729759128@nixpkgs.nixlore.dev>
-In-Reply-To: <255657@nixpkgs.nixlore.dev>
-References: <255657@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_sublime-merge:_2083_=E2=86=92_2091,_sublime-mer?= =?utf-8?q?ge-dev:_2085_=E2=86=92_2090,_add_aarch64_support?=
+Date: Thu, 21 Sep 2023 16:19:10 +0000
+Message-ID: <255623.r1638258916@nixpkgs.nixlore.dev>
+In-Reply-To: <255623@nixpkgs.nixlore.dev>
+References: <255623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255657#issuecomment-1729759128
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255623#pullrequestreview-1638258916
+X-GitHub-Login: zookatron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure. GZip header has file name and timestamp which are non-deterministic for our use case, but whether `tar` sets them, I don't know.
+Approved.
 
-Run
+I tested these changes locally and everything seems to be working well with the new version for me! However I'm just running on x86, I'm not able to test the new aarch64 support
 
-```
-drv=$(nix-instantiate -A package.src)
-nix-store --realize --cores 0 $drv
-nix-store --realize --cores 0 --check $drv
-```
-
-for your package to check for determinism first.
-
-If it does not work you could do `tar --to-stdout --sort=name ... | gzip -n --best > output.tar.gz` instead.
+Reviewed-by: zookatron <zookatron@users.noreply.github.com>
