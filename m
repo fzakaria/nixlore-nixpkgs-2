@@ -1,1131 +1,573 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] darwin.stdenv: update for updated cctools and ld64 and cleanup
-Date: Thu, 21 Sep 2023 22:33:57 +0000
-Message-ID: <256590.patch.b8c9a8307126@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] darwin.cctools: delete in favor of top-level cctools
+Date: Thu, 21 Sep 2023 22:33:58 +0000
+Message-ID: <256590.patch.7d6f4575affb@nixpkgs.nixlore.dev>
 In-Reply-To: <256590@nixpkgs.nixlore.dev>
 References: <256590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/b8c9a8307126465a811663d2aad10bcbd24504db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/7d6f4575affbf46ffa12d4c875fa044cd420e0c1
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Use postLinkSignHook and wrap `strip` and `install_name_tool` until
-  the updated cctools and ld64 can be built, which handles ad hoc
-  signatures automatically as long as they are linker-signed;
-- Drop postLinkSignHook from binutils once it is no longer needed;
-- Move the minimal Python 3 with scproxy build to stage 1;
-- Combine multi-part stage 2 into a single stage;
-- Always use response files now that the bootstrap tools linker is a new
-  enough version to support them;
-- Use superDarwin.binutils-unwrapped even in stage0 because it just
-  symlinks things into place. This simplifies to bootstrap;
-- Drop use of cctools-llvm because the logic was moved to
-  darwin.binutils-unwrapped, and cctools-llvm is now an alias for that;
-- Prevent curl and GNU binutils from being used in the bootstrap; and
-- Build libunwind along with libc++ and propagate it to the final
-  overlay. It will eventually become the default libunwind on Darwin.
 ---
- pkgs/by-name/ld/ld64/package.nix |   1 +
- pkgs/stdenv/darwin/default.nix   | 604 ++++++++++++++++---------------
- 2 files changed, 307 insertions(+), 298 deletions(-)
+ pkgs/os-specific/darwin/cctools/apple.nix     | 122 -----------
+ ...tools-add-missing-vtool-libstuff-dep.patch |  11 -
+ .../darwin/cctools/darwin-memstream.patch     |  17 --
+ .../darwin/cctools/ld-ignore-rpath-link.patch |  16 --
+ .../darwin/cctools/ld-rpath-nonfinal.patch    |  29 ---
+ pkgs/os-specific/darwin/cctools/llvm.nix      | 113 -----------
+ pkgs/os-specific/darwin/cctools/port.nix      | 192 ------------------
+ 7 files changed, 500 deletions(-)
+ delete mode 100644 pkgs/os-specific/darwin/cctools/apple.nix
+ delete mode 100644 pkgs/os-specific/darwin/cctools/cctools-add-missing-vtool-libstuff-dep.patch
+ delete mode 100644 pkgs/os-specific/darwin/cctools/darwin-memstream.patch
+ delete mode 100644 pkgs/os-specific/darwin/cctools/ld-ignore-rpath-link.patch
+ delete mode 100644 pkgs/os-specific/darwin/cctools/ld-rpath-nonfinal.patch
+ delete mode 100644 pkgs/os-specific/darwin/cctools/llvm.nix
+ delete mode 100644 pkgs/os-specific/darwin/cctools/port.nix
 
-diff --git a/pkgs/by-name/ld/ld64/package.nix b/pkgs/by-name/ld/ld64/package.nix
-index dfb96e5acc7e..f75a9ddd6dd9 100644
---- a/pkgs/by-name/ld/ld64/package.nix
-+++ b/pkgs/by-name/ld/ld64/package.nix
-@@ -138,6 +138,7 @@ stdenv.mkDerivation (finalAttrs: {
-   mesonFlags = [
-     (lib.mesonOption "b_ndebug" "if-release")
-     (lib.mesonOption "default_library" (if stdenv.hostPlatform.isStatic then "static" else "shared"))
-+  ] ++ lib.optionals finalAttrs.doCheck [
-     (lib.mesonBool "b_lto" true)
-   ];
- 
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index 54a19b914d1c..f56b0f3610dd 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -174,9 +174,6 @@ let
-         overrides = self: super: (overrides self super) // {
-           fetchurl = thisStdenv.fetchurlBoot;
-           fetchpatch = super.fetchpatch.override { inherit (self) fetchurl; };
--          fetchgit = super.fetchgit.override {
--            git = super.git.override { curl = bootstrapTools; };
--          };
-           fetchzip = super.fetchzip.override { inherit (self) fetchurl; };
-         };
-       };
-@@ -192,6 +189,9 @@ in
-   ({}: {
-     __raw = true;
- 
-+    cctools = true;
-+    ld64 = true;
-+
-     coreutils = null;
-     gnugrep = null;
- 
-@@ -202,7 +202,6 @@ in
-       apple_sdk.sdkRoot = null;
-       binutils = null;
-       binutils-unwrapped = null;
--      cctools = null;
-       print-reexports = null;
-       rewrite-tbd = null;
-       sigtool = null;
-@@ -233,21 +232,111 @@ in
-       # stage should only access the stage that came before it.
-       ccWrapperStdenv = self.stdenv;
- 
--      bash = bootstrapTools;
-+      bash = bootstrapTools // {
-+        shellPath = "/bin/bash";
-+      };
-+
-       coreutils = bootstrapTools;
-       cpio = bootstrapTools;
-       gnugrep = bootstrapTools;
-       pbzx = bootstrapTools;
- 
-+      cctools = super.stdenv.mkDerivation {
-+        pname = "bootstrap-stage0-cctools";
-+        version = "boot";
-+
-+        buildCommand = ''
-+          declare -a cctools=(
-+            ar
-+            bitcode_strip
-+            check_dylib
-+            checksyms
-+            cmpdylib
-+            codesign_allocate
-+            ctf_insert
-+            depinfo
-+            diagtest
-+            gas
-+            gprof
-+            install_name_tool
-+            libtool
-+            lipo
-+            mtoc
-+            mtor
-+            nm
-+            nmedit
-+            otool
-+            pagestuff
-+            ranlib
-+            redo_prebinding
-+            seg_addr_table
-+            seg_hack
-+            segedit
-+            size
-+            strings
-+            strip
-+            vtool
-+          )
-+
-+          mkdir -p "$out/bin"
-+          for tool in "''${cctools[@]}"; do
-+            toolsrc="${bootstrapTools}/bin/$tool"
-+            if [ -e "$toolsrc" ]; then
-+              ln -s "$toolsrc" "$out/bin"
-+            fi
-+          done
-+
-+          # Copy only the required headers to avoid accidentally linking headers that belong to other packages,
-+          # which can cause problems when building Libsystem in the source-based SDK.
-+          declare -a machohdrs=(
-+              arch.h
-+              fat.h
-+              fixup-chains.h
-+              getsect.h
-+              ldsyms.h
-+              loader.h
-+              nlist.h
-+              ranlib.h
-+              reloc.h
-+              stab.h
-+              swap.h
-+              arm
-+              arm64
-+              hppa
-+              i386
-+              i860
-+              m68k
-+              m88k
-+              ppc
-+              sparc
-+              x86_64
-+          )
-+
-+          mkdir -p "$out/include/mach-o"
-+          for header in "''${machohdrs[@]}"; do
-+            machosrc="${bootstrapTools}/include-Libsystem/mach-o/$header"
-+            if [ -e "$machosrc" ]; then
-+              cp -r "$machosrc" "$out/include/mach-o/$header"
-+            fi
-+          done
-+        '';
-+
-+        passthru = {
-+          isFromBootstrapFiles = true;
-+          targetPrefix = "";
-+        };
-+      };
-+
-+      ld64 = bootstrapTools // {
-+        targetPrefix = "";
-+        version = "boot";
-+      };
-+
-       darwin = super.darwin.overrideScope (selfDarwin: superDarwin: {
-         # Prevent CF from being propagated to the initial stdenv. Packages that require it
-         # will have to manually add it to their build inputs.
-         CF = null;
- 
--        binutils-unwrapped = bootstrapTools // {
--          version = "boot";
--        };
+diff --git a/pkgs/os-specific/darwin/cctools/apple.nix b/pkgs/os-specific/darwin/cctools/apple.nix
+deleted file mode 100644
+index dee4e2006256..000000000000
+--- a/pkgs/os-specific/darwin/cctools/apple.nix
++++ /dev/null
+@@ -1,122 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, symlinkJoin, xcbuildHook, tcsh, libobjc, libtapi, libunwind, llvm, memstreamHook, xar }:
 -
-         binutils = super.wrapBintoolsWith {
-           name = "bootstrap-stage0-binutils-wrapper";
- 
-@@ -263,14 +352,29 @@ in
- 
-           bintools = selfDarwin.binutils-unwrapped;
- 
--          inherit (selfDarwin) postLinkSignHook signingUtils;
-+          # Bootstrap tools cctools needs the hook and wrappers to make sure things are signed properly.
-+          # This can be dropped once the bootstrap tools cctools has been updated to 1010.6.
-+          extraBuildCommands = ''
-+            echo 'source ${selfDarwin.postLinkSignHook}' >> $out/nix-support/post-link-hook
-+
-+            export signingUtils=${selfDarwin.signingUtils}
-+
-+            wrap \
-+              install_name_tool ${../../build-support/bintools-wrapper/darwin-install_name_tool-wrapper.sh} \
-+              "${selfDarwin.binutils-unwrapped}/bin/install_name_tool"
-+
-+            wrap \
-+              strip ${../../build-support/bintools-wrapper/darwin-strip-wrapper.sh} \
-+              "${selfDarwin.binutils-unwrapped}/bin/strip"
-+          '';
-         };
- 
--        cctools = bootstrapTools // {
--          targetPrefix = "";
-+        binutils-unwrapped = (superDarwin.binutils-unwrapped.overrideAttrs (old: {
-           version = "boot";
--          man = bootstrapTools;
--        };
-+          passthru = (old.passthru or { }) // {
-+            isFromBootstrapFiles = true;
-+          };
-+        })).override { enableManpages = false; };
- 
-         locale = self.stdenv.mkDerivation {
-           name = "bootstrap-stage0-locale";
-@@ -330,19 +434,21 @@ in
-                 hardeningUnsupportedFlags = [ "fortify3" "zerocallusedregs" ];
-               };
-             };
--            clang-unwrapped = selfTools.libclang;
-             libllvm = self.stdenv.mkDerivation {
-               name = "bootstrap-stage0-llvm";
-               outputs = [ "out" "lib" ];
-               buildCommand = ''
-                 mkdir -p $out/bin $out/lib
-                 ln -s $out $lib
--                ln -s ${bootstrapTools}/bin/strip    $out/bin/llvm-strip
--                ln -s ${bootstrapTools}/lib/libLLVM* $out/lib
-+                for tool in ${toString super.darwin.binutils-unwrapped.llvm_cmds}; do
-+                  cctoolsTool=''${tool//-/_}
-+                  ln -s ${bootstrapTools}/bin/$cctoolsTool  $out/bin/llvm-$tool
-+                done
-+                ln -s ${bootstrapTools}/bin/dsymutil        $out/bin/dsymutil
-+                ln -s ${bootstrapTools}/lib/libLLVM*        $out/lib
-               '';
-               passthru.isFromBootstrapFiles = true;
-             };
--            llvm = selfTools.libllvm;
-           });
-           libraries = super.llvmPackages.libraries.extend (_: _: {
-             libcxx = self.stdenv.mkDerivation {
-@@ -380,27 +486,17 @@ in
-     '';
-   })
- 
--  # This stage is primarily responsible for building the linker and setting up versions of
--  # certain dependencies needed by the rest of the build process. It is necessary to rebuild the
--  # linker because the `compiler-rt` build process checks the version and attempts to manually
--  # run `codesign` if it detects a version of `ld64` it considers too old. If that happens, the
--  # build process will fail for a few different reasons:
--  #  - sigtool is too old and does not accept the `--sign` argument;
--  #  - sigtool is new enough to accept the `--sign` argument, but it aborts when it is invoked on a
--  #    binary that is already signed; or
--  #  - compiler-rt attempts to invoke `codesign` on x86_64-darwin, but `sigtool` is not currently
--  #    part of the x86_64-darwin bootstrap tools.
--  #
--  # This stage also builds CF and Libsystem to simplify assertions and assumptions for later by
--  # making sure both packages are present on x86_64-darwin and aarch64-darwin.
-+  # This stage is primarily responsible for setting up versions of certain dependencies needed
-+  # by the rest of the build process. This stage also builds CF and Libsystem to simplify assertions
-+  # and assumptions for later by making sure both packages are present on x86_64-darwin and aarch64-darwin.
-   (prevStage:
-     # previous stage0 stdenv:
-     assert lib.all isFromBootstrapFiles (
--      with prevStage; [ bash coreutils cpio gnugrep ] ++ lib.optionals useAppleSDKLibs [ pbzx ]
-+      with prevStage; [ bash cctools coreutils cpio gnugrep ld64 ] ++ lib.optionals useAppleSDKLibs [ pbzx ]
-     );
- 
-     assert lib.all isFromBootstrapFiles (with prevStage.darwin; [
--      binutils-unwrapped cctools print-reexports rewrite-tbd sigtool
-+      binutils-unwrapped print-reexports rewrite-tbd sigtool
-     ]);
- 
-     assert (! useAppleSDKLibs) -> lib.all isFromBootstrapFiles (with prevStage.darwin; [ Libsystem ]);
-@@ -417,7 +513,10 @@ in
- 
-     overrides = self: super: {
-       inherit (prevStage) ccWrapperStdenv
--        coreutils gnugrep;
-+        cctools coreutils gnugrep ld64;
-+
-+      binutils-unwrapped = builtins.throw "nothing in the bootstrap should depend on GNU binutils";
-+      curl = builtins.throw "nothing in the bootstrap can depend on curl";
- 
-       # Use this stage’s CF to build CMake. It’s required but can’t be included in the stdenv.
-       cmake = self.cmakeMinimal;
-@@ -436,18 +535,20 @@ in
- 
-       ninja = super.ninja.override { buildDocs = false; };
- 
--      # Use this stage’s CF to build Python. It’s required but can’t be included in the stdenv.
-+      # Use this stage’s CF to build Python. It’s required, but it can’t be included in the stdenv.
-       python3 = self.python3Minimal;
--      python3Minimal = super.python3Minimal.overrideAttrs (old: {
--        buildInputs = old.buildInputs ++ [ self.darwin.CF ];
-+      python3Minimal = (super.python3Minimal.override {
-+        self = self.python3Minimal;
-+      }).overrideAttrs (old: {
-+        buildInputs = old.buildInputs or [ ] ++ [ self.darwin.CF ];
-       });
- 
-       darwin = super.darwin.overrideScope (selfDarwin: superDarwin: {
-         apple_sdk = superDarwin.apple_sdk // {
--          inherit (prevStage.darwin.apple_sdk) sdkRoot;
-+          inherit (prevStage.darwin.apple_sdk) binutils-unwrapped sdkRoot;
-         };
- 
--        # Use this stage’s CF to build configd. It’s required but can’t be included in the stdenv.
-+        # Use this stage’s CF to build configd. It’s required, but it can’t be included in the stdenv.
-         configd = superDarwin.configd.overrideAttrs (old: {
-           buildInputs = old.buildInputs or [ ] ++ [ self.darwin.CF ];
-         });
-@@ -460,21 +561,37 @@ in
-           inherit (selfDarwin) sigtool;
-         };
- 
-+        # Rewrap binutils with the real Libsystem
-         binutils = superDarwin.binutils.override {
-           inherit (self) coreutils;
--          inherit (selfDarwin) postLinkSignHook signingUtils;
+-let
 -
-           bintools = selfDarwin.binutils-unwrapped;
-           libc = selfDarwin.Libsystem;
-+
-           # TODO(@sternenseemann): can this be removed?
-           runtimeShell = "${bootstrapTools}/bin/bash";
-+
-+          # Bootstrap tools cctools needs the hook to make sure things are signed properly.
-+          # This can be dropped once the bootstrap tools cctools has been updated to 1010.6.
-+          extraBuildCommands = ''
-+            echo 'source ${selfDarwin.postLinkSignHook}' >> $out/nix-support/post-link-hook
-+
-+            export signingUtils=${selfDarwin.signingUtils}
-+
-+            wrap \
-+              install_name_tool ${../../build-support/bintools-wrapper/darwin-install_name_tool-wrapper.sh} \
-+              "${selfDarwin.binutils-unwrapped}/bin/install_name_tool"
-+
-+            wrap \
-+              strip ${../../build-support/bintools-wrapper/darwin-strip-wrapper.sh} \
-+              "${selfDarwin.binutils-unwrapped}/bin/strip"
-+          '';
-         };
- 
-+        # Avoid building unnecessary Python dependencies due to building LLVM manpages.
-         binutils-unwrapped = superDarwin.binutils-unwrapped.override {
--          inherit (selfDarwin) cctools;
-+          inherit (self) cctools ld64;
-+          enableManpages = false;
-         };
+-cctools = stdenv.mkDerivation rec {
+-  pname = "cctools";
+-  version = "973.0.1";
 -
--        cctools = selfDarwin.cctools-port;
-       });
- 
-       llvmPackages = super.llvmPackages // (
-@@ -500,34 +617,29 @@ in
-     extraPreHook = ''
-       stripAllFlags=" "    # the cctools "strip" command doesn't know "-s"
-       stripDebugFlags="-S" # the cctools "strip" command does something odd with "-p"
+-  src = fetchFromGitHub {
+-    owner = "apple-oss-distributions";
+-    repo = "cctools";
+-    rev = "${pname}-${version}";
+-    hash = "sha256-0NlDqy3zeg4D0MbDipx0sMYDfzYa63Jxfsckzz/928o=";
+-  };
 -
--      # Don’t assume the ld64 in bootstrap tools supports response files. Only recent versions do.
--      export NIX_LD_USE_RESPONSE_FILE=0
-     '';
-   })
- 
--  # Build cctools, Python, and sysctl for use by LLVM’s check phase. They must be built in
--  # their stage to prevent infinite recursions and to make sure the stdenv used to build
--  # LLVM has the newly built cctools instead of the one from the bootstrap tools.
-+  # Build sysctl for use by LLVM’s check phase. It must be built separately to avoid an infinite recursion.
-   (prevStage:
-     # previous stage1 stdenv:
--    assert lib.all isFromBootstrapFiles (with prevStage; [ coreutils gnugrep ]);
-+    assert lib.all isFromBootstrapFiles (with prevStage; [ cctools coreutils gnugrep ld64 ]);
- 
-     assert lib.all isBuiltByBootstrapFilesCompiler (with prevStage; [
--      autoconf automake bash binutils-unwrapped bison brotli cmake cpio cyrus_sasl db
-+      autoconf automake bash bison brotli cmake cpio cyrus_sasl db
-       ed expat flex gettext gmp groff icu libedit libffi libiconv libidn2 libkrb5 libssh2
-       libtool libunistring libxml2 m4 ncurses nghttp2 ninja openldap openssh openssl
--      patchutils pbzx perl pkg-config.pkg-config python3 python3Minimal scons serf sqlite
-+      patchutils pbzx perl pkg-config.pkg-config python3Minimal scons serf sqlite
-       subversion texinfo unzip which xz zlib zstd
-     ]);
- 
-     assert lib.all isBuiltByBootstrapFilesCompiler (with prevStage.darwin; [
--      binutils-unwrapped cctools locale libtapi print-reexports rewrite-tbd sigtool
-+      locale print-reexports rewrite-tbd sigtool
-     ]);
-     assert (! useAppleSDKLibs) -> lib.all isBuiltByBootstrapFilesCompiler (with prevStage.darwin; [ Libsystem configd ]);
-     assert (! useAppleSDKLibs) -> lib.all                   isFromNixpkgs (with prevStage.darwin; [ CF ]);
-     assert    useAppleSDKLibs  -> lib.all                   isFromNixpkgs (with prevStage.darwin; [ CF Libsystem libobjc]);
--    assert lib.all isFromNixpkgs (with prevStage.darwin; [ dyld launchd xnu ]);
-+    assert lib.all isFromNixpkgs (with prevStage.darwin; [ binutils-unwrapped dyld launchd xnu ]);
- 
-     assert lib.all isFromBootstrapFiles (with prevStage.llvmPackages; [
-       clang-unwrapped libclang libllvm llvm compiler-rt libcxx
-@@ -540,39 +652,29 @@ in
- 
-     overrides = self: super: {
-       inherit (prevStage) ccWrapperStdenv
--        autoconf automake bash binutils binutils-unwrapped bison brotli cmake cmakeMinimal
--        coreutils cpio cyrus_sasl db ed expat flex gettext gmp gnugrep groff icu
-+        autoconf automake bash binutils binutils-unwrapped bison brotli cctools cmake cmakeMinimal
-+        coreutils curl cpio cyrus_sasl db ed expat flex gettext gmp gnugrep groff icu ld64
-         libedit libffi libidn2 libkrb5 libssh2 libtool libunistring libxml2 m4
-         ncurses nghttp2 ninja openldap openssh openssl patchutils pbzx perl pkg-config
-         python3Minimal scons sed serf sharutils sqlite subversion texinfo unzip which xz
-         zlib zstd;
- 
--      # Support for the SystemConfiguration framework is required to run the LLVM tests, but trying
--      # to override python3Minimal does not appear to work.
--      python3 = (super.python3.override {
--        inherit (self) libffi;
--        inherit (self.darwin) configd;
--        openssl = null;
--        readline = null;
--        ncurses = null;
--        gdbm = null;
--        sqlite = null;
--        tzdata = null;
--        stripConfig = true;
--        stripIdlelib = true;
--        stripTests = true;
--        stripTkinter = true;
--        rebuildBytecode = false;
--        stripBytecode = true;
--        includeSiteCustomize = false;
--        enableOptimizations = false;
-+      # Avoid pulling in openldap just to run Meson’s tests.
-+      meson = super.meson.overrideAttrs {
-+        doInstallCheck = false;
-+      };
-+
-+      # The bootstrap Python needs its own `pythonAttr` to make sure the override works properly.
-+      python3 = self.python3-bootstrap;
-+      python3-bootstrap = super.python3.override {
-+        self = self.python3-bootstrap;
-+        pythonAttr = "python3-bootstrap";
-         enableLTO = false;
--        mimetypesSupport = false;
--      }).overrideAttrs (_: { pname = "python3-minimal-scproxy"; });
-+      };
- 
-       darwin = super.darwin.overrideScope (_: superDarwin: {
-         inherit (prevStage.darwin)
--          CF sdkRoot Libsystem binutils-unwrapped cctools cctools-port configd darwin-stubs dyld
-+          CF sdkRoot Libsystem binutils binutils-unwrapped configd darwin-stubs dyld
-           launchd libclosure libdispatch libobjc locale objc4 postLinkSignHook
-           print-reexports rewrite-tbd signingUtils sigtool;
- 
-@@ -600,10 +702,8 @@ in
-       prevStage.gnu-config
-     ];
- 
--    # Until LLVM is rebuilt, assume `strip` is the one from cctools.
-     extraPreHook = ''
--      stripAllFlags=" "    # the cctools "strip" command doesn't know "-s"
--      stripDebugFlags="-S" # the cctools "strip" command does something odd with "-p"
-+      stripDebugFlags="-S" # llvm-strip does not support "-p" for Mach-O
-     '';
-   })
- 
-@@ -612,46 +712,48 @@ in
-   # but those libraries will be used in the final stdenv.
-   #
-   # Rebuild coreutils and gnugrep to avoid unwanted references to the bootstrap tools on `PATH`.
-+  #
-+  # The first build of cctools is deferred until this stage because it depends on LLVM headers
-+  # that are not included in the bootstrap tools tarball.
-   (prevStage:
-     # previous stage-sysctl stdenv:
--    assert lib.all isFromBootstrapFiles (with prevStage; [ coreutils gnugrep ]);
-+    assert lib.all isFromBootstrapFiles (with prevStage; [ cctools coreutils gnugrep ld64 ]);
- 
-     assert lib.all isBuiltByBootstrapFilesCompiler (with prevStage; [
--      atf autoconf automake bash binutils-unwrapped bison brotli cmake cpio cyrus_sasl db
-+      atf autoconf automake bash bison brotli cmake cpio cyrus_sasl db
-       ed expat flex gettext gmp groff icu kyua libedit libffi libiconv libidn2 libkrb5 libssh2
--      libtool libunistring libxml2 m4 ncurses nghttp2 ninja openldap openssh openssl
-+      libtapi libtool libunistring libxml2 m4 meson ncurses nghttp2 ninja openldap openssh openssl
-       patchutils pbzx perl pkg-config.pkg-config python3 python3Minimal scons serf sqlite
-       subversion sysctl.provider texinfo unzip which xz zlib zstd
-     ]);
- 
-     assert lib.all isBuiltByBootstrapFilesCompiler (with prevStage.darwin; [
--      binutils-unwrapped cctools locale libtapi print-reexports rewrite-tbd sigtool
-+      locale print-reexports rewrite-tbd sigtool
-     ]);
- 
-     assert (! useAppleSDKLibs) -> lib.all isBuiltByBootstrapFilesCompiler (with prevStage.darwin; [ Libsystem configd ]);
-     assert (! useAppleSDKLibs) -> lib.all                   isFromNixpkgs (with prevStage.darwin; [ CF ]);
-     assert    useAppleSDKLibs  -> lib.all                   isFromNixpkgs (with prevStage.darwin; [ CF Libsystem libobjc ]);
--    assert lib.all isFromNixpkgs (with prevStage.darwin; [ dyld launchd xnu ]);
-+    assert lib.all isFromNixpkgs (with prevStage.darwin; [ binutils-unwrapped dyld launchd xnu ]);
- 
-     assert lib.all isFromBootstrapFiles (with prevStage.llvmPackages; [
-       clang-unwrapped libclang libllvm llvm compiler-rt libcxx
-     ]);
- 
--    assert lib.getVersion prevStage.stdenv.cc.bintools.bintools == lib.getVersion prevStage.darwin.cctools-port;
+-  patches = [
+-    ./cctools-add-missing-vtool-libstuff-dep.patch
+-  ];
 -
-     stageFun prevStage {
-     name = "bootstrap-stage-xclang";
- 
-     overrides = self: super: {
-       inherit (prevStage) ccWrapperStdenv
-         atf autoconf automake bash binutils binutils-unwrapped bison brotli cmake cmakeMinimal
--        cpio cyrus_sasl db ed expat flex gettext gmp groff icu kyua libedit libffi libiconv
--        libidn2 libkrb5 libssh2 libtool libunistring libxml2 m4 ncurses nghttp2 ninja
-+        cpio curl cyrus_sasl db ed expat flex gettext gmp groff icu kyua libedit libffi libiconv
-+        libidn2 libkrb5 libssh2 libtool libunistring libxml2 m4 meson ncurses nghttp2 ninja
-         openldap openssh openssl patchutils pbzx perl pkg-config python3 python3Minimal
-         scons sed serf sharutils sqlite subversion sysctl texinfo unzip which xz zlib zstd;
- 
--      # Switch from cctools-port to cctools-llvm now that LLVM has been built.
--      darwin = super.darwin.overrideScope (_: superDarwin: {
-+      ld64 = super.ld64.overrideAttrs { doCheck = false; };
-+
-+      darwin = super.darwin.overrideScope (selfDarwin: superDarwin: {
-         inherit (prevStage.darwin)
-           CF Libsystem configd darwin-stubs dyld launchd libclosure libdispatch libobjc
-           locale objc4 postLinkSignHook print-reexports rewrite-tbd signingUtils sigtool;
-@@ -660,8 +762,13 @@ in
-           inherit (prevStage.darwin.apple_sdk) sdkRoot;
-         };
- 
-+        binutils = superDarwin.binutils.override {
-+          inherit (prevStage) expand-response-params;
-+          libc = selfDarwin.Libsystem;
-+        };
-+
-         # Avoid building unnecessary Python dependencies due to building LLVM manpages.
--        cctools-llvm = superDarwin.cctools-llvm.override { enableManpages = false; };
-+        binutils-unwrapped = superDarwin.binutils-unwrapped.override { enableManpages = false; };
-       });
- 
-       llvmPackages = super.llvmPackages // (
-@@ -679,17 +786,30 @@ in
-             nixSupport.cc-ldflags = [ "-lSystem" ];
-           });
- 
-+          tools = super.llvmPackages.tools.extend (selfTools: superTools: {
-+            # Disable checks in the first build of LLVM, which requires Python 3 and take a lot of time.
-+            libllvm = superTools.libllvm.override { doCheck = false; };
-+          });
-+
-           libraries = super.llvmPackages.libraries.extend (selfLib: superLib: {
-             compiler-rt = null;
-             libcxx = superLib.libcxx.override ({
-               stdenv = libcxxBootstrapStdenv;
-             });
-+            # Not ideal, but use the old bintools to link libunwind. Otherwise, it will cause an infinite recursion
-+            # when libunwind depends on bintools depends on ld64 depends on libunwind.
-             libunwind = superLib.libunwind.override ({
--              stdenv = libcxxBootstrapStdenv;
-+              stdenv = libcxxBootstrapStdenv.override (old: {
-+                cc = old.cc.override {
-+                  bintools = prevStage.stdenv.cc.bintools.override {
-+                    inherit (old.cc) libc;
-+                  };
-+                };
-+              });
-             });
-           });
-         in
--        { inherit libraries; } // libraries
-+        { inherit tools libraries; } // tools // libraries
-       );
-     };
- 
-@@ -699,18 +819,16 @@ in
-     ];
- 
-     extraPreHook = ''
--      stripAllFlags=" "    # the cctools "strip" command doesn't know "-s"
--      stripDebugFlags="-S" # the cctools "strip" command does something odd with "-p"
-+      stripDebugFlags="-S" # llvm-strip does not support "-p" for Mach-O
-     '';
-   })
- 
--  # This stage rebuilds Libsystem. It also rebuilds bash, which will be needed in later stages
--  # to use in patched shebangs (e.g., to make sure `icu-config` uses bash from nixpkgs).
-+  # This stage rebuilds CF, Libsystem, and bash, which is needed in later stages to patch shebangs.
-   (prevStage:
-     # previous stage-xclang stdenv:
-     assert lib.all isBuiltByBootstrapFilesCompiler (with prevStage; [
--      atf autoconf automake bash binutils-unwrapped bison cmake cmakeMinimal coreutils cpio
--      cyrus_sasl db ed expat flex gettext gmp gnugrep groff icu kyua libedit libtool m4 ninja
-+      atf autoconf automake bash bison cctools cmake cmakeMinimal coreutils cpio
-+      cyrus_sasl db ed expat flex gettext gmp gnugrep groff icu kyua ld64 libedit libtapi libtool m4 meson ninja
-       openbsm openldap openpam openssh patchutils pbzx perl pkg-config.pkg-config python3
-       python3Minimal scons serf sqlite subversion sysctl.provider texinfo unzip which xz
-     ]);
-@@ -721,13 +839,15 @@ in
-     ]);
- 
-     assert lib.all isBuiltByBootstrapFilesCompiler (with prevStage.darwin; [
--      binutils-unwrapped cctools locale libtapi print-reexports rewrite-tbd sigtool
-+      locale print-reexports rewrite-tbd sigtool
-     ]);
- 
-     assert (! useAppleSDKLibs) -> lib.all isBuiltByBootstrapFilesCompiler (with prevStage.darwin; [ Libsystem configd ]);
-     assert (! useAppleSDKLibs) -> lib.all                   isFromNixpkgs (with prevStage.darwin; [ CF ]);
-     assert    useAppleSDKLibs  -> lib.all                   isFromNixpkgs (with prevStage.darwin; [ CF Libsystem libobjc ]);
--    assert lib.all isFromNixpkgs (with prevStage.darwin; [ dyld launchd libclosure libdispatch xnu ]);
-+    assert lib.all isFromNixpkgs (with prevStage.darwin; [
-+      binutils-unwrapped dyld launchd libclosure libdispatch xnu
-+    ]);
- 
-     assert lib.all isBuiltByBootstrapFilesCompiler (with prevStage.llvmPackages; [
-       clang-unwrapped libclang libllvm llvm
-@@ -735,17 +855,15 @@ in
-     assert lib.all isBuiltByNixpkgsCompiler (with prevStage.llvmPackages; [ libcxx libunwind ]);
-     assert prevStage.llvmPackages.compiler-rt == null;
- 
--    assert lib.getVersion prevStage.stdenv.cc.bintools.bintools == lib.getVersion prevStage.darwin.cctools-port;
+-  postPatch = ''
+-    for file in libstuff/writeout.c misc/libtool.c misc/lipo.c; do
+-      substituteInPlace "$file" \
+-        --replace '__builtin_available(macOS 10.12, *)' '0'
+-    done
+-    substituteInPlace libmacho/swap.c \
+-      --replace '#ifndef RLD' '#if 1'
+-  '';
 -
-     stageFun prevStage {
- 
--    name = "bootstrap-stage2-Libsystem";
-+    name = "bootstrap-stage2";
- 
-     overrides = self: super: {
-       inherit (prevStage) ccWrapperStdenv
--        atf autoconf automake binutils-unwrapped bison brotli cmake cmakeMinimal coreutils
--        cpio cyrus_sasl db ed expat flex gettext gmp gnugrep groff icu kyua libedit libffi
--        libiconv libidn2 libkrb5 libssh2 libtool libunistring libxml2 m4 ncurses nghttp2
-+        atf autoconf automake binutils binutils-unwrapped bison brotli cctools cmake cmakeMinimal coreutils
-+        cpio curl cyrus_sasl db ed expat flex gettext gmp gnugrep groff icu kyua ld64 libedit libffi
-+        libiconv libidn2 libkrb5 libssh2 libtapi libtool libunistring libxml2 m4 meson ncurses nghttp2
-         ninja openbsm openldap openpam openssh openssl patchutils pbzx perl pkg-config
-         python3 python3Minimal scons serf sqlite subversion sysctl texinfo unzip which xz
-         zlib zstd;
-@@ -758,108 +876,12 @@ in
- 
-       darwin = super.darwin.overrideScope (selfDarwin: superDarwin: {
-         inherit (prevStage.darwin)
--          CF binutils-unwrapped cctools configd darwin-stubs launchd libobjc libtapi locale
--          objc4 print-reexports rewrite-tbd signingUtils sigtool;
-+          binutils-unwrapped configd darwin-stubs launchd locale postLinkSignHook
-+          print-reexports rewrite-tbd signingUtils sigtool;
- 
-         apple_sdk = superDarwin.apple_sdk // {
-           inherit (prevStage.darwin.apple_sdk) sdkRoot;
-         };
--      });
+-  nativeBuildInputs = [ xcbuildHook memstreamHook ];
+-  buildInputs = [ libobjc llvm ];
 -
--      llvmPackages = super.llvmPackages // (
--        let
--          tools = super.llvmPackages.tools.extend (_: _: {
--            inherit (prevStage.llvmPackages) clang-unwrapped clangNoCompilerRtWithLibc libclang libllvm llvm;
--          });
+-  xcbuildFlags = [
+-    "MACOSX_DEPLOYMENT_TARGET=10.12"
+-  ];
 -
--          libraries = super.llvmPackages.libraries.extend (selfLib: superLib: {
--            inherit (prevStage.llvmPackages) compiler-rt libcxx libunwind;
--          });
--        in
--        { inherit tools libraries; inherit (prevStage.llvmPackages) release_version; } // tools // libraries
--      );
+-  doCheck = true;
+-  checkPhase = ''
+-    runHook preCheck
 -
--      # Don’t link anything in this stage against CF to prevent propagating CF from prior stages to
--      # the final stdenv, which happens because of the rpath hook.
--      stdenv =
--        let
--          stdenvNoCF = super.stdenv.override {
--            extraBuildInputs = [ ];
--          };
--        in
--        self.overrideCC stdenvNoCF (self.llvmPackages.clangNoCompilerRtWithLibc.override {
--          inherit (self.llvmPackages) libcxx;
--        });
--    };
+-    Products/Release/libstuff_test
+-    rm Products/Release/libstuff_test
 -
--    extraNativeBuildInputs = lib.optionals localSystem.isAarch64 [
--      prevStage.updateAutotoolsGnuConfigScriptsHook
--      prevStage.gnu-config
+-    runHook postCheck
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    rm -rf "$out/usr"
+-    mkdir -p "$out/bin"
+-    find Products/Release -maxdepth 1 -type f -perm 755 -exec cp {} "$out/bin/" \;
+-    cp -r include "$out/"
+-
+-    ln -s ./nm-classic "$out"/bin/nm
+-    ln -s ./otool-classic "$out"/bin/otool
+-
+-    runHook postInstall
+-  '';
+-};
+-
+-ld64 = stdenv.mkDerivation rec {
+-  pname = "ld64";
+-  version = "609";
+-
+-  src = fetchFromGitHub {
+-    owner = "apple-oss-distributions";
+-    repo = "ld64";
+-    rev = "${pname}-${version}";
+-    hash = "sha256-WAaphem6NS4eCHL/pISlDXnO1CDYTgSrVGzcothh4/Q=";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace ld64.xcodeproj/project.pbxproj \
+-      --replace "/bin/csh" "${tcsh}/bin/tcsh" \
+-      --replace 'F9E8D4BE07FCAF2A00FD5801 /* PBXBuildRule */,' "" \
+-      --replace 'F9E8D4BD07FCAF2000FD5801 /* PBXBuildRule */,' ""
+-
+-    sed -i src/ld/Options.cpp -e '1iconst char ldVersionString[] = "${version}";'
+-  '';
+-
+-  nativeBuildInputs = [ xcbuildHook ];
+-  buildInputs = [
+-    libtapi
+-    libunwind
+-    llvm
+-    xar
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p "$out/bin"
+-    find Products/Release-assert -maxdepth 1 -type f -perm 755 -exec cp {} "$out/bin/" \;
+-
+-    runHook postInstall
+-  '';
+-};
+-
+-in
+-
+-symlinkJoin rec {
+-  name = "cctools-${version}";
+-  version = "${cctools.version}-${ld64.version}";
+-
+-  paths = [
+-    cctools
+-    ld64
+-  ];
+-
+-  # workaround for the fetch-tarballs script
+-  passthru = {
+-    inherit (cctools) src;
+-    ld64_src = ld64.src;
+-  };
+-
+-  meta = with lib; {
+-    description = "MacOS Compiler Tools";
+-    homepage = "http://www.opensource.apple.com/source/cctools/";
+-    license = licenses.apple-psl20;
+-    platforms = platforms.darwin;
+-  };
+-}
+diff --git a/pkgs/os-specific/darwin/cctools/cctools-add-missing-vtool-libstuff-dep.patch b/pkgs/os-specific/darwin/cctools/cctools-add-missing-vtool-libstuff-dep.patch
+deleted file mode 100644
+index 1cd65ec6bcf1..000000000000
+--- a/pkgs/os-specific/darwin/cctools/cctools-add-missing-vtool-libstuff-dep.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff -ru a/cctools.xcodeproj/project.pbxproj b/cctools.xcodeproj/project.pbxproj
+---- a/cctools.xcodeproj/project.pbxproj	2021-02-24 20:30:55.000000000 -0500
+-+++ b/cctools.xcodeproj/project.pbxproj	2022-01-31 20:01:09.000000000 -0500
+-@@ -2558,6 +2558,7 @@
+- 			isa = PBXFrameworksBuildPhase;
+- 			buildActionMask = 2147483647;
+- 			files = (
+-+				DE97E92421F3B86100C7947D /* libstuff.a in Frameworks */,
+- 			);
+- 			runOnlyForDeploymentPostprocessing = 0;
+- 		};
+diff --git a/pkgs/os-specific/darwin/cctools/darwin-memstream.patch b/pkgs/os-specific/darwin/cctools/darwin-memstream.patch
+deleted file mode 100644
+index 3e0d0a43ba8d..000000000000
+--- a/pkgs/os-specific/darwin/cctools/darwin-memstream.patch
++++ /dev/null
+@@ -1,17 +0,0 @@
+---- a/cctools/include/stuff/diagnostics.h
+-+++ b/cctools/include/stuff/diagnostics.h
+-@@ -60,13 +60,6 @@ void diagnostics_log_msg(enum diagnostic_level level, const char* message);
+-  */
+- void diagnostics_write(void);
+- 
+--#if defined(__APPLE__ ) && defined(__has_builtin)
+--#  if __has_builtin(__builtin_available)
+--#    define HAVE_OPENMEMSTREAM_RUNTIME __builtin_available(macOS 10.13, *)
+--#  endif
+--#endif
+--#ifndef HAVE_OPENMEMSTREAM_RUNTIME
+--#  define HAVE_OPENMEMSTREAM_RUNTIME 1
+--#endif
+-+#define HAVE_OPENMEMSTREAM_RUNTIME 1
+- 
+- #endif /* diagnostics_h */
+diff --git a/pkgs/os-specific/darwin/cctools/ld-ignore-rpath-link.patch b/pkgs/os-specific/darwin/cctools/ld-ignore-rpath-link.patch
+deleted file mode 100644
+index fc87f69ac32d..000000000000
+--- a/pkgs/os-specific/darwin/cctools/ld-ignore-rpath-link.patch
++++ /dev/null
+@@ -1,16 +0,0 @@
+-diff --git a/cctools/ld64/src/ld/Options.cpp b/cctools/ld64/src/ld/Options.cpp
+-index 2565518..9250016 100644
+---- a/cctools/ld64/src/ld/Options.cpp
+-+++ b/cctools/ld64/src/ld/Options.cpp
+-@@ -2522,6 +2522,11 @@ void Options::parse(int argc, const char* argv[])
+- 					throw "missing argument to -rpath";
+- 				fRPaths.push_back(path);
+- 			}
+-+			else if ( strcmp(arg, "-rpath-link") == 0 ) {
+-+				const char* path = argv[++i];
+-+				if ( path == NULL )
+-+					throw "missing argument to -rpath-link";
+-+			}
+- 			else if ( strcmp(arg, "-read_only_stubs") == 0 ) {
+- 				fReadOnlyx86Stubs = true;
+- 			}
+diff --git a/pkgs/os-specific/darwin/cctools/ld-rpath-nonfinal.patch b/pkgs/os-specific/darwin/cctools/ld-rpath-nonfinal.patch
+deleted file mode 100644
+index 17ad9053f3bd..000000000000
+--- a/pkgs/os-specific/darwin/cctools/ld-rpath-nonfinal.patch
++++ /dev/null
+@@ -1,29 +0,0 @@
+-diff --git a/cctools/ld64/src/ld/Options.cpp b/cctools/ld64/src/ld/Options.cpp
+-index e4b37ec..4189ebc 100644
+---- a/cctools/ld64/src/ld/Options.cpp
+-+++ b/cctools/ld64/src/ld/Options.cpp
+-@@ -5800,24 +5800,6 @@ void Options::checkIllegalOptionCombinations()
+- 	if ( fDeadStrip && (fOutputKind == Options::kObjectFile) )
+- 		throw "-r and -dead_strip cannot be used together";
+- 
+--	// can't use -rpath unless targeting 10.5 or later
+--	if ( fRPaths.size() > 0 ) {
+--		if ( !platforms().minOS(ld::version2008) )
+--			throw "-rpath can only be used when targeting Mac OS X 10.5 or later";
+--		switch ( fOutputKind ) {
+--			case Options::kDynamicExecutable:
+--			case Options::kDynamicLibrary:
+--			case Options::kDynamicBundle:
+--				break;
+--			case Options::kStaticExecutable:
+--			case Options::kObjectFile:
+--			case Options::kDyld:
+--			case Options::kPreload:
+--			case Options::kKextBundle:
+--				throw "-rpath can only be used when creating a dynamic final linked image";
+--		}
+--	}
+--	
+- 	if ( fPositionIndependentExecutable ) {
+- 		switch ( fOutputKind ) {
+- 			case Options::kDynamicExecutable:
+diff --git a/pkgs/os-specific/darwin/cctools/llvm.nix b/pkgs/os-specific/darwin/cctools/llvm.nix
+deleted file mode 100644
+index f2986bf872f7..000000000000
+--- a/pkgs/os-specific/darwin/cctools/llvm.nix
++++ /dev/null
+@@ -1,113 +0,0 @@
+-# Create a cctools-compatible bintools that uses equivalent tools from LLVM in place of the ones
+-# from cctools when possible.
+-
+-{ lib, stdenv, makeWrapper, cctools-port, llvmPackages, enableManpages ? stdenv.targetPlatform == stdenv.hostPlatform }:
+-
+-let
+-  inherit (stdenv) targetPlatform hostPlatform;
+-
+-  cctoolsVersion = lib.getVersion cctools-port;
+-  llvmVersion = llvmPackages.release_version;
+-
+-  # `bitcode_strip` is not available until LLVM 12.
+-  useLLVMBitcodeStrip = lib.versionAtLeast llvmVersion "12";
+-
+-  # A compatible implementation of `otool` was not added until LLVM 13.
+-  useLLVMOtool = lib.versionAtLeast llvmVersion "13";
+-
+-  # Older versions of `strip` cause problems for the version of `codesign_allocate` available in
+-  # the version of cctools in nixpkgs. The version of `codesign_allocate` in cctools-1005.2 does
+-  # not appear to have issues, but the source is not available yet (as of June 2023).
+-  useLLVMStrip = lib.versionAtLeast llvmVersion "15" || lib.versionAtLeast cctoolsVersion "1005.2";
+-
+-  # Clang 11 performs an optimization on x86_64 that is sensitive to the presence of debug info.
+-  # This causes GCC to fail to bootstrap due to object file differences between stages 2 and 3.
+-  useClangAssembler = lib.versionAtLeast llvmVersion "12" || !stdenv.isx86_64;
+-
+-  llvm_bins = [
+-    "dwarfdump"
+-    "nm"
+-    "objdump"
+-    "size"
+-    "strings"
+-  ]
+-  ++ lib.optional useLLVMBitcodeStrip "bitcode-strip"
+-  ++ lib.optional useLLVMOtool "otool"
+-  ++ lib.optional useLLVMStrip "strip";
+-
+-  # Only include the tools that LLVM doesn’t provide and that are present normally on Darwin.
+-  # The only exceptions are the following tools, which should be reevaluated when LLVM is bumped.
+-  # - install_name_tool (llvm-objcopy): unrecognized linker commands when building open source CF;
+-  # - libtool (llvm-libtool-darwin): not fully compatible when used with xcbuild; and
+-  # - lipo (llvm-lipo): crashes when running the LLVM test suite.
+-  cctools_bins = [
+-    "cmpdylib"
+-    "codesign_allocate"
+-    "ctf_insert"
+-    "install_name_tool"
+-    "ld"
+-    "libtool"
+-    "lipo"
+-    "nmedit"
+-    "pagestuff"
+-    "ranlib"
+-    "segedit"
+-    "vtool"
+-  ]
+-  ++ lib.optional (!useLLVMBitcodeStrip) "bitcode_strip"
+-  ++ lib.optional (!useLLVMOtool) "otool"
+-  ++ lib.optional (!useLLVMStrip) "strip"
+-  ++ lib.optional (!useClangAssembler) "as";
+-
+-  targetPrefix = lib.optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}-";
+-
+-  linkManPages = pkg: source: target: lib.optionalString enableManpages ''
+-    sourcePath=${pkg}/share/man/man1/${source}.1.gz
+-    targetPath=$man/share/man/man1/${target}.1.gz
+-
+-    if [ -f "$sourcePath" ]; then
+-      mkdir -p "$(dirname "$targetPath")"
+-      ln -s "$sourcePath" "$targetPath"
+-    fi
+-  '';
+-in
+-stdenv.mkDerivation {
+-  pname = "cctools-llvm";
+-  version = "${llvmVersion}-${cctoolsVersion}";
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  # The `man` output has to be included unconditionally because darwin.binutils expects it.
+-  outputs = [ "out" "dev" "man" ];
+-
+-  buildCommand = ''
+-    mkdir -p "$out/bin" "$man"
+-    ln -s ${lib.getDev cctools-port} "$dev"
+-
+-  '' + lib.optionalString useClangAssembler ''
+-    # Use the clang-integrated assembler instead of using `as` from cctools.
+-    makeWrapper "${lib.getBin llvmPackages.clang-unwrapped}/bin/clang" "$out/bin/${targetPrefix}as" \
+-      --add-flags "-x assembler -integrated-as -c"
+-
+-  '' + ''
+-    ln -s "${lib.getBin llvmPackages.bintools-unwrapped}/bin/${targetPrefix}llvm-ar" "$out/bin/${targetPrefix}ar"
+-    ${linkManPages llvmPackages.llvm-manpages "llvm-ar" "ar"}
+-
+-    for tool in ${toString llvm_bins}; do
+-      cctoolsTool=''${tool/-/_}
+-      ln -s "${lib.getBin llvmPackages.llvm}/bin/llvm-$tool" "$out/bin/${targetPrefix}$cctoolsTool"
+-      ${linkManPages llvmPackages.llvm-manpages "llvm-$tool" "$cctoolsTool"}
+-    done
+-
+-    for tool in ${toString cctools_bins}; do
+-      ln -s "${lib.getBin cctools-port}/bin/${targetPrefix}$tool" "$out/bin/${targetPrefix}$tool"
+-      ${linkManPages (lib.getMan cctools-port) "$tool" "$tool"}
+-    done
+-
+-    ${linkManPages (lib.getMan cctools-port) "ld64" "ld64"}
+-    ${lib.optionalString (!useLLVMOtool)  # The actual man page for otool in cctools is llvm-otool
+-      (linkManPages (lib.getMan cctools-port) "llvm-otool" "llvm-otool")}
+-  '';
+-
+-  passthru = { inherit targetPrefix; };
+-}
+diff --git a/pkgs/os-specific/darwin/cctools/port.nix b/pkgs/os-specific/darwin/cctools/port.nix
+deleted file mode 100644
+index 377d84d9bf73..000000000000
+--- a/pkgs/os-specific/darwin/cctools/port.nix
++++ /dev/null
+@@ -1,192 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, autoreconfHook, memstreamHook
+-, installShellFiles
+-, libuuid
+-, libobjc ? null, maloader ? null
+-, enableTapiSupport ? true, libtapi
+-, fetchpatch
+-}:
+-
+-let
+-
+-  # The targetPrefix prepended to binary names to allow multiple binuntils on the
+-  # PATH to both be usable.
+-  targetPrefix = lib.optionalString
+-    (stdenv.targetPlatform != stdenv.hostPlatform)
+-    "${stdenv.targetPlatform.config}-";
+-in
+-
+-# Non-Darwin alternatives
+-assert (!stdenv.hostPlatform.isDarwin) -> maloader != null;
+-
+-stdenv.mkDerivation {
+-  pname = "${targetPrefix}cctools-port";
+-  version = "973.0.1";
+-
+-  src = fetchFromGitHub {
+-    owner  = "tpoechtrager";
+-    repo   = "cctools-port";
+-    # This is the commit before: https://github.com/tpoechtrager/cctools-port/pull/114
+-    # That specific change causes trouble for us (see the PR discussion), but
+-    # is also currently the last commit on master at the time of writing, so we
+-    # can just go back one step.
+-    rev    = "457dc6ddf5244ebf94f28e924e3a971f1566bd66";
+-    sha256 = "0ns12q7vg9yand4dmdsps1917cavfbw67yl5q7bm6kb4ia5kkx13";
+-  };
+-
+-  outputs = [ "out" "dev" "man" ];
+-
+-  nativeBuildInputs = [ autoconf automake libtool autoreconfHook installShellFiles ]
+-    ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [ memstreamHook ];
+-  buildInputs = [ libuuid ]
+-    ++ lib.optionals stdenv.isDarwin [ libobjc ]
+-    ++ lib.optional enableTapiSupport libtapi;
+-
+-  patches = [
+-    ./ld-ignore-rpath-link.patch
+-    ./ld-rpath-nonfinal.patch
+-    (fetchpatch {
+-      url = "https://github.com/tpoechtrager/cctools-port/commit/4a734070cd2838e49658464003de5b92271d8b9e.patch";
+-      hash = "sha256-72KaJyu7CHXxJJ1GNq/fz+kW1RslO3UaKI91LhBtiXA=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/MercuryTechnologies/cctools-port/commit/025899b7b3593dedb0c681e689e57c0e7bbd9b80.patch";
+-      hash = "sha256-SWVUzFaJHH2fu9y8RcU3Nx/QKx60hPE5zFx0odYDeQs=";
+-    })
+-    # Always use `open_memstream`. This is provided by memstream via hook on x86_64-darwin.
+-    ./darwin-memstream.patch
+-  ];
+-
+-  __propagatedImpureHostDeps = [
+-    # As far as I can tell, otool from cctools is the only thing that depends on these two, and we should fix them
+-    "/usr/lib/libobjc.A.dylib"
+-    "/usr/lib/libobjc.dylib"
+-  ];
+-
+-  enableParallelBuilding = true;
+-
+-  # TODO(@Ericson2314): Always pass "--target" and always targetPrefix.
+-  configurePlatforms = [ "build" "host" ]
+-    ++ lib.optional (stdenv.targetPlatform != stdenv.hostPlatform) "target";
+-  configureFlags = [ "--disable-clang-as" ]
+-    ++ lib.optionals enableTapiSupport [
+-      "--enable-tapi-support"
+-      "--with-libtapi=${libtapi}"
 -    ];
 -
--    extraPreHook = ''
--      stripDebugFlags="-S" # llvm-strip does not support "-p" for Mach-O
--    '';
--  })
+-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    substituteInPlace cctools/Makefile.am --replace libobjc2 ""
+-  '' + ''
+-    sed -i -e 's/addStandardLibraryDirectories = true/addStandardLibraryDirectories = false/' cctools/ld64/src/ld/Options.cpp
 -
--  # This stage rebuilds CF, compiler-rt, and the sdkRoot derivation.
--  #
--  # CF requires:
--  # - aarch64-darwin: libobjc (due to being apple_sdk.frameworks.CoreFoundation instead of swift-corefoundation)
--  # - x86_64-darwin: libiconv libxml2 icu zlib
--  (prevStage:
--    # previous stage2-Libsystem stdenv:
--    assert lib.all isBuiltByBootstrapFilesCompiler (with prevStage; [
--      atf autoconf automake binutils-unwrapped bison brotli cmake cmakeMinimal coreutils
--      cpio cyrus_sasl db ed expat flex gettext gmp gnugrep groff icu kyua libedit libidn2
--      libkrb5 libssh2 libtool libunistring m4 nghttp2 ninja openbsm openldap openpam openssh
--      openssl patchutils pbzx perl pkg-config.pkg-config python3 python3Minimal scons serf
--      sqlite subversion sysctl.provider texinfo unzip which xz zstd
--    ]);
+-    # FIXME: there are far more absolute path references that I don't want to fix right now
+-    substituteInPlace cctools/configure.ac \
+-      --replace "-isystem /usr/local/include -isystem /usr/pkg/include" "" \
+-      --replace "-L/usr/local/lib" "" \
 -
--    assert lib.all isBuiltByNixpkgsCompiler (with prevStage; [ bash ]);
+-    # Appears to use new libdispatch API not available in macOS SDK 10.12.
+-    substituteInPlace cctools/ld64/src/ld/libcodedirectory.c \
+-      --replace "#define LIBCD_PARALLEL 1" ""
 -
--    assert lib.all isBuiltByBootstrapFilesCompiler (with prevStage; [
--      libffi libiconv libxml2 ncurses zlib zstd
--    ]);
+-    patchShebangs tools
+-    sed -i -e 's/which/type -P/' tools/*.sh
 -
--    assert lib.all isBuiltByBootstrapFilesCompiler (with prevStage.darwin; [
--      binutils-unwrapped cctools locale libtapi print-reexports rewrite-tbd sigtool
--    ]);
+-    cd cctools
+-  '';
 -
--    assert (! useAppleSDKLibs) -> lib.all isBuiltByBootstrapFilesCompiler (with prevStage.darwin; [ configd ]);
--    assert (! useAppleSDKLibs) -> lib.all        isBuiltByNixpkgsCompiler (with prevStage.darwin; [ Libsystem ]);
--    assert (! useAppleSDKLibs) -> lib.all                   isFromNixpkgs (with prevStage.darwin; [ CF ]);
--    assert    useAppleSDKLibs  -> lib.all                   isFromNixpkgs (with prevStage.darwin; [ CF Libsystem libobjc ]);
--    assert lib.all isFromNixpkgs (with prevStage.darwin; [ dyld launchd libclosure libdispatch xnu ]);
+-  preInstall = ''
+-    installManPage ar/ar.{1,5}
 -
--    assert lib.all isBuiltByBootstrapFilesCompiler (with prevStage.llvmPackages; [
--      clang-unwrapped libclang libllvm llvm
--    ]);
--    assert lib.all isBuiltByNixpkgsCompiler (with prevStage.llvmPackages; [ libcxx libunwind ]);
--    assert prevStage.llvmPackages.compiler-rt == null;
+-    # The makefile rules for installing headers are missing in 973.0.1.
+-    # The below is derived from 949.0.1.
+-    mkdir -p $dev/include/mach-o/i386
+-    mkdir -p $dev/include/mach-o/ppc
+-    mkdir -p $dev/include/mach-o/x86_64
+-    mkdir -p $dev/include/mach-o/arm
+-    mkdir -p $dev/include/mach-o/arm64
+-    mkdir -p $dev/include/mach-o/m68k
+-    mkdir -p $dev/include/mach-o/sparc
+-    mkdir -p $dev/include/mach-o/hppa
+-    mkdir -p $dev/include/mach-o/i860
+-    mkdir -p $dev/include/mach-o/m88k
+-    mkdir -p $dev/include/dyld
+-    mkdir -p $dev/include/cbt
 -
--    assert lib.getVersion prevStage.stdenv.cc.bintools.bintools == lib.getVersion prevStage.darwin.cctools-llvm;
+-    pushd include/mach-o
+-    install -c -m 444  arch.h ldsyms.h reloc.h \
+-      stab.h loader.h fat.h swap.h getsect.h nlist.h \
+-      ranlib.h $dev/include/mach-o
+-    popd
 -
--    stageFun prevStage {
+-    pushd include/mach-o/i386
+-    install -c -m 444  swap.h \
+-      $dev/include/mach-o/i386
+-    popd
 -
--    name = "bootstrap-stage2-CF";
+-    pushd include/mach-o/ppc
+-    install -c -m 444  reloc.h swap.h \
+-      $dev/include/mach-o/ppc
+-    popd
 -
--    overrides = self: super: {
--      inherit (prevStage) ccWrapperStdenv
--        atf autoconf automake bash bison brotli cmake cmakeMinimal coreutils cpio
--        cyrus_sasl db ed expat flex gettext gmp gnugrep groff kyua libedit libidn2 libkrb5
--        libssh2 libtool libunistring m4 ncurses nghttp2 ninja openbsm openldap openpam
--        openssh openssl patchutils pbzx perl pkg-config python3 python3Minimal scons serf
--        sqlite subversion sysctl texinfo unzip which xz zstd;
+-    pushd include/mach-o/x86_64
+-    install -c -m 444  reloc.h \
+-      $dev/include/mach-o/x86_64
+-    popd
 -
--      # Avoid pulling in a full python and its extra dependencies for the llvm/clang builds.
--      libxml2 = super.libxml2.override { pythonSupport = false; };
+-    pushd include/mach-o/arm
+-    install -c -m 444  reloc.h \
+-      $dev/include/mach-o/arm
+-    popd
 -
--      darwin = super.darwin.overrideScope (selfDarwin: superDarwin: {
--        inherit (prevStage.darwin)
--          Libsystem configd darwin-stubs launchd locale print-reexports rewrite-tbd
--          signingUtils sigtool;
- 
-         # Rewrap binutils so it uses the rebuilt Libsystem.
-         binutils = superDarwin.binutils.override {
-@@ -868,16 +890,12 @@ in
-         } // {
-           passthru = { inherit (prevStage.bintools.passthru) isFromBootstrapFiles; };
-         };
+-    pushd include/mach-o/arm64
+-    install -c -m 444  reloc.h \
+-      $dev/include/mach-o/arm64
+-    popd
 -
--        # Avoid building unnecessary Python dependencies due to building LLVM manpages.
--        cctools-llvm = superDarwin.cctools-llvm.override { enableManpages = false; };
-       });
- 
-       llvmPackages = super.llvmPackages // (
-         let
-           tools = super.llvmPackages.tools.extend (_: _: {
--            inherit (prevStage.llvmPackages) clang-unwrapped clangNoCompilerRtWithLibc libclang lld libllvm llvm;
--            clang = prevStage.stdenv.cc;
-+            inherit (prevStage.llvmPackages) clang-unwrapped clangNoCompilerRtWithLibc libclang libllvm llvm;
-           });
- 
-           libraries = super.llvmPackages.libraries.extend (selfLib: superLib: {
-@@ -897,8 +915,7 @@ in
-       );
- 
-       # Don’t link anything in this stage against CF to prevent propagating CF from prior stages to
--      # the final stdenv, which happens because of the rpath hook. Also don’t use a stdenv with
--      # compiler-rt because it needs to be built in this stage.
-+      # the final stdenv, which happens because of the rpath hook.
-       stdenv =
-         let
-           stdenvNoCF = super.stdenv.override {
-@@ -907,12 +924,6 @@ in
-         in
-         self.overrideCC stdenvNoCF (self.llvmPackages.clangNoCompilerRtWithLibc.override {
-           inherit (self.llvmPackages) libcxx;
+-    pushd include/mach-o/m68k
+-    install -c -m 444  swap.h \
+-      $dev/include/mach-o/m68k
+-    popd
 -
--          # Make sure the stdenv is using the Libsystem that will be propagated to the final stdenv.
--          libc = self.darwin.Libsystem;
--          bintools = self.llvmPackages.clangNoCompilerRtWithLibc.bintools.override {
--            libc = self.darwin.Libsystem;
--          };
-         });
-     };
- 
-@@ -928,40 +939,35 @@ in
- 
-   # Rebuild LLVM with LLVM. This stage also rebuilds certain dependencies needed by LLVM.
-   #
--  # LLVM requires: libcxx libffi libiconv libxml2 ncurses zlib
-+  # LLVM requires: libcxx libffi libiconv libxml2 ncurses python3 zlib
-   (prevStage:
--    # previous stage2-CF stdenv:
-+    # previous stage2 stdenv:
-     assert lib.all isBuiltByBootstrapFilesCompiler (with prevStage; [
--      autoconf automake bison brotli cmake cmakeMinimal coreutils cpio cyrus_sasl
--      db ed expat flex gettext gmp gnugrep groff libedit libidn2 libkrb5 libssh2 libtool
--      libunistring m4 ncurses nghttp2 ninja openbsm openldap openpam openssh openssl
-+      autoconf automake bison brotli cctools cmake cmakeMinimal coreutils cpio cyrus_sasl
-+      db ed expat flex gettext gmp gnugrep groff icu ld64 libiconv libedit libffi libidn2 libkrb5 libssh2
-+      libtapi libtool libunistring libxml2 m4 ncurses nghttp2 meson ninja openbsm openldap openpam openssh openssl
-       patchutils pbzx perl pkg-config.pkg-config python3 python3Minimal scons serf sqlite
--      subversion sysctl.provider texinfo unzip which xz zstd
--    ]);
--    assert lib.all isBuiltByNixpkgsCompiler (with prevStage; [
--      bash binutils-unwrapped icu libffi libiconv libxml2 zlib
-+      subversion sysctl.provider texinfo unzip which xz zstd zlib
-     ]);
-+    assert lib.all isBuiltByNixpkgsCompiler (with prevStage; [ bash ]);
- 
-     assert lib.all isBuiltByBootstrapFilesCompiler (with prevStage.darwin; [
-       locale print-reexports rewrite-tbd sigtool
-     ]);
--    assert lib.all isBuiltByNixpkgsCompiler (with prevStage.darwin; [
--      binutils-unwrapped cctools libtapi
--    ]);
- 
-     assert (! useAppleSDKLibs) -> lib.all isBuiltByBootstrapFilesCompiler (with prevStage.darwin; [ configd ]);
-     assert (! useAppleSDKLibs) -> lib.all        isBuiltByNixpkgsCompiler (with prevStage.darwin; [ Libsystem ]);
-     assert (! useAppleSDKLibs) -> lib.all                   isFromNixpkgs (with prevStage.darwin; [ CF ]);
-     assert    useAppleSDKLibs  -> lib.all                   isFromNixpkgs (with prevStage.darwin; [ CF Libsystem libobjc ]);
--    assert lib.all isFromNixpkgs (with prevStage.darwin; [ dyld launchd libclosure libdispatch xnu ]);
-+    assert lib.all isFromNixpkgs (with prevStage.darwin; [
-+      binutils-unwrapped dyld launchd libclosure libdispatch xnu
-+    ]);
- 
-     assert lib.all isBuiltByBootstrapFilesCompiler (with prevStage.llvmPackages; [
-       clang-unwrapped libclang libllvm llvm
-     ]);
-     assert lib.all isBuiltByNixpkgsCompiler (with prevStage.llvmPackages; [ libcxx ]);
- 
--    assert lib.getVersion prevStage.stdenv.cc.bintools.bintools == lib.getVersion prevStage.darwin.cctools-llvm;
+-    pushd include/mach-o/sparc
+-    install -c -m 444  reloc.h swap.h \
+-      $dev/include/mach-o/sparc
+-    popd
 -
-     stageFun prevStage {
- 
-     name = "bootstrap-stage3";
-@@ -969,21 +975,21 @@ in
-     overrides = self: super: {
-       inherit (prevStage) ccWrapperStdenv
-         autoconf automake bash binutils binutils-unwrapped bison brotli cmake cmakeMinimal
--        coreutils cpio cyrus_sasl db ed expat flex gettext gmp gnugrep groff libedit
--        libidn2 libkrb5 libssh2 libtool libunistring m4 nghttp2 ninja openbsm openldap
--        openpam openssh openssl patchutils pbzx perl pkg-config python3 python3Minimal scons
--        sed serf sharutils sqlite subversion sysctl texinfo unzip which xz zstd
+-    pushd include/mach-o/hppa
+-    install -c -m 444  reloc.h swap.h \
+-      $dev/include/mach-o/hppa
+-    popd
 -
--        # CF dependencies - don’t rebuild them.
--        icu libiconv libiconv-darwin libxml2 zlib;
-+        coreutils cpio curl cyrus_sasl db ed expat flex gettext gmp gnugrep groff libedit
-+        libidn2 libkrb5 libssh2 libtool libunistring m4 meson nghttp2 ninja python3 python3Minimal openbsm openldap
-+        openpam openssh openssl patchutils pbzx perl pkg-config scons
-+        sed serf sharutils sqlite subversion sysctl texinfo unzip which xz zstd;
- 
-       # Disable tests because they use dejagnu, which fails to run.
-       libffi = super.libffi.override { doCheck = false; };
- 
-+      # Avoid pulling in a full python and its extra dependencies for the llvm/clang builds.
-+      libxml2 = super.libxml2.override { pythonSupport = false; };
-+
-       darwin = super.darwin.overrideScope (selfDarwin: superDarwin: {
-         inherit (prevStage.darwin)
--          CF Libsystem binutils binutils-unwrapped cctools cctools-llvm cctools-port configd
--          darwin-stubs dyld launchd libclosure libdispatch libobjc libtapi locale objc4
-+          CF Libsystem binutils binutils-unwrapped configd
-+          darwin-stubs dyld launchd libclosure libdispatch libobjc locale objc4
-           postLinkSignHook print-reexports rewrite-tbd signingUtils sigtool;
- 
-         apple_sdk = superDarwin.apple_sdk // {
-@@ -1018,43 +1024,40 @@ in
-     assert lib.all isBuiltByBootstrapFilesCompiler (with prevStage; [
-       autoconf automake bison brotli cmake cmakeMinimal coreutils cpio cyrus_sasl
-       db ed expat flex gettext gmp gnugrep groff libedit libidn2 libkrb5 libssh2 libtool
--      libunistring m4 nghttp2 ninja openbsm openldap openpam openssh openssl patchutils pbzx
-+      libunistring m4 meson nghttp2 ninja openbsm openldap openpam openssh openssl patchutils pbzx
-       perl pkg-config.pkg-config python3 python3Minimal scons serf sqlite subversion
-       sysctl.provider texinfo unzip which xz zstd
-     ]);
- 
-     assert lib.all isBuiltByNixpkgsCompiler (with prevStage; [
--      bash binutils-unwrapped icu libffi libiconv libxml2 zlib
-+      bash cctools icu ld64 libtapi libffi libiconv libxml2 zlib
-     ]);
- 
-     assert lib.all isBuiltByBootstrapFilesCompiler (with prevStage.darwin; [
-       locale print-reexports rewrite-tbd sigtool
-     ]);
--    assert lib.all isBuiltByNixpkgsCompiler (with prevStage.darwin; [
--      binutils-unwrapped cctools libtapi
--    ]);
- 
-     assert (! useAppleSDKLibs) -> lib.all isBuiltByBootstrapFilesCompiler (with prevStage.darwin; [ configd ]);
-     assert (! useAppleSDKLibs) -> lib.all        isBuiltByNixpkgsCompiler (with prevStage.darwin; [ Libsystem ]);
-     assert (! useAppleSDKLibs) -> lib.all                   isFromNixpkgs (with prevStage.darwin; [ CF ]);
-     assert    useAppleSDKLibs  -> lib.all                   isFromNixpkgs (with prevStage.darwin; [ CF Libsystem libobjc ]);
--    assert lib.all isFromNixpkgs (with prevStage.darwin; [ dyld launchd libclosure libdispatch xnu ]);
-+    assert lib.all isFromNixpkgs (with prevStage.darwin; [
-+      binutils-unwrapped dyld launchd libclosure libdispatch xnu
-+    ]);
- 
-     assert lib.all isBuiltByNixpkgsCompiler (with prevStage.llvmPackages; [
-       clang-unwrapped libclang libllvm llvm compiler-rt libcxx libunwind
-     ]);
- 
--    assert lib.getVersion prevStage.stdenv.cc.bintools.bintools == lib.getVersion prevStage.darwin.cctools-llvm;
+-    pushd include/mach-o/i860
+-    install -c -m 444  reloc.h swap.h \
+-      $dev/include/mach-o/i860
+-    popd
 -
-     stageFun prevStage {
- 
-     name = "bootstrap-stage4";
- 
-     overrides = self: super: {
-       inherit (prevStage) ccWrapperStdenv
--        autoconf automake bash bison cmake cmakeMinimal cyrus_sasl db expat flex groff
--        libedit libtool m4 ninja openldap openssh patchutils perl pkg-config python3 scons
--        serf sqlite subversion sysctl texinfo unzip which
-+        autoconf automake bash binutils binutils-unwrapped bison cmake cmakeMinimal curl cyrus_sasl
-+        db expat flex groff libedit libtool m4 meson ninja openldap openssh patchutils perl pkg-config python3
-+        python3Minimal scons serf sqlite subversion sysctl texinfo unzip which
- 
-         # CF dependencies - don’t rebuild them.
-         icu
-@@ -1082,26 +1085,19 @@ in
-           libc = selfDarwin.Libsystem;
-         };
- 
--        # cctools needs to build the LLVM man pages, which requires sphinx. Sphinx
-+        # binutils-unwrapped needs to build the LLVM man pages, which requires sphinx. Sphinx
-         # has hatch-vcs as a transitive dependency, which pulls in git (and curl).
-         # Disabling the tests for hatch-vcs allows the stdenv bootstrap to avoid having
-         # any dependency on curl other than the one provided in the bootstrap tools.
--        cctools-llvm = superDarwin.cctools-llvm.override (old: {
--          llvmPackages =
--            let
--              tools = old.llvmPackages.tools.extend (_: superTools: {
--                llvm-manpages = superTools.llvm-manpages.override {
--                  python3Packages = prevStage.python3Packages.overrideScope (_: superPython: {
--                    hatch-vcs = (superPython.hatch-vcs.override {
--                      git = null;
--                      pytestCheckHook = null;
--                    });
--                  });
--                };
-+        binutils-unwrapped = superDarwin.binutils-unwrapped.override (old: {
-+          llvm-manpages = super.llvmPackages.llvm-manpages.override {
-+            python3Packages = prevStage.python3.pkgs.overrideScope (_: superPython: {
-+              hatch-vcs = (superPython.hatch-vcs.override {
-+                git = null;
-+                pytestCheckHook = null;
-               });
--              inherit (old.llvmPackages) libraries release_version;
--            in
--            { inherit tools libraries release_version; } // tools // libraries;
-+            });
-+          };
-         });
-       });
- 
-@@ -1180,20 +1176,22 @@ in
-   (prevStage:
-     # previous stage4 stdenv:
-     assert lib.all isBuiltByNixpkgsCompiler (with prevStage; [
--      bash binutils-unwrapped brotli bzip2 cpio diffutils ed file findutils gawk
--      gettext gmp gnugrep gnumake gnused gnutar gzip icu libffi libiconv libidn2 libkrb5
--      libssh2 libunistring libxml2 libyaml ncurses nghttp2 openbsm openpam openssl patch
--      pbzx pcre python3Minimal xar xz zlib zstd
-+      bash brotli bzip2 cctools cpio diffutils ed file findutils gawk
-+      gettext gmp gnugrep gnumake gnused gnutar gzip icu ld64 libffi libiconv libidn2 libkrb5
-+      libssh2 libtapi libunistring libxml2 libyaml ncurses nghttp2 openbsm openpam openssl patch
-+      pbzx pcre xar xz zlib zstd
-     ]);
- 
-     assert lib.all isBuiltByNixpkgsCompiler (with prevStage.darwin; [
--      binutils-unwrapped cctools libtapi locale print-reexports rewrite-tbd sigtool
-+      locale print-reexports rewrite-tbd sigtool
-     ]);
- 
-     assert (! useAppleSDKLibs) -> lib.all isBuiltByNixpkgsCompiler (with prevStage.darwin; [ Libsystem configd ]);
-     assert (! useAppleSDKLibs) -> lib.all            isFromNixpkgs (with prevStage.darwin; [ CF ]);
-     assert    useAppleSDKLibs  -> lib.all            isFromNixpkgs (with prevStage.darwin; [ CF Libsystem libobjc ]);
--    assert lib.all isFromNixpkgs (with prevStage.darwin; [ dyld launchd libclosure libdispatch xnu ]);
-+    assert lib.all isFromNixpkgs (with prevStage.darwin; [
-+      binutils-unwrapped dyld launchd libclosure libdispatch xnu
-+    ]);
- 
-     assert lib.all isBuiltByNixpkgsCompiler (with prevStage.llvmPackages; [
-       clang-unwrapped libclang libllvm llvm compiler-rt libcxx libunwind
-@@ -1201,15 +1199,11 @@ in
- 
-     assert lib.all isBuiltByBootstrapFilesCompiler (with prevStage; [
-       autoconf automake bison cmake cmakeMinimal cyrus_sasl db expat flex groff libedit
--      libtool m4 ninja openldap openssh patchutils perl pkg-config.pkg-config python3 scons
-+      libtool m4 ninja openldap openssh patchutils perl pkg-config.pkg-config python3 python3Minimal scons
-       serf sqlite subversion sysctl.provider texinfo unzip which
-     ]);
- 
--    assert prevStage.darwin.cctools == prevStage.darwin.cctools-llvm;
+-    pushd include/mach-o/m88k
+-    install -c -m 444  reloc.h swap.h \
+-      $dev/include/mach-o/m88k
+-    popd
 -
-     let
--      doSign = localSystem.isAarch64;
+-    pushd include/stuff
+-    install -c -m 444  bool.h \
+-      $dev/include/dyld
+-    popd
 -
-       cc = prevStage.llvmPackages.clang;
-     in
-     {
-@@ -1258,11 +1252,13 @@ in
- 
-       allowedRequisites = (with prevStage; [
-         bash
--        binutils.bintools
--        binutils.bintools.lib
-         bzip2.bin
-         bzip2.out
-         cc.expand-response-params
-+        cctools
-+        ld64.out
-+        ld64.lib
-+        libtapi.out
-         coreutils
-         darwin.binutils
-         darwin.binutils.bintools
-@@ -1289,13 +1285,14 @@ in
-         ncurses.out
-         openbsm
-         openpam
-+        openssl.out
-         patch
-+        xar
-         xz.bin
-         xz.out
-         zlib.dev
-         zlib.out
--      ]
--      ++ lib.optionals doSign [ openssl.out ])
-+      ])
-       ++ lib.optionals localSystem.isAarch64 [
-         prevStage.updateAutotoolsGnuConfigScriptsHook
-         prevStage.gnu-config
-@@ -1315,22 +1312,18 @@ in
-       ++ (with prevStage.darwin; [
-         CF
-         Libsystem
--        cctools-llvm
--        cctools-port
-         dyld
--        libtapi
-         locale
-         apple_sdk.sdkRoot
-       ]
--      ++ lib.optional useAppleSDKLibs [ objc4 ]
--      ++ lib.optionals doSign [ postLinkSignHook sigtool signingUtils ]);
-+      ++ lib.optionals useAppleSDKLibs [ objc4 ]);
- 
-       __stdenvImpureHostDeps = commonImpureHostDeps;
-       __extraImpureHostDeps = commonImpureHostDeps;
- 
-       overrides = self: super: {
-         inherit (prevStage)
--          bash binutils brotli bzip2 coreutils cpio diffutils ed file findutils gawk
-+          bash brotli bzip2 coreutils cpio diffutils ed file findutils gawk
-           gettext gmp gnugrep gnumake gnused gnutar gzip icu libffi libiconv libiconv-darwin
-           libidn2 libssh2 libunistring libxml2 libyaml ncurses nghttp2 openbsm openpam
-           openssl patch pbzx pcre python3Minimal xar xz zlib zstd;
-@@ -1343,9 +1336,10 @@ in
-             inherit (prevStage.darwin.apple_sdk) sdkRoot;
-           };
-         } // lib.optionalAttrs (super.stdenv.targetPlatform == localSystem) {
--          inherit (prevStage.darwin) binutils binutils-unwrapped cctools-llvm cctools-port;
-+          inherit (prevStage.darwin) binutils binutils-unwrapped;
-         });
-       } // lib.optionalAttrs (super.stdenv.targetPlatform == localSystem) {
-+        inherit (prevStage) cctools ld64 libtapi;
-         inherit (prevStage.llvmPackages) clang llvm;
- 
-         # Need to get rid of these when cross-compiling.
-@@ -1361,26 +1355,40 @@ in
-           { inherit tools libraries; } // tools // libraries
-         );
- 
--        inherit (prevStage) binutils binutils-unwrapped;
-+        binutils-unwrapped = super.binutils-unwrapped.override {
-+          # GNU binutils tries to avoid causing a rebuild of LLVM by using its source from a previous stage,
-+          # which results in an evaluation error when binutils is disabled in the bootstrap.
-+          # Removing it from `__bootPackages` prevents an evaluation error.
-+          stdenv = self.stdenv // {
-+            __bootPackages = builtins.removeAttrs self.stdenv.__bootPackages [ "binutils-unwrapped" ];
-+          };
-+        };
-       };
-     };
-   })
- 
--  # This "no-op" stage is just a place to put the assertions about stage6.
-+  # This "no-op" stage is just a place to put the assertions about the final stage.
-   (prevStage:
-     # previous final stage stdenv:
-+    assert isBuiltByNixpkgsCompiler prevStage.cctools;
-+    assert isBuiltByNixpkgsCompiler prevStage.ld64;
-     assert isBuiltByNixpkgsCompiler prevStage.darwin.sigtool;
--    assert isBuiltByNixpkgsCompiler prevStage.darwin.binutils-unwrapped;
-     assert isBuiltByNixpkgsCompiler prevStage.darwin.print-reexports;
-     assert isBuiltByNixpkgsCompiler prevStage.darwin.rewrite-tbd;
--    assert isBuiltByNixpkgsCompiler prevStage.darwin.cctools;
- 
-     assert            isFromNixpkgs prevStage.darwin.CF;
-     assert            isFromNixpkgs prevStage.darwin.Libsystem;
-+    assert            isFromNixpkgs prevStage.darwin.binutils-unwrapped;
- 
-     assert isBuiltByNixpkgsCompiler prevStage.llvmPackages.clang-unwrapped;
-     assert isBuiltByNixpkgsCompiler prevStage.llvmPackages.libllvm;
-     assert isBuiltByNixpkgsCompiler prevStage.llvmPackages.libcxx;
-     assert isBuiltByNixpkgsCompiler prevStage.llvmPackages.compiler-rt;
-+
-+    # Make sure these evaluate since they were disabled explicitly in the bootstrap.
-+    assert isBuiltByNixpkgsCompiler prevStage.binutils-unwrapped;
-+    assert            isFromNixpkgs prevStage.binutils-unwrapped.src;
-+    assert isBuiltByNixpkgsCompiler prevStage.curl;
-+
-     { inherit (prevStage) config overlays stdenv; })
- ]
+-    pushd include/cbt
+-    install -c -m 444  libsyminfo.h \
+-      $dev/include/cbt
+-    popd
+-  '';
+-
+-  passthru = {
+-    inherit targetPrefix;
+-  };
+-
+-  meta = {
+-    broken = !stdenv.targetPlatform.isDarwin; # Only supports darwin targets
+-    homepage = "http://www.opensource.apple.com/source/cctools/";
+-    description = "MacOS Compiler Tools (cross-platform port)";
+-    license = lib.licenses.apple-psl20;
+-    maintainers = with lib.maintainers; [ matthewbauer ];
+-  };
+-}
