@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmdb: don't attempt the .so if static, as it would fail
-Date: Thu, 21 Sep 2023 06:00:20 +0000
-Message-ID: <255693.merged.1695276020@nixpkgs.nixlore.dev>
-In-Reply-To: <255693@nixpkgs.nixlore.dev>
-References: <255693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Bmake
+Date: Thu, 21 Sep 2023 06:13:27 +0000
+Message-ID: <255579.r1636985129@nixpkgs.nixlore.dev>
+In-Reply-To: <255579@nixpkgs.nixlore.dev>
+References: <255579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255693
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255579#pullrequestreview-1636985129
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 0093611d8eea26147d483e8bf82ce83d1ad3604d.
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
