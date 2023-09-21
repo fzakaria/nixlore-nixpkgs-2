@@ -1,15 +1,27 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: anyrun
+Subject: Re: [PATCH 0/1] tensorflow: 2.11.1 -> 2.13.0
 Date: Thu, 21 Sep 2023 13:18:32 +0000
-Message-ID: <255958.c1729571379@nixpkgs.nixlore.dev>
-In-Reply-To: <255958@nixpkgs.nixlore.dev>
-References: <255958@nixpkgs.nixlore.dev>
+Message-ID: <255998.rc1333043101@nixpkgs.nixlore.dev>
+In-Reply-To: <255998.rc1332280584@nixpkgs.nixlore.dev>
+References: <255998@nixpkgs.nixlore.dev> <255998.rc1332280584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255958#issuecomment-1729571379
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255998#discussion_r1333043101
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oo nice :3 Thank you so much @NotAShelf
+> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+> @@ -395,18 +418,30 @@ let
+> [...]
+>        }.${stdenv.hostPlatform.system} or (throw "unsupported system ${stdenv.hostPlatform.system}");
+>      };
+>  
+>      buildAttrs = {
+>        outputs = [ "out" "python" ];
+>  
+>        preBuild = ''
+> +        # need to rebuild schemas since we use a different flatbuffers version
+
+Moved it outside of the string.
