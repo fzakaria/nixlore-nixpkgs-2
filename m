@@ -1,15 +1,22 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gns3-server,gns3-gui: 2.2.42 -> 2.2.43
-Date: Thu, 21 Sep 2023 11:51:30 +0000
-Message-ID: <256362.merged.1695297090@nixpkgs.nixlore.dev>
-In-Reply-To: <256362@nixpkgs.nixlore.dev>
-References: <256362@nixpkgs.nixlore.dev>
+Subject: Re: Metasploit: msfvenom - Error: unloadable payload
+Date: Thu, 21 Sep 2023 11:55:42 +0000
+Message-ID: <256419.c1729422019@nixpkgs.nixlore.dev>
+In-Reply-To: <256419@nixpkgs.nixlore.dev>
+References: <256419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256362
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256419#issuecomment-1729422019
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3bafdd1a8f72d4d54d27ff5d327f7d726f990ea.
+With the given command I get:
+
+```bash
+[nix-shell:~]$ msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=192.168.1.1 -LPORT=4444 -f exe -o test.exe
+Error: unloadable payload: windows/x64/meterpreter/reverse_tcp
+```
+
+Looks like a permission error at first glance.
