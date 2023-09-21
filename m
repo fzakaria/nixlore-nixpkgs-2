@@ -1,42 +1,23 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "Nosirus" <Nosirus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homepage-dashboard: 0.6.29 -> 0.6.35
-Date: Thu, 21 Sep 2023 08:14:41 +0000
-Message-ID: <256455.patch.8dcd2545ab40@nixpkgs.nixlore.dev>
-In-Reply-To: <256455@nixpkgs.nixlore.dev>
-References: <256455@nixpkgs.nixlore.dev>
+Subject: Build failure: vulkan-helper
+Date: Thu, 21 Sep 2023 08:18:36 +0000
+Message-ID: <256456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256455/commits/8dcd2545ab40875dc0a8e7aa41d2229479fb946c
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256456
+X-GitHub-Login: Nosirus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/homepage-dashboard/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+When wanting to update Heroic, he asks me for vulkan-helper.
+but it seems cargoSha256 is bad.
 
-diff --git a/pkgs/servers/homepage-dashboard/default.nix b/pkgs/servers/homepage-dashboard/default.nix
-index 280f3349e733..d9ea056f9f83 100644
---- a/pkgs/servers/homepage-dashboard/default.nix
-+++ b/pkgs/servers/homepage-dashboard/default.nix
-@@ -13,16 +13,16 @@
- 
- buildNpmPackage rec {
-   pname = "homepage-dashboard";
--  version = "0.6.29";
-+  version = "0.6.35";
- 
-   src = fetchFromGitHub {
-     owner = "benphelps";
-     repo = "homepage";
-     rev = "v${version}";
--    hash = "sha256-v2DpF96prpavvhf5Qq2//sskJVNMgGTWltRi/+85KDM=";
-+    hash = "sha256-+mn90kN/YyjVnVjuvVNpsXsDYVCRmke5Rz0hmQ54VjA=";
-   };
- 
--  npmDepsHash = "sha256-3sjMWQ40FqdTfx1QkMoIwpIGWRQKPOqOKfPVDWzjz3w=";
-+  npmDepsHash = "sha256-vzht2nmyUxIphvrgBHzELh97k1Q1XzmAXfiVCDEnRNU=";
- 
-   preBuild = ''
-     mkdir -p config
+```console
+error: hash mismatch in fixed-output derivation '/nix/store/5m2zc2ncrgwvsc0h0ax9429rrqn0yimh-vulkan-helper-unstable-2023-09-16-vendor.tar.gz.drv':
+         specified: sha256-s5QytuNhjZQhIDJtpeAW3J4op1t4nC+xD2i7Zf5mzfw=
+            got:    sha256-fgB0vlbOhzGV1Sj180GCuTGZlVpAUlBUMAfsrG2FiuA=
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/256456
