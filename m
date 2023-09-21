@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimix-gtk-themes: 2023-06-21 -> 2023-09-09
-Date: Thu, 21 Sep 2023 23:04:21 +0000
-Message-ID: <256593.patch.4278ec058a8d@nixpkgs.nixlore.dev>
-In-Reply-To: <256593@nixpkgs.nixlore.dev>
-References: <256593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.nvim-navbuddy: add dependencies
+Date: Thu, 21 Sep 2023 23:12:05 +0000
+Message-ID: <256584.rc1333684536@nixpkgs.nixlore.dev>
+In-Reply-To: <256584.patch.bae2d623a9f5@nixpkgs.nixlore.dev>
+References: <256584@nixpkgs.nixlore.dev> <256584.patch.bae2d623a9f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256593/commits/4278ec058a8dad80e98cfdb34f83018e8f4b51db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256584#discussion_r1333684536
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/vimix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -850,6 +850,10 @@ self: super: {
+>      dontBuild = true;
+>    };
+>  
+> +  nvim-navbuddy = super.nvim-navbuddy.overrideAttrs {
+> +    dependencies = with self; [ nvim-lspconfig nvim-navic  ];
 
-diff --git a/pkgs/data/themes/vimix/default.nix b/pkgs/data/themes/vimix/default.nix
-index 5bd01621ed36..1a49b5cff897 100644
---- a/pkgs/data/themes/vimix/default.nix
-+++ b/pkgs/data/themes/vimix/default.nix
-@@ -24,13 +24,13 @@ lib.checkListOfEnum "${pname}: tweaks" [ "flat" "grey" "mix" "translucent" ] twe
- 
- stdenvNoCC.mkDerivation rec {
-   inherit pname;
--  version = "2023-06-21";
-+  version = "2023-09-09";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
-     rev = version;
--    sha256 = "/LZj7iVWJI4U66XC15TuLnqXVEIF/lOlV+Jujf54NV0=";
-+    sha256 = "dfdPEJnSmD0eqzx4ysiGPp77Beo32l2Tz1qSrbShLlc=";
-   };
- 
-   nativeBuildInputs = [
+looks like we also need nui.nvim
+
+```suggestion
+    dependencies = with self; [ nui-nvim nvim-lspconfig nvim-navic ];
+```
