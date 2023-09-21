@@ -1,44 +1,140 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "Thibault Gagnaux" <thibault.gagnaux@bit.admin.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lemminx: init at 0.27.0
-Date: Thu, 21 Sep 2023 07:13:50 +0000
-Message-ID: <256447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lemminx: init at 0.27.0
+Date: Thu, 21 Sep 2023 07:13:51 +0000
+Message-ID: <256447.patch.6e1c5e766cd2@nixpkgs.nixlore.dev>
+In-Reply-To: <256447@nixpkgs.nixlore.dev>
+References: <256447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256447/commits/6e1c5e766cd22e3883e3f1538672663b66cd442a
 X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+lemminx: add git properties file
 
-Adds Lemminx, an implementation of the Language Server Protocol for XML files.
+Lemminx reads the version and git commit at runtime from a
+git.properties file on the classpath. As a result, we need to create it.
 
-Closes https://github.com/NixOS/nixpkgs/issues/100164 and supersedes https://github.com/NixOS/nixpkgs/pull/132335 and https://github.com/NixOS/nixpkgs/pull/201885.
+lemminx: add comments to mvn flags
 
-CC @wegank for review since this uses the newly added buildOffline feature flag of https://github.com/NixOS/nixpkgs/pull/255243#event-10424279507.
+lemminx: add update script
 
-## Things done
+lemminx: disable flaky tests
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+lemminx: move to pkgs/by-name
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256447
-base-commit: 5d5d09d4ad8df3304766cb741b996d37437b7bb6
+ pkgs/by-name/le/lemminx/package.nix | 103 ++++++++++++++++++++++++++++
+ 1 file changed, 103 insertions(+)
+ create mode 100644 pkgs/by-name/le/lemminx/package.nix
+
+diff --git a/pkgs/by-name/le/lemminx/package.nix b/pkgs/by-name/le/lemminx/package.nix
+new file mode 100644
+index 000000000000..a8385f5cdb48
+--- /dev/null
++++ b/pkgs/by-name/le/lemminx/package.nix
+@@ -0,0 +1,103 @@
++{ lib
++, fetchFromGitHub
++, makeWrapper
++, jre
++, maven
++, writeScript
++, lemminx
++}:
++
++maven.buildMavenPackage rec {
++  pname = "lemminx";
++  version = "0.27.0";
++
++  src = fetchFromGitHub {
++    owner = "eclipse";
++    repo = "lemminx";
++    rev = version;
++    hash = "sha256-VWYTkYlPziNRyxHdvIWVuDlABpKdzhC/F6BUBj/opks=";
++    # Lemminx reads this git information at runtime from a git.properties
++    # file on the classpath
++    leaveDotGit = true;
++    postFetch = ''
++      cat > $out/org.eclipse.lemminx/src/main/resources/git.properties << EOF
++      git.build.version=${version}
++      git.commit.id.abbrev=$(git -C $out rev-parse --short HEAD)
++      git.commit.message.short=$(git -C $out log -1 --pretty=format:%s)
++      git.branch=main
++      EOF
++      rm -rf $out/.git
++    '';
++  };
++
++  manualMvnArtifacts = [
++    "org.apache.maven.surefire:surefire-junit-platform:3.1.2"
++    "org.junit.platform:junit-platform-launcher:1.10.0"
++  ];
++
++  mvnHash = "sha256-sIiCp1AorVQXt13Tq0vw9jGioG3zcQMqqKS/Q0Tf4MQ=";
++
++  buildOffline = true;
++
++  # disable gitcommitid plugin which needs a .git folder which we
++  # don't have
++  mvnDepsParameters = "-Dmaven.gitcommitid.skip=true";
++
++  # disable failing tests which either need internet access or are flaky
++  mvnParameters = lib.escapeShellArgs [
++    "-Dmaven.gitcommitid.skip=true"
++    "-Dtest=!XMLValidationCommandTest,
++    !XMLValidationExternalResourcesBasedOnDTDTest,
++    !XMLSchemaPublishDiagnosticsTest,
++    !PlatformTest,
++    !XMLValidationExternalResourcesBasedOnXSDTest,
++    !XMLExternalTest,
++    !XMLSchemaCompletionExtensionsTest,
++    !XMLSchemaDiagnosticsTest,
++    !MissingChildElementCodeActionTest,
++    !XSDValidationExternalResourcesTest"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/share
++    install -Dm644 org.eclipse.lemminx/target/org.eclipse.lemminx-uber.jar \
++      $out/share
++
++    makeWrapper ${jre}/bin/java $out/bin/lemminx \
++      --add-flags "-jar $out/share/org.eclipse.lemminx-uber.jar"
++
++    runHook postInstall
++  '';
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  passthru.updateScript = writeScript "update-lemminx" ''
++    #!/usr/bin/env nix-shell
++    #!nix-shell -i bash -p curl pcre common-updater-scripts jq gnused
++    set -eu -o pipefail
++
++    LATEST_TAG=$(curl https://api.github.com/repos/eclipse/lemminx/tags | \
++      jq -r '[.[] | select(.name | test("^[0-9]"))] | sort_by(.name | split(".") |
++      map(tonumber)) | reverse | .[0].name')
++    update-source-version lemminx "$LATEST_TAG"
++    sed -i '0,/mvnHash *= *"[^"]*"/{s/mvnHash = "[^"]*"/mvnHash = ""/}' ${lemminx}
++
++    echo -e "\nFetching all mvn dependencies to calculate the mvnHash. This may take a while ..."
++    nix-build -A lemminx.fetchedMavenDeps 2> lemminx-stderr.log || true
++
++    NEW_MVN_HASH=$(cat lemminx-stderr.log | grep "got:" | awk '{print ''$2}')
++    rm lemminx-stderr.log
++    # escaping double quotes looks ugly but is needed for variable substitution
++    # use # instead of / as separator because the sha256 might contain the / character
++    sed -i "0,/mvnHash *= *\"[^\"]*\"/{s#mvnHash = \"[^\"]*\"#mvnHash = \"$NEW_MVN_HASH\"#}" ${lemminx}
++  '';
++
++  meta = with lib; {
++    description = "XML Language Server";
++    homepage = "https://github.com/eclipse/lemminx";
++    license = licenses.epl20;
++    maintainers = with maintainers; [ tricktron ];
++  };
++}
