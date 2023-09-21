@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
-Date: Wed, 20 Sep 2023 18:01:08 +0000
-Message-ID: <105153.c1728202401@nixpkgs.nixlore.dev>
-In-Reply-To: <105153@nixpkgs.nixlore.dev>
-References: <105153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] nixos/pam: rework of the entire module
+Date: Thu, 21 Sep 2023 08:04:05 +0000
+Message-ID: <105319.c1729059511@nixpkgs.nixlore.dev>
+In-Reply-To: <105319@nixpkgs.nixlore.dev>
+References: <105319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-1728202401
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105319#issuecomment-1729059511
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periodic merge from `master` into `staging-next` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/6252344008).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/what-do-you-want-from-pam-security-pam-in-nixos/33265/2
