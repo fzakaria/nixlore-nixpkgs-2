@@ -1,15 +1,15 @@
-From: "Pacman99" <Pacman99@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LoadCredential doesn't result in a credential file being created
-Date: Fri, 09 Jun 2023 14:57:28 +0000
-Message-ID: <157449.c1584722019@nixpkgs.nixlore.dev>
-In-Reply-To: <157449@nixpkgs.nixlore.dev>
-References: <157449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [skip treewide] treewide: treefmt with alejandra
+Date: Thu, 21 Sep 2023 06:31:43 +0000
+Message-ID: <157382.c1728935250@nixpkgs.nixlore.dev>
+In-Reply-To: <157382@nixpkgs.nixlore.dev>
+References: <157382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157449#issuecomment-1584722019
-X-GitHub-Login: Pacman99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157382#issuecomment-1728935250
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the help everyone, this issue seems to be resolved with the above fixes/suggestions
+Looks like this PR might be stale and no longer apply to master. @0x4A6F should this be closed?
