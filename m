@@ -1,19 +1,17 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/coredns: add extraArgs option
-Date: Thu, 21 Sep 2023 13:13:07 +0000
-Message-ID: <254573.r1637791622@nixpkgs.nixlore.dev>
+Date: Thu, 21 Sep 2023 13:52:30 +0000
+Message-ID: <254573.c1729631660@nixpkgs.nixlore.dev>
 In-Reply-To: <254573@nixpkgs.nixlore.dev>
 References: <254573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254573#pullrequestreview-1637791622
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254573#issuecomment-1729631660
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> LGTM, with a minor suggestion.
 
-LGTM, with a minor suggestion.
-
-Reviewed-by: tomfitzhenry <tomfitzhenry@users.noreply.github.com>
+What? Where?
