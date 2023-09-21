@@ -1,37 +1,40 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] nodehun: use top-level cctools
-Date: Thu, 21 Sep 2023 22:34:56 +0000
-Message-ID: <256590.patch.d22e0093cb0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] nss: use top-level cctools
+Date: Thu, 21 Sep 2023 22:34:57 +0000
+Message-ID: <256590.patch.7351ccb9127a@nixpkgs.nixlore.dev>
 In-Reply-To: <256590@nixpkgs.nixlore.dev>
 References: <256590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/d22e0093cb0f3397a9a4609b3dab13eef09bdf7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/7351ccb9127ab4d64a4e2086e105824123324957
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/nodehun/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/nss/generic.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/nodehun/default.nix b/pkgs/development/tools/nodehun/default.nix
-index cef41d918791..08e7e05b04bc 100644
---- a/pkgs/development/tools/nodehun/default.nix
-+++ b/pkgs/development/tools/nodehun/default.nix
-@@ -1,4 +1,5 @@
- { buildNpmPackage
+diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
+index cab8a0ff2bc1..ab47134e244d 100644
+--- a/pkgs/development/libraries/nss/generic.nix
++++ b/pkgs/development/libraries/nss/generic.nix
+@@ -7,7 +7,7 @@
+ , zlib
+ , sqlite
+ , ninja
+-, darwin
 +, cctools
- , darwin
- , fetchFromGitHub
- , lib
-@@ -31,7 +32,7 @@ buildNpmPackage {
+ , fixDarwinDylibNames
+ , buildPackages
+ , useP11kit ? true
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
  
-   buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.CoreServices ];
-   nativeBuildInputs = [ nodePackages.node-gyp python3 ]
--    ++ lib.optionals stdenv.isDarwin [ darwin.cctools ];
-+    ++ lib.optionals stdenv.isDarwin [ cctools ];
+   nativeBuildInputs = [ perl ninja (buildPackages.python3.withPackages (ps: with ps; [ gyp ])) ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.cctools fixDarwinDylibNames ];
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools fixDarwinDylibNames ];
  
-   postInstall = ''
-     # Only keep the necessary parts of build/Release to reduce closure size
+   buildInputs = [ zlib sqlite ];
+ 
