@@ -1,40 +1,79 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsStatic.cairo: fix build
-Date: Thu, 21 Sep 2023 15:36:06 +0000
-Message-ID: <256519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsStatic.cairo: fix build
+Date: Thu, 21 Sep 2023 15:36:07 +0000
+Message-ID: <256519.patch.f7b0dd255162@nixpkgs.nixlore.dev>
+In-Reply-To: <256519@nixpkgs.nixlore.dev>
+References: <256519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256519/commits/f7b0dd25516217ec5357254887522048066d2403
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`mesaPlatforms` isn't precise enough to exclude static builds, so switch to `availableOn`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+mesaPlatforms isn't precise enough to exclude static builds, so switch
+to availableOn.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256519
-base-commit: dd6c86a81ca5fe03cc4e58f9be6269679501ef7f
+ pkgs/development/libraries/cairo/default.nix    |  2 +-
+ pkgs/development/libraries/libglvnd/default.nix |  1 +
+ pkgs/development/libraries/mesa/stubs.nix       | 12 ++++++++----
+ 3 files changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
+index 69a8978ae628..d47d84c6ca7f 100644
+--- a/pkgs/development/libraries/cairo/default.nix
++++ b/pkgs/development/libraries/cairo/default.nix
+@@ -3,7 +3,7 @@
+ , x11Support? !stdenv.isDarwin, libXext, libXrender
+ , gobjectSupport ? true, glib
+ , xcbSupport ? x11Support, libxcb, xcbutil # no longer experimental since 1.12
+-, libGLSupported ? lib.elem stdenv.hostPlatform.system lib.platforms.mesaPlatforms
++, libGLSupported ? lib.meta.availableOn stdenv.hostPlatform libGL
+ , glSupport ? x11Support && config.cairo.gl or (libGLSupported && stdenv.isLinux)
+ , libGL # libGLU libGL is no longer a big dependency
+ , pdfSupport ? true
+diff --git a/pkgs/development/libraries/libglvnd/default.nix b/pkgs/development/libraries/libglvnd/default.nix
+index fa9562947f81..c054ca46d1c9 100644
+--- a/pkgs/development/libraries/libglvnd/default.nix
++++ b/pkgs/development/libraries/libglvnd/default.nix
+@@ -69,6 +69,7 @@ stdenv.mkDerivation rec {
+     changelog = "https://gitlab.freedesktop.org/glvnd/libglvnd/-/tags/v${version}";
+     license = with licenses; [ mit bsd1 bsd3 gpl3Only asl20 ];
+     platforms = platforms.unix;
++    badPlatforms = [ lib.systems.inspect.platformPatterns.isStatic ];
+     maintainers = with maintainers; [ primeos ];
+   };
+ }
+diff --git a/pkgs/development/libraries/mesa/stubs.nix b/pkgs/development/libraries/mesa/stubs.nix
+index 773897548a42..edcf5377ecb8 100644
+--- a/pkgs/development/libraries/mesa/stubs.nix
++++ b/pkgs/development/libraries/mesa/stubs.nix
+@@ -5,9 +5,13 @@
+ , testers
+ }:
+ 
++let
++  base = if stdenv.hostPlatform.isDarwin then mesa else libglvnd;
++in
++
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libGL";
+-  inherit (if stdenv.hostPlatform.isDarwin then mesa else libglvnd) version;
++  inherit (base) version;
+   outputs = [ "out" "dev" ];
+ 
+   # On macOS, libglvnd is not supported, so we just use what mesa
+@@ -79,9 +83,9 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+ 
+   meta = {
+-    description = "Stub bindings using " + (if stdenv.hostPlatform.isDarwin then "mesa" else "libglvnd");
++    description = "Stub bindings using ${base.pname}";
+     pkgConfigModules = [ "gl" "egl" "glesv1_cm" "glesv2" ];
+-  } // {
+-    inherit (if stdenv.hostPlatform.isDarwin then mesa.meta else libglvnd.meta) homepage license platforms;
++    inherit (base.meta) homepage license platforms;
++    badPlatforms = base.meta.badPlatforms or [];
+   };
+ })
