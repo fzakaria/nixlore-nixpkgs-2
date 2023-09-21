@@ -1,69 +1,38 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deepin.deepin-terminal: 6.0.6 -> 6.0.7
-Date: Thu, 21 Sep 2023 16:13:29 +0000
-Message-ID: <256528.patch.43454dfc99ea@nixpkgs.nixlore.dev>
-In-Reply-To: <256528@nixpkgs.nixlore.dev>
-References: <256528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome.adwaita-icon-theme.meta.homepage: init
+Date: Thu, 21 Sep 2023 16:16:11 +0000
+Message-ID: <256529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256528/commits/43454dfc99ea0bfb1bd0b8023583dfc97dde4cef
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256529
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/deepin/apps/deepin-terminal/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/desktops/deepin/apps/deepin-terminal/default.nix b/pkgs/desktops/deepin/apps/deepin-terminal/default.nix
-index 1aa9ffdf0855..54a06d446c6f 100644
---- a/pkgs/desktops/deepin/apps/deepin-terminal/default.nix
-+++ b/pkgs/desktops/deepin/apps/deepin-terminal/default.nix
-@@ -1,12 +1,10 @@
- { stdenv
- , lib
- , fetchFromGitHub
--, fetchpatch
- , nixosTests
- , dtkwidget
- , qt5integration
- , qt5platform-plugins
--, dde-qt-dbus-factory
- , cmake
- , qtbase
- , qtsvg
-@@ -14,7 +12,6 @@
- , qtx11extras
- , pkg-config
- , wrapQtAppsHook
--, at-spi2-core
- , libsecret
- , chrpath
- , lxqt
-@@ -22,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "deepin-terminal";
--  version = "6.0.6";
-+  version = "6.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "linuxdeepin";
-     repo = pname;
-     rev = version;
--    hash = "sha256-LzCbh+BErgh7Ojbw314oHB8QvyS6UeJkDUkNngzVm+A=";
-+    hash = "sha256-vXykC/x9F+cPTSqKTWimUhnr+IsfoeQncdj75sXG4/g=";
-   };
- 
-   cmakeFlags = [ "-DVERSION=${version}" ];
-@@ -47,9 +44,7 @@ stdenv.mkDerivation rec {
-     qtbase
-     qtsvg
-     dtkwidget
--    dde-qt-dbus-factory
-     qtx11extras
--    at-spi2-core
-     libsecret
-     chrpath
-   ];
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256529
+base-commit: b6f88484553f93c37807fceda138cd2c7138f31f
