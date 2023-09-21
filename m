@@ -1,22 +1,15 @@
-From: "Niols" <Niols@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/rust-motd: allow ordering sections
-Date: Thu, 21 Sep 2023 10:54:41 +0000
-Message-ID: <256407.rc1332870783@nixpkgs.nixlore.dev>
-In-Reply-To: <256407.patch.57de6a855001@nixpkgs.nixlore.dev>
-References: <256407@nixpkgs.nixlore.dev> <256407.patch.57de6a855001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.31.50 -> 1.31.52
+Date: Thu, 21 Sep 2023 10:54:49 +0000
+Message-ID: <256445.merged.1695293689@nixpkgs.nixlore.dev>
+In-Reply-To: <256445@nixpkgs.nixlore.dev>
+References: <256445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256407#discussion_r1332870783
-X-GitHub-Login: Niols
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256445
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/rust-motd.nix b/nixos/modules/programs/rust-motd.nix
-> @@ -50,9 +103,10 @@ in {
->        path = with pkgs; [ bash ];
->        documentation = [ "https://github.com/rust-motd/rust-motd/blob/v${pkgs.rust-motd.version}/README.md" ];
->        description = "motd generator";
-> +      wantedBy = [ "multi-user.target" ];
-
-I suppose this isn't related to the rest of the change?
+Merged into master as 6da8f2894f2878fddbd42e3291990a25cdd24b0c.
