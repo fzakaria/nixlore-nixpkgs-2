@@ -1,48 +1,23 @@
-From: "evrim" <evrim@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: replaceStdenv & pyhton & old gccStdenv & gcc10Stdenv
-Date: Thu, 21 Sep 2023 06:46:30 +0000
-Message-ID: <256433.c1728950533@nixpkgs.nixlore.dev>
-In-Reply-To: <256433@nixpkgs.nixlore.dev>
-References: <256433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus: fix blackbox exporter
+Date: Thu, 21 Sep 2023 06:48:22 +0000
+Message-ID: <256421.rc1332554836@nixpkgs.nixlore.dev>
+In-Reply-To: <256421.patch.9b32b5307cbd@nixpkgs.nixlore.dev>
+References: <256421@nixpkgs.nixlore.dev> <256421.patch.9b32b5307cbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256433#issuecomment-1728950533
-X-GitHub-Login: evrim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256421#discussion_r1332554836
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @Artturin, thnx for the help.
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/blackbox.nix b/nixos/modules/services/monitoring/prometheus/exporters/blackbox.nix
+> @@ -21,7 +21,7 @@ let
+>        throw
+>        "${logPrefix}: configuration file must not reside within /tmp - it won't be visible to the systemd service."
+>      else
+> -      true;
+> +      file;
 
-Yup, gfortran is the culprit. I've tried several options.
-
-1. Option 1
-```
-           scipy = super2.scipy.override {                                                                                                                                                                                                  
-              gfortran = super.gfortran10;                                                                                                                                                                                                   
-            };           
-```
-gives cc 10.5.0
-
-2. Option 2:
-
-``` default-gcc-version = 10; ```
-
-throws an error:
-```
- error: attribute 'libgcc' missing                                                                                                                                                                                                     
-                                                                                                                                                                                                                                             
-       at /home/void/nixpkgs/pkgs/stdenv/linux/default.nix:648:71:                                                                                                                                                                           
-                                                                                                                                                                                                                                             
-          647|         ++  [ linuxHeaders # propagated from .dev                                                                                                                                                                             
-          648|             binutils gcc gcc.cc gcc.cc.lib gcc.expand-response-params gcc.cc.libgcc glibc.passthru.libgcc                                                                                                                     
-             |                                                                       ^                                                                                                                                                       
-          649|           ]                                    
-```
-3. Options 3
- 
-``` gcc = super.gcc10Stdenv.cc```
-
-throws the same err in 2.
-
-I've tried also gcc =  super.buildPackages.gcc10; with no luck.
+The check itself also seems weird to me. Why does someone write configurations to /tmp, which is known not to be a secure path for hard-coded filenames https://owasp.org/www-community/vulnerabilities/Insecure_Temporary_File ?
