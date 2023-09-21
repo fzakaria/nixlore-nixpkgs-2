@@ -1,15 +1,25 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "bryce-hoehn" <bryce-hoehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [23.05] got: 0.88 -> 0.93
-Date: Thu, 21 Sep 2023 01:21:12 +0000
-Message-ID: <256403.c1728625143@nixpkgs.nixlore.dev>
-In-Reply-To: <256403@nixpkgs.nixlore.dev>
-References: <256403@nixpkgs.nixlore.dev>
+Subject: Package request: SamRewritten
+Date: Thu, 21 Sep 2023 01:31:06 +0000
+Message-ID: <256424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256403#issuecomment-1728625143
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256424
+X-GitHub-Login: bryce-hoehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like there is an ongoing availability issue affecting ofborg. To avoid compounding it won't merge until that is mitigated/remediated.
+**Project description**
+
+A Steam Achievements Manager for Linux
+
+**Metadata**
+
+* homepage URL: https://github.com/PaulCombal/SamRewritten
+* source URL: https://github.com/PaulCombal/SamRewritten
+* license: gpl
+* platforms: inux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/256424
