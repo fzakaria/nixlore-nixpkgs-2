@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/coredns: add extraArgs option
-Date: Thu, 21 Sep 2023 13:52:30 +0000
-Message-ID: <254573.c1729631660@nixpkgs.nixlore.dev>
-In-Reply-To: <254573@nixpkgs.nixlore.dev>
-References: <254573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/60] haskellPackages: update stackage and hackage
+Date: Thu, 21 Sep 2023 14:38:07 +0000
+Message-ID: <255037.c1729719206@nixpkgs.nixlore.dev>
+In-Reply-To: <255037@nixpkgs.nixlore.dev>
+References: <255037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254573#issuecomment-1729631660
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255037#issuecomment-1729719206
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM, with a minor suggestion.
-
-What? Where?
+structured-haskell-mode has not seen any commits since 2018. I'd say unless someone is willing to maintain a fork, we should mark it as broken.
