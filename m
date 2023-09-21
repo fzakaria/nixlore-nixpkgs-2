@@ -1,38 +1,43 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] chez-racket: use top-level cctools
-Date: Thu, 21 Sep 2023 22:34:06 +0000
-Message-ID: <256590.patch.e29f1f400457@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] clightning: use top-level cctools
+Date: Thu, 21 Sep 2023 22:34:07 +0000
+Message-ID: <256590.patch.b3e4d1e76359@nixpkgs.nixlore.dev>
 In-Reply-To: <256590@nixpkgs.nixlore.dev>
 References: <256590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/e29f1f4004577639651547fecfa79b7f4466191e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/b3e4d1e76359956b6ff43e7998675fd8fa4083e3
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/chez-racket/shared.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/blockchains/clightning/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/chez-racket/shared.nix b/pkgs/development/compilers/chez-racket/shared.nix
-index 46f53204309b..f9edc5b57a40 100644
---- a/pkgs/development/compilers/chez-racket/shared.nix
-+++ b/pkgs/development/compilers/chez-racket/shared.nix
-@@ -1,5 +1,5 @@
- args:
--{ stdenv, lib, fetchFromGitHub, coreutils, darwin
-+{ stdenv, lib, fetchFromGitHub, cctools, coreutils, darwin
- , ncurses, libiconv, libX11, zlib, lz4
- }:
+diff --git a/pkgs/applications/blockchains/clightning/default.nix b/pkgs/applications/blockchains/clightning/default.nix
+index cab5a9c42d7b..b0da3d4f03df 100644
+--- a/pkgs/applications/blockchains/clightning/default.nix
++++ b/pkgs/applications/blockchains/clightning/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , stdenv
++, cctools
+ , darwin
+ , fetchurl
+ , autoconf
+@@ -29,11 +30,11 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-KQS/4VmUxJkNpvPcxL5Up9f25leiPzvi2AiKuzRQmDo=";
+   };
  
-@@ -23,7 +23,7 @@ stdenv.mkDerivation (args // {
-     export LZ4="$(find ${lz4.out}/lib -type f | sort | head -n1)"
-   '';
+-  # when building on darwin we need dawin.cctools to provide the correct libtool
++  # when building on darwin we need cctools to provide the correct libtool
+   # as libwally-core detects the host as darwin and tries to add the -static
+   # option to libtool, also we have to add the modified gsed package.
+   nativeBuildInputs = [ autoconf autogen automake gettext libtool lowdown protobuf py3 unzip which ]
+-    ++ lib.optionals stdenv.isDarwin [ darwin.cctools darwin.autoSignDarwinBinariesHook ];
++    ++ lib.optionals stdenv.isDarwin [ cctools darwin.autoSignDarwinBinariesHook ];
  
--  nativeBuildInputs = lib.optionals stdenv.isDarwin (with darwin; [ cctools autoSignDarwinBinariesHook ]);
-+  nativeBuildInputs = lib.optionals stdenv.isDarwin [ cctools darwin.autoSignDarwinBinariesHook ];
-   buildInputs = [ libiconv libX11 lz4 ncurses zlib ];
+   buildInputs = [ gmp libsodium sqlite zlib ];
  
-   enableParallelBuilding = true;
