@@ -1,39 +1,31 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] dart: use top-level cctools
-Date: Thu, 21 Sep 2023 22:34:11 +0000
-Message-ID: <256590.patch.3d3a9eb8480d@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] darwin.Libsytem: use top-level cctools
+Date: Thu, 21 Sep 2023 22:34:12 +0000
+Message-ID: <256590.patch.fc06820af94a@nixpkgs.nixlore.dev>
 In-Reply-To: <256590@nixpkgs.nixlore.dev>
 References: <256590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/3d3a9eb8480d81be487687169f57bc37ac3ad3fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/fc06820af94aa80f33275713d009b8283e8aca4d
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/dart/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../darwin/apple-source-releases/Libsystem/default.nix          | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/dart/default.nix b/pkgs/development/compilers/dart/default.nix
-index ee10acbdeb7c..0b21122b035e 100644
---- a/pkgs/development/compilers/dart/default.nix
-+++ b/pkgs/development/compilers/dart/default.nix
-@@ -3,6 +3,7 @@
- , fetchurl
- , unzip
- , runCommand
-+, cctools
- , darwin
- , sources ? import ./sources.nix {inherit fetchurl;}
- , version ? sources.versionUsed
-@@ -41,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
+index 223752d7de97..bed9780ecd68 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
+@@ -59,7 +59,7 @@ appleDerivation' stdenv {
+       (cd $dep/include && find . -name '*.h' | copyHierarchy $out/include)
+     done
  
-       testCompile = runCommand "dart-test-compile" {
-         nativeBuildInputs = [ finalAttrs.finalPackage ]
--          ++ lib.optionals stdenv.isDarwin [ darwin.cctools darwin.sigtool ];
-+          ++ lib.optionals stdenv.isDarwin [ cctools darwin.sigtool ];
-       } ''
-         HELLO_MESSAGE="Hello, world!"
-         echo "void main() => print('$HELLO_MESSAGE');" > hello.dart
+-    (cd ${lib.getDev buildPackages.darwin.cctools}/include/mach-o && find . -name '*.h' | copyHierarchy $out/include/mach-o)
++    (cd ${lib.getDev buildPackages.cctools}/include/mach-o && find . -name '*.h' | copyHierarchy $out/include/mach-o)
+ 
+     for header in pthread.h pthread_impl.h pthread_spis.h sched.h; do
+       ln -s "$out/include/pthread/$header" "$out/include/$header"
