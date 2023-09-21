@@ -1,43 +1,68 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "Ludovico Piero" <lewdovico@gnuweeb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dmenu-bluetooth: init at unstable-2023-07-16
-Date: Thu, 21 Sep 2023 09:07:14 +0000
-Message-ID: <256463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dmenu-bluetooth: init at unstable-2023-07-16
+Date: Thu, 21 Sep 2023 09:07:15 +0000
+Message-ID: <256463.patch.59ce52e55302@nixpkgs.nixlore.dev>
+In-Reply-To: <256463@nixpkgs.nixlore.dev>
+References: <256463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256463/commits/59ce52e553023f18155b25705032117773bd6994
 X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/Layerex/dmenu-bluetooth
-Tested build and basic functionality.
-
-Closes #256143
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256463
-base-commit: 92b4bda85e88d98ed45342a5783960f73c12b191
+ pkgs/by-name/dm/dmenu-bluetooth/package.nix | 43 +++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/dm/dmenu-bluetooth/package.nix
+
+diff --git a/pkgs/by-name/dm/dmenu-bluetooth/package.nix b/pkgs/by-name/dm/dmenu-bluetooth/package.nix
+new file mode 100644
+index 000000000000..63a46f1e6e50
+--- /dev/null
++++ b/pkgs/by-name/dm/dmenu-bluetooth/package.nix
+@@ -0,0 +1,43 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, makeWrapper
++, bluez
++, dmenu
++, nix-update-script
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "dmenu-bluetooth";
++  version = "unstable-2023-07-16";
++
++  src = fetchFromGitHub {
++    owner = "Layerex";
++    repo = "dmenu-bluetooth";
++    rev = "96e2e3e1dd7ea2d2ab0c20bf21746aba8d70cc46";
++    hash = "sha256-0G2PXWq9/JsLHnbOIJWSWWqfnBgOxaA8N2VyCbTUGmI=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D --target-directory=$out/bin/ ./dmenu-bluetooth
++
++    wrapProgram $out/bin/dmenu-bluetooth \
++      --prefix PATH ":" ${lib.makeBinPath [ dmenu bluez ] }
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "A script that generates a dmenu menu that uses bluetoothctl to connect to bluetooth devices and display status info";
++    homepage = "https://github.com/Layerex/dmenu-bluetooth";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ ludovicopiero ];
++    platforms = lib.platforms.linux;
++  };
++})
