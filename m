@@ -1,38 +1,95 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] share-preview: init at 0.3.0
-Date: Thu, 21 Sep 2023 07:55:41 +0000
-Message-ID: <256453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] share-preview: init at 0.3.0
+Date: Thu, 21 Sep 2023 07:55:42 +0000
+Message-ID: <256453.patch.c165a1094bfb@nixpkgs.nixlore.dev>
+In-Reply-To: <256453@nixpkgs.nixlore.dev>
+References: <256453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256453/commits/c165a1094bfbfba530f2041383388d8ad5f6868f
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256453
-base-commit: 8b1ad909bdda5819a7c71c89d9bffea029a67a8e
+ pkgs/by-name/sh/share-preview/package.nix | 70 +++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/sh/share-preview/package.nix
+
+diff --git a/pkgs/by-name/sh/share-preview/package.nix b/pkgs/by-name/sh/share-preview/package.nix
+new file mode 100644
+index 000000000000..9f7290bb7b26
+--- /dev/null
++++ b/pkgs/by-name/sh/share-preview/package.nix
+@@ -0,0 +1,70 @@
++{ fetchFromGitHub
++, rustPlatform
++, pkg-config
++, lib
++, openssl
++, glib
++, graphene
++, pango
++, gdk-pixbuf
++, gtk4
++, libadwaita
++, meson
++, desktop-file-utils
++, ninja
++, wrapGAppsHook
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "share-preview";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "rafaelmardojai";
++    repo = "share-preview";
++    rev = "refs/tags/${version}";
++    hash = "sha256-CsnWQxE2r+uWwuEzHpY/lpWS5i8OXvhRKvy2HzqnQ5U=";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++
++    meson builddir --prefix=$out
++    meson builddir --reconfigure
++    cd builddir
++
++    runHook postBuild
++  '';
++
++  nativeBuildInputs = [
++    pkg-config
++    meson
++    glib
++    gtk4
++    desktop-file-utils
++    ninja
++  ];
++  buildInputs = [
++    openssl
++    glib
++    graphene
++    pango
++    gdk-pixbuf
++    gtk4
++    libadwaita
++    wrapGAppsHook
++  ];
++
++  cargoHash = "sha256-H0IDKf5dz+zPnh/zHYP7kCYWHLeP33zHip6K+KCq4is=";
++
++  meta = with lib; {
++    description = "Test social media cards locally";
++    longDescription = ''
++      Preview and debug websites metadata tags for social media share
++    '';
++    homepage = "https://github.com/rafaelmardojai/share-preview";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ gaykitty ];
++    platforms = platforms.all;
++  };
++}
