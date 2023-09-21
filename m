@@ -1,31 +1,43 @@
 From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] guile-ssh: add foo-dogsquared as maintainer
-Date: Thu, 21 Sep 2023 17:19:42 +0000
-Message-ID: <256541.patch.50747ab6b182@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] guile-ssh: reformat buildInputs
+Date: Thu, 21 Sep 2023 17:19:43 +0000
+Message-ID: <256541.patch.db9d0eddb8a8@nixpkgs.nixlore.dev>
 In-Reply-To: <256541@nixpkgs.nixlore.dev>
 References: <256541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256541/commits/50747ab6b182249252f863e573a814af1491e5c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256541/commits/db9d0eddb8a86273581511a8cc01597b0a1136eb
 X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/guile-modules/guile-ssh/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../development/guile-modules/guile-ssh/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/guile-modules/guile-ssh/default.nix b/pkgs/development/guile-modules/guile-ssh/default.nix
-index e7654b747c3a..de3bbe2a24e3 100644
+index de3bbe2a24e3..1e8efd1e73d0 100644
 --- a/pkgs/development/guile-modules/guile-ssh/default.nix
 +++ b/pkgs/development/guile-modules/guile-ssh/default.nix
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
-     description = "Bindings to Libssh for GNU Guile";
-     homepage = "https://github.com/artyom-poptsov/guile-ssh";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ ethancedwards8 ];
-+    maintainers = with maintainers; [ ethancedwards8 foo-dogsquared ];
-     platforms = guile.meta.platforms;
-   };
- }
+@@ -30,14 +30,13 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   nativeBuildInputs = [
+-    autoreconfHook pkg-config texinfo which
+-  ];
+-  buildInputs = [
+-    guile
+-  ];
+-  propagatedBuildInputs = [
+-    libssh
++    autoreconfHook
++    pkg-config
++    texinfo
++    which
+   ];
++  buildInputs = [ guile ];
++  propagatedBuildInputs = [ libssh ];
+ 
+   enableParallelBuilding = true;
+ 
