@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
-Date: Thu, 21 Sep 2023 20:01:15 +0000
-Message-ID: <254798.c1730218096@nixpkgs.nixlore.dev>
-In-Reply-To: <254798@nixpkgs.nixlore.dev>
-References: <254798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: fix reacting to SIGTERM
+Date: Thu, 21 Sep 2023 20:47:42 +0000
+Message-ID: <254934.c1730277830@nixpkgs.nixlore.dev>
+In-Reply-To: <254934@nixpkgs.nixlore.dev>
+References: <254934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1730218096
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254934#issuecomment-1730277830
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:heart: to all who have contributed to this.
+Itd probably be best to fetchPatch the merged commit or wait for the next release if thats set to happen swiftly
