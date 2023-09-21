@@ -1,42 +1,32 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Don't depend on target rustc
-Date: Thu, 21 Sep 2023 13:35:05 +0000
-Message-ID: <256496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Don't depend on target rustc
+Date: Thu, 21 Sep 2023 13:35:06 +0000
+Message-ID: <256496.patch.cc483896902d@nixpkgs.nixlore.dev>
+In-Reply-To: <256496@nixpkgs.nixlore.dev>
+References: <256496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256496/commits/cc483896902d731d05268f7ba85cc94be6c0c638
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 We need a "build" rustc here, not "target" one.
-
-## Description of changes
-
-Chromium definitely doesn't depend on aarch64-linux built rust toolchain, so I switch dependency to use build time rustc
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256496
-base-commit: 00416be09afb1de1c4f91ff7f11da1a68b711899
+ pkgs/applications/networking/browsers/chromium/common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 3825849aac3a..8b435f49f5ae 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -388,7 +388,7 @@ let
+       # Use nixpkgs Rust compiler instead of the one shipped by Chromium.
+       # We do intentionally not set rustc_version as nixpkgs will never do incremental
+       # rebuilds, thus leaving this empty is fine.
+-      rust_sysroot_absolute = "${rustc}";
++      rust_sysroot_absolute = "${buildPackages.rustc}";
+       # Building with rust is disabled for now - this matches the flags in other major distributions.
+       enable_rust = false;
+     } // lib.optionalAttrs (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) {
