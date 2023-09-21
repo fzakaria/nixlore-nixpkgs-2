@@ -1,59 +1,41 @@
-From: "Yongun Seong" <nevivurn@nevi.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_6_1,linux_6_5: backport patch from 6.6 for NFS fix
-Date: Thu, 21 Sep 2023 16:04:22 +0000
-Message-ID: <256526.patch.baa83d5c8971@nixpkgs.nixlore.dev>
-In-Reply-To: <256526@nixpkgs.nixlore.dev>
-References: <256526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-commander-rs: init at 0.1.32
+Date: Thu, 21 Sep 2023 16:13:27 +0000
+Message-ID: <256527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256526/commits/baa83d5c89714e5a856b45dbd348531af54c08b4
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256527
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/patches.nix | 9 +++++++++
- pkgs/top-level/linux-kernels.nix          | 2 ++
- 2 files changed, 11 insertions(+)
+## Description of changes
+CLI-based Matrix client app for sending and receiving
 
-diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
-index ab3b4e56066e..a53d0973429f 100644
---- a/pkgs/os-specific/linux/kernel/patches.nix
-+++ b/pkgs/os-specific/linux/kernel/patches.nix
-@@ -44,6 +44,15 @@
-       patch = ./modinst-arg-list-too-long.patch;
-     };
- 
-+  selinux_empty_opts =
-+    { name = "selinux-empty-opts";
-+      patch = fetchurl {
-+        name = "selinux-empty-opts.patch";
-+        url = "https://lore.kernel.org/selinux/20230911142358.883728-1-omosnace@redhat.com/raw";
-+        hash = "sha256-FP28/xMfmnDPFO2G9Jpik+t4rVfWEFpdB0Lh1QGLx6E=";
-+      };
-+    };
-+
-   cpu-cgroup-v2 = import ./cpu-cgroup-v2-patches;
- 
-   hardened = let
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 2ba4a61e8b77..c64d388ffe3c 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -165,6 +165,7 @@ in {
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-         kernelPatches.dell_xps_regression
-+        kernelPatches.selinux_empty_opts # backport NFS fix from 6.6
-       ];
-     };
- 
-@@ -190,6 +191,7 @@ in {
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-         kernelPatches.dell_xps_regression
-+        kernelPatches.selinux_empty_opts # backport NFS fix from 6.6
-       ];
-     };
- 
+https://github.com/8go/matrix-commander-rs
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256527
+base-commit: b6f88484553f93c37807fceda138cd2c7138f31f
