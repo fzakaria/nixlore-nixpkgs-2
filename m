@@ -1,15 +1,15 @@
-From: "dantefromhell" <dantefromhell@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anytype: 0.34.3 -> 0.35.1
-Date: Thu, 21 Sep 2023 14:47:44 +0000
-Message-ID: <256171.closed.1695307664@nixpkgs.nixlore.dev>
+Date: Thu, 21 Sep 2023 14:49:12 +0000
+Message-ID: <256171.c1729740715@nixpkgs.nixlore.dev>
 In-Reply-To: <256171@nixpkgs.nixlore.dev>
 References: <256171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256171
-X-GitHub-Login: dantefromhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256171#issuecomment-1729740715
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+You can force push the same PR.
