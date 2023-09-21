@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.python-roborock: 0.33.2 -> 0.34.0
-Date: Thu, 21 Sep 2023 07:05:28 +0000
-Message-ID: <254985.closed.1695279928@nixpkgs.nixlore.dev>
-In-Reply-To: <254985@nixpkgs.nixlore.dev>
-References: <254985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dae: fix override existed config issue
+Date: Thu, 21 Sep 2023 09:25:49 +0000
+Message-ID: <254582.r1637360642@nixpkgs.nixlore.dev>
+In-Reply-To: <254582@nixpkgs.nixlore.dev>
+References: <254582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254985
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254582#pullrequestreview-1637360642
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: zzzsyyy <zzzsyyy@users.noreply.github.com>
