@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Teradici PCoIP Client
-Date: Thu, 21 Sep 2023 00:52:13 +0000
-Message-ID: <239042.c1728605934@nixpkgs.nixlore.dev>
-In-Reply-To: <239042@nixpkgs.nixlore.dev>
-References: <239042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minecraft-server: 1.20 -> 1.20.1
+Date: Thu, 21 Sep 2023 07:14:39 +0000
+Message-ID: <238972.c1728986859@nixpkgs.nixlore.dev>
+In-Reply-To: <238972@nixpkgs.nixlore.dev>
+References: <238972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239042#issuecomment-1728605934
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238972#issuecomment-1728986859
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Looks like https://github.com/NixOS/nixpkgs/pull/246781 updated minecraft-server to 1.20.1, and has been merged. Sorry no one got around to reviewing this!
 
-https://discourse.nixos.org/t/nix-bounties-rewarding-people-who-package-maintain-with/26711/16
+I'll close this as obsolete.
