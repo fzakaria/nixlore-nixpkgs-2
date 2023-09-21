@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] runme: 1.7.3 -> 1.7.4
-Date: Thu, 21 Sep 2023 14:20:24 +0000
-Message-ID: <256501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] runme: 1.7.3 -> 1.7.4
+Date: Thu, 21 Sep 2023 14:20:25 +0000
+Message-ID: <256501.patch.66b710324b8c@nixpkgs.nixlore.dev>
+In-Reply-To: <256501@nixpkgs.nixlore.dev>
+References: <256501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256501/commits/66b710324b8cbabff2d37f0e8d67af36742f8027
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,41 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/stateful/runme/compare/v1.7.3...v1.7.4
 
 Changelog: https://github.com/stateful/runme/releases/tag/v1.7.4
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256501
-base-commit: 44479f34e6e40e971f98d543b1c7346ffdcad3e3
+ pkgs/development/tools/misc/runme/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/runme/default.nix b/pkgs/development/tools/misc/runme/default.nix
+index dfae5be83c53..047e35c5e2a4 100644
+--- a/pkgs/development/tools/misc/runme/default.nix
++++ b/pkgs/development/tools/misc/runme/default.nix
+@@ -1,5 +1,5 @@
+ { lib
+-, buildGoModule
++, buildGo121Module
+ , fetchFromGitHub
+ , installShellFiles
+ , nodejs
+@@ -9,18 +9,18 @@
+ , runme
+ }:
+ 
+-buildGoModule rec {
++buildGo121Module rec {
+   pname = "runme";
+-  version = "1.7.3";
++  version = "1.7.4";
+ 
+   src = fetchFromGitHub {
+     owner = "stateful";
+     repo = "runme";
+     rev = "v${version}";
+-    hash = "sha256-3NCD9kagcxW8Ahet20imFYqo3G7nkR1iPM0C5tQX72o=";
++    hash = "sha256-0WqyX2vpGoDjsltJJjR2zAi+Iq5l1Ugv/koEA+ycq1U=";
+   };
+ 
+-  vendorHash = "sha256-sGk2K0I9onGFpDwboRugNHjFictisY4Q0NTNnOT3BW4=";
++  vendorHash = "sha256-vfLLL/sV8Jg/QE4oT45XLXAwvlLep3ehtPwXbpwo5PQ=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
