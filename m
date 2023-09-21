@@ -1,19 +1,17 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eza: add maintainer 9glenda
-Date: Thu, 21 Sep 2023 14:12:21 +0000
-Message-ID: <256352.r1637946985@nixpkgs.nixlore.dev>
-In-Reply-To: <256352@nixpkgs.nixlore.dev>
-References: <256352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxd-unwrapped: 5.17 -> 5.18
+Date: Thu, 21 Sep 2023 14:15:03 +0000
+Message-ID: <256494.r1637953302@nixpkgs.nixlore.dev>
+In-Reply-To: <256494@nixpkgs.nixlore.dev>
+References: <256494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256352#pullrequestreview-1637946985
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256494#pullrequestreview-1637953302
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks! Commit summaries are correct, you put yourself the correct place, LGTM :+1:
-
-Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>
+Reviewed-by: marsam <marsam@users.noreply.github.com>
