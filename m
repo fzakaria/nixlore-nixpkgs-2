@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "cmovcc" <cmovcc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] `lib.fileset.union`, `lib.fileset.unions`: init
-Date: Thu, 21 Sep 2023 09:49:57 +0000
-Message-ID: <255025.merged.1695289797@nixpkgs.nixlore.dev>
-In-Reply-To: <255025@nixpkgs.nixlore.dev>
-References: <255025@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
+Date: Thu, 21 Sep 2023 12:48:52 +0000
+Message-ID: <254798.c1729500701@nixpkgs.nixlore.dev>
+In-Reply-To: <254798@nixpkgs.nixlore.dev>
+References: <254798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255025
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1729500701
+X-GitHub-Login: cmovcc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c97f01a9dcc53b2cbf6ccb91322ba028d2d00ac.
+#256435 is a fix for signal-desktop-beta, thanks @equirosa.
