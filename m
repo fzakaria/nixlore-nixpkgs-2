@@ -1,32 +1,38 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_telegram-desktop:_4.8.4_=E2=86=92_4.9.9?=
-Date: Thu, 21 Sep 2023 21:28:17 +0000
-Message-ID: <256568.c1730327209@nixpkgs.nixlore.dev>
-In-Reply-To: <256568@nixpkgs.nixlore.dev>
-References: <256568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nsd: enable parallel building
+Date: Thu, 21 Sep 2023 21:29:14 +0000
+Message-ID: <256573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256568#issuecomment-1730327209
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256573
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-[279/1330] Building CXX object Telegram/CMakeFiles/td_scheme.dir/gen/scheme.cpp.o
-ninja: build stopped: subcommand failed.
-error: builder for '/nix/store/l4a03yx9ls9kby21ldm254v124r1llaq-telegram-desktop-4.8.4.drv' failed with exit code 1;
-       last 10 log lines:
-       > /build/source/Telegram/lib_base/base/platform/linux/base_linux_glibmm_helper.h:66:7: error: redefinition of 'class Glib::Variant<long long unsigned int>'
-       >    66 | class Variant<UInt64Helper> : public VariantBase {
-       >       |       ^~~~~~~~~~~~~~~~~~~~~
-       > /nix/store/g5inrx6if9ncrw5aqgdgp44w566z8dfg-glibmm-2.78.0-dev/include/glibmm-2.68/glibmm/variant_basictypes.h:778:18: note: previous definition of 'class Glib::Variant<long long unsigned int>'
-       >   778 | class GLIBMM_API Variant<unsigned long long> : public VariantBase
-       >       |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-       > [277/1330] Building CXX object Telegram/lib_base/CMakeFiles/lib_base.dir/base/platform/linux/base_layout_switch_linux.cpp.o
-       > [278/1330] Building CXX object Telegram/lib_storage/CMakeFiles/lib_storage.dir/cmake_pch.hxx.gch
-       > [279/1330] Building CXX object Telegram/CMakeFiles/td_scheme.dir/gen/scheme.cpp.o
-       > ninja: build stopped: subcommand failed.
-       For full logs, run 'nix log /nix/store/l4a03yx9ls9kby21ldm254v124r1llaq-telegram-desktop-4.8.4.drv'.
-```
-This is the error on staging_next + gnome that bumping fixes.
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256573
+base-commit: 21c1f3920a6dc43725d6fbfc2796524728a6ec81
