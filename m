@@ -1,15 +1,17 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.detectron2: init at 0.2.1
-Date: Sun, 16 Jul 2023 07:48:25 +0000
-Message-ID: <120517.closed.1689493705@nixpkgs.nixlore.dev>
-In-Reply-To: <120517@nixpkgs.nixlore.dev>
-References: <120517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix clangd wrapper
+Date: Thu, 21 Sep 2023 06:22:23 +0000
+Message-ID: <120229.c1728925324@nixpkgs.nixlore.dev>
+In-Reply-To: <120229@nixpkgs.nixlore.dev>
+References: <120229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120517
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120229#issuecomment-1728925324
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/get-clangd-to-find-standard-headers-in-nix-shell/11268/14
