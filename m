@@ -1,41 +1,66 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-commander-rs: init at 0.1.32
-Date: Thu, 21 Sep 2023 16:13:27 +0000
-Message-ID: <256527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-commander-rs: init at 0.1.32
+Date: Thu, 21 Sep 2023 16:13:28 +0000
+Message-ID: <256527.patch.d27d4410ac30@nixpkgs.nixlore.dev>
+In-Reply-To: <256527@nixpkgs.nixlore.dev>
+References: <256527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256527/commits/d27d4410ac304171aadadd7b9b0656754d6911f2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-CLI-based Matrix client app for sending and receiving
-
-https://github.com/8go/matrix-commander-rs
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256527
-base-commit: b6f88484553f93c37807fceda138cd2c7138f31f
+ .../ma/matrix-commander-rs/package.nix        | 41 +++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/ma/matrix-commander-rs/package.nix
+
+diff --git a/pkgs/by-name/ma/matrix-commander-rs/package.nix b/pkgs/by-name/ma/matrix-commander-rs/package.nix
+new file mode 100644
+index 000000000000..1eba5cf03562
+--- /dev/null
++++ b/pkgs/by-name/ma/matrix-commander-rs/package.nix
+@@ -0,0 +1,41 @@
++{ lib
++, stdenv
++, darwin
++, fetchFromGitHub
++, openssl
++, pkg-config
++, rustPlatform
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "matrix-commander-rs";
++  version = "0.1.32";
++
++  src = fetchFromGitHub {
++    owner = "8go";
++    repo = "matrix-commander-rs";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-Bp4bP77nWi0XLhI4/wsry6fEW2BR90Y+XqV/WCinwJo=";
++  };
++
++  cargoHash = "sha256-HPkpCnlSZ9sY40gc4dLOdcBhATvJVeqk7GJ0+XqjHVk=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    openssl
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Security
++  ];
++
++  meta = with lib; {
++    description = "CLI-based Matrix client app for sending and receiving";
++    homepage = "https://github.com/8go/matrix-commander-rs";
++    changelog = "https://github.com/8go/matrix-commander-rs/releases/tag/v${version}";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ fab ];
++    mainProgram = "matrix-commander-rs";
++  };
++}
