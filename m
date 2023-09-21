@@ -1,35 +1,35 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/57] mole: use sri hash
-Date: Thu, 21 Sep 2023 11:33:35 +0000
-Message-ID: <256481.patch.c18d783a06a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/57] changetower: use sri hash
+Date: Thu, 21 Sep 2023 11:33:36 +0000
+Message-ID: <256481.patch.eec6443a5a3c@nixpkgs.nixlore.dev>
 In-Reply-To: <256481@nixpkgs.nixlore.dev>
 References: <256481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/c18d783a06a824930d5402073dd5fea5119d4ed3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/eec6443a5a3c4f6b380a2551bd7b8635dd080262
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/mole/default.nix | 4 ++--
+ pkgs/tools/networking/changetower/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/mole/default.nix b/pkgs/tools/networking/mole/default.nix
-index 53bf7b3ada7b..39d109118d95 100644
---- a/pkgs/tools/networking/mole/default.nix
-+++ b/pkgs/tools/networking/mole/default.nix
-@@ -12,10 +12,10 @@ buildGoModule rec {
-     owner = "davrodpin";
-     repo = pname;
+diff --git a/pkgs/tools/networking/changetower/default.nix b/pkgs/tools/networking/changetower/default.nix
+index 62a277dd0cfd..f5d63bb4336a 100644
+--- a/pkgs/tools/networking/changetower/default.nix
++++ b/pkgs/tools/networking/changetower/default.nix
+@@ -11,10 +11,10 @@ buildGoModule rec {
+     owner = "Dc4ts";
+     repo = "ChangeTower";
      rev = "v${version}";
--    sha256 = "11q48wfsr35xf2gmvh4biq4hlpba3fh6lrm3p9wni0rl1nxy40i7";
-+    hash = "sha256-JwLiuw00g2h5uqNmaqAbal0KCY6LwF2fcL2MrB1HBIc=";
+-    sha256 = "058ccn6d5f7w268hfqh85bz1xj6ysgfrmyj0b4asjiskq7728v9z";
++    hash = "sha256-P20kzsFTR6kVWUD6mt3T3sge/ioIYgeREfy40oxlDBU=";
    };
  
--  vendorSha256 = "1qm328ldkaifj1vsrz025vsa2wqzii9rky00b6wh8jf31f4ljbzv";
-+  vendorHash = "sha256-+y9JiQvDSQS5WQD4mVOMH3Oh9C4C/Kx3kC6q2SgSo+I=";
+-  vendorSha256 = "0hagskhwrdsl6s6hn27jriysbxhaz0pqq1h43j7v0ggnwd2s03bq";
++  vendorHash = "sha256-eA2gReP2PbCPHAQGjC/4CvalfczyCAuNNlS3zOHUT0E=";
  
-   ldflags = [
-     "-s"
+   meta = with lib; {
+     description = "Tools to watch for webppage changes";
