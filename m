@@ -1,24 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils-noprefix: init at 0.0.20
-Date: Thu, 21 Sep 2023 22:16:38 +0000
-Message-ID: <256510.rc1333652261@nixpkgs.nixlore.dev>
-In-Reply-To: <256510.patch.544a62c5a52f@nixpkgs.nixlore.dev>
-References: <256510@nixpkgs.nixlore.dev> <256510.patch.544a62c5a52f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bitwarden: 2023.8.3 -> 2023.9.0
+Date: Thu, 21 Sep 2023 22:19:10 +0000
+Message-ID: <256420.rc1333653677@nixpkgs.nixlore.dev>
+In-Reply-To: <256420.rc1333645226@nixpkgs.nixlore.dev>
+References: <256420@nixpkgs.nixlore.dev> <256420.rc1333645226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256510#discussion_r1333652261
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256420#discussion_r1333653677
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -7798,6 +7798,8 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) Security;
->    };
->  
-> +  uutils-coreutils-noprefix = uutils-coreutils.override { prefix = ""; };
+> diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
+> @@ -128,6 +89,41 @@ buildNpmPackage' {
+> [...]
+> +    runHook postCheck
+> +  '';
+> +
+> +  desktopItem = makeDesktopItem {
+> +    name = "bitwarden";
+> +    exec = "bitwarden %U";
+> +    inherit icon;
+> +    comment = meta.description;
 
-Does `prefix = null` work?
-
-https://github.com/NixOS/nixpkgs/blob/05a907557826942cdf601c96d3dea0e8d4924491/pkgs/tools/misc/uutils-coreutils/default.nix#L39
+It was the same before. If you change `meta.description` you can use the string verbatim here instead to avoid the rebuild.
