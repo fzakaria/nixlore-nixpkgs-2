@@ -1,29 +1,38 @@
-From: "0n-s" <0n-s@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Module to configure LibreOffice declaratively
-Date: Thu, 21 Sep 2023 21:37:19 +0000
-Message-ID: <256576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmctl: 1.11.2 -> 1.13.0
+Date: Thu, 21 Sep 2023 21:38:24 +0000
+Message-ID: <256577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256576
-X-GitHub-Login: 0n-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256577
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-LibreOffice is a piece of software with an absolutely ungodly amount of configuration options. One can override the default values of these configuration options, as seen [here](https://wiki.documentfoundation.org/Deployment_and_Migration#Some_tricks_for_post_deployment_configuration) (despite the example, this is not specific to Windows; equivalent path in NixOS is `${pkgs.libreoffice}/lib/libreoffice/share/registry`). There are also a bunch of options in `${pkgs.libreoffice}/lib/libreoffice/program/sofficerc`, which can e.g. be used to disable the splash screen.
+## Description of changes
 
-It would be nice to have a NixOS module to configure these options, especially since it would reduce the amount of XML one has to write.
+## Things done
 
-One very small obstacle here is that, AFAIK (i.e. I did an strace), LibreOffice only looks in its installation directory for configuration overrides & the `sofficerc` file. At least the latter is probably a bug specific to NixOS, since on Arch Linux one can use `/etc/libreoffice/sofficerc`, & both can be trivially worked around with a patch if necessary.
-
-
-### Steps to reproduce
-N/A
-
-
-## Technical details
-N/A
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/256576
+GitHub: https://github.com/NixOS/nixpkgs/pull/256577
+base-commit: 9bfbeff45a5c2f5883c5e76ded333d72339920ed
