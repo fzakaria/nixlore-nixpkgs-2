@@ -1,40 +1,40 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] swift: use top-level cctools
-Date: Thu, 21 Sep 2023 22:35:17 +0000
-Message-ID: <256590.patch.291d7e816158@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] thelounge: use top-level cctools
+Date: Thu, 21 Sep 2023 22:35:18 +0000
+Message-ID: <256590.patch.55a9d9f7afaa@nixpkgs.nixlore.dev>
 In-Reply-To: <256590@nixpkgs.nixlore.dev>
 References: <256590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/291d7e816158a653d8516f2c2d1a74ad1fad36e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/55a9d9f7afaa9b02c676195ff1e99b0faa49c5f6
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/swift/default.nix | 4 ++--
+ pkgs/applications/networking/irc/thelounge/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/swift/default.nix b/pkgs/development/compilers/swift/default.nix
-index 2a56a03766b9..9de3a01c34e0 100644
---- a/pkgs/development/compilers/swift/default.nix
-+++ b/pkgs/development/compilers/swift/default.nix
-@@ -58,7 +58,7 @@ let
-     xcbuild = xcodebuild;
+diff --git a/pkgs/applications/networking/irc/thelounge/default.nix b/pkgs/applications/networking/irc/thelounge/default.nix
+index 1078f515c69a..729afb831d57 100644
+--- a/pkgs/applications/networking/irc/thelounge/default.nix
++++ b/pkgs/applications/networking/irc/thelounge/default.nix
+@@ -7,7 +7,7 @@
+ , fixup-yarn-lock
+ , python3
+ , npmHooks
+-, darwin
++, cctools
+ , sqlite
+ , srcOnly
+ , buildPackages
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-MM6SgVT7Pjdu96A4eWRucEzT7uNPxBqUDgHKl8mH2C0=";
+   };
  
-     swift-unwrapped = callPackage ./compiler {
--      inherit (darwin) DarwinTools cctools sigtool;
-+      inherit (darwin) DarwinTools sigtool;
-       inherit (apple_sdk) MacOSX-SDK CLTools_Executables;
-       inherit (apple_sdk.frameworks) CoreServices Foundation Combine;
-     };
-@@ -85,7 +85,7 @@ let
-     };
+-  nativeBuildInputs = [ nodejs yarn fixup-yarn-lock python3 npmHooks.npmInstallHook ] ++ lib.optional stdenv.isDarwin darwin.cctools;
++  nativeBuildInputs = [ nodejs yarn fixup-yarn-lock python3 npmHooks.npmInstallHook ] ++ lib.optional stdenv.isDarwin cctools;
+   buildInputs = [ sqlite ];
  
-     swiftpm = callPackage ./swiftpm {
--      inherit (darwin) DarwinTools cctools;
-+      inherit (darwin) DarwinTools;
-       inherit (apple_sdk.frameworks) CryptoKit LocalAuthentication;
-       swift = swiftNoSwiftDriver;
-     };
+   configurePhase = ''
