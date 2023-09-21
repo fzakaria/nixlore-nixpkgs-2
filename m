@@ -1,38 +1,33 @@
-From: "sielicki" <sielicki@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.ena: bump 2.8.9 -> 2.9.1, set priority.
-Date: Thu, 21 Sep 2023 05:09:14 +0000
-Message-ID: <255995.rc1332464057@nixpkgs.nixlore.dev>
-In-Reply-To: <255995.rc1329582369@nixpkgs.nixlore.dev>
-References: <255995@nixpkgs.nixlore.dev> <255995.rc1329582369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proj: 9.2.1 -> 9.3.0
+Date: Thu, 21 Sep 2023 07:13:13 +0000
+Message-ID: <256027.c1728985097@nixpkgs.nixlore.dev>
+In-Reply-To: <256027@nixpkgs.nixlore.dev>
+References: <256027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255995#discussion_r1332464057
-X-GitHub-Login: sielicki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256027#issuecomment-1728985097
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ena/default.nix b/pkgs/os-specific/linux/ena/default.nix
-> @@ -43,5 +43,6 @@ stdenv.mkDerivation rec {
->      license = licenses.gpl2Only;
->      maintainers = with maintainers; [ eelco sielicki ];
->      platforms = platforms.linux;
-> +    priority = -1;
-
-forgot the other line that's a part of this, whoops
+On `staging-next` #255658 this update would fix the build of `proj`, probably by this line
+https://github.com/OSGeo/PROJ/blob/9.3.0/NEWS#L76
 
 ```
-$ find /nix/store/milx8ikc3qh841f56l669ndqycidf0dz-ena-2.9.1-6.4.11 | grep '/ena.ko' | cut -d'-' -f2-
-ena-2.9.1-6.4.11/lib/modules/6.4.11/misc/ena.ko.xz
-$ find /nix/store/6zfnb5w30jy06qx6w0hr9zyr7rwzalz6-linux-6.4.11/    | grep '/ena.ko' | cut -d'-' -f2-
-linux-6.4.11/lib/modules/6.4.11/kernel/drivers/net/ethernet/amazon/ena/ena.ko.xz
-```
-
-The idea is to make it intentionally collide with the ko that (potentially) is provided by the kernel, then set an aggressive priority so that the out of tree module is preferred.
-
-amended the commit to fix the behavior:
-
-```
-$ find /nix/store/c51h1j864cp1ddhp144dd2smxw4vyv6d-ena-2.9.1-6.4.11 | grep '/ena.ko' | cut -d'-' -f2-
-ena-2.9.1-6.4.11/lib/modules/6.4.11/kernel/drivers/net/ethernet/amazon/ena/ena.ko.xz
+/build/source/test/unit/test_io.cpp:16597: Failure
+Expected equality of these values:
+  ellps->exportToJSON(&(JSONFormatter::create()->setSchema("foo")))
+    Which is: "{\n  \"$schema\": \"foo\",\n  \"type\": \"Ellipsoid\",\n  \"name\": \"WGS 84\",\n  \"semi_major_axis\": 6378137,\n  \"inverse_flattening\": 298.257223563,\n  \"id\": {\n    \"authority\": \"EPSG\",\n    \"code\": \"abc\",\n    \"version\": 9.800000000000001,\n    \"authority_citation\": \"my citation\",\n    \"uri\": \"my uri\"\n  }\n}"
+  json
+    Which is: "{\n  \"$schema\": \"foo\",\n  \"type\": \"Ellipsoid\",\n  \"name\": \"WGS 84\",\n  \"semi_major_axis\": 6378137,\n  \"inverse_flattening\": 298.257223563,\n  \"id\": {\n    \"authority\": \"EPSG\",\n    \"code\": \"abc\",\n    \"version\": 9.8,\n    \"authority_citation\": \"my citation\",\n    \"uri\": \"my uri\"\n  }\n}"
+With diff:
+@@ -8,5 +8,5 @@
+     \"authority\": \"EPSG\",
+     \"code\": \"abc\",
+-    \"version\": 9.800000000000001,
++    \"version\": 9.8,
+     \"authority_citation\": \"my citation\",
+     \"uri\": \"my uri\"
 ```
