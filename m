@@ -1,43 +1,29 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unison-ucm: M5f -> M5g
-Date: Thu, 21 Sep 2023 21:36:54 +0000
-Message-ID: <256575.patch.51d1f7a91191@nixpkgs.nixlore.dev>
-In-Reply-To: <256575@nixpkgs.nixlore.dev>
-References: <256575@nixpkgs.nixlore.dev>
+Subject: Module to configure LibreOffice declaratively
+Date: Thu, 21 Sep 2023 21:37:19 +0000
+Message-ID: <256576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256575/commits/51d1f7a911916d7a98c9324e0dcc03088b999d6f
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256576
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/unison/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
+LibreOffice is a piece of software with an absolutely ungodly amount of configuration options. One can override the default values of these configuration options, as seen [here](https://wiki.documentfoundation.org/Deployment_and_Migration#Some_tricks_for_post_deployment_configuration) (despite the example, this is not specific to Windows; equivalent path in NixOS is `${pkgs.libreoffice}/lib/libreoffice/share/registry`). There are also a bunch of options in `${pkgs.libreoffice}/lib/libreoffice/program/sofficerc`, which can e.g. be used to disable the splash screen.
 
-diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
-index db4052d33fe8..fbbfba7ae1a5 100644
---- a/pkgs/development/compilers/unison/default.nix
-+++ b/pkgs/development/compilers/unison/default.nix
-@@ -11,17 +11,17 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unison-code-manager";
--  version = "M5f";
-+  version = "M5g";
- 
-   src = if stdenv.isDarwin then
-     fetchurl {
-       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-macos.tar.gz";
--      hash = "sha256-rHIT0zA+vS1dudW1fJ3OtMWpUeee39spjtKezyCZrMw=";
-+      hash = "sha256-4E/8CfWmD+IVeXBqcTE74k2HZtk9dt/4G9GqBjVhtWo=";
-     }
-   else
-     fetchurl {
-       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-linux.tar.gz";
--      hash = "sha256-6n4ZD1Zfi5n0QA9UZk/QuLlt2P92NP45S49I1op43b8=";
-+      hash = "sha256-Gl447CSuLgEPPHzgxPTIC8QXGgk/1moNqFU+Phv6e/U=";
-     };
- 
-   # The tarball is just the prebuilt binary, in the archive root.
+It would be nice to have a NixOS module to configure these options, especially since it would reduce the amount of XML one has to write.
+
+One very small obstacle here is that, AFAIK (i.e. I did an strace), LibreOffice only looks in its installation directory for configuration overrides & the `sofficerc` file. At least the latter is probably a bug specific to NixOS, since on Arch Linux one can use `/etc/libreoffice/sofficerc`, & both can be trivially worked around with a patch if necessary.
+
+
+### Steps to reproduce
+N/A
+
+
+## Technical details
+N/A
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/256576
