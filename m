@@ -1,35 +1,35 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/57] ots: use sri hash
-Date: Thu, 21 Sep 2023 11:33:26 +0000
-Message-ID: <256481.patch.bd947d99638e@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/57] kiterunner: use sri hash
+Date: Thu, 21 Sep 2023 11:33:27 +0000
+Message-ID: <256481.patch.9d0c306e78d7@nixpkgs.nixlore.dev>
 In-Reply-To: <256481@nixpkgs.nixlore.dev>
 References: <256481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/bd947d99638e26e952a8d3a72e064e87df3d4201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/9d0c306e78d7cc01a8600f1127c8df94ed867624
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/ots/default.nix | 4 ++--
+ pkgs/tools/security/kiterunner/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/ots/default.nix b/pkgs/tools/security/ots/default.nix
-index 47d53e741cc2..bba9e8e6fb89 100644
---- a/pkgs/tools/security/ots/default.nix
-+++ b/pkgs/tools/security/ots/default.nix
-@@ -8,10 +8,10 @@ buildGoModule rec {
-     owner = "sniptt-official";
+diff --git a/pkgs/tools/security/kiterunner/default.nix b/pkgs/tools/security/kiterunner/default.nix
+index a455c17d717c..5f73ba055902 100644
+--- a/pkgs/tools/security/kiterunner/default.nix
++++ b/pkgs/tools/security/kiterunner/default.nix
+@@ -11,10 +11,10 @@ buildGoModule rec {
+     owner = "assetnote";
      repo = pname;
      rev = "v${version}";
--    sha256 = "Oxs2ytf0rY9QYzVaLUkqyX15oWjas3ukSkq9D1TYbDE=";
-+    hash = "sha256-Oxs2ytf0rY9QYzVaLUkqyX15oWjas3ukSkq9D1TYbDE=";
+-    sha256 = "084jywgqjj2hpaprdcb9a7i8hihphnfil0sx3wrlvjpa8sk0z1mw";
++    hash = "sha256-vIYPpkbqyk0zH10DGp2FF0aI4lFpsZavulBIiR/3kiA=";
    };
  
--  vendorSha256 = "qYk8T0sYIO0wJ0R0j+0VetCy11w8usIRRdBm/Z6grJE=";
-+  vendorHash = "sha256-qYk8T0sYIO0wJ0R0j+0VetCy11w8usIRRdBm/Z6grJE=";
+-  vendorSha256 = "1nczzzsnh38qi949ki5268y39ggkwncanc1pv7727qpwllzl62vy";
++  vendorHash = "sha256-fgtDP6X84iPO2Tcwq5jl8700PDKixJlIihgNaPX/n9k=";
  
-   ldflags = [ "-X main.version=${version}" "-X main.buildSource=nix" ];
- 
+   ldflags = [
+     "-s" "-w" "-X github.com/assetnote/kiterunner/cmd/kiterunner/cmd.Version=${version}"
