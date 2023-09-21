@@ -1,35 +1,171 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] invidious: unstable-2023-08-25 -> unstable-2023-09-18
-Date: Thu, 21 Sep 2023 06:22:14 +0000
-Message-ID: <256443.patch.9d98f3bbaa0b@nixpkgs.nixlore.dev>
-In-Reply-To: <256443@nixpkgs.nixlore.dev>
-References: <256443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.google-cloud-storage: 2.10.0 -> 2.11.0
+Date: Thu, 21 Sep 2023 06:22:46 +0000
+Message-ID: <256368.c1728925721@nixpkgs.nixlore.dev>
+In-Reply-To: <256368@nixpkgs.nixlore.dev>
+References: <256368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256443/commits/9d98f3bbaa0b39d28143fe6f33f28e0c4a0ad2d0
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256368#issuecomment-1728925721
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/invidious/versions.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 256368` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/invidious/versions.json b/pkgs/servers/invidious/versions.json
-index 61ee89b6e742..61dc6fe3dd1f 100644
---- a/pkgs/servers/invidious/versions.json
-+++ b/pkgs/servers/invidious/versions.json
-@@ -4,9 +4,9 @@
-     "sha256": "sha256-EU6T9yQCdOLx98Io8o01rEsgxDFF/Xoy42LgPopD2/A="
-   },
-   "invidious": {
--    "rev": "1377f2ce7d0a8fed716e8e285902bfbfef1a17e0",
--    "sha256": "sha256-ro5XneQqKGOfR7UZrowiht5V45s7EgkpbJiyBoLcnBo=",
--    "version": "unstable-2023-08-25"
-+    "rev": "bb14f794969f62582917a39c2dd57bf92fa146a7",
-+    "sha256": "sha256-UX66SBscxvjl0rUHmJko12HXo5+ckKvoOfNtCIVrjXY=",
-+    "version": "unstable-2023-09-18"
-   },
-   "lsquic": {
-     "sha256": "sha256-hG8cUvhbCNeMOsKkaJlgGpzUrIx47E/WhmPIdI5F3qM=",
+  14 packages marked as broken and skipped:
+
+- python310Packages.dalle-mini
+- python310Packages.dalle-mini.dist
+- python310Packages.dbt-bigquery
+- python310Packages.dbt-bigquery.dist
+- python310Packages.google-cloud-bigquery
+- python310Packages.google-cloud-bigquery.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.dbt-bigquery
+- python311Packages.dbt-bigquery.dist
+- python311Packages.google-cloud-bigquery
+- python311Packages.google-cloud-bigquery.dist
+- tts
+- tts.dist
+
+  20 packages failed to build:
+
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+
+  113 packages built:
+
+- barman
+- barman.dist
+- baserow
+- baserow.dist
+- browsr
+- browsr.dist
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- mycli
+- mycli.dist
+- openai-full
+- openai-full.dist
+- pentestgpt
+- pentestgpt.dist
+- python310Packages.django-storages
+- python310Packages.django-storages.dist
+- python310Packages.duckdb
+- python310Packages.duckdb-engine
+- python310Packages.duckdb-engine.dist
+- python310Packages.duckdb.dist
+- python310Packages.dvc-gs
+- python310Packages.dvc-gs.dist
+- python310Packages.fastai
+- python310Packages.fastai.dist
+- python310Packages.filedepot
+- python310Packages.filedepot.dist
+- python310Packages.fuzzytm
+- python310Packages.fuzzytm.dist
+- python310Packages.gcsfs
+- python310Packages.gcsfs.dist
+- python310Packages.gensim
+- python310Packages.gensim.dist
+- python310Packages.google-cloud-automl
+- python310Packages.google-cloud-automl.dist
+- python310Packages.google-cloud-storage
+- python310Packages.google-cloud-storage.dist
+- python310Packages.ibis-framework
+- python310Packages.ibis-framework.dist
+- python310Packages.k-diffusion
+- python310Packages.k-diffusion.dist
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python310Packages.natasha
+- python310Packages.natasha.dist
+- python310Packages.navec
+- python310Packages.navec.dist
+- python310Packages.pathy
+- python310Packages.pathy.dist
+- python310Packages.ray
+- python310Packages.ray.dist
+- python310Packages.skrl
+- python310Packages.skrl.dist
+- python310Packages.slovnet
+- python310Packages.slovnet.dist
+- python310Packages.smart-open
+- python310Packages.smart-open.dist
+- python310Packages.spacy
+- python310Packages.spacy-loggers
+- python310Packages.spacy-loggers.dist
+- python310Packages.spacy-lookups-data
+- python310Packages.spacy-lookups-data.dist
+- python310Packages.spacy-transformers
+- python310Packages.spacy-transformers.dist
+- python310Packages.spacy.dist
+- python310Packages.sqlglot
+- python310Packages.sqlglot.dist
+- python310Packages.textacy
+- python310Packages.textacy.dist
+- python310Packages.textnets
+- python310Packages.textnets.dist
+- python310Packages.wandb
+- python310Packages.wandb.dist
+- python311Packages.django-storages
+- python311Packages.django-storages.dist
+- python311Packages.duckdb
+- python311Packages.duckdb-engine
+- python311Packages.duckdb-engine.dist
+- python311Packages.duckdb.dist
+- python311Packages.dvc-gs
+- python311Packages.dvc-gs.dist
+- python311Packages.filedepot
+- python311Packages.filedepot.dist
+- python311Packages.fuzzytm
+- python311Packages.fuzzytm.dist
+- python311Packages.gcsfs
+- python311Packages.gcsfs.dist
+- python311Packages.gensim
+- python311Packages.gensim.dist
+- python311Packages.google-cloud-automl
+- python311Packages.google-cloud-automl.dist
+- python311Packages.google-cloud-storage
+- python311Packages.google-cloud-storage.dist
+- python311Packages.ibis-framework
+- python311Packages.ibis-framework.dist
+- python311Packages.natasha
+- python311Packages.natasha.dist
+- python311Packages.navec
+- python311Packages.navec.dist
+- python311Packages.pathy
+- python311Packages.pathy.dist
+- python311Packages.ray
+- python311Packages.ray.dist
+- python311Packages.slovnet
+- python311Packages.slovnet.dist
+- python311Packages.smart-open
+- python311Packages.smart-open.dist
+- python311Packages.sqlglot
+- python311Packages.sqlglot.dist
+- snakemake
+- snakemake.dist
+- tandoor-recipes
+- wal_e
+- wal_e.dist
