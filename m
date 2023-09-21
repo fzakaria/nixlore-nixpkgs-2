@@ -1,35 +1,35 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/57] hasmail: use sri hash
-Date: Thu, 21 Sep 2023 11:33:19 +0000
-Message-ID: <256481.patch.367ab6537c86@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/57] versus: use sri hash
+Date: Thu, 21 Sep 2023 11:33:20 +0000
+Message-ID: <256481.patch.835b9c292ef9@nixpkgs.nixlore.dev>
 In-Reply-To: <256481@nixpkgs.nixlore.dev>
 References: <256481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/367ab6537c866caab744f95948af17d1d67bd1d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/835b9c292ef96b852fbeec38d964b2c5dd9ac47e
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/mailreaders/hasmail/default.nix | 4 ++--
+ pkgs/applications/networking/versus/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/hasmail/default.nix b/pkgs/applications/networking/mailreaders/hasmail/default.nix
-index d750937c3ee1..cc2f5c91921d 100644
---- a/pkgs/applications/networking/mailreaders/hasmail/default.nix
-+++ b/pkgs/applications/networking/mailreaders/hasmail/default.nix
-@@ -15,10 +15,10 @@ buildGoModule rec {
-     owner = "jonhoo";
-     repo = "hasmail";
-     rev = "eb52536d26815383bfe5990cd5ace8bb9d036c8d";
--    sha256 = "1p6kwa5xk1mb1fkkxz1b5rcyp5kb4zc8nfif1gk6fab6wbdj9ia1";
-+    hash = "sha256-QcUk2+JmKWfmCy46i9gna5brWS4r/D6nC6uG2Yvi09w=";
+diff --git a/pkgs/applications/networking/versus/default.nix b/pkgs/applications/networking/versus/default.nix
+index 1e3dd2113269..57b14ed54c72 100644
+--- a/pkgs/applications/networking/versus/default.nix
++++ b/pkgs/applications/networking/versus/default.nix
+@@ -8,10 +8,10 @@ buildGoModule rec {
+     owner = "INFURA";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0j5mj9gwwvgx7r1svlg14dpcqlj8mhwlf7sampkkih6bv92qfzcd";
++    hash = "sha256-jX2HRdrLwDjnrUofRzmsSFLMbiPh0a1DPv1tzl+StUg=";
    };
  
--  vendorSha256 = "129hvr8qh5mxj6mzg7793p5jsi4jmsm96f63j7r8wn544yq8sqci";
-+  vendorHash = "sha256-kWGNsCekWI7ykcM4k6qukkQtyx3pnPerkb0WiFHeMIk=";
+-  vendorSha256 = "1d12jcd8crxcgp5m8ga691wivim4cg8cbz4pzgxp0jhzg9jplpbv";
++  vendorHash = "sha256-e116ZXofSnD7+5f8xdBjpMYdeUhGPVTLfaxnhhqTIrQ=";
  
-   doCheck = false;
- 
+   meta = with lib; {
+     description = "Benchmark multiple API endpoints against each other";
