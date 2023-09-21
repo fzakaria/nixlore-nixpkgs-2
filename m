@@ -1,27 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox-bin: cleanup, use autoPatchelfHook
-Date: Thu, 21 Sep 2023 17:17:15 +0000
-Message-ID: <256292.rc1333383195@nixpkgs.nixlore.dev>
-In-Reply-To: <256292.patch.40483b3bb58e@nixpkgs.nixlore.dev>
-References: <256292@nixpkgs.nixlore.dev> <256292.patch.40483b3bb58e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune_3: 3.10.0 -> 3.11.0~alpha3
+Date: Thu, 21 Sep 2023 17:18:49 +0000
+Message-ID: <256489.c1729995051@nixpkgs.nixlore.dev>
+In-Reply-To: <256489@nixpkgs.nixlore.dev>
+References: <256489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256292#discussion_r1333383195
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256489#issuecomment-1729995051
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-> @@ -1,44 +1,12 @@
-> [...]
-> -, nss
-> -, pango
-> -, pipewire
-> +, libva
->  , pciutils
-> -, heimdal
-> -, libpulseaudio
-> -, systemd
-
-why have these been removed?
+Looks good, will do the PR when 3.11 is released.
