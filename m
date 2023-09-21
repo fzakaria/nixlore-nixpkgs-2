@@ -1,16 +1,22 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud25: 25.0.11 -> 25.0.12, nextcloud26: 26.0.6 -> 26.0.7, nextcloud27: 27.1.0 -> 27.1.1
-Date: Thu, 21 Sep 2023 21:04:26 +0000
-Message-ID: <256511.c1730300558@nixpkgs.nixlore.dev>
-In-Reply-To: <256511@nixpkgs.nixlore.dev>
-References: <256511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bob: add completion
+Date: Thu, 21 Sep 2023 21:11:52 +0000
+Message-ID: <256341.rc1333608622@nixpkgs.nixlore.dev>
+In-Reply-To: <256341.patch.cd2cd54da8da@nixpkgs.nixlore.dev>
+References: <256341@nixpkgs.nixlore.dev> <256341.patch.cd2cd54da8da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256511#issuecomment-1730300558
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256341#discussion_r1333608622
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #256570
+> diff --git a/pkgs/development/tools/build-managers/bob/default.nix b/pkgs/development/tools/build-managers/bob/default.nix
+> @@ -1,4 +1,4 @@
+> -{ lib, buildGoModule, fetchFromGitHub }:
+> +{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
+
+```suggestion
+{ lib, stdenv, buildGoModule, fetchFromGitHub, installShellFiles }:
+```
