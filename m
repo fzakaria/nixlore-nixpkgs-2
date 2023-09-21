@@ -1,31 +1,19 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] trafficserver: add patches for CVE-2022-47185 & CVE-2023-33934
-Date: Thu, 21 Sep 2023 19:23:03 +0000
-Message-ID: <256380.r1638552866@nixpkgs.nixlore.dev>
-In-Reply-To: <256380@nixpkgs.nixlore.dev>
-References: <256380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/{sudo,-rs}: revert sudo-rs, make own module
+Date: Thu, 21 Sep 2023 19:29:16 +0000
+Message-ID: <256491.c1730173386@nixpkgs.nixlore.dev>
+In-Reply-To: <256491@nixpkgs.nixlore.dev>
+References: <256491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256380#pullrequestreview-1638552866
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256491#issuecomment-1730173386
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Given that this sudo-rs module contains both sudo and sudo-rs support, would it make sense to name it sudo-experimental or sudo-exp for short and use that as a sort of testing ground for sudo-related changes? This might also prove useful in the future, for example to try alternatives to SETENV (which is arround to allow user-profile binaries to be ran via sudo)
 
-Approve.
+No, I think it should be named `sudo-rs` as it is clearly the module for the Rust reimplementation of sudo.
 
-I confirm the fetch hashes are correct.  I confirm that it builds and that the nixos test passes.
-
-I confirm that these three patches are truly three commits from trafficserver 9.2.2's commit history.
-
-I confirm that `9.1.4-CVE-2023-33934.supplemental.patch` is a faithful adaptation of upstream commit fbb6acb1caac752e6719b912e0de971691c1ad99.
-
-I _think_ these commits are the right ones to patch in to address these vulnerabilities, but I didn't see upstream guidance on this.  [Upstream's security advisory](https://lists.apache.org/thread/jsl6dfdgs1mjjo1mbtyflyjr7xftswhc) recommends:
-> 8.x users should upgrade to 8.1.8 or later versions
-> 9.x users should upgrade to 9.2.2 or later versions
-
-This PR seems fine to proceed to me, but I am curious why we're patching 9.1.4 a lot (there are six security patches now) rather than just letting 9.x version bumps into nixpkgs 23.05.  Is a 9.1.4 → 9.2.2 bump not [backwards-compatible](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases)?
-
-Reviewed-by: chkno <chkno@users.noreply.github.com>
+If we want a `sudo-experimental`, the changes should be done in an experimental branch on the sudo module IMHO. Because they will be anyway sent to the sudo maintainer at some point so…
