@@ -1,26 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow: 2.11.1 -> 2.13.0
-Date: Thu, 21 Sep 2023 09:14:39 +0000
-Message-ID: <255998.rc1332743188@nixpkgs.nixlore.dev>
-In-Reply-To: <255998.patch.b44bcba394c3@nixpkgs.nixlore.dev>
-References: <255998@nixpkgs.nixlore.dev> <255998.patch.b44bcba394c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proj: 9.2.1 -> 9.3.0
+Date: Thu, 21 Sep 2023 11:40:10 +0000
+Message-ID: <256027.r1637610753@nixpkgs.nixlore.dev>
+In-Reply-To: <256027@nixpkgs.nixlore.dev>
+References: <256027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255998#discussion_r1332743188
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256027#pullrequestreview-1637610753
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-> @@ -448,10 +483,7 @@ let
->        license = licenses.asl20;
->        maintainers = with maintainers; [ abbradar ];
->        platforms = with platforms; linux ++ darwin;
-> -      # More vulnerabilities in 2.11.1 really; https://github.com/tensorflow/tensorflow/releases
-> -      knownVulnerabilities = [ "CVE-2023-33976" ];
-> -      broken = true || # most likely needs dealing with protobuf/abseil updates
-> -        !(xlaSupport -> cudaSupport) || python.pythonVersion == "3.11";
-> +      broken = !(xlaSupport -> cudaSupport) || python.pythonVersion == "3.11";
+Approved.
 
-Isn't tensorflow 2.13 compatible with python3.11 ?
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
