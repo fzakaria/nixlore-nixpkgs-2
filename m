@@ -1,39 +1,31 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] balena-cli: use top-level cctools
-Date: Thu, 21 Sep 2023 22:33:59 +0000
-Message-ID: <256590.patch.802d3267b23d@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] base16-builder: use top-level cctools
+Date: Thu, 21 Sep 2023 22:34:00 +0000
+Message-ID: <256590.patch.a792beb61593@nixpkgs.nixlore.dev>
 In-Reply-To: <256590@nixpkgs.nixlore.dev>
 References: <256590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/802d3267b23d82ca767d8e025b55d3ed3824b33d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/a792beb6159387b74c08c5b82f22d79caf57e1f9
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/balena-cli/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/misc/base16-builder/node-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/admin/balena-cli/default.nix b/pkgs/tools/admin/balena-cli/default.nix
-index 5b45b78835f0..df1f34193e09 100644
---- a/pkgs/tools/admin/balena-cli/default.nix
-+++ b/pkgs/tools/admin/balena-cli/default.nix
-@@ -8,6 +8,7 @@
- , nodePackages
- , python3
- , udev
-+, cctools
- , darwin
- }:
- 
-@@ -38,7 +39,7 @@ in buildNpmPackage' rec {
-     nodePackages.node-gyp
-     python3
-   ] ++ lib.optionals stdenv.isDarwin [
--    darwin.cctools
-+    cctools
-   ];
- 
-   buildInputs = lib.optionals stdenv.isLinux [
+diff --git a/pkgs/misc/base16-builder/node-packages.nix b/pkgs/misc/base16-builder/node-packages.nix
+index 2bf491c2e665..50fc38ae90e9 100644
+--- a/pkgs/misc/base16-builder/node-packages.nix
++++ b/pkgs/misc/base16-builder/node-packages.nix
+@@ -12,7 +12,7 @@ let
+   nodeEnv = import ../../development/node-packages/node-env.nix {
+     inherit (pkgs) stdenv lib python2 runCommand writeTextFile writeShellScript;
+     inherit pkgs nodejs;
+-    libtool = if pkgs.stdenv.isDarwin then pkgs.darwin.cctools else null;
++    libtool = if pkgs.stdenv.isDarwin then pkgs.cctools else null;
+   };
+ in
+ import ./node-packages-generated.nix {
