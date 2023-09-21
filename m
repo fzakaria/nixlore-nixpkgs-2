@@ -1,25 +1,15 @@
-From: "Soupstraw" <Soupstraw@users.noreply.github.com>
+From: "af280cf94190a54043e947948a0031ce7ed71dc" <af280cf94190a54043e947948a0031ce7ed71dc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: SkiaSharp
-Date: Thu, 21 Sep 2023 14:58:17 +0000
-Message-ID: <256508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fix(deno/update/v8): get v8 version from deno_core
+Date: Thu, 21 Sep 2023 14:58:48 +0000
+Message-ID: <256509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256508
-X-GitHub-Login: Soupstraw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256509
+X-GitHub-Login: af280cf94190a54043e947948a0031ce7ed71dc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-SkiaSharp is a cross-platform 2D graphics API for .NET platforms based on Google's Skia Graphics Library. It provides a comprehensive 2D API that can be used across mobile, server and desktop models to render images. 
-
-**Metadata**
-
-* homepage URL: https://github.com/mono/SkiaSharp
-* source URL: https://github.com/mono/SkiaSharp
-* license: mit
-* platforms: unix, linux, darwin
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/256508
+GitHub: https://github.com/NixOS/nixpkgs/pull/256509
+base-commit: d9c6fcb483ae66621c1dd382cdd939493b8712d0
