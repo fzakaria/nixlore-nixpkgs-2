@@ -1,60 +1,40 @@
-From: "af280cf94190a54043e947948a0031ce7ed71dc" <o@catgir.ls>
+From: "jzbor" <jzbor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] reduce repetitive code
-Date: Thu, 21 Sep 2023 14:58:50 +0000
-Message-ID: <256509.patch.7975b421bc7e@nixpkgs.nixlore.dev>
-In-Reply-To: <256509@nixpkgs.nixlore.dev>
-References: <256509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uutils-coreutils-noprefix: init at 0.0.20
+Date: Thu, 21 Sep 2023 15:09:47 +0000
+Message-ID: <256510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256509/commits/7975b421bc7e0c629970159e3bf054cd711c3faa
-X-GitHub-Login: af280cf94190a54043e947948a0031ce7ed71dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256510
+X-GitHub-Login: jzbor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/web/deno/update/librusty_v8.ts | 18 +++++-------------
- 1 file changed, 5 insertions(+), 13 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/web/deno/update/librusty_v8.ts b/pkgs/development/web/deno/update/librusty_v8.ts
-index e9e5fb440552..ce616a14abf6 100644
---- a/pkgs/development/web/deno/update/librusty_v8.ts
-+++ b/pkgs/development/web/deno/update/librusty_v8.ts
-@@ -18,23 +18,15 @@ interface PrefetchResult {
-   sha256: string;
- }
- 
--const getDenoCoreVersion = async (
--  owner: string,
--  repo: string,
--  version: string
--) =>
--  fetch(`https://github.com/${owner}/${repo}/raw/${version}/Cargo.toml`)
--    .then((res) => res.text())
--    .then((txt) => toml.parse(txt).workspace.dependencies.deno_core.version
--
--const getLibrustyV8Version = async (
-+const getDependencyVersion = async (
-   owner: string,
-   repo: string,
-   version: string,
-+  dependency: string,
- ) =>
-   fetch(`https://github.com/${owner}/${repo}/raw/${version}/Cargo.toml`)
-     .then((res) => res.text())
--    .then((txt) => toml.parse(txt).workspace.dependencies.v8.version);
-+    .then((txt) => toml.parse(txt).workspace.dependencies[dependency].version;
- 
- const fetchArchShaTasks = (version: string, arches: Architecture[]) =>
-   arches.map(
-@@ -83,8 +75,8 @@ export async function updateLibrustyV8(
- ) {
-   log("Starting librusty_v8 update");
-   // 0.0.0
--  const denoCoreVersion = await getDenoCoreVersion(owner, repo, denoVersion);
--  const version = await getLibrustyV8Version(owner, "deno_core", denoCoreVersion);
-+  const denoCoreVersion = await getDependencyVersion(owner, repo, denoVersion, "deno_core");
-+  const version = await getDependencyVersion(owner, "deno_core", denoCoreVersion, "v8");
-   if (typeof version !== "string") {
-     throw "no librusty_v8 version";
-   }
+Adding `uutils-coreutils-noprefix` as alternative to `uutils-coreutils` (see #256149).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256510
+base-commit: f6dd5a9e30d54a7266e4a1adc770306f911d7378
