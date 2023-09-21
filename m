@@ -1,39 +1,37 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] frankenphp: use top-level cctools
-Date: Thu, 21 Sep 2023 22:34:20 +0000
-Message-ID: <256590.patch.e0e8ac0da562@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] freeimage: use top-level cctools
+Date: Thu, 21 Sep 2023 22:34:21 +0000
+Message-ID: <256590.patch.9de74375a869@nixpkgs.nixlore.dev>
 In-Reply-To: <256590@nixpkgs.nixlore.dev>
 References: <256590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/e0e8ac0da562a44d04f86b2675863f8645c413ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/9de74375a869cba2c8726f60f7ee31e5bc634584
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/frankenphp/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/freeimage/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fr/frankenphp/package.nix b/pkgs/by-name/fr/frankenphp/package.nix
-index 45b0fed97129..3c6e02ded1d1 100644
---- a/pkgs/by-name/fr/frankenphp/package.nix
-+++ b/pkgs/by-name/fr/frankenphp/package.nix
-@@ -6,6 +6,7 @@
- , brotli
- , testers
- , frankenphp
-+, cctools
- , darwin
- , libiconv
- , pkg-config
-@@ -44,7 +45,7 @@ in buildGoModule rec {
-   vendorHash = "sha256-eNW03oBaON2X5X2ZbM3Ly5T+bJzSDhEYajY5LaZhwdQ=";
- 
-   buildInputs = [ phpUnwrapped brotli ] ++ phpUnwrapped.buildInputs;
--  nativeBuildInputs = [ makeBinaryWrapper ] ++ lib.optionals stdenv.isDarwin [ pkg-config darwin.cctools darwin.autoSignDarwinBinariesHook ];
-+  nativeBuildInputs = [ makeBinaryWrapper ] ++ lib.optionals stdenv.isDarwin [ pkg-config cctools darwin.autoSignDarwinBinariesHook ];
- 
-   subPackages = [ "frankenphp" ];
- 
+diff --git a/pkgs/development/libraries/freeimage/default.nix b/pkgs/development/libraries/freeimage/default.nix
+index 245ea93f63e4..4f5f42582c57 100644
+--- a/pkgs/development/libraries/freeimage/default.nix
++++ b/pkgs/development/libraries/freeimage/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchsvn, darwin, libtiff
++{ lib, stdenv, fetchsvn, cctools, libtiff
+ , libpng, zlib, libwebp, libraw, openexr, openjpeg
+ , libjpeg, jxrlib, pkg-config
+ , fixDarwinDylibNames, autoSignDarwinBinariesHook }:
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     pkg-config
+   ] ++ lib.optionals stdenv.isDarwin [
+-    darwin.cctools
++    cctools
+     fixDarwinDylibNames
+   ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
+     autoSignDarwinBinariesHook
