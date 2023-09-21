@@ -1,38 +1,43 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/57] prototool: use sri hash
-Date: Thu, 21 Sep 2023 11:33:58 +0000
-Message-ID: <256481.patch.299cf3e3c016@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/57] kubeprompt: use sri hash
+Date: Thu, 21 Sep 2023 11:33:59 +0000
+Message-ID: <256481.patch.214984c77536@nixpkgs.nixlore.dev>
 In-Reply-To: <256481@nixpkgs.nixlore.dev>
 References: <256481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/299cf3e3c0161a79e04305564128005fbd5def6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/214984c77536bb9a23ee1b056d6a2722808b0233
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/prototool/default.nix | 6 +++---
+ pkgs/development/tools/kubeprompt/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/prototool/default.nix b/pkgs/development/tools/prototool/default.nix
-index d0f141f52404..3e7c9b0b87db 100644
---- a/pkgs/development/tools/prototool/default.nix
-+++ b/pkgs/development/tools/prototool/default.nix
-@@ -8,12 +8,12 @@ buildGoModule rec {
-     owner = "uber";
+diff --git a/pkgs/development/tools/kubeprompt/default.nix b/pkgs/development/tools/kubeprompt/default.nix
+index 3624a45f9340..28f628389d29 100644
+--- a/pkgs/development/tools/kubeprompt/default.nix
++++ b/pkgs/development/tools/kubeprompt/default.nix
+@@ -8,17 +8,17 @@ buildGoModule rec {
+     owner = "jlesquembre";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "02ih9pqnziwl2k4z6c59w1p4bxmb3xki5y33pdfkxqn2467s792g";
-+    hash = "sha256-T6SjjyHC4j5du2P4Emcfq/ZFbuCpMPPJFJTHb/FNMAo=";
+     rev = version;
+-    sha256 = "0ib61af6fwsl35gmid9jj0fp8zxgzrw4qk32r03hxzkh9g7r3kla";
++    hash = "sha256-is6Rz0tw/g4HyGJMTHj+r390HZAytVhfGVRzZ5wKZkU=";
    };
  
--  nativeBuildInputs = [ makeWrapper ];
-+  vendorHash = "sha256-W924cy6bd3V/ep3JmzUCV7iuYNukEetr90SKmLMH0j8=";
++  vendorHash = "sha256-UUMulGnqfIshN2WIejZgwrWWlywj5TpnAQ4A5/d0NCE=";
++
+   ldflags = [
+     "-w"
+     "-s"
+     "-X github.com/jlesquembre/kubeprompt/pkg/version.Version=${version}"
+   ];
  
--  vendorSha256 = "0gyj0yrri2j4yxmyn4d4vdhaxf2p08srpjcxg9zpaxwv5rrvipav";
-+  nativeBuildInputs = [ makeWrapper ];
- 
+-  vendorSha256 = "089lfkvyf00f05kkmr935jbrddf2c0v7m2356whqnz7ad6a2whsi";
+-
    doCheck = false;
  
+   meta = with lib; {
