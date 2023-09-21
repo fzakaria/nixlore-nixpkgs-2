@@ -1,10 +1,12 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "go_1_21: install from distpack archive"
-Date: Thu, 21 Sep 2023 22:22:43 +0000
-Message-ID: <256588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "go_1_21: install from distpack archive"
+Date: Thu, 21 Sep 2023 22:22:44 +0000
+Message-ID: <256588.patch.58f3bff2619b@nixpkgs.nixlore.dev>
+In-Reply-To: <256588@nixpkgs.nixlore.dev>
+References: <256588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256588/commits/58f3bff2619b59a6682c53fc98ff151059359727
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,89 @@ Content-Transfer-Encoding: 8bit
 This reverts commit 1ee50a29288f768c55211963be8040671814986d.
 
 broke cross builds
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256588
-base-commit: d32d520027fd9410e8d7c5a4a0dd7d263b6318b6
+ pkgs/development/compilers/go/1.21.nix | 38 ++++++++++++++++++++------
+ 1 file changed, 30 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.21.nix b/pkgs/development/compilers/go/1.21.nix
+index 6fca091f24d2..e0562ad32b98 100644
+--- a/pkgs/development/compilers/go/1.21.nix
++++ b/pkgs/development/compilers/go/1.21.nix
+@@ -64,6 +64,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   depsTargetTarget = lib.optional stdenv.targetPlatform.isWindows threadsCross.package;
+ 
++  postPatch = ''
++    patchShebangs .
++  '';
++
+   patches = [
+     (substituteAll {
+       src = ./iana-etc-1.17.patch;
+@@ -88,6 +92,8 @@ stdenv.mkDerivation (finalAttrs: {
+   GOOS = stdenv.targetPlatform.parsed.kernel.name;
+   GOARCH = goarch stdenv.targetPlatform;
+   # GOHOSTOS/GOHOSTARCH must match the building system, not the host system.
++  # Go will nevertheless build a for host system that we will copy over in
++  # the install phase.
+   GOHOSTOS = stdenv.buildPlatform.parsed.kernel.name;
+   GOHOSTARCH = goarch stdenv.buildPlatform;
+ 
+@@ -110,16 +116,14 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   GOROOT_BOOTSTRAP = if useGccGoBootstrap then goBootstrap else "${goBootstrap}/share/go";
+ 
+-  # Note that we use distpack to avoid moving around cross-compiled binaries.
+-  # The paths are slightly different when buildPlatform != hostPlatform and
+-  # distpack handles assembling outputs in the right place, same as the official
+-  # Go binary releases. See also https://pkg.go.dev/cmd/distpack
+   buildPhase = ''
+     runHook preBuild
+     export GOCACHE=$TMPDIR/go-cache
+     # this is compiled into the binary
+     export GOROOT_FINAL=$out/share/go
+ 
++    export PATH=$(pwd)/bin:$PATH
++
+     ${lib.optionalString isCross ''
+     # Independent from host/target, CC should produce code for the building system.
+     # We only set it when cross-compiling.
+@@ -128,16 +132,34 @@ stdenv.mkDerivation (finalAttrs: {
+     ulimit -a
+ 
+     pushd src
+-    bash make.bash -no-banner -distpack
++    ./make.bash
+     popd
+     runHook postBuild
+   '';
+ 
++  preInstall = ''
++    # Contains the wrong perl shebang when cross compiling,
++    # since it is not used for anything we can deleted as well.
++    rm src/regexp/syntax/make_perl_groups.pl
++  '' + (if (stdenv.buildPlatform.system != stdenv.hostPlatform.system) then ''
++    mv bin/*_*/* bin
++    rmdir bin/*_*
++    ${lib.optionalString (!(finalAttrs.GOHOSTARCH == finalAttrs.GOARCH && finalAttrs.GOOS == finalAttrs.GOHOSTOS)) ''
++      rm -rf pkg/${finalAttrs.GOHOSTOS}_${finalAttrs.GOHOSTARCH} pkg/tool/${finalAttrs.GOHOSTOS}_${finalAttrs.GOHOSTARCH}
++    ''}
++  '' else lib.optionalString (stdenv.hostPlatform.system != stdenv.targetPlatform.system) ''
++    rm -rf bin/*_*
++    ${lib.optionalString (!(finalAttrs.GOHOSTARCH == finalAttrs.GOARCH && finalAttrs.GOOS == finalAttrs.GOHOSTOS)) ''
++      rm -rf pkg/${finalAttrs.GOOS}_${finalAttrs.GOARCH} pkg/tool/${finalAttrs.GOOS}_${finalAttrs.GOARCH}
++    ''}
++  '');
++
+   installPhase = ''
+     runHook preInstall
+-    mkdir -p $out/{share,bin}
+-    tar -C $out/share -x -z -f "pkg/distpack/go${finalAttrs.version}.$GOOS-$GOARCH.tar.gz"
+-    ln -s $out/share/go/bin/* $out/bin
++    mkdir -p $GOROOT_FINAL
++    cp -a bin pkg src lib misc api doc go.env $GOROOT_FINAL
++    mkdir -p $out/bin
++    ln -s $GOROOT_FINAL/bin/* $out/bin
+     runHook postInstall
+   '';
+ 
