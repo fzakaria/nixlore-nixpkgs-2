@@ -1,17 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] `lib.fileset.union`, `lib.fileset.unions`: init
-Date: Wed, 20 Sep 2023 22:23:05 +0000
-Message-ID: <255025.c1728503260@nixpkgs.nixlore.dev>
-In-Reply-To: <255025@nixpkgs.nixlore.dev>
-References: <255025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rosenpass: refactor, add module and test
+Date: Thu, 21 Sep 2023 02:25:02 +0000
+Message-ID: <254813.rc1332368076@nixpkgs.nixlore.dev>
+In-Reply-To: <254813.patch.ed1399a80fc3@nixpkgs.nixlore.dev>
+References: <254813@nixpkgs.nixlore.dev> <254813.patch.ed1399a80fc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255025#issuecomment-1728503260
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254813#discussion_r1332368076
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very minor push to add a level of indentation to doc comments ([diff](https://github.com/NixOS/nixpkgs/compare/1498af4bf1ab058053ff35a4f601e02859420828..94e103ee3f2096fd8b0484988ef65ff0e68fd73f))
+> diff --git a/nixos/modules/services/networking/rosenpass.nix b/nixos/modules/services/networking/rosenpass.nix
+> @@ -0,0 +1,178 @@
+> [...]
+> +}:
+> +with builtins;
+> +with lib; let
+> +  cfg = config.services.rosenpass;
+> +  opt = options.services.rosenpass;
+> +in {
+> +  options.services.rosenpass = with types; {
+> +    enable = mkEnableOption "Whether to enable the Rosenpass service to provide post-quantum secure key exchange for WireGuard.";
 
-Thanks for the review Robert, I'll merge this when I see it next time with CI passing!
+`mkEnableOption` takes a `name` parameter, not a full option description.
+
+```suggestion
+    enable = mkEnableOption "Rosenpass";
+```
