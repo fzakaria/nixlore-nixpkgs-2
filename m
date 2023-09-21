@@ -1,34 +1,141 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Write meta attribute as JSON into the derivation
-Date: Thu, 21 Sep 2023 12:27:06 +0000
-Message-ID: <256296.c1729467413@nixpkgs.nixlore.dev>
-In-Reply-To: <256296@nixpkgs.nixlore.dev>
-References: <256296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-navic: add nvim-lspconfig dependency
+Date: Thu, 21 Sep 2023 12:28:48 +0000
+Message-ID: <256277.c1729469946@nixpkgs.nixlore.dev>
+In-Reply-To: <256277@nixpkgs.nixlore.dev>
+References: <256277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256296#issuecomment-1729467413
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256277#issuecomment-1729469946
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After Domen posted this PR in #slsa:nixos.org a quick exploratory discussion ensued between @RaitoBezarius and myself the outcome of which I want to resume here:
+Result of `nixpkgs-review pr 256277` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- More than a question of metadata storage, it can be considered a question of cache storage (since the SBOM data will be reproducible)
+  123 packages built:
 
-- That renders the question addressed by this PR one of a cache storage implementation
-
-- `.drv` for the reasons mentioned above and also from its principle design as "build recipes", may be a very unsuitable implementation of such a cache
-
-- other options to implement such a cache would be:
-  - the local cache in the sql database, as proposed by @shlevy 
-  - a remote cache, i.e. sbom.cachix.org / sbom.nixos.org
-
-Using `.drv` as a cache implementation still seemed unsuitable to us even if using it could lead to a quick "make it work" improvement of ecosystem outcomes by potentially improving overall security.
-
-The reasons it seemed unsuitable even under this angle mostly stems from:
-- `.drv` was not designed to be a cache layer / metadata transport layer even if placing something into a `drv` has all the effects of a cache via Nix' build cache
-- this may set a precedent that can lead the community in the wrong architectural direction from which it may be difficult to recover. Related questions may be asked, such as: Do we have the governance in place to follow up and correct the implementation and ensure proper migration later? We answered that question such that we remained in favor of _not_ setting that precedent. We did not validate if similar precedents already exist, though.
-- an independent (metadata) cache layer implementation may emerge in a sandbox (whether remote or in sqlight) to validate all assumptions and use cases and a later settling _inside_ Nix or Nixpkgs is a reasonable alternative path forward
-
-I hope I did capture the outcomes appropriatly and that our findings are well received.
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.Coqtail
+- vimPlugins.LeaderF
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.aerial-nvim
+- vimPlugins.ale
+- vimPlugins.asyncrun-vim
+- vimPlugins.asynctasks-vim
+- vimPlugins.barbecue-nvim
+- vimPlugins.blamer-nvim
+- vimPlugins.bufferline-nvim
+- vimPlugins.cmp-copilot
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-spell
+- vimPlugins.codeium-vim
+- vimPlugins.com-cloudedmountain-ide-neovim
+- vimPlugins.completion-treesitter
+- vimPlugins.copilot-lua
+- vimPlugins.copilot-vim
+- vimPlugins.dashboard-nvim
+- vimPlugins.diffview-nvim
+- vimPlugins.efmls-configs-nvim
+- vimPlugins.elixir-tools-nvim
+- vimPlugins.flash-nvim
+- vimPlugins.flatten-nvim
+- vimPlugins.flutter-tools-nvim
+- vimPlugins.fuzzy-nvim
+- vimPlugins.fzf-hoogle-vim
+- vimPlugins.fzf-lua
+- vimPlugins.fzf-vim
+- vimPlugins.git-blame-nvim
+- vimPlugins.git-conflict-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.gruvbox-community
+- vimPlugins.gruvbox-nvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.highlight-undo-nvim
+- vimPlugins.image-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.lspsaga-nvim
+- vimPlugins.luasnip
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.multicursors-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neotest-haskell
+- vimPlugins.neotest-rspec
+- vimPlugins.neotest-rust
+- vimPlugins.nightfox-nvim
+- vimPlugins.nvim-autopairs
+- vimPlugins.nvim-bqf
+- vimPlugins.nvim-cokeline
+- vimPlugins.nvim-jdtls
+- vimPlugins.nvim-lilypond-suite
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-metals
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.agda
+- vimPlugins.nvim-treesitter-parsers.apex
+- vimPlugins.nvim-treesitter-parsers.awk
+- vimPlugins.nvim-treesitter-parsers.bash
+- vimPlugins.nvim-treesitter-parsers.haskell_persistent
+- vimPlugins.nvim-treesitter-parsers.luadoc
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.soql
+- vimPlugins.nvim-treesitter-parsers.sosl
+- vimPlugins.nvim-treesitter-parsers.ssh_config
+- vimPlugins.nvim-treesitter-parsers.t32
+- vimPlugins.nvim-treesitter-parsers.textproto
+- vimPlugins.nvim-treesitter-parsers.wing
+- vimPlugins.nvim-ufo
+- vimPlugins.octo-nvim
+- vimPlugins.oil-nvim
+- vimPlugins.orgmode
+- vimPlugins.otter-nvim
+- vimPlugins.overseer-nvim
+- vimPlugins.playground
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.ssr
+- vimPlugins.tabby-nvim
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-file-browser-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.telescope_hoogle
+- vimPlugins.typst-vim
+- vimPlugins.unicode-vim
+- vimPlugins.unison
+- vimPlugins.urlview-nvim
+- vimPlugins.vim-dadbod-ui
+- vimPlugins.vim-flake8
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-fzf-coauthorship
+- vimPlugins.vim-illuminate
+- vimPlugins.vim-lsp-settings
+- vimPlugins.vim-markdown
+- vimPlugins.vim-pony
+- vimPlugins.vim-startify
+- vimPlugins.vim-tmux-navigator
+- vimPlugins.vim-zettel
+- vimPlugins.vimtex
+- vimPlugins.wiki-vim
