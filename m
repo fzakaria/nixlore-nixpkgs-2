@@ -1,27 +1,17 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "cidkidnix" <cidkidnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_soupault:_4.6.0_=E2=86=92_4.7.0?=
-Date: Thu, 21 Sep 2023 16:04:41 +0000
-Message-ID: <256151.rc1333304835@nixpkgs.nixlore.dev>
-In-Reply-To: <256151.rc1332522836@nixpkgs.nixlore.dev>
-References: <256151@nixpkgs.nixlore.dev> <256151.rc1332522836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] androidndkPkgs: improvements
+Date: Thu, 21 Sep 2023 16:27:48 +0000
+Message-ID: <256180.r1638275630@nixpkgs.nixlore.dev>
+In-Reply-To: <256180@nixpkgs.nixlore.dev>
+References: <256180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256151#discussion_r1333304835
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256180#pullrequestreview-1638275630
+X-GitHub-Login: cidkidnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
-> @@ -9,35 +9,36 @@
-> [...]
->  in
->  ocamlPackages.buildDunePackage {
->    inherit pname version;
->  
->    minimalOCamlVersion = "4.13";
->  
-> -  duneVersion = "3";
-> +  flambdaSupport = true;
+Approved.
 
-oooh
+Reviewed-by: cidkidnix <cidkidnix@users.noreply.github.com>
