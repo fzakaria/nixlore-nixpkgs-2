@@ -1,40 +1,60 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] darwin.Libsystem: use lib.getDev instead of assuming the output exists
-Date: Thu, 21 Sep 2023 22:33:49 +0000
-Message-ID: <256590.patch.0aafebf30c56@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] ld-wrapper: use a temporary file for reponse file
+Date: Thu, 21 Sep 2023 22:33:50 +0000
+Message-ID: <256590.patch.cf34f31deaab@nixpkgs.nixlore.dev>
 In-Reply-To: <256590@nixpkgs.nixlore.dev>
 References: <256590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/0aafebf30c5667f235d23f3a6810da668eaebe3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/cf34f31deaabb3751d469b65881d76ba80018b16
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../darwin/apple-source-releases/Libsystem/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This changes ld-wrapper to use a temporary file for the response file
+passed to ld instead of using process substitution.
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
-index 87fb8512fb64..223752d7de97 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
-@@ -59,7 +59,7 @@ appleDerivation' stdenv {
-       (cd $dep/include && find . -name '*.h' | copyHierarchy $out/include)
-     done
+ld64 does not handle long command-lines when reading from the response
+file, which defeats the point of using a response file to handle long
+command-lines. cctools-port was patched to work around this, but nixpkgs
+is now using Apple’s source release directly instead of the port.
+
+Since it’s preferable not to patch Apple’s release heavily (to reduce
+the difficulty of updating to new versions and to match upstream’s
+behavior), use the approach that was adopted in cc-wrapper to work
+around issues with response files in newer versions of clang.
+
+Related PRs (cctools-port):
+- https://github.com/NixOS/nixpkgs/pull/213831
+- https://github.com/tpoechtrager/cctools-port/pull/132
+
+Related PRs (cc-wrapper):
+- https://github.com/NixOS/nixpkgs/pull/245282
+- https://github.com/NixOS/nixpkgs/pull/258608
+---
+ pkgs/build-support/bintools-wrapper/ld-wrapper.sh | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
+index dcbe8a4c2494..3bd9c68f2336 100644
+--- a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
++++ b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
+@@ -257,10 +257,13 @@ PATH="$path_backup"
+ # Old bash workaround, see above.
  
--    (cd ${buildPackages.darwin.cctools.dev}/include/mach-o && find . -name '*.h' | copyHierarchy $out/include/mach-o)
-+    (cd ${lib.getDev buildPackages.darwin.cctools}/include/mach-o && find . -name '*.h' | copyHierarchy $out/include/mach-o)
- 
-     for header in pthread.h pthread_impl.h pthread_spis.h sched.h; do
-       ln -s "$out/include/pthread/$header" "$out/include/$header"
-@@ -142,7 +142,7 @@ appleDerivation' stdenv {
-       $out/lib
- 
-     substituteInPlace $out/lib/libSystem.B.tbd \
--      --replace "/usr/lib/system/" "$out/lib/system/"
-+      --replace-fail "/usr/lib/system/" "$out/lib/system/"
-     ln -s libSystem.B.tbd $out/lib/libSystem.tbd
- 
-     # Set up links to pretend we work like a conventional unix (Apple's design, not mine!)
+ if (( "${NIX_LD_USE_RESPONSE_FILE:-@use_response_file_by_default@}" >= 1 )); then
+-    @prog@ @<(printf "%q\n" \
+-        ${extraBefore+"${extraBefore[@]}"} \
+-        ${params+"${params[@]}"} \
+-        ${extraAfter+"${extraAfter[@]}"})
++    responseFile=$(mktemp "${TMPDIR:-/tmp}/ld-params.XXXXXX")
++    trap 'rm -f -- "$responseFile"' EXIT
++    printf "%q\n" \
++       ${extraBefore+"${extraBefore[@]}"} \
++       ${params+"${params[@]}"} \
++       ${extraAfter+"${extraAfter[@]}"} > "$responseFile"
++    @prog@ "@$responseFile"
+ else
+     @prog@ \
+         ${extraBefore+"${extraBefore[@]}"} \
