@@ -1,31 +1,41 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] licenses: fix full name of inria-icesl
-Date: Thu, 21 Sep 2023 10:49:27 +0000
-Message-ID: <256473.patch.3f02691965e4@nixpkgs.nixlore.dev>
-In-Reply-To: <256473@nixpkgs.nixlore.dev>
-References: <256473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytest-reverse: init at 1.7.0
+Date: Thu, 21 Sep 2023 10:51:44 +0000
+Message-ID: <256474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256473/commits/3f02691965e41d4fc948112d97e0167d559d99fc
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256474
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/licenses.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
+Adding `pytest-reverse` - pytest plugin to reverse test order.
+Github: https://github.com/adamchainz/pytest-reverse/tree/1.7.0
+Changelog: https://github.com/adamchainz/pytest-reverse/blob/1.7.0/CHANGELOG.rst
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 599e8ee53c93..41f9dd21e42a 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -610,7 +610,7 @@ in mkLicense lset) ({
-   };
- 
-   inria-icesl = {
--    fullName = "INRIA Non-Commercial License Agreement for IceSL";
-+    fullName = "End User License Agreement for IceSL Software";
-     url      = "https://icesl.loria.fr/assets/pdf/EULA_IceSL_binary.pdf";
-     free     = false;
-   };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256474
+base-commit: 7ba4270bdb6bb828f59837bafc7554290361e8da
