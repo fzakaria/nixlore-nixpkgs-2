@@ -1,15 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bottles: fix GStreamer on 32 bit apps
-Date: Thu, 21 Sep 2023 10:26:11 +0000
-Message-ID: <248898.merged.1695291971@nixpkgs.nixlore.dev>
-In-Reply-To: <248898@nixpkgs.nixlore.dev>
-References: <248898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/options: add mkAllocModule
+Date: Thu, 21 Sep 2023 15:01:23 +0000
+Message-ID: <248736.rc1333213084@nixpkgs.nixlore.dev>
+In-Reply-To: <248736.patch.f159f9b0e8ef@nixpkgs.nixlore.dev>
+References: <248736@nixpkgs.nixlore.dev> <248736.patch.f159f9b0e8ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248898
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248736#discussion_r1333213084
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fc41eb16be1e6e6c57158d453a566e879a56d1d.
+> diff --git a/lib/tests/modules/declare-mkAllocatorModule.nix b/lib/tests/modules/declare-mkAllocatorModule.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    validateFunc = x: (lib.types.port.check x) && (x > 1024);
+> +  };
+> +
+> +  variations = [ "expected" "missing_value" "conflict" "invalid" ];
+> +in
+> +
+> +{
+> +  options = lib.foldl' (old: next_variaton: old // {
+
+`genAttrs` or even `mapAttrs` would be nicer.
