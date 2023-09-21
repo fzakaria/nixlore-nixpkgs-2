@@ -1,25 +1,27 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/sudo: Add support for sudo-rs
-Date: Thu, 21 Sep 2023 15:21:20 +0000
-Message-ID: <253876.c1729802451@nixpkgs.nixlore.dev>
-In-Reply-To: <253876@nixpkgs.nixlore.dev>
-References: <253876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] normcap: init at 0.4.4
+Date: Thu, 21 Sep 2023 19:17:42 +0000
+Message-ID: <253578.rc1333503660@nixpkgs.nixlore.dev>
+In-Reply-To: <253578.patch.cbe40c63c0b8@nixpkgs.nixlore.dev>
+References: <253578@nixpkgs.nixlore.dev> <253578.patch.cbe40c63c0b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253876#issuecomment-1729802451
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253578#discussion_r1333503660
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I really do not believe this is the right place to have those conversations however (be it you or @Nyabinary) and I won't engage further on that topic.
-> 
-> Also, this is _the place_ to have the discussion regarding `sudo(-rs)`, I am sorry, there is no other place as not everyone is expected to have a Matrix channel to discuss this and the discussion has to be public.
+> diff --git a/pkgs/applications/graphics/normcap/default.nix b/pkgs/applications/graphics/normcap/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    owner = "dynobo";
+> +    repo = "normcap";
+> +    rev = "v${version}";
+> +    hash = "sha256-dShtmoqS9TC3PHuwq24OEOhYfBHGhDCma8Du8QCkFuI=";
+> +  };
+> +
+> +  buildInputs = [
+> +    wl-clipboard
 
-Sure, and I do not have Matrix either anyhow.  The messages I was replying to were specifically not about `sudo` or `sudo-rs` :
-
-> I'm sure it wasn't meant that way by you, but especially the Nobody is asking you to maintain sudo-rs? seems pretty dismissive.
-
-> Can we not dissolve into drama for this please lol
-
-I'll get to the technical feedback shortly.
+Does this include the x11 fallback tools?
