@@ -1,35 +1,35 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/57] termdbms: use sri hash
-Date: Thu, 21 Sep 2023 11:34:02 +0000
-Message-ID: <256481.patch.ad88e1e66ff7@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/57] pkger: use sri hash
+Date: Thu, 21 Sep 2023 11:34:03 +0000
+Message-ID: <256481.patch.b567ae5bfd84@nixpkgs.nixlore.dev>
 In-Reply-To: <256481@nixpkgs.nixlore.dev>
 References: <256481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/ad88e1e66ff7940afca80f14e58edc84d9080f88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/b567ae5bfd84dbc664760a779328f38f34aa109d
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/database/termdbms/default.nix | 4 ++--
+ pkgs/development/libraries/pkger/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/database/termdbms/default.nix b/pkgs/development/tools/database/termdbms/default.nix
-index a8c56c51dbc5..4cfc905c6c15 100644
---- a/pkgs/development/tools/database/termdbms/default.nix
-+++ b/pkgs/development/tools/database/termdbms/default.nix
-@@ -8,10 +8,10 @@ buildGoModule rec {
-     owner = "mathaou";
-     repo = "termdbms";
-     rev = "d46e72c796e8aee0def71b8e3499b0ebe5ca3385";
--    sha256 = "1c3xgidhmvlcdw7v5gcqzv27cb58f1ix8sfd4r14rfz7c8kbv37v";
-+    hash = "sha256-+4y9JmLnu0xCJs1p1GNwqCx2xP6YvbIPb4zuClt8fbA=";
+diff --git a/pkgs/development/libraries/pkger/default.nix b/pkgs/development/libraries/pkger/default.nix
+index f2e984c8c816..073c57c013da 100644
+--- a/pkgs/development/libraries/pkger/default.nix
++++ b/pkgs/development/libraries/pkger/default.nix
+@@ -12,10 +12,10 @@ buildGoModule rec {
+     owner = "markbates";
+     repo = "pkger";
+     rev = "v${version}";
+-    sha256 = "12zcvsd6bv581wwhahp1wy903495s51lw86b99cfihwmxc5qw6ww";
++    hash = "sha256-nBuOC+uVw+hYSssgTkPRJZEBkufhQgU5D6jsZZre7Is=";
    };
  
--  vendorSha256 = "0h9aw68niizd9gs0i890g6ij13af04qgpfy1g5pskyr4ryx0gn26";
-+  vendorHash = "sha256-RtgHus8k+6lvecG7+zABTo0go3kgoQj0S+3HaJHhKkE=";
+-  vendorSha256 = "1b9gpym6kb4hpdbrixphfh1qylmqr265jrmcd4vxb87ahvrsrvgp";
++  vendorHash = "sha256-9+2s84bqoNU3aaxmWYzIuFKPA3Tw9phXu5Csaaq/L60=";
  
-   patches = [ ./viewer.patch ];
+   doCheck = false;
  
