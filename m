@@ -1,12 +1,12 @@
 From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alice-vision: init at 3.0.0, add 3.1.0
-Date: Thu, 21 Sep 2023 12:20:51 +0000
-Message-ID: <256115.rc1332964569@nixpkgs.nixlore.dev>
+Date: Thu, 21 Sep 2023 12:21:06 +0000
+Message-ID: <256115.rc1332964876@nixpkgs.nixlore.dev>
 In-Reply-To: <256115.rc1332236742@nixpkgs.nixlore.dev>
 References: <256115@nixpkgs.nixlore.dev> <256115.rc1332236742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256115#discussion_r1332964569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256115#discussion_r1332964876
 X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # dependencies.
 > +    ./find-coin-modules.patch
 
-Since it's merely about where to put scripts to let CMake find the libraries, I don't see it's worth forcing all users to potentially compile the Coin libraries twice when `alice-vision` can just be taught to find the vanilla Coin libraries like this. Seems like me (prior to attempting a `nixpkgs` build, see the PR above) and @hesiod (see https://github.com/hesiod/nixpkgs/blob/alice-vision/pkgs/development/libraries/alice-vision/default.nix#L82) came to that kind of solution independently. Considering that the development of actual functionality is still taking place at `https://github.com/coin-or`, I think it's reasonable to keep that as the single source of truth.
+Looking further into this, another reasonable way of solving this would be the `coin-or` upstream adopting CMake support, considering that `alice-vision` is not their only user that needs it. This has already been proposed (https://github.com/coin-or/CoinUtils/pull/101, https://github.com/coin-or/Clp/pull/105 and https://github.com/coin-or/Osi/pull/122), but as far as I understand could not yet be merged due to limited developer capacity. Maybe this is how that issue will be resolved some day. Until then, another option for packagers like us might be to look for the best CMake support packages for the Coin libraries in existence, and apply them to all builds, so we would ideally have one build that fits both CMake- and autotools/pkg-config-based reverse dependencies.
