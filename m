@@ -1,54 +1,31 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] dotnet: get dwarfdump from ld64
-Date: Thu, 21 Sep 2023 22:34:17 +0000
-Message-ID: <256590.patch.89f325cae81b@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] elmPackages.nodejs: use top-level cctools
+Date: Thu, 21 Sep 2023 22:34:18 +0000
+Message-ID: <256590.patch.e2b2de2bbefe@nixpkgs.nixlore.dev>
 In-Reply-To: <256590@nixpkgs.nixlore.dev>
 References: <256590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/89f325cae81b2f95953982febd976d5d8a4898c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/e2b2de2bbefe157658a6a6aeee7cf3222f8fcc4d
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/dotnet/vmr.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../compilers/elm/packages/node/node-composition.nix            | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/dotnet/vmr.nix b/pkgs/development/compilers/dotnet/vmr.nix
-index 3638da1117e9..0b7931cb411d 100644
---- a/pkgs/development/compilers/dotnet/vmr.nix
-+++ b/pkgs/development/compilers/dotnet/vmr.nix
-@@ -17,6 +17,7 @@
- , glibcLocales
- , ensureNewerSourcesForZipFilesHook
- , darwin
-+, ld64
- , xcbuild
- , swiftPackages
- , openssl
-@@ -42,7 +43,6 @@ let
-     isDarwin
-     buildPlatform
-     targetPlatform;
--  inherit (darwin) cctools;
-   inherit (swiftPackages) apple_sdk swift;
- 
-   releaseManifest = lib.importJSON releaseManifestFile;
-@@ -54,13 +54,13 @@ let
- 
-   sigtool = callPackage ./sigtool.nix {};
- 
--  # we need dwarfdump from cctools, but can't have e.g. 'ar' overriding stdenv
-+  # we need dwarfdump from ld64
-   dwarfdump = stdenvNoCC.mkDerivation {
-     name = "dwarfdump-wrapper";
-     dontUnpack = true;
-     installPhase = ''
-       mkdir -p "$out/bin"
--      ln -s "${cctools}/bin/dwarfdump" "$out/bin"
-+      ln -s "${ld64}/bin/dwarfdump" "$out/bin"
-     '';
+diff --git a/pkgs/development/compilers/elm/packages/node/node-composition.nix b/pkgs/development/compilers/elm/packages/node/node-composition.nix
+index 1f86de75e357..65452c7617e7 100644
+--- a/pkgs/development/compilers/elm/packages/node/node-composition.nix
++++ b/pkgs/development/compilers/elm/packages/node/node-composition.nix
+@@ -8,7 +8,7 @@ let
+   nodeEnv = import ../../../../node-packages/node-env.nix {
+     inherit (pkgs) stdenv lib python2 runCommand writeTextFile writeShellScript;
+     inherit pkgs nodejs;
+-    libtool = if pkgs.stdenv.isDarwin then pkgs.darwin.cctools else null;
++    libtool = if pkgs.stdenv.isDarwin then pkgs.cctools else null;
    };
- 
+ in
+ import ./node-packages.nix {
