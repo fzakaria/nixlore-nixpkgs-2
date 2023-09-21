@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.72.0 -> 1.72.1
-Date: Thu, 21 Sep 2023 22:32:45 +0000
-Message-ID: <256310.merged.1695335565@nixpkgs.nixlore.dev>
-In-Reply-To: <256310@nixpkgs.nixlore.dev>
-References: <256310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmenu-bluetooth: init at unstable-2023-07-16
+Date: Thu, 21 Sep 2023 22:50:47 +0000
+Message-ID: <256463.merged.1695336647@nixpkgs.nixlore.dev>
+In-Reply-To: <256463@nixpkgs.nixlore.dev>
+References: <256463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256310
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256463
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 26f43f17e4b6f671ab395d510c41e10425ec037f.
+Merged into master as a55b0111212038edec405b0765e1422e264ec96d.
