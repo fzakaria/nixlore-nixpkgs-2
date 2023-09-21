@@ -1,15 +1,26 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] treewide: use finalAttrs in all packages I maintain
-Date: Thu, 21 Sep 2023 08:31:18 +0000
-Message-ID: <255902.merged.1695285078@nixpkgs.nixlore.dev>
-In-Reply-To: <255902@nixpkgs.nixlore.dev>
-References: <255902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tensorflow: 2.11.1 -> 2.13.0
+Date: Thu, 21 Sep 2023 09:14:39 +0000
+Message-ID: <255998.rc1332743188@nixpkgs.nixlore.dev>
+In-Reply-To: <255998.patch.b44bcba394c3@nixpkgs.nixlore.dev>
+References: <255998@nixpkgs.nixlore.dev> <255998.patch.b44bcba394c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255902
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255998#discussion_r1332743188
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ace65ff3d7696b7a03ea9583b39df27b3153984.
+> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+> @@ -448,10 +483,7 @@ let
+>        license = licenses.asl20;
+>        maintainers = with maintainers; [ abbradar ];
+>        platforms = with platforms; linux ++ darwin;
+> -      # More vulnerabilities in 2.11.1 really; https://github.com/tensorflow/tensorflow/releases
+> -      knownVulnerabilities = [ "CVE-2023-33976" ];
+> -      broken = true || # most likely needs dealing with protobuf/abseil updates
+> -        !(xlaSupport -> cudaSupport) || python.pythonVersion == "3.11";
+> +      broken = !(xlaSupport -> cudaSupport) || python.pythonVersion == "3.11";
+
+Isn't tensorflow 2.13 compatible with python3.11 ?
