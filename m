@@ -1,73 +1,42 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linkerd: fix update script
-Date: Thu, 21 Sep 2023 19:46:53 +0000
-Message-ID: <256560.patch.84d940553855@nixpkgs.nixlore.dev>
-In-Reply-To: <256560@nixpkgs.nixlore.dev>
-References: <256560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubeclarity: 2.19.0 -> 2.21.0
+Date: Thu, 21 Sep 2023 19:50:41 +0000
+Message-ID: <256561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256560/commits/84d940553855effc498c4bdfebc0b85e9973ec90
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256561
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/linkerd/update-edge.sh          | 10 +++++-----
- .../networking/cluster/linkerd/update-stable.sh        | 10 +++++-----
- 2 files changed, 10 insertions(+), 10 deletions(-)
+Diff: https://github.com/openclarity/kubeclarity/compare/refs/tags/v2.19.0...v2.21.0
 
-diff --git a/pkgs/applications/networking/cluster/linkerd/update-edge.sh b/pkgs/applications/networking/cluster/linkerd/update-edge.sh
-index 0e5be4f197e1..f9d9569b3812 100755
---- a/pkgs/applications/networking/cluster/linkerd/update-edge.sh
-+++ b/pkgs/applications/networking/cluster/linkerd/update-edge.sh
-@@ -17,17 +17,17 @@ setKV () {
- 
- setKV version ${VERSION}
- setKV sha256 ${SHA256}
--setKV vendorSha256 "0000000000000000000000000000000000000000000000000000" # Necessary to force clean build.
-+setKV vendorHash "sha256-BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=" # Necessary to force clean build.
- 
- cd ../../../../../
- set +e
--VENDOR_SHA256=$(nix-build --no-out-link -A linkerd_edge 2>&1 >/dev/null | grep "got:" | cut -d':' -f2 | sed 's| ||g')
-+VENDOR_HASH=$(nix-build --no-out-link -A linkerd_edge 2>&1 >/dev/null | grep "got:" | cut -d':' -f2 | sed 's| ||g')
- set -e
- cd - > /dev/null
- 
--if [ -n "${VENDOR_SHA256:-}" ]; then
--    setKV vendorSha256 ${VENDOR_SHA256}
-+if [ -n "${VENDOR_HASH:-}" ]; then
-+    setKV vendorHash ${VENDOR_HASH}
- else
--    echo "Update failed. VENDOR_SHA256 is empty."
-+    echo "Update failed. VENDOR_HASH is empty."
-     exit 1
- fi
-diff --git a/pkgs/applications/networking/cluster/linkerd/update-stable.sh b/pkgs/applications/networking/cluster/linkerd/update-stable.sh
-index 19aa4274bed3..8643262ec3ad 100755
---- a/pkgs/applications/networking/cluster/linkerd/update-stable.sh
-+++ b/pkgs/applications/networking/cluster/linkerd/update-stable.sh
-@@ -17,17 +17,17 @@ setKV () {
- 
- setKV version ${VERSION}
- setKV sha256 ${SHA256}
--setKV vendorSha256 "0000000000000000000000000000000000000000000000000000" # Necessary to force clean build.
-+setKV vendorHash "sha256-BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=" # Necessary to force clean build.
- 
- cd ../../../../../
- set +e
--VENDOR_SHA256=$(nix-build --no-out-link -A linkerd 2>&1 >/dev/null | grep "got:" | cut -d':' -f2 | sed 's| ||g')
-+VENDOR_HASH=$(nix-build --no-out-link -A linkerd 2>&1 >/dev/null | grep "got:" | cut -d':' -f2 | sed 's| ||g')
- set -e
- cd - > /dev/null
- 
--if [ -n "${VENDOR_SHA256:-}" ]; then
--  setKV vendorSha256 ${VENDOR_SHA256}
-+if [ -n "${VENDOR_HASH:-}" ]; then
-+  setKV vendorHash ${VENDOR_HASH}
- else
--  echo "Update failed. VENDOR_SHA256 is empty."
-+  echo "Update failed. VENDOR_HASH is empty."
-   exit 1
- fi
+Changelog: https://github.com/openclarity/kubeclarity/releases/tag/v2.21.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256561
+base-commit: 8a3676e965cd4edaa0c4c8089fd89332da28c2a9
