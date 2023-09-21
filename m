@@ -1,33 +1,38 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] chez: use top-level cctools
-Date: Thu, 21 Sep 2023 22:34:05 +0000
-Message-ID: <256590.patch.7d182cbb3ca4@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] chez-racket: use top-level cctools
+Date: Thu, 21 Sep 2023 22:34:06 +0000
+Message-ID: <256590.patch.e29f1f400457@nixpkgs.nixlore.dev>
 In-Reply-To: <256590@nixpkgs.nixlore.dev>
 References: <256590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/7d182cbb3ca4a87b3a3615357aad5ea40e307911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590/commits/e29f1f4004577639651547fecfa79b7f4466191e
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/compilers/chez-racket/shared.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a26cf1c9ea25..a422fd325f0f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15228,9 +15228,7 @@ with pkgs;
-     stdenv = gccStdenv;
-   };
+diff --git a/pkgs/development/compilers/chez-racket/shared.nix b/pkgs/development/compilers/chez-racket/shared.nix
+index 46f53204309b..f9edc5b57a40 100644
+--- a/pkgs/development/compilers/chez-racket/shared.nix
++++ b/pkgs/development/compilers/chez-racket/shared.nix
+@@ -1,5 +1,5 @@
+ args:
+-{ stdenv, lib, fetchFromGitHub, coreutils, darwin
++{ stdenv, lib, fetchFromGitHub, cctools, coreutils, darwin
+ , ncurses, libiconv, libX11, zlib, lz4
+ }:
  
--  chez = callPackage ../development/compilers/chez {
--    inherit (darwin) cctools;
--  };
-+  chez = callPackage ../development/compilers/chez { };
+@@ -23,7 +23,7 @@ stdenv.mkDerivation (args // {
+     export LZ4="$(find ${lz4.out}/lib -type f | sort | head -n1)"
+   '';
  
-   chez-racket = callPackage ../development/compilers/chez-racket { };
+-  nativeBuildInputs = lib.optionals stdenv.isDarwin (with darwin; [ cctools autoSignDarwinBinariesHook ]);
++  nativeBuildInputs = lib.optionals stdenv.isDarwin [ cctools darwin.autoSignDarwinBinariesHook ];
+   buildInputs = [ libiconv libX11 lz4 ncurses zlib ];
  
+   enableParallelBuilding = true;
