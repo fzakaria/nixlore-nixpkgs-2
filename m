@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [23.05] got: 0.88 -> 0.93
-Date: Thu, 21 Sep 2023 02:53:46 +0000
-Message-ID: <256403.merged.1695264826@nixpkgs.nixlore.dev>
-In-Reply-To: <256403@nixpkgs.nixlore.dev>
-References: <256403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make postman and beekeeper-studio follow NIXOS_OZONE_WL env var
+Date: Thu, 21 Sep 2023 02:58:57 +0000
+Message-ID: <256415.closed.1695265137@nixpkgs.nixlore.dev>
+In-Reply-To: <256415@nixpkgs.nixlore.dev>
+References: <256415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256403
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256415
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 86a52dc21821fb707afb110599103f1fe7795eb3.
+Closed without merging.
