@@ -1,32 +1,50 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.pykka: update disabled
-Date: Thu, 21 Sep 2023 22:15:01 +0000
-Message-ID: <256587.patch.15c5a5b632e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python311Packages.pykka: add pythonImportsCheck
+Date: Thu, 21 Sep 2023 22:15:02 +0000
+Message-ID: <256587.patch.86e3a7960d44@nixpkgs.nixlore.dev>
 In-Reply-To: <256587@nixpkgs.nixlore.dev>
 References: <256587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256587/commits/15c5a5b632e6dfed2809accd8e8b51b8d1ba7449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256587/commits/86e3a7960d445a9b4f73f463cb45897efeb9b25f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pykka/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pykka/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/development/python-modules/pykka/default.nix b/pkgs/development/python-modules/pykka/default.nix
-index e0b73f03a1dd..1211d94f9228 100644
+index 1211d94f9228..b13aaa716f6d 100644
 --- a/pkgs/development/python-modules/pykka/default.nix
 +++ b/pkgs/development/python-modules/pykka/default.nix
-@@ -11,7 +11,8 @@ buildPythonPackage rec {
-   pname = "pykka";
-   version = "4.0.0";
-   format = "pyproject";
--  disabled = pythonOlder "3.6.1";
-+
-+  disabled = pythonOlder "3.8";
+@@ -5,6 +5,7 @@
+ , poetry-core
+ , pytestCheckHook
+ , pytest-mock
++, typing-extensions
+ }:
  
-   src = fetchFromGitHub {
-     owner = "jodal";
+ buildPythonPackage rec {
+@@ -25,11 +26,19 @@ buildPythonPackage rec {
+     poetry-core
+   ];
+ 
++  propagatedBuildInputs = lib.optionals (pythonOlder "3.10") [
++    typing-extensions
++  ];
++
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-mock
+   ];
+ 
++  pythonImportsCheck = [
++    "pykka"
++  ];
++
+   meta = with lib; {
+     homepage = "https://www.pykka.org/";
+     description = "A Python implementation of the actor model";
