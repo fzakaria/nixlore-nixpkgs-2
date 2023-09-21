@@ -1,29 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Enrich PostgreSQL ensure users and databases support
-Date: Mon, 18 Sep 2023 07:41:47 +0000
-Message-ID: <203474.rc1328345380@nixpkgs.nixlore.dev>
-In-Reply-To: <203474.rc1111091678@nixpkgs.nixlore.dev>
-References: <203474@nixpkgs.nixlore.dev> <203474.rc1111091678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang: Properly wrap clangd to make it usable
+Date: Thu, 21 Sep 2023 06:22:24 +0000
+Message-ID: <203434.c1728925345@nixpkgs.nixlore.dev>
+In-Reply-To: <203434@nixpkgs.nixlore.dev>
+References: <203434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203474#discussion_r1328345380
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203434#issuecomment-1728925345
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -123,7 +123,88 @@ in
-> [...]
-> +                description = lib.mdDoc ''
-> +                  Name of the user that should own the new database.
-> +                '';
-> +              };
-> +
-> +              template = mkOption {
-> +                type = types.nullOr types.str;
-> +                default = null;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I suspect that most of these options might have different defaults depending on the postgresql version.
-
-Some of these could also be influenced by options for the daemon itself
+https://discourse.nixos.org/t/get-clangd-to-find-standard-headers-in-nix-shell/11268/14
