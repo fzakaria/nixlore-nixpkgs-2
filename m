@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.art: 6.0 -> 6.1
-Date: Thu, 21 Sep 2023 23:13:06 +0000
-Message-ID: <256349.merged.1695337986@nixpkgs.nixlore.dev>
-In-Reply-To: <256349@nixpkgs.nixlore.dev>
-References: <256349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iouyap: remove
+Date: Thu, 21 Sep 2023 23:29:26 +0000
+Message-ID: <256460.r1638854860@nixpkgs.nixlore.dev>
+In-Reply-To: <256460@nixpkgs.nixlore.dev>
+References: <256460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256349
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256460#pullrequestreview-1638854860
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfd62f2fb3a854b2c800262a8859cdf581fbdf22.
+Approved.
+
+Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
