@@ -1,35 +1,36 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/57] prometheus-openvpn-exporter: use sri hash
-Date: Thu, 21 Sep 2023 11:33:47 +0000
-Message-ID: <256481.patch.1fa8a9976179@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/57] prometheus-mikrotik-exporter: use sri hash
+Date: Thu, 21 Sep 2023 11:33:48 +0000
+Message-ID: <256481.patch.3b19f28f6c86@nixpkgs.nixlore.dev>
 In-Reply-To: <256481@nixpkgs.nixlore.dev>
 References: <256481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/1fa8a997617938e32dd0afb9ec6155c4119e7a98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256481/commits/3b19f28f6c8623ee23ed6f7af91b5e73e2f349d6
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/prometheus/openvpn-exporter.nix | 4 ++--
+ pkgs/servers/monitoring/prometheus/mikrotik-exporter.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/openvpn-exporter.nix b/pkgs/servers/monitoring/prometheus/openvpn-exporter.nix
-index 735fc8529984..6b03f90e58fe 100644
---- a/pkgs/servers/monitoring/prometheus/openvpn-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/openvpn-exporter.nix
-@@ -8,10 +8,10 @@ buildGoModule rec {
-     owner = "kumina";
-     repo = "openvpn_exporter";
-     rev = "v${version}";
--    sha256 = "14m4n5918zimdnyf0yg2948jb1hp1bdf27k07j07x3yrx357i05l";
-+    hash = "sha256-tIB4yujZj36APGAe4doKF4YlEUnieeC8bTV+FFKxpJI=";
+diff --git a/pkgs/servers/monitoring/prometheus/mikrotik-exporter.nix b/pkgs/servers/monitoring/prometheus/mikrotik-exporter.nix
+index 6f9e78799a03..431b029db9f3 100644
+--- a/pkgs/servers/monitoring/prometheus/mikrotik-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/mikrotik-exporter.nix
+@@ -7,11 +7,11 @@ buildGoModule rec {
+   src = fetchFromGitHub {
+     owner = "nshttpd";
+     repo = "mikrotik-exporter";
+-    sha256 = "1vqn1f159g0l76021gifbxpjf7zjhrj807qqqn51h5413lbi6r66";
+     rev = "4bfa7adfef500ff621a677adfab1f7010af920d1";
++    hash = "sha256-xmQTFx2BFBiKxRgfgGSG8h8nb18uviCAORS8VIILFu8=";
    };
  
--  vendorSha256 = "1jgw0nnibydhcd83kp6jqkf41mhwldp8wdhqk0yjw18v9m0p7g5s";
-+  vendorHash = "sha256-urxzQU0bBS49mBg2jm6jHNZA3MTS3DlQY7D5Fa0F/Mk=";
+-  vendorSha256 = "0b244z3hly5726vwkr7vhdzzm2fi38cv1qh7nvfp3vpsxnii04md";
++  vendorHash = "sha256-rRIQo+367nHdtgfisBka0Yn6f4P75Mm3Ead4CscnRCw=";
  
-   meta = with lib; {
-     inherit (src.meta) homepage;
+   doCheck = false;
+ 
