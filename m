@@ -1,53 +1,39 @@
-From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] guile-lib: fix module installation in the output
-Date: Thu, 21 Sep 2023 17:37:22 +0000
-Message-ID: <256543.patch.08070c94d93c@nixpkgs.nixlore.dev>
-In-Reply-To: <256543@nixpkgs.nixlore.dev>
-References: <256543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] `lib.lists.foldl'`: Make stricter, tests and docs
+Date: Thu, 21 Sep 2023 17:38:28 +0000
+Message-ID: <256544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256543/commits/08070c94d93c7570dc8cedf6fb8097a5eed7f4e9
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256544
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should now make Guile recognize it as one of the module in its
-search path.
----
- pkgs/development/guile-modules/guile-lib/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## Description of changes
+Makes `lib.lists.foldl'` always evaluate its accumulator argument before starting the iteration.
 
-diff --git a/pkgs/development/guile-modules/guile-lib/default.nix b/pkgs/development/guile-modules/guile-lib/default.nix
-index 23576729ac02..75e45b00d4e7 100644
---- a/pkgs/development/guile-modules/guile-lib/default.nix
-+++ b/pkgs/development/guile-modules/guile-lib/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchurl
-+, autoreconfHook
- , guile
- , pkg-config
- , texinfo
-@@ -16,6 +17,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [
-+    autoreconfHook
-     pkg-config
-   ];
-   buildInputs = [
-@@ -23,6 +25,12 @@ stdenv.mkDerivation rec {
-     texinfo
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace configure.ac \
-+      --replace 'SITEDIR="$datadir/guile-lib"' 'SITEDIR=$datadir/guile/site/$GUILE_EFFECTIVE_VERSION' \
-+      --replace 'SITECCACHEDIR="$libdir/guile-lib/guile/$GUILE_EFFECTIVE_VERSION/site-ccache"' 'SITECCACHEDIR="$libdir/guile/$GUILE_EFFECTIVE_VERSION/site-ccache"'
-+  '';
-+
-   makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
- 
-   doCheck = !stdenv.isDarwin;
+Before:
+```
+nix-repl> builtins.foldl' (acc: el: el) (throw "evaluated") [ 1 ]         
+1
+```
+
+After:
+```
+nix-repl> foldl' (acc: el: el) (throw "evaluated") [ 1 ]          
+error: evaluated
+```
+
+This is technically a backwards-incompatible change, which is why it needs to be done in Nixpkgs and not Nix itself, see https://github.com/NixOS/nix/pull/7158.
+
+In practice, the chance of this actually causing issues for anybody are slim. In fact, Haskell [accidentally did the same](https://gitlab.haskell.org/ghc/ghc/-/issues/12173) in 2015, and nobody seems to have a problem with it, despite there being many more users.
+
+This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+## Things done
+- [x] Wrote an entry in the backwards-incompatible changes section in the release notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256544
+base-commit: 647a8a5b57c49253a56af4a282e98f0c8efaa20d
