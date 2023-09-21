@@ -1,15 +1,15 @@
-From: "ryanmartel" <ryanmartel@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Postman doesn't launch after login
-Date: Thu, 21 Sep 2023 05:31:48 +0000
-Message-ID: <254325.c1728880276@nixpkgs.nixlore.dev>
-In-Reply-To: <254325@nixpkgs.nixlore.dev>
-References: <254325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_21: install from distpack archive
+Date: Thu, 21 Sep 2023 07:14:33 +0000
+Message-ID: <254497.c1728986725@nixpkgs.nixlore.dev>
+In-Reply-To: <254497@nixpkgs.nixlore.dev>
+References: <254497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254325#issuecomment-1728880276
-X-GitHub-Login: ryanmartel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254497#issuecomment-1728986725
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone else who runs into this problem. In addition to the above, Postman requires openssl1.1 to generate `postman-proxy-ca.crt`. First delete `~/.config/Postman` then start postman within a nix-shell with `openssl_1_1` to generate the cert. afterwards you can run Postman normally.
+Thank you @tie!
