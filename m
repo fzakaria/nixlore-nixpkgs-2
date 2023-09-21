@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sabnzbd: 3.7.2 -> 4.0.1
-Date: Fri, 18 Aug 2023 21:32:18 +0000
-Message-ID: <229573.closed.1692394338@nixpkgs.nixlore.dev>
-In-Reply-To: <229573@nixpkgs.nixlore.dev>
-References: <229573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.opam-publish: init at 2.2.0
+Date: Thu, 21 Sep 2023 08:01:32 +0000
+Message-ID: <229665.c1729055646@nixpkgs.nixlore.dev>
+In-Reply-To: <229665@nixpkgs.nixlore.dev>
+References: <229665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229573
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229665#issuecomment-1729055646
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I’ve just rebased on top of recent master so as to address merge conflicts.
