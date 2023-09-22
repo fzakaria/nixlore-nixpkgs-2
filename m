@@ -1,40 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cyber: unstable-2023-09-07 -> unstable-2023-09-19
-Date: Fri, 22 Sep 2023 00:06:05 +0000
-Message-ID: <256597.patch.030a6618f3d3@nixpkgs.nixlore.dev>
-In-Reply-To: <256597@nixpkgs.nixlore.dev>
-References: <256597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/networking: warn when both networkd and dhcpcd can collide
+Date: Fri, 22 Sep 2023 00:08:52 +0000
+Message-ID: <256598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256597/commits/030a6618f3d3f1eb5b7412143402294f660bdca4
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256598
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fubark/cyber/compare/98022d0b8d266ee4f9d8c524a42abad3ad4134c9...f95cd189cf090d26542a87b1d2ced461e75fa1a7
----
- pkgs/development/interpreters/cyber/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/interpreters/cyber/default.nix b/pkgs/development/interpreters/cyber/default.nix
-index c00bb175dd9e..d71ec5648100 100644
---- a/pkgs/development/interpreters/cyber/default.nix
-+++ b/pkgs/development/interpreters/cyber/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cyber";
--  version = "unstable-2023-09-07";
-+  version = "unstable-2023-09-19";
- 
-   src = fetchFromGitHub {
-     owner = "fubark";
-     repo = "cyber";
--    rev = "98022d0b8d266ee4f9d8c524a42abad3ad4134c9";
--    hash = "sha256-FEvNSHG/sMB1jBjbBaunGxb6/fSvKhKschFvghsW2Ls=";
-+    rev = "f95cd189cf090d26542a87b1d2ced461e75fa1a7";
-+    hash = "sha256-ctEd8doXMKq3L9/T+jOcWqlBQN0pVhsu9DjBXsg/u/4=";
-   };
- 
-   nativeBuildInputs = [
+I finally got around to digging into some networking issues I'd been seeing. Default routes disappearing, IPs getting removed from interfaces, etc. I discovered that I had not customized `networking.useDHCP` so it was still set to the default true, but I *had* enabled networkd. With this configuration combination, both networkd and dhcpcd will manage interfaces, causing havoc of course.
+
+I would recommend changing the options in some way to potentially tie `useNetworkd` to `systemd.network.enable`, but currently `useNetworkd` enables the latter, so it is not a simple change. For now, I present a warning to assist my fellow nixers until a potentially better solution can be discussed.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256598
+base-commit: aea649223beaf0ade154eff5c3206982d21a5e88
