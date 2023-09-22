@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgsNative: init
-Date: Thu, 21 Sep 2023 14:59:18 +0000
-Message-ID: <253261.c1729759829@nixpkgs.nixlore.dev>
-In-Reply-To: <253261@nixpkgs.nixlore.dev>
-References: <253261@nixpkgs.nixlore.dev>
+Subject: Re: Storage issues on XPS 15 9560 due to kernel regression; failing cryptsetup
+Date: Fri, 22 Sep 2023 07:17:50 +0000
+Message-ID: <253418.closed.1695367070@nixpkgs.nixlore.dev>
+In-Reply-To: <253418@nixpkgs.nixlore.dev>
+References: <253418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253261#issuecomment-1729759829
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253418
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgsCross` is also bad. We should not use it as precedent. We can do things for consumers a different way. We should have neer done it this way.
-
-I don't want mistakes to lead to more mistakes.
+Closed.
