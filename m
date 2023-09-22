@@ -1,40 +1,40 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "Philipp Schuster" <phip1611@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ttfb: 1.6.0 -> 1.7.0
-Date: Fri, 22 Sep 2023 13:21:31 +0000
-Message-ID: <256693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ttfb: 1.6.0 -> 1.7.0
+Date: Fri, 22 Sep 2023 13:21:32 +0000
+Message-ID: <256693.patch.ed8d3d55a4c6@nixpkgs.nixlore.dev>
+In-Reply-To: <256693@nixpkgs.nixlore.dev>
+References: <256693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256693/commits/ed8d3d55a4c6f063c97a3d3020444a0327bd4673
 X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update `ttfb` from `1.6.0` to `1.7.0`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256693
-base-commit: 0a991e0394d321057bd5627bae111cd7b6cab71b
+ pkgs/development/tools/ttfb/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/ttfb/default.nix b/pkgs/development/tools/ttfb/default.nix
+index abfc5440734c..550a8f1a8762 100644
+--- a/pkgs/development/tools/ttfb/default.nix
++++ b/pkgs/development/tools/ttfb/default.nix
+@@ -9,14 +9,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "ttfb";
+-  version = "1.6.0";
++  version = "1.7.0";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-o7kzQ8jtAqDwTUPtjeNqgotxREeWl7jQG+EDrYWJL/Q=";
++    hash = "sha256-GxjG8pyE2rY0h1dpAo+HRUbP31I5Pm4h1fAb6R7V+qU=";
+   };
+ 
+-  cargoHash = "sha256-ayyYrrFDVOYVjVo5TLaRn2mvmywe5BjQ7kRVV2r0iK8=";
++  cargoHash = "sha256-YdbVtVKt0bKb1R5IQxf9J/0ZA3ZHH+oZ8ryX6f4cGsY=";
+ 
+   # The bin feature activates all dependencies of the binary. Otherwise,
+   # only the library is build.
