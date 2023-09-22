@@ -1,28 +1,16 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] `lib.lists.foldl'`: Make stricter, tests and docs
-Date: Fri, 22 Sep 2023 10:46:48 +0000
-Message-ID: <256544.rc1334215310@nixpkgs.nixlore.dev>
-In-Reply-To: <256544.patch.3b6169f87be4@nixpkgs.nixlore.dev>
-References: <256544@nixpkgs.nixlore.dev> <256544.patch.3b6169f87be4@nixpkgs.nixlore.dev>
+Date: Fri, 22 Sep 2023 10:55:02 +0000
+Message-ID: <256544.r1639677079@nixpkgs.nixlore.dev>
+In-Reply-To: <256544@nixpkgs.nixlore.dev>
+References: <256544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256544#discussion_r1334215310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256544#pullrequestreview-1639677079
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/lists.nix b/lib/lists.nix
-> @@ -86,15 +86,67 @@ rec {
-> [...]
-> +    # Or ignoring builtins.seq
-> +    op (op (... (op (op (op acc₀ x₀) x₁) x₂) ...) xₙ₋₁) xₙ
-> +    ```
-> +
-> +    The only difference is that the second version would always cause a stack overflow for large enough lists,
-> +    which isn't a problem with this function.
-> +
-> +    Type: foldl' :: (acc -> el -> acc) -> acc -> [el] -> acc
-
-It'd be better to pick one of `el` or `x`.
-It's technically not a problem to have `x_n :: el`, but I think for the mind it's better to have one name for the value and the type, like we do with `acc`.
+In my suggestions I'm using two academic terms (denotational vs operational semantics) that could be considered to make the text slightly less accessible to newcomers. However, I believe they can still infer the meaning from context, and having the terms, we give them an opportunity to better understand the functional programming context. `foldl'` exists precisely for "advanced" reasons, which aligns with these two terms.
+(Not sure that I should be explaining myself in this regard, as I feel this should be normal, but now I already wrote it so here ya go)
