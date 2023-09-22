@@ -1,40 +1,98 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "Pavel Sobolev" <paveloom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] identity: 0.5.0 -> 0.6.0 + refactor
-Date: Fri, 22 Sep 2023 09:03:42 +0000
-Message-ID: <256648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] identity: refactor
+Date: Fri, 22 Sep 2023 09:03:43 +0000
+Message-ID: <256648.patch.08e87f1a6c96@nixpkgs.nixlore.dev>
+In-Reply-To: <256648@nixpkgs.nixlore.dev>
+References: <256648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256648/commits/08e87f1a6c963ed693b6d519173b8cf3dbfa498a
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://gitlab.gnome.org/YaLTeR/identity/-/releases/v0.6.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256648
-base-commit: 010c7296f3b19a58b206fdf7d68d75a5b0a09e9e
+ .../graphics/identity/default.nix             | 38 ++++++++++---------
+ 1 file changed, 20 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/applications/graphics/identity/default.nix b/pkgs/applications/graphics/identity/default.nix
+index ab2e3426624b..fcdf7c56dc35 100644
+--- a/pkgs/applications/graphics/identity/default.nix
++++ b/pkgs/applications/graphics/identity/default.nix
+@@ -1,20 +1,22 @@
+-{ appstream-glib
+-, blueprint-compiler
+-, desktop-file-utils
++{ lib
++, stdenv
+ , fetchFromGitLab
+-, gst_all_1
+-, gtk4
+-, lib
+-, libadwaita
++, rustPlatform
++, nix-update-script
++
++, appstream-glib
++, blueprint-compiler
+ , cargo
++, desktop-file-utils
+ , meson
+ , ninja
+-, nix-update-script
+ , pkg-config
+-, rustPlatform
+ , rustc
+-, stdenv
+ , wrapGAppsHook4
++
++, gst_all_1
++, gtk4
++, libadwaita
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -26,7 +28,7 @@ stdenv.mkDerivation rec {
+     owner = "YaLTeR";
+     repo = "identity";
+     rev = "v${version}";
+-    sha256 = "sha256-ZBK2Vc2wnohABnWXRtmRdAAOnkTIHt4RriZitu8BW1A=";
++    hash = "sha256-ZBK2Vc2wnohABnWXRtmRdAAOnkTIHt4RriZitu8BW1A=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+@@ -38,14 +40,14 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     appstream-glib
+     blueprint-compiler
++    cargo
+     desktop-file-utils
+     meson
+     ninja
+     pkg-config
+-    wrapGAppsHook4
+-    rustPlatform.cargoSetupHook
+-    cargo
+     rustc
++    rustPlatform.cargoSetupHook
++    wrapGAppsHook4
+   ];
+ 
+   buildInputs = [
+@@ -60,11 +62,11 @@ stdenv.mkDerivation rec {
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+-  meta = {
++  meta = with lib; {
+     description = "A program for comparing multiple versions of an image or video";
+     homepage = "https://gitlab.gnome.org/YaLTeR/identity";
+-    maintainers = [ lib.maintainers.paveloom ];
+-    license = lib.licenses.gpl3Plus;
+-    platforms = lib.platforms.linux;
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ paveloom ];
+   };
+ }
