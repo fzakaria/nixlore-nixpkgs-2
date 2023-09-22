@@ -1,36 +1,19 @@
-From: "emilylange" <git@emilylange.de>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] chromium: temporarily work around stdenv/patchShebangs.sh bug
-Date: Fri, 22 Sep 2023 13:08:50 +0000
-Message-ID: <256689.patch.9f34ee5f9567@nixpkgs.nixlore.dev>
-In-Reply-To: <256689@nixpkgs.nixlore.dev>
-References: <256689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "libsoup{,_3}: enable `separateDebugInfo`"
+Date: Fri, 22 Sep 2023 13:10:11 +0000
+Message-ID: <256690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256689/commits/9f34ee5f956772d06a1f728615778c429ea51d89
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256690
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit df39696f6b35b4e21cf15bb65518ee1b5f67ee3d)
----
- pkgs/applications/networking/browsers/chromium/common.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Reverts NixOS/nixpkgs#256536
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index bb44bf54af73..c50f27f46440 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -241,6 +241,12 @@ let
-       # We need the fix for https://bugs.chromium.org/p/chromium/issues/detail?id=1254408:
-       base64 --decode ${clangFormatPython3} > buildtools/linux64/clang-format
- 
-+      # Add final newlines to scripts that do not end with one.
-+      # This is a temporary workaround until https://github.com/NixOS/nixpkgs/pull/255463 (or similar) has been merged,
-+      # as patchShebangs hard-crashes when it encounters files that contain only a shebang and do not end with a final
-+      # newline.
-+      find . -type f -perm -0100 -exec sed -i -e '$a\' {} +
-+
-       patchShebangs .
-       # Link to our own Node.js and Java (required during the build):
-       mkdir -p third_party/node/linux/node-linux-x64/bin
+Missed that this is not towards staging.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256690
+base-commit: 3e36f2fa4d9912985364dc0720c9025fdc51e4ab
