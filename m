@@ -1,30 +1,15 @@
-From: "Majiir Paktu" <majiir@nabaal.net>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] streamdeck-ui: set mainProgram
-Date: Fri, 22 Sep 2023 04:16:59 +0000
-Message-ID: <256617.patch.f2a9c44ccc5e@nixpkgs.nixlore.dev>
-In-Reply-To: <256617@nixpkgs.nixlore.dev>
-References: <256617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddcci-driver: 0.4.3 -> 0.4.4
+Date: Fri, 22 Sep 2023 04:23:14 +0000
+Message-ID: <256611.c1730782270@nixpkgs.nixlore.dev>
+In-Reply-To: <256611@nixpkgs.nixlore.dev>
+References: <256611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256617/commits/f2a9c44ccc5e47946f95bfaf427a963f45a167a1
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256611#issuecomment-1730782270
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/streamdeck-ui/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/misc/streamdeck-ui/default.nix b/pkgs/applications/misc/streamdeck-ui/default.nix
-index 5685dea60823..e60fbf7412aa 100644
---- a/pkgs/applications/misc/streamdeck-ui/default.nix
-+++ b/pkgs/applications/misc/streamdeck-ui/default.nix
-@@ -97,6 +97,7 @@ python3Packages.buildPythonApplication rec {
-     description = "Linux compatible UI for the Elgato Stream Deck";
-     homepage = "https://streamdeck-linux-gui.github.io/streamdeck-linux-gui/";
-     license = licenses.mit;
-+    mainProgram = "streamdeck";
-     maintainers = with maintainers; [ majiir ];
-   };
- }
+LGTM
