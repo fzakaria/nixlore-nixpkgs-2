@@ -1,33 +1,31 @@
 From: "Daniel Hill" <daniel@gluo.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] bcachefs-tools: reintroduce format-security error.
-Date: Fri, 22 Sep 2023 07:59:09 +0000
-Message-ID: <256638.patch.f5e0e2296bed@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] bcachefs: enable ftrace for upstream bug reports
+Date: Fri, 22 Sep 2023 07:59:10 +0000
+Message-ID: <256638.patch.d2e844b3efea@nixpkgs.nixlore.dev>
 In-Reply-To: <256638@nixpkgs.nixlore.dev>
 References: <256638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256638/commits/f5e0e2296bede951fd6ab97733b7ee6305fa1058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256638/commits/d2e844b3efea7d7993e2eb7bd7567c0e2a9d7c7a
 X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this has been fixed upstream.
 ---
- pkgs/tools/filesystems/bcachefs-tools/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-index 6dba01bb5159..2c54d4be6147 100644
---- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
-+++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-@@ -34,9 +34,6 @@ in stdenv.mkDerivation {
-     hash = "sha256-XgXUwyZV5N8buYTuiu1Y1ZU3uHXjZ/OZ1kbZ9d6Rt5I=";
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+index 0763ffda26b9..fe4233d5676b 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+@@ -27,6 +27,8 @@
+     BCACHEFS_FS = module;
+     BCACHEFS_QUOTA = option yes;
+     BCACHEFS_POSIX_ACL = option yes;
++    # useful for bug reports
++    FTRACE = option yes;
    };
  
--  # errors on fsck_err function. Maybe miss-detection?
--  NIX_CFLAGS_COMPILE = "-Wno-error=format-security";
--
-   nativeBuildInputs = [
-     pkg-config
-     cargo
+   kernelPatches = [ {
