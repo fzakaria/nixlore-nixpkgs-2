@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "giorgiga" <giorgiga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] tor: 0.4.8.5 -> 0.4.8.6
-Date: Fri, 22 Sep 2023 09:22:06 +0000
-Message-ID: <256653.patch.f07cef449d5d@nixpkgs.nixlore.dev>
-In-Reply-To: <256653@nixpkgs.nixlore.dev>
-References: <256653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Clarify journal size limit defaults in documentaiton of services.journald.rateLimitBurst
+Date: Fri, 22 Sep 2023 09:22:15 +0000
+Message-ID: <256652.c1731098572@nixpkgs.nixlore.dev>
+In-Reply-To: <256652@nixpkgs.nixlore.dev>
+References: <256652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256653/commits/f07cef449d5dbe4057193fa7c077294a5c6feed3
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256652#issuecomment-1731098572
+X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 559109552f7269da31597de2325522ca73466106)
----
- pkgs/tools/security/tor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
-index 71b22a9706cf..d15f5e3d2c8f 100644
---- a/pkgs/tools/security/tor/default.nix
-+++ b/pkgs/tools/security/tor/default.nix
-@@ -30,11 +30,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "tor";
--  version = "0.4.8.5";
-+  version = "0.4.8.6";
- 
-   src = fetchurl {
-     url = "https://dist.torproject.org/${pname}-${version}.tar.gz";
--    sha256 = "sha256-aVfP0Uop7udVXFL4OHpG8s4vX+fa35NUfxvHSxZX4Rk=";
-+    sha256 = "sha256-VS2JX8r2bHzStQ9avmO3iEsw/tJUEVvnv7kjaAc1UIg=";
-   };
- 
-   outputs = [ "out" "geoip" ];
+Please give me guidance on the commit message: I remember reading guidelines somewhere in the past (about stuff like "package: oldversion -> newversion"), but I can't seem to find the guidelines anymore starting from CONTRIBUTING.md and I don't know what would be appropriate here.
