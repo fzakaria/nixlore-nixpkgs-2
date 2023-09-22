@@ -1,25 +1,27 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/make-squashfs.nix: allow disabling compression
-Date: Fri, 22 Sep 2023 18:30:55 +0000
-Message-ID: <256709.rc1334705812@nixpkgs.nixlore.dev>
-In-Reply-To: <256709.rc1334693558@nixpkgs.nixlore.dev>
-References: <256709@nixpkgs.nixlore.dev> <256709.rc1334693558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coredns: add support for plugins
+Date: Fri, 22 Sep 2023 18:31:38 +0000
+Message-ID: <256710.rc1334706433@nixpkgs.nixlore.dev>
+In-Reply-To: <256710.patch.37eb1c902257@nixpkgs.nixlore.dev>
+References: <256710@nixpkgs.nixlore.dev> <256710.patch.37eb1c902257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256709#discussion_r1334705812
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256710#discussion_r1334706433
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-squashfs.nix b/nixos/lib/make-squashfs.nix
-> @@ -8,6 +8,9 @@
->    comp ? "xz -Xdict-size 100%"
->  }:
+> diff --git a/pkgs/servers/dns/coredns/default.nix b/pkgs/servers/dns/coredns/default.nix
+> @@ -16,19 +23,44 @@ buildGoModule rec {
+> [...]
 >  
-> +let
-> +  compFlag = if comp == "none" then "-no-compression" else "-comp ${comp}";
+>    nativeBuildInputs = [ installShellFiles ];
+>  
+>    outputs = [ "out" "man" ];
+>  
+> +  # Override the go-modules fetcher derivation to fetch plugins
+> +  modBuildPhase = ''
+> +    for plugin in ${builtins.toString (attrsToPlugins externalPlugins)}; do echo $plugin >> plugin.cfg; done
 
-Ah. At first I was going to protest since I'd still have to have a conditional for the flags, but I do see your point about composing the list of extra args as being more elegant/correct.
-
-I guess my only concern is breaking other uses, but maybe that can be resolved.
+Extreme nit: You can build the entire string in Nix and then only echo once. But this is fine and matches the loop below it.
