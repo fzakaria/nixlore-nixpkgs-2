@@ -1,76 +1,78 @@
 From: "Takafumi Asano" <cariandrum22@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] intel-ipsec-mb: init at 1.3
-Date: Fri, 22 Sep 2023 01:45:01 +0000
-Message-ID: <256601.patch.f2d97c97253a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] libdaq: init at 3.0.11
+Date: Fri, 22 Sep 2023 01:45:02 +0000
+Message-ID: <256601.patch.d6ceadd7e9af@nixpkgs.nixlore.dev>
 In-Reply-To: <256601@nixpkgs.nixlore.dev>
 References: <256601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256601/commits/f2d97c97253abb33d20489752cab47a601840f8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256601/commits/d6ceadd7e9affc351a2c47087ae581118d25df25
 X-GitHub-Login: cariandrum22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/intel-ipsec-mb/default.nix      | 37 +++++++++++++++++++
+ pkgs/development/libraries/libdaq/default.nix | 39 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/libraries/intel-ipsec-mb/default.nix
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/libraries/libdaq/default.nix
 
-diff --git a/pkgs/development/libraries/intel-ipsec-mb/default.nix b/pkgs/development/libraries/intel-ipsec-mb/default.nix
+diff --git a/pkgs/development/libraries/libdaq/default.nix b/pkgs/development/libraries/libdaq/default.nix
 new file mode 100644
-index 000000000000..f8d13064fbc1
+index 000000000000..5c5bbba0f1f9
 --- /dev/null
-+++ b/pkgs/development/libraries/intel-ipsec-mb/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/libraries/libdaq/default.nix
+@@ -0,0 +1,39 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, nasm
++, autoreconfHook
++, pkg-config
++, cmocka
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "intel-ipsec-mb";
-+  version = "1.3";
++  pname = "libdaq";
++  version = "3.0.11";
 +
 +  src = fetchFromGitHub {
-+    owner = "intel";
-+    repo = "intel-ipsec-mb";
++    owner = "snort3";
++    repo = "libdaq";
 +    rev = "v${version}";
-+    sha256 = "sha256-H6QkThIHRbRZMICKYFGF1zE2zSvGX+WMPr84rpnMHw8=";
++    sha256 = "sha256-3Pk0zKFztY/m4IFlGQ1t0KwF8kj3j9jZCjglsdtjbXc=";
 +  };
-+  sourceRoot = "source/lib";
 +
-+  nativeBuildInputs = [ nasm ];
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
 +
-+  makeFlags = [ "PREFIX=$(out)" "NOLDCONFIG=y"];
-+
-+  doCheck = true;
++  configurePhase = ''
++    ./configure --prefix=$out --disable-fst-module
++  '';
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/intel/intel-ipsec-mb";
-+    license = licenses.bsd3;
-+    description = "Intel Multi-Buffer Crypto for IPsec Library";
++    homepage = "https://github.com/snort3/libdaq";
++    license = licenses.gpl2;
++    description = "The Data AcQuisition Library";
 +    longDescription = ''
-+      The library provides software crypto acceleration primarily targeting packet processing
-+      applications. It can be used for application such as: IPsec, TLS, Wireless (RAN), Cable or
-+      MPEG DRM.
++      LibDAQ is a pluggable abstraction layer for interacting with a data source
++      (traditionally a network interface or network data plane).
++      Applications using LibDAQ use the library API defined in daq.h to load,
++      configure, and interact with pluggable DAQ modules.
 +    '';
-+    platforms = [ "x86_64-linux" "x86_64-freebsd" ];
++    platforms = [ "x86_64-linux" ];
 +    maintainers = with maintainers; [ cariandrum22 ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9cf0a108884c..3152ba9af698 100644
+index 3152ba9af698..2234238d4c0b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22367,6 +22367,8 @@ with pkgs;
+@@ -22786,6 +22786,8 @@ with pkgs;
  
-   intel-gmmlib = callPackage ../development/libraries/intel-gmmlib { };
+   libdaemon = callPackage ../development/libraries/libdaemon { };
  
-+  intel-ipsec-mb = callPackage ../development/libraries/intel-ipsec-mb { };
++  libdaq = callPackage ../development/libraries/libdaq { };
 +
-   intel-media-driver = callPackage ../development/libraries/intel-media-driver { };
+   libdatovka = callPackage ../development/libraries/libdatovka { };
  
-   intltool = callPackage ../development/tools/misc/intltool { };
+   libdatrie = callPackage ../development/libraries/libdatrie { };
