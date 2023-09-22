@@ -1,15 +1,28 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: noto-fonts-emoji significantly slow down derivation build/compile times for OS image building
-Date: Fri, 22 Sep 2023 08:16:23 +0000
-Message-ID: <256620.c1731006198@nixpkgs.nixlore.dev>
-In-Reply-To: <256620@nixpkgs.nixlore.dev>
-References: <256620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librespot: Set ALSA_PLUGIN_DIR
+Date: Fri, 22 Sep 2023 08:17:51 +0000
+Message-ID: <256622.rc1334052423@nixpkgs.nixlore.dev>
+In-Reply-To: <256622.patch.6baeb351fa74@nixpkgs.nixlore.dev>
+References: <256622@nixpkgs.nixlore.dev> <256622.patch.6baeb351fa74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256620#issuecomment-1731006198
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256622#discussion_r1334052423
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I dont mind taking a brief look to help upstream and our Hydra build times but the real question here is why youre getting a cache miss
+> diff --git a/pkgs/applications/audio/librespot/default.nix b/pkgs/applications/audio/librespot/default.nix
+> @@ -1,11 +1,13 @@
+>  { lib
+>  , rustPlatform
+>  , fetchFromGitHub
+> +, makeWrapper
+>  , pkg-config
+>  , stdenv
+>  , openssl
+>  , withALSA ? true
+
+```suggestion
+, withALSA ? stdenv.isLinux
+```
