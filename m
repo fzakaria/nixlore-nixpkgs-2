@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode crash when open new window
-Date: Fri, 22 Sep 2023 05:40:47 +0000
-Message-ID: <256327.c1730831048@nixpkgs.nixlore.dev>
-In-Reply-To: <256327@nixpkgs.nixlore.dev>
-References: <256327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapcidr: 1.1.2 -> 1.1.9
+Date: Fri, 22 Sep 2023 06:32:56 +0000
+Message-ID: <256553.merged.1695364376@nixpkgs.nixlore.dev>
+In-Reply-To: <256553@nixpkgs.nixlore.dev>
+References: <256553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256327#issuecomment-1730831048
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256553
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, when I ran 1.80 under xwayland I got a very blurry upscaled window, but I guess that's a separate issue.
+Merged into master as 392c308ad15f695e79c30d9919de078489a613f6.
