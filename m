@@ -1,15 +1,22 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_21: fix cross-compiling other packages
-Date: Fri, 22 Sep 2023 00:10:03 +0000
-Message-ID: <256505.c1730517227@nixpkgs.nixlore.dev>
-In-Reply-To: <256505@nixpkgs.nixlore.dev>
-References: <256505@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vulkan-helper
+Date: Fri, 22 Sep 2023 00:18:22 +0000
+Message-ID: <256456.c1730523866@nixpkgs.nixlore.dev>
+In-Reply-To: <256456@nixpkgs.nixlore.dev>
+References: <256456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256505#issuecomment-1730517227
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256456#issuecomment-1730523866
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zowoq, should I reopen the original PR with the these changes applied?
+Fixed in nixpkgs-unstable
+
+```
+$ date --rfc-2822 --utc
+Fri, 22 Sep 2023 00:16:54 +0000
+$ nix build nixpkgs-unstable#vulkan-helper && echo it works!
+it works!
+```
