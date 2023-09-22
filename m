@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bob: add completion
-Date: Fri, 22 Sep 2023 05:33:03 +0000
-Message-ID: <256341.merged.1695360783@nixpkgs.nixlore.dev>
-In-Reply-To: <256341@nixpkgs.nixlore.dev>
-References: <256341@nixpkgs.nixlore.dev>
+Subject: Re: vscode crash when open new window
+Date: Fri, 22 Sep 2023 05:40:47 +0000
+Message-ID: <256327.c1730831048@nixpkgs.nixlore.dev>
+In-Reply-To: <256327@nixpkgs.nixlore.dev>
+References: <256327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256341
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256327#issuecomment-1730831048
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e025e615f2c187cab7ca8abec9daca7ea3f05659.
+Hmm, when I ran 1.80 under xwayland I got a very blurry upscaled window, but I guess that's a separate issue.
