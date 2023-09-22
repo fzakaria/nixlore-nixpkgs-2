@@ -1,79 +1,40 @@
-From: "Jade Lovelace" <software@lfcode.ca>
+From: "giorgiga" <giorgiga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.kernels: patch out nvme regression on 2017ish Dell laptops
-Date: Fri, 22 Sep 2023 09:16:03 +0000
-Message-ID: <256651.patch.67edfcceb3fb@nixpkgs.nixlore.dev>
-In-Reply-To: <256651@nixpkgs.nixlore.dev>
-References: <256651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Clarify journal size limit defaults in documentaiton of services.journald.rateLimitBurst
+Date: Fri, 22 Sep 2023 09:19:18 +0000
+Message-ID: <256652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256651/commits/67edfcceb3fb4be911703b78d7fc7b4877f1c8c9
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256652
+X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #253418
+## Description of changes
 
-(cherry picked from commit 9383646156d7e34c4e16c23ab09073c0ea0ac65e)
+This clarifies systemd defaults regarding the journal size limit (see `man 5 journald.conf`).
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/kernel/patches.nix | 10 ++++++++++
- pkgs/top-level/linux-kernels.nix          |  4 ++++
- 2 files changed, 14 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
-index f941ca9f007a..ab3b4e56066e 100644
---- a/pkgs/os-specific/linux/kernel/patches.nix
-+++ b/pkgs/os-specific/linux/kernel/patches.nix
-@@ -19,6 +19,16 @@
-       patch = ./bridge-stp-helper.patch;
-     };
- 
-+  # Reverts the buggy commit causing https://bugzilla.kernel.org/show_bug.cgi?id=217802
-+  dell_xps_regression = {
-+    name = "dell_xps_regression";
-+    patch = fetchpatch {
-+      name = "Revert-101bd907b424-misc-rtsx-judge-ASPM-Mode-to-set.patch";
-+      url = "https://raw.githubusercontent.com/openSUSE/kernel-source/1b02b1528a26f4e9b577e215c114d8c5e773ee10/patches.suse/Revert-101bd907b424-misc-rtsx-judge-ASPM-Mode-to-set.patch";
-+      sha256 = "sha256-RHJdQ4p0msTOVPR+/dYiKuwwEoG9IpIBqT4dc5cJjf8=";
-+    };
-+  };
-+
-   request_key_helper =
-     { name = "request-key-helper";
-       patch = ./request-key-helper.patch;
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 99b6f7e30557..81bb641736a7 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -164,6 +164,7 @@ in {
-       kernelPatches = [
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-+        kernelPatches.dell_xps_regression
-       ];
-     };
- 
-@@ -172,6 +173,7 @@ in {
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-         kernelPatches.export-rt-sched-migrate
-+        kernelPatches.dell_xps_regression
-       ];
-     };
- 
-@@ -179,6 +181,7 @@ in {
-       kernelPatches = [
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-+        kernelPatches.dell_xps_regression
-       ];
-     };
- 
-@@ -186,6 +189,7 @@ in {
-       kernelPatches = [
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-+        kernelPatches.dell_xps_regression
-       ];
-     };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/256652
+base-commit: a11826e3645a74a8865b8d9f77c92b9c2b6bd33f
