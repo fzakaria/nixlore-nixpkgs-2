@@ -1,15 +1,22 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] harfbuzz: add flag to correctly install CMake files
-Date: Thu, 21 Sep 2023 08:19:43 +0000
-Message-ID: <247963.c1729082072@nixpkgs.nixlore.dev>
-In-Reply-To: <247963@nixpkgs.nixlore.dev>
-References: <247963@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_44_=E2=86=92_45?=
+Date: Fri, 22 Sep 2023 02:43:29 +0000
+Message-ID: <247766.rc1333821411@nixpkgs.nixlore.dev>
+In-Reply-To: <247766@nixpkgs.nixlore.dev>
+References: <247766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247963#issuecomment-1729082072
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766#discussion_r1333821411
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream PR's been merged, I assume this will be needed with the next version (after 8.2.1).
+> diff --git a/pkgs/development/libraries/glibmm/2.68.nix b/pkgs/development/libraries/glibmm/2.68.nix
+> @@ -13,13 +13,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "glibmm";
+> -  version = "2.76.0";
+
+Filename indicates 2.68, making a PR with 2.78
