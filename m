@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsoup{,_3}: enable `separateDebugInfo`
-Date: Fri, 22 Sep 2023 13:09:51 +0000
-Message-ID: <256536.c1731390726@nixpkgs.nixlore.dev>
-In-Reply-To: <256536@nixpkgs.nixlore.dev>
-References: <256536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harlequin: init at v1.0.1
+Date: Fri, 22 Sep 2023 13:23:54 +0000
+Message-ID: <256516.c1731412747@nixpkgs.nixlore.dev>
+In-Reply-To: <256516@nixpkgs.nixlore.dev>
+References: <256516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256536#issuecomment-1731390726
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256516#issuecomment-1731412747
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ooops, this is master not staging? Will revert then…
+Now just waiting for the updated poetry2nix overrides to get synced across to nixpkgs.
