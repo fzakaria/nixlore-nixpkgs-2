@@ -1,38 +1,63 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vice: 3.6.1 -> 3.7.1
-Date: Fri, 22 Sep 2023 16:35:31 +0000
-Message-ID: <256724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vice: 3.6.1 -> 3.7.1
+Date: Fri, 22 Sep 2023 16:35:32 +0000
+Message-ID: <256724.patch.4810dbf54611@nixpkgs.nixlore.dev>
+In-Reply-To: <256724@nixpkgs.nixlore.dev>
+References: <256724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256724/commits/4810dbf54611c91fe389a12184a388e0741b5fde
 X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256724
-base-commit: 7623d9205af71fdafc4872431450bfceea8f92d6
+ pkgs/applications/emulators/vice/default.nix | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/emulators/vice/default.nix b/pkgs/applications/emulators/vice/default.nix
+index 45fb03f1ac42..f16ee43352f1 100644
+--- a/pkgs/applications/emulators/vice/default.nix
++++ b/pkgs/applications/emulators/vice/default.nix
+@@ -34,15 +34,6 @@ let
+       categories = [ "System" ];
+     })
+ 
+-    (makeDesktopItem {
+-      name = "x64";
+-      exec = "x64";
+-      comment = "VICE: C64 Emulator";
+-      desktopName = "VICE: C64 Emulator";
+-      genericName = "Commodore 64 emulator";
+-      categories = [ "System" ];
+-    })
+-
+     (makeDesktopItem {
+       name = "x64dtv";
+       exec = "x64dtv";
+@@ -55,8 +46,8 @@ let
+     (makeDesktopItem {
+       name = "x64sc";
+       exec = "x64sc";
+-      comment = "VICE: C64 SC Emulator";
+-      desktopName = "VICE: C64 SC Emulator";
++      comment = "VICE: C64 Emulator";
++      desktopName = "VICE: C64 Emulator";
+       genericName = "Commodore 64 SC emulator";
+       categories = [ "System" ];
+     })
+@@ -127,11 +118,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "vice";
+-  version = "3.6.1";
++  version = "3.7.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/vice-emu/vice-${version}.tar.gz";
+-    sha256 = "sha256-IN+EyFGq8vUABRCSf20xsy8mmRbTUUZcNm3Ar8ncFQw=";
++    sha256 = "sha256-fjgR5gJNsGmL+8MhuzJFckRriFPQG0Bz8JhllXsMq5g=";
+   };
+ 
+   nativeBuildInputs = [
