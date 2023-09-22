@@ -1,24 +1,27 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Kernels refactoring
-Date: Fri, 22 Sep 2023 11:19:48 +0000
-Message-ID: <256099.rc1334249047@nixpkgs.nixlore.dev>
+Date: Fri, 22 Sep 2023 11:23:49 +0000
+Message-ID: <256099.rc1334252722@nixpkgs.nixlore.dev>
 In-Reply-To: <256099.patch.662a2c460d73@nixpkgs.nixlore.dev>
 References: <256099@nixpkgs.nixlore.dev> <256099.patch.662a2c460d73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256099#discussion_r1334249047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256099#discussion_r1334252722
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-> @@ -0,0 +1,38 @@
-> +{
-> +    "testing": {
-> +        "version": "6.6-rc1",
-> +        "hash": "02zh3dnikyhhlas9xccia963d4yqmzq0m4b8s10x8mjng3na45hd"
+> diff --git a/pkgs/os-specific/linux/kernel/update-mainline.py b/pkgs/os-specific/linux/kernel/update-mainline.py
+> @@ -0,0 +1,104 @@
+> [...]
+> +    return subprocess.check_call(["git", "commit", "-m", message, VERSIONS_FILE])
+> +
+> +
+> +def main():
+> +    kernel_org = urllib.request.urlopen("https://kernel.org/")
+> +    soup = BeautifulSoup(kernel_org.read().decode(), "lxml")
+> +    release_table = soup.find(id='releases')
+> +    if not release_table or isinstance(release_table, NavigableString):
 
-Even though this is an internal data-structure, I don't like the naming here: `hash` expects either an SRI hash or something in the form of `<algo:base{32,64} repr>`, not a base32 sha256.
-
-I'm fine with either solution, but please call this field `sha256` or fix the form of the value.
+Is the HTML actually stable? I'm wondering if it isn't actually a better option to use e.g. https://www.kernel.org/feeds/kdist.xml (i.e. something with a well-defined format).
