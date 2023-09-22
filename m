@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype: 0.34.3 -> 0.35.2
-Date: Fri, 22 Sep 2023 13:38:47 +0000
-Message-ID: <256647.merged.1695389927@nixpkgs.nixlore.dev>
-In-Reply-To: <256647@nixpkgs.nixlore.dev>
-References: <256647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux: more update-script cleanups
+Date: Fri, 22 Sep 2023 13:40:26 +0000
+Message-ID: <256670.rc1334397815@nixpkgs.nixlore.dev>
+In-Reply-To: <256670.rc1334262528@nixpkgs.nixlore.dev>
+References: <256670@nixpkgs.nixlore.dev> <256670.rc1334262528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256647
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256670#discussion_r1334397815
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3efa68962b69705ed78d532be3b3ed6bf7b10da7.
+> diff --git a/pkgs/os-specific/linux/kernel/update-mainline.py b/pkgs/os-specific/linux/kernel/update-mainline.py
+> @@ -91,7 +91,7 @@ def main():
+>  
+>          print(message)
+>  
+> -        all_kernels[branch] = {"version": kernel.version, "hash": get_hash(kernel.link)}
+> +        all_kernels[branch] = {"version": kernel.version, "hash": "sha256:" + get_hash(kernel.link)}
+
+I do too, but the overhead doesn't seem worth it here.
