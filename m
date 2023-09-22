@@ -1,19 +1,28 @@
-From: "running-grass" <running-grass@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype: 0.34.3 -> 0.35.2
-Date: Fri, 22 Sep 2023 11:10:58 +0000
-Message-ID: <256647.c1731239273@nixpkgs.nixlore.dev>
-In-Reply-To: <256647@nixpkgs.nixlore.dev>
-References: <256647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vpp: init at 23.06
+Date: Fri, 22 Sep 2023 11:11:21 +0000
+Message-ID: <256601.rc1334240479@nixpkgs.nixlore.dev>
+In-Reply-To: <256601.patch.eaf95021d2e6@nixpkgs.nixlore.dev>
+References: <256601@nixpkgs.nixlore.dev> <256601.patch.eaf95021d2e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256647#issuecomment-1731239273
-X-GitHub-Login: running-grass
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256601#discussion_r1334240479
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 256647` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/vpp.nix b/nixos/modules/services/networking/vpp.nix
+> @@ -0,0 +1,658 @@
+> [...]
+> +  unixSectionConf = with cfg.unix;
+> +    optionalString interactive ''
+> +      interactive
+> +    '' + optionalString nodaemon ''
+> +      nodaemon
+> +    '' + optionalString (log != null) ''
+> +      log ${log}
+> +    '' + optionalString interactive ''
 
-  1 package built:
-
-- anytype
+Your file is so huge Github refuses to show it.
+Use  structured settings instead.
