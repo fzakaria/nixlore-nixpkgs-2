@@ -1,15 +1,19 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xwayland: 23.2.0 -> 23.2.1
-Date: Fri, 22 Sep 2023 11:23:34 +0000
-Message-ID: <256572.r1639761966@nixpkgs.nixlore.dev>
-In-Reply-To: <256572@nixpkgs.nixlore.dev>
-References: <256572@nixpkgs.nixlore.dev>
+Date: Fri, 22 Sep 2023 11:24:02 +0000
+Message-ID: <256572.rc1334252943@nixpkgs.nixlore.dev>
+In-Reply-To: <256572.patch.5f93ede9243e@nixpkgs.nixlore.dev>
+References: <256572@nixpkgs.nixlore.dev> <256572.patch.5f93ede9243e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256572#pullrequestreview-1639761966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256572#discussion_r1334252943
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/servers/x11/xorg/xwayland.nix b/pkgs/servers/x11/xorg/xwayland.nix
+> @@ -104,6 +105,12 @@ stdenv.mkDerivation rec {
+>      (lib.mesonBool "libunwind" (libunwind != null))
+
+Dreaded nulls should be removed.
