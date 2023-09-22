@@ -1,27 +1,30 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] add boot.initrd.unl0kr
-Date: Tue, 19 Sep 2023 00:53:15 +0000
-Message-ID: <218441.rc1329427697@nixpkgs.nixlore.dev>
-In-Reply-To: <218441.patch.69e24a579c9a@nixpkgs.nixlore.dev>
-References: <218441@nixpkgs.nixlore.dev> <218441.patch.69e24a579c9a@nixpkgs.nixlore.dev>
+Date: Fri, 22 Sep 2023 22:40:07 +0000
+Message-ID: <218441.rc1334865589@nixpkgs.nixlore.dev>
+In-Reply-To: <218441@nixpkgs.nixlore.dev>
+References: <218441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218441#discussion_r1329427697
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218441#discussion_r1334865589
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/unl0kr.nix b/nixos/modules/system/boot/unl0kr.nix
-> @@ -0,0 +1,93 @@
+> diff --git a/pkgs/tools/misc/unl0kr/default.nix b/pkgs/tools/misc/unl0kr/default.nix
+> @@ -0,0 +1,57 @@
 > [...]
-> +
-> +      paths = {
-> +        unl0kr-ask-password = {
-> +          description = "Forward Password Requests to unl0kr";
-> +          conflicts = [
-> +            "shutdown.target"
-> +            "emergency.service"
-> +          ];
+> +, libxkbcommon
+> +, meson
+> +, ninja
+> +, pkg-config
+> +, scdoc
+> +, SDL2
+> +, SDL2_ttf
+> +}:
 
-Probably also `initrd-switch-root.target`.
+```suggestion
+}:
+
+```
