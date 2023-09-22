@@ -1,19 +1,23 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avalanchego: 1.10.9 -> 1.10.10
-Date: Fri, 22 Sep 2023 13:10:39 +0000
-Message-ID: <256679.r1639927067@nixpkgs.nixlore.dev>
-In-Reply-To: <256679@nixpkgs.nixlore.dev>
-References: <256679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux: more update-script cleanups
+Date: Fri, 22 Sep 2023 13:13:03 +0000
+Message-ID: <256670.rc1334363771@nixpkgs.nixlore.dev>
+In-Reply-To: <256670.rc1334262528@nixpkgs.nixlore.dev>
+References: <256670@nixpkgs.nixlore.dev> <256670.rc1334262528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256679#pullrequestreview-1639927067
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256670#discussion_r1334363771
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/kernel/update-mainline.py b/pkgs/os-specific/linux/kernel/update-mainline.py
+> @@ -91,7 +91,7 @@ def main():
+>  
+>          print(message)
+>  
+> -        all_kernels[branch] = {"version": kernel.version, "hash": get_hash(kernel.link)}
+> +        all_kernels[branch] = {"version": kernel.version, "hash": "sha256:" + get_hash(kernel.link)}
 
-LGTM
-
-Reviewed-by: qjoly <qjoly@users.noreply.github.com>
+I don't really want to shell out to another command just for this...
