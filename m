@@ -1,51 +1,27 @@
-From: "figsoda" <figsoda@pm.me>
+From: "bct" <bct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ruff-lsp: fix build on darwin
-Date: Fri, 22 Sep 2023 18:28:47 +0000
-Message-ID: <256742.patch.2814ef8ffdd0@nixpkgs.nixlore.dev>
-In-Reply-To: <256742@nixpkgs.nixlore.dev>
-References: <256742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coredns: add support for plugins
+Date: Fri, 22 Sep 2023 18:29:27 +0000
+Message-ID: <256710.rc1334704613@nixpkgs.nixlore.dev>
+In-Reply-To: <256710.rc1334688215@nixpkgs.nixlore.dev>
+References: <256710@nixpkgs.nixlore.dev> <256710.rc1334688215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256742/commits/2814ef8ffdd059e419ff361e411626cc5eff6477
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256710#discussion_r1334704613
+X-GitHub-Login: bct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/language-servers/ruff-lsp/default.nix   | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -306,6 +306,21 @@ The module update takes care of the new config syntax and the data itself (user
+> [...]
+> +      {name = "fanout"; repo = "github.com/networkservicemesh/fanout"; version = "v1.9.1";}
+> +    ];
+> +    vendorHash = "<sha256 hash>";
+> +  };
+> +};
+> +```
+> +To get the necessary sha256 hash, set `vendorHash = "";`. The build will fail and produce your sha256 hash in the error message. You should copy that hash and use it for your `vendorHash`.
+> +Please note! If you use this feature, you will not receive updates to CoreDNS when you upgrade your system. To update CoreDNS, you'll have to update `vendorHash`; for that, set `vendorHash = "";` again and follow the steps above.
 
-diff --git a/pkgs/development/tools/language-servers/ruff-lsp/default.nix b/pkgs/development/tools/language-servers/ruff-lsp/default.nix
-index abd9bbb52c97..0ad76efa9b3e 100644
---- a/pkgs/development/tools/language-servers/ruff-lsp/default.nix
-+++ b/pkgs/development/tools/language-servers/ruff-lsp/default.nix
-@@ -3,6 +3,7 @@
- , pythonOlder
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , ruff
- , pygls
- , lsprotocol
-@@ -26,6 +27,20 @@ buildPythonPackage rec {
-     hash = "sha256-hbnSx59uSzXHeAhZPZnCzxl+mCZIdr29uUPfQCsm/Ww=";
-   };
- 
-+  patches = [
-+    # update tests to fix compatibility with ruff 0.0.291
-+    # https://github.com/astral-sh/ruff-lsp/pull/250
-+    (fetchpatch {
-+      name = "bump-ruff-version.patch";
-+      url = "https://github.com/astral-sh/ruff-lsp/commit/35691407c4f489416a46fd2e88ef037b1204feb7.patch";
-+      hash = "sha256-D6k2BWDUqN4GBhjspRwg84Idr7fvKMbmAAkG3I1YOH4=";
-+      excludes = [
-+        "requirements.txt"
-+        "requirements-dev.txt"
-+      ];
-+    })
-+  ];
-+
-   postPatch = ''
-     # ruff binary added to PATH in wrapper so it's not needed
-     sed -i '/"ruff>=/d' pyproject.toml
+Yeah, this section was a little too detailed and repetitive IMO. I've streamlined it.
