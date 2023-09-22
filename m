@@ -1,58 +1,66 @@
-From: "toastal" <toastal@posteo.net>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prosody: use default network, remove libevent, config deprecated
+Subject: kbd: add simple tests for binaries
 Date: Fri, 22 Sep 2023 18:13:50 +0000
-Message-ID: <256738.patch.ccb0f8712921@nixpkgs.nixlore.dev>
-In-Reply-To: <256738@nixpkgs.nixlore.dev>
-References: <256738@nixpkgs.nixlore.dev>
+Message-ID: <256739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256738/commits/ccb0f8712921956eb8345dc0d20a694c0bd4cff4
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256739
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`use_libevent` config option has been deprecated as there are 3
-networking back-ends (see: https://prosody.im/doc/network_backend). It
-is probably unwise to stray from the defaults (epoll).
+## Issue description
 
-Review instructed to flat-out remove it versus previously making it opt-in.
+When reviewing PRs to update kbd, i have to run binaries manually to see if they start. We should automate that!
+
+As first step we can check `--version` on all in `/bin`. Not sure how basic functionality should be tested. There are already NixOS tests.
+
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-256569-1]$ ll /nix/store/mbcdwg8fm1plc2jggl8r4a9kybcdgln3-kbd-2.6.3/bin/
+total 724
+-r-xr-xr-x 1 root root 17104 Jan  1  1970 chvt
+-r-xr-xr-x 1 root root 21992 Jan  1  1970 clrunimap
+-r-xr-xr-x 1 root root 16832 Jan  1  1970 deallocvt
+-r-xr-xr-x 1 root root 17816 Jan  1  1970 dumpkeys
+-r-xr-xr-x 1 root root 16784 Jan  1  1970 fgconsole
+-r-xr-xr-x 1 root root 16784 Jan  1  1970 getkeycodes
+-r-xr-xr-x 1 root root 22384 Jan  1  1970 getunimap
+-r-xr-xr-x 1 root root 16960 Jan  1  1970 kbdinfo
+-r-xr-xr-x 1 root root 17120 Jan  1  1970 kbd_mode
+-r-xr-xr-x 1 root root 17184 Jan  1  1970 kbdrate
+-r-xr-xr-x 1 root root 26264 Jan  1  1970 loadkeys
+-r-xr-xr-x 1 root root 40240 Jan  1  1970 loadunimap
+-r-xr-xr-x 1 root root 31112 Jan  1  1970 mapscrn
+-r-xr-xr-x 1 root root 26728 Jan  1  1970 openvt
+-r-xr-xr-x 1 root root 15776 Jan  1  1970 outpsfheader
+lrwxrwxrwx 1 root root     9 Jan  1  1970 psfaddtable -> psfxtable
+lrwxrwxrwx 1 root root     9 Jan  1  1970 psfgettable -> psfxtable
+lrwxrwxrwx 1 root root     9 Jan  1  1970 psfstriptable -> psfxtable
+-r-xr-xr-x 1 root root 31024 Jan  1  1970 psfxtable
+-r-xr-xr-x 1 root root 21400 Jan  1  1970 resizecons
+-r-xr-xr-x 1 root root 16624 Jan  1  1970 screendump
+-r-xr-xr-x 1 root root 53760 Jan  1  1970 setfont
+-r-xr-xr-x 1 root root 16864 Jan  1  1970 setkeycodes
+-r-xr-xr-x 1 root root 16680 Jan  1  1970 setleds
+-r-xr-xr-x 1 root root 16648 Jan  1  1970 setlogcons
+-r-xr-xr-x 1 root root 17040 Jan  1  1970 setmetamode
+-r-xr-xr-x 1 root root 16608 Jan  1  1970 setpalette
+-r-xr-xr-x 1 root root 16608 Jan  1  1970 setvesablank
+-r-xr-xr-x 1 root root 17216 Jan  1  1970 setvtrgb
+-r-xr-xr-x 1 root root 26888 Jan  1  1970 showconsolefont
+-r-xr-xr-x 1 root root 21432 Jan  1  1970 showkey
+-r-xr-xr-x 1 root root 16456 Jan  1  1970 spawn_console
+-r-xr-xr-x 1 root root 16456 Jan  1  1970 spawn_login
+-r-xr-xr-x 1 root root  2544 Jan  1  1970 unicode_start
+-r-xr-xr-x 1 root root   470 Jan  1  1970 unicode_stop
+```
+
+Reference:
+
+https://kbd-project.org/docs/howto-linux-keyboard-and-console/kbd.html
+https://kbd-project.org/docs/howto-linux-keyboard-and-console/kbd-1.html
+https://kbd-project.org/manpages/index.html
+
 ---
- nixos/modules/services/networking/prosody.nix | 3 ---
- pkgs/servers/xmpp/prosody/default.nix         | 2 --
- 2 files changed, 5 deletions(-)
-
-diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
-index 0066c77438f4..038d574bd878 100644
---- a/nixos/modules/services/networking/prosody.nix
-+++ b/nixos/modules/services/networking/prosody.nix
-@@ -779,9 +779,6 @@ in
- 
-       admins = ${toLua cfg.admins}
- 
--      -- we already build with libevent, so we can just enable it for a more performant server
--      use_libevent = true
--
-       modules_enabled = {
- 
-         ${ lib.concatStringsSep "\n  " (lib.mapAttrsToList
-diff --git a/pkgs/servers/xmpp/prosody/default.nix b/pkgs/servers/xmpp/prosody/default.nix
-index 64ac2e8699ad..0ea58951adba 100644
---- a/pkgs/servers/xmpp/prosody/default.nix
-+++ b/pkgs/servers/xmpp/prosody/default.nix
-@@ -2,7 +2,6 @@
- , icu
- , lua
- , nixosTests
--, withLibevent ? true
- , withDBI ? true
- # use withExtraLibs to add additional dependencies of community modules
- , withExtraLibs ? [ ]
-@@ -16,7 +15,6 @@ let
-   luaEnv = lua.withPackages(p: with p; [
-       luasocket luasec luaexpat luafilesystem luabitop luadbi-sqlite3 luaunbound
-     ]
--    ++ lib.optional withLibevent p.luaevent
-     ++ lib.optional withDBI p.luadbi
-     ++ withExtraLuaPackages p
-   );
+GitHub: https://github.com/NixOS/nixpkgs/issues/256739
