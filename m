@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] engage: 0.1.2 -> 0.1.3
-Date: Thu, 21 Sep 2023 22:45:35 +0000
-Message-ID: <254460.c1730445037@nixpkgs.nixlore.dev>
-In-Reply-To: <254460@nixpkgs.nixlore.dev>
-References: <254460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocenaudio: 3.12.6 -> 3.12.7
+Date: Fri, 22 Sep 2023 09:12:54 +0000
+Message-ID: <254514.merged.1695373974@nixpkgs.nixlore.dev>
+In-Reply-To: <254514@nixpkgs.nixlore.dev>
+References: <254514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254460#issuecomment-1730445037
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254514
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge conflict is unfortunate, the `encpipe` package in `all-packages.nix` right above `engage` doesn't exist in 23.05, so the diff isn't clean :sweat_smile:
+Merged into master as ff9e91cb79ed7f54e1fd98a747493a3986465799.
