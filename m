@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.3.34 -> 6.3.35
-Date: Fri, 22 Sep 2023 12:18:44 +0000
-Message-ID: <256633.merged.1695385124@nixpkgs.nixlore.dev>
-In-Reply-To: <256633@nixpkgs.nixlore.dev>
-References: <256633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.nvim-navbuddy: add dependencies
+Date: Fri, 22 Sep 2023 12:19:50 +0000
+Message-ID: <256584.merged.1695385190@nixpkgs.nixlore.dev>
+In-Reply-To: <256584@nixpkgs.nixlore.dev>
+References: <256584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256633
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256584
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f605ed6971580900628026d22e6c0f82b18c2f5.
+Merged into master as 78c95f38a179e85516d319f6bc34e057c2ff4a5f.
