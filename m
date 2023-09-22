@@ -1,19 +1,57 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "ramirez7" <ramirez7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ml-dtypes: 0.3.0 -> 0.3.1
-Date: Fri, 22 Sep 2023 21:35:07 +0000
-Message-ID: <256768.r1640666772@nixpkgs.nixlore.dev>
-In-Reply-To: <256768@nixpkgs.nixlore.dev>
-References: <256768@nixpkgs.nixlore.dev>
+Subject: callCabal2nix filters too much (Doesn't play nice with hpack yaml includes or local subpaths)
+Date: Fri, 22 Sep 2023 21:35:38 +0000
+Message-ID: <256769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256768#pullrequestreview-1640666772
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256769
+X-GitHub-Login: ramirez7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
 
-diff lgtm happy to merge once nixpkgs-review comes back clean
+If you use `callCabal2nix` on a local `hpack` project that has includes, it will fail with an error like this:
+```
+       > *** found package.yaml. Using hpack...
+       > *** hpack error: "/nix/store/8s2dikr76alrpzxk707ffyjixwvm6ikj-source/package.yaml: Yaml file not found: /nix/store/8s2dikr76alrpzxk707ffyjixwvm6ikj-source/hpack-common/defaults.yaml". Exiting.
+```
+[The issue is this source filtering.](https://github.com/NixOS/nixpkgs/blob/9495d7a46325d77dea9e750aa0d5f921ab3d5090/pkgs/development/haskell-modules/make-package-set.nix#L212-L214)
 
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+Also, if you try to pass `--subpath`, it will fail similarly - the subpath will be missing!
+
+This only applies to local sources. If they are fetched, they're in the Nix store and `callCabal2nix` does not try to filter them.
+
+### Steps To Reproduce
+
+- Create initial haskell project with a `package.yaml`
+- Create another yaml file in a subdirectory
+- `include` that yaml file (say, `<<: !include hpack-common/defaults.yaml`)
+- Try to pop a `nix-shell`. `callCabal2nix` will fail.
+
+### Expected behavior
+
+I expect there to be some way for me to tell `callCabal2nix` when additional sources are needed to generate the cabal file that `cabal2nix` will run on.
+
+Adding `additionalFilters` to `extraCabal2nixOptions` would work. Then we could `||` those with this existing one.
+
+**If nobody objects, I will send a PR this weekend/next week with a fix.**
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/256769
