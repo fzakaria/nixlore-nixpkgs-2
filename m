@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bitwarden: 2023.8.3 -> 2023.9.0
-Date: Fri, 22 Sep 2023 09:42:35 +0000
-Message-ID: <256420.rc1334151855@nixpkgs.nixlore.dev>
-In-Reply-To: <256420.rc1333645226@nixpkgs.nixlore.dev>
-References: <256420@nixpkgs.nixlore.dev> <256420.rc1333645226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types.stringLike: init
+Date: Fri, 22 Sep 2023 10:11:44 +0000
+Message-ID: <256353.c1731165865@nixpkgs.nixlore.dev>
+In-Reply-To: <256353@nixpkgs.nixlore.dev>
+References: <256353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256420#discussion_r1334151855
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256353#issuecomment-1731165865
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
-> @@ -128,6 +89,41 @@ buildNpmPackage' {
-> [...]
-> +    runHook postCheck
-> +  '';
-> +
-> +  desktopItem = makeDesktopItem {
-> +    name = "bitwarden";
-> +    exec = "bitwarden %U";
-> +    inherit icon;
-> +    comment = meta.description;
+-1 on "runtime" because it not defined in a purely Nix context, and even in a Nixpkgs context, a `dev` output would not be runtime (I guess), but I see no reason to distinguish it from other store paths. I don't see how that would be a useful distinction.
 
-Sure but that doesn't fix the problem 😅 If I am opening now a PR than either of us hits a merge conflict and I also want to avoid that.
+`stringLike` seems like a good alternative for types like `oneOf [str pathInStore package]`. Indeed that's quite broad, but that's often what we need in awkwardly generic places like environment variable values.
+
+I don't believe having `stringLike` would be bad. If we have related alternatives, we can add them in follow-up PRs and document how they relate.
