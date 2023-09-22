@@ -1,23 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: allow udev-trigger to run on lxd containers with nesting
-Date: Fri, 22 Sep 2023 16:58:24 +0000
-Message-ID: <255116.rc1334627331@nixpkgs.nixlore.dev>
-In-Reply-To: <255116.rc1334546479@nixpkgs.nixlore.dev>
-References: <255116@nixpkgs.nixlore.dev> <255116.rc1334546479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xgboost: 1.7.6 -> 2.0.0
+Date: Fri, 22 Sep 2023 19:46:23 +0000
+Message-ID: <255061.c1731957488@nixpkgs.nixlore.dev>
+In-Reply-To: <255061@nixpkgs.nixlore.dev>
+References: <255061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255116#discussion_r1334627331
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255061#issuecomment-1731957488
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -52,7 +52,7 @@ let
->        "systemd-udevd-kernel.socket"
->        "systemd-udevd.service"
->        "systemd-udev-settle.service"
-> -      ] ++ (optional (!config.boot.isContainer) "systemd-udev-trigger.service") ++ [
-> +      ] ++ (optional (!config.boot.isContainer || config.virtualisation.lxc.nestedContainer) "systemd-udev-trigger.service") ++ [
-
-I'll have to test this. I never use privileged containers.
+@Mindavi - would you be able to merge? Thank you!
