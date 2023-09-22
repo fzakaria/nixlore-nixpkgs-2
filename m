@@ -1,37 +1,55 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Ashvith10" <Ashvith10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tg v0.19 unable to run
-Date: Fri, 22 Sep 2023 15:35:16 +0000
-Message-ID: <256704.c1731626031@nixpkgs.nixlore.dev>
-In-Reply-To: <256704@nixpkgs.nixlore.dev>
-References: <256704@nixpkgs.nixlore.dev>
+Subject: Touchpad stops working after sleep in gnome-shell `44.4` (possibly in higher versions as well)
+Date: Fri, 22 Sep 2023 15:36:49 +0000
+Message-ID: <256715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256704#issuecomment-1731626031
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256715
+X-GitHub-Login: Ashvith10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is an extract from my configuration:
-```nix
-  nixpkgs.overlays = [
-    (self: super: {
-      tdlib = super.tdlib.overrideAttrs (old: {
-        version = "1.8.4";
-        src = super.fetchFromGitHub {
-          owner = "tdlib";
-          repo = "td";
-          rev = "7eabd8ca60de025e45e99d4e5edd39f4ebd9467e";
-          hash = "sha256-pVHaqG27KD+T+mBi7U+9dN2LzBxWZ5V2OUJK+FYEGrI=";
-        };
-      });
-    })
-  ];
-  home.packages = with pkgs; [
-    tg
-  ];
-  home.file."${config.xdg.configHome}/tg/conf.py".text = ''
-    PHONE = "+123456789"
-  '';
+### Describe the bug
+After updating to version 44.4 of the GNOME Shell, I've noticed that the touch pad stops working after the laptop is put to sleep.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Boot to OS
+2. Let it sleep for a while
+3. Touch pad does not work, unless the toggle is disabled and then re-enabled from the gnome-settings app under the "Mouse and touch-pad" section
+
+### Expected behavior
+Touchpad should not stop working, even after sleep.
+
+### Screenshots
+\-
+
+### Additional context
+I have requested to update gnome-shell to 44.4 in #253301
+
+### Notify maintainers
+
+@jtojnar
+@bobby285271
+@hedning
+@dasj19
+@maxeaubrey
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.53, NixOS, 23.11 (Tapir), 23.11pre526521.970a59bd19ef`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(ashvith): `""`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
-It works for me on darwin x86_64. See https://github.com/paul-nameless/tg/issues/284#issuecomment-1326221808
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/256715
