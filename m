@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Pam
-Date: Thu, 21 Sep 2023 08:04:04 +0000
-Message-ID: <147565.c1729059472@nixpkgs.nixlore.dev>
-In-Reply-To: <147565@nixpkgs.nixlore.dev>
-References: <147565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchpatch: enable support for hash, sha512
+Date: Fri, 22 Sep 2023 04:21:56 +0000
+Message-ID: <147572.c1730781488@nixpkgs.nixlore.dev>
+In-Reply-To: <147572@nixpkgs.nixlore.dev>
+References: <147572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147565#issuecomment-1729059472
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147572#issuecomment-1730781488
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/what-do-you-want-from-pam-security-pam-in-nixos/33265/2
+Not needed anymore
