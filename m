@@ -1,19 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "sshilovsky" <sshilovsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types.stringLike: init
-Date: Fri, 22 Sep 2023 10:11:44 +0000
-Message-ID: <256353.c1731165865@nixpkgs.nixlore.dev>
-In-Reply-To: <256353@nixpkgs.nixlore.dev>
-References: <256353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curlftpfs: apply SUSE patches
+Date: Fri, 22 Sep 2023 10:11:47 +0000
+Message-ID: <256554.rc1334181984@nixpkgs.nixlore.dev>
+In-Reply-To: <256554.rc1333637136@nixpkgs.nixlore.dev>
+References: <256554@nixpkgs.nixlore.dev> <256554.rc1333637136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256353#issuecomment-1731165865
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256554#discussion_r1334181984
+X-GitHub-Login: sshilovsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--1 on "runtime" because it not defined in a purely Nix context, and even in a Nixpkgs context, a `dev` output would not be runtime (I guess), but I see no reason to distinguish it from other store paths. I don't see how that would be a useful distinction.
+> diff --git a/pkgs/tools/filesystems/curlftpfs/default.nix b/pkgs/tools/filesystems/curlftpfs/default.nix
+> @@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
+>      # it is known to cause problems. Search online for "rpl_malloc" and
+>      # "rpl_realloc" to find out more.
+>      ./fix-rpl_malloc.patch
+> +    ./suse-bug-580609.patch
 
-`stringLike` seems like a good alternative for types like `oneOf [str pathInStore package]`. Indeed that's quite broad, but that's often what we need in awkwardly generic places like environment variable values.
+I've unpacked them from here: http://download.opensuse.org/update/13.2/src/curlftpfs-0.9.2-61.3.1.src.rpm
 
-I don't believe having `stringLike` would be bad. If we have related alternatives, we can add them in follow-up PRs and document how they relate.
+They use different patch format though (`.orig` instead of `a/` and `b/`) and the patches are very small, so I'm not sure if it's justified.
