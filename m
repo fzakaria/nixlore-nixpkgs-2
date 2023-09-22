@@ -1,27 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] `lib.lists.foldl'`: Make stricter, tests and docs
-Date: Fri, 22 Sep 2023 08:49:50 +0000
-Message-ID: <256544.rc1334090166@nixpkgs.nixlore.dev>
-In-Reply-To: <256544.patch.dd72ff27f783@nixpkgs.nixlore.dev>
-References: <256544@nixpkgs.nixlore.dev> <256544.patch.dd72ff27f783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardour: 7.4 -> 7.5
+Date: Fri, 22 Sep 2023 08:51:10 +0000
+Message-ID: <256459.r1639466581@nixpkgs.nixlore.dev>
+In-Reply-To: <256459@nixpkgs.nixlore.dev>
+References: <256459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256544#discussion_r1334090166
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256459#pullrequestreview-1639466581
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-> @@ -505,6 +505,38 @@ runTests {
-> [...]
-> +
-> +  # Make sure we don't get a stack overflow for large lists
-> +  # This number of elements would notably cause a stack overflow if it was implemented without the `foldl'` builtin
-> +  testFoldl'Large = {
-> +    expr = foldl' (acc: el: acc + el) 0 (range 0 100000);
-> +    expected = 5000050000;
-> +  };
-> +
+Approved.
 
-Appreciating the large triangle.
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
