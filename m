@@ -1,42 +1,35 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] doc/go: add section about cross-compilation
-Date: Fri, 22 Sep 2023 20:44:02 +0000
-Message-ID: <256761.patch.08ddae359c43@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] rl-2311: add note about goPlatfrom
+Date: Fri, 22 Sep 2023 20:44:03 +0000
+Message-ID: <256761.patch.d23a2431c75d@nixpkgs.nixlore.dev>
 In-Reply-To: <256761@nixpkgs.nixlore.dev>
 References: <256761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256761/commits/08ddae359c43495a5e8365507e9c36e0e4d1cd5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256761/commits/d23a2431c75d95458d5eae3bf784376058cd0c2d
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/go.section.md | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ nixos/doc/manual/release-notes/rl-2311.section.md | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
-index 7fd38a7d21c5..80168a5499c3 100644
---- a/doc/languages-frameworks/go.section.md
-+++ b/doc/languages-frameworks/go.section.md
-@@ -164,3 +164,19 @@ Specified as a string or list of strings. Limits the builder from building child
- ### `excludedPackages` {#var-go-excludedPackages}
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index baf3b4d90220..4fbec6412b82 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -324,6 +324,12 @@ The module update takes care of the new config syntax and the data itself (user
+   };
+   ```
  
- Specified as a string or list of strings. Causes the builder to skip building child packages that match any of the provided values. If `excludedPackages` is not specified, all child packages will be built.
++- `GOOS`, `GOARCH` and other system-specific attributes exposed from `go`
++  package are considered to be an implementation detail and should not be used.
++  Packages using them should use `goPlatform.{build,host,target}.env` attribute
++  set that contains environment variables to build Go programs for
++  `stdenv.{build,host,target}Platform` respectively.
 +
-+## Cross compilation {#ssec-go-cross-compilation}
-+
-+By default, Go packages are compiled for the host platform, just like any other
-+package is. That is, `GOOS`, `GOARCH` and other environment variables passed to
-+Go toolchain are computed from `stdenv.hostPlatform`. It is possible to
-+customize them, for example, to fine-tune architecture-specific environment
-+variables:
-+
-+```nix
-+import <nixpkgs> {
-+  crossSystem = (import <nixpkgs/lib>).systems.examples.gnu32 // {
-+    goPlatform.GO386 = "softfloat";
-+  };
-+}
-+```
+ - The `qemu-vm.nix` module by default now identifies block devices via
+   persistent names available in `/dev/disk/by-*`. Because the rootDevice is
+   identfied by its filesystem label, it needs to be formatted before the VM is
