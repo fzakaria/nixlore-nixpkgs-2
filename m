@@ -1,56 +1,27 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lib/make-squashfs.nix: allow disabling compression
-Date: Fri, 22 Sep 2023 14:55:48 +0000
-Message-ID: <256709.patch.5a718794d0f5@nixpkgs.nixlore.dev>
-In-Reply-To: <256709@nixpkgs.nixlore.dev>
-References: <256709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytui-music: init at 2.0.0-rc1
+Date: Fri, 22 Sep 2023 14:55:58 +0000
+Message-ID: <256702.rc1334494360@nixpkgs.nixlore.dev>
+In-Reply-To: <256702.rc1334466640@nixpkgs.nixlore.dev>
+References: <256702@nixpkgs.nixlore.dev> <256702.rc1334466640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256709/commits/5a718794d0f559963fd5a21e18896a66c5232645
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256702#discussion_r1334494360
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/lib/make-squashfs.nix                  | 3 ++-
- nixos/modules/installer/cd-dvd/iso-image.nix | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/yt/ytui-music/package.nix b/pkgs/by-name/yt/ytui-music/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    youtube-dl
+> +  ] ++ lib.optionals stdenv.isDarwin [
+> +    darwin.apple_sdk.frameworks.CoreFoundation
+> +    darwin.apple_sdk.frameworks.Security
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Youtube client in terminal for music ( lightweight youtube client";
 
-diff --git a/nixos/lib/make-squashfs.nix b/nixos/lib/make-squashfs.nix
-index 4b6b56739948..f28e2c671580 100644
---- a/nixos/lib/make-squashfs.nix
-+++ b/nixos/lib/make-squashfs.nix
-@@ -14,6 +14,7 @@
- 
- let
-   pseudoFilesArgs = lib.concatMapStrings (f: ''-p "${f}" '') pseudoFiles;
-+  compFlag = if comp == null then "-no-compression" else "-comp ${comp}";
- in
- stdenv.mkDerivation {
-   name = "${fileName}.img";
-@@ -39,7 +40,7 @@ stdenv.mkDerivation {
- 
-       # Generate the squashfs image.
-       mksquashfs nix-path-registration $(cat $closureInfo/store-paths) $out ${pseudoFilesArgs} \
--        -no-hardlinks ${lib.optionalString noStrip "-no-strip"} -keep-as-directory -all-root -b 1048576 -comp ${comp} \
-+        -no-hardlinks ${lib.optionalString noStrip "-no-strip"} -keep-as-directory -all-root -b 1048576 ${compFlag} \
-         -processors $NIX_BUILD_CORES
-     '';
- }
-diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-index 0b5135c088ea..6adb94e09aff 100644
---- a/nixos/modules/installer/cd-dvd/iso-image.nix
-+++ b/nixos/modules/installer/cd-dvd/iso-image.nix
-@@ -512,9 +512,10 @@ in
-                 + lib.optionalString isAarch "-Xbcj arm"
-                 + lib.optionalString (isPower && is32bit && isBigEndian) "-Xbcj powerpc"
-                 + lib.optionalString (isSparc) "-Xbcj sparc";
--      type = lib.types.str;
-+      type = lib.types.nullOr lib.types.str;
-       description = lib.mdDoc ''
-         Compression settings to use for the squashfs nix store.
-+        `null` disables compression.
-       '';
-       example = "zstd -Xcompression-level 6";
-     };
+fixed in https://github.com/NixOS/nixpkgs/pull/256702/commits/66733f9113ecfd9f63910008c2056bd3767d3676
