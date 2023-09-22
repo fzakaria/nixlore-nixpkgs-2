@@ -1,15 +1,17 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifont: 15.0.04 -> 15.1.01
-Date: Fri, 22 Sep 2023 21:17:08 +0000
-Message-ID: <256735.merged.1695417428@nixpkgs.nixlore.dev>
-In-Reply-To: <256735@nixpkgs.nixlore.dev>
-References: <256735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-synapse: wait for network-online.target
+Date: Fri, 22 Sep 2023 21:22:26 +0000
+Message-ID: <256762.r1640656746@nixpkgs.nixlore.dev>
+In-Reply-To: <256762@nixpkgs.nixlore.dev>
+References: <256762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256735
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256762#pullrequestreview-1640656746
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5176fa7d0ca390e06caaf6f0145b8cfb6431d744.
+Approved.
+
+Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
