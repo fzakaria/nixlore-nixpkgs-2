@@ -1,27 +1,19 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytui-music: init at 2.0.0-rc1
-Date: Fri, 22 Sep 2023 14:55:13 +0000
-Message-ID: <256702.rc1334493468@nixpkgs.nixlore.dev>
-In-Reply-To: <256702.rc1334470269@nixpkgs.nixlore.dev>
-References: <256702@nixpkgs.nixlore.dev> <256702.rc1334470269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttfb: 1.6.0 -> 1.7.0
+Date: Fri, 22 Sep 2023 14:55:18 +0000
+Message-ID: <256693.rc1334493575@nixpkgs.nixlore.dev>
+In-Reply-To: <256693.rc1334472101@nixpkgs.nixlore.dev>
+References: <256693@nixpkgs.nixlore.dev> <256693.rc1334472101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256702#discussion_r1334493468
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256693#discussion_r1334493575
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yt/ytui-music/package.nix b/pkgs/by-name/yt/ytui-music/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Youtube client in terminal for music ( lightweight youtube client";
-> +    homepage = "https://github.com/sudipghimire533/ytui-music";
-> +    license = licenses.gpl2Only;
-> +    maintainers = with maintainers; [ kashw2 ];
-> +    platforms = platforms.all;
-> +  };
+> diff --git a/iso.nix b/iso.nix
+> @@ -0,0 +1,8 @@
+> +# This module defines a small NixOS installation CD.  It does not
 
-fixed in https://github.com/NixOS/nixpkgs/pull/256702/commits/66733f9113ecfd9f63910008c2056bd3767d3676
+Ohhh... sorry. Good catch! I'm updating the PR
