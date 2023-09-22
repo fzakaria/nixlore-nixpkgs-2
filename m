@@ -1,27 +1,25 @@
-From: "bct" <bct@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coredns: add support for plugins
-Date: Fri, 22 Sep 2023 18:29:27 +0000
-Message-ID: <256710.rc1334704613@nixpkgs.nixlore.dev>
-In-Reply-To: <256710.rc1334688215@nixpkgs.nixlore.dev>
-References: <256710@nixpkgs.nixlore.dev> <256710.rc1334688215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/make-squashfs.nix: allow disabling compression
+Date: Fri, 22 Sep 2023 18:30:55 +0000
+Message-ID: <256709.rc1334705812@nixpkgs.nixlore.dev>
+In-Reply-To: <256709.rc1334693558@nixpkgs.nixlore.dev>
+References: <256709@nixpkgs.nixlore.dev> <256709.rc1334693558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256710#discussion_r1334704613
-X-GitHub-Login: bct
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256709#discussion_r1334705812
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-> @@ -306,6 +306,21 @@ The module update takes care of the new config syntax and the data itself (user
-> [...]
-> +      {name = "fanout"; repo = "github.com/networkservicemesh/fanout"; version = "v1.9.1";}
-> +    ];
-> +    vendorHash = "<sha256 hash>";
-> +  };
-> +};
-> +```
-> +To get the necessary sha256 hash, set `vendorHash = "";`. The build will fail and produce your sha256 hash in the error message. You should copy that hash and use it for your `vendorHash`.
-> +Please note! If you use this feature, you will not receive updates to CoreDNS when you upgrade your system. To update CoreDNS, you'll have to update `vendorHash`; for that, set `vendorHash = "";` again and follow the steps above.
+> diff --git a/nixos/lib/make-squashfs.nix b/nixos/lib/make-squashfs.nix
+> @@ -8,6 +8,9 @@
+>    comp ? "xz -Xdict-size 100%"
+>  }:
+>  
+> +let
+> +  compFlag = if comp == "none" then "-no-compression" else "-comp ${comp}";
 
-Yeah, this section was a little too detailed and repetitive IMO. I've streamlined it.
+Ah. At first I was going to protest since I'd still have to have a conditional for the flags, but I do see your point about composing the list of extra args as being more elegant/correct.
+
+I guess my only concern is breaking other uses, but maybe that can be resolved.
