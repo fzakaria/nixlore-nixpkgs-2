@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapcidr: 1.1.2 -> 1.1.9
-Date: Fri, 22 Sep 2023 06:32:56 +0000
-Message-ID: <256553.merged.1695364376@nixpkgs.nixlore.dev>
-In-Reply-To: <256553@nixpkgs.nixlore.dev>
-References: <256553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeal: 0.6.1.20230907 -> 0.7.0
+Date: Fri, 22 Sep 2023 06:47:46 +0000
+Message-ID: <256461.merged.1695365266@nixpkgs.nixlore.dev>
+In-Reply-To: <256461@nixpkgs.nixlore.dev>
+References: <256461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256553
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256461
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 392c308ad15f695e79c30d9919de078489a613f6.
+Merged into master as 108eb6599e3037bfbc66807cd94728e88b1d62c8.
