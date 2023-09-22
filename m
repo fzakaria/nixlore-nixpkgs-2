@@ -1,8 +1,8 @@
 From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Screen doesn't wake up from sleep on Plasma Wayland with Nvidia dGPU
-Date: Fri, 22 Sep 2023 02:02:54 +0000
-Message-ID: <256071.closed.1695348174@nixpkgs.nixlore.dev>
+Date: Fri, 22 Sep 2023 02:21:04 +0000
+Message-ID: <256071.closed.1695349264@nixpkgs.nixlore.dev>
 In-Reply-To: <256071@nixpkgs.nixlore.dev>
 References: <256071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
