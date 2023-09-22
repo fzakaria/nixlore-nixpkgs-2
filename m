@@ -1,42 +1,80 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pesign: init at 116
-Date: Fri, 22 Sep 2023 16:13:22 +0000
-Message-ID: <256720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pesign: init at 116
+Date: Fri, 22 Sep 2023 16:13:23 +0000
+Message-ID: <256720.patch.486749fd7851@nixpkgs.nixlore.dev>
+In-Reply-To: <256720@nixpkgs.nixlore.dev>
+References: <256720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256720/commits/486749fd7851f503a22dd7a3dd5c0d9eecbb32e0
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/rhboot/pesign
 
 Linux tooling for signing PE-COFF binaries
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256720
-base-commit: f451cd3b5dac4597f25daf0dd70beb2edb93d037
+ pkgs/by-name/pe/pesign/package.nix | 52 ++++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/pe/pesign/package.nix
+
+diff --git a/pkgs/by-name/pe/pesign/package.nix b/pkgs/by-name/pe/pesign/package.nix
+new file mode 100644
+index 000000000000..b39db9cd430b
+--- /dev/null
++++ b/pkgs/by-name/pe/pesign/package.nix
+@@ -0,0 +1,52 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, pkg-config
++, nss
++, efivar
++, util-linux
++, popt
++, nspr
++, mandoc
++}:
++
++stdenv.mkDerivation rec {
++  pname = "pesign";
++  version = "116";
++
++  src = fetchFromGitHub {
++    owner = "rhboot";
++    repo = "pesign";
++    rev = version;
++    hash = "sha256-cuOSD/ZHkilgguDFJviIZCG8kceRWw2JgssQuWN02Do=";
++  };
++
++  # nss-util is missing because it is already contained in nss
++  # Red Hat seems to be shipping a separate nss-util:
++  # https://centos.pkgs.org/7/centos-x86_64/nss-util-devel-3.44.0-4.el7_7.x86_64.rpm.html
++  # containing things we already have in `nss`.
++  # We can ignore all the errors pertaining to a missing
++  # nss-util.pc I suppose.
++  buildInputs = [ efivar util-linux nss popt nspr mandoc ];
++  nativeBuildInputs = [ pkg-config ];
++
++  makeFlags = [ "INSTALLROOT=$(out)" ];
++
++  postInstall = ''
++    mv $out/usr/bin $out/bin
++    mv $out/usr/share $out/share
++
++    rm -rf $out/usr
++    rm -rf $out/etc
++    rm -rf $out/run
++  '';
++
++  meta = with lib; {
++    description = "Signing tools for PE-COFF binaries. Compliant with the PE and Authenticode specifications.";
++    homepage = "https://github.com/rhboot/pesign";
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ raitobezarius ];
++    # efivar is currently Linux-only.
++    platforms = platforms.linux;
++  };
++}
