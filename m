@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ibus-engines.typing-booster-unwrapped: 2.24.0 -> 2.24.1
-Date: Fri, 22 Sep 2023 20:34:35 +0000
-Message-ID: <256758.patch.4a6fa0deaa0d@nixpkgs.nixlore.dev>
-In-Reply-To: <256758@nixpkgs.nixlore.dev>
-References: <256758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [23.05] zabbix: 6.0.14 -> 6.0.21, zabbix50: 5.0.33 -> 5.0.37, zabbix40: 4.0.44 -> 4.0.48
+Date: Fri, 22 Sep 2023 20:36:42 +0000
+Message-ID: <256759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256758/commits/4a6fa0deaa0d639bbc1719e864924478872747fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256759
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../inputmethods/ibus-engines/ibus-typing-booster/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
+https://nvd.nist.gov/vuln/detail/CVE-2023-29458
+https://nvd.nist.gov/vuln/detail/CVE-2023-29457
+https://nvd.nist.gov/vuln/detail/CVE-2023-29456
+https://nvd.nist.gov/vuln/detail/CVE-2023-29455
+https://nvd.nist.gov/vuln/detail/CVE-2023-29454
+https://nvd.nist.gov/vuln/detail/CVE-2023-29452
+https://nvd.nist.gov/vuln/detail/CVE-2023-29451
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-typing-booster/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-typing-booster/default.nix
-index 0ce6215b4964..30dcfb864ca4 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-typing-booster/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-typing-booster/default.nix
-@@ -13,13 +13,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "ibus-typing-booster";
--  version = "2.24.0";
-+  version = "2.24.1";
- 
-   src = fetchFromGitHub {
-     owner = "mike-fabian";
-     repo = "ibus-typing-booster";
-     rev = version;
--    hash = "sha256-C9RUkA/gb3jhRGfYXX6rzCnYenSkAVdNvR1+O0u9Av8=";
-+    hash = "sha256-gG2wuoJoEOsnvcPJkravpsJ746/0r9wAEo2Vft3bEoo=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config wrapGAppsHook gobject-introspection ];
+Backport of  #252963
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256759
+base-commit: 72e6219336be2c210d305712587beebcc3124f7a
