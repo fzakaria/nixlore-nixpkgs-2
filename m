@@ -1,15 +1,15 @@
-From: "LiGoldragon" <LiGoldragon@users.noreply.github.com>
+From: "bct" <bct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ACME support for systemd credentials
-Date: Tue, 05 Sep 2023 06:05:06 +0000
-Message-ID: <206020.c1705995685@nixpkgs.nixlore.dev>
-In-Reply-To: <206020@nixpkgs.nixlore.dev>
-References: <206020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Coredns add plugins
+Date: Fri, 22 Sep 2023 15:07:41 +0000
+Message-ID: <205649.c1731582010@nixpkgs.nixlore.dev>
+In-Reply-To: <205649@nixpkgs.nixlore.dev>
+References: <205649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206020#issuecomment-1705995685
-X-GitHub-Login: LiGoldragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205649#issuecomment-1731582010
+X-GitHub-Login: bct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/korfuri/agenix-systemd
+https://github.com/NixOS/nixpkgs/pull/256710 rebases this PR and adds the ability to pin a specific version of each plugin.
