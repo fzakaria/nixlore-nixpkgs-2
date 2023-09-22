@@ -1,15 +1,17 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Android Studio Beta failed to start
-Date: Fri, 22 Sep 2023 12:26:59 +0000
-Message-ID: <256681.c1731330736@nixpkgs.nixlore.dev>
-In-Reply-To: <256681@nixpkgs.nixlore.dev>
-References: <256681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildah-unwrapped: 1.31.3 -> 1.32.0
+Date: Fri, 22 Sep 2023 12:27:12 +0000
+Message-ID: <256680.r1639853373@nixpkgs.nixlore.dev>
+In-Reply-To: <256680@nixpkgs.nixlore.dev>
+References: <256680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256681#issuecomment-1731330736
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256680#pullrequestreview-1639853373
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also happened in stable
+Approved.
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
