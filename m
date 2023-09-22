@@ -1,42 +1,72 @@
-From: "yuuyins" <yuuyins@users.noreply.github.com>
+From: "Yuu Yin" <yuu@anche.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] simplex-chat-desktop: init at 5.3.1
-Date: Fri, 22 Sep 2023 03:52:00 +0000
-Message-ID: <256615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simplex-chat-desktop: init at 5.3.1
+Date: Fri, 22 Sep 2023 03:52:01 +0000
+Message-ID: <256615.patch.003a948a7194@nixpkgs.nixlore.dev>
+In-Reply-To: <256615@nixpkgs.nixlore.dev>
+References: <256615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256615/commits/003a948a7194c15d4fdbea5a568cced3074cdc1c
 X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-add simplex-chat-desktop AppImage https://github.com/simplex-chat/simplex-chat/releases/tag/v5.3.1
-
-simpex-chat-desktop.nix instead of default.nix because there are other clients like the CLI which someone might add in the future in that same directory...
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: "Emily Lange" <nix@emilylange.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256615
-base-commit: 1a7cd0756c0fbf20b60e2ef5ff490086ce36744e
+ .../si/simplex-chat-desktop/package.nix       | 46 +++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/si/simplex-chat-desktop/package.nix
+
+diff --git a/pkgs/by-name/si/simplex-chat-desktop/package.nix b/pkgs/by-name/si/simplex-chat-desktop/package.nix
+new file mode 100644
+index 000000000000..0e1d3d8abcc4
+--- /dev/null
++++ b/pkgs/by-name/si/simplex-chat-desktop/package.nix
+@@ -0,0 +1,46 @@
++{ lib
++, appimageTools
++, fetchurl
++}:
++
++let
++  pname = "simplex-chat-desktop";
++  version = "5.3.1";
++
++  src = fetchurl {
++    url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${version}/simplex-desktop-x86_64.AppImage";
++    hash = "sha256-vykdi7SXKKsjYE/yixGrKQoWuUIOAjofLUn/fsdmLMc=";
++  };
++
++  appimageContents = appimageTools.extract {
++    inherit pname version src;
++  };
++in appimageTools.wrapType2 {
++    inherit pname version src;
++
++    extraPkgs = pkgs: with pkgs; [
++      makeWrapper
++    ];
++
++    extraBwrapArgs = [
++      "--setenv _JAVA_AWT_WM_NONREPARENTING 1"
++    ];
++
++    extraInstallCommands = ''
++      mv $out/bin/${pname}-${version} $out/bin/${pname}
++
++      install --mode=444 -D ${appimageContents}/chat.simplex.app.desktop --target-directory=$out/share/applications
++      substituteInPlace $out/share/applications/chat.simplex.app.desktop \
++        --replace 'Exec=simplex' 'Exec=${pname}'
++      cp -r ${appimageContents}/usr/share/icons $out/share
++    '';
++
++  meta = with lib; {
++    description = "Desktop application for SimpleX Chat";
++    homepage = "https://simplex.chat";
++    changelog = "https://github.com/simplex-chat/simplex-chat/releases/tag/v${version}";
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ yuu ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
