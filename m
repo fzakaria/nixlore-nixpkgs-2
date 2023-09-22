@@ -1,15 +1,27 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] controku: init at 1.1.0
-Date: Fri, 22 Sep 2023 02:44:03 +0000
-Message-ID: <256009.c1730728240@nixpkgs.nixlore.dev>
-In-Reply-To: <256009@nixpkgs.nixlore.dev>
-References: <256009@nixpkgs.nixlore.dev>
+Date: Fri, 22 Sep 2023 03:16:47 +0000
+Message-ID: <256009.rc1333834228@nixpkgs.nixlore.dev>
+In-Reply-To: <256009.patch.704910aa640a@nixpkgs.nixlore.dev>
+References: <256009@nixpkgs.nixlore.dev> <256009.patch.704910aa640a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256009#issuecomment-1730728240
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256009#discussion_r1333834228
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is ready? Please let me know if I missed something.
+> diff --git a/pkgs/development/python-modules/ssdpy/default.nix b/pkgs/development/python-modules/ssdpy/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  nativeBuildInputs = [ setuptools ];
+> +
+> +  meta = with lib; {
+> +    changelog = "https://github.com/MoshiBin/ssdpy/releases/tag/${version}";
+> +    description = "A lightweight, compatible SSDP library for Python.";
+> +    homepage = "https://github.com/MoshiBin/ssdpy";
+> +    license = licenses.mit;
+> +    maintainers = [ ];
+
+You don't want to maintain this?
