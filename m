@@ -1,45 +1,52 @@
-From: "dixslyf" <dixslyf@users.noreply.github.com>
+From: "Dixon Sean Low Yan Feng" <dixonseanlow@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ddcci-driver: 0.4.3 -> 0.4.4
-Date: Fri, 22 Sep 2023 03:17:59 +0000
-Message-ID: <256611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ddcci-driver: 0.4.3 -> 0.4.4
+Date: Fri, 22 Sep 2023 03:18:00 +0000
+Message-ID: <256611.patch.e4c3cc5c17a7@nixpkgs.nixlore.dev>
+In-Reply-To: <256611@nixpkgs.nixlore.dev>
+References: <256611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256611/commits/e4c3cc5c17a714d0d343a5232190f72e51ff1710
 X-GitHub-Login: dixslyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[0.4.3..0.4.4](https://gitlab.com/ddcci-driver-linux/ddcci-driver-linux/-/compare/v0.4.3...v0.4.4?from_project_id=344504&straight=false)
-
-Patch is no longer needed as it has been merged and included in 0.4.4.
-
-Fixes #245395.
-Fixes #243506.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256611
-base-commit: 5e32d54dabd320b51549398d4843976224301c5b
+ pkgs/os-specific/linux/ddcci/default.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/ddcci/default.nix b/pkgs/os-specific/linux/ddcci/default.nix
+index f9a71fece748..ce435b3874f3 100644
+--- a/pkgs/os-specific/linux/ddcci/default.nix
++++ b/pkgs/os-specific/linux/ddcci/default.nix
+@@ -1,26 +1,17 @@
+-{ lib, stdenv, fetchFromGitLab, kernel, fetchpatch }:
++{ lib, stdenv, fetchFromGitLab, kernel }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ddcci-driver";
+-  version = "0.4.3";
++  version = "0.4.4";
+   name = "${pname}-${kernel.version}-${version}";
+ 
+   src = fetchFromGitLab {
+     owner = "${pname}-linux";
+     repo = "${pname}-linux";
+     rev = "v${version}";
+-    hash = "sha256-1Z6V/AorD4aslLKaaCZpmkD2OiQnmpu3iroOPlNPtLE=";
++    hash = "sha256-4pCfXJcteWwU6cK8OOSph4XlhKTk289QqLxsSWY7cac=";
+   };
+ 
+-  patches = [
+-    # https://gitlab.com/ddcci-driver-linux/ddcci-driver-linux/-/merge_requests/12
+-    (fetchpatch {
+-      name = "kernel-6.2-6.3.patch";
+-      url = "https://gitlab.com/ddcci-driver-linux/ddcci-driver-linux/-/commit/1ef6079679acc455f75057dd7097b5b494a241dc.patch";
+-      hash = "sha256-2C2leS20egGY3J2tq96gsUQXYw13wBJ3ZWrdIXxmEYs=";
+-    })
+-  ];
+-
+   hardeningDisable = [ "pic" ];
+ 
+   nativeBuildInputs = kernel.moduleBuildDependencies;
