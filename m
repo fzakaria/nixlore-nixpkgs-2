@@ -1,45 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] naabu: 2.1.7 -> 2.1.8
-Date: Fri, 22 Sep 2023 20:26:20 +0000
-Message-ID: <256754.patch.34a8b48ffc98@nixpkgs.nixlore.dev>
-In-Reply-To: <256754@nixpkgs.nixlore.dev>
-References: <256754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dnsx: 1.1.4 -> 1.1.5
+Date: Fri, 22 Sep 2023 20:26:30 +0000
+Message-ID: <256755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256754/commits/34a8b48ffc988ea1a57a91bf16a0d07262deaeb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256755
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/projectdiscovery/naabu/compare/refs/tags/v2.1.7...v2.1.8
+Diff: https://github.com/projectdiscovery/dnsx/compare/refs/tags/v1.1.4...v1.1.5
 
-Changelog: https://github.com/projectdiscovery/naabu/releases/tag/v2.1.8
+Changelog: https://github.com/projectdiscovery/dnsx/releases/tag/v1.1.5
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/naabu/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/security/naabu/default.nix b/pkgs/tools/security/naabu/default.nix
-index 9ff500a7fb92..8ed883b8e1b3 100644
---- a/pkgs/tools/security/naabu/default.nix
-+++ b/pkgs/tools/security/naabu/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "naabu";
--  version = "2.1.7";
-+  version = "2.1.8";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "naabu";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-x6TmV8c5p9Uuc9uJG3+FNNpdmzdzgQpsyO29dly7PuU=";
-+    hash = "sha256-/EVlg0NhWJRowHttwYq+i/3BhO5o8w74kRLWIjSI6AQ=";
-   };
- 
--  vendorHash = "sha256-9LIPRiLKszfz9Gj26G03TPHOqCXi1s3CYiaadInlD84=";
-+  vendorHash = "sha256-LoYArDsCJCDSI02nFSUVemYNeF+q5xAjV2QyWjMOXIY=";
- 
-   buildInputs = [
-     libpcap
+GitHub: https://github.com/NixOS/nixpkgs/pull/256755
+base-commit: 48b203ad2fe920868cbace5c0b8cfb2ac2bdf8c1
