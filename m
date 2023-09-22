@@ -1,19 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xwayland: 23.2.0 -> 23.2.1
-Date: Fri, 22 Sep 2023 17:11:46 +0000
-Message-ID: <256572.rc1334639218@nixpkgs.nixlore.dev>
-In-Reply-To: <256572.rc1334252943@nixpkgs.nixlore.dev>
-References: <256572@nixpkgs.nixlore.dev> <256572.rc1334252943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pijul: install shell completions
+Date: Fri, 22 Sep 2023 17:12:03 +0000
+Message-ID: <256706.c1731767139@nixpkgs.nixlore.dev>
+In-Reply-To: <256706@nixpkgs.nixlore.dev>
+References: <256706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256572#discussion_r1334639218
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256706#issuecomment-1731767139
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/x11/xorg/xwayland.nix b/pkgs/servers/x11/xorg/xwayland.nix
-> @@ -104,6 +105,12 @@ stdenv.mkDerivation rec {
->      (lib.mesonBool "libunwind" (libunwind != null))
+Result of `nixpkgs-review pr 256706` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Aha, makes sense. Added `withLibunwind` guard and used that instead.
+  1 package built:
+
+- pijul
