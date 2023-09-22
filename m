@@ -1,49 +1,43 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "Nadir Ishiguro" <nadir-yttrium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clifm: 1.13 -> 1.14.6
-Date: Fri, 22 Sep 2023 18:41:58 +0000
-Message-ID: <256744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clifm: 1.13 -> 1.14.6
+Date: Fri, 22 Sep 2023 18:41:59 +0000
+Message-ID: <256744.patch.27b1030abc34@nixpkgs.nixlore.dev>
+In-Reply-To: <256744@nixpkgs.nixlore.dev>
+References: <256744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256744/commits/27b1030abc343159283a1d7b69da59e64f8eef0d
 X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably can just replace yet unmerged pull request for version 1.14.5:
+Release 1.14.6 on GitHub: https://github.com/leo-arch/clifm/releases/tag/v1.14.6
 
-https://github.com/NixOS/nixpkgs/pull/255503
+Release 1.14.5 on GitHub: https://github.com/leo-arch/clifm/releases/tag/v1.14.5
 
-## Description of changes
-
-- Release 1.14.6 on GitHub: https://github.com/leo-arch/clifm/releases/tag/v1.14.6
-- Release 1.14.5 on GitHub: https://github.com/leo-arch/clifm/releases/tag/v1.14.5
-- Release 1.14 on GitHub: https://github.com/leo-arch/clifm/releases/tag/v1.14
-
-For package updates please link to a changelog or describe changes, this helps your fellow maintainers discover breaking updates.
-For new packages please briefly describe the package or provide a link to its homepage.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Release 1.14 on GitHub: https://github.com/leo-arch/clifm/releases/tag/v1.14
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256744
-base-commit: b1508f6cd1377714af3d7bd97cf6216f2870b53d
+ pkgs/applications/file-managers/clifm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/file-managers/clifm/default.nix b/pkgs/applications/file-managers/clifm/default.nix
+index f07309a8ad80..37369ccdb206 100644
+--- a/pkgs/applications/file-managers/clifm/default.nix
++++ b/pkgs/applications/file-managers/clifm/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "clifm";
+-  version = "1.13";
++  version = "1.14.6";
+ 
+   src = fetchFromGitHub {
+     owner = "leo-arch";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-Y9z3HT36Z1fwweOnniRgyNQX1cbrLSGGgB5UAxkq9mI=";
++    sha256 = "sha256-0EOG7BAZL3OPP2/qePNkljAa0/Qb3zwuJWz2P4l8GZc=";
+   };
+ 
+   buildInputs = [ libcap acl file readline ];
