@@ -1,41 +1,87 @@
-From: "dixslyf" <dixslyf@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddcci-driver: 0.4.3 -> 0.4.4
-Date: Fri, 22 Sep 2023 03:41:42 +0000
-Message-ID: <256611.c1730759309@nixpkgs.nixlore.dev>
-In-Reply-To: <256611@nixpkgs.nixlore.dev>
-References: <256611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] resholve: fix oildev
+Date: Fri, 22 Sep 2023 03:44:30 +0000
+Message-ID: <256612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256611#issuecomment-1730759309
-X-GitHub-Login: dixslyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256612
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->
->  1 package failed to build:
->
->
-- linuxKernel.packages.linux_lqx.ddcci-driver
->
->
+This broke (e.g. https://hydra.nixos.org/build/235955701) after the python2 update in #256132. Also including a dep removal that I inadvertently left out the last time I updated this.
 
-Failure seems unrelated?
-```
-error: builder for '/nix/store/29pc3jyh5iz7d0v6rfxp7d2xslqk1g1d-linux-config-6.5.4.drv' failed with exit code 255;
-       last 10 log lines:
-       > GOT: make: Leaving directory '/build/source'
-       > warning: unused option: CFS_BANDWIDTH
-       > error: unused option: DEFAULT_BBR2
-       > error: option not set correctly: DEFAULT_TCP_CONG (wanted 'bbr2', got 'cubic')
-       > warning: unused option: MLX5_CORE_EN
-       > warning: unused option: PSI
-       > warning: unused option: RT_GROUP_SCHED
-       > warning: unused option: SCHED_AUTOGROUP
-       > warning: unused option: SCHED_CORE
-       > error: unused option: TCP_CONG_BBR2
-       For full logs, run 'nix log /nix/store/29pc3jyh5iz7d0v6rfxp7d2xslqk1g1d-linux-config-6.5.4.drv'.
-error: 1 dependencies of derivation '/nix/store/cvp230mxw77wxjcis98y7b5jn576xgf0-linux-6.5.4.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/404ixi69nd3i8pwrl3bkbjqhav0kawk6-ddcci-driver-6.5.4-0.4.4.drv' failed to build
-```
-[`nix log /nix/store/29pc3jyh5iz7d0v6rfxp7d2xslqk1g1d-linux-config-6.5.4.drv`](https://github.com/NixOS/nixpkgs/files/12696505/29pc3jyh5iz7d0v6rfxp7d2xslqk1g1d-linux-config-6.5.4.drv.log)
+@SuperSandro2000
+
+Result of `nixpkgs-review pr 256612` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  23 packages built:
+
+- aaxtomp3
+- arch-install-scripts
+- bash-preexec
+- bashup-events32
+- bashup-events44
+- bats
+- dgoss
+- git-ftp
+- ix
+- locate-dominating-file
+- mons
+- msmtp
+- packcc
+- pdf2odt
+- pdfmm
+- resholve
+- resholve.dist
+- s0ix-selftest-tool
+- shunit2
+- wgnord
+- wsl-vpnkit
+- yadm
+- zxfer
+
+Result of `nixpkgs-review pr 256612` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages built:
+
+- aaxtomp3
+- bash-preexec
+- bashup-events32
+- bashup-events44
+- bats
+- git-ftp
+- ix
+- locate-dominating-file
+- mons
+- msmtp
+- packcc
+- pdf2odt
+- shunit2
+- yadm
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256612
+base-commit: 5e32d54dabd320b51549398d4843976224301c5b
