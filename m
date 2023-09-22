@@ -1,60 +1,27 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Trundle" <Trundle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gql: 0.6.0 -> 0.7.0
-Date: Fri, 22 Sep 2023 13:54:55 +0000
-Message-ID: <256696.patch.1b9979f676c3@nixpkgs.nixlore.dev>
-In-Reply-To: <256696@nixpkgs.nixlore.dev>
-References: <256696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumiPackages.pulumi-command: 0.7.1 -> 0.9.0
+Date: Fri, 22 Sep 2023 13:55:16 +0000
+Message-ID: <256695.c1731465515@nixpkgs.nixlore.dev>
+In-Reply-To: <256695@nixpkgs.nixlore.dev>
+References: <256695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256696/commits/1b9979f676c3e628c508ae4c4d0ee703eee0565d
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256695#issuecomment-1731465515
+X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/AmrDeveloper/GQL/compare/0.6.0...0.7.0
+Result of `nixpkgs-review pr 256695` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/AmrDeveloper/GQL/releases/tag/0.7.0
----
- pkgs/applications/version-management/gql/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+  9 packages built:
 
-diff --git a/pkgs/applications/version-management/gql/default.nix b/pkgs/applications/version-management/gql/default.nix
-index f8fd65fb8d78..8fd20cc8f9fb 100644
---- a/pkgs/applications/version-management/gql/default.nix
-+++ b/pkgs/applications/version-management/gql/default.nix
-@@ -2,29 +2,29 @@
- , rustPlatform
- , fetchFromGitHub
- , pkg-config
--, libgit2_1_6
-+, libgit2
- , zlib
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gql";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "AmrDeveloper";
-     repo = "GQL";
-     rev = version;
--    hash = "sha256-eWupAfe2lOcOp8hC4sx8Wl1jaVZT4E99I5V9YsMcDZA=";
-+    hash = "sha256-iM5a0uy+egPBMSDBo6ks8QNfRoKku2GmFpzoanSDm9M=";
-   };
- 
--  cargoHash = "sha256-O6Y+JOMpucrjvYAJZe2D97vODFXVysuiitXzMkfcSpI=";
-+  cargoHash = "sha256-bpPrnguDSj1K22vmf/hEimd4tVS6ANmTiVtdsUuN1BM=";
- 
-   nativeBuildInputs = [
-     pkg-config
-   ];
- 
-   buildInputs = [
--    libgit2_1_6
-+    libgit2
-     zlib
-   ];
- 
+- pulumiPackages.pulumi-command
+- python310Packages.pulumi-aws-native
+- python310Packages.pulumi-aws-native.dist
+- python310Packages.pulumi-azure-native
+- python310Packages.pulumi-azure-native.dist
+- python310Packages.pulumi-command
+- python310Packages.pulumi-command.dist
+- python310Packages.pulumi-random
+- python310Packages.pulumi-random.dist
