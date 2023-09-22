@@ -1,45 +1,93 @@
-From: "Trundle" <Trundle@users.noreply.github.com>
+From: =?utf-8?q?Andreas_St=C3=BChrk?= <andy@yaxi.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulumiPackages.pulumi-command: 0.7.1 -> 0.9.0
-Date: Fri, 22 Sep 2023 13:37:44 +0000
-Message-ID: <256695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulumiPackages.pulumi-command: 0.7.1 -> 0.9.0
+Date: Fri, 22 Sep 2023 13:37:45 +0000
+Message-ID: <256695.patch.e23b4dadce08@nixpkgs.nixlore.dev>
+In-Reply-To: <256695@nixpkgs.nixlore.dev>
+References: <256695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256695/commits/e23b4dadce0871375f139dff55633759c64c741d
 X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* New upstream releases
-   - [v0.9.0](https://github.com/pulumi/pulumi-command/releases/tag/v0.9.0)
-   - [v.0.8.2](https://github.com/pulumi/pulumi-command/releases/tag/v0.8.2)
-   - [v.0.8.1](https://github.com/pulumi/pulumi-command/releases/tag/v0.8.1)
-   - [v0.7.2](https://github.com/pulumi/pulumi-command/releases/tag/v0.7.2)
-* Adapted Python package(s) to SDK changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256695
-base-commit: 624cc6cae600690f5ee5b3d47087b7b492fd438e
+ pkgs/tools/admin/pulumi-packages/base.nix     | 21 ++++++++++++-------
+ .../admin/pulumi-packages/pulumi-command.nix  |  8 +++----
+ 2 files changed, 18 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/tools/admin/pulumi-packages/base.nix b/pkgs/tools/admin/pulumi-packages/base.nix
+index 001a247379bc..8327e41dcd5f 100644
+--- a/pkgs/tools/admin/pulumi-packages/base.nix
++++ b/pkgs/tools/admin/pulumi-packages/base.nix
+@@ -33,10 +33,10 @@ let
+     , version
+     , ...
+     }: python3Packages.callPackage
+-      ({ buildPythonPackage, pythonOlder, parver, pulumi, semver }:
++      ({ buildPythonPackage, pythonOlder, parver, pip, pulumi, semver, setuptools }:
+       buildPythonPackage rec {
+         inherit pname meta src version;
+-        format = "setuptools";
++        format = "pyproject";
+ 
+         disabled = pythonOlder "3.7";
+ 
+@@ -46,13 +46,20 @@ let
+           parver
+           pulumi
+           semver
++          setuptools
+         ];
+ 
+         postPatch = ''
+-          sed -i \
+-            -e 's/^VERSION = .*/VERSION = "${version}"/g' \
+-            -e 's/^PLUGIN_VERSION = .*/PLUGIN_VERSION = "${version}"/g' \
+-            setup.py
++          if [[ -e "pyproject.toml" ]]; then
++            sed -i \
++              -e 's/^  version = .*/  version = "${version}"/g' \
++              pyproject.toml
++          else
++            sed -i \
++               -e 's/^VERSION = .*/VERSION = "${version}"/g' \
++               -e 's/^PLUGIN_VERSION = .*/PLUGIN_VERSION = "${version}"/g' \
++               setup.py
++          fi
+         '';
+ 
+         # Auto-generated; upstream does not have any tests.
+@@ -60,7 +67,7 @@ let
+         checkPhase = ''
+           runHook preCheck
+ 
+-          pip show "${pname}" | grep "Version: ${version}" > /dev/null \
++          ${pip}/bin/pip show "${pname}" | grep "Version: ${version}" > /dev/null \
+             || (echo "ERROR: Version substitution seems to be broken"; exit 1)
+ 
+           runHook postCheck
+diff --git a/pkgs/tools/admin/pulumi-packages/pulumi-command.nix b/pkgs/tools/admin/pulumi-packages/pulumi-command.nix
+index 3b181ceb05b0..d53e9593feec 100644
+--- a/pkgs/tools/admin/pulumi-packages/pulumi-command.nix
++++ b/pkgs/tools/admin/pulumi-packages/pulumi-command.nix
+@@ -4,14 +4,14 @@
+ mkPulumiPackage rec {
+   owner = "pulumi";
+   repo = "pulumi-command";
+-  version = "0.7.1";
++  version = "0.9.0";
+   rev = "v${version}";
+-  hash = "sha256-QrKtnpJGWoc5WwV6bnERrN3iBJpyoFKFwlqBtNNK7F8=";
+-  vendorHash = "sha256-HyzWPRYfjdjGGBByCc8N91qWhX2QBJoQMpudHWrkmFM=";
++  hash = "sha256-VnbtPhMyTZ4Oy+whOK6Itr2vqUagwZUODONL13fjMaU=";
++  vendorHash = "sha256-MBWDEVA29uzHD3B/iPe68ntGjMM1SCTDq/TL+NgMc6c=";
+   cmdGen = "pulumi-gen-command";
+   cmdRes = "pulumi-resource-command";
+   extraLdflags = [
+-    "-X github.com/pulumi/${repo}/provider/v4/pkg/version.Version=v${version}"
++    "-X github.com/pulumi/${repo}/provider/pkg/version.Version=v${version}"
+   ];
+ 
+   postConfigure = ''
