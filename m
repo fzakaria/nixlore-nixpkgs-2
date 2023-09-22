@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dnf5: 5.1.3 -> 5.1.4
-Date: Fri, 22 Sep 2023 16:28:54 +0000
-Message-ID: <256701.merged.1695400134@nixpkgs.nixlore.dev>
-In-Reply-To: <256701@nixpkgs.nixlore.dev>
-References: <256701@nixpkgs.nixlore.dev>
+Subject: Re: Enabling 'xmr-stak' service results in build error
+Date: Fri, 22 Sep 2023 16:29:12 +0000
+Message-ID: <256703.c1731709423@nixpkgs.nixlore.dev>
+In-Reply-To: <256703@nixpkgs.nixlore.dev>
+References: <256703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256701
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256703#issuecomment-1731709423
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc43f0034f2fa51fde814f2300b1a4e356cae1aa.
+Also /cc @fpletz who added the initial module.
