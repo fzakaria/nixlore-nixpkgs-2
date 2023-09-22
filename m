@@ -1,43 +1,29 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: 3.9.9 -> 3.9.10
-Date: Fri, 22 Sep 2023 23:46:57 +0000
-Message-ID: <256785.patch.8a9ef896794b@nixpkgs.nixlore.dev>
-In-Reply-To: <256785@nixpkgs.nixlore.dev>
-References: <256785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.gvariant: make the tests really work
+Date: Fri, 22 Sep 2023 23:49:57 +0000
+Message-ID: <256743.rc1334885553@nixpkgs.nixlore.dev>
+In-Reply-To: <256743.patch.b37905e1bb20@nixpkgs.nixlore.dev>
+References: <256743@nixpkgs.nixlore.dev> <256743.patch.b37905e1bb20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256785/commits/8a9ef896794bfc2191c0319a9946fb5ad6fd555d
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256743#discussion_r1334885553
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Flexget/Flexget/compare/refs/tags/v3.9.9...v3.9.10
+> diff --git a/lib/tests/modules/gvariant.nix b/lib/tests/modules/gvariant.nix
+> @@ -1,44 +1,36 @@
+> [...]
+> +  };
+>  
+>    config = {
+> -    examples = with gvariant;
+> -      mkMerge [
+> -        { bool = true; }
+> +    examples = with lib.gvariant;
+> +      lib.mkMerge [
 
-Changelog: https://github.com/Flexget/Flexget/releases/tag/v3.9.10
----
- pkgs/applications/networking/flexget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Since we are no longer testing the merging functionality, we can just drop the `mkMerge` and use a single big attribute.
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index 13b11c4ed5ac..1ed0ba036788 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -6,7 +6,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.9.9";
-+  version = "3.9.10";
-   format = "pyproject";
- 
-   # Fetch from GitHub in order to use `requirements.in`
-@@ -14,7 +14,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "Flexget";
-     repo = "Flexget";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-kZ+RHkqmmRd7Ew5u8/SQADzOUa9YwCsj+nmtthCDlDw=";
-+    hash = "sha256-cUcfXoqNKe5Ok0vDqe0uCpV84XokKe4iXbWeTm1Qv14=";
-   };
- 
-   postPatch = ''
+Ideally, we would keep testing merging though (especially for arrays and dictionaries). Even nicer would be also testing the failures to merge but that is harder.
