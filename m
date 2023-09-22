@@ -1,19 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "dixslyf" <dixslyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slowcgi-portable: init at 6.5+git20210716.0fce043
-Date: Thu, 21 Sep 2023 06:58:13 +0000
-Message-ID: <210425.c1728965226@nixpkgs.nixlore.dev>
-In-Reply-To: <210425@nixpkgs.nixlore.dev>
-References: <210425@nixpkgs.nixlore.dev>
+Subject: Re: linuxKernel.packages.linux_zen.ddcci-driver_6.1.3-0.4.2 fails to build
+Date: Fri, 22 Sep 2023 03:27:06 +0000
+Message-ID: <210408.c1730751609@nixpkgs.nixlore.dev>
+In-Reply-To: <210408@nixpkgs.nixlore.dev>
+References: <210408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210425#issuecomment-1728965226
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210408#issuecomment-1730751609
+X-GitHub-Login: dixslyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 to the idea, but this fork looks to be stale: https://github.com/adaugherity/slowcgi-portable was last synced with openbsd at version 6.5. Current version is 7.3: https://www.openbsd.org/73.html
-
-Other forks look more recent:
-* https://codeberg.org/op/slowcgi-portable
-* https://github.com/koue/slowcgi/ used by [FreeBSD](https://www.freshports.org/www/slowcgi), but maybe not portable for Linux.
+I believe this can be closed since https://github.com/NixOS/nixpkgs/pull/208775 has been merged.
