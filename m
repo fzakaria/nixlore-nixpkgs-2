@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-reverse: init at 1.7.0
-Date: Fri, 22 Sep 2023 11:26:11 +0000
-Message-ID: <256474.r1639766131@nixpkgs.nixlore.dev>
-In-Reply-To: <256474@nixpkgs.nixlore.dev>
-References: <256474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types.stringLike: init
+Date: Fri, 22 Sep 2023 11:30:41 +0000
+Message-ID: <256353.c1731264377@nixpkgs.nixlore.dev>
+In-Reply-To: <256353@nixpkgs.nixlore.dev>
+References: <256353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256474#pullrequestreview-1639766131
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256353#issuecomment-1731264377
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I see that the motivating issue was better solved with `str`, so it seems that this PR is not urgent (and generally it's ok for types to be defined locally until properly reviewed etc).
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Plan sgtm @infinisil. I'll add that the `is*` functions should also be considered in the design and/or explanation and/or improvements, as this type and name are meant to align with `isStringLike`.
+
+As for the design part (ie making changes) we might want to gather requirements in the form of simple use cases first so we can more easily test designs we come up with.
