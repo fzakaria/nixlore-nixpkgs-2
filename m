@@ -1,26 +1,20 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kitty leaks packages into system environment
-Date: Sat, 02 Sep 2023 13:53:51 +0000
-Message-ID: <171972.c1703839356@nixpkgs.nixlore.dev>
-In-Reply-To: <171972@nixpkgs.nixlore.dev>
-References: <171972@nixpkgs.nixlore.dev>
+Subject: Re: mongodb: 4.0, 4.2, 4.4 and 5.0 broken at master
+Date: Fri, 22 Sep 2023 03:41:45 +0000
+Message-ID: <171928.c1730759341@nixpkgs.nixlore.dev>
+In-Reply-To: <171928@nixpkgs.nixlore.dev>
+References: <171928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171972#issuecomment-1703839356
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171928#issuecomment-1730759341
+X-GitHub-Login: alexvorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think, the `imagemagick` one can be solved by doing (not tested):
-
-```nix
-postPatch = ''
-  substituteInPlace tools/utils/images/loading.go \
-    --replace \
-      'return utils.FindExe("magick")' \
-      'return "${lib.getExe imagemagick}"' \
-'';
+Mongodb-4_4 (required by Unifi) doesn't compile with the latest unstable:
 ```
-
-But I'm not sure where the `ncurses` binaries comes into the picture. Anyone have any ideas?
+scons: building terminated because of errors.
+build/nixos/mongo/db/repl/replication_coordinator_impl.o failed: Error 1
+error: builder for '/nix/store/6zm9vh7277y5yfs62vd80nsjnlip2da4-mongodb-4.4.23.drv' failed with exit code 2
+```
