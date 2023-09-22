@@ -1,39 +1,30 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.hjson: do not include pythonImportsCheckHook unconditionally
-Date: Fri, 22 Sep 2023 17:18:05 +0000
-Message-ID: <256732.patch.18b33f66f7c3@nixpkgs.nixlore.dev>
-In-Reply-To: <256732@nixpkgs.nixlore.dev>
-References: <256732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pesign: init at 116
+Date: Fri, 22 Sep 2023 17:21:52 +0000
+Message-ID: <256720.rc1334648026@nixpkgs.nixlore.dev>
+In-Reply-To: <256720.patch.486749fd7851@nixpkgs.nixlore.dev>
+References: <256720@nixpkgs.nixlore.dev> <256720.patch.486749fd7851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256732/commits/18b33f66f7c3fb585c4125590ccdeb99b6d57206
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256720#discussion_r1334648026
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hjson/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pe/pesign/package.nix b/pkgs/by-name/pe/pesign/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    rm -rf $out/run
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Signing tools for PE-COFF binaries. Compliant with the PE and Authenticode specifications.";
+> +    homepage = "https://github.com/rhboot/pesign";
+> +    license = licenses.gpl2Only;
+> +    maintainers = with maintainers; [ raitobezarius ];
 
-diff --git a/pkgs/development/python-modules/hjson/default.nix b/pkgs/development/python-modules/hjson/default.nix
-index b43d51afaa4e..6b606297813d 100644
---- a/pkgs/development/python-modules/hjson/default.nix
-+++ b/pkgs/development/python-modules/hjson/default.nix
-@@ -2,7 +2,6 @@
- , buildPythonPackage
- , fetchFromGitHub
- , python
--, pythonImportsCheckHook
- , makeWrapper
- }:
- 
-@@ -19,7 +18,7 @@ buildPythonPackage rec {
-     sha256 = "1jc7j790rcqnhbrfj4lhnz3f6768dc55aij840wmx16jylfqpc2n";
-   };
- 
--  nativeBuildInputs = [ makeWrapper pythonImportsCheckHook ];
-+  nativeBuildInputs = [ makeWrapper ];
- 
-   pythonImportsCheck = [ "hjson" ];
- 
+```suggestion
+    maintainers = with maintainers; [ raitobezarius ];
+    platforms = platforms.linux;
+```
