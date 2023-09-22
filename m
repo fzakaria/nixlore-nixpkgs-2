@@ -1,40 +1,43 @@
-From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
+From: "Anomalocaridid" <29845794+Anomalocaridid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xplr: add desktop file and icons
-Date: Fri, 22 Sep 2023 22:29:51 +0000
-Message-ID: <256775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xplr: add desktop file and icons
+Date: Fri, 22 Sep 2023 22:29:52 +0000
+Message-ID: <256775.patch.efeded0094d6@nixpkgs.nixlore.dev>
+In-Reply-To: <256775@nixpkgs.nixlore.dev>
+References: <256775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256775/commits/efeded0094d6501b5c6c83f4c691948bf22d8834
 X-GitHub-Login: Anomalocaridid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add desktop file to xplr
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256775
-base-commit: 397b1733f45dc601e82ab9e13d5d427167fc284e
+ pkgs/applications/file-managers/xplr/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/applications/file-managers/xplr/default.nix b/pkgs/applications/file-managers/xplr/default.nix
+index 5f058f2baf3e..b16c59503848 100644
+--- a/pkgs/applications/file-managers/xplr/default.nix
++++ b/pkgs/applications/file-managers/xplr/default.nix
+@@ -23,6 +23,20 @@ rustPlatform.buildRustPackage rec {
+     rm .cargo/config
+   '';
+ 
++  postInstall = ''
++    mkdir -p $out/share
++    cp assets/desktop/xplr.desktop $out/share
++
++    mkdir -p $out/share/icons/hicolor/scalable/apps
++    cp assets/icon/xplr.svg $out/share/icons/hicolor/scalable/apps
++
++    for size in 16 32 64 128; do
++      icon_dir=$out/share/icons/hicolor/''${size}x$size/apps
++      mkdir -p $icon_dir
++      cp assets/icon/xplr$size.png $icon_dir/xplr.png
++    done
++  '';
++
+   meta = with lib; {
+     description = "A hackable, minimal, fast TUI file explorer";
+     homepage = "https://xplr.dev";
