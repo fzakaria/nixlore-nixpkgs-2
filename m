@@ -1,49 +1,64 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] spark: init 3.5.0, 3.4.0->3.4.2, 3.3.2->3.3.3
-Date: Fri, 22 Sep 2023 17:52:37 +0000
-Message-ID: <256737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] spark: init 3.5.0, 3.4.0->3.4.1, 3.3.2->3.3.3
+Date: Fri, 22 Sep 2023 17:52:38 +0000
+Message-ID: <256737.patch.60199f1d2663@nixpkgs.nixlore.dev>
+In-Reply-To: <256737@nixpkgs.nixlore.dev>
+References: <256737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256737/commits/60199f1d26630af16a0305057ebeba3362c594af
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog:
-https://spark.apache.org/releases/spark-release-3-5-0.html
-https://spark.apache.org/releases/spark-release-3-4-1.html
-https://spark.apache.org/releases/spark-release-3-3-3.html
-
-Other changes:
-- Remove untarDir to simplify the package
-- Add passthrough test
-- Add `spark.withPythonPackages` to add python packages to pyspark more easily
-- Add jdk and hadoop as easily accessible and overrirable attrs
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256737
-base-commit: 47ab3596a7163c69d642235da3d88f9fbe95df03
+ .../networking/cluster/spark/default.nix           | 14 +++++++++-----
+ pkgs/top-level/all-packages.nix                    |  4 ++--
+ 2 files changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/spark/default.nix b/pkgs/applications/networking/cluster/spark/default.nix
+index 80142048c6fe..eed715e520b3 100644
+--- a/pkgs/applications/networking/cluster/spark/default.nix
++++ b/pkgs/applications/networking/cluster/spark/default.nix
+@@ -71,16 +71,20 @@ let
+     };
+ in
+ {
++  spark_3_5 = spark rec {
++    pname = "spark";
++    version = "3.5.0";
++    hash = "sha256-f+a4a23aOM0GCDoZlZ7WNXs0Olzyh3yMtO8ZmEoYvZ4=";
++  };
+   spark_3_4 = spark rec {
+     pname = "spark";
+-    version = "3.4.0";
+-    hash = "sha256-0y80dRYzb6Ceu6MlGQHtpMdzOob/TBg6kf8dtF6KyCk=";
++    version = "3.4.1";
++    hash = "sha256-4vC9oBCycVNy3hIxFII65j7FHlrxhDURU3NmsJZPDDU=";
+   };
+   spark_3_3 = spark rec {
+     pname = "spark";
+-    version = "3.3.2";
+-    hash = "sha256-AeKe2QN+mhUJgZRSIgbi/DttAWlDgwC1kl9p7syEvbo=";
+-    extraMeta.knownVulnerabilities = [ "CVE-2023-22946" ];
++    version = "3.3.3";
++    hash = "sha256-YtHxRYTwrwSle3UpFjRSwKcnLFj2m9/zLBENH/HVzuM=";
+   };
+   spark_3_2 = spark rec {
+     pname = "spark";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b7e1d2d32506..e79acec4e321 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18111,8 +18111,8 @@ with pkgs;
+   smiley-sans = callPackage ../data/fonts/smiley-sans { };
+ 
+   inherit (callPackages ../applications/networking/cluster/spark { })
+-    spark_3_4 spark_3_3 spark_3_2;
+-  spark3 = spark_3_4;
++    spark_3_5 spark_3_4 spark_3_3 spark_3_2;
++  spark3 = spark_3_5;
+   spark = spark3;
+ 
+   sparkleshare = callPackage ../applications/version-management/sparkleshare { };
