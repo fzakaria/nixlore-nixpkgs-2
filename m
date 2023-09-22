@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] llvmPackages: 11 -> 16 on Darwin and Linux
-Date: Thu, 21 Sep 2023 12:51:28 +0000
-Message-ID: <241692.c1729504767@nixpkgs.nixlore.dev>
+Date: Fri, 22 Sep 2023 07:13:55 +0000
+Message-ID: <241692.c1730920571@nixpkgs.nixlore.dev>
 In-Reply-To: <241692@nixpkgs.nixlore.dev>
 References: <241692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241692#issuecomment-1729504767
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241692#issuecomment-1730920571
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased on a8be39d4a9124d113edcd15bc8bace3804d51872. When I updated my local branch, it dropped about 20+ commits I’d cherry-picked from fixes.
+There were some transient errors breaking lots of builds, but those got restarted so x86_64-linux part should be done quite soon.  x86_64-darwin hasn't even finished llvm_16 yet...
