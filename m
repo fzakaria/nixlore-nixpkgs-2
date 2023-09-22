@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maliit-framework: 2.0.0 -> 2.3.0
-Date: Sat, 29 Jul 2023 00:55:13 +0000
-Message-ID: <149355.closed.1690592113@nixpkgs.nixlore.dev>
-In-Reply-To: <149355@nixpkgs.nixlore.dev>
-References: <149355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] nixos/luksroot: Add `askForPin` option
+Date: Fri, 22 Sep 2023 01:47:42 +0000
+Message-ID: <149241.c1730674836@nixpkgs.nixlore.dev>
+In-Reply-To: <149241@nixpkgs.nixlore.dev>
+References: <149241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149355
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149241#issuecomment-1730674836
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I have no personal interest in using the changes here. I'll close this. Feel free to continue if someone else finds use in it!
