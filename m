@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "bct" <bct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling 'xmr-stak' service results in build error
-Date: Fri, 22 Sep 2023 16:29:12 +0000
-Message-ID: <256703.c1731709423@nixpkgs.nixlore.dev>
-In-Reply-To: <256703@nixpkgs.nixlore.dev>
-References: <256703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coredns: add support for plugins
+Date: Fri, 22 Sep 2023 16:29:13 +0000
+Message-ID: <256710.c1731709444@nixpkgs.nixlore.dev>
+In-Reply-To: <256710@nixpkgs.nixlore.dev>
+References: <256710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256703#issuecomment-1731709423
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256710#issuecomment-1731709444
+X-GitHub-Login: bct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also /cc @fpletz who added the initial module.
+I made the suggested changes.
