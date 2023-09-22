@@ -1,17 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.horizon-eda: init at 2.5.0
-Date: Thu, 21 Sep 2023 19:15:29 +0000
-Message-ID: <250633.r1638534763@nixpkgs.nixlore.dev>
-In-Reply-To: <250633@nixpkgs.nixlore.dev>
-References: <250633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgrok: 1.3.4 -> 1.4.0
+Date: Fri, 22 Sep 2023 15:55:42 +0000
+Message-ID: <250809.c1731657136@nixpkgs.nixlore.dev>
+In-Reply-To: <250809@nixpkgs.nixlore.dev>
+References: <250809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250633#pullrequestreview-1638534763
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250809#issuecomment-1731657136
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> I tried to use node2nix, but that generates about 5k lines of nix code, so there's not really a difference to the npm lockfile.
 
-Promising! Some more nits from my end. Also, before this can be merged we have to squash the fixup commits. In nixpkgs it is common to force-push to the PR branch
+There will be once dependencies are shared with other packages in `node-packages.nix`.
+
+
+
+> Also reverting the change now feels like a bad idea since the changes are in the git history now anyways.
+
+I don't care about the got history. This is about the tarball size.
+Reverting seems to be the only way to make people even try my suggested solution, so I'll merge https://github.com/NixOS/nixpkgs/pull/256350 in a few hours.
