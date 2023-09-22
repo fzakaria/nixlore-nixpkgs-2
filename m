@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: feature request: fetchZip: repack option to recompress the output
-Date: Fri, 22 Sep 2023 11:34:36 +0000
-Message-ID: <255657.c1731268946@nixpkgs.nixlore.dev>
-In-Reply-To: <255657@nixpkgs.nixlore.dev>
-References: <255657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cntb: init at 1.4.6
+Date: Fri, 22 Sep 2023 12:21:18 +0000
+Message-ID: <255854.r1639844091@nixpkgs.nixlore.dev>
+In-Reply-To: <255854@nixpkgs.nixlore.dev>
+References: <255854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255657#issuecomment-1731268946
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255854#pullrequestreview-1639844091
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can't just ask upstream to upload a release which is not based on a git checkout? Then we could avoid this all together.
+Approved.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
