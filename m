@@ -1,15 +1,15 @@
-From: "bct" <bct@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coredns: add support for plugins
-Date: Fri, 22 Sep 2023 16:29:13 +0000
-Message-ID: <256710.c1731709444@nixpkgs.nixlore.dev>
-In-Reply-To: <256710@nixpkgs.nixlore.dev>
-References: <256710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cf-terraforming: 0.13.0 -> 0.14.0
+Date: Fri, 22 Sep 2023 16:33:36 +0000
+Message-ID: <256655.merged.1695400416@nixpkgs.nixlore.dev>
+In-Reply-To: <256655@nixpkgs.nixlore.dev>
+References: <256655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256710#issuecomment-1731709444
-X-GitHub-Login: bct
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256655
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made the suggested changes.
+Merged into master as 7623d9205af71fdafc4872431450bfceea8f92d6.
