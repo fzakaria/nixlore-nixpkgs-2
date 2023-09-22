@@ -1,45 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsx: 1.1.4 -> 1.1.5
-Date: Fri, 22 Sep 2023 20:26:31 +0000
-Message-ID: <256755.patch.df6dff97b5dc@nixpkgs.nixlore.dev>
-In-Reply-To: <256755@nixpkgs.nixlore.dev>
-References: <256755@nixpkgs.nixlore.dev>
+Subject: Occasional `pkgs/by-name` checkout failure
+Date: Fri, 22 Sep 2023 20:28:16 +0000
+Message-ID: <256756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256755/commits/df6dff97b5dce9f0c0b72ed11953dddb21c83a8a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256756
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/projectdiscovery/dnsx/compare/refs/tags/v1.1.4...v1.1.5
+> I'm getting the following error from CI on a [new PR I opened](https://github.com/NixOS/nixpkgs/pull/255902), from the `check-by-name.yml` workflow:
+>
+> ```
+>   Error: fatal: couldn't find remote ref refs/pull/255902/merge
+>   The process '/usr/bin/git' failed with exit code 128
+> ```
 
-Changelog: https://github.com/projectdiscovery/dnsx/releases/tag/v1.1.5
+_Originally posted by @doronbehar in https://github.com/NixOS/nixpkgs/issues/237439#issuecomment-1723521399_
+
 ---
- pkgs/tools/security/dnsx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/security/dnsx/default.nix b/pkgs/tools/security/dnsx/default.nix
-index bdc84d802bf7..e3ff230c1e61 100644
---- a/pkgs/tools/security/dnsx/default.nix
-+++ b/pkgs/tools/security/dnsx/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "dnsx";
--  version = "1.1.4";
-+  version = "1.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "dnsx";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-FNPAsslKmsLrUtiw+GlXLppsEk/VB02jkZLmrB8zZOI=";
-+    hash = "sha256-hO6m4WsoK50tLBr7I9ui7HE3rxKpOES8IOugi04yeQo=";
-   };
- 
--  vendorHash = "sha256-QXmy+Ph0lKguAoIWfc41z7XH7jXGc601DD6v292Hzj0=";
-+  vendorHash = "sha256-c3HHfcWppAUfKjePsB+/CvxJWjp5zV6TJvsm3yKH4cw=";
- 
-   # Tests require network access
-   doCheck = false;
+GitHub: https://github.com/NixOS/nixpkgs/issues/256756
