@@ -1,38 +1,30 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wlopm: add meta.mainProgram
-Date: Fri, 22 Sep 2023 13:19:32 +0000
-Message-ID: <256692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wlopm: add meta.mainProgram
+Date: Fri, 22 Sep 2023 13:19:33 +0000
+Message-ID: <256692.patch.7f3f299749df@nixpkgs.nixlore.dev>
+In-Reply-To: <256692@nixpkgs.nixlore.dev>
+References: <256692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256692/commits/7f3f299749dfd8cb71a898341020d219e7df7c0d
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256692
-base-commit: a1fe21da07932850a4ac0766ae7d7ef7e18eee40
+ pkgs/tools/wayland/wlopm/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/wayland/wlopm/default.nix b/pkgs/tools/wayland/wlopm/default.nix
+index 5e08e5b53a83..aa0b9ae4bcfc 100644
+--- a/pkgs/tools/wayland/wlopm/default.nix
++++ b/pkgs/tools/wayland/wlopm/default.nix
+@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Simple client implementing zwlr-output-power-management-v1";
+     homepage = "https://git.sr.ht/~leon_plickat/wlopm";
++    mainProgram = "wlopm";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ arjan-s ];
+     platforms = platforms.linux;
