@@ -1,23 +1,37 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] `lib.lists.foldl'`: Make stricter, tests and docs
-Date: Fri, 22 Sep 2023 10:25:52 +0000
-Message-ID: <256544.rc1334195032@nixpkgs.nixlore.dev>
-In-Reply-To: <256544.rc1334097442@nixpkgs.nixlore.dev>
-References: <256544@nixpkgs.nixlore.dev> <256544.rc1334097442@nixpkgs.nixlore.dev>
+Date: Fri, 22 Sep 2023 10:30:59 +0000
+Message-ID: <256544.rc1334199769@nixpkgs.nixlore.dev>
+In-Reply-To: <256544.patch.3b6169f87be4@nixpkgs.nixlore.dev>
+References: <256544@nixpkgs.nixlore.dev> <256544.patch.3b6169f87be4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256544#discussion_r1334195032
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256544#discussion_r1334199769
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-> @@ -708,7 +740,7 @@ runTests {
->        # should just return the initial value
->        emptySet = foldlAttrs (throw "function not needed") 123 { };
->        # should just evaluate to the last value
-> -      accNotNeeded = foldlAttrs (_acc: _name: v: v) (throw "accumulator not needed") { z = 3; a = 2; };
-> +      valuesNotNeeded = foldlAttrs (acc: _name: _v: acc) 3 { z = throw "value z not needed"; a = throw "value a not needed"; };
+> diff --git a/lib/lists.nix b/lib/lists.nix
+> @@ -86,15 +86,67 @@ rec {
+> [...]
+> +
+> +    A call like
+> +
+> +    ```nix
+> +    foldl' op acc₀ [ x₀ x₁ x₂ ... xₙ₋₁ xₙ ]
+> +    ```
+> +
+> +    is semantically the same as
 
-Added a release note now!
+```suggestion
+    is denotationally equivalent to
+```
+
+If we're going to talk about the semantics, we have to pick the right semantics.
+
+We should then also (later) discuss the other semantics, the operational semantics:
+
+```diff
++However, operationally, the accₙ bindings are optimized away using a single memory location instead.
+```
