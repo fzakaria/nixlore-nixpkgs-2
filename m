@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Niols" <Niols@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ocamlPackages.camomile: add v2.0.0
-Date: Fri, 22 Sep 2023 23:20:26 +0000
-Message-ID: <242103.rc1334878023@nixpkgs.nixlore.dev>
+Date: Fri, 22 Sep 2023 23:30:41 +0000
+Message-ID: <242103.rc1334880868@nixpkgs.nixlore.dev>
 In-Reply-To: <242103.rc1334847629@nixpkgs.nixlore.dev>
 References: <242103@nixpkgs.nixlore.dev> <242103.rc1334847629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242103#discussion_r1334878023
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242103#discussion_r1334880868
+X-GitHub-Login: Niols
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -, fetchpatch
 > +, darwin
 
-For fixing the package on darwin. See https://github.com/NixOS/nixpkgs/pull/242103/commits/07f3398415d0737ab441815272735364568a9bf9.
+Those I saw, but they are in the file `pkgs/development/ocaml-modules/camomile/default.nix`. My question is about the file `pkgs/tools/typesetting/soupault/default.nix` where these two lines are added but don't seem to be used anywhere.
