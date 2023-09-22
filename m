@@ -1,39 +1,39 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gedit: fix cross compilation by adding mesonEmulatorHook
-Date: Fri, 22 Sep 2023 14:13:15 +0000
-Message-ID: <256700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gedit: fix cross compilation by adding mesonEmulatorHook
+Date: Fri, 22 Sep 2023 14:13:16 +0000
+Message-ID: <256700.patch.38cdba16de8e@nixpkgs.nixlore.dev>
+In-Reply-To: <256700@nixpkgs.nixlore.dev>
+References: <256700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256700/commits/38cdba16de8e160b94248b93e1cc10b3d76e6c8a
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] riscv64-linux (cross)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256700
-base-commit: a11826e3645a74a8865b8d9f77c92b9c2b6bd33f
+ pkgs/applications/editors/gedit/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/editors/gedit/default.nix b/pkgs/applications/editors/gedit/default.nix
+index 4352b74f964d..a7f1fd135fd6 100644
+--- a/pkgs/applications/editors/gedit/default.nix
++++ b/pkgs/applications/editors/gedit/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , meson
++, mesonEmulatorHook
+ , fetchurl
+ , python3
+ , pkg-config
+@@ -58,6 +59,8 @@ stdenv.mkDerivation rec {
+     gtk-doc
+     gobject-introspection
+     docbook-xsl-nons
++  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++    mesonEmulatorHook
+   ];
+ 
+   buildInputs = [
