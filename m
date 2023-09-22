@@ -1,43 +1,22 @@
-From: "Pavel Sobolev" <paveloom@riseup.net>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsoup{,_3}: enable `separateDebugInfo`
-Date: Fri, 22 Sep 2023 13:14:45 +0000
-Message-ID: <256691.patch.05b4d8e7f537@nixpkgs.nixlore.dev>
-In-Reply-To: <256691@nixpkgs.nixlore.dev>
-References: <256691@nixpkgs.nixlore.dev>
+Subject: Re: python3.pkgs.{torch,triton}: two copies of llvm in the closure
+Date: Fri, 22 Sep 2023 13:16:35 +0000
+Message-ID: <256571.c1731401768@nixpkgs.nixlore.dev>
+In-Reply-To: <256571@nixpkgs.nixlore.dev>
+References: <256571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256691/commits/05b4d8e7f5372ca73e12be3b922ec019972e7ea2
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256571#issuecomment-1731401768
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libsoup/3.x.nix     | 1 +
- pkgs/development/libraries/libsoup/default.nix | 1 +
- 2 files changed, 2 insertions(+)
+> I thought they had moved largely towards building LLVM HEAD
 
-diff --git a/pkgs/development/libraries/libsoup/3.x.nix b/pkgs/development/libraries/libsoup/3.x.nix
-index 13c7ccc30285..e616345b2a9c 100644
---- a/pkgs/development/libraries/libsoup/3.x.nix
-+++ b/pkgs/development/libraries/libsoup/3.x.nix
-@@ -81,6 +81,7 @@ stdenv.mkDerivation rec {
- 
-   # HSTS tests fail.
-   doCheck = false;
-+  separateDebugInfo = true;
- 
-   postPatch = ''
-     patchShebangs libsoup/
-diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
-index eb99010fb85d..a0df67c8c999 100644
---- a/pkgs/development/libraries/libsoup/default.nix
-+++ b/pkgs/development/libraries/libsoup/default.nix
-@@ -72,6 +72,7 @@ stdenv.mkDerivation rec {
-   env.NIX_CFLAGS_COMPILE = "-lpthread";
- 
-   doCheck = false; # ERROR:../tests/socket-test.c:37:do_unconnected_socket_test: assertion failed (res == SOUP_STATUS_OK): (2 == 200)
-+  separateDebugInfo = true;
- 
-   postPatch = ''
-     # fixes finding vapigen when cross-compiling
+Well since we're bringing this up, there's actually even more divergence: upstream Pytorch wheels are [built against the HEAD of the fork](https://github.com/NixOS/nixpkgs/pull/222273#discussion_r1159045723) of openai/triton, which in turn is built against the HEAD of LLVM. We're rebuilding LLVM for Pytorch anyway, maybe we should use both LLVM and Triton from ROCmSoftwarePlatform/
+
+As for the original issue, we probably just need to override `llvmPackages.mlir`: https://github.com/NixOS/nixpkgs/blob/378c0c69832c350f672a21128b5d2782a29c2d6e/pkgs/development/python-modules/openai-triton/default.nix#L150 ...to use this llvm: https://github.com/NixOS/nixpkgs/blob/378c0c69832c350f672a21128b5d2782a29c2d6e/pkgs/development/python-modules/openai-triton/default.nix#L31-L38
+
+
+EDIT: But also, idk what exactly the llvm package includes, or how much of that openai/triton actually uses...
