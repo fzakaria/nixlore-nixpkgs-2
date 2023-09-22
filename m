@@ -1,38 +1,79 @@
-From: "running-grass" <running-grass@users.noreply.github.com>
+From: "running-grass" <467195537@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] listen1: init at 2.31.0
-Date: Fri, 22 Sep 2023 08:14:18 +0000
-Message-ID: <256639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] listen1: init at 2.31.0
+Date: Fri, 22 Sep 2023 08:14:19 +0000
+Message-ID: <256639.patch.01b2fedb021f@nixpkgs.nixlore.dev>
+In-Reply-To: <256639@nixpkgs.nixlore.dev>
+References: <256639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256639/commits/01b2fedb021fa456d54dcfdd2320001fabb90615
 X-GitHub-Login: running-grass
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256639
-base-commit: 0ead43e9141b41eb0bc3414542dc6727f82d1de4
+ pkgs/applications/audio/listen1/default.nix | 40 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/applications/audio/listen1/default.nix
+
+diff --git a/pkgs/applications/audio/listen1/default.nix b/pkgs/applications/audio/listen1/default.nix
+new file mode 100644
+index 000000000000..03789743e959
+--- /dev/null
++++ b/pkgs/applications/audio/listen1/default.nix
+@@ -0,0 +1,40 @@
++{ lib, fetchurl, appimageTools, makeWrapper }:
++
++let
++  pname = "listen1";
++  version = "2.31.0";
++  name = "listen1-${version}";
++  nameExecutable = pname;
++  src = fetchurl {
++    url = "https://github.com/listen1/listen1_desktop/releases/download/v${version}/listen1_${version}_linux_x86_64.AppImage";
++    name = "listen1-${version}.AppImage";
++    sha256 = "9d80ca7b157356ec0f9affde2bd701d280128171196eb3ebcea3eee4e1e4e8d4";
++  };
++  appimageContents = appimageTools.extractType2 { inherit name src; };
++in
++appimageTools.wrapType2 {
++  inherit name src;
++
++  extraPkgs = pkgs: (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs)
++    ++ [ pkgs.libsecret ];
++
++  extraInstallCommands = ''
++    mv $out/bin/${name} $out/bin/${pname}
++    source "${makeWrapper}/nix-support/setup-hook"
++    wrapProgram $out/bin/${pname} \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
++    install -m 444 -D ${appimageContents}/listen1.desktop -t $out/share/applications
++    substituteInPlace $out/share/applications/listen1.desktop \
++      --replace 'Exec=AppRun' 'Exec=${pname}'
++    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/512x512/apps/listen1.png \
++      $out/share/icons/hicolor/512x512/apps/listen1.png
++  '';
++
++  meta = with lib; {
++    description = "One for all free music in China";
++    homepage = "http://listen1.github.io/listen1/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ bbigras ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c950100c03ba..2d06662f6b56 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33651,6 +33651,8 @@ with pkgs;
+ 
+   linuxsampler = callPackage ../applications/audio/linuxsampler { };
+ 
++  listen1 = callPackage ../applications/audio/listen1 { };
++
+   llpp = callPackage ../applications/misc/llpp {
+     inherit (ocaml-ng.ocamlPackages_4_14) ocaml;
+   };
