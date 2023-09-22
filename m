@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/device-tree: Add more options to the module
-Date: Fri, 22 Sep 2023 00:49:42 +0000
-Message-ID: <251898.c1730557921@nixpkgs.nixlore.dev>
+Date: Fri, 22 Sep 2023 02:20:31 +0000
+Message-ID: <251898.c1730715139@nixpkgs.nixlore.dev>
 In-Reply-To: <251898@nixpkgs.nixlore.dev>
 References: <251898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251898#issuecomment-1730557921
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251898#issuecomment-1730715139
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Could you share an example on how to use `dtbSource` properly? I tried to test this by replacing an expression in my config, and I'm having trouble getting it working.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2676
+I have `dtbs/my-device-tree.dts` in my Nix repo. I tried this config:
+
+```nix
+{
+  hardware.deviceTree = {
+    dtbSource = ./dtbs;
+  };
+}
+```
+
+but then `result/dtbs/` contains only the source `dts` and no compiled `dtbs`.
