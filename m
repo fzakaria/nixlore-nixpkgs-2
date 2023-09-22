@@ -1,23 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 116.0.5845.179 -> 116.0.5845.187
-Date: Thu, 21 Sep 2023 22:25:37 +0000
-Message-ID: <254702.c1730384895@nixpkgs.nixlore.dev>
-In-Reply-To: <254702@nixpkgs.nixlore.dev>
-References: <254702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydrogen: 1.2.1 -> 1.2.2
+Date: Fri, 22 Sep 2023 09:05:00 +0000
+Message-ID: <254925.merged.1695373500@nixpkgs.nixlore.dev>
+In-Reply-To: <254925@nixpkgs.nixlore.dev>
+References: <254925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254702#issuecomment-1730384895
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254925
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh.
-
-I should just go to bed.
-Way too much right now.
-
-I've meant `re2`, but was somehow laser-focused on `libwebp` for some reason.
-Sorry for the confusion.
-
-You are very much right.
+Merged into master as 0b79f231c24e03ff2e81f87b91448f01b4ff97d4.
