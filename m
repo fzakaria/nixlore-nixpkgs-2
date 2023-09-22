@@ -1,19 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xwayland: 23.2.0 -> 23.2.1
-Date: Fri, 22 Sep 2023 11:24:02 +0000
-Message-ID: <256572.rc1334252943@nixpkgs.nixlore.dev>
-In-Reply-To: <256572.patch.5f93ede9243e@nixpkgs.nixlore.dev>
-References: <256572@nixpkgs.nixlore.dev> <256572.patch.5f93ede9243e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arkade: 0.10.0 -> 0.10.7
+Date: Fri, 22 Sep 2023 11:28:45 +0000
+Message-ID: <256645.r1639769635@nixpkgs.nixlore.dev>
+In-Reply-To: <256645@nixpkgs.nixlore.dev>
+References: <256645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256572#discussion_r1334252943
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256645#pullrequestreview-1639769635
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/x11/xorg/xwayland.nix b/pkgs/servers/x11/xorg/xwayland.nix
-> @@ -104,6 +105,12 @@ stdenv.mkDerivation rec {
->      (lib.mesonBool "libunwind" (libunwind != null))
+Approved.
 
-Dreaded nulls should be removed.
+LGTM
+
+Reviewed-by: qjoly <qjoly@users.noreply.github.com>
