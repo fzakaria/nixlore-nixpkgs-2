@@ -1,42 +1,77 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] blender: enable path guiding support; openpgl: init at 0.5.0
-Date: Fri, 22 Sep 2023 20:37:37 +0000
-Message-ID: <256760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openpgl: init at 0.5.0
+Date: Fri, 22 Sep 2023 20:37:38 +0000
+Message-ID: <256760.patch.b1460e25c5f9@nixpkgs.nixlore.dev>
+In-Reply-To: <256760@nixpkgs.nixlore.dev>
+References: <256760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256760/commits/b1460e25c5f967fe886849d560b11d406b8f0dcc
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Setting TBB_ROOT to the out path is necessary as otherwise the bundled
+FindTBB.cmake tries to search the `tbb.dev` output for the library
+files.
 
-See commit messages.
+Note that embree and nanoflann are bundled within the source. The build
+system is not currently setup to use non-vendored libs.
 
-## Things done
+Rebuilt 25 times to test reproducibility.
 
-Built Blender and verified path guiding option is available (only supported with CPU rendering) and rendering default cube with it enabled succeeds.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Attempted a build on x86_64-darwin, and it failed, so marking this as
+linux only.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256760
-base-commit: 414ef16c62acd1d51674db3ab594fd94db7fa5f3
+ pkgs/by-name/op/openpgl/package.nix | 41 +++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/op/openpgl/package.nix
+
+diff --git a/pkgs/by-name/op/openpgl/package.nix b/pkgs/by-name/op/openpgl/package.nix
+new file mode 100644
+index 000000000000..6c94e9edfe50
+--- /dev/null
++++ b/pkgs/by-name/op/openpgl/package.nix
+@@ -0,0 +1,41 @@
++{ lib
++, cmake
++, fetchFromGitHub
++, ninja
++, stdenv
++, tbb
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "openpgl";
++  version = "0.5.0";
++
++  src = fetchFromGitHub {
++    owner = "OpenPathGuidingLibrary";
++    repo = finalAttrs.pname;
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-dbHmGGiHQkU0KPpQYpY/o0uCWdb3L5namETdOcOREgs=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++  ];
++
++  buildInputs = [
++    tbb
++  ];
++
++  cmakeFlags = [
++    "-DOPENPGL_BUILD_STATIC=OFF"
++    "-DTBB_ROOT=${tbb.out}"
++  ];
++
++  meta = {
++    description = "Intel Open Path Guiding Library";
++    homepage = "https://github.com/OpenPathGuidingLibrary/openpgl";
++    platforms = lib.platforms.linux;
++    maintainers = [ lib.maintainers.amarshall ];
++    license = lib.licenses.asl20;
++  };
++})
