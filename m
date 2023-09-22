@@ -1,24 +1,23 @@
-From: "sshilovsky" <sshilovsky@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curlftpfs: apply SUSE patches
-Date: Fri, 22 Sep 2023 10:11:47 +0000
-Message-ID: <256554.rc1334181984@nixpkgs.nixlore.dev>
-In-Reply-To: <256554.rc1333637136@nixpkgs.nixlore.dev>
-References: <256554@nixpkgs.nixlore.dev> <256554.rc1333637136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] `lib.lists.foldl'`: Make stricter, tests and docs
+Date: Fri, 22 Sep 2023 10:25:52 +0000
+Message-ID: <256544.rc1334195032@nixpkgs.nixlore.dev>
+In-Reply-To: <256544.rc1334097442@nixpkgs.nixlore.dev>
+References: <256544@nixpkgs.nixlore.dev> <256544.rc1334097442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256554#discussion_r1334181984
-X-GitHub-Login: sshilovsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256544#discussion_r1334195032
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/curlftpfs/default.nix b/pkgs/tools/filesystems/curlftpfs/default.nix
-> @@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
->      # it is known to cause problems. Search online for "rpl_malloc" and
->      # "rpl_realloc" to find out more.
->      ./fix-rpl_malloc.patch
-> +    ./suse-bug-580609.patch
+> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+> @@ -708,7 +740,7 @@ runTests {
+>        # should just return the initial value
+>        emptySet = foldlAttrs (throw "function not needed") 123 { };
+>        # should just evaluate to the last value
+> -      accNotNeeded = foldlAttrs (_acc: _name: v: v) (throw "accumulator not needed") { z = 3; a = 2; };
+> +      valuesNotNeeded = foldlAttrs (acc: _name: _v: acc) 3 { z = throw "value z not needed"; a = throw "value a not needed"; };
 
-I've unpacked them from here: http://download.opensuse.org/update/13.2/src/curlftpfs-0.9.2-61.3.1.src.rpm
-
-They use different patch format though (`.orig` instead of `a/` and `b/`) and the patches are very small, so I'm not sure if it's justified.
+Added a release note now!
