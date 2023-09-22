@@ -1,13 +1,13 @@
-From: "leonardp" <leonardp@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] phppgadmin: init at 7.13.0; nixos/phppgadmin: added phppgadmin module using php-fpm and nginx
-Date: Thu, 07 Sep 2023 10:23:53 +0000
-Message-ID: <115328.closed.1694082233@nixpkgs.nixlore.dev>
-In-Reply-To: <115328@nixpkgs.nixlore.dev>
-References: <115328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Watir2
+Date: Fri, 22 Sep 2023 03:54:23 +0000
+Message-ID: <115501.closed.1695354863@nixpkgs.nixlore.dev>
+In-Reply-To: <115501@nixpkgs.nixlore.dev>
+References: <115501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115328
-X-GitHub-Login: leonardp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115501
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
