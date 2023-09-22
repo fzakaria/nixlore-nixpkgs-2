@@ -1,32 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python311Packages.cymem: add pythonImportsCheck
-Date: Fri, 22 Sep 2023 04:32:56 +0000
-Message-ID: <256618.patch.69e3e19826cb@nixpkgs.nixlore.dev>
-In-Reply-To: <256618@nixpkgs.nixlore.dev>
-References: <256618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] circt: 1.54.0 -> 1.56.1
+Date: Fri, 22 Sep 2023 04:34:42 +0000
+Message-ID: <256619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256618/commits/69e3e19826cbbf466eec0b9c23a4385b6cfd2102
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256619
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cymem/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## Description of changes
+updated circt and added myself as a maintainer.
 
-diff --git a/pkgs/development/python-modules/cymem/default.nix b/pkgs/development/python-modules/cymem/default.nix
-index 5b7fdda510bf..f168ea39a371 100644
---- a/pkgs/development/python-modules/cymem/default.nix
-+++ b/pkgs/development/python-modules/cymem/default.nix
-@@ -38,6 +38,9 @@ buildPythonPackage rec {
-     popd
-   '';
- 
-+  pythonImportsCheck = [
-+    "cymem"
-+  ];
- 
-   meta = with lib; {
-     description = "Cython memory pool for RAII-style memory management";
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256619
+base-commit: b1508f6cd1377714af3d7bd97cf6216f2870b53d
