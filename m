@@ -1,20 +1,23 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: erlang with debugging emulator
-Date: Fri, 22 Sep 2023 11:30:59 +0000
-Message-ID: <256671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux: more update-script cleanups
+Date: Fri, 22 Sep 2023 11:33:56 +0000
+Message-ID: <256670.rc1334262528@nixpkgs.nixlore.dev>
+In-Reply-To: <256670.patch.eadfc7b13133@nixpkgs.nixlore.dev>
+References: <256670@nixpkgs.nixlore.dev> <256670.patch.eadfc7b13133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256671
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256670#discussion_r1334262528
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/os-specific/linux/kernel/update-mainline.py b/pkgs/os-specific/linux/kernel/update-mainline.py
+> @@ -91,7 +91,7 @@ def main():
+>  
+>          print(message)
+>  
+> -        all_kernels[branch] = {"version": kernel.version, "hash": get_hash(kernel.link)}
+> +        all_kernels[branch] = {"version": kernel.version, "hash": "sha256:" + get_hash(kernel.link)}
 
-When using erlang, and especially when developing NIFs, it can be beneficial to have a version of erlang built with the [debugging emulator](https://www.erlang.org/doc/tutorial/debugging) enabled. It doesn't seem like nixpkgs includes a version of erlang (or makes it possible to override erlang) to include it. Details about how to build a debug enabled erlang runtime can be found [here](https://www.erlang.org/doc/installation_guide/install#Advanced-configuration-and-build-of-ErlangOTP_Building_How-to-Build-a-Debug-Enabled-Erlang-RunTime-System).
-
-cc: @NixOS/beam
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/256671
+why not use sri hashes?
