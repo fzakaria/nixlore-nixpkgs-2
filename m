@@ -1,15 +1,17 @@
-From: "undefined-moe" <undefined-moe@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongosh: 1.10.5 -> 1.10.6
-Date: Fri, 22 Sep 2023 11:40:07 +0000
-Message-ID: <251377.c1731275064@nixpkgs.nixlore.dev>
-In-Reply-To: <251377@nixpkgs.nixlore.dev>
-References: <251377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] burpsuite: 2023.7.2 -> 2023.10.2.4, add Professional Edition
+Date: Fri, 22 Sep 2023 20:12:59 +0000
+Message-ID: <251397.c1731983960@nixpkgs.nixlore.dev>
+In-Reply-To: <251397@nixpkgs.nixlore.dev>
+References: <251397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251377#issuecomment-1731275064
-X-GitHub-Login: undefined-moe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251397#issuecomment-1731983960
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For example, in that repo, there's source code for package @mongosh/autocomplete, so the lock will mark this packages existence, and simply link the source code to node_modules, instead of downloading from npm. So for this kind of packages, there won't be information like hashes. And this will cause an error (as you are not bringing this source code folder into your build process) when mongosh depends on that package.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/73
