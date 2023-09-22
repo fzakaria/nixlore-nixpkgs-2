@@ -1,40 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CuboCore: 4.4.0 -> 4.5.0
-Date: Fri, 22 Sep 2023 18:33:34 +0000
-Message-ID: <256719.c1731880408@nixpkgs.nixlore.dev>
-In-Reply-To: <256719@nixpkgs.nixlore.dev>
-References: <256719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coredns: add support for plugins
+Date: Fri, 22 Sep 2023 18:33:48 +0000
+Message-ID: <256710.r1640467514@nixpkgs.nixlore.dev>
+In-Reply-To: <256710@nixpkgs.nixlore.dev>
+References: <256710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256719#issuecomment-1731880408
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256710#pullrequestreview-1640467514
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 256719` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  22 packages built:
+I don't have merge bits, but looks great. You may want to squash your commits to make it easier for whoever does merge it.
 
-- CuboCore.coreaction
-- CuboCore.corearchiver
-- CuboCore.corefm
-- CuboCore.coregarage
-- CuboCore.corehunt
-- CuboCore.coreimage
-- CuboCore.coreinfo
-- CuboCore.corekeyboard
-- CuboCore.corepad
-- CuboCore.corepaint
-- CuboCore.corepdf
-- CuboCore.corepins
-- CuboCore.corerenamer
-- CuboCore.coreshot
-- CuboCore.corestats
-- CuboCore.corestuff
-- CuboCore.coreterminal
-- CuboCore.coretime
-- CuboCore.coretoppings
-- CuboCore.coreuniverse
-- CuboCore.libcprime
-- CuboCore.libcsys
+Reviewed-by: de11n <de11n@users.noreply.github.com>
