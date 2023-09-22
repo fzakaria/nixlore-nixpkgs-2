@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libpulsar: 2.10.2 -> 3.5.0, pythonPackages.pulsar: init at 3.4.1
-Date: Thu, 21 Sep 2023 12:29:21 +0000
-Message-ID: <243288.rc1332974499@nixpkgs.nixlore.dev>
-In-Reply-To: <243288.rc1271563731@nixpkgs.nixlore.dev>
-References: <243288@nixpkgs.nixlore.dev> <243288.rc1271563731@nixpkgs.nixlore.dev>
+Subject: Re: linuxKernel.packages.linux_zen.ddcci-driver 6.4.1 fails to build.
+Date: Fri, 22 Sep 2023 04:23:19 +0000
+Message-ID: <243506.closed.1695356599@nixpkgs.nixlore.dev>
+In-Reply-To: <243506@nixpkgs.nixlore.dev>
+References: <243506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243288#discussion_r1332974499
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243506
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-> @@ -88,6 +88,8 @@
->  
->  - The `go-ethereum` package has been updated to v1.12.0. This drops support for proof-of-work. Its GraphQL API now encodes all numeric values as hex strings and the GraphQL UI is updated to version 2.0. The default database has changed from `leveldb` to `pebble` but `leveldb` can be forced with the --db.engine=leveldb flag. The `checkpoint-admin` command was [removed along with trusted checkpoints](https://github.com/ethereum/go-ethereum/pull/27147).
->  
-> +- `libpulsar` Python wrapper support has been removed and is now a standalone Python package `pythonPackages.pulsar`. See new standalone [repository](https://github.com/apache/pulsar-client-python) for more details.
-
-I am not sure what you want to restrict.
+Closed.
