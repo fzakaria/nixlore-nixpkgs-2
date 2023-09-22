@@ -1,23 +1,40 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: noto-fonts-emoji significantly slow down derivation build/compile times for OS image building
-Date: Fri, 22 Sep 2023 06:14:59 +0000
-Message-ID: <256620.c1730858740@nixpkgs.nixlore.dev>
-In-Reply-To: <256620@nixpkgs.nixlore.dev>
-References: <256620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ubootTools: add fw_printenv/fw_setenv tool
+Date: Fri, 22 Sep 2023 06:20:54 +0000
+Message-ID: <256625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256620#issuecomment-1730858740
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256625
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a look into this, and it seems like we're just following the makefile. Your `zopflipng` observation is due to these lines in the source:
+## Description of changes
 
-https://github.com/googlefonts/noto-emoji/blob/934a5706f1f3dd2605c4d9b5d9162fd7f89d8702/Makefile#L191-L192
+This tool allows for viewing/modifying u-boot's environment from linux.
 
-If you want to optimize the build process with batch processing etc., I think upstream would be the best place to start.
+## Things done
 
-Although the repository does not create releases using githubs release system, there seems to be some prebuilt versions in https://github.com/googlefonts/noto-emoji/tree/main/fonts, but they don't seem to be kept up to date very well. However, [the AUR package uses these](https://gitlab.archlinux.org/archlinux/packaging/packages/noto-fonts-emoji/-/blob/main/PKGBUILD?ref_type=heads).
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-It's also a possibility to try downloading it directly from google fonts, but I think we'd need a custom fetcher. The website first sends a request to https://fonts.google.com/download/list?family=Noto%20Color%20Emoji to figure out what the hash/URL for the latest version of the font is.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256625
+base-commit: 5eefa703bb2a33c673cbe10931184c3187ba71ca
