@@ -1,17 +1,27 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coredns: add support for plugins
-Date: Fri, 22 Sep 2023 20:12:38 +0000
-Message-ID: <256710.r1640583697@nixpkgs.nixlore.dev>
-In-Reply-To: <256710@nixpkgs.nixlore.dev>
-References: <256710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electronim: init at 0.0.102
+Date: Fri, 22 Sep 2023 20:12:41 +0000
+Message-ID: <256730.rc1334779867@nixpkgs.nixlore.dev>
+In-Reply-To: <256730.rc1334770971@nixpkgs.nixlore.dev>
+References: <256730@nixpkgs.nixlore.dev> <256730.rc1334770971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256710#pullrequestreview-1640583697
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256730#discussion_r1334779867
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/instant-messengers/electronim/default.nix b/pkgs/applications/networking/instant-messengers/electronim/default.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-DNEhptYu9JV0jQw3q4BIEdPiIHejHei1r7gznvKL37I=";
+> +  };
+> +
+> +  patches = [ ./remove-electron-package-json.patch ];
+> +
+> +  postPatch = ''
+> +    cp ${./package-lock.json} package-lock.json
 
-Reviewed-by: de11n <de11n@users.noreply.github.com>
+I'll try
