@@ -1,55 +1,55 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] tests.nixpkgs-check-by-name: Add custom argument test
-Date: Sat, 23 Sep 2023 00:43:11 +0000
-Message-ID: <256792.patch.26cec0dbe31c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] tests.nixpkgs-check-by-name: Improve an error message
+Date: Sat, 23 Sep 2023 00:43:12 +0000
+Message-ID: <256792.patch.f394f738faae@nixpkgs.nixlore.dev>
 In-Reply-To: <256792@nixpkgs.nixlore.dev>
 References: <256792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256792/commits/26cec0dbe31c11fc8ccbf2fa32d503212a217916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256792/commits/f394f738faaee2a749eae7c507dccb1830dd440a
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tests/override-success/all-packages.nix               | 5 +++++
- .../tests/override-success/default.nix                    | 1 +
- .../override-success/pkgs/by-name/fo/foo/package.nix      | 8 ++++++++
- 3 files changed, 14 insertions(+)
- create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-success/all-packages.nix
- create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-success/default.nix
- create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-success/pkgs/by-name/fo/foo/package.nix
+ pkgs/test/nixpkgs-check-by-name/src/eval.rs                     | 2 +-
+ .../tests/override-different-file/expected                      | 2 +-
+ .../tests/override-no-call-package/expected                     | 2 +-
+ pkgs/test/nixpkgs-check-by-name/tests/override-no-file/expected | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-success/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-success/all-packages.nix
-new file mode 100644
-index 000000000000..6b323756ae41
---- /dev/null
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/override-success/all-packages.nix
-@@ -0,0 +1,5 @@
-+self: super: {
-+  foo = self.callPackage ./pkgs/by-name/fo/foo/package.nix {
-+    enableBar = true;
-+  };
-+}
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-success/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-success/default.nix
-new file mode 100644
-index 000000000000..af25d1450122
---- /dev/null
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/override-success/default.nix
-@@ -0,0 +1 @@
-+import ../mock-nixpkgs.nix { root = ./.; }
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-success/pkgs/by-name/fo/foo/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-success/pkgs/by-name/fo/foo/package.nix
-new file mode 100644
-index 000000000000..c811a7215a28
---- /dev/null
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/override-success/pkgs/by-name/fo/foo/package.nix
-@@ -0,0 +1,8 @@
-+{
-+  someDrv,
-+  enableBar ? false,
-+}:
-+if enableBar then
-+  someDrv
-+else
-+  {}
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.rs b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
+index 458986a687a0..53a813045eee 100644
+--- a/pkgs/test/nixpkgs-check-by-name/src/eval.rs
++++ b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
+@@ -119,7 +119,7 @@ pub fn check_values<W: io::Write>(
+ 
+             if !valid {
+                 error_writer.write(&format!(
+-                    "pkgs.{package_name}: This attribute is not defined as `pkgs.callPackage {} {{ ... }}`.",
++                    "pkgs.{package_name}: This attribute is manually defined (most likely in pkgs/top-level/all-packages.nix), which is only allowed if the definition is of the form `pkgs.callPackage {} {{ ... }}`.",
+                     relative_package_file.display()
+                 ))?;
+                 continue;
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-different-file/expected b/pkgs/test/nixpkgs-check-by-name/tests/override-different-file/expected
+index 1c6377d8aef0..36fa40d18ead 100644
+--- a/pkgs/test/nixpkgs-check-by-name/tests/override-different-file/expected
++++ b/pkgs/test/nixpkgs-check-by-name/tests/override-different-file/expected
+@@ -1 +1 @@
+-pkgs.nonDerivation: This attribute is not defined as `pkgs.callPackage pkgs/by-name/no/nonDerivation/package.nix { ... }`.
++pkgs.nonDerivation: This attribute is manually defined (most likely in pkgs/top-level/all-packages.nix), which is only allowed if the definition is of the form `pkgs.callPackage pkgs/by-name/no/nonDerivation/package.nix { ... }`.
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/expected b/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/expected
+index 1c6377d8aef0..36fa40d18ead 100644
+--- a/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/expected
++++ b/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/expected
+@@ -1 +1 @@
+-pkgs.nonDerivation: This attribute is not defined as `pkgs.callPackage pkgs/by-name/no/nonDerivation/package.nix { ... }`.
++pkgs.nonDerivation: This attribute is manually defined (most likely in pkgs/top-level/all-packages.nix), which is only allowed if the definition is of the form `pkgs.callPackage pkgs/by-name/no/nonDerivation/package.nix { ... }`.
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/expected b/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/expected
+index 1c6377d8aef0..36fa40d18ead 100644
+--- a/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/expected
++++ b/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/expected
+@@ -1 +1 @@
+-pkgs.nonDerivation: This attribute is not defined as `pkgs.callPackage pkgs/by-name/no/nonDerivation/package.nix { ... }`.
++pkgs.nonDerivation: This attribute is manually defined (most likely in pkgs/top-level/all-packages.nix), which is only allowed if the definition is of the form `pkgs.callPackage pkgs/by-name/no/nonDerivation/package.nix { ... }`.
