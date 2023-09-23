@@ -1,49 +1,41 @@
-From: "hulr" <hulr@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] setzer: 59 -> 60
-Date: Sat, 23 Sep 2023 14:30:39 +0000
-Message-ID: <256905.patch.45cdacc0526e@nixpkgs.nixlore.dev>
-In-Reply-To: <256905@nixpkgs.nixlore.dev>
-References: <256905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/typesense: disable MemoryDenyWriteExecute which is needed since 0.25.1
+Date: Sat, 23 Sep 2023 14:39:53 +0000
+Message-ID: <256906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256905/commits/45cdacc0526ef1243d953e8a87d8495388ac2822
-X-GitHub-Login: hulr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256906
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/setzer/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Fix for 0.25.1, required for:
+- https://github.com/NixOS/nixpkgs/pull/256800
 
-diff --git a/pkgs/applications/editors/setzer/default.nix b/pkgs/applications/editors/setzer/default.nix
-index 55c98249dd36..640a00eaaa2c 100644
---- a/pkgs/applications/editors/setzer/default.nix
-+++ b/pkgs/applications/editors/setzer/default.nix
-@@ -20,13 +20,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "setzer";
--  version = "59";
-+  version = "60";
- 
-   src = fetchFromGitHub {
-     owner = "cvfosammmm";
-     repo = "Setzer";
-     rev = "v${version}";
--    hash = "sha256-PmkEOOi30Fa8VXNmKPvp6UAaw74MID9uTaCzXs9vPpk=";
-+    hash = "sha256-SfMqGQKJtPTMSv4B70jOvTAIzNQc0AC16mum4fuNch4=";
-   };
- 
-   format = "other";
-@@ -54,8 +54,10 @@ python3.pkgs.buildPythonApplication rec {
- 
-   propagatedBuildInputs = with python3.pkgs; [
-     bibtexparser
-+    numpy
-     pdfminer-six
-     pexpect
-+    pillow
-     pycairo
-     pygobject3
-     pyxdg
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256906
+base-commit: 805fee6f38428d7ef2ee59b36cf910003cabed71
