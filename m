@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.faadelays: 0.0.7 -> 2023.8.0
-Date: Thu, 21 Sep 2023 00:15:02 +0000
-Message-ID: <246991.closed.1695255302@nixpkgs.nixlore.dev>
-In-Reply-To: <246991@nixpkgs.nixlore.dev>
-References: <246991@nixpkgs.nixlore.dev>
+Subject: Re: Package request: whitesur-cursors
+Date: Sat, 23 Sep 2023 09:06:12 +0000
+Message-ID: <246708.closed.1695459972@nixpkgs.nixlore.dev>
+In-Reply-To: <246708@nixpkgs.nixlore.dev>
+References: <246708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246991
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246708
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
