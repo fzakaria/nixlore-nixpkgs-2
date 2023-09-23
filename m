@@ -1,27 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] guile-lib: fix module installation in the output
-Date: Sat, 23 Sep 2023 21:26:14 +0000
-Message-ID: <256543.rc1335069324@nixpkgs.nixlore.dev>
-In-Reply-To: <256543.rc1335068682@nixpkgs.nixlore.dev>
-References: <256543@nixpkgs.nixlore.dev> <256543.rc1335068682@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_libosmium:_2.19.0_=E2=86=92_2.20.0,_osmium-tool?= =?utf-8?q?:_1.15.0_=E2=86=92_1.16.0?=
+Date: Sat, 23 Sep 2023 21:26:44 +0000
+Message-ID: <256339.c1732412837@nixpkgs.nixlore.dev>
+In-Reply-To: <256339@nixpkgs.nixlore.dev>
+References: <256339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256543#discussion_r1335069324
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256339#issuecomment-1732412837
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/guile-modules/guile-lib/default.nix b/pkgs/development/guile-modules/guile-lib/default.nix
-> @@ -16,13 +17,20 @@ stdenv.mkDerivation rec {
-> [...]
->      texinfo
->    ];
->  
-> +  postPatch = ''
-> +    substituteInPlace configure.ac \
-> +      --replace 'SITEDIR="$datadir/guile-lib"' 'SITEDIR=$datadir/guile/site/$GUILE_EFFECTIVE_VERSION' \
-> +      --replace 'SITECCACHEDIR="$libdir/guile-lib/guile/$GUILE_EFFECTIVE_VERSION/site-ccache"' 'SITECCACHEDIR="$libdir/guile/$GUILE_EFFECTIVE_VERSION/site-ccache"'
-> +  '';
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-There's a `--with-guile-site` configure option that the gentoo and netbsd packages are using. can you try it instead of substituting?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2680
