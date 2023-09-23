@@ -1,67 +1,42 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: rust-hypervisor-firmware
-Date: Sat, 23 Sep 2023 19:33:08 +0000
-Message-ID: <256957@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mangohud: 0.6.9-1 -> 0.7.0
+Date: Sat, 23 Sep 2023 19:34:51 +0000
+Message-ID: <256958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256957
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256958
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build *rust-hypervisor-firmware*
+~~Updates MangoHud to a release-candidate version because it includes useful fixes.~~ Upstream cut an actual release :tada:
 
-### Build log
+(Thanks to K900 for the rebased patch.)
 
-```
-unpacking source archive /nix/store/i6zi2s8x68jlzab9cr3fi54g6xcqvpkg-source
-source root is source
-Executing cargoSetupPostUnpackHook
-unpacking source archive /nix/store/yvqfmb2iw646bjjjdcbdgmscr929pbwv-rust-hypervisor-firmware-0.4.2-vendor.tar.gz
-Finished cargoSetupPostUnpackHook
-patching sources
-Executing cargoSetupPostPatchHook
-Validating consistency between /build/source/Cargo.lock and /build/rust-hypervisor-firmware-0.4.2-vendor.tar.gz/Cargo.lock
-Finished cargoSetupPostPatchHook
-updateAutotoolsGnuConfigScriptsPhase
-configuring
-building
-Executing cargoBuildHook
-++ env CC_x86_64-unknown-linux-gnu=/nix/store/75slks1wr3b3sxr5advswjzg9lvbv9jc-gcc-wrapper-12.3.0/bin/cc CXX_x86_64-unknown-linux-gnu=/nix/store/75slks1wr3b3sxr5advswjzg9lvbv9jc-gcc-wrapper-12.3.0/bin/c++ CC_x86_64-unknown-none=/nix/store/ygmjmnwmga0v4b5jjhkchiw1n9vivydx-x86_64-elf-stage-final-gcc-wrapper-12.3.0/bin/x86_64-elf-cc CXX_x86_64-unknown-none=/nix/store/ygmjmnwmga0v4b5jjhkchiw1n9vivydx-x86_64-elf-stage-final-gcc-wrapper-12.3.0/bin/x86_64-elf-c++ cargo build -j 64 --target /nix/store/kmslqp4crhi2bmxqr7aznzc9zwza3g68-x86_64-unknown-none.json --frozen --release
-error: failed to run `rustc` to learn about target-specific information
+## Things done
 
-Caused by:
-  process didn't exit successfully: `rustc - --crate-name ___ --print=file-names --sysroot /nix/store/fk8rl41aw8vlvs8dn8vmjlw9ga04m9bp-custom-sysroot-x86_64-elf -C linker=lld -C linker-flavor=ld.lld --target /nix/store/kmslqp4crhi2bmxqr7aznzc9zwza3g68-x86_64-unknown-none.json --crate-type bin --crate-type rlib --crate-type dylib --crate-type cdylib --crate-type staticlib --crate-type proc-macro --print=sysroot --print=split-debuginfo --print=crate-name --print=cfg` (exit status: 1)
-  --- stderr
-  error: Option 'sysroot' given more than once
-
-error: build of '/nix/store/vd9r1qilxjhyz1msn6xijjp8qfc132kf-rust-hypervisor-firmware-x86_64-elf-0.4.2.drv' on 'ssh://root@box.flokli.de' failed: builder for '/nix/store/vd9r1qilxjhyz1msn6xijjp8qfc132kf-rust-hypervisor-firmware-x86_64-elf-0.4.2.drv' failed with exit code 101
-error: builder for '/nix/store/vd9r1qilxjhyz1msn6xijjp8qfc132kf-rust-hypervisor-firmware-x86_64-elf-0.4.2.drv' failed with exit code 1;
-       last 10 log lines:
-       > building
-       > Executing cargoBuildHook
-       > ++ env CC_x86_64-unknown-linux-gnu=/nix/store/75slks1wr3b3sxr5advswjzg9lvbv9jc-gcc-wrapper-12.3.0/bin/cc CXX_x86_64-unknown-linux-gnu=/nix/store/75slks1wr3b3sxr5advswjzg9lvbv9jc-gcc-wrapper-12.3.0/bin/c++ CC_x86_64-unknown-none=/nix/store/ygmjmnwmga0v4b5jjhkchiw1n9vivydx-x86_64-elf-stage-final-gcc-wrapper-12.3.0/bin/x86_64-elf-cc CXX_x86_64-unknown-none=/nix/store/ygmjmnwmga0v4b5jjhkchiw1n9vivydx-x86_64-elf-stage-final-gcc-wrapper-12.3.0/bin/x86_64-elf-c++ cargo build -j 64 --target /nix/store/kmslqp4crhi2bmxqr7aznzc9zwza3g68-x86_64-unknown-none.json --frozen --release
-       > error: failed to run `rustc` to learn about target-specific information
-       >
-       > Caused by:
-       >   process didn't exit successfully: `rustc - --crate-name ___ --print=file-names --sysroot /nix/store/fk8rl41aw8vlvs8dn8vmjlw9ga04m9bp-custom-sysroot-x86_64-elf -C linker=lld -C linker-flavor=ld.lld --target /nix/store/kmslqp4crhi2bmxqr7aznzc9zwza3g68-x86_64-unknown-none.json --crate-type bin --crate-type rlib --crate-type dylib --crate-type cdylib --crate-type staticlib --crate-type proc-macro --print=sysroot --print=split-debuginfo --print=crate-name --print=cfg` (exit status: 1)
-       >   --- stderr
-       >   error: Option 'sysroot' given more than once
-       >
-       For full logs, run 'nix log /nix/store/vd9r1qilxjhyz1msn6xijjp8qfc132kf-rust-hypervisor-firmware-x86_64-elf-0.4.2.drv'.
-```
-
-### Additional context
-
-Seems to have regressed with 1e162f37fef709dc39de9cc4f6f094b3552f2c94 (rustc 1.72.0 bump)
-
-### Notify maintainers
-
-@astro
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/256957
+GitHub: https://github.com/NixOS/nixpkgs/pull/256958
+base-commit: fe814c51140c2e1cf8d7bbeced3a1922d8c2d6c1
