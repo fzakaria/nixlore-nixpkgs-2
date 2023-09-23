@@ -1,19 +1,29 @@
-From: "derekcollison" <derekcollison@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.9.22 -> 2.10.1
-Date: Sat, 23 Sep 2023 13:36:48 +0000
-Message-ID: <256821.r1640904422@nixpkgs.nixlore.dev>
-In-Reply-To: <256821@nixpkgs.nixlore.dev>
-References: <256821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghdl: 2.0.0 -> 3.0.0; add meta.mainProgram and other cleanup
+Date: Sat, 23 Sep 2023 13:46:38 +0000
+Message-ID: <256849.c1732322317@nixpkgs.nixlore.dev>
+In-Reply-To: <256849@nixpkgs.nixlore.dev>
+References: <256849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256821#pullrequestreview-1640904422
-X-GitHub-Login: derekcollison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256849#issuecomment-1732322317
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 256849` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  11 packages built:
 
-Reviewed-by: derekcollison <derekcollison@users.noreply.github.com>
+- ghdl (ghdl-mcode)
+- ghdl-llvm
+- python310Packages.cocotb
+- python310Packages.cocotb.dist
+- python310Packages.myhdl
+- python310Packages.myhdl.dist
+- python311Packages.cocotb
+- python311Packages.cocotb.dist
+- python311Packages.myhdl
+- python311Packages.myhdl.dist
+- yosys-ghdl
