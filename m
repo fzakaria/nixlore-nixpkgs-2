@@ -1,43 +1,55 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.05] libarchive: apply security fixes from 3.7.1 and 3.7.2
-Date: Sat, 23 Sep 2023 16:38:23 +0000
-Message-ID: <256930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libarchive: apply security fixes from 3.7.1 and 3.7.2
+Date: Sat, 23 Sep 2023 16:38:24 +0000
+Message-ID: <256930.patch.dee8e2b8daaa@nixpkgs.nixlore.dev>
+In-Reply-To: <256930@nixpkgs.nixlore.dev>
+References: <256930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256930/commits/dee8e2b8daaaff8a10a11b16e3568f4085ff7df9
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 No CVE ID seems to have been assigned to this.
 
 https://github.com/libarchive/libarchive/commit/ee312cfd05c1d1d38f3a5dd10872b97cbc11902c
 https://github.com/libarchive/libarchive/commit/1b4e0d0f9d445ba3e4d0c7db7ce0b30300572fe8
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256930
-base-commit: ddf03a0c0a6232b6ad921db9b9404cb4927169a8
+ pkgs/development/libraries/libarchive/default.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libarchive/default.nix b/pkgs/development/libraries/libarchive/default.nix
+index c8f050c300ce..2868ca921953 100644
+--- a/pkgs/development/libraries/libarchive/default.nix
++++ b/pkgs/development/libraries/libarchive/default.nix
+@@ -43,6 +43,19 @@ assert xarSupport -> libxml2 != null;
+ 
+   outputs = [ "out" "lib" "dev" ];
+ 
++  patches = [
++    (fetchpatch {
++      name = "security-fixes-pax-writer.patch";
++      url = "https://github.com/libarchive/libarchive/commit/1b4e0d0f9d445ba3e4d0c7db7ce0b30300572fe8.patch";
++      hash = "sha256-Ei0FMBu0SKZhJdOzHni/gyi8VTmF2cC0K4gEJDSPXpU=";
++    })
++    (fetchpatch {
++      name = "security-fixes-cpio-list_item_verbose.patch";
++      url = "https://github.com/libarchive/libarchive/commit/ee312cfd05c1d1d38f3a5dd10872b97cbc11902c.patch";
++      hash = "sha256-n1cZBgRmcNCx+PzGub5KE/TMY1oPXihMTVjkdF9Ws3k=";
++    })
++  ];
++
+   postPatch = let
+     skipTestPaths = [
+       # test won't work in nix sandbox
+@@ -122,7 +135,7 @@ assert xarSupport -> libxml2 != null;
+ })).overrideAttrs(previousAttrs:
+   assert previousAttrs.version == "3.6.2";
+   lib.optionalAttrs stdenv.hostPlatform.isStatic {
+-    patches = [
++    patches = previousAttrs.patches ++ [
+       # fixes static linking; upstream in releases after 3.6.2
+       # https://github.com/libarchive/libarchive/pull/1825 merged upstream
+       (fetchpatch {
