@@ -1,15 +1,15 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jupyter: Broken, Schema not found
-Date: Sat, 23 Sep 2023 16:51:17 +0000
-Message-ID: <255923.c1732363164@nixpkgs.nixlore.dev>
-In-Reply-To: <255923@nixpkgs.nixlore.dev>
-References: <255923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] badger: init at 4.2.0
+Date: Sat, 23 Sep 2023 17:41:38 +0000
+Message-ID: <256055.merged.1695490898@nixpkgs.nixlore.dev>
+In-Reply-To: <256055@nixpkgs.nixlore.dev>
+References: <256055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255923#issuecomment-1732363164
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256055
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-same problem here
+Merged into master as 5cdf5bd223aa15da83ee27ddc282950f02715fcf.
