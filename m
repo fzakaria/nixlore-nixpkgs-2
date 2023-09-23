@@ -1,47 +1,19 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasmtime: 10.0.1 -> 10.0.2
-Date: Sat, 23 Sep 2023 10:39:56 +0000
-Message-ID: <256869.patch.321b7a8efe83@nixpkgs.nixlore.dev>
-In-Reply-To: <256869@nixpkgs.nixlore.dev>
-References: <256869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] transmission, transmission_4: set mainProgram and restore nixosTests
+Date: Sat, 23 Sep 2023 10:40:24 +0000
+Message-ID: <256866.c1732278763@nixpkgs.nixlore.dev>
+In-Reply-To: <256866@nixpkgs.nixlore.dev>
+References: <256866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256869/commits/321b7a8efe83bc0a02710698686be10d258526b2
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256866#issuecomment-1732278763
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-41880.
+> We already have it since #241146. Also note there are data-loss issues: [#215316 (comment)](https://github.com/NixOS/nixpkgs/pull/215316#issuecomment-1485097961)
 
-Changelog:
-https://github.com/bytecodealliance/wasmtime/blob/v10.0.2/RELEASES.md
----
- pkgs/development/interpreters/wasmtime/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ah thanks, github search :'(
 
-diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
-index 253325975ec7..527e7dc8119f 100644
---- a/pkgs/development/interpreters/wasmtime/default.nix
-+++ b/pkgs/development/interpreters/wasmtime/default.nix
-@@ -2,17 +2,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasmtime";
--  version = "10.0.1";
-+  version = "10.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-UqjJVAmqITh7ixo71jfdQNZ5OLjmmmrk4b0saU2kyYo=";
-+    hash = "sha256-c9evMSNaY5vZ9NvuHuHoyi4o0nRtZ8G44XonAzYrBCk=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-fEDvxstvBP/e2G8KbTVQKdxafQXxz4mnqCAso16HYaY=";
-+  cargoHash = "sha256-fms77FmD+hmNF/Ta3CbPNXd+bTrTaVrDlsHEPNiPc1U=";
- 
-   cargoBuildFlags = [ "--package" "wasmtime-cli" "--package" "wasmtime-c-api" ];
- 
+I'll de-scope this to just mainProgram change
