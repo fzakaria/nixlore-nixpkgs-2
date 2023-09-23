@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "johannwagner" <johannwagner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsonpath: 0.8.1 -> 0.8.2
-Date: Sat, 23 Sep 2023 18:35:22 +0000
-Message-ID: <256902.merged.1695494122@nixpkgs.nixlore.dev>
-In-Reply-To: <256902@nixpkgs.nixlore.dev>
-References: <256902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] camunda-modeler: 5.14.0 -> 5.15.1
+Date: Sat, 23 Sep 2023 18:35:59 +0000
+Message-ID: <256673.c1732383936@nixpkgs.nixlore.dev>
+In-Reply-To: <256673@nixpkgs.nixlore.dev>
+References: <256673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256902
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256673#issuecomment-1732383936
+X-GitHub-Login: johannwagner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffa0af29cea16fdb1ea04228091db32254399d6e.
+@yu-re-ka Go ahead :fire:
