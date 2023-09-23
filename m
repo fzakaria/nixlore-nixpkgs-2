@@ -1,23 +1,20 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.29 -> 0.0.30
-Date: Sat, 23 Sep 2023 19:03:42 +0000
-Message-ID: <256943.r1640937205@nixpkgs.nixlore.dev>
-In-Reply-To: <256943@nixpkgs.nixlore.dev>
-References: <256943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] freeswitch: 1.10.9 -> 1.10.10
+Date: Sat, 23 Sep 2023 19:06:19 +0000
+Message-ID: <256952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256943#pullrequestreview-1640937205
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256952
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.05`, triggered by a label in #251599.
 
-Result of `nixpkgs-review pr 256943` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-  1 package built:
-
-- discord
-
-Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256952
+base-commit: 7afc7418b73a085596824353e73efe1862b4fe6b
