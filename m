@@ -1,38 +1,17 @@
-From: "3JlOy_PYCCKUI" <3jl0y_pycckui@riseup.net>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anilibria-winmaclinux: 1.2.9 -> 1.2.10
-Date: Sat, 23 Sep 2023 14:47:33 +0000
-Message-ID: <256907.patch.69c1daba76f1@nixpkgs.nixlore.dev>
-In-Reply-To: <256907@nixpkgs.nixlore.dev>
-References: <256907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] composefs: init at 0.9.0
+Date: Sat, 23 Sep 2023 14:51:12 +0000
+Message-ID: <256892.c1732334982@nixpkgs.nixlore.dev>
+In-Reply-To: <256892@nixpkgs.nixlore.dev>
+References: <256892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256907/commits/69c1daba76f1c567eaf5da9e0f7259e3f743a673
-X-GitHub-Login: 3JlOy-PYCCKUi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256892#issuecomment-1732334982
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/anilibria-winmaclinux/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> It would be great if someone could check if the licenses are correct, if I'm reading the repository correctly the binaries are GPL2Only, while the library is LGPL21Only or GPL2Plus.
 
-diff --git a/pkgs/applications/video/anilibria-winmaclinux/default.nix b/pkgs/applications/video/anilibria-winmaclinux/default.nix
-index 823dbfef97a9..f1c2b13d73a2 100644
---- a/pkgs/applications/video/anilibria-winmaclinux/default.nix
-+++ b/pkgs/applications/video/anilibria-winmaclinux/default.nix
-@@ -14,13 +14,13 @@
- 
- mkDerivation rec {
-   pname = "anilibria-winmaclinux";
--  version = "1.2.9";
-+  version = "1.2.10";
- 
-   src = fetchFromGitHub {
-     owner = "anilibria";
-     repo = "anilibria-winmaclinux";
-     rev = version;
--    sha256 = "sha256-Fdj7i4jpKIDwaIBAch7SjIV/WnqMDnCfNYSiZLsamx8=";
-+    sha256 = "sha256-mCDw8V/Uzewm32rj+mkkm5atS5nJAFJ3ry1boTn+gqI=";
-   };
- 
-   sourceRoot = "source/src";
+Checked the actual license in the source files, the library component is `lgpl21Plus`, while the binary tools are `gpl3Plus`
