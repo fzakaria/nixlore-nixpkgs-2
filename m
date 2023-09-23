@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] web-ext: build with NODE_ENV=production
-Date: Sat, 23 Sep 2023 14:13:19 +0000
-Message-ID: <256175.c1732327531@nixpkgs.nixlore.dev>
-In-Reply-To: <256175@nixpkgs.nixlore.dev>
-References: <256175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pouf: 0.5.1 -> 0.6.3
+Date: Sat, 23 Sep 2023 14:57:33 +0000
+Message-ID: <256064.rc1335023952@nixpkgs.nixlore.dev>
+In-Reply-To: <256064.rc1335011902@nixpkgs.nixlore.dev>
+References: <256064@nixpkgs.nixlore.dev> <256064.rc1335011902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256175#issuecomment-1732327531
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256064#discussion_r1335023952
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wingdeans Do you want to add yourself as maintainer?
+> diff --git a/pkgs/tools/misc/pouf/default.nix b/pkgs/tools/misc/pouf/default.nix
+> @@ -5,16 +5,20 @@
+> [...]
+> +    hash = "sha256-tW86b9a7u1jyfmHjwjs+5DaUujRZH+VhGQsj0CBj0yk=";
+>    };
+>  
+> -  cargoSha256 = "1ikm9fqi37jznln2xsyzfm625lv8kwjzanpm3wglx2s1k1jkmcy9";
+> +  cargoHash = "sha256-bHfopuizRXpkuSPGFUptH+KNkRSZa/FC3MmKQLhCYsY=";
+> +
+> +  cargoPatches = [
+> +    ./Cargo.lock.patch
+
+I’ve added a comment.
