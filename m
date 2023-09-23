@@ -1,18 +1,15 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] bambu-studio: init at 01.06.02.04
-Date: Thu, 21 Sep 2023 07:03:19 +0000
-Message-ID: <206495.c1728971710@nixpkgs.nixlore.dev>
+Date: Sat, 23 Sep 2023 02:45:46 +0000
+Message-ID: <206495.c1732189451@nixpkgs.nixlore.dev>
 In-Reply-To: <206495@nixpkgs.nixlore.dev>
 References: <206495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206495#issuecomment-1728971710
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206495#issuecomment-1732189451
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be possible to also integrate this patch?
-https://github.com/NixOS/nixpkgs/pull/206495#issuecomment-1674364131
-
-I cannot edit the filament settings without a crash and it seems this solves the issue.
+It looks like all the dev activity for 1.07.06.92 has been occurring on the[ v1.7.2. branch](https://github.com/bambulab/BambuStudio/commits/v1.7.2), the [release notes for v01.07.06.92](https://github.com/bambulab/BambuStudio/releases/tag/v01.07.06.92) suggest OpenSSL has been updated to 3.1.
