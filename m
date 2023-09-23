@@ -1,42 +1,114 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nats-server: 2.9.22 -> 2.10.1
-Date: Sat, 23 Sep 2023 05:23:05 +0000
-Message-ID: <256821.patch.ded73e91d875@nixpkgs.nixlore.dev>
-In-Reply-To: <256821@nixpkgs.nixlore.dev>
-References: <256821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "sundials: 6.6.0 -> 6.6.1"
+Date: Sat, 23 Sep 2023 05:26:15 +0000
+Message-ID: <256813.c1732219166@nixpkgs.nixlore.dev>
+In-Reply-To: <256813@nixpkgs.nixlore.dev>
+References: <256813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256821/commits/ded73e91d875108bdb1505983351d9d04608e139
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256813#issuecomment-1732219166
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nats-server/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 256813` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/nats-server/default.nix b/pkgs/servers/nats-server/default.nix
-index b715f4e60877..93555097954f 100644
---- a/pkgs/servers/nats-server/default.nix
-+++ b/pkgs/servers/nats-server/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "nats-server";
--  version = "2.9.22";
-+  version = "2.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "nats-io";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-ednQfVG1/A8zliJ6oHXvfjIP7EtAiwdVaUSNUdKwn+g=";
-+    hash = "sha256-gc1CGMlH5rSbq5Fr4MzMFP5FiS8nxip5JrIZsGQ/ad0=";
-   };
- 
--  vendorHash = "sha256-B5za9EcnAytmt0p6oyvXjfeRamsslh+O7n2xMHooLSk=";
-+  vendorHash = "sha256-ZyqIMR9rhgJXHaLFXBj3wdXGuKt0ricwti9uN62QjCE=";
- 
-   doCheck = false;
- 
+  8 packages marked as broken and skipped:
+
+- octavePackages.fem-fenics
+- octavePackages.image-acquisition
+- octavePackages.level-set
+- octavePackages.parallel
+- octavePackages.sparsersb
+- octavePackages.tisean
+- octavePackages.vibes
+- octavePackages.vrml
+
+  4 packages failed to build:
+
+- python310Packages.scikits-odes
+- python310Packages.scikits-odes.dist
+- python311Packages.scikits-odes
+- python311Packages.scikits-odes.dist
+
+  78 packages built:
+
+- gama
+- jupyter-all
+- jupyter-all.dist
+- librsb
+- minc_widgets
+- octave
+- octaveFull
+- octavePackages.arduino
+- octavePackages.audio
+- octavePackages.bim
+- octavePackages.bsltl
+- octavePackages.cgi
+- octavePackages.communications
+- octavePackages.control
+- octavePackages.data-smoothing
+- octavePackages.database
+- octavePackages.dataframe
+- octavePackages.dicom
+- octavePackages.divand
+- octavePackages.doctest
+- octavePackages.econometrics
+- octavePackages.financial
+- octavePackages.fits
+- octavePackages.fpl
+- octavePackages.fuzzy-logic-toolkit
+- octavePackages.ga
+- octavePackages.general
+- octavePackages.generate_html
+- octavePackages.geometry
+- octavePackages.gsl
+- octavePackages.image
+- octavePackages.instrument-control
+- octavePackages.interval
+- octavePackages.io
+- octavePackages.linear-algebra
+- octavePackages.lssa
+- octavePackages.ltfat
+- octavePackages.mapping
+- octavePackages.matgeom
+- octavePackages.miscellaneous
+- octavePackages.msh
+- octavePackages.mvn
+- octavePackages.nan
+- octavePackages.ncarray
+- octavePackages.netcdf
+- octavePackages.nurbs
+- octavePackages.ocl
+- octavePackages.octclip
+- octavePackages.octproj
+- octavePackages.optics
+- octavePackages.optim
+- octavePackages.optiminterp
+- octavePackages.quaternion
+- octavePackages.queueing
+- octavePackages.signal
+- octavePackages.sockets
+- octavePackages.splines
+- octavePackages.statistics
+- octavePackages.stk
+- octavePackages.strings
+- octavePackages.struct
+- octavePackages.symbolic
+- octavePackages.tsa
+- octavePackages.video
+- octavePackages.windows
+- octavePackages.zeromq
+- openems
+- python310Packages.python-csxcad
+- python310Packages.python-csxcad.dist
+- python310Packages.python-openems
+- python310Packages.python-openems.dist
+- python311Packages.python-csxcad
+- python311Packages.python-csxcad.dist
+- python311Packages.python-openems
+- python311Packages.python-openems.dist
+- sundials
+- sundials.examples
+- vpv
