@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests.nixpkgs-check-by-name: Make tests thread safe
-Date: Sat, 23 Sep 2023 21:15:14 +0000
-Message-ID: <256913.c1732410921@nixpkgs.nixlore.dev>
-In-Reply-To: <256913@nixpkgs.nixlore.dev>
-References: <256913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.21.798 -> 0.21.866
+Date: Sat, 23 Sep 2023 21:15:22 +0000
+Message-ID: <256815.merged.1695503722@nixpkgs.nixlore.dev>
+In-Reply-To: <256815@nixpkgs.nixlore.dev>
+References: <256815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256913#issuecomment-1732410921
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256815
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If failures are rare, they shouldn't pose any practical problems.  (if that's what you ask)
+Merged into master as 9ae6d1e6f6d0e074b5c7ebe41bef5366d110a6dd.
