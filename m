@@ -1,15 +1,45 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mbpfan: revise defaults
-Date: Sat, 23 Sep 2023 13:41:11 +0000
-Message-ID: <246173.merged.1695476471@nixpkgs.nixlore.dev>
-In-Reply-To: <246173@nixpkgs.nixlore.dev>
-References: <246173@nixpkgs.nixlore.dev>
+Subject: Re: AdGuardHome does not start up after updating nixpkgs to e6ab469 (2023-07-29)
+Date: Sat, 23 Sep 2023 16:23:27 +0000
+Message-ID: <246461.c1732357779@nixpkgs.nixlore.dev>
+In-Reply-To: <246461@nixpkgs.nixlore.dev>
+References: <246461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246173
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246461#issuecomment-1732357779
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2af64a3d1d65c28d8760c0b2e46ec3324b14344c.
+Has anyone figured out how to add custom filters to the nixos configuration?
+
+When adding a custom filter through the WUI it will look in the AGH config like this:
+
+```
+user_rules:
+  - '@@||domain.tld^$important'
+  - ""
+````
+
+However I don't know how to recreate that in the nixos configuration file.
+
+It did not like this:
+
+```
+            filters = [
+                {   enabled = true;
+                    url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt";
+                    name = "AdGuard DNS filter";
+                    id = 1; }
+                {   enabled = true;
+                    url = "https://adguardteam.github.io/HostlistsRegistry/assets/filter_2.txt";
+                    name = "AdAway Default Blocklist";
+                    id = 2; }
+                    .....
+            ];
+            user_rules = [
+                { '@@||domain.tld^$important'; }
+                { ""; }
+            ];
+```
