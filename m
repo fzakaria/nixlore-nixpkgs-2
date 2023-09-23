@@ -1,30 +1,23 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] livecaptions: set mainProgram
-Date: Sat, 23 Sep 2023 09:27:33 +0000
-Message-ID: <256856.patch.40a4f5eb85cc@nixpkgs.nixlore.dev>
-In-Reply-To: <256856@nixpkgs.nixlore.dev>
-References: <256856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamdeck-ui: add wrapGAppsHook dependency
+Date: Sat, 23 Sep 2023 09:34:36 +0000
+Message-ID: <256741.c1732266810@nixpkgs.nixlore.dev>
+In-Reply-To: <256741@nixpkgs.nixlore.dev>
+References: <256741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256856/commits/40a4f5eb85ccd39c97896479556d2c16343372cb
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256741#issuecomment-1732266810
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/applications/misc/livecaptions/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Seems I fixed the double wrappers now while keeping image open working. Not sure how to exclude streamdeckc though.
 
-diff --git a/pkgs/applications/misc/livecaptions/default.nix b/pkgs/applications/misc/livecaptions/default.nix
-index d804a4ba881d..2d52e96fe359 100644
---- a/pkgs/applications/misc/livecaptions/default.nix
-+++ b/pkgs/applications/misc/livecaptions/default.nix
-@@ -72,5 +72,6 @@ in
-       license = licenses.gpl3Plus;
-       platforms = platforms.linux;
-       maintainers = with maintainers; [Scrumplex];
-+      mainProgram = "livecaptions";
-     };
-   })
+```
+❯ ls -la result/bin/
+.r-xr-xr-x 3,8k root  1 Jan  1970  .streamdeck-wrapped
+.r-xr-xr-x 3,8k root  1 Jan  1970  .streamdeckc-wrapped
+.r-xr-xr-x  24k root  1 Jan  1970  streamdeck
+.r-xr-xr-x  24k root  1 Jan  1970  streamdeckc
+```
