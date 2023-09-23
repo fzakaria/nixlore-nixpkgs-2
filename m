@@ -1,45 +1,19 @@
-From: "figsoda" <figsoda@pm.me>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-machete: 0.5.0 -> 0.6.0
-Date: Sat, 23 Sep 2023 14:09:09 +0000
-Message-ID: <256900.patch.1d36874445f5@nixpkgs.nixlore.dev>
-In-Reply-To: <256900@nixpkgs.nixlore.dev>
-References: <256900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hop-cli: 0.2.53 -> 0.2.54
+Date: Sat, 23 Sep 2023 14:10:59 +0000
+Message-ID: <256858.c1732326996@nixpkgs.nixlore.dev>
+In-Reply-To: <256858@nixpkgs.nixlore.dev>
+References: <256858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256900/commits/1d36874445f5146810d883d80de8e15929ab69d8
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256858#issuecomment-1732326996
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bnjbvr/cargo-machete/compare/v0.5.0...v0.6.0
+Result of `nixpkgs-review pr 256858` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/bnjbvr/cargo-machete/blob/v0.6.0/CHANGELOG.md
----
- pkgs/development/tools/rust/cargo-machete/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+  1 package built:
 
-diff --git a/pkgs/development/tools/rust/cargo-machete/default.nix b/pkgs/development/tools/rust/cargo-machete/default.nix
-index 5078ddf6043c..75d83e7be5af 100644
---- a/pkgs/development/tools/rust/cargo-machete/default.nix
-+++ b/pkgs/development/tools/rust/cargo-machete/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-machete";
--  version = "0.5.0";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "bnjbvr";
-     repo = "cargo-machete";
-     rev = "v${version}";
--    hash = "sha256-AOi4SnFkt82iQIP3bp/9JIaYiqjiEjKvJKUvrLQJTX8=";
-+    hash = "sha256-LDhC/vwhyY4KD1RArCxl+nZl5IVj0zAjxlRLwWpnTvI=";
-   };
- 
--  cargoHash = "sha256-Q/2py0zgCYgnxFpcJD5PfNfIfIEUjtjFPjxDe25f0BQ=";
-+  cargoHash = "sha256-vygAznYd/mtArSkLjoIpIxS4RiE3drRfKwNhD1w7KoY=";
- 
-   # tests require internet access
-   doCheck = false;
+- hop-cli
