@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "9glenda" <9glenda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: 7.0.7 -> 7.0.7
-Date: Sat, 23 Sep 2023 00:01:11 +0000
-Message-ID: <256786.c1732136409@nixpkgs.nixlore.dev>
-In-Reply-To: <256786@nixpkgs.nixlore.dev>
-References: <256786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.nixpkgs-check-by-name: Fix non-deterministic test failures
+Date: Sat, 23 Sep 2023 00:05:22 +0000
+Message-ID: <256774.r1640746969@nixpkgs.nixlore.dev>
+In-Reply-To: <256774@nixpkgs.nixlore.dev>
+References: <256774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256786#issuecomment-1732136409
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256774#pullrequestreview-1640746969
+X-GitHub-Login: 9glenda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message is incorrect.
+Approved.
+
+Reviewed-by: 9glenda <9glenda@users.noreply.github.com>
