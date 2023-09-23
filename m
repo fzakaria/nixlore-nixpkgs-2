@@ -1,148 +1,93 @@
 From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] swift: sync wrapper with cc-wrapper
-Date: Sat, 23 Sep 2023 19:30:14 +0000
-Message-ID: <256956.patch.d99f09e36c00@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] swift: add update.sh
+Date: Sat, 23 Sep 2023 19:30:15 +0000
+Message-ID: <256956.patch.0a324e16deff@nixpkgs.nixlore.dev>
 In-Reply-To: <256956@nixpkgs.nixlore.dev>
 References: <256956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256956/commits/d99f09e36c009d9c39bd263d525866a26ebbc28c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256956/commits/0a324e16deffef364538104ed58c4aa68c5e9ba4
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We no longer need the swift-driver patch to handle bash fds.
 ---
- .../compilers/swift/compiler/default.nix        | 10 +++++-----
- .../compilers/swift/swift-driver/default.nix    |  6 ------
- .../compilers/swift/wrapper/default.nix         | 11 ++++++-----
- .../compilers/swift/wrapper/wrapper.sh          | 17 ++++++++++-------
- 4 files changed, 21 insertions(+), 23 deletions(-)
+ pkgs/development/compilers/swift/update.sh | 68 ++++++++++++++++++++++
+ 1 file changed, 68 insertions(+)
+ create mode 100755 pkgs/development/compilers/swift/update.sh
 
-diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
-index 76c2da0a656a..74e080d5796b 100644
---- a/pkgs/development/compilers/swift/compiler/default.nix
-+++ b/pkgs/development/compilers/swift/compiler/default.nix
-@@ -142,9 +142,9 @@ let
-   # Create a tool used during the build to create a custom swift wrapper for
-   # each of the swift executables produced by the build.
-   #
--  # The build produces several `swift-frontend` executables during
--  # bootstrapping. Each of these has numerous aliases via symlinks, and the
--  # executable uses $0 to detect what tool is called.
-+  # The build produces a `swift-frontend` executable per bootstrap stage. Each
-+  # of these has one or more aliases via symlinks, and the executable uses $0
-+  # to detect what tool is called.
-   wrapperParams = {
-     inherit bintools;
-     default_cc_wrapper = clang; # Instead of `@out@` in the original.
-@@ -153,7 +153,7 @@ let
-     suffixSalt = lib.replaceStrings ["-" "."] ["_" "_"] targetPlatform.config;
-     use_response_file_by_default = 1;
-     swiftDriver = "";
--    # NOTE: @prog@ needs to be filled elsewhere.
-+    # NOTE: @prog@ and @progName@ need to be filled elsewhere.
-   };
-   swiftWrapper = runCommand "swift-wrapper.sh" wrapperParams ''
-     substituteAll '${../wrapper/wrapper.sh}' "$out"
-@@ -167,7 +167,7 @@ let
-     mv "$targetFile" "$unwrappedSwift"
-     sed < '${swiftWrapper}' > "$targetFile" \
-       -e "s|@prog@|'$unwrappedSwift'|g" \
--      -e 's|exec "$prog"|exec -a "$0" "$prog"|g'
-+      -e 's|@progName@|"$0"|g'
-     chmod a+x "$targetFile"
-   '';
- 
-diff --git a/pkgs/development/compilers/swift/swift-driver/default.nix b/pkgs/development/compilers/swift/swift-driver/default.nix
-index d69a4da0eb3e..0a60af66736b 100644
---- a/pkgs/development/compilers/swift/swift-driver/default.nix
-+++ b/pkgs/development/compilers/swift/swift-driver/default.nix
-@@ -39,12 +39,6 @@ stdenv.mkDerivation {
-     ./patches/nix-resource-root.patch
-     ./patches/disable-catalyst.patch
-     ./patches/linux-fix-linking.patch
--    # TODO: Replace with branch patch once merged:
--    # https://github.com/apple/swift-driver/pull/1197
--    (fetchpatch {
--      url = "https://github.com/apple/swift-driver/commit/d3ef9cdf4871a58eddec7ff0e28fe611130da3f9.patch";
--      hash = "sha256-eVBaKN6uzj48ZnHtwGV0k5ChKjak1tDCyE+wTdyGq2c=";
--    })
-     # Prevent a warning about SDK directories we don't have.
-     (substituteAll {
-       src = ./patches/prevent-sdk-dirs-warnings.patch;
-diff --git a/pkgs/development/compilers/swift/wrapper/default.nix b/pkgs/development/compilers/swift/wrapper/default.nix
-index 0c7e0f8cbcf8..3de598ba1a16 100644
---- a/pkgs/development/compilers/swift/wrapper/default.nix
-+++ b/pkgs/development/compilers/swift/wrapper/default.nix
-@@ -28,11 +28,12 @@ stdenv.mkDerivation (swift._wrapperParams // {
-     ln -s -t $out/bin/ $swift/bin/swift*
- 
-     # Replace specific binaries with wrappers.
--    for executable in swift swiftc swift-frontend; do
--      export prog=$swift/bin/$executable
--      rm $out/bin/$executable
--      substituteAll '${./wrapper.sh}' $out/bin/$executable
--      chmod a+x $out/bin/$executable
-+    for progName in swift swiftc swift-frontend; do
-+      prog=$swift/bin/$progName
-+      export prog progName
-+      rm $out/bin/$progName
-+      substituteAll '${./wrapper.sh}' $out/bin/$progName
-+      chmod a+x $out/bin/$progName
-     done
- 
-     ${lib.optionalString useSwiftDriver ''
-diff --git a/pkgs/development/compilers/swift/wrapper/wrapper.sh b/pkgs/development/compilers/swift/wrapper/wrapper.sh
-index 0ac066d340d6..431ba1679ae5 100644
---- a/pkgs/development/compilers/swift/wrapper/wrapper.sh
-+++ b/pkgs/development/compilers/swift/wrapper/wrapper.sh
-@@ -19,7 +19,7 @@ expandResponseParams "$@"
- # and doesn't understand linker flags. This follows logic in
- # `lib/DriverTool/driver.cpp`.
- prog=@prog@
--progName="$(basename "$prog")"
-+progName=@progName@
- firstArg="${params[0]:-}"
- isFrontend=0
- isRepl=0
-@@ -48,7 +48,7 @@ case "$firstArg" in
-         ;;
-     -modulewrap)
-         # Don't wrap this integrated tool.
--        exec "$prog" "${params[@]}"
-+        exec -a "$progName" "$prog" "${params[@]}"
-         ;;
-     repl)
-         isRepl=1
-@@ -208,8 +208,8 @@ done
- for i in ${NIX_SWIFTFLAGS_COMPILE_BEFORE:-}; do
-     extraBefore+=("$i")
- done
--addCFlagsToList extraAfter $NIX_CFLAGS_COMPILE_@suffixSalt@
--addCFlagsToList extraBefore ${hardeningCFlags[@]+"${hardeningCFlags[@]}"} $NIX_CFLAGS_COMPILE_BEFORE_@suffixSalt@
-+addCFlagsToList extraAfter ${hardeningCFlagsAfter[@]+"${hardeningCFlagsAfter[@]}"} $NIX_CFLAGS_COMPILE_@suffixSalt@
-+addCFlagsToList extraBefore ${hardeningCFlagsBefore[@]+"${hardeningCFlagsBefore[@]}"} $NIX_CFLAGS_COMPILE_BEFORE_@suffixSalt@
- 
- if [ "$dontLink" != 1 ]; then
- 
-@@ -279,12 +279,15 @@ PATH="$path_backup"
- # Old bash workaround, see above.
- 
- if (( "${NIX_CC_USE_RESPONSE_FILE:-@use_response_file_by_default@}" >= 1 )); then
--    exec "$prog" @<(printf "%q\n" \
-+    responseFile=$(mktemp --tmpdir swift-params.XXXXXX)
-+    trap 'rm -f -- "$responseFile"' EXIT
-+    printf "%q\n" \
-        ${extraBefore+"${extraBefore[@]}"} \
-        ${params+"${params[@]}"} \
--       ${extraAfter+"${extraAfter[@]}"})
-+       ${extraAfter+"${extraAfter[@]}"} > "$responseFile"
-+    (exec -a "$progName" "$prog" "@$responseFile")
- else
--    exec "$prog" \
-+    exec -a "$progName" "$prog" \
-        ${extraBefore+"${extraBefore[@]}"} \
-        ${params+"${params[@]}"} \
-        ${extraAfter+"${extraAfter[@]}"}
+diff --git a/pkgs/development/compilers/swift/update.sh b/pkgs/development/compilers/swift/update.sh
+new file mode 100755
+index 000000000000..bc8b5e180525
+--- /dev/null
++++ b/pkgs/development/compilers/swift/update.sh
+@@ -0,0 +1,68 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -E "with import <nixpkgs> {}; runCommandWith { name = \"shell\"; inherit (swiftPackages) stdenv; derivationArgs = { buildInputs = [ gawk gnused nix-prefetch-github jq swift swiftpm swiftpm2nix ]; }; } \"\""
++
++set -euo pipefail
++
++cd "$(dirname "$0")"
++
++currentVersion="$(gawk -F'"' '/version = ".*"/ { print $2 }' ./sources.nix)"
++if [[ -z "$currentVersion" ]]; then
++    echo >&2 "Could not determine current Swift version from sources.nix"
++    exit 1
++fi
++
++latestTag="$(curl https://api.github.com/repos/apple/swift/releases/latest | jq -r '.tag_name')"
++latestVersion="$(expr $latestTag : 'swift-\(.*\)-RELEASE')"
++if [[ -z "$latestVersion" ]]; then
++    echo >&2 "Could not determine latest Swift version from GitHub releases"
++    exit 1
++fi
++
++if [[ "$currentVersion" == "$latestVersion" ]]; then
++    echo >&2 "Swift is up-to-date: ${currentVersion}"
++    exit 0
++fi
++
++echo >&2 "Updating Swift: $currentVersion -> $latestVersion"
++
++# Update sources.nix
++
++for repo in $(gawk '/sha256/ { print $1 }' ./sources.nix); do
++    echo >&2 "Prefetching $repo..."
++    sriHash="$(nix-prefetch-github --rev "$latestTag" apple "$repo" | jq -r .hash)"
++    if [[ -z "$sriHash" ]]; then
++        echo >&2 "Could not determine hash of apple/$repo tag $latestTag"
++        exit 1
++    fi
++
++    sed -i "s|$repo = \".*\"|$repo = \"$sriHash\"|" ./sources.nix
++done
++
++sed -i "s|version = \".*\"|version = \"$latestVersion\"|" ./sources.nix
++
++# Update swiftpm2nix generated expressions
++
++work="$(mktemp -d)"
++clean_up() {
++  rm -rf "$work"
++}
++trap clean_up EXIT
++
++for generated in */generated; do
++    package="$(dirname "$generated")"
++    src="$(nix build --no-link --print-out-paths -f ../../../.. "swiftPackages.$package.src")"
++
++    cp -R "$src" "$work/$package"
++    chmod -R u+w "$work"
++    pushd "$work/$package" > /dev/null
++
++    echo >&2 "Running swiftpm on $package"
++    swift package resolve
++
++    echo >&2 "Running swiftpm2nix on $package"
++    swiftpm2nix
++
++    popd > /dev/null
++    rm -fr "$generated"
++    cp -R "$work/$package/nix" "$generated"
++done
