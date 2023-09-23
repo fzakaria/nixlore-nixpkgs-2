@@ -1,25 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FlafyDev" <FlafyDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gradio: 3.43.1 -> 3.44.4
-Date: Sat, 23 Sep 2023 17:43:24 +0000
-Message-ID: <255751.rc1335047932@nixpkgs.nixlore.dev>
-In-Reply-To: <255751.patch.97889ed42355@nixpkgs.nixlore.dev>
-References: <255751@nixpkgs.nixlore.dev> <255751.patch.97889ed42355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord-vencord: override electron to use electron_24
+Date: Sat, 23 Sep 2023 21:27:19 +0000
+Message-ID: <255802.rc1335069436@nixpkgs.nixlore.dev>
+In-Reply-To: <255802.rc1334366410@nixpkgs.nixlore.dev>
+References: <255802@nixpkgs.nixlore.dev> <255802.rc1334366410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255751#discussion_r1335047932
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255802#discussion_r1335069436
+X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gradio/client.nix b/pkgs/development/python-modules/gradio/client.nix
-> @@ -51,7 +51,7 @@ buildPythonPackage rec {
->      owner = "gradio-app";
->      repo = "gradio";
->      #rev = "refs/tags/v${gradio.version}";
-> -    rev = "ba4c6d9e65138c97062d1757d2a588c4fc449daa"; # v3.43.1 is not tagged...
-> +    rev = "51a0a2e5578329d77c507725feb2c9c30b59deb7"; # v3.44.4 is not tagged...
->      sparseCheckout = [ "client/python" ];
->      hash = "sha256-savka4opyZKSWPeBqc2LZqvwVXLYIZz5dS1OWJSwvHo=";
+> diff --git a/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/default.nix b/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/default.nix
+> @@ -2,9 +2,12 @@
+>  , substituteAll
+>  , lib
+>  , vencord-web-extension
+> +, electron_24
 
-Doesn't the hash change?
+Good idea. That will be better than just doing `electron_25 = electron_24` if Webcord maintainers are alright with it. But I will approve the changes anyway(after removing the let in) since the point of this PR is to just override the electron version to something else like in previous commits.
