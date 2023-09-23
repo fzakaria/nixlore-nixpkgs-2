@@ -1,22 +1,21 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluej: set meta.mainProgram and reduce size of built derivation
-Date: Sat, 23 Sep 2023 11:48:52 +0000
-Message-ID: <256276.rc1334975617@nixpkgs.nixlore.dev>
-In-Reply-To: <256276.rc1334974458@nixpkgs.nixlore.dev>
-References: <256276@nixpkgs.nixlore.dev> <256276.rc1334974458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/{sudo,-rs}: revert sudo-rs, make own module
+Date: Sat, 23 Sep 2023 11:49:01 +0000
+Message-ID: <256491.c1732291409@nixpkgs.nixlore.dev>
+In-Reply-To: <256491@nixpkgs.nixlore.dev>
+References: <256491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256276#discussion_r1334975617
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256491#issuecomment-1732291409
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/bluej/default.nix b/pkgs/applications/editors/bluej/default.nix
-> @@ -49,6 +53,7 @@ stdenv.mkDerivation rec {
->      homepage = "https://www.bluej.org/";
->      sourceProvenance = with sourceTypes; [ binaryBytecode ];
->      license = licenses.gpl2ClasspathPlus;
-> +    mainProgram = pname;
+For the record, I'm still in favor of outright reverting the original change as per https://github.com/NixOS/nixpkgs/pull/256472, and rebasing this so that we have enough time to build consensus around this change.
 
-great ! thanks for the link :heart:
+But since consensus already seems to be forming around this PR, I'm also fine with merging this.
+
+Whatever we do, we'll need to act fast, when the regressions are already starting. So I suggest we merge this with or without @nbraud's approval, @mkg20001 @RaitoBezarius 
+
+I'll wait for activity on this PR for a couple of hours, otherwise, I'll commit the outright revert from https://github.com/NixOS/nixpkgs/pull/256472 in the evening in a few hours, since that seems a little more low-risk.
