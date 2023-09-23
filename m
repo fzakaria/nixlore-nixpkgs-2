@@ -1,95 +1,38 @@
-From: "Sebastian Gabriel Trzpiot" <mail@trzpiot.de>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paperwm: remove manually packaged extension
-Date: Sat, 23 Sep 2023 22:13:29 +0000
-Message-ID: <256977.patch.860f42f451f6@nixpkgs.nixlore.dev>
-In-Reply-To: <256977@nixpkgs.nixlore.dev>
-References: <256977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webrtc-audio-processing_1: add `dev` output
+Date: Sat, 23 Sep 2023 22:23:27 +0000
+Message-ID: <256978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256977/commits/860f42f451f655126c4f103687fd3a51ed7341ef
-X-GitHub-Login: trzpiot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256978
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PaperWM became available on extensions.gnome.org at the end of July.
-See: https://github.com/paperwm/PaperWM/pull/569
----
- .../gnome/extensions/extensionRenames.nix     |  1 -
- .../gnome/extensions/manuallyPackaged.nix     |  1 -
- .../gnome/extensions/paperwm/default.nix      | 42 -------------------
- 3 files changed, 44 deletions(-)
- delete mode 100644 pkgs/desktops/gnome/extensions/paperwm/default.nix
+## Description of changes
 
-diff --git a/pkgs/desktops/gnome/extensions/extensionRenames.nix b/pkgs/desktops/gnome/extensions/extensionRenames.nix
-index 864a2096ded3..32cb0feaed02 100644
---- a/pkgs/desktops/gnome/extensions/extensionRenames.nix
-+++ b/pkgs/desktops/gnome/extensions/extensionRenames.nix
-@@ -120,7 +120,6 @@
-   "EasyScreenCast@iacopodeenosee.gmail.com" = "easyScreenCast"; # extensionPortalSlug is "easyscreencast"
-   "gnome-fuzzy-app-search@gnome-shell-extensions.Czarlie.gitlab.com" = "fuzzy-app-search"; # extensionPortalSlug is "gnome-fuzzy-app-search"
-   "TopIcons@phocean.net" = "topicons-plus"; # extensionPortalSlug is "topicons"
--  "paperwm@hedning:matrix.org" = "paperwm"; # is not on extensions.gnome.org
-   "no-title-bar@jonaspoehler.de" = "no-title-bar"; # extensionPortalSlug is "no-title-bar-forked"
-   # These extensions are automatically packaged at the moment. We preserve the old attribute name
-   # for backwards compatibility.
-diff --git a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-index 80a71dd2cde3..6e8da3840f08 100644
---- a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-+++ b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-@@ -9,7 +9,6 @@
-   "icon-hider@kalnitsky.org" = callPackage ./icon-hider { };
-   "impatience@gfxmonk.net" = callPackage ./impatience { };
-   "no-title-bar@jonaspoehler.de" = callPackage ./no-title-bar { };
--  "paperwm@hedning:matrix.org" = callPackage ./paperwm { };
-   "pidgin@muffinmad" = callPackage ./pidgin-im-integration { };
-   "pop-shell@system76.com" = callPackage ./pop-shell { };
-   "sound-output-device-chooser@kgshank.net" = callPackage ./sound-output-device-chooser { };
-diff --git a/pkgs/desktops/gnome/extensions/paperwm/default.nix b/pkgs/desktops/gnome/extensions/paperwm/default.nix
-deleted file mode 100644
-index 9bfa5f0761b8..000000000000
---- a/pkgs/desktops/gnome/extensions/paperwm/default.nix
-+++ /dev/null
-@@ -1,42 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, gitUpdater
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "gnome-shell-extension-paperwm";
--  version = "44.3.1";
--
--  src = fetchFromGitHub {
--    owner = "paperwm";
--    repo = "PaperWM";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-oGBnQGtx2ku4cfgZkZ3OdHlVuiYR8hy1eYDWDZP3fn4=";
--  };
--
--  dontConfigure = true;
--  dontBuild = true;
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p "$out/share/gnome-shell/extensions/paperwm@hedning:matrix.org"
--    cp -r . "$out/share/gnome-shell/extensions/paperwm@hedning:matrix.org"
--
--    runHook postInstall
--  '';
--
--  passthru.updateScript = gitUpdater { url = finalAttrs.meta.homepage; };
--
--  meta = {
--    homepage = "https://github.com/paperwm/PaperWM";
--    description = "Tiled scrollable window management for Gnome Shell";
--    changelog = "https://github.com/paperwm/PaperWM/releases/tag/${finalAttrs.src.rev}";
--    license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ hedning AndersonTorres cab404 ];
--    platforms = lib.platforms.all;
--  };
--
--  passthru.extensionUuid = "paperwm@hedning:matrix.org";
--})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256978
+base-commit: e81936d59edde7c2e40980a59d1ccdf8bbebbaef
