@@ -1,29 +1,17 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xgboost: 1.7.6 -> 2.0.0
-Date: Sat, 23 Sep 2023 20:49:57 +0000
-Message-ID: <255061.c1732406585@nixpkgs.nixlore.dev>
-In-Reply-To: <255061@nixpkgs.nixlore.dev>
-References: <255061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc12, gcc13: always mangle __FILE__ into invalid store path
+Date: Sat, 23 Sep 2023 21:56:46 +0000
+Message-ID: <255192.c1732417695@nixpkgs.nixlore.dev>
+In-Reply-To: <255192@nixpkgs.nixlore.dev>
+References: <255192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255061#issuecomment-1732406585
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255192#issuecomment-1732417695
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 255061` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Filed https://gcc.gnu.org/PR111527 for longer term solution in `gcc`. Switched to direct `gcc` patching to mangle `NIX_STORE` references out of `__FILE__` macros.
 
-  2 packages failed to build:
-
-- python310Packages.shap
-- python310Packages.shap.dist
-
-  6 packages built:
-
-- python310Packages.xgboost
-- python310Packages.xgboost.dist
-- python311Packages.xgboost
-- python311Packages.xgboost.dist
-- xgboost
-- xgboostWithCuda
+The patches still are able to reduce `nix` and `pipewire` closure. Ready for review.
