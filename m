@@ -1,71 +1,51 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Netdata, since v1.41.0, includes a new, non-free version of the dashboard
-Date: Sat, 23 Sep 2023 20:58:10 +0000
-Message-ID: <256964.c1732407913@nixpkgs.nixlore.dev>
-In-Reply-To: <256964@nixpkgs.nixlore.dev>
-References: <256964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [23.05] pulseview: fix hang at startup, pin boost >= 1.80
+Date: Sat, 23 Sep 2023 20:58:33 +0000
+Message-ID: <256967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256964#issuecomment-1732407913
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256967
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Argh, I missed this, this is sad.
+## Description of changes
 
-Le sam. 23 sept. 2023 à 22:37, Ratchanan Srirattanamet <
-***@***.***> a écrit :
+Pulseview hangs after startup and causes high CPU load. It is caused by a bug in boost, which is fixed since boost >= 1.80.
+See https://bugs.archlinux.org/task/75476
 
-> (Apology for the kind label, I'm just unable to find the right one (or the
-> right template) for the licensing issue.)
->
-> Starting from version 1.41.0, Netdata has started to include their new
-> agent dashboard - the so-called Cloud UI (or sometimes v2) [1]. This,
-> however, is distributed under a different license than the rest of
-> Netdata - the Netdata Cloud UI License v1.0 (NCUL1) [2].
->
-> This license restricts the use of the software, allowing it "only to
-> interface with the licensor's other software components". Moreover, the UI
-> itself is
-> distributed in the minified form. This makes this license non-free.
-> Luckily, the license does not restrict the redistribution, so NixOS is
-> probably not in a legal trouble just yet (disclaimer: IANAL).
->
-> The old versions of dashboard is still distributed with Netdata. To the
-> best of my knowledge, the old version of the dashboard is still
-> distributed under GPL-3+. Users can choose to go to the old (so-called
-> v1) dashboard by going to e.g. http://localhost:19999/v1/.
->
-> As a related issue, also since version 1.41.0 Netdata will, by default,
-> download the latest version of the Cloud UI from their server to the
-> browser, falling back to the local copy of the UI distributed with
-> itself if it fails to do so.
->
-> So, in this case, I believe it's possible for NixOS to remove the new
-> UI from its build. The relevant code will have to be patched so that it
-> redirects the the v1 version of dashboard.
->
-> I plan to solve this by using fetchFromGitHub's postFetch to remove the
-> source code for the new dashboard, then provide a patch (potentially
-> upstreamable) to disable the build of the v2 directory using a
-> configuration flag. I also plan to build the v1 dashboard from source [3]
-> since it'll help us comply with its GPLv3 license. Is postFetch
-> acceptable for making the source derivation free from non-free content?
->
-> [1]
-> https://github.com/netdata/netdata/releases/tag/v1.41.0#v1410-one-dashboard
-> [2] https://github.com/netdata/netdata/blob/master/web/gui/v2/LICENSE.md
-> [3] https://github.com/netdata/dashboard
-> Notify maintainers
->
-> @RaitoBezarius <https://github.com/RaitoBezarius>
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/256964>, or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AACMZRDF2C2GLSJYVV23PHLX35CBLANCNFSM6AAAAAA5ENS2XE>
-> .
-> You are receiving this because you were mentioned.Message ID:
-> ***@***.***>
->
+Note: nixpkgs master branch doesn't need to be fixed, because `boost` defaults to >= 1.80.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+----
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pulseview
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256967
+base-commit: f78ea574c72617eafb78e32dabaff2384aa9b4e1
