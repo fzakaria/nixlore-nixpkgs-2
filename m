@@ -1,15 +1,22 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "orangecms" <orangecms@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] optimism: 1.1.1 -> 1.1.4
-Date: Sat, 23 Sep 2023 11:09:33 +0000
-Message-ID: <256823.merged.1695467373@nixpkgs.nixlore.dev>
-In-Reply-To: <256823@nixpkgs.nixlore.dev>
-References: <256823@nixpkgs.nixlore.dev>
+Subject: buildNpmPackage / fetch-npm-deps runs into rate limiting
+Date: Sat, 23 Sep 2023 11:13:27 +0000
+Message-ID: <256873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256823
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256873
+X-GitHub-Login: orangecms
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0c46b552a858f6c91a304c0de2d521fcfb0674d.
+AIUI, requests are being sent out over and over again, and I do not understand why.
+For a single build, that already runs into rate limits when buildings apps.
+
+Native npm would use its cacache to avoid unnecessary requests.
+Is there a chance to only request files that are not yet downloaded?
+
+For implementation, I can help witht the Rust part, but Nix is too complicated for me at this point.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/256873
