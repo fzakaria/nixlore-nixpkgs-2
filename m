@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] runInMkShell: init
-Date: Sat, 23 Sep 2023 01:46:46 +0000
-Message-ID: <256153.rc1334903248@nixpkgs.nixlore.dev>
+Date: Sat, 23 Sep 2023 01:53:29 +0000
+Message-ID: <256153.rc1334904019@nixpkgs.nixlore.dev>
 In-Reply-To: <256153@nixpkgs.nixlore.dev>
 References: <256153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256153#discussion_r1334903248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256153#discussion_r1334904019
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,17 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,64 @@
 > [...]
 > +
-> +It's basically like the `--run` flag of `nix-shell`, but using Nix expressions.
-> +
-> +## Usage {#sec-pkgs-mkShellWrapper-usage}
-> +
-> +```nix
-> +{ pkgs ? import <nixpkgs> { } }:
-> +pkgs.mkShellWrapper {
+> +## Attributes {#sec-pkgs-mkShellWrapper-attributes}
+> +* `shell` (default: `${pkgs.bash} + "/bin/bash"`): Which shell to use as the
+> + script shebang.
+> +* `name` (default: `"${drv.name}-wrapper"`): Name of the derivation for the
+> + script.
+> +* `drv`: Result of [`mkShell`](#sec-pkgs-mkShell). Can be also only the
+> + attrset of the arguments for `mkShell` or the list of the packages.
 
-I think there should be a better name for this, when I first saw this PR I thought it was a function to wrap shell's like bash and zsh.
-
-
-Maybe `runInMkShell`
-
-There's `runInLinuxImage` and `runInLinuxVM` in `vmTools`
+Would be better to just have users pass a drv always, and rename the argument to shellDrv.
