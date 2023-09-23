@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/python: use python3Packages instead of python3.pkgs
-Date: Sat, 23 Sep 2023 04:57:58 +0000
-Message-ID: <256816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/python: use python3Packages instead of python3.pkgs
+Date: Sat, 23 Sep 2023 04:57:59 +0000
+Message-ID: <256816.patch.70aa345bec11@nixpkgs.nixlore.dev>
+In-Reply-To: <256816@nixpkgs.nixlore.dev>
+References: <256816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256816/commits/70aa345bec1135ea9524cd893aea1f6e3dd82387
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,30 +21,44 @@ from issue 211340
 > I think about 8 years ago I introduced this and it has been a clear mistake. Since then this pattern was copied throughout. We should indeed go to pythonPackages and also move the helpers such as buildEnv and withPackages into the package set, like haskell already had before.
 
 - FRidh
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256816
-base-commit: 8854caeee548bf9e911bdf129691d0dfcdc09705
+ doc/languages-frameworks/python.section.md | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index ca0513fbde83..5291fc300faa 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -282,11 +282,11 @@ specifying an interpreter version), like this:
+ 
+ ```nix
+ { lib
+-, python3
++, python3Packages
+ , fetchPypi
+ }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "luigi";
+   version = "2.7.9";
+   pyproject = true;
+@@ -297,13 +297,13 @@ python3.pkgs.buildPythonApplication rec {
+   };
+ 
+   nativeBuildInputs = [
+-    python3.pkgs.setuptools
+-    python3.pkgs.wheel
++    python3Packages.setuptools
++    python3Packages.wheel
+   ];
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
+-    tornado
+-    python-daemon
++  propagatedBuildInputs = [
++    python3Packages.tornado
++    python3Packages.python-daemon
+   ];
+ 
+   meta = with lib; {
