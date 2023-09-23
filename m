@@ -1,40 +1,43 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.frozendict: remove merged patch
-Date: Sat, 23 Sep 2023 00:46:21 +0000
-Message-ID: <256794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.frozendict: remove merged patch
+Date: Sat, 23 Sep 2023 00:46:22 +0000
+Message-ID: <256794.patch.c99d3f589f5c@nixpkgs.nixlore.dev>
+In-Reply-To: <256794@nixpkgs.nixlore.dev>
+References: <256794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256794/commits/c99d3f589f5cd55b0b8aaddadfb96017b730d0b1
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The patch was [merged in 2.3.6](https://github.com/Marco-Sulla/python-frozendict/branch_commits/ac937811f84f6d463519a16d7ee0fc419da9b7a1).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256794
-base-commit: a84493f2f4f342c2b4633ecffefd7bea60bb0640
+ pkgs/development/python-modules/frozendict/default.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/frozendict/default.nix b/pkgs/development/python-modules/frozendict/default.nix
+index f262710119ca..3ed26a476b6e 100644
+--- a/pkgs/development/python-modules/frozendict/default.nix
++++ b/pkgs/development/python-modules/frozendict/default.nix
+@@ -20,12 +20,6 @@ buildPythonPackage rec {
+     hash = "sha256-4a0DvZOzNJqpop7wi+FagUR+8oaekz4EDNIYdUaAWC8=";
+   };
+ 
+-  postPatch = ''
+-    # https://github.com/Marco-Sulla/python-frozendict/pull/69
+-    substituteInPlace setup.py \
+-      --replace 'if impl == "PyPy":' 'if impl == "PyPy" or not src_path.exists():'
+-  '';
+-
+   nativeCheckInputs = [
+     pytestCheckHook
+   ];
+@@ -48,6 +42,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/Marco-Sulla/python-frozendict";
+     changelog = "https://github.com/Marco-Sulla/python-frozendict/releases/tag/v${version}";
+     license = licenses.lgpl3Only;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ pbsds ];
+   };
+ }
