@@ -1,40 +1,53 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] silver-platter: init at 0.5.12
-Date: Sat, 23 Sep 2023 15:48:07 +0000
-Message-ID: <256920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] breezy: add github support
+Date: Sat, 23 Sep 2023 15:48:08 +0000
+Message-ID: <256920.patch.3ed419cd2f01@nixpkgs.nixlore.dev>
+In-Reply-To: <256920@nixpkgs.nixlore.dev>
+References: <256920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256920/commits/3ed419cd2f01117facf2b97c5fba31e55511b781
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://jelmer.uk/code/silver-platter is a tool for automating the creation of PRs for scriptable changes. It's used in the Debian community for e.g. the Debian Janitor.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Breezy offers Github support as a `forge` which is used by
+[`silver-platter`](https://github.com/jelmer/silver-platter), which I'm
+currently importing into nixpkgs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256920
-base-commit: 5f3699998b3282c1aa5ae73834ad494bc237345c
+ pkgs/development/python-modules/breezy/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/breezy/default.nix b/pkgs/development/python-modules/breezy/default.nix
+index 5fb4dd913e60..c7e938465507 100644
+--- a/pkgs/development/python-modules/breezy/default.nix
++++ b/pkgs/development/python-modules/breezy/default.nix
+@@ -8,6 +8,7 @@
+ , dulwich
+ , fastbencode
+ , fastimport
++, pygithub
+ , libiconv
+ , merge3
+ , patiencediff
+@@ -66,7 +67,8 @@ buildPythonPackage rec {
+     pyyaml
+     urllib3
+   ] ++ passthru.optional-dependencies.launchpad
+-    ++ passthru.optional-dependencies.fastimport;
++    ++ passthru.optional-dependencies.fastimport
++    ++ passthru.optional-dependencies.github;
+ 
+   nativeCheckInputs = [
+     testtools
+@@ -109,6 +111,9 @@ buildPythonPackage rec {
+       fastimport = [
+         fastimport
+       ];
++      github = [
++        pygithub
++      ];
+     };
+   };
+ 
