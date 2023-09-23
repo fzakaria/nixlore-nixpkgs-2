@@ -1,72 +1,41 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "cornedor" <cornedor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildRustPackage: support custom cargo profiles
-Date: Sat, 23 Sep 2023 19:01:00 +0000
-Message-ID: <256949.patch.8674922276e2@nixpkgs.nixlore.dev>
-In-Reply-To: <256949@nixpkgs.nixlore.dev>
-References: <256949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bun: 1.0.2 -> 1.0.3
+Date: Sat, 23 Sep 2023 19:01:14 +0000
+Message-ID: <256950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256949/commits/8674922276e2b9e717d1f6886ba660c620586175
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256950
+X-GitHub-Login: cornedor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/rust/build-rust-package/default.nix | 1 -
- pkgs/build-support/rust/hooks/cargo-build-hook.sh      | 2 +-
- pkgs/build-support/rust/hooks/cargo-check-hook.sh      | 2 +-
- pkgs/build-support/rust/hooks/cargo-nextest-hook.sh    | 2 +-
- 4 files changed, 3 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
-index 9b2e62fc240a..cb83a7bc95cf 100644
---- a/pkgs/build-support/rust/build-rust-package/default.nix
-+++ b/pkgs/build-support/rust/build-rust-package/default.nix
-@@ -62,7 +62,6 @@
- assert cargoVendorDir == null && cargoLock == null
-     -> !(args ? cargoSha256 && args.cargoSha256 != null) && !(args ? cargoHash && args.cargoHash != null)
-     -> throw "cargoSha256, cargoHash, cargoVendorDir, or cargoLock must be set";
--assert buildType == "release" || buildType == "debug";
- 
- let
- 
-diff --git a/pkgs/build-support/rust/hooks/cargo-build-hook.sh b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
-index af94e02e38ae..1c60467b11d3 100644
---- a/pkgs/build-support/rust/hooks/cargo-build-hook.sh
-+++ b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
-@@ -17,7 +17,7 @@ cargoBuildHook() {
-     fi
- 
-     if [ "${cargoBuildType}" != "debug" ]; then
--        cargoBuildProfileFlag="--${cargoBuildType}"
-+        cargoBuildProfileFlag="--profile ${cargoBuildType}"
-     fi
- 
-     if [ -n "${cargoBuildNoDefaultFeatures-}" ]; then
-diff --git a/pkgs/build-support/rust/hooks/cargo-check-hook.sh b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
-index 57fc2779cfe9..c03eb04aeb68 100644
---- a/pkgs/build-support/rust/hooks/cargo-check-hook.sh
-+++ b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
-@@ -17,7 +17,7 @@ cargoCheckHook() {
-     fi
- 
-     if [ "${cargoCheckType}" != "debug" ]; then
--        cargoCheckProfileFlag="--${cargoCheckType}"
-+        cargoCheckProfileFlag="--profile ${cargoCheckType}"
-     fi
- 
-     if [ -n "${cargoCheckNoDefaultFeatures-}" ]; then
-diff --git a/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh b/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh
-index de85683ead2a..4a5c2d6339a5 100644
---- a/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh
-+++ b/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh
-@@ -17,7 +17,7 @@ cargoNextestHook() {
-     fi
- 
-     if [ "${cargoCheckType}" != "debug" ]; then
--        cargoCheckProfileFlag="--${cargoCheckType}"
-+        cargoCheckProfileFlag="--cargo-profile ${cargoCheckType}"
-     fi
- 
-     if [ -n "${cargoCheckNoDefaultFeatures-}" ]; then
+Updated Bun 1.0.2 to 1.0.3
+Changelog https://bun.sh/blog/bun-v1.0.3
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256950
+base-commit: 1ff350f7b806e02c65c1bbc78b905b80244df5d6
