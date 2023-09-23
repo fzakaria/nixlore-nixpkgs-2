@@ -1,26 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyvis: 0.3.1 -> 0.3.2
-Date: Sat, 23 Sep 2023 00:46:46 +0000
-Message-ID: <256790.c1732152503@nixpkgs.nixlore.dev>
-In-Reply-To: <256790@nixpkgs.nixlore.dev>
-References: <256790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: 7.0.7 -> 7.0.7
+Date: Sat, 23 Sep 2023 00:48:30 +0000
+Message-ID: <256786.c1732153087@nixpkgs.nixlore.dev>
+In-Reply-To: <256786@nixpkgs.nixlore.dev>
+References: <256786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256790#issuecomment-1732152503
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256786#issuecomment-1732153087
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 256790` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+the bad commit message is probably due to me not knowing about `UPDATE_NIX_PNAME` and expected output of an update script
+(only found this today here https://nixos.org/manual/nixpkgs/unstable/#special-variables)
 
-  6 packages built:
+my update script was intended to be run manually with arguments for which output to update and defaults to `kicad-unstable`
 
-- maigret
-- maigret.dist
-- python310Packages.pyvis
-- python310Packages.pyvis.dist
-- python311Packages.pyvis
-- python311Packages.pyvis.dist
-
-@ofborg build python310Packages.pyvis python311Packages.pyvis
+i'll look into using the update features :)
