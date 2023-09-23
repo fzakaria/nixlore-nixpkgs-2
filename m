@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "strager" <strager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] quick-lint-js: support cross compiling
-Date: Sat, 23 Sep 2023 06:03:58 +0000
-Message-ID: <224306.rc1334928730@nixpkgs.nixlore.dev>
-In-Reply-To: <224306.patch.6daf525c9d39@nixpkgs.nixlore.dev>
-References: <224306@nixpkgs.nixlore.dev> <224306.patch.6daf525c9d39@nixpkgs.nixlore.dev>
+Date: Sat, 23 Sep 2023 20:04:59 +0000
+Message-ID: <224306.rc1335061543@nixpkgs.nixlore.dev>
+In-Reply-To: <224306.rc1334928730@nixpkgs.nixlore.dev>
+References: <224306@nixpkgs.nixlore.dev> <224306.rc1334928730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224306#discussion_r1334928730
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224306#discussion_r1335061543
+X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    installPhase = ''
 
-missing pre and post runHook's
+Can you share an example of another package running hooks from installPhase? All the examples I've seen look like this (no extra hooks).
