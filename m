@@ -1,27 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] runInMkShell: init
-Date: Sat, 23 Sep 2023 01:53:29 +0000
-Message-ID: <256153.rc1334904019@nixpkgs.nixlore.dev>
-In-Reply-To: <256153@nixpkgs.nixlore.dev>
-References: <256153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] androidndkPkgs: improvements
+Date: Sat, 23 Sep 2023 02:05:54 +0000
+Message-ID: <256180.merged.1695434754@nixpkgs.nixlore.dev>
+In-Reply-To: <256180@nixpkgs.nixlore.dev>
+References: <256180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256153#discussion_r1334904019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256180
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/special/mkshellwrapper.section.md b/doc/builders/special/mkshellwrapper.section.md
-> @@ -0,0 +1,64 @@
-> [...]
-> +
-> +## Attributes {#sec-pkgs-mkShellWrapper-attributes}
-> +* `shell` (default: `${pkgs.bash} + "/bin/bash"`): Which shell to use as the
-> + script shebang.
-> +* `name` (default: `"${drv.name}-wrapper"`): Name of the derivation for the
-> + script.
-> +* `drv`: Result of [`mkShell`](#sec-pkgs-mkShell). Can be also only the
-> + attrset of the arguments for `mkShell` or the list of the packages.
-
-Would be better to just have users pass a drv always, and rename the argument to shellDrv.
+Merged into master as 4d419fa923fc3eac94c9a3c113b4926e6de17465.
