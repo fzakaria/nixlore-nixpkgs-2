@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dtools: 2.103.1 -> 2.105.2
-Date: Sat, 23 Sep 2023 00:28:01 +0000
-Message-ID: <256165.merged.1695428881@nixpkgs.nixlore.dev>
-In-Reply-To: <256165@nixpkgs.nixlore.dev>
-References: <256165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gr-framework: 0.72.9 -> 0.72.10 + refactor
+Date: Sat, 23 Sep 2023 00:31:31 +0000
+Message-ID: <256082.merged.1695429091@nixpkgs.nixlore.dev>
+In-Reply-To: <256082@nixpkgs.nixlore.dev>
+References: <256082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256082
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10d9c2ea4fdad527a355d4140895e9a4b152473d.
+Merged into master as f07229e03a1448684b6b130f2eb9e2db3d42f9b1.
