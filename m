@@ -1,15 +1,15 @@
-From: "bclement-ocp" <bclement-ocp@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages:_fixes_for_OCaml_=E2=89=A5_5.0?=
-Date: Tue, 19 Sep 2023 08:32:20 +0000
-Message-ID: <237711.closed.1695112340@nixpkgs.nixlore.dev>
-In-Reply-To: <237711@nixpkgs.nixlore.dev>
-References: <237711@nixpkgs.nixlore.dev>
+Subject: Re: opendrop: missing openssl
+Date: Sat, 23 Sep 2023 13:56:47 +0000
+Message-ID: <237748.c1732324374@nixpkgs.nixlore.dev>
+In-Reply-To: <237748@nixpkgs.nixlore.dev>
+References: <237748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237711
-X-GitHub-Login: bclement-ocp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237748#issuecomment-1732324374
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Any progress here ?
