@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.21.798 -> 0.21.866
-Date: Sat, 23 Sep 2023 21:15:22 +0000
-Message-ID: <256815.merged.1695503722@nixpkgs.nixlore.dev>
-In-Reply-To: <256815@nixpkgs.nixlore.dev>
-References: <256815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imagemagick: 7.1.1-15 -> 7.1.1-17
+Date: Sat, 23 Sep 2023 21:19:19 +0000
+Message-ID: <256874.c1732411621@nixpkgs.nixlore.dev>
+In-Reply-To: <256874@nixpkgs.nixlore.dev>
+References: <256874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256815
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256874#issuecomment-1732411621
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ae6d1e6f6d0e074b5c7ebe41bef5366d110a6dd.
+This breaks the Perl package. See #255817.
