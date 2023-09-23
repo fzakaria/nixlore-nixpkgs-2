@@ -1,15 +1,32 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] vtk_8: remove
-Date: Sat, 23 Sep 2023 19:50:41 +0000
-Message-ID: <255928.merged.1695498641@nixpkgs.nixlore.dev>
-In-Reply-To: <255928@nixpkgs.nixlore.dev>
-References: <255928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] controku: init at 1.1.0
+Date: Sat, 23 Sep 2023 22:15:49 +0000
+Message-ID: <256009.rc1335073367@nixpkgs.nixlore.dev>
+In-Reply-To: <256009.patch.8a918ddc4895@nixpkgs.nixlore.dev>
+References: <256009@nixpkgs.nixlore.dev> <256009.patch.8a918ddc4895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255928
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256009#discussion_r1335073367
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e7786c32bfb9655aa426f85a3204ee85727b816.
+> diff --git a/pkgs/by-name/co/controku/package.nix b/pkgs/by-name/co/controku/package.nix
+> @@ -0,0 +1,11 @@
+> [...]
+> +, gtk3
+> +}:
+> +
+> +with python3Packages;
+> +toPythonApplication (controku.overrideAttrs (old: {
+> +  nativeBuildInputs = old.nativeBuildInputs ++ [ wrapGAppsHook gobject-introspection ];
+> +  propagatedBuildInputs = old.propagatedBuildInputs ++ [ gtk3 appdirs pygobject3 ];
+> +}))
+
+```suggestion
+{ python3Packages
+}:
+
+python3Packages.toPythonApplication (controku.override { buildApplication = true; })
+```
