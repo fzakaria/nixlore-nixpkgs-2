@@ -1,41 +1,28 @@
-From: =?utf-8?q?Corn=C3=A9_Dorrestijn?= <contact@corne.info>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] updated hashes
-Date: Sat, 23 Sep 2023 19:01:16 +0000
-Message-ID: <256950.patch.2ef86dc84886@nixpkgs.nixlore.dev>
-In-Reply-To: <256950@nixpkgs.nixlore.dev>
-References: <256950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] routinator: 0.12.1 -> 0.12.2
+Date: Sat, 23 Sep 2023 19:01:39 +0000
+Message-ID: <256951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256950/commits/2ef86dc8488665215739cc0d8990166fe28cfc2d
-X-GitHub-Login: cornedor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256951
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/bun/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #254955.
 
-diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
-index 4749f4a1dd69..aeb611ef0f22 100644
---- a/pkgs/development/web/bun/default.nix
-+++ b/pkgs/development/web/bun/default.nix
-@@ -55,15 +55,15 @@ stdenvNoCC.mkDerivation rec {
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-aarch64.zip";
--        hash = "sha256-xpV818IKE55ZdiLqgXupbFFNnnsRtBaIXUWJVfSeEnA=";
-+        hash = "sha256-0Nto5EikWEvW6PCX6801qxDdlB1PtWJ1iym0mwh/YJI=";
-       };
-       "x86_64-darwin" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-x64.zip";
--        hash = "sha256-60rJzbuHxDqnfCjmO3givs4/xpOWOG8B7bTWR52xML4=";
-+        hash = "sha256-3GUQk7Nv5Nx25SPk+Z+6EDNEsDbLW68IOXmLt8NkSYQ=";
-       };
-       "x86_64-linux" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-x64.zip";
--        hash = "sha256-c+/yHKIZAPmpwCRn7HLC39tj0nGeAK1qlby4UuILZRw=";
-+        hash = "sha256-8xMBU3jloMsdekejKrnswWfzXhxwvsHFNgcUf4hn0W4=";
-       };
-     };
-     updateScript = writeShellScript "update-bun" ''
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+  
+This upgrades includes the fixes for CVE-2023-39915 and CVE-2023-39916.
+
+
+https://nlnetlabs.nl/downloads/routinator/CVE-2023-39915.txt
+https://nlnetlabs.nl/downloads/routinator/CVE-2023-39916.txt
+
+Changelog: https://github.com/NLnetLabs/routinator/releases/tag/v0.12.2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256951
+base-commit: 7afc7418b73a085596824353e73efe1862b4fe6b
