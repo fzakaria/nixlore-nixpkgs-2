@@ -1,15 +1,15 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: move common implementation to generic.nix
-Date: Sat, 23 Sep 2023 20:20:21 +0000
-Message-ID: <256961.c1732402032@nixpkgs.nixlore.dev>
-In-Reply-To: <256961@nixpkgs.nixlore.dev>
-References: <256961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: allow compression of application/javascript mime
+Date: Sat, 23 Sep 2023 20:24:47 +0000
+Message-ID: <256962.c1732402726@nixpkgs.nixlore.dev>
+In-Reply-To: <256962@nixpkgs.nixlore.dev>
+References: <256962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256961#issuecomment-1732402032
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256962#issuecomment-1732402726
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 256961` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@ofborg test nginx
