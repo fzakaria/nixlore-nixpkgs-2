@@ -1,64 +1,19 @@
-From: "Anton Mosich" <anton@mosich.at>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lemurs: 0.3.1 -> 0.3.2
-Date: Sat, 23 Sep 2023 22:06:47 +0000
-Message-ID: <256975.patch.dd4b88da6eec@nixpkgs.nixlore.dev>
-In-Reply-To: <256975@nixpkgs.nixlore.dev>
-References: <256975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: move common implementation to generic.nix
+Date: Sat, 23 Sep 2023 22:10:19 +0000
+Message-ID: <256961.c1732420010@nixpkgs.nixlore.dev>
+In-Reply-To: <256961@nixpkgs.nixlore.dev>
+References: <256961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256975/commits/dd4b88da6eecb7e9bf9ce8bd0335765ba0316f2c
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256961#issuecomment-1732420010
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For changelog see: https://github.com/coastalwhite/lemurs/releases/tag/v0.3.2
----
- .../display-managers/lemurs/default.nix             | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+> Is there any public discussion available regarding this?
 
-diff --git a/pkgs/applications/display-managers/lemurs/default.nix b/pkgs/applications/display-managers/lemurs/default.nix
-index 9973099b1f59..a83b6c271448 100644
---- a/pkgs/applications/display-managers/lemurs/default.nix
-+++ b/pkgs/applications/display-managers/lemurs/default.nix
-@@ -3,19 +3,21 @@
-   lib,
-   linux-pam,
-   rustPlatform,
-+  testers,
-+  lemurs,
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "lemurs";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "coastalwhite";
-     repo = "lemurs";
-     rev = "v${version}";
--    hash = "sha256-6mNSLEWafw8yDGnemOhEiK8FTrBC+6+PuhlbOXTGmN0=";
-+    hash = "sha256-YDopY+wdWlVL2X+/wc1tLSSqFclAkt++JXMK3VodD4s=";
-   };
- 
--  cargoHash = "sha256-nfUBC1HSs7PcIbD7MViJFkfFAPda83XbAupNeShfwOs=";
-+  cargoHash = "sha256-uuHPJe+1VsnLRGbHtgTMrib6Tk359cwTDVfvtHnDToo=";
- 
-   # Fixes a lock issue
-   preConfigure = "cargo update --offline";
-@@ -24,10 +26,15 @@ rustPlatform.buildRustPackage rec {
-     linux-pam
-   ];
- 
-+  passthru.tests.version = testers.testVersion {
-+    package = lemurs;
-+  };
-+
-   meta = with lib; {
-     description = "A customizable TUI display/login manager written in Rust";
-     homepage = "https://github.com/coastalwhite/lemurs";
-     license = with licenses; [asl20 mit];
-     maintainers = with maintainers; [jeremiahs];
-+    mainProgram = "lemurs";
-   };
- }
+It has been proposed on random go-related PRs a few times so it is public but it has never really much of a discussion and probably not easy to find.
+
+With distpack changes making the install much simpler I do see a benefit in moving to the generic.nix style for future versions but not for 1.18, 1.19, 1.20.
