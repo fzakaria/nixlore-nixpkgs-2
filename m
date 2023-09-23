@@ -1,15 +1,17 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "aquifolly" <aquifolly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/switch-to-configuration: Mount improvements and a lot more test cases
-Date: Sat, 23 Sep 2023 15:03:13 +0000
-Message-ID: <254993.merged.1695481393@nixpkgs.nixlore.dev>
-In-Reply-To: <254993@nixpkgs.nixlore.dev>
-References: <254993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srb2: 2.2.11 -> 2.2.13
+Date: Sat, 23 Sep 2023 17:01:15 +0000
+Message-ID: <254964.r1640925881@nixpkgs.nixlore.dev>
+In-Reply-To: <254964@nixpkgs.nixlore.dev>
+References: <254964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254993
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254964#pullrequestreview-1640925881
+X-GitHub-Login: aquifolly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc55ef9d55254e44cfe9a49ecbccb67412838227.
+Approved.
+
+Reviewed-by: aquifolly <aquifolly@users.noreply.github.com>
