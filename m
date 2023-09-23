@@ -1,34 +1,17 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slack: Screensharing broken (4.33.84/4.33.90)
-Date: Sat, 23 Sep 2023 13:58:21 +0000
-Message-ID: <254522.c1732324635@nixpkgs.nixlore.dev>
-In-Reply-To: <254522@nixpkgs.nixlore.dev>
-References: <254522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tests.nixpkgs-check-by-name: Fix for symlinked tempdirs
+Date: Sat, 23 Sep 2023 14:11:39 +0000
+Message-ID: <254435.c1732327171@nixpkgs.nixlore.dev>
+In-Reply-To: <254435@nixpkgs.nixlore.dev>
+References: <254435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254522#issuecomment-1732324635
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254435#issuecomment-1732327171
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SebTM do you mean `Help -> About Slack` ? this also works for me
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Correct, I can see the following in logs:
-
-```
-[09/23/23, 15:56:57:752] info: Store: CREATE_WINDOW {
-  "type": "about-box"
-}
-[09/23/23, 15:56:57:752] info: Store: CREATE_WINDOW {
-  "type": "about-box"
-}
-[09/23/23, 15:56:59:191] info: Store: CREATE_WINDOW {
-  "type": "about-box"
-}
-[09/23/23, 15:56:59:191] info: Store: CREATE_WINDOW {
-  "type": "about-box"
-}
-```
-
-Tried multiple times to open it and can see this events but main windows is not blocked (still usable) and no new window can be found.
+https://discourse.nixos.org/t/how-to-deal-with-waiting-for-the-channel-in-production-environments/33378/8
