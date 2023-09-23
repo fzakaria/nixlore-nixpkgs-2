@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flexget: 3.9.9 -> 3.9.10
-Date: Sat, 23 Sep 2023 00:34:15 +0000
-Message-ID: <256785.merged.1695429255@nixpkgs.nixlore.dev>
-In-Reply-To: <256785@nixpkgs.nixlore.dev>
-References: <256785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] top-level: add goPlatform for Go packages
+Date: Sat, 23 Sep 2023 00:35:15 +0000
+Message-ID: <256761.c1732149173@nixpkgs.nixlore.dev>
+In-Reply-To: <256761@nixpkgs.nixlore.dev>
+References: <256761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256785
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256761#issuecomment-1732149173
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a2810e42f10f959b7e29e51443d5ce082528b36.
+FWIW goPlatform name may be too verbose (`hostPlatform.goPlatform.*`), I’m more in favor of `hostPlatform.go.*`, but I’d like to delay the rename until I address review comments (if any) because *grep*ping for goPlatform is easier 😅
