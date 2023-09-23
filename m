@@ -1,16 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nut: strip debug symbols from cgi-bin/
-Date: Sat, 23 Sep 2023 07:08:29 +0000
-Message-ID: <256832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nut: strip debug symbols from cgi-bin/
+Date: Sat, 23 Sep 2023 07:08:30 +0000
+Message-ID: <256832.patch.3c555c6729c5@nixpkgs.nixlore.dev>
+In-Reply-To: <256832@nixpkgs.nixlore.dev>
+References: <256832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256832/commits/3c555c6729c54957aa99bb91b0faf7f728c80811
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noticed by Majiir Paktu as a `gcc` development bits in the closure. The change remove 10 dependencies worth of 150MB from the closure:
+Noticed by Majiir Paktu as a `gcc` development bits in the closure.
+The change remove 10 dependencies worth of 150MB from the closure:
 
 Before:
 
@@ -21,30 +24,22 @@ After:
 
     $ nix path-info -rsSh ./result | nl | tail -n1
        134  /nix/store/gniv2fpm7qxdiszqwhz81iyvxpc62n52-nut-2.8.0                              9.7M  343.8M
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256832
-base-commit: 3a8a371eca44b3ac245cef0e261cebefa88b23d7
+ pkgs/applications/misc/nut/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/misc/nut/default.nix b/pkgs/applications/misc/nut/default.nix
+index 275d6bd3d84b..5596fc6010ec 100644
+--- a/pkgs/applications/misc/nut/default.nix
++++ b/pkgs/applications/misc/nut/default.nix
+@@ -57,6 +57,10 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  # Add `cgi-bin` to the default list to avoid pulling in whole
++  # of `gcc` into build closure.
++  stripDebugList = [ "cgi-bin" "lib" "lib32" "lib64" "libexec" "bin" "sbin" ];
++
+   postInstall = ''
+     substituteInPlace $out/lib/systemd/system-shutdown/nutshutdown \
+       --replace /bin/sleep "${coreutils}/bin/sleep" \
