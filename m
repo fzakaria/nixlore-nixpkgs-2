@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coredns: add support for plugins
-Date: Sat, 23 Sep 2023 15:54:36 +0000
-Message-ID: <256710.c1732347775@nixpkgs.nixlore.dev>
-In-Reply-To: <256710@nixpkgs.nixlore.dev>
-References: <256710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Kernel updates for 2023-09-23
+Date: Sat, 23 Sep 2023 15:56:45 +0000
+Message-ID: <256915.merged.1695484605@nixpkgs.nixlore.dev>
+In-Reply-To: <256915@nixpkgs.nixlore.dev>
+References: <256915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256710#issuecomment-1732347775
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256915
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When coredns gets updated, and I use externalPlugins, does the build continue with stale vendored code, or does it fail?
+Merged into master as 21e3eb0981c1133bb9db3edf29ea0d88b3f5b565.
