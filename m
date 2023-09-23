@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.m3u8: 3.5.0 -> 3.6.0
-Date: Sat, 23 Sep 2023 11:34:11 +0000
-Message-ID: <255576.merged.1695468851@nixpkgs.nixlore.dev>
-In-Reply-To: <255576@nixpkgs.nixlore.dev>
-References: <255576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopia: 0.13.0 -> 0.14.1
+Date: Sat, 23 Sep 2023 13:53:08 +0000
+Message-ID: <255791.merged.1695477188@nixpkgs.nixlore.dev>
+In-Reply-To: <255791@nixpkgs.nixlore.dev>
+References: <255791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255576
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255791
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95b89eaf779a0e232cce6443751654198ab8f1ad.
+Merged into master as be0e50f1ea6bd2c534d33b5e60127fd37e4f838d.
