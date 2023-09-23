@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lldb: unable to find support binaries directory on darwin
-Date: Sat, 23 Sep 2023 18:17:11 +0000
-Message-ID: <252838.c1732380429@nixpkgs.nixlore.dev>
-In-Reply-To: <252838@nixpkgs.nixlore.dev>
-References: <252838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igir: init at 2.0.6
+Date: Sat, 23 Sep 2023 18:19:06 +0000
+Message-ID: <252765.r1640933291@nixpkgs.nixlore.dev>
+In-Reply-To: <252765@nixpkgs.nixlore.dev>
+References: <252765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252838#issuecomment-1732380429
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252765#pullrequestreview-1640933291
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm, macos 10.15.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
