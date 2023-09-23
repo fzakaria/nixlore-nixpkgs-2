@@ -1,23 +1,73 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tor-browser: 12.5.6 -> 13.0
-Date: Sat, 23 Sep 2023 22:50:24 +0000
-Message-ID: <256934.rc1335076190@nixpkgs.nixlore.dev>
-In-Reply-To: <256934.rc1335070120@nixpkgs.nixlore.dev>
-References: <256934@nixpkgs.nixlore.dev> <256934.rc1335070120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wandb: 0.15.10 -> 0.15.11
+Date: Sat, 23 Sep 2023 23:05:12 +0000
+Message-ID: <256599.c1732428453@nixpkgs.nixlore.dev>
+In-Reply-To: <256599@nixpkgs.nixlore.dev>
+References: <256599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256934#discussion_r1335076190
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256599#issuecomment-1732428453
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-> @@ -228,7 +228,7 @@ stdenv.mkDerivation rec {
->      updateScript = callPackage ../tor-browser-bundle-bin/update.nix {
->        inherit pname version meta;
->        baseUrl = "https://cdn.mullvad.net/browser/";
-> -      prefix = "mullvad-browser-";
-> +      name = "mullvad-browser";
+Result of `nixpkgs-review pr 256599` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ah, now I see. Sorry for the noise.
+  6 packages marked as broken and skipped:
+
+- python310Packages.dalle-mini
+- python310Packages.dalle-mini.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- tts
+- tts.dist
+
+  46 packages built:
+
+- openai-full
+- openai-full.dist
+- pentestgpt
+- pentestgpt.dist
+- python310Packages.fastai
+- python310Packages.fastai.dist
+- python310Packages.k-diffusion
+- python310Packages.k-diffusion.dist
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python310Packages.skrl
+- python310Packages.skrl.dist
+- python310Packages.spacy
+- python310Packages.spacy-loggers
+- python310Packages.spacy-loggers.dist
+- python310Packages.spacy-lookups-data
+- python310Packages.spacy-lookups-data.dist
+- python310Packages.spacy-transformers
+- python310Packages.spacy-transformers.dist
+- python310Packages.spacy.dist
+- python310Packages.textacy
+- python310Packages.textacy.dist
+- python310Packages.textnets
+- python310Packages.textnets.dist
+- python310Packages.wandb
+- python310Packages.wandb.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
