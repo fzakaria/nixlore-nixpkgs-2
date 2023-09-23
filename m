@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libite: 2.5.3 -> 2.6.0
-Date: Sat, 23 Sep 2023 10:13:44 +0000
-Message-ID: <256865.patch.56a9f90105bd@nixpkgs.nixlore.dev>
-In-Reply-To: <256865@nixpkgs.nixlore.dev>
-References: <256865@nixpkgs.nixlore.dev>
+Subject: Re: Update request: matrix-synapse 1.92.3 (security)
+Date: Sat, 23 Sep 2023 10:15:27 +0000
+Message-ID: <256862.c1732274222@nixpkgs.nixlore.dev>
+In-Reply-To: <256862@nixpkgs.nixlore.dev>
+References: <256862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256865/commits/56a9f90105bd4c448888a87f12be199ab6ebe9a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256862#issuecomment-1732274222
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This only updates the version constraint in pyproject.toml / poetry[1]. We however use `pillow` provided by our python package-set. In other words, the changes in 1.92.3 are not relevant for us which is why I didn't do the upgrade (and I guess the same applies to the other maintainers).
 
-diff --git a/pkgs/development/libraries/libite/default.nix b/pkgs/development/libraries/libite/default.nix
-index 900146f6b011..c75c83764ac3 100644
---- a/pkgs/development/libraries/libite/default.nix
-+++ b/pkgs/development/libraries/libite/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libite";
--  version = "2.5.3";
-+  version = "2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "troglobit";
-     repo = "libite";
-     rev = "v${version}";
--    sha256 = "sha256-orxmd6yItB6XLj650RQb0CP/EnN9563v+P9xz9LEJkY=";
-+    sha256 = "sha256-hdV8g/BFTI/QfEgVsf942SR0G5xdqP/+h+vnydt4kf0=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+In fact we aren't even impacted by pillow 10.0.0 being vulnerable because we use the distribution's libwebp rather than the one bundled with pillow: https://github.com/NixOS/nixpkgs/pull/255858#issuecomment-1728439470
+
+Closing since I don't think there's anything actionable (or even security-relevant) here. (On a personal note I think that this is primarily an example of why it's good to not use vendored dependencies)
+
+[1] https://github.com/matrix-org/synapse/compare/v1.92.2...v1.92.3
