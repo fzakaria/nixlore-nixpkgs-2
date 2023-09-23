@@ -1,15 +1,32 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-compute-runtime: 23.22.26516.18 -> 23.26.26690.22
-Date: Sat, 23 Sep 2023 00:35:29 +0000
-Message-ID: <256138.merged.1695429329@nixpkgs.nixlore.dev>
-In-Reply-To: <256138@nixpkgs.nixlore.dev>
-References: <256138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] runInMkShell: init
+Date: Sat, 23 Sep 2023 01:46:46 +0000
+Message-ID: <256153.rc1334903248@nixpkgs.nixlore.dev>
+In-Reply-To: <256153@nixpkgs.nixlore.dev>
+References: <256153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256138
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256153#discussion_r1334903248
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b78bdb82e51244029a96b991e10127df920bd52.
+> diff --git a/doc/builders/special/mkshellwrapper.section.md b/doc/builders/special/mkshellwrapper.section.md
+> @@ -0,0 +1,64 @@
+> [...]
+> +
+> +It's basically like the `--run` flag of `nix-shell`, but using Nix expressions.
+> +
+> +## Usage {#sec-pkgs-mkShellWrapper-usage}
+> +
+> +```nix
+> +{ pkgs ? import <nixpkgs> { } }:
+> +pkgs.mkShellWrapper {
+
+I think there should be a better name for this, when I first saw this PR I thought it was a function to wrap shell's like bash and zsh.
+
+
+Maybe `runInMkShell`
+
+There's `runInLinuxImage` and `runInLinuxVM` in `vmTools`
