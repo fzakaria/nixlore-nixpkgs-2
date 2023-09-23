@@ -1,12 +1,12 @@
 From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pouf: 0.5.1 -> 0.6.3
-Date: Sat, 23 Sep 2023 14:57:33 +0000
-Message-ID: <256064.rc1335023952@nixpkgs.nixlore.dev>
+Date: Sat, 23 Sep 2023 15:04:54 +0000
+Message-ID: <256064.rc1335025562@nixpkgs.nixlore.dev>
 In-Reply-To: <256064.rc1335011902@nixpkgs.nixlore.dev>
 References: <256064@nixpkgs.nixlore.dev> <256064.rc1335011902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256064#discussion_r1335023952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256064#discussion_r1335025562
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  cargoPatches = [
 > +    ./Cargo.lock.patch
 
-I’ve added a comment.
+I've tried a different approach.
