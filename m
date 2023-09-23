@@ -1,24 +1,25 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: 1.2.11.916.geb595a67 -> 1.2.13.661.ga588f749
-Date: Sat, 23 Sep 2023 19:18:54 +0000
-Message-ID: <256953.r1640938564@nixpkgs.nixlore.dev>
-In-Reply-To: <256953@nixpkgs.nixlore.dev>
-References: <256953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.nixpkgs-check-by-name: Make tests thread safe
+Date: Sat, 23 Sep 2023 19:25:27 +0000
+Message-ID: <256913.rc1335057579@nixpkgs.nixlore.dev>
+In-Reply-To: <256913.rc1335050633@nixpkgs.nixlore.dev>
+References: <256913@nixpkgs.nixlore.dev> <256913.rc1335050633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256953#pullrequestreview-1640938564
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256913#discussion_r1335057579
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/test/nixpkgs-check-by-name/default.nix b/pkgs/test/nixpkgs-check-by-name/default.nix
+> @@ -25,14 +25,7 @@ let
+>          export NIX_LOG_DIR=$TEST_ROOT/var/log/nix
+>          export NIX_STATE_DIR=$TEST_ROOT/var/nix
+>          export NIX_STORE_DIR=$TEST_ROOT/store
+> -
+> -        # Ensure that even if tests run in parallel, we don't get an error
+> -        # We'd run into https://github.com/NixOS/nix/issues/2706 unless the store is initialised first
+> -        nix-store --init
 
-Result of `nixpkgs-review pr 256953` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- spotify
-- spotifywm
-
-Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
+I don't think it is because mutexes ensure only one `nix` process is spawned at once, but the logic is complicated enough that it may be safer to leave it as-is.
