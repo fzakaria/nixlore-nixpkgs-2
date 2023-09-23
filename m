@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "skykanin" <skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: matrix-synapse 1.92.3 (security)
-Date: Sat, 23 Sep 2023 10:15:27 +0000
-Message-ID: <256862.closed.1695464127@nixpkgs.nixlore.dev>
-In-Reply-To: <256862@nixpkgs.nixlore.dev>
-References: <256862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprwm: update hyprland and xdph
+Date: Sat, 23 Sep 2023 10:17:35 +0000
+Message-ID: <256848.r1640864815@nixpkgs.nixlore.dev>
+In-Reply-To: <256848@nixpkgs.nixlore.dev>
+References: <256848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256862
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256848#pullrequestreview-1640864815
+X-GitHub-Login: skykanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: skykanin <skykanin@users.noreply.github.com>
