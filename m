@@ -1,15 +1,15 @@
-From: "equirosa" <equirosa@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 6.30.2 -> 6.31.0, signal-desktop-beta: 6.31.0-beta.1 -> 6.32.0-beta.1
-Date: Sat, 23 Sep 2023 02:54:00 +0000
-Message-ID: <256435.c1732190720@nixpkgs.nixlore.dev>
-In-Reply-To: <256435@nixpkgs.nixlore.dev>
-References: <256435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/{sudo,-rs}: revert sudo-rs, make own module
+Date: Sat, 23 Sep 2023 08:57:56 +0000
+Message-ID: <256491.c1732259152@nixpkgs.nixlore.dev>
+In-Reply-To: <256491@nixpkgs.nixlore.dev>
+References: <256491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256435#issuecomment-1732190720
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256491#issuecomment-1732259152
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upon closer inspection, it might be rather difficult to cherry-pick this commit directly, since the versions in `release-23.05` weren't updated from commits in `master`. I'll just make a PR for that branch with the same versions in this one.
+One of the PRs have to be merged ASAP https://github.com/NixOS/nixpkgs/issues/256713
