@@ -1,73 +1,43 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cryptomator: Cannot mount vault as FUSE volume
-Date: Sat, 23 Sep 2023 12:21:09 +0000
-Message-ID: <256886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glibc: 2.37-8 -> 2.37-39
+Date: Sat, 23 Sep 2023 12:29:35 +0000
+Message-ID: <256887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256886
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256887
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-In the vault options, vaults can only be mounted as `WebDAV (HTTP Address)`.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Launch cryptomator
-2. Go to a vault options
-3. In the `Virtual Drive` tab, the `Volume Type` combo box does not contain a FUSE item
+Includes fixes for CVE-2023-4527 and CVE-2023-4806
 
-### Expected behavior
-Vaults can be mounted as FUSE volumes
+https://sourceware.org/bugzilla/show_bug.cgi?id=30842
+https://sourceware.org/bugzilla/show_bug.cgi?id=30843
 
-### Additional context
-In the console output, cryptomator seems to have access to the fuse3 libs in its PATH:
-```
-14:19:36.332 [main] INFO  org.cryptomator.common.Environment - java.library.path: /nix/store/gplxx8rm08abic60i4iib99pcabbdgq1-fuse-3.11.0/lib:/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
-```
+## Things done
 
-Full console output:
-```
-14:19:36.290 [main] INFO  o.c.common.settings.SettingsProvider - Settings loaded from /home/nicomem/.config/Cryptomator/settings.json
-14:19:36.332 [main] INFO  org.cryptomator.common.Environment - user.home: /home/nicomem
-14:19:36.332 [main] INFO  org.cryptomator.common.Environment - java.library.path: /nix/store/gplxx8rm08abic60i4iib99pcabbdgq1-fuse-3.11.0/lib:/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib
-14:19:36.332 [main] INFO  org.cryptomator.common.Environment - user.language: en
-14:19:36.332 [main] INFO  org.cryptomator.common.Environment - user.region: null
-14:19:36.332 [main] INFO  org.cryptomator.common.Environment - logback.configurationFile: null
-14:19:36.332 [main] INFO  org.cryptomator.common.Environment - cryptomator.settingsPath: ~/.config/Cryptomator/settings.json
-14:19:36.332 [main] INFO  org.cryptomator.common.Environment - cryptomator.ipcSocketPath: ~/.config/Cryptomator/ipc.socket
-14:19:36.332 [main] INFO  org.cryptomator.common.Environment - cryptomator.integrationsWin.keychainPaths: null
-14:19:36.332 [main] INFO  org.cryptomator.common.Environment - cryptomator.logDir: ~/.local/share/Cryptomator/logs
-14:19:36.332 [main] INFO  org.cryptomator.common.Environment - cryptomator.loopbackAlias: null
-14:19:36.332 [main] INFO  org.cryptomator.common.Environment - cryptomator.pluginDir: ~/.local/share/Cryptomator/plugins
-14:19:36.332 [main] INFO  org.cryptomator.common.Environment - cryptomator.mountPointsDir: ~/.local/share/Cryptomator/mnt
-14:19:36.332 [main] INFO  org.cryptomator.common.Environment - cryptomator.minPwLength: null
-14:19:36.332 [main] INFO  org.cryptomator.common.Environment - cryptomator.appVersion: 1.9.4
-14:19:36.332 [main] INFO  org.cryptomator.common.Environment - cryptomator.buildNumber: nix
-14:19:36.332 [main] INFO  org.cryptomator.common.Environment - cryptomator.showTrayIcon: false
-14:19:36.332 [main] INFO  org.cryptomator.common.Environment - cryptomator.p12Path: null
-14:19:36.332 [main] INFO  o.cryptomator.launcher.Cryptomator - Starting Cryptomator 1.9.4 on Linux 6.5.4 (amd64)
-14:19:36.342 [main] INFO  org.cryptomator.ipc.Server - Spawning IPC server listening on socket /home/nicomem/.config/Cryptomator/ipc.socket
-14:19:36.483 [JavaFX Application Thread] INFO  o.cryptomator.launcher.Cryptomator - JavaFX runtime started after 302ms
-```
-
-### Notify maintainers
-@bachp 
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-linux"`
- - host os: `Linux 6.5.4, NixOS, 23.11 (Tapir), 23.11.20230919.5ba549e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `"nixos"`
- - channels(nicomem): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/256886
+GitHub: https://github.com/NixOS/nixpkgs/pull/256887
+base-commit: 0de27a8a5a286fe51c9b14aa4264d6c4fa8c7685
