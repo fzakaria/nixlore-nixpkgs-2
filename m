@@ -1,15 +1,23 @@
-From: "torresgol10" <torresgol10@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bun: 1.0.2 -> 1.0.3
-Date: Sat, 23 Sep 2023 22:49:52 +0000
-Message-ID: <256950.c1732426178@nixpkgs.nixlore.dev>
-In-Reply-To: <256950@nixpkgs.nixlore.dev>
-References: <256950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tor-browser: 12.5.6 -> 13.0
+Date: Sat, 23 Sep 2023 22:50:24 +0000
+Message-ID: <256934.rc1335076190@nixpkgs.nixlore.dev>
+In-Reply-To: <256934.rc1335070120@nixpkgs.nixlore.dev>
+References: <256934@nixpkgs.nixlore.dev> <256934.rc1335070120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256950#issuecomment-1732426178
-X-GitHub-Login: torresgol10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256934#discussion_r1335076190
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pls, the current version is old
+> diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
+> @@ -228,7 +228,7 @@ stdenv.mkDerivation rec {
+>      updateScript = callPackage ../tor-browser-bundle-bin/update.nix {
+>        inherit pname version meta;
+>        baseUrl = "https://cdn.mullvad.net/browser/";
+> -      prefix = "mullvad-browser-";
+> +      name = "mullvad-browser";
+
+Ah, now I see. Sorry for the noise.
