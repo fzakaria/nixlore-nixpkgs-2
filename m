@@ -1,15 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-gmmlib: 22.3.7 -> 22.3.11
-Date: Sat, 23 Sep 2023 14:03:56 +0000
-Message-ID: <256142.merged.1695477836@nixpkgs.nixlore.dev>
-In-Reply-To: <256142@nixpkgs.nixlore.dev>
-References: <256142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] web-ext: build with NODE_ENV=production
+Date: Sat, 23 Sep 2023 14:10:24 +0000
+Message-ID: <256175.rc1335014694@nixpkgs.nixlore.dev>
+In-Reply-To: <256175.patch.9106a37f45bf@nixpkgs.nixlore.dev>
+References: <256175@nixpkgs.nixlore.dev> <256175.patch.9106a37f45bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256142
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256175#discussion_r1335014694
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 764241c83f5d3538695cb64bf5fa2f49606dcc67.
+> diff --git a/pkgs/development/tools/web-ext/default.nix b/pkgs/development/tools/web-ext/default.nix
+> @@ -16,6 +16,8 @@ buildNpmPackage rec {
+>  
+>    npmDepsHash = "sha256-KPBKUjCxva11w/E+Qhlx+1vikpCL7Hr9MiKenYHEVSU=";
+>  
+> +  preBuild = "export NODE_ENV=production";
+
+```suggestion
+  preBuild = ''
+    export NODE_ENV=production
+  '';
+```
