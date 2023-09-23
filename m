@@ -1,15 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iowow: init at 1.4.16
-Date: Sat, 23 Sep 2023 05:37:53 +0000
-Message-ID: <256797.c1732221304@nixpkgs.nixlore.dev>
-In-Reply-To: <256797@nixpkgs.nixlore.dev>
-References: <256797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bcachefs: 2023-06-28 -> 2023-09-22
+Date: Sat, 23 Sep 2023 05:39:19 +0000
+Message-ID: <256638.rc1334926288@nixpkgs.nixlore.dev>
+In-Reply-To: <256638@nixpkgs.nixlore.dev>
+References: <256638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256797#issuecomment-1732221304
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256638#discussion_r1334926288
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why close? you can fetch the patch with fetchPatch.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -29014,7 +29014,11 @@ with pkgs;
+>      withNetworkd = true;
+>      withLibidn2 = true;
+>    };
+> -
+> +  # remove when util-linux 2.39.3 comes out
+> +  systemdBcachefs = systemd.override {
+
+nitpick: I think even for overrides we can already use pkgs/by-name
