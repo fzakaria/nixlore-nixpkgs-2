@@ -1,25 +1,24 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests.nixpkgs-check-by-name: Make tests thread safe
-Date: Sat, 23 Sep 2023 19:25:27 +0000
-Message-ID: <256913.rc1335057579@nixpkgs.nixlore.dev>
-In-Reply-To: <256913.rc1335050633@nixpkgs.nixlore.dev>
-References: <256913@nixpkgs.nixlore.dev> <256913.rc1335050633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] salt: 3006.1 -> 3006.3
+Date: Sat, 23 Sep 2023 19:29:12 +0000
+Message-ID: <256955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256913#discussion_r1335057579
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256955
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/nixpkgs-check-by-name/default.nix b/pkgs/test/nixpkgs-check-by-name/default.nix
-> @@ -25,14 +25,7 @@ let
->          export NIX_LOG_DIR=$TEST_ROOT/var/log/nix
->          export NIX_STATE_DIR=$TEST_ROOT/var/nix
->          export NIX_STORE_DIR=$TEST_ROOT/store
-> -
-> -        # Ensure that even if tests run in parallel, we don't get an error
-> -        # We'd run into https://github.com/NixOS/nix/issues/2706 unless the store is initialised first
-> -        nix-store --init
+Bot-based backport to `release-23.05`, triggered by a label in #250712.
 
-I don't think it is because mutexes ensure only one `nix` process is spawned at once, but the logic is complicated enough that it may be safer to leave it as-is.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+Changelog: https://docs.saltproject.io/en/latest/topics/releases/3006.2.html
+
+Includes fixes for CVE-2023-20897 and CVE-2023-20898.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256955
+base-commit: 7afc7418b73a085596824353e73efe1862b4fe6b
