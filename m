@@ -1,19 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hop-cli: 0.2.53 -> 0.2.54
-Date: Sat, 23 Sep 2023 14:10:59 +0000
-Message-ID: <256858.c1732326996@nixpkgs.nixlore.dev>
-In-Reply-To: <256858@nixpkgs.nixlore.dev>
-References: <256858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.nixpkgs-check-by-name: Fix non-deterministic test failures
+Date: Sat, 23 Sep 2023 14:11:40 +0000
+Message-ID: <256774.c1732327173@nixpkgs.nixlore.dev>
+In-Reply-To: <256774@nixpkgs.nixlore.dev>
+References: <256774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256858#issuecomment-1732326996
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256774#issuecomment-1732327173
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 256858` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- hop-cli
+https://discourse.nixos.org/t/how-to-deal-with-waiting-for-the-channel-in-production-environments/33378/8
