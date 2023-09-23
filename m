@@ -1,46 +1,38 @@
-From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
+From: "3JlOy_PYCCKUI" <3jl0y_pycckui@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anilibria-winmaclinux: 1.2.9 -> 1.2.10
-Date: Sat, 23 Sep 2023 14:47:32 +0000
-Message-ID: <256907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anilibria-winmaclinux: 1.2.9 -> 1.2.10
+Date: Sat, 23 Sep 2023 14:47:33 +0000
+Message-ID: <256907.patch.69c1daba76f1@nixpkgs.nixlore.dev>
+In-Reply-To: <256907@nixpkgs.nixlore.dev>
+References: <256907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256907/commits/69c1daba76f1c567eaf5da9e0f7259e3f743a673
 X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/anilibria/anilibria-winmaclinux/releases/tag/1.2.10
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- anilibria-winmaclinux
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256907
-base-commit: 805fee6f38428d7ef2ee59b36cf910003cabed71
+ pkgs/applications/video/anilibria-winmaclinux/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/anilibria-winmaclinux/default.nix b/pkgs/applications/video/anilibria-winmaclinux/default.nix
+index 823dbfef97a9..f1c2b13d73a2 100644
+--- a/pkgs/applications/video/anilibria-winmaclinux/default.nix
++++ b/pkgs/applications/video/anilibria-winmaclinux/default.nix
+@@ -14,13 +14,13 @@
+ 
+ mkDerivation rec {
+   pname = "anilibria-winmaclinux";
+-  version = "1.2.9";
++  version = "1.2.10";
+ 
+   src = fetchFromGitHub {
+     owner = "anilibria";
+     repo = "anilibria-winmaclinux";
+     rev = version;
+-    sha256 = "sha256-Fdj7i4jpKIDwaIBAch7SjIV/WnqMDnCfNYSiZLsamx8=";
++    sha256 = "sha256-mCDw8V/Uzewm32rj+mkkm5atS5nJAFJ3ry1boTn+gqI=";
+   };
+ 
+   sourceRoot = "source/src";
