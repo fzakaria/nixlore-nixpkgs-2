@@ -1,29 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stag-audio-tagger: init at 1.0.0
-Date: Sat, 23 Sep 2023 17:36:15 +0000
-Message-ID: <251863.rc1335047155@nixpkgs.nixlore.dev>
-In-Reply-To: <251863.patch.9bbe79289da7@nixpkgs.nixlore.dev>
-References: <251863@nixpkgs.nixlore.dev> <251863.patch.9bbe79289da7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeswitch: 1.10.9 -> 1.10.10
+Date: Sat, 23 Sep 2023 19:05:37 +0000
+Message-ID: <251599.c1732389299@nixpkgs.nixlore.dev>
+In-Reply-To: <251599@nixpkgs.nixlore.dev>
+References: <251599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251863#discussion_r1335047155
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251599#issuecomment-1732389299
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/stag/default.nix b/pkgs/applications/audio/stag/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    taglib
-> +    zlib
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/bin
-> +    mv stag $out/bin/stag
+This upgrades includes the fixes for CVE-2023-40018 and CVE-2023-40019.
 
-```suggestion
-    install -Dm755 stag -t $out/bin
-```
+Changelog: https://github.com/signalwire/freeswitch/releases/tag/v1.10.10
