@@ -1,20 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "torresgol10" <torresgol10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tts: 0.16.0 -> 0.17.4
-Date: Sat, 23 Sep 2023 22:49:01 +0000
-Message-ID: <256717.c1732426064@nixpkgs.nixlore.dev>
-In-Reply-To: <256717@nixpkgs.nixlore.dev>
-References: <256717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bun: 1.0.2 -> 1.0.3
+Date: Sat, 23 Sep 2023 22:49:52 +0000
+Message-ID: <256950.c1732426178@nixpkgs.nixlore.dev>
+In-Reply-To: <256950@nixpkgs.nixlore.dev>
+References: <256950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256717#issuecomment-1732426064
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256950#issuecomment-1732426178
+X-GitHub-Login: torresgol10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 256717` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- tts
-- tts.dist
+Pls, the current version is old
