@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-insta: 1.31.0 -> 1.32.0
-Date: Sat, 23 Sep 2023 15:03:12 +0000
-Message-ID: <256909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-insta: 1.31.0 -> 1.32.0
+Date: Sat, 23 Sep 2023 15:03:13 +0000
+Message-ID: <256909.patch.b4349358c9d6@nixpkgs.nixlore.dev>
+In-Reply-To: <256909@nixpkgs.nixlore.dev>
+References: <256909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256909/commits/b4349358c9d666e977ecd3fc4b6cb4032ff15152
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,40 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/mitsuhiko/insta/compare/refs/tags/1.31.0...1.32.0
 
 Changelog: https://github.com/mitsuhiko/insta/blob/1.32.0/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256909
-base-commit: 805fee6f38428d7ef2ee59b36cf910003cabed71
+ pkgs/development/tools/rust/cargo-insta/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-insta/default.nix b/pkgs/development/tools/rust/cargo-insta/default.nix
+index 5db787197a1d..18842a94a997 100644
+--- a/pkgs/development/tools/rust/cargo-insta/default.nix
++++ b/pkgs/development/tools/rust/cargo-insta/default.nix
+@@ -5,24 +5,24 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-insta";
+-  version = "1.31.0";
++  version = "1.32.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mitsuhiko";
+     repo = "insta";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-hQaVUBw8X60DW1Ox4GzO+OCWMHmVYuCkjH5x/sMULiE=";
++    hash = "sha256-s6d0q4K2UTG+BWzvH5KOAllzYAkEapEuDoiI9KQW31I=";
+   };
+ 
+   sourceRoot = "${src.name}/cargo-insta";
+ 
+-  cargoHash = "sha256-q6Ups4SDGjT5Zc9ujhRpRdh3uWq99lizgA7gpPVSl+A=";
++  cargoHash = "sha256-ZQUzoKE3OGaY22VYiku7GqjGN9jUNx09a0EcgCRzzcM=";
+ 
+   meta = with lib; {
+     description = "A Cargo subcommand for snapshot testing";
+     homepage = "https://github.com/mitsuhiko/insta";
+     changelog = "https://github.com/mitsuhiko/insta/blob/${version}/CHANGELOG.md";
+     license = licenses.asl20;
+-    maintainers = with lib.maintainers; [ figsoda oxalica matthiasbeyer ];
++    maintainers = with maintainers; [ figsoda oxalica matthiasbeyer ];
+   };
+ }
