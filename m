@@ -1,23 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/python: use python3Packages instead of python3.pkgs
-Date: Sat, 23 Sep 2023 09:05:56 +0000
-Message-ID: <256816.c1732260774@nixpkgs.nixlore.dev>
-In-Reply-To: <256816@nixpkgs.nixlore.dev>
-References: <256816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-gtk: 0.6.1 -> 0.6.2
+Date: Sat, 23 Sep 2023 09:08:07 +0000
+Message-ID: <256842.r1640837805@nixpkgs.nixlore.dev>
+In-Reply-To: <256842@nixpkgs.nixlore.dev>
+References: <256842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256816#issuecomment-1732260774
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256842#pullrequestreview-1640837805
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Moving those is a separate issue to the usage of python3.pkgs
+Approved.
 
-We may see it that way, but for anyone learning about the ecosystem I think that would not hold.
+Result of `nixpkgs-review pr 256842` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> There are packages currently being added that use python3.pkgs because of the documentation
+  1 package built:
 
-> pyrhon3Packages.withPackages does not make sense
+- catppuccin-gtk
 
-Why not? How would you suggest to override the package set *and* create an environment. `overrideScope` will need to work together with `withPackages`.
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
