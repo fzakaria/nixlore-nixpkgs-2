@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] hadoop: 3.3.5 -> 3.3.6, build container executor from source
-Date: Sat, 23 Sep 2023 21:07:29 +0000
-Message-ID: <256449.c1732409458@nixpkgs.nixlore.dev>
-In-Reply-To: <256449@nixpkgs.nixlore.dev>
-References: <256449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] guile-lib: fix module installation in the output
+Date: Sat, 23 Sep 2023 21:19:18 +0000
+Message-ID: <256543.rc1335068682@nixpkgs.nixlore.dev>
+In-Reply-To: <256543.patch.08070c94d93c@nixpkgs.nixlore.dev>
+References: <256543@nixpkgs.nixlore.dev> <256543.patch.08070c94d93c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256449#issuecomment-1732409458
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256543#discussion_r1335068682
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/guile-modules/guile-lib/default.nix b/pkgs/development/guile-modules/guile-lib/default.nix
+> @@ -16,13 +17,20 @@ stdenv.mkDerivation rec {
+> [...]
+>      texinfo
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace configure.ac \
+> +      --replace 'SITEDIR="$datadir/guile-lib"' 'SITEDIR=$datadir/guile/site/$GUILE_EFFECTIVE_VERSION' \
+> +      --replace 'SITECCACHEDIR="$libdir/guile-lib/guile/$GUILE_EFFECTIVE_VERSION/site-ccache"' 'SITECCACHEDIR="$libdir/guile/$GUILE_EFFECTIVE_VERSION/site-ccache"'
+> +  '';
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2679
+Any idea why only we(nixpkgs) need this change?
