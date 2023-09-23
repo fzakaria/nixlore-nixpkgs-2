@@ -1,15 +1,29 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i3bar-river: init at 0.1.3
-Date: Fri, 22 Sep 2023 23:49:29 +0000
-Message-ID: <256425.merged.1695426569@nixpkgs.nixlore.dev>
-In-Reply-To: <256425@nixpkgs.nixlore.dev>
-References: <256425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backlight-auto: init at 0.0.1
+Date: Sat, 23 Sep 2023 00:21:22 +0000
+Message-ID: <256438.rc1334891866@nixpkgs.nixlore.dev>
+In-Reply-To: <256438.patch.7cd28027499a@nixpkgs.nixlore.dev>
+References: <256438@nixpkgs.nixlore.dev> <256438.patch.7cd28027499a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256438#discussion_r1334891866
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e05e3f458d7de88c02df1c5e13b4d1df01364ec5.
+> diff --git a/pkgs/by-name/ba/backlight-auto/package.nix b/pkgs/by-name/ba/backlight-auto/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  pname = "backlight-auto";
+> +  version = "0.0.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "lf94";
+> +    repo = "backlight-auto";
+> +    rev = "0.0.1";
+> +    sha256 = "sha256-QPymwlDrgKM/SXDzJdmfzWLSLU2D7egif1OIUE+SHoI=";
+
+```suggestion
+    hash = "sha256-QPymwlDrgKM/SXDzJdmfzWLSLU2D7egif1OIUE+SHoI=";
+```
