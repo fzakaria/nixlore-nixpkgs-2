@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "dmadisetti" <dmadisetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-server-hibernation: 2.4.10 -> 2.5.0
-Date: Sat, 23 Sep 2023 13:55:21 +0000
-Message-ID: <253942.merged.1695477321@nixpkgs.nixlore.dev>
-In-Reply-To: <253942@nixpkgs.nixlore.dev>
-References: <253942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ratarmount: init at 0.14.0
+Date: Sat, 23 Sep 2023 16:41:36 +0000
+Message-ID: <253711.c1732361369@nixpkgs.nixlore.dev>
+In-Reply-To: <253711@nixpkgs.nixlore.dev>
+References: <253711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253942
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253711#issuecomment-1732361369
+X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3be91db1b1c323a952b3b0cac343c633efa3f278.
+@ofborg build python3Packages.ratarmount
