@@ -1,38 +1,48 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dsp: use finalAttrs
-Date: Sat, 23 Sep 2023 03:34:11 +0000
-Message-ID: <256809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dsp: use finalAttrs
+Date: Sat, 23 Sep 2023 03:34:12 +0000
+Message-ID: <256809.patch.217fe3a7ba0d@nixpkgs.nixlore.dev>
+In-Reply-To: <256809@nixpkgs.nixlore.dev>
+References: <256809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256809/commits/217fe3a7ba0db632a6c075edc8d8c9b093b3d1df
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256809
-base-commit: 6f300706ef349fe86a243fc5162fa76b965f9500
+ pkgs/tools/audio/dsp/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/audio/dsp/default.nix b/pkgs/tools/audio/dsp/default.nix
+index 57990199dfa8..e17e211d3402 100644
+--- a/pkgs/tools/audio/dsp/default.nix
++++ b/pkgs/tools/audio/dsp/default.nix
+@@ -15,14 +15,14 @@
+ , libpulseaudio
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "dsp";
+   version = "1.9";
+ 
+   src = fetchFromGitHub {
+     owner = "bmc0";
+     repo = "dsp";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-S1pzVQ/ceNsx0vGmzdDWw2TjPVLiRgzR4edFblWsekY=";
+   };
+ 
+@@ -47,6 +47,6 @@ stdenv.mkDerivation rec {
+     description = "An audio processing program with an interactive mode";
+     license = licenses.isc;
+     maintainers = with maintainers; [ aaronjheng ];
+-    platforms = platforms.linux ++ platforms.darwin;
++    platforms = platforms.linux;
+   };
+-}
++})
