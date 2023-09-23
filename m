@@ -1,15 +1,23 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: support custom cargo profiles
-Date: Sat, 23 Sep 2023 19:03:15 +0000
-Message-ID: <256949.c1732388847@nixpkgs.nixlore.dev>
-In-Reply-To: <256949@nixpkgs.nixlore.dev>
-References: <256949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.29 -> 0.0.30
+Date: Sat, 23 Sep 2023 19:03:42 +0000
+Message-ID: <256943.r1640937205@nixpkgs.nixlore.dev>
+In-Reply-To: <256943@nixpkgs.nixlore.dev>
+References: <256943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256949#issuecomment-1732388847
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256943#pullrequestreview-1640937205
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might make more sense for this to go into `staging`. Let me know if I should update the target branch.
+Approved.
+
+Result of `nixpkgs-review pr 256943` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- discord
+
+Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
