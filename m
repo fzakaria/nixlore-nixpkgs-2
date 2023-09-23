@@ -1,38 +1,193 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] labwc: 0.6.4 -> 0.6.5
-Date: Sat, 23 Sep 2023 19:58:28 +0000
-Message-ID: <256959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] labwc: migrate to by-name
+Date: Sat, 23 Sep 2023 19:58:29 +0000
+Message-ID: <256959.patch.d7da03270464@nixpkgs.nixlore.dev>
+In-Reply-To: <256959@nixpkgs.nixlore.dev>
+References: <256959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256959/commits/d7da032704648dcf603baacefc6ee67464e0161e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/256959
-base-commit: a3a7520a2fef374d3dc412f6af0a58a59dbd10d4
+ .../window-managers/labwc/default.nix         | 73 -------------------
+ pkgs/by-name/la/labwc/package.nix             | 73 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 74 insertions(+), 74 deletions(-)
+ delete mode 100644 pkgs/applications/window-managers/labwc/default.nix
+ create mode 100644 pkgs/by-name/la/labwc/package.nix
+
+diff --git a/pkgs/applications/window-managers/labwc/default.nix b/pkgs/applications/window-managers/labwc/default.nix
+deleted file mode 100644
+index 07a1e1d54c35..000000000000
+--- a/pkgs/applications/window-managers/labwc/default.nix
++++ /dev/null
+@@ -1,73 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cairo
+-, glib
+-, libdrm
+-, libinput
+-, libxcb
+-, libxkbcommon
+-, libxml2
+-, gettext
+-, meson
+-, ninja
+-, pango
+-, pkg-config
+-, scdoc
+-, wayland-scanner
+-, wayland
+-, wayland-protocols
+-, wlroots
+-, xcbutilwm
+-, xwayland
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "labwc";
+-  version = "0.6.4";
+-
+-  src = fetchFromGitHub {
+-    owner = "labwc";
+-    repo = "labwc";
+-    rev = finalAttrs.version;
+-    hash = "sha256-8FMC0tq5Gp5qDPUmoJTCrHEergDMUbiTco17jPTJUgE=";
+-  };
+-
+-  nativeBuildInputs = [
+-    gettext
+-    meson
+-    ninja
+-    pkg-config
+-    scdoc
+-    wayland-scanner
+-  ];
+-
+-  buildInputs = [
+-    cairo
+-    glib
+-    libdrm
+-    libinput
+-    libxcb
+-    libxkbcommon
+-    libxml2
+-    pango
+-    wayland
+-    wayland-protocols
+-    wlroots
+-    xcbutilwm
+-    xwayland
+-  ];
+-
+-  mesonFlags = [
+-    (lib.mesonEnable "xwayland" true)
+-  ];
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/labwc/labwc";
+-    description = "A Wayland stacking compositor, similar to Openbox";
+-    changelog = "https://raw.githubusercontent.com/labwc/labwc/${finalAttrs.version}/NEWS.md";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ AndersonTorres ];
+-    inherit (wayland.meta) platforms;
+-  };
+-})
+diff --git a/pkgs/by-name/la/labwc/package.nix b/pkgs/by-name/la/labwc/package.nix
+new file mode 100644
+index 000000000000..07a1e1d54c35
+--- /dev/null
++++ b/pkgs/by-name/la/labwc/package.nix
+@@ -0,0 +1,73 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cairo
++, glib
++, libdrm
++, libinput
++, libxcb
++, libxkbcommon
++, libxml2
++, gettext
++, meson
++, ninja
++, pango
++, pkg-config
++, scdoc
++, wayland-scanner
++, wayland
++, wayland-protocols
++, wlroots
++, xcbutilwm
++, xwayland
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "labwc";
++  version = "0.6.4";
++
++  src = fetchFromGitHub {
++    owner = "labwc";
++    repo = "labwc";
++    rev = finalAttrs.version;
++    hash = "sha256-8FMC0tq5Gp5qDPUmoJTCrHEergDMUbiTco17jPTJUgE=";
++  };
++
++  nativeBuildInputs = [
++    gettext
++    meson
++    ninja
++    pkg-config
++    scdoc
++    wayland-scanner
++  ];
++
++  buildInputs = [
++    cairo
++    glib
++    libdrm
++    libinput
++    libxcb
++    libxkbcommon
++    libxml2
++    pango
++    wayland
++    wayland-protocols
++    wlroots
++    xcbutilwm
++    xwayland
++  ];
++
++  mesonFlags = [
++    (lib.mesonEnable "xwayland" true)
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/labwc/labwc";
++    description = "A Wayland stacking compositor, similar to Openbox";
++    changelog = "https://raw.githubusercontent.com/labwc/labwc/${finalAttrs.version}/NEWS.md";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ AndersonTorres ];
++    inherit (wayland.meta) platforms;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 55a35a80e463..25b91893e5b4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33512,7 +33512,7 @@ with pkgs;
+ 
+   lame = callPackage ../development/libraries/lame { };
+ 
+-  labwc = callPackage ../applications/window-managers/labwc {
++  labwc = callPackage ../by-name/la/labwc/package.nix {
+     wlroots = wlroots_0_16;
+   };
+ 
