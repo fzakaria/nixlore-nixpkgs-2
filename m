@@ -1,31 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webrtc-audio-processing_1: add `dev` output
-Date: Sat, 23 Sep 2023 22:23:28 +0000
-Message-ID: <256978.patch.ebf3de48cbd2@nixpkgs.nixlore.dev>
-In-Reply-To: <256978@nixpkgs.nixlore.dev>
-References: <256978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] pulseview: fix hang at startup, pin boost >= 1.80
+Date: Sat, 23 Sep 2023 22:27:27 +0000
+Message-ID: <256967.c1732422940@nixpkgs.nixlore.dev>
+In-Reply-To: <256967@nixpkgs.nixlore.dev>
+References: <256967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256978/commits/ebf3de48cbd26aa53941153539de38697782bce9
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256967#issuecomment-1732422940
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/webrtc-audio-processing/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/libraries/webrtc-audio-processing/default.nix b/pkgs/development/libraries/webrtc-audio-processing/default.nix
-index 2c1e15bfbef3..c3f7d2591ac1 100644
---- a/pkgs/development/libraries/webrtc-audio-processing/default.nix
-+++ b/pkgs/development/libraries/webrtc-audio-processing/default.nix
-@@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
-     hash = "sha256-8CDt4kMt2Owzyv22dqWIcFuHeg4Y3FxB405cLw3FZ+g=";
-   };
- 
-+  outputs = [ "out" "dev" ];
-+
-   nativeBuildInputs = [
-     meson
-     ninja
+I cannot reproduce. I'm on NixOS 23.05 with GNOME/Wayland. Tried with 1149dab64e7 (nixos-23.05) and 645df7ac789e9a849dc99015a02fa73cd3a25fe1 (release-23.05).
