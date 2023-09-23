@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thenonameguy" <thenonameguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.31.52 -> 1.31.53
-Date: Sat, 23 Sep 2023 08:24:34 +0000
-Message-ID: <256840.c1732252428@nixpkgs.nixlore.dev>
-In-Reply-To: <256840@nixpkgs.nixlore.dev>
-References: <256840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] process-compose: 0.60.0 -> 0.65.1
+Date: Sat, 23 Sep 2023 08:31:34 +0000
+Message-ID: <256808.r1640803919@nixpkgs.nixlore.dev>
+In-Reply-To: <256808@nixpkgs.nixlore.dev>
+References: <256808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256840#issuecomment-1732252428
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256808#pullrequestreview-1640803919
+X-GitHub-Login: thenonameguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 256840` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python310Packages.botocore-stubs
-- python310Packages.botocore-stubs.dist
-- python311Packages.botocore-stubs
-- python311Packages.botocore-stubs.dist
+Reviewed-by: thenonameguy <thenonameguy@users.noreply.github.com>
