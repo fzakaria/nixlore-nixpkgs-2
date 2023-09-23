@@ -1,29 +1,27 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] runInMkShell: init
-Date: Sat, 23 Sep 2023 13:02:21 +0000
-Message-ID: <256153.rc1335001803@nixpkgs.nixlore.dev>
-In-Reply-To: <256153.rc1334904019@nixpkgs.nixlore.dev>
-References: <256153@nixpkgs.nixlore.dev> <256153.rc1334904019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pouf: 0.5.1 -> 0.6.3
+Date: Sat, 23 Sep 2023 13:56:35 +0000
+Message-ID: <256064.rc1335011902@nixpkgs.nixlore.dev>
+In-Reply-To: <256064.patch.3b3270942cf7@nixpkgs.nixlore.dev>
+References: <256064@nixpkgs.nixlore.dev> <256064.patch.3b3270942cf7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256153#discussion_r1335001803
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256064#discussion_r1335011902
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/special/mkshellwrapper.section.md b/doc/builders/special/mkshellwrapper.section.md
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/tools/misc/pouf/default.nix b/pkgs/tools/misc/pouf/default.nix
+> @@ -5,16 +5,20 @@
 > [...]
+> +    hash = "sha256-tW86b9a7u1jyfmHjwjs+5DaUujRZH+VhGQsj0CBj0yk=";
+>    };
+>  
+> -  cargoSha256 = "1ikm9fqi37jznln2xsyzfm625lv8kwjzanpm3wglx2s1k1jkmcy9";
+> +  cargoHash = "sha256-bHfopuizRXpkuSPGFUptH+KNkRSZa/FC3MmKQLhCYsY=";
 > +
-> +## Attributes {#sec-pkgs-mkShellWrapper-attributes}
-> +* `shell` (default: `${pkgs.bash} + "/bin/bash"`): Which shell to use as the
-> + script shebang.
-> +* `name` (default: `"${drv.name}-wrapper"`): Name of the derivation for the
-> + script.
-> +* `drv`: Result of [`mkShell`](#sec-pkgs-mkShell). Can be also only the
-> + attrset of the arguments for `mkShell` or the list of the packages.
+> +  cargoPatches = [
+> +    ./Cargo.lock.patch
 
-This is the reference behaviour but as most of the usecases are just passing packages in or passing the output of mkShell I think that is useful to support these usecases.
-
-The drv name I got from the function that it's based on (`dockerTools.streamNixShellImage`).
+just curious, why do we need this Cargo.lock patch?
