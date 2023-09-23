@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capnproto: 0.10.4 -> 1.0.1
-Date: Fri, 22 Sep 2023 18:09:59 +0000
-Message-ID: <249260.c1731846490@nixpkgs.nixlore.dev>
-In-Reply-To: <249260@nixpkgs.nixlore.dev>
-References: <249260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] obs-studio: fix script plugin path
+Date: Sat, 23 Sep 2023 03:00:55 +0000
+Message-ID: <249337.merged.1695438055@nixpkgs.nixlore.dev>
+In-Reply-To: <249337@nixpkgs.nixlore.dev>
+References: <249337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249260#issuecomment-1731846490
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249337
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bbigras if they don't respond in a week or so, feel free to merge this and mark `pycapnp` as broken.
+Merged into master as 2b6c2125594be41fec07ee7030d9898eccd35742.
