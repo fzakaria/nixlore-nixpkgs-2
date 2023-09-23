@@ -1,26 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] web-ext: build with NODE_ENV=production
-Date: Sat, 23 Sep 2023 14:10:24 +0000
-Message-ID: <256175.rc1335014694@nixpkgs.nixlore.dev>
-In-Reply-To: <256175.patch.9106a37f45bf@nixpkgs.nixlore.dev>
-References: <256175@nixpkgs.nixlore.dev> <256175.patch.9106a37f45bf@nixpkgs.nixlore.dev>
+Date: Sat, 23 Sep 2023 14:13:19 +0000
+Message-ID: <256175.c1732327531@nixpkgs.nixlore.dev>
+In-Reply-To: <256175@nixpkgs.nixlore.dev>
+References: <256175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256175#discussion_r1335014694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256175#issuecomment-1732327531
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/web-ext/default.nix b/pkgs/development/tools/web-ext/default.nix
-> @@ -16,6 +16,8 @@ buildNpmPackage rec {
->  
->    npmDepsHash = "sha256-KPBKUjCxva11w/E+Qhlx+1vikpCL7Hr9MiKenYHEVSU=";
->  
-> +  preBuild = "export NODE_ENV=production";
-
-```suggestion
-  preBuild = ''
-    export NODE_ENV=production
-  '';
-```
+@wingdeans Do you want to add yourself as maintainer?
