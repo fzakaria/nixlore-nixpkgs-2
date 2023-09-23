@@ -1,19 +1,17 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "orangecms" <orangecms@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] wasmtime: 10.0.1 -> 10.0.2
-Date: Sat, 23 Sep 2023 11:15:14 +0000
-Message-ID: <256869.r1640869932@nixpkgs.nixlore.dev>
-In-Reply-To: <256869@nixpkgs.nixlore.dev>
-References: <256869@nixpkgs.nixlore.dev>
+Subject: Re: buildNpmPackage / fetch-npm-deps runs into rate limiting
+Date: Sat, 23 Sep 2023 11:17:53 +0000
+Message-ID: <256873.c1732285866@nixpkgs.nixlore.dev>
+In-Reply-To: <256873@nixpkgs.nixlore.dev>
+References: <256873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256869#pullrequestreview-1640869932
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256873#issuecomment-1732285866
+X-GitHub-Login: orangecms
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thank you @LeSuisse
-
-Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
+Addendum:
+Currently, one would see "unknown error", either with a request that GitHub rejected or partial file transfer.
+I have hacked around a bit in the Rust code to figure out the actual error. I may file some PRs to improve the feedback, not too soon though. :)
