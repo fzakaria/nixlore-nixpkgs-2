@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_ghdl_2.0_=E2=86=92_3.0?=
-Date: Sat, 23 Sep 2023 13:47:22 +0000
-Message-ID: <255462.closed.1695476842@nixpkgs.nixlore.dev>
-In-Reply-To: <255462@nixpkgs.nixlore.dev>
-References: <255462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] demoit: unstable-2022-09-03 -> 1.0
+Date: Sat, 23 Sep 2023 13:57:23 +0000
+Message-ID: <255207.merged.1695477443@nixpkgs.nixlore.dev>
+In-Reply-To: <255207@nixpkgs.nixlore.dev>
+References: <255207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255462
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255207
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 91e68f72b9cb9c76bb358853af2f1a78096a5b45.
