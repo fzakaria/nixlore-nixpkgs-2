@@ -1,44 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tests.nixpkgs-check-by-name: remove unused dependency
-Date: Sat, 23 Sep 2023 14:13:18 +0000
-Message-ID: <256901.patch.6728e7a9ca08@nixpkgs.nixlore.dev>
-In-Reply-To: <256901@nixpkgs.nixlore.dev>
-References: <256901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rsonpath: 0.8.1 -> 0.8.2
+Date: Sat, 23 Sep 2023 14:17:24 +0000
+Message-ID: <256902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256901/commits/6728e7a9ca0889e295b1fe5604cabef8a04f4d74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256902
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like we are not using rowan directly
----
- pkgs/test/nixpkgs-check-by-name/Cargo.lock | 1 -
- pkgs/test/nixpkgs-check-by-name/Cargo.toml | 1 -
- 2 files changed, 2 deletions(-)
+Diff: https://github.com/v0ldek/rsonpath/compare/v0.8.1...v0.8.2
 
-diff --git a/pkgs/test/nixpkgs-check-by-name/Cargo.lock b/pkgs/test/nixpkgs-check-by-name/Cargo.lock
-index 3859d2b6e97c..7de89048a6eb 100644
---- a/pkgs/test/nixpkgs-check-by-name/Cargo.lock
-+++ b/pkgs/test/nixpkgs-check-by-name/Cargo.lock
-@@ -267,7 +267,6 @@ dependencies = [
-  "lazy_static",
-  "regex",
-  "rnix",
-- "rowan",
-  "serde",
-  "serde_json",
-  "tempfile",
-diff --git a/pkgs/test/nixpkgs-check-by-name/Cargo.toml b/pkgs/test/nixpkgs-check-by-name/Cargo.toml
-index 003aab6d5842..abe98a79d0fe 100644
---- a/pkgs/test/nixpkgs-check-by-name/Cargo.toml
-+++ b/pkgs/test/nixpkgs-check-by-name/Cargo.toml
-@@ -5,7 +5,6 @@ edition = "2021"
- 
- [dependencies]
- rnix = "0.11.0"
--rowan = "0.15.0"
- regex = "1.9.3"
- clap = { version = "4.3.23", features = ["derive"] }
- serde_json = "1.0.105"
+Changelog: https://github.com/v0ldek/rsonpath/blob/v0.8.2/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256902
+base-commit: f63a5ba18f3b1b9cce1a9a68d33330989978edae
