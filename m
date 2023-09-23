@@ -1,33 +1,41 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gdal 3.7.2
-Date: Sat, 23 Sep 2023 17:19:08 +0000
-Message-ID: <256860.c1732368677@nixpkgs.nixlore.dev>
-In-Reply-To: <256860@nixpkgs.nixlore.dev>
-References: <256860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] tor-browser: 12.5.6 -> 13.0
+Date: Sat, 23 Sep 2023 17:21:58 +0000
+Message-ID: <256934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256860#issuecomment-1732368677
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256934
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much for reporting.
+## Description of changes
+https://blog.torproject.org/new-release-tor-browser-130/
 
-Unfortunately, I don't have any access to Mac computer, but I checked the code of failed test. It runs following command `gdallocationinfo  -b 1 -valonly ../gcore/data/byte.tif 0 0`.
+Equivalent Mullvad Browser PR: #256935.
 
-Can you try to run this command manually on your machine to check if it really fails ?
-You can do it by following these steps:
+## Things done
 
-* download [byte.tif file](https://github.com/OSGeo/gdal/blob/master/autotest/gcore/data/byte.tif)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-* build GDAL shell without tests
-```
-$ nix-shell -p "gdal.overrideAttrs (final: prev: { doInstallCheck = false; })" -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz
-```
-
-* run gdallocationinfo manually
-```
-$ gdallocationinfo -b 1 -valonly byte.tif 0 0
-107
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256934
+base-commit: 4b8b0d45a88b88888490747fad7b6a7591088230
