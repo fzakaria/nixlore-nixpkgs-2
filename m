@@ -1,23 +1,20 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keepassxc: 2.7.5 -> 2.7.6
-Date: Sat, 23 Sep 2023 16:01:18 +0000
-Message-ID: <256911.r1640919362@nixpkgs.nixlore.dev>
-In-Reply-To: <256911@nixpkgs.nixlore.dev>
-References: <256911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] Kernels refactoring
+Date: Sat, 23 Sep 2023 16:01:46 +0000
+Message-ID: <256924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256911#pullrequestreview-1640919362
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256924
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.05`, triggered by a label in #256099.
 
-Result of `nixpkgs-review pr 256911` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-  1 package built:
-
-- keepassxc
-
-Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/256924
+base-commit: 7bca9d2148308c57798b44a019f621775efcfa4c
