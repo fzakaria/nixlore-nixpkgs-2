@@ -1,29 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armbian-firmware: init at unstable-2023-09-16
-Date: Sat, 23 Sep 2023 14:43:04 +0000
-Message-ID: <256265.rc1335021235@nixpkgs.nixlore.dev>
-In-Reply-To: <256265.patch.8de99dd1cea4@nixpkgs.nixlore.dev>
-References: <256265@nixpkgs.nixlore.dev> <256265.patch.8de99dd1cea4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hadoop: 3.3.5 -> 3.3.6, build container executor from source
+Date: Sat, 23 Sep 2023 14:43:33 +0000
+Message-ID: <256449.c1732333521@nixpkgs.nixlore.dev>
+In-Reply-To: <256449@nixpkgs.nixlore.dev>
+References: <256449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256265#discussion_r1335021235
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256449#issuecomment-1732333521
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/armbian-firmware/package.nix b/pkgs/by-name/ar/armbian-firmware/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  dontBuild = true;
-> +  dontFixup = true;
-> +
-> +  meta = with lib; {
-> +    description = "Firmware from Armbian";
-> +    homepage = "https://github.com/armbian/firmware";
-> +    license = licenses.unfreeRedistributableFirmware;
-> +    platforms = platforms.linux;
-
-```suggestion
-    platforms = platforms.all;
-```
+@illustris any reason you requested my review? I don't have experience with Hadoop or Nixpkgs' handling of Hadoop :(
