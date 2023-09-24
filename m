@@ -1,25 +1,25 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gdal 3.7.2
-Date: Sun, 24 Sep 2023 21:04:22 +0000
-Message-ID: <256860.c1732668986@nixpkgs.nixlore.dev>
-In-Reply-To: <256860@nixpkgs.nixlore.dev>
-References: <256860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lua/liblpeg: init at 1.0.2-1
+Date: Sun, 24 Sep 2023 21:21:29 +0000
+Message-ID: <257003.rc1335247108@nixpkgs.nixlore.dev>
+In-Reply-To: <257003.patch.8e365d35613b@nixpkgs.nixlore.dev>
+References: <257003@nixpkgs.nixlore.dev> <257003.patch.8e365d35613b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256860#issuecomment-1732668986
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257003#discussion_r1335247108
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you are keen to try once again, here are the commands to run `gdallocationinfo.py`.
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -36,6 +36,7 @@
+>  , postgresql
+>  , readline
+>  , sqlite
+> +, symlinkJoin
 
-* Create nix shell
-```
-nix-shell -p "python3.withPackages(p: with p; [(gdal.overrideAttrs (final: prev: { doInstallCheck = false; })) numpy])" -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz
-```
+This appears to be unused?
 
-* Run `gdallocationinfo.py` in nix-shell
-```
-python $(dirname $(dirname $(which python)))/lib/python3.10/site-packages/osgeo_utils/samples/gdallocationinfo.py -b 1 -valonly byte.tif 0 0
+```suggestion
 ```
