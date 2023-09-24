@@ -1,57 +1,99 @@
 From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/netbox: use netbox_3_6 for stateVersion>=23.11
-Date: Sun, 24 Sep 2023 08:41:52 +0000
-Message-ID: <257047.patch.828f0446f53b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] netbox_3_3: remove
+Date: Sun, 24 Sep 2023 08:41:53 +0000
+Message-ID: <257047.patch.541d1eef67e9@nixpkgs.nixlore.dev>
 In-Reply-To: <257047@nixpkgs.nixlore.dev>
 References: <257047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257047/commits/828f0446f53b2c58ed45af3a8792125d5c8833b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257047/commits/541d1eef67e946e31cf2e8c6adbbe1bd46c4ca1c
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2311.section.md |  2 ++
- nixos/modules/services/web-apps/netbox.nix        | 13 +++++++++++--
- 2 files changed, 13 insertions(+), 2 deletions(-)
+should be, by now, unused by everyone
 
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index 7b3a17e546f2..1d391671f599 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -119,6 +119,8 @@
-   - A list of all extras (and the extras enabled by default) can be found at the [option's reference for `services.matrix-synapse.extras`](#opt-services.matrix-synapse.extras).
-   - In some cases (e.g. for running synapse workers) it was necessary to re-use the `PYTHONPATH` of `matrix-synapse.service`'s environment to have all plugins available. This isn't necessary anymore, instead `config.services.matrix-synapse.package` can be used as it points to the wrapper with properly configured `extras` and also all plugins defined via [`services.matrix-synapse.plugins`](#opt-services.matrix-synapse.plugins) available. This is also the reason for why the option is read-only now, it's supposed to be set by the module only.
+Co-authored-by: Raito Bezarius <masterancpp@gmail.com>
+---
+ nixos/tests/all-tests.nix                |  1 -
+ pkgs/servers/web-apps/netbox/default.nix | 24 +-----------------------
+ pkgs/top-level/aliases.nix               |  1 +
+ pkgs/top-level/all-packages.nix          |  2 +-
+ 4 files changed, 3 insertions(+), 25 deletions(-)
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 2d44cf924d4f..b4c9fccb23ae 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -530,7 +530,6 @@ in {
+   networking.networkd = handleTest ./networking.nix { networkd = true; };
+   networking.scripted = handleTest ./networking.nix { networkd = false; };
+   netbox_3_5 = handleTest ./web-apps/netbox.nix { netbox = pkgs.netbox_3_5; };
+-  netbox_3_3 = handleTest ./web-apps/netbox.nix { netbox = pkgs.netbox_3_3; };
+   netbox_3_6 = handleTest ./web-apps/netbox.nix { netbox = pkgs.netbox_3_6; };
+   netbox-upgrade = handleTest ./web-apps/netbox-upgrade.nix {};
+   # TODO: put in networking.nix after the test becomes more complete
+diff --git a/pkgs/servers/web-apps/netbox/default.nix b/pkgs/servers/web-apps/netbox/default.nix
+index a85f3b1b228d..c90e19380383 100644
+--- a/pkgs/servers/web-apps/netbox/default.nix
++++ b/pkgs/servers/web-apps/netbox/default.nix
+@@ -1,32 +1,10 @@
+-{ lib, nixosTests, callPackage, fetchpatch }:
++{ lib, nixosTests, callPackage, }:
+ let
+   generic = import ./generic.nix;
+ in
+ lib.fix (self: {
+   netbox = self.netbox_3_6;
  
-+- `netbox` was updated to 3.6. NixOS' `services.netbox.package` still defaults to 3.5 if `stateVersion` is earlier than 23.11. Please review upstream's breaking changes [for 3.6.0](https://github.com/netbox-community/netbox/releases/tag/v3.6.0) and upgrade NetBox by changing `services.netbox.package`. Database migrations will be run automatically.
-+
- - `etcd` has been updated to 3.5, you will want to read the [3.3 to 3.4](https://etcd.io/docs/v3.5/upgrades/upgrade_3_4/) and [3.4 to 3.5](https://etcd.io/docs/v3.5/upgrades/upgrade_3_5/) upgrade guides
+-  netbox_3_3 = callPackage generic {
+-    version = "3.3.10";
+-    hash = "sha256-MeOfTU5IxNDoUh7FyvwAQNRC/CE0R6p40WnlF+3RuxA=";
+-    extraPatches = [
+-      # Allow setting the STATIC_ROOT from within the configuration and setting a custom redis URL
+-      ./config_3_3.patch
+-      ./graphql-3_2_0.patch
+-      # fix compatibility ith django 4.1
+-      (fetchpatch {
+-        url = "https://github.com/netbox-community/netbox/pull/10341/commits/ce6bf9e5c1bc08edc80f6ea1e55cf1318ae6e14b.patch";
+-        sha256 = "sha256-aCPQp6k7Zwga29euASAd+f13hIcZnIUu3RPAzNPqgxc=";
+-      })
+-    ];
+-
+-    tests = {
+-      netbox = nixosTests.netbox_3_3;
+-      inherit (nixosTests) netbox-upgrade;
+-    };
+-    maintainers = with lib.maintainers; [ n0emis raitobezarius ];
+-    eol = true;
+-  };
+-
+   netbox_3_5 = callPackage generic {
+     version = "3.5.9";
+     hash = "sha256-CJbcuCyTuihDXrObSGyJi2XF+zgWAwcJzjxtkX8pmKs=";
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index ecebbf9591ab..80035ceebfd6 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1183,6 +1183,7 @@ mapAliases ({
+   nccl_cudatoolkit_11 = throw "nccl_cudatoolkit_11 has been renamed to cudaPackages_11.nccl"; # Added 2022-04-04
  
- - `gitlab` installations created or updated between versions \[15.11.0, 15.11.2] have an incorrect database schema. This will become a problem when upgrading to `gitlab` >=16.2.0. A workaround for affected users can be found in the [GitLab docs](https://docs.gitlab.com/ee/update/versions/gitlab_16_changes.html#undefined-column-error-upgrading-to-162-or-later).
-diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
-index 067e58854388..8ba1852848e5 100644
---- a/nixos/modules/services/web-apps/netbox.nix
-+++ b/nixos/modules/services/web-apps/netbox.nix
-@@ -74,9 +74,18 @@ in {
+   net_snmp = throw "'net_snmp' has been renamed to/replaced by 'net-snmp'"; # Converted to throw 2023-09-10
++  netbox_3_3 = throw "netbox 3.3 series has been removed as it was EOL"; # Added 2023-09-02
+   nagiosPluginsOfficial = monitoring-plugins;
+   navit = throw "navit has been removed from nixpkgs, due to being unmaintained"; # Added 2021-06-07
+   ncat = throw "'ncat' has been renamed to/replaced by 'nmap'"; # Converted to throw 2022-02-22
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f9e256b732c3..9892fa9f70a7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11073,7 +11073,7 @@ with pkgs;
+   netbootxyz-efi = callPackage ../tools/misc/netbootxyz-efi { };
  
-     package = lib.mkOption {
-       type = lib.types.package;
--      default = if lib.versionAtLeast config.system.stateVersion "23.05" then pkgs.netbox_3_5 else pkgs.netbox_3_3;
-+      default =
-+        if lib.versionAtLeast config.system.stateVersion "23.11"
-+        then pkgs.netbox_3_6
-+        else if lib.versionAtLeast config.system.stateVersion "23.05"
-+        then pkgs.netbox_3_5
-+        else pkgs.netbox_3_3;
-       defaultText = lib.literalExpression ''
--        if versionAtLeast config.system.stateVersion "23.05" then pkgs.netbox_3_5 else pkgs.netbox_3_3;
-+        if lib.versionAtLeast config.system.stateVersion "23.11"
-+        then pkgs.netbox_3_6
-+        else if lib.versionAtLeast config.system.stateVersion "23.05"
-+        then pkgs.netbox_3_5
-+        else pkgs.netbox_3_3;
-       '';
-       description = lib.mdDoc ''
-         NetBox package to use.
+   inherit (callPackage ../servers/web-apps/netbox { })
+-    netbox netbox_3_3 netbox_3_5 netbox_3_6;
++    netbox netbox_3_5 netbox_3_6;
+ 
+   netbox2netshot = callPackage ../tools/admin/netbox2netshot { };
+ 
