@@ -1,42 +1,60 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "Adrian Pistol" <vifino@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unifi7: 7.4.156 -> 7.5.176
-Date: Sun, 24 Sep 2023 16:11:03 +0000
-Message-ID: <257104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unifi7: 7.4.156 -> 7.5.176
+Date: Sun, 24 Sep 2023 16:11:04 +0000
+Message-ID: <257104.patch.191131077b33@nixpkgs.nixlore.dev>
+In-Reply-To: <257104@nixpkgs.nixlore.dev>
+References: <257104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257104/commits/191131077b330289deb5057800a824646a741909
 X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This bumps the unifi controller to the latest version.
-
-Since it also requires JDK 17, this adds logic in the module to automatically select it.
-When JDK 16+ is used, we also need to add some more parameters to allow the controller to load the protected modules.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257104
-base-commit: d84cc41f8babd418c295fcbfbd41a1fd4e2adaec
+ nixos/modules/services/networking/unifi.nix | 8 ++++++--
+ pkgs/servers/unifi/default.nix              | 5 +++--
+ 2 files changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
+index 3579d67aa54b..37a739f41d48 100644
+--- a/nixos/modules/services/networking/unifi.nix
++++ b/nixos/modules/services/networking/unifi.nix
+@@ -5,6 +5,10 @@ let
+   stateDir = "/var/lib/unifi";
+   cmd = ''
+     @${cfg.jrePackage}/bin/java java \
++        ${optionalString (lib.versionAtLeast (lib.getVersion cfg.jrePackage) "16")
++        "--add-opens java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED "
++        + "--add-opens java.base/sun.security.util=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED "
++        + "--add-opens java.rmi/sun.rmi.transport=ALL-UNNAMED"} \
+         ${optionalString (cfg.initialJavaHeapSize != null) "-Xms${(toString cfg.initialJavaHeapSize)}m"} \
+         ${optionalString (cfg.maximumJavaHeapSize != null) "-Xmx${(toString cfg.maximumJavaHeapSize)}m"} \
+         -jar ${stateDir}/lib/ace.jar
+@@ -24,8 +28,8 @@ in
+ 
+     services.unifi.jrePackage = mkOption {
+       type = types.package;
+-      default = if (lib.versionAtLeast (lib.getVersion cfg.unifiPackage) "7.3") then pkgs.jdk11 else pkgs.jre8;
+-      defaultText = literalExpression ''if (lib.versionAtLeast (lib.getVersion cfg.unifiPackage) "7.3" then pkgs.jdk11 else pkgs.jre8'';
++      default = if (lib.versionAtLeast (lib.getVersion cfg.unifiPackage) "7.5") then pkgs.jdk17_headless else if (lib.versionAtLeast (lib.getVersion cfg.unifiPackage) "7.3") then pkgs.jdk11 else pkgs.jre8;
++      defaultText = literalExpression ''if (lib.versionAtLeast (lib.getVersion cfg.unifiPackage) "7.5") then pkgs.jdk17_headless else if (lib.versionAtLeast (lib.getVersion cfg.unifiPackage) "7.3" then pkgs.jdk11 else pkgs.jre8'';
+       description = lib.mdDoc ''
+         The JRE package to use. Check the release notes to ensure it is supported.
+       '';
+diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
+index b403404747b1..e705d8bc394c 100644
+--- a/pkgs/servers/unifi/default.nix
++++ b/pkgs/servers/unifi/default.nix
+@@ -66,7 +66,8 @@ in rec {
+   };
+ 
+   unifi7 = generic {
+-    version = "7.4.156";
+-    sha256 = "sha256-UJjzSC2qKi2ABwH5p0s/5fXfB3NVfYBb3wBfE/8NlK4=";
++    version = "7.5.176";
++    suffix = "-1136930355";
++    sha256 = "sha256-prsFq09zYrB74p/MGKjwvZftw78k9wbIva5xFdk+Ztw=";
+   };
+ }
