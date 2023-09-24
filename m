@@ -1,45 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fx: 30.0.3 -> 30.1.0
-Date: Sun, 24 Sep 2023 14:38:26 +0000
-Message-ID: <257094.patch.1554c89a981a@nixpkgs.nixlore.dev>
-In-Reply-To: <257094@nixpkgs.nixlore.dev>
-References: <257094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtree: 1.9.9 -> 1.9.11
+Date: Sun, 24 Sep 2023 14:39:47 +0000
+Message-ID: <257095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257094/commits/1554c89a981a4b9ca45c34c43e0902a7c7892208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257095
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/antonmedv/fx/compare/30.0.3...30.1.0
+Diff: https://github.com/ddddddO/gtree/compare/v1.9.9...v1.9.11
 
-Changelog: https://github.com/antonmedv/fx/releases/tag/30.1.0
+Changelog: https://github.com/ddddddO/gtree/releases/tag/v1.9.11
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/fx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/fx/default.nix b/pkgs/development/tools/fx/default.nix
-index 872485d8450d..34e32ce7e075 100644
---- a/pkgs/development/tools/fx/default.nix
-+++ b/pkgs/development/tools/fx/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "fx";
--  version = "30.0.3";
-+  version = "30.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "antonmedv";
-     repo = pname;
-     rev = version;
--    hash = "sha256-bTXxzGf7mXQ0VfAQhaKAOYtOVAEVC71R3eRJej0zfJs=";
-+    hash = "sha256-SqD3NPaeJB/bxb47PO39mwJGnSg2WBQ3RyA6PRn7z10=";
-   };
- 
--  vendorHash = "sha256-FyV3oaI4MKl0LKJf23XIeUmvFsa1DvQw2pq5Heza3Ws=";
-+  vendorHash = "sha256-6wVcdzTYnB0Bd/YLPcbryKxCXu5genzQQ96znbn2ahw=";
- 
-   meta = with lib; {
-     description = "Terminal JSON viewer";
+GitHub: https://github.com/NixOS/nixpkgs/pull/257095
+base-commit: 25c1582f9f8ee54a2ae1b6f75f859ac8b2170937
