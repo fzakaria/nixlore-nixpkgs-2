@@ -1,40 +1,53 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zlib-ng: 2.1.2 -> 2.1.3
-Date: Sun, 24 Sep 2023 07:12:56 +0000
-Message-ID: <257037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zlib-ng: 2.1.2 -> 2.1.3
+Date: Sun, 24 Sep 2023 07:12:57 +0000
+Message-ID: <257037.patch.e7dc363060a1@nixpkgs.nixlore.dev>
+In-Reply-To: <257037@nixpkgs.nixlore.dev>
+References: <257037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257037/commits/e7dc363060a17918420cbe5eb93a81ab5f39c78c
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://github.com/zlib-ng/zlib-ng/releases/tag/2.1.3
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257037
-base-commit: 397b1733f45dc601e82ab9e13d5d427167fc284e
+ pkgs/development/libraries/zlib-ng/default.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/libraries/zlib-ng/default.nix b/pkgs/development/libraries/zlib-ng/default.nix
+index 456ef7c7a1bf..3f2ba22ea430 100644
+--- a/pkgs/development/libraries/zlib-ng/default.nix
++++ b/pkgs/development/libraries/zlib-ng/default.nix
+@@ -1,26 +1,19 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch
++{ lib, stdenv, fetchFromGitHub
+ , cmake, pkg-config, gtest
+ , withZlibCompat ? false
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "zlib-ng";
+-  version = "2.1.2";
++  version = "2.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "zlib-ng";
+     repo = "zlib-ng";
+     rev = version;
+-    sha256 = "sha256-6IEH9IQsBiNwfAZAemmP0/p6CTOzxEKyekciuH6pLhw=";
++    hash = "sha256-DC4KPPaMuqML0HEhWJmWjyox4WEbExPDfNnpnWzoaHc=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://patch-diff.githubusercontent.com/raw/zlib-ng/zlib-ng/pull/1519.patch";
+-      hash = "sha256-itobS8kJ2Hj3RfjslVkvEVdQ4t5eeIrsA9muRZt03pE=";
+-    })
+-  ];
+-
+   outputs = [ "out" "dev" "bin" ];
+ 
+   strictDeps = true;
