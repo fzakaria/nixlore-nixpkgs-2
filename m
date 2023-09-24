@@ -1,15 +1,19 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [23.05] pulseview: fix hang at startup, pin boost >= 1.80
-Date: Sun, 24 Sep 2023 07:05:40 +0000
-Message-ID: <256967.c1732505745@nixpkgs.nixlore.dev>
+Date: Sun, 24 Sep 2023 07:06:35 +0000
+Message-ID: <256967.c1732505887@nixpkgs.nixlore.dev>
 In-Reply-To: <256967@nixpkgs.nixlore.dev>
 References: <256967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256967#issuecomment-1732505745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256967#issuecomment-1732505887
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, that I can reproduce, thanks. And I see now that it was said to be locale dependent in the Arch Linux bugtracker. (Didn't notice at first.)
+Result of `nixpkgs-review pr 256967` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pulseview
