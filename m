@@ -1,41 +1,26 @@
-From: "laalsaas" <laalsaas@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Soju: various refactors
-Date: Sun, 24 Sep 2023 09:18:08 +0000
-Message-ID: <256974.c1732528379@nixpkgs.nixlore.dev>
-In-Reply-To: <256974@nixpkgs.nixlore.dev>
-References: <256974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/users-groups: add recursiveCreateHome
+Date: Sun, 24 Sep 2023 09:20:28 +0000
+Message-ID: <256989.rc1335150755@nixpkgs.nixlore.dev>
+In-Reply-To: <256989.rc1335092073@nixpkgs.nixlore.dev>
+References: <256989@nixpkgs.nixlore.dev> <256989.rc1335092073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256974#issuecomment-1732528379
-X-GitHub-Login: laalsaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256989#discussion_r1335150755
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not only that, it prevebts `cmd/sojudb` from getting built, wich is necessary to initialize the db.
+> diff --git a/nixos/modules/config/update-users-groups.pl b/nixos/modules/config/update-users-groups.pl
+> @@ -235,7 +235,11 @@ sub parseUser {
+>      # Ensure home directory incl. ownership and permissions.
+>      if ($u->{createHome} and !$is_dry) {
+>          make_path($u->{home}, { mode => oct($u->{homeMode}) }) if ! -e $u->{home};
+> -        chown $u->{uid}, $u->{gid}, $u->{home};
+> +        if ($u->{recursiveCreateHome}) {
+> +            chown -r $u->{uid}, $u->{gid}, $u->{home};
 
-On 24 September 2023 09:48:25 CEST, malte-v ***@***.***> wrote:
->@malte-v commented on this pull request.
->
->
->
->> @@ -18,13 +18,6 @@ buildGoModule rec {
-> 
->   vendorHash = "sha256-iT/QMm6RM6kvw69Az+aLTtBuaCX7ELAiYlj5wXAtBd4=";
-> 
->-  subPackages = [
->-    "cmd/soju"
->-    "cmd/sojuctl"
->-    "contrib/migrate-db"
->-    "contrib/znc-import"
->-  ];
->-
->
->is this superfluous?
->
->-- 
->Reply to this email directly or view it on GitHub:
->https://github.com/NixOS/nixpkgs/pull/256974#pullrequestreview-1641016714
->You are receiving this because you authored the thread.
->
->Message ID: ***@***.***>
+yeah It seems like that's the case (god I fucking hate perl I knew touching it was a mistake) 
+do I have to do anything special to get the gnu core utils binary into the path that perl system reads from?
+I'm also a bit buffeld by the fact that the nixos test didn't catch it because I would have expected the perl thing to just fail when recursiveCreateHome is set to true but what do I know and maybe the script has some error handling.
