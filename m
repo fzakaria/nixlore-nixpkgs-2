@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] pulseview: fix hang at startup, pin boost >= 1.80
-Date: Sun, 24 Sep 2023 07:08:54 +0000
-Message-ID: <256967.c1732506268@nixpkgs.nixlore.dev>
-In-Reply-To: <256967@nixpkgs.nixlore.dev>
-References: <256967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ctranslate2: 3.18.0 -> 3.20.0; python310Packages.ctranslate2: unblock by using tensorflow-bin
+Date: Sun, 24 Sep 2023 07:11:38 +0000
+Message-ID: <257002.c1732506716@nixpkgs.nixlore.dev>
+In-Reply-To: <257002@nixpkgs.nixlore.dev>
+References: <257002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256967#issuecomment-1732506268
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257002#issuecomment-1732506716
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note: nixpkgs master branch doesn't need to be fixed, because boost defaults to >= 1.80.
-
-Can you add that to the commit message please? (And while at it, maybe mention that the issue is locale dependent and give an example of a failing locale/invocation?)
+jax (dependency of tensorflow-bin) is broken on nixos-unstable: https://hydra.nixos.org/build/236085123/nixlog/1
