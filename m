@@ -1,50 +1,40 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arduino-cli: 0.33.0 -> 0.34.2
-Date: Sun, 24 Sep 2023 08:44:03 +0000
-Message-ID: <257048.patch.70785d59376d@nixpkgs.nixlore.dev>
-In-Reply-To: <257048@nixpkgs.nixlore.dev>
-References: <257048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildFHSEnv: add base paths to passthru
+Date: Sun, 24 Sep 2023 08:44:48 +0000
+Message-ID: <257049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257048/commits/70785d59376dc16083285c17c69e8a8f200c88ac
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257049
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/arduino/arduino-cli/compare/0.33.0...0.34.2
+## Description of changes
 
-Changelog: https://github.com/arduino/arduino-cli/releases/tag/0.34.2
+It's useful to be able to introspect all packages which are available in the fhsenv.  I've renamed basePkgs and baseMultiPkgs to be consistent with the naming scheme used for the bits that were previously public — names ending in "Pkgs" are for functions, and names ending in "Paths" are the results of those functions.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/embedded/arduino/arduino-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/embedded/arduino/arduino-cli/default.nix b/pkgs/development/embedded/arduino/arduino-cli/default.nix
-index 6e762699bcdb..c41f884d4fe1 100644
---- a/pkgs/development/embedded/arduino/arduino-cli/default.nix
-+++ b/pkgs/development/embedded/arduino/arduino-cli/default.nix
-@@ -4,13 +4,13 @@ let
- 
-   pkg = buildGoModule rec {
-     pname = "arduino-cli";
--    version = "0.33.0";
-+    version = "0.34.2";
- 
-     src = fetchFromGitHub {
-       owner = "arduino";
-       repo = pname;
-       rev = version;
--      hash = "sha256-iwVxaNkz4AgLXPRjzD3vNJ7k+whWvpQUl66nSmRFW+U=";
-+      hash = "sha256-X7vrcaJkVqzZoaIFLWJhhdlgRpckLG69uVmUUZd/XXY=";
-     };
- 
-     nativeBuildInputs = [
-@@ -23,7 +23,7 @@ let
- 
-     subPackages = [ "." ];
- 
--    vendorHash = "sha256-efZnuxXbC31u7FciULGYvpaWiCm9boQRLUpxW9evyJQ=";
-+    vendorHash = "sha256-cr5D7QDh65xWZJ4gq32ehklwrHWyQEWW/FZZ4gPTJBk=";
- 
-     postPatch = let
-       skipTests = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/257049
+base-commit: e556540620ebf01df3cc7a117bc72726ab9cae28
