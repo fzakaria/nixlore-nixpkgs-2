@@ -1,17 +1,26 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixpkgs manual: doc python: add hyperlinks to Python section
-Date: Sun, 24 Sep 2023 16:55:44 +0000
-Message-ID: <252156.r1641094728@nixpkgs.nixlore.dev>
-In-Reply-To: <252156@nixpkgs.nixlore.dev>
-References: <252156@nixpkgs.nixlore.dev>
+Date: Sun, 24 Sep 2023 17:04:14 +0000
+Message-ID: <252156.rc1335217860@nixpkgs.nixlore.dev>
+In-Reply-To: <252156.patch.5ffdccfe2b01@nixpkgs.nixlore.dev>
+References: <252156@nixpkgs.nixlore.dev> <252156.patch.5ffdccfe2b01@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252156#pullrequestreview-1641094728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252156#discussion_r1335217860
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -32,17 +32,17 @@ Each interpreter has the following attributes:
+>  
+>  - `libPrefix`. Name of the folder in `${python}/lib/` for corresponding interpreter.
+>  - `interpreter`. Alias for `${python}/bin/${executable}`.
+> -- `buildEnv`. Function to build python interpreter environments with extra packages bundled together. See section *python.buildEnv function* for usage and documentation.
+> -- `withPackages`. Simpler interface to `buildEnv`. See section *python.withPackages function* for usage and documentation.
+> +- `buildEnv`. Function to build python interpreter environments with extra packages bundled together. See on [](#python.buildenv-function) for usage and documentation.
 
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+```suggestion
+- `buildEnv`. Function to build python interpreter environments with extra packages bundled together. See [](#python.buildenv-function) for usage and documentation.
+```
