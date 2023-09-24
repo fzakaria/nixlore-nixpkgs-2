@@ -1,17 +1,15 @@
-From: "cornedor" <cornedor@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bun: 1.0.2 -> 1.0.3
-Date: Sun, 24 Sep 2023 20:11:31 +0000
-Message-ID: <256950.c1732659075@nixpkgs.nixlore.dev>
-In-Reply-To: <256950@nixpkgs.nixlore.dev>
-References: <256950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tts: 0.16.0 -> 0.17.4
+Date: Sun, 24 Sep 2023 20:38:09 +0000
+Message-ID: <256717.c1732664114@nixpkgs.nixlore.dev>
+In-Reply-To: <256717@nixpkgs.nixlore.dev>
+References: <256717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256950#issuecomment-1732659075
-X-GitHub-Login: cornedor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256717#issuecomment-1732664114
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated the hashes for now using the output of OfBorg
-
-EDIT: I've also been able to generate them locally using nix hash to-sri
+I didnt have a problem but it looks like you had. Should we open a separate issue and tag the maintainers of jax ? I dont believe there is a problem with this particular upgrade of tts, so i think we should merge this. However im happy to wait if you think we need to.
