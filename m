@@ -1,29 +1,17 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_memos_0.13.2_=E2=86=92_0.22.5?=
-Date: Sun, 24 Sep 2023 20:24:53 +0000
-Message-ID: <257131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi7: 7.4.156 -> 7.5.176
+Date: Sun, 24 Sep 2023 20:27:19 +0000
+Message-ID: <257104.r1641116895@nixpkgs.nixlore.dev>
+In-Reply-To: <257104@nixpkgs.nixlore.dev>
+References: <257104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257131
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257104#pullrequestreview-1641116895
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: memos
-- Latest released version: [0.22.5](https://github.com/usememos/memos/releases/tag/v0.22.5)
+Approved.
 
-- Current version on the unstable channel: 0.13.2
-- Current version on the stable/release channel: 0.13.2
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@indexyz
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/257131
+Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
