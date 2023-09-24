@@ -1,25 +1,15 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_libosmium:_2.19.0_=E2=86=92_2.20.0,_osmium-tool?= =?utf-8?q?:_1.15.0_=E2=86=92_1.16.0?=
-Date: Sun, 24 Sep 2023 17:56:29 +0000
-Message-ID: <256339.c1732631392@nixpkgs.nixlore.dev>
-In-Reply-To: <256339@nixpkgs.nixlore.dev>
-References: <256339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] microsoft-edge: Use pname and make update script CWD independent
+Date: Sun, 24 Sep 2023 18:13:07 +0000
+Message-ID: <256416.merged.1695579187@nixpkgs.nixlore.dev>
+In-Reply-To: <256416@nixpkgs.nixlore.dev>
+References: <256416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256339#issuecomment-1732631392
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256416
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 256339` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- libosmium
-- osm2pgsql
-- osmium-tool
-- python310Packages.pyosmium
-- python310Packages.pyosmium.dist
-- python311Packages.pyosmium
-- python311Packages.pyosmium.dist
+Merged into master as a175fdabc1b36c8f054f097b68cb6c53b5836608.
