@@ -1,37 +1,34 @@
-From: "abhillman" <abhillman@users.noreply.github.com>
+From: "zzzsyyy" <me@zzzsy.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] ffmpeg: re-enable video4linux2 support (#254595)
-Date: Sun, 24 Sep 2023 06:34:09 +0000
-Message-ID: <257026.patch.aeb09d5cce02@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] linux_xanmod: 6.1.47 -> 6.1.52
+Date: Sun, 24 Sep 2023 06:34:10 +0000
+Message-ID: <257026.patch.33a0b60335c4@nixpkgs.nixlore.dev>
 In-Reply-To: <257026@nixpkgs.nixlore.dev>
 References: <257026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257026/commits/aeb09d5cce028001c65e9d17789760b4a9840547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257026/commits/33a0b60335c4898faa26008ccc97c879e28d8da2
 X-GitHub-Login: abhillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is useful in some application like mpv to view the webcam stream.
-It was enabled before ffmpeg and ffmpeg-full got merged in #211834.
-
-(cherry picked from commit 2ce1ae2cfd73efbc24d7575baa71773b1331f1f3)
-
-Co-authored-by: rnhmjoj <rnhmjoj@inventati.org>
+(cherry picked from commit cda839e95ec8d98f49eae0fd03dd9aaa38afb8a1)
 ---
- pkgs/development/libraries/ffmpeg/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 12e59c939afe..dcb9f998e2a7 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -82,7 +82,7 @@
- , withSvtav1 ? withFullDeps && !stdenv.isAarch64 # AV1 encoder/decoder (focused on speed and correctness)
- , withTensorflow ? false # Tensorflow dnn backend support
- , withTheora ? withHeadlessDeps # Theora encoder
--, withV4l2 ? withFullDeps && !stdenv.isDarwin # Video 4 Linux support
-+, withV4l2 ? withHeadlessDeps && !stdenv.isDarwin # Video 4 Linux support
- , withV4l2M2m ? withV4l2
- , withVaapi ? withHeadlessDeps && (with stdenv; isLinux || isFreeBSD) # Vaapi hardware acceleration
- , withVdpau ? withSmallDeps # Vdpau hardware acceleration
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index 4a97d8f6ecf8..1e7b10f9db80 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -3,8 +3,8 @@
+ let
+   # These names are how they are designated in https://xanmod.org.
+   ltsVariant = {
+-    version = "6.1.47";
+-    hash = "sha256-yF05EkQ/sAvmoNW2waxNJRGGB0gnL85fFdl6pc6U8Eo=";
++    version = "6.1.52";
++    hash = "sha256-uzBmgrjNto2CwqkxdFCPeEPQnPSUZEO2pYMnKe8rCfY=";
+     variant = "lts";
+   };
+ 
