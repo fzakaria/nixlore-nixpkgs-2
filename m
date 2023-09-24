@@ -1,46 +1,39 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NIX_CXXSTDLIB_COMPILE missing in stdenv
-Date: Sun, 24 Sep 2023 09:04:57 +0000
-Message-ID: <257051.c1732525662@nixpkgs.nixlore.dev>
-In-Reply-To: <257051@nixpkgs.nixlore.dev>
-References: <257051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.kirigami-addons: 0.10.0 -> 0.11.0
+Date: Sun, 24 Sep 2023 09:09:18 +0000
+Message-ID: <256980.c1732526640@nixpkgs.nixlore.dev>
+In-Reply-To: <256980@nixpkgs.nixlore.dev>
+References: <256980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257051#issuecomment-1732525662
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256980#issuecomment-1732526640
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I recently also learned that clangd is leaked unwrapped in the clang package.
-Does the wrapper for clangd in clang-tools work for you?
-```console
-$ nix shell nixpkgs#clang-tools 
-$ cat /nix/store/f6ksjvjcxi039yf62109h5xg91ybxbg6-clang-tools-14.0.6/bin/clangd
-#!/nix/store/vqvj60h076bhqj6977caz0pfxs6543nb-bash-5.2-p15/bin/sh
+Result of `nixpkgs-review pr 256980` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-buildcpath() {
-  local path after
-  while (( $# )); do
-    case $1 in
-        -isystem)
-            shift
-            path=$path${path:+':'}$1
-            ;;
-        -idirafter)
-            shift
-            after=$after${after:+':'}$1
-            ;;
-    esac
-    shift
-  done
-  echo $path${after:+':'}$after
-}
+  21 packages built:
 
-export CPATH=${CPATH}${CPATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
-                                               $(</nix/store/3dbhq59c8xpkhsypksmcd2ras9ydpj0p-clang-wrapper-14.0.6/nix-support/libc-cflags)):/nix/store/3dbhq59c8xpkhsypksmcd2ras9ydpj0p-clang-wrapper-14.0.6/resource-root/include
-export CPLUS_INCLUDE_PATH=${CPLUS_INCLUDE_PATH}${CPLUS_INCLUDE_PATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
-                                                                                      $(</nix/store/3dbhq59c8xpkhsypksmcd2ras9ydpj0p-clang-wrapper-14.0.6/nix-support/libcxx-cxxflags) \
-                                                                                      $(</nix/store/3dbhq59c8xpkhsypksmcd2ras9ydpj0p-clang-wrapper-14.0.6/nix-support/libc-cflags)):/nix/store/3dbhq59c8xpkhsypksmcd2ras9ydpj0p-clang-wrapper-14.0.6/resource-root/include
-```
-This also takes care of c++ stdlib headers.
+- libsForQt5.alligator (plasma5Packages.alligator)
+- libsForQt5.angelfish (plasma5Packages.angelfish)
+- libsForQt5.arianna (plasma5Packages.arianna)
+- libsForQt5.audiotube (plasma5Packages.audiotube)
+- libsForQt5.colord-kde (plasma5Packages.colord-kde)
+- libsForQt5.kasts (plasma5Packages.kasts)
+- libsForQt5.kclock (plasma5Packages.kclock)
+- libsForQt5.kdeconnect-kde (plasma5Packages.kdeconnect-kde)
+- libsForQt5.kirigami-addons (plasma5Packages.kirigami-addons)
+- libsForQt5.krecorder (plasma5Packages.krecorder)
+- libsForQt5.ktrip (plasma5Packages.ktrip)
+- libsForQt5.kweather (plasma5Packages.kweather)
+- libsForQt5.merkuro (plasma5Packages.merkuro)
+- libsForQt5.neochat (plasma5Packages.neochat)
+- libsForQt5.plasma-dialer (plasma5Packages.plasma-dialer)
+- libsForQt5.plasma-mobile (plasma5Packages.plasma-mobile)
+- libsForQt5.plasma-phonebook (plasma5Packages.plasma-phonebook)
+- libsForQt5.plasma-settings (plasma5Packages.plasma-settings)
+- libsForQt5.qmlkonsole (plasma5Packages.qmlkonsole)
+- libsForQt5.spacebar (plasma5Packages.spacebar)
+- libsForQt5.tokodon (plasma5Packages.tokodon)
