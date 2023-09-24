@@ -1,177 +1,221 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/18] waybox: migrate to by-name
-Date: Sun, 24 Sep 2023 03:28:37 +0000
-Message-ID: <257009.patch.a626d4b17bb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/18] yeahwm: migrate to by-name
+Date: Sun, 24 Sep 2023 03:28:38 +0000
+Message-ID: <257009.patch.bd5f31447ae8@nixpkgs.nixlore.dev>
 In-Reply-To: <257009@nixpkgs.nixlore.dev>
 References: <257009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257009/commits/a626d4b17bb305ac1692c860a0ff0bd34d0423d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257009/commits/bd5f31447ae802bf12ed05e98477fd4c42c326d7
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/waybox/default.nix        | 65 -------------------
- pkgs/by-name/wa/waybox/package.nix            | 65 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 66 insertions(+), 66 deletions(-)
- delete mode 100644 pkgs/applications/window-managers/waybox/default.nix
- create mode 100644 pkgs/by-name/wa/waybox/package.nix
+ .../window-managers/yeahwm/default.nix        | 87 -------------------
+ pkgs/by-name/ye/yeahwm/package.nix            | 87 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 87 insertions(+), 89 deletions(-)
+ delete mode 100644 pkgs/applications/window-managers/yeahwm/default.nix
+ create mode 100644 pkgs/by-name/ye/yeahwm/package.nix
 
-diff --git a/pkgs/applications/window-managers/waybox/default.nix b/pkgs/applications/window-managers/waybox/default.nix
+diff --git a/pkgs/applications/window-managers/yeahwm/default.nix b/pkgs/applications/window-managers/yeahwm/default.nix
 deleted file mode 100644
-index 3274660b0752..000000000000
---- a/pkgs/applications/window-managers/waybox/default.nix
+index 975c9e0b139d..000000000000
+--- a/pkgs/applications/window-managers/yeahwm/default.nix
 +++ /dev/null
-@@ -1,65 +0,0 @@
+@@ -1,87 +0,0 @@
 -{ lib
 -, stdenv
--, fetchFromGitHub
--, cmake
--, libGL
--, libxkbcommon
--, libxml2
--, mesa
--, meson
--, ninja
--, pixman
--, pkg-config
--, udev
--, wayland
--, wayland-protocols
--, wayland-scanner
--, wlroots
+-, fetchurl
+-, installShellFiles
+-, lesstif
+-, libX11
+-, libXext
+-, libXinerama
+-, libXmu
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "waybox";
--  version = "0.2.0";
+-  pname = "yeahwm";
+-  version = "0.3.5";
 -
--  src = fetchFromGitHub {
--    owner = "wizbright";
--    repo = "waybox";
--    rev = finalAttrs.version;
--    hash = "sha256-G8dRa4hgev3x58uqp5To5OzF3zcPSuT3NL9MPnWf2M8=";
+-  src = fetchurl {
+-    url = "http://phrat.de/yeahwm_${finalAttrs.version}.tar.gz";
+-    hash = "sha256-ySzpiEjIuI2bZ8Eo4wcQlEwEpkVDECVFNcECsrb87gU=";
 -  };
 -
 -  nativeBuildInputs = [
--    cmake
--    meson
--    ninja
--    pkg-config
--    wayland-scanner
+-    installShellFiles
 -  ];
 -
 -  buildInputs = [
--    libGL
--    libxkbcommon
--    libxml2
--    mesa # for libEGL
--    pixman
--    udev
--    wayland
--    wayland-protocols
--    wlroots
+-    lesstif
+-    libX11
+-    libXext
+-    libXinerama
+-    libXmu
 -  ];
 -
 -  strictDeps = true;
 -
--  dontUseCmakeConfigure = true;
+-  preBuild = let
+-    includes = builtins.concatStringsSep " "
+-      (builtins.map (l: "-I${lib.getDev l}/include")
+-        finalAttrs.buildInputs);
+-    ldpath = builtins.concatStringsSep " "
+-      (builtins.map (l: "-L${lib.getLib l}/lib")
+-        finalAttrs.buildInputs);
+-  in ''
+-    makeFlagsArray+=( CC="${stdenv.cc}/bin/cc" \
+-                      XROOT="${libX11}" \
+-                      INCLUDES="${includes}" \
+-                      LDPATH="${ldpath}" \
+-                      prefix="${placeholder "out"}" )
+-  '';
 -
--  passthru.providedSessions = [ "waybox" ];
+-  # Workaround build failure on -fno-common toolchains like upstream gcc-10.
+-  # Otherwise build fails as:
+-  #   ld: screen.o:(.bss+0x40): multiple definition of `fg'; client.o:(.bss+0x40): first defined here
+-  env.NIX_CFLAGS_COMPILE = "-fcommon";
+-
+-  postInstall = ''
+-    installManPage yeahwm.1
+-  '';
 -
 -  meta = {
--    homepage = "https://github.com/wizbright/waybox";
--    description = "An openbox clone on Wayland";
--    license = lib.licenses.mit;
--    mainProgram = "waybox";
+-    homepage = "http://phrat.de/index.html";
+-    description = "An X window manager based on evilwm and aewm";
+-    longDescription = ''
+-      YeahWM is a h* window manager for X based on evilwm and aewm.
+-
+-      Features
+-      - Sloppy Focus.
+-      - BeOS-like tabbed titles, which can be repositioned.
+-      - Support for Xinerama.
+-      - Simple Appearance.
+-      - Good keyboard control.
+-      - Creative usage of the mouse.
+-      - Respects aspect size hints.
+-      - Solid resize and move operations.
+-      - Virtual Desktops.
+-      - "Magic" Screen edges for desktop switching.
+-      - Snapping to other windows and screen borders when moving windows.
+-      - Small binary size(ca. 23kb).
+-      - Little resource usage.
+-      - It's slick.
+-    '';
+-    changelog = "http://phrat.de/README";
+-    license = lib.licenses.isc;
+-    mainProgram = "yeahwm";
 -    maintainers = with lib.maintainers; [ AndersonTorres ];
--    inherit (wayland.meta) platforms;
+-    inherit (libX11.meta) platforms;
 -  };
 -})
-diff --git a/pkgs/by-name/wa/waybox/package.nix b/pkgs/by-name/wa/waybox/package.nix
+diff --git a/pkgs/by-name/ye/yeahwm/package.nix b/pkgs/by-name/ye/yeahwm/package.nix
 new file mode 100644
-index 000000000000..3274660b0752
+index 000000000000..975c9e0b139d
 --- /dev/null
-+++ b/pkgs/by-name/wa/waybox/package.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/by-name/ye/yeahwm/package.nix
+@@ -0,0 +1,87 @@
 +{ lib
 +, stdenv
-+, fetchFromGitHub
-+, cmake
-+, libGL
-+, libxkbcommon
-+, libxml2
-+, mesa
-+, meson
-+, ninja
-+, pixman
-+, pkg-config
-+, udev
-+, wayland
-+, wayland-protocols
-+, wayland-scanner
-+, wlroots
++, fetchurl
++, installShellFiles
++, lesstif
++, libX11
++, libXext
++, libXinerama
++, libXmu
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "waybox";
-+  version = "0.2.0";
++  pname = "yeahwm";
++  version = "0.3.5";
 +
-+  src = fetchFromGitHub {
-+    owner = "wizbright";
-+    repo = "waybox";
-+    rev = finalAttrs.version;
-+    hash = "sha256-G8dRa4hgev3x58uqp5To5OzF3zcPSuT3NL9MPnWf2M8=";
++  src = fetchurl {
++    url = "http://phrat.de/yeahwm_${finalAttrs.version}.tar.gz";
++    hash = "sha256-ySzpiEjIuI2bZ8Eo4wcQlEwEpkVDECVFNcECsrb87gU=";
 +  };
 +
 +  nativeBuildInputs = [
-+    cmake
-+    meson
-+    ninja
-+    pkg-config
-+    wayland-scanner
++    installShellFiles
 +  ];
 +
 +  buildInputs = [
-+    libGL
-+    libxkbcommon
-+    libxml2
-+    mesa # for libEGL
-+    pixman
-+    udev
-+    wayland
-+    wayland-protocols
-+    wlroots
++    lesstif
++    libX11
++    libXext
++    libXinerama
++    libXmu
 +  ];
 +
 +  strictDeps = true;
 +
-+  dontUseCmakeConfigure = true;
++  preBuild = let
++    includes = builtins.concatStringsSep " "
++      (builtins.map (l: "-I${lib.getDev l}/include")
++        finalAttrs.buildInputs);
++    ldpath = builtins.concatStringsSep " "
++      (builtins.map (l: "-L${lib.getLib l}/lib")
++        finalAttrs.buildInputs);
++  in ''
++    makeFlagsArray+=( CC="${stdenv.cc}/bin/cc" \
++                      XROOT="${libX11}" \
++                      INCLUDES="${includes}" \
++                      LDPATH="${ldpath}" \
++                      prefix="${placeholder "out"}" )
++  '';
 +
-+  passthru.providedSessions = [ "waybox" ];
++  # Workaround build failure on -fno-common toolchains like upstream gcc-10.
++  # Otherwise build fails as:
++  #   ld: screen.o:(.bss+0x40): multiple definition of `fg'; client.o:(.bss+0x40): first defined here
++  env.NIX_CFLAGS_COMPILE = "-fcommon";
++
++  postInstall = ''
++    installManPage yeahwm.1
++  '';
 +
 +  meta = {
-+    homepage = "https://github.com/wizbright/waybox";
-+    description = "An openbox clone on Wayland";
-+    license = lib.licenses.mit;
-+    mainProgram = "waybox";
++    homepage = "http://phrat.de/index.html";
++    description = "An X window manager based on evilwm and aewm";
++    longDescription = ''
++      YeahWM is a h* window manager for X based on evilwm and aewm.
++
++      Features
++      - Sloppy Focus.
++      - BeOS-like tabbed titles, which can be repositioned.
++      - Support for Xinerama.
++      - Simple Appearance.
++      - Good keyboard control.
++      - Creative usage of the mouse.
++      - Respects aspect size hints.
++      - Solid resize and move operations.
++      - Virtual Desktops.
++      - "Magic" Screen edges for desktop switching.
++      - Snapping to other windows and screen borders when moving windows.
++      - Small binary size(ca. 23kb).
++      - Little resource usage.
++      - It's slick.
++    '';
++    changelog = "http://phrat.de/README";
++    license = lib.licenses.isc;
++    mainProgram = "yeahwm";
 +    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    inherit (wayland.meta) platforms;
++    inherit (libX11.meta) platforms;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b5c26979a5ec..279633bdb88d 100644
+index 279633bdb88d..ba8885e180e5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32954,7 +32954,7 @@ with pkgs;
+@@ -36541,8 +36541,6 @@ with pkgs;
  
-   kitti3 = python3.pkgs.callPackage ../applications/window-managers/i3/kitti3.nix { };
+   vwm = callPackage ../applications/window-managers/vwm { };
  
--  waybox = callPackage ../applications/window-managers/waybox {
-+  waybox = callPackage ../by-name/wa/waybox/package.nix {
-     wlroots = wlroots_0_15;
+-  yeahwm = callPackage ../applications/window-managers/yeahwm { };
+-
+   vym = callPackage ../applications/misc/vym {
+     inherit (libsForQt5) qmake qtscript qtsvg qtbase wrapQtAppsHook;
    };
- 
