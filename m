@@ -1,15 +1,15 @@
-From: "joepie91" <joepie91@users.noreply.github.com>
+From: "CajuM" <CajuM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
-Date: Sun, 24 Sep 2023 20:48:33 +0000
-Message-ID: <254798.c1732666049@nixpkgs.nixlore.dev>
-In-Reply-To: <254798@nixpkgs.nixlore.dev>
-References: <254798@nixpkgs.nixlore.dev>
+Subject: Re: Waydroid fails on Pinephone under Cage due to binderfs error
+Date: Sun, 24 Sep 2023 20:58:22 +0000
+Message-ID: <255048.c1732667928@nixpkgs.nixlore.dev>
+In-Reply-To: <255048@nixpkgs.nixlore.dev>
+References: <255048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1732666049
-X-GitHub-Login: joepie91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255048#issuecomment-1732667928
+X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also mentioned this on Matrix, but for posterity: SideQuest is also affected (and frequently loads untrusted content). It appears to use a bundled Electron 13, which has not received and will not receive a patch. I've e-mailed the upstream in the hopes that they can update to a newer Electron ASAP.
+There seems to be a Wayland related issue while running under Cage. It's different from yours, though. Could you try launching with Weston instead? There may also be a problem with your kernel configuration or graphics. I tried running Waydroid on a PinePhone once, but it did not have enought RAM. Could you check that `ANDROID_BINDER_IPC` and `ANDROID_BINDERFS` are set in `/proc/config.gz` ?
