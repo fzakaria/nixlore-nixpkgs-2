@@ -1,124 +1,40 @@
-From: "Niels Mentink" <niels@ment.ink>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lunarvim: init at 1.3.0
-Date: Sun, 24 Sep 2023 09:58:27 +0000
-Message-ID: <257063.patch.266e0f99a483@nixpkgs.nixlore.dev>
-In-Reply-To: <257063@nixpkgs.nixlore.dev>
-References: <257063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lunar-client: 3.0.10 -> 3.1.0
+Date: Sun, 24 Sep 2023 10:03:05 +0000
+Message-ID: <257064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257063/commits/266e0f99a483d8e699f32b050c55981fd950de70
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257064
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: natsukium <tomoya.otabi@gmail.com>
-Co-authored-by: Marc Jakobi <marc@jakobi.dev>
----
- pkgs/by-name/lu/lunarvim/package.nix | 97 ++++++++++++++++++++++++++++
- 1 file changed, 97 insertions(+)
- create mode 100644 pkgs/by-name/lu/lunarvim/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/lu/lunarvim/package.nix b/pkgs/by-name/lu/lunarvim/package.nix
-new file mode 100644
-index 000000000000..094be3ac09ba
---- /dev/null
-+++ b/pkgs/by-name/lu/lunarvim/package.nix
-@@ -0,0 +1,97 @@
-+{ fd
-+, fetchFromGitHub
-+, fzf
-+, git
-+, lib
-+, makeWrapper
-+, neovim
-+, nodePackages
-+, python3
-+, ripgrep
-+, stdenv
-+, tree-sitter
-+}:
-+let
-+  lunar-python = python3.withPackages ( p: with p; [ pynvim ] );
-+  runtimeDeps = [
-+    fd
-+    fzf
-+    git
-+    neovim
-+    ripgrep
-+    lunar-python
-+    tree-sitter
-+    nodePackages.neovim
-+  ];
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "lunarvim";
-+  version = "1.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "LunarVim";
-+    repo = "LunarVim";
-+    rev = "refs/tags/${finalAttrs.version}";
-+    hash = "sha256-z1Cw3wGpFDmlrAIy7rrjlMtzcW7a6HWSjI+asEDcGPA=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir $out
-+
-+
-+    # Install required files
-+    export LUNARVIM_BASE_DIR="$out/base"
-+    mkdir $LUNARVIM_BASE_DIR
-+    cp init.lua $LUNARVIM_BASE_DIR
-+    cp -r {lua,snapshots} $LUNARVIM_BASE_DIR
-+
-+    # Create laucher script
-+
-+    ## Copy template to where the installer script expects it
-+    install -D ./utils/bin/lvim.template -t $LUNARVIM_BASE_DIR/utils/bin
-+
-+    ## Required by the installer - will replace values in the template
-+    export INSTALL_PREFIX="$out"
-+    export XDG_DATA_HOME='"$HOME/.local/share"'
-+    export XDG_CACHE_HOME='"$HOME/.cache"'
-+    export XDG_CONFIG_HOME='"$HOME/.config"'
-+
-+    bash ./utils/installer/install_bin.sh
-+    wrapProgram "$out/bin/lvim" \
-+      --prefix PATH : ${lib.makeBinPath runtimeDeps }
-+
-+    ## Remove the template after installation
-+    rm -rf $LUNARVIM_BASE_DIR/utils
-+
-+    # Copy desktop icons
-+    ## They have to be in share/icons/WIDTHxHEIGHT/app/lvim.svg
-+    for formatFolder in utils/desktop/* ; do
-+      if ! [[ -d "$formatFolder" ]] ; then
-+        continue
-+      fi
-+      format=$(basename "$formatFolder")
-+      targetFormatFolder="$out/share/icons/hicolor/$format/apps"
-+      install -Dm444 "$formatFolder"/* -t "$targetFormatFolder"
-+    done
-+
-+    # Create desktop launcher
-+    install -Dm444 utils/desktop/*.desktop -t $out/share/applications/
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "An IDE layer for Neovim with sane defaults";
-+    homepage = "https://www.lunarvim.org/";
-+    changelog = "https://github.com/LunarVim/LunarVim/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ loveisgrief ];
-+    platforms = platforms.unix;
-+    mainProgram = "lvim";
-+  };
-+})
+Bumped lunar-client to 3.1.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257064
+base-commit: aa827460ae6ca3b1d4f2e30d9b1c468f92554476
