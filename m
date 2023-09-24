@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] qemu: 8.0.4 -> 8.0.5
-Date: Sun, 24 Sep 2023 11:25:15 +0000
-Message-ID: <256659.c1732549408@nixpkgs.nixlore.dev>
-In-Reply-To: <256659@nixpkgs.nixlore.dev>
-References: <256659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Soju: various refactors
+Date: Sun, 24 Sep 2023 11:26:05 +0000
+Message-ID: <256974.r1641039277@nixpkgs.nixlore.dev>
+In-Reply-To: <256974@nixpkgs.nixlore.dev>
+References: <256974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256659#issuecomment-1732549408
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256974#pullrequestreview-1641039277
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg build qemu qemu.tests
+Changes requested.
