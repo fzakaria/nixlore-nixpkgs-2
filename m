@@ -1,219 +1,219 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] berry: migrate to by-name
-Date: Sun, 24 Sep 2023 03:28:31 +0000
-Message-ID: <257009.patch.003455130966@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] notion: migrate to by-name
+Date: Sun, 24 Sep 2023 03:28:32 +0000
+Message-ID: <257009.patch.698eb9aacaf3@nixpkgs.nixlore.dev>
 In-Reply-To: <257009@nixpkgs.nixlore.dev>
 References: <257009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257009/commits/00345513096638834d3f071cf38b88cd2a197eca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257009/commits/698eb9aacaf3ab4694532bd1147fb2b9a4d2c602
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/berry/default.nix         | 86 -------------------
- pkgs/by-name/be/berry/package.nix             | 86 +++++++++++++++++++
+ .../window-managers/notion/default.nix        | 86 -------------------
+ pkgs/by-name/no/notion/package.nix            | 86 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 -
  3 files changed, 86 insertions(+), 88 deletions(-)
- delete mode 100644 pkgs/applications/window-managers/berry/default.nix
- create mode 100644 pkgs/by-name/be/berry/package.nix
+ delete mode 100644 pkgs/applications/window-managers/notion/default.nix
+ create mode 100644 pkgs/by-name/no/notion/package.nix
 
-diff --git a/pkgs/applications/window-managers/berry/default.nix b/pkgs/applications/window-managers/berry/default.nix
+diff --git a/pkgs/applications/window-managers/notion/default.nix b/pkgs/applications/window-managers/notion/default.nix
 deleted file mode 100644
-index 6d053c77fa59..000000000000
---- a/pkgs/applications/window-managers/berry/default.nix
+index 9ee84b130bf4..000000000000
+--- a/pkgs/applications/window-managers/notion/default.nix
 +++ /dev/null
 @@ -1,86 +0,0 @@
 -{ lib
 -, stdenv
 -, fetchFromGitHub
--, copyDesktopItems
 -, fontconfig
--, freetype
+-, gettext
+-, groff
+-, libSM
 -, libX11
 -, libXext
 -, libXft
 -, libXinerama
--, makeDesktopItem
+-, libXrandr
+-, lua
+-, makeWrapper
 -, pkg-config
+-, readline
 -, which
+-, xmessage
+-, xterm
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "berry";
--  version = "0.1.12";
+-  pname = "notion";
+-  version = "4.0.2";
 -
 -  src = fetchFromGitHub {
--    owner = "JLErvin";
--    repo = "berry";
+-    owner = "raboof";
+-    repo = "notion";
 -    rev = finalAttrs.version;
--    hash = "sha256-xMJRiLNtwVRQf9HiCF3ClLKEmdDNxcY35IYxe+L7+Hk=";
+-    hash = "sha256-u5KoTI+OcnQu9m8/Lmsmzr8lEk9tulSE7RRFhj1oXJM=";
 -  };
 -
+-  # error: 'PATH_MAX' undeclared
+-  postPatch = ''
+-    sed 1i'#include <linux/limits.h>' -i mod_notionflux/notionflux/notionflux.c
+-  '';
+-
 -  nativeBuildInputs = [
--    copyDesktopItems
+-    gettext
+-    groff
+-    lua
+-    makeWrapper
 -    pkg-config
 -    which
 -  ];
 -
--  buildInputs =[
+-  buildInputs = [
+-    fontconfig
+-    libSM
 -    libX11
 -    libXext
 -    libXft
 -    libXinerama
--    fontconfig
--    freetype
+-    libXrandr
+-    lua
+-    readline
 -  ];
 -
 -  outputs = [ "out" "man" ];
 -
 -  strictDeps = true;
 -
--  postPatch = ''
--    sed -i --regexp-extended 's/(pkg_verstr=").*(")/\1${finalAttrs.version}\2/' configure
--  '';
--
--  preConfigure = ''
--    patchShebangs configure
--  '';
--
--  desktopItems = [
--    (makeDesktopItem {
--      name = "berry";
--      exec = "berry";
--      comment = "A healthy, bite-sized window manager";
--      desktopName = "Berry Window Manager";
--      genericName = "Berry Window Manager";
--      categories = [ "Utility" ];
--    })
+-  buildFlags = [
+-    "LUA_DIR=${lua}"
+-    "X11_PREFIX=/no-such-path"
 -  ];
 -
--  meta = {
--    homepage = "https://berrywm.org/";
--    description = "A healthy, bite-sized window manager";
--    longDescription = ''
--      berry is a healthy, bite-sized window manager written in C for unix
--      systems. Its main features include:
+-  makeFlags = [
+-    "NOTION_RELEASE=${finalAttrs.version}"
+-    "PREFIX=${placeholder "out"}"
+-  ];
 -
--      - Controlled via a powerful command-line client, allowing users to control
--        windows via a hotkey daemon such as sxhkd or expand functionality via
--        shell scripts.
--      - Small, hackable source code.
--      - Extensible themeing options with double borders, title bars, and window
--        text.
--      - Intuitively place new windows in unoccupied spaces.
--      - Virtual desktops.
--    '';
--    license = lib.licenses.mit;
--    mainProgram = "berry";
--    maintainers = [ lib.maintainers.AndersonTorres ];
--    inherit (libX11.meta) platforms;
+-  postInstall = ''
+-    wrapProgram $out/bin/notion \
+-      --prefix PATH ":" "${lib.makeBinPath [ xmessage xterm ]}" \
+-  '';
+-
+-  meta = {
+-    description = "Tiling tabbed window manager";
+-    homepage = "https://notionwm.net";
+-    license = lib.licenses.lgpl21;
+-    mainProgram = "notion";
+-    maintainers = with lib.maintainers; [ jfb AndersonTorres raboof ];
+-    platforms = lib.platforms.linux;
 -  };
 -})
-diff --git a/pkgs/by-name/be/berry/package.nix b/pkgs/by-name/be/berry/package.nix
+diff --git a/pkgs/by-name/no/notion/package.nix b/pkgs/by-name/no/notion/package.nix
 new file mode 100644
-index 000000000000..6d053c77fa59
+index 000000000000..9ee84b130bf4
 --- /dev/null
-+++ b/pkgs/by-name/be/berry/package.nix
++++ b/pkgs/by-name/no/notion/package.nix
 @@ -0,0 +1,86 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, copyDesktopItems
 +, fontconfig
-+, freetype
++, gettext
++, groff
++, libSM
 +, libX11
 +, libXext
 +, libXft
 +, libXinerama
-+, makeDesktopItem
++, libXrandr
++, lua
++, makeWrapper
 +, pkg-config
++, readline
 +, which
++, xmessage
++, xterm
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "berry";
-+  version = "0.1.12";
++  pname = "notion";
++  version = "4.0.2";
 +
 +  src = fetchFromGitHub {
-+    owner = "JLErvin";
-+    repo = "berry";
++    owner = "raboof";
++    repo = "notion";
 +    rev = finalAttrs.version;
-+    hash = "sha256-xMJRiLNtwVRQf9HiCF3ClLKEmdDNxcY35IYxe+L7+Hk=";
++    hash = "sha256-u5KoTI+OcnQu9m8/Lmsmzr8lEk9tulSE7RRFhj1oXJM=";
 +  };
 +
++  # error: 'PATH_MAX' undeclared
++  postPatch = ''
++    sed 1i'#include <linux/limits.h>' -i mod_notionflux/notionflux/notionflux.c
++  '';
++
 +  nativeBuildInputs = [
-+    copyDesktopItems
++    gettext
++    groff
++    lua
++    makeWrapper
 +    pkg-config
 +    which
 +  ];
 +
-+  buildInputs =[
++  buildInputs = [
++    fontconfig
++    libSM
 +    libX11
 +    libXext
 +    libXft
 +    libXinerama
-+    fontconfig
-+    freetype
++    libXrandr
++    lua
++    readline
 +  ];
 +
 +  outputs = [ "out" "man" ];
 +
 +  strictDeps = true;
 +
-+  postPatch = ''
-+    sed -i --regexp-extended 's/(pkg_verstr=").*(")/\1${finalAttrs.version}\2/' configure
-+  '';
-+
-+  preConfigure = ''
-+    patchShebangs configure
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "berry";
-+      exec = "berry";
-+      comment = "A healthy, bite-sized window manager";
-+      desktopName = "Berry Window Manager";
-+      genericName = "Berry Window Manager";
-+      categories = [ "Utility" ];
-+    })
++  buildFlags = [
++    "LUA_DIR=${lua}"
++    "X11_PREFIX=/no-such-path"
 +  ];
 +
-+  meta = {
-+    homepage = "https://berrywm.org/";
-+    description = "A healthy, bite-sized window manager";
-+    longDescription = ''
-+      berry is a healthy, bite-sized window manager written in C for unix
-+      systems. Its main features include:
++  makeFlags = [
++    "NOTION_RELEASE=${finalAttrs.version}"
++    "PREFIX=${placeholder "out"}"
++  ];
 +
-+      - Controlled via a powerful command-line client, allowing users to control
-+        windows via a hotkey daemon such as sxhkd or expand functionality via
-+        shell scripts.
-+      - Small, hackable source code.
-+      - Extensible themeing options with double borders, title bars, and window
-+        text.
-+      - Intuitively place new windows in unoccupied spaces.
-+      - Virtual desktops.
-+    '';
-+    license = lib.licenses.mit;
-+    mainProgram = "berry";
-+    maintainers = [ lib.maintainers.AndersonTorres ];
-+    inherit (libX11.meta) platforms;
++  postInstall = ''
++    wrapProgram $out/bin/notion \
++      --prefix PATH ":" "${lib.makeBinPath [ xmessage xterm ]}" \
++  '';
++
++  meta = {
++    description = "Tiling tabbed window manager";
++    homepage = "https://notionwm.net";
++    license = lib.licenses.lgpl21;
++    mainProgram = "notion";
++    maintainers = with lib.maintainers; [ jfb AndersonTorres raboof ];
++    platforms = lib.platforms.linux;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e7556e50839a..b942d4b89058 100644
+index b942d4b89058..8dde7dcc94d4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -30824,8 +30824,6 @@ with pkgs;
+@@ -34269,8 +34269,6 @@ with pkgs;
  
-   bchoppr = callPackage ../applications/audio/bchoppr { };
+   nncp = darwin.apple_sdk_11_0.callPackage ../tools/misc/nncp { };
  
--  berry = callPackage ../applications/window-managers/berry { };
+-  notion = callPackage ../applications/window-managers/notion { };
 -
-   bespokesynth = darwin.apple_sdk_11_0.callPackage ../applications/audio/bespokesynth {
-     inherit (darwin.apple_sdk_11_0.frameworks) Accelerate Cocoa WebKit CoreServices CoreAudioKit IOBluetooth MetalKit;
-   };
+   nootka = qt5.callPackage ../applications/audio/nootka { };
+ 
+   novnc = callPackage ../applications/networking/novnc { };
