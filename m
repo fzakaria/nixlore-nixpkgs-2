@@ -1,54 +1,43 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "abhillman" <abhillman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: wine
-Date: Sun, 24 Sep 2023 06:49:07 +0000
-Message-ID: <257031@nixpkgs.nixlore.dev>
+Subject: Documentation: Consider Adding `metadata.keywords`
+Date: Sun, 24 Sep 2023 06:50:47 +0000
+Message-ID: <257032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257031
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257032
+X-GitHub-Login: abhillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Problem
 
-Steps to reproduce the behavior:
-1. build `wine`
+`NixOS Options` on search.nixos.org is a fantastic feature. That said, search results can be constrained on account of a given search being missing from a given _option_ description.
 
-### Build log
-the relevant part of the log:
-```
-       error: undefined variable 'x11Support'
+Here is a concrete example of a change request where this feature would enhance searchability for options while reducing maintainability burdens https://github.com/NixOS/nixpkgs/pull/257029.
 
-       at /nix/store/dnm53mws92y2hy6rrjk8fg4wxlmfr9xn-source/pkgs/applications/emulators/wine/base.nix:81:39:
+## Proposal
 
-           80|   ++ lib.optional pulseaudioSupport      pkgs.libpulseaudio
-           81|   ++ lib.optional (xineramaSupport && x11Support) pkgs.xorg.libXinerama
-             |                                       ^
-           82|   ++ lib.optional udevSupport            pkgs.udev
-```
-### Additional context
+There are two options I can think of that would help with this problem:
 
-Add any other context about the problem here.
+We propose that the meta section for a given package contains a _keywords_ section
 
-### Notify maintainers
+## Counter-argument
 
-@avnik @7c6f434c @bendlas @jmc-figueira @reckenrode
+This section does not normally exist the GitHub `nixpkgs` issues template, but I add it for completeness. One of the _disadvantages_ of a `keywords` section is that it could potentially lead to extraneous search results. That said, I can not readily think of a concrete example (i.e. search query/keyword) that would exhibit this potential problem.
 
-@YellowOnion
+## Checklist
 
-### Metadata
+- [ ] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [ ] checked [open documentation issues] for possible duplicates
+- [ ] checked [open documentation pull requests] for possible solutions
 
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-~ ❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.3-zen1, NixOS, 23.11 (Tapir), 23.11.20230919.5ba549e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/257031
+GitHub: https://github.com/NixOS/nixpkgs/issues/257032
