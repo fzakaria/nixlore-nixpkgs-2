@@ -1,15 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Ashvith10" <Ashvith10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gns3-server: init
-Date: Sun, 24 Sep 2023 09:38:26 +0000
-Message-ID: <252790.r1641028668@nixpkgs.nixlore.dev>
-In-Reply-To: <252790@nixpkgs.nixlore.dev>
-References: <252790@nixpkgs.nixlore.dev>
+Subject: Re: Helix package does not include any clipboard library by default
+Date: Sun, 24 Sep 2023 10:32:26 +0000
+Message-ID: <253049.c1732540938@nixpkgs.nixlore.dev>
+In-Reply-To: <253049@nixpkgs.nixlore.dev>
+References: <253049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252790#pullrequestreview-1641028668
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253049#issuecomment-1732540938
+X-GitHub-Login: Ashvith10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am very busy at the moment alas, I would invite you to look for another reviewer to get a stamp and I can do a final check and perform the merge when this is done.
+`echo $XDG_SESSION_TYPE` will inform us if we are in Wayland or X11, but if it's about choosing between `wl-copy` and `x-clip`, Helix has hard-coded them based on the display protocol, (I think), so both packages may have to be installed as `buildInput`. For Mac, you're going to have to target their dedicated solution (I don't use Mac, so I have no idea about that).
+
+It does not warn in Helix when you use `:clipboard-yank`, neither does it inform that either of the libraries are installed.
