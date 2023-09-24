@@ -1,15 +1,22 @@
-From: "erkkimon" <erkkimon@users.noreply.github.com>
+From: "JoNilsson" <JoNilsson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cerebro: init at 0.11.0
-Date: Sat, 23 Sep 2023 12:13:27 +0000
-Message-ID: <221238.c1732295798@nixpkgs.nixlore.dev>
-In-Reply-To: <221238@nixpkgs.nixlore.dev>
-References: <221238@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: Comment in default configuration.nix uses "nix search" incorrectly
+Date: Sun, 24 Sep 2023 19:48:19 +0000
+Message-ID: <221340.c1732654362@nixpkgs.nixlore.dev>
+In-Reply-To: <221340@nixpkgs.nixlore.dev>
+References: <221340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221238#issuecomment-1732295798
-X-GitHub-Login: erkkimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221340#issuecomment-1732654362
+X-GitHub-Login: JoNilsson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First of all, thanks @kylesferrazza for your contribution! Is there any blocker here? All checks have passed. We need Cerebro. :) ping @dotlambda
+@timgott 
+Yep..  it's wholly confusing..  but through persistent trial and error i found the way,
+
+```sh
+$  nix search nixpkgs wget --extra-experimental-features flakes --extra-experimental-features nix-command
+```
+
+_edit:_  I should have mentioned that i'm working on `aarch64-linux` (pi 4b) and using the 23.* sdCard .img
