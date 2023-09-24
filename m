@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "stnley" <stnley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xgboost: 1.7.6 -> 2.0.0
-Date: Sun, 24 Sep 2023 15:07:35 +0000
-Message-ID: <255061.r1641076627@nixpkgs.nixlore.dev>
-In-Reply-To: <255061@nixpkgs.nixlore.dev>
-References: <255061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emmet-language-server: init at v2.2.0
+Date: Sun, 24 Sep 2023 15:31:37 +0000
+Message-ID: <255524.c1732597876@nixpkgs.nixlore.dev>
+In-Reply-To: <255524@nixpkgs.nixlore.dev>
+References: <255524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255061#pullrequestreview-1641076627
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255524#issuecomment-1732597876
+X-GitHub-Login: stnley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+@t4ccer Thanks for the review. Should I squash those changes into 1 commit (with init message) then force push?
