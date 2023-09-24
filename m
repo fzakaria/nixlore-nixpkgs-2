@@ -1,43 +1,71 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] palemoon-bin: 32.3.1 -> 32.4.0.1
-Date: Sun, 24 Sep 2023 19:43:07 +0000
-Message-ID: <257126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] palemoon-bin: 32.3.1 -> 32.4.0.1
+Date: Sun, 24 Sep 2023 19:43:08 +0000
+Message-ID: <257126.patch.2b1dc1595822@nixpkgs.nixlore.dev>
+In-Reply-To: <257126@nixpkgs.nixlore.dev>
+References: <257126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257126/commits/2b1dc1595822bab15f12c0ba61cdea6ccc393534
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Includes fix for [CVE-2023-4863](https://nvd.nist.gov/vuln/detail/CVE-2023-4863).
-
-https://www.palemoon.org/releasenotes.shtml
-![image](https://github.com/NixOS/nixpkgs/assets/23431373/3e854b58-f6c5-411d-abda-87d888517d20)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257126
-base-commit: bbfbf65de03a297862316bb96ab8212cc79f3345
+ .../networking/browsers/palemoon/bin.nix        | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
+index ece75ad87257..a97d2b6ee81a 100644
+--- a/pkgs/applications/networking/browsers/palemoon/bin.nix
++++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
+@@ -17,19 +17,19 @@
+ , palemoon-bin
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "palemoon-bin";
+-  version = "32.3.1";
++  version = "32.4.0.1";
+ 
+   src = fetchzip {
+     urls = [
+-      "https://rm-eu.palemoon.org/release/palemoon-${version}.linux-x86_64-gtk${if withGTK3 then "3" else "2"}.tar.xz"
+-      "https://rm-us.palemoon.org/release/palemoon-${version}.linux-x86_64-gtk${if withGTK3 then "3" else "2"}.tar.xz"
++      "https://rm-eu.palemoon.org/release/palemoon-${finalAttrs.version}.linux-x86_64-gtk${if withGTK3 then "3" else "2"}.tar.xz"
++      "https://rm-us.palemoon.org/release/palemoon-${finalAttrs.version}.linux-x86_64-gtk${if withGTK3 then "3" else "2"}.tar.xz"
+     ];
+     hash = if withGTK3 then
+-      "sha256-1JYaxxkqgg/gLdZ+uGDB5BI0NKjHO4huk0b/M9QFuII="
++      "sha256-kGt3pIgCjVeSD6UXRvj5w9opWrMx3q3B/Y0S55kKS08="
+     else
+-      "sha256-p/Lid6Uv3XTEg+43Gke5VLILhzENHoBP6XjGVHy7wCY=";
++      "sha256-kNvUC/ir7TKjvKXYFoEDOPAY75CEgeixmEV1tuB/WIM=";
+   };
+ 
+   preferLocalBuild = true;
+@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   desktopItems = [(makeDesktopItem rec {
+-    name = pname;
++    name = "palemoon-bin";
+     desktopName = "Pale Moon Web Browser";
+     comment = "Browse the World Wide Web";
+     keywords = [
+@@ -164,6 +164,7 @@ stdenv.mkDerivation rec {
+     longDescription = ''
+       Pale Moon is an Open Source, Goanna-based web browser focusing on
+       efficiency and customization.
++
+       Pale Moon offers you a browsing experience in a browser completely built
+       from its own, independently developed source that has been forked off from
+       Firefox/Mozilla code a number of years ago, with carefully selected
+@@ -186,4 +187,4 @@ stdenv.mkDerivation rec {
+     platforms = [ "x86_64-linux" ];
+     hydraPlatforms = [];
+   };
+-}
++})
