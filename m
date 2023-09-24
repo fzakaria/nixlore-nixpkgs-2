@@ -1,22 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libarchive: 3.6.2 -> 3.7.2
-Date: Sun, 24 Sep 2023 13:13:06 +0000
-Message-ID: <244713.c1732567915@nixpkgs.nixlore.dev>
-In-Reply-To: <244713@nixpkgs.nixlore.dev>
-References: <244713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openssl_3_1: init at 3.1.3
+Date: Sun, 24 Sep 2023 17:10:28 +0000
+Message-ID: <244893.c1732622348@nixpkgs.nixlore.dev>
+In-Reply-To: <244893@nixpkgs.nixlore.dev>
+References: <244893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244713#issuecomment-1732567915
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244893#issuecomment-1732622348
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisect says e81936d59edde7c2e40980a59d1ccdf8bbebbaef `libarchive: 3.6.2 -> 3.7.2` broke `pkgsi686Linux.libarchive` on `staging` as:
+> 3.1.3 has been released https://github.com/openssl/openssl/releases/tag/openssl-3.1.3
 
-```
-Failing tests:
-  522: test_write_filter_zstd (202 failures)
-```
-
-Upstream already fixed it. Proposed `nixpkgs` backport as https://github.com/NixOS/nixpkgs/pull/257080
+I updated the PR accordingly.
