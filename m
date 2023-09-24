@@ -1,23 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] flake: fix `lib.trivial.version` when used from a flake
-Date: Sun, 24 Sep 2023 15:15:49 +0000
-Message-ID: <257100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] flake: fix `lib.trivial.version` when used from a flake
+Date: Sun, 24 Sep 2023 15:15:50 +0000
+Message-ID: <257100.patch.039f73f13454@nixpkgs.nixlore.dev>
+In-Reply-To: <257100@nixpkgs.nixlore.dev>
+References: <257100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257100/commits/039f73f134546e59ec6f1b56b4aff5b81d889f64
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+A lot of fetchers from Nix's own `libfetchers` also provide the
+information that `lib.trivial` aims to expose with
+`version`/`versionSuffix`/`revision`. In fact you don't even need a
+`nixpkgs` channel to get a proper version suffix because of that!
 
-## Description of changes
-A lot of fetchers from Nix's own `libfetchers` also provide the information that `lib.trivial` aims to expose with `version`/`versionSuffix`/`revision`. In fact you don't even need a `nixpkgs` channel to get a proper version suffix because of that!
-
-Unfortunately this isn't used currently. When using the nixpkgs flake, but not `nixpkgs.lib.nixosSystem` to build a NixOS configuration, the version will always be `YY.MMpre-git`. One example is e.g. `colmena` which evaluates configurations via
+Unfortunately this isn't used currently. When using the
+nixpkgs flake, but not `nixpkgs.lib.nixosSystem` to build a NixOS
+configuration, the version will always be `YY.MMpre-git`. One example is
+e.g. `colmena` which evaluates configurations via
 `import (npkgs.path + "/nixos/lib/eval-config.nix")`.
 
-This patch ensures that the version suffix (i.e. the normalized last modified date + git revision) is correctly exposed in `lib.trivial`. Additionally, the change is injected into the following locations:
+This patch ensures that the version suffix (i.e. the normalized last
+modified date + git revision) is correctly exposed in `lib.trivial`.
+Additionally, the change is injected into the following locations:
 
 * `lib`: with that, something like
 
@@ -26,35 +34,77 @@ This patch ensures that the version suffix (i.e. the normalized last modified da
 
   is working fine (i.e. rather than `23.05pre-git`).
 
-* `legacyPackages` to make sure that e.g. `legacyPackages.<system>.nixos` has correct version info. This also applies to everything else using `pkgs.lib.trivial` for that purpose.
+* `legacyPackages` to make sure that e.g. `legacyPackages.<system>.nixos`
+  has correct version info. This also applies to everything else using
+  `pkgs.lib.trivial` for that purpose.
 
-* `overlays.default` which can be applied to a `nixpkgs` and changes the previous `pkgs.lib` from said `nixpkgs` to also contain the correct `version`/`revision`/etc..
+* `overlays.default` which can be applied to a `nixpkgs` and changes the
+  previous `pkgs.lib` from said `nixpkgs` to also contain the correct
+  `version`/`revision`/etc..
 
-  This is useful for people using `nixpkgs` as flake input, but importing it manually with
+  This is useful for people using `nixpkgs` as flake input, but
+  importing it manually with
 
       import inputs.nixpkgs { }
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Linus Heckemann <git@sphalerite.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257100
-base-commit: e87c4b32ee63970f25dd196f9c35e49d3c8533b5
+ flake.nix | 28 +++++++++++++++++++---------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
+
+diff --git a/flake.nix b/flake.nix
+index fa00bffcdf92..bf7480a6db2d 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -9,24 +9,31 @@
+         nixpkgs = self;
+       };
+ 
+-      lib = import ./lib;
++      lib = (import ./lib).extend libVersionInfoOverlay;
++
++      libVersionInfoOverlay = finalLib: prevLib: {
++        trivial = prevLib.trivial // {
++          versionSuffix =
++            ".${finalLib.substring 0 8 (self.lastModifiedDate or self.lastModified or "19700101")}.${self.shortRev or "dirty"}";
++          version = finalLib.trivial.release + finalLib.trivial.versionSuffix;
++          revisionWithDefault = default: self.rev or default;
++        };
++      };
+ 
+       forAllSystems = lib.genAttrs lib.systems.flakeExposed;
+     in
+     {
++      overlays.setLibVersionInfo = final: prev: {
++        lib = prev.lib.extend libVersionInfoOverlay;
++      };
++
+       lib = lib.extend (final: prev: {
+ 
+         nixos = import ./nixos/lib { lib = final; };
+ 
+         nixosSystem = args:
+           import ./nixos/lib/eval-config.nix (
+-            args // {
+-              modules = args.modules ++ [{
+-                system.nixos.versionSuffix =
+-                  ".${final.substring 0 8 (self.lastModifiedDate or self.lastModified or "19700101")}.${self.shortRev or "dirty"}";
+-                system.nixos.revision = final.mkIf (self ? rev) self.rev;
+-              }];
+-            } // lib.optionalAttrs (! args?system) {
++            args // { inherit (self) lib; } // lib.optionalAttrs (! args?system) {
+               # Allow system to be set modularly in nixpkgs.system.
+               # We set it to null, to remove the "legacy" entrypoint's
+               # non-hermetic default.
+@@ -53,7 +60,10 @@
+       # attribute it displays `omitted` instead of evaluating all packages,
+       # which keeps `nix flake show` on Nixpkgs reasonably fast, though less
+       # information rich.
+-      legacyPackages = forAllSystems (system: import ./. { inherit system; });
++      legacyPackages = forAllSystems (system: import ./. {
++        inherit system;
++        overlays = [ self.overlays.setLibVersionInfo ];
++      });
+ 
+       nixosModules = {
+         notDetected = ./nixos/modules/installer/scan/not-detected.nix;
