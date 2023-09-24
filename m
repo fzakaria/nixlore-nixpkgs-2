@@ -1,27 +1,15 @@
 From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] php.packages.{box,castor}: build from source
-Date: Sun, 24 Sep 2023 16:26:44 +0000
-Message-ID: <255731.rc1335213502@nixpkgs.nixlore.dev>
-In-Reply-To: <255731.rc1331060016@nixpkgs.nixlore.dev>
-References: <255731@nixpkgs.nixlore.dev> <255731.rc1331060016@nixpkgs.nixlore.dev>
+Date: Sun, 24 Sep 2023 16:27:12 +0000
+Message-ID: <255731.c1732613725@nixpkgs.nixlore.dev>
+In-Reply-To: <255731@nixpkgs.nixlore.dev>
+References: <255731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255731#discussion_r1335213502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255731#issuecomment-1732613725
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/grumphp/default.nix b/pkgs/development/php-packages/grumphp/default.nix
-> @@ -1,32 +1,24 @@
-> [...]
-> +    owner = "phpro";
-> +    repo = "grumphp";
-> +    rev = "v${finalAttrs.version}";
-> +    hash = "sha256-gQs05nrKh1A6N6xmoPayqoqFZdV2zK/2UAg6ZkpDzBs=";
->    };
->  
-> -  dontUnpack = true;
-> +  vendorHash = "sha256-iaLhs1lKo4X2ix6WjtgJDKc2NiPQpOlwrSR8ois6aaM=";
-
-Not sure how I got it to build once. I'm dropping the changes for that package for now.
+https://github.com/ofborg build php81.packages.box php81.packages.castor php82.packages.box php82.packages.castor php83.packages.box php83.packages.castor
