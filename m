@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchpatch: enable support for hash, sha512
-Date: Fri, 22 Sep 2023 04:21:56 +0000
-Message-ID: <147572.closed.1695356516@nixpkgs.nixlore.dev>
-In-Reply-To: <147572@nixpkgs.nixlore.dev>
-References: <147572@nixpkgs.nixlore.dev>
+Subject: Re: using magic-wormhole gives "ZIP does not support timestamps before 1980"
+Date: Sun, 24 Sep 2023 15:17:51 +0000
+Message-ID: <147840.c1732595205@nixpkgs.nixlore.dev>
+In-Reply-To: <147840@nixpkgs.nixlore.dev>
+References: <147840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147572
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147840#issuecomment-1732595205
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+for people arriving here, I've just used https://github.com/magic-wormhole/magic-wormhole.rs/ that doesn't suffer from the issue
