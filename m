@@ -1,44 +1,68 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ameba: 1.4.3 -> 1.5.0
-Date: Sun, 24 Sep 2023 16:39:28 +0000
-Message-ID: <257105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ameba: 1.4.3 -> 1.5.0
+Date: Sun, 24 Sep 2023 16:39:29 +0000
+Message-ID: <257105.patch.9510d68c7680@nixpkgs.nixlore.dev>
+In-Reply-To: <257105@nixpkgs.nixlore.dev>
+References: <257105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257105/commits/9510d68c768084b6f723c0b3bd8827602cefbe0e
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bumping this since the four patches has been tagged.
-
 Diff: https://github.com/crystal-ameba/ameba/compare/refs/tags/v1.4.3...v1.5.0
 
 Changelog: https://github.com/crystal-ameba/ameba/releases/tag/v1.5.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257105
-base-commit: d84cc41f8babd418c295fcbfbd41a1fd4e2adaec
+ pkgs/development/tools/ameba/default.nix | 29 ++----------------------
+ 1 file changed, 2 insertions(+), 27 deletions(-)
+
+diff --git a/pkgs/development/tools/ameba/default.nix b/pkgs/development/tools/ameba/default.nix
+index 674e136c9f98..ef133b6f983b 100644
+--- a/pkgs/development/tools/ameba/default.nix
++++ b/pkgs/development/tools/ameba/default.nix
+@@ -2,40 +2,15 @@
+ 
+ crystal.buildCrystalPackage rec {
+   pname = "ameba";
+-  version = "1.4.3";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "crystal-ameba";
+     repo = "ameba";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-pc9mtVR/PBhM5l1PnDkm+y+McxbrfAmQzxmLi761VF4=";
++    hash = "sha256-TdyEnTloaciSpkPmnm+OM75sz9jaCaQ3VoDEepfescU=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/crystal-ameba/ameba/commit/c7f2cba409787a1928fbb54494b4645ec11005cc.patch";
+-      hash = "sha256-tYEPke6omMdCGG2llJGXDZ3jTO4YAqpknzTPi2576UI=";
+-    })
+-    (fetchpatch {
+-      # Fixes: Error: type must be Ameba::Severity, not (Ameba::Severity | Nil)
+-      name = "crystal-1.9-compatibility-1.patch";
+-      url = "https://github.com/crystal-ameba/ameba/commit/d0d8b18c8365fd956d1e65ae6051e83a5e129f18.patch";
+-      hash = "sha256-NmA3OoS5aOW+28TV/D/LUKEEu3lzHlcpolggHBB/wHE=";
+-    })
+-    (fetchpatch {
+-      # Ignore some failing lints on the Ameba codebase run during the check phase.
+-      name = "crystal-1.9-compatibility-2.patch";
+-      url = "https://github.com/crystal-ameba/ameba/commit/c9d25f3409e6a127bbd7188267810657a2c2924e.patch";
+-      hash = "sha256-JMKiO0izSXfgw7uM9XXQ0r/ntOwRnjzYeVHqVLAvLXo=";
+-    })
+-    (fetchpatch {
+-      # Fixes test failures due to Crystal compiler error messages changing.
+-      name = "crystal-1.9-compatibility-3.patch";
+-      url = "https://github.com/crystal-ameba/ameba/commit/db59b23f9bfcf53dbe53d2918bd9c3d79ac24bb6.patch";
+-      hash = "sha256-MKbEm9CR4+VzioCjcOFuFF0xnc1Ty0Ij4d3FcvQO6hY=";
+-    })
+-  ];
+-
+   format = "make";
+ 
+   meta = with lib; {
