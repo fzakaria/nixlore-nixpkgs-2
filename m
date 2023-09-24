@@ -1,23 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prismlauncher: support for glfw-wayland at runtime
-Date: Sun, 24 Sep 2023 18:10:50 +0000
-Message-ID: <253218.rc1335225757@nixpkgs.nixlore.dev>
-In-Reply-To: <253218.rc1316842701@nixpkgs.nixlore.dev>
-References: <253218@nixpkgs.nixlore.dev> <253218.rc1316842701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psqlodbc: 09.01.0200 -> 13.00.0000
+Date: Sun, 24 Sep 2023 21:16:26 +0000
+Message-ID: <253152.merged.1695590186@nixpkgs.nixlore.dev>
+In-Reply-To: <253152@nixpkgs.nixlore.dev>
+References: <253152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253218#discussion_r1335225757
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253152
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/prismlauncher/wrapper.nix b/pkgs/games/prismlauncher/wrapper.nix
-> @@ -21,10 +25,16 @@
->  , msaClientID ? null
->  , gamemodeSupport ? stdenv.isLinux
->  , textToSpeechSupport ? stdenv.isLinux
-> +, waylandSupport ? false
-> +, shellWrapper ? waylandSupport
-
-while i would still argue the benefit of having a variable over a comment (especially when evaluation time is considered), i would be fine with that compromise since it isn't really user facing anymore and we could revisit this without breaking any overrides people have
+Merged into master as d3e8006356d89b3b8842622e9234a4e7237afa65.
