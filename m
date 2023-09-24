@@ -1,40 +1,32 @@
 From: "ghostbuster91" <ghostbuster91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] httpx: init at 0.43.3
-Date: Sun, 24 Sep 2023 13:13:02 +0000
-Message-ID: <257088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] httpx: init at 0.43.3
+Date: Sun, 24 Sep 2023 13:16:16 +0000
+Message-ID: <257088.rc1335176869@nixpkgs.nixlore.dev>
+In-Reply-To: <257088@nixpkgs.nixlore.dev>
+References: <257088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257088#discussion_r1335176869
 X-GitHub-Login: ghostbuster91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+> diff --git a/pkgs/by-name/sv/svchttpx/package.nix b/pkgs/by-name/sv/svchttpx/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  };
+> +in
+> +mavenJdk17.buildMavenPackage rec {
+> +  pname = "svchttpx";
+> +  version = "8e4e52708d96282b42aed6f0381000476a5486d4";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ghostbuster91";
 
-[httpx](https://github.com/servicex-sh/httpx): init at 0.43.3
+for now I had to set it to my fork in order to make it work. 
+Here are the changes: https://github.com/servicex-sh/httpx/compare/master...ghostbuster91:httpx:master
 
-## Things done
+so basically I downloaded graalvm-reachability-metadata and modified pom to use it instead of downloading a particular version from the web. 
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/257088
-base-commit: 04ba661923f79ba94cc78bbbe8ceef6823a9d7ac
+Now, I think that it is rather inconvenient to do it like that and I wouldn't like to propose such changes to upstream httpx package.
