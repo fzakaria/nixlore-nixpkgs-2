@@ -1,219 +1,203 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] notion: migrate to by-name
-Date: Sun, 24 Sep 2023 03:28:32 +0000
-Message-ID: <257009.patch.698eb9aacaf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] pekwm: migrate to by-name
+Date: Sun, 24 Sep 2023 03:28:33 +0000
+Message-ID: <257009.patch.c7487bff9ebe@nixpkgs.nixlore.dev>
 In-Reply-To: <257009@nixpkgs.nixlore.dev>
 References: <257009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257009/commits/698eb9aacaf3ab4694532bd1147fb2b9a4d2c602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257009/commits/c7487bff9ebe0d1640e3f9ef199ff52b96b654e5
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/notion/default.nix        | 86 -------------------
- pkgs/by-name/no/notion/package.nix            | 86 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 86 insertions(+), 88 deletions(-)
- delete mode 100644 pkgs/applications/window-managers/notion/default.nix
- create mode 100644 pkgs/by-name/no/notion/package.nix
+ .../window-managers/pekwm/default.nix         | 78 -------------------
+ pkgs/by-name/pe/pekwm/package.nix             | 78 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 79 insertions(+), 79 deletions(-)
+ delete mode 100644 pkgs/applications/window-managers/pekwm/default.nix
+ create mode 100644 pkgs/by-name/pe/pekwm/package.nix
 
-diff --git a/pkgs/applications/window-managers/notion/default.nix b/pkgs/applications/window-managers/notion/default.nix
+diff --git a/pkgs/applications/window-managers/pekwm/default.nix b/pkgs/applications/window-managers/pekwm/default.nix
 deleted file mode 100644
-index 9ee84b130bf4..000000000000
---- a/pkgs/applications/window-managers/notion/default.nix
+index b6baed455925..000000000000
+--- a/pkgs/applications/window-managers/pekwm/default.nix
 +++ /dev/null
-@@ -1,86 +0,0 @@
+@@ -1,78 +0,0 @@
 -{ lib
 -, stdenv
 -, fetchFromGitHub
--, fontconfig
--, gettext
--, groff
--, libSM
--, libX11
+-, awk
+-, cmake
+-, grep
 -, libXext
 -, libXft
 -, libXinerama
+-, libXpm
 -, libXrandr
--, lua
--, makeWrapper
+-, libjpeg
+-, libpng
 -, pkg-config
--, readline
--, which
--, xmessage
--, xterm
+-, runtimeShell
+-, sed
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "notion";
--  version = "4.0.2";
+-  pname = "pekwm";
+-  version = "0.3.0";
 -
 -  src = fetchFromGitHub {
--    owner = "raboof";
--    repo = "notion";
--    rev = finalAttrs.version;
--    hash = "sha256-u5KoTI+OcnQu9m8/Lmsmzr8lEk9tulSE7RRFhj1oXJM=";
+-    owner = "pekdon";
+-    repo = "pekwm";
+-    rev = "release-${finalAttrs.version}";
+-    hash= "sha256-hA+TBAs9NMcc5DKIkzyUHWck3Xht+yeCO54xJ6oXXuQ=";
 -  };
 -
--  # error: 'PATH_MAX' undeclared
--  postPatch = ''
--    sed 1i'#include <linux/limits.h>' -i mod_notionflux/notionflux/notionflux.c
--  '';
--
 -  nativeBuildInputs = [
--    gettext
--    groff
--    lua
--    makeWrapper
+-    cmake
 -    pkg-config
--    which
 -  ];
 -
 -  buildInputs = [
--    fontconfig
--    libSM
--    libX11
 -    libXext
 -    libXft
 -    libXinerama
+-    libXpm
 -    libXrandr
--    lua
--    readline
+-    libjpeg
+-    libpng
 -  ];
 -
 -  outputs = [ "out" "man" ];
 -
 -  strictDeps = true;
 -
--  buildFlags = [
--    "LUA_DIR=${lua}"
--    "X11_PREFIX=/no-such-path"
+-  cmakeFlags = [
+-    "-DAWK=${lib.getBin awk}/bin/awk"
+-    "-DGREP=${lib.getBin grep}/bin/grep"
+-    "-DSED=${lib.getBin sed}/bin/sed"
+-    "-DSH=${runtimeShell}"
 -  ];
--
--  makeFlags = [
--    "NOTION_RELEASE=${finalAttrs.version}"
--    "PREFIX=${placeholder "out"}"
--  ];
--
--  postInstall = ''
--    wrapProgram $out/bin/notion \
--      --prefix PATH ":" "${lib.makeBinPath [ xmessage xterm ]}" \
--  '';
 -
 -  meta = {
--    description = "Tiling tabbed window manager";
--    homepage = "https://notionwm.net";
--    license = lib.licenses.lgpl21;
--    mainProgram = "notion";
--    maintainers = with lib.maintainers; [ jfb AndersonTorres raboof ];
+-    homepage = "https://www.pekwm.se/";
+-    description = "A lightweight window manager";
+-    longDescription = ''
+-      pekwm is a window manager that once upon a time was based on the aewm++
+-      window manager, but it has evolved enough that it no longer resembles
+-      aewm++ at all. It has a much expanded feature-set, including window
+-      grouping (similar to ion, pwm, or fluxbox), autoproperties, xinerama,
+-      keygrabber that supports keychains, and much more.
+-
+-      - Lightweight and Unobtrusive, a window manager shouldn't be noticed.
+-      - Very configurable, we all work and think in different ways.
+-      - Automatic properties, for all the lazy people, make things appear as
+-        they should when starting applications.
+-      - Chainable Keygrabber, usability for everyone.
+-    '';
+-    changelog = "https://raw.githubusercontent.com/pekwm/pekwm/release-${finalAttrs.version}/NEWS.md";
+-    license = lib.licenses.gpl2Plus;
+-    mainProgram = "pekwm";
+-    maintainers = [ lib.maintainers.AndersonTorres ];
 -    platforms = lib.platforms.linux;
 -  };
 -})
-diff --git a/pkgs/by-name/no/notion/package.nix b/pkgs/by-name/no/notion/package.nix
+diff --git a/pkgs/by-name/pe/pekwm/package.nix b/pkgs/by-name/pe/pekwm/package.nix
 new file mode 100644
-index 000000000000..9ee84b130bf4
+index 000000000000..b6baed455925
 --- /dev/null
-+++ b/pkgs/by-name/no/notion/package.nix
-@@ -0,0 +1,86 @@
++++ b/pkgs/by-name/pe/pekwm/package.nix
+@@ -0,0 +1,78 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, fontconfig
-+, gettext
-+, groff
-+, libSM
-+, libX11
++, awk
++, cmake
++, grep
 +, libXext
 +, libXft
 +, libXinerama
++, libXpm
 +, libXrandr
-+, lua
-+, makeWrapper
++, libjpeg
++, libpng
 +, pkg-config
-+, readline
-+, which
-+, xmessage
-+, xterm
++, runtimeShell
++, sed
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "notion";
-+  version = "4.0.2";
++  pname = "pekwm";
++  version = "0.3.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "raboof";
-+    repo = "notion";
-+    rev = finalAttrs.version;
-+    hash = "sha256-u5KoTI+OcnQu9m8/Lmsmzr8lEk9tulSE7RRFhj1oXJM=";
++    owner = "pekdon";
++    repo = "pekwm";
++    rev = "release-${finalAttrs.version}";
++    hash= "sha256-hA+TBAs9NMcc5DKIkzyUHWck3Xht+yeCO54xJ6oXXuQ=";
 +  };
 +
-+  # error: 'PATH_MAX' undeclared
-+  postPatch = ''
-+    sed 1i'#include <linux/limits.h>' -i mod_notionflux/notionflux/notionflux.c
-+  '';
-+
 +  nativeBuildInputs = [
-+    gettext
-+    groff
-+    lua
-+    makeWrapper
++    cmake
 +    pkg-config
-+    which
 +  ];
 +
 +  buildInputs = [
-+    fontconfig
-+    libSM
-+    libX11
 +    libXext
 +    libXft
 +    libXinerama
++    libXpm
 +    libXrandr
-+    lua
-+    readline
++    libjpeg
++    libpng
 +  ];
 +
 +  outputs = [ "out" "man" ];
 +
 +  strictDeps = true;
 +
-+  buildFlags = [
-+    "LUA_DIR=${lua}"
-+    "X11_PREFIX=/no-such-path"
++  cmakeFlags = [
++    "-DAWK=${lib.getBin awk}/bin/awk"
++    "-DGREP=${lib.getBin grep}/bin/grep"
++    "-DSED=${lib.getBin sed}/bin/sed"
++    "-DSH=${runtimeShell}"
 +  ];
-+
-+  makeFlags = [
-+    "NOTION_RELEASE=${finalAttrs.version}"
-+    "PREFIX=${placeholder "out"}"
-+  ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/notion \
-+      --prefix PATH ":" "${lib.makeBinPath [ xmessage xterm ]}" \
-+  '';
 +
 +  meta = {
-+    description = "Tiling tabbed window manager";
-+    homepage = "https://notionwm.net";
-+    license = lib.licenses.lgpl21;
-+    mainProgram = "notion";
-+    maintainers = with lib.maintainers; [ jfb AndersonTorres raboof ];
++    homepage = "https://www.pekwm.se/";
++    description = "A lightweight window manager";
++    longDescription = ''
++      pekwm is a window manager that once upon a time was based on the aewm++
++      window manager, but it has evolved enough that it no longer resembles
++      aewm++ at all. It has a much expanded feature-set, including window
++      grouping (similar to ion, pwm, or fluxbox), autoproperties, xinerama,
++      keygrabber that supports keychains, and much more.
++
++      - Lightweight and Unobtrusive, a window manager shouldn't be noticed.
++      - Very configurable, we all work and think in different ways.
++      - Automatic properties, for all the lazy people, make things appear as
++        they should when starting applications.
++      - Chainable Keygrabber, usability for everyone.
++    '';
++    changelog = "https://raw.githubusercontent.com/pekwm/pekwm/release-${finalAttrs.version}/NEWS.md";
++    license = lib.licenses.gpl2Plus;
++    mainProgram = "pekwm";
++    maintainers = [ lib.maintainers.AndersonTorres ];
 +    platforms = lib.platforms.linux;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b942d4b89058..8dde7dcc94d4 100644
+index 8dde7dcc94d4..fbdb5758a253 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -34269,8 +34269,6 @@ with pkgs;
+@@ -34863,7 +34863,7 @@ with pkgs;
  
-   nncp = darwin.apple_sdk_11_0.callPackage ../tools/misc/nncp { };
+   pdfslicer = callPackage ../applications/misc/pdfslicer { };
  
--  notion = callPackage ../applications/window-managers/notion { };
--
-   nootka = qt5.callPackage ../applications/audio/nootka { };
- 
-   novnc = callPackage ../applications/networking/novnc { };
+-  pekwm = callPackage ../applications/window-managers/pekwm {
++  pekwm = callPackage ../by-name/pe/pekwm/package.nix {
+     awk = gawk;
+     grep = gnugrep;
+     sed = gnused;
