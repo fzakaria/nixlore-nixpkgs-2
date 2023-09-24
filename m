@@ -1,40 +1,59 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] _7kaa: 2.15.5 -> 2.15.6
-Date: Sun, 24 Sep 2023 06:56:21 +0000
-Message-ID: <257034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] 7kaa: 2.15.5 -> 2.15.6
+Date: Sun, 24 Sep 2023 06:56:22 +0000
+Message-ID: <257034.patch.4dd9f88b86ea@nixpkgs.nixlore.dev>
+In-Reply-To: <257034@nixpkgs.nixlore.dev>
+References: <257034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257034/commits/4dd9f88b86eaffd8cf6ea1ca79a976a917649728
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bumped 7kaa: 2.15.5 -> 2.15.6
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257034
-base-commit: 397b1733f45dc601e82ab9e13d5d427167fc284e
+ pkgs/games/7kaa/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/games/7kaa/default.nix b/pkgs/games/7kaa/default.nix
+index f9cd1a457b19..972e959c1ec3 100644
+--- a/pkgs/games/7kaa/default.nix
++++ b/pkgs/games/7kaa/default.nix
+@@ -16,8 +16,7 @@
+ }:
+ 
+ let
+-  pname = "7kaa";
+-  version = "2.15.5";
++  version = "2.15.6";
+ 
+   musicVersion = lib.versions.majorMinor version;
+   music = stdenv.mkDerivation {
+@@ -37,14 +36,15 @@ let
+     meta.license = lib.licenses.unfree;
+   };
+ in
+-gccStdenv.mkDerivation rec {
+-  inherit pname version;
++gccStdenv.mkDerivation (finalAttrs: {
++  pname = "7kaa";
++  inherit version;
+ 
+   src = fetchFromGitHub {
+     owner = "the3dfxdude";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-Z6TsR6L6vwpzoKTj6xJ6HKy4DxcUBWmYBFi/a9pQBD8=";
++    repo = "7kaa";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-kkM+kFQ+tGHS5NrVPeDMRWFQb7waESt8xOLfFGaGdgo=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook autoconf-archive pkg-config ];
+@@ -73,4 +73,4 @@ gccStdenv.mkDerivation rec {
+     platforms = platforms.x86_64 ++ platforms.aarch64;
+     maintainers = with maintainers; [ _1000101 ];
+   };
+-}
++})
