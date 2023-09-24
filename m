@@ -1,40 +1,32 @@
-From: "abhillman" <abhillman@users.noreply.github.com>
+From: "Aryeh Hillman" <aryeh.hillman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update wg-quick.nix
-Date: Sun, 24 Sep 2023 06:45:34 +0000
-Message-ID: <257029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update wg-quick.nix
+Date: Sun, 24 Sep 2023 06:45:35 +0000
+Message-ID: <257029.patch.f8c521c4ea14@nixpkgs.nixlore.dev>
+In-Reply-To: <257029@nixpkgs.nixlore.dev>
+References: <257029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257029/commits/f8c521c4ea1490203bef256e1872c98292230e82
 X-GitHub-Login: abhillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Update wg-quick.nix such that a search for `WireGuard` in the `NixOS Options` section of search.nixos.org brings up the convenient `networking.wg-quick.interfaces.wg0.configFile` option.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257029
-base-commit: 397b1733f45dc601e82ab9e13d5d427167fc284e
+ nixos/modules/services/networking/wg-quick.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/networking/wg-quick.nix b/nixos/modules/services/networking/wg-quick.nix
+index 34210580f538..68e0e06d0469 100644
+--- a/nixos/modules/services/networking/wg-quick.nix
++++ b/nixos/modules/services/networking/wg-quick.nix
+@@ -17,6 +17,8 @@ let
+         type = with types; nullOr str;
+         description = lib.mdDoc ''
+           wg-quick .conf file, describing the interface.
++          Using this option can be a useful means of configuring WireGuard if
++          one has an existing .conf file.
+           This overrides any other configuration interface configuration options.
+           See wg-quick manpage for more details.
+         '';
