@@ -1,15 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.autofaiss: 2.15.5 -> 2.15.8
-Date: Sun, 24 Sep 2023 21:22:12 +0000
-Message-ID: <257055.merged.1695590532@nixpkgs.nixlore.dev>
-In-Reply-To: <257055@nixpkgs.nixlore.dev>
-References: <257055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lua/liblpeg: init at 1.0.2-1
+Date: Sun, 24 Sep 2023 21:23:59 +0000
+Message-ID: <257003.rc1335247367@nixpkgs.nixlore.dev>
+In-Reply-To: <257003.patch.8e365d35613b@nixpkgs.nixlore.dev>
+References: <257003@nixpkgs.nixlore.dev> <257003.patch.8e365d35613b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257055
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257003#discussion_r1335247367
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba5092902224ff0f5bc6a4b29a68907e2e8b7b26.
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -428,6 +429,34 @@ with prev;
+> [...]
+> +
+> +    # https://github.com/neovim/neovim/pull/25315
+> +    # Original author uses gcc for darwin to compile lpeg onto `.so`.
+> +    # This causes some issue with the common darwin setup to use clang, which
+> +    # expects `.dylib` for `CMAKE_SHARED_LIBRARY_SUFFIX`
+> +    buildPhase = ''
+> +      sed -i makefile -e "s/CC = gcc/CC = clang/"
+> +      sed -i makefile -e "s/-bundle/-dynamiclib/"
+
+These should probably go in `preConfigure`.
