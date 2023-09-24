@@ -1,34 +1,21 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "greydot" <greydot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongosh: 1.10.6 -> 2.0.1
-Date: Sun, 24 Sep 2023 17:00:21 +0000
-Message-ID: <256997.c1732620199@nixpkgs.nixlore.dev>
-In-Reply-To: <256997@nixpkgs.nixlore.dev>
-References: <256997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Refactor pianoteq.
+Date: Sun, 24 Sep 2023 17:05:29 +0000
+Message-ID: <256927.c1732621385@nixpkgs.nixlore.dev>
+In-Reply-To: <256927@nixpkgs.nixlore.dev>
+References: <256927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256997#issuecomment-1732620199
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256927#issuecomment-1732621385
+X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```console
-[nix-shell:~/.cache/nixpkgs-review/pr-256997]$ ./results/mongosh/bin/mongosh
-Current Mongosh Log ID:	65106ab5415753301b452c27
-Connecting to:		mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.0.1
-Using MongoDB:		6.0.10
-Using Mongosh:		2.0.1
+> This is done via environment variables just like `fetchFromGitHub` does (in fact I copied it from there), I don't see the problem?
 
-For mongosh info see: https://docs.mongodb.com/mongodb-shell/
+Sure, but how do you pass those variables? The only viable solution I found was to tweak nix-daemon systemd unit, which is also stored in /nix/store.
 
+>Instead of removing functionality I propose refactoring a bit to make the functions in here public (namely: mkPianoteq, fetchPianoteqTrial, fetchPianoteqWithLogin) so users can then easily build their own package in a couple lines instead of depending on nixpkgs being always up to date or needing to submit a PR for some version in particular.
 
-To help improve our products, anonymous usage data is collected and sent to MongoDB periodically (https://www.mongodb.com/legal/privacy-policy).
-You can opt-out by running the disableTelemetry() command.
-
-------
-   The server generated these startup warnings when booting
-   2023-09-24T16:58:28.871+00:00: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
-   2023-09-24T16:58:28.871+00:00: vm.max_map_count is too low
-------
-```
-looks good to me
+Not sure I follow how this would work. Could you provide an interface of what you want to see? For example, what should I put into configuration.nix in your version of things?
