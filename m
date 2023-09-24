@@ -1,15 +1,15 @@
-From: "jsoo1" <jsoo1@users.noreply.github.com>
+From: "ssmendon" <ssmendon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lldb: unable to find support binaries directory on darwin
-Date: Sun, 24 Sep 2023 21:40:04 +0000
-Message-ID: <252838.c1732675587@nixpkgs.nixlore.dev>
-In-Reply-To: <252838@nixpkgs.nixlore.dev>
-References: <252838@nixpkgs.nixlore.dev>
+Subject: Re: ansible-lint: ModuleNotFoundError: No module named 'ruamel.yaml' when run
+Date: Sun, 24 Sep 2023 22:50:01 +0000
+Message-ID: <252984.closed.1695595801@nixpkgs.nixlore.dev>
+In-Reply-To: <252984@nixpkgs.nixlore.dev>
+References: <252984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252838#issuecomment-1732675587
-X-GitHub-Login: jsoo1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252984
+X-GitHub-Login: ssmendon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes and I have to manually set `LLDB_DEBUGSERVER_PATH` also.
+Closed.
