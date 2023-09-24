@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curlftpfs: apply SUSE patches
-Date: Sun, 24 Sep 2023 12:09:42 +0000
-Message-ID: <256554.merged.1695557382@nixpkgs.nixlore.dev>
-In-Reply-To: <256554@nixpkgs.nixlore.dev>
-References: <256554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samrewritten: init at unstable-2023-05-23
+Date: Sun, 24 Sep 2023 13:43:45 +0000
+Message-ID: <256457.r1641052536@nixpkgs.nixlore.dev>
+In-Reply-To: <256457@nixpkgs.nixlore.dev>
+References: <256457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256554
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256457#pullrequestreview-1641052536
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7f67c9c1d73b12efcccfaa05060bbac3e3dc01c.
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
