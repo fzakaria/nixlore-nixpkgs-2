@@ -1,46 +1,39 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: retroarch: configuration being resetted to previous version when using "Close Content"
-Date: Sun, 24 Sep 2023 17:56:05 +0000
-Message-ID: <257114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mloader: 1.1.9 -> 1.1.11
+Date: Sun, 24 Sep 2023 17:57:31 +0000
+Message-ID: <257115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257114
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257115
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Probably introduced by #244861.
+Diff: https://github.com/hurlenko/mloader/compare/1.1.9...1.1.11
+## Description of changes
 
-Without the patch that set `handle_settings` to false, once you call "Close Content", RetroArch reloads the config from `~/.config/retroarch/retroarch.ini`, ignoring the `--appendconfig` flag. Closing RetroArch and opening again fixes the issue.
+## Things done
 
-This is definitely a bug upstream, but it used to work before #244861 because we would just hack the code.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Change RetroArch in some way, for example add or remove some cores
-2. Open RetroArch, load a game, press `F1` and select `Close Content`
-3. Look at "Load Core" or somewhere else, you can clearly see that the newly add/removed core will be missing
-
-### Expected behavior
-`Close Content` would use the same settings as a fresh newly opened RetroArch.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Found this issue while testing #256878, but pretty sure it is reproducible in `master`.
-
-### Notify maintainers
-@bjornfor.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/257114
+GitHub: https://github.com/NixOS/nixpkgs/pull/257115
+base-commit: 05698bba1eba1497c045b8463ec6ef4630582343
