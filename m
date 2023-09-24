@@ -1,15 +1,17 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-sabnzbd-exporter: init at 0.1.70
-Date: Sat, 23 Sep 2023 14:16:15 +0000
-Message-ID: <248925.c1732328129@nixpkgs.nixlore.dev>
-In-Reply-To: <248925@nixpkgs.nixlore.dev>
-References: <248925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coolercontrol: init at 1.1.1
+Date: Sun, 24 Sep 2023 20:03:39 +0000
+Message-ID: <248972.c1732657582@nixpkgs.nixlore.dev>
+In-Reply-To: <248972@nixpkgs.nixlore.dev>
+References: <248972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248925#issuecomment-1732328129
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248972#issuecomment-1732657582
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@WilliButz you're the maintainer of prometheus/exporters.nix, could you please take a look at this when you have time? :)
+I linked this in afew pull request linking channels some time ago. Not sure if there is anything else that can be done to speed this up, aside from periodically re-requesting someone to look at it…
+
+You shouldn't need to rebase unless there's a merge conflict that needs to be solved.
