@@ -1,25 +1,21 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunarvim: init 1.3.0
-Date: Sun, 24 Sep 2023 20:18:18 +0000
-Message-ID: <257063.rc1335239863@nixpkgs.nixlore.dev>
-In-Reply-To: <257063.patch.266e0f99a483@nixpkgs.nixlore.dev>
-References: <257063@nixpkgs.nixlore.dev> <257063.patch.266e0f99a483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Update vim plugins
+Date: Sun, 24 Sep 2023 20:18:25 +0000
+Message-ID: <257125.c1732660351@nixpkgs.nixlore.dev>
+In-Reply-To: <257125@nixpkgs.nixlore.dev>
+References: <257125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257063#discussion_r1335239863
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257125#issuecomment-1732660351
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lunarvim/package.nix b/pkgs/by-name/lu/lunarvim/package.nix
-> @@ -0,0 +1,101 @@
-> +{ fd
-> +, fetchFromGitHub
-> +, fzf
-> +, git
-> +, lib
-> +, makeWrapper
-> +, neovim
+> Do I just remove the plugin from vim-plugin-names and add it as an override?
 
-Maybe this should be `neovim-unwrapped`? (I'm not sure about this)
+Yes, make sure it is removed from `generated.nix` as well, which the update script should be able to do
+
+> How would this work when these changes are made? `fetchFromGitHub` fetches the source from GitHub right? But that no longer exist, so won't that just move the 404 to the user installing the package?
+
+The source code is cached, so as long as the user has access to cache.nixos.org, they won't get a 404
