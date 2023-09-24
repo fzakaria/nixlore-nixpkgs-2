@@ -1,40 +1,31 @@
 From: =?utf-8?q?Corn=C3=A9_Dorrestijn?= <contact@corne.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] vimPlugins: Removed warning
-Date: Sun, 24 Sep 2023 19:30:32 +0000
-Message-ID: <257125.patch.eca997efda2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] vimPlugins: Update override hashes
+Date: Sun, 24 Sep 2023 19:30:33 +0000
+Message-ID: <257125.patch.1bb08937f0b2@nixpkgs.nixlore.dev>
 In-Reply-To: <257125@nixpkgs.nixlore.dev>
 References: <257125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257125/commits/eca997efda2a7020ac55085c7fc658d037c5e8b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257125/commits/1bb08937f0b2a515bd7a62da8cd8c30eaa9f0faf
 X-GitHub-Login: cornedor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index e85a98b265ef..ca76a5fb5470 100644
+index ca76a5fb5470..bf3181f8fe7d 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -153,7 +153,7 @@ self: super: {
-   };
+@@ -999,7 +999,7 @@ self: super: {
+         pname = "sg-nvim-rust";
+         inherit (old) version src;
  
-   # The GitHub repository returns 404, which breaks the update script
--  bitbake-vim = lib.warn "The source repository doesn't exist anymore" buildVimPlugin {
-+  bitbake-vim = buildVimPlugin {
-     pname = "bitbake.vim";
-     version = "2021-02-06";
-     src = fetchFromGitHub {
-@@ -166,7 +166,7 @@ self: super: {
-   };
+-        cargoHash = "sha256-JwEOfxGH2wiFkdepxBsUYrpQ2kMV6koqpkD7s+gbWw8=";
++        cargoHash = "sha256-HdewCCraJ2jj2KAVnjzND+4O52jqfABonFU6ybWWAWY=";
  
-   # The GitHub repository returns 404, which breaks the update script
--  vim-pony = lib.warn "The source repository doesn't exist anymore" buildVimPlugin {
-+  vim-pony = buildVimPlugin {
-     pname = "vim-pony";
-     version = "2018-07-27";
-     src = fetchFromGitHub {
+         nativeBuildInputs = [ pkg-config ];
+ 
