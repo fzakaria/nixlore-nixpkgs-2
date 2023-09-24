@@ -1,69 +1,23 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: chef-workstation
-Date: Thu, 21 Sep 2023 22:01:22 +0000
-Message-ID: <222067.c1730356712@nixpkgs.nixlore.dev>
-In-Reply-To: <222067@nixpkgs.nixlore.dev>
-References: <222067@nixpkgs.nixlore.dev>
+Subject: Re: Gajim: No emojis
+Date: Sun, 24 Sep 2023 01:22:24 +0000
+Message-ID: <222438.c1732449412@nixpkgs.nixlore.dev>
+In-Reply-To: <222438@nixpkgs.nixlore.dev>
+References: <222438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222067#issuecomment-1730356712
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222438#issuecomment-1732449412
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to package `omnibus` for this, but the problem is that I am not sure how does it recognize programs specified on `config/software`, as I'm getting a:
-```
-I could not find a software named `pkg-name' in any of the software locations:
-/build/source/omnibus/config/software
-```
+[This](https://gitlab.com/engmark/root/-/merge_requests/381/diffs?commit_id=ccf422aa1b805d213dbe3fae63f224979b8bb1de) was both necessary and sufficient to fix missing emoji such as "🛇":
 
-I have curl on the nativeBuildInputs (shown below), but it is not being recognized:
-```
-{ lib
-, stdenv
-, fetchFromGitHub
-, substituteAll
-, omnibus
-, curl
-}:
-
-stdenv.mkDerivation rec {
-  pname = "chef-workstation";
-  version = "23.9.1049";
-
-  src = fetchFromGitHub {
-    owner = "chef";
-    repo = "chef-workstation";
-    rev = version;
-    hash = "sha256-u0bDOXcJggPt+4VWAIq1xNnRofGZKXIp54aqbCgg4qk=";
-  };
-
-  nativeBuildInputs = [
-    curl
-    omnibus
+```nix
+{
+  fonts.fonts = [
+    pkgs.noto-fonts
   ];
-
-  patches = [
-    ./0001-omnibus-setup.patch
-  ];
-
-  preBuild = ''
-    export HOME="$(mktemp -d)"
-    cd omnibus
-    substituteInPlace kitchen.yml \
-      --replace "install_dir:         /opt/chef-workstation" "install_dir:         $out/opt/chef-workstation"
-  '';
-
-  buildPhase = ''
-    runHook preBuild
-
-    curl --help #Works
-    omnibus build chef-workstation #Throws 'I could not find a software named `curl' in any of the software locations'
-
-    runHook postBuild
-  '';
 }
 ```
-
-Any help appreciated
