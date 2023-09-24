@@ -1,47 +1,35 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Backport NetBox 3.5.9
-Date: Sun, 24 Sep 2023 08:58:12 +0000
-Message-ID: <257054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] netbox: 3.5.7 -> 3.5.8
+Date: Sun, 24 Sep 2023 08:58:13 +0000
+Message-ID: <257054.patch.27616cac2521@nixpkgs.nixlore.dev>
+In-Reply-To: <257054@nixpkgs.nixlore.dev>
+References: <257054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257054/commits/27616cac25214673c7883f69330d045d86e88029
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Backport of #251579 & #252852
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - `netbox` and `netbox-upgrade` NixOS tests
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD -b release-23.05"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @n0emis & @RaitoBezarius
-
+https://github.com/netbox-community/netbox/releases/tag/v3.5.8
+(cherry picked from commit 20423599cfb990b956f343d7a6ee91315ef19cd1)
 ---
+ pkgs/servers/web-apps/netbox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- netbox
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/257054
-base-commit: f78ea574c72617eafb78e32dabaff2384aa9b4e1
+diff --git a/pkgs/servers/web-apps/netbox/default.nix b/pkgs/servers/web-apps/netbox/default.nix
+index e5f99033b5d4..5ba7efc83eac 100644
+--- a/pkgs/servers/web-apps/netbox/default.nix
++++ b/pkgs/servers/web-apps/netbox/default.nix
+@@ -26,8 +26,8 @@ in
+   };
+ 
+   netbox = callPackage generic {
+-    version = "3.5.7";
+-    hash = "sha256-R5P4FOhn7rE6e9H9U3JlE3ms4Svv6ps4c3+ZjE1KwNM=";
++    version = "3.5.8";
++    hash = "sha256-i8LwMZYItDG5wz0yVn59710R615i81/KYT58og1Ut6A=";
+     extraPatches = [
+       # Allow setting the STATIC_ROOT from within the configuration and setting a custom redis URL
+       ./config.patch
