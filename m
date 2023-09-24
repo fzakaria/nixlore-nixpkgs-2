@@ -1,24 +1,253 @@
-From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xplr: add desktop file and icons
+Subject: [PATCH 10/18] afterstep: migrate to by-name
 Date: Sun, 24 Sep 2023 03:28:30 +0000
-Message-ID: <256775.rc1335095150@nixpkgs.nixlore.dev>
-In-Reply-To: <256775.rc1334910079@nixpkgs.nixlore.dev>
-References: <256775@nixpkgs.nixlore.dev> <256775.rc1334910079@nixpkgs.nixlore.dev>
+Message-ID: <257009.patch.57a86287ec0b@nixpkgs.nixlore.dev>
+In-Reply-To: <257009@nixpkgs.nixlore.dev>
+References: <257009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256775#discussion_r1335095150
-X-GitHub-Login: Anomalocaridid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257009/commits/57a86287ec0b521c96d549eb8574ac9498230f52
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/file-managers/xplr/default.nix b/pkgs/applications/file-managers/xplr/default.nix
-> @@ -23,6 +23,11 @@ rustPlatform.buildRustPackage rec {
->      rm .cargo/config
->    '';
->  
-> +  postInstall = ''
-> +    mkdir -p $out/share
-> +    cp assets/desktop/xplr.desktop $out/share
+---
+ .../window-managers/afterstep/default.nix     | 103 ------------------
+ pkgs/by-name/af/afterstep/package.nix         | 103 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 103 insertions(+), 105 deletions(-)
+ delete mode 100644 pkgs/applications/window-managers/afterstep/default.nix
+ create mode 100644 pkgs/by-name/af/afterstep/package.nix
 
-The icons are now copied as well
+diff --git a/pkgs/applications/window-managers/afterstep/default.nix b/pkgs/applications/window-managers/afterstep/default.nix
+deleted file mode 100644
+index c91771fefe2d..000000000000
+--- a/pkgs/applications/window-managers/afterstep/default.nix
++++ /dev/null
+@@ -1,103 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, fetchpatch
+-, dbus
+-, fltk13
+-, gtk2
+-, libICE
+-, libSM
+-, libtiff
+-, pkg-config
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "afterstep";
+-  version = "2.2.12";
+-
+-  src = fetchFromGitHub {
+-    owner = "afterstep";
+-    repo = "afterstep";
+-    rev = finalAttrs.version;
+-    hash = "sha256-j1ADTRZ3Mxv9VNZWhWCFMnM/CJfkphdrgbw9Ca3bBw0=";
+-  };
+-
+-  patches = [
+-    (fetchpatch {
+-      url = "https://salsa.debian.org/debian/afterstep/raw/master/debian/patches/44-Fix-build-with-gcc-5.patch";
+-      hash = "sha256-RNLB6PuFVA1PsYt2VwLyLyvY2OO3oIl1xk+0/6nwN+4=";
+-    })
+-
+-    # Fix pending upstream inclusion for binutils-2.36 support:
+-    #  https://github.com/afterstep/afterstep/pull/7
+-    (fetchpatch {
+-      name = "binutils-2.36.patch";
+-      url = "https://github.com/afterstep/afterstep/commit/5e9e897cf8c455390dd6f5b27fec49707f6b9088.patch";
+-      hash = "sha256-aGMTyojzXEHGjO9lMT6dwLl01Fd333BUuCIX0FU9ac4=";
+-    })
+-  ];
+-
+-  postPatch = ''
+-    # Causes fatal ldconfig cache generation attempt on non-NixOS Linux
+-    for mkfile in autoconf/Makefile.common.lib.in libAfter{Base,Image}/Makefile.in; do
+-      substituteInPlace $mkfile \
+-        --replace 'test -w /etc' 'false'
+-    done
+-  '';
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    dbus
+-    fltk13
+-    gtk2
+-    libICE
+-    libSM
+-    libtiff
+-  ];
+-
+-  outputs = [ "out" "man" ];
+-
+-  strictDeps = true;
+-
+-  # A strange type of bug: dbus is not immediately found by pkg-config
+-  preConfigure = ''
+-    # binutils 2.37 fix
+-    # https://github.com/afterstep/afterstep/issues/2
+-    fixupList=(
+-      "autoconf/Makefile.defines.in"
+-      "libAfterImage/aftershow/Makefile.in"
+-      "libAfterImage/apps/Makefile.in"
+-      "libAfterBase/Makefile.in"
+-      "libAfterImage/Makefile.in"
+-    )
+-    for toFix in "''${fixupList[@]}"; do
+-      substituteInPlace "$toFix" --replace "clq" "cq"
+-    done
+-    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE $(pkg-config dbus-1 --cflags)"
+-  '';
+-
+-  # Parallel build fails due to missing dependencies between private libraries:
+-  #   ld: cannot find ../libAfterConf/libAfterConf.a: No such file or directory
+-  # Let's disable parallel builds until it's fixed upstream:
+-  #   https://github.com/afterstep/afterstep/issues/8
+-  enableParallelBuilding = false;
+-
+-  meta = {
+-    homepage = "http://www.afterstep.org/";
+-    description = "A NEXTStep-inspired window manager";
+-    longDescription = ''
+-      AfterStep is a window manager for the Unix X Window System. Originally
+-      based on the look and feel of the NeXTStep interface, it provides end
+-      users with a consistent, clean, and elegant desktop. The goal of AfterStep
+-      development is to provide for flexibility of desktop configuration,
+-      improving aestetics, and efficient use of system resources.
+-    '';
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
+-    mainProgram = "afterstep";
+-    platforms = lib.platforms.linux;
+-  };
+-})
+diff --git a/pkgs/by-name/af/afterstep/package.nix b/pkgs/by-name/af/afterstep/package.nix
+new file mode 100644
+index 000000000000..c91771fefe2d
+--- /dev/null
++++ b/pkgs/by-name/af/afterstep/package.nix
+@@ -0,0 +1,103 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, dbus
++, fltk13
++, gtk2
++, libICE
++, libSM
++, libtiff
++, pkg-config
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "afterstep";
++  version = "2.2.12";
++
++  src = fetchFromGitHub {
++    owner = "afterstep";
++    repo = "afterstep";
++    rev = finalAttrs.version;
++    hash = "sha256-j1ADTRZ3Mxv9VNZWhWCFMnM/CJfkphdrgbw9Ca3bBw0=";
++  };
++
++  patches = [
++    (fetchpatch {
++      url = "https://salsa.debian.org/debian/afterstep/raw/master/debian/patches/44-Fix-build-with-gcc-5.patch";
++      hash = "sha256-RNLB6PuFVA1PsYt2VwLyLyvY2OO3oIl1xk+0/6nwN+4=";
++    })
++
++    # Fix pending upstream inclusion for binutils-2.36 support:
++    #  https://github.com/afterstep/afterstep/pull/7
++    (fetchpatch {
++      name = "binutils-2.36.patch";
++      url = "https://github.com/afterstep/afterstep/commit/5e9e897cf8c455390dd6f5b27fec49707f6b9088.patch";
++      hash = "sha256-aGMTyojzXEHGjO9lMT6dwLl01Fd333BUuCIX0FU9ac4=";
++    })
++  ];
++
++  postPatch = ''
++    # Causes fatal ldconfig cache generation attempt on non-NixOS Linux
++    for mkfile in autoconf/Makefile.common.lib.in libAfter{Base,Image}/Makefile.in; do
++      substituteInPlace $mkfile \
++        --replace 'test -w /etc' 'false'
++    done
++  '';
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    dbus
++    fltk13
++    gtk2
++    libICE
++    libSM
++    libtiff
++  ];
++
++  outputs = [ "out" "man" ];
++
++  strictDeps = true;
++
++  # A strange type of bug: dbus is not immediately found by pkg-config
++  preConfigure = ''
++    # binutils 2.37 fix
++    # https://github.com/afterstep/afterstep/issues/2
++    fixupList=(
++      "autoconf/Makefile.defines.in"
++      "libAfterImage/aftershow/Makefile.in"
++      "libAfterImage/apps/Makefile.in"
++      "libAfterBase/Makefile.in"
++      "libAfterImage/Makefile.in"
++    )
++    for toFix in "''${fixupList[@]}"; do
++      substituteInPlace "$toFix" --replace "clq" "cq"
++    done
++    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE $(pkg-config dbus-1 --cflags)"
++  '';
++
++  # Parallel build fails due to missing dependencies between private libraries:
++  #   ld: cannot find ../libAfterConf/libAfterConf.a: No such file or directory
++  # Let's disable parallel builds until it's fixed upstream:
++  #   https://github.com/afterstep/afterstep/issues/8
++  enableParallelBuilding = false;
++
++  meta = {
++    homepage = "http://www.afterstep.org/";
++    description = "A NEXTStep-inspired window manager";
++    longDescription = ''
++      AfterStep is a window manager for the Unix X Window System. Originally
++      based on the look and feel of the NeXTStep interface, it provides end
++      users with a consistent, clean, and elegant desktop. The goal of AfterStep
++      development is to provide for flexibility of desktop configuration,
++      improving aestetics, and efficient use of system resources.
++    '';
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    mainProgram = "afterstep";
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8d4ae4e66f55..e7556e50839a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30551,8 +30551,6 @@ with pkgs;
+ 
+   aewan = callPackage ../applications/editors/aewan { };
+ 
+-  afterstep = callPackage ../applications/window-managers/afterstep { };
+-
+   agedu = callPackage ../tools/misc/agedu { };
+ 
+   agenda = callPackage ../applications/office/agenda { };
