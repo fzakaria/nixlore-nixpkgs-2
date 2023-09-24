@@ -1,24 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "joepie91" <joepie91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tailscale-nginx-auth: init at 1.48.2
-Date: Sun, 24 Sep 2023 20:22:59 +0000
-Message-ID: <255023.c1732661205@nixpkgs.nixlore.dev>
-In-Reply-To: <255023@nixpkgs.nixlore.dev>
-References: <255023@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
+Date: Sun, 24 Sep 2023 20:48:33 +0000
+Message-ID: <254798.c1732666049@nixpkgs.nixlore.dev>
+In-Reply-To: <254798@nixpkgs.nixlore.dev>
+References: <254798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255023#issuecomment-1732661205
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1732666049
+X-GitHub-Login: joepie91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module works for me - meaning i can use e.g.
-
-```
-    services.nginx.tailscaleAuth = {
-      enable = true;
-      virtualHosts = [ "monitor.vpn.example.com" ]
-```
-
-And get the appropriate headers like `X-Webauth-Login: phaer`. 
-Happy for reviews & feedback regarding the interface, sandboxing or missing configuration options :)
+Also mentioned this on Matrix, but for posterity: SideQuest is also affected (and frequently loads untrusted content). It appears to use a bundled Electron 13, which has not received and will not receive a patch. I've e-mailed the upstream in the hopes that they can update to a newer Electron ASAP.
