@@ -1,38 +1,54 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redis: use finalAttrs
-Date: Sun, 24 Sep 2023 08:39:05 +0000
-Message-ID: <257046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redis: use finalAttrs
+Date: Sun, 24 Sep 2023 08:39:06 +0000
+Message-ID: <257046.patch.2ac989641188@nixpkgs.nixlore.dev>
+In-Reply-To: <257046@nixpkgs.nixlore.dev>
+References: <257046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257046/commits/2ac98964118890fb7eb6d2884e22800ebe74d3b5
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257046
-base-commit: e556540620ebf01df3cc7a117bc72726ab9cae28
+ pkgs/servers/nosql/redis/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
+index 201e87aab2eb..25d889694504 100644
+--- a/pkgs/servers/nosql/redis/default.nix
++++ b/pkgs/servers/nosql/redis/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fetchpatch, lua, jemalloc, pkg-config, nixosTests
++{ lib, stdenv, fetchurl, lua, jemalloc, pkg-config, nixosTests
+ , tcl, which, ps, getconf
+ , withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd, systemd
+ # dependency ordering is broken at the moment when building with openssl
+@@ -10,12 +10,12 @@
+ , useSystemJemalloc ? true
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "redis";
+   version = "7.2.1";
+ 
+   src = fetchurl {
+-    url = "https://download.redis.io/releases/${pname}-${version}.tar.gz";
++    url = "https://download.redis.io/releases/redis-${finalAttrs.version}.tar.gz";
+     hash = "sha256-XHbZkKGxxflJvNHu2Q0Mik9wNpvb3LQCiMVh3fiJZ6Q=";
+   };
+ 
+@@ -84,8 +84,8 @@ stdenv.mkDerivation rec {
+     description = "An open source, advanced key-value store";
+     license = licenses.bsd3;
+     platforms = platforms.all;
+-    changelog = "https://github.com/redis/redis/raw/${version}/00-RELEASENOTES";
++    changelog = "https://github.com/redis/redis/raw/${finalAttrs.version}/00-RELEASENOTES";
+     maintainers = with maintainers; [ berdario globin marsam ];
+     mainProgram = "redis-cli";
+   };
+-}
++})
