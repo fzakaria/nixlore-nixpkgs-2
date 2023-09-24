@@ -1,50 +1,40 @@
-From: "Rhys Davies" <rhys@memes.nz>
+From: "CajuM" <CajuM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 117.0.2045.35 -> 117.0.2045.40
-Date: Sun, 24 Sep 2023 14:02:10 +0000
-Message-ID: <257090.patch.a74138039ea3@nixpkgs.nixlore.dev>
-In-Reply-To: <257090@nixpkgs.nixlore.dev>
-References: <257090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] treewide: remove `with lib;` and friends
+Date: Sun, 24 Sep 2023 14:02:15 +0000
+Message-ID: <257091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257090/commits/a74138039ea378f155efb9078c2c9ef25d0cb5e0
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257091
+X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 706007a0d76dacb4a9583f76bd16eeece2f3a9b7)
----
- .../networking/browsers/microsoft-edge/default.nix   | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-index 48c3d0f68378..7de9e2f8ce66 100644
---- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-+++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-@@ -1,20 +1,20 @@
- {
-   stable = import ./browser.nix {
-     channel = "stable";
--    version = "117.0.2045.35";
-+    version = "117.0.2045.40";
-     revision = "1";
--    sha256 = "sha256-2am+TLZC024mpxOk6GLB0TZY+Kfnm/CyH8sMBLod1Js=";
-+    sha256 = "sha256-gRlw+hxix4CnviCrH+evmiwSctXJts8/68Oiwr5VKzk=";
-   };
-   beta = import ./browser.nix {
-     channel = "beta";
--    version = "117.0.2045.31";
-+    version = "118.0.2088.11";
-     revision = "1";
--    sha256 = "sha256-Nee99jE6kswYfmZlMjv4EV4HDz1l+9YhhWHonhe2uUM=";
-+    sha256 = "sha256-r++W+tnFxh85c9k4VooCy+6mre/8nU/7nrrt+AK1x+M=";
-   };
-   dev = import ./browser.nix {
-     channel = "dev";
--    version = "118.0.2088.9";
-+    version = "119.0.2109.1";
-     revision = "1";
--    sha256 = "sha256-JNIccQrdLpiEItgt4Lh0eZQgnXE+5Lx3vGDjzm5sKWM=";
-+    sha256 = "sha256-ZIL8CD8eb/JvJs8P9GoT+yXWccS9roqPl6iDz+0K7LI=";
-   };
- }
+Removes overuses of `with lib;` as per #208242.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257091
+base-commit: 46338210c41bbb92502517cccbb2223973a17a62
