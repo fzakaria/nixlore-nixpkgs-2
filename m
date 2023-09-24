@@ -1,17 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Storage issues on XPS 15 9560 due to kernel regression; failing cryptsetup
-Date: Sun, 24 Sep 2023 17:25:19 +0000
-Message-ID: <253418.c1732625025@nixpkgs.nixlore.dev>
-In-Reply-To: <253418@nixpkgs.nixlore.dev>
-References: <253418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctranslate2: 3.18.0 -> 3.19.0
+Date: Sun, 24 Sep 2023 18:06:14 +0000
+Message-ID: <253348.c1732634403@nixpkgs.nixlore.dev>
+In-Reply-To: <253348@nixpkgs.nixlore.dev>
+References: <253348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253418#issuecomment-1732625025
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253348#issuecomment-1732634403
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tested it, but Gmail on Android is very unable to send plain text emails. When I get to my computer I'll send them one. 
-
-Edit: now done
+Superseded by #257002.
