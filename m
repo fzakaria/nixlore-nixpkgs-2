@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ctranslate2: 3.18.0 -> 3.20.0; python310Packages.ctranslate2: unblock by using tensorflow-bin
-Date: Sun, 24 Sep 2023 02:38:13 +0000
-Message-ID: <257002.c1732461017@nixpkgs.nixlore.dev>
-In-Reply-To: <257002@nixpkgs.nixlore.dev>
-References: <257002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blender: enable path guiding support; openpgl: init at 0.5.0
+Date: Sun, 24 Sep 2023 02:38:33 +0000
+Message-ID: <256760.rc1335091558@nixpkgs.nixlore.dev>
+In-Reply-To: <256760.rc1334939760@nixpkgs.nixlore.dev>
+References: <256760@nixpkgs.nixlore.dev> <256760.rc1334939760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257002#issuecomment-1732461017
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256760#discussion_r1335091558
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Some what releated, would you like to take a look at https://github.com/NixOS/nixpkgs/pull/255998)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -24560,6 +24560,8 @@ with pkgs;
+>      inherit (darwin.apple_sdk.frameworks) PCSC;
+>    };
+>  
+> +  openpgl = callPackage ../development/libraries/openpgl { };
+
+Need to fix CI checks now.
