@@ -1,221 +1,42 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "akirak" <akirak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] yeahwm: migrate to by-name
-Date: Sun, 24 Sep 2023 03:28:38 +0000
-Message-ID: <257009.patch.bd5f31447ae8@nixpkgs.nixlore.dev>
-In-Reply-To: <257009@nixpkgs.nixlore.dev>
-References: <257009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tree-sitter-grammars: Add mermaid
+Date: Sun, 24 Sep 2023 03:30:25 +0000
+Message-ID: <257010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257009/commits/bd5f31447ae802bf12ed05e98477fd4c42c326d7
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257010
+X-GitHub-Login: akirak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/yeahwm/default.nix        | 87 -------------------
- pkgs/by-name/ye/yeahwm/package.nix            | 87 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 87 insertions(+), 89 deletions(-)
- delete mode 100644 pkgs/applications/window-managers/yeahwm/default.nix
- create mode 100644 pkgs/by-name/ye/yeahwm/package.nix
+## Description of changes
 
-diff --git a/pkgs/applications/window-managers/yeahwm/default.nix b/pkgs/applications/window-managers/yeahwm/default.nix
-deleted file mode 100644
-index 975c9e0b139d..000000000000
---- a/pkgs/applications/window-managers/yeahwm/default.nix
-+++ /dev/null
-@@ -1,87 +0,0 @@
--{ lib
--, stdenv
--, fetchurl
--, installShellFiles
--, lesstif
--, libX11
--, libXext
--, libXinerama
--, libXmu
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "yeahwm";
--  version = "0.3.5";
--
--  src = fetchurl {
--    url = "http://phrat.de/yeahwm_${finalAttrs.version}.tar.gz";
--    hash = "sha256-ySzpiEjIuI2bZ8Eo4wcQlEwEpkVDECVFNcECsrb87gU=";
--  };
--
--  nativeBuildInputs = [
--    installShellFiles
--  ];
--
--  buildInputs = [
--    lesstif
--    libX11
--    libXext
--    libXinerama
--    libXmu
--  ];
--
--  strictDeps = true;
--
--  preBuild = let
--    includes = builtins.concatStringsSep " "
--      (builtins.map (l: "-I${lib.getDev l}/include")
--        finalAttrs.buildInputs);
--    ldpath = builtins.concatStringsSep " "
--      (builtins.map (l: "-L${lib.getLib l}/lib")
--        finalAttrs.buildInputs);
--  in ''
--    makeFlagsArray+=( CC="${stdenv.cc}/bin/cc" \
--                      XROOT="${libX11}" \
--                      INCLUDES="${includes}" \
--                      LDPATH="${ldpath}" \
--                      prefix="${placeholder "out"}" )
--  '';
--
--  # Workaround build failure on -fno-common toolchains like upstream gcc-10.
--  # Otherwise build fails as:
--  #   ld: screen.o:(.bss+0x40): multiple definition of `fg'; client.o:(.bss+0x40): first defined here
--  env.NIX_CFLAGS_COMPILE = "-fcommon";
--
--  postInstall = ''
--    installManPage yeahwm.1
--  '';
--
--  meta = {
--    homepage = "http://phrat.de/index.html";
--    description = "An X window manager based on evilwm and aewm";
--    longDescription = ''
--      YeahWM is a h* window manager for X based on evilwm and aewm.
--
--      Features
--      - Sloppy Focus.
--      - BeOS-like tabbed titles, which can be repositioned.
--      - Support for Xinerama.
--      - Simple Appearance.
--      - Good keyboard control.
--      - Creative usage of the mouse.
--      - Respects aspect size hints.
--      - Solid resize and move operations.
--      - Virtual Desktops.
--      - "Magic" Screen edges for desktop switching.
--      - Snapping to other windows and screen borders when moving windows.
--      - Small binary size(ca. 23kb).
--      - Little resource usage.
--      - It's slick.
--    '';
--    changelog = "http://phrat.de/README";
--    license = lib.licenses.isc;
--    mainProgram = "yeahwm";
--    maintainers = with lib.maintainers; [ AndersonTorres ];
--    inherit (libX11.meta) platforms;
--  };
--})
-diff --git a/pkgs/by-name/ye/yeahwm/package.nix b/pkgs/by-name/ye/yeahwm/package.nix
-new file mode 100644
-index 000000000000..975c9e0b139d
---- /dev/null
-+++ b/pkgs/by-name/ye/yeahwm/package.nix
-@@ -0,0 +1,87 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, installShellFiles
-+, lesstif
-+, libX11
-+, libXext
-+, libXinerama
-+, libXmu
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "yeahwm";
-+  version = "0.3.5";
-+
-+  src = fetchurl {
-+    url = "http://phrat.de/yeahwm_${finalAttrs.version}.tar.gz";
-+    hash = "sha256-ySzpiEjIuI2bZ8Eo4wcQlEwEpkVDECVFNcECsrb87gU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  buildInputs = [
-+    lesstif
-+    libX11
-+    libXext
-+    libXinerama
-+    libXmu
-+  ];
-+
-+  strictDeps = true;
-+
-+  preBuild = let
-+    includes = builtins.concatStringsSep " "
-+      (builtins.map (l: "-I${lib.getDev l}/include")
-+        finalAttrs.buildInputs);
-+    ldpath = builtins.concatStringsSep " "
-+      (builtins.map (l: "-L${lib.getLib l}/lib")
-+        finalAttrs.buildInputs);
-+  in ''
-+    makeFlagsArray+=( CC="${stdenv.cc}/bin/cc" \
-+                      XROOT="${libX11}" \
-+                      INCLUDES="${includes}" \
-+                      LDPATH="${ldpath}" \
-+                      prefix="${placeholder "out"}" )
-+  '';
-+
-+  # Workaround build failure on -fno-common toolchains like upstream gcc-10.
-+  # Otherwise build fails as:
-+  #   ld: screen.o:(.bss+0x40): multiple definition of `fg'; client.o:(.bss+0x40): first defined here
-+  env.NIX_CFLAGS_COMPILE = "-fcommon";
-+
-+  postInstall = ''
-+    installManPage yeahwm.1
-+  '';
-+
-+  meta = {
-+    homepage = "http://phrat.de/index.html";
-+    description = "An X window manager based on evilwm and aewm";
-+    longDescription = ''
-+      YeahWM is a h* window manager for X based on evilwm and aewm.
-+
-+      Features
-+      - Sloppy Focus.
-+      - BeOS-like tabbed titles, which can be repositioned.
-+      - Support for Xinerama.
-+      - Simple Appearance.
-+      - Good keyboard control.
-+      - Creative usage of the mouse.
-+      - Respects aspect size hints.
-+      - Solid resize and move operations.
-+      - Virtual Desktops.
-+      - "Magic" Screen edges for desktop switching.
-+      - Snapping to other windows and screen borders when moving windows.
-+      - Small binary size(ca. 23kb).
-+      - Little resource usage.
-+      - It's slick.
-+    '';
-+    changelog = "http://phrat.de/README";
-+    license = lib.licenses.isc;
-+    mainProgram = "yeahwm";
-+    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    inherit (libX11.meta) platforms;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 279633bdb88d..ba8885e180e5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36541,8 +36541,6 @@ with pkgs;
- 
-   vwm = callPackage ../applications/window-managers/vwm { };
- 
--  yeahwm = callPackage ../applications/window-managers/yeahwm { };
--
-   vym = callPackage ../applications/misc/vym {
-     inherit (libsForQt5) qmake qtscript qtsvg qtbase wrapQtAppsHook;
-   };
+Add a tree-sitter grammar for mermaid.js
+
+http://mermaid.js.org/#/
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257010
+base-commit: 02f05fceedefc00f90ecf27bda9e94ed2318aa50
