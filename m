@@ -1,15 +1,16 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow: 2.11.1 -> 2.13.0
-Date: Sun, 24 Sep 2023 17:34:48 +0000
-Message-ID: <255998.c1732626814@nixpkgs.nixlore.dev>
-In-Reply-To: <255998@nixpkgs.nixlore.dev>
-References: <255998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocketchat-desktop: 3.8.11 -> 3.9.7
+Date: Sun, 24 Sep 2023 20:02:30 +0000
+Message-ID: <255910.c1732657349@nixpkgs.nixlore.dev>
+In-Reply-To: <255910@nixpkgs.nixlore.dev>
+References: <255910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255998#issuecomment-1732626814
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255910#issuecomment-1732657349
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed base branch to master.
+Successfully created backport PR for `release-23.05`:
+- #257128
