@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.databricks-sql-connector: 2.4.0 -> 2.9.3
-Date: Sun, 24 Sep 2023 11:21:37 +0000
-Message-ID: <257041.c1732548815@nixpkgs.nixlore.dev>
-In-Reply-To: <257041@nixpkgs.nixlore.dev>
-References: <257041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Soju: various refactors
+Date: Sun, 24 Sep 2023 11:24:10 +0000
+Message-ID: <256974.rc1335164683@nixpkgs.nixlore.dev>
+In-Reply-To: <256974.rc1335139929@nixpkgs.nixlore.dev>
+References: <256974@nixpkgs.nixlore.dev> <256974.rc1335139929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257041#issuecomment-1732548815
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256974#discussion_r1335164683
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok. still not addressed: https://github.com/databricks/databricks-sql-python/issues/91
+> diff --git a/pkgs/applications/networking/soju/default.nix b/pkgs/applications/networking/soju/default.nix
+> @@ -18,13 +18,6 @@ buildGoModule rec {
+> [...]
+>  
+> -  subPackages = [
+> -    "cmd/soju"
+> -    "cmd/sojuctl"
+> -    "contrib/migrate-db"
+> -    "contrib/znc-import"
+> -  ];
+> -
+
+Please add `cmd/sojudb` and `contrib/migrate-logs` here instead of deleting this attribute.
