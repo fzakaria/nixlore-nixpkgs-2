@@ -1,27 +1,30 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] texlive: overrideTeXConfig/withPackages
-Date: Sat, 23 Sep 2023 19:55:03 +0000
-Message-ID: <250805.rc1335060563@nixpkgs.nixlore.dev>
-In-Reply-To: <250805.rc1302030720@nixpkgs.nixlore.dev>
-References: <250805@nixpkgs.nixlore.dev> <250805.rc1302030720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {,nixos/}rkvm: init
+Date: Sun, 24 Sep 2023 07:43:41 +0000
+Message-ID: <250792.rc1335139386@nixpkgs.nixlore.dev>
+In-Reply-To: <250792.patch.f3ad4def37a2@nixpkgs.nixlore.dev>
+References: <250792@nixpkgs.nixlore.dev> <250792.patch.f3ad4def37a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250805#discussion_r1335060563
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250792#discussion_r1335139386
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-> @@ -9,289 +9,11 @@ args@{
+> diff --git a/nixos/modules/services/misc/rkvm.nix b/nixos/modules/services/misc/rkvm.nix
+> @@ -0,0 +1,168 @@
 > [...]
-> -  # link TEXMFDIST in $out/share for backward compatibility
-> -  ''
-> -    ln -s "$TEXMFDIST" "$out"/share/texmf
-> -  ''
-> -  ;
-> -}).overrideAttrs (_: { allowSubstitutes = true; })
-> +  combined = combinePkgs (lib.attrValues pkgSet);
-> +  all = lib.filter pkgFilter combined ++ lib.filter (pkg: pkg.tlType == "tlpkg") combined;
+> +  meta.maintainers = with maintainers; [ ckie ];
+> +
+> +  options.services.rkvm = {
+> +    enable = mkOption {
+> +      default = cfg.server.enable || cfg.client.enable;
+> +      defaultText = literalExpression "cfg.server.enable || cfg.client.enable";
+> +      type = types.bool;
+> +      description = lib.mdDoc ''
 
-Old dependency resolution moved to `combine-wrapper.nix`.
+for consistency's sake
+```suggestion
+      description = mdDoc ''
+```
