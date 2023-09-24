@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "laalsaas" <laalsaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.autofaiss: 2.15.5 -> 2.15.8
-Date: Sun, 24 Sep 2023 09:13:02 +0000
-Message-ID: <257055.patch.8b1bd27c35c2@nixpkgs.nixlore.dev>
-In-Reply-To: <257055@nixpkgs.nixlore.dev>
-References: <257055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Soju: various refactors
+Date: Sun, 24 Sep 2023 09:18:08 +0000
+Message-ID: <256974.c1732528379@nixpkgs.nixlore.dev>
+In-Reply-To: <256974@nixpkgs.nixlore.dev>
+References: <256974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257055/commits/8b1bd27c35c225eac5f47b6a2a35cdeb035c83c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256974#issuecomment-1732528379
+X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/autofaiss/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Not only that, it prevebts `cmd/sojudb` from getting built, wich is necessary to initialize the db.
 
-diff --git a/pkgs/development/python-modules/autofaiss/default.nix b/pkgs/development/python-modules/autofaiss/default.nix
-index aad226fa7451..eddea783def8 100644
---- a/pkgs/development/python-modules/autofaiss/default.nix
-+++ b/pkgs/development/python-modules/autofaiss/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "autofaiss";
--  version = "2.15.5";
-+  version = "2.15.8";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "criteo";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-IcAlvFlCERnw1UQWPRpSWpscOuPx0wd1MXOfoXZhvCU=";
-+    hash = "sha256-vB906xbpEjNNzc8Dc8i3ENgl9lCPOgB9vs7QVRS7UcM=";
-   };
- 
-   nativeBuildInputs = [
+On 24 September 2023 09:48:25 CEST, malte-v ***@***.***> wrote:
+>@malte-v commented on this pull request.
+>
+>
+>
+>> @@ -18,13 +18,6 @@ buildGoModule rec {
+> 
+>   vendorHash = "sha256-iT/QMm6RM6kvw69Az+aLTtBuaCX7ELAiYlj5wXAtBd4=";
+> 
+>-  subPackages = [
+>-    "cmd/soju"
+>-    "cmd/sojuctl"
+>-    "contrib/migrate-db"
+>-    "contrib/znc-import"
+>-  ];
+>-
+>
+>is this superfluous?
+>
+>-- 
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/256974#pullrequestreview-1641016714
+>You are receiving this because you authored the thread.
+>
+>Message ID: ***@***.***>
