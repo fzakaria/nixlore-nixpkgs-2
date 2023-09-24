@@ -1,33 +1,27 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] inetutils: enable tests
-Date: Sun, 24 Sep 2023 11:23:33 +0000
-Message-ID: <257074.patch.6ae0492d7ca0@nixpkgs.nixlore.dev>
-In-Reply-To: <257074@nixpkgs.nixlore.dev>
-References: <257074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunarvim: init 1.3.0
+Date: Sun, 24 Sep 2023 11:23:42 +0000
+Message-ID: <257063.rc1335164621@nixpkgs.nixlore.dev>
+In-Reply-To: <257063.patch.266e0f99a483@nixpkgs.nixlore.dev>
+References: <257063@nixpkgs.nixlore.dev> <257063.patch.266e0f99a483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257074/commits/6ae0492d7ca023b52fbd8628d37cc1605f713e98
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257063#discussion_r1335164621
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/inetutils/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/lu/lunarvim/package.nix b/pkgs/by-name/lu/lunarvim/package.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +    ripgrep
+> +    lunar-python
+> +    tree-sitter
+> +  ] ++ (with nodePackages; [
+> +    neovim
+> +  ]);
+> +in
+> +stdenv.mkDerivation rec {
 
-diff --git a/pkgs/tools/networking/inetutils/default.nix b/pkgs/tools/networking/inetutils/default.nix
-index 468cdf2e04e8..e4eb2eeaac41 100644
---- a/pkgs/tools/networking/inetutils/default.nix
-+++ b/pkgs/tools/networking/inetutils/default.nix
-@@ -51,9 +51,7 @@ stdenv.mkDerivation rec {
-     "--disable-rexec"
-   ] ++ lib.optional stdenv.isDarwin  "--disable-servers";
- 
--  # Test fails with "UNIX socket name too long", probably because our
--  # $TMPDIR is too long.
--  doCheck = false;
-+  doCheck = true;
- 
-   installFlags = [ "SUIDMODE=" ];
- 
+Instead of using rec, I think it is preferred to do it via a function as is documented [here](https://nixos.org/manual/nixpkgs/stable/#mkderivation-recursive-attributes)
