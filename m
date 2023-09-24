@@ -1,30 +1,27 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tensorflow: 2.11.1 -> 2.13.0
-Date: Sun, 24 Sep 2023 21:35:49 +0000
-Message-ID: <255998.rc1335248833@nixpkgs.nixlore.dev>
-In-Reply-To: <255998.rc1332281620@nixpkgs.nixlore.dev>
-References: <255998@nixpkgs.nixlore.dev> <255998.rc1332281620@nixpkgs.nixlore.dev>
+Date: Sun, 24 Sep 2023 21:36:43 +0000
+Message-ID: <255998.rc1335248912@nixpkgs.nixlore.dev>
+In-Reply-To: <255998.rc1332986696@nixpkgs.nixlore.dev>
+References: <255998@nixpkgs.nixlore.dev> <255998.rc1332986696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255998#discussion_r1335248833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255998#discussion_r1335248912
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-> @@ -540,18 +573,19 @@ in buildPythonPackage {
->      hello = tf.constant("Hello, world!")
->      tf.print(hello)
->  
-> +    # need to move keras-based test to keras package
+> @@ -395,18 +418,30 @@ let
+> [...]
+>        x86_64-linux = if cudaSupport
+> -        then "sha256-lURiR0Ra4kynDXyfuONG+A7CpxnAsfKzIdFTExKzp1o="
+> -        else "sha256-lDvRgj+UlaneRGZOO9UVCb6uyxcbRJfUhABf/sgKPi0=";
+> -      aarch64-linux = "sha256-z2d45fqHz5HW+qkv3fR9hMg3sEwUzJfxF54vng85bHk=";
+> -      x86_64-darwin = "sha256-AAvuz8o6ZRkaSYMgaep74lDDQcxOupDCX4vRaK/jnCU=";
+> -      aarch64-darwin = "sha256-kexRSvfQqb92ZRuUqAO070RnUUBidAqghiA7Y8do9vc=";
+> +        then "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+> +        else "sha256-bMo7tUxeAYMFXcrgv3WDlvxaeiP0jWo0rn8yg78mXDU=";
 
-Yeah, here's an example we could use:
-```py
-x = tf.Variable(3.0)
-with tf.GradientTape() as tape:
-    y = x * x
-dy_dx = tape.gradient(y, x).numpy()
-assert dy_dx == 6.0
-```
-I'm not too picky on the specifics, but it'd be nice to replace the existing test as opposed to dropping it
+can we mark this thread resolved?
