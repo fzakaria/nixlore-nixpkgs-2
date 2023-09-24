@@ -1,33 +1,29 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] guile-lib: fix module installation in the output
-Date: Sun, 24 Sep 2023 04:50:50 +0000
-Message-ID: <256543.rc1335101231@nixpkgs.nixlore.dev>
-In-Reply-To: <256543.rc1335068682@nixpkgs.nixlore.dev>
-References: <256543@nixpkgs.nixlore.dev> <256543.rc1335068682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goodhosts: init at v1.1.1
+Date: Sun, 24 Sep 2023 05:27:07 +0000
+Message-ID: <256548.rc1335125633@nixpkgs.nixlore.dev>
+In-Reply-To: <256548.patch.d75c2dbb23b9@nixpkgs.nixlore.dev>
+References: <256548@nixpkgs.nixlore.dev> <256548.patch.d75c2dbb23b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256543#discussion_r1335101231
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256548#discussion_r1335125633
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/guile-modules/guile-lib/default.nix b/pkgs/development/guile-modules/guile-lib/default.nix
-> @@ -16,13 +17,20 @@ stdenv.mkDerivation rec {
-> [...]
->      texinfo
->    ];
->  
-> +  postPatch = ''
-> +    substituteInPlace configure.ac \
-> +      --replace 'SITEDIR="$datadir/guile-lib"' 'SITEDIR=$datadir/guile/site/$GUILE_EFFECTIVE_VERSION' \
-> +      --replace 'SITECCACHEDIR="$libdir/guile-lib/guile/$GUILE_EFFECTIVE_VERSION/site-ccache"' 'SITECCACHEDIR="$libdir/guile/$GUILE_EFFECTIVE_VERSION/site-ccache"'
-> +  '';
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -15341,6 +15341,12 @@
+>      githubId = 3958212;
+>      name = "Tom Sorlie";
+>    };
+> +  schinmai-akamai = {
+> +    email = "schinmai@akamai.com";
+> +    github = "schinmai-akamai";
+> +    gitubId = 70169773;
+> +    name = "Tarun Chinmai Sekar"
 
-> Any idea why only we(nixpkgs) need this change?
-
-guile-lib module is placed at `$out/share/guile-lib` which is not part of Guile's search path (`$out/share/guile/$GUILE_EFFECTIVE_VERSION/site`).
-
-> There's a --with-guile-site configure option that the gentoo and netbsd packages are using. can you try it instead of substituting?
-
-`--with-guile-site` makes it so the module is installed at Guile's store path instead of the package's own output path. Basically, not possible.
+Seems like you missed a semicolon here, maybe this will fix the `Check that maintainer list is sorted` step:
+```suggestion
+    name = "Tarun Chinmai Sekar";
+```
