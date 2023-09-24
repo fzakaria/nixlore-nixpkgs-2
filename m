@@ -1,27 +1,46 @@
-From: "rudolfvesely" <rudolfvesely@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serial-unit-testing: init at 0.2.4
-Date: Sun, 24 Sep 2023 17:54:12 +0000
-Message-ID: <257083.rc1335223474@nixpkgs.nixlore.dev>
-In-Reply-To: <257083.rc1335179345@nixpkgs.nixlore.dev>
-References: <257083@nixpkgs.nixlore.dev> <257083.rc1335179345@nixpkgs.nixlore.dev>
+Subject: retroarch: configuration being resetted to previous version when using "Close Content"
+Date: Sun, 24 Sep 2023 17:56:05 +0000
+Message-ID: <257114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257083#discussion_r1335223474
-X-GitHub-Login: rudolfvesely
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257114
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/serial-unit-testing/package.nix b/pkgs/by-name/se/serial-unit-testing/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "Automate testing of serial communication with any serial port device.";
-> +    homepage = "https://github.com/markatk/serial-unit-testing";
-> +    changelog = "https://github.com/markatk/serial-unit-testing/blob/v${version}/CHANGELOG.md";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ rudolfvesely ];
+### Describe the bug
+Probably introduced by #244861.
 
-Thank you for the review. I changed the message and added myself as a maintainer.
+Without the patch that set `handle_settings` to false, once you call "Close Content", RetroArch reloads the config from `~/.config/retroarch/retroarch.ini`, ignoring the `--appendconfig` flag. Closing RetroArch and opening again fixes the issue.
+
+This is definitely a bug upstream, but it used to work before #244861 because we would just hack the code.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Change RetroArch in some way, for example add or remove some cores
+2. Open RetroArch, load a game, press `F1` and select `Close Content`
+3. Look at "Load Core" or somewhere else, you can clearly see that the newly add/removed core will be missing
+
+### Expected behavior
+`Close Content` would use the same settings as a fresh newly opened RetroArch.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Found this issue while testing #256878, but pretty sure it is reproducible in `master`.
+
+### Notify maintainers
+@bjornfor.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/257114
