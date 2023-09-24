@@ -1,15 +1,19 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Soju: various refactors
-Date: Sun, 24 Sep 2023 11:26:05 +0000
-Message-ID: <256974.r1641039277@nixpkgs.nixlore.dev>
-In-Reply-To: <256974@nixpkgs.nixlore.dev>
-References: <256974@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gdal 3.7.2
+Date: Sun, 24 Sep 2023 11:26:49 +0000
+Message-ID: <256860.c1732549658@nixpkgs.nixlore.dev>
+In-Reply-To: <256860@nixpkgs.nixlore.dev>
+References: <256860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256974#pullrequestreview-1641039277
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256860#issuecomment-1732549658
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Ok, thanks. Can you try to build GDAL with `test_gdallocationinfo_py_3` disabled to check if there are more tests which will fail on your machine ?
+
+```
+$ nix-shell -p 'gdal.overrideAttrs (final: prev: { disabledTests = prev.disabledTests ++ [ "test_gdallocationinfo_py_3" ];  })' -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz
+```
