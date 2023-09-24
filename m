@@ -1,15 +1,29 @@
-From: "CajuM" <CajuM@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Waydroid module needs ashmem
-Date: Sun, 24 Sep 2023 17:36:39 +0000
-Message-ID: <250302.c1732627184@nixpkgs.nixlore.dev>
+Date: Sun, 24 Sep 2023 23:25:01 +0000
+Message-ID: <250302.c1732695929@nixpkgs.nixlore.dev>
 In-Reply-To: <250302@nixpkgs.nixlore.dev>
 References: <250302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250302#issuecomment-1732627184
-X-GitHub-Login: CajuM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250302#issuecomment-1732695929
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RossComputerGuy there seems to be something weird about nixos-apple-silicon's kernel. It does not parse `extraStructuredConfig`. But it does use `extraConfig` https://github.com/tpwrules/nixos-apple-silicon/blob/main/apple-silicon-support/packages/linux-asahi/default.nix#L41-L42. Concerning ASHMEM, I think we can remove the check and replace it with MEMFD_CREATE. That may be a bit paranoid because it's enabled by default on all NixOS kernels newer than v4.18
+```nix
+  boot.kernelPatches = [{
+    name = "waydroid";
+    patch = null;
+    extraConfig = ''
+      ANDROID_BINDER_IPC y
+      ANDROID_BINDERFS y
+      ANDROID_BINDER_DEVICES binder,hwbinder,vndbinder
+      CONFIG_ASHMEM y
+      CONFIG_ANDROID_BINDERFS y
+      CONFIG_ANDROID_BINDER_IPC y
+    '';
+  }];
+```
+I got it to not assert now.
