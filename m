@@ -1,20 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino-cli: 0.33.0 -> 0.34.2
-Date: Sun, 24 Sep 2023 12:41:00 +0000
-Message-ID: <257048.c1732562080@nixpkgs.nixlore.dev>
-In-Reply-To: <257048@nixpkgs.nixlore.dev>
-References: <257048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] pulseview: fix hang at startup, pin boost >= 1.80
+Date: Sun, 24 Sep 2023 12:42:16 +0000
+Message-ID: <256967.r1641046500@nixpkgs.nixlore.dev>
+In-Reply-To: <256967@nixpkgs.nixlore.dev>
+References: <256967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257048#issuecomment-1732562080
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256967#pullrequestreview-1641046500
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 257048` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- arduino-ci
-- arduino-cli
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
