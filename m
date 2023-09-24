@@ -1,40 +1,62 @@
-From: "CajuM" <CajuM@users.noreply.github.com>
+From: =?utf-8?q?Mihai-Drosi_C=C3=A2ju?= <cajum.bugs@yandex.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] treewide: remove `with lib;` and friends
-Date: Sun, 24 Sep 2023 14:02:15 +0000
-Message-ID: <257091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/waydroid: remove `with lib;` and friends
+Date: Sun, 24 Sep 2023 14:02:16 +0000
+Message-ID: <257091.patch.12a6540aaadc@nixpkgs.nixlore.dev>
+In-Reply-To: <257091@nixpkgs.nixlore.dev>
+References: <257091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257091/commits/12a6540aaadc30a99433c0237238a97c677ad47e
 X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Removes overuses of `with lib;` as per #208242.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257091
-base-commit: 46338210c41bbb92502517cccbb2223973a17a62
+ nixos/modules/virtualisation/waydroid.nix | 20 +++++++++-----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/waydroid.nix b/nixos/modules/virtualisation/waydroid.nix
+index 46e5f901015d..b0e85b685083 100644
+--- a/nixos/modules/virtualisation/waydroid.nix
++++ b/nixos/modules/virtualisation/waydroid.nix
+@@ -1,10 +1,8 @@
+ { config, lib, pkgs, ... }:
+ 
+-with lib;
+-
+ let
+-
+   cfg = config.virtualisation.waydroid;
++  kCfg = config.lib.kernelConfig;
+   kernelPackages = config.boot.kernelPackages;
+   waydroidGbinderConf = pkgs.writeText "waydroid.conf" ''
+     [Protocol]
+@@ -22,19 +20,19 @@ in
+ {
+ 
+   options.virtualisation.waydroid = {
+-    enable = mkEnableOption (lib.mdDoc "Waydroid");
++    enable = lib.mkEnableOption (lib.mdDoc "Waydroid");
+   };
+ 
+-  config = mkIf cfg.enable {
+-    assertions = singleton {
+-      assertion = versionAtLeast (getVersion config.boot.kernelPackages.kernel) "4.18";
++  config = lib.mkIf cfg.enable {
++    assertions = lib.singleton {
++      assertion = lib.versionAtLeast (lib.getVersion config.boot.kernelPackages.kernel) "4.18";
+       message = "Waydroid needs user namespace support to work properly";
+     };
+ 
+-    system.requiredKernelConfig = with config.lib.kernelConfig; [
+-      (isEnabled "ANDROID_BINDER_IPC")
+-      (isEnabled "ANDROID_BINDERFS")
+-      (isEnabled "ASHMEM") # FIXME Needs memfd support instead on Linux 5.18 and waydroid 1.2.1
++    system.requiredKernelConfig = [
++      (kCfg.isEnabled "ANDROID_BINDER_IPC")
++      (kCfg.isEnabled "ANDROID_BINDERFS")
++      (kCfg.isEnabled "ASHMEM") # FIXME Needs memfd support instead on Linux 5.18 and waydroid 1.2.1
+     ];
+ 
+     /* NOTE: we always enable this flag even if CONFIG_PSI_DEFAULT_DISABLED is not on
