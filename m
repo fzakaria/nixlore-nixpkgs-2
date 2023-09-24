@@ -1,62 +1,35 @@
-From: "Pavel Sobolev" <paveloom@riseup.net>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mold: use system libraries where possible
-Date: Sun, 24 Sep 2023 12:52:13 +0000
-Message-ID: <257084.patch.3fce3b9d135b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] stdenvAdapters.useMoldLinker: automatically add `allowedRequisites`
+Date: Sun, 24 Sep 2023 12:52:14 +0000
+Message-ID: <257084.patch.e64d24fff404@nixpkgs.nixlore.dev>
 In-Reply-To: <257084@nixpkgs.nixlore.dev>
 References: <257084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257084/commits/3fce3b9d135b7ccd7672ee077bfc07f5b32fb0fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257084/commits/e64d24fff4042d8ee1def320fee2eb1fd4253532
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Pavel Sobolev <paveloom@riseup.net>
 ---
- pkgs/development/tools/mold/default.nix | 5 +++++
- pkgs/top-level/all-packages.nix         | 1 +
- 2 files changed, 6 insertions(+)
+ pkgs/stdenv/adapters.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/mold/default.nix b/pkgs/development/tools/mold/default.nix
-index 6c236fabd3f7..2cbc016a2933 100644
---- a/pkgs/development/tools/mold/default.nix
-+++ b/pkgs/development/tools/mold/default.nix
-@@ -6,7 +6,9 @@
- , cmake
- , mimalloc
- , ninja
-+, tbb
- , zlib
-+, zstd
- 
- , buildPackages
- , hello
-@@ -34,13 +36,16 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
-+    tbb
-     zlib
-+    zstd
-   ] ++ lib.optionals (!stdenv.isDarwin) [
-     mimalloc
-   ];
- 
-   cmakeFlags = [
-     "-DMOLD_USE_SYSTEM_MIMALLOC:BOOL=ON"
-+    "-DMOLD_USE_SYSTEM_TBB:BOOL=ON"
-   ];
- 
-   env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.isDarwin [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b37015321bcd..76ff983a5ad4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19649,6 +19649,7 @@ with pkgs;
- 
-   mold = callPackage ../development/tools/mold {
-     stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.llvmPackages_13.stdenv else stdenv;
-+    tbb = tbb_2021_8;
-   };
- 
-   mold-wrapped = wrapBintoolsWith {
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+index 9b4ee16a003d..1024bf2ce4d8 100644
+--- a/pkgs/stdenv/adapters.nix
++++ b/pkgs/stdenv/adapters.nix
+@@ -201,7 +201,10 @@ rec {
+       inherit bintools;
+     };
+     allowedRequisites =
+-      lib.mapNullable (rs: rs ++ [ bintools pkgs.mold (lib.getLib pkgs.mimalloc) (lib.getLib pkgs.openssl) ]) (stdenv.allowedRequisites or null);
++      (lib.optional (stdenv.allowedRequisites or null != null) stdenv.allowedRequisites)
++        ++ [ bintools pkgs.mold ]
++        # need to `outputSpecified = false` to make getLib work
++        ++ (builtins.map (p: lib.getLib (p // { outputSpecified = false; })) pkgs.mold.buildInputs);
+       # gcc >12.1.0 supports '-fuse-ld=mold'
+       # the wrap ld above in bintools supports gcc <12.1.0 and shouldn't harm >12.1.0
+     # https://github.com/rui314/mold#how-to-use
