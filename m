@@ -1,19 +1,17 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [23.05] pulseview: fix hang at startup, pin boost >= 1.80
-Date: Sun, 24 Sep 2023 07:06:35 +0000
-Message-ID: <256967.c1732505887@nixpkgs.nixlore.dev>
+Date: Sun, 24 Sep 2023 07:06:42 +0000
+Message-ID: <256967.r1641012981@nixpkgs.nixlore.dev>
 In-Reply-To: <256967@nixpkgs.nixlore.dev>
 References: <256967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256967#issuecomment-1732505887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256967#pullrequestreview-1641012981
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 256967` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- pulseview
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
