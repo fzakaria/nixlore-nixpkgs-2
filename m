@@ -1,15 +1,43 @@
-From: "abhillman" <abhillman@users.noreply.github.com>
+From: "James Landrein" <github@j4m3s.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] Merge #254215: thunderbird*: 102.x -> 115.2.0
-Date: Sun, 24 Sep 2023 06:33:39 +0000
-Message-ID: <257026.patch.e5f018cf150e@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] chromium: 116.0.5845.179 -> 116.0.5845.187
+Date: Sun, 24 Sep 2023 06:33:40 +0000
+Message-ID: <257026.patch.efa605b2a9bd@nixpkgs.nixlore.dev>
 In-Reply-To: <257026@nixpkgs.nixlore.dev>
 References: <257026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257026/commits/e5f018cf150e29aac26c61dac0790ea023c46b24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257026/commits/efa605b2a9bd4019887d795a1caee44166af27e3
 X-GitHub-Login: abhillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e5f018cf150e29aac26c61dac0790ea023c46b24 is a merge and has no patch of its own.]
+https://chromereleases.googleblog.com/2023/09/stable-channel-update-for-desktop_11.html
+
+This update contains 1 security fix.
+
+CVEs:
+CVE-2023-4863
+
+(cherry picked from commit 0500ff76bcacb66b6c7525a45046f6c5169ce7d2)
+---
+ .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 6d6f20c3b39d..ab8b52c6cf17 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -41,9 +41,9 @@
+         version = "2023-06-09";
+       };
+     };
+-    sha256 = "09b0i48sr5ynlhpya4lwnhgp081q4lqd23cc5l59dsxzh5ivbycb";
+-    sha256bin64 = "1d49qcjh5mhfzqzjn4ilj23dpzd6nyl1pij5iv43dwxl8z2r3l3m";
+-    version = "116.0.5845.179";
++    sha256 = "152lyrw8k36gbmf4fmfny4ajqh0523y5d48yrshbgwn5klmbhaji";
++    sha256bin64 = "118sk39939d52srws2vgs1mfizpikswxh5ihd9x053vzn0aj8cfa";
++    version = "116.0.5845.187";
+   };
+   ungoogled-chromium = {
+     deps = {
