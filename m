@@ -1,42 +1,41 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "John Rinehart" <johnrichardrinehart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postman: add openssl dependency
-Date: Sun, 24 Sep 2023 19:00:18 +0000
-Message-ID: <257123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postman: add openssl dependency
+Date: Sun, 24 Sep 2023 19:00:19 +0000
+Message-ID: <257123.patch.d12ac2ce8033@nixpkgs.nixlore.dev>
+In-Reply-To: <257123@nixpkgs.nixlore.dev>
+References: <257123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257123/commits/d12ac2ce803379ede89213e6c4e1764c78dfcfbb
 X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds `openssl` to `postman` in light of #254325 .
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Could someone please test on `darwin`?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257123
-base-commit: bbfbf65de03a297862316bb96ab8212cc79f3345
+ pkgs/development/web/postman/linux.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/web/postman/linux.nix b/pkgs/development/web/postman/linux.nix
+index 6a242531edb8..d943a394629d 100644
+--- a/pkgs/development/web/postman/linux.nix
++++ b/pkgs/development/web/postman/linux.nix
+@@ -36,6 +36,11 @@
+ , libxkbcommon
+ , libdrm
+ , mesa
++# It's unknown which version of openssl that postman expects but it seems that
++# OpenSSL 3+ seems to work fine (cf.
++# https://github.com/NixOS/nixpkgs/issues/254325). If postman breaks apparently
++# around OpenSSL stuff then try changing this dependency version.
++, openssl
+ , xorg
+ , pname
+ , version
+@@ -149,5 +154,6 @@ stdenv.mkDerivation rec {
+       patchelf --set-rpath "${lib.makeLibraryPath buildInputs}:$ORIGIN" $file
+     done
+     popd
++    wrapProgram $out/bin/postman --set PATH ${lib.makeBinPath [ openssl ]}
+   '';
+ }
