@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplex-chat-desktop: init at 5.3.1
-Date: Sun, 24 Sep 2023 22:51:18 +0000
-Message-ID: <256615.c1732688725@nixpkgs.nixlore.dev>
-In-Reply-To: <256615@nixpkgs.nixlore.dev>
-References: <256615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] websocat: 1.11.0 -> 1.12.0
+Date: Sun, 24 Sep 2023 23:18:19 +0000
+Message-ID: <256976.r1641136137@nixpkgs.nixlore.dev>
+In-Reply-To: <256976@nixpkgs.nixlore.dev>
+References: <256976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256615#issuecomment-1732688725
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256976#pullrequestreview-1641136137
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could this be built from source instead? :)
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
