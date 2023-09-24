@@ -1,65 +1,140 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] NetBox 3.6
-Date: Sun, 24 Sep 2023 08:41:49 +0000
-Message-ID: <257047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] netbox_3_5: introduce alias
+Date: Sun, 24 Sep 2023 08:41:50 +0000
+Message-ID: <257047.patch.6c7e76842003@nixpkgs.nixlore.dev>
+In-Reply-To: <257047@nixpkgs.nixlore.dev>
+References: <257047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257047/commits/6c7e768420039f5757c6ef4999f267ec18492c90
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+clears up ambiguity
+use that alias in tests
 
-Based on #252854
-
-Introduces NetBox 3.6.2, marks NetBox 3.5.9 as EOL, removes NetBox 3.3.*
-
-One thing that's different from #252854 is that the `netbox` attribute points to the latest version. This shouldn't have any bad consequence, since I've replaced any `netbox` usage in the NixOS modules & NixOS tests by `netbox_3_6`.
-
-NetBox release notes:
-
-- https://github.com/netbox-community/netbox/releases/tag/v3.6.0 (with breaking changes)
-- https://github.com/netbox-community/netbox/releases/tag/v3.6.1
-- https://github.com/netbox-community/netbox/releases/tag/v3.6.2
-- https://github.com/netbox-community/netbox/releases/tag/v3.6.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @n0emis & @RaitoBezarius
-
+Co-authored-by: Raito Bezarius <masterancpp@gmail.com>
 ---
+ nixos/modules/services/web-apps/netbox.nix |  4 ++--
+ nixos/tests/all-tests.nix                  |  2 +-
+ nixos/tests/web-apps/netbox-upgrade.nix    |  7 ++++---
+ pkgs/servers/web-apps/netbox/default.nix   | 11 +++++++----
+ pkgs/top-level/all-packages.nix            |  2 +-
+ 5 files changed, 15 insertions(+), 11 deletions(-)
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package blacklisted:
-
-- nixos-install-tools
-
-  1 package built:
-
-- netbox (netbox_3_6)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/257047
-base-commit: d76e8633bfe92a60e59aa1b4074c65f0bee436a9
+diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
+index 6d89ffc2a7b7..067e58854388 100644
+--- a/nixos/modules/services/web-apps/netbox.nix
++++ b/nixos/modules/services/web-apps/netbox.nix
+@@ -74,9 +74,9 @@ in {
+ 
+     package = lib.mkOption {
+       type = lib.types.package;
+-      default = if lib.versionAtLeast config.system.stateVersion "23.05" then pkgs.netbox else pkgs.netbox_3_3;
++      default = if lib.versionAtLeast config.system.stateVersion "23.05" then pkgs.netbox_3_5 else pkgs.netbox_3_3;
+       defaultText = lib.literalExpression ''
+-        if versionAtLeast config.system.stateVersion "23.05" then pkgs.netbox else pkgs.netbox_3_3;
++        if versionAtLeast config.system.stateVersion "23.05" then pkgs.netbox_3_5 else pkgs.netbox_3_3;
+       '';
+       description = lib.mdDoc ''
+         NetBox package to use.
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index a9bac3346b90..8880f42f66e6 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -529,7 +529,7 @@ in {
+   netdata = handleTest ./netdata.nix {};
+   networking.networkd = handleTest ./networking.nix { networkd = true; };
+   networking.scripted = handleTest ./networking.nix { networkd = false; };
+-  netbox = handleTest ./web-apps/netbox.nix { inherit (pkgs) netbox; };
++  netbox_3_5 = handleTest ./web-apps/netbox.nix { netbox = pkgs.netbox_3_5; };
+   netbox_3_3 = handleTest ./web-apps/netbox.nix { netbox = pkgs.netbox_3_3; };
+   netbox-upgrade = handleTest ./web-apps/netbox-upgrade.nix {};
+   # TODO: put in networking.nix after the test becomes more complete
+diff --git a/nixos/tests/web-apps/netbox-upgrade.nix b/nixos/tests/web-apps/netbox-upgrade.nix
+index 602cf8d889d4..6b61d14d32ca 100644
+--- a/nixos/tests/web-apps/netbox-upgrade.nix
++++ b/nixos/tests/web-apps/netbox-upgrade.nix
+@@ -1,10 +1,11 @@
+ import ../make-test-python.nix ({ lib, pkgs, ... }: let
+   oldNetbox = pkgs.netbox_3_3;
++  newNetbox = pkgs.netbox_3_5;
+ in {
+   name = "netbox-upgrade";
+ 
+   meta = with lib.maintainers; {
+-    maintainers = [ minijackson ];
++    maintainers = [ minijackson raitobezarius ];
+   };
+ 
+   nodes.machine = { config, ... }: {
+@@ -32,7 +33,7 @@ in {
+ 
+     networking.firewall.allowedTCPPorts = [ 80 ];
+ 
+-    specialisation.upgrade.configuration.services.netbox.package = lib.mkForce pkgs.netbox;
++    specialisation.upgrade.configuration.services.netbox.package = lib.mkForce newNetbox;
+   };
+ 
+   testScript = { nodes, ... }:
+@@ -43,7 +44,7 @@ in {
+         (lib.concatStringsSep ".")
+       ];
+       oldApiVersion = apiVersion oldNetbox.version;
+-      newApiVersion = apiVersion pkgs.netbox.version;
++      newApiVersion = apiVersion newNetbox.version;
+     in
+     ''
+       start_all()
+diff --git a/pkgs/servers/web-apps/netbox/default.nix b/pkgs/servers/web-apps/netbox/default.nix
+index 433b974eb411..57f3dc3c9fa6 100644
+--- a/pkgs/servers/web-apps/netbox/default.nix
++++ b/pkgs/servers/web-apps/netbox/default.nix
+@@ -2,7 +2,9 @@
+ let
+   generic = import ./generic.nix;
+ in
+-{
++lib.fix (self: {
++  netbox = self.netbox_3_5;
++
+   netbox_3_3 = callPackage generic {
+     version = "3.3.10";
+     hash = "sha256-MeOfTU5IxNDoUh7FyvwAQNRC/CE0R6p40WnlF+3RuxA=";
+@@ -25,7 +27,7 @@ in
+     eol = true;
+   };
+ 
+-  netbox = callPackage generic {
++  netbox_3_5 = callPackage generic {
+     version = "3.5.9";
+     hash = "sha256-CJbcuCyTuihDXrObSGyJi2XF+zgWAwcJzjxtkX8pmKs=";
+     extraPatches = [
+@@ -33,9 +35,10 @@ in
+       ./config.patch
+     ];
+     tests = {
+-      inherit (nixosTests) netbox netbox-upgrade;
++      netbox = nixosTests.netbox_3_5;
++      inherit (nixosTests) netbox-upgrade;
+     };
+ 
+     maintainers = with lib.maintainers; [ minijackson n0emis raitobezarius ];
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7e08ae8d19e2..60d8fc83258e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11073,7 +11073,7 @@ with pkgs;
+   netbootxyz-efi = callPackage ../tools/misc/netbootxyz-efi { };
+ 
+   inherit (callPackage ../servers/web-apps/netbox { })
+-    netbox_3_3 netbox;
++    netbox netbox_3_3 netbox_3_5;
+ 
+   netbox2netshot = callPackage ../tools/admin/netbox2netshot { };
+ 
