@@ -1,120 +1,21 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] retroarch: 1.15.0 -> 1.16.0
-Date: Sun, 24 Sep 2023 16:57:55 +0000
-Message-ID: <256878.c1732619722@nixpkgs.nixlore.dev>
-In-Reply-To: <256878@nixpkgs.nixlore.dev>
-References: <256878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Soju: various refactors
+Date: Sun, 24 Sep 2023 16:59:15 +0000
+Message-ID: <256974.c1732620009@nixpkgs.nixlore.dev>
+In-Reply-To: <256974@nixpkgs.nixlore.dev>
+References: <256974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256878#issuecomment-1732619722
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256974#issuecomment-1732620009
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 256878` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> May I ask why? 
 
-  102 packages built:
+Because we don't need to build targets other than executables that will actually be actually used by the end user. Some packages may include cmds for testing, the notable example is [werf](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/networking/cluster/werf/default.nix#L26) which has [one](https://github.com/werf/werf/tree/main/cmd/buildah-test) one for checking buildah compatibility. We only need to look for and build all possible targets in the check phase so that we can run all possible tests if they exist.
 
-- kodiPackages.libretro-2048
-- kodiPackages.libretro-fuse
-- kodiPackages.libretro-genplus
-- kodiPackages.libretro-mgba
-- kodiPackages.libretro-nestopia
-- kodiPackages.libretro-snes9x
-- libretro-core-info
-- libretro.atari800
-- libretro.beetle-gba
-- libretro.beetle-lynx
-- libretro.beetle-ngp
-- libretro.beetle-pce-fast
-- libretro.beetle-pcfx
-- libretro.beetle-psx
-- libretro.beetle-psx-hw
-- libretro.beetle-saturn
-- libretro.beetle-snes
-- libretro.beetle-supafaust
-- libretro.beetle-supergrafx
-- libretro.beetle-vb
-- libretro.beetle-wswan
-- libretro.blastem
-- libretro.bluemsx
-- libretro.bsnes
-- libretro.bsnes-hd
-- libretro.bsnes-mercury
-- libretro.bsnes-mercury-balanced
-- libretro.bsnes-mercury-performance
-- libretro.citra
-- libretro.desmume
-- libretro.desmume2015
-- libretro.dolphin
-- libretro.dosbox
-- libretro.dosbox-pure
-- libretro.eightyone
-- libretro.fbalpha2012
-- libretro.fbneo
-- libretro.fceumm
-- libretro.flycast
-- libretro.fmsx
-- libretro.freeintv
-- libretro.fuse
-- libretro.gambatte
-- libretro.genesis-plus-gx
-- libretro.gpsp
-- libretro.gw
-- libretro.handy
-- libretro.hatari
-- libretro.mame2000
-- libretro.mame2003
-- libretro.mame2003-plus
-- libretro.mame2010
-- libretro.mame2015
-- libretro.mame2016
-- libretro.melonds
-- libretro.mesen
-- libretro.mesen-s
-- libretro.meteor
-- libretro.mgba
-- libretro.mupen64plus
-- libretro.neocd
-- libretro.nestopia
-- libretro.np2kai
-- libretro.nxengine
-- libretro.o2em
-- libretro.opera
-- libretro.parallel-n64
-- libretro.pcsx-rearmed
-- libretro.pcsx2
-- libretro.picodrive
-- libretro.play
-- libretro.ppsspp
-- libretro.prboom
-- libretro.prosystem
-- libretro.puae
-- libretro.quicknes
-- libretro.same_cdi
-- libretro.sameboy
-- libretro.scummvm
-- libretro.smsplus-gx
-- libretro.snes9x
-- libretro.snes9x2002
-- libretro.snes9x2005
-- libretro.snes9x2005-plus
-- libretro.snes9x2010
-- libretro.stella
-- libretro.stella2014
-- libretro.swanstation
-- libretro.tgbdual
-- libretro.thepowdertoy
-- libretro.tic80
-- libretro.twenty-fortyeight
-- libretro.vba-m
-- libretro.vba-next
-- libretro.vecx
-- libretro.virtualjaguar
-- libretro.yabause
-- retroarch
-- retroarch-assets
-- retroarch-joypad-autoconfig
-- retroarchBare
-- retroarchFull
+> When soju upstream adds some new command in a future release, we will miss that too.
+
+This assumption goes both ways: what if an executable that will only be useful for development purposes will pop up in the new version? Updating or approving the update is done in good faith by the maintainer, this includes checking the changelog and looking up diffs to prevent this from happening.
