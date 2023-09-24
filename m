@@ -1,15 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bind: use composable service config options
-Date: Sun, 24 Sep 2023 10:35:48 +0000
-Message-ID: <252368.c1732541404@nixpkgs.nixlore.dev>
-In-Reply-To: <252368@nixpkgs.nixlore.dev>
-References: <252368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libsForQt5.mauiPackages: 3.0.0 -> 3.0.1
+Date: Sun, 24 Sep 2023 19:35:48 +0000
+Message-ID: <252528.c1732651910@nixpkgs.nixlore.dev>
+In-Reply-To: <252528@nixpkgs.nixlore.dev>
+References: <252528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252368#issuecomment-1732541404
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252528#issuecomment-1732651910
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I dont have any objections, but this module seems unmaintained.
+@wegank How did you generate the update? I wonder why https://github.com/NixOS/nixpkgs/pull/255572 has a bigger diff but I guess some projects were only removed after you made this PR.
