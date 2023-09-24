@@ -1,17 +1,19 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] slack: 4.29.149 -> 4.34.120 (linux), 4.29.149 -> 4.34.119 (darwin)
-Date: Sun, 24 Sep 2023 22:12:18 +0000
-Message-ID: <257149.r1641127882@nixpkgs.nixlore.dev>
-In-Reply-To: <257149@nixpkgs.nixlore.dev>
-References: <257149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wallust: 2.6.1 -> 2.7.1
+Date: Sun, 24 Sep 2023 22:25:52 +0000
+Message-ID: <257141.c1732684101@nixpkgs.nixlore.dev>
+In-Reply-To: <257141@nixpkgs.nixlore.dev>
+References: <257141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257149#pullrequestreview-1641127882
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257141#issuecomment-1732684101
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 257141` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: delroth <delroth@users.noreply.github.com>
+  1 package built:
+
+- wallust
