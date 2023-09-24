@@ -1,132 +1,86 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] notion: refactor
-Date: Sun, 24 Sep 2023 03:28:23 +0000
-Message-ID: <257009.patch.d5b1a555b538@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/18] pekwm: rewrite
+Date: Sun, 24 Sep 2023 03:28:24 +0000
+Message-ID: <257009.patch.698a9aad2f94@nixpkgs.nixlore.dev>
 In-Reply-To: <257009@nixpkgs.nixlore.dev>
 References: <257009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257009/commits/d5b1a555b5385e839bf570502e4d43149c9d84ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257009/commits/698a9aad2f944e3b2a41f746140e9bd27ad8da15
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- finalAttrs
 - strictDeps
 - split output
 - meta.mainProgram
 ---
- .../window-managers/notion/default.nix        | 80 ++++++++++++++-----
- 1 file changed, 61 insertions(+), 19 deletions(-)
+ .../window-managers/pekwm/default.nix         | 25 +++++++++++--------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/notion/default.nix b/pkgs/applications/window-managers/notion/default.nix
-index d4ae41134ebc..9ee84b130bf4 100644
---- a/pkgs/applications/window-managers/notion/default.nix
-+++ b/pkgs/applications/window-managers/notion/default.nix
-@@ -1,19 +1,33 @@
--{ lib, stdenv, fetchFromGitHub, pkg-config
--, lua, gettext, which, groff, xmessage, xterm
--, readline, fontconfig, libX11, libXext, libSM
--, libXinerama, libXrandr, libXft
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fontconfig
-+, gettext
-+, groff
-+, libSM
-+, libX11
-+, libXext
-+, libXft
-+, libXinerama
-+, libXrandr
-+, lua
- , makeWrapper
-+, pkg-config
-+, readline
-+, which
-+, xmessage
-+, xterm
+diff --git a/pkgs/applications/window-managers/pekwm/default.nix b/pkgs/applications/window-managers/pekwm/default.nix
+index dcd2bb27a71d..b6baed455925 100644
+--- a/pkgs/applications/window-managers/pekwm/default.nix
++++ b/pkgs/applications/window-managers/pekwm/default.nix
+@@ -2,10 +2,8 @@
+ , stdenv
+ , fetchFromGitHub
+ , awk
+-, grep
+-, sed
+-, runtimeShell
+ , cmake
++, grep
+ , libXext
+ , libXft
+ , libXinerama
+@@ -14,6 +12,8 @@
+ , libjpeg
+ , libpng
+ , pkg-config
++, runtimeShell
++, sed
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "notion";
-   version = "4.0.2";
+ stdenv.mkDerivation (finalAttrs: {
+@@ -32,13 +32,6 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+   ];
  
-   src = fetchFromGitHub {
-     owner = "raboof";
--    repo = pname;
--    rev = version;
--    sha256 = "14swd0yqci8lxn259fkd9w92bgyf4rmjwgvgyqp78wlfix6ai4mv";
-+    repo = "notion";
-+    rev = finalAttrs.version;
-+    hash = "sha256-u5KoTI+OcnQu9m8/Lmsmzr8lEk9tulSE7RRFhj1oXJM=";
-   };
+-  cmakeFlags = [
+-    "-DAWK=${awk}/bin/awk"
+-    "-DGREP=${grep}/bin/grep"
+-    "-DSED=${sed}/bin/sed"
+-    "-DSH=${runtimeShell}"
+-  ];
+-
+   buildInputs = [
+     libXext
+     libXft
+@@ -49,6 +42,17 @@ stdenv.mkDerivation (finalAttrs: {
+     libpng
+   ];
  
-   # error: 'PATH_MAX' undeclared
-@@ -21,24 +35,52 @@ stdenv.mkDerivation rec {
-     sed 1i'#include <linux/limits.h>' -i mod_notionflux/notionflux/notionflux.c
-   '';
- 
--  nativeBuildInputs = [ pkg-config makeWrapper groff ];
--  buildInputs = [ lua gettext which readline fontconfig libX11 libXext libSM
--                  libXinerama libXrandr libXft ];
-+  nativeBuildInputs = [
-+    gettext
-+    groff
-+    lua
-+    makeWrapper
-+    pkg-config
-+    which
-+  ];
- 
--  buildFlags = [ "LUA_DIR=${lua}" "X11_PREFIX=/no-such-path" ];
-+  buildInputs = [
-+    fontconfig
-+    libSM
-+    libX11
-+    libXext
-+    libXft
-+    libXinerama
-+    libXrandr
-+    lua
-+    readline
-+  ];
- 
--  makeFlags = [ "NOTION_RELEASE=${version}" "PREFIX=\${out}" ];
 +  outputs = [ "out" "man" ];
 +
 +  strictDeps = true;
 +
-+  buildFlags = [
-+    "LUA_DIR=${lua}"
-+    "X11_PREFIX=/no-such-path"
++  cmakeFlags = [
++    "-DAWK=${lib.getBin awk}/bin/awk"
++    "-DGREP=${lib.getBin grep}/bin/grep"
++    "-DSED=${lib.getBin sed}/bin/sed"
++    "-DSH=${runtimeShell}"
 +  ];
 +
-+  makeFlags = [
-+    "NOTION_RELEASE=${finalAttrs.version}"
-+    "PREFIX=${placeholder "out"}"
-+  ];
- 
-   postInstall = ''
-     wrapProgram $out/bin/notion \
--      --prefix PATH ":" "${xmessage}/bin:${xterm}/bin" \
-+      --prefix PATH ":" "${lib.makeBinPath [ xmessage xterm ]}" \
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Tiling tabbed window manager";
-     homepage = "https://notionwm.net";
--    license   = licenses.lgpl21;
--    maintainers = with maintainers; [ jfb AndersonTorres raboof ];
--    platforms = platforms.linux;
-+    license = lib.licenses.lgpl21;
-+    mainProgram = "notion";
-+    maintainers = with lib.maintainers; [ jfb AndersonTorres raboof ];
-+    platforms = lib.platforms.linux;
+   meta = {
+     homepage = "https://www.pekwm.se/";
+     description = "A lightweight window manager";
+@@ -67,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     changelog = "https://raw.githubusercontent.com/pekwm/pekwm/release-${finalAttrs.version}/NEWS.md";
+     license = lib.licenses.gpl2Plus;
++    mainProgram = "pekwm";
+     maintainers = [ lib.maintainers.AndersonTorres ];
+     platforms = lib.platforms.linux;
    };
--}
-+})
