@@ -1,42 +1,35 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slack: Updatescript allow independent updates between linux and macos
-Date: Sun, 24 Sep 2023 22:09:40 +0000
-Message-ID: <257148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slack: Updatescript allow independent updates between linux and macos
+Date: Sun, 24 Sep 2023 22:09:41 +0000
+Message-ID: <257148.patch.599abc266c31@nixpkgs.nixlore.dev>
+In-Reply-To: <257148@nixpkgs.nixlore.dev>
+References: <257148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257148/commits/599abc266c31b3d912e3b96254bce38651f27636
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Depending on content of release e.g. security-updates we cannot wait for versions to be in sync and get not auto-update noticiations/PRs.
-
-// cc @delroth
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257148
-base-commit: aa4692f666842c118e15acc5626c5a175015dd95
+ .../networking/instant-messengers/slack/update.sh           | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/slack/update.sh b/pkgs/applications/networking/instant-messengers/slack/update.sh
+index 688fe579f877..2981a26a8e3e 100755
+--- a/pkgs/applications/networking/instant-messengers/slack/update.sh
++++ b/pkgs/applications/networking/instant-messengers/slack/update.sh
+@@ -6,12 +6,6 @@ set -eou pipefail
+ latest_linux_version=$(curl -L --silent https://slack.com/downloads/linux | sed -n 's/.*Version \([0-9\.]\+\).*/\1/p')
+ latest_mac_version=$(curl -L --silent https://slack.com/downloads/mac | sed -n 's/.*Version \([0-9\.]\+\).*/\1/p')
+ 
+-# Double check that the latest mac and linux versions are in sync.
+-if [[ "$latest_linux_version" != "$latest_mac_version" ]]; then
+-  echo "the latest linux ($latest_linux_version) and mac ($latest_mac_version) versions are not the same"
+-  exit 1
+-fi
+-
+ nixpkgs="$(git rev-parse --show-toplevel)"
+ slack_nix="$nixpkgs/pkgs/applications/networking/instant-messengers/slack/default.nix"
+ nixpkgs_linux_version=$(cat "$slack_nix" | sed -n 's/.*x86_64-linux-version = \"\([0-9\.]\+\)\";.*/\1/p')
