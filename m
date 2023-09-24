@@ -1,35 +1,48 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] firefox-esr: use nss_esr as intended
-Date: Sun, 24 Sep 2023 06:33:56 +0000
-Message-ID: <257026.patch.f81059c16b16@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] ungoogled-chromium: 116.0.5845.179-1 -> 116.0.5845.187-1
+Date: Sun, 24 Sep 2023 06:33:57 +0000
+Message-ID: <257026.patch.567e6f778c1e@nixpkgs.nixlore.dev>
 In-Reply-To: <257026@nixpkgs.nixlore.dev>
 References: <257026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257026/commits/f81059c16b16d9826ef7fd0ecc23bf3d0888f859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257026/commits/567e6f778c1e541b22ebf124929003b8016a5947
 X-GitHub-Login: abhillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Firefox 115 is meant against nss 3.90, as you can see e.g. in
-https://hg.mozilla.org/releases/mozilla-release/file/FIREFOX_115_0_3_RELEASE/security/nss/TAG-INFO
+https://chromereleases.googleblog.com/2023/09/stable-channel-update-for-desktop_11.html
 
-(cherry picked from commit 82527892e46a17cff16c5842e2354a7f5b8d0025)
+This update contains 1 security fix.
+
+CVEs:
+CVE-2023-4863
+
+(cherry picked from commit 03ceed74d4370801ea1832ac297f1b1220fdf855)
 ---
- pkgs/applications/networking/browsers/firefox/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/browsers/chromium/upstream-info.nix     | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 62f525a76959..5eb882651380 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -457,7 +457,7 @@ buildStdenv.mkDerivation ({
-   # icu73 changed how it follows symlinks which breaks in the firefox sandbox
-   # https://bugzilla.mozilla.org/show_bug.cgi?id=1839287
-   ++ [ (if (lib.versionAtLeast version "115") then icu else icu72) ]
--  ++ [ (if (lib.versionAtLeast version "103") then nss_latest else nss_esr) ]
-+  ++ [ (if (lib.versionAtLeast version "116") then nss_latest else nss_esr/*3.90*/) ]
-   ++ lib.optional  alsaSupport alsa-lib
-   ++ lib.optional  jackSupport libjack2
-   ++ lib.optional  pulseaudioSupport libpulseaudio # only headers are needed
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index ab8b52c6cf17..41356b991757 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -54,12 +54,12 @@
+         version = "2023-06-09";
+       };
+       ungoogled-patches = {
+-        rev = "116.0.5845.179-1";
+-        sha256 = "0if5717w6211fbhqzgfrigy5q6yag7lj6ycdjpn1b5d0ryc97rnr";
++        rev = "116.0.5845.187-1";
++        sha256 = "0br5lms6mxg2mg8ix5mkb79bg6wk5f2hn0xy1xc7gk9h3rl58is1";
+       };
+     };
+-    sha256 = "09b0i48sr5ynlhpya4lwnhgp081q4lqd23cc5l59dsxzh5ivbycb";
+-    sha256bin64 = "1d49qcjh5mhfzqzjn4ilj23dpzd6nyl1pij5iv43dwxl8z2r3l3m";
+-    version = "116.0.5845.179";
++    sha256 = "152lyrw8k36gbmf4fmfny4ajqh0523y5d48yrshbgwn5klmbhaji";
++    sha256bin64 = "118sk39939d52srws2vgs1mfizpikswxh5ihd9x053vzn0aj8cfa";
++    version = "116.0.5845.187";
+   };
+ }
