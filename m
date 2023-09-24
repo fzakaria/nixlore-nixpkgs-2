@@ -1,40 +1,47 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ledger-live-desktop: 2.66.0 -> 2.69.0
-Date: Sun, 24 Sep 2023 21:57:09 +0000
-Message-ID: <257146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ledger-live-desktop: 2.66.0 -> 2.69.0
+Date: Sun, 24 Sep 2023 21:57:10 +0000
+Message-ID: <257146.patch.893851c2c859@nixpkgs.nixlore.dev>
+In-Reply-To: <257146@nixpkgs.nixlore.dev>
+References: <257146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257146/commits/893851c2c859d32b3a24177981105e0366bf9151
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-~~Added support for running as a native wayland app through `NIXOS_OZONE_WL`.~~ Just crashes on startup.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257146
-base-commit: c1aa47d1a11b34f6f9017a83f463707e7533c2fb
+ .../blockchains/ledger-live-desktop/default.nix             | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/ledger-live-desktop/default.nix b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
+index 6587932d3645..fffa95566bf4 100644
+--- a/pkgs/applications/blockchains/ledger-live-desktop/default.nix
++++ b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
+@@ -2,14 +2,13 @@
+ 
+ let
+   pname = "ledger-live-desktop";
+-  version = "2.66.0";
++  version = "2.69.0";
+ 
+   src = fetchurl {
+     url = "https://download.live.ledger.com/${pname}-${version}-linux-x86_64.AppImage";
+-    hash = "sha256-Du2bvtlNjxtkJ31RCKZmGtWxOEIjohbmEC5o3VvFGlY=";
++    hash = "sha256-9eELWlOzUd3xwAoob5XCj16JihOt6SHZe0Ybxb9dtQI=";
+   };
+ 
+-
+   appimageContents = appimageTools.extractType2 {
+     inherit pname version src;
+   };
+@@ -23,6 +22,7 @@ appimageTools.wrapType2 rec {
+     install -m 444 -D ${appimageContents}/ledger-live-desktop.png $out/share/icons/hicolor/1024x1024/apps/ledger-live-desktop.png
+     ${imagemagick}/bin/convert ${appimageContents}/ledger-live-desktop.png -resize 512x512 ledger-live-desktop_512.png
+     install -m 444 -D ledger-live-desktop_512.png $out/share/icons/hicolor/512x512/apps/ledger-live-desktop.png
++
+     substituteInPlace $out/share/applications/ledger-live-desktop.desktop \
+       --replace 'Exec=AppRun' 'Exec=${pname}'
+   '';
