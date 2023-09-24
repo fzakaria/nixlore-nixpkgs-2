@@ -1,24 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/users-groups: add recursiveCreateHome
-Date: Sun, 24 Sep 2023 11:01:10 +0000
-Message-ID: <256989.rc1335162254@nixpkgs.nixlore.dev>
-In-Reply-To: <256989.rc1335092073@nixpkgs.nixlore.dev>
-References: <256989@nixpkgs.nixlore.dev> <256989.rc1335092073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: use finalAttrs
+Date: Sun, 24 Sep 2023 11:03:34 +0000
+Message-ID: <257046.merged.1695553414@nixpkgs.nixlore.dev>
+In-Reply-To: <257046@nixpkgs.nixlore.dev>
+References: <257046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256989#discussion_r1335162254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257046
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/update-users-groups.pl b/nixos/modules/config/update-users-groups.pl
-> @@ -235,7 +235,11 @@ sub parseUser {
->      # Ensure home directory incl. ownership and permissions.
->      if ($u->{createHome} and !$is_dry) {
->          make_path($u->{home}, { mode => oct($u->{homeMode}) }) if ! -e $u->{home};
-> -        chown $u->{uid}, $u->{gid}, $u->{home};
-> +        if ($u->{recursiveCreateHome}) {
-> +            chown -r $u->{uid}, $u->{gid}, $u->{home};
-
-I think the activation script already relies heavily on coreutils.
+Merged into master as 9f69adde0dcd1c707c7cfc1ff326ae5c058bbe68.
