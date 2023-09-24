@@ -1,15 +1,31 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Update vim plugins
-Date: Sun, 24 Sep 2023 19:37:23 +0000
-Message-ID: <257125.c1732652228@nixpkgs.nixlore.dev>
-In-Reply-To: <257125@nixpkgs.nixlore.dev>
-References: <257125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunarvim: init 1.3.0
+Date: Sun, 24 Sep 2023 19:41:14 +0000
+Message-ID: <257063.rc1335235638@nixpkgs.nixlore.dev>
+In-Reply-To: <257063.patch.266e0f99a483@nixpkgs.nixlore.dev>
+References: <257063@nixpkgs.nixlore.dev> <257063.patch.266e0f99a483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257125#issuecomment-1732652228
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257063#discussion_r1335235638
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For vim-pony, maybe we can move the original plugin to `overrides.nix` instead like [bitbake.vim](https://github.com/NixOS/nixpkgs/blob/e35dcc04a3853da485a396bdd332217d0ac9054f/pkgs/applications/editors/vim/plugins/overrides.nix#L155)
+> diff --git a/pkgs/by-name/lu/lunarvim/package.nix b/pkgs/by-name/lu/lunarvim/package.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +    git
+> +    neovim
+> +    ripgrep
+> +    lunar-python
+> +    tree-sitter
+> +  ] ++ (with nodePackages; [
+> +    neovim
+> +  ]);
+
+```suggestion
+    tree-sitter
+    nodePackages.neovim
+  ];
+```
