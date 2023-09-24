@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/tsm-client: migrate to freeform settings (RFC42)
-Date: Sat, 23 Sep 2023 15:18:14 +0000
-Message-ID: <253428.c1732340567@nixpkgs.nixlore.dev>
-In-Reply-To: <253428@nixpkgs.nixlore.dev>
-References: <253428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Create boot.loader.systemd-boot.rebootForBitlocker option
+Date: Sun, 24 Sep 2023 08:34:22 +0000
+Message-ID: <253260.r1641022357@nixpkgs.nixlore.dev>
+In-Reply-To: <253260@nixpkgs.nixlore.dev>
+References: <253260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253428#issuecomment-1732340567
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253260#pullrequestreview-1641022357
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1114
+Don't have a setup to test right now, but code looks reasonable
+
+Reviewed-by: kloenk <kloenk@users.noreply.github.com>
