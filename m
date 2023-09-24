@@ -1,36 +1,15 @@
-From: "name_snrl" <Demogorgon-74@ya.ru>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim: pass wrapper args only once
-Date: Sun, 24 Sep 2023 21:10:51 +0000
-Message-ID: <257136.patch.6c98ba9fe4a3@nixpkgs.nixlore.dev>
-In-Reply-To: <257136@nixpkgs.nixlore.dev>
-References: <257136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Enchant 2.6.0
+Date: Sun, 24 Sep 2023 21:11:00 +0000
+Message-ID: <257127.c1732670242@nixpkgs.nixlore.dev>
+In-Reply-To: <257127@nixpkgs.nixlore.dev>
+References: <257127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257136/commits/6c98ba9fe4a3053100051c8673b0eb44b84eb239
-X-GitHub-Login: name-snrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257127#issuecomment-1732670242
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/neovim/wrapper.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
-index 2352cdb82a44..0fbb54df01ac 100644
---- a/pkgs/applications/editors/neovim/wrapper.nix
-+++ b/pkgs/applications/editors/neovim/wrapper.nix
-@@ -39,11 +39,9 @@ let
- 
-     wrapperArgsStr = if lib.isString wrapperArgs then wrapperArgs else lib.escapeShellArgs wrapperArgs;
- 
--    # "--add-flags" (lib.escapeShellArgs flags)
--    # wrapper args used both when generating the manifest and in the final neovim executable
--    commonWrapperArgs = (lib.optionals (lib.isList wrapperArgs) wrapperArgs)
-+    commonWrapperArgs =
-       # vim accepts a limited number of commands so we join them all
--          ++ [
-+          [
-             "--add-flags" ''--cmd "lua ${providerLuaRc}"''
-             # (lib.intersperse "|" hostProviderViml)
-           ] ++ lib.optionals (packpathDirs.myNeovimPackages.start != [] || packpathDirs.myNeovimPackages.opt != []) [
+Upstream changes look okay but the formatting change looks like a step backwards from diff readability perspective.
