@@ -1,42 +1,15 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jellyfin-web: 10.8.10 -> 10.8.11
-Date: Sun, 24 Sep 2023 07:05:37 +0000
-Message-ID: <257035.patch.042b55200a43@nixpkgs.nixlore.dev>
-In-Reply-To: <257035@nixpkgs.nixlore.dev>
-References: <257035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] pulseview: fix hang at startup, pin boost >= 1.80
+Date: Sun, 24 Sep 2023 07:05:40 +0000
+Message-ID: <256967.c1732505745@nixpkgs.nixlore.dev>
+In-Reply-To: <256967@nixpkgs.nixlore.dev>
+References: <256967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257035/commits/042b55200a43e2e7b206a78f4864a9a740359103
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256967#issuecomment-1732505745
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jellyfin/web.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/jellyfin/web.nix b/pkgs/servers/jellyfin/web.nix
-index f982cc5dd04c..6f9d278091bb 100644
---- a/pkgs/servers/jellyfin/web.nix
-+++ b/pkgs/servers/jellyfin/web.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage rec {
-   pname = "jellyfin-web";
--  version = "10.8.10";
-+  version = "10.8.11";
- 
-   src = fetchFromGitHub {
-     owner = "jellyfin";
-     repo = "jellyfin-web";
-     rev = "v${version}";
--    hash = "sha256-fJmGiHLwhgd3Ac7ggCbkMu6llob3qN87EpHpCO4K29I=";
-+    hash = "sha256-Gl8eaC/AXBD956tAepwWVG3lSvL4rBCcgmkHeT/mrzM=";
-   };
- 
--  npmDepsHash = "sha256-X8a/pmQGAhoGKhThJ86b50sf0nlsCXGgvLQaxRsmA5Q=";
-+  npmDepsHash = "sha256-HoRteA6KFCFxDdwGtDKrvwWCMYNfYQWlit52RAN1eAU=";
- 
-   npmBuildScript = [ "build:production" ];
- 
+Ok, that I can reproduce, thanks. And I see now that it was said to be locale dependent in the Arch Linux bugtracker. (Didn't notice at first.)
