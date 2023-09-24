@@ -1,17 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: support custom cargo profiles
-Date: Sun, 24 Sep 2023 18:06:37 +0000
-Message-ID: <256949.c1732634469@nixpkgs.nixlore.dev>
-In-Reply-To: <256949@nixpkgs.nixlore.dev>
-References: <256949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ctranslate2: 3.18.0 -> 3.20.0; python310Packages.ctranslate2: unblock by using tensorflow-bin
+Date: Sun, 24 Sep 2023 18:07:01 +0000
+Message-ID: <257002.merged.1695578821@nixpkgs.nixlore.dev>
+In-Reply-To: <257002@nixpkgs.nixlore.dev>
+References: <257002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256949#issuecomment-1732634469
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257002
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It might make more sense for this to go into `staging`. Let me know if I should update the target branch.
-
-Yes please :)
+Merged into master as 2b9a9254e3277a49d4d7c2f438fabf3a66421e53.
