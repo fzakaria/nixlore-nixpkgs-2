@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qq: add update script
-Date: Sun, 24 Sep 2023 12:58:13 +0000
-Message-ID: <245211.c1732565027@nixpkgs.nixlore.dev>
-In-Reply-To: <245211@nixpkgs.nixlore.dev>
-References: <245211@nixpkgs.nixlore.dev>
+Date: Sun, 24 Sep 2023 15:18:45 +0000
+Message-ID: <245211.rc1335202978@nixpkgs.nixlore.dev>
+In-Reply-To: <245211.patch.e286ed3aed97@nixpkgs.nixlore.dev>
+References: <245211@nixpkgs.nixlore.dev> <245211.patch.e286ed3aed97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245211#issuecomment-1732565027
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245211#discussion_r1335202978
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/networking/instant-messengers/qq/update.sh b/pkgs/applications/networking/instant-messengers/qq/update.sh
+> @@ -0,0 +1,46 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -i bash -p curl nix-prefetch-git jq
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2681
+```suggestion
+#!nix-shell -i bash --pure -p git nix curl nix-prefetch-git jq
+```
