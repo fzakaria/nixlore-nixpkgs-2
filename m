@@ -1,18 +1,26 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librist: 0.2.7 -> 0.2.8
-Date: Sun, 24 Sep 2023 13:28:07 +0000
-Message-ID: <257020.c1732570692@nixpkgs.nixlore.dev>
-In-Reply-To: <257020@nixpkgs.nixlore.dev>
-References: <257020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Refactor pianoteq.
+Date: Sun, 24 Sep 2023 13:40:48 +0000
+Message-ID: <256927.c1732573078@nixpkgs.nixlore.dev>
+In-Reply-To: <256927@nixpkgs.nixlore.dev>
+References: <256927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257020#issuecomment-1732570692
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256927#issuecomment-1732573078
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Would you like to upstream it?
+> Remove fetching binaries using provided login, because it's utterly inconvenient 
 
-Sure. I created my account on their GitLab instance, but it looks like an admin needs to approve my registration. 
-So I'm not sure how long it will take.
+I went to great lengths to implement this because I find it utterly *convenient* :slightly_smiling_face: 
+
+> exposes the password
+
+This is done via environment variables just like `fetchFromGitHub` does (in fact I copied it from there), I don't see the problem?
+
+> require the user to manually download the inputs.
+
+I can see how some people would prefer this to having Nix downloading the binaries for them.
+Instead of removing functionality I propose refactoring a bit to make the functions in here public (namely: `mkPianoteq`, `fetchPianoteqTrial`, `fetchPianoteqWithLogin`) so users can then easily build their own package in a couple lines instead of depending on nixpkgs being always up to date or needing to submit a PR for some version in particular.
