@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clifm: 1.13 -> 1.14.6
-Date: Sun, 24 Sep 2023 15:44:52 +0000
-Message-ID: <256744.c1732600837@nixpkgs.nixlore.dev>
-In-Reply-To: <256744@nixpkgs.nixlore.dev>
-References: <256744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] top-level: add goPlatform for Go packages
+Date: Sun, 24 Sep 2023 15:49:06 +0000
+Message-ID: <256761.c1732601781@nixpkgs.nixlore.dev>
+In-Reply-To: <256761@nixpkgs.nixlore.dev>
+References: <256761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256744#issuecomment-1732600837
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256761#issuecomment-1732601781
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Pushed minor changes that should improve UX:
+- For `buildGo{Module,Package}`, `env` passed in arguments has higher precedence than what we set.
+- Swapped `goPlatform.env.{build,host,target}` to `goPlatform.{build,host,target}.env`.
 
-https://discourse.nixos.org/t/who-do-i-contact-to-review-nixpkgs-prs-without-maintainers/33422/1
+See force-push diff: https://github.com/NixOS/nixpkgs/compare/ee9fad8e046359fbfb95a22bb12ec03d60573204..4a9fc1744f937b84ea641a3d97beeba4935f772b
