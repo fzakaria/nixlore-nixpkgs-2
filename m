@@ -1,43 +1,32 @@
-From: "abhillman" <abhillman@users.noreply.github.com>
+From: "lelgenio" <lelgenio@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] clickhouse: 23.3.10.5 -> 23.3.13.6 (#254810)
-Date: Sun, 24 Sep 2023 06:33:59 +0000
-Message-ID: <257026.patch.e61b9b8ec923@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] nixos/websockify: use python3 websockify
+Date: Sun, 24 Sep 2023 06:34:00 +0000
+Message-ID: <257026.patch.adbc7c112457@nixpkgs.nixlore.dev>
 In-Reply-To: <257026@nixpkgs.nixlore.dev>
 References: <257026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257026/commits/e61b9b8ec92358756b55bf390ac91bcd18532fb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257026/commits/adbc7c11245722121e0474c9737f975ebd75db35
 X-GitHub-Login: abhillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a85deb092b799a8701d456e11d9966be9782f60c)
-
-Co-authored-by: Yureka <yuka@yuka.dev>
+(cherry picked from commit 4f802070e5f4422dfbf1f15f929ec4095057ef52)
 ---
- pkgs/servers/clickhouse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/networking/websockify.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
-index fb56c3241842..00317d49ddaf 100644
---- a/pkgs/servers/clickhouse/default.nix
-+++ b/pkgs/servers/clickhouse/default.nix
-@@ -28,7 +28,7 @@ let
-     else llvmPackages.stdenv).mkDerivation;
- in mkDerivation rec {
-   pname = "clickhouse";
--  version = "23.3.10.5";
-+  version = "23.3.13.6";
- 
-   src = fetchFromGitHub rec {
-     owner = "ClickHouse";
-@@ -36,7 +36,7 @@ in mkDerivation rec {
-     rev = "v${version}-lts";
-     fetchSubmodules = true;
-     name = "clickhouse-${rev}.tar.gz";
--    hash = "sha256-xvmZOJqXrGToQRoEl+4AL9ewUhNdKGZFnCdBnSlB+tk=";
-+    hash = "sha256-ryUjXN8UNGmkZTkqNHotB4C2E1MHZhx2teqXrlp5ySQ=";
-     postFetch = ''
-       # delete files that make the source too big
-       rm -rf $out/contrib/llvm-project/llvm/test
+diff --git a/nixos/modules/services/networking/websockify.nix b/nixos/modules/services/networking/websockify.nix
+index 45a3487bd337..27ad8953d3fa 100644
+--- a/nixos/modules/services/networking/websockify.nix
++++ b/nixos/modules/services/networking/websockify.nix
+@@ -38,7 +38,7 @@ let cfg = config.services.networking.websockify; in {
+       description = "Service to forward websocket connections to TCP connections (from port:to port %I)";
+       script = ''
+         IFS=':' read -a array <<< "$1"
+-        ${pkgs.pythonPackages.websockify}/bin/websockify --ssl-only \
++        ${pkgs.python3Packages.websockify}/bin/websockify --ssl-only \
+           --cert=${cfg.sslCert} --key=${cfg.sslKey} 0.0.0.0:''${array[0]} 0.0.0.0:''${array[1]}
+       '';
+       scriptArgs = "%i";
