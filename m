@@ -1,15 +1,17 @@
-From: "fee1-dead" <fee1-dead@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wp-notifyd: init at unstable-2023-07-24
-Date: Sun, 24 Sep 2023 12:54:28 +0000
-Message-ID: <245224.closed.1695560068@nixpkgs.nixlore.dev>
-In-Reply-To: <245224@nixpkgs.nixlore.dev>
-References: <245224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: add update script
+Date: Sun, 24 Sep 2023 12:58:13 +0000
+Message-ID: <245211.c1732565027@nixpkgs.nixlore.dev>
+In-Reply-To: <245211@nixpkgs.nixlore.dev>
+References: <245211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245224
-X-GitHub-Login: fee1-dead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245211#issuecomment-1732565027
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2681
