@@ -1,40 +1,49 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amtterm: 1.6-1 -> 1.7-1
-Date: Sun, 24 Sep 2023 07:41:29 +0000
-Message-ID: <257040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amtterm: 1.6-1 -> 1.7-1
+Date: Sun, 24 Sep 2023 07:41:30 +0000
+Message-ID: <257040.patch.7faf9821391e@nixpkgs.nixlore.dev>
+In-Reply-To: <257040@nixpkgs.nixlore.dev>
+References: <257040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257040/commits/7faf9821391e9bf315b4eaa40bc8cefc9a62b709
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump amtterm: 1.6-1 -> 1.7-1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257040
-base-commit: e556540620ebf01df3cc7a117bc72726ab9cae28
+ pkgs/tools/system/amtterm/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/system/amtterm/default.nix b/pkgs/tools/system/amtterm/default.nix
+index 4ceb1aea72b3..eb6ec1765f68 100644
+--- a/pkgs/tools/system/amtterm/default.nix
++++ b/pkgs/tools/system/amtterm/default.nix
+@@ -1,16 +1,16 @@
+ { fetchurl, lib, stdenv, makeWrapper, perl, perlPackages }:
+ 
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "amtterm";
+-  version = "1.6-1";
++  version = "1.7-1";
+ 
+   buildInputs = with perlPackages; [ perl SOAPLite ];
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   src = fetchurl {
+-    url = "https://www.kraxel.org/cgit/amtterm/snapshot/${pname}-${version}.tar.gz";
+-    sha256 = "1jxcsqkag2bxmrnr4m6g88sln1j2d9liqlna57fj8kkc85316vlc";
++    url = "https://www.kraxel.org/cgit/amtterm/snapshot/amtterm-${finalAttrs.version}.tar.gz";
++    sha256 = "sha256-WrYWAXLW74hb/DfSiPyiFIGAUfDQFdNEPx+XevZYcyk=";
+   };
+ 
+   makeFlags = [ "prefix=$(out)" "STRIP=" ];
+@@ -25,4 +25,4 @@ stdenv.mkDerivation rec {
+       maintainers = [ maintainers.ehmry ];
+       platforms = platforms.linux;
+     };
+-}
++})
