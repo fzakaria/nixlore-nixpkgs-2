@@ -1,71 +1,31 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon-bin: 32.3.1 -> 32.4.0.1
-Date: Sun, 24 Sep 2023 19:43:08 +0000
-Message-ID: <257126.patch.2b1dc1595822@nixpkgs.nixlore.dev>
-In-Reply-To: <257126@nixpkgs.nixlore.dev>
-References: <257126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunarvim: init 1.3.0
+Date: Sun, 24 Sep 2023 19:49:08 +0000
+Message-ID: <257063.rc1335236524@nixpkgs.nixlore.dev>
+In-Reply-To: <257063.patch.266e0f99a483@nixpkgs.nixlore.dev>
+References: <257063@nixpkgs.nixlore.dev> <257063.patch.266e0f99a483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257126/commits/2b1dc1595822bab15f12c0ba61cdea6ccc393534
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257063#discussion_r1335236524
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/palemoon/bin.nix        | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/by-name/lu/lunarvim/package.nix b/pkgs/by-name/lu/lunarvim/package.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "An IDE layer for Neovim with sane defaults";
+> +    homepage = "https://www.lunarvim.org/";
+> +    license = licenses.gpl3Plus;
+> +    maintainers = with lib.maintainers; [ loveisgrief ];
+> +    platforms = platforms.all;
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
-index ece75ad87257..a97d2b6ee81a 100644
---- a/pkgs/applications/networking/browsers/palemoon/bin.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
-@@ -17,19 +17,19 @@
- , palemoon-bin
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "palemoon-bin";
--  version = "32.3.1";
-+  version = "32.4.0.1";
- 
-   src = fetchzip {
-     urls = [
--      "https://rm-eu.palemoon.org/release/palemoon-${version}.linux-x86_64-gtk${if withGTK3 then "3" else "2"}.tar.xz"
--      "https://rm-us.palemoon.org/release/palemoon-${version}.linux-x86_64-gtk${if withGTK3 then "3" else "2"}.tar.xz"
-+      "https://rm-eu.palemoon.org/release/palemoon-${finalAttrs.version}.linux-x86_64-gtk${if withGTK3 then "3" else "2"}.tar.xz"
-+      "https://rm-us.palemoon.org/release/palemoon-${finalAttrs.version}.linux-x86_64-gtk${if withGTK3 then "3" else "2"}.tar.xz"
-     ];
-     hash = if withGTK3 then
--      "sha256-1JYaxxkqgg/gLdZ+uGDB5BI0NKjHO4huk0b/M9QFuII="
-+      "sha256-kGt3pIgCjVeSD6UXRvj5w9opWrMx3q3B/Y0S55kKS08="
-     else
--      "sha256-p/Lid6Uv3XTEg+43Gke5VLILhzENHoBP6XjGVHy7wCY=";
-+      "sha256-kNvUC/ir7TKjvKXYFoEDOPAY75CEgeixmEV1tuB/WIM=";
-   };
- 
-   preferLocalBuild = true;
-@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   desktopItems = [(makeDesktopItem rec {
--    name = pname;
-+    name = "palemoon-bin";
-     desktopName = "Pale Moon Web Browser";
-     comment = "Browse the World Wide Web";
-     keywords = [
-@@ -164,6 +164,7 @@ stdenv.mkDerivation rec {
-     longDescription = ''
-       Pale Moon is an Open Source, Goanna-based web browser focusing on
-       efficiency and customization.
-+
-       Pale Moon offers you a browsing experience in a browser completely built
-       from its own, independently developed source that has been forked off from
-       Firefox/Mozilla code a number of years ago, with carefully selected
-@@ -186,4 +187,4 @@ stdenv.mkDerivation rec {
-     platforms = [ "x86_64-linux" ];
-     hydraPlatforms = [];
-   };
--}
-+})
+[Neovim has `platforms.unix` set](https://github.com/NixOS/nixpkgs/blob/715d72e967ec1dd5ecc71290ee072bcaf5181ed6/pkgs/applications/editors/neovim/default.nix#L161). I guess technically Neovim and LunarVim have Windows packages, but this isn't the case for the Nix derivations.
+
+```suggestion
+    platforms = platforms.unix;
+```
