@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natto1784" <natto1784@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go2rtc: 1.7.0 -> 1.7.1
-Date: Sun, 24 Sep 2023 09:41:57 +0000
-Message-ID: <257059.patch.05e485c70c39@nixpkgs.nixlore.dev>
-In-Reply-To: <257059@nixpkgs.nixlore.dev>
-References: <257059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clang-tools: add optional support for libcxx
+Date: Sun, 24 Sep 2023 09:42:04 +0000
+Message-ID: <257060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257059/commits/05e485c70c39e5d77771530d16f8ac9aa6b4e483
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257060
+X-GitHub-Login: natto1784
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/video/go2rtc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
+`clang-tools` fails to see  LLVM's libcxx and instead uses GCC's c++ ibrary since that is what is present in `libcxx-cxxflags` for `llvmPackages.clang`. To solve this one can use `llvmPackages.libcxxClang`.
 
-diff --git a/pkgs/tools/video/go2rtc/default.nix b/pkgs/tools/video/go2rtc/default.nix
-index 9a9da5c49f32..d3e572fae513 100644
---- a/pkgs/tools/video/go2rtc/default.nix
-+++ b/pkgs/tools/video/go2rtc/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "go2rtc";
--  version = "1.7.0";
-+  version = "1.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "AlexxIT";
-     repo = "go2rtc";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-o4sxVvDQfJELlA1addsvojkosGMx+/5jrGqPfeYtPUs=";
-+    hash = "sha256-w3yn8Xn09VdbSAnOey9YFW4qf6+h1xmdgYfIcf6Q1lY=";
-   };
- 
--  vendorHash = "sha256-Nv89Fo88bzLrG7PbaGEBM52N81WmGoCiogZNB/FsrcA=";
-+  vendorHash = "sha256-VI6OODJLKrCvehM4W96Qh3PvZoIM2GlE5cgyvSaCv+8=";
- 
-   buildFlagArrays = [
-     "-trimpath"
+## Things done
+Added a parameter to optionally use `libcxxClang` instead of `clang`
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257060
+base-commit: b6766564edd0966cd9dc3c4ba4baaffc9413d9a0
