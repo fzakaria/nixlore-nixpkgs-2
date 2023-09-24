@@ -1,98 +1,43 @@
-From: =?utf-8?q?Lars_M=C3=BChmel?= <larsmuehmel@web.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] turtle: init at 0.6
-Date: Sun, 24 Sep 2023 09:57:06 +0000
-Message-ID: <257062.patch.096980bd879c@nixpkgs.nixlore.dev>
-In-Reply-To: <257062@nixpkgs.nixlore.dev>
-References: <257062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lunarvim: init 1.3.0
+Date: Sun, 24 Sep 2023 09:58:26 +0000
+Message-ID: <257063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257062/commits/096980bd879c38edd948afcdb25715c2a9f8cc4f
-X-GitHub-Login: BurNiinTRee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257063
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/turtle/package.nix | 73 ++++++++++++++++++++++++++++++
- 1 file changed, 73 insertions(+)
- create mode 100644 pkgs/by-name/tu/turtle/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/tu/turtle/package.nix b/pkgs/by-name/tu/turtle/package.nix
-new file mode 100644
-index 000000000000..d183b39addf7
---- /dev/null
-+++ b/pkgs/by-name/tu/turtle/package.nix
-@@ -0,0 +1,73 @@
-+{ lib
-+, fetchFromGitLab
-+, cacert
-+, gobject-introspection
-+, gtk4
-+, glib
-+, libadwaita
-+, meld
-+, python3
-+, wrapGAppsHook4
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "turtle";
-+  version = "0.6";
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    owner = "philippun1";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-ShZlGZeIjsMOLrdPsl6WphGZcWPrhTQHv2b7HFVm4do=";
-+  };
-+  format = "setuptools";
-+  nativeBuildInputs = [
-+    wrapGAppsHook4
-+    gobject-introspection
-+  ];
-+  buildInputs = [
-+    libadwaita
-+    gtk4
-+    glib
-+  ];
-+  nativeCheckInputs = [
-+    cacert
-+  ];
-+
-+  postInstall = ''
-+    install -Dm644 -t $out/share/nautilus-python/extensions $src/plugins/turtle_nautilus.py
-+  '';
-+
-+  # this runs after the wrapPythonScipts function, hence $program_PYTHONPATH is already populated.
-+  # the turtle_nautilus.py plugin imports turtlevcs, hence we have to patch it
-+  postFixup = ''
-+    patchPythonScript "$out/share/nautilus-python/extensions/turtle_nautilus.py"
-+  '';
-+
-+  propagatedBuildInputs =
-+    (with python3.pkgs; [
-+      pygit2
-+      pygobject3
-+    ])
-+    ++ [
-+      meld
-+    ];
-+
-+  dontWrapGApps = true;
-+  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+    # It can't find pygit2 without also adding $PYTHONPATH to the wrapper
-+    makeWrapperArgs+=( --prefix PYTHONPATH : $out/${python3.sitePackages}:$PYTHONPATH )
-+  '';
-+
-+  # breaks gobject-introspection
-+  strictDeps = false;
-+
-+  meta = with lib; {
-+    description = "A graphical interface for version control intended to run on gnome and nautilus";
-+    homepage = "https://gitlab.gnome.org/philippun1/turtle";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ burniintree ];
-+    platforms = platforms.linux;
-+  };
-+}
+Initialises [LunarVim](https://www.lunarvim.org/), a package bundle on top of neovim, which turns neovim into a quasi-IDE.
+
+Based on @V1RE 's branch
+Closes #178488
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257063
+base-commit: 7ac382de2411ac1af20c98941c354bf0e6861492
