@@ -1,19 +1,19 @@
-From: "sbellem" <sbellem@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sgx-sdk: 2.16 -> 2.21
-Date: Sun, 24 Sep 2023 01:24:38 +0000
-Message-ID: <254845.c1732449649@nixpkgs.nixlore.dev>
-In-Reply-To: <254845@nixpkgs.nixlore.dev>
-References: <254845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Revive FreeBSD stdenv
+Date: Sun, 24 Sep 2023 01:48:57 +0000
+Message-ID: <254801.c1732453918@nixpkgs.nixlore.dev>
+In-Reply-To: <254801@nixpkgs.nixlore.dev>
+References: <254801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254845#issuecomment-1732449649
-X-GitHub-Login: sbellem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254801#issuecomment-1732453918
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a way we could first merge https://github.com/NixOS/nixpkgs/pull/236815, so that:
+Thank you @rhelmont for switching!
 
-* we get smaller diffs
-* people who may need intermediate versions can have them
-* done work is not lost
+----
+
+I agree we will still need to cross compile bootstrap tools, I meant rather the minimal bootstrap should help because it's a chance to fix some unrelated issues for native bootstrapping more easily.
