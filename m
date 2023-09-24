@@ -1,19 +1,21 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] insulator2: init at 2.12.2
-Date: Sun, 24 Sep 2023 05:29:28 +0000
-Message-ID: <256675.r1641001388@nixpkgs.nixlore.dev>
-In-Reply-To: <256675@nixpkgs.nixlore.dev>
-References: <256675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 117.0.2045.35 -> 117.0.2045.40
+Date: Sun, 24 Sep 2023 05:49:04 +0000
+Message-ID: <257019.c1732491670@nixpkgs.nixlore.dev>
+In-Reply-To: <257019@nixpkgs.nixlore.dev>
+References: <257019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256675#pullrequestreview-1641001388
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257019#issuecomment-1732491670
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 257019` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This fails to conform to [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+  3 packages built:
 
-You should change it so that your first commit in this PR is just `maintainers: added <your handle>`, and then all the rest of your changes should be in a single commit `insulator2: init at 2.12.2`
+- microsoft-edge
+- microsoft-edge-beta
+- microsoft-edge-dev
