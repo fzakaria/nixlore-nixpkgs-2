@@ -1,46 +1,21 @@
 From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/device-tree: Add more options to the module
-Date: Sun, 24 Sep 2023 17:17:07 +0000
-Message-ID: <251898.rc1335219231@nixpkgs.nixlore.dev>
-In-Reply-To: <251898.patch.8da771560c5d@nixpkgs.nixlore.dev>
-References: <251898@nixpkgs.nixlore.dev> <251898.patch.8da771560c5d@nixpkgs.nixlore.dev>
+Date: Sun, 24 Sep 2023 17:28:38 +0000
+Message-ID: <251898.r1641093197@nixpkgs.nixlore.dev>
+In-Reply-To: <251898@nixpkgs.nixlore.dev>
+References: <251898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251898#discussion_r1335219231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251898#pullrequestreview-1641093197
 X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/device-tree.nix b/nixos/modules/hardware/device-tree.nix
-> @@ -121,8 +212,25 @@ in
-> [...]
-> +
-> +        dtbSource = mkOption {
-> +          default = "${cfg.kernelPackage}/dtbs";
-> +          defaultText = literalExpression "\${cfg.kernelPackage}/dtbs";
-> +          type = types.path;
-> +          description = lib.mdDoc ''
-> +            Path to dtb directory that overlays and other processing will be applied to. Uses
-> +            device trees bundled with the Linux kernel by default. Will be ignored if {option}`hardware.deviceTree.dtsSource` is also specified.
+I think there are two ways you could proceed with this PR:
 
-Config options should _compose_ rather than conflict with each other. It should be possible for a user to combine all of these options in a useful way.
+1. The changes in the first four commits (through 88f30435e16aac1a542baf6c98396da292038dc7) look good to me. You should just squash them down to 1-2 commits to make it ready to merge. Then, you could return to the `dtsSource` changes in a second PR.
 
-For example, suppose I want to produce an image supporting four boards:
+2. You could keep going with the `dtsSource` changes, making the options more composable as discussed in my other comments.
 
-- Board 1 has a device tree in the Linux kernel. I want to use the DTB from the compiled `kernelPackage`.
-- Board 2 needs a compiled `dtb` from the vendor. I want to include that with `dtbSource`.
-- Board 3 has my own `dts` that I need to build. I would use `dtsSource` for this.
-- Board 4 also comes from my own `dts`. I want to specify `dtsSource` multiple times.
-- Then, I might want to apply a `filter` on top to build images tailored to each board.
-
-As a user, I would expect this to "just work". Each option should build upon others. Something like this:
-
-- multiple `dtsSource` -> custom `dtbs` tree
-- custom `dtbs` tree + user-supplied `dtbSource` + `${kernelPackage}/dtbs` -> combined `dtb` tree
-- combined `dtb` tree + `filter` -> filtered `dtb` tree
-- filtered `dtb` tree + `overlays` -> final `dtb` tree
-
-All of these configs could have sensible defaults that can be overridden. But that override should be an _explicit choice_ by the user and preferably not automatic behavior behind the scenes, even if it is documented.
-
-For example, the default value of `dtbSources` could include both `kernelPackages` dtbs and dtbs compiled from `dtsSource`. If a user doesn't want to include dtbs from `kernelPackages`, they could set `kernelPackages = null`.
+I encourage you to go with option (1) so that it's easier to merge this change ahead of 23.11. If you do, feel free to ping me on a second PR for a review.
