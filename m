@@ -1,15 +1,17 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xgboost: 1.7.6 -> 2.0.0
-Date: Sun, 24 Sep 2023 14:43:03 +0000
-Message-ID: <255061.c1732588420@nixpkgs.nixlore.dev>
+Date: Sun, 24 Sep 2023 15:07:35 +0000
+Message-ID: <255061.r1641076627@nixpkgs.nixlore.dev>
 In-Reply-To: <255061@nixpkgs.nixlore.dev>
 References: <255061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255061#issuecomment-1732588420
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255061#pullrequestreview-1641076627
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @Mindavi. Upstream indicates this build should work on Darwin, so I used the broken flag for now. I'm opening an issue to track it.
+Approved.
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
