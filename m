@@ -1,45 +1,39 @@
-From: "figsoda" <figsoda@pm.me>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oha: 0.6.3 -> 0.6.4
-Date: Sun, 24 Sep 2023 14:41:41 +0000
-Message-ID: <257097.patch.37ff97c18ff5@nixpkgs.nixlore.dev>
-In-Reply-To: <257097@nixpkgs.nixlore.dev>
-References: <257097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clash-meta: 1.15.1 -> 1.16.0
+Date: Sun, 24 Sep 2023 14:49:16 +0000
+Message-ID: <257098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257097/commits/37ff97c18ff5417203a1ad2aa839d8c77d7c41e5
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257098
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hatoo/oha/compare/refs/tags/v0.6.3...v0.6.4
+## Description of changes
+Diff: https://github.com/MetaCubeX/Clash.Meta/compare/v1.15.1...v1.16.0
 
-Changelog: https://github.com/hatoo/oha/blob/v0.6.4/CHANGELOG.md
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/networking/oha/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/networking/oha/default.nix b/pkgs/tools/networking/oha/default.nix
-index 24e70cb073d1..327161c8a973 100644
---- a/pkgs/tools/networking/oha/default.nix
-+++ b/pkgs/tools/networking/oha/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "oha";
--  version = "0.6.3";
-+  version = "0.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "hatoo";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-vna0wmdcugrYLubnjSgBBeDW6ZHH3VToIJG0z8sB/ss=";
-+    sha256 = "sha256-zupenhIxw93EifV1JRcM9ryGli+wqo88JH+8JciOn8E=";
-   };
- 
--  cargoSha256 = "sha256-d6gK/+dsJYb/9HSOHOsly3b35dh0FZ+aNnDVVzcXiV0=";
-+  cargoSha256 = "sha256-g0YJu34LmqqKCSVqS6LaO71iCJ26QKvbMpR6+sMLTr4=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [
-     pkg-config
+GitHub: https://github.com/NixOS/nixpkgs/pull/257098
+base-commit: 46338210c41bbb92502517cccbb2223973a17a62
