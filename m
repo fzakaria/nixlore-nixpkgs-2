@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "TLATER" <TLATER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/device-tree: Add more options to the module
-Date: Sun, 24 Sep 2023 19:19:36 +0000
-Message-ID: <251898.c1732648723@nixpkgs.nixlore.dev>
-In-Reply-To: <251898@nixpkgs.nixlore.dev>
-References: <251898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] microbin: add service
+Date: Sun, 24 Sep 2023 19:32:32 +0000
+Message-ID: <251996.c1732651287@nixpkgs.nixlore.dev>
+In-Reply-To: <251996@nixpkgs.nixlore.dev>
+References: <251996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251898#issuecomment-1732648723
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251996#issuecomment-1732651287
+X-GitHub-Login: TLATER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1117
+Nice! Didn't expect you to address the nits. I also like the detail of sorting the env variables, and good spot on the `nullOr`. I have nothing else to add.
