@@ -1,33 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.mpi-hs*: fix mpich vs openmpi linking
-Date: Sun, 24 Sep 2023 17:43:54 +0000
-Message-ID: <254564.rc1335222205@nixpkgs.nixlore.dev>
-In-Reply-To: <254564.rc1321691265@nixpkgs.nixlore.dev>
-References: <254564@nixpkgs.nixlore.dev> <254564.rc1321691265@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
+Date: Sun, 24 Sep 2023 20:04:33 +0000
+Message-ID: <254798.c1732657757@nixpkgs.nixlore.dev>
+In-Reply-To: <254798@nixpkgs.nixlore.dev>
+References: <254798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254564#discussion_r1335222205
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1732657757
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -1329,4 +1329,23 @@ self: super: builtins.intersectAttrs super {
-> [...]
-> +      executableSystemDepends = [ pkgs.mpi ];
-> +      testSystemDepends = with pkgs; [ mpi openssh mpiCheckPhaseHook ];
-> +      extraLibraries = [ pkgs.mpi ];
-> +      configureFlags = [
-> +        "--extra-include-dirs=${pkgs.mpi}/include"
-> +        "--extra-lib-dirs=${pkgs.mpi}/lib"
-> +        "-fopenmpi-debian" # This links against "-lmpi" and also works for MPICH
-> +      ];
+Explicitly pinging the maintainers for the remaining high-risk use cases:
 
-Nice, glad you got a new release out!
+- @ludovicopiero @wrmilling armcord still uses vulnerable Electron 26.1.0. Please get upstream to fix their security vulnerabilities.
+- @ShamrockLee caprine-bin is presumably built by upstream from Electron 24.1.3 from 151 days ago. Please get upstream to fix their security vulnerabilities. (Additionnally, why is this a binary build instead of something we build from source?)
+- ~~@MP2E @Scrumplex @Artturin @Infinidoge @jopejoe1 Discord doesn't seem to have an update for this. Unless you have some evidence otherwise, I'm fairly sure it's still vulnerable to this CVE. Please get upstream to fix their security vulnerabilities.~~
+- ~~@mkg20001 @gilice Fluffychat is impacted via some Flutter dep, which is fixed in master (https://groups.google.com/g/flutter-announce/c/b81TwwJkp5w) but not in 23.05. Please figure out how we can avoid having a vulnerable libwebp vendored in your Flutter app on 23.05.~~
+- @toschmidt mailspring uses Electron 17, which is hopelessly out of date, EOL, and insecure. Please get upstream to fix their security vulnerabilities.
+- @jokogr mattermost-desktop is out of date in nixpkgs. Their latest release is based on Electron 26.1.0, which is also insecure. Please get upstream to fix their security vulnerabilities.
+- @gbtb rocketchat-desktop also needs a bump in release-23.05. I've started the backport process via the master PR, please test it and let me know when it's ready to be merged.
+- ~~@equirosa @Mic92 @urandom2 signal-desktop-beta is still vulnerable on 23.05. As mentioned in the master PR a few days ago, this needs a cherry-pick.~~
+- ~~@amaxine @mmahut slack released 4.34.119 12 days ago, presumably containing a fix for this. Please bump master and cherry-pick to 23.05, cc me on the PRs.~~
 
-> Do we need to wait for the next Hackage update?
-
-Yeah, the easiest thing to do is to wait for the next Hackage update, and then send a PR marking `mpi-hs` as unbroken (and possibly adding any overrides that are still necessary).
-
-It should be the PR after https://github.com/NixOS/nixpkgs/pull/255037.
+Everything in this list that hasn't been updated by Friday 2023-09-29 00:00 UTC will be marked as insecure next weekend.
