@@ -1,42 +1,36 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "name_snrl" <Demogorgon-74@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim: pass wrapper args only once
-Date: Sun, 24 Sep 2023 21:10:50 +0000
-Message-ID: <257136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim: pass wrapper args only once
+Date: Sun, 24 Sep 2023 21:10:51 +0000
+Message-ID: <257136.patch.6c98ba9fe4a3@nixpkgs.nixlore.dev>
+In-Reply-To: <257136@nixpkgs.nixlore.dev>
+References: <257136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257136/commits/6c98ba9fe4a3053100051c8673b0eb44b84eb239
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-fix for #231172 cc @teto
-
-`neovim.tests.run_nvim_with_ftplugin` failed, but I have the same behavior without any changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257136
-base-commit: 1af9be60b2ebed1396dd6e5ae2afe3328f9d175b
+ pkgs/applications/editors/neovim/wrapper.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+index 2352cdb82a44..0fbb54df01ac 100644
+--- a/pkgs/applications/editors/neovim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/wrapper.nix
+@@ -39,11 +39,9 @@ let
+ 
+     wrapperArgsStr = if lib.isString wrapperArgs then wrapperArgs else lib.escapeShellArgs wrapperArgs;
+ 
+-    # "--add-flags" (lib.escapeShellArgs flags)
+-    # wrapper args used both when generating the manifest and in the final neovim executable
+-    commonWrapperArgs = (lib.optionals (lib.isList wrapperArgs) wrapperArgs)
++    commonWrapperArgs =
+       # vim accepts a limited number of commands so we join them all
+-          ++ [
++          [
+             "--add-flags" ''--cmd "lua ${providerLuaRc}"''
+             # (lib.intersperse "|" hostProviderViml)
+           ] ++ lib.optionals (packpathDirs.myNeovimPackages.start != [] || packpathDirs.myNeovimPackages.opt != []) [
