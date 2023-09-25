@@ -1,19 +1,32 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20230922-4 -> 20230925
-Date: Mon, 25 Sep 2023 19:55:31 +0000
-Message-ID: <257298.c1734374671@nixpkgs.nixlore.dev>
-In-Reply-To: <257298@nixpkgs.nixlore.dev>
-References: <257298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.django-postgresql-netfields: run tests & update
+Date: Mon, 25 Sep 2023 19:56:15 +0000
+Message-ID: <257312.rc1336329478@nixpkgs.nixlore.dev>
+In-Reply-To: <257312.patch.a14188437829@nixpkgs.nixlore.dev>
+References: <257312@nixpkgs.nixlore.dev> <257312.patch.a14188437829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257298#issuecomment-1734374671
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257312#discussion_r1336329478
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 257298` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/django-postgresql-netfields/default.nix b/pkgs/development/python-modules/django-postgresql-netfields/default.nix
+> @@ -30,23 +32,19 @@ buildPythonPackage rec {
+> [...]
+> -  #   "netfields"
+> -  # ];
+> +  postgresqlTestUserOptions = "LOGIN SUPERUSER";
+> +  checkPhase = ''
+> +    runHook preCheck
+> +    python manage.py test
+> +    runHook postCheck
+> +  '';
 
-  1 package built:
+I'd imagine pytestCheckHook and pytest-django could replace this.
 
-- signalbackup-tools
+You the might then need
+
+```
+env.DJANGO_SETTINGS_MODULE = "testsettings";
