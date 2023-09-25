@@ -1,22 +1,24 @@
-From: "Net-Mist" <Net-Mist@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.mkdocs-jupyter: 0.24.2 -> 0.24.5
-Date: Mon, 25 Sep 2023 20:49:22 +0000
-Message-ID: <257330.c1734442803@nixpkgs.nixlore.dev>
-In-Reply-To: <257330@nixpkgs.nixlore.dev>
-References: <257330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.app-model: 0.2.1 -> 0.2.2
+Date: Mon, 25 Sep 2023 20:50:41 +0000
+Message-ID: <257304.c1734444392@nixpkgs.nixlore.dev>
+In-Reply-To: <257304@nixpkgs.nixlore.dev>
+References: <257304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257330#issuecomment-1734442803
-X-GitHub-Login: Net-Mist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257304#issuecomment-1734444392
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 257330` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 257304` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  6 packages built:
 
-- python310Packages.mkdocs-jupyter
-- python310Packages.mkdocs-jupyter.dist
-- python311Packages.mkdocs-jupyter
-- python311Packages.mkdocs-jupyter.dist
+- napari (python310Packages.napari)
+- napari.dist (python310Packages.napari.dist)
+- python310Packages.app-model
+- python310Packages.app-model.dist
+- python311Packages.app-model
+- python311Packages.app-model.dist
