@@ -1,79 +1,86 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python311Packages.gitlike-commands: init at 0.2.1
-Date: Mon, 25 Sep 2023 09:07:48 +0000
-Message-ID: <257230.patch.80b7bfad6dde@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python311Packages.thelogrus: init at 0.7.0
+Date: Mon, 25 Sep 2023 09:07:49 +0000
+Message-ID: <257230.patch.96fc2689944c@nixpkgs.nixlore.dev>
 In-Reply-To: <257230@nixpkgs.nixlore.dev>
 References: <257230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257230/commits/80b7bfad6dde0c122918bfb1480ad20ed9d53032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257230/commits/96fc2689944cf258cf117ce2094699a84f43f37f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gitlike-commands/default.nix              | 40 +++++++++++++++++++
+ .../python-modules/thelogrus/default.nix      | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/gitlike-commands/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/thelogrus/default.nix
 
-diff --git a/pkgs/development/python-modules/gitlike-commands/default.nix b/pkgs/development/python-modules/gitlike-commands/default.nix
+diff --git a/pkgs/development/python-modules/thelogrus/default.nix b/pkgs/development/python-modules/thelogrus/default.nix
 new file mode 100644
-index 000000000000..f51adf2a184a
+index 000000000000..1dc3f301dfea
 --- /dev/null
-+++ b/pkgs/development/python-modules/gitlike-commands/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/thelogrus/default.nix
+@@ -0,0 +1,47 @@
 +{ lib
 +, buildPythonPackage
++, dateutils
 +, fetchFromGitHub
 +, poetry-core
++, pyaml
 +, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "gitlike-commands";
-+  version = "0.2.1";
++  pname = "thelogrus";
++  version = "0.7.0";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "unixorn";
-+    repo = "gitlike-commands";
++    repo = "thelogrus";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-VjweN4gigzCNvg6TccZx2Xw1p7SusKplxUTZjItTQc0=";
++    hash = "sha256-96/EjDh5XcTsfUcTnsltsT6LMYbyKuM/eNyeq2Pukfo=";
 +  };
 +
 +  nativeBuildInputs = [
 +    poetry-core
 +  ];
 +
-+  # Module has no real tests
++  propagatedBuildInputs = [
++    dateutils
++    pyaml
++  ];
++
++  # Module has no unit tests
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "gitlike_commands"
++    "thelogrus"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Easy python module for creating git-style subcommand handling";
-+    homepage = "https://github.com/unixorn/gitlike-commands";
-+    changelog = "https://github.com/unixorn/gitlike-commands/releases/tag/v${version}";
++    description = "Python 3 version of logrus";
++    homepage = "https://github.com/unixorn/thelogrus";
++    changelog = "https://github.com/unixorn/thelogrus/blob/${version}/ChangeLog.md";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ffefaf6b783d..a201e18641dd 100644
+index a201e18641dd..d3f6438a40c0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4376,6 +4376,8 @@ self: super: with self; {
+@@ -12892,6 +12892,8 @@ self: super: with self; {
  
-   gitignore-parser = callPackage ../development/python-modules/gitignore-parser { };
+   thefuzz = callPackage ../development/python-modules/thefuzz { };
  
-+  gitlike-commands = callPackage ../development/python-modules/gitlike-commands { };
++  thelogrus = callPackage ../development/python-modules/thelogrus { };
 +
-   gitpython = callPackage ../development/python-modules/gitpython { };
+   thermobeacon-ble = callPackage ../development/python-modules/thermobeacon-ble { };
  
-   glad =  callPackage ../development/python-modules/glad { };
+   thermopro-ble = callPackage ../development/python-modules/thermopro-ble { };
