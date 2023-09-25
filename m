@@ -1,10 +1,12 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitea-actions-runner: 0.2.5 -> 0.2.6
-Date: Mon, 25 Sep 2023 01:02:00 +0000
-Message-ID: <257168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitea-actions-runner: 0.2.5 -> 0.2.6
+Date: Mon, 25 Sep 2023 01:02:01 +0000
+Message-ID: <257168.patch.18ed405de1f0@nixpkgs.nixlore.dev>
+In-Reply-To: <257168@nixpkgs.nixlore.dev>
+References: <257168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257168/commits/18ed405de1f077ab9faa5ae8eec86a293aebcb1e
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,32 @@ Content-Transfer-Encoding: 8bit
 Diff: https://gitea.com/gitea/act_runner/compare/v0.2.5...v0.2.6
 
 Changelog: https://gitea.com/gitea/act_runner/releases/tag/v0.2.6
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257168
-base-commit: 2d40e2e5c8a92d6a8878cf1e25684e9d38a753a1
+ .../continuous-integration/gitea-actions-runner/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/gitea-actions-runner/default.nix b/pkgs/development/tools/continuous-integration/gitea-actions-runner/default.nix
+index cd2a9788f406..68093f39e4f8 100644
+--- a/pkgs/development/tools/continuous-integration/gitea-actions-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/gitea-actions-runner/default.nix
+@@ -7,17 +7,17 @@
+ 
+ buildGoModule rec {
+   pname = "gitea-actions-runner";
+-  version = "0.2.5";
++  version = "0.2.6";
+ 
+   src = fetchFromGitea {
+     domain = "gitea.com";
+     owner = "gitea";
+     repo = "act_runner";
+     rev = "v${version}";
+-    hash = "sha256-HWJrgZJfI5fOeZvQkmpd6wciJWh1JOmZMlyGHSbgHpc=";
++    hash = "sha256-GE9yqp5zWJ4lL0L/w3oSvU72AiHBNb+yh2qBPKPe9X0=";
+   };
+ 
+-  vendorHash = "sha256-Z61kTbKHSUpt2F6jVUUK4KwMJ0ILT1FI4/62AkNQuZI=";
++  vendorHash = "sha256-NoaLq5pCwTuPd9ne5LYcvJsgUXAqcfkcW3Ck2K350JE=";
+ 
+   ldflags = [
+     "-s"
