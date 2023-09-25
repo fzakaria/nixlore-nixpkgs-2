@@ -1,113 +1,62 @@
 From: "jwijenbergh" <jeroenwijenbergh@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.qtile: 0.22.1 -> 0.23.0
-Date: Mon, 25 Sep 2023 07:22:51 +0000
-Message-ID: <257211.patch.80ab54b3afb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pywlroots: 0.15.24 -> 0.16.5
+Date: Mon, 25 Sep 2023 07:22:52 +0000
+Message-ID: <257211.patch.2fcf97398d9b@nixpkgs.nixlore.dev>
 In-Reply-To: <257211@nixpkgs.nixlore.dev>
 References: <257211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257211/commits/80ab54b3afb73a3563f1d5bf48269191f1a7c52e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257211/commits/2fcf97398d9b9afac2db46302a81e671f06bdf72
 X-GitHub-Login: jwijenbergh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Updated version and hash
-- Added pulsectl-asyncio dependency and removed pulseaudio as those FFI bindings are now handled by pulsectl-asyncio
-- Added libdrm and pixman patches
-- Added xcbutilwm otherwise we get a header not found
-- Removed wlroots 0.15 pin as qtile now uses wlroots 0.16
+- Updated version + hash
+- Removed wlroots pin
+- Added xcbutilwm
 ---
- pkgs/development/python-modules/qtile/default.nix | 15 +++++++++++----
- pkgs/top-level/python-packages.nix                |  2 +-
- 2 files changed, 12 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pywlroots/default.nix | 6 +++---
+ pkgs/top-level/python-packages.nix                    | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
-index 1d8aaa55ba6e..dd45055c420d 100644
---- a/pkgs/development/python-modules/qtile/default.nix
-+++ b/pkgs/development/python-modules/qtile/default.nix
-@@ -5,13 +5,15 @@
- , dbus-next
- , dbus-python
- , glib
-+, libdrm
- , libinput
- , libxkbcommon
- , mpd2
- , pango
-+, pixman
- , pkg-config
- , psutil
--, pulseaudio
-+, pulsectl-asyncio
- , pygobject3
- , python-dateutil
- , pywayland
-@@ -22,19 +24,20 @@
- , wayland
- , wlroots
- , xcbutilcursor
-+, xcbutilwm
- , xcffib
- , xkbcommon
- }:
+diff --git a/pkgs/development/python-modules/pywlroots/default.nix b/pkgs/development/python-modules/pywlroots/default.nix
+index 68a4753ba06d..78f64f1a3e5e 100644
+--- a/pkgs/development/python-modules/pywlroots/default.nix
++++ b/pkgs/development/python-modules/pywlroots/default.nix
+@@ -20,19 +20,19 @@
  
  buildPythonPackage rec {
-   pname = "qtile";
--  version = "0.22.1";
-+  version = "0.23.0";
+   pname = "pywlroots";
+-  version = "0.15.24";
++  version = "0.16.5";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "qtile";
-     repo = "qtile";
-     rev = "v${version}";
--    hash = "sha256-HOyExVKOqZ4OeNM1/AiXQeiUV+EbSJLEjWEibm07ff8=";
-+    hash = "sha256-WxnpkKqYGGEsFTt/1iCSiCzdESJP6HFJ6BztaMsMbYo=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-TvYhxiAbK+mpcEE9y79WH96dzeDnvI0xPaUxSYQqyHE=";
++    hash = "sha256-W43RCJektumgvO9K3K3mHR1BiyZXsHj4fN2EkGlJChQ=";
    };
  
-   patches = [
-@@ -48,6 +51,9 @@ buildPythonPackage rec {
-       --replace libpango-1.0.so.0 ${pango.out}/lib/libpango-1.0.so.0
-     substituteInPlace libqtile/backend/x11/xcursors.py \
-       --replace libxcb-cursor.so.0 ${xcbutilcursor.out}/lib/libxcb-cursor.so.0
-+    substituteInPlace libqtile/backend/wayland/cffi/build.py \
-+        --replace /usr/include/pixman-1 ${lib.getDev pixman}/include \
-+        --replace /usr/include/libdrm ${lib.getDev libdrm}/include/libdrm
-   '';
+   nativeBuildInputs = [ pkg-config ];
+   propagatedNativeBuildInputs = [ cffi ];
+-  buildInputs = [ libinput libxkbcommon pixman xorg.libxcb udev wayland wlroots ];
++  buildInputs = [ libinput libxkbcommon pixman xorg.libxcb xorg.xcbutilwm udev wayland wlroots ];
+   propagatedBuildInputs = [ cffi pywayland xkbcommon ];
+   nativeCheckInputs = [ pytestCheckHook ];
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
-@@ -66,12 +72,12 @@ buildPythonPackage rec {
-     dbus-next
-     mpd2
-     psutil
-+    pulsectl-asyncio
-     pyxdg
-     pygobject3
-     pywayland
-     pywlroots
-     xkbcommon
--    pulseaudio
-   ];
- 
-   buildInputs = [
-@@ -79,6 +85,7 @@ buildPythonPackage rec {
-     wayland
-     wlroots
-     libxkbcommon
-+    xcbutilwm
-   ];
- 
-   doCheck = false; # Requires X server #TODO this can be worked out with the existing NixOS testing infrastructure.
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ce1944ea8d88..d7f0589dcaf1 100644
+index d7f0589dcaf1..17034ff82ecd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11042,7 +11042,7 @@ self: super: with self; {
-   qtconsole = callPackage ../development/python-modules/qtconsole { };
+@@ -10922,7 +10922,7 @@ self: super: with self; {
+   pywizlight = callPackage ../development/python-modules/pywizlight { };
  
-   qtile = callPackage ../development/python-modules/qtile {
+   pywlroots = callPackage ../development/python-modules/pywlroots {
 -    wlroots = pkgs.wlroots_0_15;
 +    wlroots = pkgs.wlroots_0_16;
    };
-   qtile-extras = callPackage ../development/python-modules/qtile-extras { };
  
+   pyws66i = callPackage ../development/python-modules/pyws66i { };
