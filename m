@@ -1,43 +1,42 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/27] gst_all_1.gst-plugins-good: Add missing libGL
-Date: Mon, 25 Sep 2023 18:13:24 +0000
-Message-ID: <257301.patch.43df859d0158@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/27] gwyddion: add libGL build input
+Date: Mon, 25 Sep 2023 18:13:25 +0000
+Message-ID: <257301.patch.c4e8f6072b0d@nixpkgs.nixlore.dev>
 In-Reply-To: <257301@nixpkgs.nixlore.dev>
 References: <257301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257301/commits/43df859d0158e4f076dc610aec91cdeb27706875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257301/commits/c4e8f6072b0d9bcaeab546563733042956df760c
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With cairo 1.18.0 bump, cairo-gl will be dropped, and cairo will no
-longer propagate libGL, this leads to: Run-time dependency
-gstreamer-gl-prototypes-1.0 found: NO
-
-glesv2 is in gstreamer-gl-prototypes-1.0's Requires, so adding libGL.
+Currently, this is propagated from cairo, but that will soon no longer
+be the case.
 ---
- pkgs/development/libraries/gstreamer/good/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/science/chemistry/gwyddion/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
-index 9599da0fdf52..8ff8220aa75d 100644
---- a/pkgs/development/libraries/gstreamer/good/default.nix
-+++ b/pkgs/development/libraries/gstreamer/good/default.nix
-@@ -10,6 +10,7 @@
- , orc
- , bzip2
- , gettext
-+, libGL
- , libv4l
- , libdv
- , libavc1394
-@@ -129,6 +130,7 @@ stdenv.mkDerivation rec {
-   ]) ++ lib.optionals stdenv.isDarwin [
-     Cocoa
-   ] ++ lib.optionals stdenv.isLinux [
-+    libGL
-     libv4l
-     libpulseaudio
-     libavc1394
+diff --git a/pkgs/applications/science/chemistry/gwyddion/default.nix b/pkgs/applications/science/chemistry/gwyddion/default.nix
+index d6d371bf5054..cc2bc91f2027 100644
+--- a/pkgs/applications/science/chemistry/gwyddion/default.nix
++++ b/pkgs/applications/science/chemistry/gwyddion/default.nix
+@@ -12,7 +12,7 @@
+   zlibSupport ? true, zlib,
+   libuniqueSupport ? true, libunique,
+   libpngSupport ? true, libpng,
+-  openglSupport ? !stdenv.isDarwin
++  openglSupport ? !stdenv.isDarwin, libGL
+ }:
+ 
+ let
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = with lib;
+     [ gtk2 fftw ] ++
+-    optional openglSupport gnome2.gtkglext ++
++    optionals openglSupport [ gnome2.gtkglext libGL ] ++
+     optional openexrSupport openexr ++
+     optional libXmuSupport xorg.libXmu ++
+     optional fitsSupport cfitsio ++
