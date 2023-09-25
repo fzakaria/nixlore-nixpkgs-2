@@ -1,44 +1,41 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python311Packages.aiocomelit: 0.0.6 -> 0.0.8 (#256641)
-Date: Mon, 25 Sep 2023 04:10:49 +0000
-Message-ID: <257182.patch.eb83e438cb77@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python311Packages.bellows: 0.36.3 -> 0.36.4
+Date: Mon, 25 Sep 2023 04:10:50 +0000
+Message-ID: <257182.patch.b1f5f4fc2d43@nixpkgs.nixlore.dev>
 In-Reply-To: <257182@nixpkgs.nixlore.dev>
 References: <257182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257182/commits/eb83e438cb775c9cc5417becb73ab1ec28c7353d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257182/commits/b1f5f4fc2d43286ba2065b054bb7f39344e0f6a2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/chemelli74/aiocomelit/compare/refs/tags/v0.0.6...v0.0.8
-
-https://github.com/chemelli74/aiocomelit/blob/0.0.7/CHANGELOG.md
-https://github.com/chemelli74/aiocomelit/blob/0.0.8/CHANGELOG.md
+https://github.com/zigpy/bellows/releases/tag/0.36.4
 ---
- pkgs/development/python-modules/aiocomelit/default.nix | 4 ++--
+ pkgs/development/python-modules/bellows/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiocomelit/default.nix b/pkgs/development/python-modules/aiocomelit/default.nix
-index dd572da52210..2415048c9329 100644
---- a/pkgs/development/python-modules/aiocomelit/default.nix
-+++ b/pkgs/development/python-modules/aiocomelit/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
+index effdf9d010f8..5d791dc1a1bb 100644
+--- a/pkgs/development/python-modules/bellows/default.nix
++++ b/pkgs/development/python-modules/bellows/default.nix
+@@ -15,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "aiocomelit";
--  version = "0.0.6";
-+  version = "0.0.8";
-   format = "pyproject";
+   pname = "bellows";
+-  version = "0.36.3";
++  version = "0.36.4";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.10";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "chemelli74";
-     repo = "aiocomelit";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-u6CyqDFLgnIVak0UqN4JmL8ll/li3k9EhFs7iC5oZ9U=";
-+    hash = "sha256-lPwkTWkzXe5c5+KJkLHr7/cydtnDOFGniNNeOk2UXdA=";
+   disabled = pythonOlder "3.8";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "bellows";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-5s2I24gvHRXHm7ZTNZxc6ge9Kbe6UObcY29SvbIUWJg=";
++    hash = "sha256-iouGT3ZqCFW34ududrtCHL/NmKgB9SznLA8p313B12Y=";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [
