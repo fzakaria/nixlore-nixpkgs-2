@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnucash: 5.3 -> 5.4
-Date: Mon, 25 Sep 2023 17:55:05 +0000
-Message-ID: <257227.c1734215075@nixpkgs.nixlore.dev>
-In-Reply-To: <257227@nixpkgs.nixlore.dev>
-References: <257227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20230922-4 -> 20230925
+Date: Mon, 25 Sep 2023 17:59:09 +0000
+Message-ID: <257298.c1734220345@nixpkgs.nixlore.dev>
+In-Reply-To: <257298@nixpkgs.nixlore.dev>
+References: <257298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257227#issuecomment-1734215075
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257298#issuecomment-1734220345
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nit: would like to see the PR message (description of changes) in the commit message.
+Result of `nixpkgs-review pr 257298` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- signalbackup-tools
