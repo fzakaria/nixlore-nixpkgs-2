@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] use `nix-shell -p` for `dhall-to-nixpkgs` example
-Date: Mon, 25 Sep 2023 22:55:30 +0000
-Message-ID: <257276.merged.1695682530@nixpkgs.nixlore.dev>
-In-Reply-To: <257276@nixpkgs.nixlore.dev>
-References: <257276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: improve build phases output
+Date: Mon, 25 Sep 2023 22:57:10 +0000
+Message-ID: <257229.rc1336459482@nixpkgs.nixlore.dev>
+In-Reply-To: <257229.rc1336457736@nixpkgs.nixlore.dev>
+References: <257229@nixpkgs.nixlore.dev> <257229.rc1336457736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257276
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257229#discussion_r1336459482
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55e187e8c1ba3e4efb4b1d3f27f95effb91a515f.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1508,31 +1508,20 @@ distPhase() {
+> [...]
+> -    (( delta < 30 )) && return
+> 
+> +    local delta=$(( endTime - startTime ))
+>      local H=$((delta/3600))
+>      local M=$((delta%3600/60))
+>      local S=$((delta%60))
+> -    echo -n "$phase completed in "
+> +    echo -n "finished phase: $phase in "
+
+If the phases are not doing anything, then this invites to set e.g. `dontUnpack = true;`, `dontPatch = true;`, `dontFixup = true;`...
