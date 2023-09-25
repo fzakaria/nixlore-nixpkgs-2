@@ -1,15 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[staging]_ffmpeg:_ffmpeg=5F5_=E2=86=92_ffmpeg?= =?utf-8?q?=5F6?=
-Date: Sun, 24 Sep 2023 23:06:43 +0000
-Message-ID: <251494.c1732691993@nixpkgs.nixlore.dev>
-In-Reply-To: <251494@nixpkgs.nixlore.dev>
-References: <251494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccoctl: init at 4.13.0
+Date: Mon, 25 Sep 2023 01:30:53 +0000
+Message-ID: <251499.c1732768707@nixpkgs.nixlore.dev>
+In-Reply-To: <251499@nixpkgs.nixlore.dev>
+References: <251499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251494#issuecomment-1732691993
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251499#issuecomment-1732768707
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently doing a build, but fetching 100gigs of packages and sources over a german internet connection takes some time
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1118
