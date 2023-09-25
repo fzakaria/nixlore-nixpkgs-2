@@ -1,30 +1,27 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] wayland-proxy-virtwl.meta.mainProgram: init
-Date: Mon, 25 Sep 2023 11:46:40 +0000
-Message-ID: <257250.patch.62015463e9e7@nixpkgs.nixlore.dev>
-In-Reply-To: <257250@nixpkgs.nixlore.dev>
-References: <257250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serial-unit-testing: init at 0.2.4
+Date: Mon, 25 Sep 2023 11:47:43 +0000
+Message-ID: <257083.rc1335773046@nixpkgs.nixlore.dev>
+In-Reply-To: <257083.patch.9d3b77c43d70@nixpkgs.nixlore.dev>
+References: <257083@nixpkgs.nixlore.dev> <257083.patch.9d3b77c43d70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257250/commits/62015463e9e7e142132c7de7557a97c0204affd6
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257083#discussion_r1335773046
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/wayland-proxy-virtwl/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/se/serial-unit-testing/package.nix b/pkgs/by-name/se/serial-unit-testing/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "Automate testing of serial communication with any serial port device.";
+> +    homepage = "https://github.com/markatk/serial-unit-testing";
+> +    changelog = "https://github.com/markatk/serial-unit-testing/blob/v${version}/CHANGELOG.md";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ rudolfvesely ];
 
-diff --git a/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix b/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix
-index 74e6c5359ed4..25123ec9b244 100644
---- a/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix
-+++ b/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix
-@@ -42,6 +42,7 @@ ocamlPackages.buildDunePackage rec {
-     homepage = "https://github.com/talex5/wayland-virtwl-proxy";
-     description = "Proxy Wayland connections across a VM boundary";
-     license = licenses.asl20;
-+    mainProgram = "wayland-proxy-virtwl";
-     maintainers = [ maintainers.qyliss maintainers.sternenseemann ];
-     platforms = platforms.linux;
-   };
+It builds now. Can you add `mainProgram = "sut";` here? after that , its good.
