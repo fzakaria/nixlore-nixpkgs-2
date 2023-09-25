@@ -1,21 +1,23 @@
-From: "Trundle" <Trundle@users.noreply.github.com>
+From: "FavoritoHJS" <FavoritoHJS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumiPackages.pulumi-random: 4.8.2 -> 4.14.0
-Date: Mon, 25 Sep 2023 21:33:10 +0000
-Message-ID: <257340.c1734493585@nixpkgs.nixlore.dev>
-In-Reply-To: <257340@nixpkgs.nixlore.dev>
-References: <257340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fdk-aac: fix the license
+Date: Mon, 25 Sep 2023 21:34:13 +0000
+Message-ID: <257338.rc1336410327@nixpkgs.nixlore.dev>
+In-Reply-To: <257338.rc1336404188@nixpkgs.nixlore.dev>
+References: <257338@nixpkgs.nixlore.dev> <257338.rc1336404188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257340#issuecomment-1734493585
-X-GitHub-Login: Trundle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257338#discussion_r1336410327
+X-GitHub-Login: FavoritoHJS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 257340` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -481,6 +481,10 @@ in mkLicense lset) ({
+>      free = false;
+>    };
+>  
+> +  fraunhofer-fdk = {
+> +    fullName = "Software License for The Fraunhofer FDK AAC Codec Library";
 
-  3 packages built:
-
-- pulumiPackages.pulumi-random
-- python310Packages.pulumi-random
-- python310Packages.pulumi-random.dist
+Done, though i'm not sure if adding a new commit is the best way to do this or if i should rewrite the commit to have had the correct info in the first place...
