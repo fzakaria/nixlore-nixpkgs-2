@@ -1,39 +1,41 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/27] kapitonov-plugins-pack: add xcbutil build input
-Date: Mon, 25 Sep 2023 18:13:34 +0000
-Message-ID: <257301.patch.66a4fbe50a22@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/27] mission-center: Add missing libGL
+Date: Mon, 25 Sep 2023 18:13:35 +0000
+Message-ID: <257301.patch.3cd0eaf6860e@nixpkgs.nixlore.dev>
 In-Reply-To: <257301@nixpkgs.nixlore.dev>
 References: <257301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257301/commits/66a4fbe50a22a6ff5c493212fe16d4daaf2949e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257301/commits/3cd0eaf6860ee5749e7bf18a42c8e0ec3656339c
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, this is propagated from cairo, but that will soon no longer
-be the case.
----
- pkgs/applications/audio/kapitonov-plugins-pack/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Cairo will soon no longer propagate libGL.
 
-diff --git a/pkgs/applications/audio/kapitonov-plugins-pack/default.nix b/pkgs/applications/audio/kapitonov-plugins-pack/default.nix
-index 935e3a950383..032ee8ec03c6 100644
---- a/pkgs/applications/audio/kapitonov-plugins-pack/default.nix
-+++ b/pkgs/applications/audio/kapitonov-plugins-pack/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchFromGitHub, faust, meson, ninja, pkg-config
--, boost, cairo, fftw, ladspa-sdk, libxcb, lv2, xcbutilwm
-+, boost, cairo, fftw, ladspa-sdk, libxcb, lv2, xcbutilwm, xorg
- , zita-convolver, zita-resampler
-  }:
- 
-@@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
-     libxcb
-     lv2
-     xcbutilwm
-+    xorg.xcbutil
-     zita-convolver
-     zita-resampler
-   ];
+ld: cannot find -lEGL: No such file or directory
+---
+ pkgs/applications/misc/mission-center/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/misc/mission-center/default.nix b/pkgs/applications/misc/mission-center/default.nix
+index 4bdb2b03291f..8384fc1ce456 100644
+--- a/pkgs/applications/misc/mission-center/default.nix
++++ b/pkgs/applications/misc/mission-center/default.nix
+@@ -23,6 +23,7 @@
+ , glib
+ , graphene
+ , gtk4
++, libGL
+ , libadwaita
+ , libdrm
+ , mesa
+@@ -92,6 +93,7 @@ stdenv.mkDerivation rec {
+     glib
+     graphene
+     gtk4
++    libGL
+     libadwaita
+     libdrm
+     mesa
