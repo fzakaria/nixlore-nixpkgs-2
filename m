@@ -1,40 +1,38 @@
-From: "ajs124" <git@ajs124.de>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] borgbackup: 1.2.4 -> 1.2.6
-Date: Mon, 25 Sep 2023 16:31:49 +0000
-Message-ID: <257289.patch.ba9c9bae6226@nixpkgs.nixlore.dev>
-In-Reply-To: <257289@nixpkgs.nixlore.dev>
-References: <257289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.ocolor: init at 1.3.1
+Date: Mon, 25 Sep 2023 16:35:38 +0000
+Message-ID: <257290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257289/commits/ba9c9bae6226fdccf4f06ac5395ad62ca97bc007
-X-GitHub-Login: StillerHarpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257290
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/borgbackup/borg/blob/1.2.6/docs/changes.rst#version-125-2023-08-30
-https://github.com/borgbackup/borg/blob/1.2.6/docs/changes.rst#version-126-2023-08-31
-(cherry picked from commit 2bea2ad23b89dad5e760a0dad6465a3b5fbe2eed)
----
- pkgs/tools/backup/borgbackup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/backup/borgbackup/default.nix b/pkgs/tools/backup/borgbackup/default.nix
-index d565c81ab72a..f8cc63945426 100644
---- a/pkgs/tools/backup/borgbackup/default.nix
-+++ b/pkgs/tools/backup/borgbackup/default.nix
-@@ -15,12 +15,12 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "borgbackup";
--  version = "1.2.4";
-+  version = "1.2.6";
-   format = "pyproject";
- 
-   src = python3.pkgs.fetchPypi {
-     inherit pname version;
--    hash = "sha256-pL1U6UaegbejCmcRQjEVq8gY2c2ETsscoOYQS8U3Tag=";
-+    hash = "sha256-t6b48IYDnu7HkHC5FPPGUe1/NhLJZTdK+RDSd8eiE50=";
-   };
- 
-   postPatch = ''
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257290
+base-commit: ad69bc581b2e3c90dc397ddfc1df7369c19e2ba6
