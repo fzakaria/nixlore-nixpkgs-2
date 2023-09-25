@@ -1,39 +1,42 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nginxModules.http_proxy_connect_module_v{18,19}: drop old broken modules
-Date: Mon, 25 Sep 2023 21:03:33 +0000
-Message-ID: <257336.patch.c8a23dd80726@nixpkgs.nixlore.dev>
-In-Reply-To: <257336@nixpkgs.nixlore.dev>
-References: <257336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] prefetch-yarn-deps: Fix handling of scoped packages
+Date: Mon, 25 Sep 2023 21:03:47 +0000
+Message-ID: <257337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257336/commits/c8a23dd80726d9e3683262378739b43f45581916
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257337
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-THe modules are failing assertions when are built against `nginx`
-versions in `nixpkgs`.
----
- pkgs/servers/http/nginx/modules.nix | 8 --------
- 1 file changed, 8 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index b330e17ac55d..bff697703757 100644
---- a/pkgs/servers/http/nginx/modules.nix
-+++ b/pkgs/servers/http/nginx/modules.nix
-@@ -304,14 +304,6 @@ let self = {
-     };
-   };
- 
--  http_proxy_connect_module_v18 = http_proxy_connect_module_generic "proxy_connect_rewrite_1018" // {
--    supports = with lib.versions; version: major version == "1" && minor version == "18";
--  };
--
--  http_proxy_connect_module_v19 = http_proxy_connect_module_generic "proxy_connect_rewrite_1018" // {
--    supports = with lib.versions; version: major version == "1" && minor version == "19";
--  };
--
-   http_proxy_connect_module_v24 = http_proxy_connect_module_generic "proxy_connect_rewrite_102101" // {
-     supports = with lib.versions; version: major version == "1" && minor version == "24";
-   };
+I ran into an issue with a lockfile entry of the form `"@org/somepack@file:vendor/orgpacks/somepack/assets"`. `fetch-yarn-deps` would crash, because it would not detect `@file:...` and just blindly access `pkg.resolved`, which was not present.
+
+## Things done
+
+Diagnosed and fixed the bug, added a test to avoid regressions in the future.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257337
+base-commit: bef55841a27cd41710bf52e6d6de41bd8733a1fc
