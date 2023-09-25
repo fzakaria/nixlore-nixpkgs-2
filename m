@@ -1,25 +1,17 @@
-From: "jwijenbergh" <jwijenbergh@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Qtile: 0.22.1 -> 0.23.0
-Date: Mon, 25 Sep 2023 11:49:05 +0000
-Message-ID: <257211.rc1335774480@nixpkgs.nixlore.dev>
-In-Reply-To: <257211.rc1335675553@nixpkgs.nixlore.dev>
-References: <257211@nixpkgs.nixlore.dev> <257211.rc1335675553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wallust: 2.6.1 -> 2.7.1
+Date: Mon, 25 Sep 2023 11:49:09 +0000
+Message-ID: <257141.r1641953699@nixpkgs.nixlore.dev>
+In-Reply-To: <257141@nixpkgs.nixlore.dev>
+References: <257141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257211#discussion_r1335774480
-X-GitHub-Login: jwijenbergh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257141#pullrequestreview-1641953699
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -11041,9 +11039,7 @@ self: super: with self; {
->  
->    qtconsole = callPackage ../development/python-modules/qtconsole { };
->  
-> -  qtile = callPackage ../development/python-modules/qtile {
-> -    wlroots = pkgs.wlroots_0_15;
-> -  };
-> +  qtile = callPackage ../development/python-modules/qtile {};
+Approved.
 
-Thanks. I thought sway didn't have this but I didn't look correctly.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
