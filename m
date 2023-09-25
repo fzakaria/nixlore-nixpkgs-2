@@ -1,56 +1,57 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.miauth: init at 0.9.1
-Date: Mon, 25 Sep 2023 10:08:16 +0000
-Message-ID: <257240.patch.b9d0453d1beb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.ninebot-ble: init at 0.0.6
+Date: Mon, 25 Sep 2023 10:08:17 +0000
+Message-ID: <257240.patch.50b6184a3378@nixpkgs.nixlore.dev>
 In-Reply-To: <257240@nixpkgs.nixlore.dev>
 References: <257240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257240/commits/b9d0453d1beb2b82871f603a95865fd9dd89bc3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257240/commits/50b6184a33783472bfefd28cfb5fe92062b52e5a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Authenticate and interact with Xiaomi devices over BLE
+Ninebot scooter BLE client
 
-https://github.com/dnandha/miauth
+https://github.com/ownbee/ninebot-ble
 ---
- .../python-modules/miauth/default.nix         | 47 +++++++++++++++++++
+ .../python-modules/ninebot-ble/default.nix    | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/miauth/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ninebot-ble/default.nix
 
-diff --git a/pkgs/development/python-modules/miauth/default.nix b/pkgs/development/python-modules/miauth/default.nix
+diff --git a/pkgs/development/python-modules/ninebot-ble/default.nix b/pkgs/development/python-modules/ninebot-ble/default.nix
 new file mode 100644
-index 000000000000..380fe8e23e1f
+index 000000000000..c13d96fe700c
 --- /dev/null
-+++ b/pkgs/development/python-modules/miauth/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/ninebot-ble/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
++, bleak
++, bleak-retry-connector
++, bluetooth-data-tools
++, bluetooth-sensor-state-data
 +, buildPythonPackage
 +, fetchFromGitHub
++, miauth
++, pythonOlder
 +, setuptools
 +, wheel
-+, bluepy
-+, pythonOlder
-+, cryptography
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "miauth";
-+  version = "0.9.1";
++  pname = "ninebot-ble";
++  version = "0.0.6";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.10";
 +
 +  src = fetchFromGitHub {
-+    owner = "dnandha";
-+    repo = "miauth";
-+    # Release is not tagged properly, https://github.com/dnandha/miauth/issues/15
-+    # rev = "refs/tags/${version}";
-+    rev = "refs/tags/release";
-+    hash = "sha256-+aoY0Eyd9y7xQTA3uSC6YIZisViilsHlFaOXmhPMcBY=";
++    owner = "ownbee";
++    repo = "ninebot-ble";
++    rev = "refs/tags/${version}";
++    hash = "sha256-gA3VTs45vVpO0Iy8MbvvDf9j99vsFzrkADaJEslx6y0=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -59,31 +60,38 @@ index 000000000000..380fe8e23e1f
 +  ];
 +
 +  propagatedBuildInputs = [
-+    bluepy
-+    cryptography
++    bleak
++    bleak-retry-connector
++    bluetooth-data-tools
++    bluetooth-sensor-state-data
++    miauth
 +  ];
 +
++  # Module has no test
++  doCheck = false;
++
 +  pythonImportsCheck = [
-+    "miauth"
++    "ninebot_ble"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Authenticate and interact with Xiaomi devices over BLE";
-+    homepage = "https://github.com/dnandha/miauth";
-+    license = licenses.agpl3Only;
++    description = "Ninebot scooter BLE client";
++    homepage = "https://github.com/ownbee/ninebot-ble";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
++
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ffefaf6b783d..d1ea81662a5e 100644
+index d1ea81662a5e..f3dd9ec4da65 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6665,6 +6665,8 @@ self: super: with self; {
+@@ -7252,6 +7252,8 @@ self: super: with self; {
  
-   mhcgnomes = callPackage ../development/python-modules/mhcgnomes { };
+   nine = callPackage ../development/python-modules/nine { };
  
-+  miauth = callPackage ../development/python-modules/miauth { };
++  ninebot-ble = callPackage ../development/python-modules/ninebot-ble { };
 +
-   micawber = callPackage ../development/python-modules/micawber { };
+   ninja = callPackage ../development/python-modules/ninja { inherit (pkgs) ninja; };
  
-   microdata = callPackage ../development/python-modules/microdata { };
+   nipy = callPackage ../development/python-modules/nipy { };
