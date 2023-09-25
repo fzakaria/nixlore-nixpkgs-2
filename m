@@ -1,15 +1,17 @@
-From: "ssmendon" <ssmendon@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ansible-lint: ModuleNotFoundError: No module named 'ruamel.yaml' when run
-Date: Sun, 24 Sep 2023 22:50:01 +0000
-Message-ID: <252984.closed.1695595801@nixpkgs.nixlore.dev>
-In-Reply-To: <252984@nixpkgs.nixlore.dev>
-References: <252984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nut: fix nut-scanner cross-compilation
+Date: Mon, 25 Sep 2023 04:11:29 +0000
+Message-ID: <253012.c1732876615@nixpkgs.nixlore.dev>
+In-Reply-To: <253012@nixpkgs.nixlore.dev>
+References: <253012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252984
-X-GitHub-Login: ssmendon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253012#issuecomment-1732876615
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2683
