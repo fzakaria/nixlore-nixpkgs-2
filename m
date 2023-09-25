@@ -1,30 +1,21 @@
-From: "fionera" <fionera@users.noreply.github.com>
+From: "dpc" <dpc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixpkgs.dockerTools: missing /tmp
-Date: Mon, 25 Sep 2023 01:41:36 +0000
-Message-ID: <257172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mold: wrap so it can find system libraries
+Date: Mon, 25 Sep 2023 01:42:38 +0000
+Message-ID: <257158.c1732777011@nixpkgs.nixlore.dev>
+In-Reply-To: <257158@nixpkgs.nixlore.dev>
+References: <257158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257172
-X-GitHub-Login: fionera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257158#issuecomment-1732777011
+X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When running a FHSUserEnv inside a nix docker container, it fails to start as /tmp is missing by default.
-As a fix the docker images could be provided with a  /tmp directory.
+> Im worried about having multiple bintools in an environment because AFAIK there hasn't been a case like that before and so all the setup assume one bintools which contains all the utils.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Create a buildNixShellImage
-2. Try using a FHSUserEnv
-3. `bwrap: Failed to mount tmpfs: No such file or directory`
+I don't understand the details here, but ...
 
-### Expected behavior
-It should not throw an error
+> I think we should start by having a explicit `mold-wrapped` and leaving mold unwrapped
 
-### Notify maintainers
-@infinisil
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/257172
+... that's good enough for me. Better than copy&pasting some script between my flakes, and a simple solution for affected users, I guess.
