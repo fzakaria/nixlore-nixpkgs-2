@@ -1,17 +1,23 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Postman doesn't launch after login
-Date: Sun, 24 Sep 2023 19:37:06 +0000
-Message-ID: <254325.c1732652167@nixpkgs.nixlore.dev>
-In-Reply-To: <254325@nixpkgs.nixlore.dev>
-References: <254325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: use libutil.a when libutil.so.1 is unavailable
+Date: Mon, 25 Sep 2023 00:28:49 +0000
+Message-ID: <254334.rc1335279298@nixpkgs.nixlore.dev>
+In-Reply-To: <254334.rc1335180210@nixpkgs.nixlore.dev>
+References: <254334@nixpkgs.nixlore.dev> <254334.rc1335180210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254325#issuecomment-1732652167
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254334#discussion_r1335279298
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just been launching `postman` in a shell with `openssl` which works fine for now. Will be easier once your PR is merged :)
+> diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
+> @@ -154,6 +154,8 @@ in
+>        mkdir -p $static/lib
+>        mv $out/lib/*.a $static/lib
+>        mv $static/lib/lib*_nonshared.a $out/lib
+> +      # If libutil.so.1 is missing, libutil.a is required.
+> +      test -f $out/lib/libutil.so.1 || mv $static/lib/libutil.a $out/lib
 
-I'm too lazy to update my inputs haha. Thanks for the command though, I'll mp use it.
+`libutil.so.1` is no longer provided and `libutil.a` is an empty static library for backward compatibility where `-lutil` is used in CFLAGS.
