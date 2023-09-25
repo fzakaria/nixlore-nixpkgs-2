@@ -1,27 +1,40 @@
-From: "ghostbuster91" <ghostbuster91@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] httpx: init at 0.43.3
-Date: Mon, 25 Sep 2023 21:25:14 +0000
-Message-ID: <257088.rc1336403677@nixpkgs.nixlore.dev>
-In-Reply-To: <257088@nixpkgs.nixlore.dev>
-References: <257088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wxformbuilder: refactor
+Date: Mon, 25 Sep 2023 21:25:18 +0000
+Message-ID: <257341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257088#discussion_r1336403677
-X-GitHub-Login: ghostbuster91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257341
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sv/svchttpx/package.nix b/pkgs/by-name/sv/svchttpx/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "httpx is a CLI to execute requests from JetBrains Http File";
-> +    homepage = "https://github.com/servicex-sh/httpx";
-> +    license = licenses.apsl20;
-> +    mainProgram = "httpx";
-> +    maintainers = with maintainers; [ ghostbuster91 ];
-> +    inherit (graalvm17-ce.meta) platforms;
+## Description of changes
 
-tbh I am not sure about this one. After all this is a native application.
+Normalized `pname` and made `mainProgram` consistent on all platforms.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257341
+base-commit: c7607475367cf6c92edab38f7ba39235ee8729c0
