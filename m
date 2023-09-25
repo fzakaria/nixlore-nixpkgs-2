@@ -1,19 +1,17 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wallust: 2.6.1 -> 2.7.1
-Date: Mon, 25 Sep 2023 00:46:15 +0000
-Message-ID: <257141.r1641171078@nixpkgs.nixlore.dev>
-In-Reply-To: <257141@nixpkgs.nixlore.dev>
-References: <257141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mold: wrap so it can find system libraries
+Date: Mon, 25 Sep 2023 00:47:30 +0000
+Message-ID: <257158.c1732732462@nixpkgs.nixlore.dev>
+In-Reply-To: <257158@nixpkgs.nixlore.dev>
+References: <257158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257141#pullrequestreview-1641171078
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257158#issuecomment-1732732462
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Im worried about having multiple bintools in an environment because AFAIK there hasn't been a case like that before and so all the setup assume one bintools which contains all the utils.
 
-LGTM
-
-Reviewed-by: iynaix <iynaix@users.noreply.github.com>
+I think we should start by having a explicit `mold-wrapped` and leaving mold unwrapped
