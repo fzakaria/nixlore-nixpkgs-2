@@ -1,26 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "traxys" <traxys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] fit-trackee: init at 0.7.15
-Date: Mon, 25 Sep 2023 09:47:30 +0000
-Message-ID: <227869.rc1335653378@nixpkgs.nixlore.dev>
+Date: Mon, 25 Sep 2023 12:21:50 +0000
+Message-ID: <227869.c1733600851@nixpkgs.nixlore.dev>
 In-Reply-To: <227869@nixpkgs.nixlore.dev>
 References: <227869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227869#discussion_r1335653378
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227869#issuecomment-1733600851
+X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/watchdog-gevent/disable_coverage.patch b/pkgs/development/python-modules/watchdog-gevent/disable_coverage.patch
-> @@ -0,0 +1,11 @@
-> +diff --git a/setup.cfg b/setup.cfg
-> +index db37395..3f7fffb 100644
-> +--- a/setup.cfg
-> ++++ b/setup.cfg
-> +@@ -1,6 +1,5 @@
-> + [tool:pytest]
-> + testpaths = tests
-> +-addopts = --cov watchdog_gevent --cov-report html
+Result of `nixpkgs-review pr 227869` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-and here
+  22 packages built:
+
+- fit-trackee
+- fit-trackee.dist
+- python310Packages.dramatiq
+- python310Packages.dramatiq.dist
+- python310Packages.flask-dramatiq
+- python310Packages.flask-dramatiq.dist
+- python310Packages.periodiq
+- python310Packages.periodiq.dist
+- python310Packages.staticmap
+- python310Packages.staticmap.dist
+- python310Packages.watchdog-gevent
+- python310Packages.watchdog-gevent.dist
+- python311Packages.dramatiq
+- python311Packages.dramatiq.dist
+- python311Packages.flask-dramatiq
+- python311Packages.flask-dramatiq.dist
+- python311Packages.periodiq
+- python311Packages.periodiq.dist
+- python311Packages.staticmap
+- python311Packages.staticmap.dist
+- python311Packages.watchdog-gevent
+- python311Packages.watchdog-gevent.dist
