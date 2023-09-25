@@ -1,81 +1,33 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sqids: init at 0.3.0
-Date: Mon, 25 Sep 2023 23:00:04 +0000
-Message-ID: <257352.patch.6d4baca8df69@nixpkgs.nixlore.dev>
-In-Reply-To: <257352@nixpkgs.nixlore.dev>
-References: <257352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: improve build phases output
+Date: Mon, 25 Sep 2023 23:01:26 +0000
+Message-ID: <257229.rc1336461568@nixpkgs.nixlore.dev>
+In-Reply-To: <257229.rc1336457736@nixpkgs.nixlore.dev>
+References: <257229@nixpkgs.nixlore.dev> <257229.rc1336457736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257352/commits/6d4baca8df69eb33ce5cc03d6998d087efa670f0
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257229#discussion_r1336461568
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sqids was formerly known as Hashids.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1508,31 +1508,20 @@ distPhase() {
+> [...]
+> -    (( delta < 30 )) && return
+> 
+> +    local delta=$(( endTime - startTime ))
+>      local H=$((delta/3600))
+>      local M=$((delta%3600/60))
+>      local S=$((delta%60))
+> -    echo -n "$phase completed in "
+> +    echo -n "finished phase: $phase in "
 
-The old https://hashids.org now redirects to https://sqids.org/?hashids
----
- .../python-modules/sqids/default.nix          | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/sqids/default.nix
+Often they're doing something but it's so fast and not logged that it's not visible
 
-diff --git a/pkgs/development/python-modules/sqids/default.nix b/pkgs/development/python-modules/sqids/default.nix
-new file mode 100644
-index 000000000000..a53be04df711
---- /dev/null
-+++ b/pkgs/development/python-modules/sqids/default.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+, setuptools-scm
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "sqids";
-+  version = "0.3.0";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-qAY41kOp0m+mua/4bvVwuDW5p0EpwY675Ux3W1JsqbE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
-+
-+  doCheck = true;
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "sqids" ];
-+
-+  meta = with lib; {
-+    homepage = "https://sqids.org/python";
-+    description = "A library that lets you generate short YouTube-looking IDs from numbers";
-+    license = with licenses; mit;
-+    maintainers = with maintainers; [ panicgh ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ce1944ea8d88..e03024e5e65c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12383,6 +12383,8 @@ self: super: with self; {
- 
-   spyse-python = callPackage ../development/python-modules/spyse-python { };
- 
-+  sqids = callPackage ../development/python-modules/sqids { };
-+
-   sqlalchemy = callPackage ../development/python-modules/sqlalchemy { };
- 
-   sqlalchemy-citext = callPackage ../development/python-modules/sqlalchemy-citext { };
+We have NIX_DEBUG=7 to see all the unimportant debug stuff, which the footer often is
+
+The reason the time footer is always shown when the phase takes over 30 seconds is so we can find long times without rebuilding
+
+dontX should not be set without considerations because what if in the future something does something in that phase via hook or override.
