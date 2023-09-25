@@ -1,127 +1,65 @@
-From: "gilice" <104317939+gilice@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/31] flutter: link notices to all of the artifact directories.
-Date: Mon, 25 Sep 2023 00:44:02 +0000
-Message-ID: <257166.patch.bbf6b97efc9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/31] flutter37: fix skyNotice hash for version 1a65d409c7a1438a34d21b60bf30a6fd5db59314
+Date: Mon, 25 Sep 2023 00:44:03 +0000
+Message-ID: <257166.patch.9870f505e35f@nixpkgs.nixlore.dev>
 In-Reply-To: <257166@nixpkgs.nixlore.dev>
 References: <257166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257166/commits/bbf6b97efc9bdb036821a4894b274f1a0cd592e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257166/commits/9870f505e35f867e5858776a110443c241d87296
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The flutter team has also started doing this, but only for new
-artifacts. This way, we also do it for older artifacts.
+Using fetchurl like this means that, if you build the `flutter`
+derivation first, you will get a file named "LICENSE" in your store with
+the correct hash. `flutter37` will then build because this file is
+already in your store, even though the LICENSE to which _it_ refers is
+different. This is dangerous in this case - but an intentional design
+decision in the way fetchurl works to allow artifacts which are the same
+to be fetched from arbitrary sources, or even pre-populated into the
+store.
 
-(cherry picked from commit c34385b52cdd48aa4aa50b95f12f61fe71fc7d0e)
+To avoid this, explicitly tag the fetchurl with a name and the commit
+hash we're fetching from. This means we _must_ fetch these separately
+for each flutter version and avoids the problem of accidentally reusing
+artifacts for a different build.
+
+(cherry picked from commit 19cd58a6ca6153a62139128e93876d5e6e703b62)
 ---
- .../flutter/engine-artifacts/default.nix      | 41 +++++++++++++++++++
- .../flutter/engine-artifacts/hashes.nix       |  4 ++
- .../development/compilers/flutter/wrapper.nix |  5 ++-
- 3 files changed, 49 insertions(+), 1 deletion(-)
+ .../compilers/flutter/engine-artifacts/default.nix            | 4 ++++
+ .../development/compilers/flutter/engine-artifacts/hashes.nix | 2 +-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/compilers/flutter/engine-artifacts/default.nix b/pkgs/development/compilers/flutter/engine-artifacts/default.nix
-index 249e9217325b..41201bdb94e5 100644
+index 41201bdb94e5..603b1456018d 100644
 --- a/pkgs/development/compilers/flutter/engine-artifacts/default.nix
 +++ b/pkgs/development/compilers/flutter/engine-artifacts/default.nix
-@@ -6,13 +6,43 @@
- , fetchzip
- , autoPatchelfHook
- , gtk3
-+, flutterVersion
- , unzip
-+, stdenvNoCC
- }:
- 
- let
-   hashes = (import ./hashes.nix).${engineVersion} or
-     (throw "There are no known artifact hashes for Flutter engine version ${engineVersion}.");
-+  noticeText = stdenvNoCC.mkDerivation (finalAttrs: {
-+    pname = "flutter-notice";
-+    version = engineVersion;
-+    dontUnpack = true;
-+    src = fetchurl {
-+      url = "https://raw.githubusercontent.com/flutter/engine/${engineVersion}/sky/packages/sky_engine/LICENSE";
-+      sha256 = hashes.skyNotice;
-+    };
-+    flutterNotice = fetchurl {
-+      url = "https://raw.githubusercontent.com/flutter/flutter/${flutterVersion}/LICENSE";
-+      sha256 = hashes.flutterNotice;
-+    };
-+    installPhase =
-+      ''
-+        SRC_TEXT="$(cat $src)"
-+        FLUTTER_NOTICE_TEXT="$(cat $flutterNotice)"
-+        cat << EOF > $out
-+        This artifact is from the Flutter SDK's engine.
-+        This file carries third-party notices for its dependencies.
-+        See also other files, that have LICENSE in the name, in the artifact directory.
-+
-+        Appendix 1/2: merged sky_engine LICENSE file (also found at ${finalAttrs.src.url})
-+        $SRC_TEXT
- 
-+        Appendix 2/2: Flutter license (also found at ${finalAttrs.flutterNotice.url})
-+        $FLUTTER_NOTICE_TEXT
-+        EOF
-+      '';
-+  });
-   artifacts =
-     {
-       common = {
-@@ -165,6 +195,17 @@ let
-           destination = "$out/${if subdirectory == true then archiveBasename else if subdirectory != null then subdirectory else "."}";
-         in
-         ''
-+          # ship the notice near all artifacts. if the artifact directory is / multiple directories are nested in $src, link it there. If there isn't a directory, link it in root
-+          # this *isn't the same as the subdirectory variable above*
-+          DIR_CNT="$(echo */ | wc -w)"
-+          if [[ "$DIR_CNT" == 0 ]]; then
-+            ln -s ${noticeText} LICENSE.README
-+          else
-+            for dir in */
-+            do
-+              ln -s ${noticeText} "$dir/LICENSE.README"
-+            done
-+          fi
-           mkdir -p "${destination}"
-           cp -r . "${destination}"
-         '';
+@@ -19,10 +19,14 @@ let
+     version = engineVersion;
+     dontUnpack = true;
+     src = fetchurl {
++      pname = "flutter-sky_engine-LICENSE";
++      version = engineVersion;
+       url = "https://raw.githubusercontent.com/flutter/engine/${engineVersion}/sky/packages/sky_engine/LICENSE";
+       sha256 = hashes.skyNotice;
+     };
+     flutterNotice = fetchurl {
++      pname = "flutter-LICENSE";
++      version = engineVersion;
+       url = "https://raw.githubusercontent.com/flutter/flutter/${flutterVersion}/LICENSE";
+       sha256 = hashes.flutterNotice;
+     };
 diff --git a/pkgs/development/compilers/flutter/engine-artifacts/hashes.nix b/pkgs/development/compilers/flutter/engine-artifacts/hashes.nix
-index 328e375641ca..1e1b3fa02e8e 100644
+index 1e1b3fa02e8e..acecb0c95b28 100644
 --- a/pkgs/development/compilers/flutter/engine-artifacts/hashes.nix
 +++ b/pkgs/development/compilers/flutter/engine-artifacts/hashes.nix
-@@ -1,5 +1,7 @@
+@@ -1,6 +1,6 @@
  {
    "1a65d409c7a1438a34d21b60bf30a6fd5db59314" = {
-+    skyNotice = "sha256-n9B26rLlfUqdR6s+2+PNK4H/fN95UE0T7/Vic19W6yo=";
-+    flutterNotice = "sha256-pZjblLYpD/vhC17PkRBXtqlDNRxyf92p5fKJHWhwCiA=";
+-    skyNotice = "sha256-n9B26rLlfUqdR6s+2+PNK4H/fN95UE0T7/Vic19W6yo=";
++    skyNotice = "sha256-+EitMZAAvJ1mIlfm5ZTfY+pk8tfyu33XM7P8qOdj+J8=";
+     flutterNotice = "sha256-pZjblLYpD/vhC17PkRBXtqlDNRxyf92p5fKJHWhwCiA=";
      android-arm = {
        "artifacts.zip" = "sha256-KDMiI6SQoZHfFV5LJJZ7VOGyEKC4UxzRc777j4BbXgM=";
-     };
-@@ -113,6 +115,8 @@
-     };
-   };
-   "45f6e009110df4f34ec2cf99f63cf73b71b7a420" = {
-+    skyNotice = "sha256-n9B26rLlfUqdR6s+2+PNK4H/fN95UE0T7/Vic19W6yo=";
-+    flutterNotice = "sha256-pZjblLYpD/vhC17PkRBXtqlDNRxyf92p5fKJHWhwCiA=";
-     android-arm = {
-       "artifacts.zip" = "sha256-NOpUM+iFSPVzr99Dz0DBdDUQnMC0ad1eZnVhtqu9HnU=";
-     };
-diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
-index 5685ddebd781..a650b1853fd4 100644
---- a/pkgs/development/compilers/flutter/wrapper.nix
-+++ b/pkgs/development/compilers/flutter/wrapper.nix
-@@ -56,7 +56,10 @@
- }:
- 
- let
--  engineArtifacts = callPackage ./engine-artifacts { inherit (flutter) engineVersion; };
-+  engineArtifacts = callPackage ./engine-artifacts {
-+    inherit (flutter) engineVersion;
-+    flutterVersion = flutter.version;
-+  };
-   mkCommonArtifactLinkCommand = { artifact }:
-     ''
-       mkdir -p $out/artifacts/engine/common
