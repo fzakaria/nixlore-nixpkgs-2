@@ -1,40 +1,62 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nushellPlugins.query: fix hash mismatch
-Date: Mon, 25 Sep 2023 20:59:06 +0000
-Message-ID: <257333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nushellPlugins: hash fixes
+Date: Mon, 25 Sep 2023 20:59:07 +0000
+Message-ID: <257333.patch.5e4805e388b7@nixpkgs.nixlore.dev>
+In-Reply-To: <257333@nixpkgs.nixlore.dev>
+References: <257333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257333/commits/5e4805e388b7540d497bee02a27a5f97214d073d
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-closes #257218
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257333
-base-commit: 0dd560f0abbe9e0b09bd1626ab44f05c80a68b26
+ pkgs/shells/nushell/plugins/formats.nix | 4 ++--
+ pkgs/shells/nushell/plugins/gstat.nix   | 2 +-
+ pkgs/shells/nushell/plugins/query.nix   | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/shells/nushell/plugins/formats.nix b/pkgs/shells/nushell/plugins/formats.nix
+index 8c511782e3de..f55c8c5eae2a 100644
+--- a/pkgs/shells/nushell/plugins/formats.nix
++++ b/pkgs/shells/nushell/plugins/formats.nix
+@@ -14,9 +14,9 @@ rustPlatform.buildRustPackage {
+   inherit pname;
+   version = "0.85.0";
+   src = nushell.src;
+-  cargoHash = "sha256-OKtktjBOujvljAX260TbC2sQWZOiGgU+sXsbYRhGPRM=";
++  cargoHash = "sha256-WS8VRpJnn/VWS7GUkGowFf51ifUx0SbEZzcoTfx2dp0=";
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ IOKit Foundation ];
++  buildInputs = lib.optionals stdenv.isDarwin [ IOKit Foundation ];
+   cargoBuildFlags = [ "--package nu_plugin_formats" ];
+   doCheck = false;
+   meta = with lib; {
+diff --git a/pkgs/shells/nushell/plugins/gstat.nix b/pkgs/shells/nushell/plugins/gstat.nix
+index f7e912a6fdc6..589eda96b069 100644
+--- a/pkgs/shells/nushell/plugins/gstat.nix
++++ b/pkgs/shells/nushell/plugins/gstat.nix
+@@ -14,7 +14,7 @@ rustPlatform.buildRustPackage {
+   inherit pname;
+   version = "0.85.0";
+   src = nushell.src;
+-  cargoHash = "sha256-Fj70uKYzEKxeZeNrqlwM7ZFJ+K1tz10RqLndrdY40CE=";
++  cargoHash = "sha256-6luY3SIRRd9vaY9KIJcj8Q974FW0LtAvRjVpdpzkdLo=";
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
+   cargoBuildFlags = [ "--package nu_plugin_gstat" ];
+diff --git a/pkgs/shells/nushell/plugins/query.nix b/pkgs/shells/nushell/plugins/query.nix
+index 51db91bec266..feaeb7f63d11 100644
+--- a/pkgs/shells/nushell/plugins/query.nix
++++ b/pkgs/shells/nushell/plugins/query.nix
+@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage {
+ 
+   src = nushell.src;
+ 
+-  cargoHash = "sha256-8iUqOdGWm2kDW72ptlCBIqqe4zjckN09MOQD77kCf5Y=";
++  cargoHash = "sha256-xyty3GfI+zNkuHs7LYHBctqXUHZ4/MNNcnnfYvI18do=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ IOKit CoreFoundation ];
+ 
