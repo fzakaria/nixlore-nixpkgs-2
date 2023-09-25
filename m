@@ -1,448 +1,275 @@
-From: "gilice" <104317939+gilice@users.noreply.github.com>
+From: "FlafyDev" <flafyarazi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/31] flutter: 3.10.0 -> 3.10.5
-Date: Mon, 25 Sep 2023 00:43:56 +0000
-Message-ID: <257166.patch.9ce1b5ea70ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/31] flutter: Separate cache and unwrapped derivations
+Date: Mon, 25 Sep 2023 00:43:57 +0000
+Message-ID: <257166.patch.efa0d10f0796@nixpkgs.nixlore.dev>
 In-Reply-To: <257166@nixpkgs.nixlore.dev>
 References: <257166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257166/commits/9ce1b5ea70edc1830d704ba21bee0519953630f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257166/commits/efa0d10f0796f3b95844e55b7c07db8c95095ef2
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dcf789f53e4a671c51bd18632ae44d727a03869b)
----
- .../development/compilers/flutter/default.nix |  12 +-
- .../flutter/engine-artifacts/hashes.nix       | 307 +++++++++++-------
- 2 files changed, 194 insertions(+), 125 deletions(-)
+flutter-unwrapped will now not come with engine artifacts in its cache directory(`$out/bin/cache`).
 
-diff --git a/pkgs/development/compilers/flutter/default.nix b/pkgs/development/compilers/flutter/default.nix
-index 0f57919a9508..8b5e36c39ee0 100644
---- a/pkgs/development/compilers/flutter/default.nix
-+++ b/pkgs/development/compilers/flutter/default.nix
-@@ -53,13 +53,13 @@ in
+To specify a different cache directory, set FLUTTER_CACHE_DIR.
+
+Flutter's wrapper now sets FLUTTER_CACHE_DIR to set engine artifacts.
+
+The sh file `$out/bin/internal/shared.sh` runs when launching Flutter and calls `"$FLUTTER_ROOT/bin/cache/` instead of our environment variable `FLUTTER_CACHE_DIR`.
+I decided not to patch it since the script doesn't require engine artifacts(which are the only thing not added by the unwrapped derivation), so it shouldn't fail, and patching it will just be harder to maintain.
+
+(cherry picked from commit 570f3efd1d447597fd1d468188d785dfe1207b44)
+---
+ .../development/compilers/flutter/flutter.nix | 58 +----------
+ .../flutter/patches/flutter3/move-cache.patch | 16 ++++
+ .../development/compilers/flutter/wrapper.nix | 95 +++++++++++++++----
+ 3 files changed, 92 insertions(+), 77 deletions(-)
+
+diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
+index 3dbab3529e77..59492f81231c 100644
+--- a/pkgs/development/compilers/flutter/flutter.nix
++++ b/pkgs/development/compilers/flutter/flutter.nix
+@@ -3,68 +3,13 @@
+ , patches
+ , dart
+ , src
+-, includedEngineArtifacts ? {
+-    common = [
+-      "flutter_patched_sdk"
+-      "flutter_patched_sdk_product"
+-    ];
+-    platform = { };
+-  }
+-
+ , lib
+-, callPackage
+ , stdenv
+-, runCommandLocal
+-, symlinkJoin
+-, lndir
+ , git
+ , which
+ }:
+ 
+ let
+-  engineArtifactDirectory =
+-    let
+-      engineArtifacts = callPackage ./engine-artifacts { inherit engineVersion; };
+-    in
+-    runCommandLocal "flutter-engine-artifacts-${version}" { }
+-      (
+-        let
+-          mkCommonArtifactLinkCommand = { artifact }:
+-            ''
+-              mkdir -p $out/common
+-              ${lndir}/bin/lndir -silent ${artifact} $out/common
+-            '';
+-          mkPlatformArtifactLinkCommand = { artifact, os, architecture, variant ? null }:
+-            let
+-              artifactDirectory = "${os}-${architecture}${lib.optionalString (variant != null) "-${variant}"}";
+-            in
+-            ''
+-              mkdir -p $out/${artifactDirectory}
+-                ${lndir}/bin/lndir -silent ${artifact} $out/${artifactDirectory}
+-            '';
+-        in
+-        ''
+-          ${
+-            builtins.concatStringsSep "\n"
+-              ((map (name: mkCommonArtifactLinkCommand {
+-                artifact = engineArtifacts.common.${name};
+-              }) (if includedEngineArtifacts ? common then includedEngineArtifacts.common else [ ])) ++
+-              (builtins.foldl' (commands: os: commands ++
+-                (builtins.foldl' (commands: architecture: commands ++
+-                  (builtins.foldl' (commands: variant: commands ++
+-                    (map (artifact: mkPlatformArtifactLinkCommand {
+-                      inherit artifact os architecture variant;
+-                    }) engineArtifacts.platform.${os}.${architecture}.variants.${variant}))
+-                  (map (artifact: mkPlatformArtifactLinkCommand {
+-                    inherit artifact os architecture;
+-                  }) engineArtifacts.platform.${os}.${architecture}.base)
+-                  includedEngineArtifacts.platform.${os}.${architecture}))
+-                [] (builtins.attrNames includedEngineArtifacts.platform.${os})))
+-              [] (builtins.attrNames (if includedEngineArtifacts ? platform then includedEngineArtifacts.platform else { }))))
+-          }
+-        ''
+-      );
+-
+   unwrapped =
+     stdenv.mkDerivation {
+       name = "flutter-${version}-unwrapped";
+@@ -134,7 +79,6 @@ let
+         mkdir -p $out
+         cp -r . $out
+         ln -sf ${dart} $out/bin/cache/dart-sdk
+-        ln -sf ${engineArtifactDirectory} $out/bin/cache/artifacts/engine
+ 
+         runHook postInstall
+       '';
+@@ -153,7 +97,7 @@ let
+       '';
+ 
+       passthru = {
+-        inherit dart;
++        inherit dart engineVersion;
+         # The derivation containing the original Flutter SDK files.
+         # When other derivations wrap this one, any unmodified files
+         # found here should be included as-is, for tooling compatibility.
+diff --git a/pkgs/development/compilers/flutter/patches/flutter3/move-cache.patch b/pkgs/development/compilers/flutter/patches/flutter3/move-cache.patch
+index efab81d2fc0e..cc6e5e8f49e0 100644
+--- a/pkgs/development/compilers/flutter/patches/flutter3/move-cache.patch
++++ b/pkgs/development/compilers/flutter/patches/flutter3/move-cache.patch
+@@ -35,3 +35,19 @@ index dd80b1e46e..8e54517765 100644
+        if (!devToolsDir.existsSync()) {
+          throw Exception('Could not find directory at ${devToolsDir.path}');
+        }
++diff --git a/packages/flutter_tools/lib/src/cache.dart b/packages/flutter_tools/lib/src/cache.dart
++index 1c31c1b5db..76c7210d3b 100644
++--- a/packages/flutter_tools/lib/src/cache.dart
+++++ b/packages/flutter_tools/lib/src/cache.dart
++@@ -529,6 +529,11 @@ class Cache {
++ 
++   /// Return the top-level directory in the cache; this is `bin/cache`.
++   Directory getRoot() {
+++    const Platform platform = LocalPlatform();
+++    if (platform.environment.containsKey('FLUTTER_CACHE_DIR')) {
+++      return _fileSystem.directory(platform.environment['FLUTTER_CACHE_DIR']);
+++    }
+++
++     if (_rootOverride != null) {
++       return _fileSystem.directory(_fileSystem.path.join(_rootOverride!.path, 'bin', 'cache'));
++     } else {
+diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
+index 81e5e6e4fdcd..50c522fd0e04 100644
+--- a/pkgs/development/compilers/flutter/wrapper.nix
++++ b/pkgs/development/compilers/flutter/wrapper.nix
+@@ -4,7 +4,19 @@
+ , flutter
+ , supportsLinuxDesktop ? stdenv.hostPlatform.isLinux
+ , supportsAndroid ? stdenv.hostPlatform.isx86_64
+-, includedEngineArtifacts ? null
++, includedEngineArtifacts ? {
++    common = [
++      "flutter_patched_sdk"
++      "flutter_patched_sdk_product"
++    ];
++    platform = {
++      android = lib.optionalAttrs supportsAndroid
++        ((lib.genAttrs [ "arm" "arm64" "x64" ] (architecture: [ "profile" "release" ])) // { x86 = [ "jit-release" ]; });
++      linux = lib.optionalAttrs supportsLinuxDesktop
++        (lib.genAttrs ((lib.optional stdenv.hostPlatform.isx86_64 "x64") ++ (lib.optional stdenv.hostPlatform.isAarch64 "arm64"))
++          (architecture: [ "debug" "profile" "release" ]));
++    };
++  }
+ , extraPkgConfigPackages ? [ ]
+ , extraLibraries ? [ ]
+ , extraIncludes ? [ ]
+@@ -32,30 +44,73 @@
+ , cmake
+ , ninja
+ , clang
++, lndir
++, symlinkJoin
+ }:
+ 
+ let
+-  flutterWithArtifacts = flutter.override {
+-    includedEngineArtifacts = if includedEngineArtifacts != null then includedEngineArtifacts else {
+-      common = [
+-        "flutter_patched_sdk"
+-        "flutter_patched_sdk_product"
+-      ];
+-      platform = {
+-        android = lib.optionalAttrs supportsAndroid
+-          ((lib.genAttrs [ "arm" "arm64" "x64" ] (architecture: [ "profile" "release" ])) // { x86 = [ "jit-release" ]; });
+-        linux = lib.optionalAttrs supportsLinuxDesktop
+-          (lib.genAttrs ((lib.optional stdenv.hostPlatform.isx86_64 "x64") ++ (lib.optional stdenv.hostPlatform.isAarch64 "arm64"))
+-            (architecture: [ "debug" "profile" "release" ]));
+-      };
+-    };
++  engineArtifacts = callPackage ./engine-artifacts { inherit (flutter) engineVersion; };
++  mkCommonArtifactLinkCommand = { artifact }:
++    ''
++      mkdir -p $out/artifacts/engine/common
++      lndir -silent ${artifact} $out/artifacts/engine/common
++    '';
++  mkPlatformArtifactLinkCommand = { artifact, os, architecture, variant ? null }:
++    let
++      artifactDirectory = "${os}-${architecture}${lib.optionalString (variant != null) "-${variant}"}";
++    in
++    ''
++      mkdir -p $out/artifacts/engine/${artifactDirectory}
++      lndir -silent ${artifact} $out/artifacts/engine/${artifactDirectory}
++    '';
++  engineArtifactDirectory =
++    runCommandLocal "flutter-engine-artifacts-${flutter.version}" { nativeBuildInputs = [ lndir ]; }
++      (
++        builtins.concatStringsSep "\n"
++          ((map
++            (name: mkCommonArtifactLinkCommand {
++              artifact = engineArtifacts.common.${name};
++            })
++            (includedEngineArtifacts.common or [ ])) ++
++          (builtins.foldl'
++            (commands: os: commands ++
++              (builtins.foldl'
++                (commands: architecture: commands ++
++                  (builtins.foldl'
++                    (commands: variant: commands ++
++                      (map
++                        (artifact: mkPlatformArtifactLinkCommand {
++                          inherit artifact os architecture variant;
++                        })
++                        engineArtifacts.platform.${os}.${architecture}.variants.${variant}))
++                    (map
++                      (artifact: mkPlatformArtifactLinkCommand {
++                        inherit artifact os architecture;
++                      })
++                      engineArtifacts.platform.${os}.${architecture}.base)
++                    includedEngineArtifacts.platform.${os}.${architecture}))
++                [ ]
++                (builtins.attrNames includedEngineArtifacts.platform.${os})))
++            [ ]
++            (builtins.attrNames (includedEngineArtifacts.platform or { }))))
++      );
++
++  cacheDir = symlinkJoin {
++    name = "flutter-cache-dir";
++    paths = [
++      engineArtifactDirectory
++      "${flutter}/bin/cache"
++    ];
+   };
+ 
+   # By default, Flutter stores downloaded files (such as the Pub cache) in the SDK directory.
+   # Wrap it to ensure that it does not do that, preferring home directories instead.
++  # The sh file `$out/bin/internal/shared.sh` runs when launching Flutter and calls `"$FLUTTER_ROOT/bin/cache/` instead of our environment variable `FLUTTER_CACHE_DIR`.
++  # We do not patch it since the script doesn't require engine artifacts(which are the only thing not added by the unwrapped derivation), so it shouldn't fail, and patching it will just be harder to maintain.
+   immutableFlutter = writeShellScript "flutter_immutable" ''
+     export PUB_CACHE=''${PUB_CACHE:-"$HOME/.pub-cache"}
+-    ${flutterWithArtifacts}/bin/flutter "$@"
++    export FLUTTER_CACHE_DIR=${cacheDir}
++    ${flutter}/bin/flutter "$@"
+   '';
+ 
+   # Tools that the Flutter tool depends on.
+@@ -105,12 +160,12 @@ in
  {
-   inherit wrapFlutter;
-   stable = mkFlutter {
--    version = "3.10.0";
--    engineVersion = "d44b5a94c976fbb65815374f61ab5392a220b084";
--    dartVersion = "3.0.0";
--    hash = "sha256-3cRVPNrph9QUUnAdQhd5TOp2i1zFRxJ+OhqxXrJ+ncU=";
-+    version = "3.10.5";
-+    engineVersion = "45f6e009110df4f34ec2cf99f63cf73b71b7a420";
-+    dartVersion = "3.0.5";
-+    hash = "sha256-lLppUQzu+fl81TMYSPD+HA83BqeIg7bXpURyo49NPwI=";
-     dartHash = {
--      x86_64-linux = "sha256-AhvAt2c0URzL+MSIXlwbkuWNuhKbWvUpoyiYf1vXfcc=";
--      aarch64-linux = "sha256-bo4kZtNpj91JaCW8+GD4bQ60oOWQ7daj4C7cAHwLMtw=";
-+      x86_64-linux = "sha256-UVVwPFk0qsKNR4JZMOGSGh1T482MN/8Xp4MZ3SA3C28=";
-+      aarch64-linux = "sha256-phzaFfrv7qbZOOhPq92q39R6mr5vFeBqEmYDU7e7lZQ=";
-     };
-     patches = flutter3Patches;
+   nativeBuildInputs = [ makeWrapper ];
+ 
+-  passthru = flutterWithArtifacts.passthru // {
+-    inherit (flutterWithArtifacts) version;
+-    unwrapped = flutterWithArtifacts;
++  passthru = flutter.passthru // {
++    inherit (flutter) version;
++    unwrapped = flutter;
    };
-diff --git a/pkgs/development/compilers/flutter/engine-artifacts/hashes.nix b/pkgs/development/compilers/flutter/engine-artifacts/hashes.nix
-index 5356d5b53519..19f21391ab90 100644
---- a/pkgs/development/compilers/flutter/engine-artifacts/hashes.nix
-+++ b/pkgs/development/compilers/flutter/engine-artifacts/hashes.nix
-@@ -1,211 +1,280 @@
- {
--  "d44b5a94c976fbb65815374f61ab5392a220b084" = {
--    "flutter_patched_sdk.zip" = "sha256-uLMzCF3dsBeSZnoY9YQ2bBQhw+hUAksoDKEWr3TCnhk=";
--    "flutter_patched_sdk_product.zip" = "sha256-0NbvAGSK0VgU6jSyboyhviP9H+wID7JoTS6xMqbZs2w=";
--    "android-arm" = {
--      "artifacts.zip" = "sha256-NZde8sVeknhR6bxchb/RURNIlKnJw6j5PZAWmmjiZvM=";
--    };
--    "android-arm-profile" = {
--      "artifacts.zip" = "sha256-BTs1tuSdjVP8zAGCxV+uQ7sAAbCt0dML4g7/85IOFEs=";
--      "linux-x64.zip" = "sha256-GpjP5omeAjHBLZjJQdUMUnPoEgYBLppicLPUTY0fHqM=";
--    };
--    "android-arm-release" = {
--      "artifacts.zip" = "sha256-ip2GnYkKq8aLWjVPk9no3aOf0c3k1h9foznhgLpZ17U=";
--      "linux-x64.zip" = "sha256-mGnmbraE98rqKRdO6keoITOaNCP0K3iYNRadihwOpxc=";
--    };
--    "android-arm64" = {
--      "artifacts.zip" = "sha256-Sl7S/TNZWrlM4Z9UGN5rgGfpKk4UWKz6CKlQbz1qcZ4=";
--    };
--    "android-arm64-profile" = {
--      "artifacts.zip" = "sha256-zNZtTxM8254y+KKSVYlBUYyIV2J04XN1cmnSjkQLJs8=";
--      "linux-x64.zip" = "sha256-M8AbEwFV2zedeqMoNeb+2UbR7i9I9rGh6LXBQcPO4iA=";
--    };
--    "android-arm64-release" = {
--      "artifacts.zip" = "sha256-PdnAIcYccdRs3r6M8rwmgl2x+TsBPMRF/iAEgwLbt/4=";
--      "linux-x64.zip" = "sha256-kmLkKXBj/70B3v5GJ50trTlV8epj16jOlQrh1U4/pVA=";
--    };
--    "android-x86" = {
--      "artifacts.zip" = "sha256-J1kgvNvdWo05HMHJMlVFECLMVnoCqUm1oP4K394w+xc=";
--    };
--    "android-x86-jit-release" = {
--      "artifacts.zip" = "sha256-Tz/veYh/73px0eH0FOXbN4G8fVjXmEHv7G8lRm3YLtY=";
--    };
--    "android-x64" = {
--      "artifacts.zip" = "sha256-+WT7oT31XwE+ykLbiAUvnKw+WVR0VeFXPGpcMUHbsTg=";
--    };
--    "android-x64-profile" = {
--      "artifacts.zip" = "sha256-f298VAJoZ2x+w0bxma7wu5h7Bn6+kCdrHh5qtjhhhhc=";
--      "linux-x64.zip" = "sha256-73Br9XgafwmagxAf61NSHn4BHn4q90pHJYEXCfAG8qY=";
--    };
--    "android-x64-release" = {
--      "artifacts.zip" = "sha256-63hQCvObPmIxTcKyBQlXgGY6FfKp9PrbBY0RkSr1D/U=";
--      "linux-x64.zip" = "sha256-i5WQeePNxUNAbVR06Lz2XCXvZZTJxaFB6txtpVn2h9I=";
--    };
--    "linux-arm64" = {
--      "artifacts.zip" = "sha256-LTdVexuy7cL6dJqdM14YteI7Jo/z5wYOHakbX/BiV38=";
--      "font-subset.zip" = "sha256-cqLjvl3maO6NpN47/e718xyuSL8L8cHqU6ybuwlD+fA=";
--    };
--    "linux-arm64-debug" = {
--      "linux-arm64-flutter-gtk.zip" = "sha256-SRlKQllg5UWHk2kOIQ6ZwbqG5FoeFGCl2F9tTI+XVOE=";
--    };
--    "linux-arm64-profile" = {
--      "linux-arm64-flutter-gtk.zip" = "sha256-4wERBO+eimsSKFt8/P6mQqgzv+HURK+O/YFHAUHpklA=";
--    };
--    "linux-arm64-release" = {
--      "linux-arm64-flutter-gtk.zip" = "sha256-1XHdFiW//1Yd+qOLrRlk0vma99HlGDC/RA0An8db/oY=";
--    };
--    "linux-x64" = {
--      "artifacts.zip" = "sha256-Bl0BRxUfVqNX6y7HdUXu5lIFzMLB2GUJauhOLEeInEE=";
--      "font-subset.zip" = "sha256-v02HV8QOqwdv30RiHpKu8ujTXOQmupGr9HCfpBUvrKM=";
--    };
--    "linux-x64-debug" = {
--      "linux-x64-flutter-gtk.zip" = "sha256-xjScsvWgPO8qeccw5BGzNrMLNzn5O+CvOpoPkvlrX0o=";
--    };
--    "linux-x64-profile" = {
--      "linux-x64-flutter-gtk.zip" = "sha256-52nMjoHQZ/ve7yJW9d8YK02U8mowe9xHZpkTwbGq9vU=";
--    };
--    "linux-x64-release" = {
--      "linux-x64-flutter-gtk.zip" = "sha256-SA7Th1Qasaj4Q5wFr89Rv8PNQx6s6zvHsDxT1EKKZV0=";
--    };
--  };
-   "1a65d409c7a1438a34d21b60bf30a6fd5db59314" = {
--    "flutter_patched_sdk.zip" = "sha256-Pvsjttm5OwpJ/pW4UQXvvEiJYCM5CoZZfVXz5jef37k=";
--    "flutter_patched_sdk_product.zip" = "sha256-fhj2uUOrLwrzHrM6RNVpPNize5Qu6mLQDcSzLT2TbRA=";
--    "android-arm" = {
-+    android-arm = {
-       "artifacts.zip" = "sha256-KDMiI6SQoZHfFV5LJJZ7VOGyEKC4UxzRc777j4BbXgM=";
-     };
--    "android-arm-profile" = {
-+    android-arm-profile = {
-       "artifacts.zip" = "sha256-MErLoGJWXg4yJ6b6c5bqP8Nat6O7eYSfM71mMNAAQf4=";
-       "linux-x64.zip" = "sha256-0TZQ05HR7NRqHzeoHZ/sOrjKiSvCpMUH85YXXzV4URg=";
-     };
--    "android-arm-release" = {
-+    android-arm-release = {
-       "artifacts.zip" = "sha256-hU4S4FOqUGokByZ47nzOqQ4A9QFshruqrpJvJUBHUho=";
-       "linux-x64.zip" = "sha256-AqNlqjOht+c2sdW5ReoF66ZJWJl1W4vGKbQ3YyderRY=";
-     };
--    "android-arm64" = {
-+    android-arm64 = {
-       "artifacts.zip" = "sha256-ApNg3Uu9gyGNsx7sdpTCz1yADVAI5ZuNHgvgiuH9IpQ=";
-     };
--    "android-arm64-profile" = {
-+    android-arm64-profile = {
-       "artifacts.zip" = "sha256-D/8+WKPIkOaV3PwkCHiJROFlokm4lWWmtPQb93Yqwr0=";
-       "linux-x64.zip" = "sha256-S0RHLov6/C22VvGdvZV87Ybaxun8YBrw1gTgNklRcM0=";
-     };
--    "android-arm64-release" = {
-+    android-arm64-release = {
-       "artifacts.zip" = "sha256-OoYqHtwmT+VWJ+G+sMXM5+ux3h1Fnyo9Vj2za9cm5eE=";
-       "linux-x64.zip" = "sha256-NuXclg1a+Ofw5AWJ1tajpn2jYEZw6DluWxrFVL8rPfg=";
-     };
--    "android-x86" = {
--      "artifacts.zip" = "sha256-nN66nIrcbJHq2S4oIT5e2NCv7mS5Kw+HBv3ReHs+d3Y=";
--    };
--    "android-x86-jit-release" = {
--      "artifacts.zip" = "sha256-A8F6K78Ykp1rMsUmjD7B9nFFPAubZnqAqgWSzbNCRwk=";
--    };
--    "android-x64" = {
-+    android-x64 = {
-       "artifacts.zip" = "sha256-hrBvnzCj/24h5kat96avlgXi6WhMsos5aPlkgxOYo8Q=";
-     };
--    "android-x64-profile" = {
-+    android-x64-profile = {
-       "artifacts.zip" = "sha256-xzSj/2ah9aQoosaNGkSWFP3bMNJqRSFc0+78XEBHwzM=";
-       "linux-x64.zip" = "sha256-HfBiz1JWlBQ8KEfmf8uDlVzFlDt3+VF2VeY82tsMjHs=";
-     };
--    "android-x64-release" = {
-+    android-x64-release = {
-       "artifacts.zip" = "sha256-TcfMeA+8Uf9yRrYdEIsjip0cKmSUm2Ow1tkoE9803XY=";
-       "linux-x64.zip" = "sha256-D6efb6pj9+xjPnJu3O+ZCmwfatBzasuFZEFRntAiU9U=";
-     };
--    "linux-arm64" = {
-+    android-x86 = {
-+      "artifacts.zip" = "sha256-nN66nIrcbJHq2S4oIT5e2NCv7mS5Kw+HBv3ReHs+d3Y=";
-+    };
-+    android-x86-jit-release = {
-+      "artifacts.zip" = "sha256-A8F6K78Ykp1rMsUmjD7B9nFFPAubZnqAqgWSzbNCRwk=";
-+    };
-+    "flutter_patched_sdk.zip" = "sha256-Pvsjttm5OwpJ/pW4UQXvvEiJYCM5CoZZfVXz5jef37k=";
-+    "flutter_patched_sdk_product.zip" = "sha256-fhj2uUOrLwrzHrM6RNVpPNize5Qu6mLQDcSzLT2TbRA=";
-+    linux-arm64 = {
-       "artifacts.zip" = "sha256-xyKVaEFb5gVkVrPzDrOql5BmXGO0FnCSeXOoQ10ZFrw=";
-       "font-subset.zip" = "sha256-Ulwb6q2SzB4suMJhAM3zAwWOzlEImlu9Ha+w5u4QqIU=";
-     };
--    "linux-arm64-debug" = {
-+    linux-arm64-debug = {
-       "linux-arm64-flutter-gtk.zip" = "sha256-SiYOH++py4zeoD3BkNayqy/C9Zz9OiYQ5+u+pDLIpWg=";
-     };
--    "linux-arm64-profile" = {
-+    linux-arm64-profile = {
-       "linux-arm64-flutter-gtk.zip" = "sha256-xB0eqrBYD7vhOwYUgJwNaBftNZJgdwxA9AUpEfX0iFs=";
-     };
--    "linux-arm64-release" = {
-+    linux-arm64-release = {
-       "linux-arm64-flutter-gtk.zip" = "sha256-aHLKV129WIRsLUG6xTMwCKB4eXD3jonqinjI8KSsOus=";
-     };
--    "linux-x64" = {
-+    linux-x64 = {
-       "artifacts.zip" = "sha256-+zIABFXUpiqn3OMoLcU4NDLxZ1y9z0r46iCTNRHAkz8=";
-       "font-subset.zip" = "sha256-W4SRPvA4rraVqN1ehbY6MFL7ZIWDHVJhjlLtxyUJJKY=";
-     };
--    "linux-x64-debug" = {
-+    linux-x64-debug = {
-       "linux-x64-flutter-gtk.zip" = "sha256-boICnuJF4zqGb7kaN5haO/df9hC9KeJidt3uIK06S7M=";
-     };
--    "linux-x64-profile" = {
-+    linux-x64-profile = {
-       "linux-x64-flutter-gtk.zip" = "sha256-AnkLMPW3mwiXdiDz3Zo802QZRi+8EMCy4Mx2ODSbMOU=";
-     };
--    "linux-x64-release" = {
-+    linux-x64-release = {
-       "linux-x64-flutter-gtk.zip" = "sha256-RAsgupVF18IxLaP8tJ7XRQ8y/um46nlpA8fDITPwLqY=";
-     };
-   };
-+  "45f6e009110df4f34ec2cf99f63cf73b71b7a420" = {
-+    android-arm = {
-+      "artifacts.zip" = "sha256-NOpUM+iFSPVzr99Dz0DBdDUQnMC0ad1eZnVhtqu9HnU=";
-+    };
-+    android-arm-profile = {
-+      "artifacts.zip" = "sha256-MZK1zaSv9yuZaVDR1dReCM7WRDxKql0yxsPa8WFc1yw=";
-+      "linux-x64.zip" = "sha256-9OlBv2C6Msj73g624TixbstudCTbdIJ6PzPMsbQENy4=";
-+    };
-+    android-arm-release = {
-+      "artifacts.zip" = "sha256-tjHckwoxQkkKoyTl6+wBKK40mFDmSDvCPNhBHVA+xxw=";
-+      "linux-x64.zip" = "sha256-zE9oYkv4WBcbgEdYfYIcdDXX3tnYfCg+3KA3oA03nYA=";
-+    };
-+    android-arm64 = {
-+      "artifacts.zip" = "sha256-8W/JrOGhAzHWpM2Jh9vjdkaB6ODmCItqcmF47GqbNQk=";
-+    };
-+    android-arm64-profile = {
-+      "artifacts.zip" = "sha256-9SGBWp05lxLQTpLuzq8FYSQQOpjo8UL93Pv4YYFD4QE=";
-+      "linux-x64.zip" = "sha256-5nH2AAxupRIhn8gNH+1V+vSP+qqfx5MS97EC4s3QHe8=";
-+    };
-+    android-arm64-release = {
-+      "artifacts.zip" = "sha256-7O7RBfEo6enZtVNsnt4HH0bex8Xpz9mqCvb2LNLbg3Q=";
-+      "linux-x64.zip" = "sha256-loucmX4+0R11L1nzewiMTeRZoB6wLK0WasW5W3rIvYU=";
-+    };
-+    android-x64 = {
-+      "artifacts.zip" = "sha256-j7AezbyzH07yOR0/W1ttfCjMHMdOlXLQjAsu/ExqmqA=";
-+    };
-+    android-x64-profile = {
-+      "artifacts.zip" = "sha256-J8cqdcHoj1hpo6zY5R6S9lvkVXp7wvzQlurM7TEUe+k=";
-+      "linux-x64.zip" = "sha256-YuRHctkDjLZVGQr+m5uM+AxYNLkfqycV4UNcAp7JavE=";
-+    };
-+    android-x64-release = {
-+      "artifacts.zip" = "sha256-uhq3fXcxXjF4/YHSkf6V4wToL9jOUKBm3978j/7xI/s=";
-+      "linux-x64.zip" = "sha256-iJfatLW7jVcrfNdVx/QOPiyON5ce0tSNGOBx0TILrKE=";
-+    };
-+    android-x86 = {
-+      "artifacts.zip" = "sha256-/xLacCi65hg1gEahty0btrc+NR/jfebSAIt31qwIlZY=";
-+    };
-+    android-x86-jit-release = {
-+      "artifacts.zip" = "sha256-Ntq0i+sFruDhlyp9VBxBnsNqqGoQeXMeIwfi+BNlr0Q=";
-+    };
-+    "flutter_patched_sdk.zip" = "sha256-kRRFCqQGBDimqwMiSn4yRMNRfZHt03YJqsKW47IBIvQ=";
-+    "flutter_patched_sdk_product.zip" = "sha256-BowamIQHPZgfcZbWG7OFrB5GeEwdcA7AdUrF2Y+KIds=";
-+    linux-arm64 = {
-+      "artifacts.zip" = "sha256-jME3ivE+M+ceAt3aGPSeVwPaW8UhwGQOoL5lmRUqrOU=";
-+      "font-subset.zip" = "sha256-MqavBMXOlx5JX94Oe/8GGuuDNh7A2UkjiOrEhCDW5cc=";
-+    };
-+    linux-arm64-debug = {
-+      "linux-arm64-flutter-gtk.zip" = "sha256-+ojrvr3bpCAwBc5ZJxSSvfxpW9M8h+YeQqdKno9TJgI=";
-+    };
-+    linux-arm64-profile = {
-+      "linux-arm64-flutter-gtk.zip" = "sha256-5Smyc7JvudBG16l4Twq8QrZgfYXXeUGXb9NRNCBE+D4=";
-+    };
-+    linux-arm64-release = {
-+      "linux-arm64-flutter-gtk.zip" = "sha256-WWHhfgD83eMkAYC1jlZdkqO2J8lxf0VlIBGB8qfXQp0=";
-+    };
-+    linux-x64 = {
-+      "artifacts.zip" = "sha256-LpCjbAjQQmDL3r5iKHkB1072qKbIkvVusPvMYCj1ZI4=";
-+      "font-subset.zip" = "sha256-2TWRwNIMSomFb+ZDKN6ZF9egehq0SBkcyD+0g+GvmEM=";
-+    };
-+    linux-x64-debug = {
-+      "linux-x64-flutter-gtk.zip" = "sha256-BV+Sp1EUTndrlu93eQB5txa/lsUPEEk42TbImFGzmk8=";
-+    };
-+    linux-x64-profile = {
-+      "linux-x64-flutter-gtk.zip" = "sha256-HhT2wm2dqc2ZoPprzm2TTP6pG/glh4ugmmowUYNtBRo=";
-+    };
-+    linux-x64-release = {
-+      "linux-x64-flutter-gtk.zip" = "sha256-eluXkoISuzObXt2aiBmZGW6x8MsPTiD9bbVM4xcpe2w=";
-+    };
-+  };
-   "57d3bac3dd5cb5b0e464ab70e7bc8a0d8cf083ab" = {
--    "flutter_patched_sdk.zip" = "sha256-A/y5Y+Aw0CUhXABbdyQcGCSnSbO7Ask+71m8LZDSjH4=";
--    "flutter_patched_sdk_product.zip" = "sha256-VPxF4NrTUhFbpztyPnLEiC9Cy0kDDbYvy21kA5ES4HM=";
--    "android-arm" = {
-+    android-arm = {
-       "artifacts.zip" = "sha256-3igOO+rgFh0fNTIIiiucqSmqC+NKFPG5H1CnIa9bDcM=";
-     };
--    "android-arm-profile" = {
-+    android-arm-profile = {
-       "artifacts.zip" = "sha256-qai254LNrQXJBsaoQgXao6mBpzzcYHh4sUESurSyxNA=";
-       "linux-x64.zip" = "sha256-hBkntf1fX5w752ly6lVUHm6wEM/4ep9guJGma3SKjxU=";
-     };
--    "android-arm-release" = {
-+    android-arm-release = {
-       "artifacts.zip" = "sha256-7yuXIJyErb1PZyk56+TtlJY0o1EOwmdAvpVfGGAteuA=";
-       "linux-x64.zip" = "sha256-v/jBnE662XOX/fOhYbve7ZiQwVu0haIMOD532Vdj9Yw=";
-     };
--    "android-arm64" = {
-+    android-arm64 = {
-       "artifacts.zip" = "sha256-Llxu8+SkYEtnoiMf01rffPpF/AjrlV+QPuAW850oMzo=";
-     };
--    "android-arm64-profile" = {
-+    android-arm64-profile = {
-       "artifacts.zip" = "sha256-su4U80supv8Q+2kE/5FTybiA5NFbKNMHqdB0NHCqrVI=";
-       "linux-x64.zip" = "sha256-yGt0SztNxYHDwZ1DwzLg5REE8rmMRKNn7GfCQ+GEHBw=";
-     };
--    "android-arm64-release" = {
-+    android-arm64-release = {
-       "artifacts.zip" = "sha256-+p1+SXSEglR3jqWc/jKgmtR9nOGgMRGC+anoTs1kRc8=";
-       "linux-x64.zip" = "sha256-5UiG5gxOso8NO+7nkb6bjxW8e/Tr7mlvPRUagSRTCNs=";
-     };
--    "android-x86" = {
--      "artifacts.zip" = "sha256-Cbo17VYWaclyO1RLHkwjbqoFVZ283IgGdN0uDdiWvQs=";
--    };
--    "android-x86-jit-release" = {
--      "artifacts.zip" = "sha256-gSPm2tClTj2vEYtGKgobD/mebWLNlDp8nEoFX0rhEOk=";
--    };
--    "android-x64" = {
-+    android-x64 = {
-       "artifacts.zip" = "sha256-PVb1aKMMTlDT41O2MZRAUjCq8h+m/s2h5qOnEFPd77w=";
-     };
--    "android-x64-profile" = {
-+    android-x64-profile = {
-       "artifacts.zip" = "sha256-gZSSRCDy42AMLMiu/KH7YsDuFVaxRcoyXzUgV8V025Y=";
-       "linux-x64.zip" = "sha256-9+LCjeI18u/GlPDMIl6Jx6b++lc90fJ5tVBlDR+ctDs=";
-     };
--    "android-x64-release" = {
-+    android-x64-release = {
-       "artifacts.zip" = "sha256-rsS08VP86/b2S0TEYusCEJBvS4BuevsmV9REAxRgJIc=";
-       "linux-x64.zip" = "sha256-H4nFCJ+iCUzIwHogYzS+h33eDMaFnz71dcDLSQW1aPg=";
-     };
--    "linux-arm64" = {
-+    android-x86 = {
-+      "artifacts.zip" = "sha256-Cbo17VYWaclyO1RLHkwjbqoFVZ283IgGdN0uDdiWvQs=";
-+    };
-+    android-x86-jit-release = {
-+      "artifacts.zip" = "sha256-gSPm2tClTj2vEYtGKgobD/mebWLNlDp8nEoFX0rhEOk=";
-+    };
-+    "flutter_patched_sdk.zip" = "sha256-A/y5Y+Aw0CUhXABbdyQcGCSnSbO7Ask+71m8LZDSjH4=";
-+    "flutter_patched_sdk_product.zip" = "sha256-VPxF4NrTUhFbpztyPnLEiC9Cy0kDDbYvy21kA5ES4HM=";
-+    linux-arm64 = {
-       "artifacts.zip" = "sha256-kCxsKQQQX6wzhD46bfoflKdz3AYYkoSyavhfyTDuHLU=";
-       "font-subset.zip" = "sha256-Yk6JsNWe7ftEQU/TsjDUZSFeLzeIbcS63lhl8fsWsdk=";
-       "linux-arm64-flutter-gtk.zip" = "sha256-girVdkXrTO5tssoi+eKwG9ykstCR/VOx8zWtcAz8AKM=";
-     };
--    "linux-arm64-debug" = {
-+    linux-arm64-debug = {
-       "linux-arm64-flutter-gtk.zip" = "sha256-girVdkXrTO5tssoi+eKwG9ykstCR/VOx8zWtcAz8AKM=";
-     };
--    "linux-arm64-profile" = {
-+    linux-arm64-profile = {
-       "linux-arm64-flutter-gtk.zip" = "sha256-VL5cwYaZ1FOJ3TwJzbgvHDQwkU9NrHGnf/tQhZ/dAGg=";
-     };
--    "linux-arm64-release" = {
-+    linux-arm64-release = {
-       "linux-arm64-flutter-gtk.zip" = "sha256-27hy7mLFCLkqJbn+5p5eJdYnfBKTyfFe98iUMmKyz4g=";
-     };
--    "linux-x64" = {
-+    linux-x64 = {
-       "artifacts.zip" = "sha256-JgEX+rKxdcWBBaxyR42eC7qOAvaawF9M2+rfaD4IgeA=";
-       "font-subset.zip" = "sha256-5EoxBrxSjaLLd+rKrxVYNoUZaejk0qcQ5LVsmqtKc2g=";
-       "linux-x64-flutter-gtk.zip" = "sha256-MH5HDPoXXi/KpQLQ0U1tQzZ0sbZx1RVhZtQ7L+WhZgk=";
-     };
--    "linux-x64-debug" = {
-+    linux-x64-debug = {
-       "linux-x64-flutter-gtk.zip" = "sha256-MH5HDPoXXi/KpQLQ0U1tQzZ0sbZx1RVhZtQ7L+WhZgk=";
-     };
--    "linux-x64-profile" = {
-+    linux-x64-profile = {
-       "linux-x64-flutter-gtk.zip" = "sha256-r2hB/AKrB5vNga2fve4tTM4j+Zp9KDqNlTjKQhQvbaI=";
-     };
--    "linux-x64-release" = {
-+    linux-x64-release = {
-       "linux-x64-flutter-gtk.zip" = "sha256-muREs2iUiHCZM+SGN5q3HRRGnejJapKN582Aeog49MI=";
-     };
-   };
-+  d44b5a94c976fbb65815374f61ab5392a220b084 = {
-+    android-arm = {
-+      "artifacts.zip" = "sha256-NZde8sVeknhR6bxchb/RURNIlKnJw6j5PZAWmmjiZvM=";
-+    };
-+    android-arm-profile = {
-+      "artifacts.zip" = "sha256-BTs1tuSdjVP8zAGCxV+uQ7sAAbCt0dML4g7/85IOFEs=";
-+      "linux-x64.zip" = "sha256-GpjP5omeAjHBLZjJQdUMUnPoEgYBLppicLPUTY0fHqM=";
-+    };
-+    android-arm-release = {
-+      "artifacts.zip" = "sha256-ip2GnYkKq8aLWjVPk9no3aOf0c3k1h9foznhgLpZ17U=";
-+      "linux-x64.zip" = "sha256-mGnmbraE98rqKRdO6keoITOaNCP0K3iYNRadihwOpxc=";
-+    };
-+    android-arm64 = {
-+      "artifacts.zip" = "sha256-Sl7S/TNZWrlM4Z9UGN5rgGfpKk4UWKz6CKlQbz1qcZ4=";
-+    };
-+    android-arm64-profile = {
-+      "artifacts.zip" = "sha256-zNZtTxM8254y+KKSVYlBUYyIV2J04XN1cmnSjkQLJs8=";
-+      "linux-x64.zip" = "sha256-M8AbEwFV2zedeqMoNeb+2UbR7i9I9rGh6LXBQcPO4iA=";
-+    };
-+    android-arm64-release = {
-+      "artifacts.zip" = "sha256-PdnAIcYccdRs3r6M8rwmgl2x+TsBPMRF/iAEgwLbt/4=";
-+      "linux-x64.zip" = "sha256-kmLkKXBj/70B3v5GJ50trTlV8epj16jOlQrh1U4/pVA=";
-+    };
-+    android-x64 = {
-+      "artifacts.zip" = "sha256-+WT7oT31XwE+ykLbiAUvnKw+WVR0VeFXPGpcMUHbsTg=";
-+    };
-+    android-x64-profile = {
-+      "artifacts.zip" = "sha256-f298VAJoZ2x+w0bxma7wu5h7Bn6+kCdrHh5qtjhhhhc=";
-+      "linux-x64.zip" = "sha256-73Br9XgafwmagxAf61NSHn4BHn4q90pHJYEXCfAG8qY=";
-+    };
-+    android-x64-release = {
-+      "artifacts.zip" = "sha256-63hQCvObPmIxTcKyBQlXgGY6FfKp9PrbBY0RkSr1D/U=";
-+      "linux-x64.zip" = "sha256-i5WQeePNxUNAbVR06Lz2XCXvZZTJxaFB6txtpVn2h9I=";
-+    };
-+    android-x86 = {
-+      "artifacts.zip" = "sha256-J1kgvNvdWo05HMHJMlVFECLMVnoCqUm1oP4K394w+xc=";
-+    };
-+    android-x86-jit-release = {
-+      "artifacts.zip" = "sha256-Tz/veYh/73px0eH0FOXbN4G8fVjXmEHv7G8lRm3YLtY=";
-+    };
-+    "flutter_patched_sdk.zip" = "sha256-uLMzCF3dsBeSZnoY9YQ2bBQhw+hUAksoDKEWr3TCnhk=";
-+    "flutter_patched_sdk_product.zip" = "sha256-0NbvAGSK0VgU6jSyboyhviP9H+wID7JoTS6xMqbZs2w=";
-+    linux-arm64 = {
-+      "artifacts.zip" = "sha256-LTdVexuy7cL6dJqdM14YteI7Jo/z5wYOHakbX/BiV38=";
-+      "font-subset.zip" = "sha256-cqLjvl3maO6NpN47/e718xyuSL8L8cHqU6ybuwlD+fA=";
-+    };
-+    linux-arm64-debug = {
-+      "linux-arm64-flutter-gtk.zip" = "sha256-SRlKQllg5UWHk2kOIQ6ZwbqG5FoeFGCl2F9tTI+XVOE=";
-+    };
-+    linux-arm64-profile = {
-+      "linux-arm64-flutter-gtk.zip" = "sha256-4wERBO+eimsSKFt8/P6mQqgzv+HURK+O/YFHAUHpklA=";
-+    };
-+    linux-arm64-release = {
-+      "linux-arm64-flutter-gtk.zip" = "sha256-1XHdFiW//1Yd+qOLrRlk0vma99HlGDC/RA0An8db/oY=";
-+    };
-+    linux-x64 = {
-+      "artifacts.zip" = "sha256-Bl0BRxUfVqNX6y7HdUXu5lIFzMLB2GUJauhOLEeInEE=";
-+      "font-subset.zip" = "sha256-v02HV8QOqwdv30RiHpKu8ujTXOQmupGr9HCfpBUvrKM=";
-+    };
-+    linux-x64-debug = {
-+      "linux-x64-flutter-gtk.zip" = "sha256-xjScsvWgPO8qeccw5BGzNrMLNzn5O+CvOpoPkvlrX0o=";
-+    };
-+    linux-x64-profile = {
-+      "linux-x64-flutter-gtk.zip" = "sha256-52nMjoHQZ/ve7yJW9d8YK02U8mowe9xHZpkTwbGq9vU=";
-+    };
-+    linux-x64-release = {
-+      "linux-x64-flutter-gtk.zip" = "sha256-SA7Th1Qasaj4Q5wFr89Rv8PNQx6s6zvHsDxT1EKKZV0=";
-+    };
-+  };
- }
+ 
+-  inherit (flutterWithArtifacts) meta;
++  inherit (flutter) meta;
+ } ''
+   for path in ${builtins.concatStringsSep " " (builtins.foldl' (paths: pkg: paths ++ (map (directory: "'${pkg}/${directory}/pkgconfig'") ["lib" "share"])) [ ] pkgConfigPackages)}; do
+     addToSearchPath FLUTTER_PKG_CONFIG_PATH "$path"
