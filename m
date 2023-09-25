@@ -1,15 +1,19 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea-actions-runner: 0.2.5 -> 0.2.6
-Date: Mon, 25 Sep 2023 07:47:27 +0000
-Message-ID: <257168.merged.1695628047@nixpkgs.nixlore.dev>
-In-Reply-To: <257168@nixpkgs.nixlore.dev>
-References: <257168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pytest-md-report: 0.4.0 -> 0.4.1
+Date: Mon, 25 Sep 2023 07:50:17 +0000
+Message-ID: <257203.r1641533661@nixpkgs.nixlore.dev>
+In-Reply-To: <257203@nixpkgs.nixlore.dev>
+References: <257203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257168
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257203#pullrequestreview-1641533661
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb7f8a7ee5132141376954291fc617a74874673d.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
