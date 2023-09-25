@@ -1,39 +1,25 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wpg: 6.5.7 -> 6.5.9
-Date: Mon, 25 Sep 2023 11:43:56 +0000
-Message-ID: <257249.patch.594c8e051c9d@nixpkgs.nixlore.dev>
-In-Reply-To: <257249@nixpkgs.nixlore.dev>
-References: <257249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpExtensions.rrd: init at 2.0.3
+Date: Mon, 25 Sep 2023 11:44:13 +0000
+Message-ID: <257246.rc1335769414@nixpkgs.nixlore.dev>
+In-Reply-To: <257246.rc1335759490@nixpkgs.nixlore.dev>
+References: <257246@nixpkgs.nixlore.dev> <257246.rc1335759490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257249/commits/594c8e051c9dee24819d6e55eaf0a4cf5d992a4a
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257246#discussion_r1335769414
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christina Sørensen <christina@cafkafk.com>
----
- pkgs/tools/X11/wpgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/php-packages/rrd/default.nix b/pkgs/development/php-packages/rrd/default.nix
+> @@ -0,0 +1,17 @@
+> +{ buildPecl, lib, pkg-config, rrdtool }:
+> +
+> +buildPecl {
+> +  pname = "rrd";
+> +
+> +  version = "2.0.3";
+> +  sha256 = "sha256-pCFh5YzcioU7cs/ymJidy96CsPdkVt1ZzgKFTJK3MPc=";
 
-diff --git a/pkgs/tools/X11/wpgtk/default.nix b/pkgs/tools/X11/wpgtk/default.nix
-index 1bfdd674aa00..f5489aa8b82f 100644
---- a/pkgs/tools/X11/wpgtk/default.nix
-+++ b/pkgs/tools/X11/wpgtk/default.nix
-@@ -3,13 +3,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "wpgtk";
--  version = "6.5.7";
-+  version = "6.5.9";
- 
-   src = fetchFromGitHub {
-     owner = "deviantfero";
-     repo = "wpgtk";
-     rev = version;
--    sha256 = "sha256-rHNni0nDghc5kI1sWHAb5ODr4buBz65eUEB1qWpbTTs=";
-+    sha256 = "sha256-NlJG9d078TW1jcnVrpBORIIwDUGIAGWZoDbXp9/qRr4=";
-   };
- 
-   nativeBuildInputs = [
+Fixed
