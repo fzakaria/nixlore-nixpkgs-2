@@ -1,40 +1,44 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] home-assistant: 2023.9.2 -> 2023.9.3
-Date: Mon, 25 Sep 2023 04:10:48 +0000
-Message-ID: <257182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] python311Packages.aiocomelit: 0.0.6 -> 0.0.8 (#256641)
+Date: Mon, 25 Sep 2023 04:10:49 +0000
+Message-ID: <257182.patch.eb83e438cb77@nixpkgs.nixlore.dev>
+In-Reply-To: <257182@nixpkgs.nixlore.dev>
+References: <257182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257182/commits/eb83e438cb775c9cc5417becb73ab1ec28c7353d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2023.9.3
+https://github.com/chemelli74/aiocomelit/compare/refs/tags/v0.0.6...v0.0.8
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/chemelli74/aiocomelit/blob/0.0.7/CHANGELOG.md
+https://github.com/chemelli74/aiocomelit/blob/0.0.8/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257182
-base-commit: 4d256beb574dee9ba723da3e816eb46e791d267a
+ pkgs/development/python-modules/aiocomelit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiocomelit/default.nix b/pkgs/development/python-modules/aiocomelit/default.nix
+index dd572da52210..2415048c9329 100644
+--- a/pkgs/development/python-modules/aiocomelit/default.nix
++++ b/pkgs/development/python-modules/aiocomelit/default.nix
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiocomelit";
+-  version = "0.0.6";
++  version = "0.0.8";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.10";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "chemelli74";
+     repo = "aiocomelit";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-u6CyqDFLgnIVak0UqN4JmL8ll/li3k9EhFs7iC5oZ9U=";
++    hash = "sha256-lPwkTWkzXe5c5+KJkLHr7/cydtnDOFGniNNeOk2UXdA=";
+   };
+ 
+   postPatch = ''
