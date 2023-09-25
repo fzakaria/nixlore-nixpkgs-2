@@ -1,38 +1,74 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] peering-manager: 1.7.4 -> 1.8.1
-Date: Mon, 25 Sep 2023 23:14:23 +0000
-Message-ID: <257353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pyixapi: init at 0.2.1
+Date: Mon, 25 Sep 2023 23:14:24 +0000
+Message-ID: <257353.patch.c8350ba4d176@nixpkgs.nixlore.dev>
+In-Reply-To: <257353@nixpkgs.nixlore.dev>
+References: <257353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257353/commits/c8350ba4d176e1795460bda7eaf6fcffdcd63c69
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257353
-base-commit: d02c3c45a93b3b1faacd65288c522ddbfc2bb890
+ .../python-modules/pyixapi/default.nix        | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyixapi/default.nix
+
+diff --git a/pkgs/development/python-modules/pyixapi/default.nix b/pkgs/development/python-modules/pyixapi/default.nix
+new file mode 100644
+index 000000000000..80111d561b65
+--- /dev/null
++++ b/pkgs/development/python-modules/pyixapi/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, setuptools-scm
++, requests
++, pyjwt
++}:
++
++buildPythonPackage rec {
++  pname = "pyixapi";
++  version = "0.2.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-c5a8Ldbzgh8gXuCDYbKk9zR6AoiBF3Y/VQvGlSwXpR4=";
++  };
++
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++  propagatedBuildInputs = [
++    requests
++    pyjwt
++  ];
++
++  pythonImportsCheck = [ "pyixapi" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/peering-manager/pyixapi/";
++    changelog = "https://github.com/peering-manager/pyixapi/releases/tag/${version}";
++    description = "Python API client library for IX-API";
++    license = licenses.asl20;
++    maintainers = teams.wdz.members;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ce1944ea8d88..8564cb7c50bd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8317,6 +8317,8 @@ self: super: with self; {
+ 
+   pyisy = callPackage ../development/python-modules/pyisy { };
+ 
++  pyixapi = callPackage ../development/python-modules/pyixapi { };
++
+   pykrakenapi = callPackage ../development/python-modules/pykrakenapi { };
+ 
+   pylddwrap = callPackage ../development/python-modules/pylddwrap { };
