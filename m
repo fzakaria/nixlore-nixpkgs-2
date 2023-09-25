@@ -1,46 +1,117 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "MayNiklas" <info@niklas-steffen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openai-whisper: 20230314 -> 20230918
-Date: Mon, 25 Sep 2023 16:17:17 +0000
-Message-ID: <257285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openai-whisper: 20230314 -> 20230918
+Date: Mon, 25 Sep 2023 16:17:18 +0000
+Message-ID: <257285.patch.d8b46e5e4b7d@nixpkgs.nixlore.dev>
+In-Reply-To: <257285@nixpkgs.nixlore.dev>
+References: <257285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257285/commits/d8b46e5e4b7dcbc7c1744c278c04a57fe7441d09
 X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog:
-https://github.com/openai/whisper/blob/v20230918/CHANGELOG.md
-
-Relevant changes for us:
-instead of using `ffmpeg-python`, the project now calls `ffmpeg` directly.
-
-I only tested the CPU version. The CUDA build should be ready in ~12 hours.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257285
-base-commit: 7e5e43ef91a3828f92f8dd149d9af6521d0c736b
+ .../python-modules/openai-whisper/default.nix | 13 +++++-------
+ .../openai-whisper/ffmpeg-path.patch          | 20 +++++++++----------
+ 2 files changed, 15 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/python-modules/openai-whisper/default.nix b/pkgs/development/python-modules/openai-whisper/default.nix
+index 28a3b8035ce6..68f692e4c37a 100644
+--- a/pkgs/development/python-modules/openai-whisper/default.nix
++++ b/pkgs/development/python-modules/openai-whisper/default.nix
+@@ -5,7 +5,7 @@
+ , cudaSupport ? false
+ 
+ # runtime
+-, ffmpeg
++, ffmpeg-headless
+ 
+ # propagates
+ , numpy
+@@ -14,7 +14,6 @@
+ , tqdm
+ , more-itertools
+ , transformers
+-, ffmpeg-python
+ , numba
+ , openai-triton
+ , scipy
+@@ -26,20 +25,20 @@
+ 
+ buildPythonPackage rec {
+   pname = "whisper";
+-  version = "20230314";
++  version = "20230918";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "openai";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-qQCELjRFeRCT1k1CBc3netRtFvt+an/EbkrgnmiX/mc=";
++    hash = "sha256-wBAanFVEIIzTcoX40P9eI26UdEu0SC/xuife/zi2Xho=";
+   };
+ 
+   patches = [
+     (substituteAll {
+       src = ./ffmpeg-path.patch;
+-      inherit ffmpeg;
++      ffmpeg = ffmpeg-headless;
+     })
+   ];
+ 
+@@ -48,7 +47,6 @@ buildPythonPackage rec {
+     tqdm
+     more-itertools
+     transformers
+-    ffmpeg-python
+     numba
+     scipy
+     tiktoken
+@@ -61,7 +59,7 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace requirements.txt \
+-      --replace "tiktoken==0.3.1" "tiktoken>=0.3.1"
++      --replace "tiktoken==0.3.3" "tiktoken>=0.3.3"
+   ''
+   # openai-triton is only needed for CUDA support.
+   # triton needs CUDA to be build.
+@@ -80,7 +78,6 @@ buildPythonPackage rec {
+ 
+   disabledTests = [
+     # requires network access to download models
+-    "test_tokenizer"
+     "test_transcribe"
+     # requires NVIDIA drivers
+     "test_dtw_cuda_equivalence"
+diff --git a/pkgs/development/python-modules/openai-whisper/ffmpeg-path.patch b/pkgs/development/python-modules/openai-whisper/ffmpeg-path.patch
+index 6ccde1dcabb8..784168d1f62d 100644
+--- a/pkgs/development/python-modules/openai-whisper/ffmpeg-path.patch
++++ b/pkgs/development/python-modules/openai-whisper/ffmpeg-path.patch
+@@ -1,13 +1,13 @@
+ diff --git a/whisper/audio.py b/whisper/audio.py
+-index a6074e8..da18350 100644
++index 4f5b6e0..bfe7924 100644
+ --- a/whisper/audio.py
+ +++ b/whisper/audio.py
+-@@ -41,7 +41,7 @@ def load_audio(file: str, sr: int = SAMPLE_RATE):
+-         out, _ = (
+-             ffmpeg.input(file, threads=0)
+-             .output("-", format="s16le", acodec="pcm_s16le", ac=1, ar=sr)
+--            .run(cmd=["ffmpeg", "-nostdin"], capture_stdout=True, capture_stderr=True)
+-+            .run(cmd=["@ffmpeg@/bin/ffmpeg", "-nostdin"], capture_stdout=True, capture_stderr=True)
+-         )
+-     except ffmpeg.Error as e:
+-         raise RuntimeError(f"Failed to load audio: {e.stderr.decode()}") from e
++@@ -44,7 +44,7 @@ def load_audio(file: str, sr: int = SAMPLE_RATE):
++     # and resampling as necessary.  Requires the ffmpeg CLI in PATH.
++     # fmt: off
++     cmd = [
++-        "ffmpeg",
+++        "@ffmpeg@/bin/ffmpeg",
++         "-nostdin",
++         "-threads", "0",
++         "-i", file,
