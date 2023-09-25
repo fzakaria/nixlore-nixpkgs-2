@@ -1,45 +1,22 @@
-From: "Lorenz Leutgeb" <lorenz@leutgeb.xyz>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] prefetch-yarn-deps: Fix access to `.resolved`
-Date: Mon, 25 Sep 2023 21:03:49 +0000
-Message-ID: <257337.patch.29cf6a042232@nixpkgs.nixlore.dev>
-In-Reply-To: <257337@nixpkgs.nixlore.dev>
-References: <257337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netbox: deduplicate drf-nested-routers django4 patches
+Date: Mon, 25 Sep 2023 21:06:30 +0000
+Message-ID: <257315.rc1336389372@nixpkgs.nixlore.dev>
+In-Reply-To: <257315.patch.f6a3503e683c@nixpkgs.nixlore.dev>
+References: <257315@nixpkgs.nixlore.dev> <257315.patch.f6a3503e683c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257337/commits/29cf6a0422326ba21b5be3620b61936a643ecd31
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257315#discussion_r1336389372
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... and simplify `prefetchYarnDeps`
----
- pkgs/build-support/node/fetch-yarn-deps/index.js | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+> diff --git a/pkgs/servers/web-apps/peering-manager/default.nix b/pkgs/servers/web-apps/peering-manager/default.nix
+> @@ -44,7 +20,7 @@ in py.pkgs.buildPythonApplication rec {
+>  
+>    format = "other";
+>  
+> -  propagatedBuildInputs = with py.pkgs; [
 
-diff --git a/pkgs/build-support/node/fetch-yarn-deps/index.js b/pkgs/build-support/node/fetch-yarn-deps/index.js
-index 8dde3ef39085..e60fdeb54330 100755
---- a/pkgs/build-support/node/fetch-yarn-deps/index.js
-+++ b/pkgs/build-support/node/fetch-yarn-deps/index.js
-@@ -140,19 +140,10 @@ const performParallel = tasks => {
- 
- const prefetchYarnDeps = async (lockContents, verbose) => {
- 	const lockData = lockfile.parse(lockContents)
--	const tasks = Object.values(
-+	await performParallel(
- 		Object.entries(lockData.object)
--		.map(([key, value]) => {
--			return { key, ...value }
--		})
--		.reduce((out, pkg) => {
--			out[pkg.resolved] = pkg
--			return out
--		}, {})
-+		.map(([key, value]) => () => downloadPkg({ key, ...value }, verbose))
- 	)
--		.map(pkg => () => downloadPkg(pkg, verbose))
--
--	await performParallel(tasks)
- 	await fs.promises.writeFile('yarn.lock', lockContents)
- 	if (verbose) console.log('Done')
- }
+The `py → python` change is unrelated to that commit, can we separate it perhaps?
