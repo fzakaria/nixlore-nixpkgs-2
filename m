@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "contrun" <contrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go, buildGoModule, buildGoPackage: default to 1.21
-Date: Mon, 25 Sep 2023 03:08:42 +0000
-Message-ID: <254878.c1732835519@nixpkgs.nixlore.dev>
-In-Reply-To: <254878@nixpkgs.nixlore.dev>
-References: <254878@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
+Date: Mon, 25 Sep 2023 06:30:42 +0000
+Message-ID: <254798.c1733001825@nixpkgs.nixlore.dev>
+In-Reply-To: <254798@nixpkgs.nixlore.dev>
+References: <254798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254878#issuecomment-1732835519
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1733001825
+X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, forgot to reply, thanks for the nixpkgs-reviews @kalbasit. Bit more breakage than I had hoped for but not too bad, I'll merge this to staging and start pinning stuff on master.
-
-cc @vcunat
+Currently we are not building koreader from source (see https://github.com/NixOS/nixpkgs/pull/230938#issuecomment-1646990844 for some efforts). Since the released upstream deb package has not fixed CVE-2023-4863 (https://github.com/koreader/koreader-base/pull/1656 fixed it, but it is not released yet), we have to wait a while for a new koreader release.
