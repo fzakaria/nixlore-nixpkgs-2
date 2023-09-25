@@ -1,17 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "name-snrl" <name-snrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloudPackages: update
-Date: Mon, 25 Sep 2023 09:38:15 +0000
-Message-ID: <257106.r1641741162@nixpkgs.nixlore.dev>
-In-Reply-To: <257106@nixpkgs.nixlore.dev>
-References: <257106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: pass wrapper args only once
+Date: Mon, 25 Sep 2023 09:38:59 +0000
+Message-ID: <257136.c1733313493@nixpkgs.nixlore.dev>
+In-Reply-To: <257136@nixpkgs.nixlore.dev>
+References: <257136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257106#pullrequestreview-1641741162
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257136#issuecomment-1733313493
+X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> wont be used when generating the manifest
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+why? `wrapperArgsStr` is also added when wrapping the manifest:
+
+https://github.com/NixOS/nixpkgs/blob/f4822bb295ea194a1278af287771c615636cbcbf/pkgs/applications/editors/neovim/wrapper.nix#L108
+
+ am I missing something?
