@@ -1,105 +1,55 @@
-From: "Ivan Trubach" <mr.trubach@icloud.com>
+From: "Trundle" <Trundle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulumiPackages.pulumi-yandex-unofficial: init at 0.98.0
-Date: Mon, 25 Sep 2023 21:23:00 +0000
-Message-ID: <257339.patch.c73e6e892d6f@nixpkgs.nixlore.dev>
-In-Reply-To: <257339@nixpkgs.nixlore.dev>
-References: <257339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumiPackages.pulumi-random: 4.8.2 -> 4.14.0
+Date: Mon, 25 Sep 2023 21:24:40 +0000
+Message-ID: <257340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257339/commits/c73e6e892d6f968fa4ba6c40fff438edfabaf892
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257340
+X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/pulumi-packages/base.nix     |  8 +++---
- pkgs/tools/admin/pulumi-packages/default.nix  |  1 +
- .../pulumi-yandex-unofficial.nix              | 27 +++++++++++++++++++
- 3 files changed, 33 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/tools/admin/pulumi-packages/pulumi-yandex-unofficial.nix
+## Description of changes
 
-diff --git a/pkgs/tools/admin/pulumi-packages/base.nix b/pkgs/tools/admin/pulumi-packages/base.nix
-index 001a247379bc..a0bb0c4e1840 100644
---- a/pkgs/tools/admin/pulumi-packages/base.nix
-+++ b/pkgs/tools/admin/pulumi-packages/base.nix
-@@ -10,9 +10,10 @@ let
-     , vendorHash
-     , cmd
-     , extraLdflags
-+    , env
-     , ...
-     }@args: buildGoModule (rec {
--      inherit pname src vendorHash version;
-+      inherit pname src vendorHash version env;
- 
-       sourceRoot = "${src.name}/provider";
- 
-@@ -81,6 +82,7 @@ in
- , cmdGen
- , cmdRes
- , extraLdflags
-+, env ? { }
- , meta
- , fetchSubmodules ? false
- , ...
-@@ -92,14 +94,14 @@ let
-   };
- 
-   pulumi-gen = mkBasePackage rec {
--    inherit src version vendorHash extraLdflags;
-+    inherit src version vendorHash extraLdflags env;
- 
-     cmd = cmdGen;
-     pname = cmdGen;
-   };
- in
- mkBasePackage ({
--  inherit meta src version vendorHash extraLdflags;
-+  inherit meta src version vendorHash extraLdflags env;
- 
-   pname = repo;
- 
-diff --git a/pkgs/tools/admin/pulumi-packages/default.nix b/pkgs/tools/admin/pulumi-packages/default.nix
-index 5aed6b171783..9e232a1f45bf 100644
---- a/pkgs/tools/admin/pulumi-packages/default.nix
-+++ b/pkgs/tools/admin/pulumi-packages/default.nix
-@@ -11,4 +11,5 @@ in
-   pulumi-language-nodejs = callPackage ./pulumi-language-nodejs.nix { };
-   pulumi-language-python = callPackage ./pulumi-language-python.nix { };
-   pulumi-random = callPackage' ./pulumi-random.nix { };
-+  pulumi-yandex-unofficial = callPackage' ./pulumi-yandex-unofficial.nix { };
- }
-diff --git a/pkgs/tools/admin/pulumi-packages/pulumi-yandex-unofficial.nix b/pkgs/tools/admin/pulumi-packages/pulumi-yandex-unofficial.nix
-new file mode 100644
-index 000000000000..52079fbda066
---- /dev/null
-+++ b/pkgs/tools/admin/pulumi-packages/pulumi-yandex-unofficial.nix
-@@ -0,0 +1,27 @@
-+{ lib
-+, mkPulumiPackage
-+}:
-+# Note that we are not using https://github.com/pulumi/pulumi-yandex because
-+# it has been archived in 2022.
-+mkPulumiPackage rec {
-+  owner = "Regrau";
-+  repo = "pulumi-yandex";
-+  version = "0.98.0";
-+  rev = "v${version}";
-+  hash = "sha256-Olwl4JNrJUiJaGha7ZT0Qb0+6hRKxOOy06eKMJfYf0I=";
-+  vendorHash = "sha256-8mu0msSq59f5GZNo7YIGuNTYealGyEL9kwk0jCcSO68=";
-+  cmdGen = "pulumi-tfgen-yandex";
-+  cmdRes = "pulumi-resource-yandex";
-+  extraLdflags = [
-+    "-X github.com/regrau/${repo}/provider/pkg/version.Version=v${version}"
-+  ];
-+  __darwinAllowLocalNetworking = true;
-+  env.GOWORK = "off";
-+  meta = with lib; {
-+    description = "Unofficial Yandex Cloud Resource Provider";
-+    homepage = "https://github.com/Regrau/pulumi-yandex";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ tie veehaitch trundle ];
-+    mainProgram = cmdRes;
-+  };
-+}
+New upstream releases:
+
+* [v4.14.0](https://github.com/pulumi/pulumi-random/releases/tag/v4.14.0)
+* [v4.13.4](https://github.com/pulumi/pulumi-random/releases/tag/v4.13.4)
+* [v4.13.3](https://github.com/pulumi/pulumi-random/releases/tag/v4.13.3)
+* [v4.13.2](https://github.com/pulumi/pulumi-random/releases/tag/v4.13.2)
+* [v4.13.1](https://github.com/pulumi/pulumi-random/releases/tag/v4.13.1)
+* [v4.13.0](https://github.com/pulumi/pulumi-random/releases/tag/v4.13.0)
+* [v4.12.1](https://github.com/pulumi/pulumi-random/releases/tag/v4.12.1)
+* [v4.12.0](https://github.com/pulumi/pulumi-random/releases/tag/v4.12.0)
+* [v4.11.3](https://github.com/pulumi/pulumi-random/releases/tag/v4.11.3)
+* [v4.11.2](https://github.com/pulumi/pulumi-random/releases/tag/v4.11.2)
+* [v4.11.1](https://github.com/pulumi/pulumi-random/releases/tag/v4.11.1)
+* [v4.11.0](https://github.com/pulumi/pulumi-random/releases/tag/v4.11.0)
+* [v4.10.0](https://github.com/pulumi/pulumi-random/releases/tag/v4.10.0)
+* [v4.9.0](https://github.com/pulumi/pulumi-random/releases/tag/v4.9.0)
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257340
+base-commit: c7607475367cf6c92edab38f7ba39235ee8729c0
