@@ -1,27 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpExtensions.rrd: init at 2.0.3
-Date: Mon, 25 Sep 2023 15:48:07 +0000
-Message-ID: <257246.rc1336082016@nixpkgs.nixlore.dev>
-In-Reply-To: <257246.patch.043f59d849cf@nixpkgs.nixlore.dev>
-References: <257246@nixpkgs.nixlore.dev> <257246.patch.043f59d849cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiohomekit: 3.0.3 -> 3.0.4
+Date: Mon, 25 Sep 2023 15:51:16 +0000
+Message-ID: <257279.c1734023968@nixpkgs.nixlore.dev>
+In-Reply-To: <257279@nixpkgs.nixlore.dev>
+References: <257279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257246#discussion_r1336082016
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257279#issuecomment-1734023968
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/php/build-pecl.nix b/pkgs/build-support/php/build-pecl.nix
-> @@ -8,10 +8,9 @@
-> [...]
->  , postPhpize ? ""
->  , makeFlags ? [ ]
-> -, src ? fetchurl {
-> +, src ? fetchurl ({
->      url = "https://pecl.php.net/get/${pname}-${version}.tgz";
-> -    inherit (args) sha256;
-> -  }
-> +  } // lib.filterAttrs (attrName: _: lib.elem attrName [ "sha256" "hash" ]) args)
+Result of `nixpkgs-review pr 257279` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-beautiful :heart_eyes:
+  5 packages built:
+
+- home-assistant-component-tests.homekit_controller
+- python310Packages.aiohomekit
+- python310Packages.aiohomekit.dist
+- python311Packages.aiohomekit
+- python311Packages.aiohomekit.dist
