@@ -1,19 +1,27 @@
-From: "aaronmondal" <aaronmondal@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] multiple-outputs.sh: Install static libraries into `$static->$dev->$out`
-Date: Sun, 24 Sep 2023 22:39:53 +0000
-Message-ID: <229758.c1732686710@nixpkgs.nixlore.dev>
-In-Reply-To: <229758@nixpkgs.nixlore.dev>
-References: <229758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labgrid: 0.4.1 -> 23.0.1
+Date: Mon, 25 Sep 2023 09:48:25 +0000
+Message-ID: <229883.rc1335654430@nixpkgs.nixlore.dev>
+In-Reply-To: <229883.rc1199835039@nixpkgs.nixlore.dev>
+References: <229883@nixpkgs.nixlore.dev> <229883.rc1199835039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229758#issuecomment-1732686710
-X-GitHub-Login: aaronmondal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229883#discussion_r1335654430
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this is a highly desirable change. I have some nix-built container images that require JAX, TensorFlow and Torch all in one image. The increased size from the cuda libraries doesn't just add to the image size, but in my case more painfully to the single-threaded compression time for the images/layers.
+> diff --git a/pkgs/development/python-modules/labgrid/default.nix b/pkgs/development/python-modules/labgrid/default.nix
+> @@ -23,23 +23,35 @@
+> [...]
+> +      --replace '"pexpect==4.8.0"' '"pexpect>=4.8.0"' \
+> +      --replace '"pyserial-labgrid>=3.4.0.1"' '"pyserial>=3.4"' \
+> +      --replace '"pytest==7.2.2",' "" \
+> +      --replace '"pyudev==0.22.0"' '"pyudev>=0.22.0"' \
+> +      --replace '"pyusb==1.2.1"' '"pyusb>=1.2.1"' \
+> +      --replace '"PyYAML==5.4.1"' '"PyYAML>=5.4.1"' \
+> +      --replace '"requests==2.26.0"' '"requests>=2.26.0"' \
+> +      --replace '"xmodem==0.4.6"' '"xmodem>=0.4.6"'
 
-This PR would not only reduce the size of these kinds of images by several gigabytes, but also cut down on compression time.
-
-One small issue I could imagine popping up after this is that some compilers require certain static archives in their default configuration to "run". So we might end up with some cuda/sycl/hip/c++ compiler packages no longer working out of the box. Fixing such issues (if they even occur at all) seems rather simple though since in those rare cases the relevant archives can just be added back to the package explicitly.
+hmmm, that's a problem but I really don't want to chase after every dependency. Can we use the relaxPythonDeps hook here?
