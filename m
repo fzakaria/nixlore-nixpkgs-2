@@ -1,44 +1,41 @@
-From: "FavoritoHJS" <FavoritoHJS@users.noreply.github.com>
+From: "FavoritoHJS" <69703458+FavoritoHJS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fdk-aac: fix the license
-Date: Mon, 25 Sep 2023 21:19:04 +0000
-Message-ID: <257338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] licenses: add Fraunhofer FDK AAC Codec Library
+Date: Mon, 25 Sep 2023 21:19:05 +0000
+Message-ID: <257338.patch.5d5c872bdffb@nixpkgs.nixlore.dev>
+In-Reply-To: <257338@nixpkgs.nixlore.dev>
+References: <257338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257338/commits/5d5c872bdffb0542662516aec96ae05d3762fbe1
 X-GitHub-Login: FavoritoHJS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### WARNING: NOOB AT THE WHEEL, PLEASE SCREAM ~~IF~~ WHEN I DO SOMETHING VERY WRONG
+This license is used by the Fraunhofer FDK codec, which is currently
+mislicensed to Apache 2.0.
 
-## Description of changes
+Of course, this can't be corrected without having the proper license
+available in lib.licenses can't it??
 
-Instead of using the Apache 2.0 license, add and use a custom `fraunhofer-fdk` license to prevent future confusion.
-
-Questions: Does this license count as "free"? Am I using the correct name? Is there a viable domain link for this?
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Thanks @trofi for noticing this has an SPDX ID.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257338
-base-commit: 1a7cd0756c0fbf20b60e2ef5ff490086ce36744e
+ lib/licenses.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 0fd641085374..615a6b388153 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -481,6 +481,11 @@ in mkLicense lset) ({
+     free = false;
+   };
+ 
++  fraunhofer-fdk = {
++    fullName = "Fraunhofer FDK AAC Codec Library";
++    spdxId = "FDK-AAC";
++  };
++
+   free = {
+     fullName = "Unspecified free software license";
+   };
