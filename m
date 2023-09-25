@@ -1,35 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyway: 9.22.0 -> 9.22.2
-Date: Mon, 25 Sep 2023 06:23:22 +0000
-Message-ID: <257202.patch.11885016e8ae@nixpkgs.nixlore.dev>
-In-Reply-To: <257202@nixpkgs.nixlore.dev>
-References: <257202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slweb: 0.6.7 -> 0.6.9
+Date: Mon, 25 Sep 2023 06:25:01 +0000
+Message-ID: <257199.r1641397808@nixpkgs.nixlore.dev>
+In-Reply-To: <257199@nixpkgs.nixlore.dev>
+References: <257199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257202/commits/11885016e8aef680b26b92d1559f747f7c693ea4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257199#pullrequestreview-1641397808
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/flyway/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/flyway/default.nix b/pkgs/development/tools/flyway/default.nix
-index 54f2056732b9..af3aff1e5910 100644
---- a/pkgs/development/tools/flyway/default.nix
-+++ b/pkgs/development/tools/flyway/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flyway";
--  version = "9.22.0";
-+  version = "9.22.2";
-   src = fetchurl {
-     url = "mirror://maven/org/flywaydb/flyway-commandline/${finalAttrs.version}/flyway-commandline-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-vdg66ETDfa0WG1TrRWJ9XpMSCE9sd5GlYAJY2TERC5Y=";
-+    sha256 = "sha256-IaURrRP1Q/Neu/HmPfCDsL6rZ59Gll5AzgniQhRK3GU=";
-   };
-   nativeBuildInputs = [ makeWrapper ];
-   dontBuild = true;
+LGTM ! Binary seems to work fine.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
