@@ -1,40 +1,93 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pulumiPackages.pulumi-aws: init at 6.55.0
-Date: Mon, 25 Sep 2023 20:17:40 +0000
-Message-ID: <257329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pulumiPackages.pulumi-aws: init at 6.55.0
+Date: Mon, 25 Sep 2023 20:17:41 +0000
+Message-ID: <257329.patch.7f1771322dee@nixpkgs.nixlore.dev>
+In-Reply-To: <257329@nixpkgs.nixlore.dev>
+References: <257329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257329/commits/7f1771322deef00e9abc6fdaac34a671b089d339
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-See https://github.com/pulumi/pulumi-aws
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257329
-base-commit: 8e1bf1897df2222a076db70ff8d30960feaee739
+ pkgs/tools/admin/pulumi-packages/base.nix     | 14 +++++++++
+ pkgs/tools/admin/pulumi-packages/default.nix  |  1 +
+ .../admin/pulumi-packages/pulumi-aws.nix      | 29 +++++++++++++++++++
+ 3 files changed, 44 insertions(+)
+ create mode 100644 pkgs/tools/admin/pulumi-packages/pulumi-aws.nix
+
+diff --git a/pkgs/tools/admin/pulumi-packages/base.nix b/pkgs/tools/admin/pulumi-packages/base.nix
+index 5f5857f1a1fd..46d580643411 100644
+--- a/pkgs/tools/admin/pulumi-packages/base.nix
++++ b/pkgs/tools/admin/pulumi-packages/base.nix
+@@ -25,6 +25,20 @@ let
+         "-s"
+         "-w"
+       ] ++ extraLdflags;
++
++      # scripts/upstream.sh and Makefile have unwanted dependencies. Just apply
++      # patches manually if needed.
++      postPatch = ''
++        pushd ..
++        if [ -d upstream -a -d patches ]; then
++          chmod -R +w upstream
++          for patch in patches/*.patch; do
++            echo "Applying $patch"
++            patch -p1 -d upstream <"$patch"
++          done
++        fi
++        popd
++      '';
+     } // args);
+ 
+   mkPythonPackage =
+diff --git a/pkgs/tools/admin/pulumi-packages/default.nix b/pkgs/tools/admin/pulumi-packages/default.nix
+index 9e232a1f45bf..f19ff6b3ad2d 100644
+--- a/pkgs/tools/admin/pulumi-packages/default.nix
++++ b/pkgs/tools/admin/pulumi-packages/default.nix
+@@ -4,6 +4,7 @@ let
+   callPackage' = p: args: callPackage p (args // { inherit mkPulumiPackage; });
+ in
+ {
++  pulumi-aws = callPackage' ./pulumi-aws.nix { };
+   pulumi-aws-native = callPackage' ./pulumi-aws-native.nix { };
+   pulumi-azure-native = callPackage' ./pulumi-azure-native.nix { };
+   pulumi-command = callPackage' ./pulumi-command.nix { };
+diff --git a/pkgs/tools/admin/pulumi-packages/pulumi-aws.nix b/pkgs/tools/admin/pulumi-packages/pulumi-aws.nix
+new file mode 100644
+index 000000000000..53c29bdd9d79
+--- /dev/null
++++ b/pkgs/tools/admin/pulumi-packages/pulumi-aws.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  mkPulumiPackage,
++}:
++mkPulumiPackage rec {
++  owner = "pulumi";
++  repo = "pulumi-aws";
++  version = "6.55.0";
++  rev = "v${version}";
++  hash = "sha256-v/ERgq7ZipUZcJCgWpTn88ZusmzZ1EWYETm9dZRg6Io=";
++  vendorHash = "sha256-xNVkkhBnprJpzgt5S/1b1PAOAo1B/52OvCgvCSJ9+M0=";
++  fetchSubmodules = true;
++  cmdGen = "pulumi-tfgen-aws";
++  cmdRes = "pulumi-resource-aws";
++  extraLdflags = [
++    "-X=github.com/pulumi/${repo}/provider/v6/pkg/version.Version=v${version}"
++  ];
++  preBuild = ''
++    PULUMI_AWS_MINIMAL_SCHEMA=true VERSION=v${version} go generate cmd/${cmdRes}/main.go
++  '';
++  __darwinAllowLocalNetworking = true;
++  meta = with lib; {
++    description = "An Amazon Web Services (AWS) Pulumi resource package, providing multi-language access to AWS";
++    homepage = "https://github.com/pulumi/pulumi-aws";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ tie ];
++    mainProgram = "pulumi-resource-aws";
++  };
++}
