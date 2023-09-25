@@ -1,92 +1,66 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python311Packages.ha-mqtt-discoverable: init at 0.10.0
-Date: Mon, 25 Sep 2023 09:07:50 +0000
-Message-ID: <257230.patch.acc1ad38e78d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ha-mqtt-discoverable-cli: init at 0.2.1
+Date: Mon, 25 Sep 2023 09:07:51 +0000
+Message-ID: <257230.patch.436e6e812115@nixpkgs.nixlore.dev>
 In-Reply-To: <257230@nixpkgs.nixlore.dev>
 References: <257230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257230/commits/acc1ad38e78d15c094698041e72d0bd65f3d33e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257230/commits/436e6e81211521ebc2c1d63f0c88614581857afe
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ha-mqtt-discoverable/default.nix          | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/ha-mqtt-discoverable/default.nix
+ .../ha/ha-mqtt-discoverable-cli/package.nix   | 41 +++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/ha/ha-mqtt-discoverable-cli/package.nix
 
-diff --git a/pkgs/development/python-modules/ha-mqtt-discoverable/default.nix b/pkgs/development/python-modules/ha-mqtt-discoverable/default.nix
+diff --git a/pkgs/by-name/ha/ha-mqtt-discoverable-cli/package.nix b/pkgs/by-name/ha/ha-mqtt-discoverable-cli/package.nix
 new file mode 100644
-index 000000000000..5d5eb8ba9106
+index 000000000000..2087a5f41038
 --- /dev/null
-+++ b/pkgs/development/python-modules/ha-mqtt-discoverable/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/by-name/ha/ha-mqtt-discoverable-cli/package.nix
+@@ -0,0 +1,41 @@
 +{ lib
-+, buildPythonPackage
++, python3
 +, fetchFromGitHub
-+, gitlike-commands
-+, paho-mqtt
-+, poetry-core
-+, pyaml
-+, pydantic
-+, pythonOlder
-+, thelogrus
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "ha-mqtt-discoverable";
-+  version = "0.10.0";
++python3.pkgs.buildPythonApplication rec {
++  pname = "ha-mqtt-discoverable-cli";
++  version = "0.2.1";
 +  pyproject = true;
-+
-+  disabled = pythonOlder "3.10";
 +
 +  src = fetchFromGitHub {
 +    owner = "unixorn";
-+    repo = "ha-mqtt-discoverable";
++    repo = "ha-mqtt-discoverable-cli";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-0a39KTLZw3Y2D0TXlKCmvVeNoXAN/uLXQGDlA9iM9J0=";
++    hash = "sha256-miFlrBmxVuIJjpsyYnbQt+QAGSrS4sHlJpCmxouM2Wc=";
 +  };
 +
-+  nativeBuildInputs = [
++  nativeBuildInputs = with python3.pkgs; [
 +    poetry-core
 +  ];
 +
-+  propagatedBuildInputs = [
-+    gitlike-commands
-+    paho-mqtt
-+    pyaml
-+    pydantic
-+    thelogrus
++  propagatedBuildInputs = with python3.pkgs; [
++    ha-mqtt-discoverable
 +  ];
 +
-+  # Test require a running Mosquitto instance
++  # Project has no real tests
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "ha_mqtt_discoverable"
++    "ha_mqtt_discoverable_cli"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python module to create MQTT entities that are automatically discovered by Home Assistant";
-+    homepage = "https://github.com/unixorn/ha-mqtt-discoverable";
-+    changelog = "https://github.com/unixorn/ha-mqtt-discoverable/releases/tag/v${version}";
++    description = "CLI for creating Home Assistant compatible MQTT entities that will be automatically discovered";
++    homepage = "https://github.com/unixorn/ha-mqtt-discoverable-cli";
++    changelog = "https://github.com/unixorn/ha-mqtt-discoverable-cli/releases/tag/v0.2.1";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ fab ];
++    mainProgram = "hmd";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d3f6438a40c0..d16b7aeed8a6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4799,6 +4799,8 @@ self: super: with self; {
- 
-   ha-ffmpeg = callPackage ../development/python-modules/ha-ffmpeg { };
- 
-+  ha-mqtt-discoverable = callPackage ../development/python-modules/ha-mqtt-discoverable { };
-+
-   ha-philipsjs = callPackage ../development/python-modules/ha-philipsjs{ };
- 
-   hahomematic = callPackage ../development/python-modules/hahomematic { };
