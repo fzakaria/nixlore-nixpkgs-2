@@ -1,23 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ocamlPackages.camomile: add v2.0.0
-Date: Fri, 22 Sep 2023 23:32:33 +0000
-Message-ID: <242103.rc1334881391@nixpkgs.nixlore.dev>
-In-Reply-To: <242103.rc1334847629@nixpkgs.nixlore.dev>
-References: <242103@nixpkgs.nixlore.dev> <242103.rc1334847629@nixpkgs.nixlore.dev>
+Date: Mon, 25 Sep 2023 11:35:44 +0000
+Message-ID: <242103.rc1335761400@nixpkgs.nixlore.dev>
+In-Reply-To: <242103.patch.962995452fbb@nixpkgs.nixlore.dev>
+References: <242103@nixpkgs.nixlore.dev> <242103.patch.962995452fbb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242103#discussion_r1334881391
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242103#discussion_r1335761400
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
-> @@ -1,6 +1,7 @@
->  { lib
-> +, stdenv
->  , fetchFromGitea
-> -, fetchpatch
-> +, darwin
+> diff --git a/pkgs/development/ocaml-modules/camomile/1.0.2.nix b/pkgs/development/ocaml-modules/camomile/1.0.2.nix
+> @@ -0,0 +1,34 @@
+> +{ lib, fetchFromGitHub, buildDunePackage, ocaml, cppo }:
+> +
+> +buildDunePackage rec {
+> +  pname = "camomile";
+> +  version = "1.0.2";
+> +
+> +  duneVersion = "2";
 
-Oh, my! I'll remove them.
+This is a regression.
