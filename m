@@ -1,57 +1,43 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/27] fcitx5: Add missing expat and xcbutil
-Date: Mon, 25 Sep 2023 18:13:23 +0000
-Message-ID: <257301.patch.265d25a4fca6@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/27] gst_all_1.gst-plugins-good: Add missing libGL
+Date: Mon, 25 Sep 2023 18:13:24 +0000
+Message-ID: <257301.patch.43df859d0158@nixpkgs.nixlore.dev>
 In-Reply-To: <257301@nixpkgs.nixlore.dev>
 References: <257301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257301/commits/265d25a4fca6bf96a6efe3e627544c4502ce2349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257301/commits/43df859d0158e4f076dc610aec91cdeb27706875
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are direct dependencies for fcitx5, as listed in CMakeLists.txt.
+With cairo 1.18.0 bump, cairo-gl will be dropped, and cairo will no
+longer propagate libGL, this leads to: Run-time dependency
+gstreamer-gl-prototypes-1.0 found: NO
 
-When cairo is updated to 1.18.0, it will no longer propagates both.
+glesv2 is in gstreamer-gl-prototypes-1.0's Requires, so adding libGL.
 ---
- pkgs/tools/inputmethods/fcitx5/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/libraries/gstreamer/good/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/default.nix b/pkgs/tools/inputmethods/fcitx5/default.nix
-index 136550548e64..877b3ec6e52c 100644
---- a/pkgs/tools/inputmethods/fcitx5/default.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/default.nix
-@@ -8,6 +8,7 @@
- , extra-cmake-modules
- , cairo
- , pango
-+, expat
- , fribidi
- , fmt
- , wayland
-@@ -29,6 +30,7 @@
- , libdatrie
- , xcbutilkeysyms
- , pcre
-+, xcbutil
- , xcbutilwm
- , xcb-imdkit
- , libxkbfile
-@@ -63,6 +65,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
-+    expat
-     fmt
-     isocodes
-     cairo
-@@ -84,6 +87,7 @@ stdenv.mkDerivation rec {
-     libXdmcp
-     libxkbcommon
-     pcre
-+    xcbutil
-     xcbutilwm
-     xcbutilkeysyms
-     xcb-imdkit
+diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+index 9599da0fdf52..8ff8220aa75d 100644
+--- a/pkgs/development/libraries/gstreamer/good/default.nix
++++ b/pkgs/development/libraries/gstreamer/good/default.nix
+@@ -10,6 +10,7 @@
+ , orc
+ , bzip2
+ , gettext
++, libGL
+ , libv4l
+ , libdv
+ , libavc1394
+@@ -129,6 +130,7 @@ stdenv.mkDerivation rec {
+   ]) ++ lib.optionals stdenv.isDarwin [
+     Cocoa
+   ] ++ lib.optionals stdenv.isLinux [
++    libGL
+     libv4l
+     libpulseaudio
+     libavc1394
