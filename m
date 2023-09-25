@@ -1,35 +1,40 @@
-From: "Michael D. Adams" <adamsmd@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Set pipefail and nounset in nixos-install.sh
-Date: Mon, 25 Sep 2023 04:01:17 +0000
-Message-ID: <257181.patch.f5268192d9aa@nixpkgs.nixlore.dev>
-In-Reply-To: <257181@nixpkgs.nixlore.dev>
-References: <257181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] home-assistant: 2023.9.2 -> 2023.9.3
+Date: Mon, 25 Sep 2023 04:10:48 +0000
+Message-ID: <257182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257181/commits/f5268192d9aab3ebf56db151fb90eee2c76e6151
-X-GitHub-Login: adamsmd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257182
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes nixos-install.sh exit if there is an error when we resolve the
-flake (e.g., if flake.nix contains an error).  Also prevents `$flake`
-from being empty when this happens, which would cause the non-flake
-branch to be incorrectly taken when we build the system configuration.
----
- nixos/modules/installer/tools/nixos-install.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://github.com/home-assistant/core/releases/tag/2023.9.3
 
-diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-index 4e42875c0365..55d96a9a4642 100755
---- a/nixos/modules/installer/tools/nixos-install.sh
-+++ b/nixos/modules/installer/tools/nixos-install.sh
-@@ -1,7 +1,7 @@
- #! @runtimeShell@
- # shellcheck shell=bash
- 
--set -e
-+set -euo pipefail
- shopt -s nullglob
- 
- export PATH=@path@:$PATH
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257182
+base-commit: 4d256beb574dee9ba723da3e816eb46e791d267a
