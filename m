@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openfec: 1.4.2 -> 1.4.2.9
-Date: Mon, 25 Sep 2023 10:40:04 +0000
-Message-ID: <257242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openfec: 1.4.2 -> 1.4.2.9
+Date: Mon, 25 Sep 2023 10:40:05 +0000
+Message-ID: <257242.patch.998e697358b2@nixpkgs.nixlore.dev>
+In-Reply-To: <257242@nixpkgs.nixlore.dev>
+References: <257242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257242/commits/998e697358b21e82d79950d7454a5e4d642a3833
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,45 @@ Content-Transfer-Encoding: 8bit
 While at it added trivial updater.
 
 Changes: https://github.com/roc-streaming/openfec/releases/tag/v1.4.2.9
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257242
-base-commit: 824eeeec7be5f8dcbb255a6cb369f898b6ea8137
+ pkgs/development/libraries/openfec/default.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/openfec/default.nix b/pkgs/development/libraries/openfec/default.nix
+index a908b4980dad..dd6b0ce10c0b 100644
+--- a/pkgs/development/libraries/openfec/default.nix
++++ b/pkgs/development/libraries/openfec/default.nix
+@@ -1,12 +1,17 @@
+-{ stdenv, lib, fetchzip, cmake }:
++{ stdenv
++, lib
++, fetchzip
++, cmake
++, gitUpdater
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "openfec";
+-  version = "1.4.2";
++  version = "1.4.2.9";
+ 
+   src = fetchzip {
+-    url = "http://openfec.org/files/openfec_v1_4_2.tgz";
+-    sha256 = "sha256:0c2lg8afr7lqpzrsi0g44a6h6s7nq4vz7yc9vm2k57ph2y6r86la";
++    url = "https://github.com/roc-streaming/openfec/archive/refs/tags/v${version}.tar.gz";
++    hash = "sha256-A/U9Nh8tspRoT3bYePJLUrNa9jxiL0r2Xaf64wWbmVA=";
+   };
+ 
+   outputs = [ "out" "dev" ];
+@@ -33,6 +38,11 @@ stdenv.mkDerivation rec {
+       ln -s libopenfec${so} $out/lib/libopenfec${so}.1
+     '';
+ 
++  passthru.updateScript = gitUpdater {
++    url = "https://github.com/roc-streaming/openfec.git";
++    rev-prefix = "v";
++  };
++
+   meta = with lib; {
+     description = "Application-level Forward Erasure Correction codes";
+     homepage = "https://github.com/roc-streaming/openfec";
