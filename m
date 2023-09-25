@@ -1,40 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ivan-Velickovic" <Ivan-Velickovic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.gspread: 5.11.1 -> 5.11.2
-Date: Mon, 25 Sep 2023 12:49:32 +0000
-Message-ID: <257257.patch.7694f0e7fba6@nixpkgs.nixlore.dev>
-In-Reply-To: <257257@nixpkgs.nixlore.dev>
-References: <257257@nixpkgs.nixlore.dev>
+Subject: `-iframework` wrongly passed to certain targets of GCC on Darwin host
+Date: Mon, 25 Sep 2023 12:50:41 +0000
+Message-ID: <257258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257257/commits/7694f0e7fba69301c53ea939084b1b09c2c083df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257258
+X-GitHub-Login: Ivan-Velickovic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gspread/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/gspread/default.nix b/pkgs/development/python-modules/gspread/default.nix
-index fd01e1b1d815..99351ee7b0c8 100644
---- a/pkgs/development/python-modules/gspread/default.nix
-+++ b/pkgs/development/python-modules/gspread/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "gspread";
--  version = "5.11.1";
-+  version = "5.11.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "burnash";
-     repo = "gspread";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-a8A47il9NrMdHkSX4YmQj4VIAYDXK5V+FUdwv+LGIfQ=";
-+    hash = "sha256-geP01U34HzBSmA8FTTaTMlv508hzGBXFiASjGw3uUmQ=";
-   };
- 
-   nativeBuildInputs = [
+When building certain ARM GCC cross-compilers on an x86 Darwin host, the `-iframework` flag is passed erroneously. The two cross-compilers that I have reproduced the issue for is `aarch64-none-elf` and `aarch64-unknown-linux-gnu`. Neither of these is targeting Darwin/macOS and hence the `-iframework` flag is expected to be unrecognisable to GCC.
+
+I do not have access to an ARM64 Darwin machine, so do not know if the issue is reproducible there.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+1. Enter a Nix shell using the cross-compiler with `nix-shell -p pkgsCross.aarch64-embedded.buildPackages.gcc` or `nix-shell -p pkgsCross.aarch64-multiplatform.buildPackages.gcc`
+2. Run any command invoking the compiler, such as `aarch64-none-elf-gcc --version`
+3. Observe the following behaviour: `aarch64-none-elf-gcc: error: unrecognized command-line option ‘-iframework’`
+
+### Expected behavior
+No error message about `-iframework`.
+
+### Notify maintainers
+
+@vcunat @Ericson2314
+
+### Metadata
+```console
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 21.6.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.16.1`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/257258
