@@ -1,25 +1,22 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloudPackages: update
-Date: Mon, 25 Sep 2023 21:44:55 +0000
-Message-ID: <257106.c1734506956@nixpkgs.nixlore.dev>
-In-Reply-To: <257106@nixpkgs.nixlore.dev>
-References: <257106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.hcloud: 1.28.0 -> 1.29.0
+Date: Mon, 25 Sep 2023 21:45:48 +0000
+Message-ID: <257286.c1734507923@nixpkgs.nixlore.dev>
+In-Reply-To: <257286@nixpkgs.nixlore.dev>
+References: <257286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257106#issuecomment-1734506956
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257286#issuecomment-1734507923
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+Result of `nixpkgs-review pr 257286` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-257106-to-release-23.05 origin/release-23.05
-cd .worktree/backport-257106-to-release-23.05
-git checkout -b backport-257106-to-release-23.05
-ancref=$(git merge-base e9c44cb2035879d14ed7fe37b0cb2e59f68228aa db9532dc4495326d2c8a752dee01896942e6bdf3)
-git cherry-pick -x $ancref..db9532dc4495326d2c8a752dee01896942e6bdf3
-```
+  4 packages built:
+
+- python310Packages.hcloud
+- python310Packages.hcloud.dist
+- python311Packages.hcloud
+- python311Packages.hcloud.dist
