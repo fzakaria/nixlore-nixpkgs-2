@@ -1,24 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/users-groups: add recursiveCreateHome
-Date: Mon, 25 Sep 2023 08:04:10 +0000
-Message-ID: <256989.rc1335526938@nixpkgs.nixlore.dev>
-In-Reply-To: <256989.rc1335092073@nixpkgs.nixlore.dev>
-References: <256989@nixpkgs.nixlore.dev> <256989.rc1335092073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tts: 0.16.0 -> 0.17.4
+Date: Mon, 25 Sep 2023 08:19:06 +0000
+Message-ID: <256717.c1733151355@nixpkgs.nixlore.dev>
+In-Reply-To: <256717@nixpkgs.nixlore.dev>
+References: <256717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256989#discussion_r1335526938
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256717#issuecomment-1733151355
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/update-users-groups.pl b/nixos/modules/config/update-users-groups.pl
-> @@ -235,7 +235,11 @@ sub parseUser {
->      # Ensure home directory incl. ownership and permissions.
->      if ($u->{createHome} and !$is_dry) {
->          make_path($u->{home}, { mode => oct($u->{homeMode}) }) if ! -e $u->{home};
-> -        chown $u->{uid}, $u->{gid}, $u->{home};
-> +        if ($u->{recursiveCreateHome}) {
-> +            chown -r $u->{uid}, $u->{gid}, $u->{home};
+> I didnt have a problem but it looks like you had. Should we open a separate issue and tag the maintainers of jax ? I dont believe there is a problem with this particular upgrade of tts, so i think we should merge this. However im happy to wait if you think we need to.
 
-Should be fine now.
+Likely. @mweinelt was able to build it. I would leave it to him to merge it.
