@@ -1,23 +1,19 @@
-From: "jwijenbergh" <jwijenbergh@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Qtile: 0.22.1 -> 0.23.0
-Date: Mon, 25 Sep 2023 11:55:31 +0000
-Message-ID: <257211.rc1335780596@nixpkgs.nixlore.dev>
-In-Reply-To: <257211.rc1335690634@nixpkgs.nixlore.dev>
-References: <257211@nixpkgs.nixlore.dev> <257211.rc1335690634@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_Revert_"nixos/generic-extlinux-compatible:_implemen?= =?utf-8?q?t_append_secrets_to_initrd=E2=80=A6"?=
+Date: Mon, 25 Sep 2023 11:56:52 +0000
+Message-ID: <257251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257211#discussion_r1335780596
-X-GitHub-Login: jwijenbergh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257251
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
-> @@ -48,6 +51,9 @@ buildPythonPackage rec {
->        --replace libpango-1.0.so.0 ${pango.out}/lib/libpango-1.0.so.0
->      substituteInPlace libqtile/backend/x11/xcursors.py \
->        --replace libxcb-cursor.so.0 ${xcbutilcursor.out}/lib/libxcb-cursor.so.0
-> +    substituteInPlace libqtile/backend/wayland/cffi/build.py \
-> +        --replace /usr/include/pixman-1 ${pixman.outPath}/include \
+Reverts NixOS/nixpkgs#240358
 
-Neat!
+Was supposed to be opt-in for users of the `boot.loader.generic-extlinux-compatible`, however the change did not work as expected and the new code path was always entered because `$system/append-initrd-secrets` always exists.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257251
+base-commit: f6dd5a9e30d54a7266e4a1adc770306f911d7378
