@@ -1,17 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] inetutils: add patch for CVE-2023-40303
-Date: Mon, 25 Sep 2023 06:58:07 +0000
-Message-ID: <257193.r1641448487@nixpkgs.nixlore.dev>
-In-Reply-To: <257193@nixpkgs.nixlore.dev>
-References: <257193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Enchant 2.6.0
+Date: Mon, 25 Sep 2023 07:03:02 +0000
+Message-ID: <257127.c1733042973@nixpkgs.nixlore.dev>
+In-Reply-To: <257127@nixpkgs.nixlore.dev>
+References: <257127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257193#pullrequestreview-1641448487
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257127#issuecomment-1733042973
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> formatting change looks like a step backwards from diff readability perspective
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+@jtojnar: thank you for your feeback. I used the wrong tool (`nixfmt`) to auto-format, thank you for paying attention. I've just changed my commits so the formatting is done with the proper tool now (`nixpkgs-fmt`).
