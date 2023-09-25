@@ -1,15 +1,15 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamspeak_client: 3.6.1 -> 3.6.2
-Date: Mon, 25 Sep 2023 19:30:04 +0000
-Message-ID: <256893.c1734341311@nixpkgs.nixlore.dev>
-In-Reply-To: <256893@nixpkgs.nixlore.dev>
-References: <256893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tts: 0.16.0 -> 0.17.4
+Date: Mon, 25 Sep 2023 19:54:06 +0000
+Message-ID: <256717.merged.1695671646@nixpkgs.nixlore.dev>
+In-Reply-To: <256717@nixpkgs.nixlore.dev>
+References: <256717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256893#issuecomment-1734341311
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256717
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-used the day, lgtm.
+Merged into master as 6e105eecdae56313c3e1de76fa2925b7e20e76c9.
