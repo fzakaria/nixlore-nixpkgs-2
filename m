@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ohmer" <ohmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python311Packages.aiocomelit: 0.0.6 -> 0.0.7
-Date: Mon, 25 Sep 2023 02:57:56 +0000
-Message-ID: <256641.merged.1695610676@nixpkgs.nixlore.dev>
-In-Reply-To: <256641@nixpkgs.nixlore.dev>
-References: <256641@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: options.json.drv (no mistune BaseRenderer)
+Date: Mon, 25 Sep 2023 03:00:59 +0000
+Message-ID: <256705.c1732830467@nixpkgs.nixlore.dev>
+In-Reply-To: <256705@nixpkgs.nixlore.dev>
+References: <256705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256641
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256705#issuecomment-1732830467
+X-GitHub-Login: ohmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as .
+Had the same issue but found https://github.com/nix-community/home-manager/issues/4483 which worked for me.
+
+Running on:
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.90.1-microsoft-standard-WSL2, Ubuntu, 22.04.3 LTS (Jammy Jellyfish), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.0`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+ ```
