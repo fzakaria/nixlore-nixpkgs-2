@@ -1,69 +1,42 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg_embedding: init at 0.3.6
-Date: Mon, 25 Sep 2023 00:31:31 +0000
-Message-ID: <257164.patch.7ea6d0a71906@nixpkgs.nixlore.dev>
-In-Reply-To: <257164@nixpkgs.nixlore.dev>
-References: <257164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/microsoft-edge: Reuse chromium tests to add tests for microsoft-edge
+Date: Mon, 25 Sep 2023 00:32:09 +0000
+Message-ID: <257165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257164/commits/7ea6d0a7190642e52ea452fbecca8936e198a4c4
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257165
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../sql/postgresql/ext/pg_embedding.nix       | 30 +++++++++++++++++++
- pkgs/servers/sql/postgresql/packages.nix      |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/servers/sql/postgresql/ext/pg_embedding.nix
+## Description of changes
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_embedding.nix b/pkgs/servers/sql/postgresql/ext/pg_embedding.nix
-new file mode 100644
-index 000000000000..a39dcd537275
---- /dev/null
-+++ b/pkgs/servers/sql/postgresql/ext/pg_embedding.nix
-@@ -0,0 +1,30 @@
-+{ lib, stdenv, fetchFromGitHub, postgresql }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "pg_embedding";
-+  version = "0.3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "neondatabase";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-NTBxsQB8mR7e/CWwkCEyDiYhi3Nxl/aKgRBwqc0THcI=";
-+  };
-+
-+  buildInputs = [ postgresql ];
-+
-+  installPhase = ''
-+    install -D -t $out/lib *.so
-+    install -D -t $out/share/postgresql/extension *.sql
-+    install -D -t $out/share/postgresql/extension *.control
-+  '';
-+
-+  meta = with lib; {
-+    description = "PostgreSQL extension implementing the HNSW algorithm for vector similarity search";
-+    homepage = "https://github.com/neondatabase/pg_embedding";
-+    maintainers = with maintainers; [ ivan ];
-+    platforms = postgresql.meta.platforms;
-+    license = licenses.asl20;
-+    broken = versionOlder postgresql.version "12";
-+  };
-+}
-diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
-index 64254e826154..0574ebb41c60 100644
---- a/pkgs/servers/sql/postgresql/packages.nix
-+++ b/pkgs/servers/sql/postgresql/packages.nix
-@@ -16,6 +16,8 @@ self: super: {
- 
-     pg_ed25519 = super.callPackage ./ext/pg_ed25519.nix { };
- 
-+    pg_embedding = super.callPackage ./ext/pg_embedding.nix { };
-+
-     pg_hint_plan = super.callPackage ./ext/pg_hint_plan.nix { };
- 
-     pg_ivm = super.callPackage ./ext/pg_ivm.nix { };
+Adds nixos tests for Microsoft edge
+
+@aszlig @primeos this steps on your chromium tests a bunch with minor capitalisation changes, and reusing the test script. Would appreciate feedback on better ways to do this / make sure I'm not causing you to much future trouble.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257165
+base-commit: ca16221251951e9c6261a1a2bb4f9389038d3632
