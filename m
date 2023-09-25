@@ -1,38 +1,69 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ocolor: init at 1.3.1
-Date: Mon, 25 Sep 2023 16:35:38 +0000
-Message-ID: <257290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ocolor: init at 1.3.1
+Date: Mon, 25 Sep 2023 16:35:39 +0000
+Message-ID: <257290.patch.d45031f90945@nixpkgs.nixlore.dev>
+In-Reply-To: <257290@nixpkgs.nixlore.dev>
+References: <257290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257290/commits/d45031f90945b9718c08c1cd7a380891300638b9
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257290
-base-commit: ad69bc581b2e3c90dc397ddfc1df7369c19e2ba6
+ .../ocaml-modules/ocolor/default.nix          | 30 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/ocolor/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/ocolor/default.nix b/pkgs/development/ocaml-modules/ocolor/default.nix
+new file mode 100644
+index 000000000000..16663a8db64c
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/ocolor/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, fetchFromGitHub
++, buildDunePackage
++, cppo
++}:
++
++buildDunePackage rec {
++  pname = "ocolor";
++  version = "1.3.1";
++
++  minimalOCamlVersion = "4.02";
++
++  src = fetchFromGitHub {
++    owner = "marc-chevalier";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    sha256 = "osQTZGJp9yDoKNa6WoyhViNbRg1ukcD0Jxiu4VxqeUc=";
++  };
++
++  nativeBuildInputs = [
++    cppo
++  ];
++
++  meta = {
++    description = "Print with style in your terminal using Format’s semantic tags";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ toastal ];
++    homepage = "https://github.com/marc-chevalier/ocolor";
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index a53b6e446efd..e6cbbec2da74 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1294,6 +1294,8 @@ let
+ 
+     ocf_ppx = callPackage ../development/ocaml-modules/ocf/ppx.nix { };
+ 
++    ocolor = callPackage ../development/ocaml-modules/ocolor { };
++
+     ocp-build = callPackage ../development/tools/ocaml/ocp-build { };
+ 
+     ocp-indent = callPackage ../development/tools/ocaml/ocp-indent { };
