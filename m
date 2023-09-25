@@ -1,27 +1,17 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunarvim: init 1.3.0
-Date: Mon, 25 Sep 2023 18:23:15 +0000
-Message-ID: <257063.rc1336245184@nixpkgs.nixlore.dev>
-In-Reply-To: <257063.rc1335235638@nixpkgs.nixlore.dev>
-References: <257063@nixpkgs.nixlore.dev> <257063.rc1335235638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtree: 1.9.9 -> 1.9.11
+Date: Mon, 25 Sep 2023 18:23:29 +0000
+Message-ID: <257095.r1642761283@nixpkgs.nixlore.dev>
+In-Reply-To: <257095@nixpkgs.nixlore.dev>
+References: <257095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257063#discussion_r1336245184
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257095#pullrequestreview-1642761283
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lunarvim/package.nix b/pkgs/by-name/lu/lunarvim/package.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +    git
-> +    neovim
-> +    ripgrep
-> +    lunar-python
-> +    tree-sitter
-> +  ] ++ (with nodePackages; [
-> +    neovim
-> +  ]);
+Approved.
 
-Personally, I would go with YAGNI on this, but I don't feel strongly about it.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
