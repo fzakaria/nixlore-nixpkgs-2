@@ -1,34 +1,27 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Backport all flutter & flutter package changes to 23.05
-Date: Mon, 25 Sep 2023 01:50:14 +0000
-Message-ID: <257166.c1732782799@nixpkgs.nixlore.dev>
-In-Reply-To: <257166@nixpkgs.nixlore.dev>
-References: <257166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zutty: init at 0.14
+Date: Mon, 25 Sep 2023 01:55:37 +0000
+Message-ID: <257156.rc1335307965@nixpkgs.nixlore.dev>
+In-Reply-To: <257156@nixpkgs.nixlore.dev>
+References: <257156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257166#issuecomment-1732782799
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257156#discussion_r1335307965
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 257166` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/terminal-emulators/zutty/default.nix b/pkgs/applications/terminal-emulators/zutty/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "zutty";
+> +  version = "0.14";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "tomscii";
+> +    repo = "zutty";
+> +    rev = "bc6e0893e91bc0ffd08cb7d15727973de450c3d6";
 
-  16 packages built:
-
-- firmware-updater
-- firmware-updater.debug
-- fluffychat
-- fluffychat.debug
-- flutter
-- flutter-unwrapped
-- flutter-unwrapped.cache
-- flutter2
-- flutter2-unwrapped
-- flutter2-unwrapped.cache
-- flutter37
-- flutter37-unwrapped
-- flutter37-unwrapped.cache
-- hover
-- yubioath-flutter
-- yubioath-flutter.debug
+??
