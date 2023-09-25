@@ -1,40 +1,183 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai-whisper: 20230314 -> 20230918
+Subject: Re: [PATCH 0/1] python3.pkgs.drf-spectacular-sidecar: 2023.3.1 -> 2023.9.1
 Date: Mon, 25 Sep 2023 19:52:52 +0000
-Message-ID: <257285.c1734371217@nixpkgs.nixlore.dev>
-In-Reply-To: <257285@nixpkgs.nixlore.dev>
-References: <257285@nixpkgs.nixlore.dev>
+Message-ID: <257307.c1734371205@nixpkgs.nixlore.dev>
+In-Reply-To: <257307@nixpkgs.nixlore.dev>
+References: <257307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257285#issuecomment-1734371217
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257307#issuecomment-1734371205
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if you care for today's Tagesschau, but this is how it starts.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
+Result of `nixpkgs-review pr 257307` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package marked as broken and skipped:
+
+- netbox_3_3
+
+12 packages built:
+
+- baserow
+- baserow.dist
+- netbox
+- peering-manager
+- python310Packages.drf-spectacular
+- python310Packages.drf-spectacular-sidecar
+- python310Packages.drf-spectacular-sidecar.dist
+- python310Packages.drf-spectacular.dist
+- python311Packages.drf-spectacular
+- python311Packages.drf-spectacular-sidecar
+- python311Packages.drf-spectacular-sidecar.dist
+- python311Packages.drf-spectacular.dist
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+python310Packages.drf-spectacular.dist:
+
+Package is missing maintainers.
+If the package is using runCommand please make sure to inherit or list one or more maintainers.
+
+got build log for '/nix/store/np9n264ibzi0zjw4ymfxf9nn148d4ka6-python3.10-drf-spectacular-0.26.5-dist' from 'daemon'
+When evaluating attribute ‘python310Packages.drf-spectacular.dist’:
+warning: maintainers-missing
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/drf-spectacular/default.nix:81:5:
 ```
-[00:00.000 --> 00:08.000]  Hier ist das erste deutsche Fernsehen mit der Tagesschau.
-[00:08.000 --> 00:18.000]  Heute im Studio, Konstantin Schreiber.
-[00:18.000 --> 00:21.000]  Guten Abend, meine Damen und Herren.
-[00:21.000 --> 00:23.000]  Ich begrüße Sie zur Tagesschau.
-[00:23.000 --> 00:27.000]  Ein Krisengipfel im Kanzleramt hat sich heute mit der Frage beschäftigt,
-[00:27.000 --> 00:31.000]  wie wieder mehr bezahlbarer Wohnraum geschaffen werden kann.
-[00:31.000 --> 00:35.000]  Eingeladen waren Vertreterinnen und Vertreter unterschiedlicher Branchen,
-[00:35.000 --> 00:37.000]  Verbände sowie Gewerkschaften.
-[00:37.000 --> 00:42.000]  Höhere Zinsen und teurere Baustoffe, aber auch geplante Klimaschutzvorgaben
-[00:42.000 --> 00:45.000]  haben die Branche in eine schwere Krise geführt.
-[00:45.000 --> 00:51.000]  Der Mangel an Wohnraum sorgt vor allem in Ballungsräumen für explodierende Mieten.
-[00:51.000 --> 00:55.000]  Jürgen Lenz schaut sich eine leer stehende Wohnung in Ludwigshafen an.
-[00:55.000 --> 00:58.000]  Der Bauingenieur arbeitet für eine Wohnungsbaugesellschaft,
-[00:58.000 --> 01:00.000]  der die Immobilie gehört.
-[01:00.000 --> 01:02.000]  Hier wird mit Gas geheizt.
-[01:02.000 --> 01:05.000]  Der Einbau einer Wärmepumpe in dieses Gebäude
-[01:05.000 --> 01:10.000]  würde allein für diese Wohnung 127.000 Euro kosten.
-[01:10.000 --> 01:13.000]  Komplett alles auszutauschen oder eben auch Fassadendämmung,
-[01:13.000 --> 01:15.000]  die Fenster komplett zu machen.
-[01:15.000 --> 01:18.000]  Das ist eigentlich wissenschaftlich nicht mehr darstellbar.
-[01:18.000 --> 01:22.000]  In einem anderen Stadtteil errichtet die Gesellschaft gerade einen Neubau.
-[...]
+   |
+81 |     maintainers = with maintainers; [ ];
+   |     ^
 ```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+
+python310Packages.drf-spectacular:
+
+Package is missing maintainers.
+If the package is using runCommand please make sure to inherit or list one or more maintainers.
+
+got build log for '/nix/store/amgm5i208kwajwa0dcm2dacq8rld1kq8-python3.10-drf-spectacular-0.26.5' from 'daemon'
+When evaluating attribute ‘python310Packages.drf-spectacular’:
+warning: maintainers-missing
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/drf-spectacular/default.nix:81:5:
+```
+   |
+81 |     maintainers = with maintainers; [ ];
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+
+python310Packages.drf-spectacular-sidecar.dist:
+
+Package is missing maintainers.
+If the package is using runCommand please make sure to inherit or list one or more maintainers.
+
+got build log for '/nix/store/c7msl7ln02igk92x1ca8d5pc9qbnsaph-python3.10-drf-spectacular-sidecar-2023.9.1-dist' from 'daemon'
+When evaluating attribute ‘python310Packages.drf-spectacular-sidecar.dist’:
+warning: maintainers-missing
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/drf-spectacular-sidecar/default.nix:32:5:
+```
+   |
+32 |     maintainers = with maintainers; [ ];
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+
+python310Packages.drf-spectacular-sidecar:
+
+Package is missing maintainers.
+If the package is using runCommand please make sure to inherit or list one or more maintainers.
+
+got build log for '/nix/store/zvddsj3fmnasrsc9zyh630fzjznx961y-python3.10-drf-spectacular-sidecar-2023.9.1' from 'daemon'
+When evaluating attribute ‘python310Packages.drf-spectacular-sidecar’:
+warning: maintainers-missing
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/drf-spectacular-sidecar/default.nix:32:5:
+```
+   |
+32 |     maintainers = with maintainers; [ ];
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+
+python311Packages.drf-spectacular.dist:
+
+Package is missing maintainers.
+If the package is using runCommand please make sure to inherit or list one or more maintainers.
+
+got build log for '/nix/store/qpcjwabc4glclaz6mz8v87q7ad6d9spi-python3.11-drf-spectacular-0.26.5-dist' from 'daemon'
+When evaluating attribute ‘python311Packages.drf-spectacular.dist’:
+warning: maintainers-missing
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/drf-spectacular/default.nix:81:5:
+```
+   |
+81 |     maintainers = with maintainers; [ ];
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+
+python311Packages.drf-spectacular:
+
+Package is missing maintainers.
+If the package is using runCommand please make sure to inherit or list one or more maintainers.
+
+got build log for '/nix/store/9clli2hg40l98wafb3jzw72l3yc67cx9-python3.11-drf-spectacular-0.26.5' from 'daemon'
+When evaluating attribute ‘python311Packages.drf-spectacular’:
+warning: maintainers-missing
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/drf-spectacular/default.nix:81:5:
+```
+   |
+81 |     maintainers = with maintainers; [ ];
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+
+python311Packages.drf-spectacular-sidecar.dist:
+
+Package is missing maintainers.
+If the package is using runCommand please make sure to inherit or list one or more maintainers.
+
+got build log for '/nix/store/cv3d9n2638mpwgz7wwqgs5ga0hg346rh-python3.11-drf-spectacular-sidecar-2023.9.1-dist' from 'daemon'
+When evaluating attribute ‘python311Packages.drf-spectacular-sidecar.dist’:
+warning: maintainers-missing
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/drf-spectacular-sidecar/default.nix:32:5:
+```
+   |
+32 |     maintainers = with maintainers; [ ];
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
+
+python311Packages.drf-spectacular-sidecar:
+
+Package is missing maintainers.
+If the package is using runCommand please make sure to inherit or list one or more maintainers.
+
+got build log for '/nix/store/znl3ji0qpaczb7j6rcbixjfbnrv2lgcf-python3.11-drf-spectacular-sidecar-2023.9.1' from 'daemon'
+When evaluating attribute ‘python311Packages.drf-spectacular-sidecar’:
+warning: maintainers-missing
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/drf-spectacular-sidecar/default.nix:32:5:
+```
+   |
+32 |     maintainers = with maintainers; [ ];
+   |     ^
+```
+See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md
