@@ -1,15 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "rudolfvesely" <rudolfvesely@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"nixos/generic-extlinux-compatible:_impl?= =?utf-8?q?ement_append_secrets_to_initrd=E2=80=A6"?=
-Date: Mon, 25 Sep 2023 12:22:52 +0000
-Message-ID: <257251.merged.1695644572@nixpkgs.nixlore.dev>
-In-Reply-To: <257251@nixpkgs.nixlore.dev>
-References: <257251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serial-unit-testing: init at 0.2.4
+Date: Mon, 25 Sep 2023 12:23:04 +0000
+Message-ID: <257083.rc1335810095@nixpkgs.nixlore.dev>
+In-Reply-To: <257083.rc1335773046@nixpkgs.nixlore.dev>
+References: <257083@nixpkgs.nixlore.dev> <257083.rc1335773046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257251
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257083#discussion_r1335810095
+X-GitHub-Login: rudolfvesely
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6500b4580c2a1f3d0f980d32d285739d8e156d92.
+> diff --git a/pkgs/by-name/se/serial-unit-testing/package.nix b/pkgs/by-name/se/serial-unit-testing/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "Automate testing of serial communication with any serial port device.";
+> +    homepage = "https://github.com/markatk/serial-unit-testing";
+> +    changelog = "https://github.com/markatk/serial-unit-testing/blob/v${version}/CHANGELOG.md";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ rudolfvesely ];
+
+Done. Thank you for the review.
