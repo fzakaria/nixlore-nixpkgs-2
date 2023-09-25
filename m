@@ -1,15 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "dpc" <dpc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlp: 1.6.0 -> 1.6.1
-Date: Mon, 25 Sep 2023 16:51:46 +0000
-Message-ID: <257140.merged.1695660706@nixpkgs.nixlore.dev>
-In-Reply-To: <257140@nixpkgs.nixlore.dev>
-References: <257140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mold: wrap so it can find system libraries
+Date: Mon, 25 Sep 2023 16:52:02 +0000
+Message-ID: <257158.c1734127244@nixpkgs.nixlore.dev>
+In-Reply-To: <257158@nixpkgs.nixlore.dev>
+References: <257158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257140
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257158#issuecomment-1734127244
+X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad69bc581b2e3c90dc397ddfc1df7369c19e2ba6.
+> I will do it but you can take a shot at it too if you want
+
+Please go ahead if you can. I'll be happy to review and learn something, but I have no idea how to start, and not a lot of time ATM. @Artturin
