@@ -1,40 +1,25 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] insulator2: init at 2.12.2
-Date: Mon, 25 Sep 2023 09:06:53 +0000
-Message-ID: <256675.rc1335603057@nixpkgs.nixlore.dev>
-In-Reply-To: <256675.patch.60fa50c058fc@nixpkgs.nixlore.dev>
-References: <256675@nixpkgs.nixlore.dev> <256675.patch.60fa50c058fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Refactor pianoteq.
+Date: Mon, 25 Sep 2023 09:09:14 +0000
+Message-ID: <256927.c1733233979@nixpkgs.nixlore.dev>
+In-Reply-To: <256927@nixpkgs.nixlore.dev>
+References: <256927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256675#discussion_r1335603057
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256927#issuecomment-1733233979
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/insulator2/default.nix b/pkgs/applications/misc/insulator2/default.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256-Bi9GCQr7yox5Plc7o0svRKYi1XoK/HDGj1VbW1z4jac=";
-> +  };
-> +
-> +  yarnOfflineCache = fetchYarnDeps {
-> +    yarnLock = "${src}/yarn.lock";
-> +    hash = "sha256-ih5NSOvYje981SkVfPHm/u2sS1B36kgxpfe9LmQaxdo=";
-> +  };
+> Yeah, no. If your entire configuration.nix is stored in /nix/store (and it is), this will be too. I can imagine making a kind of /secrets directory, having the credentials in a file there, and then setting nix.settings.extra-sandbox-paths to include that directory. But this is just a world of pain to manage.
+> As far as I gather, none of those work from inside nixpkgs. I.e. building a nixpkgs package using those isn't advisable.
 
-I notice you're using both `hash` and `sha256`. `hash` is the more idiomatic choice, so I recommend changing it to that.
-```suggestion
-  src = fetchFromGitHub {
-    owner = "andrewinci";
-    repo = pname;
-    rev = "v${version}";
-    hash = "sha256-Bi9GCQr7yox5Plc7o0svRKYi1XoK/HDGj1VbW1z4jac=";
-  };
+Yeah secrets management is a pain in NixOS. 
+Like I said I just copied that environment variable thing from [fetchFromGitHub](https://github.com/NixOS/nixpkgs/blob/f3719756b550113c1acbbab00c89a56fb77256f2/pkgs/build-support/fetchgithub/default.nix#L32-L44) so maybe try asking on https://discourse.nixos.org/ how people manage private repositories with that?
 
-  yarnOfflineCache = fetchYarnDeps {
-    yarnLock = "${src}/yarn.lock";
-    hash = "sha256-ih5NSOvYje981SkVfPHm/u2sS1B36kgxpfe9LmQaxdo=";
-  };
-```
+Personally I wouldn't want my private github credentials in the nix store but I don't think it's a big deal for some Modartt credentials on my personal laptop.
+
+> Should I also drop all those hardcoded Pianoteq versions in the meanwhile? Does anyone really need or want Pianoteq 6 here?
+
+Let's not delete anything... People have contributed the version of Pianoteq that they own. Personally I own and use Pianoteq 6.
