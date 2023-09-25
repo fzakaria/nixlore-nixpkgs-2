@@ -1,26 +1,17 @@
-From: "tchinmai7" <tchinmai7@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goodhosts: init at v1.1.1
-Date: Mon, 25 Sep 2023 17:01:26 +0000
-Message-ID: <256548.rc1336167763@nixpkgs.nixlore.dev>
-In-Reply-To: <256548.rc1335125633@nixpkgs.nixlore.dev>
-References: <256548@nixpkgs.nixlore.dev> <256548.rc1335125633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/{sudo,-rs}: revert sudo-rs, make own module
+Date: Mon, 25 Sep 2023 17:02:55 +0000
+Message-ID: <256491.c1734142248@nixpkgs.nixlore.dev>
+In-Reply-To: <256491@nixpkgs.nixlore.dev>
+References: <256491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256548#discussion_r1336167763
-X-GitHub-Login: tchinmai7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256491#issuecomment-1734142248
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -15341,6 +15341,12 @@
->      githubId = 3958212;
->      name = "Tom Sorlie";
->    };
-> +  schinmai-akamai = {
-> +    email = "schinmai@akamai.com";
-> +    github = "schinmai-akamai";
-> +    gitubId = 70169773;
-> +    name = "Tarun Chinmai Sekar"
+It has been brought to me that this PR caused issues again because it prevents evaluation of NixOS systems.
 
-Thanks, fixed now
+See https://buildkite.com/tvl/depot/builds/26764#018acc79-bb62-4dc3-856f-9cad3f64ec9b — I don't know yet what is the root cause as I am busy.
