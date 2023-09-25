@@ -1,27 +1,17 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumiPackages: fix cross-compilation
-Date: Mon, 25 Sep 2023 21:55:14 +0000
-Message-ID: <257306.rc1336424655@nixpkgs.nixlore.dev>
-In-Reply-To: <257306.rc1336366543@nixpkgs.nixlore.dev>
-References: <257306@nixpkgs.nixlore.dev> <257306.rc1336366543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] use `nix-shell -p` for `dhall-to-nixpkgs` example
+Date: Mon, 25 Sep 2023 21:57:41 +0000
+Message-ID: <257276.c1734520838@nixpkgs.nixlore.dev>
+In-Reply-To: <257276@nixpkgs.nixlore.dev>
+References: <257276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257306#discussion_r1336424655
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257276#issuecomment-1734520838
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/pulumi-packages/base.nix b/pkgs/tools/admin/pulumi-packages/base.nix
-> @@ -91,14 +90,19 @@ let
-> [...]
->      inherit src version vendorHash extraLdflags;
->  
->      cmd = cmdGen;
->      pname = cmdGen;
-> +
-> +    subPackages = [
-> +      "cmd/${cmdGen}"
-> +      "cmd/${cmdRes}/generate.go"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Should be fixed.
+https://discourse.nixos.org/t/2023-09-25-documentation-team-meeting-notes-82/33491/1
