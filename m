@@ -1,35 +1,17 @@
-From: "Michael D. Adams" <adamsmd@users.noreply.github.com>
+From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Set pipefail in nixos-install.sh
-Date: Mon, 25 Sep 2023 04:29:19 +0000
-Message-ID: <257186.patch.49786811831c@nixpkgs.nixlore.dev>
-In-Reply-To: <257186@nixpkgs.nixlore.dev>
-References: <257186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] rocketchat-desktop: 3.8.11 -> 3.9.7
+Date: Mon, 25 Sep 2023 04:33:17 +0000
+Message-ID: <257128.r1641297113@nixpkgs.nixlore.dev>
+In-Reply-To: <257128@nixpkgs.nixlore.dev>
+References: <257128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257186/commits/49786811831c98f101a9ab2712c7eb9579195154
-X-GitHub-Login: adamsmd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257128#pullrequestreview-1641297113
+X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes nixos-install.sh exit if there is an error when we resolve the
-flake (e.g., if flake.nix contains an error).  Also prevents `$flake`
-from being empty when this happens, which would cause the non-flake
-branch to be incorrectly taken when we build the system configuration.
----
- nixos/modules/installer/tools/nixos-install.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-index 4e42875c0365..71f9411ef348 100755
---- a/nixos/modules/installer/tools/nixos-install.sh
-+++ b/nixos/modules/installer/tools/nixos-install.sh
-@@ -1,7 +1,7 @@
- #! @runtimeShell@
- # shellcheck shell=bash
- 
--set -e
-+set -eo pipefail
- shopt -s nullglob
- 
- export PATH=@path@:$PATH
+Reviewed-by: gbtb <gbtb@users.noreply.github.com>
