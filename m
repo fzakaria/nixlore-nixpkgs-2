@@ -1,17 +1,15 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] slack: 4.29.149 -> 4.34.120 (linux), 4.29.149 -> 4.34.119 (darwin)
-Date: Mon, 25 Sep 2023 00:12:02 +0000
-Message-ID: <257149.r1641151557@nixpkgs.nixlore.dev>
-In-Reply-To: <257149@nixpkgs.nixlore.dev>
-References: <257149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mold: 2.1.0 -> 2.2.0 + refactor
+Date: Mon, 25 Sep 2023 00:14:53 +0000
+Message-ID: <257084.c1732712677@nixpkgs.nixlore.dev>
+In-Reply-To: <257084@nixpkgs.nixlore.dev>
+References: <257084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257149#pullrequestreview-1641151557
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257084#issuecomment-1732712677
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: delroth <delroth@users.noreply.github.com>
+Breaks darwin builds, I checked a previous PR and they succeeded there
