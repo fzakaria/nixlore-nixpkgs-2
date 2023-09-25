@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.django-postgresql-netfields: run tests & update
-Date: Mon, 25 Sep 2023 19:57:42 +0000
-Message-ID: <257312.c1734377479@nixpkgs.nixlore.dev>
-In-Reply-To: <257312@nixpkgs.nixlore.dev>
-References: <257312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20230922-4 -> 20230925
+Date: Mon, 25 Sep 2023 19:58:21 +0000
+Message-ID: <257298.c1734378337@nixpkgs.nixlore.dev>
+In-Reply-To: <257298@nixpkgs.nixlore.dev>
+References: <257298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257312#issuecomment-1734377479
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257298#issuecomment-1734378337
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add `meta.changelog`.
+Result of `nixpkgs-review pr 257298` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/jimfunk/django-postgresql-netfields/blob/v1.3.1/CHANGELOG
+  1 package built:
+
+- signalbackup-tools
