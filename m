@@ -1,15 +1,15 @@
-From: "Amanse" <Amanse@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] game-rs: init at 0.1.3
-Date: Sun, 24 Sep 2023 15:43:03 +0000
-Message-ID: <218590.c1732600366@nixpkgs.nixlore.dev>
-In-Reply-To: <218590@nixpkgs.nixlore.dev>
-References: <218590@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_keybase:_6.0.2_=E2=86=92_6.0.4?=
+Date: Mon, 25 Sep 2023 03:15:42 +0000
+Message-ID: <219045.closed.1695611742@nixpkgs.nixlore.dev>
+In-Reply-To: <219045@nixpkgs.nixlore.dev>
+References: <219045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218590#issuecomment-1732600366
-X-GitHub-Login: Amanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219045
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-does wozeparrot need to approve too? or it's just waiting time?
+Closed.
