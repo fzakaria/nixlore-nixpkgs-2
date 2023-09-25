@@ -1,55 +1,36 @@
-From: "Trundle" <Trundle@users.noreply.github.com>
+From: =?utf-8?q?Andreas_St=C3=BChrk?= <andy@hammerhartes.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulumiPackages.pulumi-random: 4.8.2 -> 4.14.0
-Date: Mon, 25 Sep 2023 21:24:40 +0000
-Message-ID: <257340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulumiPackages.pulumi-random: 4.8.2 -> 4.14.0
+Date: Mon, 25 Sep 2023 21:24:41 +0000
+Message-ID: <257340.patch.57393ed5dbde@nixpkgs.nixlore.dev>
+In-Reply-To: <257340@nixpkgs.nixlore.dev>
+References: <257340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257340/commits/57393ed5dbde3ba39aee149bcaac4eb8ab6f13ef
 X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-New upstream releases:
-
-* [v4.14.0](https://github.com/pulumi/pulumi-random/releases/tag/v4.14.0)
-* [v4.13.4](https://github.com/pulumi/pulumi-random/releases/tag/v4.13.4)
-* [v4.13.3](https://github.com/pulumi/pulumi-random/releases/tag/v4.13.3)
-* [v4.13.2](https://github.com/pulumi/pulumi-random/releases/tag/v4.13.2)
-* [v4.13.1](https://github.com/pulumi/pulumi-random/releases/tag/v4.13.1)
-* [v4.13.0](https://github.com/pulumi/pulumi-random/releases/tag/v4.13.0)
-* [v4.12.1](https://github.com/pulumi/pulumi-random/releases/tag/v4.12.1)
-* [v4.12.0](https://github.com/pulumi/pulumi-random/releases/tag/v4.12.0)
-* [v4.11.3](https://github.com/pulumi/pulumi-random/releases/tag/v4.11.3)
-* [v4.11.2](https://github.com/pulumi/pulumi-random/releases/tag/v4.11.2)
-* [v4.11.1](https://github.com/pulumi/pulumi-random/releases/tag/v4.11.1)
-* [v4.11.0](https://github.com/pulumi/pulumi-random/releases/tag/v4.11.0)
-* [v4.10.0](https://github.com/pulumi/pulumi-random/releases/tag/v4.10.0)
-* [v4.9.0](https://github.com/pulumi/pulumi-random/releases/tag/v4.9.0)
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257340
-base-commit: c7607475367cf6c92edab38f7ba39235ee8729c0
+ pkgs/tools/admin/pulumi-packages/pulumi-random.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/pulumi-packages/pulumi-random.nix b/pkgs/tools/admin/pulumi-packages/pulumi-random.nix
+index 4248ae73dda7..af704eac192d 100644
+--- a/pkgs/tools/admin/pulumi-packages/pulumi-random.nix
++++ b/pkgs/tools/admin/pulumi-packages/pulumi-random.nix
+@@ -4,10 +4,10 @@
+ mkPulumiPackage rec {
+   owner = "pulumi";
+   repo = "pulumi-random";
+-  version = "4.8.2";
++  version = "4.14.0";
+   rev = "v${version}";
+-  hash = "sha256-tFEtBgNpl8090RuVMEkyGmdfpZK8wvOD4iog1JRq+GY=";
+-  vendorHash = "sha256-H3mpKxb1lt+du3KterYPV6WWs1D0XXlmemMyMiZBnqs=";
++  hash = "sha256-1MR7zWNBDbAUoRed7IU80PQxeH18x95MKJKejW5m2Rs=";
++  vendorHash = "sha256-YDuF89F9+pxVq4TNe5l3JlbcqpnJwSTPAP4TwWTriWA=";
+   cmdGen = "pulumi-tfgen-random";
+   cmdRes = "pulumi-resource-random";
+   extraLdflags = [
