@@ -1,30 +1,39 @@
 From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] opentoonz: Fix after rpath change
-Date: Mon, 25 Sep 2023 21:40:47 +0000
-Message-ID: <257344.patch.23df0d63ee81@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] opentoonz: 1.5.0 -> 1.6.0
+Date: Mon, 25 Sep 2023 21:40:48 +0000
+Message-ID: <257344.patch.d3d67e08db33@nixpkgs.nixlore.dev>
 In-Reply-To: <257344@nixpkgs.nixlore.dev>
 References: <257344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257344/commits/23df0d63ee81c0e0f1710f67c994aa5ae85d9e6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257344/commits/d3d67e08db3385566b2f292da9dbe5b3e1828815
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/opentoonz/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/graphics/opentoonz/source.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/opentoonz/default.nix b/pkgs/applications/graphics/opentoonz/default.nix
-index 7fd9606f3abc..1214d868d5c8 100644
---- a/pkgs/applications/graphics/opentoonz/default.nix
-+++ b/pkgs/applications/graphics/opentoonz/default.nix
-@@ -36,6 +36,7 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/graphics/opentoonz/source.nix b/pkgs/applications/graphics/opentoonz/source.nix
+index 27a4b8c0b0d2..13aa93a7f2f3 100644
+--- a/pkgs/applications/graphics/opentoonz/source.nix
++++ b/pkgs/applications/graphics/opentoonz/source.nix
+@@ -3,7 +3,7 @@
  
-   cmakeDir = "../sources";
-   cmakeFlags = [
-+    "-DCMAKE_SKIP_BUILD_RPATH=ON"
-     "-DTIFF_INCLUDE_DIR=${libtiff.dev}/include"
-     "-DTIFF_LIBRARY=${libtiff.out}/lib/libtiff.so"
-   ];
+ { fetchFromGitHub, }: rec {
+   versions = {
+-    opentoonz = "1.5.0";
++    opentoonz = "1.6.0";
+     libtiff = "4.0.3";  # The version in thirdparty/tiff-*
+   };
+ 
+@@ -11,6 +11,6 @@
+     owner = "opentoonz";
+     repo = "opentoonz";
+     rev = "v${versions.opentoonz}";
+-    sha256 = "1rw30ksw3zjph1cwxkfvqj0330v8wd4333gn0fdf3cln1w0549lk";
++    hash = "sha256-8QZyIMYDqvhQUW5etSjugQRBWhsN3w/QUGC0RfnqYDc=";
+   };
+ }
