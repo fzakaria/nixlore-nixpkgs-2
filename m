@@ -1,59 +1,20 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openfec: 1.4.2 -> 1.4.2.9
-Date: Mon, 25 Sep 2023 10:40:05 +0000
-Message-ID: <257242.patch.998e697358b2@nixpkgs.nixlore.dev>
-In-Reply-To: <257242@nixpkgs.nixlore.dev>
-References: <257242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_testing: 6.6-rc2 -> 6.6-rc3
+Date: Mon, 25 Sep 2023 10:52:11 +0000
+Message-ID: <257205.c1733426625@nixpkgs.nixlore.dev>
+In-Reply-To: <257205@nixpkgs.nixlore.dev>
+References: <257205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257242/commits/998e697358b21e82d79950d7454a5e4d642a3833
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257205#issuecomment-1733426625
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While at it added trivial updater.
+Result of `nixpkgs-review pr 257205` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changes: https://github.com/roc-streaming/openfec/releases/tag/v1.4.2.9
----
- pkgs/development/libraries/openfec/default.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+  2 packages built:
 
-diff --git a/pkgs/development/libraries/openfec/default.nix b/pkgs/development/libraries/openfec/default.nix
-index a908b4980dad..dd6b0ce10c0b 100644
---- a/pkgs/development/libraries/openfec/default.nix
-+++ b/pkgs/development/libraries/openfec/default.nix
-@@ -1,12 +1,17 @@
--{ stdenv, lib, fetchzip, cmake }:
-+{ stdenv
-+, lib
-+, fetchzip
-+, cmake
-+, gitUpdater
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "openfec";
--  version = "1.4.2";
-+  version = "1.4.2.9";
- 
-   src = fetchzip {
--    url = "http://openfec.org/files/openfec_v1_4_2.tgz";
--    sha256 = "sha256:0c2lg8afr7lqpzrsi0g44a6h6s7nq4vz7yc9vm2k57ph2y6r86la";
-+    url = "https://github.com/roc-streaming/openfec/archive/refs/tags/v${version}.tar.gz";
-+    hash = "sha256-A/U9Nh8tspRoT3bYePJLUrNa9jxiL0r2Xaf64wWbmVA=";
-   };
- 
-   outputs = [ "out" "dev" ];
-@@ -33,6 +38,11 @@ stdenv.mkDerivation rec {
-       ln -s libopenfec${so} $out/lib/libopenfec${so}.1
-     '';
- 
-+  passthru.updateScript = gitUpdater {
-+    url = "https://github.com/roc-streaming/openfec.git";
-+    rev-prefix = "v";
-+  };
-+
-   meta = with lib; {
-     description = "Application-level Forward Erasure Correction codes";
-     homepage = "https://github.com/roc-streaming/openfec";
+- linux_testing
+- linux_testing.dev (linux_testing.dev.dev)
