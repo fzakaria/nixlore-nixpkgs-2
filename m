@@ -1,40 +1,33 @@
-From: "screendriver" <screendriver@users.noreply.github.com>
+From: "Christian Rackerseder" <github@echooff.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs_18: 18.17.1 -> 18.18.0
-Date: Mon, 25 Sep 2023 09:46:59 +0000
-Message-ID: <257236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs_18: 18.17.1 -> 18.18.0
+Date: Mon, 25 Sep 2023 09:47:00 +0000
+Message-ID: <257236.patch.ca855a12a656@nixpkgs.nixlore.dev>
+In-Reply-To: <257236@nixpkgs.nixlore.dev>
+References: <257236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257236/commits/ca855a12a656a61c6def86530fd2bce815c64cd6
 X-GitHub-Login: screendriver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://nodejs.org/en/blog/release/v18.18.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257236
-base-commit: f4822bb295ea194a1278af287771c615636cbcbf
+ pkgs/development/web/nodejs/v18.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
+index 0eb1ab4ce3f6..b14643ddba50 100644
+--- a/pkgs/development/web/nodejs/v18.nix
++++ b/pkgs/development/web/nodejs/v18.nix
+@@ -8,8 +8,8 @@ let
+ in
+ buildNodejs {
+   inherit enableNpm;
+-  version = "18.17.1";
+-  sha256 = "sha256-8hXPA9DwDwesC2dMaBn4BMFULhbxUtoEmAAirsz15lo=";
++  version = "18.18.0";
++  sha256 = "sha256-5NTbrDY02Z+JLwDbR9p4+YSTwzlYLoqV+y3Vn1z+D5A=";
+   patches = [
+     ./disable-darwin-v8-system-instrumentation.patch
+     ./bypass-darwin-xcrun-node16.patch
