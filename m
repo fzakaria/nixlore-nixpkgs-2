@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powershell: 7.3.4 -> 7.3.7, takeover
-Date: Mon, 25 Sep 2023 21:08:44 +0000
-Message-ID: <257142.merged.1695676124@nixpkgs.nixlore.dev>
-In-Reply-To: <257142@nixpkgs.nixlore.dev>
-References: <257142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netbox: deduplicate drf-nested-routers django4 patches
+Date: Mon, 25 Sep 2023 21:09:10 +0000
+Message-ID: <257315.c1734466231@nixpkgs.nixlore.dev>
+In-Reply-To: <257315@nixpkgs.nixlore.dev>
+References: <257315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257142
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257315#issuecomment-1734466231
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f451cd3b5dac4597f25daf0dd70beb2edb93d037.
+> Would you prefer I just leave the let-in with `let py = python3; in ...` ?
+
+I am completely fine with the change, just in another commit to make the git log / blame clearer
