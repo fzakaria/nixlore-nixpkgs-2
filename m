@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildBunModules: init
-Date: Mon, 18 Sep 2023 13:39:05 +0000
-Message-ID: <221981.closed.1695044345@nixpkgs.nixlore.dev>
-In-Reply-To: <221981@nixpkgs.nixlore.dev>
-References: <221981@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_ejabberd_21.04_=E2=86=92_23.01?=
+Date: Mon, 25 Sep 2023 08:11:57 +0000
+Message-ID: <222049.c1733140561@nixpkgs.nixlore.dev>
+In-Reply-To: <222049@nixpkgs.nixlore.dev>
+References: <222049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221981
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222049#issuecomment-1733140561
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed by #225330
