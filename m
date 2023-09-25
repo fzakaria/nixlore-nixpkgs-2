@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongosh: 1.10.6 -> 2.0.1
-Date: Mon, 25 Sep 2023 06:33:32 +0000
-Message-ID: <256997.r1641407835@nixpkgs.nixlore.dev>
-In-Reply-To: <256997@nixpkgs.nixlore.dev>
-References: <256997@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: wine
+Date: Mon, 25 Sep 2023 06:34:49 +0000
+Message-ID: <257031.c1733006150@nixpkgs.nixlore.dev>
+In-Reply-To: <257031@nixpkgs.nixlore.dev>
+References: <257031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256997#pullrequestreview-1641407835
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257031#issuecomment-1733006150
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please use `buildNpmPackage`. See https://github.com/NixOS/nixpkgs/pull/251377#issuecomment-1704468830.
+@jacekpoz my build works, you're gonna need to provide more info about how you attempted to build it, if you're passing a custom `supportFlags` you need to add `x11Support` parameter now.
