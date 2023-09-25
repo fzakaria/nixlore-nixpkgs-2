@@ -1,25 +1,17 @@
-From: "richardpickett" <richardpickett@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mlt glaxnimate missing from Kdenlive
-Date: Thu, 21 Sep 2023 03:28:13 +0000
-Message-ID: <209923.c1728711461@nixpkgs.nixlore.dev>
-In-Reply-To: <209923@nixpkgs.nixlore.dev>
-References: <209923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd/initrd: follow init param symlinks
+Date: Mon, 25 Sep 2023 04:11:30 +0000
+Message-ID: <209964.c1732876631@nixpkgs.nixlore.dev>
+In-Reply-To: <209964@nixpkgs.nixlore.dev>
+References: <209964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209923#issuecomment-1728711461
-X-GitHub-Login: richardpickett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209964#issuecomment-1732876631
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lcuevastodoit said:
-> You can install glaxnimate via snap using snap at the same time
-> `snap install glaxnimate`
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Negative ghostrider.
-
-Ubuntu 22.04
-snap installed kdenlive (23.04.3)
-
-When it starts up, it throws the same "missing glaxnimate" as the OP (only mine is in English).
-Aborted, snap installed glaxnimate, same error.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2683
