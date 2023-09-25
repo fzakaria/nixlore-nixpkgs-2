@@ -1,100 +1,38 @@
-From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost-desktop: 5.3.1 -> 5.5.0
-Date: Mon, 25 Sep 2023 00:28:12 +0000
-Message-ID: <257162.patch.085a4e33fb34@nixpkgs.nixlore.dev>
-In-Reply-To: <257162@nixpkgs.nixlore.dev>
-References: <257162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rectangle-pro: 3.0.9 -> 3.0.11
+Date: Mon, 25 Sep 2023 00:28:53 +0000
+Message-ID: <257163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257162/commits/085a4e33fb3475825cb66575af4a3451c2e020a9
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257163
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../mattermost-desktop/default.nix            | 33 ++++++++-----------
- 1 file changed, 14 insertions(+), 19 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-index 263610b65cb2..9ea8397e2446 100644
---- a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-@@ -2,29 +2,30 @@
- , stdenv
- , fetchurl
- , atomEnv
-+, electron_26
- , systemd
- , pulseaudio
- , libxshmfence
- , libnotify
- , libappindicator-gtk3
--, wrapGAppsHook
-+, makeWrapper
- , autoPatchelfHook
- }:
- 
- let
- 
-   pname = "mattermost-desktop";
--  version = "5.3.1";
-+  version = "5.5.0";
- 
-   srcs = {
-     "x86_64-linux" = {
-       url = "https://releases.mattermost.com/desktop/${version}/${pname}-${version}-linux-x64.tar.gz";
--      hash = "sha256-rw+SYCFmN2W4t5iIWEpV9VHxcvwTLOckMV58WRa5dZE=";
-+      hash = "sha256-htjKGO16Qs1RVE4U47DdN8bNpUH4JD/LkMOeoIRmLPI=";
-     };
- 
-     "aarch64-linux" = {
-       url = "https://releases.mattermost.com/desktop/${version}/${pname}-${version}-linux-arm64.tar.gz";
--      hash = "sha256-FEIldkb3FbUfVAYRkjs7oPRJDHdsIGDW5iaC2Qz1dpc=";
-+      hash = "sha256-LQhMSIrWDZTXBnJfLKph5e6txHGvQSqEu+P1j1zOiTg=";
-     };
-   };
- 
-@@ -37,11 +38,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl (srcs."${system}" or (throw "Unsupported system ${system}"));
- 
--  dontBuild = true;
--  dontConfigure = true;
--  dontStrip = true;
--
--  nativeBuildInputs = [ wrapGAppsHook autoPatchelfHook ];
-+  nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
- 
-   buildInputs = atomEnv.packages ++ [
-     libxshmfence
-@@ -63,21 +60,19 @@ stdenv.mkDerivation {
-     find . -type f \( -name '*.so.*' -o -name '*.s[oh]' \) -print0 | xargs -0 chmod +x
-     chmod +x mattermost-desktop chrome-sandbox
- 
--    mkdir -p $out/share/mattermost-desktop
--    cp -R . $out/share/mattermost-desktop
--
--    mkdir -p "$out/bin"
--    ln -s $out/share/mattermost-desktop/mattermost-desktop $out/bin/mattermost-desktop
-+    mkdir -p $out/bin $out/share/applications $out/share/${pname}/
-+    cp -r app_icon.png create_desktop_file.sh locales/ resources/* $out/share/${pname}/
- 
--    patchShebangs $out/share/mattermost-desktop/create_desktop_file.sh
--    $out/share/mattermost-desktop/create_desktop_file.sh
--    rm $out/share/mattermost-desktop/create_desktop_file.sh
--    mkdir -p $out/share/applications
--    chmod -x Mattermost.desktop
-+    patchShebangs $out/share/${pname}/create_desktop_file.sh
-+    $out/share/${pname}/create_desktop_file.sh
-+    rm $out/share/${pname}/create_desktop_file.sh
-     mv Mattermost.desktop $out/share/applications/Mattermost.desktop
-     substituteInPlace $out/share/applications/Mattermost.desktop \
-       --replace /share/mattermost-desktop/mattermost-desktop /bin/mattermost-desktop
- 
-+    makeWrapper ${electron_26}/bin/electron $out/bin/${pname} \
-+      --add-flags $out/share/${pname}/app.asar
-+
-     runHook postInstall
-   '';
- 
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257163
+base-commit: 7a862f0a660d5bd850457a0ad7772e1672109ccd
