@@ -1,40 +1,93 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cosmo: init at 0.18.4
-Date: Mon, 25 Sep 2023 11:20:55 +0000
-Message-ID: <257247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cosmo: init at 0.18.4
+Date: Mon, 25 Sep 2023 11:20:56 +0000
+Message-ID: <257247.patch.fe25f0bf9120@nixpkgs.nixlore.dev>
+In-Reply-To: <257247@nixpkgs.nixlore.dev>
+References: <257247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257247/commits/fe25f0bf9120e6564fd99f64bb7aa0a0243b1e53
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add `cosmo`, the CLI for https://cosmonic.com/, which is based on open-source https://github.com/wasmCloud/wasmcloud CNCF sandbox project
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Roman Volosatovs <rvolosatovs@riseup.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257247
-base-commit: 9e02b14578b44371dc8092b4d05ffc9ccfefcf0b
+ pkgs/development/tools/cosmo/default.nix | 53 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/tools/cosmo/default.nix
+
+diff --git a/pkgs/development/tools/cosmo/default.nix b/pkgs/development/tools/cosmo/default.nix
+new file mode 100644
+index 000000000000..308893542d59
+--- /dev/null
++++ b/pkgs/development/tools/cosmo/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++}: let
++  system = stdenvNoCC.hostPlatform.system;
++  version = "0.18.4";
++
++  hash =
++    {
++      aarch64-darwin = "sha256-Nk/mhtgdOISc9JbnZAEQ/g6ubie+SnRM729zpG6/lo4=";
++      aarch64-linux = "sha256-lPXbbF/Zr1+XRB04KxnVt7DxpJCN5xCinTxPDDg4h2Y=";
++      x86_64-darwin = "sha256-tCjhQXsfyePHHeTz3zoz+dp9MPGo7ST1bGQjaM1OBgk=";
++      x86_64-linux = "sha256-bwvOJAr0KoAI808OaGZB5uhG1J0dzrodr3ZXK5/9S7Q=";
++      x86_64-windows = "sha256-3W/QzY7jcVxGkHsEsfNyhvDzca2TC/sTxN5/AOFZz/g=";
++    }
++    .${system}
++    or (throw "Unsupported system: ${system}");
++in
++  stdenvNoCC.mkDerivation rec {
++    inherit
++      version
++      ;
++    pname = "cosmo";
++
++    preferLocalBuild = true;
++    dontUnpack = true;
++
++    src = fetchurl {
++      inherit
++        hash
++        ;
++      url = "https://cosmonic.sh/cosmo-${system}-${version}";
++    };
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out/bin
++      cp $src $out/bin/cosmo
++      chmod +x $out/bin/cosmo
++
++      runHook postInstall
++    '';
++
++    meta = with lib; {
++      description = "Leverage the power and flexibility of WebAssembly. Take your ideas from concept to deployed anywhere, at scale, in minutes.";
++      homepage = "https://cosmonic.com/";
++      license = licenses.unfree;
++      maintainers = with maintainers; [rvolosatovs];
++      platforms = with platforms; linux ++ darwin ++ windows;
++    };
++  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8388ef624c6b..3615eee69748 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20890,6 +20890,8 @@ with pkgs;
+ 
+   cog = callPackage ../development/web/cog { };
+ 
++  cosmo = callPackage ../development/tools/cosmo { };
++
+   inherit (cosmopolitan) cosmocc;
+ 
+   python-cosmopolitan = callPackage ../development/interpreters/python-cosmopolitan { };
