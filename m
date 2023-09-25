@@ -1,22 +1,23 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "thenbe" <thenbe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: improve build phases output
-Date: Mon, 25 Sep 2023 19:47:14 +0000
-Message-ID: <257229.rc1336321699@nixpkgs.nixlore.dev>
-In-Reply-To: <257229.rc1336311581@nixpkgs.nixlore.dev>
-References: <257229@nixpkgs.nixlore.dev> <257229.rc1336311581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glow: install shell completions
+Date: Mon, 25 Sep 2023 19:49:18 +0000
+Message-ID: <257282.rc1336323437@nixpkgs.nixlore.dev>
+In-Reply-To: <257282.rc1336268248@nixpkgs.nixlore.dev>
+References: <257282@nixpkgs.nixlore.dev> <257282.rc1336268248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257229#discussion_r1336321699
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257282#discussion_r1336323437
+X-GitHub-Login: thenbe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -1527,6 +1517,7 @@ showPhaseFooter() {
->      local startTime="$2"
->      local endTime="$3"
->      local delta=$(( endTime - startTime ))
-> +    echo "finished phase: $phase"
+> diff --git a/pkgs/applications/editors/glow/default.nix b/pkgs/applications/editors/glow/default.nix
+> @@ -19,6 +20,14 @@ buildGoModule rec {
+>  
+>    ldflags = [ "-s" "-w" "-X=main.Version=${version}" ];
+>  
+> +  nativeBuildInputs = [ installShellFiles ];
+> +  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
 
-@Artturin , thank you for review. I am not sure if I understand your suggestion. Do you want to always print `$phase completed in` message ? If that's true, then we need to remove line saying `(( delta < 30 )) && return` which prevents to print it if delta is less than 30.
+This bit was added when I accepted @wegank's suggestion [here](https://github.com/NixOS/nixpkgs/pull/257282#discussion_r1336099050). I should've added the `stdenv` import as well.
