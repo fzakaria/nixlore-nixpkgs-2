@@ -1,19 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "dongcarl" <dongcarl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pypy{27,39}: 7.3.11 -> 7.3.12; pypy310: init at 7.3.12
-Date: Mon, 25 Sep 2023 13:40:25 +0000
-Message-ID: <257245.c1733735791@nixpkgs.nixlore.dev>
-In-Reply-To: <257245@nixpkgs.nixlore.dev>
-References: <257245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nginx: Allow empty port for listen directive (for unix socket)
+Date: Mon, 25 Sep 2023 13:40:29 +0000
+Message-ID: <257262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257245#issuecomment-1733735791
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257262
+X-GitHub-Login: dongcarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > For reviewers: `pypy27.passthru.tests` is expected to fail since it tries to import a few modules (like `requests`) that doesn't work in Python 2.7 anymore.
-> 
-> It's possible to update this test in the future?
+When listening on unix sockets, it doesn't make sense to specify a port for nginx's listen directive.
 
-I think it is probably better to disable it.
+Since nginx defaults to port 80 when the port isn't specified (but the address is), we can change the default for the option to null as well without changing any behaviour.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257262
+base-commit: 354d127959044be2ee5bcaf6ed86969a301322aa
