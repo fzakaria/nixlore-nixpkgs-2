@@ -1,17 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_44_=E2=86=92_45?=
-Date: Mon, 25 Sep 2023 21:57:28 +0000
-Message-ID: <247766.c1734520569@nixpkgs.nixlore.dev>
-In-Reply-To: <247766@nixpkgs.nixlore.dev>
-References: <247766@nixpkgs.nixlore.dev>
+Date: Mon, 25 Sep 2023 22:12:33 +0000
+Message-ID: <247766.rc1336434854@nixpkgs.nixlore.dev>
+In-Reply-To: <247766.rc1336402049@nixpkgs.nixlore.dev>
+References: <247766@nixpkgs.nixlore.dev> <247766.rc1336402049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766#issuecomment-1734520569
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766#discussion_r1336434854
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The story about this patch makes people wonder why it isn't upstreamed already when 2 big long-term stable distros are already maintaining it and shipping it to so many people.
+> diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
+> @@ -1,171 +1,121 @@
+> [...]
+> +    (lib.mesonEnable "xcb" xcbSupport)
+> +  ] ++ (
+> +    # The meson-cc-tests/ipc_rmid_deferred_release.c test program
+> +    # won't do its job when cross compiling.
+> +    let
+> +      crossFile = writeText "cross-file.conf" ''
+> +        [properties]
+> +        ipc_rmid_deferred_release = 'false'
 
-It is still a work in progress. Debian and Ubuntu ship the patch because Daniel (the Canonical developer who is working on the triple buffering support) is also maintaining the patches in those distros.
+I made the same mistake — my Cairo PR also has the expected values for FreeBSD and NetBSD: https://github.com/NixOS/nixpkgs/pull/257301
