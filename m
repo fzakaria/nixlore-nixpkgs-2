@@ -1,131 +1,199 @@
 From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] nixos/top-level: wire up cutoffPackages for replaceDependencies
-Date: Mon, 25 Sep 2023 09:20:13 +0000
-Message-ID: <257234.patch.2ab2aedc8b2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] replaceDependencies: add tests
+Date: Mon, 25 Sep 2023 09:20:14 +0000
+Message-ID: <257234.patch.9846cc679a34@nixpkgs.nixlore.dev>
 In-Reply-To: <257234@nixpkgs.nixlore.dev>
 References: <257234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257234/commits/2ab2aedc8b2e5bad7e15def269ab681208a210e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257234/commits/9846cc679a34bae8b77de5ba6ed2426bcc411c24
 X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move replaceRuntimeDependencies to the replaceDependencies namespace,
-where the structure is more consistent with the replaceDependencies
-function. This makes space for wiring up cutoffPackages as an option
-too.
-
-By default, the system's initrd is excluded. The replacement process does not
-work properly anyway due to the structure of the initrd (the files being copied
-into it, and it being compressed). In the worst case (which has been observed
-to actually occur in practice), a store path makes it into the incompressible
-parts of the archive, checksums are broken, and the system won't boot.
+The tests cannot be directly built by Hydra, because replaceDependencies relies
+on IFD. Instead, they are put inside a NixOS test where they are built on the
+guest.
 ---
- nixos/modules/system/activation/top-level.nix | 71 ++++++++++++-------
- 1 file changed, 44 insertions(+), 27 deletions(-)
+ nixos/tests/all-tests.nix                    |   1 +
+ nixos/tests/replace-dependencies/default.nix |  18 +++
+ nixos/tests/replace-dependencies/guest.nix   | 132 +++++++++++++++++++
+ 3 files changed, 151 insertions(+)
+ create mode 100644 nixos/tests/replace-dependencies/default.nix
+ create mode 100644 nixos/tests/replace-dependencies/guest.nix
 
-diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index 95c4782ebd9e..1fdf4c3883da 100644
---- a/nixos/modules/system/activation/top-level.nix
-+++ b/nixos/modules/system/activation/top-level.nix
-@@ -68,7 +68,7 @@ let
-     else showWarnings config.warnings baseSystem;
- 
-   # Replace runtime dependencies
--  system = let replacements = config.system.replaceRuntimeDependencies; in
-+  system = let inherit (config.system.replaceDependencies) replacements cutoffPackages; in
-     if replacements == [] then
-       # Avoid IFD if possible, by sidestepping replaceDependencies if no replacements are specified.
-       baseSystemAssertWarn
-@@ -77,7 +77,7 @@ let
-         nix = config.nix.package;
-       }) {
-         drv = baseSystemAssertWarn;
--        inherit replacements;
-+        inherit replacements cutoffPackages;
-       };
- 
-   systemWithBuildDeps = system.overrideAttrs (o: {
-@@ -95,6 +95,7 @@ in
-     (mkRemovedOptionModule [ "nesting" "clone" ] "Use `specialisation.«name» = { inheritParentConfig = true; configuration = { ... }; }` instead.")
-     (mkRemovedOptionModule [ "nesting" "children" ] "Use `specialisation.«name».configuration = { ... }` instead.")
-     (mkRenamedOptionModule [ "system" "forbiddenDependenciesRegex" ] [ "system" "forbiddenDependenciesRegexes" ])
-+    (mkRenamedOptionModule [ "system" "replaceRuntimeDependencies" ] [ "system" "replaceDependencies" "replacements" ])
-   ];
- 
-   options = {
-@@ -213,31 +214,47 @@ in
-       '';
-     };
- 
--    system.replaceRuntimeDependencies = mkOption {
--      default = [];
--      example = lib.literalExpression "[ ({ original = pkgs.openssl; replacement = pkgs.callPackage /path/to/openssl { }; }) ]";
--      type = types.listOf (types.submodule (
--        { ... }: {
--          options.original = mkOption {
--            type = types.package;
--            description = "The original package to override.";
--          };
--
--          options.replacement = mkOption {
--            type = types.package;
--            description = "The replacement package.";
--          };
--        })
--      );
--      apply = map ({ original, replacement, ... }: {
--        oldDependency = original;
--        newDependency = replacement;
--      });
--      description = ''
--        List of packages to override without doing a full rebuild.
--        The original derivation and replacement derivation must have the same
--        name length, and ideally should have close-to-identical directory layout.
--      '';
-+    system.replaceDependencies = {
-+      replacements = mkOption {
-+        default = [];
-+        example = lib.literalExpression "[ ({ oldDependency = pkgs.openssl; newDependency = pkgs.callPackage /path/to/openssl { }; }) ]";
-+        type = types.listOf (types.submodule (
-+          { ... }: {
-+            imports = [
-+              (mkRenamedOptionModule [ "original" ] [ "oldDependency" ])
-+              (mkRenamedOptionModule [ "replacement" ] [ "newDependency" ])
-+            ];
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index bcbc43916810..d47ba85cf042 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -854,6 +854,7 @@ in {
+   redlib = handleTest ./redlib.nix {};
+   redmine = handleTest ./redmine.nix {};
+   renovate = handleTest ./renovate.nix {};
++  replace-dependencies = handleTest ./replace-dependencies {};
+   restartByActivationScript = handleTest ./restart-by-activation-script.nix {};
+   restic-rest-server = handleTest ./restic-rest-server.nix {};
+   restic = handleTest ./restic.nix {};
+diff --git a/nixos/tests/replace-dependencies/default.nix b/nixos/tests/replace-dependencies/default.nix
+new file mode 100644
+index 000000000000..822b0fbecade
+--- /dev/null
++++ b/nixos/tests/replace-dependencies/default.nix
+@@ -0,0 +1,18 @@
++import ../make-test-python.nix (
++  { pkgs, ... }:
++  {
++    name = "replace-dependencies";
++    meta.maintainers = with pkgs.lib.maintainers; [ alois31 ];
 +
-+            options.oldDependency = mkOption {
-+              type = types.package;
-+              description = "The original package to override.";
-+            };
-+
-+            options.newDependency = mkOption {
-+              type = types.package;
-+              description = "The replacement package.";
-+            };
-+          })
-+        );
-+        apply = map ({ oldDependency, newDependency, ... }: {
-+          inherit oldDependency newDependency;
-+        });
-+        description = ''
-+          List of packages to override without doing a full rebuild.
-+          The original derivation and replacement derivation must have the same
-+          name length, and ideally should have close-to-identical directory layout.
-+        '';
++    nodes.machine =
++      { ... }:
++      {
++        system.extraDependencies = [ pkgs.stdenvNoCC ];
 +      };
 +
-+      cutoffPackages = mkOption {
-+        default = [ config.system.build.initialRamdisk ];
-+        defaultText = literalExpression "[ config.system.build.initialRamdisk ]";
-+        type = types.listOf types.package;
-+        description = ''
-+          Packages to which no replacements should be applied.
-+          The initrd is matched by default, because its structure renders the replacement process ineffective and prone to breakage.
-+        '';
-+      };
-     };
- 
-     system.name = mkOption {
++    testScript = ''
++      start_all()
++      machine.succeed("nix-build --option substitute false ${pkgs.path}/nixos/tests/replace-dependencies/guest.nix")
++    '';
++  }
++)
+diff --git a/nixos/tests/replace-dependencies/guest.nix b/nixos/tests/replace-dependencies/guest.nix
+new file mode 100644
+index 000000000000..32376e0a5636
+--- /dev/null
++++ b/nixos/tests/replace-dependencies/guest.nix
+@@ -0,0 +1,132 @@
++# This needs to be run in a NixOS test, because Hydra cannot do IFD.
++let
++  pkgs = import ../../.. { };
++  inherit (pkgs)
++    runCommand
++    writeShellScriptBin
++    replaceDependency
++    replaceDependencies
++    ;
++  inherit (pkgs.lib) escapeShellArg;
++  mkCheckOutput =
++    name: test: output:
++    runCommand name { } ''
++      actualOutput="$(${escapeShellArg "${test}/bin/test"})"
++      if [ "$(${escapeShellArg "${test}/bin/test"})" != ${escapeShellArg output} ]; then
++        echo >&2 "mismatched output: expected \""${escapeShellArg output}"\", got \"$actualOutput\""
++        exit 1
++      fi
++      touch "$out"
++    '';
++  oldDependency = writeShellScriptBin "dependency" ''
++    echo "got old dependency"
++  '';
++  newDependency = writeShellScriptBin "dependency" ''
++    echo "got new dependency"
++  '';
++  basic = writeShellScriptBin "test" ''
++    ${oldDependency}/bin/dependency
++  '';
++  transitive = writeShellScriptBin "test" ''
++    ${basic}/bin/test
++  '';
++  weirdDependency = writeShellScriptBin "dependency" ''
++    echo "got weird dependency"
++    ${basic}/bin/test
++  '';
++  oldDependency1 = writeShellScriptBin "dependency1" ''
++    echo "got old dependency 1"
++  '';
++  newDependency1 = writeShellScriptBin "dependency1" ''
++    echo "got new dependency 1"
++  '';
++  oldDependency2 = writeShellScriptBin "dependency2" ''
++    ${oldDependency1}/bin/dependency1
++      echo "got old dependency 2"
++  '';
++  newDependency2 = writeShellScriptBin "dependency2" ''
++    ${oldDependency1}/bin/dependency1
++      echo "got new dependency 2"
++  '';
++  deep = writeShellScriptBin "test" ''
++    ${oldDependency2}/bin/dependency2
++  '';
++in
++{
++  replacedependency-basic = mkCheckOutput "replacedependency-basic" (replaceDependency {
++    drv = basic;
++    inherit oldDependency newDependency;
++  }) "got new dependency";
++
++  replacedependency-transitive = mkCheckOutput "replacedependency-transitive" (replaceDependency {
++    drv = transitive;
++    inherit oldDependency newDependency;
++  }) "got new dependency";
++
++  replacedependency-weird =
++    mkCheckOutput "replacedependency-weird"
++      (replaceDependency {
++        drv = basic;
++        inherit oldDependency;
++        newDependency = weirdDependency;
++      })
++      ''
++        got weird dependency
++        got old dependency'';
++
++  replacedependencies-precedence = mkCheckOutput "replacedependencies-precedence" (replaceDependencies
++    {
++      drv = basic;
++      replacements = [ { inherit oldDependency newDependency; } ];
++      cutoffPackages = [ oldDependency ];
++    }
++  ) "got new dependency";
++
++  replacedependencies-self = mkCheckOutput "replacedependencies-self" (replaceDependencies {
++    drv = basic;
++    replacements = [
++      {
++        inherit oldDependency;
++        newDependency = oldDependency;
++      }
++    ];
++  }) "got old dependency";
++
++  replacedependencies-deep-order1 =
++    mkCheckOutput "replacedependencies-deep-order1"
++      (replaceDependencies {
++        drv = deep;
++        replacements = [
++          {
++            oldDependency = oldDependency1;
++            newDependency = newDependency1;
++          }
++          {
++            oldDependency = oldDependency2;
++            newDependency = newDependency2;
++          }
++        ];
++      })
++      ''
++        got new dependency 1
++        got new dependency 2'';
++
++  replacedependencies-deep-order2 =
++    mkCheckOutput "replacedependencies-deep-order2"
++      (replaceDependencies {
++        drv = deep;
++        replacements = [
++          {
++            oldDependency = oldDependency2;
++            newDependency = newDependency2;
++          }
++          {
++            oldDependency = oldDependency1;
++            newDependency = newDependency1;
++          }
++        ];
++      })
++      ''
++        got new dependency 1
++        got new dependency 2'';
++}
