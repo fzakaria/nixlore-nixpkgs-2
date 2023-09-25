@@ -1,12 +1,12 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] pypy27: 7.3.11 -> 7.3.12
-Date: Mon, 25 Sep 2023 11:09:04 +0000
-Message-ID: <257245.patch.e0874acbdd22@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] pypy39: 3.7.11 -> 3.7.12
+Date: Mon, 25 Sep 2023 11:09:05 +0000
+Message-ID: <257245.patch.2b0c3f0001b0@nixpkgs.nixlore.dev>
 In-Reply-To: <257245@nixpkgs.nixlore.dev>
 References: <257245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257245/commits/e0874acbdd225736634dd352e9939da093dfaa4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257245/commits/2b0c3f0001b0c8ac7932d5cb780b842c35e7e75c
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,10 +17,10 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 60e41445233c..560c222d39bb 100644
+index 560c222d39bb..31e916b6e8ff 100644
 --- a/pkgs/development/interpreters/python/default.nix
 +++ b/pkgs/development/interpreters/python/default.nix
-@@ -138,10 +138,10 @@ in {
+@@ -155,10 +155,10 @@ in {
      sourceVersion = {
        major = "7";
        minor = "3";
@@ -28,8 +28,8 @@ index 60e41445233c..560c222d39bb 100644
 +      patch = "12";
      };
  
--    hash = "sha256-ERevtmgx2k6m852NIIR4enRon9AineC+MB+e2bJVCTw=";
-+    hash = "sha256-3WHYjaJ0ws4s7HdmfUo9+aZSvMUOJvkJkdTdCvZrzPQ=";
-     pythonVersion = "2.7";
+-    hash = "sha256-sPMWb7Klqt/VzrnbXN1feSmg7MygK0omwNrgSS98qOo=";
++    hash = "sha256-56IEbH5sJfw4aru1Ey6Sp8wkkeOTVpmpRstdy7NCwqo=";
+     pythonVersion = "3.9";
      db = db.override { dbmSupport = !stdenv.isDarwin; };
-     python = __splicedPackages.pythonInterpreters.pypy27_prebuilt;
+     python = __splicedPackages.pypy27;
