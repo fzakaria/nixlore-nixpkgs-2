@@ -1,15 +1,17 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_embedding: init at 0.3.1
-Date: Mon, 25 Sep 2023 00:32:20 +0000
-Message-ID: <243216.closed.1695601940@nixpkgs.nixlore.dev>
-In-Reply-To: <243216@nixpkgs.nixlore.dev>
-References: <243216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] isabelle: 2022 -> 2023
+Date: Mon, 25 Sep 2023 08:57:07 +0000
+Message-ID: <243497.c1733211136@nixpkgs.nixlore.dev>
+In-Reply-To: <243497@nixpkgs.nixlore.dev>
+References: <243497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243216
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243497#issuecomment-1733211136
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2684
