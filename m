@@ -1,199 +1,150 @@
 From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] replaceDependencies: add tests
-Date: Mon, 25 Sep 2023 09:20:14 +0000
-Message-ID: <257234.patch.9846cc679a34@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] replaceDirectDependencies: split off from replaceDependencies
+Date: Mon, 25 Sep 2023 09:20:15 +0000
+Message-ID: <257234.patch.ef100396b24c@nixpkgs.nixlore.dev>
 In-Reply-To: <257234@nixpkgs.nixlore.dev>
 References: <257234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257234/commits/9846cc679a34bae8b77de5ba6ed2426bcc411c24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257234/commits/ef100396b24c406db0f23833550bb6aedbaa2724
 X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests cannot be directly built by Hydra, because replaceDependencies relies
-on IFD. Instead, they are put inside a NixOS test where they are built on the
-guest.
+This allows both swapping out and reusing the rewrite machinery.
 ---
- nixos/tests/all-tests.nix                    |   1 +
- nixos/tests/replace-dependencies/default.nix |  18 +++
- nixos/tests/replace-dependencies/guest.nix   | 132 +++++++++++++++++++
- 3 files changed, 151 insertions(+)
- create mode 100644 nixos/tests/replace-dependencies/default.nix
- create mode 100644 nixos/tests/replace-dependencies/guest.nix
+ nixos/modules/system/activation/top-level.nix |  4 ++-
+ pkgs/build-support/replace-dependencies.nix   | 31 ++++++-------------
+ .../replace-direct-dependencies.nix           | 25 +++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 4 files changed, 40 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/build-support/replace-direct-dependencies.nix
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index bcbc43916810..d47ba85cf042 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -854,6 +854,7 @@ in {
-   redlib = handleTest ./redlib.nix {};
-   redmine = handleTest ./redmine.nix {};
-   renovate = handleTest ./renovate.nix {};
-+  replace-dependencies = handleTest ./replace-dependencies {};
-   restartByActivationScript = handleTest ./restart-by-activation-script.nix {};
-   restic-rest-server = handleTest ./restic-rest-server.nix {};
-   restic = handleTest ./restic.nix {};
-diff --git a/nixos/tests/replace-dependencies/default.nix b/nixos/tests/replace-dependencies/default.nix
-new file mode 100644
-index 000000000000..822b0fbecade
---- /dev/null
-+++ b/nixos/tests/replace-dependencies/default.nix
-@@ -0,0 +1,18 @@
-+import ../make-test-python.nix (
-+  { pkgs, ... }:
-+  {
-+    name = "replace-dependencies";
-+    meta.maintainers = with pkgs.lib.maintainers; [ alois31 ];
-+
-+    nodes.machine =
-+      { ... }:
-+      {
-+        system.extraDependencies = [ pkgs.stdenvNoCC ];
-+      };
-+
-+    testScript = ''
-+      start_all()
-+      machine.succeed("nix-build --option substitute false ${pkgs.path}/nixos/tests/replace-dependencies/guest.nix")
-+    '';
-+  }
-+)
-diff --git a/nixos/tests/replace-dependencies/guest.nix b/nixos/tests/replace-dependencies/guest.nix
-new file mode 100644
-index 000000000000..32376e0a5636
---- /dev/null
-+++ b/nixos/tests/replace-dependencies/guest.nix
-@@ -0,0 +1,132 @@
-+# This needs to be run in a NixOS test, because Hydra cannot do IFD.
-+let
-+  pkgs = import ../../.. { };
-+  inherit (pkgs)
-+    runCommand
-+    writeShellScriptBin
-+    replaceDependency
-+    replaceDependencies
-+    ;
-+  inherit (pkgs.lib) escapeShellArg;
-+  mkCheckOutput =
-+    name: test: output:
-+    runCommand name { } ''
-+      actualOutput="$(${escapeShellArg "${test}/bin/test"})"
-+      if [ "$(${escapeShellArg "${test}/bin/test"})" != ${escapeShellArg output} ]; then
-+        echo >&2 "mismatched output: expected \""${escapeShellArg output}"\", got \"$actualOutput\""
-+        exit 1
-+      fi
-+      touch "$out"
-+    '';
-+  oldDependency = writeShellScriptBin "dependency" ''
-+    echo "got old dependency"
-+  '';
-+  newDependency = writeShellScriptBin "dependency" ''
-+    echo "got new dependency"
-+  '';
-+  basic = writeShellScriptBin "test" ''
-+    ${oldDependency}/bin/dependency
-+  '';
-+  transitive = writeShellScriptBin "test" ''
-+    ${basic}/bin/test
-+  '';
-+  weirdDependency = writeShellScriptBin "dependency" ''
-+    echo "got weird dependency"
-+    ${basic}/bin/test
-+  '';
-+  oldDependency1 = writeShellScriptBin "dependency1" ''
-+    echo "got old dependency 1"
-+  '';
-+  newDependency1 = writeShellScriptBin "dependency1" ''
-+    echo "got new dependency 1"
-+  '';
-+  oldDependency2 = writeShellScriptBin "dependency2" ''
-+    ${oldDependency1}/bin/dependency1
-+      echo "got old dependency 2"
-+  '';
-+  newDependency2 = writeShellScriptBin "dependency2" ''
-+    ${oldDependency1}/bin/dependency1
-+      echo "got new dependency 2"
-+  '';
-+  deep = writeShellScriptBin "test" ''
-+    ${oldDependency2}/bin/dependency2
-+  '';
-+in
-+{
-+  replacedependency-basic = mkCheckOutput "replacedependency-basic" (replaceDependency {
-+    drv = basic;
-+    inherit oldDependency newDependency;
-+  }) "got new dependency";
-+
-+  replacedependency-transitive = mkCheckOutput "replacedependency-transitive" (replaceDependency {
-+    drv = transitive;
-+    inherit oldDependency newDependency;
-+  }) "got new dependency";
-+
-+  replacedependency-weird =
-+    mkCheckOutput "replacedependency-weird"
-+      (replaceDependency {
-+        drv = basic;
-+        inherit oldDependency;
-+        newDependency = weirdDependency;
-+      })
-+      ''
-+        got weird dependency
-+        got old dependency'';
-+
-+  replacedependencies-precedence = mkCheckOutput "replacedependencies-precedence" (replaceDependencies
-+    {
-+      drv = basic;
-+      replacements = [ { inherit oldDependency newDependency; } ];
-+      cutoffPackages = [ oldDependency ];
-+    }
-+  ) "got new dependency";
-+
-+  replacedependencies-self = mkCheckOutput "replacedependencies-self" (replaceDependencies {
-+    drv = basic;
-+    replacements = [
-+      {
-+        inherit oldDependency;
-+        newDependency = oldDependency;
+diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
+index 1fdf4c3883da..1b0a62c2e8e7 100644
+--- a/nixos/modules/system/activation/top-level.nix
++++ b/nixos/modules/system/activation/top-level.nix
+@@ -74,7 +74,9 @@ let
+       baseSystemAssertWarn
+     else
+       (pkgs.replaceDependencies.override {
+-        nix = config.nix.package;
++        replaceDirectDependencies = pkgs.replaceDirectDependencies.override {
++          nix = config.nix.package;
++        };
+       }) {
+         drv = baseSystemAssertWarn;
+         inherit replacements cutoffPackages;
+diff --git a/pkgs/build-support/replace-dependencies.nix b/pkgs/build-support/replace-dependencies.nix
+index 2af6d19c268d..af0a2c05d623 100644
+--- a/pkgs/build-support/replace-dependencies.nix
++++ b/pkgs/build-support/replace-dependencies.nix
+@@ -1,7 +1,7 @@
+ {
+-  runCommandLocal,
+-  nix,
+   lib,
++  runCommandLocal,
++  replaceDirectDependencies,
+ }:
+ 
+ # Replace some dependencies in the requisites tree of drv, propagating the change all the way up the tree, even within other replacements, without a full rebuild.
+@@ -43,15 +43,13 @@ let
+   inherit (builtins) unsafeDiscardStringContext appendContext;
+   inherit (lib)
+     trace
+-    substring
+     stringLength
+-    concatStringsSep
+-    mapAttrsToList
+     listToAttrs
+     attrValues
+     mapAttrs
+     filter
+     hasAttr
++    mapAttrsToList
+     all
+     ;
+   inherit (lib.attrsets) mergeAttrsList;
+@@ -90,21 +88,6 @@ let
+           echo }) > $out
+         ''
+       ).outPath;
+-  rewriteHashes =
+-    drv: rewrites:
+-    if rewrites == { } then
+-      drv
+-    else
+-      let
+-        drvName = substring 33 (stringLength (baseNameOf drv)) (baseNameOf drv);
+-      in
+-      runCommandLocal drvName { nixStore = "${nix}/bin/nix-store"; } ''
+-        $nixStore --dump ${drv} | sed 's|${baseNameOf drv}|'$(basename $out)'|g' | sed -e ${
+-          concatStringsSep " -e " (
+-            mapAttrsToList (name: value: "'s|${baseNameOf name}|${baseNameOf value}|g'") rewrites
+-          )
+-        } | $nixStore --restore $out
+-      '';
+ 
+   knownDerivations = [ drv ] ++ map ({ newDependency, ... }: newDependency) replacements;
+   referencesMemo = listToAttrs (
+@@ -162,7 +145,13 @@ let
+           }) rewrittenReferences
+         );
+       in
+-      rewriteHashes storePathOrKnownDerivationMemo.${drv} rewrites
++      replaceDirectDependencies {
++        drv = storePathOrKnownDerivationMemo.${drv};
++        replacements = mapAttrsToList (name: value: {
++          oldDependency = name;
++          newDependency = value;
++        }) rewrites;
 +      }
-+    ];
-+  }) "got old dependency";
+     ) relevantReferences
+     // listToAttrs (
+       map (drv: {
+diff --git a/pkgs/build-support/replace-direct-dependencies.nix b/pkgs/build-support/replace-direct-dependencies.nix
+new file mode 100644
+index 000000000000..b579a097c442
+--- /dev/null
++++ b/pkgs/build-support/replace-direct-dependencies.nix
+@@ -0,0 +1,25 @@
++{
++  lib,
++  runCommandLocal,
++  nix,
++}:
 +
-+  replacedependencies-deep-order1 =
-+    mkCheckOutput "replacedependencies-deep-order1"
-+      (replaceDependencies {
-+        drv = deep;
-+        replacements = [
-+          {
-+            oldDependency = oldDependency1;
-+            newDependency = newDependency1;
-+          }
-+          {
-+            oldDependency = oldDependency2;
-+            newDependency = newDependency2;
-+          }
-+        ];
-+      })
-+      ''
-+        got new dependency 1
-+        got new dependency 2'';
++# Replace some direct dependencies of drv, not recursing into the dependency tree.
++# You likely want to use replaceDependencies instead, unless you plan to implement your own recursion mechanism.
++{ drv, replacements ? [ ] }:
++let inherit (lib) all stringLength substring concatStringsSep;
++in assert all ({ oldDependency, newDependency }:
++  stringLength oldDependency == stringLength newDependency) replacements;
++if replacements == [ ] then
++  drv
++else
++  let drvName = substring 33 (stringLength (baseNameOf drv)) (baseNameOf drv);
++  in runCommandLocal drvName { nixStore = "${nix}/bin/nix-store"; } ''
++    $nixStore --dump ${drv} | sed 's|${
++      baseNameOf drv
++    }|'$(basename $out)'|g' | sed -e ${
++      concatStringsSep " -e " (map ({ oldDependency, newDependency }:
++        "'s|${baseNameOf oldDependency}|${baseNameOf newDependency}|g'")
++        replacements)
++    } | $nixStore --restore $out
++  ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 646c4273f4ed..714d4623d25a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1319,6 +1319,8 @@ with pkgs;
+ 
+   replaceVars = callPackage ../build-support/replace-vars { };
+ 
++  replaceDirectDependencies = callPackage ../build-support/replace-direct-dependencies.nix { };
 +
-+  replacedependencies-deep-order2 =
-+    mkCheckOutput "replacedependencies-deep-order2"
-+      (replaceDependencies {
-+        drv = deep;
-+        replacements = [
-+          {
-+            oldDependency = oldDependency2;
-+            newDependency = newDependency2;
-+          }
-+          {
-+            oldDependency = oldDependency1;
-+            newDependency = newDependency1;
-+          }
-+        ];
-+      })
-+      ''
-+        got new dependency 1
-+        got new dependency 2'';
-+}
+   nukeReferences = callPackage ../build-support/nuke-references {
+     inherit (darwin) signingUtils;
+   };
