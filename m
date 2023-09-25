@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mastodon: 4.1.9 -> 4.2.1
-Date: Mon, 25 Sep 2023 19:58:21 +0000
-Message-ID: <251950.r1642896883@nixpkgs.nixlore.dev>
-In-Reply-To: <251950@nixpkgs.nixlore.dev>
-References: <251950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Rstudio 2023 09 0 463
+Date: Mon, 25 Sep 2023 20:51:16 +0000
+Message-ID: <252047.rc1336376675@nixpkgs.nixlore.dev>
+In-Reply-To: <252047.rc1335253187@nixpkgs.nixlore.dev>
+References: <252047@nixpkgs.nixlore.dev> <252047.rc1335253187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251950#pullrequestreview-1642896883
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252047#discussion_r1336376675
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
+> @@ -61,18 +62,15 @@ let
+> [...]
+> -    offlineCache = fetchYarnDeps {
+> -      inherit yarnLock;
+> -      hash = "sha256-v05Up6VMlYlvgUYQVYo+YfpcsMohliNfMgyjq6QymCI=";
+> -    };
+> +  quartoSrc = fetchFromGitHub {
+> +    owner = "quarto-dev";
+> +    repo = "quarto";
+> +    rev = "a92906bbd004e3d8abc39b5f59346ca2a091d1e8";
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I think it's "Elsbeth Geranium" , but I got the idea :)
