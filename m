@@ -1,15 +1,26 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "neduard" <neduard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [23.05] bind: 9.18.16 -> 9.18.19
-Date: Mon, 25 Sep 2023 21:35:37 +0000
-Message-ID: <256469.merged.1695677737@nixpkgs.nixlore.dev>
-In-Reply-To: <256469@nixpkgs.nixlore.dev>
-References: <256469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: 0.9.17 -> 0.9.18
+Date: Mon, 25 Sep 2023 22:02:41 +0000
+Message-ID: <256331.r1643049622@nixpkgs.nixlore.dev>
+In-Reply-To: <256331@nixpkgs.nixlore.dev>
+References: <256331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256469
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256331#pullrequestreview-1643049622
+X-GitHub-Login: neduard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as a043a1c419f7d17f3287e2f8c7f2eff4ff3c5f77.
+Approved.
+
+Was looking to do this myself but I see you've already raised the PR, nice one!
+
+Result of `nixpkgs-review pr 256331` on x86_64-linux:
+
+1 package built:
+logseq
+
+`./results/logseq/bin/logseq` opened and ran without any obvious problems
+
+Reviewed-by: neduard <neduard@users.noreply.github.com>
