@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxKernel.packages.linux_zen.ddcci-driver 6.4.1 fails to build.
-Date: Fri, 22 Sep 2023 04:23:19 +0000
-Message-ID: <243506.closed.1695356599@nixpkgs.nixlore.dev>
-In-Reply-To: <243506@nixpkgs.nixlore.dev>
-References: <243506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_embedding: init at 0.3.1
+Date: Mon, 25 Sep 2023 00:32:20 +0000
+Message-ID: <243216.c1732722874@nixpkgs.nixlore.dev>
+In-Reply-To: <243216@nixpkgs.nixlore.dev>
+References: <243216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243506
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243216#issuecomment-1732722874
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Replaced with https://github.com/NixOS/nixpkgs/pull/257164
