@@ -1,42 +1,76 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "Lorenz Leutgeb" <lorenz@leutgeb.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] prefetch-yarn-deps: Fix handling of scoped packages
-Date: Mon, 25 Sep 2023 21:03:47 +0000
-Message-ID: <257337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prefetch-yarn-deps: Fix parsing of scoped packages
+Date: Mon, 25 Sep 2023 21:03:48 +0000
+Message-ID: <257337.patch.3843224a555d@nixpkgs.nixlore.dev>
+In-Reply-To: <257337@nixpkgs.nixlore.dev>
+References: <257337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257337/commits/3843224a555d52b1a18ebbff11faf978ec239934
 X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I ran into an issue with a lockfile entry of the form `"@org/somepack@file:vendor/orgpacks/somepack/assets"`. `fetch-yarn-deps` would crash, because it would not detect `@file:...` and just blindly access `pkg.resolved`, which was not present.
-
-## Things done
-
-Diagnosed and fixed the bug, added a test to avoid regressions in the future.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257337
-base-commit: bef55841a27cd41710bf52e6d6de41bd8733a1fc
+ pkgs/build-support/node/fetch-yarn-deps/index.js    | 13 ++++++++++---
+ .../node/fetch-yarn-deps/tests/default.nix          |  4 ++++
+ .../node/fetch-yarn-deps/tests/file.lock            |  9 +++++++++
+ 3 files changed, 23 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/build-support/node/fetch-yarn-deps/tests/file.lock
+
+diff --git a/pkgs/build-support/node/fetch-yarn-deps/index.js b/pkgs/build-support/node/fetch-yarn-deps/index.js
+index de2a09ee9041..8dde3ef39085 100755
+--- a/pkgs/build-support/node/fetch-yarn-deps/index.js
++++ b/pkgs/build-support/node/fetch-yarn-deps/index.js
+@@ -88,10 +88,17 @@ const isGitUrl = pattern => {
+ }
+ 
+ const downloadPkg = (pkg, verbose) => {
+-	const [ name, spec ] = pkg.key.split('@', 2);
+-	if (spec.startsWith('file:')) {
+-		console.info(`ignoring relative file:path dependency "${spec}"`)
++	const fileMarker = '@file:'
++	const split = pkg.key.split(fileMarker)
++	if (split.length == 2) {
++		console.info(`ignoring lockfile entry "${split[0]}" which points at path "${split[1]}"`)
+ 		return
++	} else if (split.length > 2) {
++		throw new Error(`The lockfile entry key "${pkg.key}" contains "${fileMarker}" more than once. Processing is not implemented.`)
++	}
++
++	if (pkg.resolved === undefined) {
++		throw new Error(`The lockfile entry with key "${pkg.key}" cannot be downloaded because it is missing the "resolved" attribute, which should contain the URL to download from. The lockfile might be invalid.`)
+ 	}
+ 
+ 	const [ url, hash ] = pkg.resolved.split('#')
+diff --git a/pkgs/build-support/node/fetch-yarn-deps/tests/default.nix b/pkgs/build-support/node/fetch-yarn-deps/tests/default.nix
+index 8ffe103a9548..8057d05ba72c 100644
+--- a/pkgs/build-support/node/fetch-yarn-deps/tests/default.nix
++++ b/pkgs/build-support/node/fetch-yarn-deps/tests/default.nix
+@@ -1,6 +1,10 @@
+ { testers, fetchYarnDeps, ... }:
+ 
+ {
++  file = testers.invalidateFetcherByDrvHash fetchYarnDeps {
++    yarnLock = ./file.lock;
++    sha256 = "sha256-BPuyQVCbdpFL/iRhmarwWAmWO2NodlVCOY9JU+4pfa4=";
++  };
+   simple = testers.invalidateFetcherByDrvHash fetchYarnDeps {
+     yarnLock = ./simple.lock;
+     sha256 = "sha256-FRrt8BixleILmFB2ZV8RgPNLqgS+dlH5nWoPgeaaNQ8=";
+diff --git a/pkgs/build-support/node/fetch-yarn-deps/tests/file.lock b/pkgs/build-support/node/fetch-yarn-deps/tests/file.lock
+new file mode 100644
+index 000000000000..4881d83a7de9
+--- /dev/null
++++ b/pkgs/build-support/node/fetch-yarn-deps/tests/file.lock
+@@ -0,0 +1,9 @@
++# THIS IS AN AUTOGENERATED FILE. DO NOT EDIT THIS FILE DIRECTLY.
++# yarn lockfile v1
++
++
++"@org/somepack@file:vendor/orgpacks/somepack/assets":
++  version "1.0.0"
++
++"otherpack@file:vendor/otherpack":
++  version "1.0.0"
