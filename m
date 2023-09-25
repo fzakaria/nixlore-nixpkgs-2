@@ -1,39 +1,42 @@
 From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/31] yubioath-flutter: 6.1.0 -> 6.2.0
-Date: Mon, 25 Sep 2023 00:44:12 +0000
-Message-ID: <257166.patch.d4f5aa76e86f@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/31] yubioath-flutter: Relax python deps in helper
+Date: Mon, 25 Sep 2023 00:44:13 +0000
+Message-ID: <257166.patch.5b19ec4440a8@nixpkgs.nixlore.dev>
 In-Reply-To: <257166@nixpkgs.nixlore.dev>
 References: <257166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257166/commits/d4f5aa76e86fb26c764d66688748730c1e756da8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257166/commits/5b19ec4440a8adfa366d5cfe3a5cbb82059a2051
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3a034cb60a9cd9fc8711b0c6f89183ca5efa6c30)
+(cherry picked from commit 91f441cf77e4495bf26bb35c12ac91f350473bbc)
 ---
- pkgs/applications/misc/yubioath-flutter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/yubioath-flutter/helper.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/applications/misc/yubioath-flutter/default.nix b/pkgs/applications/misc/yubioath-flutter/default.nix
-index d98021bf6e2e..7a619c4573dd 100644
---- a/pkgs/applications/misc/yubioath-flutter/default.nix
-+++ b/pkgs/applications/misc/yubioath-flutter/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/applications/misc/yubioath-flutter/helper.nix b/pkgs/applications/misc/yubioath-flutter/helper.nix
+index 2c188d833af6..b684d5360721 100644
+--- a/pkgs/applications/misc/yubioath-flutter/helper.nix
++++ b/pkgs/applications/misc/yubioath-flutter/helper.nix
+@@ -1,4 +1,5 @@
+ { buildPythonApplication
++, python3
+ , poetry-core
+ , yubikey-manager
+ , fido2
+@@ -19,6 +20,12 @@ buildPythonApplication {
+   sourceRoot = "source/helper";
+   format = "pyproject";
  
- flutter37.buildFlutterApplication rec {
-   pname = "yubioath-flutter";
--  version = "6.1.0";
-+  version = "6.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "Yubico";
-     repo = "yubioath-flutter";
-     rev = version;
--    sha256 = "sha256-N9/qwC79mG9r+zMPLHSPjNSQ+srGtnXuKsf0ijtH7CI=";
-+    hash = "sha256-NgzijuvyWNl9sFQzq1Jzk1povF8c/rKuVyVKeve+Vic=";
-   };
- 
-   passthru.helper = python3.pkgs.callPackage ./helper.nix { inherit src version meta; };
++  nativeBuildInputs = [
++    python3.pkgs.pythonRelaxDepsHook
++  ];
++
++  pythonRelaxDeps = [ "yubikey-manager" ];
++
+   postPatch = ''
+     sed -i \
+       -e 's,zxing-cpp = .*,zxing-cpp = "*",g' \
