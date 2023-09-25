@@ -1,38 +1,60 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] [Backport release-23.05] sing-box: 1.2.7 -> 1.4.5
-Date: Mon, 25 Sep 2023 14:29:11 +0000
-Message-ID: <257270@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] sing-box: 1.2.7 -> 1.3.0
+Date: Mon, 25 Sep 2023 14:29:12 +0000
+Message-ID: <257270.patch.19a18dab0ebe@nixpkgs.nixlore.dev>
+In-Reply-To: <257270@nixpkgs.nixlore.dev>
+References: <257270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257270/commits/19a18dab0ebe1039c92269ae0b4650a834b7f25e
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257270
-base-commit: 0ebe152b01ef5bec730c7b0eeeb9dedb94731a16
+ pkgs/tools/networking/sing-box/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/sing-box/default.nix b/pkgs/tools/networking/sing-box/default.nix
+index a93a973e4b39..5b978fb1a823 100644
+--- a/pkgs/tools/networking/sing-box/default.nix
++++ b/pkgs/tools/networking/sing-box/default.nix
+@@ -4,21 +4,22 @@
+ , fetchFromGitHub
+ , installShellFiles
+ , buildPackages
++, coreutils
+ , nix-update-script
+ }:
+ 
+ buildGoModule rec {
+   pname = "sing-box";
+-  version = "1.2.7";
++  version = "1.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "SagerNet";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-+pRG5nq0Be58at61qqu5QciHC2DMvw+wj7u8tZx8+eY=";
++    hash = "sha256-+zEjuoGFAZhajUCFPZXNr1SoAprjOsHf12nVCbDKOeY=";
+   };
+ 
+-  vendorHash = "sha256-gHPMJ4/W2ZisG/jAtHSLH/NlHgBitg7Bwe95wGJAsOY=";
++  vendorHash = "sha256-KJEjqcwtsNEByTQjp+TU9Yct/CJD8F9fnGuq9eeGtpQ=";
+ 
+   tags = [
+     "with_quic"
+@@ -50,6 +51,11 @@ buildGoModule rec {
+       --bash <(${emulator} $out/bin/sing-box completion bash) \
+       --fish <(${emulator} $out/bin/sing-box completion fish) \
+       --zsh  <(${emulator} $out/bin/sing-box completion zsh )
++
++    substituteInPlace release/config/sing-box{,@}.service \
++      --replace "/usr/bin/sing-box" "$out/bin/sing-box" \
++      --replace "/bin/kill" "${coreutils}/bin/kill"
++    install -Dm444 -t "$out/lib/systemd/system/" release/config/sing-box{,@}.service
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
