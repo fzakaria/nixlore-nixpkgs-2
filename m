@@ -1,70 +1,47 @@
-From: "kilianar" <mail@kilianar.de>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: 6.26.0 -> 6.28.1
-Date: Mon, 25 Sep 2023 09:18:27 +0000
-Message-ID: <257233.patch.71c4ac9a8252@nixpkgs.nixlore.dev>
-In-Reply-To: <257233@nixpkgs.nixlore.dev>
-References: <257233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] nixos/top-level: improve replaceRuntimeDependencies
+Date: Mon, 25 Sep 2023 09:20:10 +0000
+Message-ID: <257234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257233/commits/71c4ac9a8252dae795925c491e89389a34054264
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257234
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kovidgoyal/calibre/releases/tag/v6.28.1
----
- pkgs/applications/misc/calibre/default.nix           |  6 +++---
- .../misc/calibre/dont_build_unrar_plugin.patch       | 12 ++++++------
- 2 files changed, 9 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index a71984dd2c40..0c71b642fa2c 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -32,11 +32,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "calibre";
--  version = "6.26.0";
-+  version = "6.28.1";
- 
-   src = fetchurl {
-     url = "https://download.calibre-ebook.com/${finalAttrs.version}/calibre-${finalAttrs.version}.tar.xz";
--    hash = "sha256-7UUnDtTRf162xKMUuZoKh+y47oeUtrOsFHUTAvtOryM=";
-+    hash = "sha256-ZoJN8weAXUQkxalRtVtEaychc30+l2kfzG9Tm5jZh9g=";
-   };
- 
-   patches = [
-@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (fetchpatch {
-       name = "0007-Hardening-Qt-code.patch";
-       url = "https://raw.githubusercontent.com/debian-calibre/calibre/debian/${finalAttrs.version}+ds-1/debian/patches/hardening/0007-Hardening-Qt-code.patch";
--      hash = "sha256-2V8H6ElvzS5yw1di+XZvMssuokUT5zP3aTzpDpMsMac=";
-+      hash = "sha256-eTzwo8aAIJnZTIZ/8DqCQi3ZbKxycEdiv+UxRuxo12g=";
-     })
-   ]
-   ++ lib.optional (!unrarSupport) ./dont_build_unrar_plugin.patch;
-diff --git a/pkgs/applications/misc/calibre/dont_build_unrar_plugin.patch b/pkgs/applications/misc/calibre/dont_build_unrar_plugin.patch
-index 5164b80a0bee..e88e7374431c 100644
---- a/pkgs/applications/misc/calibre/dont_build_unrar_plugin.patch
-+++ b/pkgs/applications/misc/calibre/dont_build_unrar_plugin.patch
-@@ -1,12 +1,12 @@
- diff --git a/src/calibre/ebooks/metadata/archive.py b/src/calibre/ebooks/metadata/archive.py
--index 938ab24..1e095f8 100644
-+index 50b4750124..858e39eece 100644
- --- a/src/calibre/ebooks/metadata/archive.py
- +++ b/src/calibre/ebooks/metadata/archive.py
--@@ -44,7 +44,7 @@
-+@@ -99,7 +99,7 @@ class ArchiveExtract(FileTypePlugin):
-      description = _('Extract common e-book formats from archive files '
--         '(ZIP/RAR). Also try to autodetect if they are actually '
--         'CBZ/CBR files.')
---    file_types = {'zip', 'rar'}
--+    file_types = {'zip'}
-+         '(ZIP/RAR/7z). Also try to autodetect if they are actually '
-+         'CBZ/CBR/CB7 files.')
-+-    file_types = {'zip', 'rar', '7z'}
-++    file_types = {'zip', '7z'}
-      supported_platforms = ['windows', 'osx', 'linux']
-      on_import = True
+Instead of iterating over all replacements and applying them one by one, use the newly introduced replaceDependencies function to apply them all at once for replaceRuntimeDependencies. The advantages are twofold in case there are multiple replacements:
+* Performance is significantly improved, because there is only one pass over the closure to be made.
+* Correctness is improved, because replaceDependencies also replaces dependencies of the replacements themselves if applicable.
+
+Further, the option is moved to a `system.replaceDependencies` namespace more consistent with the arguments to the `replaceDependencies` function. This allows wiring up the `cutoffPredicate` functionality, which is also configured to skip the initrd by default because of uselessness in the best case and breakage in the worst case.
+
+Fixes: https://github.com/NixOS/nixpkgs/issues/4336
+Fixes: https://github.com/NixOS/nixpkgs/issues/199162
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257234
+base-commit: 2232cae40679f8f1c1694f800d5ddaed6fc15409
