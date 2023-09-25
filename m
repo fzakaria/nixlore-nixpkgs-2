@@ -1,36 +1,44 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rectangle-pro: 3.0.9 -> 3.0.11
-Date: Mon, 25 Sep 2023 00:28:54 +0000
-Message-ID: <257163.patch.4560afb3fdec@nixpkgs.nixlore.dev>
-In-Reply-To: <257163@nixpkgs.nixlore.dev>
-References: <257163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.pg_embedding: init at 0.3.6
+Date: Mon, 25 Sep 2023 00:31:30 +0000
+Message-ID: <257164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257163/commits/4560afb3fdec2f9a37286b1825ff208b219ee0b1
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257164
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/rectangle-pro/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/re/rectangle-pro/package.nix b/pkgs/by-name/re/rectangle-pro/package.nix
-index 26b39da655ee..710ec7121c98 100644
---- a/pkgs/by-name/re/rectangle-pro/package.nix
-+++ b/pkgs/by-name/re/rectangle-pro/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "rectangle-pro";
--  version = "3.0.9";
-+  version = "3.0.11";
- 
-   src = fetchurl {
-     url = "https://rectangleapp.com/pro/downloads/Rectangle%20Pro%20${finalAttrs.version}.dmg";
--    hash = "sha256-wD8yi2Pbgrn1fW/xrocepDcpzSMsQH5yjB/Jv90PuGQ=";
-+    hash = "sha256-Hs2eRO5DpYoY0rLfcmGZRHjmg+wddz/+LE0u4E9gCTk=";
-   };
- 
-   sourceRoot = ".";
+This adds https://github.com/neondatabase/pg_embedding to nixpkgs. See also https://neon.tech/blog/pg-embedding-extension-for-vector-search
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+I confirmed that `postgresql{12,13,14,15,16}Packages.pg_embedding` builds on nixpkgs master, and I confirmed that `postgresql15Packages.pg_embedding` works in PostgreSQL 15.4 on my NixOS 23.05.
+
+cc reviewer of previous PR @vrmiguel
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257164
+base-commit: a35308b0dc144b4cc3a17301013bdb95987d3104
