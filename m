@@ -1,41 +1,89 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.ninebot-ble: init at 0.0.6
-Date: Mon, 25 Sep 2023 10:08:15 +0000
-Message-ID: <257240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.miauth: init at 0.9.1
+Date: Mon, 25 Sep 2023 10:08:16 +0000
+Message-ID: <257240.patch.b9d0453d1beb@nixpkgs.nixlore.dev>
+In-Reply-To: <257240@nixpkgs.nixlore.dev>
+References: <257240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257240/commits/b9d0453d1beb2b82871f603a95865fd9dd89bc3a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Ninebot scooter BLE client
+Authenticate and interact with Xiaomi devices over BLE
 
-https://github.com/ownbee/ninebot-bl
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/dnandha/miauth
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257240
-base-commit: 173b74db07f26344f3517716edd4bff6987b512d
+ .../python-modules/miauth/default.nix         | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/miauth/default.nix
+
+diff --git a/pkgs/development/python-modules/miauth/default.nix b/pkgs/development/python-modules/miauth/default.nix
+new file mode 100644
+index 000000000000..380fe8e23e1f
+--- /dev/null
++++ b/pkgs/development/python-modules/miauth/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++, wheel
++, bluepy
++, pythonOlder
++, cryptography
++}:
++
++buildPythonPackage rec {
++  pname = "miauth";
++  version = "0.9.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.10";
++
++  src = fetchFromGitHub {
++    owner = "dnandha";
++    repo = "miauth";
++    # Release is not tagged properly, https://github.com/dnandha/miauth/issues/15
++    # rev = "refs/tags/${version}";
++    rev = "refs/tags/release";
++    hash = "sha256-+aoY0Eyd9y7xQTA3uSC6YIZisViilsHlFaOXmhPMcBY=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ];
++
++  propagatedBuildInputs = [
++    bluepy
++    cryptography
++  ];
++
++  pythonImportsCheck = [
++    "miauth"
++  ];
++
++  meta = with lib; {
++    description = "Authenticate and interact with Xiaomi devices over BLE";
++    homepage = "https://github.com/dnandha/miauth";
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ffefaf6b783d..d1ea81662a5e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6665,6 +6665,8 @@ self: super: with self; {
+ 
+   mhcgnomes = callPackage ../development/python-modules/mhcgnomes { };
+ 
++  miauth = callPackage ../development/python-modules/miauth { };
++
+   micawber = callPackage ../development/python-modules/micawber { };
+ 
+   microdata = callPackage ../development/python-modules/microdata { };
