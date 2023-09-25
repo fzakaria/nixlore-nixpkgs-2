@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electron: build from source
-Date: Mon, 25 Sep 2023 10:29:33 +0000
-Message-ID: <254423.c1733392288@nixpkgs.nixlore.dev>
-In-Reply-To: <254423@nixpkgs.nixlore.dev>
-References: <254423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/68] python3Packages.flitBuildHook: remove
+Date: Mon, 25 Sep 2023 14:16:34 +0000
+Message-ID: <254309.c1733802321@nixpkgs.nixlore.dev>
+In-Reply-To: <254309@nixpkgs.nixlore.dev>
+References: <254309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254423#issuecomment-1733392288
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254309#issuecomment-1733802321
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @travisbhartwell @manveru @prusnak
+@fridh This pull may have triggered a build failiure in tifffile, addressed in #257267.
+
+EDIT: false alert, the hydra job was cancelled, but the logs indicate a successfull build
