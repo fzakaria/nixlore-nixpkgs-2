@@ -1,40 +1,86 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] netbox: deduplicate drf-nested-routers django4 patches
-Date: Mon, 25 Sep 2023 19:11:48 +0000
-Message-ID: <257315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] netbox: remove unnecessary python overrides
+Date: Mon, 25 Sep 2023 19:11:49 +0000
+Message-ID: <257315.patch.be4ec99789b2@nixpkgs.nixlore.dev>
+In-Reply-To: <257315@nixpkgs.nixlore.dev>
+References: <257315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257315/commits/be4ec99789b2a52390817d54508ca87c00aa795b
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-they are already applied globally in our drf-nested-routers package
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The drf-nested-routers patches are already applied globally in our
+drf-nested-routers package. django 4 is already the default.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257315
-base-commit: a0d332ad7f2fbf11c37d141cb3c1ce3196d84b80
+ pkgs/servers/web-apps/netbox/generic.nix | 33 ++++--------------------
+ 1 file changed, 5 insertions(+), 28 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/netbox/generic.nix b/pkgs/servers/web-apps/netbox/generic.nix
+index 179ef71b702d..afd02d798535 100644
+--- a/pkgs/servers/web-apps/netbox/generic.nix
++++ b/pkgs/servers/web-apps/netbox/generic.nix
+@@ -11,32 +11,9 @@
+ , eol ? false
+ }:
+   let
+-    py = python3 // {
+-      pkgs = python3.pkgs.overrideScope (self: super: {
+-        django = super.django_4;
+-        drf-nested-routers = super.drf-nested-routers.overridePythonAttrs (_oldAttrs: {
+-          patches = [
+-            # all for django 4 compat
+-            (fetchpatch {
+-              url = "https://github.com/alanjds/drf-nested-routers/commit/59764cc356f7f593422b26845a9dfac0ad196120.diff";
+-              hash = "sha256-mq3vLHzQlGl2EReJ5mVVQMMcYgGIVt/T+qi1STtQ0aI=";
+-            })
+-            (fetchpatch {
+-              url = "https://github.com/alanjds/drf-nested-routers/commit/723a5729dd2ffcb66fe315f229789ca454986fa4.diff";
+-              hash = "sha256-UCbBjwlidqsJ9vEEWlGzfqqMOr0xuB2TAaUxHsLzFfU=";
+-            })
+-            (fetchpatch {
+-              url = "https://github.com/alanjds/drf-nested-routers/commit/38e49eb73759bc7dcaaa9166169590f5315e1278.diff";
+-              hash = "sha256-IW4BLhHHhXDUZqHaXg46qWoQ89pMXv0ZxKjOCTnDcI0=";
+-            })
+-          ];
+-        });
+-      });
+-    };
+-
+-    extraBuildInputs = plugins py.pkgs;
++    extraBuildInputs = plugins python3.pkgs;
+   in
+-  py.pkgs.buildPythonApplication rec {
++  python3.pkgs.buildPythonApplication rec {
+       pname = "netbox";
+       inherit version;
+ 
+@@ -51,7 +28,7 @@
+ 
+       patches = extraPatches;
+ 
+-      propagatedBuildInputs = with py.pkgs; [
++      propagatedBuildInputs = with python3.pkgs; [
+         bleach
+         boto3
+         django_4
+@@ -90,7 +67,7 @@
+         jsonschema
+       ] ++ extraBuildInputs;
+ 
+-      buildInputs = with py.pkgs; [
++      buildInputs = with python3.pkgs; [
+         mkdocs-material
+         mkdocs-material-extensions
+         mkdocstrings
+@@ -98,7 +75,7 @@
+       ];
+ 
+       nativeBuildInputs = [
+-        py.pkgs.mkdocs
++        python3.pkgs.mkdocs
+       ];
+ 
+       postBuild = ''
