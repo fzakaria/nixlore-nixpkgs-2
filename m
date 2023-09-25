@@ -1,47 +1,42 @@
-From: "Sebastien Iooss" <archimist.linux@gmail.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.mkdocs-jupyter: 0.24.2 -> 0.24.5
-Date: Mon, 25 Sep 2023 20:40:14 +0000
-Message-ID: <257330.patch.661c4097a116@nixpkgs.nixlore.dev>
-In-Reply-To: <257330@nixpkgs.nixlore.dev>
-References: <257330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumiPackages.pulumi-hcloud: init at 1.20.4
+Date: Mon, 25 Sep 2023 20:42:31 +0000
+Message-ID: <257331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257330/commits/661c4097a116584ed36b9015d819706306017ee6
-X-GitHub-Login: Net-Mist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257331
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/danielfrg/mkdocs-jupyter/blob/0.24.5/CHANGELOG.md
----
- pkgs/development/python-modules/mkdocs-jupyter/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/mkdocs-jupyter/default.nix b/pkgs/development/python-modules/mkdocs-jupyter/default.nix
-index 92470b9b4903..926b6db02e5b 100644
---- a/pkgs/development/python-modules/mkdocs-jupyter/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-jupyter/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "mkdocs-jupyter";
--  version = "0.24.2";
-+  version = "0.24.5";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -23,12 +23,12 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "mkdocs_jupyter";
-     inherit version;
--    hash = "sha256-XgwQnVNdSHlyMHGbaUH00I3pWno8lb8VhmLEEvwVyy4=";
-+    hash = "sha256-+ngEh5pidwJJfir66kCj2xy90qOroORBd4LdJMqJm7M=";
-   };
- 
-   postPatch = ''
-     sed -i "/--cov/d" pyproject.toml
--    substituteInPlace mkdocs_jupyter/tests/test_base_usage.py \
-+    substituteInPlace src/mkdocs_jupyter/tests/test_base_usage.py \
-       --replace "[\"mkdocs\"," "[\"${mkdocs.out}/bin/mkdocs\","
-   '';
- 
+See https://github.com/pulumi/pulumi-hcloud
+
+This PR also reverts python3Packages.pulumi-hcloud from version 1.21.2 back to 1.20.4. That is, newer versions require pulumi ≥ 3.142.0 and we have 3.122.0 in Nixpkgs (see also https://github.com/NixOS/nixpkgs/pull/257331#issuecomment-2645998507).
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257331
+base-commit: 5f9c18f8494c98e1eea779e9b7e4a3af93654f61
