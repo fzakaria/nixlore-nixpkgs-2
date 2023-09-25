@@ -1,38 +1,79 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.pydexcom: 0.2.3 -> 0.3.2
-Date: Mon, 25 Sep 2023 08:13:22 +0000
-Message-ID: <257222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.pydexcom: 0.2.3 -> 0.3.1
+Date: Mon, 25 Sep 2023 08:13:23 +0000
+Message-ID: <257222.patch.68015cc9b127@nixpkgs.nixlore.dev>
+In-Reply-To: <257222@nixpkgs.nixlore.dev>
+References: <257222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257222/commits/68015cc9b12714550e73848aacf1e507da7e655c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/gagebenne/pydexcom/releases/tag/0.3.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257222
-base-commit: 29351a88df4201a8423fb4ab72b9438251e6744e
+ .../python-modules/pydexcom/default.nix       | 33 +++++++++++++++----
+ 1 file changed, 26 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydexcom/default.nix b/pkgs/development/python-modules/pydexcom/default.nix
+index 412373f09a29..e7d3b30a9582 100644
+--- a/pkgs/development/python-modules/pydexcom/default.nix
++++ b/pkgs/development/python-modules/pydexcom/default.nix
+@@ -1,29 +1,48 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, pythonOlder
+ , requests
++, setuptools
++, setuptools-scm
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pydexcom";
+-  version = "0.2.3";
++  version = "0.3.1";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "gagebenne";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-ItDGnUUUTwCz4ZJtFVlMYjjoBPn2h8QZgLzgnV2T/Qk=";
++    repo = "pydexcom";
++    rev = "refs/tags/${version}";
++    hash = "sha256-VZ8Y8W3oEQ3W8eubMbHLfQAXK8cL6+OTyBFwtEe0cBE=";
+   };
+ 
+-  propagatedBuildInputs = [ requests ];
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+-  # tests are interacting with the Dexcom API
++  propagatedBuildInputs = [
++    requests
++  ];
++
++  # Tests are interacting with the Dexcom API
+   doCheck = false;
+-  pythonImportsCheck = [ "pydexcom" ];
++
++  pythonImportsCheck = [
++    "pydexcom"
++  ];
+ 
+   meta = with lib; {
+     description = "Python API to interact with Dexcom Share service";
+     homepage = "https://github.com/gagebenne/pydexcom";
++    changelog = "https://github.com/gagebenne/pydexcom/releases/tag/${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };
