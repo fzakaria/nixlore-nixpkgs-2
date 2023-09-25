@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicetify-cli: add default CustomApps, Extensions, Themes
-Date: Mon, 25 Sep 2023 09:24:41 +0000
-Message-ID: <255420.c1733260876@nixpkgs.nixlore.dev>
-In-Reply-To: <255420@nixpkgs.nixlore.dev>
-References: <255420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 116.0.3-1 -> 117.0.1-1
+Date: Mon, 25 Sep 2023 14:27:26 +0000
+Message-ID: <255216.c1733824568@nixpkgs.nixlore.dev>
+In-Reply-To: <255216@nixpkgs.nixlore.dev>
+References: <255216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255420#issuecomment-1733260876
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255216#issuecomment-1733824568
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-december/1711/18
+Will mark librewolf `knownVulnerable` in the next 48 hours.
