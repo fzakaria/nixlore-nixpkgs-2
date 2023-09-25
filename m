@@ -1,32 +1,27 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Trundle" <Trundle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: improve build phases output
-Date: Mon, 25 Sep 2023 20:34:37 +0000
-Message-ID: <257229.rc1336361995@nixpkgs.nixlore.dev>
-In-Reply-To: <257229.rc1336349086@nixpkgs.nixlore.dev>
-References: <257229@nixpkgs.nixlore.dev> <257229.rc1336349086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumiPackages: fix cross-compilation
+Date: Mon, 25 Sep 2023 20:39:52 +0000
+Message-ID: <257306.rc1336366543@nixpkgs.nixlore.dev>
+In-Reply-To: <257306.patch.e3034973f751@nixpkgs.nixlore.dev>
+References: <257306@nixpkgs.nixlore.dev> <257306.patch.e3034973f751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257229#discussion_r1336361995
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257306#discussion_r1336366543
+X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -1558,6 +1549,7 @@ genericBuild() {
->              configurePhase ${preBuildPhases[*]:-} buildPhase checkPhase \
->              ${preInstallPhases[*]:-} installPhase ${preFixupPhases[*]:-} fixupPhase installCheckPhase \
->              ${preDistPhases[*]:-} distPhase ${postPhases[*]:-}";
-> +        echo "phases: $(echo $phases | tr -s ' ')"
+> diff --git a/pkgs/tools/admin/pulumi-packages/base.nix b/pkgs/tools/admin/pulumi-packages/base.nix
+> @@ -91,14 +90,19 @@ let
+> [...]
+>      inherit src version vendorHash extraLdflags;
+>  
+>      cmd = cmdGen;
+>      pname = cmdGen;
+> +
+> +    subPackages = [
+> +      "cmd/${cmdGen}"
+> +      "cmd/${cmdRes}/generate.go"
 
-Actually, following works as well and looks better, but thanks for thinking about performance as well
-
-With this change
-```
-echo "phases: $phases" | tr -s ' '
-```
-I get following output:
-```
-nix-build -A hello 2>&1 | grep "phases:"
-phases: unpackPhase patchPhase updateAutotoolsGnuConfigScriptsPhase configurePhase buildPhase checkPhase installPhase fixupPhase installCheckPhase distPhase
-```
+This breaks a few plugins that don't have a `generate.go` (`pulumi-aws-native`, `pulumi-azure-native` and `pulumi-command`)
