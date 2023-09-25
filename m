@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.circuitbreaker: 1.4.0 -> 2.0.0
-Date: Wed, 20 Sep 2023 23:35:17 +0000
-Message-ID: <232116.closed.1695252917@nixpkgs.nixlore.dev>
-In-Reply-To: <232116@nixpkgs.nixlore.dev>
-References: <232116@nixpkgs.nixlore.dev>
+Subject: Re: `error: attribute 'class' missing` when mixing module system versions
+Date: Mon, 25 Sep 2023 18:30:11 +0000
+Message-ID: <232396.closed.1695666611@nixpkgs.nixlore.dev>
+In-Reply-To: <232396@nixpkgs.nixlore.dev>
+References: <232396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232116
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232396
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
