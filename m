@@ -1,25 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "clkamp" <clkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2023-09-23
-Date: Mon, 25 Sep 2023 18:31:48 +0000
-Message-ID: <256895.c1734264815@nixpkgs.nixlore.dev>
-In-Reply-To: <256895@nixpkgs.nixlore.dev>
-References: <256895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] justbuild: init at 1.2.1
+Date: Mon, 25 Sep 2023 19:25:12 +0000
+Message-ID: <256884.rc1336302761@nixpkgs.nixlore.dev>
+In-Reply-To: <256884.rc1335301228@nixpkgs.nixlore.dev>
+References: <256884@nixpkgs.nixlore.dev> <256884.rc1335301228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256895#issuecomment-1734264815
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256884#discussion_r1336302761
+X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9593,6 +9593,10 @@ with pkgs;
+>  
+>    just = callPackage ../development/tools/just { };
+>  
+> +  justbuild = callPackage ../development/tools/build-managers/justbuild {
+> +    stdenv = if stdenv.isAarch64 then gcc11Stdenv else stdenv;
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-256895-to-release-23.05 origin/release-23.05
-cd .worktree/backport-256895-to-release-23.05
-git checkout -b backport-256895-to-release-23.05
-ancref=$(git merge-base 9e775e32dd478dd330548e59af997d9cfb2849ba cf82e3faabd8d60b3bf526e521db7c4c791ca5f8)
-git cherry-pick -x $ancref..cf82e3faabd8d60b3bf526e521db7c4c791ca5f8
-```
+I just found out, that this workaround is not needed any more, so it is removed.
