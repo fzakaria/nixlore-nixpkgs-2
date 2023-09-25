@@ -1,15 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] inetutils: add patch for CVE-2023-40303
-Date: Mon, 25 Sep 2023 05:18:15 +0000
-Message-ID: <257074.merged.1695619095@nixpkgs.nixlore.dev>
+Date: Mon, 25 Sep 2023 05:18:22 +0000
+Message-ID: <257074.c1732931816@nixpkgs.nixlore.dev>
 In-Reply-To: <257074@nixpkgs.nixlore.dev>
 References: <257074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257074#issuecomment-1732931816
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc841fa4302161b7e76f496686242f7d152fbcec.
+Thanks!
