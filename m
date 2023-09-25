@@ -1,27 +1,15 @@
-From: "redxtech" <redxtech@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: slurm
-Date: Mon, 25 Sep 2023 16:21:19 +0000
-Message-ID: <257288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] home-assistant: 2023.9.2 -> 2023.9.3
+Date: Mon, 25 Sep 2023 16:23:49 +0000
+Message-ID: <257182.merged.1695659029@nixpkgs.nixlore.dev>
+In-Reply-To: <257182@nixpkgs.nixlore.dev>
+References: <257182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257288
-X-GitHub-Login: redxtech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257182
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-> yet another network load monitor
-
-slurm started as a FreeBSD port of the Linux ppp link monitor called pppstatus by Gabriel Montenegro. Hendrik Scholz ripped off the ppp dependent parts and the email checks to turn in into a generic network load monitor for *BSD, Linux, HP-UX and Solaris.
-
-**Metadata**
-
-* homepage URL: https://github.com/mattthias/slurm
-* source URL: https://github.com/mattthias/slurm
-* license: gpl2
-* platforms: unix, linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/257288
+Merged into master as 93012e2235fb511c4d78231cdcbee53aaf049dd4.
