@@ -1,93 +1,88 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pulumiPackages.pulumi-aws: init at 6.55.0
-Date: Mon, 25 Sep 2023 20:17:41 +0000
-Message-ID: <257329.patch.7f1771322dee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pulumi-aws: 6.66.3 -> 6.55.0
+Date: Mon, 25 Sep 2023 20:17:42 +0000
+Message-ID: <257329.patch.cd2ab298bbc9@nixpkgs.nixlore.dev>
 In-Reply-To: <257329@nixpkgs.nixlore.dev>
 References: <257329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257329/commits/7f1771322deef00e9abc6fdaac34a671b089d339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257329/commits/cd2ab298bbc9be7bec67f41167a6f090c58dd3d7
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/pulumi-packages/base.nix     | 14 +++++++++
- pkgs/tools/admin/pulumi-packages/default.nix  |  1 +
- .../admin/pulumi-packages/pulumi-aws.nix      | 29 +++++++++++++++++++
- 3 files changed, 44 insertions(+)
- create mode 100644 pkgs/tools/admin/pulumi-packages/pulumi-aws.nix
+ .../python-modules/pulumi-aws/default.nix     | 49 -------------------
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 2 files changed, 1 insertion(+), 50 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pulumi-aws/default.nix
 
-diff --git a/pkgs/tools/admin/pulumi-packages/base.nix b/pkgs/tools/admin/pulumi-packages/base.nix
-index 5f5857f1a1fd..46d580643411 100644
---- a/pkgs/tools/admin/pulumi-packages/base.nix
-+++ b/pkgs/tools/admin/pulumi-packages/base.nix
-@@ -25,6 +25,20 @@ let
-         "-s"
-         "-w"
-       ] ++ extraLdflags;
-+
-+      # scripts/upstream.sh and Makefile have unwanted dependencies. Just apply
-+      # patches manually if needed.
-+      postPatch = ''
-+        pushd ..
-+        if [ -d upstream -a -d patches ]; then
-+          chmod -R +w upstream
-+          for patch in patches/*.patch; do
-+            echo "Applying $patch"
-+            patch -p1 -d upstream <"$patch"
-+          done
-+        fi
-+        popd
-+      '';
-     } // args);
+diff --git a/pkgs/development/python-modules/pulumi-aws/default.nix b/pkgs/development/python-modules/pulumi-aws/default.nix
+deleted file mode 100644
+index 6ae572b9cd2a..000000000000
+--- a/pkgs/development/python-modules/pulumi-aws/default.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  parver,
+-  pulumi,
+-  pythonOlder,
+-  semver,
+-  setuptools,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "pulumi-aws";
+-  # Version is independant of pulumi's.
+-  version = "6.66.3";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.8";
+-
+-  src = fetchFromGitHub {
+-    owner = "pulumi";
+-    repo = "pulumi-aws";
+-    tag = "v${version}";
+-    hash = "sha256-BPL4B0KwXQld+/aPTJKhsFMPEbJByccTj+Zs70b8O6A=";
+-  };
+-
+-  sourceRoot = "${src.name}/sdk/python";
+-
+-  build-system = [ setuptools ];
+-
+-  dependencies = [
+-    parver
+-    pulumi
+-    semver
+-  ];
+-
+-  # Checks require cloud resources
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "pulumi_aws" ];
+-
+-  meta = with lib; {
+-    description = "Pulumi python amazon web services provider";
+-    homepage = "https://github.com/pulumi/pulumi-aws";
+-    changelog = "https://github.com/pulumi/pulumi-aws/releases/tag/${src.tag}";
+-    license = licenses.asl20;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8f7554dd90ff..2b519ebb4156 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1462,7 +1462,7 @@ self: super: with self; {
  
-   mkPythonPackage =
-diff --git a/pkgs/tools/admin/pulumi-packages/default.nix b/pkgs/tools/admin/pulumi-packages/default.nix
-index 9e232a1f45bf..f19ff6b3ad2d 100644
---- a/pkgs/tools/admin/pulumi-packages/default.nix
-+++ b/pkgs/tools/admin/pulumi-packages/default.nix
-@@ -4,6 +4,7 @@ let
-   callPackage' = p: args: callPackage p (args // { inherit mkPulumiPackage; });
- in
- {
-+  pulumi-aws = callPackage' ./pulumi-aws.nix { };
-   pulumi-aws-native = callPackage' ./pulumi-aws-native.nix { };
-   pulumi-azure-native = callPackage' ./pulumi-azure-native.nix { };
-   pulumi-command = callPackage' ./pulumi-command.nix { };
-diff --git a/pkgs/tools/admin/pulumi-packages/pulumi-aws.nix b/pkgs/tools/admin/pulumi-packages/pulumi-aws.nix
-new file mode 100644
-index 000000000000..53c29bdd9d79
---- /dev/null
-+++ b/pkgs/tools/admin/pulumi-packages/pulumi-aws.nix
-@@ -0,0 +1,29 @@
-+{
-+  lib,
-+  mkPulumiPackage,
-+}:
-+mkPulumiPackage rec {
-+  owner = "pulumi";
-+  repo = "pulumi-aws";
-+  version = "6.55.0";
-+  rev = "v${version}";
-+  hash = "sha256-v/ERgq7ZipUZcJCgWpTn88ZusmzZ1EWYETm9dZRg6Io=";
-+  vendorHash = "sha256-xNVkkhBnprJpzgt5S/1b1PAOAo1B/52OvCgvCSJ9+M0=";
-+  fetchSubmodules = true;
-+  cmdGen = "pulumi-tfgen-aws";
-+  cmdRes = "pulumi-resource-aws";
-+  extraLdflags = [
-+    "-X=github.com/pulumi/${repo}/provider/v6/pkg/version.Version=v${version}"
-+  ];
-+  preBuild = ''
-+    PULUMI_AWS_MINIMAL_SCHEMA=true VERSION=v${version} go generate cmd/${cmdRes}/main.go
-+  '';
-+  __darwinAllowLocalNetworking = true;
-+  meta = with lib; {
-+    description = "An Amazon Web Services (AWS) Pulumi resource package, providing multi-language access to AWS";
-+    homepage = "https://github.com/pulumi/pulumi-aws";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ tie ];
-+    mainProgram = "pulumi-resource-aws";
-+  };
-+}
+   pulumi = callPackage ../development/python-modules/pulumi { inherit (pkgs) pulumi; };
+ 
+-  pulumi-aws = callPackage ../development/python-modules/pulumi-aws { };
++  pulumi-aws = pkgs.pulumiPackages.pulumi-aws.sdks.python;
+ 
+   pulumi-aws-native = pkgs.pulumiPackages.pulumi-aws-native.sdks.python;
+ 
