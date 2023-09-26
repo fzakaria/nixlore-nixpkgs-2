@@ -1,47 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rancher: 2.7.0 -> 2.7.7
-Date: Tue, 26 Sep 2023 04:05:58 +0000
-Message-ID: <257382.patch.5a818086f25a@nixpkgs.nixlore.dev>
-In-Reply-To: <257382@nixpkgs.nixlore.dev>
-References: <257382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python310Packages.icalendar: 5.0.7 -> 5.0.10
+Date: Tue, 26 Sep 2023 04:18:20 +0000
+Message-ID: <257383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257382/commits/5a818086f25aadcae5db0ea44b9ad38b0ec4319b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257383
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/rancher/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+blocked by https://github.com/niccokunzmann/x-wr-timezone/issues/8
 
-diff --git a/pkgs/applications/networking/cluster/rancher/default.nix b/pkgs/applications/networking/cluster/rancher/default.nix
-index df8380010bbd..8259a574cc1c 100644
---- a/pkgs/applications/networking/cluster/rancher/default.nix
-+++ b/pkgs/applications/networking/cluster/rancher/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "rancher";
--  version = "2.7.0";
-+  version = "2.7.7";
- 
-   src = fetchFromGitHub {
-     owner  = "rancher";
-     repo   = "cli";
-     rev    = "v${version}";
--    sha256 = "sha256-co4LVd5A0bJ4CIuCfv6WyV8XCMbPCFAAcV12WekYrw4=";
-+    hash   = "sha256-HgLV4iuZXkL6BOKtUul1pFuIWv09VnUSPbdrtFd6Khk=";
-   };
- 
-   ldflags = [
-@@ -19,7 +19,7 @@ buildGoModule rec {
-     "-static"
-   ];
- 
--  vendorHash = "sha256-oclMnt6uJa8SG2fNM0fi+HCVMMi4rkykx8VpK/tXilQ=";
-+  vendorHash = "sha256-mXLZMnGJ1m5gFroJcSoE4SbVvsyuS73hfXFeWBRtUdI=";
- 
-   postInstall = ''
-     mv $out/bin/cli $out/bin/rancher
+## Description of changes
+Diff: https://github.com/collective/icalendar/compare/refs/tags/v5.0.7...v5.0.9
+
+Changelog: https://github.com/collective/icalendar/blob/v5.0.9/CHANGES.rst
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257383
+base-commit: 24223d5716724590a5ce68512aa5862a6180a0d1
