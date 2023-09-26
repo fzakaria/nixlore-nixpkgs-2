@@ -1,17 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minimal-bootstrap.tinycc-musl: init at 0.9.27
-Date: Mon, 25 Sep 2023 11:13:47 +0000
-Message-ID: <255797.r1641899267@nixpkgs.nixlore.dev>
-In-Reply-To: <255797@nixpkgs.nixlore.dev>
-References: <255797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanata: add default value, doc and warning for devices
+Date: Tue, 26 Sep 2023 05:49:20 +0000
+Message-ID: <255813.c1734870129@nixpkgs.nixlore.dev>
+In-Reply-To: <255813@nixpkgs.nixlore.dev>
+References: <255813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255797#pullrequestreview-1641899267
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255813#issuecomment-1734870129
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I did not do so because there is likely to be a race condition if one kanata instance has devices = [ ] and there are more than one kanata instances.
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+A warning is added for this.
