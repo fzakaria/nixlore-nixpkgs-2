@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postfix: mangle store paths in /etc/postfix/makedefs.out
-Date: Tue, 26 Sep 2023 03:33:35 +0000
-Message-ID: <257376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postfix: mangle store paths in /etc/postfix/makedefs.out
+Date: Tue, 26 Sep 2023 03:33:36 +0000
+Message-ID: <257376.patch.1c9e9f97ee09@nixpkgs.nixlore.dev>
+In-Reply-To: <257376@nixpkgs.nixlore.dev>
+References: <257376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257376/commits/1c9e9f97ee09d607e0da28845f4862fdcc3b2d03
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,30 +21,23 @@ After the change:
 
     $ nix path-info -rsSh $(nix-build --no-link -A postfix) | nl | unnix | tail -n 1
         55  /<<NIX>>/postfix-3.8.2  21.9M  166.0M
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257376
-base-commit: 312aa96fe67ad945543611cec05172b67bf61a35
+ pkgs/servers/mail/postfix/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
+index 5955789d566f..e9dea5282aa9 100644
+--- a/pkgs/servers/mail/postfix/default.nix
++++ b/pkgs/servers/mail/postfix/default.nix
+@@ -99,6 +99,11 @@ in stdenv.mkDerivation rec {
+       --prefix PATH ":" ${lib.makeBinPath [ coreutils findutils gnugrep ]}
+     wrapProgram $out/libexec/postfix/postfix-script \
+       --prefix PATH ":" ${lib.makeBinPath [ coreutils findutils gnugrep gawk gnused ]}
++
++    # Avoid dev-only outputs from being retained in final closure.
++    # `makedefs.out` is a documenttation-only file. It should be safe
++    # to store invalid store paths there.
++    sed -e "s|$NIX_STORE/[a-z0-9]\{32\}-|$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-|g" -i $out/etc/postfix/makedefs.out
+   '';
+ 
+   passthru = {
