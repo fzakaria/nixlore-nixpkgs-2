@@ -1,15 +1,15 @@
-From: "dukc" <dukc@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dmd: build process compatibility with 2.101 and 2.102
-Date: Sat, 23 Sep 2023 19:29:59 +0000
-Message-ID: <222783.closed.1695497399@nixpkgs.nixlore.dev>
-In-Reply-To: <222783@nixpkgs.nixlore.dev>
-References: <222783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Draupnir: init at 1.85.1
+Date: Tue, 26 Sep 2023 10:44:24 +0000
+Message-ID: <222939.c1735285431@nixpkgs.nixlore.dev>
+In-Reply-To: <222939@nixpkgs.nixlore.dev>
+References: <222939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222783
-X-GitHub-Login: dukc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222939#issuecomment-1735285431
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yes, I just haven't gotten around to it.
