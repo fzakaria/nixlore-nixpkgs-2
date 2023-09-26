@@ -1,32 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-client: enable fortify hardening
-Date: Tue, 26 Sep 2023 19:47:54 +0000
-Message-ID: <257495.patch.94b0a9e31ff3@nixpkgs.nixlore.dev>
-In-Reply-To: <257495@nixpkgs.nixlore.dev>
-References: <257495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpgtk: 6.5.7 -> 6.5.9
+Date: Tue, 26 Sep 2023 19:50:54 +0000
+Message-ID: <257249.merged.1695757854@nixpkgs.nixlore.dev>
+In-Reply-To: <257249@nixpkgs.nixlore.dev>
+References: <257249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257495/commits/94b0a9e31ff32d6c391d9c24e5ed14dd2daf1748
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257249
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/nextcloud-client/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-index 3464098d9749..ce9476807465 100644
---- a/pkgs/applications/networking/nextcloud-client/default.nix
-+++ b/pkgs/applications/networking/nextcloud-client/default.nix
-@@ -86,9 +86,6 @@ mkDerivation rec {
-     "-DNO_SHIBBOLETH=1" # allows to compile without qtwebkit
-   ];
- 
--  # causes redefinition of _FORTIFY_SOURCE
--  hardeningDisable = [ "fortify3" ];
--
-   postBuild = ''
-     make doc-man
-   '';
+Merged into master as e40e7b32440aa2ff7f141ae061c2ab0127c234e5.
