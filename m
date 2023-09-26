@@ -1,40 +1,83 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "Pavel Sobolev" <paveloom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.darkdetect: init at 0.8.0
-Date: Tue, 26 Sep 2023 12:39:34 +0000
-Message-ID: <257434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.darkdetect: init at 0.8.0
+Date: Tue, 26 Sep 2023 12:39:35 +0000
+Message-ID: <257434.patch.e0f93629bb74@nixpkgs.nixlore.dev>
+In-Reply-To: <257434@nixpkgs.nixlore.dev>
+References: <257434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257434/commits/e0f93629bb7430836d083ff6856c115619331400
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/albertosottile/darkdetect
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257434
-base-commit: 3f9832a3374341004700595bd62f6ebc1d543717
+ .../python-modules/darkdetect/default.nix     | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/darkdetect/default.nix
+
+diff --git a/pkgs/development/python-modules/darkdetect/default.nix b/pkgs/development/python-modules/darkdetect/default.nix
+new file mode 100644
+index 000000000000..534d9a0573ce
+--- /dev/null
++++ b/pkgs/development/python-modules/darkdetect/default.nix
+@@ -0,0 +1,44 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, stdenv
++
++, glib
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "darkdetect";
++  version = "0.8.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "albertosottile";
++    repo = "darkdetect";
++    rev = "v${version}";
++    hash = "sha256-OOINgrgjSLr3L07E9zf1+mlTPr+7ZlgN3CfkWE8+LoE=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  pythonImportsCheck = [
++    "darkdetect"
++  ];
++
++  postPatch = lib.optionalString (stdenv.isLinux) ''
++    substituteInPlace darkdetect/_linux_detect.py \
++      --replace "'gsettings'" "'${glib.bin}/bin/gsettings'"
++  '';
++
++  meta = with lib; {
++    description = "Detect OS Dark Mode from Python";
++    homepage = "https://github.com/albertosottile/darkdetect";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ paveloom ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ce1944ea8d88..f6db43e2698f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2467,6 +2467,8 @@ self: super: with self; {
+ 
+   daqp = callPackage ../development/python-modules/daqp { };
+ 
++  darkdetect = callPackage ../development/python-modules/darkdetect { };
++
+   dasbus = callPackage ../development/python-modules/dasbus { };
+ 
+   dash = callPackage ../development/python-modules/dash { };
