@@ -1,17 +1,31 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
-Date: Tue, 26 Sep 2023 15:32:02 +0000
-Message-ID: <254798.c1735786664@nixpkgs.nixlore.dev>
-In-Reply-To: <254798@nixpkgs.nixlore.dev>
-References: <254798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rosenpass: refactor, add module and test
+Date: Tue, 26 Sep 2023 17:13:37 +0000
+Message-ID: <254813.rc1337546768@nixpkgs.nixlore.dev>
+In-Reply-To: <254813.patch.ed1399a80fc3@nixpkgs.nixlore.dev>
+References: <254813@nixpkgs.nixlore.dev> <254813.patch.ed1399a80fc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1735786664
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254813#discussion_r1337546768
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I made a draft PR that contains the caprine-bin update (#257372), but the updated app turns out to be unusable ([sindresorhus/caprine#2074](https://github.com/sindresorhus/caprine/issues/2074)).
+> diff --git a/nixos/modules/services/networking/rosenpass.nix b/nixos/modules/services/networking/rosenpass.nix
+> @@ -0,0 +1,220 @@
+> +{ config
+> +, lib
+> +, options
+> +, pkgs
+> +, ...
+> +}:
+> +with builtins;
+> +with lib; let
 
-The above issue is resolved in Caprine 2.58.3. Please take a look at #257372.
+```suggestion
+with lib; let
+```
+with lib is kinda accepted while not being great but builtins are rarely used, so we can write the prefix in the little places it is used.
+
+Also this is a good example why multiple withs over the same scope are bad.
