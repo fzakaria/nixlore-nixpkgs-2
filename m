@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] thunderbird-unwrapped: 115.2.1 -> 115.2.2
-Date: Tue, 26 Sep 2023 21:33:16 +0000
-Message-ID: <257507.patch.a721ab07bde5@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] frr 8.5.1 -> 8.5.3
+Date: Tue, 26 Sep 2023 21:33:17 +0000
+Message-ID: <257507.patch.ca2e8db99deb@nixpkgs.nixlore.dev>
 In-Reply-To: <257507@nixpkgs.nixlore.dev>
 References: <257507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/a721ab07bde5ba8e396713f444f5b3f2519ef0fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/ca2e8db99deb5866715b73e7854c7d376159b1ab
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5ccdc0cdfe06a2d5a95c592a1b5714f07082c82d)
+Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/frr/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index d60c161bff99..c82d629a0976 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -42,13 +42,13 @@ rec {
+diff --git a/pkgs/servers/frr/default.nix b/pkgs/servers/frr/default.nix
+index 858506b4e2b8..73c7c00e8dd7 100644
+--- a/pkgs/servers/frr/default.nix
++++ b/pkgs/servers/frr/default.nix
+@@ -33,23 +33,15 @@
  
-   thunderbird-115 = (buildMozillaMach rec {
-     pname = "thunderbird";
--    version = "115.2.1";
-+    version = "115.2.2";
-     application = "comm/mail";
-     applicationName = "Mozilla Thunderbird";
-     binaryName = pname;
-     src = fetchurl {
-       url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--      sha512 = "375c66efe9637c41e4758fdc7477b64fa700032fecc0e5e93fb6a4659c1ceee99b2c366e19beb96252e60dbbec78ec37433c3f70f7fcc0f305a927f95d753c05";
-+      sha512 = "45843709c21eb19d69d43205da6b2f943b584811a29942ffef1933c1ce7882b48046b201c2ff198658fec2c53d479311d8a353731afe6ea53f97b31674d6074a";
-     };
-     extraPatches = [
-       # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
+ stdenv.mkDerivation rec {
+   pname = "frr";
+-  version = "8.5.1";
++  version = "8.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "FRRouting";
+     repo = pname;
+     rev = "${pname}-${version}";
+-    hash = "sha256-dK6eVYj9OIVChnR90FDTB7ow93nLLNRaOG8YEXxh8UQ=";
++    hash = "sha256-icqZ4a0q4tzgW5O4QEpxzRfVo+UGBL15310DdBnVPF4=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2023-31490.patch";
+-      url = "https://github.com/FRRouting/frr/commit/06431bfa7570f169637ebb5898f0b0cc3b010802.patch";
+-      hash = "sha256-Ix+xOWXIjkbeIPGtddi4F2BNesx+U9uXP4b6LtCPYdM=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     autoreconfHook
+     bison
