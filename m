@@ -1,27 +1,27 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] texlive: transform into overridable scope and extract generic interface
-Date: Sun, 24 Sep 2023 19:53:53 +0000
-Message-ID: <250626.rc1335237011@nixpkgs.nixlore.dev>
-In-Reply-To: <250626.rc1307742224@nixpkgs.nixlore.dev>
-References: <250626@nixpkgs.nixlore.dev> <250626.rc1307742224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs-replicate: bump version 3.1.0
+Date: Tue, 26 Sep 2023 07:04:18 +0000
+Message-ID: <250845.rc1336718915@nixpkgs.nixlore.dev>
+In-Reply-To: <250845.patch.b3730275397c@nixpkgs.nixlore.dev>
+References: <250845@nixpkgs.nixlore.dev> <250845.patch.b3730275397c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250626#discussion_r1335237011
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250845#discussion_r1336718915
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-> @@ -2,79 +2,20 @@
+> diff --git a/pkgs/tools/backup/zfs-replicate/default.nix b/pkgs/tools/backup/zfs-replicate/default.nix
+> @@ -1,19 +1,23 @@
 > [...]
-> -, libfaketime, asymptote, biber-ms, makeFontsConf
-> -, useFixedHashes ? true
-> +{ lib
-> +, makeScopeWithSplicing', pkgsBuildBuild, pkgsBuildHost, pkgsBuildTarget, pkgsHostHost, pkgsHostTarget
->  , recurseIntoAttrs
-> +, fetchurl, runCommand
-> +, ghostscript_headless, harfbuzz
-> +, tlpdb, tlpdbxzHash, src, version, mirrors, useFixedHashes ? true, fixedHashes ? {}
+>    pname = "zfs-replicate";
+> -  version = "1.2.3";
+> +  version = "3.1.0";
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "b2cb9d4670a6e12d14a446c10d857862e91af6e4526f607e08b41bde89953bb8";
+> +    sha256 = "24816c3e92ea9abc03e1ce281b5fcce4dfb5534092096e3e2c57a0d585ec4d67";
 
-Quick update on a very long conversation: I have a proof-of-concept implementation of `texlive` as a big `mkDerivation (finalAttrs: ...)`, with `bin.core`, `pkgs`, `tlpdb` etc. as `passthru` attributes. It actually overrides pretty well, enough that changing the TeX Live year becomes as easy as changing a hash when allowing recursive nix. More on this in one or two weeks.
+Please use the new hash format, `hash = "sha256-xxxx";`
