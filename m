@@ -1,39 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] imagemagick: add perlPackages.ImageMagick to passthru.tests
-Date: Tue, 26 Sep 2023 11:57:24 +0000
-Message-ID: <257431.patch.6e4895150c7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] imagemagick: add changelog to meta
+Date: Tue, 26 Sep 2023 11:57:25 +0000
+Message-ID: <257431.patch.d4e87833ae99@nixpkgs.nixlore.dev>
 In-Reply-To: <257431@nixpkgs.nixlore.dev>
 References: <257431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257431/commits/6e4895150c7c6158723e144da4c7553529d47264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257431/commits/d4e87833ae995e46a3d77c15277519cea72e1d17
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 840a10e87e211e1ba4290fc1d57862763525ae17)
+(cherry picked from commit 58c5f021cc670b7f1765b796761d4ab3de1ef75c)
 ---
- pkgs/applications/graphics/ImageMagick/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/graphics/ImageMagick/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index fa90b95bd733..dd252a2b5848 100644
+index dd252a2b5848..6cc426778b9b 100644
 --- a/pkgs/applications/graphics/ImageMagick/default.nix
 +++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -30,6 +30,7 @@
- , Foundation
- , testers
- , imagemagick
-+, perlPackages
- , python3
- }:
+@@ -133,6 +133,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-@@ -125,6 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru.tests = {
-     version = testers.testVersion { package = finalAttrs.finalPackage; };
-+    inherit (perlPackages) ImageMagick;
-     inherit (python3.pkgs) img2pdf;
-     pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-   };
+   meta = with lib; {
+     homepage = "http://www.imagemagick.org/";
++    changelog = "https://github.com/ImageMagick/Website/blob/main/ChangeLog.md";
+     description = "A software suite to create, edit, compose, or convert bitmap images";
+     pkgConfigModules = [ "ImageMagick" "MagickWand" ];
+     platforms = platforms.linux ++ platforms.darwin;
