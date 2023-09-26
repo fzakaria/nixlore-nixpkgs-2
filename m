@@ -1,19 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cel-go: 0.18.0 -> 0.18.1
-Date: Tue, 26 Sep 2023 08:32:23 +0000
-Message-ID: <257314.r1643678689@nixpkgs.nixlore.dev>
-In-Reply-To: <257314@nixpkgs.nixlore.dev>
-References: <257314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slurm: init at 0.4.4
+Date: Tue, 26 Sep 2023 08:33:09 +0000
+Message-ID: <257357.c1735077732@nixpkgs.nixlore.dev>
+In-Reply-To: <257357@nixpkgs.nixlore.dev>
+References: <257357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257314#pullrequestreview-1643678689
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257357#issuecomment-1735077732
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+I personally (when thinking about it) would prefer slurm-nm/netmon or sth because with cli like e.g. 1password, 1password-cli someone could think packages are related
