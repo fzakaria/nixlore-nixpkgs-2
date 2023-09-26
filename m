@@ -1,44 +1,40 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] duckdb: 0.8.1 -> 0.9.0
-Date: Tue, 26 Sep 2023 14:39:46 +0000
-Message-ID: <257452.c1735683116@nixpkgs.nixlore.dev>
-In-Reply-To: <257452@nixpkgs.nixlore.dev>
-References: <257452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] baikal: init at 0.9.3
+Date: Tue, 26 Sep 2023 14:44:48 +0000
+Message-ID: <257455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257452#issuecomment-1735683116
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257455
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also python3.11-duckdb-0.9.0 failing locally:
-```
-@nix { "action": "setPhase", "phase": "pythonCatchConflictsPhase" }
-pythonCatchConflictsPhase
-/nix/store/q2zpnf017gccs9w9mb0ikdqhkf0k5v82-catch_conflicts.py:1: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
-  import pkg_resources
-@nix { "action": "setPhase", "phase": "pythonRemoveBinBytecodePhase" }
-pythonRemoveBinBytecodePhase
-@nix { "action": "setPhase", "phase": "pythonImportsCheckPhase" }
-pythonImportsCheckPhase
-Executing pythonImportsCheckPhase
-Check whether the following modules can be imported: duckdb
-@nix { "action": "setPhase", "phase": "pytestCheckPhase" }
-pytestCheckPhase
-Executing pytestCheckPhase
-ImportError while loading conftest '/private/tmp/nix-build-python3.11-duckdb-0.9.0.drv-0/source/tools/pythonpkg/tests/conftest.py'.
-tests/conftest.py:6: in <module>
-    import duckdb
-duckdb/__init__.py:4: in <module>
-    import duckdb.functional as functional
-duckdb/functional/__init__.py:1: in <module>
-    from duckdb.duckdb.functional import (
-E   ModuleNotFoundError: No module named 'duckdb.duckdb'
-/nix/store/x3s84jwqal1gqhc5w7qx291fm5vqqjxh-stdenv-darwin/setup: line 1605: pop_var_context: head of shell_variables not a function context
-```
-`nix-review` summary is:
-```
-10 packages failed to build:
-mycli python310Packages.duckdb python310Packages.duckdb-engine python310Packages.ibis-framework python310Packages.sqlglot python311Packages.duckdb python311Packages.duckdb-engine python311Packages.ibis-framework python311Packages.sqlglot sbclPackages.duckdb
-```
+## Description of changes
+
+Adding the baikal caldav/carddav server https://sabre.io/baikal/
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257455
+base-commit: 97ec5b4c089d3d6636e2292c3ecf3e24913bb0af
