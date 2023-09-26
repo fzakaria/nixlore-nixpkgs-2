@@ -1,38 +1,48 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ultrastardx: 2021-04-03 -> 2023.6.0
-Date: Tue, 26 Sep 2023 22:49:53 +0000
-Message-ID: <257516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ultrastardx: 2021-04-03 -> 2023.6.0
+Date: Tue, 26 Sep 2023 22:49:54 +0000
+Message-ID: <257516.patch.80d83cf47299@nixpkgs.nixlore.dev>
+In-Reply-To: <257516@nixpkgs.nixlore.dev>
+References: <257516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257516/commits/80d83cf47299f1571e80cdb73e34f35e2bf21890
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Closes https://github.com/NixOS/nixpkgs/issues/240524 https://github.com/NixOS/nixpkgs/pull/250959
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257516
-base-commit: bbaae293b9bec5d142848da8eacf02efdb28825d
+ pkgs/games/ultrastardx/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/ultrastardx/default.nix b/pkgs/games/ultrastardx/default.nix
+index b0991af79cbe..424781dd8958 100644
+--- a/pkgs/games/ultrastardx/default.nix
++++ b/pkgs/games/ultrastardx/default.nix
+@@ -31,12 +31,13 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "ultrastardx";
+-  version = "2021-04-03";
++  version = "2023.9.0";
++
+   src = fetchFromGitHub {
+     owner = "UltraStar-Deluxe";
+     repo = "USDX";
+-    rev = "d49e916705092f3d765d85d276b283b9e7e232a6";
+-    sha256 = "0sdcz2vc8i2z50nj7zbkdpxx2mvx0m0927lfsj7d7qr0p8vkm0wa";
++    rev = "v${version}";
++    hash = "sha256-KvYfWdpgN72F8Y5iFNba0SCjPoS33O3FAdrrC49xoGo=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config autoreconfHook ];
+@@ -77,7 +78,7 @@ in stdenv.mkDerivation rec {
+   dontPatchELF = true;
+ 
+   meta = with lib; {
+-    homepage = "http://ultrastardx.sourceforge.net/";
++    homepage = "https://usdx.eu/";
+     description = "Free and open source karaoke game";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ Profpatsch ];
