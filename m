@@ -1,15 +1,15 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] castopod: init at 1.6.4
-Date: Tue, 26 Sep 2023 12:42:26 +0000
-Message-ID: <255033.merged.1695732146@nixpkgs.nixlore.dev>
-In-Reply-To: <255033@nixpkgs.nixlore.dev>
-References: <255033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nixos/tachidesk-server: init at 0.7.0
+Date: Tue, 26 Sep 2023 14:46:07 +0000
+Message-ID: <255038.closed.1695739567@nixpkgs.nixlore.dev>
+In-Reply-To: <255038@nixpkgs.nixlore.dev>
+References: <255038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255033
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255038
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 299e0b95603d1f413536346600ed17e7b4bbb91e.
+Closed without merging.
