@@ -1,46 +1,21 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "ak-coram" <ak-coram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpinyin: Enable strictDeps
-Date: Tue, 26 Sep 2023 21:17:36 +0000
-Message-ID: <257506.patch.ef0d6a7268a3@nixpkgs.nixlore.dev>
-In-Reply-To: <257506@nixpkgs.nixlore.dev>
-References: <257506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] duckdb: 0.8.1 -> 0.9.0
+Date: Tue, 26 Sep 2023 21:19:35 +0000
+Message-ID: <257452.c1736316960@nixpkgs.nixlore.dev>
+In-Reply-To: <257452@nixpkgs.nixlore.dev>
+References: <257452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257506/commits/ef0d6a7268a3252570e270d89335c2228161e329
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257452#issuecomment-1736316960
+X-GitHub-Login: ak-coram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sadly doesn't fix cross-compilation which still fails with
+@purcell I can confirm the CL bindings work just fine with the 0.9.0 DuckDB release in [various configurations](https://github.com/ak-coram/cl-duckdb/actions/runs/6315686113). The bindings had substantial upgrades in the last six months, so they might be worth updating along with DuckDB itself. Multiple CL dependencies have been dropped, but there are also some new ones not yet packaged for NixOS.
 
-```
-../utils/storage/gen_binary_files --table-dir ../data
-.../bin/bash: line 1: ../utils/storage/gen_binary_files: cannot execute binary file: Exec format error
-```
----
- pkgs/development/libraries/libpinyin/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+As for the build error: `Couldn't execute "pkg-config": No such file or directory` is rather common and doesn't usually cause issues, but perhaps `pkg-config` might be able to provide the right flags for the compiler so that the other error goes away. I'm too unfamiliar with Nix to reproduce and test this quickly.
 
-diff --git a/pkgs/development/libraries/libpinyin/default.nix b/pkgs/development/libraries/libpinyin/default.nix
-index ce0b396eed18..2ae333d61ad8 100644
---- a/pkgs/development/libraries/libpinyin/default.nix
-+++ b/pkgs/development/libraries/libpinyin/default.nix
-@@ -29,11 +29,16 @@ stdenv.mkDerivation rec {
-     tar -xzf ${modelData} -C $sourceRoot/data
-   '';
- 
-+  strictDeps = true;
-+
-   nativeBuildInputs = [
-     autoreconfHook
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-     glib
-     db
--    pkg-config
-   ];
- 
-   meta = with lib; {
+Not sure whether only SBCL is supported, but the new ECL release 23.9.9 has some known [GC issues](https://gitlab.com/catap/ecl/-/commit/e8c9355d31e15d15900416e9925db56c54c9f265)  on macOS causing sporadic failures even during compilation. You might want to keep that in mind.
+
+Let me know if I can help out in any way!
