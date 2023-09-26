@@ -1,15 +1,41 @@
-From: "ymstnt" <ymstnt@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] Merge #255226: thunderbird-bin: 115.2.1 -> 115.2.2
-Date: Tue, 26 Sep 2023 21:33:13 +0000
-Message-ID: <257507.patch.5587c9483c3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] discord-ptb: 0.0.45 -> 0.0.46
+Date: Tue, 26 Sep 2023 21:33:14 +0000
+Message-ID: <257507.patch.6238fa513085@nixpkgs.nixlore.dev>
 In-Reply-To: <257507@nixpkgs.nixlore.dev>
 References: <257507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/5587c9483c3a6732498b75e1b103a4d3d3fefe70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/6238fa513085ff573dbdf2da4042df5140b2f70f
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5587c9483c3a6732498b75e1b103a4d3d3fefe70 is a merge and has no patch of its own.]
+(cherry picked from commit 97b7aceef4bbe0917af1b42f92eb8ccc43cf54a6)
+---
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index aa918c132b69..2df56bddfc31 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -2,7 +2,7 @@
+ let
+   versions = if stdenv.isLinux then {
+     stable = "0.0.29";
+-    ptb = "0.0.45";
++    ptb = "0.0.46";
+     canary = "0.0.166";
+     development = "0.0.232";
+   } else {
+@@ -20,7 +20,7 @@ let
+       };
+       ptb = fetchurl {
+         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
+-        sha256 = "cN70ZYl9hxWU5FSCpDbpOuR2Wsz6XtPSDoXOTvcCe7g=";
++        sha256 = "omPqp8iyQpp5UxoOlp0+iaQG6yuKVVGaYhl7I643dqQ=";
+       };
+       canary = fetchurl {
+         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
