@@ -1,47 +1,95 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/64] deepin-wallpapers: 1.7.10 -> 1.7.16
-Date: Tue, 26 Sep 2023 06:14:00 +0000
-Message-ID: <257400.patch.756c6ce67eeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/64] deepin-desktop-theme: init at 1.0.8
+Date: Tue, 26 Sep 2023 06:14:01 +0000
+Message-ID: <257400.patch.9824e03f5e4b@nixpkgs.nixlore.dev>
 In-Reply-To: <257400@nixpkgs.nixlore.dev>
 References: <257400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400/commits/756c6ce67eeb1cc0a864af1ccd7c943027fb5ce0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400/commits/9824e03f5e4bf83e7be89b8b8b213253a39bd762
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../desktops/deepin/artwork/deepin-wallpapers/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ .../artwork/deepin-desktop-theme/default.nix  | 57 +++++++++++++++++++
+ pkgs/desktops/deepin/default.nix              |  1 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/artwork/deepin-desktop-theme/default.nix
 
-diff --git a/pkgs/desktops/deepin/artwork/deepin-wallpapers/default.nix b/pkgs/desktops/deepin/artwork/deepin-wallpapers/default.nix
-index 74a8786abe34..c0aa13f16a6d 100644
---- a/pkgs/desktops/deepin/artwork/deepin-wallpapers/default.nix
-+++ b/pkgs/desktops/deepin/artwork/deepin-wallpapers/default.nix
-@@ -6,21 +6,19 @@
+diff --git a/pkgs/desktops/deepin/artwork/deepin-desktop-theme/default.nix b/pkgs/desktops/deepin/artwork/deepin-desktop-theme/default.nix
+new file mode 100644
+index 000000000000..402eaba74180
+--- /dev/null
++++ b/pkgs/desktops/deepin/artwork/deepin-desktop-theme/default.nix
+@@ -0,0 +1,57 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, cmake
++, gtk3
++, xcursorgen
++, papirus-icon-theme
++, breeze-icons
++, hicolor-icon-theme
++, deepin-icon-theme
++}:
++
++stdenv.mkDerivation rec {
++  pname = "deepin-desktop-theme";
++  version = "1.0.8";
++
++  src = fetchFromGitHub {
++    owner = "linuxdeepin";
++    repo = pname;
++    rev = version;
++    hash = "sha256-Zn4QbVuzySHHizvw78uawbdBNKsvxhNQdq+WlLbabc0=";
++  };
++
++  makeFlags = [ "PREFIX=${placeholder "out"}" ];
++
++  nativeBuildInputs = [
++    cmake
++    gtk3
++    xcursorgen
++  ];
++
++  propagatedBuildInputs = [
++    breeze-icons
++    papirus-icon-theme
++    hicolor-icon-theme
++    deepin-icon-theme
++  ];
++
++  dontDropIconThemeCache = true;
++
++  # flow theme has invalid gtk icon cache
++  # https://github.com/linuxdeepin/developer-center/issues/4291
++  postFixup = ''
++    rm -r $out/share/icons/flow
++    for theme in $out/share/icons/*; do
++      gtk-update-icon-cache $theme
++    done
++  '';
++
++  meta = with lib; {
++    description = "Provides a variety of well-designed theme resources";
++    homepage = "https://github.com/linuxdeepin/deepin-desktop-theme";
++    license = with licenses; [ gpl3Plus cc-by-sa-40 ];
++    platforms = platforms.linux;
++    maintainers = teams.deepin.members;
++  };
++}
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+index f8ba12935008..70e00b754dc5 100644
+--- a/pkgs/desktops/deepin/default.nix
++++ b/pkgs/desktops/deepin/default.nix
+@@ -79,6 +79,7 @@ let
+     deepin-wallpapers = callPackage ./artwork/deepin-wallpapers { };
+     deepin-gtk-theme = callPackage ./artwork/deepin-gtk-theme { };
+     deepin-sound-theme = callPackage ./artwork/deepin-sound-theme { };
++    deepin-desktop-theme = callPackage ./artwork/deepin-desktop-theme { };
  
- stdenv.mkDerivation rec {
-   pname = "deepin-wallpapers";
--  version = "1.7.10";
-+  version = "1.7.16";
- 
-   src = fetchFromGitHub {
-     owner = "linuxdeepin";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-D7DXyPh74VlYn5vKUzDh/P/xoskxs8N/BEg5ZemXRwk=";
-+    hash = "sha256-o5rg1l8N6Ch+BdBLp+HMbVBBvrTdRtn8NSgH/9AnB2Q=";
-   };
- 
-   nativeBuildInputs = [ dde-api ];
- 
-   postPatch = ''
--    patchShebangs blur_image.sh
--
--    substituteInPlace blur_image.sh \
-+    substituteInPlace Makefile \
-       --replace /usr/lib/deepin-api/image-blur ${dde-api}/lib/deepin-api/image-blur
-   '';
- 
+     #### MISC
+     deepin-desktop-base = callPackage ./misc/deepin-desktop-base { };
