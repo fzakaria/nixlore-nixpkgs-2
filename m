@@ -1,102 +1,113 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/64] dde-file-manager: 6.0.23 -> 6.0.31
-Date: Tue, 26 Sep 2023 06:14:02 +0000
-Message-ID: <257400.patch.f21a5f646fce@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/64] dde-dock: 5.5.81 -> 6.0.22
+Date: Tue, 26 Sep 2023 06:14:03 +0000
+Message-ID: <257400.patch.fdc46fb8ec73@nixpkgs.nixlore.dev>
 In-Reply-To: <257400@nixpkgs.nixlore.dev>
 References: <257400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400/commits/f21a5f646fcec6c238959d36896f7dc68900b7d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400/commits/fdc46fb8ec7356b0b0f8bf3f868dedf9d04746ee
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deepin/core/dde-file-manager/default.nix   | 18 +++++++++++++++---
- .../use_v23_dbus_interface.diff                | 13 +++++++++++++
- 2 files changed, 28 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/desktops/deepin/core/dde-file-manager/use_v23_dbus_interface.diff
+ .../desktops/deepin/core/dde-dock/default.nix | 44 +++++++++----------
+ 1 file changed, 22 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/core/dde-file-manager/default.nix b/pkgs/desktops/deepin/core/dde-file-manager/default.nix
-index 21d9ac3fa892..a197980c8d74 100644
---- a/pkgs/desktops/deepin/core/dde-file-manager/default.nix
-+++ b/pkgs/desktops/deepin/core/dde-file-manager/default.nix
-@@ -1,6 +1,7 @@
+diff --git a/pkgs/desktops/deepin/core/dde-dock/default.nix b/pkgs/desktops/deepin/core/dde-dock/default.nix
+index 32e8ca97b6d1..5ea7da4ed201 100644
+--- a/pkgs/desktops/deepin/core/dde-dock/default.nix
++++ b/pkgs/desktops/deepin/core/dde-dock/default.nix
+@@ -1,49 +1,50 @@
  { stdenv
  , lib
- , fetchFromGitHub
 +, fetchpatch
- , runtimeShell
- , dtkwidget
- , qt5integration
-@@ -38,17 +39,18 @@
- , pcre
- , udisks2
- , libisoburn
-+, gsettings-qt
+ , fetchFromGitHub
+-, dtkwidget
+-, dde-qt-dbus-factory
+-, qt5integration
+-, qt5platform-plugins
+-, dde-control-center
+-, deepin-desktop-schemas
+ , cmake
++, extra-cmake-modules
+ , qttools
+-, qtx11extras
+ , pkg-config
+ , wrapQtAppsHook
+ , wrapGAppsHook
++, qtbase
++, dtkwidget
++, qt5integration
++, qt5platform-plugins
++, dwayland
++, qtx11extras
+ , gsettings-qt
+ , libdbusmenu
+ , xorg
+-, gtest
+-, qtbase
  }:
  
  stdenv.mkDerivation rec {
-   pname = "dde-file-manager";
--  version = "6.0.23";
-+  version = "6.0.31";
+   pname = "dde-dock";
+-  version = "5.5.81";
++  version = "6.0.22";
  
    src = fetchFromGitHub {
      owner = "linuxdeepin";
      repo = pname;
      rev = version;
--    hash = "sha256-H+pCWZ1jj5p3gOKXYyLxSmjCMv5/BPIz5A25JGGzrR8=";
-+    hash = "sha256-mc2HcoLrwMXKU8w34KUEh62ZfEIfbJLVzz4JGnUE5EM=";
+-    sha256 = "sha256-x8U5QPfIykaQLjwbErZiYbZC+JyPQQ+jd6MBjDQyUjs=";
++    hash = "sha256-fhc2faiPH35ZKw6SCoGTz+6mgxabNpCFQeY2p68Ba5w=";
    };
  
+   postPatch = ''
+-    substituteInPlace plugins/tray/system-trays/systemtrayscontroller.cpp frame/controller/dockpluginscontroller.cpp \
+-      --replace "/usr/lib/dde-dock/plugins" "/run/current-system/sw/lib/dde-dock/plugins"
++    substituteInPlace plugins/pluginmanager/pluginmanager.cpp frame/controller/quicksettingcontroller.cpp  \
++      --replace "/usr/lib/dde-dock" "/run/current-system/sw/lib/dde-dock"
+ 
+-    substituteInPlace plugins/show-desktop/showdesktopplugin.cpp frame/window/components/desktop_widget.cpp \
+-      --replace "/usr/lib/deepin-daemon" "/run/current-system/sw/lib/deepin-daemon"
++    substituteInPlace configs/com.deepin.dde.dock.json frame/util/common.h \
++    --replace "/usr" "/run/current-system/sw"
+ 
+-    substituteInPlace plugins/{dcc-dock-plugin/settings_module.cpp,tray/system-trays/systemtrayscontroller.cpp} \
+-      --replace "/usr" "$out"
+-    '';
++    for file in $(grep -rl "/usr/lib/deepin-daemon"); do
++      substituteInPlace $file --replace "/usr/lib/deepin-daemon" "/run/current-system/sw/lib/deepin-daemon"
++    done
++   '';
+ 
    nativeBuildInputs = [
-@@ -60,6 +62,16 @@ stdenv.mkDerivation rec {
-   ];
+     cmake
++    extra-cmake-modules
+     qttools
+     pkg-config
+     wrapQtAppsHook
+@@ -52,18 +53,17 @@ stdenv.mkDerivation rec {
    dontWrapGApps = true;
  
-+  patches = [
-+    ./use_v23_dbus_interface.diff
-+
-+    (fetchpatch {
-+      name = "use-pkgconfig-to-check-mount.patch";
-+      url = "https://github.com/linuxdeepin/dde-file-manager/commit/b6c210057d991591df45b80607a614e7a57a9dc0.patch";
-+      hash = "sha256-k0ZYlOVN3hHs1qvvRaJ3i6okOhDE+DoUKGs9AhSFBGU=";
-+    })
-+  ];
-+
-   postPatch = ''
-     patchShebangs .
- 
-@@ -115,11 +127,11 @@ stdenv.mkDerivation rec {
-     pcre
-     udisks2
-     libisoburn
-+    gsettings-qt
+   buildInputs = [
++    qtbase
+     dtkwidget
+     qt5platform-plugins
+-    dde-qt-dbus-factory
+-    dde-control-center
+-    deepin-desktop-schemas
++    dwayland
+     qtx11extras
+     gsettings-qt
+     libdbusmenu
+     xorg.libXcursor
+     xorg.libXtst
+     xorg.libXdmcp
+-    gtest
++    xorg.libXres
    ];
  
-   cmakeFlags = [
-     "-DVERSION=${version}"
--    "-DDEEPIN_OS_VERSION=20"
-   ];
- 
-   enableParallelBuilding = true;
-diff --git a/pkgs/desktops/deepin/core/dde-file-manager/use_v23_dbus_interface.diff b/pkgs/desktops/deepin/core/dde-file-manager/use_v23_dbus_interface.diff
-new file mode 100644
-index 000000000000..5a42ecd4a1f5
---- /dev/null
-+++ b/pkgs/desktops/deepin/core/dde-file-manager/use_v23_dbus_interface.diff
-@@ -0,0 +1,13 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index e93d3ad..94e3eca 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -30,7 +30,7 @@ if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
-+ endif()
-+ 
-+ #Indentify the version
-+-if (${DEEPIN_OS_VERSION} MATCHES "23")
-++if (TRUE)
-+     add_definitions(-DCOMPILE_ON_V23)
-+     set(COMPLIE_ON_V23 TRUE)
-+     message("COMPILE ON v23")
+   outputs = [ "out" "dev" ];
