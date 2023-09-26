@@ -1,42 +1,26 @@
-From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sozu: 0.15.4 -> 0.15.5
-Date: Tue, 26 Sep 2023 07:46:39 +0000
-Message-ID: <257414.patch.3e2a9e7137b5@nixpkgs.nixlore.dev>
-In-Reply-To: <257414@nixpkgs.nixlore.dev>
-References: <257414@nixpkgs.nixlore.dev>
+Subject: Re: The FDK AAC codec is under an incorrect license
+Date: Tue, 26 Sep 2023 07:48:23 +0000
+Message-ID: <257324.c1735009504@nixpkgs.nixlore.dev>
+In-Reply-To: <257324@nixpkgs.nixlore.dev>
+References: <257324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257414/commits/3e2a9e7137b5320b8345618dfc0be1c425f739dd
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257324#issuecomment-1735009504
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sozu/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> https://fedoraproject.org/wiki/Licensing/FDK-AAC and https://en.wikipedia.org/wiki/Fraunhofer_FDK_AAC say it's a custom free license.
 
-diff --git a/pkgs/servers/sozu/default.nix b/pkgs/servers/sozu/default.nix
-index 13031f72aa9d..beb544de0bae 100644
---- a/pkgs/servers/sozu/default.nix
-+++ b/pkgs/servers/sozu/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "sozu";
--  version = "0.15.4";
-+  version = "0.15.5";
- 
-   src = fetchFromGitHub {
-     owner = "sozu-proxy";
-     repo = pname;
-     rev = version;
--    hash = "sha256-kyD4MXk6MajAJb0k7jDquPFodq7NLPsaZbGHcZMojC4=";
-+    hash = "sha256-EKp+BR1x98BFDl4d6cCwBlldF6NT66SfrchNvyasI0s=";
-   };
- 
--  cargoHash = "sha256-qfuTkf31b5rHdYbTraFDw1FtZ0jGdQaM2V3idVHk/u4=";
-+  cargoHash = "sha256-8uiMQPXhZyk3YteTQfxzFIt9xlJzvogUy+WqsHBzmhk=";
- 
-   nativeBuildInputs = [ protobuf ];
- 
+Debian considers it non-free according to their criteria: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=694257
+
+> I've tried to get a
+> clarification about whether or not the license allows a commercial
+> software, with or without access to the (possibly modified) source
+> code and the answer was basically "we cannot answer your question".
+> 
+> Thus, I believe that the package will have to go to non-free.
+
+I don't know what our definition of "free" is or if we follow anyone else's system in that regard though.
