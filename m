@@ -1,43 +1,61 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python310Packages.icalendar: 5.0.7 -> 5.0.10
-Date: Tue, 26 Sep 2023 04:18:20 +0000
-Message-ID: <257383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python310Packages.icalendar: 5.0.7 -> 5.0.10
+Date: Tue, 26 Sep 2023 04:18:21 +0000
+Message-ID: <257383.patch.309d7744dc70@nixpkgs.nixlore.dev>
+In-Reply-To: <257383@nixpkgs.nixlore.dev>
+References: <257383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257383/commits/309d7744dc70b6bebd79dc5314ffcdc3e2616475
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-blocked by https://github.com/niccokunzmann/x-wr-timezone/issues/8
+Diff: https://github.com/collective/icalendar/compare/refs/tags/v5.0.7...v5.0.10
 
-## Description of changes
-Diff: https://github.com/collective/icalendar/compare/refs/tags/v5.0.7...v5.0.9
-
-Changelog: https://github.com/collective/icalendar/blob/v5.0.9/CHANGES.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/collective/icalendar/blob/v5.0.10/CHANGES.rst
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257383
-base-commit: 24223d5716724590a5ce68512aa5862a6180a0d1
+ pkgs/development/python-modules/icalendar/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/icalendar/default.nix b/pkgs/development/python-modules/icalendar/default.nix
+index 0fd19ff24900..c1237dc58829 100644
+--- a/pkgs/development/python-modules/icalendar/default.nix
++++ b/pkgs/development/python-modules/icalendar/default.nix
+@@ -6,11 +6,11 @@
+ , python-dateutil
+ , pytz
+ , hypothesis
+-, pytest
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "5.0.7";
++  version = "5.0.10";
+   pname = "icalendar";
+   format = "setuptools";
+ 
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "collective";
+     repo = "icalendar";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-fblcbyctnvd7DOc+tMWzg+90NHzZvH5xiY6BfJakQVo=";
++    hash = "sha256-sRsUjNClJ58kmCRiwSe7oq20eamj95Vwy/o0xPU8qPw=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -30,9 +30,11 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     hypothesis
+-    pytest
++    pytestCheckHook
+   ];
+ 
++  pytestFlagsArray = [ "src/icalendar" ];
++
+   meta = with lib; {
+     changelog = "https://github.com/collective/icalendar/blob/v${version}/CHANGES.rst";
+     description = "A parser/generator of iCalendar files";
