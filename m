@@ -1,116 +1,124 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/64] dde-session-shell: 5.6.4 -> 6.0.10
-Date: Tue, 26 Sep 2023 06:14:08 +0000
-Message-ID: <257400.patch.9e079d770adf@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/64] dde-session-ui: 5.6.2 -> 6.0.10
+Date: Tue, 26 Sep 2023 06:14:09 +0000
+Message-ID: <257400.patch.7613b21f12a0@nixpkgs.nixlore.dev>
 In-Reply-To: <257400@nixpkgs.nixlore.dev>
 References: <257400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400/commits/9e079d770adf0e806d6fb67f791031b5936a8938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400/commits/7613b21f12a08712517fd8ac7efe5a762bc57b91
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deepin/core/dde-session-shell/default.nix | 31 +++++++++----------
- 1 file changed, 15 insertions(+), 16 deletions(-)
+ .../deepin/core/dde-session-ui/default.nix    | 52 +++++--------------
+ 1 file changed, 14 insertions(+), 38 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/core/dde-session-shell/default.nix b/pkgs/desktops/deepin/core/dde-session-shell/default.nix
-index ac5f5fbc7ec0..48479c6893ea 100644
---- a/pkgs/desktops/deepin/core/dde-session-shell/default.nix
-+++ b/pkgs/desktops/deepin/core/dde-session-shell/default.nix
-@@ -2,49 +2,46 @@
+diff --git a/pkgs/desktops/deepin/core/dde-session-ui/default.nix b/pkgs/desktops/deepin/core/dde-session-ui/default.nix
+index d07389c6646e..a732589d7ea1 100644
+--- a/pkgs/desktops/deepin/core/dde-session-ui/default.nix
++++ b/pkgs/desktops/deepin/core/dde-session-ui/default.nix
+@@ -1,39 +1,29 @@
+ { stdenv
  , lib
  , fetchFromGitHub
- , linkFarm
--, dtkwidget
--, qt5integration
--, qt5platform-plugins
--, dde-qt-dbus-factory
- , cmake
- , pkg-config
- , qttools
--, qtx11extras
- , wrapQtAppsHook
- , wrapGAppsHook
++, cmake
++, pkg-config
++, qttools
++, wrapQtAppsHook
 +, qtbase
-+, dtkwidget
-+, qt5integration
-+, qt5platform-plugins
-+, deepin-pw-check
+ , dtkwidget
+ , qt5integration
+ , qt5platform-plugins
+-, pkg-config
+-, cmake
+ , dde-dock
+-, dde-qt-dbus-factory
+-, deepin-gettext-tools
  , gsettings-qt
- , lightdm_qt
-+, qtx11extras
- , linux-pam
- , xorg
--, kwayland
+-, lightdm_qt
+-, qttools
+ , qtx11extras
+-, util-linux
+-, xorg
+-, pcre
+-, libselinux
+-, libsepol
+-, wrapQtAppsHook
  , gtest
- , xkeyboard_config
- , dbus
+-, xkeyboard_config
 -, qtbase
- , dde-session-shell
+-, dbus
  }:
-+
+ 
  stdenv.mkDerivation rec {
-   pname = "dde-session-shell";
--  version = "5.6.4";
+   pname = "dde-session-ui";
+-  version = "5.6.2";
 +  version = "6.0.10";
  
    src = fetchFromGitHub {
      owner = "linuxdeepin";
      repo = pname;
      rev = version;
--    sha256 = "sha256-mrdGu4t86d3No23IrnjypVLx1jxaySatr0xPMY9l5S4";
-+    hash = "sha256-h4X3RZe7+CxVeFmk/7+7K4d/2D1+jhECKQaxl4TsuvM=";
+-    sha256 = "sha256-3lW/M07b6gXzGcvQYB+Ojqdq7TfJBaMIKfmfG7o3wWg=";
++    hash = "sha256-JwktVbwWdfqURhZuEFdB5oaKMsBZu5DekpZ2WGpcL4Q=";
    };
  
    postPatch = ''
--    substituteInPlace src/lightdm-deepin-greeter/greeterworker.cpp \
--      --replace "/usr/include/shadow.h" "shadow.h"
+@@ -41,22 +31,10 @@ stdenv.mkDerivation rec {
+       --replace "/usr/share/backgrounds" "/run/current-system/sw/share/backgrounds" \
+       --replace "/usr/share/wallpapers" "/run/current-system/sw/share/wallpapers"
+ 
+-    substituteInPlace global_util/xkbparser.h \
+-      --replace "/usr/share/X11/xkb/rules/base.xml" "${xkeyboard_config}/share/X11/xkb/rules/base.xml"
 -
-     substituteInPlace scripts/lightdm-deepin-greeter files/wayland/lightdm-deepin-greeter-wayland \
+-    substituteInPlace dde-warning-dialog/com.deepin.dde.WarningDialog.service dde-osd/files/dde-osd.desktop dde-welcome/com.deepin.dde.welcome.service \
++    substituteInPlace dde-warning-dialog/src/org.deepin.dde.WarningDialog1.service dde-welcome/src/org.deepin.dde.Welcome1.service \
        --replace "/usr/lib/deepin-daemon" "/run/current-system/sw/lib/deepin-daemon"
  
-     substituteInPlace src/session-widgets/auth_module.h \
-       --replace "/usr/lib/dde-control-center" "/run/current-system/sw/lib/dde-control-center"
+-    substituteInPlace dde-osd/notification/bubbletool.cpp \
+-      --replace "/usr/share" "/run/current-system/sw/share"
+-
+-    substituteInPlace dde-osd/files/{com.deepin.dde.Notification.service,com.deepin.dde.freedesktop.Notification.service,com.deepin.dde.osd.service} \
+-      --replace "/usr/bin/dbus-send" "${dbus}/bin/dbus-send" \
+-      --replace "/usr/share" "$out/share"
+-
+-     substituteInPlace dde-lowpower/main.cpp dmemory-warning-dialog/main.cpp dde-touchscreen-dialog/main.cpp dnetwork-secret-dialog/main.cpp dde-suspend-dialog/main.cpp \
+-    dde-warning-dialog/main.cpp dde-bluetooth-dialog/main.cpp dde-welcome/main.cpp dde-hints-dialog/main.cpp dde-osd/main.cpp dde-wm-chooser/main.cpp \
+-    dde-license-dialog/{content.cpp,main.cpp} dmemory-warning-dialog/com.deepin.dde.MemoryWarningDialog.service \
++    substituteInPlace dmemory-warning-dialog/src/org.deepin.dde.MemoryWarningDialog1.service \
+       --replace "/usr" "$out"
+   '';
  
--    substituteInPlace src/global_util/plugin_manager/modules_loader.cpp \
-+    substituteInPlace src/global_util/modules_loader.cpp \
-       --replace "/usr/lib/dde-session-shell/modules" "/run/current-system/sw/lib/dde-session-shell/modules"
- 
-     substituteInPlace src/{session-widgets/{lockcontent.cpp,userinfo.cpp},widgets/fullscreenbackground.cpp} \
-@@ -53,7 +50,7 @@ stdenv.mkDerivation rec {
-     substituteInPlace src/global_util/xkbparser.h \
-       --replace "/usr/share/X11/xkb/rules/base.xml" "${xkeyboard_config}/share/X11/xkb/rules/base.xml"
- 
--    substituteInPlace files/{com.deepin.dde.shutdownFront.service,com.deepin.dde.lockFront.service} \
-+    substituteInPlace files/{org.deepin.dde.ShutdownFront1.service,org.deepin.dde.LockFront1.service} \
-       --replace "/usr/bin/dbus-send" "${dbus}/bin/dbus-send" \
-       --replace "/usr/share" "$out/share"
- 
-@@ -73,14 +70,14 @@ stdenv.mkDerivation rec {
-   dontWrapGApps = true;
+@@ -64,25 +42,23 @@ stdenv.mkDerivation rec {
+     cmake
+     pkg-config
+     qttools
+-    deepin-gettext-tools
+     wrapQtAppsHook
+   ];
  
    buildInputs = [
 +    qtbase
      dtkwidget
      qt5platform-plugins
+     dde-dock
 -    dde-qt-dbus-factory
-+    deepin-pw-check
      gsettings-qt
-     lightdm_qt
      qtx11extras
-     linux-pam
--    kwayland
-     xorg.libXcursor
-     xorg.libXtst
-     xorg.libXrandr
-@@ -88,6 +85,8 @@ stdenv.mkDerivation rec {
+-    pcre
+-    xorg.libXdmcp
+-    util-linux
+-    libselinux
+-    libsepol
      gtest
    ];
  
-+  outputs = [ "out" "dev" ];
++  cmakeFlags = [
++   "-DDISABLE_SYS_UPDATE=ON"
++  ];
 +
    # qt5integration must be placed before qtsvg in QT_PLUGIN_PATH
    qtWrapperArgs = [
