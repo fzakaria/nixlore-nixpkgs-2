@@ -1,17 +1,15 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] Jellyfin{,-web}: 10.8.10 -> 10.8.11
-Date: Tue, 26 Sep 2023 08:50:51 +0000
-Message-ID: <257370.r1643717687@nixpkgs.nixlore.dev>
-In-Reply-To: <257370@nixpkgs.nixlore.dev>
-References: <257370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slurm: init at 0.4.4
+Date: Tue, 26 Sep 2023 08:50:56 +0000
+Message-ID: <257357.c1735106395@nixpkgs.nixlore.dev>
+In-Reply-To: <257357@nixpkgs.nixlore.dev>
+References: <257357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257370#pullrequestreview-1643717687
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257357#issuecomment-1735106395
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: purcell <purcell@users.noreply.github.com>
+Cool, I'm working on it now and try to correct the errors from the checks (:
