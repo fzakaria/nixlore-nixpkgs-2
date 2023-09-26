@@ -1,45 +1,29 @@
-From: "figsoda" <figsoda@pm.me>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-script: 0.31.0 -> 0.32.0
-Date: Tue, 26 Sep 2023 18:40:03 +0000
-Message-ID: <257484.patch.f501e8a9b3bb@nixpkgs.nixlore.dev>
-In-Reply-To: <257484@nixpkgs.nixlore.dev>
-References: <257484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] babashka: use upstream version of Clojure tools
+Date: Tue, 26 Sep 2023 18:42:45 +0000
+Message-ID: <257473.rc1337639679@nixpkgs.nixlore.dev>
+In-Reply-To: <257473.patch.9e2ee4c84610@nixpkgs.nixlore.dev>
+References: <257473@nixpkgs.nixlore.dev> <257473.patch.9e2ee4c84610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257484/commits/f501e8a9b3bbba1f424ee94696cfa10fbd997f17
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257473#discussion_r1337639679
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fornwall/rust-script/compare/0.31.0...0.32.0
+> diff --git a/pkgs/development/interpreters/babashka/wrapped.nix b/pkgs/development/interpreters/babashka/wrapped.nix
+> @@ -16,26 +18,42 @@
+> [...]
+> +    owner = "babashka";
+> +    repo = "babashka";
+> +    rev = "v${version}";
+> +    hash = "sha256-xwc+IjaMUPPWxFf0oKOkB+ixgZ9sXfci1rioX050e6o=";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  clojureToolsVersion = lib.removeSuffix "\n" (builtins.readFile "${src}/deps.clj/resources/DEPS_CLJ_RELEASED_VERSION");
 
-Changelog: https://github.com/fornwall/rust-script/releases/tag/0.32.0
----
- pkgs/development/tools/rust/rust-script/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+DEPS_CLJ_RELEASED_VERSION is included in the source from babashka-unwrapped, we don't need to download babashka again, take a look to https://github.com/babashka/babashka/releases/download/v1.3.184/babashka-1.3.184-standalone.jar
 
-diff --git a/pkgs/development/tools/rust/rust-script/default.nix b/pkgs/development/tools/rust/rust-script/default.nix
-index a70c67037ff2..6551c838e3d8 100644
---- a/pkgs/development/tools/rust/rust-script/default.nix
-+++ b/pkgs/development/tools/rust/rust-script/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rust-script";
--  version = "0.31.0";
-+  version = "0.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "fornwall";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-W0+UaP0aROfGuvWhPcq6QYJZ6XgUAp4XARTzr3Pch/o=";
-+    sha256 = "sha256-VyiVa1aeJslH1Vkg0TvON7VDiJVMIIbrlmx2FRDz75o=";
-   };
- 
--  cargoSha256 = "sha256-dNtAee7lyrlamZEtkrrGgs25xW74UixI4NdeD35wzJU=";
-+  cargoSha256 = "sha256-K7wT5Og1nx+UcsehLbpUx0NlvoaicMDd02SkUoAncwI=";
- 
-   # tests require network access
-   doCheck = false;
+We could add that file to the derivation outputs in babashka-unwrapped if needed.
