@@ -1,57 +1,21 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.openai: 0.28.0 -> 0.28.1
-Date: Tue, 26 Sep 2023 19:40:09 +0000
-Message-ID: <257490.c1736177458@nixpkgs.nixlore.dev>
-In-Reply-To: <257490@nixpkgs.nixlore.dev>
-References: <257490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mecab: add support for the UTF-8 charset + refactor
+Date: Tue, 26 Sep 2023 19:43:57 +0000
+Message-ID: <257480.rc1337699414@nixpkgs.nixlore.dev>
+In-Reply-To: <257480.rc1337681627@nixpkgs.nixlore.dev>
+References: <257480@nixpkgs.nixlore.dev> <257480.rc1337681627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257490#issuecomment-1736177458
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257480#discussion_r1337699414
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 257490` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/text/mecab/ipadic.nix b/pkgs/tools/text/mecab/ipadic.nix
+> @@ -1,18 +1,19 @@
+>  { stdenv, fetchurl, mecab-nodic }:
+>  
+> -stdenv.mkDerivation {
 
-  4 packages marked as broken and skipped:
-
-- chatgpt-retrieval-plugin
-- chatgpt-retrieval-plugin.dist
-- khoj
-- khoj.dist
-
-  2 packages failed to build:
-
-- checkov
-- checkov.dist
-
-  27 packages built:
-
-- chatblade
-- chatblade.dist
-- imaginer
-- open-interpreter
-- open-interpreter.dist
-- openai (python310Packages.openai)
-- openai-full
-- openai-full.dist
-- openai.dist (python310Packages.openai.dist)
-- pentestgpt
-- pentestgpt.dist
-- python310Packages.guidance
-- python310Packages.guidance.dist
-- python310Packages.langchain
-- python310Packages.langchain.dist
-- python310Packages.litellm
-- python310Packages.litellm.dist
-- python310Packages.minichain
-- python310Packages.minichain.dist
-- python311Packages.guidance
-- python311Packages.guidance.dist
-- python311Packages.litellm
-- python311Packages.litellm.dist
-- python311Packages.openai
-- python311Packages.openai.dist
-- shell-genie
-- shell-genie.dist
+It's kinda ugly. Done.
