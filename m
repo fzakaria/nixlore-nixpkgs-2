@@ -1,32 +1,15 @@
-From: "Emery Hemingway" <ehmry@posteo.net>
+From: "ymstnt" <ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] nano: fix tiny build
-Date: Tue, 26 Sep 2023 21:33:51 +0000
-Message-ID: <257507.patch.47201aca4379@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] Merge pull request #255515 from NixOS/backport-254895-to-release-23.05
+Date: Tue, 26 Sep 2023 21:33:52 +0000
+Message-ID: <257507.patch.26b85cdf2969@nixpkgs.nixlore.dev>
 In-Reply-To: <257507@nixpkgs.nixlore.dev>
 References: <257507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/47201aca437979d60f6d88046d2f42babbc5196e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/26b85cdf29695c9d56e688142f63ccfc09ac798b
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d14ea5ecd17bdf19824d0fab5cf26af769ced98b)
----
- pkgs/applications/editors/nano/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/nano/default.nix b/pkgs/applications/editors/nano/default.nix
-index bd8049699514..d2a908464b6f 100644
---- a/pkgs/applications/editors/nano/default.nix
-+++ b/pkgs/applications/editors/nano/default.nix
-@@ -32,7 +32,7 @@ in stdenv.mkDerivation rec {
-     (lib.enableFeature enableTiny "tiny")
-   ];
- 
--  postInstall = ''
-+  postInstall = if enableTiny then null else ''
-     cp ${nixSyntaxHighlight}/nix.nanorc $out/share/nano/
-   '';
- 
+[nixlore: commit 26b85cdf29695c9d56e688142f63ccfc09ac798b is a merge and has no patch of its own.]
