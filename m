@@ -1,96 +1,268 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] graalvmCEPackages.buildGraalvm: mark as broken in darwin
-Date: Tue, 26 Sep 2023 12:31:57 +0000
-Message-ID: <257433.patch.55d52249a78e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] graalvmCEPackages: refactor
+Date: Tue, 26 Sep 2023 12:31:58 +0000
+Message-ID: <257433.patch.924991888a04@nixpkgs.nixlore.dev>
 In-Reply-To: <257433@nixpkgs.nixlore.dev>
 References: <257433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257433/commits/55d52249a78efa4bab99a9b2d617ec35d0bc9143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257433/commits/924991888a04516a437175e9ca38f1b64f0fb069
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../community-edition/buildGraalvm.nix        | 21 +++++++++++--------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ .../graalvm/community-edition/default.nix     | 37 ++++---------------
+ .../community-edition/graaljs/default.nix     | 10 +++--
+ .../community-edition/graaljs/hashes.nix      |  4 +-
+ .../community-edition/graalnodejs/default.nix | 10 +++--
+ .../community-edition/graalnodejs/hashes.nix  |  4 +-
+ .../community-edition/graalpy/default.nix     | 10 +++--
+ .../community-edition/graalpy/hashes.nix      |  4 +-
+ .../community-edition/graalvm-ce/default.nix  | 10 +++++
+ .../community-edition/graalvm-ce/hashes.nix   |  4 +-
+ .../community-edition/truffleruby/default.nix |  7 ++--
+ .../community-edition/truffleruby/hashes.nix  |  4 +-
+ .../graalvm/community-edition/update.sh       |  2 +-
+ 12 files changed, 50 insertions(+), 56 deletions(-)
+ create mode 100644 pkgs/development/compilers/graalvm/community-edition/graalvm-ce/default.nix
 
-diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-index ce9e3ac3ebec..a260aacb97a7 100644
---- a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-+++ b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-@@ -6,7 +6,6 @@
- , cups
- , darwin
- , fontconfig
--, gcc
- , glib
- , glibc
- , gtk3
-@@ -27,20 +26,20 @@
- assert useMusl -> stdenv.isLinux;
- let
-   extraArgs = builtins.removeAttrs args [
-+    "lib"
-+    "stdenv"
-     "alsa-lib"
-     "autoPatchelfHook"
-     "cairo"
-     "cups"
-     "darwin"
-     "fontconfig"
--    "gcc"
-     "glib"
-+    "glibc"
-     "gtk3"
--    "lib"
-     "makeWrapper"
-     "musl"
-     "setJavaClassPath"
--    "stdenv"
-     "unzip"
-     "writeShellScriptBin"
-     "xorg"
-@@ -59,7 +58,7 @@ let
+diff --git a/pkgs/development/compilers/graalvm/community-edition/default.nix b/pkgs/development/compilers/graalvm/community-edition/default.nix
+index e855bd2a7da5..4c3c16415481 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/default.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/default.nix
+@@ -4,41 +4,18 @@
+ , fetchurl
+ }:
  
-   # GraalVM 21.3.0+ expects musl-gcc as <system>-musl-gcc
-   musl-gcc = (writeShellScriptBin "${stdenv.hostPlatform.system}-musl-gcc" ''${lib.getDev musl}/bin/musl-gcc "$@"'');
--  binPath = lib.makeBinPath ([ gcc ] ++ lib.optionals useMusl [ musl-gcc ]);
-+  binPath = lib.makeBinPath ([ stdenv.cc ] ++ lib.optionals useMusl [ musl-gcc ]);
+-let
++{
+   buildGraalvm = callPackage ./buildGraalvm.nix;
++
+   buildGraalvmProduct = callPackage ./buildGraalvmProduct.nix;
+-  hashes = product: (import (./. + "/${product}/hashes.nix"));
+-  version = product: (hashes product).version;
+-  platforms = product: builtins.attrNames (hashes product).${product};
+-  source = product: (hashes product).${product}.${stdenv.system}
+-    or (throw "Unsupported product combination: product=${product} system=${stdenv.system}");
+-in
+-rec {
+-  inherit buildGraalvm buildGraalvmProduct;
  
-   runtimeLibraryPath = lib.makeLibraryPath
-     ([ cups ] ++ lib.optionals gtkSupport [ cairo glib gtk3 ]);
-@@ -127,9 +126,11 @@ let
-       if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
-       EOF
+-  graalvm-ce = buildGraalvm {
+-    version = version "graalvm-ce";
+-    src = fetchurl (source "graalvm-ce");
+-    meta.platforms = platforms "graalvm-ce";
+-  };
++  graalvm-ce = callPackage ./graalvm-ce { };
  
--      wrapProgram $out/bin/native-image \
--        --prefix PATH : ${binPath} \
--        ${toString (map (l: "--add-flags '-H:CLibraryPath=${l}/lib'") cLibs)}
-+      ${lib.optionalString stdenv.isLinux ''
-+        wrapProgram $out/bin/native-image \
-+          --prefix PATH : ${binPath} \
-+          ${toString (map (l: "--add-flags '-H:CLibraryPath=${l}/lib'") cLibs)}
-+      ''}
-     '';
+-  graaljs = callPackage ./graaljs {
+-    version = version "graaljs";
+-    src = fetchurl (source "graaljs");
+-  };
++  graaljs = callPackage ./graaljs { };
  
-     preFixup = lib.optionalString (stdenv.isLinux) ''
-@@ -162,7 +163,7 @@ let
-       $out/bin/java -XX:+UnlockExperimentalVMOptions -XX:+EnableJVMCI -XX:+UseJVMCICompiler HelloWorld | fgrep 'Hello World'
+-  graalnodejs = callPackage ./graalnodejs {
+-    version = "21";
+-    src = fetchurl (source "graalnodejs");
+-  };
++  graalnodejs = callPackage ./graalnodejs { };
  
-       echo "Ahead-Of-Time compilation"
--      $out/bin/native-image -H:-CheckToolchain -H:+ReportExceptionStackTraces HelloWorld
-+      $out/bin/native-image -H:+UnlockExperimentalVMOptions -H:-CheckToolchain -H:+ReportExceptionStackTraces HelloWorld
-       ./helloworld | fgrep 'Hello World'
+-  graalpy = callPackage ./graalpy {
+-    version = version "graalpy";
+-    src = fetchurl (source "graalpy");
+-  };
++  graalpy = callPackage ./graalpy { };
  
-       ${# --static is only available in Linux
-@@ -198,6 +199,8 @@ let
-       sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-       mainProgram = "java";
-       maintainers = with maintainers; teams.graalvm-ce.members ++ [ ];
-+      # fatal error: 'Foundation/Foundation.h' file not found
-+      broken = stdenv.isDarwin;
-     } // (args.meta or { }));
-   } // extraArgs);
- in
+-  truffleruby = callPackage ./truffleruby {
+-    version = version "truffleruby";
+-    src = fetchurl (source "truffleruby");
+-  };
++  truffleruby = callPackage ./truffleruby { };
+ }
+diff --git a/pkgs/development/compilers/graalvm/community-edition/graaljs/default.nix b/pkgs/development/compilers/graalvm/community-edition/graaljs/default.nix
+index 00aafa51d7c0..0a7f04052bb6 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/graaljs/default.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/graaljs/default.nix
+@@ -1,10 +1,12 @@
+-{ graalvmCEPackages
+-, src
+-, version
++{ stdenv
++, fetchurl
++, graalvmCEPackages
+ }:
+ 
+ graalvmCEPackages.buildGraalvmProduct {
+-  inherit src version;
++  src = fetchurl (import ./hashes.nix).hashes.${stdenv.system};
++  version = (import ./hashes.nix).version;
++
+   product = "js-installable-svm";
+ 
+   doInstallCheck = true;
+diff --git a/pkgs/development/compilers/graalvm/community-edition/graaljs/hashes.nix b/pkgs/development/compilers/graalvm/community-edition/graaljs/hashes.nix
+index 8dab59fe1da1..7be76a1cb6e9 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/graaljs/hashes.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/graaljs/hashes.nix
+@@ -1,7 +1,7 @@
+-# Generated by pkgs/development/compilers/graalvm/community-edition/update.sh script
++# Generated by ./update.sh script
+ {
+   "version" = "23.1.0";
+-  "graaljs" = {
++  "hashes" = {
+     "aarch64-linux" = {
+       sha256 = "09q88nsbz0lrl866x3hqxm3hb5wpn4x5rp6pk69x1v6xzl58wzq2";
+       url = "https://github.com/oracle/graaljs/releases/download/graal-23.1.0/graaljs-community-23.1.0-linux-aarch64.tar.gz";
+diff --git a/pkgs/development/compilers/graalvm/community-edition/graalnodejs/default.nix b/pkgs/development/compilers/graalvm/community-edition/graalnodejs/default.nix
+index cc38253657ce..fb6d1595bbf3 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/graalnodejs/default.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/graalnodejs/default.nix
+@@ -1,10 +1,12 @@
+-{ graalvmCEPackages
+-, src
+-, version
++{ stdenv
++, fetchurl
++, graalvmCEPackages
+ }:
+ 
+ graalvmCEPackages.buildGraalvmProduct {
+-  inherit src version;
++  src = fetchurl (import ./hashes.nix).hashes.${stdenv.system};
++  version = (import ./hashes.nix).version;
++
+   product = "nodejs-installable-svm";
+ 
+   doInstallCheck = true;
+diff --git a/pkgs/development/compilers/graalvm/community-edition/graalnodejs/hashes.nix b/pkgs/development/compilers/graalvm/community-edition/graalnodejs/hashes.nix
+index 0874c37ca998..516098f8b40d 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/graalnodejs/hashes.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/graalnodejs/hashes.nix
+@@ -1,7 +1,7 @@
+-# Generated by pkgs/development/compilers/graalvm/community-edition/update.sh script
++# Generated by ./update.sh script
+ {
+   "version" = "23.1.0";
+-  "graalnodejs" = {
++  "hashes" = {
+     "aarch64-linux" = {
+       sha256 = "056x616pp0b25wsryzrfrfnjaxr3444fc3hmv8jspl4pjxjrais2";
+       url = "https://github.com/oracle/graaljs/releases/download/graal-23.1.0/graalnodejs-community-23.1.0-linux-aarch64.tar.gz";
+diff --git a/pkgs/development/compilers/graalvm/community-edition/graalpy/default.nix b/pkgs/development/compilers/graalvm/community-edition/graalpy/default.nix
+index 3526f9fc0b3a..e2b28500f7fe 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/graalpy/default.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/graalpy/default.nix
+@@ -1,10 +1,12 @@
+-{ graalvmCEPackages
+-, src
+-, version
++{ stdenv
++, fetchurl
++, graalvmCEPackages
+ }:
+ 
+ graalvmCEPackages.buildGraalvmProduct {
+-  inherit src version;
++  src = fetchurl (import ./hashes.nix).hashes.${stdenv.system};
++  version = (import ./hashes.nix).version;
++
+   product = "graalpy";
+ 
+   doInstallCheck = true;
+diff --git a/pkgs/development/compilers/graalvm/community-edition/graalpy/hashes.nix b/pkgs/development/compilers/graalvm/community-edition/graalpy/hashes.nix
+index 21dfb4db4d0d..ecebf6f34570 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/graalpy/hashes.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/graalpy/hashes.nix
+@@ -1,7 +1,7 @@
+-# Generated by pkgs/development/compilers/graalvm/community-edition/update.sh script
++# Generated by ./update.sh script
+ {
+   "version" = "23.1.0";
+-  "graalpy" = {
++  "hashes" = {
+     "aarch64-linux" = {
+       sha256 = "0n0zz86h7jsqgdiyj6vj7qw57ny40jpmfvylyxq70riy86a4zp67";
+       url = "https://github.com/oracle/graalpython/releases/download/graal-23.1.0/graalpy-community-23.1.0-linux-aarch64.tar.gz";
+diff --git a/pkgs/development/compilers/graalvm/community-edition/graalvm-ce/default.nix b/pkgs/development/compilers/graalvm/community-edition/graalvm-ce/default.nix
+new file mode 100644
+index 000000000000..a514fe80624a
+--- /dev/null
++++ b/pkgs/development/compilers/graalvm/community-edition/graalvm-ce/default.nix
+@@ -0,0 +1,10 @@
++{ stdenv
++, fetchurl
++, graalvmCEPackages
++}:
++
++graalvmCEPackages.buildGraalvm {
++  src = fetchurl (import ./hashes.nix).hashes.${stdenv.system};
++  version = (import ./hashes.nix).version;
++  meta.platforms = builtins.attrNames (import ./hashes.nix).hashes;
++}
+diff --git a/pkgs/development/compilers/graalvm/community-edition/graalvm-ce/hashes.nix b/pkgs/development/compilers/graalvm/community-edition/graalvm-ce/hashes.nix
+index ece966128771..f757e1b797b1 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/graalvm-ce/hashes.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/graalvm-ce/hashes.nix
+@@ -1,7 +1,7 @@
+-# Generated by pkgs/development/compilers/graalvm/community-edition/update.sh script
++# Generated by ./update.sh script
+ {
+   "version" = "21.0.0";
+-  "graalvm-ce" = {
++  "hashes" = {
+     "aarch64-linux" = {
+       sha256 = "199h3d6zayw28xlyggldap6nafh5fnpfbshs0rsf94dfgv7r4kmv";
+       url = "https://github.com/graalvm/graalvm-ce-builds/releases/download/jdk-21.0.0/graalvm-community-jdk-21.0.0_linux-aarch64_bin.tar.gz";
+diff --git a/pkgs/development/compilers/graalvm/community-edition/truffleruby/default.nix b/pkgs/development/compilers/graalvm/community-edition/truffleruby/default.nix
+index bb4a00325b7d..95e9c56fc23c 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/truffleruby/default.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/truffleruby/default.nix
+@@ -1,14 +1,15 @@
+ { lib
+ , stdenv
++, fetchurl
+ , graalvmCEPackages
+ , libyaml
+ , openssl
+-, src
+-, version
+ }:
+ 
+ graalvmCEPackages.buildGraalvmProduct {
+-  inherit src version;
++  src = fetchurl (import ./hashes.nix).hashes.${stdenv.system};
++  version = (import ./hashes.nix).version;
++
+   product = "truffleruby";
+ 
+   extraBuildInputs = [
+diff --git a/pkgs/development/compilers/graalvm/community-edition/truffleruby/hashes.nix b/pkgs/development/compilers/graalvm/community-edition/truffleruby/hashes.nix
+index c61a42cc8712..592cdd7ab2d9 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/truffleruby/hashes.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/truffleruby/hashes.nix
+@@ -1,7 +1,7 @@
+-# Generated by pkgs/development/compilers/graalvm/community-edition/update.sh script
++# Generated by ./update.sh script
+ {
+   "version" = "23.1.0";
+-  "truffleruby" = {
++  "hashes" = {
+     "aarch64-linux" = {
+       sha256 = "05q0xqm7qa9mw7v4kwyhbqsx27x19msf9rbbzq60dinp5724r721";
+       url = "https://github.com/oracle/truffleruby/releases/download/graal-23.1.0/truffleruby-community-23.1.0-linux-aarch64.tar.gz";
+diff --git a/pkgs/development/compilers/graalvm/community-edition/update.sh b/pkgs/development/compilers/graalvm/community-edition/update.sh
+index 3b1445bd6490..f0a131571b6b 100755
+--- a/pkgs/development/compilers/graalvm/community-edition/update.sh
++++ b/pkgs/development/compilers/graalvm/community-edition/update.sh
+@@ -99,7 +99,7 @@ echo_file "# Generated by $0 script"
+ echo_file "{"
+ echo_file "  \"version\" = \"$new_version\";"
+ url="${products_urls["${product}"]}"
+-echo_file "  \"$product\" = {"
++echo_file "  \"hashes\" = {"
+ for nix_platform in "${!platforms[@]}"; do
+   product_platform="${platforms[$nix_platform]}"
+   args=("${url//@platform@/$product_platform}")
