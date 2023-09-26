@@ -1,40 +1,76 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pzip: init at 0.2.0
-Date: Tue, 26 Sep 2023 20:05:53 +0000
-Message-ID: <257498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pzip: init at 0.2.0
+Date: Tue, 26 Sep 2023 20:05:54 +0000
+Message-ID: <257498.patch.b75f6fb5db2f@nixpkgs.nixlore.dev>
+In-Reply-To: <257498@nixpkgs.nixlore.dev>
+References: <257498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257498/commits/b75f6fb5db2f88dbc6cbcecf160b3093ec31a076
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/ybirader/pzip
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257498
-base-commit: d276de490ae23743486e62e8d50259127605709a
+ pkgs/by-name/pz/pzip/package.nix | 34 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  4 ++++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/pz/pzip/package.nix
+
+diff --git a/pkgs/by-name/pz/pzip/package.nix b/pkgs/by-name/pz/pzip/package.nix
+new file mode 100644
+index 000000000000..f2797c6791c8
+--- /dev/null
++++ b/pkgs/by-name/pz/pzip/package.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, unzip
++}:
++
++buildGoModule rec {
++  pname = "pzip";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "ybirader";
++    repo = "pzip";
++    rev = "v${version}";
++    hash = "sha256-bb2TSSyA7TwgoV53M/7WkNcTq8F0EjCA7ObHfnGL9l0=";
++  };
++
++  vendorHash = "sha256-MRZlv4eN1Qbu+QXr//YexTDYSK4pCXAPO7VvGqZhjho=";
++
++  nativeBuildInputs = [
++    unzip
++  ];
++
++  ldflags = [ "-s" "-w" ];
++
++  meta = with lib; {
++    description = "A fast concurrent zip archiver and extractor";
++    homepage = "https://github.com/ybirader/pzip";
++    changelog = "https://github.com/ybirader/pzip/releases/tag/${src.rev}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ figsoda ];
++    mainProgram = "pzip";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 24df52bf591d..3fe87a2cb1d8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35076,6 +35076,10 @@ with pkgs;
+ 
+   pyrosimple = callPackage ../applications/networking/p2p/pyrosimple { };
+ 
++  pzip = callPackage ../by-name/pz/pzip/package.nix {
++    buildGoModule = buildGo121Module;
++  };
++
+   qbittorrent = libsForQt5.callPackage ../applications/networking/p2p/qbittorrent { };
+   qbittorrent-nox = qbittorrent.override {
+     guiSupport = false;
