@@ -1,21 +1,42 @@
-From: "ak-coram" <ak-coram@users.noreply.github.com>
+From: "ymstnt" <ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] duckdb: 0.8.1 -> 0.9.0
-Date: Tue, 26 Sep 2023 21:19:35 +0000
-Message-ID: <257452.c1736316960@nixpkgs.nixlore.dev>
-In-Reply-To: <257452@nixpkgs.nixlore.dev>
-References: <257452@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] lunatask: 1.6.4 -> 1.7.5
+Date: Tue, 26 Sep 2023 21:32:44 +0000
+Message-ID: <257507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257452#issuecomment-1736316960
-X-GitHub-Login: ak-coram
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507
+X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@purcell I can confirm the CL bindings work just fine with the 0.9.0 DuckDB release in [various configurations](https://github.com/ak-coram/cl-duckdb/actions/runs/6315686113). The bindings had substantial upgrades in the last six months, so they might be worth updating along with DuckDB itself. Multiple CL dependencies have been dropped, but there are also some new ones not yet packaged for NixOS.
+## Description of changes
 
-As for the build error: `Couldn't execute "pkg-config": No such file or directory` is rather common and doesn't usually cause issues, but perhaps `pkg-config` might be able to provide the right flags for the compiler so that the other error goes away. I'm too unfamiliar with Nix to reproduce and test this quickly.
+- Bumped Lunatask version from 1.6.4 to 1.7.5
+- Fixed binary name to not include version number (and simply be called `lunatask`)
+- Fixed desktop icon
 
-Not sure whether only SBCL is supported, but the new ECL release 23.9.9 has some known [GC issues](https://gitlab.com/catap/ecl/-/commit/e8c9355d31e15d15900416e9925db56c54c9f265)  on macOS causing sporadic failures even during compilation. You might want to keep that in mind.
+## Things done
 
-Let me know if I can help out in any way!
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257507
+base-commit: d76e8633bfe92a60e59aa1b4074c65f0bee436a9
