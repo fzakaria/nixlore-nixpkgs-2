@@ -1,95 +1,102 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/64] deepin-desktop-theme: init at 1.0.8
-Date: Tue, 26 Sep 2023 06:14:01 +0000
-Message-ID: <257400.patch.9824e03f5e4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/64] dde-file-manager: 6.0.23 -> 6.0.31
+Date: Tue, 26 Sep 2023 06:14:02 +0000
+Message-ID: <257400.patch.f21a5f646fce@nixpkgs.nixlore.dev>
 In-Reply-To: <257400@nixpkgs.nixlore.dev>
 References: <257400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400/commits/9824e03f5e4bf83e7be89b8b8b213253a39bd762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400/commits/f21a5f646fcec6c238959d36896f7dc68900b7d5
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../artwork/deepin-desktop-theme/default.nix  | 57 +++++++++++++++++++
- pkgs/desktops/deepin/default.nix              |  1 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/desktops/deepin/artwork/deepin-desktop-theme/default.nix
+ .../deepin/core/dde-file-manager/default.nix   | 18 +++++++++++++++---
+ .../use_v23_dbus_interface.diff                | 13 +++++++++++++
+ 2 files changed, 28 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/desktops/deepin/core/dde-file-manager/use_v23_dbus_interface.diff
 
-diff --git a/pkgs/desktops/deepin/artwork/deepin-desktop-theme/default.nix b/pkgs/desktops/deepin/artwork/deepin-desktop-theme/default.nix
-new file mode 100644
-index 000000000000..402eaba74180
---- /dev/null
-+++ b/pkgs/desktops/deepin/artwork/deepin-desktop-theme/default.nix
-@@ -0,0 +1,57 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, cmake
-+, gtk3
-+, xcursorgen
-+, papirus-icon-theme
-+, breeze-icons
-+, hicolor-icon-theme
-+, deepin-icon-theme
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "deepin-desktop-theme";
-+  version = "1.0.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "linuxdeepin";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-Zn4QbVuzySHHizvw78uawbdBNKsvxhNQdq+WlLbabc0=";
-+  };
-+
-+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    gtk3
-+    xcursorgen
-+  ];
-+
-+  propagatedBuildInputs = [
-+    breeze-icons
-+    papirus-icon-theme
-+    hicolor-icon-theme
-+    deepin-icon-theme
-+  ];
-+
-+  dontDropIconThemeCache = true;
-+
-+  # flow theme has invalid gtk icon cache
-+  # https://github.com/linuxdeepin/developer-center/issues/4291
-+  postFixup = ''
-+    rm -r $out/share/icons/flow
-+    for theme in $out/share/icons/*; do
-+      gtk-update-icon-cache $theme
-+    done
-+  '';
-+
-+  meta = with lib; {
-+    description = "Provides a variety of well-designed theme resources";
-+    homepage = "https://github.com/linuxdeepin/deepin-desktop-theme";
-+    license = with licenses; [ gpl3Plus cc-by-sa-40 ];
-+    platforms = platforms.linux;
-+    maintainers = teams.deepin.members;
-+  };
-+}
-diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index f8ba12935008..70e00b754dc5 100644
---- a/pkgs/desktops/deepin/default.nix
-+++ b/pkgs/desktops/deepin/default.nix
-@@ -79,6 +79,7 @@ let
-     deepin-wallpapers = callPackage ./artwork/deepin-wallpapers { };
-     deepin-gtk-theme = callPackage ./artwork/deepin-gtk-theme { };
-     deepin-sound-theme = callPackage ./artwork/deepin-sound-theme { };
-+    deepin-desktop-theme = callPackage ./artwork/deepin-desktop-theme { };
+diff --git a/pkgs/desktops/deepin/core/dde-file-manager/default.nix b/pkgs/desktops/deepin/core/dde-file-manager/default.nix
+index 21d9ac3fa892..a197980c8d74 100644
+--- a/pkgs/desktops/deepin/core/dde-file-manager/default.nix
++++ b/pkgs/desktops/deepin/core/dde-file-manager/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
++, fetchpatch
+ , runtimeShell
+ , dtkwidget
+ , qt5integration
+@@ -38,17 +39,18 @@
+ , pcre
+ , udisks2
+ , libisoburn
++, gsettings-qt
+ }:
  
-     #### MISC
-     deepin-desktop-base = callPackage ./misc/deepin-desktop-base { };
+ stdenv.mkDerivation rec {
+   pname = "dde-file-manager";
+-  version = "6.0.23";
++  version = "6.0.31";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxdeepin";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-H+pCWZ1jj5p3gOKXYyLxSmjCMv5/BPIz5A25JGGzrR8=";
++    hash = "sha256-mc2HcoLrwMXKU8w34KUEh62ZfEIfbJLVzz4JGnUE5EM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -60,6 +62,16 @@ stdenv.mkDerivation rec {
+   ];
+   dontWrapGApps = true;
+ 
++  patches = [
++    ./use_v23_dbus_interface.diff
++
++    (fetchpatch {
++      name = "use-pkgconfig-to-check-mount.patch";
++      url = "https://github.com/linuxdeepin/dde-file-manager/commit/b6c210057d991591df45b80607a614e7a57a9dc0.patch";
++      hash = "sha256-k0ZYlOVN3hHs1qvvRaJ3i6okOhDE+DoUKGs9AhSFBGU=";
++    })
++  ];
++
+   postPatch = ''
+     patchShebangs .
+ 
+@@ -115,11 +127,11 @@ stdenv.mkDerivation rec {
+     pcre
+     udisks2
+     libisoburn
++    gsettings-qt
+   ];
+ 
+   cmakeFlags = [
+     "-DVERSION=${version}"
+-    "-DDEEPIN_OS_VERSION=20"
+   ];
+ 
+   enableParallelBuilding = true;
+diff --git a/pkgs/desktops/deepin/core/dde-file-manager/use_v23_dbus_interface.diff b/pkgs/desktops/deepin/core/dde-file-manager/use_v23_dbus_interface.diff
+new file mode 100644
+index 000000000000..5a42ecd4a1f5
+--- /dev/null
++++ b/pkgs/desktops/deepin/core/dde-file-manager/use_v23_dbus_interface.diff
+@@ -0,0 +1,13 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index e93d3ad..94e3eca 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -30,7 +30,7 @@ if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
++ endif()
++ 
++ #Indentify the version
++-if (${DEEPIN_OS_VERSION} MATCHES "23")
+++if (TRUE)
++     add_definitions(-DCOMPILE_ON_V23)
++     set(COMPLIE_ON_V23 TRUE)
++     message("COMPILE ON v23")
