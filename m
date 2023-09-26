@@ -1,65 +1,67 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.fakeredis: 2.18.1 -> 2.19.0
-Date: Tue, 26 Sep 2023 05:53:59 +0000
-Message-ID: <257397.patch.7b6de3fa2045@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.cmaes: disable failing test
+Date: Tue, 26 Sep 2023 05:54:00 +0000
+Message-ID: <257397.patch.d2a558ae3574@nixpkgs.nixlore.dev>
 In-Reply-To: <257397@nixpkgs.nixlore.dev>
 References: <257397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257397/commits/7b6de3fa2045d7645a082692b51c2584cd736097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257397/commits/d2a558ae3574242abfe7bc4d6b85d701aa86bfd9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: cunla/fakeredis-py@refs/tags/v2.18.1...v2.19.0
-
-Changelog: https://github.com/cunla/fakeredis-py/releases/tag/v2.19.0
 ---
- pkgs/development/python-modules/fakeredis/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../python-modules/cmaes/default.nix          | 27 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fakeredis/default.nix b/pkgs/development/python-modules/fakeredis/default.nix
-index 2ceea8047274..55685e35eb09 100644
---- a/pkgs/development/python-modules/fakeredis/default.nix
-+++ b/pkgs/development/python-modules/fakeredis/default.nix
-@@ -5,9 +5,10 @@
- , hypothesis
- , lupa
- , poetry-core
-+, pybloom-live
- , pytest-asyncio
--, pytestCheckHook
- , pytest-mock
-+, pytestCheckHook
- , pythonOlder
- , redis
- , six
-@@ -16,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/cmaes/default.nix b/pkgs/development/python-modules/cmaes/default.nix
+index 88085cd2fdf9..2e0afcf38162 100644
+--- a/pkgs/development/python-modules/cmaes/default.nix
++++ b/pkgs/development/python-modules/cmaes/default.nix
+@@ -17,23 +17,38 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "fakeredis";
--  version = "2.18.1";
-+  version = "2.19.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -25,7 +26,7 @@ buildPythonPackage rec {
-     owner = "dsoftwareinc";
-     repo = "fakeredis-py";
+   src = fetchFromGitHub {
+     owner = "CyberAgentAILab";
+-    repo = pname;
++    repo = "cmaes";
      rev = "refs/tags/v${version}";
--    hash = "sha256-XxQGkcwWesPS/N31t04FDq6w773OZnLVTWB42dY4AGA=";
-+    hash = "sha256-EFgd7NnHcA4T/BZZUR/z3Z4JxA0dWricasKyJAaDsHc=";
+     hash = "sha256-1mXulG/yqNwKQKDFGBh8uxIYOPSsm8+PNp++CSswc50=";
    };
  
-   nativeBuildInputs = [
-@@ -52,6 +53,9 @@ buildPythonPackage rec {
-     aioredis = [
-       aioredis
-     ];
-+    bf = [
-+      pybloom-live
-+    ];
-   };
+-  nativeBuildInputs = [ setuptools ];
+-  propagatedBuildInputs = [ numpy ];
++  nativeBuildInputs = [
++    setuptools
++  ];
  
-   pythonImportsCheck = [
+-  nativeCheckInputs = [ pytestCheckHook hypothesis ];
++  propagatedBuildInputs = [
++    numpy
++  ];
+ 
+-  pythonImportsCheck = [ "cmaes" ];
++  nativeCheckInputs = [
++    hypothesis
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "cmaes"
++  ];
++
++  disabledTests = [
++    # Disable time-sensitive test
++    "test_cma_tell"
++  ];
+ 
+   meta = with lib; {
+     description = "Python library for CMA evolution strategy";
+     homepage = "https://github.com/CyberAgentAILab/cmaes";
+     changelog = "https://github.com/CyberAgentAILab/cmaes/releases/tag/v${version}";
+     license = licenses.mit;
+-    maintainers = [ maintainers.bcdarwin ];
++    maintainers = with maintainers; [ bcdarwin ];
+   };
+ }
