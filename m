@@ -1,25 +1,22 @@
-From: "ivvil" <ivvil@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: veyon
-Date: Tue, 26 Sep 2023 20:20:49 +0000
-Message-ID: <257501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] discord: Darwin updates
+Date: Tue, 26 Sep 2023 20:20:57 +0000
+Message-ID: <257496.c1736236287@nixpkgs.nixlore.dev>
+In-Reply-To: <257496@nixpkgs.nixlore.dev>
+References: <257496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257501
-X-GitHub-Login: ivvil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257496#issuecomment-1736236287
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+```
+$ wget https://dl.discordapp.net/apps/osx/0.0.278/Discord.dmg
+$ 7z x Discord.img
+$ strings Discord/Discord.app/Contents/Frameworks/Electron\ Framework.framework/Versions/A/Electron\ Framework | grep Electron/
+Chrome/108.0.5359.215 Electron/22.3.24
+```
 
-Veyon is a free and open source software for monitoring and controlling computers across multiple platforms. Veyon supports you in teaching in digital learning environments, performing virtual trainings or giving remote support.
-
-**Metadata**
-
-* homepage URL: https://veyon.io/en/
-* source URL: https://github.com/veyon/veyon/
-* license: gpl2
-* platforms: unix, linux, windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/257501
+So I think it indeed fixes CVE-2023-5129.
