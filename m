@@ -1,15 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timewarrior: 1.5.0 -> 1.6.0
-Date: Tue, 26 Sep 2023 07:25:18 +0000
-Message-ID: <257399.merged.1695713118@nixpkgs.nixlore.dev>
-In-Reply-To: <257399@nixpkgs.nixlore.dev>
-References: <257399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] linux_xanmod, linux_xanmod_latest: 2023-09-23
+Date: Tue, 26 Sep 2023 07:26:01 +0000
+Message-ID: <257408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257399
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257408
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23e9608e69c337ef476e254388a5f19cd8994d01.
+Bot-based backport to `release-23.05`, triggered by a label in #256895.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257408
+base-commit: 4caee367db4b9196930779e700a98acf4ac91854
