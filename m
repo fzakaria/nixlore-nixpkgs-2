@@ -1,41 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ymstnt" <ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] discord-ptb: 0.0.45 -> 0.0.46
-Date: Tue, 26 Sep 2023 21:33:14 +0000
-Message-ID: <257507.patch.6238fa513085@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] Merge pull request #255228 from NixOS/backport-255218-to-release-23.05
+Date: Tue, 26 Sep 2023 21:33:15 +0000
+Message-ID: <257507.patch.d728a45aa5c6@nixpkgs.nixlore.dev>
 In-Reply-To: <257507@nixpkgs.nixlore.dev>
 References: <257507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/6238fa513085ff573dbdf2da4042df5140b2f70f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/d728a45aa5c68f8f819bf7b65633ef120baabdfa
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 97b7aceef4bbe0917af1b42f92eb8ccc43cf54a6)
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index aa918c132b69..2df56bddfc31 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -2,7 +2,7 @@
- let
-   versions = if stdenv.isLinux then {
-     stable = "0.0.29";
--    ptb = "0.0.45";
-+    ptb = "0.0.46";
-     canary = "0.0.166";
-     development = "0.0.232";
-   } else {
-@@ -20,7 +20,7 @@ let
-       };
-       ptb = fetchurl {
-         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
--        sha256 = "cN70ZYl9hxWU5FSCpDbpOuR2Wsz6XtPSDoXOTvcCe7g=";
-+        sha256 = "omPqp8iyQpp5UxoOlp0+iaQG6yuKVVGaYhl7I643dqQ=";
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+[nixlore: commit d728a45aa5c68f8f819bf7b65633ef120baabdfa is a merge and has no patch of its own.]
