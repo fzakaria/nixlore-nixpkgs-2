@@ -1,15 +1,17 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Syncthing module does not support unix sockets for `guiAddress`
-Date: Tue, 26 Sep 2023 03:59:24 +0000
-Message-ID: <257152.c1734787106@nixpkgs.nixlore.dev>
-In-Reply-To: <257152@nixpkgs.nixlore.dev>
-References: <257152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-meta: 1.15.1 -> 1.16.0
+Date: Tue, 26 Sep 2023 03:59:48 +0000
+Message-ID: <257098.r1643298893@nixpkgs.nixlore.dev>
+In-Reply-To: <257098@nixpkgs.nixlore.dev>
+References: <257098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257152#issuecomment-1734787106
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257098#pullrequestreview-1643298893
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a PR up for this: https://github.com/NixOS/nixpkgs/pull/247343
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
