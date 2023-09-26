@@ -1,19 +1,26 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] peering-manager: 1.7.4 -> 1.8.1
-Date: Tue, 26 Sep 2023 10:55:54 +0000
-Message-ID: <257353.r1643970679@nixpkgs.nixlore.dev>
-In-Reply-To: <257353@nixpkgs.nixlore.dev>
-References: <257353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-bump: init at 1.1.1
+Date: Tue, 26 Sep 2023 10:57:47 +0000
+Message-ID: <257410.rc1337025496@nixpkgs.nixlore.dev>
+In-Reply-To: <257410.rc1337006007@nixpkgs.nixlore.dev>
+References: <257410@nixpkgs.nixlore.dev> <257410.rc1337006007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257353#pullrequestreview-1643970679
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257410#discussion_r1337025496
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17267,6 +17267,7 @@ with pkgs;
+>    cargo-binutils = callPackage ../development/tools/rust/cargo-binutils { };
+>    cargo-bloat = callPackage ../development/tools/rust/cargo-bloat { };
+>    cargo-bolero = callPackage ../development/tools/rust/cargo-bolero { };
+> +  cargo-bump = callPackage ../development/tools/rust/cargo-bump { };
 
-LGTM, modulo fixups of the old netbox references; **untested**.
+Here's the [link](https://github.com/NixOS/nixpkgs/blob/f4822bb295ea194a1278af287771c615636cbcbf/pkgs/by-name/README.md#manual-migration-guidelines). It does seem to suggest that it should be initalized like that:
 
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+> This is the recommended way to add new top-level packages to Nixpkgs [when possible](https://github.com/NixOS/nixpkgs/blob/f4822bb295ea194a1278af287771c615636cbcbf/pkgs/by-name/README.md#limitations).
+
+Do you want me to?
