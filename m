@@ -1,39 +1,36 @@
-From: "holyparzival" <holyparzival@gmail.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] mpvScripts.mpvacious: 0.23 -> 0.24
-Date: Tue, 26 Sep 2023 21:33:54 +0000
-Message-ID: <257507.patch.a11d869a2078@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] xrdp: restore 0.9.23 src hash
+Date: Tue, 26 Sep 2023 21:33:55 +0000
+Message-ID: <257507.patch.0a4c7c4a8ce8@nixpkgs.nixlore.dev>
 In-Reply-To: <257507@nixpkgs.nixlore.dev>
 References: <257507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/a11d869a20785927612fa503813fbbb50e5948fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/0a4c7c4a8ce83ecc5f086925197b5ebede97e227
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5014e83de1a11112e840703fd141a9aa28c54a8a)
----
- pkgs/applications/video/mpv/scripts/mpvacious.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The 0.9.22.1 hash was reintroduced by accident after a bad rebase in
+https://github.com/NixOS/nixpkgs/pull/250189/. This restores the correct hash
+for 0.9.23.
 
-diff --git a/pkgs/applications/video/mpv/scripts/mpvacious.nix b/pkgs/applications/video/mpv/scripts/mpvacious.nix
-index 2ba2b80cbdcb..d2f2434fda11 100644
---- a/pkgs/applications/video/mpv/scripts/mpvacious.nix
-+++ b/pkgs/applications/video/mpv/scripts/mpvacious.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "mpvacious";
--  version = "0.23";
-+  version = "0.24";
- 
-   src = fetchFromGitHub {
-     owner = "Ajatt-Tools";
-     repo = "mpvacious";
-     rev = "v${version}";
--    sha256 = "sha256-b0JUT5Y0u/H9p5whuFTU8EgQnKzFCUR2HA9NO+mxe04=";
-+    sha256 = "sha256-o0YcoSI+4934HlyIoI5V1h/FalCe+6tXS8Lg6kXWjSg=";
+(cherry picked from commit 3c00191aababd51048ad1dcff9ab78b405d7dfe0)
+---
+ pkgs/applications/networking/remote/xrdp/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/remote/xrdp/default.nix b/pkgs/applications/networking/remote/xrdp/default.nix
+index e9f21dc9e689..0048368b8d4a 100644
+--- a/pkgs/applications/networking/remote/xrdp/default.nix
++++ b/pkgs/applications/networking/remote/xrdp/default.nix
+@@ -10,7 +10,7 @@ let
+       repo = "xrdp";
+       rev = "v${version}";
+       fetchSubmodules = true;
+-      hash = "sha256-8gAP4wOqSmar8JhKRt4qRRwh23coIn0Q8Tt9ClHQSt8=";
++      hash = "sha256-14qsRfLn+26rm+vyMmOtaBEs8mWfSTIsIVseSC2FjXc=";
+     };
    };
  
-   postPatch = ''
