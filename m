@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] discord-canary: 0.0.283 -> 0.0.312
-Date: Tue, 26 Sep 2023 20:02:49 +0000
-Message-ID: <257496.patch.2d9823a00643@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] discord-development: 0.0.8778 -> 0.0.8795
+Date: Tue, 26 Sep 2023 20:02:50 +0000
+Message-ID: <257496.patch.c64011bbf2ca@nixpkgs.nixlore.dev>
 In-Reply-To: <257496@nixpkgs.nixlore.dev>
 References: <257496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257496/commits/2d9823a00643b20678da5b9fee421142f48d6d1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257496/commits/c64011bbf2cabb4c6ea4ef95bdc03311cfa47d79
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,24 +18,24 @@ Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 8775fbea96cf..e04ce6ddb31a 100644
+index e04ce6ddb31a..da048973c0f6 100644
 --- a/pkgs/applications/networking/instant-messengers/discord/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -8,7 +8,7 @@ let
-   } else {
+@@ -9,7 +9,7 @@ let
      stable = "0.0.278";
      ptb = "0.0.77";
--    canary = "0.0.283";
-+    canary = "0.0.312";
-     development = "0.0.8778";
+     canary = "0.0.312";
+-    development = "0.0.8778";
++    development = "0.0.8795";
    };
    version = versions.${branch};
-@@ -42,7 +42,7 @@ let
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
--        sha256 = "0mqpk1szp46mih95x42ld32rrspc6jx1j7qdaxf01whzb3d4pi9l";
-+        hash = "sha256-iV131kzFcN2+eqUetqZShKqjAQfm64y6bxzAddV7wuw=";
+   srcs = rec {
+@@ -46,7 +46,7 @@ let
        };
        development = fetchurl {
          url = "https://dl-development.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
+-        sha256 = "sha256-K4rlShYhmsjT2QHjb6+IbCXJFK+9REIx/gW68bcVSVc=";
++        hash = "sha256-d/i7LHbJbbUUk/7iU63Xh4RWxs8ZyiCpZSS68JFW2Ps=";
+       };
+     };
+     aarch64-darwin = x86_64-darwin;
