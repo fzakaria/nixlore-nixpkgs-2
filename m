@@ -1,38 +1,15 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "ymstnt" <ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_053/100]_zulip:_5.10.0_=E2=86=92_5.10.2?=
-Date: Tue, 26 Sep 2023 21:33:37 +0000
-Message-ID: <257507.patch.8e69c52b1029@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] Merge pull request #255390 from NixOS/backport-255067-to-release-23.05
+Date: Tue, 26 Sep 2023 21:33:38 +0000
+Message-ID: <257507.patch.49ba2a74b5a6@nixpkgs.nixlore.dev>
 In-Reply-To: <257507@nixpkgs.nixlore.dev>
 References: <257507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/8e69c52b102904ed99d4e9552719c72147d9500f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/49ba2a74b5a665f8e84d106e03f85c228cb3798b
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
-(cherry picked from commit 4c52285967565c42c5bac3b1346841da627fcd67)
----
- .../networking/instant-messengers/zulip/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/zulip/default.nix b/pkgs/applications/networking/instant-messengers/zulip/default.nix
-index 87c65b428d7f..12ae864b8042 100644
---- a/pkgs/applications/networking/instant-messengers/zulip/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zulip/default.nix
-@@ -5,11 +5,11 @@
- 
- let
-   pname = "zulip";
--  version = "5.10.0";
-+  version = "5.10.2";
- 
-   src = fetchurl {
-     url = "https://github.com/zulip/zulip-desktop/releases/download/v${version}/Zulip-${version}-x86_64.AppImage";
--    hash = "sha256-rfFEhoykCStFCyBasQV6Cpb5ey+wvQLMXloIR0A1z7g=";
-+    hash = "sha256-lz9PiikIEgGWW1N5KeNJmtIRB+0zFjWsR92PY1r0+NU=";
-     name="${pname}-${version}.AppImage";
-   };
- 
+[nixlore: commit 49ba2a74b5a665f8e84d106e03f85c228cb3798b is a merge and has no patch of its own.]
