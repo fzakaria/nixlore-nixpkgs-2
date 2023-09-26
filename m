@@ -1,29 +1,27 @@
 From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rosenpass: refactor, add module and test
-Date: Tue, 26 Sep 2023 17:49:13 +0000
-Message-ID: <254813.rc1337584292@nixpkgs.nixlore.dev>
-In-Reply-To: <254813.rc1337547906@nixpkgs.nixlore.dev>
-References: <254813@nixpkgs.nixlore.dev> <254813.rc1337547906@nixpkgs.nixlore.dev>
+Date: Tue, 26 Sep 2023 17:57:11 +0000
+Message-ID: <254813.rc1337592731@nixpkgs.nixlore.dev>
+In-Reply-To: <254813.rc1337554450@nixpkgs.nixlore.dev>
+References: <254813@nixpkgs.nixlore.dev> <254813.rc1337554450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254813#discussion_r1337584292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254813#discussion_r1337592731
 X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/rosenpass.nix b/nixos/modules/services/networking/rosenpass.nix
-> @@ -0,0 +1,220 @@
+> diff --git a/pkgs/tools/networking/rosenpass/default.nix b/pkgs/tools/networking/rosenpass/default.nix
+> @@ -1,79 +1,46 @@
 > [...]
-> +            type = path;
-> +            description = "Path to a file containing the public key of the local Rosenpass peer. Generate this by running {command}`rosenpass gen-keys`.";
-> +          };
-> +
-> +          secret_key = mkOption {
-> +            type = path;
-> +            description = "Path to a file containing the secret key of the local Rosenpass peer. Generate this by running {command}`rosenpass gen-keys`.";
-> +          };
+> -  # new threads (which is used by `cargo test`) to be _big enough_
+> -  RUST_MIN_STACK = 8 * 1024 * 1024; # 8 MiB
+> +  # liboqs requires quite a lot of stack memory, thus we adjust
+> +  # Increase the default stack size picked for new threads (which is used
+> +  # by `cargo test`) to be _big enough_.
+> +  # Only set this value for the check phase (not as an environment variable for the derivation),
+> +  # because it is only required in this phase.
+> +  preCheck = "export RUST_MIN_STACK=${builtins.toString (8 * 1024 * 1024)}"; # 8 MiB
 
-I thought that `lib.mdDoc` is just the identity function and no longer used: https://github.com/NixOS/nixpkgs/blob/8ab2b1221df4ffaafe779f7c2e4880977695d8d5/lib/options.nix#L346-L349
-
-Please explain why it should be added.
+For which reason did you change this from `"` to `''` and newlines? It's quite a small string.
