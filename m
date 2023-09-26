@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "xyzeva" <xyzeva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] graalvm-ce: 22.3.1 -> 21.0.0
-Date: Tue, 26 Sep 2023 20:27:09 +0000
-Message-ID: <257433.c1736243909@nixpkgs.nixlore.dev>
-In-Reply-To: <257433@nixpkgs.nixlore.dev>
-References: <257433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] discord: Darwin updates
+Date: Tue, 26 Sep 2023 20:37:39 +0000
+Message-ID: <257496.c1736260466@nixpkgs.nixlore.dev>
+In-Reply-To: <257496@nixpkgs.nixlore.dev>
+References: <257496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257433#issuecomment-1736243909
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257496#issuecomment-1736260466
+X-GitHub-Login: xyzeva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build babashka babashka-unwrapped bbin clj-kondo clojure-lsp dapl-native dbqn-native graalvm-ce graalvmCEPackages.graaljs graalvmCEPackages.graalnodejs graalvmCEPackages.graalpy graalvmCEPackages.truffleruby jet neil vscode-extensions.betterthantomorrow.calva zprint
+`stable` and `canary` tested on Darwin, and works.
