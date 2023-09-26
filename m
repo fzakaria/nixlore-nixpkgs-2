@@ -1,15 +1,21 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portmaster: init at 1.0.0
-Date: Sun, 27 Aug 2023 22:33:41 +0000
-Message-ID: <203020.c1694778033@nixpkgs.nixlore.dev>
-In-Reply-To: <203020@nixpkgs.nixlore.dev>
-References: <203020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ical2orgpy: init at 0.4.0
+Date: Tue, 26 Sep 2023 03:48:35 +0000
+Message-ID: <203015.rc1336593516@nixpkgs.nixlore.dev>
+In-Reply-To: <203015.patch.77f2a209e919@nixpkgs.nixlore.dev>
+References: <203015@nixpkgs.nixlore.dev> <203015.patch.77f2a209e919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203020#issuecomment-1694778033
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203015#discussion_r1336593516
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@urandom2 Hmm can we bring this back?
+> diff --git a/pkgs/tools/misc/ical2orgpy/default.nix b/pkgs/tools/misc/ical2orgpy/default.nix
+> @@ -0,0 +1,32 @@
+> +{ lib, python3Packages, ... }:
+
+```suggestion
+{ lib, python3Packages }:
+```
