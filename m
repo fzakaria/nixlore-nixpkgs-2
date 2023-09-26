@@ -1,36 +1,49 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
+From: "stepech" <stepech@stepech.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] xrdp: restore 0.9.23 src hash
-Date: Tue, 26 Sep 2023 21:33:55 +0000
-Message-ID: <257507.patch.0a4c7c4a8ce8@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] maintainers: Remove stepech
+Date: Tue, 26 Sep 2023 21:33:56 +0000
+Message-ID: <257507.patch.ef702cfb68ad@nixpkgs.nixlore.dev>
 In-Reply-To: <257507@nixpkgs.nixlore.dev>
 References: <257507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/0a4c7c4a8ce83ecc5f086925197b5ebede97e227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/ef702cfb68add75931e5a473c02af5ae021ebf1e
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 0.9.22.1 hash was reintroduced by accident after a bad rebase in
-https://github.com/NixOS/nixpkgs/pull/250189/. This restores the correct hash
-for 0.9.23.
-
-(cherry picked from commit 3c00191aababd51048ad1dcff9ab78b405d7dfe0)
+(cherry picked from commit 3a39b2c727880a67b02e66f26ddaa21f3be9983e)
 ---
- pkgs/applications/networking/remote/xrdp/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix             | 6 ------
+ pkgs/tools/networking/burpsuite/default.nix | 2 +-
+ 2 files changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/networking/remote/xrdp/default.nix b/pkgs/applications/networking/remote/xrdp/default.nix
-index e9f21dc9e689..0048368b8d4a 100644
---- a/pkgs/applications/networking/remote/xrdp/default.nix
-+++ b/pkgs/applications/networking/remote/xrdp/default.nix
-@@ -10,7 +10,7 @@ let
-       repo = "xrdp";
-       rev = "v${version}";
-       fetchSubmodules = true;
--      hash = "sha256-8gAP4wOqSmar8JhKRt4qRRwh23coIn0Q8Tt9ClHQSt8=";
-+      hash = "sha256-14qsRfLn+26rm+vyMmOtaBEs8mWfSTIsIVseSC2FjXc=";
-     };
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d44c47caf429..7d052d47676f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15104,12 +15104,6 @@
+       fingerprint = "5D8B FA8B 286A C2EF 6EE4  8598 F742 B72C 8926 1A51";
+     }];
    };
- 
+-  stepech = {
+-    name = "stepech";
+-    github = "stepech";
+-    githubId = 29132060;
+-    matrix = "@stepech:matrix.org";
+-  };
+   stephank = {
+     email = "nix@stephank.nl";
+     matrix = "@skochen:matrix.org";
+diff --git a/pkgs/tools/networking/burpsuite/default.nix b/pkgs/tools/networking/burpsuite/default.nix
+index 840890a12ed9..20470082000b 100644
+--- a/pkgs/tools/networking/burpsuite/default.nix
++++ b/pkgs/tools/networking/burpsuite/default.nix
+@@ -74,6 +74,6 @@ buildFHSEnv {
+     license = licenses.unfree;
+     platforms = jdk.meta.platforms;
+     hydraPlatforms = [ ];
+-    maintainers = with maintainers; [ bennofs stepech ];
++    maintainers = with maintainers; [ bennofs ];
+   };
+ }
