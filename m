@@ -1,15 +1,16 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] ldtk: 1.3.4 -> 1.4.0
-Date: Tue, 26 Sep 2023 05:05:20 +0000
-Message-ID: <257380.merged.1695704720@nixpkgs.nixlore.dev>
-In-Reply-To: <257380@nixpkgs.nixlore.dev>
-References: <257380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ast-grep: 11.1 -> 12.2
+Date: Tue, 26 Sep 2023 05:06:16 +0000
+Message-ID: <257385.c1734837891@nixpkgs.nixlore.dev>
+In-Reply-To: <257385@nixpkgs.nixlore.dev>
+References: <257385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257380
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257385#issuecomment-1734837891
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as e04d1b0e5bc1c98dd99249efdec82c6166a3531c.
+This still seems to fail with 4 more broken tests. This is probably something to be solved upstream.
+![2023-09-26_07-05](https://github.com/NixOS/nixpkgs/assets/89321978/c707b365-4464-4021-9333-b830577926db)
