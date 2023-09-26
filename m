@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zola: add patch for CVE-2023-40274
-Date: Tue, 26 Sep 2023 13:41:43 +0000
-Message-ID: <257132.c1735569020@nixpkgs.nixlore.dev>
-In-Reply-To: <257132@nixpkgs.nixlore.dev>
-References: <257132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.led-ble: 1.0.0 -> 1.0.1
+Date: Tue, 26 Sep 2023 13:41:51 +0000
+Message-ID: <257394.r1644308709@nixpkgs.nixlore.dev>
+In-Reply-To: <257394@nixpkgs.nixlore.dev>
+References: <257394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257132#issuecomment-1735569020
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257394#pullrequestreview-1644308709
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #257450
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
