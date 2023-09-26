@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awscli2: 2.13.18 -> 2.13.21
-Date: Tue, 26 Sep 2023 01:17:25 +0000
-Message-ID: <257359.patch.c226fbf54814@nixpkgs.nixlore.dev>
-In-Reply-To: <257359@nixpkgs.nixlore.dev>
-References: <257359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 1.3.8 -> 1.3.11
+Date: Tue, 26 Sep 2023 01:22:16 +0000
+Message-ID: <257275.c1734687762@nixpkgs.nixlore.dev>
+In-Reply-To: <257275@nixpkgs.nixlore.dev>
+References: <257275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257359/commits/c226fbf548144e537fe39bc76abe7947065d40bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257275#issuecomment-1734687762
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/awscli2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 257275` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-index f47f418476d5..8b9739df8b7d 100644
---- a/pkgs/tools/admin/awscli2/default.nix
-+++ b/pkgs/tools/admin/awscli2/default.nix
-@@ -23,14 +23,14 @@ let
- in
- with py.pkgs; buildPythonApplication rec {
-   pname = "awscli2";
--  version = "2.13.18"; # N.B: if you change this, check if overrides are still up-to-date
-+  version = "2.13.21"; # N.B: if you change this, check if overrides are still up-to-date
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-cli";
-     rev = "refs/tags/${version}";
--    hash = "sha256-0YCJZgu8GZgHBzlfGmOo+qF/ux99N1SQ0HDpN14z+CA=";
-+    hash = "sha256-VybrZGOH/cIskVyvGgwYO8hLVWuFPW5YvqoO3QIQFvM=";
-   };
- 
-   postPatch = ''
+  1 package built:
+
+- teams-for-linux
