@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] factorio: 1.1.91 -> 1.1.92
-Date: Tue, 26 Sep 2023 17:13:44 +0000
-Message-ID: <257347.c1735959739@nixpkgs.nixlore.dev>
-In-Reply-To: <257347@nixpkgs.nixlore.dev>
-References: <257347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: Remove duplicate meson flag for sysusers
+Date: Tue, 26 Sep 2023 17:19:52 +0000
+Message-ID: <257398.c1735968653@nixpkgs.nixlore.dev>
+In-Reply-To: <257398@nixpkgs.nixlore.dev>
+References: <257398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257347#issuecomment-1735959739
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257398#issuecomment-1735968653
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Technically this is `factorio-experimental` but also I don't care that much
-
-Split into the individual attributes.
+I think @arianvp or @RaitoBezarius looked into it, and it's not quite that easy. Maybe we should write down these findings somewhere, so it's easier to refer to.
