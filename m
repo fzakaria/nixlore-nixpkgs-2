@@ -1,23 +1,16 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `lib.fileset`: Representation for empty file sets without a base path
-Date: Tue, 26 Sep 2023 00:26:10 +0000
-Message-ID: <257351.rc1336501921@nixpkgs.nixlore.dev>
-In-Reply-To: <257351.rc1336477668@nixpkgs.nixlore.dev>
-References: <257351@nixpkgs.nixlore.dev> <257351.rc1336477668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust-hypervisor-firmware: fix build
+Date: Tue, 26 Sep 2023 00:32:23 +0000
+Message-ID: <257345.c1734647217@nixpkgs.nixlore.dev>
+In-Reply-To: <257345@nixpkgs.nixlore.dev>
+References: <257345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257351#discussion_r1336501921
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257345#issuecomment-1734647217
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
-> @@ -156,7 +157,7 @@ If a directory does not recursively contain any file, it is omitted from the sto
->            lib.fileset.toSource: `root` is of type ${typeOf root}, but it should be a path instead.''
->      # Currently all Nix paths have the same filesystem root, but this could change in the future.
->      # See also ../path/README.md
-> -    else if rootFilesystemRoot != filesetFilesystemRoot then
-> +    else if ! fileset._internalIsEmptySingleton && rootFilesystemRoot != filesetFilesystemRoot then
-
-Ah right, I got the logic backwards.
+What broke this was not the rust 1.72.0 bump, but #176694.
+Some time I can go back to the drawing board and improve it, but for now this workaround is acceptable.
