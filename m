@@ -1,23 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `lib.fileset`: Representation for empty file sets without a base path
-Date: Tue, 26 Sep 2023 00:16:11 +0000
-Message-ID: <257351.rc1336497302@nixpkgs.nixlore.dev>
-In-Reply-To: <257351.rc1336477668@nixpkgs.nixlore.dev>
-References: <257351@nixpkgs.nixlore.dev> <257351.rc1336477668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust-hypervisor-firmware: fix build
+Date: Tue, 26 Sep 2023 00:16:33 +0000
+Message-ID: <257345.c1734636624@nixpkgs.nixlore.dev>
+In-Reply-To: <257345@nixpkgs.nixlore.dev>
+References: <257345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257351#discussion_r1336497302
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257345#issuecomment-1734636624
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
-> @@ -156,7 +157,7 @@ If a directory does not recursively contain any file, it is omitted from the sto
->            lib.fileset.toSource: `root` is of type ${typeOf root}, but it should be a path instead.''
->      # Currently all Nix paths have the same filesystem root, but this could change in the future.
->      # See also ../path/README.md
-> -    else if rootFilesystemRoot != filesetFilesystemRoot then
-> +    else if ! fileset._internalIsEmptySingleton && rootFilesystemRoot != filesetFilesystemRoot then
-
-Root is a path, it can never be null
+@ofborg build rust-hypervisor-firmware
