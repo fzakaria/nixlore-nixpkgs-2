@@ -1,43 +1,39 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "ymstnt" <ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] prometheus-alertmanager: 0.25.0 -> 0.25.1
-Date: Tue, 26 Sep 2023 21:33:44 +0000
-Message-ID: <257507.patch.32e1ee1cb44b@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] element-{desktop,web}: 1.11.42 -> 1.11.43 (#255453)
+Date: Tue, 26 Sep 2023 21:33:45 +0000
+Message-ID: <257507.patch.b5c9776a9692@nixpkgs.nixlore.dev>
 In-Reply-To: <257507@nixpkgs.nixlore.dev>
 References: <257507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/32e1ee1cb44b197294ce2a1bdb3395dd5f9fdafa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/b5c9776a96927fd83893880c8dc94b4d9af839f3
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-40577.
+(cherry picked from commit 26bd3d34d90454ecd073b5bca75b823456367d9c)
 
-Changelog:
-https://github.com/prometheus/alertmanager/releases/tag/v0.25.1
+Co-authored-by: mib <mib@mib.dev>
 ---
- pkgs/servers/monitoring/prometheus/alertmanager.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/element/pin.nix         | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/alertmanager.nix b/pkgs/servers/monitoring/prometheus/alertmanager.nix
-index d7e6c01fe022..bb7e54ca0ae9 100644
---- a/pkgs/servers/monitoring/prometheus/alertmanager.nix
-+++ b/pkgs/servers/monitoring/prometheus/alertmanager.nix
-@@ -7,14 +7,14 @@
- 
- buildGoModule rec {
-   pname = "alertmanager";
--  version = "0.25.0";
-+  version = "0.25.1";
-   rev = "v${version}";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "prometheus";
-     repo = "alertmanager";
--    hash = "sha256-h87m3flE2GRAXMBgaAC+sOsPWEs7l9loQt6jGaSdXfQ=";
-+    hash = "sha256-K5v5iJDzqOzm4fzR/BT5ts29zFFKDu4HTPXb/RA5U/c=";
+diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
+index 94c35d687c2e..ef8b1e4b584b 100644
+--- a/pkgs/applications/networking/instant-messengers/element/pin.nix
++++ b/pkgs/applications/networking/instant-messengers/element/pin.nix
+@@ -1,9 +1,9 @@
+ {
+-  "version" = "1.11.42";
++  "version" = "1.11.43";
+   "hashes" = {
+-    "desktopSrcHash" = "sha256-0zXvRE3hCGgM93RrJIUnE25k95LbavhNRxtpR6zeTjE=";
+-    "desktopYarnHash" = "0y59610i3jamvk6wh04i39ka9jhdg869wa5qbq38nxckmhjk6wf3";
+-    "webSrcHash" = "sha256-jfV4s76J36woooYXpcU4DBvih3NGlhdxWWKmQmBWrFY=";
++    "desktopSrcHash" = "sha256-mFI3+IRBrJT6wTxoggLTGoB48FyBoRhQSmUKbC8sASI=";
++    "desktopYarnHash" = "1w5blpdk61yqai6gwk9n28cf57crnahs6hr0p3xvwchbc9x50dfq";
++    "webSrcHash" = "sha256-LF6SMHYP2mxxHnh1YcLYoTEME7SgTVMKa8lz1rVZ+HA=";
+     "webYarnHash" = "0qvvhbj5mrrry2zcslz5n3pv4bpmdr5vsv446fm4cfvrj4awbz06";
    };
- 
-   vendorHash = "sha256-BX4mT0waYtKvNyOW3xw5FmXI8TLmv857YBFTnV7XXD8=";
+ }
