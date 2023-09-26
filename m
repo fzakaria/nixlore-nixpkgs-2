@@ -1,76 +1,170 @@
 From: "Rob" <86313040+robert-manchester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/22] restore the original set of unittest excludes and add "Test using a remote optimizer pass in case thats important to someone"
-Date: Tue, 26 Sep 2023 13:52:39 +0000
-Message-ID: <257452.patch.a1a557bd4345@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/22] restore original version strategy with no git hash.
+Date: Tue, 26 Sep 2023 13:52:40 +0000
+Message-ID: <257452.patch.fd2795d0bcd0@nixpkgs.nixlore.dev>
 In-Reply-To: <257452@nixpkgs.nixlore.dev>
 References: <257452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257452/commits/a1a557bd4345cc2e490f7f56b5f9403248732ebd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257452/commits/fd2795d0bcd0d001378914728510a71ae20f7421
 X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/duckdb/default.nix | 41 ++++++++++++-------
- 1 file changed, 27 insertions(+), 14 deletions(-)
+ pkgs/development/libraries/duckdb/default.nix | 11 +--
+ .../libraries/duckdb/version.patch            | 70 ++++++++++++-------
+ .../python-modules/duckdb/default.nix         |  2 -
+ 3 files changed, 49 insertions(+), 34 deletions(-)
 
 diff --git a/pkgs/development/libraries/duckdb/default.nix b/pkgs/development/libraries/duckdb/default.nix
-index 96fd06754b97..d4e50143942d 100644
+index d4e50143942d..bde43d4c8915 100644
 --- a/pkgs/development/libraries/duckdb/default.nix
 +++ b/pkgs/development/libraries/duckdb/default.nix
-@@ -55,26 +55,39 @@ stdenv.mkDerivation rec {
-   installCheckPhase =
-     let
-       excludes = map (pattern: "exclude:'${pattern}'") [
--        "test/fuzzer/pedro/buffer_manager_out_of_memory.test"
--        "test/sql/copy/csv/parallel/csv_parallel_httpfs.test"
--        "test/sql/copy/csv/parallel/test_parallel_csv.test"
--        "test/sql/copy/csv/test_csv_httpfs_prepared.test"
--        "test/sql/copy/csv/test_csv_httpfs.test"
-+        "[s3]"
-+        "Test closing database during long running query"
-+        "Test using a remote optimizer pass in case thats important to someone"
-+        "test/common/test_cast_hugeint.test"
-         "test/sql/copy/csv/test_csv_remote.test"
--        "test/sql/copy/parquet/delta_byte_array_length_mismatch.test"
--        "test/sql/copy/parquet/delta_byte_array_multiple_pages.test"
-+        "test/sql/copy/parquet/test_parquet_remote.test"
-+        "test/sql/copy/parquet/test_parquet_remote_foreign_files.test"
-+        "test/sql/storage/compression/chimp/chimp_read.test"
-+        "test/sql/storage/compression/chimp/chimp_read_float.test"
-+        "test/sql/storage/compression/patas/patas_compression_ratio.test_coverage"
-+        "test/sql/storage/compression/patas/patas_read.test"
-+        "test/sql/json/read_json_objects.test"
-+        "test/sql/json/read_json.test"
-         "test/sql/copy/parquet/parquet_5968.test"
-+        "test/fuzzer/pedro/buffer_manager_out_of_memory.test"
-+        "test/sql/storage/compression/bitpacking/bitpacking_size_calculation.test"
-+        "test/sql/copy/parquet/delta_byte_array_length_mismatch.test"
-+        "test/sql/function/timestamp/test_icu_strptime.test"
-+        "test/sql/timezone/test_icu_timezone.test"
-         "test/sql/copy/parquet/snowflake_lineitem.test"
-         "test/sql/copy/parquet/test_parquet_force_download.test"
--        "test/sql/copy/parquet/test_parquet_remote_foreign_files.test"
--        "test/sql/copy/parquet/test_parquet_remote.test"
--        "test/sql/json/table/read_json_objects.test"
--        "test/sql/json/table/read_json.test"
--        "test/sql/settings/test_disabled_file_system_httpfs.test"
--        "test/sql/storage/compression/bitpacking/bitpacking_size_calculation.test"
--
-+        "test/sql/copy/parquet/delta_byte_array_multiple_pages.test"
-+        "test/sql/copy/csv/test_csv_httpfs_prepared.test"
-+        "test/sql/copy/csv/test_csv_httpfs.test"
-+        "test/sql/copy/csv/parallel/test_parallel_csv.test"
-+        "test/sql/copy/csv/parallel/csv_parallel_httpfs.test"
-+        "test/common/test_cast_struct.test"
-+        # test is order sensitive
-+        "test/sql/copy/parquet/parquet_glob.test"
-         # these are only hidden if no filters are passed in
-         "[!hide]"
-+        # this test apparently never terminates
-+        "test/sql/copy/csv/auto/test_csv_auto.test"
-       ] ++ lib.optionals stdenv.isAarch64 [
-         "test/sql/aggregate/aggregates/test_kurtosis.test"
-         "test/sql/aggregate/aggregates/test_skewness.test"
+@@ -2,7 +2,6 @@
+ , stdenv
+ , fetchFromGitHub
+ , cmake
+-, git
+ , ninja
+ , openssl
+ , openjdk11
+@@ -21,14 +20,17 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+-    leaveDotGit = true;
+     rev = "v${version}";
+-    hash = "sha256-NFkeeTpsxazQOstKUUu0b27hXbnq3U5g/+24BIMqtJY=";
++    hash = "sha256-EKvDH7RwOC4Gu/lturrfnGpzXnJ9azIwAFeuVoa6L/Y=";
+   };
+ 
+   patches = [ ./version.patch ];
+ 
+-  nativeBuildInputs = [ cmake git ninja ];
++  postPatch = ''
++    substituteInPlace CMakeLists.txt --subst-var-by DUCKDB_VERSION "v${version}"
++  '';
++
++  nativeBuildInputs = [ cmake ninja ];
+   buildInputs = [ openssl ]
+     ++ lib.optionals withJdbc [ openjdk11 ]
+     ++ lib.optionals withOdbc [ unixODBC ];
+@@ -36,7 +38,6 @@ stdenv.mkDerivation rec {
+   cmakeFlags = [
+     # use similar flags to what is defined in ${src}/.github/workflow/{LinuxRelease,OSX}.yml
+     "-DDUCKDB_EXTENSION_CONFIGS=${src}/.github/config/bundled_extensions.cmake"
+-    "-DGIT_LAST_TAG=${src.rev}"
+     "-DBUILD_ODBC_DRIVER=${enableFeature withOdbc}"
+     "-DJDBC_DRIVER=${enableFeature withJdbc}"
+   ] ++ lib.optionals doInstallCheck [
+diff --git a/pkgs/development/libraries/duckdb/version.patch b/pkgs/development/libraries/duckdb/version.patch
+index 1ba73557b0b5..9b368eac5dbc 100644
+--- a/pkgs/development/libraries/duckdb/version.patch
++++ b/pkgs/development/libraries/duckdb/version.patch
+@@ -1,18 +1,21 @@
+ diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 2b49e11288..0a3eaa7f4e 100644
++index 2b49e11288..0a4a69b9a0 100644
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+-@@ -248,22 +248,13 @@ find_package(Git)
+- if(Git_FOUND)
+-   if (NOT DEFINED GIT_COMMIT_HASH)
+-     execute_process(
++@@ -244,52 +244,7 @@ if(${CMAKE_SYSTEM_NAME} STREQUAL "SunOS")
++   set(SUN TRUE)
++ endif()
++ 
++-find_package(Git)
++-if(Git_FOUND)
++-  if (NOT DEFINED GIT_COMMIT_HASH)
++-    execute_process(
+ -            COMMAND ${GIT_EXECUTABLE} log -1 --format=%h
+-+            COMMAND ${GIT_EXECUTABLE} log -1 --format=%H
+-             WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+-             RESULT_VARIABLE GIT_RESULT
+-             OUTPUT_VARIABLE GIT_COMMIT_HASH
+-             OUTPUT_STRIP_TRAILING_WHITESPACE)
+-   endif()
++-            WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
++-            RESULT_VARIABLE GIT_RESULT
++-            OUTPUT_VARIABLE GIT_COMMIT_HASH
++-            OUTPUT_STRIP_TRAILING_WHITESPACE)
++-  endif()
+ -  execute_process(
+ -          COMMAND ${GIT_EXECUTABLE} describe --tags --abbrev=0
+ -          WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+@@ -23,22 +26,35 @@ index 2b49e11288..0a3eaa7f4e 100644
+ -          WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+ -          OUTPUT_VARIABLE GIT_ITERATION
+ -          OUTPUT_STRIP_TRAILING_WHITESPACE)
+-+  set(GIT_ITERATION "${GIT_LAST_TAG}-0-g${GIT_COMMIT_HASH}")
+- else()
+-   message("Git NOT FOUND")
+- endif()
+-diff --git a/scripts/package_build.py b/scripts/package_build.py
+-index f0d7535ed0..350d74f877 100644
+---- a/scripts/package_build.py
+-+++ b/scripts/package_build.py
+-@@ -130,7 +130,7 @@ def git_commit_hash():
+-     if 'SETUPTOOLS_SCM_PRETEND_HASH' in os.environ:
+-         return os.environ['SETUPTOOLS_SCM_PRETEND_HASH']
+-     try:
+--        return subprocess.check_output(['git', 'log', '-1', '--format=%h']).strip().decode('utf8')
+-+        return subprocess.check_output(['git', 'log', '-1', '--format=%H']).strip().decode('utf8')
+-     except:
+-         return "deadbeeff"
++-else()
++-  message("Git NOT FOUND")
++-endif()
++-
++-if(GIT_RESULT EQUAL "0")
++-  string(REGEX REPLACE "v([0-9]+).[0-9]+.[0-9]+" "\\1" DUCKDB_MAJOR_VERSION "${GIT_LAST_TAG}")
++-  string(REGEX REPLACE "v[0-9]+.([0-9]+).[0-9]+" "\\1" DUCKDB_MINOR_VERSION "${GIT_LAST_TAG}")
++-  string(REGEX REPLACE "v[0-9]+.[0-9]+.([0-9]+)" "\\1" DUCKDB_PATCH_VERSION "${GIT_LAST_TAG}")
++-  string(REGEX REPLACE ".*-([0-9]+)-.*" "\\1" DUCKDB_DEV_ITERATION "${GIT_ITERATION}")
++-
++-  if(DUCKDB_DEV_ITERATION EQUAL 0)
++-    # on a tag; directly use the version
++-    set(DUCKDB_VERSION "${GIT_LAST_TAG}")
++-  else()
++-    # not on a tag, increment the patch version by one and add a -devX suffix
++-    math(EXPR DUCKDB_PATCH_VERSION "${DUCKDB_PATCH_VERSION}+1")
++-    set(DUCKDB_VERSION "v${DUCKDB_MAJOR_VERSION}.${DUCKDB_MINOR_VERSION}.${DUCKDB_PATCH_VERSION}-dev${DUCKDB_DEV_ITERATION}")
++-  endif()
++-else()
++-  # fallback for when building from tarball
++-  set(DUCKDB_MAJOR_VERSION 0)
++-  set(DUCKDB_MINOR_VERSION 0)
++-  set(DUCKDB_PATCH_VERSION 1)
++-  set(DUCKDB_DEV_ITERATION 0)
++-  set(DUCKDB_VERSION "v${DUCKDB_MAJOR_VERSION}.${DUCKDB_MINOR_VERSION}.${DUCKDB_PATCH_VERSION}-dev${DUCKDB_DEV_ITERATION}")
++-endif()
+++set(DUCKDB_VERSION "@DUCKDB_VERSION@")
++ 
++ message(STATUS "git hash ${GIT_COMMIT_HASH}, version ${DUCKDB_VERSION}")
+  
+ diff --git a/tools/pythonpkg/setup.py b/tools/pythonpkg/setup.py
+ index fdf2911019..c363cc518a 100644
+diff --git a/pkgs/development/python-modules/duckdb/default.nix b/pkgs/development/python-modules/duckdb/default.nix
+index 52d2da21b486..986ac205b5d9 100644
+--- a/pkgs/development/python-modules/duckdb/default.nix
++++ b/pkgs/development/python-modules/duckdb/default.nix
+@@ -2,7 +2,6 @@
+ , buildPythonPackage
+ , duckdb
+ , fsspec
+-, git
+ , google-cloud-storage
+ , numpy
+ , openssl
+@@ -34,7 +33,6 @@ buildPythonPackage rec {
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ 
+   nativeBuildInputs = [
+-    git
+     pybind11
+     setuptools-scm
+   ];
