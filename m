@@ -1,35 +1,38 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/64] deepin: don't wait dde-wm-chooser in v23
-Date: Tue, 26 Sep 2023 06:14:34 +0000
-Message-ID: <257400.patch.b9aa85464414@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/64] dde-gsettings-schemas: add gsettings-desktop-schemas
+Date: Tue, 26 Sep 2023 06:14:35 +0000
+Message-ID: <257400.patch.c7312655f1fd@nixpkgs.nixlore.dev>
 In-Reply-To: <257400@nixpkgs.nixlore.dev>
 References: <257400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400/commits/b9aa85464414d9bba2555ddfc9688f3f1eeec2cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400/commits/c7312655f1fdf67ea7d51590649ac43c213d0bbc
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/deepin.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/deepin.nix b/nixos/tests/deepin.nix
-index 7b2e2430f31c..d3ce79a535c1 100644
---- a/nixos/tests/deepin.nix
-+++ b/nixos/tests/deepin.nix
-@@ -36,12 +36,6 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-       with subtest("Check that logging in has given the user ownership of devices"):
-           machine.succeed("getfacl -p /dev/snd/timer | grep -q ${user.name}")
+diff --git a/pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix b/pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix
+index 4990a1f41567..252baf515abe 100644
+--- a/pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix
++++ b/pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix
+@@ -11,6 +11,7 @@
+ , deepin-movie-reborn
+ , deepin-screen-recorder
+ , deepin-system-monitor
++, gsettings-desktop-schemas
+ , extraGSettingsOverrides ? ""
+ , extraGSettingsOverridePackages ? [ ]
+ }:
+@@ -25,6 +26,7 @@ let
+     deepin-movie-reborn
+     deepin-screen-recorder
+     deepin-system-monitor
++    gsettings-desktop-schemas # dde-appearance need org.gnome.desktop.background
+   ] ++ extraGSettingsOverridePackages;
  
--      with subtest("Check if DDE wm chooser actually start"):
--          machine.wait_until_succeeds("pgrep -f dde-wm-chooser")
--          machine.wait_for_window("dde-wm-chooser")
--          machine.execute("pkill dde-wm-chooser")
--
--
-       with subtest("Check if Deepin session components actually start"):
-           machine.wait_until_succeeds("pgrep -f dde-session-daemon")
-           machine.wait_for_window("dde-session-daemon")
+ in
