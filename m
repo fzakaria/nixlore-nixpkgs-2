@@ -1,49 +1,15 @@
-From: "Markus Theil" <theil.markus@gmail.com>
+From: "ymstnt" <ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] frr 8.5.1 -> 8.5.3
-Date: Tue, 26 Sep 2023 21:33:17 +0000
-Message-ID: <257507.patch.ca2e8db99deb@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] Merge #255269: thunderbird: 115.2.1 -> 115.2.2
+Date: Tue, 26 Sep 2023 21:33:18 +0000
+Message-ID: <257507.patch.24525869fa8c@nixpkgs.nixlore.dev>
 In-Reply-To: <257507@nixpkgs.nixlore.dev>
 References: <257507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/ca2e8db99deb5866715b73e7854c7d376159b1ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/24525869fa8c5dc152294751d50a8a7192ea37e1
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Markus Theil <theil.markus@gmail.com>
----
- pkgs/servers/frr/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/servers/frr/default.nix b/pkgs/servers/frr/default.nix
-index 858506b4e2b8..73c7c00e8dd7 100644
---- a/pkgs/servers/frr/default.nix
-+++ b/pkgs/servers/frr/default.nix
-@@ -33,23 +33,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "frr";
--  version = "8.5.1";
-+  version = "8.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "FRRouting";
-     repo = pname;
-     rev = "${pname}-${version}";
--    hash = "sha256-dK6eVYj9OIVChnR90FDTB7ow93nLLNRaOG8YEXxh8UQ=";
-+    hash = "sha256-icqZ4a0q4tzgW5O4QEpxzRfVo+UGBL15310DdBnVPF4=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "CVE-2023-31490.patch";
--      url = "https://github.com/FRRouting/frr/commit/06431bfa7570f169637ebb5898f0b0cc3b010802.patch";
--      hash = "sha256-Ix+xOWXIjkbeIPGtddi4F2BNesx+U9uXP4b6LtCPYdM=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     autoreconfHook
-     bison
+[nixlore: commit 24525869fa8c5dc152294751d50a8a7192ea37e1 is a merge and has no patch of its own.]
