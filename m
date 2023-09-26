@@ -1,55 +1,28 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: update grammars
-Date: Tue, 26 Sep 2023 09:43:44 +0000
-Message-ID: <257416.c1735192308@nixpkgs.nixlore.dev>
-In-Reply-To: <257416@nixpkgs.nixlore.dev>
-References: <257416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust-hypervisor-firmware: fix build
+Date: Tue, 26 Sep 2023 09:45:27 +0000
+Message-ID: <257345.rc1336938986@nixpkgs.nixlore.dev>
+In-Reply-To: <257345.patch.78f1398f6e75@nixpkgs.nixlore.dev>
+References: <257345@nixpkgs.nixlore.dev> <257345.patch.78f1398f6e75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257416#issuecomment-1735192308
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257345#discussion_r1336938986
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 257416` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix b/pkgs/applications/virtualization/rust-hypervisor-firmware/default.nix
+> @@ -24,7 +25,9 @@ let
+>      };
+>    };
+>  
+> -  inherit (cross) rustPlatform;
+> +  rustPlatform = cross.makeRustPlatform {
 
-  37 packages built:
-
-- tree-sitter-grammars.tree-sitter-bash
-- tree-sitter-grammars.tree-sitter-beancount
-- tree-sitter-grammars.tree-sitter-c
-- tree-sitter-grammars.tree-sitter-cmake
-- tree-sitter-grammars.tree-sitter-comment
-- tree-sitter-grammars.tree-sitter-commonlisp
-- tree-sitter-grammars.tree-sitter-cpp
-- tree-sitter-grammars.tree-sitter-css
-- tree-sitter-grammars.tree-sitter-cuda
-- tree-sitter-grammars.tree-sitter-cue
-- tree-sitter-grammars.tree-sitter-dart
-- tree-sitter-grammars.tree-sitter-elm
-- tree-sitter-grammars.tree-sitter-fortran
-- tree-sitter-grammars.tree-sitter-glsl
-- tree-sitter-grammars.tree-sitter-go
-- tree-sitter-grammars.tree-sitter-haskell
-- tree-sitter-grammars.tree-sitter-hcl
-- tree-sitter-grammars.tree-sitter-html
-- tree-sitter-grammars.tree-sitter-javascript
-- tree-sitter-grammars.tree-sitter-jsdoc
-- tree-sitter-grammars.tree-sitter-json
-- tree-sitter-grammars.tree-sitter-jsonnet
-- tree-sitter-grammars.tree-sitter-julia
-- tree-sitter-grammars.tree-sitter-llvm
-- tree-sitter-grammars.tree-sitter-lua
-- tree-sitter-grammars.tree-sitter-markdown
-- tree-sitter-grammars.tree-sitter-markdown-inline
-- tree-sitter-grammars.tree-sitter-nickel
-- tree-sitter-grammars.tree-sitter-nix
-- tree-sitter-grammars.tree-sitter-nu
-- tree-sitter-grammars.tree-sitter-ocaml
-- tree-sitter-grammars.tree-sitter-ocaml-interface
-- tree-sitter-grammars.tree-sitter-org-nvim
-- tree-sitter-grammars.tree-sitter-perl
-- tree-sitter-grammars.tree-sitter-php
-- tree-sitter-grammars.tree-sitter-pug
-- tree-sitter-grammars.tree-sitter-python
+```suggestion
+  # inherit (cross) rustPlatform;
+  # ^ breaks because we are doing a no_std embedded build with a custom sysroot,
+  # but the fast_cross rustc wrapper already passes a sysroot argument
+  rustPlatform = cross.makeRustPlatform {
+```
