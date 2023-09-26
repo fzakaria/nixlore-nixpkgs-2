@@ -1,49 +1,15 @@
-From: "stepech" <stepech@stepech.com>
+From: "ymstnt" <ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] maintainers: Remove stepech
-Date: Tue, 26 Sep 2023 21:33:56 +0000
-Message-ID: <257507.patch.ef702cfb68ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] Merge pull request #255292 from NixOS/backport-255246-to-release-23.05
+Date: Tue, 26 Sep 2023 21:33:57 +0000
+Message-ID: <257507.patch.bbd6f02cf468@nixpkgs.nixlore.dev>
 In-Reply-To: <257507@nixpkgs.nixlore.dev>
 References: <257507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/ef702cfb68add75931e5a473c02af5ae021ebf1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/bbd6f02cf468b95fad9bcc065c23ecaaf0821681
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3a39b2c727880a67b02e66f26ddaa21f3be9983e)
----
- maintainers/maintainer-list.nix             | 6 ------
- pkgs/tools/networking/burpsuite/default.nix | 2 +-
- 2 files changed, 1 insertion(+), 7 deletions(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d44c47caf429..7d052d47676f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15104,12 +15104,6 @@
-       fingerprint = "5D8B FA8B 286A C2EF 6EE4  8598 F742 B72C 8926 1A51";
-     }];
-   };
--  stepech = {
--    name = "stepech";
--    github = "stepech";
--    githubId = 29132060;
--    matrix = "@stepech:matrix.org";
--  };
-   stephank = {
-     email = "nix@stephank.nl";
-     matrix = "@skochen:matrix.org";
-diff --git a/pkgs/tools/networking/burpsuite/default.nix b/pkgs/tools/networking/burpsuite/default.nix
-index 840890a12ed9..20470082000b 100644
---- a/pkgs/tools/networking/burpsuite/default.nix
-+++ b/pkgs/tools/networking/burpsuite/default.nix
-@@ -74,6 +74,6 @@ buildFHSEnv {
-     license = licenses.unfree;
-     platforms = jdk.meta.platforms;
-     hydraPlatforms = [ ];
--    maintainers = with maintainers; [ bennofs stepech ];
-+    maintainers = with maintainers; [ bennofs ];
-   };
- }
+[nixlore: commit bbd6f02cf468b95fad9bcc065c23ecaaf0821681 is a merge and has no patch of its own.]
