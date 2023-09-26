@@ -1,61 +1,38 @@
 From: "Locochoco" <ivanrwpf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] owmods-cli: update update script
-Date: Tue, 26 Sep 2023 03:25:25 +0000
-Message-ID: <257373.patch.6b2ee4c5ddf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] owmods-cli: add passthru update script
+Date: Tue, 26 Sep 2023 03:25:26 +0000
+Message-ID: <257373.patch.0733d9cd4ec4@nixpkgs.nixlore.dev>
 In-Reply-To: <257373@nixpkgs.nixlore.dev>
 References: <257373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257373/commits/6b2ee4c5ddf3d2eca62e9fae70d92513d6e05682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257373/commits/0733d9cd4ec4a0e7c079f62b9a3f1fafef13e0a7
 X-GitHub-Login: loco-choco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/owmods-cli/update.sh | 36 +++++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100755 pkgs/applications/misc/owmods-cli/update.sh
+ pkgs/applications/misc/owmods-cli/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/misc/owmods-cli/update.sh b/pkgs/applications/misc/owmods-cli/update.sh
-new file mode 100755
-index 000000000000..f962f6ae89e1
---- /dev/null
-+++ b/pkgs/applications/misc/owmods-cli/update.sh
-@@ -0,0 +1,36 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl gnused nix-prefetch nix-prefetch-github jq wget
+diff --git a/pkgs/applications/misc/owmods-cli/default.nix b/pkgs/applications/misc/owmods-cli/default.nix
+index 0dafed7fef55..1ff98c28a985 100644
+--- a/pkgs/applications/misc/owmods-cli/default.nix
++++ b/pkgs/applications/misc/owmods-cli/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , stdenv
++, nix-update-script
+ , fetchFromGitHub
+ , rustPlatform
+ , pkg-config
+@@ -53,6 +54,8 @@ rustPlatform.buildRustPackage rec {
+       dist/cli/completions/owmods.{bash,fish,zsh}
+   '';
+ 
++  passthru.updateScript = nix-update-script {};
 +
-+#modified version of https://github.com/NixOS/nixpkgs/blob/nixos-23.05/pkgs/servers/readarr/update.sh
-+set -e
-+
-+dirname="$(dirname "$0")"
-+
-+updateCliHash()
-+{
-+    version=$1
-+
-+    url="https://github.com/ow-mods/ow-mod-man/releases/cli_v$version"
-+    prefetchJson=$(nix-prefetch-github ow-mods ow-mod-man --rev cli_v$version)
-+    sha256="$(echo $prefetchJson | jq -r ".sha256")"
-+
-+    sed -i "s|hash = \"[a-zA-Z0-9\/+-=]*\";|hash = \"sha256-$sha256\";|g" "$dirname/default.nix"
-+    #download and replace lock file
-+    wget https://raw.githubusercontent.com/ow-mods/ow-mod-man/cli_v$version/Cargo.lock -q -O $dirname/Cargo.lock
-+
-+}
-+
-+updateVersion()
-+{
-+    sed -i "s/version = \"[0-9.]*\";/version = \"$1\";/g" "$dirname/default.nix"
-+}
-+
-+latestTag=$(curl https://api.github.com/repos/ow-mods/ow-mod-man/releases | jq -r ".[0].tag_name")
-+latestVersion=${latestTag#*v}
-+echo "latest version: ${latestVersion}"
-+
-+echo "updating..."
-+updateVersion $latestVersion
-+#
-+updateCliHash $latestVersion
-+echo "updated cli"
+   meta = with lib; {
+     description = "CLI version of the mod manager for Outer Wilds Mod Loader";
+     homepage = "https://github.com/ow-mods/ow-mod-man/tree/main/owmods_cli";
