@@ -1,96 +1,54 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] graalvmCEPackages.buildGraalvm: fix native-image compilation
-Date: Tue, 26 Sep 2023 12:31:59 +0000
-Message-ID: <257433.patch.61b910555e0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] graalvmCEPackages.buildGraalvmProduct: add Foundation to buildInputs
+Date: Tue, 26 Sep 2023 12:32:00 +0000
+Message-ID: <257433.patch.7457b3cec35b@nixpkgs.nixlore.dev>
 In-Reply-To: <257433@nixpkgs.nixlore.dev>
 References: <257433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257433/commits/61b910555e0c60313f53971750e4a9247766fef8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257433/commits/7457b3cec35b52f5d8efc115e2dd449addd80519
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../community-edition/buildGraalvm.nix        | 34 +++++++++++++------
- 1 file changed, 24 insertions(+), 10 deletions(-)
+ .../graalvm/community-edition/buildGraalvmProduct.nix     | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-index a260aacb97a7..858e49f2372a 100644
---- a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-+++ b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-@@ -11,6 +11,7 @@
- , gtk3
+diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix
+index 33fa7175a8d8..579e40580802 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , autoPatchelfHook
++, darwin
+ , graalvm-ce
  , makeWrapper
- , musl
-+, runCommandCC
- , setJavaClassPath
- , unzip
- , writeShellScriptBin
-@@ -39,6 +40,7 @@ let
-     "gtk3"
+ , zlib
+@@ -17,10 +18,11 @@ let
+     "lib"
+     "stdenv"
+     "autoPatchelfHook"
++    "darwin"
+     "graalvm-ce"
++    "libxcrypt-legacy"
      "makeWrapper"
-     "musl"
-+    "runCommandCC"
-     "setJavaClassPath"
-     "unzip"
-     "writeShellScriptBin"
-@@ -51,14 +53,30 @@ let
-     "meta"
-   ];
+     "zlib"
+-    "libxcrypt-legacy"
+     "product"
+     "extraBuildInputs"
+     "extraNativeBuildInputs"
+@@ -38,7 +40,9 @@ stdenv.mkDerivation ({
+     stdenv.cc.cc.lib # libstdc++.so.6
+     zlib
+     libxcrypt-legacy # libcrypt.so.1 (default is .2 now)
+-  ] ++ extraBuildInputs;
++  ]
++  ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Foundation
++  ++ extraBuildInputs;
  
--  cLibs = [ glibc zlib.static ]
-+  cLibs = lib.optionals stdenv.isLinux (
-+    [ glibc zlib.static ]
-     ++ lib.optionals (!useMusl) [ glibc.static ]
-     ++ lib.optionals useMusl [ musl ]
--    ++ extraCLibs;
-+    ++ extraCLibs
-+  );
- 
-   # GraalVM 21.3.0+ expects musl-gcc as <system>-musl-gcc
-   musl-gcc = (writeShellScriptBin "${stdenv.hostPlatform.system}-musl-gcc" ''${lib.getDev musl}/bin/musl-gcc "$@"'');
--  binPath = lib.makeBinPath ([ stdenv.cc ] ++ lib.optionals useMusl [ musl-gcc ]);
-+  # GraalVM 23.0.0+ (i.e.: JDK 21.0.0+) clean-up the environment inside darwin
-+  # So we need to re-added some env vars to make everything work correctly again
-+  darwin-cc = (runCommandCC "darwin-cc" {
-+    nativeBuildInputs = [ makeWrapper ];
-+    buildInputs = [ darwin.apple_sdk.frameworks.Foundation zlib ];
-+  } ''
-+    makeWrapper ${stdenv.cc}/bin/cc $out/bin/cc \
-+      --prefix NIX_CFLAGS_COMPILE_${stdenv.cc.suffixSalt} : "$NIX_CFLAGS_COMPILE" \
-+      --prefix NIX_LDFLAGS_${stdenv.cc.suffixSalt} : "$NIX_LDFLAGS"
-+  '');
-+  binPath = lib.makeBinPath (
-+    lib.optionals stdenv.isDarwin [ darwin-cc ]
-+    ++ [ stdenv.cc ]
-+    ++ lib.optionals useMusl [ musl-gcc ]
-+  );
- 
-   runtimeLibraryPath = lib.makeLibraryPath
-     ([ cups ] ++ lib.optionals gtkSupport [ cairo glib gtk3 ]);
-@@ -126,11 +144,9 @@ let
-       if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
-       EOF
- 
--      ${lib.optionalString stdenv.isLinux ''
--        wrapProgram $out/bin/native-image \
--          --prefix PATH : ${binPath} \
--          ${toString (map (l: "--add-flags '-H:CLibraryPath=${l}/lib'") cLibs)}
--      ''}
-+      wrapProgram $out/bin/native-image \
-+        --prefix PATH : ${binPath} \
-+        ${toString (map (l: "--add-flags '-H:CLibraryPath=${l}/lib'") cLibs)}
-     '';
- 
-     preFixup = lib.optionalString (stdenv.isLinux) ''
-@@ -199,8 +215,6 @@ let
-       sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-       mainProgram = "java";
-       maintainers = with maintainers; teams.graalvm-ce.members ++ [ ];
--      # fatal error: 'Foundation/Foundation.h' file not found
--      broken = stdenv.isDarwin;
-     } // (args.meta or { }));
-   } // extraArgs);
- in
+   unpackPhase = ''
+     runHook preUnpack
