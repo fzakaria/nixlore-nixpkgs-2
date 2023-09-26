@@ -1,71 +1,41 @@
-From: "Janik H" <janik@aq0.de>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] vimPlugins: vim-sensible patch vimrc detection
-Date: Tue, 26 Sep 2023 21:34:07 +0000
-Message-ID: <257507.patch.290cc9cf97d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] chromium: Fix the chromedriver version
+Date: Tue, 26 Sep 2023 21:34:08 +0000
+Message-ID: <257507.patch.b2a4389a1fd2@nixpkgs.nixlore.dev>
 In-Reply-To: <257507@nixpkgs.nixlore.dev>
 References: <257507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/290cc9cf97d3bfa0acee5d8aedaa1352f3eb6b9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/b2a4389a1fd2d37bbf4e2168d30ef0ceb3ebeb49
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The vimrc detection won't work if you are using the vim_configurable package
-(which the nixos and home-manager module both do)
-because vim-sensible only checks for files in the users home matches `~/...`
-but in our case it gets called from a wrapper script which looks something like:
-`vim -u /nix/store/.../vimrc`.
----
- .../editors/vim/plugins/overrides.nix         |  4 +++
- .../fix-nix-store-path-regex.patch            | 25 +++++++++++++++++++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/applications/editors/vim/plugins/patches/vim-sensible/fix-nix-store-path-regex.patch
+Chromium was updated to M116 but the ChromeDriver version wasn't.
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 4e6fee9b88fe..a6b2e7d80b8e 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1390,6 +1390,10 @@ self: super: {
-     preInstall = "cd vim";
-   });
- 
-+  vim-sensible = super.vim-sensible.overrideAttrs {
-+    patches = [ ./patches/vim-sensible/fix-nix-store-path-regex.patch ];
-+  };
-+
-   vim-snipmate = super.vim-snipmate.overrideAttrs (old: {
-     dependencies = with self; [ vim-addon-mw-utils tlib_vim ];
-   });
-diff --git a/pkgs/applications/editors/vim/plugins/patches/vim-sensible/fix-nix-store-path-regex.patch b/pkgs/applications/editors/vim/plugins/patches/vim-sensible/fix-nix-store-path-regex.patch
-new file mode 100644
-index 000000000000..27241632ee8d
---- /dev/null
-+++ b/pkgs/applications/editors/vim/plugins/patches/vim-sensible/fix-nix-store-path-regex.patch
-@@ -0,0 +1,25 @@
-+From 07c799a1b170c0e28b385474b511c1034cfcb263 Mon Sep 17 00:00:00 2001
-+From: Janik H <janik@aq0.de>
-+Date: Sat, 16 Sep 2023 19:45:32 +0200
-+Subject: [PATCH] fix nix store path regex
-+
-+---
-+ plugin/sensible.vim | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/plugin/sensible.vim b/plugin/sensible.vim
-+index 0fc26e0..b3ee6e9 100644
-+--- a/plugin/sensible.vim
-++++ b/plugin/sensible.vim
-+@@ -26,7 +26,7 @@ function! s:MaySet(option) abort
-+     silent verbose execute 'setglobal all' a:option . '?'
-+     redir END
-+   endif
-+-  return out !~# " \\(\\~[\\/][^\n]*\\|Lua\\)$"
-++  return out !~# "/nix/store/.*" && out !~# " \\(\\~[\\/][^\n]*\\|Lua\\)$"
-+ endfunction
-+ 
-+ if s:MaySet('backspace')
-+-- 
-+2.41.0
-+
+(cherry picked from commit ed9c38b3fa956d50c835b8f95d14f735c985508b)
+---
+ .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 41356b991757..b7acecd869ac 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -27,11 +27,11 @@
+   };
+   stable = {
+     chromedriver = {
+-      sha256_darwin = "1c41cb7zh13ny4xvpwy7703cnjrkmqxd3n8zpja7n6a38mi8mgsk";
++      sha256_darwin = "0gzx3zka8i2ngsdiqp8sr0v6ir978vywa1pj7j08vsf8kmb93iiy";
+       sha256_darwin_aarch64 =
+-        "1kliszw10jnnlhzi8jrdzjq0r7vfn6ksk1spsh2rfn2hmghccv2d";
+-      sha256_linux = "1797qmb213anvp9lmrkj6wmfdwkdfswmshmk1816zankw5dl883j";
+-      version = "115.0.5790.98";
++        "18iyapwjg0yha8qgbw7f605n0j54nd36shv3497bd84lc9k74b14";
++      sha256_linux = "0d8mqzjc11g1bvxvffk0xyhxfls2ycl7ym4ssyjq752g2apjblhp";
++      version = "116.0.5845.96";
+     };
+     deps = {
+       gn = {
