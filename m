@@ -1,45 +1,43 @@
-From: "figsoda" <figsoda@pm.me>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-binstall: 1.3.1 -> 1.4.0
-Date: Tue, 26 Sep 2023 13:29:19 +0000
-Message-ID: <257447.patch.57959fa86303@nixpkgs.nixlore.dev>
-In-Reply-To: <257447@nixpkgs.nixlore.dev>
-References: <257447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.fakeredis: 2.18.1 -> 2.19.0
+Date: Tue, 26 Sep 2023 13:30:53 +0000
+Message-ID: <257397.r1644278760@nixpkgs.nixlore.dev>
+In-Reply-To: <257397@nixpkgs.nixlore.dev>
+References: <257397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257447/commits/57959fa863034e1ceea2226da17244b82775535c
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257397#pullrequestreview-1644278760
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cargo-bins/cargo-binstall/compare/v1.3.1...v1.4.0
+Approved.
 
-Changelog: https://github.com/cargo-bins/cargo-binstall/releases/tag/v1.4.0
----
- pkgs/development/tools/rust/cargo-binstall/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 257397` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/rust/cargo-binstall/default.nix b/pkgs/development/tools/rust/cargo-binstall/default.nix
-index c7d450fb390a..fda16c6bb81f 100644
---- a/pkgs/development/tools/rust/cargo-binstall/default.nix
-+++ b/pkgs/development/tools/rust/cargo-binstall/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-binstall";
--  version = "1.3.1";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "cargo-bins";
-     repo = "cargo-binstall";
-     rev = "v${version}";
--    hash = "sha256-BuJpxsB7tF/MSF8g17cHOyHIwbd2JmlQYe1uG9qJGt8=";
-+    hash = "sha256-viy7C9ZMUJoAdIwOBvogkiTApTrD3X9cEOqPtfksjOA=";
-   };
- 
--  cargoHash = "sha256-H+svFw/JEYB8fbmX/5WWGb7qQnm1WBNCuqgJZYDWD00=";
-+  cargoHash = "sha256-hH2P2hpQji4n7LidNionkEYHcDpU4qP23ScQLsy92Nw=";
- 
-   nativeBuildInputs = [
-     pkg-config
+  2 packages failed to build:
+
+- python311Packages.optuna
+- python311Packages.optuna.dist
+
+  16 packages built:
+
+- baserow
+- baserow.dist
+- python310Packages.celery-redbeat
+- python310Packages.celery-redbeat.dist
+- python310Packages.fakeredis
+- python310Packages.fakeredis.dist
+- python310Packages.fastapi-mail
+- python310Packages.fastapi-mail.dist
+- python310Packages.optuna
+- python310Packages.optuna.dist
+- python311Packages.celery-redbeat
+- python311Packages.celery-redbeat.dist
+- python311Packages.fakeredis
+- python311Packages.fakeredis.dist
+- python311Packages.fastapi-mail
+- python311Packages.fastapi-mail.dist
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
