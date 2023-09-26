@@ -1,15 +1,37 @@
-From: "ymstnt" <ymstnt@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] Merge pull request #255117 from NixOS/backport-255039-to-release-23.05
-Date: Tue, 26 Sep 2023 21:32:51 +0000
-Message-ID: <257507.patch.ef7ff2a59740@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] freeradius: 3.2.2 -> 3.2.3
+Date: Tue, 26 Sep 2023 21:32:52 +0000
+Message-ID: <257507.patch.1b78a9a43eb8@nixpkgs.nixlore.dev>
 In-Reply-To: <257507@nixpkgs.nixlore.dev>
 References: <257507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/ef7ff2a5974052f0a1ec7706141aa7d9e4d23700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/1b78a9a43eb8257cc8b8176de62c5d8ad3eb3c38
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ef7ff2a5974052f0a1ec7706141aa7d9e4d23700 is a merge and has no patch of its own.]
+(cherry picked from commit 09b005f2f241f92ba7ca36fec038d5f9bf9f3248)
+---
+ pkgs/servers/freeradius/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/freeradius/default.nix b/pkgs/servers/freeradius/default.nix
+index 1a316743a436..7dfd0ceb8c47 100644
+--- a/pkgs/servers/freeradius/default.nix
++++ b/pkgs/servers/freeradius/default.nix
+@@ -24,11 +24,11 @@ assert withRest -> withJson;
+ 
+ stdenv.mkDerivation rec {
+   pname = "freeradius";
+-  version = "3.2.2";
++  version = "3.2.3";
+ 
+   src = fetchurl {
+     url = "ftp://ftp.freeradius.org/pub/freeradius/freeradius-server-${version}.tar.gz";
+-    hash = "sha256-FEv37X7fIcrL0HUdQWAI+s4VZwI7ODKxGm2wejsH2cA=";
++    hash = "sha256-S94EcSLliMY/4tWZpz96uahjgG+ecW6Io9dwgLSCxXc=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
