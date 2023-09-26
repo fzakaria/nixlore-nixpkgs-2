@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pe-parse: 2.0.0 -> 2.1.1
-Date: Tue, 26 Sep 2023 11:17:34 +0000
-Message-ID: <257428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pe-parse: 2.0.0 -> 2.1.1
+Date: Tue, 26 Sep 2023 11:17:35 +0000
+Message-ID: <257428.patch.9290fa033725@nixpkgs.nixlore.dev>
+In-Reply-To: <257428@nixpkgs.nixlore.dev>
+References: <257428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257428/commits/9290fa033725cac96220ff217b9db79a7d8f341a
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,46 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/trailofbits/pe-parse/compare/v2.0.0...v2.1.1
 
 Changelog: https://github.com/trailofbits/pe-parse/releases/tag/v2.1.1
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257428
-base-commit: 08d49ec73faa842d4b602b8d5bc40c61381ff0c4
+ pkgs/development/libraries/pe-parse/default.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/libraries/pe-parse/default.nix b/pkgs/development/libraries/pe-parse/default.nix
+index d9ccb4447b2f..7560f2297cfa 100644
+--- a/pkgs/development/libraries/pe-parse/default.nix
++++ b/pkgs/development/libraries/pe-parse/default.nix
+@@ -1,23 +1,16 @@
+-{ stdenv, lib, fetchFromGitHub, cmake, fetchpatch }:
++{ lib, stdenv, fetchFromGitHub, cmake }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pe-parse";
+-  version = "2.0.0";
++  version = "2.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "trailofbits";
+     repo = "pe-parse";
+     rev = "v${version}";
+-    hash = "sha256-HwWlMRhpB/sa/JRyAZF7LZzkXCCyuxB+gtDAfHt7e6k=";
++    hash = "sha256-XegSZWRoQg6NEWuTSFI1RMvN3GbpLDrZrloPU2XdK2M=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/trailofbits/pe-parse/commit/eecdb3d36eb44e306398a2e66e85490f9bdcc74c.patch";
+-      hash = "sha256-pd6D/JMctiQqJxnJU9Nm/GDVf4/CaIGeXx1UfdcCupo=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ cmake ];
+ 
+   doInstallCheck = true;
+@@ -28,6 +21,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "A principled, lightweight parser for Windows portable executable files";
+     homepage = "https://github.com/trailofbits/pe-parse";
++    changelog = "https://github.com/trailofbits/pe-parse/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ arturcygan ];
+     mainProgram = "dump-pe";
