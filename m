@@ -1,41 +1,15 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] discord-development: 0.0.8778 -> 0.0.8795
-Date: Tue, 26 Sep 2023 20:02:50 +0000
-Message-ID: <257496.patch.c64011bbf2ca@nixpkgs.nixlore.dev>
-In-Reply-To: <257496@nixpkgs.nixlore.dev>
-References: <257496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conserve: 23.5.0 -> 23.9.0
+Date: Tue, 26 Sep 2023 20:02:57 +0000
+Message-ID: <257467.c1736208790@nixpkgs.nixlore.dev>
+In-Reply-To: <257467@nixpkgs.nixlore.dev>
+References: <257467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257496/commits/c64011bbf2cabb4c6ea4ef95bdc03311cfa47d79
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257467#issuecomment-1736208790
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index e04ce6ddb31a..da048973c0f6 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -9,7 +9,7 @@ let
-     stable = "0.0.278";
-     ptb = "0.0.77";
-     canary = "0.0.312";
--    development = "0.0.8778";
-+    development = "0.0.8795";
-   };
-   version = versions.${branch};
-   srcs = rec {
-@@ -46,7 +46,7 @@ let
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
--        sha256 = "sha256-K4rlShYhmsjT2QHjb6+IbCXJFK+9REIx/gW68bcVSVc=";
-+        hash = "sha256-d/i7LHbJbbUUk/7iU63Xh4RWxs8ZyiCpZSS68JFW2Ps=";
-       };
-     };
-     aarch64-darwin = x86_64-darwin;
+This looks ready to merge but youve left it as draft. Is there anything left ?
