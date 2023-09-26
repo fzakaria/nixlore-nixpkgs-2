@@ -1,32 +1,32 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] linux: 6.4.15 -> 6.4.16
-Date: Tue, 26 Sep 2023 21:33:20 +0000
-Message-ID: <257507.patch.67b04338f34f@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] linux: 6.5.2 -> 6.5.3
+Date: Tue, 26 Sep 2023 21:33:21 +0000
+Message-ID: <257507.patch.61c7ba76edc7@nixpkgs.nixlore.dev>
 In-Reply-To: <257507@nixpkgs.nixlore.dev>
 References: <257507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/67b04338f34f44bbcff94e0f82a8398f19f54f16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/61c7ba76edc755339975e70917f62e7f1f945184
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7baeff62c1a72e28201b4f3cab47ae6b2fda95bb)
+(cherry picked from commit 044e23c2f87b73a23fd8b616bb5f4a9d337f1776)
 ---
- pkgs/os-specific/linux/kernel/linux-6.4.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-6.5.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-6.4.nix b/pkgs/os-specific/linux/kernel/linux-6.4.nix
-index b5d9d6451324..d41cd21fbef9 100644
---- a/pkgs/os-specific/linux/kernel/linux-6.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-6.4.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-6.5.nix b/pkgs/os-specific/linux/kernel/linux-6.5.nix
+index 341cc84be74d..614a07b66a28 100644
+--- a/pkgs/os-specific/linux/kernel/linux-6.5.nix
++++ b/pkgs/os-specific/linux/kernel/linux-6.5.nix
 @@ -3,7 +3,7 @@
  with lib;
  
  buildLinux (args // rec {
--  version = "6.4.15";
-+  version = "6.4.16";
+-  version = "6.5.2";
++  version = "6.5.3";
  
    # modDirVersion needs to be x.y.z, will automatically add .0 if needed
    modDirVersion = versions.pad 3 version;
@@ -34,7 +34,7 @@ index b5d9d6451324..d41cd21fbef9 100644
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v6.x/linux-${version}.tar.xz";
--    sha256 = "1phlx375ln5pslw5vjqm029cdv6pzf4ang10xlrf90x5sb4fgy93";
-+    sha256 = "0zgj1z97jyx7wf12zrnlcp0mj4cl43ais9qsy6dh1jwylf2fq9ln";
+-    hash = "sha256-ICfhQFfVaK093BANrfTIhTpJsDEnBHimHYj2ARVyZQ8=";
++    hash = "sha256-TKwT97F72Nz5AyrWj5Ejq1MT1pjJ9ZQWBDFlFQdj608=";
    };
  } // (args.argsOverride or { }))
