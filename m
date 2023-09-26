@@ -1,64 +1,60 @@
-From: "ign0tus" <ign0tus@posteo.de>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] network.interfaces: Add option to configure WakeOnLan policy
-Date: Tue, 26 Sep 2023 22:00:47 +0000
-Message-ID: <257510.patch.27d0a8a0cda0@nixpkgs.nixlore.dev>
-In-Reply-To: <257510@nixpkgs.nixlore.dev>
-References: <257510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [exploratory] Module system `types.record`, `types.fix`
+Date: Tue, 26 Sep 2023 22:04:52 +0000
+Message-ID: <257511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257510/commits/27d0a8a0cda0a178f5b04afb434a8bef47c84cda
-X-GitHub-Login: ign0tus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257511
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds an option to configure a custom WakeOnLan policy instead of the
-hard-coded "magic" policy. To ensure compatibility with current
-behavior, "magic" is kept as default.
----
- .../tasks/network-interfaces-scripted.nix      |  2 +-
- nixos/modules/tasks/network-interfaces.nix     | 18 ++++++++++++++++++
- 2 files changed, 19 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
-index 24f0c37acf90..67ef152c4b65 100644
---- a/nixos/modules/tasks/network-interfaces-scripted.nix
-+++ b/nixos/modules/tasks/network-interfaces-scripted.nix
-@@ -62,7 +62,7 @@ let
-         } // optionalAttrs (i.mtu != null) {
-           MTUBytes = toString i.mtu;
-         } // optionalAttrs (i.wakeOnLan.enable == true) {
--          WakeOnLan = "magic";
-+          WakeOnLan = concatStringsSep " " i.wakeOnLan.policy;
-         };
-       };
-     in listToAttrs (map createNetworkLink interfaces);
-diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index 0d4033ca9430..fe77a444595a 100644
---- a/nixos/modules/tasks/network-interfaces.nix
-+++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -327,6 +327,24 @@ let
-           default = false;
-           description = lib.mdDoc "Whether to enable wol on this interface.";
-         };
-+        policy = mkOption {
-+          type = with types; listOf (
-+            enum ["phy" "unicast" "multicast" "broadcast" "arp" "magic" "secureon"]
-+          );
-+          default = ["magic"];
-+          description = lib.mdDoc ''
-+            The [Wake-on-LAN policy](https://www.freedesktop.org/software/systemd/man/systemd.link.html#WakeOnLan=)
-+            to set for the device.
-+
-+            The options are
-+            - `phy`: Wake on PHY activity
-+            - `unicast`: Wake on unicast messages
-+            - `multicast`: Wake on multicast messages
-+            - `broadcast`: Wake on broadcast messages
-+            - `arp`: Wake on ARP
-+            - `magic`: Wake on receipt of a magic packet
-+          '';
-+        };
-       };
-     };
- 
+An exploratory PR to help me and others understand the module system design space.
+
+The `submodule` type (or `evalModules`) can be thought of as a combination of
+- trees of options
+- a fixpoint
+
+Splitting these concepts out might
+- make the module system easier to understand
+- speed it up by removing unneeded features, such as fixpoints in submodules that are purely data
+- lead to interesting insights
+
+Observations so far:
+
+- The submodule fixpoint is not a fixpoint of merely the `config`, but also `options`.
+The option type interface is currently not conducive to the transfer of any kind of metadata. This also plagues solutions for built-in assertions and warnings.
+
+- `record` and `fix` were easy to implement. I can't imagine implementing `submodule` in a remotely similar time frame.
+
+This was written at [nix.camp :camping: ](https://nix.camp).
+
+Could implement https://github.com/NixOS/nixpkgs/issues/158598 except not the `types.fix` part of module evaluation this PR was originally going for.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257511
+base-commit: 3692148aab539ea07de04ab4cd49730c5495c178
