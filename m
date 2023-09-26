@@ -1,15 +1,15 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slurm: init at 0.4.4
-Date: Tue, 26 Sep 2023 07:55:48 +0000
-Message-ID: <257357.c1735020161@nixpkgs.nixlore.dev>
-In-Reply-To: <257357@nixpkgs.nixlore.dev>
-References: <257357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hypnotix: 3.6 -> 3.7
+Date: Tue, 26 Sep 2023 07:56:00 +0000
+Message-ID: <257391.merged.1695714960@nixpkgs.nixlore.dev>
+In-Reply-To: <257391@nixpkgs.nixlore.dev>
+References: <257391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257357#issuecomment-1735020161
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257391
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As @tobim said and because i thought that slurm-network-monitor would be a bit long. Any suggestions for another name @eclairevoyant ?
+Merged into master as 11f4e814f624face2e8c775a8bd892be6b8b811f.
