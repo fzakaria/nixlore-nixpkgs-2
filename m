@@ -1,29 +1,55 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slurm: init at 0.4.4
-Date: Tue, 26 Sep 2023 09:37:30 +0000
-Message-ID: <257357.rc1336928025@nixpkgs.nixlore.dev>
-In-Reply-To: <257357.patch.3dbd37f5ecb7@nixpkgs.nixlore.dev>
-References: <257357@nixpkgs.nixlore.dev> <257357.patch.3dbd37f5ecb7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: update grammars
+Date: Tue, 26 Sep 2023 09:43:44 +0000
+Message-ID: <257416.c1735192308@nixpkgs.nixlore.dev>
+In-Reply-To: <257416@nixpkgs.nixlore.dev>
+References: <257416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257357#discussion_r1336928025
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257416#issuecomment-1735192308
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/slurm-nm/package.nix b/pkgs/by-name/sl/slurm-nm/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    rev = "upstream/${version}";
-> +    hash = "sha256-w77SIXFctMwwNw9cQm0HQaEaMs/5NXQjn1LpvkpCCB8=";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkg-config meson ninja ];
-> +  buildInputs = [ ncurses ];
-> +
-> +
+Result of `nixpkgs-review pr 257416` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-```
-just a really small formatting nitpick looks good to me except for that
+  37 packages built:
+
+- tree-sitter-grammars.tree-sitter-bash
+- tree-sitter-grammars.tree-sitter-beancount
+- tree-sitter-grammars.tree-sitter-c
+- tree-sitter-grammars.tree-sitter-cmake
+- tree-sitter-grammars.tree-sitter-comment
+- tree-sitter-grammars.tree-sitter-commonlisp
+- tree-sitter-grammars.tree-sitter-cpp
+- tree-sitter-grammars.tree-sitter-css
+- tree-sitter-grammars.tree-sitter-cuda
+- tree-sitter-grammars.tree-sitter-cue
+- tree-sitter-grammars.tree-sitter-dart
+- tree-sitter-grammars.tree-sitter-elm
+- tree-sitter-grammars.tree-sitter-fortran
+- tree-sitter-grammars.tree-sitter-glsl
+- tree-sitter-grammars.tree-sitter-go
+- tree-sitter-grammars.tree-sitter-haskell
+- tree-sitter-grammars.tree-sitter-hcl
+- tree-sitter-grammars.tree-sitter-html
+- tree-sitter-grammars.tree-sitter-javascript
+- tree-sitter-grammars.tree-sitter-jsdoc
+- tree-sitter-grammars.tree-sitter-json
+- tree-sitter-grammars.tree-sitter-jsonnet
+- tree-sitter-grammars.tree-sitter-julia
+- tree-sitter-grammars.tree-sitter-llvm
+- tree-sitter-grammars.tree-sitter-lua
+- tree-sitter-grammars.tree-sitter-markdown
+- tree-sitter-grammars.tree-sitter-markdown-inline
+- tree-sitter-grammars.tree-sitter-nickel
+- tree-sitter-grammars.tree-sitter-nix
+- tree-sitter-grammars.tree-sitter-nu
+- tree-sitter-grammars.tree-sitter-ocaml
+- tree-sitter-grammars.tree-sitter-ocaml-interface
+- tree-sitter-grammars.tree-sitter-org-nvim
+- tree-sitter-grammars.tree-sitter-perl
+- tree-sitter-grammars.tree-sitter-php
+- tree-sitter-grammars.tree-sitter-pug
+- tree-sitter-grammars.tree-sitter-python
