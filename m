@@ -1,39 +1,67 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "ocfox" <i@ocfox.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kindletool: init at 1.6.5
-Date: Tue, 26 Sep 2023 06:27:26 +0000
-Message-ID: <257403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kindletool: init at 1.6.5
+Date: Tue, 26 Sep 2023 06:27:27 +0000
+Message-ID: <257403.patch.e935a415da08@nixpkgs.nixlore.dev>
+In-Reply-To: <257403@nixpkgs.nixlore.dev>
+References: <257403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257403/commits/e935a415da08789b06fe646eb89d17160821f09c
 X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-close #255935
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257403
-base-commit: 3dfaa2a965f3ab82ab1f19c543c2917621c0014c
+ pkgs/by-name/ki/kindletool/package.nix | 42 ++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/ki/kindletool/package.nix
+
+diff --git a/pkgs/by-name/ki/kindletool/package.nix b/pkgs/by-name/ki/kindletool/package.nix
+new file mode 100644
+index 000000000000..20e5a53812a7
+--- /dev/null
++++ b/pkgs/by-name/ki/kindletool/package.nix
+@@ -0,0 +1,42 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, pkg-config
++, libarchive
++, zlib
++, nettle
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "KindleTool";
++  version = "1.6.5";
++
++  src = fetchFromGitHub {
++    owner = "NiLuJe";
++    repo = "KindleTool";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-Io+tfwgRAPEx+TQKZLBGrrHGAVS6ndgOOh+KlBh4t2U=";
++  };
++
++  patchPhase = ''
++    substituteInPlace KindleTool/Makefile \
++      --replace "DESTDIR?=/usr/local" "DESTDIR?=$out"
++  '';
++
++  cmakeFlags = [
++    "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}"
++  ];
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ zlib libarchive nettle ];
++
++  meta = with lib; {
++    description = "A tool for creating & extracting Kindle updates and more";
++    homepage = "https://github.com/NiLuJe/KindleTool";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ ocfox ];
++    mainProgram = "KindleTool";
++    platforms = platforms.all;
++  };
++})
