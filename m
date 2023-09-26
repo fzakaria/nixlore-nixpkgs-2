@@ -1,29 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] `lib.lists.foldl'`: Make stricter, tests and docs
-Date: Tue, 26 Sep 2023 18:28:12 +0000
-Message-ID: <256544.rc1337624104@nixpkgs.nixlore.dev>
-In-Reply-To: <256544.patch.3b6169f87be4@nixpkgs.nixlore.dev>
-References: <256544@nixpkgs.nixlore.dev> <256544.patch.3b6169f87be4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib: add cmakeOption and cmakeBool
+Date: Tue, 26 Sep 2023 19:03:26 +0000
+Message-ID: <256418.r1645004359@nixpkgs.nixlore.dev>
+In-Reply-To: <256418@nixpkgs.nixlore.dev>
+References: <256418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256544#discussion_r1337624104
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256418#pullrequestreview-1645004359
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/lists.nix b/lib/lists.nix
-> @@ -86,15 +86,63 @@ rec {
-> [...]
-> +
-> +    A call like
-> +
-> +    ```nix
-> +    foldl' op acc₀ [ x₀ x₁ x₂ ... xₙ₋₁ xₙ ]
-> +    ```
-> +
-> +    is (denotationally) equivalent to
+The G'MIC derivation changes themselves look fine to me (aside from the second commit title erroneously using `gmic:` instead of `gmic-qt:` which is a minor typo), but I'll make no comment on the overall change right now
 
-```suggestion
-    is (denotationally) equivalent to the following, but with the added benefit that `foldl'` itself will never overflow the stack.
-```
+Ofborg requested my review for gmic so I figured I'd give it
