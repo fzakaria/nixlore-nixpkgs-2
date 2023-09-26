@@ -1,19 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser: rename from tor-browser-bundle-bin
-Date: Tue, 26 Sep 2023 09:03:39 +0000
-Message-ID: <256941.r1643750128@nixpkgs.nixlore.dev>
-In-Reply-To: <256941@nixpkgs.nixlore.dev>
-References: <256941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bcachefs: 2023-06-28 -> 2023-09-22
+Date: Tue, 26 Sep 2023 09:15:14 +0000
+Message-ID: <256638.c1735147681@nixpkgs.nixlore.dev>
+In-Reply-To: <256638@nixpkgs.nixlore.dev>
+References: <256638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256941#pullrequestreview-1643750128
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256638#issuecomment-1735147681
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>
+@Madouura I found a work around for the encryption stuff, I can use `blkid` to get the device path, since bcachefs has a plain text super. I have a test branch in `bump-bcachefs-test` trying to figure out why cryptsetup isn't passing tests with the new `util-linux` I skipped the tests for now, but compile is taking a while.
