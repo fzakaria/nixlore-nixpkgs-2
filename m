@@ -1,19 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_smartmontools:_7.3_=E2=86=92_7.4?=
-Date: Tue, 26 Sep 2023 00:36:07 +0000
-Message-ID: <257346.r1643164226@nixpkgs.nixlore.dev>
-In-Reply-To: <257346@nixpkgs.nixlore.dev>
-References: <257346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `lib.fileset`: Representation for empty file sets without a base path
+Date: Tue, 26 Sep 2023 00:38:12 +0000
+Message-ID: <257351.rc1336506930@nixpkgs.nixlore.dev>
+In-Reply-To: <257351.rc1336478853@nixpkgs.nixlore.dev>
+References: <257351@nixpkgs.nixlore.dev> <257351.rc1336478853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257346#pullrequestreview-1643164226
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257351#discussion_r1336506930
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/fileset/README.md b/lib/fileset/README.md
+> @@ -41,9 +41,14 @@ An attribute set with these values:
+> [...]
+>    Tag to indicate this value is a file set.
+>  
+> -- `_internalVersion` (constant `2`, the current version):
+> +- `_internalVersion` (constant `3`, the current version):
+>    Version of the representation.
+>  
+> +- `_internalIsEmptySingleton` (bool):
+> +  Whether this file set is the singleton representing an empty file set.
 
-Tested `smartctl -a` on one of my NVME drives
-
-Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
+I like that, should be `_intetrnalIsEmptyBaseless` though. Will change
