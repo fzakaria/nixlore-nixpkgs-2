@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_keybase{-gui}:_6.0.2_=E2=86=92_6.2.2?=
-Date: Tue, 26 Sep 2023 22:26:21 +0000
-Message-ID: <257179.c1736387840@nixpkgs.nixlore.dev>
+Date: Tue, 26 Sep 2023 22:26:33 +0000
+Message-ID: <257179.c1736388024@nixpkgs.nixlore.dev>
 In-Reply-To: <257179@nixpkgs.nixlore.dev>
 References: <257179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257179#issuecomment-1736387840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257179#issuecomment-1736388024
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
