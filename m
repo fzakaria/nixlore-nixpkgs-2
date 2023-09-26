@@ -1,13 +1,13 @@
-From: "n0emis" <n0emis@users.noreply.github.com>
+From: "tanneberger" <tanneberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/ixp-manager: init at 6.3.1
-Date: Tue, 26 Sep 2023 11:37:08 +0000
-Message-ID: <241952.rc1337070192@nixpkgs.nixlore.dev>
+Date: Tue, 26 Sep 2023 11:42:48 +0000
+Message-ID: <241952.rc1337077853@nixpkgs.nixlore.dev>
 In-Reply-To: <241952.rc1337063816@nixpkgs.nixlore.dev>
 References: <241952@nixpkgs.nixlore.dev> <241952.rc1337063816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241952#discussion_r1337070192
-X-GitHub-Login: n0emis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241952#discussion_r1337077853
+X-GitHub-Login: tanneberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      enable = true;
 > +      package = pkgs.mysql80;
 
-there is unfortunately no other way. ixp-manager only works with mysql 8...
+tragic
