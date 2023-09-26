@@ -1,41 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hypnotix: 3.6 -> 3.7
-Date: Tue, 26 Sep 2023 04:51:22 +0000
-Message-ID: <257391.patch.8bd7b8ce260d@nixpkgs.nixlore.dev>
-In-Reply-To: <257391@nixpkgs.nixlore.dev>
-References: <257391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.docformatter: 1.6.4 -> 1.7.5
+Date: Tue, 26 Sep 2023 05:03:07 +0000
+Message-ID: <257392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257391/commits/8bd7b8ce260d8e74fb848fb91b4e641649e3bf34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257392
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/linuxmint/hypnotix/compare/3.6...3.7
+## Description of changes
+Diff: https://github.com/PyCQA/docformatter/compare/refs/tags/v1.6.4...v1.7.5
 
-Changelog: https://github.com/linuxmint/hypnotix/blob/3.7/debian/changelog
+Changelog: https://github.com/PyCQA/docformatter/blob/refs/tags/v1.7.5/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/video/hypnotix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/video/hypnotix/default.nix b/pkgs/applications/video/hypnotix/default.nix
-index c36478d3885b..b94acdecc54f 100644
---- a/pkgs/applications/video/hypnotix/default.nix
-+++ b/pkgs/applications/video/hypnotix/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hypnotix";
--  version = "3.6";
-+  version = "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = "hypnotix";
-     rev = version;
--    hash = "sha256-hi3ppYDzFEp4FGZHlGgwEFqyOqzX+d0JK674EyibB/c=";
-+    hash = "sha256-H8+KJ9+HLAorGIeljw8H3N8W3E2yYhAno1xy+jI54zM=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/257392
+base-commit: 58e74d1c86e0c3bbbcf89a8d6b9ba4c3b2124597
