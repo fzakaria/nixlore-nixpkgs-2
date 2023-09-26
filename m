@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MTRNord" <MTRNord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pyfibaro: 0.7.3 -> 0.7.4
-Date: Tue, 26 Sep 2023 06:59:42 +0000
-Message-ID: <257406.patch.019e8d299b06@nixpkgs.nixlore.dev>
-In-Reply-To: <257406@nixpkgs.nixlore.dev>
-References: <257406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update Discourse and Discourse plugins
+Date: Tue, 26 Sep 2023 07:13:43 +0000
+Message-ID: <257294.c1734961584@nixpkgs.nixlore.dev>
+In-Reply-To: <257294@nixpkgs.nixlore.dev>
+References: <257294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257406/commits/019e8d299b06262f9acff82abc4b77b8c8a9c5c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257294#issuecomment-1734961584
+X-GitHub-Login: MTRNord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyfibaro/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Maybe it makes sense to introduce a package-structure like [signal-desktop](https://github.com/NixOS/nixpkgs/tree/nixos-unstable/pkgs/applications/networking/instant-messengers/signal-desktop) with a beta-package to move faster but letting the user decide features vs. stability? This could also make back-porting easier as things can be tested earlier.
 
-diff --git a/pkgs/development/python-modules/pyfibaro/default.nix b/pkgs/development/python-modules/pyfibaro/default.nix
-index 595a997e62b2..534181c6e4df 100644
---- a/pkgs/development/python-modules/pyfibaro/default.nix
-+++ b/pkgs/development/python-modules/pyfibaro/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyfibaro";
--  version = "0.7.3";
-+  version = "0.7.4";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "rappenze";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-pCj69lLcoNTyZRe6SVkFpPK2Ex8927WzAJ5OCot9xP4=";
-+    hash = "sha256-Z+JWwu40ober/9RNG9DLqlOlQyPwlAO3LhLnpr+4dL8=";
-   };
- 
-   nativeBuildInputs = [
+I am torn. On the one hand I see what you mean and agree but on the other hand according to https://meta.discourse.org/t/need-a-better-way-to-explain-what-branch-to-be-on-why-and-what-happens/240342 the [test-passed](https://github.com/discourse/discourse/tree/tests-passed) branch is actually used in production at many pages. And the beta tags afaik are cut from that branch. So weirdly enough, it's considered stable enough that discourse and pages like ansible run it in prod.
+
+So tldr: If we go by how it is run in the wild, the beta stuff seems to generally be agreed upon as stable by people running this at scale.
