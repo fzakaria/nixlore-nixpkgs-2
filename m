@@ -1,17 +1,57 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yajl: 2.1.0 -> unstable-2022-04-20
-Date: Tue, 26 Sep 2023 19:38:39 +0000
-Message-ID: <257470.c1736175117@nixpkgs.nixlore.dev>
-In-Reply-To: <257470@nixpkgs.nixlore.dev>
-References: <257470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.openai: 0.28.0 -> 0.28.1
+Date: Tue, 26 Sep 2023 19:40:09 +0000
+Message-ID: <257490.c1736177458@nixpkgs.nixlore.dev>
+In-Reply-To: <257490@nixpkgs.nixlore.dev>
+References: <257490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257470#issuecomment-1736175117
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257490#issuecomment-1736177458
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Swapped patch with upstream PR. This PR also removes `libyajl_s.a` from the default lib output. 
+Result of `nixpkgs-review pr 257490` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Also enabled the `test` target. There is also a `test-api` target but that relies on a specific folder structure and does not work.
+  4 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- khoj
+- khoj.dist
+
+  2 packages failed to build:
+
+- checkov
+- checkov.dist
+
+  27 packages built:
+
+- chatblade
+- chatblade.dist
+- imaginer
+- open-interpreter
+- open-interpreter.dist
+- openai (python310Packages.openai)
+- openai-full
+- openai-full.dist
+- openai.dist (python310Packages.openai.dist)
+- pentestgpt
+- pentestgpt.dist
+- python310Packages.guidance
+- python310Packages.guidance.dist
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python310Packages.litellm
+- python310Packages.litellm.dist
+- python310Packages.minichain
+- python310Packages.minichain.dist
+- python311Packages.guidance
+- python311Packages.guidance.dist
+- python311Packages.litellm
+- python311Packages.litellm.dist
+- python311Packages.openai
+- python311Packages.openai.dist
+- shell-genie
+- shell-genie.dist
