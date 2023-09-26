@@ -1,39 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-compute-runtime: 23.26.26690.22 -> 23.30.26918.20
-Date: Mon, 25 Sep 2023 23:50:01 +0000
-Message-ID: <257355.patch.c2fbd921730b@nixpkgs.nixlore.dev>
-In-Reply-To: <257355@nixpkgs.nixlore.dev>
-References: <257355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/honk: fix initdb service startup
+Date: Tue, 26 Sep 2023 00:01:04 +0000
+Message-ID: <257325.merged.1695686464@nixpkgs.nixlore.dev>
+In-Reply-To: <257325@nixpkgs.nixlore.dev>
+References: <257325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257355/commits/c2fbd921730bf52a6c94fc36c5dbd8b8f25b12d0
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257325
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/intel/compute-runtime/compare/23.26.26690.22...23.30.26918.20
----
- pkgs/os-specific/linux/intel-compute-runtime/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/intel-compute-runtime/default.nix b/pkgs/os-specific/linux/intel-compute-runtime/default.nix
-index c182b2f63ebe..dacfb76eb9af 100644
---- a/pkgs/os-specific/linux/intel-compute-runtime/default.nix
-+++ b/pkgs/os-specific/linux/intel-compute-runtime/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "intel-compute-runtime";
--  version = "23.26.26690.22";
-+  version = "23.30.26918.20";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "compute-runtime";
-     rev = version;
--    hash = "sha256-2ZFDnVfLYKNZbgFARYMWqLDjgH8aZY5SA3ZwQ85nPYo=";
-+    hash = "sha256-dEznHRgAcJa/BBTD/AWJHlA7fNj2IXHHrYcKM4M+/1o=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+Merged into master as 350b6b84e6892e471155dab8cb6f5edfa8e1084d.
