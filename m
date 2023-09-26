@@ -1,41 +1,65 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.docformatter: 1.6.4 -> 1.7.5
-Date: Tue, 26 Sep 2023 05:03:07 +0000
-Message-ID: <257392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.docformatter: 1.6.4 -> 1.7.5
+Date: Tue, 26 Sep 2023 05:03:08 +0000
+Message-ID: <257392.patch.782bff496353@nixpkgs.nixlore.dev>
+In-Reply-To: <257392@nixpkgs.nixlore.dev>
+References: <257392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257392/commits/782bff496353403f9056ddf31e1b48867d3f1f7f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/PyCQA/docformatter/compare/refs/tags/v1.6.4...v1.7.5
 
 Changelog: https://github.com/PyCQA/docformatter/blob/refs/tags/v1.7.5/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257392
-base-commit: 58e74d1c86e0c3bbbcf89a8d6b9ba4c3b2124597
+ pkgs/development/python-modules/docformatter/default.nix    | 4 ++--
+ .../development/python-modules/docformatter/test-path.patch | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/docformatter/default.nix b/pkgs/development/python-modules/docformatter/default.nix
+index 52bdb7ccc9d7..5e0240034413 100644
+--- a/pkgs/development/python-modules/docformatter/default.nix
++++ b/pkgs/development/python-modules/docformatter/default.nix
+@@ -12,7 +12,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "docformatter";
+-  version = "1.6.4";
++  version = "1.7.5";
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "PyCQA";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-OQNE6Is1Pl0uoAkFYh4M+c8oNWL/uIh4X0hv8X0Qt/g=";
++    hash = "sha256-QUjeG84KwI5Y3MU1wrmjHBXU2tEJ0CuiR3Y/S+dX7Gs=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/development/python-modules/docformatter/test-path.patch b/pkgs/development/python-modules/docformatter/test-path.patch
+index bd61c0ca829b..2959d84704e8 100644
+--- a/pkgs/development/python-modules/docformatter/test-path.patch
++++ b/pkgs/development/python-modules/docformatter/test-path.patch
+@@ -1,13 +1,13 @@
+ diff --git a/tests/conftest.py b/tests/conftest.py
+-index 5f5a9aa..3289222 100644
++index 762d246..7f86763 100644
+ --- a/tests/conftest.py
+ +++ b/tests/conftest.py
+-@@ -92,21 +92,9 @@ def run_docformatter(arguments, temporary_file):
++@@ -101,21 +101,9 @@ def run_docformatter(arguments, temporary_file):
+  
+      Return subprocess object.
+      """
+ -    if "DOCFORMATTER_COVERAGE" in os.environ and int(
+--            os.environ["DOCFORMATTER_COVERAGE"]
++-        os.environ["DOCFORMATTER_COVERAGE"]
+ -    ):
+ -        DOCFORMATTER_COMMAND = [
+ -            "coverage",
