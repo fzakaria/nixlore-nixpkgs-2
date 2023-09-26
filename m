@@ -1,15 +1,38 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "rastarr" <rastarr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conserve: 23.5.0 -> 23.9.0
-Date: Tue, 26 Sep 2023 23:18:51 +0000
-Message-ID: <257467.c1736430374@nixpkgs.nixlore.dev>
-In-Reply-To: <257467@nixpkgs.nixlore.dev>
-References: <257467@nixpkgs.nixlore.dev>
+Subject: Package request: onedrivegui
+Date: Tue, 26 Sep 2023 23:26:55 +0000
+Message-ID: <257520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257467#issuecomment-1736430374
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257520
+X-GitHub-Login: rastarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lets merge this which is an improvement and let anyone else interested make the fix for darwin. (Unless you want to mske the fix yourself )
+**Project description**
+
+A GUI companion for the excellent onedrive for Linux at https://abraunegg.github.io/
+
+- Management and configuration of multiple OneDrive accounts
+- Asynchronous real-time monitoring of multiple OneDrive accounts
+- Setup wizard for easy OneDrive profile creation and import
+- Auto-sync on GUI startup
+- Support for GUI based login process
+- System tray (if supported by your desktop environment)
+- Start minimized to tray/dock
+- Input validation to prevent configuration of incompatible OneDrive client options
+- Import and management of Business Shared Folders
+- Import and management of SharePoint Shared Libraries
+- ToolTips with brief explanation of various OneDrive Client configuration options.
+- Prompt for re-sync authorization to prevent unexpected data loss.
+
+**Metadata**
+
+* homepage URL: https://github.com/bpozdena/OneDriveGUI
+* source URL: https://github.com/bpozdena/OneDriveGUI
+* license: mit, bsd, gpl2+ , ... [GPL-3.0 license](https://github.com/bpozdena/OneDriveGUI/blob/main/LICENSE)
+* platforms: unix, linux, darwin, ... Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/257520
