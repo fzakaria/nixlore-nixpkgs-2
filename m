@@ -1,43 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Intuinewin" <Intuinewin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python311Packages.dvc-data: 2.16.3 -> 2.16.4
-Date: Tue, 26 Sep 2023 07:42:35 +0000
-Message-ID: <257412.patch.6974f3d0346c@nixpkgs.nixlore.dev>
-In-Reply-To: <257412@nixpkgs.nixlore.dev>
-References: <257412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rectangle: 0.71 -> 0.72
+Date: Tue, 26 Sep 2023 07:42:36 +0000
+Message-ID: <257335.c1735000959@nixpkgs.nixlore.dev>
+In-Reply-To: <257335@nixpkgs.nixlore.dev>
+References: <257335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257412/commits/6974f3d0346c5188aafd3196d3417fbf4d85e9be
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257335#issuecomment-1735000959
+X-GitHub-Login: Intuinewin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/iterative/dvc-data/compare/refs/tags/2.16.3...2.16.4
+Result of `nixpkgs-review pr 257335` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/iterative/dvc-data/releases/tag/2.16.4
----
- pkgs/development/python-modules/dvc-data/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  1 package built:
 
-diff --git a/pkgs/development/python-modules/dvc-data/default.nix b/pkgs/development/python-modules/dvc-data/default.nix
-index 004fceaaa8a1..709e022c816f 100644
---- a/pkgs/development/python-modules/dvc-data/default.nix
-+++ b/pkgs/development/python-modules/dvc-data/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "dvc-data";
--  version = "2.16.3";
-+  version = "2.16.4";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "iterative";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-cuUxVDc//O0FjPyBgXh8gBkCHSqfHELtTLT4VAu4HSA=";
-+    hash = "sha256-DvG1SFYDzLXhftfyCVbO9WNSZeRE2tRU1nbkIayJYv4=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+- rectangle
