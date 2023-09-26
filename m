@@ -1,28 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `lib.fileset`: Representation for empty file sets without a base path
-Date: Tue, 26 Sep 2023 01:08:42 +0000
-Message-ID: <257351.rc1336519750@nixpkgs.nixlore.dev>
-In-Reply-To: <257351.rc1336478853@nixpkgs.nixlore.dev>
-References: <257351@nixpkgs.nixlore.dev> <257351.rc1336478853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bash: Remove unnecessary explicit passing of `binutils`
+Date: Tue, 26 Sep 2023 01:09:06 +0000
+Message-ID: <257358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257351#discussion_r1336519750
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257358
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fileset/README.md b/lib/fileset/README.md
-> @@ -41,9 +41,14 @@ An attribute set with these values:
-> [...]
->    Tag to indicate this value is a file set.
->  
-> -- `_internalVersion` (constant `2`, the current version):
-> +- `_internalVersion` (constant `3`, the current version):
->    Version of the representation.
->  
-> +- `_internalIsEmptySingleton` (bool):
-> +  Whether this file set is the singleton representing an empty file set.
+`binutils` for darwin was added in (add binutils to bash build for size)[9c153e2227d3c66c645718355b0ed381f664afa5].
 
-Besides being returned for an empty union, isn't its unique property that its the identity of any union operation?
-You may consider `_isUnionIdentity`.
+The override was added in (bash: provide a working binutils)[9e05276949045b8620a0ebd7de3aa75bb6af21cc].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257358
+base-commit: 4bae9b18f88f685a2efdac87db60593f23eb953f
