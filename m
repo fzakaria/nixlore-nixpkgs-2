@@ -1,20 +1,23 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "tchinmai7" <tchinmai7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adding vscoq language server
-Date: Tue, 26 Sep 2023 12:13:26 +0000
-Message-ID: <256515.c1735424055@nixpkgs.nixlore.dev>
-In-Reply-To: <256515@nixpkgs.nixlore.dev>
-References: <256515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goodhosts: init at v1.1.1
+Date: Tue, 26 Sep 2023 14:06:12 +0000
+Message-ID: <256548.rc1337271456@nixpkgs.nixlore.dev>
+In-Reply-To: <256548.rc1336705442@nixpkgs.nixlore.dev>
+References: <256548@nixpkgs.nixlore.dev> <256548.rc1336705442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256515#issuecomment-1735424055
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256548#discussion_r1337271456
+X-GitHub-Login: tchinmai7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The dune, ocaml, and findlib inputs are brought implicitly by buildDunePackages.
-> 
-> Are you sure you need all bash, hostname, time?
+> diff --git a/pkgs/tools/networking/goodhosts/default.nix b/pkgs/tools/networking/goodhosts/default.nix
+> @@ -0,0 +1,32 @@
+> +{ lib, buildGoModule, fetchFromGitHub, testers }:
+> +
+> +buildGoModule rec {
+> +  pname = "goodhosts";
+> +  version = "v1.1.0";
 
-I blindly copied the flakes here https://github.com/coq-community/vscoq
-@rtetley what do you think?
+Thanks for your comments - fixed up
