@@ -1,15 +1,19 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] Jellyfin{,-web}: 10.8.10 -> 10.8.11
-Date: Tue, 26 Sep 2023 08:51:13 +0000
-Message-ID: <257370.c1735106791@nixpkgs.nixlore.dev>
-In-Reply-To: <257370@nixpkgs.nixlore.dev>
-References: <257370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsboat: 2.32 -> 2.33
+Date: Tue, 26 Sep 2023 08:52:06 +0000
+Message-ID: <257255.c1735108257@nixpkgs.nixlore.dev>
+In-Reply-To: <257255@nixpkgs.nixlore.dev>
+References: <257255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257370#issuecomment-1735106791
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257255#issuecomment-1735108257
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I've approved, but I don't have merge rights myself.
+Result of `nixpkgs-review pr 257255` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- newsboat
