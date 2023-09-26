@@ -1,47 +1,33 @@
-From: "apfelkuchen06" <apfelkuchen@hrnz.li>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] feh: 3.9 -> 3.10
-Date: Tue, 26 Sep 2023 21:32:53 +0000
-Message-ID: <257507.patch.108a1e2d911d@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] signal-desktop: 6.29.1 -> 6.30.2 (CVE-2023-4863, #254798)
+Date: Tue, 26 Sep 2023 21:32:54 +0000
+Message-ID: <257507.patch.8a479bcd1e49@nixpkgs.nixlore.dev>
 In-Reply-To: <257507@nixpkgs.nixlore.dev>
 References: <257507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/108a1e2d911dce9ab468a15a415065d7b64cecd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/8a479bcd1e49c865c53ac33347664feb9e7f19c0
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1dc01ca1cbb282f35b36652fc5efbf852f965fb5)
 ---
- pkgs/applications/graphics/feh/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
-index afa7234446d9..5ca19d5b41a1 100644
---- a/pkgs/applications/graphics/feh/default.nix
-+++ b/pkgs/applications/graphics/feh/default.nix
-@@ -5,21 +5,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "feh";
--  version = "3.9";
-+  version = "3.10";
- 
-   src = fetchFromGitHub {
-     owner = "derf";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-rgNC4M1TJ5EPeWmVHVzgaxTGLY7CYQf7uOsOn5bkwKE=";
-+    hash = "sha256-9NJ6zgQHcFJPmRlqJuCMXcKjLvDPUG+QvKGTJlWvWK4=";
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index 0f63675872b6..52192f37c71a 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -1,8 +1,8 @@
+ { callPackage }: builtins.mapAttrs (pname: attrs: callPackage ./generic.nix (attrs // { inherit pname; })) {
+   signal-desktop = {
+     dir = "Signal";
+-    version = "6.29.1";
+-    hash = "sha256-QtQVH8cs42vwzJNiq6klaSQO2pmB80OYjzAR4Bibb/s";
++    version = "6.30.2";
++    hash = "sha256-qz3eO+pTLK0J+XjAccrZIJdyoU1zyYyrnpQKeLRZvc8=";
    };
- 
--  postPatch = ''
--    substituteInPlace test/feh.t \
--      --replace "WARNING:" "WARNING: While loading" \
--      --replace "Does not look like an image \(magic bytes missing\)" "Unknown error \(15\)"
--  '';
--
-   outputs = [ "out" "man" "doc" ];
- 
-   nativeBuildInputs = [ makeWrapper ];
+   signal-desktop-beta = {
+     dir = "Signal Beta";
