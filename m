@@ -1,15 +1,15 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.ocamlformat:_0.26.0_=E2=86=92_0.2?= =?utf-8?q?6.1?=
-Date: Tue, 26 Sep 2023 15:14:59 +0000
-Message-ID: <257454.c1735755721@nixpkgs.nixlore.dev>
-In-Reply-To: <257454@nixpkgs.nixlore.dev>
-References: <257454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: Remove duplicate meson flag for sysusers
+Date: Tue, 26 Sep 2023 15:16:56 +0000
+Message-ID: <257398.merged.1695741416@nixpkgs.nixlore.dev>
+In-Reply-To: <257398@nixpkgs.nixlore.dev>
+References: <257398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257454#issuecomment-1735755721
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257398
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ligo failure is unrelated.
+Merged into staging as 2dd4a55db09b4ff53fb2d93861dab68c83fb84fd.
