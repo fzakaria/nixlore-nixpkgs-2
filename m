@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocrand: 5.4.3 -> 5.7.0
-Date: Tue, 26 Sep 2023 17:43:21 +0000
-Message-ID: <257477.patch.ad44a06fefd6@nixpkgs.nixlore.dev>
-In-Reply-To: <257477@nixpkgs.nixlore.dev>
-References: <257477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yajl: 2.1.0 -> unstable-2022-04-20
+Date: Tue, 26 Sep 2023 17:49:55 +0000
+Message-ID: <257470.rc1337585018@nixpkgs.nixlore.dev>
+In-Reply-To: <257470.patch.67f2ad5e8806@nixpkgs.nixlore.dev>
+References: <257470@nixpkgs.nixlore.dev> <257470.patch.67f2ad5e8806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257477/commits/ad44a06fefd664bc7a8fdc0850ca4f3516d6eea5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257470#discussion_r1337585018
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/rocrand/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/yajl/default.nix b/pkgs/development/libraries/yajl/default.nix
+> @@ -1,18 +1,26 @@
+> [...]
+> -    rev = "refs/tags/${version}";
+> -    sha256 = "00yj06drb6izcxfxfqlhimlrb089kka0w0x8k27pyzyiq7qzcvml";
+> +    rev = "49923ccb2143e36850bcdeb781e2bcdf5ce22f15";
+> +    hash = "sha256-9bMPA5FpyBp8fvG/kkT/MnhYtdqg3QzOnmDFXKwJVW0=";
+>    };
+>  
+> +  patches = lib.optionals stdenv.hostPlatform.isStatic [
+> +    ./disable_shared.patch
 
-diff --git a/pkgs/development/libraries/rocrand/default.nix b/pkgs/development/libraries/rocrand/default.nix
-index 5128e17376c3..8ea138d4c3cd 100644
---- a/pkgs/development/libraries/rocrand/default.nix
-+++ b/pkgs/development/libraries/rocrand/default.nix
-@@ -13,7 +13,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rocrand";
--  version = "5.4.3";
-+  version = "5.7.0";
- 
-   outputs = [
-     "out"
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "ROCmSoftwarePlatform";
-     repo = "rocRAND";
-     rev = "rocm-${finalAttrs.version}";
--    hash = "sha256-xK1JRTW+7odlXRQV9WC6ZfXqRKow/TQ9grHCigw+/us=";
-+    hash = "sha256-cFH38fLD8tk6V9JERcqHokuwKemdDgHCZ75bZNEqmdY=";
-     fetchSubmodules = true; # For inline hipRAND
-   };
- 
+Can we not fix upstream to not generate shared libraries when BUILD_SHARED_LIBS is off?
