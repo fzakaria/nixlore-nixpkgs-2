@@ -1,106 +1,32 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] treewide: fix services.postgresql.extraPlugins usage
-Date: Tue, 26 Sep 2023 20:54:19 +0000
-Message-ID: <257503.patch.3bb72ed9fd3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/doc: add changelog entry for postgres extraPlugins type change
+Date: Tue, 26 Sep 2023 20:54:20 +0000
+Message-ID: <257503.patch.824e3c17a63d@nixpkgs.nixlore.dev>
 In-Reply-To: <257503@nixpkgs.nixlore.dev>
 References: <257503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257503/commits/3bb72ed9fd3af8bc59c5c2abd649dec544370720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257503/commits/824e3c17a63df7b01d717c62e551f3f8624fea45
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/mobilizon.nix | 2 +-
- nixos/tests/pgjwt.nix                         | 2 +-
- nixos/tests/postgis.nix                       | 6 +++---
- nixos/tests/promscale.nix                     | 2 +-
- nixos/tests/timescaledb.nix                   | 2 +-
- nixos/tests/tsja.nix                          | 2 +-
- 6 files changed, 8 insertions(+), 8 deletions(-)
+ nixos/doc/manual/release-notes/rl-2405.section.md | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/nixos/modules/services/web-apps/mobilizon.nix b/nixos/modules/services/web-apps/mobilizon.nix
-index 0a530bff9232..bdb08f613149 100644
---- a/nixos/modules/services/web-apps/mobilizon.nix
-+++ b/nixos/modules/services/web-apps/mobilizon.nix
-@@ -384,7 +384,7 @@ in
-           ensureDBOwnership = false;
-         }
-       ];
--      extraPlugins = with postgresql.pkgs; [ postgis ];
-+      extraPlugins = ps: with ps; [ postgis ];
-     };
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 9191a204a7a1..5c188ee3fadb 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -38,6 +38,9 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
  
-     # Nginx config taken from support/nginx/mobilizon-release.conf
-diff --git a/nixos/tests/pgjwt.nix b/nixos/tests/pgjwt.nix
-index 4793a3e31503..8d3310b74eb3 100644
---- a/nixos/tests/pgjwt.nix
-+++ b/nixos/tests/pgjwt.nix
-@@ -11,7 +11,7 @@ with pkgs; {
-     {
-       services.postgresql = {
-         enable = true;
--        extraPlugins = [ pgjwt pgtap ];
-+        extraPlugins = ps: with ps; [ pgjwt pgtap ];
-       };
-     };
-   };
-diff --git a/nixos/tests/postgis.nix b/nixos/tests/postgis.nix
-index d0685abc510c..09c738b938ba 100644
---- a/nixos/tests/postgis.nix
-+++ b/nixos/tests/postgis.nix
-@@ -9,10 +9,10 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-       { pkgs, ... }:
+ - Cinnamon has been updated to 6.0. Please beware that the [Wayland session](https://blog.linuxmint.com/?p=4591) is still experimental in this release.
  
-       {
--        services.postgresql = let mypg = pkgs.postgresql; in {
-+        services.postgresql = {
-             enable = true;
--            package = mypg;
--            extraPlugins = with mypg.pkgs; [
-+            package = pkgs.postgresql;
-+            extraPlugins = ps: with ps; [
-               postgis
-             ];
-         };
-diff --git a/nixos/tests/promscale.nix b/nixos/tests/promscale.nix
-index d4825b6d7f55..da18628f2482 100644
---- a/nixos/tests/promscale.nix
-+++ b/nixos/tests/promscale.nix
-@@ -27,7 +27,7 @@ let
-         services.postgresql = {
-           enable = true;
-           package = postgresql-package;
--          extraPlugins = with postgresql-package.pkgs; [
-+          extraPlugins = ps: with ps; [
-             timescaledb
-             promscale_extension
-           ];
-diff --git a/nixos/tests/timescaledb.nix b/nixos/tests/timescaledb.nix
-index 00a7f9af09fb..ba0a3cec6076 100644
---- a/nixos/tests/timescaledb.nix
-+++ b/nixos/tests/timescaledb.nix
-@@ -52,7 +52,7 @@ let
-         services.postgresql = {
-           enable = true;
-           package = postgresql-package;
--          extraPlugins = with postgresql-package.pkgs; [
-+          extraPlugins = ps: with ps; [
-             timescaledb
-             timescaledb_toolkit
-           ];
-diff --git a/nixos/tests/tsja.nix b/nixos/tests/tsja.nix
-index 176783088d8d..f34358ff3f5f 100644
---- a/nixos/tests/tsja.nix
-+++ b/nixos/tests/tsja.nix
-@@ -11,7 +11,7 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : {
-       {
-         services.postgresql = {
-           enable = true;
--          extraPlugins = with config.services.postgresql.package.pkgs; [
-+          extraPlugins = ps: with ps; [
-             tsja
-           ];
-         };
++- `services.postgresql.extraPlugins` changed its type from a list of packages to a function that returns the former.
++  For example a config line like ``services.postgresql.extraPlugins = with pkgs.postgresql_11.pkgs; [ postgis ];`` would need to be changed to ``services.postgresql.extraPlugins = ps: with ps; [ postgis ];``;
++
+ - Programs written in [Nim](https://nim-lang.org/) are built with libraries selected by lockfiles.
+   The `nimPackages` and `nim2Packages` sets have been removed.
+   See https://nixos.org/manual/nixpkgs/unstable#nim for more information.
