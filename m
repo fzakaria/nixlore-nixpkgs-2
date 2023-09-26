@@ -1,40 +1,36 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] imagemagick: 7.1.1-15 -> 7.1.1-18
-Date: Tue, 26 Sep 2023 11:57:26 +0000
-Message-ID: <257431.patch.a9963085a0cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] perlPackages.ImageMagick: 7.1.0-0 -> 7.1.1-18
+Date: Tue, 26 Sep 2023 11:57:27 +0000
+Message-ID: <257431.patch.d0d85e83debd@nixpkgs.nixlore.dev>
 In-Reply-To: <257431@nixpkgs.nixlore.dev>
 References: <257431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257431/commits/a9963085a0cc76c5fef92b6af044b3ecf4948420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257431/commits/d0d85e83debd1e57615e85ed3d223b8b9e4c5348
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-15...7.1.1-18
-(cherry picked from commit e912f12890fa716c9d74d92e935bcbe198bc1bd9)
+(cherry picked from commit 30750a3fa42d6e76490d4a8db6a95fd119c3cf99)
 ---
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
+ pkgs/top-level/perl-packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 6cc426778b9b..7ce2f4c5a27e 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -48,13 +48,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.1-15";
-+  version = "7.1.1-18";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = finalAttrs.version;
--    hash = "sha256-/fI/RrwcgvKX5loIrDAur60VF5O4FgyPYN7BbcPP/bU=";
-+    hash = "sha256-DnmX4dxpOqDGHOFSnq7ms2fLGdB1nKdZbpd0Q9t+X6A=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 4555f6db69ec..66c865eddb72 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -19603,10 +19603,10 @@ with self; {
+   PerlMagick = ImageMagick; # added 2021-08-02
+   ImageMagick = buildPerlPackage rec {
+     pname = "Image-Magick";
+-    version = "7.1.0-0";
++    version = "7.1.1-18";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/J/JC/JCRISTY/Image-Magick-${version}.tar.gz";
+-      hash = "sha256-+QyXXL4hRFd3xA0ZwXt/eQI9MGTvj6vPNIz4JlS8Fus=";
++      hash = "sha256-42mvGP4FkY/YfPOh/jRiUFWdDk+S2oB0Jfqv30AAlxw=";
+     };
+     buildInputs = [ pkgs.imagemagick ];
+     preConfigure =
