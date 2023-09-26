@@ -1,15 +1,17 @@
-From: "worldofgeese" <worldofgeese@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: yadm
-Date: Tue, 26 Sep 2023 09:15:07 +0000
-Message-ID: <257078.c1735147506@nixpkgs.nixlore.dev>
-In-Reply-To: <257078@nixpkgs.nixlore.dev>
-References: <257078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-keystoneclient: 5.1.0 -> 5.2.0
+Date: Tue, 26 Sep 2023 09:19:07 +0000
+Message-ID: <257402.r1643783599@nixpkgs.nixlore.dev>
+In-Reply-To: <257402@nixpkgs.nixlore.dev>
+References: <257402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257078#issuecomment-1735147506
-X-GitHub-Login: worldofgeese
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257402#pullrequestreview-1643783599
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How many days does it typically take for PR merge to availability in `nixos-unstable`?
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
