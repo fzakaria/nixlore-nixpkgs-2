@@ -1,45 +1,38 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/64] deepin-compressor: fix build for new dtk
-Date: Tue, 26 Sep 2023 06:14:36 +0000
-Message-ID: <257400.patch.004c46908d55@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/64] deepin-reader: 6.0.2 -> 6.0.5
+Date: Tue, 26 Sep 2023 06:14:37 +0000
+Message-ID: <257400.patch.e40e4975455c@nixpkgs.nixlore.dev>
 In-Reply-To: <257400@nixpkgs.nixlore.dev>
 References: <257400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400/commits/004c46908d55292b04ea7ae02b6966f69b1b9cae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400/commits/e40e4975455c604812b59d18c82a291f911fd0b9
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/apps/deepin-compressor/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/desktops/deepin/apps/deepin-reader/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/apps/deepin-compressor/default.nix b/pkgs/desktops/deepin/apps/deepin-compressor/default.nix
-index d716bc38bce2..e2ac4829db7c 100644
---- a/pkgs/desktops/deepin/apps/deepin-compressor/default.nix
-+++ b/pkgs/desktops/deepin/apps/deepin-compressor/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , lib
- , fetchFromGitHub
-+, fetchpatch
- , dtkwidget
- , qt5integration
- , qt5platform-plugins
-@@ -29,6 +30,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-oOxto0X/GBAA9q691uwC0PtCdHDTMBqi80ov4xCXPn0=";
+diff --git a/pkgs/desktops/deepin/apps/deepin-reader/default.nix b/pkgs/desktops/deepin/apps/deepin-reader/default.nix
+index 23891f8ab9c9..e477917f5a1b 100644
+--- a/pkgs/desktops/deepin/apps/deepin-reader/default.nix
++++ b/pkgs/desktops/deepin/apps/deepin-reader/default.nix
+@@ -22,13 +22,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "deepin-reader";
+-  version = "6.0.2";
++  version = "6.0.5";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxdeepin";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-69NCxa20wp/tyyGGH/FbHhZ83LECbJWAzaLRo7iYreA=";
++    hash = "sha256-G5UZ8lBrUo5G3jMae70p/zi9kOVqHWMNCedOy45L1PA=";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-build-failures-for-new-dtkgui.patch";
-+      url = "https://github.com/linuxdeepin/deepin-compressor/commit/0ee07030034b06021e366d8d6109f344d47ea26c.patch";
-+      hash = "sha256-P++SxzZCWoXJnLQhC0H/64/LjW/dqnl3hCGBWHVDn9Q=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace src/source/common/pluginmanager.cpp \
-       --replace "/usr/lib/" "$out/lib/"
+   # don't use vendored htmltopdf
