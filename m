@@ -1,37 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] freeradius: 3.2.2 -> 3.2.3
-Date: Tue, 26 Sep 2023 21:32:52 +0000
-Message-ID: <257507.patch.1b78a9a43eb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] feh: 3.9 -> 3.10
+Date: Tue, 26 Sep 2023 21:32:53 +0000
+Message-ID: <257507.patch.108a1e2d911d@nixpkgs.nixlore.dev>
 In-Reply-To: <257507@nixpkgs.nixlore.dev>
 References: <257507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/1b78a9a43eb8257cc8b8176de62c5d8ad3eb3c38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/108a1e2d911dce9ab468a15a415065d7b64cecd2
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 09b005f2f241f92ba7ca36fec038d5f9bf9f3248)
+(cherry picked from commit 1dc01ca1cbb282f35b36652fc5efbf852f965fb5)
 ---
- pkgs/servers/freeradius/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/feh/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/servers/freeradius/default.nix b/pkgs/servers/freeradius/default.nix
-index 1a316743a436..7dfd0ceb8c47 100644
---- a/pkgs/servers/freeradius/default.nix
-+++ b/pkgs/servers/freeradius/default.nix
-@@ -24,11 +24,11 @@ assert withRest -> withJson;
+diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
+index afa7234446d9..5ca19d5b41a1 100644
+--- a/pkgs/applications/graphics/feh/default.nix
++++ b/pkgs/applications/graphics/feh/default.nix
+@@ -5,21 +5,15 @@
  
  stdenv.mkDerivation rec {
-   pname = "freeradius";
--  version = "3.2.2";
-+  version = "3.2.3";
+   pname = "feh";
+-  version = "3.9";
++  version = "3.10";
  
-   src = fetchurl {
-     url = "ftp://ftp.freeradius.org/pub/freeradius/freeradius-server-${version}.tar.gz";
--    hash = "sha256-FEv37X7fIcrL0HUdQWAI+s4VZwI7ODKxGm2wejsH2cA=";
-+    hash = "sha256-S94EcSLliMY/4tWZpz96uahjgG+ecW6Io9dwgLSCxXc=";
+   src = fetchFromGitHub {
+     owner = "derf";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-rgNC4M1TJ5EPeWmVHVzgaxTGLY7CYQf7uOsOn5bkwKE=";
++    hash = "sha256-9NJ6zgQHcFJPmRlqJuCMXcKjLvDPUG+QvKGTJlWvWK4=";
    };
  
-   nativeBuildInputs = [ autoreconfHook ];
+-  postPatch = ''
+-    substituteInPlace test/feh.t \
+-      --replace "WARNING:" "WARNING: While loading" \
+-      --replace "Does not look like an image \(magic bytes missing\)" "Unknown error \(15\)"
+-  '';
+-
+   outputs = [ "out" "man" "doc" ];
+ 
+   nativeBuildInputs = [ makeWrapper ];
