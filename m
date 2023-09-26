@@ -1,40 +1,46 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimUtils: buildVimPluginFrom2Nix renamed to buildVimPlugin
-Date: Tue, 26 Sep 2023 18:59:58 +0000
-Message-ID: <257487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimUtils: buildVimPluginFrom2Nix renamed to buildVimPlugin
+Date: Tue, 26 Sep 2023 18:59:59 +0000
+Message-ID: <257487.patch.a48220311103@nixpkgs.nixlore.dev>
+In-Reply-To: <257487@nixpkgs.nixlore.dev>
+References: <257487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257487/commits/a4822031110382ddc5453fd720f62a598e0657df
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 the `from2Nix` suffix is a legacy from vim2nix but we dont use that anymore. It makes the name of the function unusual and long.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257487
-base-commit: 8a86b98f0ba1c405358f1b71ff8b5e1d317f5db2
+ doc/languages-frameworks/vim.section.md       |    2 +-
+ .../manual/release-notes/rl-2311.section.md   |    3 +
+ .../editors/vim/plugins/build-vim-plugin.nix  |    9 +-
+ .../editors/vim/plugins/default.nix           |    6 +-
+ .../editors/vim/plugins/generated.nix         | 2676 ++++++++---------
+ .../editors/vim/plugins/get-plugins.nix       |    4 +-
+ .../editors/vim/plugins/overrides.nix         |   38 +-
+ .../editors/vim/plugins/update.py             |    4 +-
+ .../editors/vim/plugins/vim-clap/default.nix  |    2 +-
+ .../editors/vim/plugins/vim-utils.nix         |    3 +-
+ .../vim/plugins/vim2nix/autoload/nix.vim      |    6 +-
+ pkgs/test/vim/default.nix                     |    2 +-
+ 12 files changed, 1377 insertions(+), 1378 deletions(-)
+
+[nixlore: this patch is 386309 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+diff --git a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
+diff --git a/pkgs/applications/editors/vim/plugins/default.nix b/pkgs/applications/editors/vim/plugins/default.nix
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+diff --git a/pkgs/applications/editors/vim/plugins/get-plugins.nix b/pkgs/applications/editors/vim/plugins/get-plugins.nix
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+diff --git a/pkgs/applications/editors/vim/plugins/update.py b/pkgs/applications/editors/vim/plugins/update.py
+diff --git a/pkgs/applications/editors/vim/plugins/vim-clap/default.nix b/pkgs/applications/editors/vim/plugins/vim-clap/default.nix
+diff --git a/pkgs/applications/editors/vim/plugins/vim-utils.nix b/pkgs/applications/editors/vim/plugins/vim-utils.nix
+diff --git a/pkgs/applications/editors/vim/plugins/vim2nix/autoload/nix.vim b/pkgs/applications/editors/vim/plugins/vim2nix/autoload/nix.vim
+diff --git a/pkgs/test/vim/default.nix b/pkgs/test/vim/default.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/a4822031110382ddc5453fd720f62a598e0657df.patch
