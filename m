@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] oci-image: init scripts to build and upload image
-Date: Sat, 23 Sep 2023 20:09:08 +0000
-Message-ID: <119856.merged.1695499748@nixpkgs.nixlore.dev>
-In-Reply-To: <119856@nixpkgs.nixlore.dev>
-References: <119856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.remod-cli: init at 1.0.1
+Date: Tue, 26 Sep 2023 05:15:38 +0000
+Message-ID: <119589.c1734844123@nixpkgs.nixlore.dev>
+In-Reply-To: <119589@nixpkgs.nixlore.dev>
+References: <119589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119856
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119589#issuecomment-1734844123
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3a7520a2fef374d3dc412f6af0a58a59dbd10d4.
+@samuela Could you please repackage using a lockfile? See https://github.com/NixOS/nixpkgs/issues/229475.
