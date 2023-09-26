@@ -1,53 +1,39 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "loco-choco" <loco-choco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caprine-bin: 2.58.0 -> 2.58.3
-Date: Tue, 26 Sep 2023 03:18:05 +0000
-Message-ID: <257372.patch.07107cfb1fbc@nixpkgs.nixlore.dev>
-In-Reply-To: <257372@nixpkgs.nixlore.dev>
-References: <257372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] owmods-cli: 0.11.2 -> 0.11.3
+Date: Tue, 26 Sep 2023 03:25:23 +0000
+Message-ID: <257373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257372/commits/07107cfb1fbcc2c28952b35bd7d0cb3360c6e8e2
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257373
+X-GitHub-Login: loco-choco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump to patch for CVE-2023-4863
+## Description of changes
+Updated owmods-cli to version 0.11.3, check release notes in [here](https://github.com/ow-mods/ow-mod-man/releases/tag/cli_v0.11.3).
 
-Vulnerability details:
-https://github.com/advisories/GHSA-j7hp-h8jx-5pp
+## Things done
 
-Upstream release notes:
-https://github.com/sindresorhus/caprine/releases/tag/v2.58.2
-https://github.com/sindresorhus/caprine/releases/tag/v2.58.3
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../networking/instant-messengers/caprine-bin/default.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/caprine-bin/default.nix b/pkgs/applications/networking/instant-messengers/caprine-bin/default.nix
-index 501d8f7d163f..ed8fab4473c0 100644
---- a/pkgs/applications/networking/instant-messengers/caprine-bin/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/caprine-bin/default.nix
-@@ -1,7 +1,7 @@
- { lib, callPackage, stdenvNoCC }:
- let
-   pname = "caprine";
--  version = "2.58.0";
-+  version = "2.58.3";
-   metaCommon = with lib; {
-     description = "An elegant Facebook Messenger desktop app";
-     homepage = "https://sindresorhus.com/caprine";
-@@ -10,11 +10,11 @@ let
-   };
-   x86_64-appimage = callPackage ./build-from-appimage.nix {
-     inherit pname version metaCommon;
--    sha256 = "7iK2RyA63okJLH2Xm97fFilJHzqFuP96xkUr2+ADbC4=";
-+    sha256 = "sha256-w0nBQhHYzFLsNu0MxWhoju6fh4JpAKC7MWWVxwDkRYk=";
-   };
-   x86_64-dmg = callPackage ./build-from-dmg.nix {
-     inherit pname version metaCommon;
--    sha256 = "RqK+fJJAt9W+m7zg6ZYI6PEAOa3V1UxsptEpG1qjibg=";
-+    sha256 = "sha256-6Mx2ZkT2hdnaSVt2hKMMV9xc7rYPFFbxcj6vb84ojYU=";
-   };
- in
- (if stdenvNoCC.isDarwin then x86_64-dmg else x86_64-appimage).overrideAttrs (oldAttrs: {
+GitHub: https://github.com/NixOS/nixpkgs/pull/257373
+base-commit: ed39fe5b79b4de17834f66f70233be2009b7272a
