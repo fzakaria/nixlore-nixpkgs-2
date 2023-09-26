@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sagemaker: 2.184.0.post0 -> 2.187.0
-Date: Tue, 26 Sep 2023 13:37:12 +0000
-Message-ID: <257216.merged.1695735432@nixpkgs.nixlore.dev>
-In-Reply-To: <257216@nixpkgs.nixlore.dev>
-References: <257216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsolv: 0.7.24 -> 0.7.25
+Date: Tue, 26 Sep 2023 13:38:42 +0000
+Message-ID: <257153.r1644296809@nixpkgs.nixlore.dev>
+In-Reply-To: <257153@nixpkgs.nixlore.dev>
+References: <257153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257153#pullrequestreview-1644296809
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3eea02cf1ea4106e7bb0d0069326fce9d44b888d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
