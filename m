@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] discord: use hash instead of sha256
-Date: Tue, 26 Sep 2023 20:02:46 +0000
-Message-ID: <257496.patch.b615684e4277@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] discord: 0.0.273 -> 0.0.278
+Date: Tue, 26 Sep 2023 20:02:47 +0000
+Message-ID: <257496.patch.0f1de953ff17@nixpkgs.nixlore.dev>
 In-Reply-To: <257496@nixpkgs.nixlore.dev>
 References: <257496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257496/commits/b615684e4277397199dbcc0b324b213b6de680e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257496/commits/0f1de953ff174af5e93aaff8e1733f4b6228a70e
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,34 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- .../networking/instant-messengers/discord/default.nix     | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index abac3efd0a7f..bd34549a25eb 100644
+index bd34549a25eb..92062587d529 100644
 --- a/pkgs/applications/networking/instant-messengers/discord/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -16,19 +16,19 @@ let
-     x86_64-linux = {
+@@ -6,7 +6,7 @@ let
+     canary = "0.0.167";
+     development = "0.0.232";
+   } else {
+-    stable = "0.0.273";
++    stable = "0.0.278";
+     ptb = "0.0.59";
+     canary = "0.0.283";
+     development = "0.0.8778";
+@@ -34,7 +34,7 @@ let
+     x86_64-darwin = {
        stable = fetchurl {
-         url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
--        sha256 = "sha256-eCfF7zC9JM/y14ovSJxMIvLY+IGv0Jvzn7MVgueltNs=";
-+        hash = "sha256-eCfF7zC9JM/y14ovSJxMIvLY+IGv0Jvzn7MVgueltNs=";
+         url = "https://dl.discordapp.net/apps/osx/${version}/Discord.dmg";
+-        sha256 = "1vz2g83gz9ks9mxwx7gl7kys2xaw8ksnywwadrpsbj999fzlyyal";
++        hash = "sha256-c60p8RX5Rv8tx6io65XbqyzJJKaCVDeL5NtwMLNIX5M=";
        };
        ptb = fetchurl {
-         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
--        sha256 = "omPqp8iyQpp5UxoOlp0+iaQG6yuKVVGaYhl7I643dqQ=";
-+        hash = "sha256-omPqp8iyQpp5UxoOlp0+iaQG6yuKVVGaYhl7I643dqQ=";
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--        sha256 = "sha256-ua99w5pJz8UZldMvYLB7SkcgAG2hQBdorbnugvFDktE=";
-+        hash = "sha256-ua99w5pJz8UZldMvYLB7SkcgAG2hQBdorbnugvFDktE=";
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
--        sha256 = "sha256-AsHdQvDLzflhuYO8V4R+2zjQYpRo+aPa8HYXc3taayY=";
-+        hash = "sha256-AsHdQvDLzflhuYO8V4R+2zjQYpRo+aPa8HYXc3taayY=";
-       };
-     };
-     x86_64-darwin = {
+         url = "https://dl-ptb.discordapp.net/apps/osx/${version}/DiscordPTB.dmg";
