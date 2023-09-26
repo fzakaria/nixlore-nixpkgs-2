@@ -1,27 +1,26 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: improve build phases output
-Date: Tue, 26 Sep 2023 08:06:57 +0000
-Message-ID: <257229.rc1336801534@nixpkgs.nixlore.dev>
-In-Reply-To: <257229.rc1336471445@nixpkgs.nixlore.dev>
-References: <257229@nixpkgs.nixlore.dev> <257229.rc1336471445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison: reduce closure size when enableX11 = false
+Date: Tue, 26 Sep 2023 08:07:13 +0000
+Message-ID: <257413.rc1336801957@nixpkgs.nixlore.dev>
+In-Reply-To: <257413.rc1336800250@nixpkgs.nixlore.dev>
+References: <257413@nixpkgs.nixlore.dev> <257413.rc1336800250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257229#discussion_r1336801534
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257413#discussion_r1336801957
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -1508,31 +1508,20 @@ distPhase() {
-> [...]
-> -        buildPhase) echo "building";;
-> -        checkPhase) echo "running tests";;
-> -        installPhase) echo "installing";;
-> -        fixupPhase) echo "post-installation fixup";;
-> -        installCheckPhase) echo "running install tests";;
-> -        *) echo "$phase";;
-> -    esac
-> +        echo "started phase: $phase"
+> diff --git a/pkgs/applications/networking/sync/unison/default.nix b/pkgs/applications/networking/sync/unison/default.nix
+> @@ -26,9 +26,10 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    strictDeps = true;
+>  
+> -  nativeBuildInputs = [ glib wrapGAppsHook ocamlPackages.ocaml ]
+> -    ++ lib.optional enableX11 copyDesktopItems;
+> -  buildInputs = [ gsettings-desktop-schemas ncurses zlib ]
+> +  nativeBuildInputs = [ ocamlPackages.ocaml ]
+> +    ++ lib.optional enableX11 [ copyDesktopItems glib wrapGAppsHook ];
 
-I think it makes as sense to keep this change in this PR. It is very related to the scope of this PR and I also tried to search for occurence of the original messages and found them only in docs like [this](https://github.com/NixOS/nixpkgs/blob/11f4e814f624face2e8c775a8bd892be6b8b811f/pkgs/development/compilers/llvm/README.md?plain=1#L19) or [this](https://github.com/NixOS/nixpkgs/blob/11f4e814f624face2e8c775a8bd892be6b8b811f/pkgs/development/compilers/llvm/README.md?plain=1#L27)
+Ah, of course. It's in `nativeBuildInputs`.
