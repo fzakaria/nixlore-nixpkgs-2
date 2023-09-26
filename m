@@ -1,113 +1,96 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/64] dde-dock: 5.5.81 -> 6.0.22
-Date: Tue, 26 Sep 2023 06:14:03 +0000
-Message-ID: <257400.patch.fdc46fb8ec73@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/64] dde-clipboard: 5.4.25 -> 6.0.7
+Date: Tue, 26 Sep 2023 06:14:04 +0000
+Message-ID: <257400.patch.16c60c99403c@nixpkgs.nixlore.dev>
 In-Reply-To: <257400@nixpkgs.nixlore.dev>
 References: <257400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400/commits/fdc46fb8ec7356b0b0f8bf3f868dedf9d04746ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400/commits/16c60c99403c073fff288d1b833b119739b106de
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../desktops/deepin/core/dde-dock/default.nix | 44 +++++++++----------
- 1 file changed, 22 insertions(+), 22 deletions(-)
+ .../deepin/core/dde-clipboard/default.nix     | 33 +++++--------------
+ 1 file changed, 9 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/core/dde-dock/default.nix b/pkgs/desktops/deepin/core/dde-dock/default.nix
-index 32e8ca97b6d1..5ea7da4ed201 100644
---- a/pkgs/desktops/deepin/core/dde-dock/default.nix
-+++ b/pkgs/desktops/deepin/core/dde-dock/default.nix
-@@ -1,49 +1,50 @@
- { stdenv
+diff --git a/pkgs/desktops/deepin/core/dde-clipboard/default.nix b/pkgs/desktops/deepin/core/dde-clipboard/default.nix
+index 47ec1c837b13..78f2fd0da6a2 100644
+--- a/pkgs/desktops/deepin/core/dde-clipboard/default.nix
++++ b/pkgs/desktops/deepin/core/dde-clipboard/default.nix
+@@ -2,13 +2,13 @@
  , lib
-+, fetchpatch
  , fetchFromGitHub
--, dtkwidget
--, dde-qt-dbus-factory
+ , dtkwidget
 -, qt5integration
 -, qt5platform-plugins
--, dde-control-center
--, deepin-desktop-schemas
+-, dde-qt-dbus-factory
+ , gio-qt
  , cmake
 +, extra-cmake-modules
  , qttools
--, qtx11extras
++, wayland
+ , kwayland
++, dwayland
  , pkg-config
  , wrapQtAppsHook
- , wrapGAppsHook
-+, qtbase
-+, dtkwidget
-+, qt5integration
-+, qt5platform-plugins
-+, dwayland
-+, qtx11extras
- , gsettings-qt
- , libdbusmenu
- , xorg
--, gtest
--, qtbase
- }:
+ , glibmm
+@@ -17,32 +17,18 @@
  
  stdenv.mkDerivation rec {
-   pname = "dde-dock";
--  version = "5.5.81";
-+  version = "6.0.22";
+   pname = "dde-clipboard";
+-  version = "5.4.25";
++  version = "6.0.7";
  
    src = fetchFromGitHub {
      owner = "linuxdeepin";
      repo = pname;
      rev = version;
--    sha256 = "sha256-x8U5QPfIykaQLjwbErZiYbZC+JyPQQ+jd6MBjDQyUjs=";
-+    hash = "sha256-fhc2faiPH35ZKw6SCoGTz+6mgxabNpCFQeY2p68Ba5w=";
+-    sha256 = "sha256-oFATOBXf4NvGxjVMlfxwfQkBffeKut8ao+X6T9twb/I=";
++    hash = "sha256-6CbCor0vgVMsMt8KY2uWrNqOsBEIaz7s2nViiHz+m1g=";
    };
  
-   postPatch = ''
--    substituteInPlace plugins/tray/system-trays/systemtrayscontroller.cpp frame/controller/dockpluginscontroller.cpp \
--      --replace "/usr/lib/dde-dock/plugins" "/run/current-system/sw/lib/dde-dock/plugins"
-+    substituteInPlace plugins/pluginmanager/pluginmanager.cpp frame/controller/quicksettingcontroller.cpp  \
-+      --replace "/usr/lib/dde-dock" "/run/current-system/sw/lib/dde-dock"
- 
--    substituteInPlace plugins/show-desktop/showdesktopplugin.cpp frame/window/components/desktop_widget.cpp \
--      --replace "/usr/lib/deepin-daemon" "/run/current-system/sw/lib/deepin-daemon"
-+    substituteInPlace configs/com.deepin.dde.dock.json frame/util/common.h \
-+    --replace "/usr" "/run/current-system/sw"
- 
--    substituteInPlace plugins/{dcc-dock-plugin/settings_module.cpp,tray/system-trays/systemtrayscontroller.cpp} \
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace "/etc/xdg" "$out/etc/xdg" \
+-      --replace "/lib/systemd/user" "$out/lib/systemd/user" \
+-      --replace "/usr/share" "$out/share"
+-
+-    substituteInPlace misc/com.deepin.dde.Clipboard.service \
+-      --replace "/usr/bin/qdbus" "${lib.getBin qttools}/bin/qdbus"
+-
+-    substituteInPlace misc/{dde-clipboard.desktop,dde-clipboard-daemon.service,com.deepin.dde.Clipboard.service} \
 -      --replace "/usr" "$out"
--    '';
-+    for file in $(grep -rl "/usr/lib/deepin-daemon"); do
-+      substituteInPlace $file --replace "/usr/lib/deepin-daemon" "/run/current-system/sw/lib/deepin-daemon"
-+    done
-+   '';
- 
+-
+-    patchShebangs translate_generation.sh generate_gtest_report.sh
+-  '';
+-
    nativeBuildInputs = [
      cmake
 +    extra-cmake-modules
-     qttools
      pkg-config
+     qttools
      wrapQtAppsHook
-@@ -52,18 +53,17 @@ stdenv.mkDerivation rec {
-   dontWrapGApps = true;
+@@ -50,17 +36,16 @@ stdenv.mkDerivation rec {
  
    buildInputs = [
-+    qtbase
      dtkwidget
-     qt5platform-plugins
+-    qt5integration
+-    qt5platform-plugins
 -    dde-qt-dbus-factory
--    dde-control-center
--    deepin-desktop-schemas
+     gio-qt
++    wayland
+     kwayland
 +    dwayland
-     qtx11extras
-     gsettings-qt
-     libdbusmenu
-     xorg.libXcursor
-     xorg.libXtst
-     xorg.libXdmcp
--    gtest
-+    xorg.libXres
+     glibmm
+     gtest
    ];
  
-   outputs = [ "out" "dev" ];
+   cmakeFlags = [
+-    "-DUSE_DEEPIN_WAYLAND=OFF"
++    "-DSYSTEMD_USER_UNIT_DIR=${placeholder "out"}/lib/systemd/user"
+   ];
+ 
+   meta = with lib; {
