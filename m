@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "n0emis" <n0emis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poethepoet: init at 0.23.0
-Date: Tue, 26 Sep 2023 14:22:16 +0000
-Message-ID: <256986.merged.1695738136@nixpkgs.nixlore.dev>
-In-Reply-To: <256986@nixpkgs.nixlore.dev>
-References: <256986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] NetBox 3.6
+Date: Tue, 26 Sep 2023 14:40:23 +0000
+Message-ID: <257047.c1735684296@nixpkgs.nixlore.dev>
+In-Reply-To: <257047@nixpkgs.nixlore.dev>
+References: <257047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256986
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257047#issuecomment-1735684296
+X-GitHub-Login: n0emis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 346ad32ac3c18ec358ea59d9ceb649f360ed4cef.
+> Quick question @n0emis: do you want to be added to the maintainer list for `netbox_3_5`? (and same question for all future releases). Just asking to make sure, and I'll update the PR.
+
+yes please
