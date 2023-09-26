@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_44_=E2=86=92_45?=
-Date: Mon, 25 Sep 2023 22:12:33 +0000
-Message-ID: <247766.rc1336434854@nixpkgs.nixlore.dev>
+Date: Tue, 26 Sep 2023 05:57:19 +0000
+Message-ID: <247766.rc1336660113@nixpkgs.nixlore.dev>
 In-Reply-To: <247766.rc1336402049@nixpkgs.nixlore.dev>
 References: <247766@nixpkgs.nixlore.dev> <247766.rc1336402049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766#discussion_r1336434854
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766#discussion_r1336660113
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        [properties]
 > +        ipc_rmid_deferred_release = 'false'
 
-I made the same mistake — my Cairo PR also has the expected values for FreeBSD and NetBSD: https://github.com/NixOS/nixpkgs/pull/257301
+How many Cairo PRs do we have people.
