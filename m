@@ -1,34 +1,36 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "maximloginov" <maximloginov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.x-wr-timezone: disable tests
-Date: Tue, 26 Sep 2023 04:18:23 +0000
-Message-ID: <257383.patch.c04b30d8aed7@nixpkgs.nixlore.dev>
-In-Reply-To: <257383@nixpkgs.nixlore.dev>
-References: <257383@nixpkgs.nixlore.dev>
+Subject: Package request: jamovi
+Date: Tue, 26 Sep 2023 04:20:40 +0000
+Message-ID: <257384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257383/commits/c04b30d8aed7deb658c4ce0fdc7e00dab8dc9cba
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257384
+X-GitHub-Login: maximloginov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://github.com/niccokunzmann/x-wr-timezone/issues/8 the
-functionality is still intact despite the test failures.
----
- pkgs/development/python-modules/x-wr-timezone/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/x-wr-timezone/default.nix b/pkgs/development/python-modules/x-wr-timezone/default.nix
-index 8944078f70ac..3fe03d993564 100644
---- a/pkgs/development/python-modules/x-wr-timezone/default.nix
-+++ b/pkgs/development/python-modules/x-wr-timezone/default.nix
-@@ -36,6 +36,9 @@ buildPythonPackage rec {
-     export PATH=$out/bin:$PATH
-   '';
- 
-+  # https://github.com/niccokunzmann/x-wr-timezone/issues/8
-+  doCheck = false;
-+
-   pythonImportsCheck = [ "x_wr_timezone" ];
- 
-   meta = {
+jamovi is a free and open statistics package, which is easy
+to use, and designed to be familiar to users of SPSS. It provides a spreadsheet
+editor, and a range of statistical analyses. jamovi can provide R syntax for
+each analysis that is run, and additional analyses for jamovi can be developed
+using the R language.
+
+jamovi is very interesting piece of software, which is very useful for students
+who want or need to get into statistical analysis. Due to its spreadsheet
+editor capabilities it is friendly for users who are new to programming. At the
+same time, more code-adept users can take advantage of the R engine jamovi is
+based on. The software is intended to be an open source replacement for IBM's
+SPSS.
+
+**Metadata**
+
+* homepage URL: https://jamovi.org
+* source URL: https://github.com/jamovi/jamovi
+* license: AGPL3,GPL2+
+* platforms: windows, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/257384
