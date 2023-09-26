@@ -1,38 +1,36 @@
-From: "ajs124" <git@ajs124.de>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] dovecot_pigeonhole: 0.5.20 -> 0.5.21
-Date: Tue, 26 Sep 2023 21:33:40 +0000
-Message-ID: <257507.patch.6b5358180636@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] qt5.qtimageformats: unvendor libwebp
+Date: Tue, 26 Sep 2023 21:33:41 +0000
+Message-ID: <257507.patch.ae92db04ea23@nixpkgs.nixlore.dev>
 In-Reply-To: <257507@nixpkgs.nixlore.dev>
 References: <257507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/6b53581806362da61b9f63c551904a49c48abeda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257507/commits/ae92db04ea231eeae2f3fea6cb77a85eeacd0696
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://dovecot.org/mailman3/archives/list/dovecot-news@dovecot.org/thread/Y5SJWAIAVEAQ2KKSWJM7VSJUUFRMFAH5/
-(cherry picked from commit f1b2dfd88f481699209aea5c202f73671b6fb01c)
+It was most likely affected by CVE-2023-4863.
+
+This is a minimalist version of 72e396285b47b00 (from nixpkgs master),
+as I don't think we need to add extra functionality/formats on stable.
 ---
- pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix | 4 ++--
+ pkgs/development/libraries/qt-5/modules/qtimageformats.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-index 35826e61de15..a8cfeb9eb749 100644
---- a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-+++ b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-@@ -3,11 +3,11 @@ let
-   dovecotMajorMinor = lib.versions.majorMinor dovecot.version;
- in stdenv.mkDerivation rec {
-   pname = "dovecot-pigeonhole";
--  version = "0.5.20";
-+  version = "0.5.21";
+diff --git a/pkgs/development/libraries/qt-5/modules/qtimageformats.nix b/pkgs/development/libraries/qt-5/modules/qtimageformats.nix
+index 52fa4d4ba8ff..f03da6e0d4c9 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtimageformats.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtimageformats.nix
+@@ -1,7 +1,7 @@
+-{ qtModule, qtbase, libtiff }:
++{ qtModule, qtbase, libtiff, libwebp }:
  
-   src = fetchurl {
-     url = "https://pigeonhole.dovecot.org/releases/${dovecotMajorMinor}/dovecot-${dovecotMajorMinor}-pigeonhole-${version}.tar.gz";
--    hash = "sha256-rjK9SHDqLBMorgm6IG6ewSEoBG1q/KUvu8nvf3VhfJg=";
-+    hash = "sha256-HKcdJlkHZxIFinIDAojxULKwdrAwZFNHHFJhSY097Sc=";
-   };
- 
-   buildInputs = [ dovecot openssl ];
+ qtModule {
+   pname = "qtimageformats";
+   qtInputs = [ qtbase ];
+-  propagatedBuildInputs = [ libtiff ];
++  propagatedBuildInputs = [ libtiff libwebp ];
+ }
