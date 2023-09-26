@@ -1,43 +1,88 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-hookshot: 4.4.1 -> 4.5.1
-Date: Tue, 26 Sep 2023 10:44:17 +0000
-Message-ID: <257423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-hookshot: 4.4.1 -> 4.5.1
+Date: Tue, 26 Sep 2023 10:44:18 +0000
+Message-ID: <257423.patch.3ba4996d2185@nixpkgs.nixlore.dev>
+In-Reply-To: <257423@nixpkgs.nixlore.dev>
+References: <257423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257423/commits/3ba4996d21857d883046553549f13bdc34022ee7
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/matrix-org/matrix-hookshot/releases/tag/4.5.0
 https://github.com/matrix-org/matrix-hookshot/releases/tag/4.5.1
-
-https://github.com/matrix-org/matrix-hookshot/security/advisories/GHSA-fr97-pv6w-4cj6
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257423
-base-commit: d76e8633bfe92a60e59aa1b4074c65f0bee436a9
+ .../matrix-synapse/matrix-hookshot/package.json    | 14 +++++++-------
+ .../matrix-synapse/matrix-hookshot/pin.json        |  8 ++++----
+ 2 files changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/matrix-hookshot/package.json b/pkgs/servers/matrix-synapse/matrix-hookshot/package.json
+index 744f593caf13..5f4e0c309f09 100644
+--- a/pkgs/servers/matrix-synapse/matrix-hookshot/package.json
++++ b/pkgs/servers/matrix-synapse/matrix-hookshot/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "matrix-hookshot",
+-  "version": "4.4.1",
++  "version": "4.5.1",
+   "description": "A bridge between Matrix and multiple project management services, such as GitHub, GitLab and JIRA.",
+   "main": "lib/app.js",
+   "repository": "https://github.com/matrix-org/matrix-hookshot",
+@@ -57,7 +57,7 @@
+     "jira-client": "^8.0.0",
+     "markdown-it": "^12.3.2",
+     "matrix-appservice-bridge": "^9.0.1",
+-    "matrix-bot-sdk": "npm:@vector-im/matrix-bot-sdk@^0.6.6-element.1",
++    "matrix-bot-sdk": "npm:@vector-im/matrix-bot-sdk@^0.6.7-element.1",
+     "matrix-widget-api": "^1.0.0",
+     "micromatch": "^4.0.4",
+     "mime": "^3.0.0",
+@@ -65,11 +65,11 @@
+     "nyc": "^15.1.0",
+     "p-queue": "^6.6.2",
+     "prom-client": "^14.2.0",
++    "quickjs-emscripten": "^0.23.0",
+     "reflect-metadata": "^0.1.13",
+     "source-map-support": "^0.5.21",
+     "string-argv": "^0.3.1",
+     "tiny-typed-emitter": "^2.1.0",
+-    "vm2": "^3.9.18",
+     "winston": "^3.3.3",
+     "xml2js": "^0.5.0",
+     "yaml": "^2.2.2"
+@@ -92,13 +92,13 @@
+     "@types/node-emoji": "^1.8.1",
+     "@types/uuid": "^8.3.3",
+     "@types/xml2js": "^0.4.11",
+-    "@typescript-eslint/eslint-plugin": "^5.59.1",
+-    "@typescript-eslint/parser": "^5.59.1",
++    "@typescript-eslint/eslint-plugin": "^6.6.0",
++    "@typescript-eslint/parser": "^6.6.0",
+     "@uiw/react-codemirror": "^4.12.3",
+     "chai": "^4.3.4",
+-    "eslint": "^8.39.0",
++    "eslint": "^8.49.0",
+     "eslint-config-preact": "^1.3.0",
+-    "eslint-plugin-mocha": "^9.0.0",
++    "eslint-plugin-mocha": "^10.1.0",
+     "mini.css": "^3.0.1",
+     "mocha": "^8.2.1",
+     "preact": "^10.5.15",
+diff --git a/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json b/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json
+index 503d692256d5..e27f39681c78 100644
+--- a/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json
++++ b/pkgs/servers/matrix-synapse/matrix-hookshot/pin.json
+@@ -1,6 +1,6 @@
+ {
+-  "version": "4.4.1",
+-  "srcHash": "sha256-pQSivF/90BvvqtBGTi8eSssPzJdkUNW9cXztG+V+Joo=",
+-  "yarnHash": "1adcl20d5nis8w3amwkcxddybikn5whgx9ixv78lm9h2mc45y6jw",
+-  "cargoHash": "sha256-c5hZroZ3A9dhviSuqVfNMSr5KL/FEXecuyMfZwMD9kc="
++  "version": "4.5.1",
++  "srcHash": "sha256-uqLpwgVEfwcMTeGMDn3lDUD91GHPNyWHmCSPxuV/VC0=",
++  "yarnHash": "08dw9vbhlmqwj2nah6fv1b2sf15ibl5kg38ghkxkbccs4j7adans",
++  "cargoHash": "sha256-bIpsQni3kaoYCGLz01YdauYM8ybpx+BvVTiB6N72rIA="
+ }
