@@ -1,76 +1,58 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pantheon.elementary-files: 6.5.0 -> 6.5.2
-Date: Tue, 26 Sep 2023 12:31:07 +0000
-Message-ID: <257432.patch.699b4f031531@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pantheon.wingpanel-indicator-network: 7.0.1 -> 7.0.2
+Date: Tue, 26 Sep 2023 12:31:08 +0000
+Message-ID: <257432.patch.c2b690288001@nixpkgs.nixlore.dev>
 In-Reply-To: <257432@nixpkgs.nixlore.dev>
 References: <257432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257432/commits/699b4f03153167c4b318d9b79da221d23780794f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257432/commits/c2b690288001fe8aee96665db8850a9337144657
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/files/compare/6.5.0...6.5.2
+https://github.com/elementary/wingpanel-indicator-network/compare/7.0.1...7.0.2
 ---
- .../pantheon/apps/elementary-files/default.nix   | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+ .../wingpanel-indicators/network/default.nix       | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-files/default.nix b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-index 4716d217c261..12d0740c4384 100644
---- a/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
+index d5bb01cecb9b..3e89aa38189d 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
 @@ -1,7 +1,6 @@
  { lib
  , stdenv
  , fetchFromGitHub
 -, fetchpatch
  , nix-update-script
+ , substituteAll
  , pkg-config
- , meson
-@@ -14,7 +13,6 @@
- , libgee
- , libhandy
- , granite
--, libnotify
- , pango
- , elementary-dock
- , bamf
-@@ -28,7 +26,7 @@
+@@ -18,24 +17,15 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-files";
--  version = "6.5.0";
-+  version = "6.5.2";
+   pname = "wingpanel-indicator-network";
+-  version = "7.0.1";
++  version = "7.0.2";
  
-   outputs = [ "out" "dev" ];
- 
-@@ -36,18 +34,9 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "elementary";
-     repo = "files";
+     repo = pname;
      rev = version;
--    sha256 = "sha256-E1e2eXGpycl2VXEUvUir5G3MRLz/4TQMvmOuWgU9JNc=";
-+    sha256 = "sha256-YwXyqZ0exwQ3Qx+VWWyTTmhqCVr6be8tqzS1k3Luo8o=";
+-    sha256 = "sha256-pz2sWN33d20/fMByR+XrNz2lxPdgCA6vxism3E/Fh/I=";
++    sha256 = "sha256-PqTnopacT1/Ctx8VH6b35tiVI+3ZlrdFcRsDpAWm4a0=";
    };
  
 -  patches = [
--    # meson: Don't run gtk-update-icon-cache
--    # https://github.com/elementary/files/pull/2294
+-    # PopoverWidget: fix flowbox child focus
+-    # https://github.com/elementary/wingpanel-indicator-network/pull/288
 -    (fetchpatch {
--      url = "https://github.com/elementary/files/commit/758ece9fb29eb4a25f47065710dad4ac547ca2ce.patch";
--      hash = "sha256-+OASDsOPH0g5Cyxw4JmVxA70zQHhcpqLMKKYP4VLTO0=";
+-      url = "https://github.com/elementary/wingpanel-indicator-network/commit/88db9004249334e1316321e0373a3065900fe6f1.patch";
+-      sha256 = "sha256-rpAULo4qVPO3yr7cBVeKyT7L43zHVEdYLJD4x0ukBs4=";
 -    })
 -  ];
 -
    nativeBuildInputs = [
-     desktop-file-utils
      meson
-@@ -68,7 +57,6 @@ stdenv.mkDerivation rec {
-     libgee
-     libgit2-glib
-     libhandy
--    libnotify
-     pango
-     sqlite
-     systemd
+     ninja
