@@ -1,15 +1,17 @@
-From: "noisersup" <noisersup@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/fastnetmon-advanced: init
-Date: Mon, 25 Sep 2023 13:36:59 +0000
-Message-ID: <231065.c1733729647@nixpkgs.nixlore.dev>
-In-Reply-To: <231065@nixpkgs.nixlore.dev>
-References: <231065@nixpkgs.nixlore.dev>
+Subject: Re: `flutter build apk` fails
+Date: Tue, 26 Sep 2023 10:38:43 +0000
+Message-ID: <231247.c1735277490@nixpkgs.nixlore.dev>
+In-Reply-To: <231247@nixpkgs.nixlore.dev>
+References: <231247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231065#issuecomment-1733729647
-X-GitHub-Login: noisersup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231247#issuecomment-1735277490
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, FerretDB team member here. The FerretDB v1.10 is available in nixpkgs-unstable. What needs to be addressed to push this one forward? Is there anything I can help with? I see that the FerretDB module PR is stale, if that would help I can create module for the latest version / help with updating existing PR.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/running-flutter-apps-on-a-physical-android-device/33436/3
