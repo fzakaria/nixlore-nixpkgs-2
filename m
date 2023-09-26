@@ -1,38 +1,76 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Pantheon updates 2023-09-26
-Date: Tue, 26 Sep 2023 12:31:06 +0000
-Message-ID: <257432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pantheon.elementary-files: 6.5.0 -> 6.5.2
+Date: Tue, 26 Sep 2023 12:31:07 +0000
+Message-ID: <257432.patch.699b4f031531@nixpkgs.nixlore.dev>
+In-Reply-To: <257432@nixpkgs.nixlore.dev>
+References: <257432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257432/commits/699b4f03153167c4b318d9b79da221d23780794f
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/elementary/files/compare/6.5.0...6.5.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257432
-base-commit: 45825cf7ad0aecfb9517d27a185d49623eaed173
+ .../pantheon/apps/elementary-files/default.nix   | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/elementary-files/default.nix b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
+index 4716d217c261..12d0740c4384 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-files/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , nix-update-script
+ , pkg-config
+ , meson
+@@ -14,7 +13,6 @@
+ , libgee
+ , libhandy
+ , granite
+-, libnotify
+ , pango
+ , elementary-dock
+ , bamf
+@@ -28,7 +26,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-files";
+-  version = "6.5.0";
++  version = "6.5.2";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -36,18 +34,9 @@ stdenv.mkDerivation rec {
+     owner = "elementary";
+     repo = "files";
+     rev = version;
+-    sha256 = "sha256-E1e2eXGpycl2VXEUvUir5G3MRLz/4TQMvmOuWgU9JNc=";
++    sha256 = "sha256-YwXyqZ0exwQ3Qx+VWWyTTmhqCVr6be8tqzS1k3Luo8o=";
+   };
+ 
+-  patches = [
+-    # meson: Don't run gtk-update-icon-cache
+-    # https://github.com/elementary/files/pull/2294
+-    (fetchpatch {
+-      url = "https://github.com/elementary/files/commit/758ece9fb29eb4a25f47065710dad4ac547ca2ce.patch";
+-      hash = "sha256-+OASDsOPH0g5Cyxw4JmVxA70zQHhcpqLMKKYP4VLTO0=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     desktop-file-utils
+     meson
+@@ -68,7 +57,6 @@ stdenv.mkDerivation rec {
+     libgee
+     libgit2-glib
+     libhandy
+-    libnotify
+     pango
+     sqlite
+     systemd
