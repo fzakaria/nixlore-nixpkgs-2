@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snac2: 2.35 -> 2.41
-Date: Tue, 26 Sep 2023 19:13:22 +0000
-Message-ID: <257468.c1736142946@nixpkgs.nixlore.dev>
-In-Reply-To: <257468@nixpkgs.nixlore.dev>
-References: <257468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] factorio: 1.1.91 -> 1.1.92
+Date: Tue, 26 Sep 2023 19:17:08 +0000
+Message-ID: <257347.r1645026751@nixpkgs.nixlore.dev>
+In-Reply-To: <257347@nixpkgs.nixlore.dev>
+References: <257347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257468#issuecomment-1736142946
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257347#pullrequestreview-1645026751
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Regression on x86_64-darwin](https://hydra.nixos.org/job/nixpkgs/trunk/snac2.x86_64-darwin), I'll take a look.
+Approved.
+
+Reviewed-by: lukegb <lukegb@users.noreply.github.com>
