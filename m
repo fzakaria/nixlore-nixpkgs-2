@@ -1,126 +1,155 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/64] dtkwidget: 5.6.10 -> 5.6.17
-Date: Tue, 26 Sep 2023 06:13:43 +0000
-Message-ID: <257400.patch.a9c372f122b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/64] dtkdeclarative: init at 5.6.17
+Date: Tue, 26 Sep 2023 06:13:44 +0000
+Message-ID: <257400.patch.18a0f195607f@nixpkgs.nixlore.dev>
 In-Reply-To: <257400@nixpkgs.nixlore.dev>
 References: <257400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400/commits/a9c372f122b8ed8fda902f645bcb9360fa0d6178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400/commits/18a0f195607fec34f28aee6eb61743a8d86882e0
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deepin/library/dtkwidget/default.nix      | 21 ++++++++++++-------
- .../dtkwidget/fix-pkgconfig-path.patch        | 14 +++++++++++++
- .../library/dtkwidget/fix-pri-path.patch      | 17 +++++++++++++++
- 3 files changed, 45 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/desktops/deepin/library/dtkwidget/fix-pkgconfig-path.patch
- create mode 100644 pkgs/desktops/deepin/library/dtkwidget/fix-pri-path.patch
+ pkgs/desktops/deepin/default.nix              |  1 +
+ .../deepin/library/dtkdeclarative/default.nix | 72 +++++++++++++++++++
+ .../dtkdeclarative/fix-pkgconfig-path.patch   | 14 ++++
+ .../library/dtkdeclarative/fix-pri-path.patch | 15 ++++
+ 4 files changed, 102 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/library/dtkdeclarative/default.nix
+ create mode 100644 pkgs/desktops/deepin/library/dtkdeclarative/fix-pkgconfig-path.patch
+ create mode 100644 pkgs/desktops/deepin/library/dtkdeclarative/fix-pri-path.patch
 
-diff --git a/pkgs/desktops/deepin/library/dtkwidget/default.nix b/pkgs/desktops/deepin/library/dtkwidget/default.nix
-index 65c556d77b74..b646baa48c3c 100644
---- a/pkgs/desktops/deepin/library/dtkwidget/default.nix
-+++ b/pkgs/desktops/deepin/library/dtkwidget/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , lib
- , fetchFromGitHub
-+, fetchpatch
- , cmake
- , pkg-config
- , qttools
-@@ -19,15 +20,20 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dtkwidget";
--  version = "5.6.10";
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+index 524e4ee0f1f0..d014cb009bd1 100644
+--- a/pkgs/desktops/deepin/default.nix
++++ b/pkgs/desktops/deepin/default.nix
+@@ -9,6 +9,7 @@ let
+     dtkcore = callPackage ./library/dtkcore { };
+     dtkgui = callPackage ./library/dtkgui { };
+     dtkwidget = callPackage ./library/dtkwidget { };
++    dtkdeclarative = callPackage ./library/dtkdeclarative { };
+     deepin-pdfium = callPackage ./library/deepin-pdfium { };
+     qt5platform-plugins = callPackage ./library/qt5platform-plugins { };
+     qt5integration = callPackage ./library/qt5integration { };
+diff --git a/pkgs/desktops/deepin/library/dtkdeclarative/default.nix b/pkgs/desktops/deepin/library/dtkdeclarative/default.nix
+new file mode 100644
+index 000000000000..511a3950842e
+--- /dev/null
++++ b/pkgs/desktops/deepin/library/dtkdeclarative/default.nix
+@@ -0,0 +1,72 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, cmake
++, pkg-config
++, qttools
++, doxygen
++, wrapQtAppsHook
++, qtbase
++, dtkgui
++, qtdeclarative
++, qtquickcontrols2
++, qtgraphicaleffects
++}:
++
++stdenv.mkDerivation rec {
++  pname = "dtkdeclarative";
 +  version = "5.6.17";
- 
-   src = fetchFromGitHub {
-     owner = "linuxdeepin";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-PhVK/lUFrDW1bn9lUhLuKWLAVj7E7+/YC5USShrg3ds=";
-+    hash = "sha256-oFmM0e7ht3lCL50pwS/v/BLFmT2jymQaUZ4SmLdxvMo=";
-   };
- 
++
++  src = fetchFromGitHub {
++    owner = "linuxdeepin";
++    repo = pname;
++    rev = version;
++    hash = "sha256-P0F6GidGp+CkNplKnLiaYVtcxs6N66gGIx6UcplEt08=";
++  };
++
 +  patches = [
 +    ./fix-pkgconfig-path.patch
 +    ./fix-pri-path.patch
 +  ];
 +
-   postPatch = ''
-     substituteInPlace src/widgets/dapplication.cpp \
-       --replace "auto dataDirs = DStandardPaths::standardLocations(QStandardPaths::GenericDataLocation);" \
-@@ -56,12 +62,11 @@ stdenv.mkDerivation rec {
-   propagatedBuildInputs = [ dtkgui ];
- 
-   cmakeFlags = [
--    "-DDVERSION=${version}"
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    doxygen
++    qttools
++    wrapQtAppsHook
++  ];
++
++  propagatedBuildInputs = [
++    dtkgui
++    qtdeclarative
++    qtquickcontrols2
++    qtgraphicaleffects
++  ];
++
++  cmakeFlags = [
 +    "-DDTK_VERSION=${version}"
-     "-DBUILD_DOCS=ON"
--    "-DQCH_INSTALL_DESTINATION=${qtbase.qtDocPrefix}"
--    "-DMKSPECS_INSTALL_DIR=${placeholder "out"}/mkspecs/modules"
--    "-DCMAKE_INSTALL_LIBDIR=lib"
--    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++    "-DBUILD_DOCS=ON"
++    "-DBUILD_EXAMPLES=ON"
 +    "-DMKSPECS_INSTALL_DIR=${placeholder "dev"}/mkspecs/modules"
 +    "-DQCH_INSTALL_DESTINATION=${placeholder "doc"}/${qtbase.qtDocPrefix}"
-+    "-DCMAKE_INSTALL_LIBEXECDIR=${placeholder "dev"}/libexec"
-   ];
- 
-   preConfigure = ''
-@@ -70,6 +75,8 @@ stdenv.mkDerivation rec {
-     export QT_PLUGIN_PATH=${qtbase.bin}/${qtbase.qtPluginPrefix}
-   '';
- 
++    "-DQML_INSTALL_DIR=${placeholder "out"}/${qtbase.qtQmlPrefix}"
++  ];
++
++  preConfigure = ''
++    # qt.qpa.plugin: Could not find the Qt platform plugin "minimal"
++    # A workaround is to set QT_PLUGIN_PATH explicitly
++    export QT_PLUGIN_PATH=${qtbase.bin}/${qtbase.qtPluginPrefix}
++    export QML2_IMPORT_PATH=${qtdeclarative.bin}/${qtbase.qtQmlPrefix}
++  '';
++
 +  outputs = [ "out" "dev" "doc" ];
 +
-   meta = with lib; {
-     description = "Deepin graphical user interface library";
-     homepage = "https://github.com/linuxdeepin/dtkwidget";
-diff --git a/pkgs/desktops/deepin/library/dtkwidget/fix-pkgconfig-path.patch b/pkgs/desktops/deepin/library/dtkwidget/fix-pkgconfig-path.patch
++  meta = with lib; {
++    description = "A widget development toolkit based on QtQuick/QtQml";
++    homepage = "https://github.com/linuxdeepin/dtkdeclarative";
++    license = licenses.lgpl3Plus;
++    platforms = platforms.linux;
++    maintainers = teams.deepin.members;
++  };
++}
+diff --git a/pkgs/desktops/deepin/library/dtkdeclarative/fix-pkgconfig-path.patch b/pkgs/desktops/deepin/library/dtkdeclarative/fix-pkgconfig-path.patch
 new file mode 100644
-index 000000000000..df4452259580
+index 000000000000..e15ee2f7a0b8
 --- /dev/null
-+++ b/pkgs/desktops/deepin/library/dtkwidget/fix-pkgconfig-path.patch
++++ b/pkgs/desktops/deepin/library/dtkdeclarative/fix-pkgconfig-path.patch
 @@ -0,0 +1,14 @@
-+diff --git a/misc/DtkWidget.pc.in b/misc/DtkWidget.pc.in
-+index 3c610669..b6ed04ca 100644
-+--- a/misc/DtkWidget.pc.in
-++++ b/misc/DtkWidget.pc.in
++diff --git a/misc/dtkdeclarative.pc.in b/misc/dtkdeclarative.pc.in
++index dc3827f..fd0949e 100644
++--- a/misc/dtkdeclarative.pc.in
+++++ b/misc/dtkdeclarative.pc.in
 +@@ -1,7 +1,7 @@
 + prefix=@CMAKE_INSTALL_PREFIX@
 + exec_prefix=${prefix}
-+-libdir=${prefix}/@LIBRARY_INSTALL_DIR@
++-libdir=${prefix}/@LIB_INSTALL_DIR@
 +-includedir=${prefix}/@INCLUDE_INSTALL_DIR@
-++libdir=@LIBRARY_INSTALL_DIR@
+++libdir=@LIB_INSTALL_DIR@
 ++includedir=@INCLUDE_INSTALL_DIR@
 + 
-+ Name: dtk@DTK_VERSION_MAJOR@widget
-+ Description: Deepin Tool Kit dtkwidget header files
-diff --git a/pkgs/desktops/deepin/library/dtkwidget/fix-pri-path.patch b/pkgs/desktops/deepin/library/dtkwidget/fix-pri-path.patch
++ Name: DtkDeclarative
++ Description: Deepin Tool Kit DtkDeclarative header files
+diff --git a/pkgs/desktops/deepin/library/dtkdeclarative/fix-pri-path.patch b/pkgs/desktops/deepin/library/dtkdeclarative/fix-pri-path.patch
 new file mode 100644
-index 000000000000..cf2faac94855
+index 000000000000..e622809c3936
 --- /dev/null
-+++ b/pkgs/desktops/deepin/library/dtkwidget/fix-pri-path.patch
-@@ -0,0 +1,17 @@
-+diff --git a/misc/qt_lib_DtkWidget.pri.in b/misc/qt_lib_DtkWidget.pri.in
-+index 623878d3..561f5186 100644
-+--- a/misc/qt_lib_DtkWidget.pri.in
-++++ b/misc/qt_lib_DtkWidget.pri.in
-+@@ -4,9 +4,9 @@ QT.dtkwidget.MINOR_VERSION = @PROJECT_VERSION_MINOR@
-+ QT.dtkwidget.PATCH_VERSION = @PROJECT_VERSION_PATCH@
-+ QT.dtkwidget.name = dtkwidget
-+ QT.dtkwidget.module = dtk@DTK_VERSION_MAJOR@widget
-+-QT.dtkwidget.tools = @CMAKE_INSTALL_PREFIX@/@TOOL_INSTALL_DIR@
-+-QT.dtkwidget.libs = @CMAKE_INSTALL_PREFIX@/@LIBRARY_INSTALL_DIR@
-+-QT.dtkwidget.includes = @CMAKE_INSTALL_PREFIX@/@INCLUDE_INSTALL_DIR@
-++QT.dtkwidget.tools = @TOOL_INSTALL_DIR@
-++QT.dtkwidget.libs = @LIBRARY_INSTALL_DIR@
-++QT.dtkwidget.includes = @INCLUDE_INSTALL_DIR@
-+ QT.dtkwidget.frameworks =
-+ QT.dtkwidget.depends = core gui dtkcore network concurrent dtkgui printsupport printsupport_private widgets widgets_private gui_private x11extras dbus
-+ QT.dtkwidget.module_config = v2 internal_module ltcg
++++ b/pkgs/desktops/deepin/library/dtkdeclarative/fix-pri-path.patch
+@@ -0,0 +1,15 @@
++diff --git a/misc/qt_lib_dtkdeclarative.pri.in b/misc/qt_lib_dtkdeclarative.pri.in
++index 8797802..44e32a3 100644
++--- a/misc/qt_lib_dtkdeclarative.pri.in
+++++ b/misc/qt_lib_dtkdeclarative.pri.in
++@@ -4,8 +4,8 @@ QT.dtkdeclarative.MINOR_VERSION = @PROJECT_VERSION_MINOR@
++ QT.dtkdeclarative.PATCH_VERSION = @PROJECT_VERSION_PATCH@
++ QT.dtkdeclarative.name = dtkdeclarative
++ QT.dtkdeclarative.module = dtk@DTK_VERSION_MAJOR@declarative
++-QT.dtkdeclarative.libs = @CMAKE_INSTALL_PREFIX@/@LIB_INSTALL_DIR@
++-QT.dtkdeclarative.includes = @CMAKE_INSTALL_PREFIX@/@INCLUDE_INSTALL_DIR@
+++QT.dtkdeclarative.libs = @LIB_INSTALL_DIR@
+++QT.dtkdeclarative.includes = @INCLUDE_INSTALL_DIR@
++ QT.dtkdeclarative.frameworks =
++ QT.dtkdeclarative.depends = core dbus xml gui dtkcore dtkgui quick quick_private
++ QT.dtkdeclarative.module_config = v2 ltcg
