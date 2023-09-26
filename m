@@ -1,19 +1,15 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: update grammars
-Date: Tue, 26 Sep 2023 09:45:46 +0000
-Message-ID: <257416.c1735195445@nixpkgs.nixlore.dev>
-In-Reply-To: <257416@nixpkgs.nixlore.dev>
-References: <257416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.drf-spectacular-sidecar: 2023.3.1 -> 2023.9.1
+Date: Tue, 26 Sep 2023 09:49:18 +0000
+Message-ID: <257307.c1735201536@nixpkgs.nixlore.dev>
+In-Reply-To: <257307@nixpkgs.nixlore.dev>
+References: <257307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257416#issuecomment-1735195445
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257307#issuecomment-1735201536
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, it didn't update tree-sitter-scala - the main reason why I want it :)
-
-The script fails with `xe: job 69 [pid 59555] exited with status 1`.
-
-ok, the second attempt didn't fail.
+@SuperSandro2000 do you approve this change?
