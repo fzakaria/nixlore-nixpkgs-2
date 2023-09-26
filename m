@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "FavoritoHJS" <FavoritoHJS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kea: mangle store paths in config.report
-Date: Tue, 26 Sep 2023 16:02:07 +0000
-Message-ID: <257456.merged.1695744127@nixpkgs.nixlore.dev>
-In-Reply-To: <257456@nixpkgs.nixlore.dev>
-References: <257456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fdk-aac: fix the license
+Date: Tue, 26 Sep 2023 16:04:28 +0000
+Message-ID: <257338.c1735846349@nixpkgs.nixlore.dev>
+In-Reply-To: <257338@nixpkgs.nixlore.dev>
+References: <257338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257456
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257338#issuecomment-1735846349
+X-GitHub-Login: FavoritoHJS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a7cd0756c0fbf20b60e2ef5ff490086ce36744e.
+apparently you're meant to ignore the fact there isn't a license in the name... ok then.
+
+reopening since this should be fixed now.
