@@ -1,49 +1,36 @@
-From: "RaySlash" <RaySlash@users.noreply.github.com>
+From: "RaySlash" <stevemathewjoy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hid-tmff2: init at v0.81
-Date: Tue, 26 Sep 2023 04:33:42 +0000
-Message-ID: <257386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add rayslash
+Date: Tue, 26 Sep 2023 04:33:43 +0000
+Message-ID: <257386.patch.c0da39e7bb6d@nixpkgs.nixlore.dev>
+In-Reply-To: <257386@nixpkgs.nixlore.dev>
+References: <257386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257386/commits/c0da39e7bb6d4f326c5ed07e76883c57dfe3fad4
 X-GitHub-Login: RaySlash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-A linux kernel module for Thrustmaster T300RS, T248 and TX(experimental) wheels.
-https://github.com/Kimplul/hid-tmff2/commit/ca168637fbfb085ebc9ade0c47fa0653dac5d25b
-
-- Add myself ``rayslash`` as maintainer
-- Add hid-tmff2 derivation
-
-> **Note:** Until the updated ``hid-tminit`` is upstreamed, one might want to blacklist the kernel module ``hid-thrustmaster`` to use this module.
- 
-## Things done
-
-- Built on platform(s):
-  - [x] x86_64-linux
-  - [ ]  aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is sandbox = true set in nix.conf? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-
-- [x] Tested, as applicable:
-  - [x] [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - [x] and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - [x] or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - [x] made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in ./result/bin/)
-- [ ] [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-    - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-    - [ ] (Module updates) Added a release notes entry if the change is significant
-    - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add rayslash in maintainer list.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257386
-base-commit: edbaace5a0a4c585f358c195b7fea420cd4aeb0d
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3de94c1ed5b8..574f01add772 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14427,6 +14427,12 @@
+     githubId = 145816;
+     name = "David McKay";
+   };
++  rayslash = {
++    email = "stevemathewjoy@tutanota.cm";
++    github = "rayslash";
++    githubId = 45141270;
++    name = "Steve Mathew Joy";
++  };
+   razvan = {
+     email = "razvan.panda@gmail.com";
+     github = "freeman42x";
