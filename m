@@ -1,15 +1,24 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hypnotix: 3.6 -> 3.7
-Date: Tue, 26 Sep 2023 08:15:30 +0000
-Message-ID: <257391.c1735050220@nixpkgs.nixlore.dev>
-In-Reply-To: <257391@nixpkgs.nixlore.dev>
-References: <257391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/yggdrasil: add extraArgs option
+Date: Tue, 26 Sep 2023 08:16:16 +0000
+Message-ID: <257415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257391#issuecomment-1735050220
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257415
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry it might take me (no more than) 6 hours to get back to a NixOS laptop, just to make sure will missing [circles-flags-svg](https://github.com/linuxmint/hypnotix/commit/ee620f5f393f0ada7b9f11e0f8af38aabf0fa9b9) affect basic functionality of the app?
+## Description of changes
+
+Add an option to specify extra command line arguments.
+
+## Things done
+
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257415
+base-commit: fea7f3fb2c7eb0fb5eae5b91c3a590ae31fc1141
