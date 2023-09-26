@@ -1,13 +1,13 @@
-From: "montchr" <montchr@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] ast-grep: 11.1 -> 12.2
-Date: Tue, 26 Sep 2023 15:30:44 +0000
-Message-ID: <257385.rc1337408901@nixpkgs.nixlore.dev>
-In-Reply-To: <257385.patch.a6f750c23e58@nixpkgs.nixlore.dev>
-References: <257385@nixpkgs.nixlore.dev> <257385.patch.a6f750c23e58@nixpkgs.nixlore.dev>
+Date: Tue, 26 Sep 2023 15:37:53 +0000
+Message-ID: <257385.rc1337420326@nixpkgs.nixlore.dev>
+In-Reply-To: <257385.rc1337408901@nixpkgs.nixlore.dev>
+References: <257385@nixpkgs.nixlore.dev> <257385.rc1337408901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257385#discussion_r1337408901
-X-GitHub-Login: montchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257385#discussion_r1337420326
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Please check if this is fixed in future updates of the package
 > +    "--skip=verify::test_case::tests::test_unmatching_id"
 
-It looks like upstream already fixed the issue a few days ago, but has not yet made a new release with the fix. Once they do, we should be able to update this PR for the new release and this flag should be removed.
-
-https://github.com/ast-grep/ast-grep/commit/b8bdffb5882a37caedf56f278b3a7d90a6401ab7
+Thanks for finding that commit, I'll sit tight for now .
