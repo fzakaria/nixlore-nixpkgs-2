@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpgtk: 6.5.7 -> 6.5.9
+Subject: Re: [PATCH 0/2] [Backport release-23.05] Jellyfin{,-web}: 10.8.10 -> 10.8.11
 Date: Tue, 26 Sep 2023 08:51:13 +0000
-Message-ID: <257249.c1735106815@nixpkgs.nixlore.dev>
-In-Reply-To: <257249@nixpkgs.nixlore.dev>
-References: <257249@nixpkgs.nixlore.dev>
+Message-ID: <257370.c1735106791@nixpkgs.nixlore.dev>
+In-Reply-To: <257370@nixpkgs.nixlore.dev>
+References: <257370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257249#issuecomment-1735106815
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257370#issuecomment-1735106791
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1121
+Okay, I've approved, but I don't have merge rights myself.
