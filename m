@@ -1,40 +1,64 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/postgresql: take extraPlugins packageset from package option
-Date: Tue, 26 Sep 2023 20:54:17 +0000
-Message-ID: <257503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/postgresql: take extraPlugins packageset from package option
+Date: Tue, 26 Sep 2023 20:54:18 +0000
+Message-ID: <257503.patch.4fe5824fc7b2@nixpkgs.nixlore.dev>
+In-Reply-To: <257503@nixpkgs.nixlore.dev>
+References: <257503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257503/commits/4fe5824fc7b26c8b4451fc39756c426109ffad31
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tested on stable by upgrading mobilizon with postgis extension from postgres 15 to 16 effortlessly with a small script.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This allows to reuse the extraPlugins option in other context's for
+example an upgrade script.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257503
-base-commit: f7619aa4c414cb32744a42b6fc94fc7db0001ebc
+ nixos/modules/services/databases/postgresql.md  |  2 +-
+ nixos/modules/services/databases/postgresql.nix | 11 +++++------
+ 2 files changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
+index e5e0b7efec29..7d141f12b5de 100644
+--- a/nixos/modules/services/databases/postgresql.md
++++ b/nixos/modules/services/databases/postgresql.md
+@@ -258,7 +258,7 @@ postgresql_15.pkgs.pg_partman        postgresql_15.pkgs.pgroonga
+ To add plugins via NixOS configuration, set `services.postgresql.extraPlugins`:
+ ```
+ services.postgresql.package = pkgs.postgresql_12;
+-services.postgresql.extraPlugins = with pkgs.postgresql_12.pkgs; [
++services.postgresql.extraPlugins = ps: with ps; [
+   pg_repack
+   postgis
+ ];
+diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+index 690f2d85a4c9..d0058fd1948b 100644
+--- a/nixos/modules/services/databases/postgresql.nix
++++ b/nixos/modules/services/databases/postgresql.nix
+@@ -18,7 +18,7 @@ let
+     in
+     if cfg.extraPlugins == []
+       then base
+-      else base.withPackages (_: cfg.extraPlugins);
++      else base.withPackages cfg.extraPlugins;
+ 
+   toStr = value:
+     if true == value then "yes"
+@@ -391,12 +391,11 @@ in
+       };
+ 
+       extraPlugins = mkOption {
+-        type = types.listOf types.path;
+-        default = [];
+-        example = literalExpression "with pkgs.postgresql_15.pkgs; [ postgis pg_repack ]";
++        type = with types; coercedTo (listOf path) (path: _ignorePg: path) (functionTo (listOf path));
++        default = _: [];
++        example = literalExpression "ps: with ps; [ postgis pg_repack ]";
+         description = lib.mdDoc ''
+-          List of PostgreSQL plugins. PostgreSQL version for each plugin should
+-          match version for `services.postgresql.package` value.
++          List of PostgreSQL plugins.
+         '';
+       };
+ 
