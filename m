@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.58.124 -> 1.58.129
-Date: Tue, 26 Sep 2023 10:28:23 +0000
-Message-ID: <256478.merged.1695724103@nixpkgs.nixlore.dev>
-In-Reply-To: <256478@nixpkgs.nixlore.dev>
-References: <256478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adding vscoq language server
+Date: Tue, 26 Sep 2023 12:02:28 +0000
+Message-ID: <256515.c1735408179@nixpkgs.nixlore.dev>
+In-Reply-To: <256515@nixpkgs.nixlore.dev>
+References: <256515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256478
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256515#issuecomment-1735408179
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13b5a3ceb4b61f047415e1ac34182f120720d72d.
+@vbgl failure in coq-community/coq-nix-toolbox#163 is spurious, I think this is ready for a merge.
