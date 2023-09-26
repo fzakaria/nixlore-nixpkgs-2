@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust-hypervisor-firmware: fix build
-Date: Tue, 26 Sep 2023 11:57:46 +0000
-Message-ID: <257345.merged.1695729466@nixpkgs.nixlore.dev>
-In-Reply-To: <257345@nixpkgs.nixlore.dev>
-References: <257345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micropython: 1.19.1 -> 1.20.0
+Date: Tue, 26 Sep 2023 12:22:38 +0000
+Message-ID: <257272.merged.1695730958@nixpkgs.nixlore.dev>
+In-Reply-To: <257272@nixpkgs.nixlore.dev>
+References: <257272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257345
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257272
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e97f8fecfa10ad04448f9cf54a1f0277f668cf4e.
+Merged into master as 09ff92e2c5e62190ce4cce168279c1b338ee6ff6.
