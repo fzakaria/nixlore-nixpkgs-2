@@ -1,19 +1,19 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: improve build phases output
-Date: Tue, 26 Sep 2023 07:54:16 +0000
-Message-ID: <257229.c1735017965@nixpkgs.nixlore.dev>
-In-Reply-To: <257229@nixpkgs.nixlore.dev>
-References: <257229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hypnotix: 3.6 -> 3.7
+Date: Tue, 26 Sep 2023 07:55:00 +0000
+Message-ID: <257391.c1735019019@nixpkgs.nixlore.dev>
+In-Reply-To: <257391@nixpkgs.nixlore.dev>
+References: <257391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257229#issuecomment-1735017965
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257391#issuecomment-1735019019
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ah, okay the setup.sh prints an `@nix { ... }` line right before showPhaseHeader is called. So that is completely unaffected.
-> 
-> Otherwise nice PR, thanks!
+Result of `nixpkgs-review pr 257391` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes, I test this PR with nom as well. Thanks for the comment.
+  1 package built:
+
+- hypnotix
