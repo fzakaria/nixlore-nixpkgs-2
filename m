@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] glibc: 2.37-39 -> 2.38-23
-Date: Tue, 26 Sep 2023 06:03:43 +0000
-Message-ID: <247401.c1734882295@nixpkgs.nixlore.dev>
-In-Reply-To: <247401@nixpkgs.nixlore.dev>
-References: <247401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rust: hooks: fix cross compilation
+Date: Tue, 26 Sep 2023 06:30:45 +0000
+Message-ID: <247442.merged.1695709845@nixpkgs.nixlore.dev>
+In-Reply-To: <247442@nixpkgs.nixlore.dev>
+References: <247442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247401#issuecomment-1734882295
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247442
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `pkgsi686Linux.libarchive` [regression](https://hydra.nixos.org/build/236165069) seems reproducible and will be relevant for wine-related packages.  (probably not a blocker to merge this PR though; I don't have time right now to look deeper)
+Merged into staging as 33c0b7f11c14a84c428aa725619c059c3b5e86f3.
