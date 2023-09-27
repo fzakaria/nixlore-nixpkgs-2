@@ -1,15 +1,27 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] mullvad-browser: 12.5.4 -> 12.5.5
-Date: Wed, 27 Sep 2023 23:38:22 +0000
-Message-ID: <257666.merged.1695857902@nixpkgs.nixlore.dev>
-In-Reply-To: <257666@nixpkgs.nixlore.dev>
-References: <257666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.pytest-postgresql: init at 5.0.0
+Date: Wed, 27 Sep 2023 23:40:01 +0000
+Message-ID: <257714.rc1339341502@nixpkgs.nixlore.dev>
+In-Reply-To: <257714.rc1339319642@nixpkgs.nixlore.dev>
+References: <257714@nixpkgs.nixlore.dev> <257714.rc1339319642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257666
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257714#discussion_r1339341502
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as c9ac6ec01314e8ff2669bd723bfb98bb072723b4.
+> diff --git a/pkgs/development/python-modules/port-for/default.nix b/pkgs/development/python-modules/port-for/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "port-for";
+> +  version = "0.7.1";
+> +  format = "pyproject";
+> +
+> +  disabled = pythonOlder "3.8";
+> +
+> +  nativeBuildInputs = [ setuptools ];
+
+Moved.
