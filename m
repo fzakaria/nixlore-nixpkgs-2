@@ -1,40 +1,49 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Disnix updates
-Date: Wed, 27 Sep 2023 16:37:32 +0000
-Message-ID: <257672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dysnomia: 0.10.1 -> 0.10.2
+Date: Wed, 27 Sep 2023 16:37:33 +0000
+Message-ID: <257672.patch.32c36780d1a4@nixpkgs.nixlore.dev>
+In-Reply-To: <257672@nixpkgs.nixlore.dev>
+References: <257672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257672/commits/32c36780d1a438f4c9e36a5666ab2fdd5515a372
 X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes integration issues with Nixpkgs master
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257672
-base-commit: 8a86b98f0ba1c405358f1b71ff8b5e1d317f5db2
+ nixos/modules/services/misc/dysnomia.nix                  | 2 +-
+ pkgs/tools/package-management/disnix/dysnomia/default.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/misc/dysnomia.nix b/nixos/modules/services/misc/dysnomia.nix
+index 0f92265ccbea..129345e38106 100644
+--- a/nixos/modules/services/misc/dysnomia.nix
++++ b/nixos/modules/services/misc/dysnomia.nix
+@@ -223,7 +223,7 @@ in
+       ejabberdUser = config.services.ejabberd.user;
+     }; }
+     // lib.optionalAttrs (config.services.mysql.enable) { mysql-database = {
+-        mysqlPort = config.services.mysql.port;
++        mysqlPort = config.services.mysql.settings.mysqld.port;
+         mysqlSocket = "/run/mysqld/mysqld.sock";
+       } // lib.optionalAttrs cfg.enableAuthentication {
+         mysqlUsername = "root";
+diff --git a/pkgs/tools/package-management/disnix/dysnomia/default.nix b/pkgs/tools/package-management/disnix/dysnomia/default.nix
+index f07aade89ca1..48d1b7965112 100644
+--- a/pkgs/tools/package-management/disnix/dysnomia/default.nix
++++ b/pkgs/tools/package-management/disnix/dysnomia/default.nix
+@@ -40,10 +40,10 @@ assert enableXinetdService -> xinetd != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "dysnomia";
+-  version = "0.10.1";
++  version = "0.10.2";
+   src = fetchurl {
+     url = "https://github.com/svanderburg/dysnomia/releases/download/dysnomia-${version}/dysnomia-${version}.tar.gz";
+-    sha256 = "0w9601g8zpaxrmynx6mh8zz85ldpb8psp7cc6ls8v3srjpj1l5n3";
++    sha256 = "08ijqbijs2h584dvsb3z858ha385fqd5jfxc51lks9lxxv0sfkr4";
+   };
+ 
+   configureFlags = [
