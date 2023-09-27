@@ -1,15 +1,20 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-browser: 12.5.4 -> 12.5.5
-Date: Wed, 27 Sep 2023 15:51:10 +0000
-Message-ID: <257593.merged.1695829870@nixpkgs.nixlore.dev>
-In-Reply-To: <257593@nixpkgs.nixlore.dev>
-References: <257593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] mullvad-browser: 12.5.4 -> 12.5.5
+Date: Wed, 27 Sep 2023 15:51:46 +0000
+Message-ID: <257666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257593
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257666
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc571a7386d20d50f6a6a71c66598695237afacb.
+Bot-based backport to `release-23.05`, triggered by a label in #257593.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257666
+base-commit: 5cfafa12d57374f48bcc36fda3274ada276cf69e
