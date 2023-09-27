@@ -1,18 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.openai: 0.28.0 -> 0.28.1
-Date: Wed, 27 Sep 2023 00:55:48 +0000
-Message-ID: <257490.c1736498413@nixpkgs.nixlore.dev>
-In-Reply-To: <257490@nixpkgs.nixlore.dev>
-References: <257490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] signal-desktop-beta: 6.30.0-beta.2 -> 6.31.0-beta.1, signal-desktop-beta: 6.31.0-beta.1 -> 6.32.0-beta.1
+Date: Wed, 27 Sep 2023 00:58:58 +0000
+Message-ID: <257169.c1736504389@nixpkgs.nixlore.dev>
+In-Reply-To: <257169@nixpkgs.nixlore.dev>
+References: <257169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257490#issuecomment-1736498413
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257169#issuecomment-1736504389
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All build failures from `nixpkgs-review` are unrelated to this update:
-* On `*-darwin`, `checkov` fails due to existing build issue with `igraph`.
-* On `aarch64-darwin`, `openai-full` fails due to existing build issue with `python310Packages.pandas-stubs`.
-* On `aarch64-linux`, all build failures are due to existing build issue with `python310Packages.resampy`.
+Thanks for backporting! Quick question: is it ok to also backport `6.31.0` for `signal-desktop`? Ideally we'd keep them in sync, but if `6.31.0` has the same vulnerability that `6.31.0-beta1` did then it makes sense to avoid it
