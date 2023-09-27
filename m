@@ -1,54 +1,221 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/lib/test-driver: use QMP API to watch for VM state
-Date: Wed, 27 Sep 2023 00:42:33 +0000
-Message-ID: <257535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lib/test-driver: wire up QMP client
+Date: Wed, 27 Sep 2023 00:42:34 +0000
+Message-ID: <257535.patch.f94876a65cb5@nixpkgs.nixlore.dev>
+In-Reply-To: <257535@nixpkgs.nixlore.dev>
+References: <257535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257535/commits/f94876a65cb509b806c078ec7121c7a0a3ee23b8
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Now that we have a QMP client, we can wire it up in the test driver.
 
-Following https://github.com/nix-community/lanzaboote/issues/213
+For now, it is almost completely useless because of the need of a constant "event loop", especially
+for event listening.
 
-I realized that our test framework is terrible when it comes to boot-level crashes or hangs.
-
-This is because the framework has no way to distinguish between a rightful long computation which shows random panic on the screen and an actual boot-level panic that prevent any further movement.
-
-Who is responsible for knowing this? Computers usually have a concept of POST codes, which are there to communicate some code that says the current state of the machine, e.g. panicked, running, shutdown, memory failures, etc.
-
-In VMs, there's no reason we could not have the same and even better.
-
-This is what we attempt to bring by wiring up the QMP API which is the rich API that QEMU has internally and can keep us in touch with the current VM state: https://www.qemu.org/docs/master/interop/qemu-qmp-ref.html#qapidoc-81.
-
-The only challenge of this PR is that the QEMU QMP API is inherently asynchronous, and our code is very synchronous. No problem, we will:
-
-The aim of this PR is to enable enough technology to showcase a fix of the mentioned issue in the first place.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+In the next commits, we will slowly enable more and more usecases.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257535
-base-commit: a26cd9e098d82d2d33ebbf73c08eec17126f714e
+ nixos/lib/test-driver/test_driver/machine.py | 15 ++-
+ nixos/lib/test-driver/test_driver/qmp.py     | 98 ++++++++++++++++++++
+ 2 files changed, 112 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/lib/test-driver/test_driver/qmp.py
+
+diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
+index 7ed001a1dfce..c434e2db3216 100644
+--- a/nixos/lib/test-driver/test_driver/machine.py
++++ b/nixos/lib/test-driver/test_driver/machine.py
+@@ -19,6 +19,8 @@ from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
+ 
+ from test_driver.logger import rootlog
+ 
++from .qmp import QMPSession
++
+ CHAR_TO_KEY = {
+     "A": "shift-a",
+     "N": "shift-n",
+@@ -144,6 +146,7 @@ class StartCommand:
+     def cmd(
+         self,
+         monitor_socket_path: Path,
++        qmp_socket_path: Path,
+         shell_socket_path: Path,
+         allow_reboot: bool = False,
+     ) -> str:
+@@ -167,6 +170,7 @@ class StartCommand:
+ 
+         return (
+             f"{self._cmd}"
++            f" -qmp unix:{qmp_socket_path},server=on,wait=off"
+             f" -monitor unix:{monitor_socket_path}"
+             f" -chardev socket,id=shell,path={shell_socket_path}"
+             f"{qemu_opts}"
+@@ -194,11 +198,14 @@ class StartCommand:
+         state_dir: Path,
+         shared_dir: Path,
+         monitor_socket_path: Path,
++        qmp_socket_path: Path,
+         shell_socket_path: Path,
+         allow_reboot: bool,
+     ) -> subprocess.Popen:
+         return subprocess.Popen(
+-            self.cmd(monitor_socket_path, shell_socket_path, allow_reboot),
++            self.cmd(
++                monitor_socket_path, qmp_socket_path, shell_socket_path, allow_reboot
++            ),
+             stdin=subprocess.PIPE,
+             stdout=subprocess.PIPE,
+             stderr=subprocess.STDOUT,
+@@ -309,6 +316,7 @@ class Machine:
+     shared_dir: Path
+     state_dir: Path
+     monitor_path: Path
++    qmp_path: Path
+     shell_path: Path
+ 
+     start_command: StartCommand
+@@ -317,6 +325,7 @@ class Machine:
+     process: Optional[subprocess.Popen]
+     pid: Optional[int]
+     monitor: Optional[socket.socket]
++    qmp_client: Optional[QMPSession]
+     shell: Optional[socket.socket]
+     serial_thread: Optional[threading.Thread]
+ 
+@@ -352,6 +361,7 @@ class Machine:
+ 
+         self.state_dir = self.tmp_dir / f"vm-state-{self.name}"
+         self.monitor_path = self.state_dir / "monitor"
++        self.qmp_path = self.state_dir / "qmp"
+         self.shell_path = self.state_dir / "shell"
+         if (not self.keep_vm_state) and self.state_dir.exists():
+             self.cleanup_statedir()
+@@ -360,6 +370,7 @@ class Machine:
+         self.process = None
+         self.pid = None
+         self.monitor = None
++        self.qmp_client = None
+         self.shell = None
+         self.serial_thread = None
+ 
+@@ -1090,11 +1101,13 @@ class Machine:
+             self.state_dir,
+             self.shared_dir,
+             self.monitor_path,
++            self.qmp_path,
+             self.shell_path,
+             allow_reboot,
+         )
+         self.monitor, _ = monitor_socket.accept()
+         self.shell, _ = shell_socket.accept()
++        self.qmp_client = QMPSession.from_path(self.qmp_path)
+ 
+         # Store last serial console lines for use
+         # of wait_for_console_text
+diff --git a/nixos/lib/test-driver/test_driver/qmp.py b/nixos/lib/test-driver/test_driver/qmp.py
+new file mode 100644
+index 000000000000..62ca6d7d5b80
+--- /dev/null
++++ b/nixos/lib/test-driver/test_driver/qmp.py
+@@ -0,0 +1,98 @@
++import json
++import logging
++import os
++import socket
++from collections.abc import Iterator
++from pathlib import Path
++from queue import Queue
++from typing import Any
++
++logger = logging.getLogger(__name__)
++
++
++class QMPAPIError(RuntimeError):
++    def __init__(self, message: dict[str, Any]):
++        assert "error" in message, "Not an error message!"
++        try:
++            self.class_name = message["class"]
++            self.description = message["desc"]
++            # NOTE: Some errors can occur before the Server is able to read the
++            # id member; in these cases the id member will not be part of the
++            # error response, even if provided by the client.
++            self.transaction_id = message.get("id")
++        except KeyError:
++            raise RuntimeError("Malformed QMP API error response")
++
++    def __str__(self) -> str:
++        return f"<QMP API error related to transaction {self.transaction_id} [{self.class_name}]: {self.description}>"
++
++
++class QMPSession:
++    def __init__(self, sock: socket.socket) -> None:
++        self.sock = sock
++        self.results: Queue[dict[str, str]] = Queue()
++        self.pending_events: Queue[dict[str, Any]] = Queue()
++        self.reader = sock.makefile("r")
++        self.writer = sock.makefile("w")
++        # Make the reader non-blocking so we can kind of select on it.
++        os.set_blocking(self.reader.fileno(), False)
++        hello = self._wait_for_new_result()
++        logger.debug(f"Got greeting from QMP API: {hello}")
++        # The greeting message format is:
++        # { "QMP": { "version": json-object, "capabilities": json-array } }
++        assert "QMP" in hello, f"Unexpected result: {hello}"
++        self.send("qmp_capabilities")
++
++    @classmethod
++    def from_path(cls, path: Path) -> "QMPSession":
++        sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
++        sock.connect(str(path))
++        return cls(sock)
++
++    def __del__(self) -> None:
++        self.sock.close()
++
++    def _wait_for_new_result(self) -> dict[str, str]:
++        assert self.results.empty(), "Results set is not empty, missed results!"
++        while self.results.empty():
++            self.read_pending_messages()
++        return self.results.get()
++
++    def read_pending_messages(self) -> None:
++        line = self.reader.readline()
++        if not line:
++            return
++        evt_or_result = json.loads(line)
++        logger.debug(f"Received a message: {evt_or_result}")
++
++        # It's a result
++        if "return" in evt_or_result or "QMP" in evt_or_result:
++            self.results.put(evt_or_result)
++        # It's an event
++        elif "event" in evt_or_result:
++            self.pending_events.put(evt_or_result)
++        else:
++            raise QMPAPIError(evt_or_result)
++
++    def wait_for_event(self, timeout: int = 10) -> dict[str, Any]:
++        while self.pending_events.empty():
++            self.read_pending_messages()
++
++        return self.pending_events.get(timeout=timeout)
++
++    def events(self, timeout: int = 10) -> Iterator[dict[str, Any]]:
++        while not self.pending_events.empty():
++            yield self.pending_events.get(timeout=timeout)
++
++    def send(self, cmd: str, args: dict[str, str] = {}) -> dict[str, str]:
++        self.read_pending_messages()
++        assert self.results.empty(), "Results set is not empty, missed results!"
++        data: dict[str, Any] = dict(execute=cmd)
++        if args != {}:
++            data["arguments"] = args
++
++        logger.debug(f"Sending {data} to QMP...")
++        json.dump(data, self.writer)
++        self.writer.write("\n")
++        self.writer.flush()
++        return self._wait_for_new_result()
