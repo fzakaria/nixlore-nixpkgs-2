@@ -1,31 +1,35 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] atlauncher: 3.4.30.0 -> 3.4.34.0
-Date: Wed, 27 Sep 2023 21:35:19 +0000
-Message-ID: <257299.rc1339246006@nixpkgs.nixlore.dev>
-In-Reply-To: <257299.patch.dd414eadf576@nixpkgs.nixlore.dev>
-References: <257299@nixpkgs.nixlore.dev> <257299.patch.dd414eadf576@nixpkgs.nixlore.dev>
+Date: Wed, 27 Sep 2023 21:36:36 +0000
+Message-ID: <257299.r1647589867@nixpkgs.nixlore.dev>
+In-Reply-To: <257299@nixpkgs.nixlore.dev>
+References: <257299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257299#discussion_r1339246006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257299#pullrequestreview-1647589867
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/atlauncher/default.nix b/pkgs/games/atlauncher/default.nix
-> @@ -1,46 +1,47 @@
-> [...]
-> -    '';
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin $out/share/java
-> +    cp $src $out/share/java/ATLauncher.jar
-> +
-> +    makeWrapper ${jre}/bin/java $out/bin/atlauncher \
+Changes requested.
 
-```suggestion
-    makeWrapper ${jre}/bin/java $out/bin/${finalAttrs.pname} \
-```
+Result of `nixpkgs-review pr 257299` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This line must match the `exec` in `desktopItems`
+  1 package built:
+
+- atlauncher
+
+---
+
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package build on x86_64-linux
+- [x] executables tested on x86_64-linux
+- [x] all depending packages build
+- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [x] patches that are remotely available are fetched rather than vendored
+
+---
+
+Just a couple of nits
