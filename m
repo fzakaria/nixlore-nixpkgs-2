@@ -1,45 +1,23 @@
-From: "figsoda" <figsoda@pm.me>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oranda: 0.4.0 -> 0.4.1
-Date: Wed, 27 Sep 2023 15:29:02 +0000
-Message-ID: <257660.patch.100fcbca3714@nixpkgs.nixlore.dev>
-In-Reply-To: <257660@nixpkgs.nixlore.dev>
-References: <257660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/flakehub-push: introduce
+Date: Wed, 27 Sep 2023 15:31:49 +0000
+Message-ID: <257651.c1737634494@nixpkgs.nixlore.dev>
+In-Reply-To: <257651@nixpkgs.nixlore.dev>
+References: <257651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257660/commits/100fcbca371415e66e2862f2e0b5f451ee759248
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257651#issuecomment-1737634494
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/axodotdev/oranda/compare/v0.4.0...v0.4.1
+> I don't think we should support any single corporate platforms in that way. Ideally we would instead have some pub sub infrastructure, that every interested party can use. This should be possible, since pushes to the nixos* branches are triggered by hydra finishing evaluations.
 
-Changelog: https://github.com/axodotdev/oranda/blob/v0.4.1/CHANGELOG.md
----
- pkgs/applications/misc/oranda/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I think that makes sense and I agree in general. Also, though, I don't think that making a GitHub Workflow is a super special arrangement that is very exclusive: other projects could submit an action to run, too. There's a point where this actually does become a burden, and a pub-sub setup would make for a good improvement there. Is 1 action the threshold for it being a burden?
 
-diff --git a/pkgs/applications/misc/oranda/default.nix b/pkgs/applications/misc/oranda/default.nix
-index ec449c12c376..0e06c8a6fbe4 100644
---- a/pkgs/applications/misc/oranda/default.nix
-+++ b/pkgs/applications/misc/oranda/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "oranda";
--  version = "0.4.0";
-+  version = "0.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "axodotdev";
-     repo = "oranda";
-     rev = "v${version}";
--    hash = "sha256-PHaqWKsZyNZnEAzEWMzJK6MD0b4O6pkYQG403ONIj0w=";
-+    hash = "sha256-k4xrgRanQmkjmXGvfeaGU61+GP8asYPq4RQrao3rd4Q=";
-   };
- 
--  cargoHash = "sha256-zV7vG1mcgVusWCa4jKNLD+SqzReLZQRotk6nvzPYCU4=";
-+  cargoHash = "sha256-CLMhzPM11LnQdCVD66xC4Fk+8LnfRfFzk3FwQeXboes=";
- 
-   nativeBuildInputs = [
-     pkg-config
+> The nixos branches are updated after completed hydra evaluations. The `-small` jobsets advance multiple times per day, the full jobsets at most once per day. Pulling two times per day sounds reasonable for me, even pulling 4, 8, 12 times per day would be fine.
+
+Yep, we could totally improve this on our end 👍.
+
+_(for transparency, I'm the CEO of DetSys and we make FlakeHub. I didn't ask PedroHLC to open this PR: our position was we'd like for this PR to be opened, but wanted it to be important enough where someone else cared enough to do it. I did help author the workflow since it isn't as straightforward as we'd like.)_
