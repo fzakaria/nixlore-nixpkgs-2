@@ -1,43 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] python311Packages.dissect-volume: 3.6 -> 3.7
-Date: Wed, 27 Sep 2023 09:18:16 +0000
-Message-ID: <257618.patch.4207ee663875@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] python311Packages.acquire: 3.8 -> 3.9
+Date: Wed, 27 Sep 2023 09:18:17 +0000
+Message-ID: <257618.patch.17cf006eeea6@nixpkgs.nixlore.dev>
 In-Reply-To: <257618@nixpkgs.nixlore.dev>
 References: <257618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257618/commits/4207ee6638758dc2a27b7cfd48864a02953f0e53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257618/commits/17cf006eeea67a863824e0394ac8103221d6c95e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.volume/compare/refs/tags/3.6...3.7
+Diff: https://github.com/fox-it/acquire/compare/refs/tags/3.8...3.9
 
-Changelog: https://github.com/fox-it/dissect.volume/releases/tag/3.7
+Changelog: https://github.com/fox-it/acquire/releases/tag/3.9
 ---
- pkgs/development/python-modules/dissect-volume/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/acquire/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-volume/default.nix b/pkgs/development/python-modules/dissect-volume/default.nix
-index b82fad029b91..8ee277f36f2e 100644
---- a/pkgs/development/python-modules/dissect-volume/default.nix
-+++ b/pkgs/development/python-modules/dissect-volume/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/acquire/default.nix b/pkgs/development/python-modules/acquire/default.nix
+index e944a1d21013..13297b0cd6d3 100644
+--- a/pkgs/development/python-modules/acquire/default.nix
++++ b/pkgs/development/python-modules/acquire/default.nix
+@@ -17,16 +17,16 @@
  
  buildPythonPackage rec {
-   pname = "dissect-volume";
--  version = "3.6";
-+  version = "3.7";
+   pname = "acquire";
+-  version = "3.8";
++  version = "3.9";
    format = "pyproject";
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
      owner = "fox-it";
-     repo = "dissect.volume";
+     repo = "acquire";
      rev = "refs/tags/${version}";
--    hash = "sha256-dKDefDPdmr20mo7YhZtPeMVkhLXQn5a5dLdRAEoe7+8=";
-+    hash = "sha256-5ZO++l6BWA085U5IkghjCT46YhKc85SB7sNU2h4Fpec=";
+-    hash = "sha256-JfZ0sc7hFj71XxGWTTZ50uGWuKoWKY4vYm0v+zS2YiQ=";
++    hash = "sha256-ppkfnPJEvCImTA0+NjYD8r6SHcx9eBN9GBvo0IZYcjY=";
    };
  
    SETUPTOOLS_SCM_PRETEND_VERSION = version;
