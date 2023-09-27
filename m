@@ -1,31 +1,41 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python3Packages.aiomisc-pytest: fix pythonImportsCheckPhase
-Date: Wed, 27 Sep 2023 00:04:11 +0000
-Message-ID: <257527.patch.bb1c6e340af0@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python3Packages.aiosql: fix pythonImportsCheckPhase
+Date: Wed, 27 Sep 2023 00:04:12 +0000
+Message-ID: <257527.patch.1833573c8ad8@nixpkgs.nixlore.dev>
 In-Reply-To: <257527@nixpkgs.nixlore.dev>
 References: <257527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257527/commits/bb1c6e340af093e951fc897c717bdcf03fa13671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257527/commits/1833573c8ad8aea44ab2853f37c476cd6d62be65
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiomisc-pytest/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/aiosql/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/aiomisc-pytest/default.nix b/pkgs/development/python-modules/aiomisc-pytest/default.nix
-index c3f720cdadeb..a9fd197d3b6c 100644
---- a/pkgs/development/python-modules/aiomisc-pytest/default.nix
-+++ b/pkgs/development/python-modules/aiomisc-pytest/default.nix
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     aiomisc
+diff --git a/pkgs/development/python-modules/aiosql/default.nix b/pkgs/development/python-modules/aiosql/default.nix
+index 88a1c7aa37ca..622297d89637 100644
+--- a/pkgs/development/python-modules/aiosql/default.nix
++++ b/pkgs/development/python-modules/aiosql/default.nix
+@@ -4,6 +4,7 @@
+ , poetry-core
+ , pytestCheckHook
+ , sphinxHook
++, setuptools
+ , sphinx-rtd-theme
+ }:
+ 
+@@ -29,6 +30,10 @@ buildPythonPackage rec {
+     sphinx-rtd-theme
    ];
  
--  pythonImportsCheck = [
-+  pythonImportsExtrasCheck = [
-     "aiomisc_pytest"
-   ];
++  propagatedBuildInputs = [
++    setuptools # needed for 'pkg_resources'
++  ];
++
+   pythonImportsCheck = [ "aiosql" ];
  
+   meta = with lib; {
