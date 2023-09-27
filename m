@@ -1,20 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-23.05] cups: 2.4.6 -> 2.4.7
-Date: Wed, 27 Sep 2023 11:05:13 +0000
-Message-ID: <257637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cups: 2.4.6 -> 2.4.7
+Date: Wed, 27 Sep 2023 11:05:14 +0000
+Message-ID: <257637.patch.eda23b788346@nixpkgs.nixlore.dev>
+In-Reply-To: <257637@nixpkgs.nixlore.dev>
+References: <257637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257637/commits/eda23b788346050a27a5265c51bef165f70219f6
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-23.05`, triggered by a label in #256378.
+https://github.com/OpenPrinting/cups/releases/tag/v2.4.7
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+Fixes CVE-2023-4504
 
+(cherry picked from commit 50bf74d60886666a7180c13bc5893662701fd2d8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257637
-base-commit: aa5c19d99fb00625e93ada50cc4b6089dc0d0c90
+ pkgs/misc/cups/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
+index 99d56af97c3d..ba414d7aec5b 100644
+--- a/pkgs/misc/cups/default.nix
++++ b/pkgs/misc/cups/default.nix
+@@ -23,11 +23,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cups";
+-  version = "2.4.6";
++  version = "2.4.7";
+ 
+   src = fetchurl {
+     url = "https://github.com/OpenPrinting/cups/releases/download/v${version}/cups-${version}-source.tar.gz";
+-    sha256 = "sha256-WOlwzxlV4cyH0IR8MlJtnCzO4zXl8OOIKygxOLoOcmI=";
++    sha256 = "sha256-3VQijdkDUmQozn43lhr67SMK0xB4gUHadc66oINiz2w=";
+   };
+ 
+   outputs = [ "out" "lib" "dev" "man" ];
