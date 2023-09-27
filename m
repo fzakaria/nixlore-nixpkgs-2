@@ -1,25 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.36.0 -> 1.37.1
-Date: Wed, 27 Sep 2023 11:55:03 +0000
-Message-ID: <257617.rc1338490468@nixpkgs.nixlore.dev>
-In-Reply-To: <257617.patch.e187c41b289a@nixpkgs.nixlore.dev>
-References: <257617@nixpkgs.nixlore.dev> <257617.patch.e187c41b289a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-make: 0.37.1 -> 0.37.2
+Date: Wed, 27 Sep 2023 11:55:54 +0000
+Message-ID: <257571.c1737248270@nixpkgs.nixlore.dev>
+In-Reply-To: <257571@nixpkgs.nixlore.dev>
+References: <257571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257617#discussion_r1338490468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257571#issuecomment-1737248270
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/deno/update/librusty_v8.ts b/pkgs/development/web/deno/update/librusty_v8.ts
-> @@ -74,7 +68,10 @@ export async function updateLibrustyV8(
->  ) {
->    log("Starting librusty_v8 update");
->    // 0.0.0
-> -  const version = await getLibrustyV8Version(owner, repo, denoVersion);
-> +  const cargoLockData = await getCargoLock(owner, repo, denoVersion);
-> +  console.log(cargoLockData);
-> +  const packageItem = cargoLockData.package.find(({ name }) => name === "v8");
-
-Would this resolve https://github.com/NixOS/nixpkgs/pull/256753?
+@GrahamcOfBorg eval
