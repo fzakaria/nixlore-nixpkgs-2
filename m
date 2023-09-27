@@ -1,159 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "quinn-dougherty" <quinn-dougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minecraft-server: 1.20.1 -> 1.20.2
-Date: Wed, 27 Sep 2023 02:37:21 +0000
-Message-ID: <257547.patch.cfcf3e75df90@nixpkgs.nixlore.dev>
-In-Reply-To: <257547@nixpkgs.nixlore.dev>
-References: <257547@nixpkgs.nixlore.dev>
+Subject: Package request: CoqPackages.vcfloat
+Date: Wed, 27 Sep 2023 02:46:40 +0000
+Message-ID: <257548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257547/commits/cfcf3e75df9088982edb214a6005d2bca5f32683
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257548
+X-GitHub-Login: quinn-dougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/minecraft-servers/versions.json | 42 +++++++++++-----------
- 1 file changed, 21 insertions(+), 21 deletions(-)
+**Project description**
 
-diff --git a/pkgs/games/minecraft-servers/versions.json b/pkgs/games/minecraft-servers/versions.json
-index 142ef4e51c5d..2e95859c607c 100644
---- a/pkgs/games/minecraft-servers/versions.json
-+++ b/pkgs/games/minecraft-servers/versions.json
-@@ -1,115 +1,115 @@
- {
-   "1.20": {
--    "url": "https://piston-data.mojang.com/v1/objects/84194a2f286ef7c14ed7ce0090dba59902951553/server.jar",
--    "sha1": "84194a2f286ef7c14ed7ce0090dba59902951553",
--    "version": "1.20.1",
-+    "sha1": "5b868151bd02b41319f54c8d4061b8cae84e665c",
-+    "url": "https://piston-data.mojang.com/v1/objects/5b868151bd02b41319f54c8d4061b8cae84e665c/server.jar",
-+    "version": "1.20.2",
-     "javaVersion": 17
-   },
-   "1.19": {
--    "url": "https://piston-data.mojang.com/v1/objects/8f3112a1049751cc472ec13e397eade5336ca7ae/server.jar",
-     "sha1": "8f3112a1049751cc472ec13e397eade5336ca7ae",
-+    "url": "https://piston-data.mojang.com/v1/objects/8f3112a1049751cc472ec13e397eade5336ca7ae/server.jar",
-     "version": "1.19.4",
-     "javaVersion": 17
-   },
-   "1.18": {
--    "url": "https://piston-data.mojang.com/v1/objects/c8f83c5655308435b3dcf03c06d9fe8740a77469/server.jar",
-     "sha1": "c8f83c5655308435b3dcf03c06d9fe8740a77469",
-+    "url": "https://piston-data.mojang.com/v1/objects/c8f83c5655308435b3dcf03c06d9fe8740a77469/server.jar",
-     "version": "1.18.2",
-     "javaVersion": 17
-   },
-   "1.17": {
--    "url": "https://piston-data.mojang.com/v1/objects/a16d67e5807f57fc4e550299cf20226194497dc2/server.jar",
-     "sha1": "a16d67e5807f57fc4e550299cf20226194497dc2",
-+    "url": "https://piston-data.mojang.com/v1/objects/a16d67e5807f57fc4e550299cf20226194497dc2/server.jar",
-     "version": "1.17.1",
-     "javaVersion": 16
-   },
-   "1.16": {
--    "url": "https://piston-data.mojang.com/v1/objects/1b557e7b033b583cd9f66746b7a9ab1ec1673ced/server.jar",
-     "sha1": "1b557e7b033b583cd9f66746b7a9ab1ec1673ced",
-+    "url": "https://piston-data.mojang.com/v1/objects/1b557e7b033b583cd9f66746b7a9ab1ec1673ced/server.jar",
-     "version": "1.16.5",
-     "javaVersion": 8
-   },
-   "1.15": {
--    "url": "https://piston-data.mojang.com/v1/objects/bb2b6b1aefcd70dfd1892149ac3a215f6c636b07/server.jar",
-     "sha1": "bb2b6b1aefcd70dfd1892149ac3a215f6c636b07",
-+    "url": "https://piston-data.mojang.com/v1/objects/bb2b6b1aefcd70dfd1892149ac3a215f6c636b07/server.jar",
-     "version": "1.15.2",
-     "javaVersion": 8
-   },
-   "1.14": {
--    "url": "https://piston-data.mojang.com/v1/objects/3dc3d84a581f14691199cf6831b71ed1296a9fdf/server.jar",
-     "sha1": "3dc3d84a581f14691199cf6831b71ed1296a9fdf",
-+    "url": "https://piston-data.mojang.com/v1/objects/3dc3d84a581f14691199cf6831b71ed1296a9fdf/server.jar",
-     "version": "1.14.4",
-     "javaVersion": 8
-   },
-   "1.13": {
--    "url": "https://piston-data.mojang.com/v1/objects/3737db93722a9e39eeada7c27e7aca28b144ffa7/server.jar",
-     "sha1": "3737db93722a9e39eeada7c27e7aca28b144ffa7",
-+    "url": "https://piston-data.mojang.com/v1/objects/3737db93722a9e39eeada7c27e7aca28b144ffa7/server.jar",
-     "version": "1.13.2",
-     "javaVersion": 8
-   },
-   "1.12": {
--    "url": "https://piston-data.mojang.com/v1/objects/886945bfb2b978778c3a0288fd7fab09d315b25f/server.jar",
-     "sha1": "886945bfb2b978778c3a0288fd7fab09d315b25f",
-+    "url": "https://piston-data.mojang.com/v1/objects/886945bfb2b978778c3a0288fd7fab09d315b25f/server.jar",
-     "version": "1.12.2",
-     "javaVersion": 8
-   },
-   "1.11": {
--    "url": "https://piston-data.mojang.com/v1/objects/f00c294a1576e03fddcac777c3cf4c7d404c4ba4/server.jar",
-     "sha1": "f00c294a1576e03fddcac777c3cf4c7d404c4ba4",
-+    "url": "https://piston-data.mojang.com/v1/objects/f00c294a1576e03fddcac777c3cf4c7d404c4ba4/server.jar",
-     "version": "1.11.2",
-     "javaVersion": 8
-   },
-   "1.10": {
--    "url": "https://piston-data.mojang.com/v1/objects/3d501b23df53c548254f5e3f66492d178a48db63/server.jar",
-     "sha1": "3d501b23df53c548254f5e3f66492d178a48db63",
-+    "url": "https://piston-data.mojang.com/v1/objects/3d501b23df53c548254f5e3f66492d178a48db63/server.jar",
-     "version": "1.10.2",
-     "javaVersion": 8
-   },
-   "1.9": {
--    "url": "https://piston-data.mojang.com/v1/objects/edbb7b1758af33d365bf835eb9d13de005b1e274/server.jar",
-     "sha1": "edbb7b1758af33d365bf835eb9d13de005b1e274",
-+    "url": "https://piston-data.mojang.com/v1/objects/edbb7b1758af33d365bf835eb9d13de005b1e274/server.jar",
-     "version": "1.9.4",
-     "javaVersion": 8
-   },
-   "1.8": {
--    "url": "https://launcher.mojang.com/v1/objects/b58b2ceb36e01bcd8dbf49c8fb66c55a9f0676cd/server.jar",
-     "sha1": "b58b2ceb36e01bcd8dbf49c8fb66c55a9f0676cd",
-+    "url": "https://launcher.mojang.com/v1/objects/b58b2ceb36e01bcd8dbf49c8fb66c55a9f0676cd/server.jar",
-     "version": "1.8.9",
-     "javaVersion": 8
-   },
-   "1.7": {
--    "url": "https://launcher.mojang.com/v1/objects/952438ac4e01b4d115c5fc38f891710c4941df29/server.jar",
-     "sha1": "952438ac4e01b4d115c5fc38f891710c4941df29",
-+    "url": "https://launcher.mojang.com/v1/objects/952438ac4e01b4d115c5fc38f891710c4941df29/server.jar",
-     "version": "1.7.10",
-     "javaVersion": 8
-   },
-   "1.6": {
--    "url": "https://launcher.mojang.com/v1/objects/050f93c1f3fe9e2052398f7bd6aca10c63d64a87/server.jar",
-     "sha1": "050f93c1f3fe9e2052398f7bd6aca10c63d64a87",
-+    "url": "https://launcher.mojang.com/v1/objects/050f93c1f3fe9e2052398f7bd6aca10c63d64a87/server.jar",
-     "version": "1.6.4",
-     "javaVersion": null
-   },
-   "1.5": {
--    "url": "https://launcher.mojang.com/v1/objects/f9ae3f651319151ce99a0bfad6b34fa16eb6775f/server.jar",
-     "sha1": "f9ae3f651319151ce99a0bfad6b34fa16eb6775f",
-+    "url": "https://launcher.mojang.com/v1/objects/f9ae3f651319151ce99a0bfad6b34fa16eb6775f/server.jar",
-     "version": "1.5.2",
-     "javaVersion": 8
-   },
-   "1.4": {
--    "url": "https://launcher.mojang.com/v1/objects/2f0ec8efddd2f2c674c77be9ddb370b727dec676/server.jar",
-     "sha1": "2f0ec8efddd2f2c674c77be9ddb370b727dec676",
-+    "url": "https://launcher.mojang.com/v1/objects/2f0ec8efddd2f2c674c77be9ddb370b727dec676/server.jar",
-     "version": "1.4.7",
-     "javaVersion": 8
-   },
-   "1.3": {
--    "url": "https://launcher.mojang.com/v1/objects/3de2ae6c488135596e073a9589842800c9f53bfe/server.jar",
-     "sha1": "3de2ae6c488135596e073a9589842800c9f53bfe",
-+    "url": "https://launcher.mojang.com/v1/objects/3de2ae6c488135596e073a9589842800c9f53bfe/server.jar",
-     "version": "1.3.2",
-     "javaVersion": 8
-   },
-   "1.2": {
--    "url": "https://launcher.mojang.com/v1/objects/d8321edc9470e56b8ad5c67bbd16beba25843336/server.jar",
-     "sha1": "d8321edc9470e56b8ad5c67bbd16beba25843336",
-+    "url": "https://launcher.mojang.com/v1/objects/d8321edc9470e56b8ad5c67bbd16beba25843336/server.jar",
-     "version": "1.2.5",
-     "javaVersion": 8
-   }
+VCFloat: A Unified Coq Framework for Verifying C Programs with Floating-Point Computations
+
+**Metadata**
+
+* homepage URL: https://verinum.org/
+* source URL: https://github.com/VeriNum/vcfloat
+* license: LGPL
+* platforms: <uncertain limitations here>
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/257548
