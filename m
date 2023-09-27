@@ -1,103 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.stix2-patterns: init at 2.0.0
-Date: Wed, 27 Sep 2023 15:48:35 +0000
-Message-ID: <257664.patch.4ff40d291287@nixpkgs.nixlore.dev>
-In-Reply-To: <257664@nixpkgs.nixlore.dev>
-References: <257664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pybloom-live: init at 4.0.0
+Date: Wed, 27 Sep 2023 15:49:17 +0000
+Message-ID: <257665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257664/commits/4ff40d291287cebf68d55e51c173c4cce2c9a474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257665
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/stix2-patterns/default.nix | 64 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/python-modules/stix2-patterns/default.nix
+## Description of changes
+A Probabilistic data structure
 
-diff --git a/pkgs/development/python-modules/stix2-patterns/default.nix b/pkgs/development/python-modules/stix2-patterns/default.nix
-new file mode 100644
-index 000000000000..3817a96fe99c
---- /dev/null
-+++ b/pkgs/development/python-modules/stix2-patterns/default.nix
-@@ -0,0 +1,64 @@
-+{ lib
-+, antlr4-python3-runtime
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, setuptools
-+, pytestCheckHook
-+, wheel
-+, six
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "stix2-patterns";
-+  version = "2.0.0";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "oasis-open";
-+    repo = "cti-pattern-validator";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-lFgnvI5a7U7/Qj4Pqjr3mx4TNDnC2/Ru7tVG7VggR7Y=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "antlr4-python3-runtime~=" "antlr4-python3-runtime>="
-+  '';
-+
-+  nativeBuildInputs = [
-+    setuptools
-+    wheel
-+  ];
-+
-+  propagatedBuildInputs = [
-+    antlr4-python3-runtime
-+    six
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "stix2patterns"
-+  ];
-+
-+  disabledTestPaths = [
-+    # Exception: Could not deserialize ATN with version  (expected 4)
-+    "stix2patterns/test/v20/test_inspector.py"
-+    "stix2patterns/test/v21/test_inspector.py"
-+    "stix2patterns/test/v20/test_validator.py"
-+    "stix2patterns/test/v21/test_validator.py"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Validate patterns used to express cyber observable content in STIX Indicators";
-+    homepage = "https://github.com/oasis-open/cti-pattern-validator";
-+    changelog = "https://github.com/oasis-open/cti-pattern-validator/blob/${version}/CHANGELOG.rst";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4503e9635765..0ed5d33ccada 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12505,6 +12505,8 @@ self: super: with self; {
- 
-   stim = callPackage ../development/python-modules/stim { };
- 
-+  stix2-patterns = callPackage ../development/python-modules/stix2-patterns { };
-+
-   stm32loader = callPackage ../development/python-modules/stm32loader { };
- 
-   stone = callPackage ../development/python-modules/stone { };
+https://github.com/joseph-fox/python-bloomfilter
+
+Needed for #257397
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257665
+base-commit: fe814c51140c2e1cf8d7bbeced3a1922d8c2d6c1
