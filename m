@@ -1,19 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add python-modules/re-wx 0.0.10
-Date: Fri, 08 Sep 2023 22:32:55 +0000
-Message-ID: <206829.r1567801750@nixpkgs.nixlore.dev>
-In-Reply-To: <206829@nixpkgs.nixlore.dev>
-References: <206829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Prometheus ipsec exporter
+Date: Wed, 27 Sep 2023 15:41:02 +0000
+Message-ID: <206694.rc1338810103@nixpkgs.nixlore.dev>
+In-Reply-To: <206694.patch.fd8ab451c017@nixpkgs.nixlore.dev>
+References: <206694@nixpkgs.nixlore.dev> <206694.patch.fd8ab451c017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206829#pullrequestreview-1567801750
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206694#discussion_r1338810103
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/ipsec.nix b/nixos/modules/services/monitoring/prometheus/exporters/ipsec.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  cfg = config.services.prometheus.exporters.ipsec;
+> +in
+> +{
+> +  port = 9536;
+> +  serviceOpts = {
+> +    serviceConfig = {
+> +      DynamicUser = false;
+> +      User = "root"; # root user is required to access the ipsec control socket
 
-I get the following error when building on `master` with `nixpkgs-review`: 
-
-    py.test: command not found
+are you sure this can't be done with a capability? even if it's `CAP_NET_ADMIN`?
