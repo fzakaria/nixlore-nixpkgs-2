@@ -1,36 +1,38 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python3Packages.dataclasses-serialization: fix pythonImportsCheckPhase
-Date: Wed, 27 Sep 2023 00:04:38 +0000
-Message-ID: <257527.patch.f224ad982c17@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.dingz: fix pythonImportsCheckPhase
+Date: Wed, 27 Sep 2023 00:04:39 +0000
+Message-ID: <257527.patch.a5045422ab26@nixpkgs.nixlore.dev>
 In-Reply-To: <257527@nixpkgs.nixlore.dev>
 References: <257527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257527/commits/f224ad982c1711f613ccc0a28bb4021f04e379ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257527/commits/a5045422ab269acff8dfbbfd11385a0019b4441d
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dataclasses-serialization/default.nix      | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/dingz/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/dataclasses-serialization/default.nix b/pkgs/development/python-modules/dataclasses-serialization/default.nix
-index a52135ddaf6f..a16575ad2e8f 100644
---- a/pkgs/development/python-modules/dataclasses-serialization/default.nix
-+++ b/pkgs/development/python-modules/dataclasses-serialization/default.nix
-@@ -52,10 +52,12 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/dingz/default.nix b/pkgs/development/python-modules/dingz/default.nix
+index 6ad22e7f4ced..2cc159157536 100644
+--- a/pkgs/development/python-modules/dingz/default.nix
++++ b/pkgs/development/python-modules/dingz/default.nix
+@@ -3,6 +3,7 @@
+ , async-timeout
+ , buildPythonPackage
+ , click
++, setuptools
+ , fetchFromGitHub
+ , pythonOlder
+ }:
+@@ -25,6 +26,7 @@ buildPythonPackage rec {
+     aiohttp
+     async-timeout
+     click
++    setuptools # needed for 'pkg_resources'
    ];
  
-   pythonImportsCheck = [
--    "dataclasses_serialization.bson"
-     "dataclasses_serialization.json"
-     "dataclasses_serialization.serializer_base"
-   ];
-+  pythonImportsExtrasCheck = [
-+    "dataclasses_serialization.bson"
-+  ];
- 
-   meta = {
-     description = "Serialize/deserialize Python dataclasses to various other data formats";
+   # Project has no tests
