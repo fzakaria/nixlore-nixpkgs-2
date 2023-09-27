@@ -1,25 +1,31 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-hookshot: 4.4.1 -> 4.5.1
-Date: Wed, 27 Sep 2023 05:55:26 +0000
-Message-ID: <257423.c1736747652@nixpkgs.nixlore.dev>
-In-Reply-To: <257423@nixpkgs.nixlore.dev>
-References: <257423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsboat: 2.32 -> 2.33
+Date: Wed, 27 Sep 2023 06:01:28 +0000
+Message-ID: <257255.rc1338080875@nixpkgs.nixlore.dev>
+In-Reply-To: <257255.rc1336850811@nixpkgs.nixlore.dev>
+References: <257255@nixpkgs.nixlore.dev> <257255.rc1336850811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257423#issuecomment-1736747652
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257255#discussion_r1338080875
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/applications/networking/feedreaders/newsboat/default.nix b/pkgs/applications/networking/feedreaders/newsboat/default.nix
+> @@ -59,12 +59,12 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>      description = "A fork of Newsbeuter, an RSS/Atom feed reader for the text console";
+> -    maintainers = with maintainers; [ dotlambda nicknovitski ];
+> -    license     = licenses.mit;
+> -    platforms   = platforms.unix;
+> +    maintainers = with lib.maintainers; [ dotlambda nicknovitski ];
+> +    license     = lib.licenses.mit;
+> +    platforms   = lib.platforms.unix;
+>    };
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-257423-to-release-23.05 origin/release-23.05
-cd .worktree/backport-257423-to-release-23.05
-git checkout -b backport-257423-to-release-23.05
-ancref=$(git merge-base d76e8633bfe92a60e59aa1b4074c65f0bee436a9 3ba4996d21857d883046553549f13bdc34022ee7)
-git cherry-pick -x $ancref..3ba4996d21857d883046553549f13bdc34022ee7
-```
+> Happy to be pointed to resources for best practices in regards to "improving" packages to comply with them in future PRs.
+
+From what I know we don't really have formal guide lines for the most part except for [nixpkgs-manual](https://nixos.org/manual/nixpkgs/unstable/) and https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md which I guess you both already know. The other things I know is basically some more experienced contributor told me at some point or I asked in the nixpkgs dev matrix channel and we came to some conclusion after discussing the topic.
+
+Other then that I think it's fine to do it like this here but I would also be fine with having it for the entire meta scope.
