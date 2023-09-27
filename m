@@ -1,38 +1,63 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.bimmer-connected: 0.14.0 -> 0.14.1
-Date: Wed, 27 Sep 2023 18:41:38 +0000
-Message-ID: <257697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.bimmer-connected: 0.14.0 -> 0.14.1
+Date: Wed, 27 Sep 2023 18:41:39 +0000
+Message-ID: <257697.patch.ef891ea7aaf5@nixpkgs.nixlore.dev>
+In-Reply-To: <257697@nixpkgs.nixlore.dev>
+References: <257697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257697/commits/ef891ea7aaf515f217b0c32fdcf78f6281a9aebc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/bimmerconnected/bimmer_connected/releases/tag/0.14.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257697
-base-commit: fa810ed10a71e6a41f343ae352ac30ed6cc92efa
+ .../python-modules/bimmer-connected/default.nix           | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bimmer-connected/default.nix b/pkgs/development/python-modules/bimmer-connected/default.nix
+index 57eb2dc26845..40f7ad7cf8ab 100644
+--- a/pkgs/development/python-modules/bimmer-connected/default.nix
++++ b/pkgs/development/python-modules/bimmer-connected/default.nix
+@@ -1,10 +1,10 @@
+ { lib
+-, aiofile
+ , buildPythonPackage
+ , pythonOlder
+ , fetchFromGitHub
+ , pbr
+ , httpx
++, pillow
+ , pycryptodome
+ , pyjwt
+ , pytest-asyncio
+@@ -17,7 +17,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "bimmer-connected";
+-  version = "0.14.0";
++  version = "0.14.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "bimmerconnected";
+     repo = "bimmer_connected";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-cx22otbBCSFRTfr+wY1+k5kyX6h9mTQfRBfPw3rplzY=";
++    hash = "sha256-Fo30qDBqVxVuD/Ow0jsvN20Hx7Zhvie47CE+1ys1ewU=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -36,8 +36,8 @@ buildPythonPackage rec {
+   PBR_VERSION = version;
+ 
+   propagatedBuildInputs = [
+-    aiofile
+     httpx
++    pillow
+     pycryptodome
+     pyjwt
+   ];
