@@ -1,15 +1,32 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makemkv 1.17.4 -> 1.17.5
-Date: Wed, 27 Sep 2023 23:11:44 +0000
-Message-ID: <257667.merged.1695856304@nixpkgs.nixlore.dev>
-In-Reply-To: <257667@nixpkgs.nixlore.dev>
-References: <257667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.pytest-postgresql: init at 5.0.0
+Date: Wed, 27 Sep 2023 23:11:45 +0000
+Message-ID: <257714.rc1339322175@nixpkgs.nixlore.dev>
+In-Reply-To: <257714.patch.46dfdf0c8370@nixpkgs.nixlore.dev>
+References: <257714@nixpkgs.nixlore.dev> <257714.patch.46dfdf0c8370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257667
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257714#discussion_r1339322175
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdca9c5b0c7286b3298c323202a14e77862ea1a1.
+> diff --git a/pkgs/development/python-modules/pytest-postgresql/default.nix b/pkgs/development/python-modules/pytest-postgresql/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    port-for
+> +    psycopg
+> +    pytest
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    postgresql
+> +    pytestCheckHook
+
+This may help
+
+```suggestion
+    pytestCheckHook
+    postgresqlTestHook
+```
