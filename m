@@ -1,15 +1,19 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] zola: add patch for CVE-2023-40274
-Date: Wed, 27 Sep 2023 07:25:02 +0000
-Message-ID: <257450.merged.1695799502@nixpkgs.nixlore.dev>
-In-Reply-To: <257450@nixpkgs.nixlore.dev>
-References: <257450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libetpan: add `dev` output
+Date: Wed, 27 Sep 2023 07:49:01 +0000
+Message-ID: <257321.r1645825644@nixpkgs.nixlore.dev>
+In-Reply-To: <257321@nixpkgs.nixlore.dev>
+References: <257321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257450
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257321#pullrequestreview-1645825644
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as c4351e05c59c01bfde06ba261915100ac40173fc.
+Approved.
+
+Thanks. I have build libetpan successfully with your changes.
+
+Reviewed-by: oxzi <oxzi@users.noreply.github.com>
