@@ -1,65 +1,42 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubo-migrator: add migration from 14 to 15
-Date: Wed, 27 Sep 2023 08:40:12 +0000
-Message-ID: <257599.patch.888e3d7d5a05@nixpkgs.nixlore.dev>
-In-Reply-To: <257599@nixpkgs.nixlore.dev>
-References: <257599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.netio: 1.0.10 -> 1.0.13
+Date: Wed, 27 Sep 2023 08:40:32 +0000
+Message-ID: <257600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257599/commits/888e3d7d5a0556ff0929802214a5d1f5e3b85839
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257600
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ipfs/fs-repo-migrations/releases/tag/fs-repo-14-to-15%2Fv1.0.1
+Diff: https://github.com/netioproducts/PyNetio/compare/refs/tags/v1.0.10...v1.0.13
 
-This will be used to upgrade the Kubo repo when updating to Kubo 0.23.
+Changelog: https://github.com/netioproducts/PyNetio/blob/v1.0.13/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../networking/kubo-migrator/all-migrations.nix             | 4 +++-
- pkgs/applications/networking/kubo-migrator/unwrapped.nix    | 6 +++---
- 2 files changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/kubo-migrator/all-migrations.nix b/pkgs/applications/networking/kubo-migrator/all-migrations.nix
-index 8cdeb3efb8ea..54ae2551caa3 100644
---- a/pkgs/applications/networking/kubo-migrator/all-migrations.nix
-+++ b/pkgs/applications/networking/kubo-migrator/all-migrations.nix
-@@ -36,8 +36,9 @@ let
-   };
- 
-   # Concatenation of the latest repo version and the version of that migration
--  version = "14.1.0.0";
-+  version = "15.1.0.1";
- 
-+  fs-repo-14-to-15 = fs-repo-common "fs-repo-14-to-15" "1.0.1";
-   fs-repo-13-to-14 = fs-repo-common "fs-repo-13-to-14" "1.0.0";
-   fs-repo-12-to-13 = fs-repo-common "fs-repo-12-to-13" "1.0.0";
-   fs-repo-11-to-12 = fs-repo-common "fs-repo-11-to-12" "1.0.2";
-@@ -54,6 +55,7 @@ let
-   fs-repo-0-to-1   = fs-repo-common "fs-repo-0-to-1"   "1.0.1";
- 
-   all-migrations = [
-+    fs-repo-14-to-15
-     fs-repo-13-to-14
-     fs-repo-12-to-13
-     fs-repo-11-to-12
-diff --git a/pkgs/applications/networking/kubo-migrator/unwrapped.nix b/pkgs/applications/networking/kubo-migrator/unwrapped.nix
-index d5dc1421a58a..1e63c5852ca3 100644
---- a/pkgs/applications/networking/kubo-migrator/unwrapped.nix
-+++ b/pkgs/applications/networking/kubo-migrator/unwrapped.nix
-@@ -11,12 +11,12 @@ buildGoModule rec {
-     owner = "ipfs";
-     repo = "fs-repo-migrations";
-     # Use the latest git tag here, since v2.0.2 does not
--    # contain the latest migration fs-repo-13-to-14/v1.0.0
-+    # contain the latest migration fs-repo-14-to-15/v1.0.1
-     # The fs-repo-migrations code itself is the same between
-     # the two versions but the migration code, which is built
-     # into separate binaries, is not.
--    rev = "fs-repo-13-to-14/v1.0.0";
--    hash = "sha256-y0IYSKKZlFbPrTUC6XqYKhS3a79rieNGBL58teWMlC4=";
-+    rev = "fs-repo-14-to-15/v1.0.1";
-+    hash = "sha256-oIGDZr0cv+TIl5glHr3U+eIqAlPAOWyFzgfQGGM+xNM=";
-   };
- 
-   sourceRoot = "${src.name}/fs-repo-migrations";
+GitHub: https://github.com/NixOS/nixpkgs/pull/257600
+base-commit: 42c4d51f912245d3c4c3efde02ee4ec5fb17babf
