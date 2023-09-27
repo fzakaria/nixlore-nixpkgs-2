@@ -1,12 +1,12 @@
 From: "DerGuteMoritz" <DerGuteMoritz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] babashka: use upstream version of Clojure tools
-Date: Wed, 27 Sep 2023 08:37:38 +0000
-Message-ID: <257473.rc1338262988@nixpkgs.nixlore.dev>
-In-Reply-To: <257473.rc1337544719@nixpkgs.nixlore.dev>
-References: <257473@nixpkgs.nixlore.dev> <257473.rc1337544719@nixpkgs.nixlore.dev>
+Date: Wed, 27 Sep 2023 08:38:22 +0000
+Message-ID: <257473.rc1338264176@nixpkgs.nixlore.dev>
+In-Reply-To: <257473.rc1337639679@nixpkgs.nixlore.dev>
+References: <257473@nixpkgs.nixlore.dev> <257473.rc1337639679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257473#discussion_r1338262988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257473#discussion_r1338264176
 X-GitHub-Login: DerGuteMoritz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  clojureToolsVersion = lib.removeSuffix "\n" (builtins.readFile "${src}/deps.clj/resources/DEPS_CLJ_RELEASED_VERSION");
 
-Interesting! What in particular about this expression is causing this and where could I read up on IFD?
+Ah, didn't occur to me to check the inside jar :bulb: Much nicer, thanks!
