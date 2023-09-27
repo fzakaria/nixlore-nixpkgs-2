@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jbig2dec: 0.19 -> 0.20
-Date: Wed, 27 Sep 2023 18:42:03 +0000
-Message-ID: <257698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jbig2dec: 0.19 -> 0.20
+Date: Wed, 27 Sep 2023 18:42:04 +0000
+Message-ID: <257698.patch.c99006196213@nixpkgs.nixlore.dev>
+In-Reply-To: <257698@nixpkgs.nixlore.dev>
+References: <257698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257698/commits/c99006196213485409bce27b211094cd77491add
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,40 @@ Content-Transfer-Encoding: 8bit
 Switched to github releases from jbig2dec project.
 
 Changes: https://github.com/ArtifexSoftware/jbig2dec/releases/tag/0.20
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257698
-base-commit: 44bc7f3905cb0e3bfb2f8b7348a51a3e2fd75b88
+ pkgs/development/libraries/jbig2dec/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/jbig2dec/default.nix b/pkgs/development/libraries/jbig2dec/default.nix
+index a00399497e22..f89152820698 100644
+--- a/pkgs/development/libraries/jbig2dec/default.nix
++++ b/pkgs/development/libraries/jbig2dec/default.nix
+@@ -1,19 +1,23 @@
+-{ lib, stdenv, fetchurl, python3, autoreconfHook }:
++{ lib, stdenv, fetchurl, python3, autoconf, automake, libtool }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "jbig2dec";
+-  version = "0.19";
++  version = "0.20";
+ 
+   src = fetchurl {
+-    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs9533/${pname}-${version}.tar.gz";
+-    sha256 = "0dwa24kjqyg9hmm40fh048sdxfpnasz43l2rm8wlkw1qbdlpd517";
++    url = "https://github.com/ArtifexSoftware/jbig2dec/archive/${version}/jbig2dec-${version}.tar.gz";
++    hash = "sha256-qXBTaaZjOrpTJpNFDsgCxWI5fhuCRmLegJ7ekvZ6/yE=";
+   };
+ 
+   postPatch = ''
+     patchShebangs test_jbig2dec.py
+   '';
+ 
+-  nativeBuildInputs = [ autoreconfHook ];
++  preConfigure = ''
++    ./autogen.sh
++  '';
++
++  nativeBuildInputs = [ autoconf automake libtool ];
+ 
+   nativeCheckInputs = [ python3 ];
+   doCheck = true;
