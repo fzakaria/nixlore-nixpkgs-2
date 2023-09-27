@@ -1,45 +1,148 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "Adrian Pistol" <vifino@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syslogng: 3.38.1 -> 4.4.0
-Date: Wed, 27 Sep 2023 18:39:54 +0000
-Message-ID: <257696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syslogng: 3.38.1 -> 4.4.0
+Date: Wed, 27 Sep 2023 18:39:55 +0000
+Message-ID: <257696.patch.0f05d404c248@nixpkgs.nixlore.dev>
+In-Reply-To: <257696@nixpkgs.nixlore.dev>
+References: <257696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257696/commits/0f05d404c248fe549ab8589a3df56ee4b45a59b3
 X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Major bump for sure. It took a lot of effort, but I managed to update syslog-ng once again.
-
-The Python dependency might be trouble when cross-compiling, not sure if I did it right.
-
-I also took over maintainership.
-
-Fixes #222265.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257696
-base-commit: bdce311b57ec1c78d43c423506f34e37c989e98b
+ pkgs/tools/system/syslog-ng/default.nix | 88 +++++++++++++++++++++----
+ 1 file changed, 74 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/tools/system/syslog-ng/default.nix b/pkgs/tools/system/syslog-ng/default.nix
+index b19cbde0aa5f..3c387cf28708 100644
+--- a/pkgs/tools/system/syslog-ng/default.nix
++++ b/pkgs/tools/system/syslog-ng/default.nix
+@@ -1,20 +1,74 @@
+-{ lib, stdenv, fetchurl, openssl, libcap, curl, which
+-, eventlog, pkg-config, glib, python3, systemd, perl
+-, riemann_c_client, protobufc, pcre, libnet
+-, json_c, libuuid, libivykis, mongoc, rabbitmq-c
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoconf-archive
++, autoreconfHook
++, bison
++, flex
++, openssl
++, libcap
++, curl
++, which
++, eventlog
++, pkg-config
++, glib
++, hiredis
++, systemd
++, perl
++, python3
++, riemann_c_client
++, protobufc
++, pcre
++, paho-mqtt-c
++, libnet
++, json_c
++, libuuid
++, libivykis
++, libxslt
++, docbook_xsl
++, pcre2
++, mongoc
++, rabbitmq-c
+ , libesmtp
++, rdkafka
+ }:
+-
++let
++  python-deps = ps: with ps; [
++    pip
++    boto3
++    botocore
++    cachetools
++    certifi
++    charset-normalizer
++    google-auth
++    idna
++    kubernetes
++    oauthlib
++    pyasn1
++    pyasn1-modules
++    python-dateutil
++    pyyaml
++    requests
++    requests-oauthlib
++    rsa
++    six
++    urllib3
++    websocket-client
++    ply
++  ];
++  myPy3 = (python3.withPackages python-deps);
++in
+ stdenv.mkDerivation rec {
+   pname = "syslog-ng";
+-  version = "3.38.1";
++  version = "4.4.0";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/${pname}/${pname}/releases/download/${pname}-${version}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-VJH2htC4KbabLg/A1mpi9RmRqvruAFR1v6OPqzmUQfc=";
++  src = fetchFromGitHub {
++    owner = "syslog-ng";
++    repo = "syslog-ng";
++    rev = "syslog-ng-${version}";
++    hash = "sha256-NXwd4dyPfnHO3yjl3GPAMQYqenfpp7xFOil2G1e66w4=";
+   };
+-
+-  nativeBuildInputs = [ pkg-config which ];
++  nativeBuildInputs = [ autoreconfHook autoconf-archive pkg-config which bison flex libxslt perl myPy3 ];
+ 
+   buildInputs = [
+     libcap
+@@ -22,8 +76,7 @@ stdenv.mkDerivation rec {
+     openssl
+     eventlog
+     glib
+-    perl
+-    python3
++    myPy3
+     systemd
+     riemann_c_client
+     protobufc
+@@ -35,13 +88,20 @@ stdenv.mkDerivation rec {
+     mongoc
+     rabbitmq-c
+     libesmtp
++    pcre2
++    paho-mqtt-c
++    hiredis
++    rdkafka
+   ];
+ 
+   configureFlags = [
+     "--enable-manpages"
++    "--with-docbook=${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl"
+     "--enable-dynamic-linking"
+     "--enable-systemd"
+     "--enable-smtp"
++    "--with-python-packages=system"
++    "--with-hiredis=system"
+     "--with-ivykis=system"
+     "--with-librabbitmq-client=system"
+     "--with-mongoc=system"
+@@ -59,7 +119,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.syslog-ng.com";
+     description = "Next-generation syslogd with advanced networking and filtering capabilities";
+     license = with licenses; [ gpl2Plus lgpl21Plus ];
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ vifino ];
+     platforms = platforms.linux;
+   };
+ }
