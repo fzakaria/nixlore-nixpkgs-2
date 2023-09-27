@@ -1,40 +1,35 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] mkosi: 15.2-pre -> 17.1 & fixes & optional boot with qemu
-Date: Wed, 27 Sep 2023 16:36:50 +0000
-Message-ID: <257671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] mkosi: fix ukify path
+Date: Wed, 27 Sep 2023 16:36:51 +0000
+Message-ID: <257671.patch.49942168e2b0@nixpkgs.nixlore.dev>
+In-Reply-To: <257671@nixpkgs.nixlore.dev>
+References: <257671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257671/commits/49942168e2b0f9734dd96ce7f1524cfb338f8ebd
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+could also be passed by --tools-tree
 
-Updating mkosi to latest release, fixing some bugs, and adding a `mkosi-full` package that includes qemu to also boot the images with mkosi.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Malte Poll <mp@edgeless.systems>
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257671
-base-commit: 4d4ead7e6be5572bef18be489e2bbe5ebe7dbfbc
+ pkgs/tools/virtualization/mkosi/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/virtualization/mkosi/default.nix b/pkgs/tools/virtualization/mkosi/default.nix
+index 8fc5376e4c2c..69c9462c63d4 100644
+--- a/pkgs/tools/virtualization/mkosi/default.nix
++++ b/pkgs/tools/virtualization/mkosi/default.nix
+@@ -39,6 +39,8 @@ buildPythonApplication rec {
+   patchPhase = lib.optionalString stdenv.isLinux ''
+     substituteInPlace mkosi/run.py --replace \
+       'ctypes.util.find_library("c")' "'${stdenv.cc.libc}/lib/libc.so.6'"
++    substituteInPlace mkosi/__init__.py --replace \
++      '/usr/lib/systemd/ukify' "${systemdForMkosi}/lib/systemd/ukify"
+   '';
+ 
+   nativeBuildInputs = [
