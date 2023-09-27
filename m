@@ -1,30 +1,42 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "archer-65" <archer-65@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-wallpaperengine: init at unstable-2023-09-23
-Date: Wed, 27 Sep 2023 11:48:17 +0000
-Message-ID: <257626.rc1338482712@nixpkgs.nixlore.dev>
-In-Reply-To: <257626.patch.12c0339d9cc4@nixpkgs.nixlore.dev>
-References: <257626@nixpkgs.nixlore.dev> <257626.patch.12c0339d9cc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lieer: 1.4 -> 1.5
+Date: Wed, 27 Sep 2023 11:49:10 +0000
+Message-ID: <257640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257626#discussion_r1338482712
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257640
+X-GitHub-Login: archer-65
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/linux-wallpaperengine/package.nix b/pkgs/by-name/li/linux-wallpaperengine/package.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +    rev = "21c38d9fd1d3d89376c870cec5c5e5dc7086bc3c";
-> +    hash = "sha256-bZlMHlNKSydh9eGm5cFSEtv/RV9sA5ABs99uurblBZY=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    pkg-config
-> +  ];
+## Description of changes
 
-```suggestion
-  ];
+Release update to 1.5.
 
-```
+Migration from deprecated `oauth2client` to `google_auth_oauthlib` (https://github.com/gauteh/lieer/commit/2ccc4b45341c7f1d17e33a0e384411db65a3b651)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257640
+base-commit: 2a70c1590015b07606426fcde4c9ad398a0015c1
