@@ -1,25 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimUtils: buildVimPluginFrom2Nix renamed to buildVimPlugin
-Date: Wed, 27 Sep 2023 16:27:35 +0000
-Message-ID: <257487.rc1338883469@nixpkgs.nixlore.dev>
-In-Reply-To: <257487.rc1338777847@nixpkgs.nixlore.dev>
-References: <257487@nixpkgs.nixlore.dev> <257487.rc1338777847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goat: init at unstable-2022-08-15
+Date: Wed, 27 Sep 2023 16:28:25 +0000
+Message-ID: <257103.rc1338885044@nixpkgs.nixlore.dev>
+In-Reply-To: <257103.patch.77a84ae4dd02@nixpkgs.nixlore.dev>
+References: <257103@nixpkgs.nixlore.dev> <257103.patch.77a84ae4dd02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257487#discussion_r1338883469
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257103#discussion_r1338885044
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
-> @@ -16,8 +16,8 @@ rec {
->      , namePrefix ? "vimplugin-"
->      , src
->      , unpackPhase ? ""
-> -    , configurePhase ? ""
-> -    , buildPhase ? ""
-> +    , configurePhase ? ":"
-> +    , buildPhase ? ":"
+> diff --git a/pkgs/by-name/go/goat/package.nix b/pkgs/by-name/go/goat/package.nix
+> @@ -0,0 +1,26 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, buildGoModule
 
-also I've updated the changelog to notify of the breaking change
+Switch the order of these
+It goes lib, stdenv/your builder then fetchers, then everything else ASCII sorted
