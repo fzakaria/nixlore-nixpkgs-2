@@ -1,30 +1,40 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xorg.libxcvt.meta.homepage: init
-Date: Wed, 27 Sep 2023 19:07:18 +0000
-Message-ID: <257705.patch.9875f8661b95@nixpkgs.nixlore.dev>
-In-Reply-To: <257705@nixpkgs.nixlore.dev>
-References: <257705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgsStatic.valgrind: mark unsupported
+Date: Wed, 27 Sep 2023 19:07:35 +0000
+Message-ID: <257706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257705/commits/9875f8661b95b0f42bad7d8d2622d77142dd1a06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257706
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/x11/xorg/overrides.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Description of changes
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 036280f41c3a..16bcc3d0db05 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -137,6 +137,7 @@ self: super:
- 
-   libxcvt = super.libxcvt.overrideAttrs ({ meta ? {}, ... }: {
-     meta = meta // {
-+      homepage = "https://gitlab.freedesktop.org/xorg/lib/libxcvt";
-       mainProgram = "cvt";
-       badPlatforms = meta.badPlatforms or [] ++ [
-         lib.systems.inspect.platformPatterns.isStatic
+This being marked broken predated it being possible to mark packages as being unsupported when built statically.  It's more accurate to say that static valgrind is unsupported than broken.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257706
+base-commit: bdce311b57ec1c78d43c423506f34e37c989e98b
