@@ -1,15 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "aktaboot" <aktaboot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tart: 1.6.0 -> 2.0.0
-Date: Wed, 27 Sep 2023 02:03:10 +0000
-Message-ID: <255157.c1736555615@nixpkgs.nixlore.dev>
-In-Reply-To: <255157@nixpkgs.nixlore.dev>
-References: <255157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] syncall: init at 1.5.1
+Date: Wed, 27 Sep 2023 07:15:36 +0000
+Message-ID: <255361.c1736835442@nixpkgs.nixlore.dev>
+In-Reply-To: <255361@nixpkgs.nixlore.dev>
+References: <255361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255157#issuecomment-1736555615
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255361#issuecomment-1736835442
+X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to target 2.0.0
+tested the tw_caldav_sync script and it successfully synced with my caldav server
