@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Prometheus ipsec exporter
-Date: Wed, 27 Sep 2023 15:45:04 +0000
-Message-ID: <206694.r1647032210@nixpkgs.nixlore.dev>
+Date: Wed, 27 Sep 2023 15:48:38 +0000
+Message-ID: <206694.closed.1695829718@nixpkgs.nixlore.dev>
 In-Reply-To: <206694@nixpkgs.nixlore.dev>
 References: <206694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206694#pullrequestreview-1647032210
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206694
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closed without merging.
