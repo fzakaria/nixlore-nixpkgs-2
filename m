@@ -1,42 +1,30 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python3Packages.linode-api: fix pythonImportsCheckPhase
-Date: Wed, 27 Sep 2023 00:05:16 +0000
-Message-ID: <257527.patch.47b9edfc9758@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python3Packages.mkdocs-macros: fix pythonImportsCheckPhase
+Date: Wed, 27 Sep 2023 00:05:17 +0000
+Message-ID: <257527.patch.ca6e20a7380f@nixpkgs.nixlore.dev>
 In-Reply-To: <257527@nixpkgs.nixlore.dev>
 References: <257527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257527/commits/47b9edfc9758b3ac1197af54f382e88a08577c2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257527/commits/ca6e20a7380f7a32024c4ad063aa26f19f9a33f4
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/linode-api/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/mkdocs-macros/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/linode-api/default.nix b/pkgs/development/python-modules/linode-api/default.nix
-index 906f5eb40a06..e06866eb83d9 100644
---- a/pkgs/development/python-modules/linode-api/default.nix
-+++ b/pkgs/development/python-modules/linode-api/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchFromGitHub
- , pythonOlder
-+, setuptools
- , requests
- , pytestCheckHook
- , mock
-@@ -20,7 +21,10 @@ buildPythonPackage rec {
-     sha256 = "0lqi15vks4fxbki1l7n1bfzygjy3w17d9wchjxvp22ijmas44yai";
+diff --git a/pkgs/development/python-modules/mkdocs-macros/default.nix b/pkgs/development/python-modules/mkdocs-macros/default.nix
+index e55d1b0801ae..c81906b9b817 100644
+--- a/pkgs/development/python-modules/mkdocs-macros/default.nix
++++ b/pkgs/development/python-modules/mkdocs-macros/default.nix
+@@ -23,6 +23,7 @@ buildPythonPackage rec {
    };
  
--  propagatedBuildInputs = [ requests ];
-+  propagatedBuildInputs = [
+   propagatedBuildInputs = [
 +    setuptools # needed for 'pkg_resources'
-+    requests
-+  ];
- 
-   nativeCheckInputs = [
-     mock
+     jinja2
+     termcolor
+     python-dateutil
