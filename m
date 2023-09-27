@@ -1,63 +1,51 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/26] minimal-bootstrap.tinycc-musl: add alloca to libtcc1
-Date: Wed, 27 Sep 2023 05:35:38 +0000
-Message-ID: <257559.patch.e25205899ad2@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/26] minimal-bootstrap.musl11: always flush stdio
+Date: Wed, 27 Sep 2023 05:35:39 +0000
+Message-ID: <257559.patch.7287781fc337@nixpkgs.nixlore.dev>
 In-Reply-To: <257559@nixpkgs.nixlore.dev>
 References: <257559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257559/commits/e25205899ad22430b622301ab5148ac3346e6fd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257559/commits/7287781fc337c5253e181dce38ebb1972ffa829b
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/minimal-bootstrap/tinycc/musl.nix   | 22 ++++++++++++-------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ .../os-specific/linux/minimal-bootstrap/musl/1.1.nix |  2 ++
+ .../linux/minimal-bootstrap/musl/always-flush.patch  | 12 ++++++++++++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/musl/always-flush.patch
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix
-index 6debf25c36b0..18eab4202f0d 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix
-@@ -42,12 +42,12 @@ let
-   ];
- 
-   meta = with lib; {
--      description = "Small, fast, and embeddable C compiler and interpreter";
--      homepage = "http://savannah.nongnu.org/projects/tinycc";
--      license = licenses.lgpl21Only;
--      maintainers = teams.minimal-bootstrap.members;
--      platforms = [ "i686-linux" ];
--    };
-+    description = "Small, fast, and embeddable C compiler and interpreter";
-+    homepage = "http://savannah.nongnu.org/projects/tinycc";
-+    license = licenses.lgpl21Only;
-+    maintainers = teams.minimal-bootstrap.members;
-+    platforms = [ "i686-linux" ];
-+  };
- 
-   tinycc-musl = bash.runCommand "${pname}-${version}" {
-     inherit pname version meta;
-@@ -123,7 +123,8 @@ let
-     # libtcc1.a
-     rm -f libtcc1.a
-     ./tcc-musl -c -D HAVE_CONFIG_H=1 lib/libtcc1.c
--    ./tcc-musl -ar cr libtcc1.a libtcc1.o
-+    ./tcc-musl -c -D HAVE_CONFIG_H=1 lib/alloca86.S
-+    ./tcc-musl -ar cr libtcc1.a libtcc1.o alloca86.o
- 
-     # Install
-     install -D tcc-musl $out/bin/tcc
-@@ -151,5 +152,10 @@ in
- 
-   libs = bash.runCommand "${pname}-${version}-libs" {
-     inherit pname version meta;
--  } "install -D ${tinycc-musl}/lib/libtcc1.a $out/lib/libtcc1.a";
-+  } ''
-+    mkdir $out
-+    cp -r ${musl}/* $out
-+    chmod +w $out/lib/libtcc1.a
-+    cp ${tinycc-musl}/lib/libtcc1.a $out/lib/libtcc1.a
-+  '';
- }
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/1.1.nix b/pkgs/os-specific/linux/minimal-bootstrap/musl/1.1.nix
+index eceb9b72aeb6..704ee42edeb1 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/musl/1.1.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/musl/1.1.nix
+@@ -58,6 +58,8 @@ let
+     #   url = "${liveBootstrap}/patches/stdio_flush_on_exit.patch";
+     #   hash = "sha256-/z5ze3h3QTysay8nRvyvwPv3pmTcKptdkBIaMCoeLDg=";
+     # })
++    # HACK: always flush stdio immediately
++    ./always-flush.patch
+     (fetchurl {
+       url = "${liveBootstrap}/patches/va_list.patch";
+       hash = "sha256-UmcMIl+YCi3wIeVvjbsCyqFlkyYsM4ECNwTfXP+s7vg=";
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/always-flush.patch b/pkgs/os-specific/linux/minimal-bootstrap/musl/always-flush.patch
+new file mode 100644
+index 000000000000..cdeddf962d9d
+--- /dev/null
++++ b/pkgs/os-specific/linux/minimal-bootstrap/musl/always-flush.patch
+@@ -0,0 +1,12 @@
++diff --git src/env/__libc_start_main.c src/env/__libc_start_main.c
++index 8fbe526..9476c22 100644
++--- src/env/__libc_start_main.c
+++++ src/env/__libc_start_main.c
++@@ -91,6 +91,7 @@ static int libc_start_main_stage2(int (*main)(int,char **,char **), int argc, ch
++ 	__libc_start_init();
++ 
++ 	/* Pass control to the application */
+++	setbuf(stdout, NULL);
++ 	exit(main(argc, argv, envp));
++ 	return 0;
++ }
