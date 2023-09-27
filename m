@@ -1,25 +1,21 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "CRTified" <CRTified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: rom-properties
-Date: Wed, 27 Sep 2023 21:11:04 +0000
-Message-ID: <257725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshd: fix sshd.conf validity check
+Date: Wed, 27 Sep 2023 21:11:34 +0000
+Message-ID: <257721.r1647559938@nixpkgs.nixlore.dev>
+In-Reply-To: <257721@nixpkgs.nixlore.dev>
+References: <257721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257725
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257721#pullrequestreview-1647559938
+X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-This shell extension adds a few nice features to file browsers for managing video game ROM and disc images.
+Thanks for the quick fix – and thanks for modifying the test case, too!
 
-**Metadata**
+The reported error can be reproduced by using only the changes from the test case, and the `escapeShellArg` fixes it.
 
-* homepage URL: n/a
-* source URL: https://github.com/GerbilSoft/rom-properties
-* license: gpl2
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/257725
+Reviewed-by: CRTified <CRTified@users.noreply.github.com>
