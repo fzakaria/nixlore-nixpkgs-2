@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.readmdict: init at 0.1.1
-Date: Wed, 27 Sep 2023 22:54:02 +0000
-Message-ID: <257437.r1647669362@nixpkgs.nixlore.dev>
-In-Reply-To: <257437@nixpkgs.nixlore.dev>
-References: <257437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ultrastardx: 2021-04-03 -> 2023.6.0
+Date: Wed, 27 Sep 2023 22:54:09 +0000
+Message-ID: <257516.merged.1695855249@nixpkgs.nixlore.dev>
+In-Reply-To: <257516@nixpkgs.nixlore.dev>
+References: <257516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257437#pullrequestreview-1647669362
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257516
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 763ac639ef7561220bedeeadfd99379fd14abba4.
