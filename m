@@ -1,15 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yajl: 2.1.0 -> unstable-2022-04-20
-Date: Wed, 27 Sep 2023 10:09:00 +0000
-Message-ID: <257470.c1737102973@nixpkgs.nixlore.dev>
-In-Reply-To: <257470@nixpkgs.nixlore.dev>
-References: <257470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conserve: 23.5.0 -> 23.9.0
+Date: Wed, 27 Sep 2023 10:22:39 +0000
+Message-ID: <257467.merged.1695810159@nixpkgs.nixlore.dev>
+In-Reply-To: <257467@nixpkgs.nixlore.dev>
+References: <257467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257470#issuecomment-1737102973
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257467
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais inlined the patch
+Merged into master as cc27cd5fdf89fb57a99316ad4938a4014570d55f.
