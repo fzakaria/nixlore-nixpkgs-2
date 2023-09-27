@@ -1,43 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] python311Packages.dissect-thumbcache: 1.5 -> 1.6
-Date: Wed, 27 Sep 2023 09:18:10 +0000
-Message-ID: <257618.patch.e1e1df536575@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] python311Packages.dissect-esedb: 3.8 -> 3.9
+Date: Wed, 27 Sep 2023 09:18:11 +0000
+Message-ID: <257618.patch.416962d15349@nixpkgs.nixlore.dev>
 In-Reply-To: <257618@nixpkgs.nixlore.dev>
 References: <257618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257618/commits/e1e1df5365758a68f3c42c8d9205460385207ca1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257618/commits/416962d153498a974bac17d4f422802eaf62b79b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.thumbcache/compare/refs/tags/1.5...1.6
+Diff: https://github.com/fox-it/dissect.esedb/compare/refs/tags/3.8...3.9
 
-Changelog: https://github.com/fox-it/dissect.thumbcache/releases/tag/1.6
+Changelog: https://github.com/fox-it/dissect.esedb/releases/tag/3.9
 ---
- .../development/python-modules/dissect-thumbcache/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dissect-esedb/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-thumbcache/default.nix b/pkgs/development/python-modules/dissect-thumbcache/default.nix
-index 1e5ac9980963..a9224d0d4361 100644
---- a/pkgs/development/python-modules/dissect-thumbcache/default.nix
-+++ b/pkgs/development/python-modules/dissect-thumbcache/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/dissect-esedb/default.nix b/pkgs/development/python-modules/dissect-esedb/default.nix
+index bf2ef463247e..5ae671c06a7e 100644
+--- a/pkgs/development/python-modules/dissect-esedb/default.nix
++++ b/pkgs/development/python-modules/dissect-esedb/default.nix
+@@ -11,16 +11,16 @@
  
  buildPythonPackage rec {
-   pname = "dissect-thumbcache";
--  version = "1.5";
-+  version = "1.6";
+   pname = "dissect-esedb";
+-  version = "3.8";
++  version = "3.9";
    format = "pyproject";
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
      owner = "fox-it";
-     repo = "dissect.thumbcache";
+     repo = "dissect.esedb";
      rev = "refs/tags/${version}";
--    hash = "sha256-xWwmkvBKKVCISL5RKzPkdPGo/ganNydymp4FaE9Mr7w=";
-+    hash = "sha256-q35VL3BUZrxNBB5mHegqVObG76BYG4FAk/KIAvdm6B8=";
+-    hash = "sha256-OW0HqKQDg15fO/ETNv+cIupfsX53+qopMoZZ/3xcAUI=";
++    hash = "sha256-MdEKAArdbOG/FnTSksuJCt8o8161NY3vL0KGnUHJEdQ=";
    };
  
    SETUPTOOLS_SCM_PRETEND_VERSION = version;
