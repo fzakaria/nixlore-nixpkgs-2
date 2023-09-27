@@ -1,27 +1,24 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rosenpass: refactor, add module and test
-Date: Wed, 27 Sep 2023 22:46:03 +0000
-Message-ID: <254813.rc1339302925@nixpkgs.nixlore.dev>
-In-Reply-To: <254813.rc1337548680@nixpkgs.nixlore.dev>
-References: <254813@nixpkgs.nixlore.dev> <254813.rc1337548680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mastodon: generate and read yarn hash from dependencies dir
+Date: Wed, 27 Sep 2023 22:51:51 +0000
+Message-ID: <255009.rc1339306761@nixpkgs.nixlore.dev>
+In-Reply-To: <255009.patch.3ffce56f46a4@nixpkgs.nixlore.dev>
+References: <255009@nixpkgs.nixlore.dev> <255009.patch.3ffce56f46a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254813#discussion_r1339302925
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255009#discussion_r1339306761
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/rosenpass.nix b/nixos/modules/services/networking/rosenpass.nix
-> @@ -0,0 +1,220 @@
-> [...]
-> +                    type = str;
-> +                    description = "WireGuard public key corresponding to the remote Rosenpass peer.";
-> +                  };
-> +
-> +                  extra_params = mkOption {
-> +                    type = listOf str;
-> +                    default = [ ];
-> +                    description = "Extra WireGuard parameters to set. In NixOS, you would probably not want to set this and configure WireGuard via {option}`systemd.network.netdevs`.";
+> diff --git a/pkgs/servers/mastodon/update.sh b/pkgs/servers/mastodon/update.sh
+> @@ -77,7 +77,8 @@ trap cleanup EXIT
+>  
+>  echo "Fetching source code $REVISION"
+>  JSON=$(nix-prefetch-github "$OWNER" "$REPO" --rev "$REVISION" 2> $WORK_DIR/nix-prefetch-git.out)
+> -HASH=$(echo "$JSON" | jq -r .hash)
+> +HASH="$(echo "$JSON" | jq -r .sha256)"
+> +HASH="$(nix hash to-sri --type sha256 "$HASH")"
 
-No need - I forgot we had said `extra_params` was not useful in NixOS.
+This breaks the update script if you are on nixos-unstable. Going to revert it.
