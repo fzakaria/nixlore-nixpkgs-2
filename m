@@ -1,39 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] python311Packages.dissect-volume: disable failing tests
-Date: Wed, 27 Sep 2023 09:18:19 +0000
-Message-ID: <257618.patch.0168e735a91a@nixpkgs.nixlore.dev>
-In-Reply-To: <257618@nixpkgs.nixlore.dev>
-References: <257618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasm-tools: 1.0.42 -> 1.0.43
+Date: Wed, 27 Sep 2023 09:24:01 +0000
+Message-ID: <257619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257618/commits/0168e735a91a68b12cb64809e385cfa659575e2c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257619
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dissect-volume/default.nix          | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/dissect-volume/default.nix b/pkgs/development/python-modules/dissect-volume/default.nix
-index 8ee277f36f2e..3cf3282c0b5b 100644
---- a/pkgs/development/python-modules/dissect-volume/default.nix
-+++ b/pkgs/development/python-modules/dissect-volume/default.nix
-@@ -43,6 +43,16 @@ buildPythonPackage rec {
-     "dissect.volume"
-   ];
- 
-+  disabledTests = [
-+    # gzip.BadGzipFile: Not a gzipped file
-+    "test_ddf_read"
-+    "test_dm_thin"
-+    "test_lvm_mirro"
-+    "test_lvm_thin"
-+    "test_md_raid0_zones"
-+    "test_md_read"
-+  ];
-+
-   meta = with lib; {
-     description = "Dissect module implementing various utility functions for the other Dissect modules";
-     homepage = "https://github.com/fox-it/dissect.volume";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257619
+base-commit: f75f5fd66983cf51f6e5331b2bcc261af7af904b
