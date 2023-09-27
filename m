@@ -1,38 +1,23 @@
-From: "Andreas Wiese" <aw-nixos@meterriblecrew.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/usbguard: don't use path literal for pure evaluation
-Date: Wed, 27 Sep 2023 09:37:52 +0000
-Message-ID: <257621.patch.1e8b8e6d38be@nixpkgs.nixlore.dev>
-In-Reply-To: <257621@nixpkgs.nixlore.dev>
-References: <257621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyrisco: 0.5.7 -> 0.5.8
+Date: Wed, 27 Sep 2023 09:42:37 +0000
+Message-ID: <257595.c1737062198@nixpkgs.nixlore.dev>
+In-Reply-To: <257595@nixpkgs.nixlore.dev>
+References: <257595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257621/commits/1e8b8e6d38be9bc0ec887e71e4ee8b0f50a4ddcd
-X-GitHub-Login: herrwiese
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257595#issuecomment-1737062198
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR#256295 reintroduced ruleFile option, but set the default as a path
-literal, which was a "string path" previously.  This breaks evaluation
-for being impure:
+Result of `nixpkgs-review pr 257595` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  error: access to absolute path '/var/lib/usbguard/rules.conf' is forbidden in pure eval mode (use '--impure' to override)
----
- nixos/modules/services/security/usbguard.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  5 packages built:
 
-diff --git a/nixos/modules/services/security/usbguard.nix b/nixos/modules/services/security/usbguard.nix
-index 483bfe046df2..071e69975143 100644
---- a/nixos/modules/services/security/usbguard.nix
-+++ b/nixos/modules/services/security/usbguard.nix
-@@ -51,8 +51,8 @@ in
- 
-       ruleFile = mkOption {
-         type = types.nullOr types.path;
--        default = /var/lib/usbguard/rules.conf;
--        example = /run/secrets/usbguard-rules;
-+        default = "/var/lib/usbguard/rules.conf";
-+        example = "/run/secrets/usbguard-rules";
-         description = lib.mdDoc ''
-           This tells the USBGuard daemon which file to load as policy rule set.
- 
+- home-assistant-component-tests.risco
+- python310Packages.pyrisco
+- python310Packages.pyrisco.dist
+- python311Packages.pyrisco
+- python311Packages.pyrisco.dist
