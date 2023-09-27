@@ -1,17 +1,68 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/usbguard: don't use path literal for pure evaluation
-Date: Wed, 27 Sep 2023 11:51:58 +0000
-Message-ID: <257621.c1737242876@nixpkgs.nixlore.dev>
-In-Reply-To: <257621@nixpkgs.nixlore.dev>
-References: <257621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python311Packages.dissect: 3.8.1 -> 3.9
+Date: Wed, 27 Sep 2023 11:54:23 +0000
+Message-ID: <257618.c1737246172@nixpkgs.nixlore.dev>
+In-Reply-To: <257618@nixpkgs.nixlore.dev>
+References: <257618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257621#issuecomment-1737242876
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257618#issuecomment-1737246172
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@herrwiese can you elaborate a bit on how you tested it? because the pr didn't even make it to [unstable](https://nixpk.gs/pr-tracker.html?pr=256295) yet and having the module definition of the module locally and just importing it works fine with path literals. Are you using master or nixos-small as your build input? 
+Result of `nixpkgs-review pr 257618` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm fine with merging this PR anyways, just a bit confused that it works fine for me as a local module (that's also probably why I missed it)
+  50 packages built:
+
+- python310Packages.dissect-clfs
+- python310Packages.dissect-clfs.dist
+- python310Packages.dissect-cstruct
+- python310Packages.dissect-cstruct.dist
+- python311Packages.dissect-cim
+- python311Packages.dissect-cim.dist
+- python311Packages.dissect-clfs
+- python311Packages.dissect-clfs.dist
+- python311Packages.dissect-cstruct
+- python311Packages.dissect-cstruct.dist
+- python311Packages.dissect-esedb
+- python311Packages.dissect-esedb.dist
+- python311Packages.dissect-etl
+- python311Packages.dissect-etl.dist
+- python311Packages.dissect-eventlog
+- python311Packages.dissect-eventlog.dist
+- python311Packages.dissect-evidence
+- python311Packages.dissect-evidence.dist
+- python311Packages.dissect-executable
+- python311Packages.dissect-executable.dist
+- python311Packages.dissect-extfs
+- python311Packages.dissect-extfs.dist
+- python311Packages.dissect-fat
+- python311Packages.dissect-fat.dist
+- python311Packages.dissect-ffs
+- python311Packages.dissect-ffs.dist
+- python311Packages.dissect-hypervisor
+- python311Packages.dissect-hypervisor.dist
+- python311Packages.dissect-ntfs
+- python311Packages.dissect-ntfs.dist
+- python311Packages.dissect-ole
+- python311Packages.dissect-ole.dist
+- python311Packages.dissect-regf
+- python311Packages.dissect-regf.dist
+- python311Packages.dissect-shellitem
+- python311Packages.dissect-shellitem.dist
+- python311Packages.dissect-sql
+- python311Packages.dissect-sql.dist
+- python311Packages.dissect-squashfs
+- python311Packages.dissect-squashfs.dist
+- python311Packages.dissect-thumbcache
+- python311Packages.dissect-thumbcache.dist
+- python311Packages.dissect-util
+- python311Packages.dissect-util.dist
+- python311Packages.dissect-vmfs
+- python311Packages.dissect-vmfs.dist
+- python311Packages.dissect-volume
+- python311Packages.dissect-volume.dist
+- python311Packages.dissect-xfs
+- python311Packages.dissect-xfs.dist
