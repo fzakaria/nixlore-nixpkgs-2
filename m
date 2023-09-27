@@ -1,73 +1,107 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.netaddr: 0.8.0 -> 0.9.0
-Date: Wed, 27 Sep 2023 18:58:03 +0000
-Message-ID: <257703.patch.61c67abd6831@nixpkgs.nixlore.dev>
-In-Reply-To: <257703@nixpkgs.nixlore.dev>
-References: <257703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.azure-storage-queue: 12.7.1 -> 12.7.2
+Date: Wed, 27 Sep 2023 18:58:12 +0000
+Message-ID: <257695.c1737924110@nixpkgs.nixlore.dev>
+In-Reply-To: <257695@nixpkgs.nixlore.dev>
+References: <257695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257703/commits/61c67abd68317fececc980de6ee289fddc8d8151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257695#issuecomment-1737924110
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/netaddr/netaddr/blob/0.9.0/CHANGELOG
----
- .../python-modules/netaddr/default.nix        | 29 +++++++++++--------
- 1 file changed, 17 insertions(+), 12 deletions(-)
+Result of `nixpkgs-review pr 257695` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/netaddr/default.nix b/pkgs/development/python-modules/netaddr/default.nix
-index 2a9f4b78b5c8..c0226908ae55 100644
---- a/pkgs/development/python-modules/netaddr/default.nix
-+++ b/pkgs/development/python-modules/netaddr/default.nix
-@@ -1,32 +1,37 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, pythonOlder
--, glibcLocales
--, importlib-resources
- , pytestCheckHook
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "netaddr";
--  version = "0.8.0";
-+  version = "0.9.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0hx2npi0wnhwlcybilgwlddw6qffx1mb7a3sj4p9s7bvl33mgk6n";
-+    sha256 = "sha256-e0b6mxotcf1d6eSjeE7zOXAKU6CMgEDwi69fEZTaASg=";
-   };
- 
--  LC_ALL = "en_US.UTF-8";
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
--  propagatedBuildInputs = lib.optionals (pythonOlder "3.7") [ importlib-resources ];
--
--  nativeCheckInputs = [ glibcLocales pytestCheckHook ];
-+  pythonImportsCheck = [
-+    "netaddr"
-+  ];
- 
-   meta = with lib; {
--    homepage = "https://netaddr.readthedocs.io/en/latest/";
--    downloadPage = "https://github.com/netaddr/netaddr/releases";
--    changelog = "https://netaddr.readthedocs.io/en/latest/changes.html";
-     description = "A network address manipulation library for Python";
-+    homepage = "https://netaddr.readthedocs.io/";
-+    downloadPage = "https://github.com/netaddr/netaddr/releases";
-+    changelog = "https://github.com/netaddr/netaddr/blob/${version}/CHANGELOG";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-   };
- }
+  89 packages built:
+
+- baserow
+- baserow.dist
+- dvc (python310Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python310Packages.dvc.dist)
+- paperless-ngx
+- python310Packages.azure-storage-queue
+- python310Packages.azure-storage-queue.dist
+- python310Packages.celery
+- python310Packages.celery-redbeat
+- python310Packages.celery-redbeat.dist
+- python310Packages.celery-singleton
+- python310Packages.celery-singleton.dist
+- python310Packages.celery.dist
+- python310Packages.django-celery-beat
+- python310Packages.django-celery-beat.dist
+- python310Packages.django-celery-email
+- python310Packages.django-celery-email.dist
+- python310Packages.django-celery-results
+- python310Packages.django-celery-results.dist
+- python310Packages.django-google-analytics-app
+- python310Packages.django-google-analytics-app.dist
+- python310Packages.django-health-check
+- python310Packages.django-health-check.dist
+- python310Packages.django-raster
+- python310Packages.django-raster.dist
+- python310Packages.djmail
+- python310Packages.djmail.dist
+- python310Packages.dvc-task
+- python310Packages.dvc-task.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python310Packages.flower
+- python310Packages.flower.dist
+- python310Packages.kombu
+- python310Packages.kombu.dist
+- python311Packages.azure-storage-queue
+- python311Packages.azure-storage-queue.dist
+- python311Packages.celery
+- python311Packages.celery-redbeat
+- python311Packages.celery-redbeat.dist
+- python311Packages.celery-singleton
+- python311Packages.celery-singleton.dist
+- python311Packages.celery.dist
+- python311Packages.django-celery-beat
+- python311Packages.django-celery-beat.dist
+- python311Packages.django-celery-email
+- python311Packages.django-celery-email.dist
+- python311Packages.django-celery-results
+- python311Packages.django-celery-results.dist
+- python311Packages.django-google-analytics-app
+- python311Packages.django-google-analytics-app.dist
+- python311Packages.django-health-check
+- python311Packages.django-health-check.dist
+- python311Packages.django-raster
+- python311Packages.django-raster.dist
+- python311Packages.djmail
+- python311Packages.djmail.dist
+- python311Packages.dvc
+- python311Packages.dvc-task
+- python311Packages.dvc-task.dist
+- python311Packages.dvc.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- python311Packages.flower
+- python311Packages.flower.dist
+- python311Packages.kombu
+- python311Packages.kombu.dist
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist
