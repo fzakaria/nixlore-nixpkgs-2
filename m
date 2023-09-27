@@ -1,98 +1,103 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python311Packages.webrtc-noise-gain: init at 1.2.0
-Date: Wed, 27 Sep 2023 03:59:51 +0000
-Message-ID: <257555.patch.e75579e56670@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] wyoming-openwakeword: init at 1.5.1
+Date: Wed, 27 Sep 2023 03:59:52 +0000
+Message-ID: <257555.patch.2f8cdd29fe07@nixpkgs.nixlore.dev>
 In-Reply-To: <257555@nixpkgs.nixlore.dev>
 References: <257555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257555/commits/e75579e566709d3adaa52e72015fd9522dfc435a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257555/commits/2f8cdd29fe077b3d2676d4437a47f1c00e6b1b0d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tiny wrapper around webrtc-audio-processing for noise suppression/auto gain only.
-
-https://github.com/rhasspy/webrtc-noise-gain
+Wyoming server for the openWakeWord library.
 ---
- .../webrtc-noise-gain/default.nix             | 56 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/webrtc-noise-gain/default.nix
+ pkgs/tools/audio/wyoming/openwakeword.nix | 63 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/tools/audio/wyoming/openwakeword.nix
 
-diff --git a/pkgs/development/python-modules/webrtc-noise-gain/default.nix b/pkgs/development/python-modules/webrtc-noise-gain/default.nix
+diff --git a/pkgs/tools/audio/wyoming/openwakeword.nix b/pkgs/tools/audio/wyoming/openwakeword.nix
 new file mode 100644
-index 000000000000..52b1d1fde48a
+index 000000000000..d8450dac6983
 --- /dev/null
-+++ b/pkgs/development/python-modules/webrtc-noise-gain/default.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/tools/audio/wyoming/openwakeword.nix
+@@ -0,0 +1,63 @@
 +{ lib
-+, buildPythonPackage
++, python3
++, python3Packages
 +, fetchFromGitHub
-+, stdenv
-+
-+# build-system
-+, pybind11
-+, setuptools
-+
-+# native dependencies
-+, abseil-cpp
-+, darwin
-+
-+# tests
-+, pytestCheckHook
++, fetchpatch
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "webrtc-noise-gain";
-+  version = "1.2.2";
++python3.pkgs.buildPythonApplication {
++  pname = "wyoming-openwakeword";
++  version = "1.5.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "rhasspy";
-+    repo = "webrtc-noise-gain";
-+    rev = "v${version}";
-+    hash = "sha256-yHuCa2To9/9kD+tLG239I1aepuhcPUV4a4O1TQtBPlE=";
++    repo = "rhasspy3";
++    rev = "e16d7d374a64f671db48142c7b635b327660ebcf";
++    hash = "sha256-SbWsRmR1hfuU3yJbuu+r7M43ugHeNwLgu5S8MqkbCQA=";
 +  };
 +
-+  nativeBuildInputs = [
-+    pybind11
-+    setuptools
++  patches = [
++    (fetchpatch {
++      # import tflite entrypoint from tensorflow
++      url = "https://github.com/rhasspy/rhasspy3/commit/23b1bc9cf1e9aa78453feb11e27d5dafe26de068.patch";
++      hash = "sha256-fjLJ+VI4c8ABBWx1IjZ6nS8MGqdry4rgcThKiaAvz+Q=";
++    })
++    (fetchpatch {
++      # add commandline entrypoint
++      url = "https://github.com/rhasspy/rhasspy3/commit/7662b82cd85e16817a3c6f4153e855bf57436ac3.patch";
++      hash = "sha256-41CLkVDSAJJpZ5irwIf/Z4wHoCuKDrqFBAjKCx7ta50=";
++    })
 +  ];
 +
-+  buildInputs = [
-+    abseil-cpp
-+  ] ++ lib.optionals (stdenv.isDarwin) [
-+    darwin.apple_sdk.frameworks.CoreServices
++  postPatch = ''
++    cd programs/wake/openwakeword-lite/server
++  '';
++
++  nativeBuildInputs = with python3Packages; [
++    setuptools
++    wheel
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    tensorflow-bin
++    webrtc-noise-gain
++    wyoming
++  ];
++
++  passthru.optional-dependencies.webrtc = with python3Packages; [
++    webrtc-noise-gain
 +  ];
 +
 +  pythonImportsCheck = [
-+    "webrtc_noise_gain"
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
++    "wyoming_openwakeword"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Tiny wrapper around webrtc-audio-processing for noise suppression/auto gain only";
-+    homepage = "https://github.com/rhasspy/webrtc-noise-gain";
-+    changelog = "https://github.com/rhasspy/webrtc-noise-gain/blob/${src.rev}/CHANGELOG.md";
++    description = "An open source voice assistant toolkit for many human languages";
++    homepage = "https://github.com/rhasspy/rhasspy3/commit/fe44635132079db74d0c76c6b3553b842aa1e318";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ hexa ];
++    mainProgram = "wyoming-openwakeword";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fdf90d36ba3d..cf7d72b5347d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13929,6 +13929,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aa17ee1d6921..1b076b7126bf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37470,6 +37470,8 @@ with pkgs;
  
-   weboob = callPackage ../development/python-modules/weboob { };
+   wyoming-faster-whisper = callPackage ../tools/audio/wyoming/faster-whisper.nix { };
  
-+  webrtc-noise-gain = callPackage ../development/python-modules/webrtc-noise-gain { };
++  wyoming-openwakeword = callPackage ../tools/audio/wyoming/openwakeword.nix { };
 +
-   webrtcvad = callPackage ../development/python-modules/webrtcvad { };
+   wyoming-piper = callPackage ../tools/audio/wyoming/piper.nix { };
  
-   websocket-client = callPackage ../development/python-modules/websocket-client { };
+   ### GAMES
