@@ -1,51 +1,38 @@
-From: "Jakub Janczak" <jakub.janczak@scrive.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openjdk17: 17.0.8 -> 17.0.8.1 (darwin)
-Date: Wed, 27 Sep 2023 07:29:43 +0000
-Message-ID: <257570.patch.dddc4040511d@nixpkgs.nixlore.dev>
-In-Reply-To: <257570@nixpkgs.nixlore.dev>
-References: <257570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-make: 0.37.1 -> 0.37.2
+Date: Wed, 27 Sep 2023 07:29:47 +0000
+Message-ID: <257571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257570/commits/dddc4040511dc465f903b3617e96fd61f90cf5dc
-X-GitHub-Login: kubek2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257571
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/openjdk/darwin/17.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/openjdk/darwin/17.nix b/pkgs/development/compilers/openjdk/darwin/17.nix
-index 3034e164e640..49b23b440e23 100644
---- a/pkgs/development/compilers/openjdk/darwin/17.nix
-+++ b/pkgs/development/compilers/openjdk/darwin/17.nix
-@@ -11,20 +11,20 @@ let
-   dist = {
-     x86_64-darwin = {
-       arch = "x64";
--      zuluVersion = "17.44.15";
--      jdkVersion = "17.0.8";
-+      zuluVersion = "17.44.53";
-+      jdkVersion = "17.0.8.1";
-       hash =
--        if enableJavaFX then "sha256-gmDku/AkWzO+eDRitezM9wCtTYDrUMtXyMulxqi9tNI="
--        else "sha256-Ci18gBkAv/UUIQw9KlnfibcQMXwQRGx6K7L/NBB7b7Q=";
-+        if enableJavaFX then "sha256-9U0XYZRA+LZTQ7eHrT5SWhgcxv43ajC9n9Tj3qPPLWA="
-+        else "sha256-ZART6K/o/+D7Tc60U1+1DbnCg8ZGZe67C6aLGeZfSx8=";
-     };
- 
-     aarch64-darwin = {
-       arch = "aarch64";
--      zuluVersion = "17.44.15";
--      jdkVersion = "17.0.8";
-+      zuluVersion = "17.44.53";
-+      jdkVersion = "17.0.8.1";
-       hash =
--        if enableJavaFX then "sha256-mvyfqpnAoA05HJB9EBewW2MDuhQBOvp6svzyayV1irI="
--        else "sha256-8b81QY6DGXVOsTKM8QDzJnYjXV0ipCbYWaaz6oF2A6k=";
-+        if enableJavaFX then "sha256-udYW3nOADclWqVcVtS9dgjSY0w6xf2nsBpLzPmQCYlI="
-+        else "sha256-MUsEVo7Arps2ugPJy9Qq3J4SZfdGeJI7GSl9ZuuE3Mo=";
-     };
-   }."${stdenv.hostPlatform.system}";
- 
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257571
+base-commit: 4919a8cdcc09e51bff39c047cfda13c2ec7d64cd
