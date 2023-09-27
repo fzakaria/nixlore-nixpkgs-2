@@ -1,15 +1,18 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_smartmontools:_7.3_=E2=86=92_7.4?=
-Date: Wed, 27 Sep 2023 00:55:38 +0000
-Message-ID: <257346.merged.1695776138@nixpkgs.nixlore.dev>
-In-Reply-To: <257346@nixpkgs.nixlore.dev>
-References: <257346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.openai: 0.28.0 -> 0.28.1
+Date: Wed, 27 Sep 2023 00:55:48 +0000
+Message-ID: <257490.c1736498413@nixpkgs.nixlore.dev>
+In-Reply-To: <257490@nixpkgs.nixlore.dev>
+References: <257490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257346
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257490#issuecomment-1736498413
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ed3b1400ec1661de81f19fd33e25484d3529708.
+All build failures from `nixpkgs-review` are unrelated to this update:
+* On `*-darwin`, `checkov` fails due to existing build issue with `igraph`.
+* On `aarch64-darwin`, `openai-full` fails due to existing build issue with `python310Packages.pandas-stubs`.
+* On `aarch64-linux`, all build failures are due to existing build issue with `python310Packages.resampy`.
