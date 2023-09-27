@@ -1,31 +1,31 @@
-From: "Sander van der Burg" <svanderburg@gmail.com>
+From: "9p4" <9p4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dysnomia: switch to the supervisor of the python3Packages set
-Date: Wed, 27 Sep 2023 19:58:04 +0000
-Message-ID: <257711.patch.ea0ebfbde249@nixpkgs.nixlore.dev>
-In-Reply-To: <257711@nixpkgs.nixlore.dev>
-References: <257711@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_glib-networking_2.76.1_=E2=86=92_2.78.0?=
+Date: Wed, 27 Sep 2023 20:01:02 +0000
+Message-ID: <257712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257711/commits/ea0ebfbde2497595018f3e7ca7ca7b89154846ef
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257712
+X-GitHub-Login: 9p4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- Package name: glib-networking
+- Latest released version: 2.78.0
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eb3eb2ec97ea..dbb77444b239 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -39427,7 +39427,7 @@ with pkgs;
-   disnix = callPackage ../tools/package-management/disnix { };
- 
-   dysnomia = callPackage ../tools/package-management/disnix/dysnomia (config.disnix or {
--    inherit (python2Packages) supervisor;
-+    inherit (python3Packages) supervisor;
-   });
- 
-   dydisnix = callPackage ../tools/package-management/disnix/dydisnix { };
+- Current version on the unstable channel: 2.76.1
+- Current version on the stable/release channel: 2.76.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@jtojnar
+@NixOS/gnome
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/257712
