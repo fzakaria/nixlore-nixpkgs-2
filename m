@@ -1,85 +1,76 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.mirakuru: init at 2.5.1
-Date: Wed, 27 Sep 2023 20:26:19 +0000
-Message-ID: <257714.patch.f28d661e49a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.port-for: init at 0.7.1
+Date: Wed, 27 Sep 2023 20:26:20 +0000
+Message-ID: <257714.patch.2f169dab5d17@nixpkgs.nixlore.dev>
 In-Reply-To: <257714@nixpkgs.nixlore.dev>
 References: <257714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257714/commits/f28d661e49a004ee1a5c531b92f855d05b350640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257714/commits/2f169dab5d17eda79f5e7017519df1a13712d68c
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mirakuru/default.nix       | 46 +++++++++++++++++++
+ .../python-modules/port-for/default.nix       | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/mirakuru/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/port-for/default.nix
 
-diff --git a/pkgs/development/python-modules/mirakuru/default.nix b/pkgs/development/python-modules/mirakuru/default.nix
+diff --git a/pkgs/development/python-modules/port-for/default.nix b/pkgs/development/python-modules/port-for/default.nix
 new file mode 100644
-index 000000000000..4376c9387fcf
+index 000000000000..9efcd9acfaff
 --- /dev/null
-+++ b/pkgs/development/python-modules/mirakuru/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/port-for/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, pythonOlder
 +, pytestCheckHook
 +, setuptools
-+, psutil
-+, netcat
-+, ps
-+, python-daemon
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "mirakuru";
-+  version = "2.5.1";
++  pname = "port-for";
++  version = "0.7.1";
 +  format = "pyproject";
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "ClearcodeHQ";
-+    repo = "mirakuru";
++    owner = "kmike";
++    repo = "port-for";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-jBsSvIy2FaAYlDZLjJXl9hyCiK+nk/cM5j128f24dRc=";
++    hash = "sha256-/45TQ2crmTupRgL9hgZGw5IvFKywezSIHqHFbeAkMoo=";
 +  };
 +
 +  nativeBuildInputs = [ setuptools ];
 +
-+  propagatedBuildInputs = [ psutil ];
-+
 +  nativeCheckInputs = [
-+    netcat.nc
-+    ps
-+    python-daemon
 +    pytestCheckHook
 +  ];
-+  pythonImportsCheck = [ "mirakuru" ];
++  pythonImportsCheck = [ "port_for" ];
 +
 +  meta = with lib; {
-+    homepage = "https://pypi.org/project/mirakuru";
-+    description = "Process orchestration tool designed for functional and integration tests";
-+    changelog = "https://github.com/ClearcodeHQ/mirakuru/blob/v${version}/CHANGES.rst";
-+    license = licenses.lgpl3Plus;
++    homepage = "https://github.com/kmike/port-for";
++    description = "Command-line utility and library that helps with TCP port managment";
++    changelog = "https://github.com/kmike/port-for/blob/v${version}/CHANGES.rst";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ bcdarwin ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 958016ebbb13..9fda0fab80d7 100644
+index 9fda0fab80d7..39b61f812bae 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6732,6 +6732,8 @@ self: super: with self; {
+@@ -8602,6 +8602,8 @@ self: super: with self; {
  
-   mir_eval = callPackage ../development/python-modules/mir_eval { };
+   portend = callPackage ../development/python-modules/portend { };
  
-+  mirakuru = callPackage ../development/python-modules/mirakuru { };
++  port-for = callPackage ../development/python-modules/port-for { };
 +
-   misaka = callPackage ../development/python-modules/misaka { };
+   portpicker = callPackage ../development/python-modules/portpicker { };
  
-   misoc = callPackage ../development/python-modules/misoc { };
+   posix_ipc = callPackage ../development/python-modules/posix_ipc { };
