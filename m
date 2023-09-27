@@ -1,155 +1,40 @@
-From: "Armando Ramirez" <armando.m.ramirez@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] callCabal2nixWithOptions: add srcModifier argument
-Date: Wed, 27 Sep 2023 22:48:59 +0000
-Message-ID: <257730.patch.99a617bfe13e@nixpkgs.nixlore.dev>
-In-Reply-To: <257730@nixpkgs.nixlore.dev>
-References: <257730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mastodon: reduce the amount of files information is spread across
+Date: Wed, 27 Sep 2023 23:00:20 +0000
+Message-ID: <257731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257730/commits/99a617bfe13ea11a7880215c051a1c6444eed8a7
-X-GitHub-Login: ramirez7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257731
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #256769
+## Description of changes
 
-Repro + test of fix here: https://gitlab.com/ramirez7/bug-repros/-/merge_requests/1
+On my local checkout I was still on mastodon 4.1.9 and I updated the package to 4.2.0 with this.
 
-Adds a `srcModifier` argument to `callCabal2nixWithOptions` to allow
-customizing the source files used to generate the cabal file (e.g. to
-support `hpack`/`package.yaml`).
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- doc/languages-frameworks/haskell.section.md   | 72 +++++++++++++++++--
- .../haskell-modules/make-package-set.nix      | 14 ++--
- 2 files changed, 75 insertions(+), 11 deletions(-)
-
-diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
-index 5d7796b554de..dde55c329a4a 100644
---- a/doc/languages-frameworks/haskell.section.md
-+++ b/doc/languages-frameworks/haskell.section.md
-@@ -230,7 +230,7 @@ completely incompatible with packages from `haskellPackages`.
- 
- Every haskell package set has its own haskell-aware `mkDerivation` which is used
- to build its packages. Generally you won't have to interact with this builder
--since [cabal2nix][cabal2nix] can generate packages
-+since [cabal2nix](#haskell-cabal2nix) can generate packages
- using it for an arbitrary cabal package definition. Still it is useful to know
- the parameters it takes when you need to
- [override](#haskell-overriding-haskell-packages) a generated Nix expression.
-@@ -1123,17 +1123,74 @@ for [this to work][optparse-applicative-completions].
- Note that this feature is automatically disabled when cross-compiling, since it
- requires executing the binaries in question.
- 
-+## Import-from-Derivation helpers {#haskell-import-from-derivation}
-+
-+### cabal2nix {#haskell-cabal2nix}
-+
-+[`cabal2nix`][cabal2nix] can generate Nix package definitions for arbitrary
-+Haskell packages using [import from derivation][import-from-derivation].
-+`cabal2nix` will generate Nix expressions that look like this:
-+
-+```nix
-+# cabal get mtl-2.2.1 && cd mtl-2.2.1 && cabal2nix .
-+{ mkDerivation, base, lib, transformers }:
-+mkDerivation {
-+  pname = "mtl";
-+  version = "2.2.1";
-+  src = ./.;
-+  libraryHaskellDepends = [ base transformers ];
-+  homepage = "http://github.com/ekmett/mtl";
-+  description = "Monad classes, using functional dependencies";
-+  license = lib.licenses.bsd3;
-+}
-+```
-+
-+This expression should be called with `haskellPackages.callPackage`, which will
-+supply [`haskellPackages.mkDerivation`](#haskell-mkderivation) and the Haskell
-+dependencies as arguments.
-+
-+`callCabal2nix name src args`
-+: Create a package named `name` from the source derivation `src` using
-+  `cabal2nix`.
-+
-+  `args` are extra arguments provided to `haskellPackages.callPackage`.
-+
-+`callCabal2nixWithOptions name src opts args`
-+: Create a package named `name` from the source derivation `src` using
-+  `cabal2nix`.
-+
-+  `opts` are extra options for calling `cabal2nix`. If `opts` is a string, it
-+  will be used as extra command line arguments for `cabal2nix`, e.g. `--subpath
-+  path/to/dir/containing/cabal-file`. Otherwise, `opts` should be an AttrSet
-+  which can contain the following attributes:
-+
-+  `extraCabal2nixOptions`
-+  : Extra command line arguments for `cabal2nix`.
-+
-+  `srcModifier`
-+  : A function which is used to modify the given `src` instead of the default
-+    filter.
-+
-+    The default source filter will remove all files from `src` except for
-+    `.cabal` files and `package.yaml` files.
-+
- <!--
- 
--TODO(@NixOS/haskell): finish these planned sections
--### Overriding the entire package set
-+`callHackage`
-+: TODO
- 
-+`callHackageDirect`
-+: TODO
- 
--## Import-from-Derivation helpers
-+`developPackage`
-+: TODO
- 
--* `callCabal2nix`
--* `callHackage`, `callHackageDirect`
--* `developPackage`
-+-->
-+
-+<!--
-+
-+TODO(@NixOS/haskell): finish these planned sections
-+### Overriding the entire package set
- 
- ## Contributing {#haskell-contributing}
- 
-@@ -1309,3 +1366,4 @@ relevant.
- [profiling]: https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/profiling.html
- [search.nixos.org]: https://search.nixos.org
- [turtle]: https://hackage.haskell.org/package/turtle
-+[import-from-derivation]: https://nixos.org/manual/nix/stable/language/import-from-derivation
-diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-index 52d0af869cec..50dc7414ca93 100644
---- a/pkgs/development/haskell-modules/make-package-set.nix
-+++ b/pkgs/development/haskell-modules/make-package-set.nix
-@@ -211,15 +211,21 @@ in package-set { inherit pkgs lib callPackage; } self // {
-       }) firstRevision;
- 
-     # Creates a Haskell package from a source package by calling cabal2nix on the source.
--    callCabal2nixWithOptions = name: src: extraCabal2nixOptions: args:
-+    callCabal2nixWithOptions = name: src: opts: args:
-       let
--        filter = path: type:
-+        extraCabal2nixOptions = if builtins.isString opts
-+                                then opts
-+                                else opts.extraCabal2nixOptions or "";
-+        srcModifier = opts.srcModifier or null;
-+        defaultFilter = path: type:
-                    pkgs.lib.hasSuffix ".cabal" path ||
-                    baseNameOf path == "package.yaml";
-         expr = self.haskellSrc2nix {
-           inherit name extraCabal2nixOptions;
--          src = if pkgs.lib.canCleanSource src
--                  then pkgs.lib.cleanSourceWith { inherit src filter; }
-+          src = if srcModifier != null
-+                then srcModifier src
-+                else if pkgs.lib.canCleanSource src
-+                then pkgs.lib.cleanSourceWith { inherit src; filter = defaultFilter; }
-                 else src;
-         };
-       in overrideCabal (orig: {
+GitHub: https://github.com/NixOS/nixpkgs/pull/257731
+base-commit: e32a6abbe327a3dbf6b09d85fdff73c34efad0ee
