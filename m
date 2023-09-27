@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/dolphin: init
-Date: Wed, 27 Sep 2023 13:51:00 +0000
-Message-ID: <255675.rc1338646958@nixpkgs.nixlore.dev>
+Date: Wed, 27 Sep 2023 13:51:07 +0000
+Message-ID: <255675.rc1338647139@nixpkgs.nixlore.dev>
 In-Reply-To: <255675.patch.16b907f242b5@nixpkgs.nixlore.dev>
 References: <255675@nixpkgs.nixlore.dev> <255675.patch.16b907f242b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255675#discussion_r1338646958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255675#discussion_r1338647139
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/programs/dolphin.nix b/nixos/modules/programs/dolphin.nix
 > @@ -0,0 +1,115 @@
 > [...]
-> +        This option should be used with `style` together.
 > +      '';
 > +      example = literalExpression ''
 > +        with pkgs.libsForQt5; [
-> +          breeze-qt5
-> +          breeze-icons
+> +          dolphin-plugins
+> +          kio-extras
+> +          kdegraphics-thumbnailers
 > +        ];
 > +      '';
 
 ```suggestion
 ```
-if example repeats the default we should just drop it
