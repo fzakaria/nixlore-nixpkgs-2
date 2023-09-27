@@ -1,39 +1,71 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "ocfox" <i@ocfox.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] djlint: init at 1.34.0
-Date: Wed, 27 Sep 2023 06:33:43 +0000
-Message-ID: <257565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] djlint: init at 1.34.0
+Date: Wed, 27 Sep 2023 06:33:44 +0000
+Message-ID: <257565.patch.43b36418b957@nixpkgs.nixlore.dev>
+In-Reply-To: <257565@nixpkgs.nixlore.dev>
+References: <257565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257565/commits/43b36418b957313e60ecff4271937b0c6759a220
 X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Close #251382
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257565
-base-commit: 18e14d7534349b71e404d2d76cfb287688039bae
+ pkgs/by-name/dj/djlint/package.nix | 46 ++++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/dj/djlint/package.nix
+
+diff --git a/pkgs/by-name/dj/djlint/package.nix b/pkgs/by-name/dj/djlint/package.nix
+new file mode 100644
+index 000000000000..4718d9287e00
+--- /dev/null
++++ b/pkgs/by-name/dj/djlint/package.nix
+@@ -0,0 +1,46 @@
++{ lib
++, python3
++, fetchFromGitHub
++}:
++
++python3.pkgs.buildPythonApplication (finalAttrs: {
++  pname = "djlint";
++  version = "1.34.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Riverside-Healthcare";
++    repo = "djLint";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-iorlA8Ypkzw8NuzOZT5fV3zaqHgyg6ClgQn2VO32q0k=";
++  };
++
++  nativeBuildInputs = [
++    python3.pkgs.poetry-core
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    click
++    colorama
++    cssbeautifier
++    html-tag-names
++    html-void-elements
++    jsbeautifier
++    json5
++    pathspec
++    pyyaml
++    regex
++    tomli
++    tqdm
++  ];
++
++  pythonImportsCheck = [ "djlint" ];
++
++  meta = with lib; {
++    description = "HTML Template Linter and Formatter";
++    homepage = "https://djLint.com";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ ocfox ];
++    mainProgram = "djlint";
++  };
++})
