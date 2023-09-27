@@ -1,108 +1,31 @@
-From: "pigeonmoelleux" <pigeonmoelleux@crans.org>
+From: "RatCornu" <balthazar.patiachvili@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/tachidesk-server: add nixos tests
-Date: Wed, 27 Sep 2023 23:21:31 +0000
-Message-ID: <257733.patch.bb52194e8eba@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/tachidesk-server: add release note
+Date: Wed, 27 Sep 2023 23:21:32 +0000
+Message-ID: <257733.patch.298faaf15be0@nixpkgs.nixlore.dev>
 In-Reply-To: <257733@nixpkgs.nixlore.dev>
 References: <257733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257733/commits/bb52194e8eba4b3b6c587c1453f514eeeec4c323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257733/commits/298faaf15be0a65097e4d3776df8914c26369157
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix                    |  1 +
- nixos/tests/tachidesk-server.nix             | 46 ++++++++++++++++++++
- pkgs/by-name/ta/tachidesk-server/package.nix |  5 +++
- 3 files changed, 52 insertions(+)
- create mode 100644 nixos/tests/tachidesk-server.nix
+ nixos/doc/manual/release-notes/rl-2405.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 1dc5e1a1ecfd..fec3324030ae 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -867,6 +867,7 @@ in {
-   systemd-userdbd = handleTest ./systemd-userdbd.nix {};
-   systemd-homed = handleTest ./systemd-homed.nix {};
-   systemtap = handleTest ./systemtap.nix {};
-+  tachidesk-server = handleTest ./tachidesk-server.nix {};
-   tandoor-recipes = handleTest ./tandoor-recipes.nix {};
-   tang = handleTest ./tang.nix {};
-   taskserver = handleTest ./taskserver.nix {};
-diff --git a/nixos/tests/tachidesk-server.nix b/nixos/tests/tachidesk-server.nix
-new file mode 100644
-index 000000000000..b43049ef8d34
---- /dev/null
-+++ b/nixos/tests/tachidesk-server.nix
-@@ -0,0 +1,46 @@
-+{ system ? builtins.currentSystem
-+, pkgs
-+, lib ? pkgs.lib
-+}:
-+let
-+  inherit (import ../lib/testing-python.nix { inherit system pkgs; }) makeTest;
-+  inherit (lib) recursiveUpdate;
-+
-+  baseTestConfig = {
-+    meta.maintainers = with lib.maintainers; [ ratcornu ];
-+    nodes.machine = { pkgs, ... }: {
-+      services.tachidesk-server = {
-+        enable = true;
-+        settings.server.port = 1234;
-+      };
-+    };
-+    testScript = ''
-+      machine.wait_for_unit("tachidesk-server.service")
-+      machine.wait_for_open_port(1234)
-+      machine.succeed("curl --fail http://localhost:1234/")
-+    '';
-+  };
-+in
-+
-+{
-+  without-auth = makeTest (recursiveUpdate baseTestConfig {
-+    name = "tachidesk-server-without-auth";
-+  });
-+
-+  with-auth = makeTest (recursiveUpdate baseTestConfig {
-+    name = "tachidesk-server-with-auth";
-+
-+    nodes.machine = { pkgs, ... }: {
-+      services.tachidesk-server = {
-+        enable = true;
-+
-+        settings.server = {
-+          port = 1234;
-+          basicAuthEnabled = true;
-+          basicAuthUsername = "alice";
-+          basicAuthPasswordFile = pkgs.writeText "snakeoil-pass.txt" "pass";
-+        };
-+      };
-+    };
-+  });
-+}
-diff --git a/pkgs/by-name/ta/tachidesk-server/package.nix b/pkgs/by-name/ta/tachidesk-server/package.nix
-index 08160c6603f3..9f448860bcda 100644
---- a/pkgs/by-name/ta/tachidesk-server/package.nix
-+++ b/pkgs/by-name/ta/tachidesk-server/package.nix
-@@ -3,6 +3,7 @@
- , fetchurl
- , makeWrapper
- , jdk17_headless
-+, nixosTests
- }:
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 89419068742f..88928700a63d 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -37,6 +37,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ - [Anki Sync Server](https://docs.ankiweb.net/sync-server.html), the official sync server built into recent versions of Anki. Available as [services.anki-sync-server](#opt-services.anki-sync-server.enable).
+ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been marked deprecated and will be dropped after 24.05 due to lack of maintenance of the anki-sync-server softwares.
  
- let
-@@ -34,6 +35,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postBuild
-   '';
- 
-+  passthru.tests = {
-+    tachidesk-server = nixosTests.tachidesk-server;
-+  };
++- [Tachidesk Serber](https://github.com/Suwayomi/Tachidesk-Server), a free and open source manga reader server that runs extensions built for [Tachiyomi](https://tachiyomi.org). Available as [services.tachidesk-server](#opt-services.tachidesk-server.enable).
 +
-   meta = with lib; {
-     description = "A free and open source manga reader server that runs extensions built for Tachiyomi.";
-     longDescription = ''
+ - [ping_exporter](https://github.com/czerwonk/ping_exporter), a Prometheus exporter for ICMP echo requests. Available as [services.prometheus.exporters.ping](#opt-services.prometheus.exporters.ping.enable).
+ 
+ - [Clevis](https://github.com/latchset/clevis), a pluggable framework for automated decryption, used to unlock encrypted devices in initrd. Available as [boot.initrd.clevis.enable](#opt-boot.initrd.clevis.enable).
