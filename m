@@ -1,25 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "KGB33" <KGB33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimUtils: buildVimPluginFrom2Nix renamed to buildVimPlugin
-Date: Wed, 27 Sep 2023 15:44:11 +0000
-Message-ID: <257487.rc1338815126@nixpkgs.nixlore.dev>
-In-Reply-To: <257487.rc1338777847@nixpkgs.nixlore.dev>
-References: <257487@nixpkgs.nixlore.dev> <257487.rc1338777847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] router: 1.19.0 -> 1.30.1
+Date: Wed, 27 Sep 2023 15:45:47 +0000
+Message-ID: <257553.c1737657336@nixpkgs.nixlore.dev>
+In-Reply-To: <257553@nixpkgs.nixlore.dev>
+References: <257553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257487#discussion_r1338815126
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257553#issuecomment-1737657336
+X-GitHub-Login: KGB33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
-> @@ -16,8 +16,8 @@ rec {
->      , namePrefix ? "vimplugin-"
->      , src
->      , unpackPhase ? ""
-> -    , configurePhase ? ""
-> -    , buildPhase ? ""
-> +    , configurePhase ? ":"
-> +    , buildPhase ? ":"
+> > Updated librusty_v8 (0.60.1 -> 0.74.3) to match the version in router's Cargo.lock.
+> 
+> This would be good to have in the commit message as well.
 
-changing this triggers more rebuilds, is there a diff in behavior ?
+I think excluding the `librusty` update from the commit message is much more clear. Its a transitive dependency of `router` - not a standalone package.
