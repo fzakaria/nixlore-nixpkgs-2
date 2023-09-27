@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zkg: 2.13.0 -> 2.14.0
-Date: Wed, 27 Sep 2023 08:45:00 +0000
-Message-ID: <257608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zkg: 2.13.0 -> 2.14.0
+Date: Wed, 27 Sep 2023 08:45:01 +0000
+Message-ID: <257608.patch.66f561c0f28a@nixpkgs.nixlore.dev>
+In-Reply-To: <257608@nixpkgs.nixlore.dev>
+References: <257608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257608/commits/66f561c0f28a2b6ffdd84c7d86634e4fe3964070
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/zeek/package-manager/compare/refs/tags/v2.13.0...v2.14.0
 
 Changelog: https://github.com/zeek/package-manager/blob/2.14.0/CHANGES
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257608
-base-commit: 0f96276d781caa3ae8d9753018ae5bcea6f9a8d0
+ pkgs/tools/package-management/zkg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/zkg/default.nix b/pkgs/tools/package-management/zkg/default.nix
+index 8abd58f7da4f..9d6700469722 100644
+--- a/pkgs/tools/package-management/zkg/default.nix
++++ b/pkgs/tools/package-management/zkg/default.nix
+@@ -6,14 +6,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "zkg";
+-  version = "2.13.0";
++  version = "2.14.0";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "zeek";
+     repo = "package-manager";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-kQFm8VlbvJ791Ll8b0iu6xqaxhYTf41jTmvGxLgIzuE=";
++    hash = "sha256-HdOzxSU3XWz1ZH96woDWrHzKbpJW3/IKkpc2tGfyi9o=";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [
