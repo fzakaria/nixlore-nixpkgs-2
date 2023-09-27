@@ -1,12 +1,12 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/26] minimal-bootstrap.diffutils: parallelise
-Date: Wed, 27 Sep 2023 05:35:51 +0000
-Message-ID: <257559.patch.d7b804e08edb@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/26] minimal-bootstrap.findutils: parallelise
+Date: Wed, 27 Sep 2023 05:35:52 +0000
+Message-ID: <257559.patch.47900241a252@nixpkgs.nixlore.dev>
 In-Reply-To: <257559@nixpkgs.nixlore.dev>
 References: <257559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257559/commits/d7b804e08edb143432b386c6242f3468494d35e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257559/commits/47900241a2527e3bbc134ef03ec7488f22231df7
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,32 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/os-specific/linux/minimal-bootstrap/default.nix          | 2 ++
- .../os-specific/linux/minimal-bootstrap/diffutils/default.nix | 4 ++--
+ .../os-specific/linux/minimal-bootstrap/findutils/default.nix | 4 ++--
  2 files changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index f600ec0404e3..47ecd077a627 100644
+index 47ecd077a627..c3ad9d6066c9 100644
 --- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
 +++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -44,6 +44,8 @@ lib.makeScope
-     diffutils = callPackage ./diffutils {
+@@ -51,6 +51,8 @@ lib.makeScope
+     findutils = callPackage ./findutils {
        bash = bash_2_05;
        tinycc = tinycc-musl;
 +      gnumake = gnumake-musl;
 +      gnutar = gnutar-musl;
      };
  
-     findutils = callPackage ./findutils {
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/diffutils/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/diffutils/default.nix
-index b0cacd0ac4f5..24cd643b3497 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/diffutils/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/diffutils/default.nix
-@@ -64,8 +64,8 @@ bash.runCommand "${pname}-${version}" {
+     gawk-mes = callPackage ./gawk/mes.nix {
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/findutils/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/findutils/default.nix
+index 7479ea6fbfbf..97418d218fb9 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/findutils/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/findutils/default.nix
+@@ -68,8 +68,8 @@ bash.runCommand "${pname}-${version}" {
      --host=${hostPlatform.config}
  
    # Build
--  make AR="tcc -ar"
-+  make -j $NIX_BUILD_CORES AR="tcc -ar"
+-  make
++  make -j $NIX_BUILD_CORES
  
    # Install
 -  make install
