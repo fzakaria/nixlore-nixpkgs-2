@@ -1,42 +1,53 @@
-From: "ymstnt" <ymstnt@users.noreply.github.com>
+From: "YMSTNT" <21342713+YMSTNT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lunatask: 1.6.4 -> 1.7.5
-Date: Wed, 27 Sep 2023 20:37:30 +0000
-Message-ID: <257715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lunatask: 1.6.4 -> 1.7.5
+Date: Wed, 27 Sep 2023 20:37:31 +0000
+Message-ID: <257715.patch.c6389a1c1b58@nixpkgs.nixlore.dev>
+In-Reply-To: <257715@nixpkgs.nixlore.dev>
+References: <257715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257715/commits/c6389a1c1b582e79a505a8072f037c38f69cbf5e
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Bumped Lunatask version from 1.6.4 to 1.7.5
-- Fixed binary name to not include version number (and simply be called lunatask)
-- Fixed desktop icon
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also fixed binary name and desktop icon.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257715
-base-commit: d442f8a3fc9d2f27542f0d21095d411c7e9d595f
+ pkgs/applications/misc/lunatask/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/lunatask/default.nix b/pkgs/applications/misc/lunatask/default.nix
+index 3d1340a05728..816ea84ea7df 100644
+--- a/pkgs/applications/misc/lunatask/default.nix
++++ b/pkgs/applications/misc/lunatask/default.nix
+@@ -1,12 +1,12 @@
+ { lib, appimageTools, fetchurl }:
+ 
+ let
+-  version = "1.6.4";
++  version = "1.7.5";
+   pname = "lunatask";
+ 
+   src = fetchurl {
+     url = "https://lunatask.app/download/Lunatask-${version}.AppImage";
+-    sha256 = "sha256-rvjjzVgtDNryj7GO+ZfK92nZvWRnRPFoy9hEIGjviqQ=";
++    sha256 = "sha256-J8Kj7b4x3WD/aEO4J9A+iP068Ax4ayhYBDgH2vmtlfk=";
+   };
+ 
+   appimageContents = appimageTools.extractType2 {
+@@ -17,9 +17,11 @@ in appimageTools.wrapType2 rec {
+   inherit pname version src;
+ 
+   extraInstallCommands = ''
+-    install -m 444 -D ${appimageContents}/lunatask.desktop $out/share/applications/lunatask.desktop
+-    install -m 444 -D ${appimageContents}/lunatask.png $out/share/icons/hicolor/0x0/apps/lunatask.png
+-    substituteInPlace $out/share/applications/lunatask.desktop \
++    mv $out/bin/${pname}-${version} $out/bin/${pname}
++
++    install -m 444 -D ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
++    install -m 444 -D ${appimageContents}/${pname}.png $out/share/icons/hicolor/512x512/apps/${pname}.png
++    substituteInPlace $out/share/applications/${pname}.desktop \
+       --replace 'Exec=AppRun' 'Exec=${pname}'
+   '';
+ 
