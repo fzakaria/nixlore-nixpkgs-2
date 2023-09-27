@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.netio: 1.0.10 -> 1.0.13
-Date: Wed, 27 Sep 2023 08:40:32 +0000
-Message-ID: <257600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.netio: 1.0.10 -> 1.0.13
+Date: Wed, 27 Sep 2023 08:40:33 +0000
+Message-ID: <257600.patch.44c948f56a0c@nixpkgs.nixlore.dev>
+In-Reply-To: <257600@nixpkgs.nixlore.dev>
+References: <257600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257600/commits/44c948f56a0cf23d3b76f29e844a614abd2a402c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,48 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/netioproducts/PyNetio/compare/refs/tags/v1.0.10...v1.0.13
 
 Changelog: https://github.com/netioproducts/PyNetio/blob/v1.0.13/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257600
-base-commit: 42c4d51f912245d3c4c3efde02ee4ec5fb17babf
+ .../python-modules/netio/default.nix           | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/netio/default.nix b/pkgs/development/python-modules/netio/default.nix
+index 82e5d1641fd8..30e9fc1af53a 100644
+--- a/pkgs/development/python-modules/netio/default.nix
++++ b/pkgs/development/python-modules/netio/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
++, poetry-core
+ , pyopenssl
+ , pythonOlder
+ , requests
+@@ -9,19 +10,20 @@
+ 
+ buildPythonPackage rec {
+   pname = "netio";
+-  version = "1.0.10";
+-  format = "pyproject";
++  version = "1.0.13";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+-  src = fetchPypi {
+-    pname ="Netio";
+-    inherit version;
+-    hash = "sha256-+fGs7ZwvspAW4GlO5Hx+gNb+7Mhl9HC4pijHyk+8PYs=";
++  src = fetchFromGitHub {
++    owner = "netioproducts";
++    repo = "PyNetio";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-s/X2WGhQXYsbo+ZPpkVSF/vclaThYYNHu0UY0yCnfPA=";
+   };
+ 
+   nativeBuildInputs = [
+-    setuptools
++    poetry-core
+   ];
+ 
+   propagatedBuildInputs = [
