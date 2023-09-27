@@ -1,12 +1,12 @@
 From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Prometheus ipsec exporter
-Date: Wed, 27 Sep 2023 15:43:16 +0000
-Message-ID: <206694.rc1338813562@nixpkgs.nixlore.dev>
+Date: Wed, 27 Sep 2023 15:43:55 +0000
+Message-ID: <206694.rc1338814711@nixpkgs.nixlore.dev>
 In-Reply-To: <206694.patch.fd8ab451c017@nixpkgs.nixlore.dev>
 References: <206694@nixpkgs.nixlore.dev> <206694.patch.fd8ab451c017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206694#discussion_r1338813562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206694#discussion_r1338814711
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/servers/monitoring/prometheus/ipsec-exporter.nix b/pkgs/servers/monitoring/prometheus/ipsec-exporter.nix
 > @@ -0,0 +1,37 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    inherit rev;
-> +    owner = "dennisstritzke";
-> +    repo = "ipsec_exporter";
-> +    sha256 = "sha256-t094iWEVhjxHj55yVDafsz/C8kYgLrWz8QQxRzHXEKU=";
 > +  };
 > +
 > +  vendorSha256 = "sha256-Bwmz/LLCWdtcl5PfvyMjlT68vBvgWvKeGIsMNw6tMhw=";
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/ipsec_exporter --prefix PATH : ${lib.makeBinPath [ libreswan ]}
 
-```suggestion
-  vendorHash = "sha256-Bwmz/LLCWdtcl5PfvyMjlT68vBvgWvKeGIsMNw6tMhw=";
-```
+is this exporter only compatible with libreswan? what about strongswan?
