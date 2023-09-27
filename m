@@ -1,40 +1,15 @@
-From: "nat" <nat@nekopon.pl>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lunar-client: wayland support
-Date: Wed, 27 Sep 2023 13:09:48 +0000
-Message-ID: <257645.patch.1bf0cb05c8ac@nixpkgs.nixlore.dev>
-In-Reply-To: <257645@nixpkgs.nixlore.dev>
-References: <257645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] doc: fix wrong flag in description of `bindnow`
+Date: Wed, 27 Sep 2023 13:10:26 +0000
+Message-ID: <257644.merged.1695820226@nixpkgs.nixlore.dev>
+In-Reply-To: <257644@nixpkgs.nixlore.dev>
+References: <257644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257645/commits/1bf0cb05c8ac852504b88a8850ef873bf49ee329
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257644
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/lunar-client/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/games/lunar-client/default.nix b/pkgs/games/lunar-client/default.nix
-index 24fbdf63968c..042259fcfae2 100644
---- a/pkgs/games/lunar-client/default.nix
-+++ b/pkgs/games/lunar-client/default.nix
-@@ -1,6 +1,7 @@
- { appimageTools
- , fetchurl
- , lib
-+, makeWrapper
- }:
- 
- let
-@@ -19,6 +20,9 @@ appimageTools.wrapType2 rec {
- 
-   extraInstallCommands = ''
-     mv $out/bin/{${pname}-${version},${pname}}
-+    source "${makeWrapper}/nix-support/setup-hook"
-+    wrapProgram $out/bin/${pname} \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-     install -Dm444 ${appimageContents}/launcher.desktop $out/share/applications/lunar-client.desktop
-     install -Dm444 ${appimageContents}/launcher.png $out/share/pixmaps/lunar-client.png
-     substituteInPlace $out/share/applications/lunar-client.desktop \
+Merged into release-23.05 as 19d9d9f673e4adaff8c8d2e55ada53a2d4c26d4f.
