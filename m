@@ -1,89 +1,103 @@
 From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] snipe-it: Add options to the updater script
-Date: Wed, 27 Sep 2023 12:53:46 +0000
-Message-ID: <257642.patch.e205a25e7b6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] snipe-it: 6.1.1 -> 6.2.0
+Date: Wed, 27 Sep 2023 12:53:47 +0000
+Message-ID: <257642.patch.83655a26de68@nixpkgs.nixlore.dev>
 In-Reply-To: <257642@nixpkgs.nixlore.dev>
 References: <257642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257642/commits/e205a25e7b6f81bc37a6119bb41c6c64f2e701a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257642/commits/83655a26de68f1f0edbf26fcb4ace6c6a387fdaf
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds an option to commit the changes including a link to the
-changelog and another option to disable building the package
+https://github.com/snipe/snipe-it/releases/tag/v6.2.0
 ---
- pkgs/servers/web-apps/snipe-it/update.sh | 53 +++++++++++++++++++++++-
- 1 file changed, 51 insertions(+), 2 deletions(-)
+ pkgs/servers/web-apps/snipe-it/default.nix    |  4 +--
+ .../web-apps/snipe-it/php-packages.nix        | 28 +++++++++++++------
+ 2 files changed, 21 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/snipe-it/update.sh b/pkgs/servers/web-apps/snipe-it/update.sh
-index 3e5f70f1a587..226c71af3e34 100755
---- a/pkgs/servers/web-apps/snipe-it/update.sh
-+++ b/pkgs/servers/web-apps/snipe-it/update.sh
-@@ -1,5 +1,43 @@
- #!/usr/bin/env nix-shell
- #! nix-shell -I nixpkgs=../../../.. -i bash -p nix curl jq nix-update
-+# shellcheck shell=bash
-+cd "$(dirname "$0")"
-+
-+usage () {
-+  cat <<EOF
-+# Snipe-IT Updater
-+
-+A small script to update Snipe-IT to the latest release
-+
-+Usage: $(basename "$0") [options]
-+
-+ -h, --help      Display this message and quit
-+ -c, --commit    Create a commit after updating
-+ -n, --no-build  Just update, don't build the package
-+
-+This script needs composer2nix in your PATH.
-+https://github.com/svanderburg/composer2nix
-+EOF
-+}
-+
-+# Parse command line arguments
-+while [ $# -ge 1 ]; do
-+  case "$1" in
-+    -h|--help)
-+      usage
-+      exit 0
-+      ;;
-+    -c|--commit)
-+      COMMIT_CHANGES=true
-+      ;;
-+    -d|--dont-build)
-+      DONT_BUILD=true
-+      ;;
-+    *)
-+      ;;
-+  esac
-+  shift
-+done
+diff --git a/pkgs/servers/web-apps/snipe-it/default.nix b/pkgs/servers/web-apps/snipe-it/default.nix
+index c2ff95f93da0..7cf37ea10152 100644
+--- a/pkgs/servers/web-apps/snipe-it/default.nix
++++ b/pkgs/servers/web-apps/snipe-it/default.nix
+@@ -36,13 +36,13 @@ let
  
- # check if composer2nix is installed
- if ! command -v composer2nix &> /dev/null; then
-@@ -44,7 +82,18 @@ sed -e '7s/stdenv writeTextFile/stdenv lib writeTextFile/' \
- echo "" >> composition.nix
- echo "" >> php-packages.nix
+ in package.override rec {
+   pname = "snipe-it";
+-  version = "6.1.1";
++  version = "6.2.0";
  
--cd ../../../..
--nix-build -A snipe-it
-+if [ -z ${DONT_BUILD+x} ]; then
-+  (
-+    cd ../../../..
-+    nix-build -A snipe-it
-+  )
-+fi
-+
-+if [ -n "$COMMIT_CHANGES" ]; then
-+  git add .
-+  git commit -m "snipe-it: $CURRENT_VERSION -> $TARGET_VERSION
-+
-+https://github.com/snipe/snipe-it/releases/tag/v$TARGET_VERSION"
-+fi
+   src = fetchFromGitHub {
+     owner = "snipe";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0kqrq0blamqbfh8dxfyvn2m4q7yphamh4yvpfs7iyb3lb7z7a75i";
++    sha256 = "0s8w98jd81cg3rr2h6i63qm72idxdbhgliz2bdka91cqq0zh6d88";
+   };
  
- exit $?
+   passthru.tests = nixosTests.snipe-it;
+diff --git a/pkgs/servers/web-apps/snipe-it/php-packages.nix b/pkgs/servers/web-apps/snipe-it/php-packages.nix
+index 5475e5a95210..465310daf90c 100644
+--- a/pkgs/servers/web-apps/snipe-it/php-packages.nix
++++ b/pkgs/servers/web-apps/snipe-it/php-packages.nix
+@@ -15,10 +15,10 @@ let
+     "arietimmerman/laravel-scim-server" = {
+       targetDir = "";
+       src = composerEnv.buildZipPackage {
+-        name = "arietimmerman-laravel-scim-server-9e8dd2d3958d3c3c05d0a99fe6475361ad9e9419";
++        name = "arietimmerman-laravel-scim-server-dda6dfb60d70fb6cca4b8d4ce1c5f4c19deaab2d";
+         src = fetchurl {
+-          url = "https://api.github.com/repos/grokability/laravel-scim-server/zipball/9e8dd2d3958d3c3c05d0a99fe6475361ad9e9419";
+-          sha256 = "02if4yvnqagpwgrq8b0371nva24lsk0h3h06q51vjxyqjhqvc2nr";
++          url = "https://api.github.com/repos/grokability/laravel-scim-server/zipball/dda6dfb60d70fb6cca4b8d4ce1c5f4c19deaab2d";
++          sha256 = "0b08j7xfrbvp6ckv413sfpqq8v4qk59y9wcwch5kc19fb8y3dgiq";
+         };
+       };
+     };
+@@ -415,10 +415,10 @@ let
+     "guzzlehttp/psr7" = {
+       targetDir = "";
+       src = composerEnv.buildZipPackage {
+-        name = "guzzlehttp-psr7-13388f00956b1503577598873fffb5ae994b5737";
++        name = "guzzlehttp-psr7-0454e12ef0cd597ccd2adb036f7bda4e7fface66";
+         src = fetchurl {
+-          url = "https://api.github.com/repos/guzzle/psr7/zipball/13388f00956b1503577598873fffb5ae994b5737";
+-          sha256 = "05vc1q903nxfg11y9mcnlg253lm5d81jjg6wv76hjiwx8m47lbac";
++          url = "https://api.github.com/repos/guzzle/psr7/zipball/0454e12ef0cd597ccd2adb036f7bda4e7fface66";
++          sha256 = "1vlrryjzwjigf2q1nichnrxl43r75cw3yjf17d3dy7ixhvlpnlv6";
+         };
+       };
+     };
+@@ -845,10 +845,10 @@ let
+     "nyholm/psr7" = {
+       targetDir = "";
+       src = composerEnv.buildZipPackage {
+-        name = "nyholm-psr7-f734364e38a876a23be4d906a2a089e1315be18a";
++        name = "nyholm-psr7-e874c8c4286a1e010fb4f385f3a55ac56a05cc93";
+         src = fetchurl {
+-          url = "https://api.github.com/repos/Nyholm/psr7/zipball/f734364e38a876a23be4d906a2a089e1315be18a";
+-          sha256 = "0w8i5l1qg8dkc1zsyz1gpwn2awgkhlm295l1b8smmzabqdc65dcx";
++          url = "https://api.github.com/repos/Nyholm/psr7/zipball/e874c8c4286a1e010fb4f385f3a55ac56a05cc93";
++          sha256 = "0abjvcrg19km5p6bcjfmfhrravsb60hap71zzznpwmf83bq16l8r";
+         };
+       };
+     };
+@@ -1582,6 +1582,16 @@ let
+         };
+       };
+     };
++    "tecnickcom/tcpdf" = {
++      targetDir = "";
++      src = composerEnv.buildZipPackage {
++        name = "tecnickcom-tcpdf-e3cffc9bcbc76e89e167e9eb0bbda0cab7518459";
++        src = fetchurl {
++          url = "https://api.github.com/repos/tecnickcom/TCPDF/zipball/e3cffc9bcbc76e89e167e9eb0bbda0cab7518459";
++          sha256 = "17769rpyfq6z8lw5bj7icvkz7003d6kbj1hiji5cixrkahvc57fy";
++        };
++      };
++    };
+     "tijsverkoyen/css-to-inline-styles" = {
+       targetDir = "";
+       src = composerEnv.buildZipPackage {
