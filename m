@@ -1,15 +1,17 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: swift on nixos can't compile hello world: error: undefined reference to '__dso_handle'
-Date: Mon, 25 Sep 2023 22:42:16 +0000
-Message-ID: <242779.closed.1695681736@nixpkgs.nixlore.dev>
-In-Reply-To: <242779@nixpkgs.nixlore.dev>
-References: <242779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nitrokey-app2: init at 2.1.2
+Date: Wed, 27 Sep 2023 12:38:42 +0000
+Message-ID: <243049.c1737316311@nixpkgs.nixlore.dev>
+In-Reply-To: <243049@nixpkgs.nixlore.dev>
+References: <243049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242779
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243049#issuecomment-1737316311
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1123
