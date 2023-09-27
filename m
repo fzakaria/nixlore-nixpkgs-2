@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: 3.6.3 -> 3.6.4
-Date: Wed, 27 Sep 2023 18:19:55 +0000
-Message-ID: <257543.c1737873131@nixpkgs.nixlore.dev>
-In-Reply-To: <257543@nixpkgs.nixlore.dev>
-References: <257543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pxder: use fetchYarnDeps
+Date: Wed, 27 Sep 2023 18:36:30 +0000
+Message-ID: <257475.merged.1695839790@nixpkgs.nixlore.dev>
+In-Reply-To: <257475@nixpkgs.nixlore.dev>
+References: <257475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257543#issuecomment-1737873131
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257475
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build blender.passthru.tests
+Merged into master as fa810ed10a71e6a41f343ae352ac30ed6cc92efa.
