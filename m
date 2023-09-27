@@ -1,38 +1,51 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] mkosi: use systemd 254 options
-Date: Wed, 27 Sep 2023 16:36:54 +0000
-Message-ID: <257671.patch.c7d925bbe5a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] mkosi: apply verity seed patch to systemd
+Date: Wed, 27 Sep 2023 16:36:55 +0000
+Message-ID: <257671.patch.123eeffafcb6@nixpkgs.nixlore.dev>
 In-Reply-To: <257671@nixpkgs.nixlore.dev>
 References: <257671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257671/commits/c7d925bbe5a318b86b81a13be6110e6221edf2d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257671/commits/123eeffafcb6635aba38166afe7af38db131702f
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This patch enables setting the a seed for systemd repart, which is usually
+non-deterministic. It enables reproducible builds with mkosi.
+
 Co-authored-by: Malte Poll <mp@edgeless.systems>
 Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
- pkgs/tools/virtualization/mkosi/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/tools/virtualization/mkosi/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/virtualization/mkosi/default.nix b/pkgs/tools/virtualization/mkosi/default.nix
-index 79a34b15fd4a..dcab2d5d9e09 100644
+index dcab2d5d9e09..2de32aa4bfac 100644
 --- a/pkgs/tools/virtualization/mkosi/default.nix
 +++ b/pkgs/tools/virtualization/mkosi/default.nix
-@@ -22,9 +22,10 @@ let
+@@ -1,5 +1,6 @@
+ { lib
+ , fetchFromGitHub
++, fetchpatch
+ , stdenv
+ , python3
+ , bubblewrap
+@@ -21,7 +22,15 @@
+ let
    # For systemd features used by mkosi, see
    # https://github.com/systemd/mkosi/blob/19bb5e274d9a9c23891905c4bcbb8f68955a701d/action.yaml#L64-L72
-   systemdForMkosi = systemd.override {
--    # Will be added in #243242
--    # withRepart = true;
--    # withBootloader = true;
-+    withRepart = true;
-+    withBootloader = true;
-+    withSysusers = true;
-+    withFirstboot = true;
-     withEfi = true;
-     withUkify = true;
-   };
+-  systemdForMkosi = systemd.override {
++  systemdForMkosi = (systemd.overrideAttrs (oldAttrs: {
++    patches = oldAttrs.patches ++ [
++      # Enable setting a deterministic verity seed for systemd-repart. Remove when upgrading to systemd 255.
++      (fetchpatch {
++        url = "https://github.com/systemd/systemd/commit/81e04781106e3db24e9cf63c1d5fdd8215dc3f42.patch";
++        hash = "sha256-KO3poIsvdeepPmXWQXNaJJCPpmBb4sVmO+ur4om9f5k=";
++      })
++    ];
++  })).override {
+     withRepart = true;
+     withBootloader = true;
+     withSysusers = true;
