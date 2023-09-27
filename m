@@ -1,38 +1,30 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python3Packages.check-manifest: fix pythonImportsCheckPhase
-Date: Wed, 27 Sep 2023 00:04:28 +0000
-Message-ID: <257527.patch.e1a1a311f0e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python3Packages.claripy: fix pythonImportsCheckPhase
+Date: Wed, 27 Sep 2023 00:04:29 +0000
+Message-ID: <257527.patch.25defe263ac3@nixpkgs.nixlore.dev>
 In-Reply-To: <257527@nixpkgs.nixlore.dev>
 References: <257527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257527/commits/e1a1a311f0e1d1724d5aed8fb71fd9660f771292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257527/commits/25defe263ac3e232bfdddedb9b9c714c9baa37f2
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/check-manifest/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/claripy/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/check-manifest/default.nix b/pkgs/development/python-modules/check-manifest/default.nix
-index 832cac1f7872..595a65b7afe2 100644
---- a/pkgs/development/python-modules/check-manifest/default.nix
-+++ b/pkgs/development/python-modules/check-manifest/default.nix
-@@ -5,6 +5,7 @@
- , fetchPypi
- , git
- , pep517
-+, setuptools
- , pytestCheckHook
- , tomli
- , pythonOlder
-@@ -25,6 +26,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     build
-     pep517
-+    setuptools
-   ] ++ lib.optionals (pythonOlder "3.11") [
-     tomli
+diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
+index a0f5144fab47..b44c8cc477b4 100644
+--- a/pkgs/development/python-modules/claripy/default.nix
++++ b/pkgs/development/python-modules/claripy/default.nix
+@@ -30,6 +30,7 @@ buildPythonPackage rec {
    ];
+ 
+   propagatedBuildInputs = [
++    setuptools # needed for 'pkg_resources'
+     cachetools
+     decorator
+     future
