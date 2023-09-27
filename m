@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] graalvm-ce: 22.3.1 -> 21.0.0
-Date: Wed, 27 Sep 2023 15:22:49 +0000
-Message-ID: <257433.c1737619168@nixpkgs.nixlore.dev>
-In-Reply-To: <257433@nixpkgs.nixlore.dev>
-References: <257433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer-bin: 2023.914.0 -> 2023.924.1
+Date: Wed, 27 Sep 2023 15:38:20 +0000
+Message-ID: <257401.r1647023362@nixpkgs.nixlore.dev>
+In-Reply-To: <257401@nixpkgs.nixlore.dev>
+References: <257401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257433#issuecomment-1737619168
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257401#pullrequestreview-1647023362
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build babashka babashka-unwrapped bbin clj-kondo clojure-lsp dapl-native dbqn-native graalvm-ce graalvmCEPackages.graaljs graalvmCEPackages.graalnodejs graalvmCEPackages.graalpy graalvmCEPackages.truffleruby jet neil vscode-extensions.betterthantomorrow.calva zprint
+Approved.
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
