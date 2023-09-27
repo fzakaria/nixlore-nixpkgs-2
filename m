@@ -1,43 +1,85 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python310Packages.pytest-postgresql: init at 5.0.0
-Date: Wed, 27 Sep 2023 20:26:18 +0000
-Message-ID: <257714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python310Packages.mirakuru: init at 2.5.1
+Date: Wed, 27 Sep 2023 20:26:19 +0000
+Message-ID: <257714.patch.f28d661e49a0@nixpkgs.nixlore.dev>
+In-Reply-To: <257714@nixpkgs.nixlore.dev>
+References: <257714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257714/commits/f28d661e49a004ee1a5c531b92f855d05b350640
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python310Packages.port-for: init at 0.7.1
-python310Packages.mirakuru: init at 2.5.1
-
-## Description of changes
-
-Add a package and its dependencies.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257714
-base-commit: c5c5180c33b3159b521f7a33c3680fc509c09fa0
+ .../python-modules/mirakuru/default.nix       | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mirakuru/default.nix
+
+diff --git a/pkgs/development/python-modules/mirakuru/default.nix b/pkgs/development/python-modules/mirakuru/default.nix
+new file mode 100644
+index 000000000000..4376c9387fcf
+--- /dev/null
++++ b/pkgs/development/python-modules/mirakuru/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, pytestCheckHook
++, setuptools
++, psutil
++, netcat
++, ps
++, python-daemon
++}:
++
++buildPythonPackage rec {
++  pname = "mirakuru";
++  version = "2.5.1";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "ClearcodeHQ";
++    repo = "mirakuru";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-jBsSvIy2FaAYlDZLjJXl9hyCiK+nk/cM5j128f24dRc=";
++  };
++
++  nativeBuildInputs = [ setuptools ];
++
++  propagatedBuildInputs = [ psutil ];
++
++  nativeCheckInputs = [
++    netcat.nc
++    ps
++    python-daemon
++    pytestCheckHook
++  ];
++  pythonImportsCheck = [ "mirakuru" ];
++
++  meta = with lib; {
++    homepage = "https://pypi.org/project/mirakuru";
++    description = "Process orchestration tool designed for functional and integration tests";
++    changelog = "https://github.com/ClearcodeHQ/mirakuru/blob/v${version}/CHANGES.rst";
++    license = licenses.lgpl3Plus;
++    maintainers = with maintainers; [ bcdarwin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 958016ebbb13..9fda0fab80d7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6732,6 +6732,8 @@ self: super: with self; {
+ 
+   mir_eval = callPackage ../development/python-modules/mir_eval { };
+ 
++  mirakuru = callPackage ../development/python-modules/mirakuru { };
++
+   misaka = callPackage ../development/python-modules/misaka { };
+ 
+   misoc = callPackage ../development/python-modules/misoc { };
