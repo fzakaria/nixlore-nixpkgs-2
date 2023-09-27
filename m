@@ -1,93 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.levenshtein: 0.21.1 -> 0.22.0
-Date: Wed, 27 Sep 2023 10:52:43 +0000
-Message-ID: <257594.c1737163107@nixpkgs.nixlore.dev>
-In-Reply-To: <257594@nixpkgs.nixlore.dev>
-References: <257594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-23.05] ghostscript: 10.01.2 -> 10.02.0
+Date: Wed, 27 Sep 2023 10:53:15 +0000
+Message-ID: <257634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257594#issuecomment-1737163107
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257634
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 257594` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `staging-23.05`, triggered by a label in #254240.
 
-  5 packages marked as broken and skipped:
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- python310Packages.paddleocr
-- python310Packages.paddleocr.dist
-- python310Packages.unstructured-inference
-- python310Packages.unstructured-inference.dist
-- unstructured-api
-
-  67 packages built:
-
-- adl
-- anime-downloader
-- anime-downloader.dist
-- apostrophe
-- atomic-operator
-- atomic-operator.dist
-- creds
-- creds.dist
-- ibus-engines.uniemoji
-- knowsmore
-- knowsmore.dist
-- ledger-autosync
-- ledger-autosync.dist
-- paperwork
-- paperwork.dist
-- puddletag
-- puddletag.dist
-- pynitrokey
-- pynitrokey.dist
-- python310Packages.autofaiss
-- python310Packages.autofaiss.dist
-- python310Packages.fire
-- python310Packages.fire.dist
-- python310Packages.fuzzywuzzy
-- python310Packages.fuzzywuzzy.dist
-- python310Packages.levenshtein
-- python310Packages.levenshtein.dist
-- python310Packages.nkdfu
-- python310Packages.nkdfu.dist
-- python310Packages.paperwork-backend
-- python310Packages.paperwork-backend.dist
-- python310Packages.paperwork-shell
-- python310Packages.paperwork-shell.dist
-- python310Packages.pdf2docx
-- python310Packages.pdf2docx.dist
-- python310Packages.thefuzz
-- python310Packages.thefuzz.dist
-- trytond (python310Packages.trytond)
-- trytond.dist (python310Packages.trytond.dist)
-- python310Packages.videocr
-- python310Packages.videocr.dist
-- python311Packages.autofaiss
-- python311Packages.autofaiss.dist
-- python311Packages.fire
-- python311Packages.fire.dist
-- python311Packages.fuzzywuzzy
-- python311Packages.fuzzywuzzy.dist
-- python311Packages.levenshtein
-- python311Packages.levenshtein.dist
-- python311Packages.nkdfu
-- python311Packages.nkdfu.dist
-- python311Packages.paperwork-backend
-- python311Packages.paperwork-backend.dist
-- python311Packages.paperwork-shell
-- python311Packages.paperwork-shell.dist
-- python311Packages.pdf2docx
-- python311Packages.pdf2docx.dist
-- python311Packages.thefuzz
-- python311Packages.thefuzz.dist
-- python311Packages.trytond
-- python311Packages.trytond.dist
-- python311Packages.videocr
-- python311Packages.videocr.dist
-- sublime-music
-- sublime-music.dist
-- ulauncher
-- ulauncher.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257634
+base-commit: aa5c19d99fb00625e93ada50cc4b6089dc0d0c90
