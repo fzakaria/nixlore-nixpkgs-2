@@ -1,31 +1,42 @@
-From: "Nazar Vinnichuk" <nazar@vinnich.uk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/transmission: fix a typo in the docs
-Date: Wed, 27 Sep 2023 16:59:49 +0000
-Message-ID: <257682.patch.e40c8d373985@nixpkgs.nixlore.dev>
-In-Reply-To: <257682@nixpkgs.nixlore.dev>
-References: <257682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.aiostream: 0.4.5 -> 0.5.0
+Date: Wed, 27 Sep 2023 17:01:53 +0000
+Message-ID: <257683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257682/commits/e40c8d3739858985446f109b057224783cf923ca
-X-GitHub-Login: Kharacternyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257683
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/torrent/transmission.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/vxgmichel/aiostream/compare/refs/tags/v0.4.5...v0.5.0
 
-diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-index 752ab91fe631..b98cb5283a1a 100644
---- a/nixos/modules/services/torrent/transmission.nix
-+++ b/nixos/modules/services/torrent/transmission.nix
-@@ -182,7 +182,7 @@ in
-         example = "770";
-         description = lib.mdDoc ''
-           If not `null`, is used as the permissions
--          set by `systemd.activationScripts.transmission-daemon`
-+          set by `system.activationScripts.transmission-daemon`
-           on the directories [](#opt-services.transmission.settings.download-dir),
-           [](#opt-services.transmission.settings.incomplete-dir).
-           and [](#opt-services.transmission.settings.watch-dir).
+Changelog: https://github.com/vxgmichel/aiostream/releases/tag/v0.5.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257683
+base-commit: c22ca8e82097dc7650053c85509d9369ce8726bf
