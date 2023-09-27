@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.ttls: 1.8.0 -> 1.8.1
-Date: Wed, 27 Sep 2023 08:41:22 +0000
-Message-ID: <257605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.ttls: 1.8.0 -> 1.8.1
+Date: Wed, 27 Sep 2023 08:41:23 +0000
+Message-ID: <257605.patch.fb268fd3cee0@nixpkgs.nixlore.dev>
+In-Reply-To: <257605@nixpkgs.nixlore.dev>
+References: <257605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257605/commits/fb268fd3cee0ab326b73f19a87e1670c9a07f74f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/jschlyter/ttls/compare/refs/tags/v1.8.0...v1.8.1
 
 Changelog: https://github.com/jschlyter/ttls/blob/v1.8.1/CHANGES.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257605
-base-commit: 42c4d51f912245d3c4c3efde02ee4ec5fb17babf
+ pkgs/development/python-modules/ttls/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ttls/default.nix b/pkgs/development/python-modules/ttls/default.nix
+index 29d36e43ef2f..b4e5dcc1ec2e 100644
+--- a/pkgs/development/python-modules/ttls/default.nix
++++ b/pkgs/development/python-modules/ttls/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "ttls";
+-  version = "1.8.0";
++  version = "1.8.1";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "jschlyter";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-WhngJfDu1Dcc4M5083o8ZBC1aSp4nOKOGPni2I/Llwg=";
++    hash = "sha256-7w+VFxqv1htN5rKvMbcBV6uYqT3PT0ocv3S9Om2Ol3k=";
+   };
+ 
+   nativeBuildInputs = [
