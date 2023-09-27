@@ -1,40 +1,38 @@
-From: "telotortium" <telotortium@users.noreply.github.com>
+From: "Robert Irelan" <robert.irelan@bytedance.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Clarify: systemd.services.<name>.environment values contains specifiers
-Date: Wed, 27 Sep 2023 03:53:17 +0000
-Message-ID: <257554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lib: docs: service environment has specifiers
+Date: Wed, 27 Sep 2023 03:53:18 +0000
+Message-ID: <257554.patch.ce3652ad16b6@nixpkgs.nixlore.dev>
+In-Reply-To: <257554@nixpkgs.nixlore.dev>
+References: <257554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257554/commits/ce3652ad16b6617428ffa3a8abe68f0eb427c8b0
 X-GitHub-Login: telotortium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Clarify that `systemd.services.<name>.environment` values contain specifiers (`%` placeholders expanded by systemd). This is already documented on `systemd.services.<name>.scriptArgs`, but `environment` expands specifiers as well.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Clarify that `systemd.services.<name>.environment` values contain
+specifiers (`%` placeholders expanded by systemd). This is already
+documented on `systemd.services.<name>.scriptArgs`, but `environment`
+expands specifiers as well.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257554
-base-commit: 9e69bdb431d5e5db29de818323bc0a600166ff64
+ nixos/lib/systemd-unit-options.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/lib/systemd-unit-options.nix b/nixos/lib/systemd-unit-options.nix
+index 9c69bda471bb..ed5618b9c889 100644
+--- a/nixos/lib/systemd-unit-options.nix
++++ b/nixos/lib/systemd-unit-options.nix
+@@ -288,7 +288,10 @@ in rec {
+         default = {};
+         type = with types; attrsOf (nullOr (oneOf [ str path package ]));
+         example = { PATH = "/foo/bar/bin"; LANG = "nl_NL.UTF-8"; };
+-        description = lib.mdDoc "Environment variables passed to the service's processes.";
++        description = lib.mdDoc ''
++          Environment variables passed to the service's processes.
++          Can contain specifiers (`%` placeholders expanded by systemd, see {manpage}`systemd.unit(5)`).
++        '';
+       };
+ 
+       path = mkOption {
