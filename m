@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.hist: 2.7.1 -> 2.7.2
-Date: Wed, 27 Sep 2023 01:39:45 +0000
-Message-ID: <257544.patch.e9c8fef59890@nixpkgs.nixlore.dev>
-In-Reply-To: <257544@nixpkgs.nixlore.dev>
-References: <257544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/postgresql: take extraPlugins packageset from package option
+Date: Wed, 27 Sep 2023 01:46:39 +0000
+Message-ID: <257503.rc1337941764@nixpkgs.nixlore.dev>
+In-Reply-To: <257503@nixpkgs.nixlore.dev>
+References: <257503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257544/commits/e9c8fef5989060101db30eb149c7aeaef72bb0b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257503#discussion_r1337941764
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -104,6 +104,9 @@
+>  
+>  - `mu` now does not install `mu4e` files by default.  Users should get `mu4e` from Emacs lisp package set `emacs.pkgs.mu4e`.
+>  
+> +- `services.postgresql.extraPlugins` changed it's type from a list of packages to a function that returns the former.
+> +  For example a config line like ``services.postgresql.extraPlugins = with pkgs.postgresql_11.pkgs; [ postgis ];`` would need to be changed to ``services.postgresql.extraPlugins = ps: with ps; [ postgres ];``;
 
-diff --git a/pkgs/development/python-modules/hist/default.nix b/pkgs/development/python-modules/hist/default.nix
-index 07f8035fb2a2..8d47c7de0f73 100644
---- a/pkgs/development/python-modules/hist/default.nix
-+++ b/pkgs/development/python-modules/hist/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "hist";
--  version = "2.7.1";
-+  version = "2.7.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-/74xTCvQPDQrnxaNznFa2PNigesjFyoAlwiCqTRP6Yg=";
-+    hash = "sha256-JrGrgQ2LECIttdFh1KyvZKqgT+a6rtKWbUHB2sVgHQY=";
-   };
- 
-   buildInputs = [
+```suggestion
+  For example a config line like ``services.postgresql.extraPlugins = with pkgs.postgresql_11.pkgs; [ postgis ];`` would need to be changed to ``services.postgresql.extraPlugins = ps: with ps; [ postgis ];``;
+```
