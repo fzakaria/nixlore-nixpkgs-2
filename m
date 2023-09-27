@@ -1,43 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.py-dormakaba-dkey: 1.0.4 -> 1.0.5
-Date: Wed, 27 Sep 2023 19:25:29 +0000
-Message-ID: <257707.patch.868016c39838@nixpkgs.nixlore.dev>
-In-Reply-To: <257707@nixpkgs.nixlore.dev>
-References: <257707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python311Packages.ntc-templates: 3.2.0 -> 3.5.0
+Date: Wed, 27 Sep 2023 19:25:56 +0000
+Message-ID: <257708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257707/commits/868016c398387be3385b9155f587584724e2c10f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257708
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/emontnemery/py-dormakaba-dkey/compare/refs/tags/1.0.4...1.0.5
+Diff: https://github.com/networktocode/ntc-templates/compare/refs/tags/v3.2.0...v3.5.0
 
-Changelog: https://github.com/emontnemery/py-dormakaba-dkey/releases/tag/1.0.5
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/py-dormakaba-dkey/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/py-dormakaba-dkey/default.nix b/pkgs/development/python-modules/py-dormakaba-dkey/default.nix
-index 27443d166e76..405c1e61cad6 100644
---- a/pkgs/development/python-modules/py-dormakaba-dkey/default.nix
-+++ b/pkgs/development/python-modules/py-dormakaba-dkey/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "py-dormakaba-dkey";
--  version = "1.0.4";
-+  version = "1.0.5";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.10";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "emontnemery";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-1jIsKQa27XNVievU02jjanRWFtJDYsHolgPBab6qpM0=";
-+    hash = "sha256-kS99du9EZwki6J2q+nI44rx/AWIPtq7wXR/61ZcyUSM=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/257708
+base-commit: bdce311b57ec1c78d43c423506f34e37c989e98b
