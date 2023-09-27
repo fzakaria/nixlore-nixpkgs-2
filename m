@@ -1,21 +1,25 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goat: init at unstable-2022-08-15
-Date: Wed, 27 Sep 2023 16:39:18 +0000
-Message-ID: <257103.rc1338903135@nixpkgs.nixlore.dev>
-In-Reply-To: <257103.rc1338885044@nixpkgs.nixlore.dev>
-References: <257103@nixpkgs.nixlore.dev> <257103.rc1338885044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimUtils: buildVimPluginFrom2Nix renamed to buildVimPlugin
+Date: Wed, 27 Sep 2023 16:45:06 +0000
+Message-ID: <257487.rc1338910778@nixpkgs.nixlore.dev>
+In-Reply-To: <257487.rc1338777847@nixpkgs.nixlore.dev>
+References: <257487@nixpkgs.nixlore.dev> <257487.rc1338777847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257103#discussion_r1338903135
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257487#discussion_r1338910778
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/goat/package.nix b/pkgs/by-name/go/goat/package.nix
-> @@ -0,0 +1,26 @@
-> +{ lib
-> +, fetchFromGitHub
-> +, buildGoModule
+> diff --git a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
+> @@ -16,8 +16,8 @@ rec {
+>      , namePrefix ? "vimplugin-"
+>      , src
+>      , unpackPhase ? ""
+> -    , configurePhase ? ""
+> -    , buildPhase ? ""
+> +    , configurePhase ? ":"
+> +    , buildPhase ? ":"
 
-Again, is this documented anywhere?
+ooh good to know, then keeping this as `:` sounds good to me
