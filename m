@@ -1,106 +1,38 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/26] minimal-bootstrap.bzip2: build with musl
-Date: Wed, 27 Sep 2023 05:35:55 +0000
-Message-ID: <257559.patch.adf49a8b0c74@nixpkgs.nixlore.dev>
-In-Reply-To: <257559@nixpkgs.nixlore.dev>
-References: <257559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skeema: 1.10.1 -> 1.11.0
+Date: Wed, 27 Sep 2023 05:43:18 +0000
+Message-ID: <257560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257559/commits/adf49a8b0c74762559ea518b953080b810efee9f
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257560
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/minimal-bootstrap/bzip2/default.nix | 29 +++++--------------
- .../linux/minimal-bootstrap/default.nix       |  4 ++-
- 2 files changed, 10 insertions(+), 23 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/bzip2/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/bzip2/default.nix
-index 84fb7a0a1b73..05da061ac263 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/bzip2/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/bzip2/default.nix
-@@ -3,7 +3,7 @@
- , bash
- , tinycc
- , gnumake
--, gnupatch
-+, gnutar
- , gzip
- }:
- let
-@@ -14,16 +14,6 @@ let
-     url = "https://sourceware.org/pub/bzip2/bzip2-${version}.tar.gz";
-     sha256 = "0s92986cv0p692icqlw1j42y9nld8zd83qwhzbqd61p1dqbh6nmb";
-   };
--
--  patches = [
--    # mes libc has no time support, so we remove that.
--    # It also does not have fch{own,mod}, which we don't care about in the bootstrap
--    # anyway, so we can null-op those calls.
--    (fetchurl {
--      url = "https://github.com/fosslinux/live-bootstrap/raw/87e9d7db9d22b400d1c05247254ac39ee2577e80/sysa/bzip2-1.0.8/patches/mes-libc.patch";
--      sha256 = "14dciwib28h413skzfkh7samzh8x87dmwhldyxxphff04pvl1j3c";
--    })
--  ];
- in
- bash.runCommand "${pname}-${version}" {
-   inherit pname version;
-@@ -31,13 +21,13 @@ bash.runCommand "${pname}-${version}" {
-   nativeBuildInputs = [
-     tinycc.compiler
-     gnumake
--    gnupatch
-+    gnutar
-     gzip
-   ];
- 
-   passthru.tests.get-version = result:
-     bash.runCommand "${pname}-get-version-${version}" {} ''
--      ${result}/bin/bzip2 --version --help
-+      ${result}/bin/bzip2 --help
-       mkdir $out
-     '';
- 
-@@ -50,21 +40,16 @@ bash.runCommand "${pname}-${version}" {
-   };
- } ''
-   # Unpack
--  cp ${src} bzip2.tar.gz
--  gunzip bzip2.tar.gz
--  untar --file bzip2.tar
--  rm bzip2.tar
-+  tar xzf ${src}
-   cd bzip2-${version}
- 
--  # Patch
--  ${lib.concatMapStringsSep "\n" (f: "patch -Np0 -i ${f}") patches}
--
-   # Build
-   make \
--    CC="tcc -B ${tinycc.libs}/lib -I ." \
-+    -j $NIX_BUILD_CORES \
-+    CC="tcc -B ${tinycc.libs}/lib" \
-     AR="tcc -ar" \
-     bzip2 bzip2recover
- 
-   # Install
--  make install PREFIX=$out
-+  make install -j $NIX_BUILD_CORES PREFIX=$out
- ''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index 7b6dcd4c447d..5da47e46edaa 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -32,7 +32,9 @@ lib.makeScope
- 
-     bzip2 = callPackage ./bzip2 {
-       bash = bash_2_05;
--      tinycc = tinycc-mes;
-+      tinycc = tinycc-musl;
-+      gnumake = gnumake-musl;
-+      gnutar = gnutar-musl;
-     };
- 
-     coreutils = callPackage ./coreutils { tinycc = tinycc-mes; };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257560
+base-commit: 3c584440afe9d4e747c9a5d4942977a5fa05191f
