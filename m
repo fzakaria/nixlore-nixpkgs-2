@@ -1,43 +1,39 @@
-From: "Julow" <Julow@users.noreply.github.com>
+From: "Jules Aguillon" <jules@j3s.fr>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.merlin:_4.10_=E2=86=92_4.12?=
-Date: Wed, 27 Sep 2023 10:05:22 +0000
-Message-ID: <257624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.merlin: Fix OCaml version shortening
+Date: Wed, 27 Sep 2023 10:05:23 +0000
+Message-ID: <257624.patch.fd2e1d267df8@nixpkgs.nixlore.dev>
+In-Reply-To: <257624@nixpkgs.nixlore.dev>
+References: <257624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257624/commits/fd2e1d267df8ed556c6cd1135eecd12693d45224
 X-GitHub-Login: Julow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The first commit changes the version calculation to be correct on the newer version with OCaml 5.1.
-
-A lot of older versions are present. Is this intended or did they just not got removed ? I decided to skip adding 4.11 until this question is resolved.
-I suggest removing 4.8 to 4.10 included. This question does not block this PR.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The previous method was incompatible with future Merlin versions.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257624
-base-commit: f3dab3509afca932f3f4fd0908957709bb1c1f57
+ pkgs/development/tools/ocaml/merlin/4.x.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/ocaml/merlin/4.x.nix b/pkgs/development/tools/ocaml/merlin/4.x.nix
+index 6cd8154877eb..06f358eb8281 100644
+--- a/pkgs/development/tools/ocaml/merlin/4.x.nix
++++ b/pkgs/development/tools/ocaml/merlin/4.x.nix
+@@ -28,8 +28,13 @@ let
+     "4.10-500" = "sha256-m9+Qz8DT94yNSwpamTVLQKISHtRVBWnZD3t/yyujSZ0=";
+   };
+ 
+-  ocamlVersionShorthand = lib.substring 0 3
+-    (lib.concatStrings (lib.splitVersion ocaml.version));
++  ocamlVersionShorthand =
++    let
++      v = lib.splitVersion ocaml.version;
++      major = builtins.elemAt v 0;
++      minor = builtins.elemAt v 1;
++      minor_prefix = if builtins.stringLength minor < 2 then "0" else "";
++    in "${toString major}${minor_prefix}${toString minor}";
+ 
+   version = "${merlinVersion}-${ocamlVersionShorthand}";
+ in
