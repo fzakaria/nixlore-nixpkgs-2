@@ -1,40 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: `darwin.linux-builder` is not available in the channels
-Date: Wed, 27 Sep 2023 18:09:39 +0000
-Message-ID: <257686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlnavigator: 0.6.0 -> 0.6.3
+Date: Wed, 27 Sep 2023 18:12:56 +0000
+Message-ID: <257662.c1737864552@nixpkgs.nixlore.dev>
+In-Reply-To: <257662@nixpkgs.nixlore.dev>
+References: <257662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257686
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257662#issuecomment-1737864552
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Result of `nixpkgs-review pr 257662` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Steps to reproduce the behavior:
-1. build a `nix-darwin` with `nix.linux-builder.enable = true`
-2. get a build error `error: a 'aarch64-linux' with features {} is required to build` ...,
+  1 package built:
 
-### Build log
-```
-error: a 'aarch64-linux' with features {} is required to build '/nix/store/lk8i8sflk65q5i8lx3xa7xka3pkqd7qp-append-initrd-secrets.drv', but I am a 'aarch64-darwin' with features {benchmark, big-parallel, nixos-test}
-
-```
-### Additional context
-
-The linux builder is crucial for bootstrapping the capability to build linux derivations on macOS.
-It should always be available in the relevant channels to prevent this error.
-
-### Notify maintainers
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/257686
+- perlnavigator
