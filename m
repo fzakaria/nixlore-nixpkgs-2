@@ -1,31 +1,256 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.ntc-templates: update disabled
-Date: Wed, 27 Sep 2023 19:25:59 +0000
-Message-ID: <257708.patch.2809a43aa8f0@nixpkgs.nixlore.dev>
-In-Reply-To: <257708@nixpkgs.nixlore.dev>
-References: <257708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.netaddr: 0.8.0 -> 0.9.0
+Date: Wed, 27 Sep 2023 19:27:00 +0000
+Message-ID: <257703.c1737957917@nixpkgs.nixlore.dev>
+In-Reply-To: <257703@nixpkgs.nixlore.dev>
+References: <257703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257708/commits/2809a43aa8f07e8a127cd3331d161b8d9134cd37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257703#issuecomment-1737957917
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ntc-templates/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 257703` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/ntc-templates/default.nix b/pkgs/development/python-modules/ntc-templates/default.nix
-index 8f3f03c15784..e8c1be951a4f 100644
---- a/pkgs/development/python-modules/ntc-templates/default.nix
-+++ b/pkgs/development/python-modules/ntc-templates/default.nix
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   version = "3.5.0";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "networktocode";
+  8 packages marked as broken and skipped:
+
+- python310Packages.oslo-db
+- python310Packages.oslo-db.dist
+- python310Packages.subunit2sql
+- python310Packages.subunit2sql.dist
+- python311Packages.oslo-db
+- python311Packages.oslo-db.dist
+- python311Packages.subunit2sql
+- python311Packages.subunit2sql.dist
+
+  8 packages failed to build:
+
+- openvswitch-lts
+- openvswitch-lts.man
+- privacyidea
+- privacyidea.dist
+- python311Packages.ansible-kernel
+- python311Packages.ansible-kernel.dist
+- python311Packages.ansible-runner
+- python311Packages.ansible-runner.dist
+
+  216 packages built:
+
+- ansible (python310Packages.ansible-core)
+- ansible-later
+- ansible-later.dist
+- ansible-lint
+- ansible-lint.dist
+- ansible.dist (python310Packages.ansible-core.dist)
+- ansible_2_13
+- ansible_2_13.dist
+- ansible_2_14
+- ansible_2_14.dist
+- bcc
+- bcc.man
+- bpftrace
+- bpftrace.man
+- crackmapexec
+- crackmapexec.dist
+- das
+- das.dist
+- dnsrecon
+- dnsrecon.dist
+- evillimiter
+- evillimiter.dist
+- freeipa
+- glanceclient (python310Packages.python-glanceclient)
+- glanceclient.dist (python310Packages.python-glanceclient.dist)
+- heatclient (python310Packages.python-heatclient)
+- heatclient.dist (python310Packages.python-heatclient.dist)
+- ironicclient (python310Packages.python-ironicclient)
+- ironicclient.dist (python310Packages.python-ironicclient.dist)
+- kargo
+- kargo.dist
+- kube-hunter
+- kube-hunter.dist
+- linuxKernel.packages.hardkernel_4_14.oci-seccomp-bpf-hook
+- linuxKernel.packages.hardkernel_4_14.oci-seccomp-bpf-hook.man
+- linuxKernel.packages.linux_5_4.system76-scheduler (linuxKernel.packages.linux_4_14.system76-scheduler ,linuxKernel.packages.linux_5_4_hardened.system76-scheduler ,linuxKernel.packages.linux_6_1.system76-scheduler ,linuxKernel.packages.linux_6_1_hardened.system76-scheduler ,linuxKernel.packages.linux_6_4.system76-scheduler ,linuxKernel.packages.linux_6_4_hardened.system76-scheduler ,linuxKernel.packages.linux_6_5.system76-scheduler ,linuxKernel.packages.linux_6_5_hardened.system76-scheduler ,linuxKernel.packages.linux_hardened.system76-scheduler ,linuxKernel.packages.linux_latest_libre.system76-scheduler ,linuxKernel.packages.linux_libre.system76-scheduler ,linuxKernel.packages.linux_lqx.system76-scheduler ,linuxKernel.packages.linux_testing_bcachefs.system76-scheduler ,linuxKernel.packages.linux_xanmod.system76-scheduler ,linuxKernel.packages.linux_xanmod_latest.system76-scheduler ,linuxKernel.packages.linux_xanmod_stable.system76-scheduler ,linuxKernel.packages.linux_zen.system76-scheduler)
+- manilaclient (python310Packages.python-manilaclient)
+- manilaclient.dist (python310Packages.python-manilaclient.dist)
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-ldap3
+- matrix-synapse-plugins.matrix-synapse-ldap3.dist
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
+- matrix-synapse-unwrapped
+- matrix-synapse-unwrapped.dist
+- molecule (python310Packages.molecule)
+- molecule.dist (python310Packages.molecule.dist)
+- napalm
+- napalm.dist
+- netbox (netbox_3_6)
+- octoprint
+- octoprint.dist
+- openstackclient (python310Packages.python-openstackclient)
+- openstackclient.dist (python310Packages.python-openstackclient.dist)
+- openvswitch
+- openvswitch.man
+- peering-manager
+- picosnitch
+- picosnitch.dist
+- pipework
+- python310Packages.ansible
+- python310Packages.ansible-compat
+- python310Packages.ansible-compat.dist
+- python310Packages.ansible-kernel
+- python310Packages.ansible-kernel.dist
+- python310Packages.ansible-runner
+- python310Packages.ansible-runner.dist
+- python310Packages.ansible-vault-rw
+- python310Packages.ansible-vault-rw.dist
+- python310Packages.ansible.dist
+- python310Packages.django-postgresql-netfields
+- python310Packages.django-postgresql-netfields.dist
+- python310Packages.fiblary3-fork
+- python310Packages.fiblary3-fork.dist
+- python310Packages.ipfshttpclient
+- python310Packages.ipfshttpclient.dist
+- python310Packages.junos-eznc
+- python310Packages.junos-eznc.dist
+- python310Packages.keystoneauth1
+- python310Packages.keystoneauth1.dist
+- python310Packages.lsassy
+- python310Packages.lsassy.dist
+- python310Packages.napalm
+- python310Packages.napalm-hp-procurve
+- python310Packages.napalm-hp-procurve.dist
+- python310Packages.napalm.dist
+- python310Packages.netaddr
+- python310Packages.netaddr.dist
+- python310Packages.netutils
+- python310Packages.netutils.dist
+- python310Packages.niko-home-control
+- python310Packages.niko-home-control.dist
+- python310Packages.openstacksdk
+- python310Packages.openstacksdk.dist
+- python310Packages.osc-lib
+- python310Packages.osc-lib.dist
+- python310Packages.oslo-concurrency
+- python310Packages.oslo-concurrency.dist
+- python310Packages.oslo-config
+- python310Packages.oslo-config.dist
+- python310Packages.oslo-log
+- python310Packages.oslo-log.dist
+- python310Packages.oslo-serialization
+- python310Packages.oslo-serialization.dist
+- python310Packages.oslo-utils
+- python310Packages.oslo-utils.dist
+- python310Packages.py-multiaddr
+- python310Packages.py-multiaddr.dist
+- python310Packages.pyeapi
+- python310Packages.pyeapi.dist
+- python310Packages.pyrad
+- python310Packages.pyrad.dist
+- python310Packages.pytest-ansible
+- python310Packages.pytest-ansible.dist
+- python310Packages.pytest-testinfra
+- python310Packages.pytest-testinfra.dist
+- python310Packages.python-cinderclient
+- python310Packages.python-cinderclient.dist
+- python310Packages.python-keystoneclient
+- python310Packages.python-keystoneclient.dist
+- python310Packages.python-novaclient
+- python310Packages.python-novaclient.dist
+- swiftclient (python310Packages.python-swiftclient)
+- swiftclient.dist (python310Packages.python-swiftclient.dist)
+- python310Packages.tempest
+- python310Packages.tempest.dist
+- wfuzz (python310Packages.wfuzz)
+- wfuzz.dist (python310Packages.wfuzz.dist)
+- python311Packages.ansible
+- python311Packages.ansible-compat
+- python311Packages.ansible-compat.dist
+- python311Packages.ansible-core
+- python311Packages.ansible-core.dist
+- python311Packages.ansible-vault-rw
+- python311Packages.ansible-vault-rw.dist
+- python311Packages.ansible.dist
+- python311Packages.django-postgresql-netfields
+- python311Packages.django-postgresql-netfields.dist
+- python311Packages.fiblary3-fork
+- python311Packages.fiblary3-fork.dist
+- python311Packages.ipfshttpclient
+- python311Packages.ipfshttpclient.dist
+- python311Packages.junos-eznc
+- python311Packages.junos-eznc.dist
+- python311Packages.keystoneauth1
+- python311Packages.keystoneauth1.dist
+- python311Packages.lsassy
+- python311Packages.lsassy.dist
+- python311Packages.molecule
+- python311Packages.molecule.dist
+- python311Packages.napalm
+- python311Packages.napalm-hp-procurve
+- python311Packages.napalm-hp-procurve.dist
+- python311Packages.napalm.dist
+- python311Packages.netaddr
+- python311Packages.netaddr.dist
+- python311Packages.netutils
+- python311Packages.netutils.dist
+- python311Packages.niko-home-control
+- python311Packages.niko-home-control.dist
+- python311Packages.openstacksdk
+- python311Packages.openstacksdk.dist
+- python311Packages.osc-lib
+- python311Packages.osc-lib.dist
+- python311Packages.oslo-concurrency
+- python311Packages.oslo-concurrency.dist
+- python311Packages.oslo-config
+- python311Packages.oslo-config.dist
+- python311Packages.oslo-log
+- python311Packages.oslo-log.dist
+- python311Packages.oslo-serialization
+- python311Packages.oslo-serialization.dist
+- python311Packages.oslo-utils
+- python311Packages.oslo-utils.dist
+- python311Packages.py-multiaddr
+- python311Packages.py-multiaddr.dist
+- python311Packages.pyeapi
+- python311Packages.pyeapi.dist
+- python311Packages.pyrad
+- python311Packages.pyrad.dist
+- python311Packages.pytest-ansible
+- python311Packages.pytest-ansible.dist
+- python311Packages.pytest-testinfra
+- python311Packages.pytest-testinfra.dist
+- python311Packages.python-cinderclient
+- python311Packages.python-cinderclient.dist
+- python311Packages.python-glanceclient
+- python311Packages.python-glanceclient.dist
+- python311Packages.python-heatclient
+- python311Packages.python-heatclient.dist
+- python311Packages.python-ironicclient
+- python311Packages.python-ironicclient.dist
+- python311Packages.python-keystoneclient
+- python311Packages.python-keystoneclient.dist
+- python311Packages.python-manilaclient
+- python311Packages.python-manilaclient.dist
+- python311Packages.python-novaclient
+- python311Packages.python-novaclient.dist
+- python311Packages.python-openstackclient
+- python311Packages.python-openstackclient.dist
+- python311Packages.python-swiftclient
+- python311Packages.python-swiftclient.dist
+- python311Packages.tempest
+- python311Packages.tempest.dist
+- python311Packages.wfuzz
+- python311Packages.wfuzz.dist
+- sockdump
+- terraform-compliance
+- terraform-compliance.dist
+- theharvester
+- theharvester.dist
+- whatip
