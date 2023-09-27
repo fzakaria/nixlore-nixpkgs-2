@@ -1,38 +1,98 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] wyoming-piper: 1.2.0 -> 1.3.2
-Date: Wed, 27 Sep 2023 03:59:50 +0000
-Message-ID: <257555.patch.6c8832e2b88a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python311Packages.webrtc-noise-gain: init at 1.2.0
+Date: Wed, 27 Sep 2023 03:59:51 +0000
+Message-ID: <257555.patch.e75579e56670@nixpkgs.nixlore.dev>
 In-Reply-To: <257555@nixpkgs.nixlore.dev>
 References: <257555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257555/commits/6c8832e2b88a966909ab5c674fc2ace6d9e0fdea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257555/commits/e75579e566709d3adaa52e72015fd9522dfc435a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/wyoming/piper.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tiny wrapper around webrtc-audio-processing for noise suppression/auto gain only.
 
-diff --git a/pkgs/tools/audio/wyoming/piper.nix b/pkgs/tools/audio/wyoming/piper.nix
-index c5ce6f99005b..fbc52a88aa20 100644
---- a/pkgs/tools/audio/wyoming/piper.nix
-+++ b/pkgs/tools/audio/wyoming/piper.nix
-@@ -5,13 +5,13 @@
+https://github.com/rhasspy/webrtc-noise-gain
+---
+ .../webrtc-noise-gain/default.nix             | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/webrtc-noise-gain/default.nix
+
+diff --git a/pkgs/development/python-modules/webrtc-noise-gain/default.nix b/pkgs/development/python-modules/webrtc-noise-gain/default.nix
+new file mode 100644
+index 000000000000..52b1d1fde48a
+--- /dev/null
++++ b/pkgs/development/python-modules/webrtc-noise-gain/default.nix
+@@ -0,0 +1,56 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, stdenv
++
++# build-system
++, pybind11
++, setuptools
++
++# native dependencies
++, abseil-cpp
++, darwin
++
++# tests
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "webrtc-noise-gain";
++  version = "1.2.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "rhasspy";
++    repo = "webrtc-noise-gain";
++    rev = "v${version}";
++    hash = "sha256-yHuCa2To9/9kD+tLG239I1aepuhcPUV4a4O1TQtBPlE=";
++  };
++
++  nativeBuildInputs = [
++    pybind11
++    setuptools
++  ];
++
++  buildInputs = [
++    abseil-cpp
++  ] ++ lib.optionals (stdenv.isDarwin) [
++    darwin.apple_sdk.frameworks.CoreServices
++  ];
++
++  pythonImportsCheck = [
++    "webrtc_noise_gain"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "Tiny wrapper around webrtc-audio-processing for noise suppression/auto gain only";
++    homepage = "https://github.com/rhasspy/webrtc-noise-gain";
++    changelog = "https://github.com/rhasspy/webrtc-noise-gain/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fdf90d36ba3d..cf7d72b5347d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13929,6 +13929,8 @@ self: super: with self; {
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "wyoming-piper";
--  version = "1.2.0";
-+  version = "1.3.2";
-   format = "setuptools";
+   weboob = callPackage ../development/python-modules/weboob { };
  
-   src = fetchPypi {
-     pname = "wyoming_piper";
-     inherit version;
--    hash = "sha256-cdCWpejHNCjyYtIxGms9yaEerRmFnGllUN7+3uQy4mQ=";
-+    hash = "sha256-WyoHwIF3xC5nOa7iQ8/esfdwahbU6YJzK5G2Vi3mV4M=";
-   };
++  webrtc-noise-gain = callPackage ../development/python-modules/webrtc-noise-gain { };
++
+   webrtcvad = callPackage ../development/python-modules/webrtcvad { };
  
-   patches = [
+   websocket-client = callPackage ../development/python-modules/websocket-client { };
