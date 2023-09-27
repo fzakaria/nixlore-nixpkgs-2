@@ -1,37 +1,95 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.wyoming: 1.1.0 -> 1.2.0
-Date: Wed, 27 Sep 2023 19:34:57 +0000
-Message-ID: <257710.patch.e90433b1a82b@nixpkgs.nixlore.dev>
-In-Reply-To: <257710@nixpkgs.nixlore.dev>
-References: <257710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.ntc-templates: 3.2.0 -> 3.5.0
+Date: Wed, 27 Sep 2023 19:38:35 +0000
+Message-ID: <257708.c1737971343@nixpkgs.nixlore.dev>
+In-Reply-To: <257708@nixpkgs.nixlore.dev>
+References: <257708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257710/commits/e90433b1a82be36edfd5487c17d2593f5011b56d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257708#issuecomment-1737971343
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wyoming/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 257708` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/wyoming/default.nix b/pkgs/development/python-modules/wyoming/default.nix
-index feb7106c513c..ccdb4908729d 100644
---- a/pkgs/development/python-modules/wyoming/default.nix
-+++ b/pkgs/development/python-modules/wyoming/default.nix
-@@ -5,12 +5,12 @@
- 
- buildPythonPackage rec {
-   pname = "wyoming";
--  version = "1.1.0";
-+  version = "1.2.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-I5GgDu9HRj6fIX66q3RuDeB13h6dpwxrSBxKhzE+Fus=";
-+    hash = "sha256-mgNhc8PMRrwfvGZEcgIvQ/P2dysdDo2juvZccvb2C/g=";
-   };
- 
-   pythonImportsCheck = [
+  77 packages built:
+
+- ansible (python310Packages.ansible-core)
+- ansible-later
+- ansible-later.dist
+- ansible-lint
+- ansible-lint.dist
+- ansible.dist (python310Packages.ansible-core.dist)
+- ansible_2_13
+- ansible_2_13.dist
+- ansible_2_14
+- ansible_2_14.dist
+- kargo
+- kargo.dist
+- molecule (python310Packages.molecule)
+- molecule.dist (python310Packages.molecule.dist)
+- napalm
+- napalm.dist
+- peering-manager
+- python310Packages.ansible
+- python310Packages.ansible-compat
+- python310Packages.ansible-compat.dist
+- python310Packages.ansible-kernel
+- python310Packages.ansible-kernel.dist
+- python310Packages.ansible-runner
+- python310Packages.ansible-runner.dist
+- python310Packages.ansible-vault-rw
+- python310Packages.ansible-vault-rw.dist
+- python310Packages.ansible.dist
+- python310Packages.junos-eznc
+- python310Packages.junos-eznc.dist
+- python310Packages.napalm
+- python310Packages.napalm-hp-procurve
+- python310Packages.napalm-hp-procurve.dist
+- python310Packages.napalm.dist
+- python310Packages.netmiko
+- python310Packages.netmiko.dist
+- python310Packages.netutils
+- python310Packages.netutils.dist
+- python310Packages.ntc-templates
+- python310Packages.ntc-templates.dist
+- python310Packages.pytest-ansible
+- python310Packages.pytest-ansible.dist
+- python310Packages.pytest-testinfra
+- python310Packages.pytest-testinfra.dist
+- ttp (python310Packages.ttp)
+- ttp.dist (python310Packages.ttp.dist)
+- python311Packages.ansible
+- python311Packages.ansible-compat
+- python311Packages.ansible-compat.dist
+- python311Packages.ansible-core
+- python311Packages.ansible-core.dist
+- python311Packages.ansible-kernel
+- python311Packages.ansible-kernel.dist
+- python311Packages.ansible-runner
+- python311Packages.ansible-runner.dist
+- python311Packages.ansible-vault-rw
+- python311Packages.ansible-vault-rw.dist
+- python311Packages.ansible.dist
+- python311Packages.junos-eznc
+- python311Packages.junos-eznc.dist
+- python311Packages.molecule
+- python311Packages.molecule.dist
+- python311Packages.napalm
+- python311Packages.napalm-hp-procurve
+- python311Packages.napalm-hp-procurve.dist
+- python311Packages.napalm.dist
+- python311Packages.netmiko
+- python311Packages.netmiko.dist
+- python311Packages.netutils
+- python311Packages.netutils.dist
+- python311Packages.ntc-templates
+- python311Packages.ntc-templates.dist
+- python311Packages.pytest-ansible
+- python311Packages.pytest-ansible.dist
+- python311Packages.pytest-testinfra
+- python311Packages.pytest-testinfra.dist
+- python311Packages.ttp
+- python311Packages.ttp.dist
