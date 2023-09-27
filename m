@@ -1,19 +1,19 @@
-From: "hschaeidt" <hschaeidt@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mastodon: 4.1.9 -> 4.2.1
-Date: Wed, 27 Sep 2023 07:43:34 +0000
-Message-ID: <251950.c1736873880@nixpkgs.nixlore.dev>
-In-Reply-To: <251950@nixpkgs.nixlore.dev>
-References: <251950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] box64: Post-0.2.4 refactoring
+Date: Wed, 27 Sep 2023 09:52:40 +0000
+Message-ID: <251662.c1737077753@nixpkgs.nixlore.dev>
+In-Reply-To: <251662@nixpkgs.nixlore.dev>
+References: <251662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251950#issuecomment-1736873880
-X-GitHub-Login: hschaeidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251662#issuecomment-1737077753
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, thank you for the update. I really appreciate the nixos implementation of mastodon as it ships all performance related best practices out of the box.
+@matthiasbeyer: If you `nixpkgs-review`ed it with no requests to change anything, can I assume that you meant to approve it?
 
-Probably this should not be part of this change, but regarding the new search changes a rebuild of the Elasticsearch indices are necessary. We do have the use case for automatic upgrades for database migrations, would it make sense to have in the long term a similar implementation for Elasticsearch indices upgrades?
+@AndersonTorres: Is there anything else about the changes that looks off to you?
 
-Usually it is done by running `tootctl search deploy` https://docs.joinmastodon.org/admin/tootctl/#search-deploy
+Thanks.
