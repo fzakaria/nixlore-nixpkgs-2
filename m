@@ -1,104 +1,40 @@
-From: "Laurent CaniBot" <laurent@marigold.dev>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ligo: 0.72.0 -> 1.0.0
-Date: Wed, 27 Sep 2023 19:06:19 +0000
-Message-ID: <257704.patch.67bd77f0ea31@nixpkgs.nixlore.dev>
-In-Reply-To: <257704@nixpkgs.nixlore.dev>
-References: <257704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pkgsStatic.xorg.libxcvt: mark unsupported
+Date: Wed, 27 Sep 2023 19:07:16 +0000
+Message-ID: <257705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257704/commits/67bd77f0ea318f506c7384daff1d25f39c619fb2
-X-GitHub-Login: Marigold-infrabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257705
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ligo/default.nix | 27 +++++++++------------
- pkgs/top-level/all-packages.nix             | 10 +++++---
- 2 files changed, 19 insertions(+), 18 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/ligo/default.nix b/pkgs/development/compilers/ligo/default.nix
-index 8257eab56aa2..ccba9ca3a1b2 100644
---- a/pkgs/development/compilers/ligo/default.nix
-+++ b/pkgs/development/compilers/ligo/default.nix
-@@ -15,31 +15,28 @@
- 
- ocamlPackages.buildDunePackage rec {
-   pname = "ligo";
--  version = "0.72.0";
-+  version = "1.0.0";
-   src = fetchFromGitLab {
-     owner = "ligolang";
-     repo = "ligo";
-     rev = version;
--    sha256 = "sha256-DQ3TxxLxi8/W1+uBX7NEBIsVXBKnJBa6YNRBFleNrEA=";
-+    sha256 = "sha256-tHIIA1JE7mzDIf2v9IEZt1pjVQEA89zjTsmqhzTn3Wc=";
-     fetchSubmodules = true;
-   };
- 
-   postPatch = ''
--    substituteInPlace "vendors/tezos-ligo/src/lib_hacl/hacl.ml" \
-+    substituteInPlace "vendors/tezos-ligo/dune-project" \
-       --replace \
--        "Hacl.NaCl.Noalloc.Easy.secretbox ~pt:msg ~n:nonce ~key ~ct:cmsg" \
--        "Hacl.NaCl.Noalloc.Easy.secretbox ~pt:msg ~n:nonce ~key ~ct:cmsg ()" \
-+        "(using ctypes 0.1)" \
-+        "(using ctypes 0.3)" \
-       --replace \
--        "Hacl.NaCl.Noalloc.Easy.box_afternm ~pt:msg ~n:nonce ~ck:k ~ct:cmsg" \
--        "Hacl.NaCl.Noalloc.Easy.box_afternm ~pt:msg ~n:nonce ~ck:k ~ct:cmsg ()"
-+        "(lang dune 3.0)" \
-+        "(lang dune 3.7)"
- 
--    substituteInPlace "vendors/tezos-ligo/src/lib_crypto/crypto_box.ml" \
-+    substituteInPlace "src/coq/dune" \
-       --replace \
--        "secretbox_open ~key ~nonce ~cmsg ~msg" \
--        "secretbox_open ~key ~nonce ~cmsg ~msg ()" \
--      --replace \
--        "Box.box_open ~k ~nonce ~cmsg ~msg" \
--        "Box.box_open ~k ~nonce ~cmsg ~msg ()"
-+        "(name ligo_coq)" \
-+        "(name ligo_coq)(mode vo)"
-   '';
- 
-   # The build picks this up for ligo --version
-@@ -48,8 +45,6 @@ ocamlPackages.buildDunePackage rec {
-   # This is a hack to work around the hack used in the dune files
-   OPAM_SWITCH_PREFIX = "${tezos-rust-libs}";
- 
--  duneVersion = "3";
--
-   strictDeps = true;
- 
-   nativeBuildInputs = [
-@@ -93,6 +88,8 @@ ocamlPackages.buildDunePackage rec {
-     parse-argv
-     hacl-star
-     prometheus
-+    lwt_ppx
-+    msgpck
-     # lsp
-     linol
-     linol-lwt
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d4016ea74328..67310181853f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9880,9 +9880,13 @@ with pkgs;
- 
-   ldc = callPackage ../development/compilers/ldc { };
- 
--  ligo = callPackage ../development/compilers/ligo {
--    coq = coq_8_14;
--    ocamlPackages = ocaml-ng.ocamlPackages_4_14_janeStreet_0_15;
-+  ligo =
-+    let ocaml_p = ocaml-ng.ocamlPackages_4_14_janeStreet_0_15; in
-+    callPackage ../development/compilers/ligo {
-+    coq = coq_8_13.override {
-+      customOCamlPackages = ocaml_p;
-+    };
-+    ocamlPackages = ocaml_p;
-   };
- 
-   lego = callPackage ../tools/admin/lego { };
+Uses `shared_library` in Meson.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257705
+base-commit: bdce311b57ec1c78d43c423506f34e37c989e98b
