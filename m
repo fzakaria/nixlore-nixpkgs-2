@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] graalvm-ce: 22.3.1 -> 21.0.0
-Date: Wed, 27 Sep 2023 21:57:21 +0000
-Message-ID: <257433.c1738131910@nixpkgs.nixlore.dev>
-In-Reply-To: <257433@nixpkgs.nixlore.dev>
-References: <257433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] composefs: init at 1.0.0
+Date: Wed, 27 Sep 2023 22:13:10 +0000
+Message-ID: <257449.c1738156562@nixpkgs.nixlore.dev>
+In-Reply-To: <257449@nixpkgs.nixlore.dev>
+References: <257449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257433#issuecomment-1738131910
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257449#issuecomment-1738156562
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build babashka babashka-unwrapped bbin clj-kondo clojure-lsp dapl-native dbqn-native graalvm-ce graalvmCEPackages.graaljs graalvmCEPackages.graalnodejs graalvmCEPackages.graalpy graalvmCEPackages.truffleruby jet neil vscode-extensions.betterthantomorrow.calva zprint
-
-Finally fix the remaining issues in macOS thanks to the help of @reckenrode. This PR should be ready for review/merge now.
+Ping @wegank - As the person who merged the last few ostree updates this might be your area. Although I believe composefs is currently locked to their vendored version.
