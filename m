@@ -1,37 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python311Packages.wyoming: 1.1.0 -> 1.2.0
-Date: Wed, 27 Sep 2023 03:59:49 +0000
-Message-ID: <257555.patch.88158a172b35@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] wyoming-piper: 1.2.0 -> 1.3.2
+Date: Wed, 27 Sep 2023 03:59:50 +0000
+Message-ID: <257555.patch.6c8832e2b88a@nixpkgs.nixlore.dev>
 In-Reply-To: <257555@nixpkgs.nixlore.dev>
 References: <257555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257555/commits/88158a172b3555e8765bb0b1926c7e1dbb338386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257555/commits/6c8832e2b88a966909ab5c674fc2ace6d9e0fdea
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wyoming/default.nix | 4 ++--
+ pkgs/tools/audio/wyoming/piper.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wyoming/default.nix b/pkgs/development/python-modules/wyoming/default.nix
-index feb7106c513c..ccdb4908729d 100644
---- a/pkgs/development/python-modules/wyoming/default.nix
-+++ b/pkgs/development/python-modules/wyoming/default.nix
-@@ -5,12 +5,12 @@
+diff --git a/pkgs/tools/audio/wyoming/piper.nix b/pkgs/tools/audio/wyoming/piper.nix
+index c5ce6f99005b..fbc52a88aa20 100644
+--- a/pkgs/tools/audio/wyoming/piper.nix
++++ b/pkgs/tools/audio/wyoming/piper.nix
+@@ -5,13 +5,13 @@
  
- buildPythonPackage rec {
-   pname = "wyoming";
--  version = "1.1.0";
-+  version = "1.2.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "wyoming-piper";
+-  version = "1.2.0";
++  version = "1.3.2";
    format = "setuptools";
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-I5GgDu9HRj6fIX66q3RuDeB13h6dpwxrSBxKhzE+Fus=";
-+    hash = "sha256-mgNhc8PMRrwfvGZEcgIvQ/P2dysdDo2juvZccvb2C/g=";
+     pname = "wyoming_piper";
+     inherit version;
+-    hash = "sha256-cdCWpejHNCjyYtIxGms9yaEerRmFnGllUN7+3uQy4mQ=";
++    hash = "sha256-WyoHwIF3xC5nOa7iQ8/esfdwahbU6YJzK5G2Vi3mV4M=";
    };
  
-   pythonImportsCheck = [
+   patches = [
