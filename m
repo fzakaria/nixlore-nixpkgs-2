@@ -1,38 +1,69 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] uiua: init at unstable-2023-09-28
-Date: Wed, 27 Sep 2023 16:42:07 +0000
-Message-ID: <257673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] uiua: init at unstable-2023-09-28
+Date: Wed, 27 Sep 2023 16:42:08 +0000
+Message-ID: <257673.patch.782af557b635@nixpkgs.nixlore.dev>
+In-Reply-To: <257673@nixpkgs.nixlore.dev>
+References: <257673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257673/commits/782af557b635e9a90c6f82dd96ffa474d47942e4
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257673
-base-commit: 8bb564a26f13d7cedc683eec66b84bcdcbd24b3f
+ pkgs/by-name/ui/uiua/package.nix | 43 ++++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/ui/uiua/package.nix
+
+diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
+new file mode 100644
+index 000000000000..12343db35960
+--- /dev/null
++++ b/pkgs/by-name/ui/uiua/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  audioSupport ? true,
++  alsa-lib,
++  pkg-config
++}:
++rustPlatform.buildRustPackage {
++  pname = "uiua";
++  version = "unstable-2023-09-28";
++
++  src = fetchFromGitHub {
++    owner = "uiua-lang";
++    repo = "uiua";
++    rev = "9b8c65332396f521f170b0ed3ce104b7a8bcf7c0";
++    hash = "sha256-+pleCEEwgRj+p+k9oKIvbsGUWC49qByV/juv76ZdBcc=";
++  };
++
++  cargoHash = "sha256-L8TCMe6eHS3QRy6HuTc1WvMfzsDhKx9YYupAkNeBwpk=";
++
++  nativeBuildInputs = lib.optional audioSupport pkg-config;
++  buildInputs = lib.optionals audioSupport [ alsa-lib ];
++  buildFeatures = lib.optional audioSupport "audio";
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "A stack-oriented array programming language with a focus on simplicity, beauty, and tacit code";
++    longDescription = ''
++      Uiua combines the stack-oriented and array-oriented paradigms in a single
++      language. Combining these already terse paradigms results in code with a very
++      high information density and little syntactic noise.
++    '';
++    homepage = "https://www.uiua.org/";
++    license = licenses.mit;
++    mainProgram = "uiua";
++    maintainers = with maintainers; [cafkafk];
++    # TODO: add MacOS support, it should be possible, but I don't own a Mac to
++    # hack on
++    platforms = platforms.linux;
++  };
++}
