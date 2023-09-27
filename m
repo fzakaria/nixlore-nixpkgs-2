@@ -1,17 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ical2orgpy: 0.4.0 -> 0.5
-Date: Wed, 27 Sep 2023 16:37:26 +0000
-Message-ID: <257379.r1647147266@nixpkgs.nixlore.dev>
-In-Reply-To: <257379@nixpkgs.nixlore.dev>
-References: <257379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goat: init at unstable-2022-08-15
+Date: Wed, 27 Sep 2023 16:39:18 +0000
+Message-ID: <257103.rc1338903135@nixpkgs.nixlore.dev>
+In-Reply-To: <257103.rc1338885044@nixpkgs.nixlore.dev>
+References: <257103@nixpkgs.nixlore.dev> <257103.rc1338885044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257379#pullrequestreview-1647147266
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257103#discussion_r1338903135
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/go/goat/package.nix b/pkgs/by-name/go/goat/package.nix
+> @@ -0,0 +1,26 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, buildGoModule
 
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+Again, is this documented anywhere?
