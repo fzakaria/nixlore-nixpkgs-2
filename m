@@ -1,63 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.bimmer-connected: 0.14.0 -> 0.14.1
-Date: Wed, 27 Sep 2023 18:41:39 +0000
-Message-ID: <257697.patch.ef891ea7aaf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.canals: 0.8.0 -> 0.8.1
+Date: Wed, 27 Sep 2023 18:41:40 +0000
+Message-ID: <257697.patch.24c5b19f8cc5@nixpkgs.nixlore.dev>
 In-Reply-To: <257697@nixpkgs.nixlore.dev>
 References: <257697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257697/commits/ef891ea7aaf515f217b0c32fdcf78f6281a9aebc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257697/commits/24c5b19f8cc526352d6eebc748afdd94940afa8f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/bimmerconnected/bimmer_connected/releases/tag/0.14.1
----
- .../python-modules/bimmer-connected/default.nix           | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/deepset-ai/canals/compare/refs/tags/v0.8.0...v0.8.1
 
-diff --git a/pkgs/development/python-modules/bimmer-connected/default.nix b/pkgs/development/python-modules/bimmer-connected/default.nix
-index 57eb2dc26845..40f7ad7cf8ab 100644
---- a/pkgs/development/python-modules/bimmer-connected/default.nix
-+++ b/pkgs/development/python-modules/bimmer-connected/default.nix
-@@ -1,10 +1,10 @@
- { lib
--, aiofile
- , buildPythonPackage
- , pythonOlder
- , fetchFromGitHub
- , pbr
- , httpx
-+, pillow
- , pycryptodome
- , pyjwt
- , pytest-asyncio
-@@ -17,7 +17,7 @@
+Changelog: https://github.com/deepset-ai/canals/releases/tag/v0.8.1
+---
+ pkgs/development/python-modules/canals/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/canals/default.nix b/pkgs/development/python-modules/canals/default.nix
+index 9b919465365d..b74594f25ed9 100644
+--- a/pkgs/development/python-modules/canals/default.nix
++++ b/pkgs/development/python-modules/canals/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "bimmer-connected";
--  version = "0.14.0";
-+  version = "0.14.1";
-   format = "setuptools";
+   pname = "canals";
+-  version = "0.8.0";
++  version = "0.8.1";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.6";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "bimmerconnected";
-     repo = "bimmer_connected";
-     rev = "refs/tags/${version}";
--    hash = "sha256-cx22otbBCSFRTfr+wY1+k5kyX6h9mTQfRBfPw3rplzY=";
-+    hash = "sha256-Fo30qDBqVxVuD/Ow0jsvN20Hx7Zhvie47CE+1ys1ewU=";
+   disabled = pythonOlder "3.8";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "deepset-ai";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-co2Zv4U4Vnn8IdPqZnyLD+siFu7tectj7ckh4oaKWYU=";
++    hash = "sha256-XC4CxvDghz8/LReeYjHEVtd8j2ZN4jd+x7vP6N8BKpc=";
    };
  
    nativeBuildInputs = [
-@@ -36,8 +36,8 @@ buildPythonPackage rec {
-   PBR_VERSION = version;
- 
-   propagatedBuildInputs = [
--    aiofile
-     httpx
-+    pillow
-     pycryptodome
-     pyjwt
-   ];
