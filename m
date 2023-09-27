@@ -1,45 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-llvm-lines: 0.4.34 -> 0.4.35
-Date: Wed, 27 Sep 2023 15:32:41 +0000
-Message-ID: <257661.patch.f1d1057772f4@nixpkgs.nixlore.dev>
-In-Reply-To: <257661@nixpkgs.nixlore.dev>
-References: <257661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlnavigator: 0.6.0 -> 0.6.3
+Date: Wed, 27 Sep 2023 15:36:17 +0000
+Message-ID: <257662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257661/commits/f1d1057772f43a2b38a4c10675ae136e912de2dc
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257662
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dtolnay/cargo-llvm-lines/compare/0.4.34...0.4.35
+###### Motivation for this change
 
-Changelog: https://github.com/dtolnay/cargo-llvm-lines/releases/tag/0.4.35
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/rust/cargo-llvm-lines/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-llvm-lines/default.nix b/pkgs/development/tools/rust/cargo-llvm-lines/default.nix
-index ae3232768d15..4a0be763b9e6 100644
---- a/pkgs/development/tools/rust/cargo-llvm-lines/default.nix
-+++ b/pkgs/development/tools/rust/cargo-llvm-lines/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-llvm-lines";
--  version = "0.4.34";
-+  version = "0.4.35";
- 
-   src = fetchFromGitHub {
-     owner = "dtolnay";
-     repo = pname;
-     rev = version;
--    hash = "sha256-O8f5eSoc02IpSkLbrJPCU7w4+SgabfCDwn/scqKuzU0=";
-+    hash = "sha256-lxS9j733dhoM5bQSuo9jGOIHaKtcHzCDR5E9ko8U8xI=";
-   };
- 
--  cargoHash = "sha256-e128ndvEcf/7wUAup25zMq7ufaWKiXNbAHzVbEGZlNU=";
-+  cargoHash = "sha256-d5b/ggk/FxCgUJrYCtrmSPAwLftMKzuOhg+0mQQ+ntM=";
- 
-   meta = with lib; {
-     description = "Count the number of lines of LLVM IR across all instantiations of a generic function";
+GitHub: https://github.com/NixOS/nixpkgs/pull/257662
+base-commit: fe814c51140c2e1cf8d7bbeced3a1922d8c2d6c1
