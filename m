@@ -1,23 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "xwoker" <xwoker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyduotecno: 2023.8.4 -> 2023.9.0
-Date: Wed, 27 Sep 2023 09:49:57 +0000
-Message-ID: <257578.c1737073623@nixpkgs.nixlore.dev>
-In-Reply-To: <257578@nixpkgs.nixlore.dev>
-References: <257578@nixpkgs.nixlore.dev>
+Subject: Package request: quarkus
+Date: Wed, 27 Sep 2023 09:51:16 +0000
+Message-ID: <257622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257578#issuecomment-1737073623
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257622
+X-GitHub-Login: xwoker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 257578` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  5 packages built:
+Quarkus is a Kubernetes-native Java framework tailored for GraalVM and HotSpot, crafted from best-of-breed Java libraries and standards.
 
-- home-assistant-component-tests.duotecno
-- python310Packages.pyduotecno
-- python310Packages.pyduotecno.dist
-- python311Packages.pyduotecno
-- python311Packages.pyduotecno.dist
+**Metadata**
+
+* homepage URL: https://quarkus.io
+* source URL: https://github.com/quarkusio
+* license: apache 2.0
+* platforms: kubernetes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/257622
