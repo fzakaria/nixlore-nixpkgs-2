@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rosenpass: refactor, add module and test
-Date: Wed, 27 Sep 2023 21:42:02 +0000
-Message-ID: <254813.rc1339252051@nixpkgs.nixlore.dev>
+Date: Wed, 27 Sep 2023 22:04:55 +0000
+Message-ID: <254813.rc1339272920@nixpkgs.nixlore.dev>
 In-Reply-To: <254813.rc1337547010@nixpkgs.nixlore.dev>
 References: <254813@nixpkgs.nixlore.dev> <254813.rc1337547010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254813#discussion_r1339252051
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254813#discussion_r1339272920
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  options.services.rosenpass = with types; {
 > +    enable = mkEnableOption "Rosenpass";
 
-Last thing I heard from the docs people was to still use it to make backports easy.
+@fricklerhandwerk, @mightyiam could you please tell me what the current policy on `lib.mdDoc` is? If it should still be used to make backporting easier, then the comment above its definition is very misleading:
+https://github.com/NixOS/nixpkgs/blob/8ab2b1221df4ffaafe779f7c2e4880977695d8d5/lib/options.nix#L346-L349
