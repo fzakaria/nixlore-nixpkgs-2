@@ -1,16 +1,32 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pxder: use fetchYarnDeps
-Date: Wed, 27 Sep 2023 11:09:50 +0000
-Message-ID: <257475.c1737187014@nixpkgs.nixlore.dev>
-In-Reply-To: <257475@nixpkgs.nixlore.dev>
-References: <257475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.dvc: 3.22.0 -> 3.22.1
+Date: Wed, 27 Sep 2023 11:24:45 +0000
+Message-ID: <257412.c1737206531@nixpkgs.nixlore.dev>
+In-Reply-To: <257412@nixpkgs.nixlore.dev>
+References: <257412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257475#issuecomment-1737187014
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257412#issuecomment-1737206531
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My pixiv account was banned for using api, I cannot do functional testing : (. 
-But diff looks good for me : )
+Result of `nixpkgs-review pr 257412` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages built:
+
+- dvc (python310Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python310Packages.dvc.dist)
+- python310Packages.dvc-data
+- python310Packages.dvc-data.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python311Packages.dvc
+- python311Packages.dvc-data
+- python311Packages.dvc-data.dist
+- python311Packages.dvc.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
