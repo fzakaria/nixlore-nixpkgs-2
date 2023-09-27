@@ -1,77 +1,2475 @@
 From: "pigeonmoelleux" <pigeonmoelleux@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] tachidesk: init at 0.7.0
-Date: Wed, 27 Sep 2023 23:21:29 +0000
-Message-ID: <257733.patch.54ac385d1edf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/tachidesk-server: init at 0.7.0
+Date: Wed, 27 Sep 2023 23:21:30 +0000
+Message-ID: <257733.patch.2920ae5b5baf@nixpkgs.nixlore.dev>
 In-Reply-To: <257733@nixpkgs.nixlore.dev>
 References: <257733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257733/commits/54ac385d1edf233b76cfe90604e2c5d07404e63b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257733/commits/2920ae5b5baf5f9bcaa0184b01bc6d839d143032
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/tachidesk-server/package.nix | 52 ++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/ta/tachidesk-server/package.nix
+ doc/default.nix                               |    92 +-
+ doc/doc-support/lib-function-locations.nix    |    32 +-
+ doc/shell.nix                                 |    14 +-
+ lib/ascii-table.nix                           |   189 +-
+ lib/asserts.nix                               |     8 +-
+ lib/attrsets.nix                              |   336 +-
+ lib/cli.nix                                   |    68 +-
+ lib/customisation.nix                         |   155 +-
+ lib/debug.nix                                 |    80 +-
+ lib/default.nix                               |   301 +-
+ lib/deprecated.nix                            |   349 +-
+ lib/fetchers.nix                              |     6 +-
+ lib/fileset/default.nix                       |    87 +-
+ lib/fileset/internal.nix                      |   292 +-
+ lib/fileset/mock-splitRoot.nix                |     3 +-
+ lib/filesystem.nix                            |   147 +-
+ lib/fixed-points.nix                          |    16 +-
+ lib/flake.nix                                 |     3 +-
+ lib/generators.nix                            |   506 +-
+ lib/kernel.nix                                |    12 +-
+ lib/licenses.nix                              |  2510 ++--
+ lib/lists.nix                                 |   216 +-
+ lib/meta.nix                                  |    42 +-
+ lib/modules.nix                               |   724 +-
+ lib/options.nix                               |   307 +-
+ lib/path/default.nix                          |   157 +-
+ lib/path/tests/default.nix                    |    25 +-
+ lib/path/tests/prop.nix                       |    66 +-
+ lib/path/tests/unit.nix                       |     4 +-
+ lib/source-types.nix                          |     9 +-
+ lib/sources.nix                               |   178 +-
+ lib/strings-with-deps.nix                     |    50 +-
+ lib/strings.nix                               |   354 +-
+ lib/systems/architectures.nix                 |   168 +-
+ lib/systems/default.nix                       |   555 +-
+ lib/systems/doubles.nix                       |   193 +-
+ lib/systems/examples.nix                      |    18 +-
+ lib/systems/flake-systems.nix                 |     2 +-
+ lib/systems/inspect.nix                       |   161 +-
+ lib/systems/parse.nix                         |   364 +-
+ lib/systems/platforms.nix                     |    25 +-
+ lib/tests/check-eval.nix                      |    12 +-
+ lib/tests/maintainer-module.nix               |     5 +-
+ lib/tests/maintainers.nix                     |    30 +-
+ lib/tests/misc.nix                            |   665 +-
+ ...adhoc-freeformType-survives-type-merge.nix |     6 +-
+ .../alias-with-priority-can-override.nix      |     6 +-
+ lib/tests/modules/alias-with-priority.nix     |     6 +-
+ lib/tests/modules/class-check.nix             |     7 +-
+ lib/tests/modules/declare-attrsOf.nix         |     2 +-
+ .../modules/declare-attrsOfSub-any-enable.nix |     4 +-
+ lib/tests/modules/declare-bare-submodule.nix  |     2 +-
+ lib/tests/modules/declare-lazyAttrsOf.nix     |     2 +-
+ lib/tests/modules/declare-mkPackageOption.nix |    16 +-
+ .../declare-submodule-via-evalModules.nix     |     2 +-
+ .../modules/declare-submoduleWith-modules.nix |     2 +-
+ .../declare-submoduleWith-noshorthand.nix     |     8 +-
+ .../modules/declare-submoduleWith-path.nix    |     2 +-
+ .../declare-submoduleWith-shorthand.nix       |     8 +-
+ .../modules/declare-submoduleWith-special.nix |     2 +-
+ lib/tests/modules/declare-variants.nix        |     2 +-
+ lib/tests/modules/default.nix                 |     2 +-
+ lib/tests/modules/deferred-module.nix         |     6 +-
+ lib/tests/modules/define-attrsOfSub-bar.nix   |     2 +-
+ lib/tests/modules/define-attrsOfSub-foo.nix   |     2 +-
+ lib/tests/modules/define-value-list.nix       |     2 +-
+ lib/tests/modules/disable-module-bad-key.nix  |     2 +-
+ lib/tests/modules/disable-module-with-key.nix |     4 +-
+ .../disable-module-with-toString-key.nix      |     4 +-
+ lib/tests/modules/doRename-basic.nix          |     4 +-
+ lib/tests/modules/doRename-warnings.nix       |     6 +-
+ lib/tests/modules/emptyValues.nix             |     5 +-
+ .../modules/error-mkOption-in-config.nix      |     6 +-
+ .../error-mkOption-in-submodule-config.nix    |     4 +-
+ lib/tests/modules/freeform-submodules.nix     |     6 +-
+ lib/tests/modules/functionTo/list-order.nix   |     4 +-
+ .../modules/functionTo/merging-attrs.nix      |     3 +-
+ lib/tests/modules/functionTo/merging-list.nix |     3 +-
+ lib/tests/modules/functionTo/trivial.nix      |     3 +-
+ lib/tests/modules/functionTo/wrong-type.nix   |     4 +-
+ lib/tests/modules/import-configuration.nix    |     2 +-
+ lib/tests/modules/import-custom-arg.nix       |     4 +-
+ lib/tests/modules/merge-module-with-key.nix   |     4 +-
+ lib/tests/modules/module-argument-default.nix |     2 +-
+ lib/tests/modules/module-class-is-darwin.nix  |     2 +-
+ lib/tests/modules/module-class-is-nixos.nix   |     2 +-
+ .../modules/module-imports-_type-check.nix    |     2 +-
+ lib/tests/modules/optionTypeFile.nix          |     2 +-
+ .../options-type-error-configuration.nix      |     2 +-
+ lib/tests/modules/submoduleFiles.nix          |    16 +-
+ lib/tests/modules/types-anything/mk-mods.nix  |     6 +-
+ lib/tests/nix-for-tests.nix                   |     3 +-
+ lib/tests/packages-from-directory/a.nix       |     2 +-
+ lib/tests/packages-from-directory/b.nix       |     2 +-
+ .../c/not-a-namespace/not-a-package.nix       |     1 +
+ .../packages-from-directory/c/package.nix     |     2 +-
+ .../c/support-definitions.nix                 |     1 +
+ .../my-namespace/d.nix                        |     2 +-
+ .../my-namespace/e.nix                        |     2 +-
+ .../my-namespace/f/package.nix                |     2 +-
+ .../my-namespace/my-sub-namespace/g.nix       |     2 +-
+ .../my-namespace/my-sub-namespace/h.nix       |     2 +-
+ lib/tests/release.nix                         |    83 +-
+ lib/tests/systems.nix                         |   138 +-
+ lib/tests/teams.nix                           |    14 +-
+ lib/trivial.nix                               |    79 +-
+ lib/types.nix                                 |  1693 +--
+ lib/versions.nix                              |    12 +-
+ lib/zip-int-bits.nix                          |    64 +-
+ maintainers/scripts/all-tarballs.nix          |    15 +-
+ maintainers/scripts/build.nix                 |    17 +-
+ .../scripts/check-maintainers-sorted.nix      |    29 +-
+ maintainers/scripts/eval-release.nix          |     7 +-
+ maintainers/scripts/find-tarballs.nix         |    11 +-
+ maintainers/scripts/haskell/dependencies.nix  |     8 +-
+ .../haskell/maintained-broken-pkgs.nix        |    13 +-
+ .../scripts/haskell/maintainer-handles.nix    |     7 +-
+ .../scripts/haskell/test-configurations.nix   |    88 +-
+ .../haskell/transitive-broken-packages.nix    |    10 +-
+ .../scripts/nix-generate-from-cpan.nix        |     6 +-
+ .../scripts/update-dotnet-lockfiles.nix       |    31 +-
+ maintainers/scripts/update-octave-shell.nix   |     2 +-
+ maintainers/scripts/update.nix                |    86 +-
+ maintainers/team-list.nix                     |     6 +-
+ nixos/modules/module-list.nix                 |     1 +
+ .../services/web-apps/tachidesk-server.md     |   108 +
+ .../services/web-apps/tachidesk-server.nix    |   254 +
+ .../adoptopenjdk-bin/jdk-darwin-base.nix      |    93 +-
+ .../adoptopenjdk-bin/jdk-linux-base.nix       |   190 +-
+ .../adoptopenjdk-bin/jdk13-darwin.nix         |     8 +-
+ .../adoptopenjdk-bin/jdk13-linux.nix          |     8 +-
+ .../adoptopenjdk-bin/jdk14-darwin.nix         |     8 +-
+ .../adoptopenjdk-bin/jdk14-linux.nix          |     8 +-
+ pkgs/development/compilers/alan/2.nix         |     4 +-
+ pkgs/development/compilers/alan/default.nix   |    13 +-
+ .../compilers/apache-flex-sdk/default.nix     |     3 +-
+ .../development/compilers/aspectj/default.nix |    18 +-
+ pkgs/development/compilers/ats/default.nix    |     6 +-
+ pkgs/development/compilers/ats2/default.nix   |    36 +-
+ .../compilers/ballerina/default.nix           |    27 +-
+ pkgs/development/compilers/bigloo/default.nix |    19 +-
+ .../compilers/binaryen/default.nix            |    35 +-
+ .../compilers/blueprint/default.nix           |     2 +-
+ .../compilers/bluespec/default.nix            |     3 +-
+ .../bs-platform/build-bs-platform.nix         |    24 +-
+ pkgs/development/compilers/carp/default.nix   |    18 +-
+ pkgs/development/compilers/ccl/default.nix    |    42 +-
+ .../compilers/chez-racket/default.nix         |    10 +-
+ .../compilers/chez-racket/shared.nix          |    28 +-
+ pkgs/development/compilers/chez/default.nix   |    22 +-
+ .../compilers/chicken/4/chicken.nix           |     5 +-
+ .../compilers/chicken/4/default.nix           |     5 +-
+ .../compilers/chicken/4/egg2nix.nix           |     3 +-
+ .../compilers/chicken/4/eggDerivation.nix     |    27 +-
+ pkgs/development/compilers/chicken/4/eggs.nix |    10 +-
+ .../compilers/chicken/4/fetchegg/default.nix  |    22 +-
+ .../compilers/chicken/5/egg2nix.nix           |     3 +-
+ .../compilers/chicken/5/eggDerivation.nix     |    27 +-
+ .../compilers/chicken/5/overrides.nix         |     3 +-
+ pkgs/development/compilers/clasp/default.nix  |     4 +-
+ pkgs/development/compilers/clean/default.nix  |    14 +-
+ pkgs/development/compilers/cmucl/binary.nix   |     7 +-
+ .../compilers/computecpp/default.nix          |     3 +-
+ .../development/compilers/crystal/default.nix |    42 +-
+ pkgs/development/compilers/dale/default.nix   |     3 +-
+ pkgs/development/compilers/dart/default.nix   |    11 +-
+ pkgs/development/compilers/dictu/default.nix  |     9 +-
+ pkgs/development/compilers/djgpp/default.nix  |     3 +-
+ pkgs/development/compilers/dmd/binary.nix     |    16 +-
+ .../compilers/dotnet/build-dotnet.nix         |    36 +-
+ .../compilers/dotnet/combine-packages.nix     |    36 +-
+ pkgs/development/compilers/dotnet/default.nix |    12 +-
+ .../compilers/dotnet/versions/6.0.nix         |    48 +-
+ .../compilers/dotnet/versions/7.0.nix         |    48 +-
+ .../compilers/dotnet/versions/8.0.nix         |    48 +-
+ pkgs/development/compilers/edk2/default.nix   |   252 +-
+ pkgs/development/compilers/eli/default.nix    |     7 +-
+ pkgs/development/compilers/elm/default.nix    |   451 +-
+ .../compilers/elm/fetchElmDeps.nix            |     4 +-
+ pkgs/development/compilers/elm/makeDotElm.nix |    64 +-
+ .../compilers/elm/packages/avh4-lib.nix       |    47 +-
+ .../compilers/elm/packages/bimap.nix          |    13 +-
+ .../compilers/elm/packages/elm-format-lib.nix |    60 +-
+ .../elm/packages/elm-format-test-lib.nix      |    48 +-
+ .../compilers/elm/packages/elm-format.nix     |    54 +-
+ .../compilers/elm/packages/elm-instrument.nix |    71 +-
+ .../compilers/elm/packages/elm-json.nix       |     3 +-
+ .../compilers/elm/packages/elm-srcs.nix       |   112 +-
+ .../compilers/elm/packages/elm.nix            |    82 +-
+ .../compilers/elm/packages/elmi-to-json.nix   |    32 +-
+ .../compilers/elm/packages/lamdera.nix        |     3 +-
+ .../compilers/elm/packages/lib.nix            |    25 +-
+ .../elm/packages/node-composition.nix         |     7 +-
+ .../compilers/elm/packages/node-packages.nix  |     2 +-
+ .../compilers/emscripten/default.nix          |    14 +-
+ .../compilers/factor-lang/scope.nix           |    25 +-
+ pkgs/development/compilers/fasmg/default.nix  |    57 +-
+ pkgs/development/compilers/firrtl/default.nix |     2 +-
+ pkgs/development/compilers/fpc/binary.nix     |    36 +-
+ pkgs/development/compilers/fpc/default.nix    |     9 +-
+ pkgs/development/compilers/fpc/lazarus.nix    |    69 +-
+ pkgs/development/compilers/gambit/build.nix   |    40 +-
+ .../compilers/gambit/gambit-support.nix       |    14 +-
+ .../development/compilers/gavrasm/default.nix |     8 +-
+ .../compilers/gcc-arm-embedded/10/default.nix |     4 +-
+ .../compilers/gcc-arm-embedded/11/default.nix |     4 +-
+ .../compilers/gcc-arm-embedded/12/default.nix |    12 +-
+ .../compilers/gcc-arm-embedded/13/default.nix |    12 +-
+ .../compilers/gcc-arm-embedded/6/default.nix  |     4 +-
+ .../compilers/gcc-arm-embedded/7/default.nix  |     4 +-
+ .../compilers/gcc-arm-embedded/8/default.nix  |     4 +-
+ .../compilers/gcc-arm-embedded/9/default.nix  |     4 +-
+ pkgs/development/compilers/gcc/all.nix        |    32 +-
+ .../compilers/gcc/common/builder.nix          |     2 +-
+ .../compilers/gcc/common/checksum.nix         |     2 +-
+ .../compilers/gcc/common/configure-flags.nix  |    49 +-
+ .../gcc/common/extra-target-flags.nix         |    28 +-
+ .../gcc/common/libgcc-buildstuff.nix          |     2 +-
+ .../compilers/gcc/common/libgcc.nix           |   277 +-
+ .../compilers/gcc/common/platform-flags.nix   |    19 +-
+ .../compilers/gcc/common/pre-configure.nix    |    29 +-
+ pkgs/development/compilers/gcc/default.nix    |   749 +-
+ .../compilers/gcc/patches/default.nix         |   128 +-
+ pkgs/development/compilers/gcc/versions.nix   |    27 +-
+ pkgs/development/compilers/gcl/default.nix    |    41 +-
+ pkgs/development/compilers/gerbil/build.nix   |    58 +-
+ pkgs/development/compilers/gerbil/ftw.nix     |     6 +-
+ .../compilers/gerbil/gerbil-crypto.nix        |     6 +-
+ .../compilers/gerbil/gerbil-ethereum.nix      |    15 +-
+ .../compilers/gerbil/gerbil-leveldb.nix       |     6 +-
+ .../compilers/gerbil/gerbil-libp2p.nix        |     8 +-
+ .../compilers/gerbil/gerbil-libxml.nix        |     6 +-
+ .../compilers/gerbil/gerbil-libyaml.nix       |     6 +-
+ .../compilers/gerbil/gerbil-lmdb.nix          |     6 +-
+ .../compilers/gerbil/gerbil-mysql.nix         |     6 +-
+ .../compilers/gerbil/gerbil-persist.nix       |     6 +-
+ .../compilers/gerbil/gerbil-poo.nix           |     6 +-
+ .../compilers/gerbil/gerbil-support.nix       |    90 +-
+ .../compilers/gerbil/gerbil-utils.nix         |     6 +-
+ .../compilers/gerbil/glow-lang.nix            |    20 +-
+ .../compilers/gerbil/smug-gerbil.nix          |     6 +-
+ pkgs/development/compilers/gforth/default.nix |    17 +-
+ .../compilers/ghc/8.10.2-binary.nix           |    84 +-
+ .../compilers/ghc/8.10.7-binary.nix           |    84 +-
+ pkgs/development/compilers/ghc/8.10.7.nix     |   106 +-
+ .../compilers/ghc/8.6.5-binary.nix            |    76 +-
+ pkgs/development/compilers/ghc/9.0.2.nix      |   101 +-
+ .../compilers/ghc/9.2.4-binary.nix            |    93 +-
+ pkgs/development/compilers/ghc/9.2.5.nix      |   106 +-
+ pkgs/development/compilers/ghc/9.2.6.nix      |   106 +-
+ pkgs/development/compilers/ghc/9.2.7.nix      |   106 +-
+ pkgs/development/compilers/ghc/9.2.8.nix      |   106 +-
+ pkgs/development/compilers/ghc/9.4.5.nix      |   106 +-
+ pkgs/development/compilers/ghc/9.4.6.nix      |   106 +-
+ pkgs/development/compilers/ghc/9.4.7.nix      |   106 +-
+ pkgs/development/compilers/ghc/9.4.8.nix      |   106 +-
+ .../compilers/ghc/common-hadrian.nix          |   155 +-
+ .../compilers/ghcjs/8.10/common-overrides.nix |    30 +-
+ .../ghcjs/8.10/configured-ghcjs-src.nix       |     3 +-
+ .../compilers/ghcjs/8.10/default.nix          |   133 +-
+ .../compilers/ghcjs/8.10/stage0.nix           |   285 +-
+ .../compilers/ghcjs/ghcjs-base.nix            |    77 +-
+ pkgs/development/compilers/ghdl/default.nix   |     8 +-
+ .../development/compilers/glslang/default.nix |     3 +-
+ .../compilers/gnat-bootstrap/default.nix      |    92 +-
+ .../development/compilers/gnu-cim/default.nix |     2 +-
+ .../compilers/gnu-cobol/default.nix           |     8 +-
+ .../compilers/gnu-smalltalk/default.nix       |    55 +-
+ pkgs/development/compilers/go/1.19.nix        |    13 +-
+ pkgs/development/compilers/go/1.20.nix        |    13 +-
+ pkgs/development/compilers/go/1.21.nix        |    13 +-
+ pkgs/development/compilers/haxe/default.nix   |     3 +-
+ pkgs/development/compilers/hop/default.nix    |    10 +-
+ pkgs/development/compilers/idris2/default.nix |    67 +-
+ pkgs/development/compilers/idris2/tests.nix   |     9 +-
+ .../development/compilers/inform6/default.nix |     2 +-
+ .../development/compilers/inform7/default.nix |     3 +-
+ .../intel-graphics-compiler/default.nix       |     2 +-
+ .../compilers/intercal/default.nix            |    11 +-
+ .../compilers/ios-cross-compile/9.2.nix       |    23 +-
+ pkgs/development/compilers/ispc/default.nix   |    35 +-
+ pkgs/development/compilers/jasmin/default.nix |     5 +-
+ .../compilers/javacard-devkit/default.nix     |    12 +-
+ pkgs/development/compilers/jwasm/default.nix  |     2 +-
+ pkgs/development/compilers/koka/default.nix   |    47 +-
+ pkgs/development/compilers/kotlin/default.nix |     2 +-
+ pkgs/development/compilers/kotlin/native.nix  |    29 +-
+ pkgs/development/compilers/ldc/binary.nix     |    16 +-
+ pkgs/development/compilers/ldc/bootstrap.nix  |     4 +-
+ pkgs/development/compilers/ldc/generic.nix    |    54 +-
+ .../development/compilers/lesscpy/default.nix |     6 +-
+ .../compilers/llvm/10/clang/default.nix       |    15 +-
+ .../compilers/llvm/10/compiler-rt/default.nix |    11 +-
+ .../development/compilers/llvm/10/default.nix |   513 +-
+ .../compilers/llvm/10/libcxx/default.nix      |    26 +-
+ .../compilers/llvm/10/libcxxabi/default.nix   |    10 +-
+ .../compilers/llvm/10/libunwind/default.nix   |     8 +-
+ .../compilers/llvm/10/lld/default.nix         |     4 +-
+ .../compilers/llvm/10/llvm/default.nix        |    37 +-
+ .../compilers/llvm/11/clang/default.nix       |    15 +-
+ .../compilers/llvm/11/compiler-rt/default.nix |    14 +-
+ .../development/compilers/llvm/11/default.nix |   537 +-
+ .../compilers/llvm/11/libcxx/default.nix      |    49 +-
+ .../compilers/llvm/11/libcxxabi/default.nix   |    10 +-
+ .../compilers/llvm/11/libunwind/default.nix   |     8 +-
+ .../compilers/llvm/11/lld/default.nix         |     4 +-
+ .../compilers/llvm/11/llvm/default.nix        |    37 +-
+ .../compilers/llvm/12/clang/default.nix       |    15 +-
+ .../compilers/llvm/12/compiler-rt/default.nix |    14 +-
+ .../development/compilers/llvm/12/default.nix |   539 +-
+ .../compilers/llvm/12/libcxx/default.nix      |    25 +-
+ .../compilers/llvm/12/libcxxabi/default.nix   |    11 +-
+ .../compilers/llvm/12/libunwind/default.nix   |     9 +-
+ .../compilers/llvm/12/lld/default.nix         |     4 +-
+ .../compilers/llvm/12/llvm/default.nix        |    37 +-
+ .../compilers/llvm/13/clang/default.nix       |    14 +-
+ .../compilers/llvm/13/compiler-rt/default.nix |    14 +-
+ .../development/compilers/llvm/13/default.nix |   601 +-
+ .../compilers/llvm/13/libcxx/default.nix      |    30 +-
+ .../compilers/llvm/13/libcxxabi/default.nix   |    10 +-
+ .../compilers/llvm/13/libunwind/default.nix   |     7 +-
+ .../compilers/llvm/13/lld/default.nix         |     4 +-
+ .../compilers/llvm/13/llvm/default.nix        |    37 +-
+ .../compilers/llvm/14/clang/default.nix       |    19 +-
+ .../compilers/llvm/14/compiler-rt/default.nix |    18 +-
+ .../development/compilers/llvm/14/default.nix |   594 +-
+ .../compilers/llvm/14/libcxx/default.nix      |    35 +-
+ .../compilers/llvm/14/libcxxabi/default.nix   |    18 +-
+ .../compilers/llvm/14/libunwind/default.nix   |    10 +-
+ .../compilers/llvm/14/lld/default.nix         |     9 +-
+ .../compilers/llvm/14/llvm/default.nix        |    39 +-
+ .../compilers/llvm/14/openmp/default.nix      |     2 +-
+ .../compilers/llvm/15/clang/default.nix       |    20 +-
+ .../compilers/llvm/15/compiler-rt/default.nix |    21 +-
+ .../development/compilers/llvm/15/default.nix |   645 +-
+ .../compilers/llvm/15/libcxx/default.nix      |    52 +-
+ .../compilers/llvm/15/libcxxabi/default.nix   |    17 +-
+ .../compilers/llvm/15/libunwind/default.nix   |    10 +-
+ .../compilers/llvm/15/lld/default.nix         |     9 +-
+ .../compilers/llvm/15/llvm/default.nix        |    98 +-
+ .../compilers/llvm/15/openmp/default.nix      |     2 +-
+ .../compilers/llvm/16/clang/default.nix       |    22 +-
+ .../compilers/llvm/16/compiler-rt/default.nix |    25 +-
+ .../development/compilers/llvm/16/default.nix |   679 +-
+ .../compilers/llvm/16/libcxx/default.nix      |    51 +-
+ .../compilers/llvm/16/libcxxabi/default.nix   |    17 +-
+ .../compilers/llvm/16/libunwind/default.nix   |    10 +-
+ .../compilers/llvm/16/lld/default.nix         |     9 +-
+ .../compilers/llvm/16/llvm/default.nix        |   101 +-
+ .../compilers/llvm/16/openmp/default.nix      |     2 +-
+ .../compilers/llvm/17/clang/default.nix       |    22 +-
+ .../compilers/llvm/17/compiler-rt/default.nix |    25 +-
+ .../development/compilers/llvm/17/default.nix |   663 +-
+ .../compilers/llvm/17/libcxx/default.nix      |    51 +-
+ .../compilers/llvm/17/libcxxabi/default.nix   |    17 +-
+ .../compilers/llvm/17/libunwind/default.nix   |    10 +-
+ .../compilers/llvm/17/lld/default.nix         |     9 +-
+ .../compilers/llvm/17/llvm/default.nix        |    95 +-
+ .../compilers/llvm/17/openmp/default.nix      |     2 +-
+ .../compilers/llvm/8/clang/default.nix        |    15 +-
+ .../compilers/llvm/8/compiler-rt/default.nix  |    12 +-
+ pkgs/development/compilers/llvm/8/default.nix |   519 +-
+ .../compilers/llvm/8/libcxx/default.nix       |    26 +-
+ .../compilers/llvm/8/libcxxabi/default.nix    |    10 +-
+ .../compilers/llvm/8/libunwind/default.nix    |     8 +-
+ .../compilers/llvm/8/lld/default.nix          |     4 +-
+ .../compilers/llvm/8/lldb/default.nix         |    16 +-
+ .../compilers/llvm/8/llvm/default.nix         |    37 +-
+ .../compilers/llvm/9/clang/default.nix        |    15 +-
+ .../compilers/llvm/9/compiler-rt/default.nix  |    10 +-
+ pkgs/development/compilers/llvm/9/default.nix |   519 +-
+ .../compilers/llvm/9/libcxx/default.nix       |    26 +-
+ .../compilers/llvm/9/libcxxabi/default.nix    |    10 +-
+ .../compilers/llvm/9/libunwind/default.nix    |     8 +-
+ .../compilers/llvm/9/lld/default.nix          |     4 +-
+ .../compilers/llvm/9/lldb/default.nix         |    17 +-
+ .../compilers/llvm/9/llvm/default.nix         |    37 +-
+ .../compilers/llvm/common/libclc.nix          |     2 +-
+ .../compilers/llvm/git/clang/default.nix      |    22 +-
+ .../llvm/git/compiler-rt/default.nix          |    25 +-
+ .../compilers/llvm/git/default.nix            |   653 +-
+ .../compilers/llvm/git/libcxx/default.nix     |    51 +-
+ .../compilers/llvm/git/libcxxabi/default.nix  |    17 +-
+ .../compilers/llvm/git/libunwind/default.nix  |    10 +-
+ .../compilers/llvm/git/lld/default.nix        |     9 +-
+ .../compilers/llvm/git/llvm/default.nix       |    95 +-
+ .../compilers/llvm/git/openmp/default.nix     |     2 +-
+ pkgs/development/compilers/llvm/multi.nix     |    30 +-
+ .../development/compilers/lobster/default.nix |    12 +-
+ .../compilers/manticore/default.nix           |     3 +-
+ .../compilers/matter-compiler/default.nix     |     6 +-
+ .../compilers/matter-compiler/gemset.nix      |     6 +-
+ pkgs/development/compilers/mcpp/default.nix   |     2 +-
+ .../development/compilers/mercury/default.nix |    24 +-
+ pkgs/development/compilers/mezzo/default.nix  |   110 +-
+ .../compilers/minimacy/default.nix            |     8 +-
+ .../compilers/mit-scheme/default.nix          |    47 +-
+ pkgs/development/compilers/mlton/20130715.nix |    19 +-
+ .../compilers/mlton/20180207-binary.nix       |    23 +-
+ .../compilers/mlton/from-git-source.nix       |     2 +-
+ pkgs/development/compilers/mlton/meta.nix     |     2 +-
+ pkgs/development/compilers/mono/generic.nix   |    59 +-
+ pkgs/development/compilers/mono/llvm.nix      |     6 +-
+ pkgs/development/compilers/mozart/binary.nix  |    16 +-
+ pkgs/development/compilers/mruby/default.nix  |     8 +-
+ .../compilers/mrustc/bootstrap.nix            |     8 +-
+ pkgs/development/compilers/mrustc/default.nix |     3 +-
+ .../compilers/mrustc/minicargo.nix            |     3 +-
+ pkgs/development/compilers/neko/default.nix   |    57 +-
+ .../development/compilers/nextpnr/default.nix |    46 +-
+ .../compilers/nim/build-nim-package.nix       |     8 +-
+ pkgs/development/compilers/nim/default.nix    |    95 +-
+ .../compilers/nvidia-cg-toolkit/default.nix   |    18 +-
+ .../development/compilers/obliv-c/default.nix |     4 +-
+ pkgs/development/compilers/ocaml/4.00.1.nix   |    16 +-
+ pkgs/development/compilers/ocaml/4.01.0.nix   |     6 +-
+ pkgs/development/compilers/ocaml/4.02.nix     |    12 +-
+ pkgs/development/compilers/ocaml/4.03.nix     |    12 +-
+ pkgs/development/compilers/ocaml/4.04.nix     |    12 +-
+ pkgs/development/compilers/ocaml/4.05.nix     |    12 +-
+ pkgs/development/compilers/ocaml/4.06.nix     |     6 +-
+ pkgs/development/compilers/ocaml/4.07.nix     |     6 +-
+ pkgs/development/compilers/ocaml/4.08.nix     |     6 +-
+ pkgs/development/compilers/ocaml/4.09.nix     |     6 +-
+ pkgs/development/compilers/ocaml/4.12.nix     |     3 +-
+ .../compilers/ocaml/ber-metaocaml.nix         |    34 +-
+ pkgs/development/compilers/ocaml/generic.nix  |    75 +-
+ pkgs/development/compilers/odin/default.nix   |     6 +-
+ pkgs/development/compilers/open-watcom/v2.nix |     2 +-
+ .../compilers/open-watcom/wrapper.nix         |   118 +-
+ pkgs/development/compilers/opendylan/bin.nix  |    23 +-
+ .../compilers/opendylan/default.nix           |    23 +-
+ pkgs/development/compilers/openjdk/11.nix     |   101 +-
+ pkgs/development/compilers/openjdk/12.nix     |    99 +-
+ pkgs/development/compilers/openjdk/13.nix     |   101 +-
+ pkgs/development/compilers/openjdk/14.nix     |   100 +-
+ pkgs/development/compilers/openjdk/15.nix     |    95 +-
+ pkgs/development/compilers/openjdk/16.nix     |    99 +-
+ pkgs/development/compilers/openjdk/17.nix     |   102 +-
+ pkgs/development/compilers/openjdk/18.nix     |   102 +-
+ pkgs/development/compilers/openjdk/19.nix     |   104 +-
+ pkgs/development/compilers/openjdk/20.nix     |   104 +-
+ pkgs/development/compilers/openjdk/21.nix     |   106 +-
+ pkgs/development/compilers/openjdk/8.nix      |    89 +-
+ .../compilers/openjdk/bootstrap.nix           |    35 +-
+ pkgs/development/compilers/openjdk/jre.nix    |     7 +-
+ .../compilers/openjdk/make-bootstrap.nix      |     2 +-
+ .../compilers/openjdk/openjfx/11.nix          |    24 +-
+ .../compilers/openjdk/openjfx/15.nix          |    24 +-
+ .../compilers/openjdk/openjfx/17.nix          |    30 +-
+ .../compilers/openjdk/openjfx/19.nix          |    28 +-
+ .../compilers/openjdk/openjfx/20.nix          |    28 +-
+ .../compilers/openjdk/openjfx/21.nix          |    28 +-
+ .../compilers/openjdk/tests/hello-logging.nix |    54 +-
+ .../compilers/openjdk/tests/hello.nix         |    44 +-
+ .../openjdk/tests/test_jre_minimal.nix        |     8 +-
+ .../tests/test_jre_minimal_with_logging.nix   |     8 +-
+ .../compilers/oraclejdk/jdk-linux-base.nix    |   208 +-
+ .../compilers/oraclejdk/jdk11-linux.nix       |    74 +-
+ pkgs/development/compilers/orc/default.nix    |    10 +-
+ pkgs/development/compilers/osl/default.nix    |     3 +-
+ .../compilers/owl-lisp/default.nix            |    12 +-
+ pkgs/development/compilers/p4c/default.nix    |     2 +-
+ .../compilers/pakcs/curry-frontend.nix        |    58 +-
+ pkgs/development/compilers/pakcs/default.nix  |    36 +-
+ pkgs/development/compilers/picat/default.nix  |    10 +-
+ pkgs/development/compilers/polyml/5.6.nix     |     5 +-
+ .../purescript/psc-package/default.nix        |    22 +-
+ .../purescript/purescript/default.nix         |    40 +-
+ .../test-minimal-module/default.nix           |     2 +-
+ pkgs/development/compilers/qbe/default.nix    |     5 +-
+ .../qbe/test-can-run-hello-world.nix          |    32 +-
+ pkgs/development/compilers/rasm/default.nix   |     4 +-
+ pkgs/development/compilers/reason/default.nix |    19 +-
+ pkgs/development/compilers/rgbds/default.nix  |     2 +-
+ pkgs/development/compilers/rust/1_75.nix      |    22 +-
+ pkgs/development/compilers/rust/binary.nix    |    17 +-
+ pkgs/development/compilers/rust/bootstrap.nix |    14 +-
+ .../rust/cargo-auditable-cargo-wrapper.nix    |    36 +-
+ pkgs/development/compilers/rust/cargo.nix     |   244 +-
+ .../compilers/rust/cargo_cross.nix            |     5 +-
+ pkgs/development/compilers/rust/default.nix   |   112 +-
+ pkgs/development/compilers/rust/rustc.nix     |   251 +-
+ .../compilers/sagittarius-scheme/default.nix  |    21 +-
+ pkgs/development/compilers/sbcl/2.x.nix       |    39 +-
+ pkgs/development/compilers/scala/2.x.nix      |    20 +-
+ pkgs/development/compilers/scala/bare.nix     |    18 +-
+ pkgs/development/compilers/scala/default.nix  |    27 +-
+ .../compilers/semeru-bin/jdk-darwin.nix       |     2 +-
+ .../compilers/semeru-bin/jdk-linux.nix        |     2 +-
+ pkgs/development/compilers/silice/default.nix |    23 +-
+ .../development/compilers/smlnj/bootstrap.nix |     6 +-
+ pkgs/development/compilers/smlnj/default.nix  |    73 +-
+ pkgs/development/compilers/solc/default.nix   |   164 +-
+ .../development/compilers/souffle/default.nix |    31 +-
+ .../compilers/spasm-ng/default.nix            |     6 +-
+ .../spirv-llvm-translator/default.nix         |     9 +-
+ pkgs/development/compilers/squeak/default.nix |    23 +-
+ pkgs/development/compilers/stalin/default.nix |     2 +-
+ .../compilers/swi-prolog/default.nix          |   106 +-
+ .../compilers/swift/compiler/default.nix      |   280 +-
+ pkgs/development/compilers/swift/default.nix  |    47 +-
+ .../compilers/swift/foundation/default.nix    |     3 +-
+ .../compilers/swift/libdispatch/default.nix   |     6 +-
+ pkgs/development/compilers/swift/sources.nix  |    19 +-
+ .../compilers/swift/swiftpm/cmake-glue.nix    |     3 +-
+ .../compilers/swift/swiftpm/default.nix       |   121 +-
+ .../compilers/swift/wrapper/default.nix       |     3 +-
+ .../compilers/swift/xctest/default.nix        |     3 +-
+ .../compilers/temurin-bin/jdk-darwin-base.nix |    13 +-
+ .../compilers/temurin-bin/jdk-darwin.nix      |     2 +-
+ .../compilers/temurin-bin/jdk-linux-base.nix  |    24 +-
+ .../compilers/temurin-bin/jdk-linux.nix       |     2 +-
+ pkgs/development/compilers/terra/default.nix  |    20 +-
+ pkgs/development/compilers/unison/default.nix |    22 +-
+ pkgs/development/compilers/urn/default.nix    |    22 +-
+ pkgs/development/compilers/urweb/default.nix  |    19 +-
+ pkgs/development/compilers/vala/default.nix   |   185 +-
+ pkgs/development/compilers/wla-dx/default.nix |     2 +-
+ .../compilers/x11basic/default.nix            |    17 +-
+ pkgs/development/compilers/yasm/default.nix   |     2 +-
+ pkgs/development/compilers/yosys/default.nix  |    72 +-
+ .../compilers/yosys/plugins/bluespec.nix      |    20 +-
+ .../compilers/yosys/plugins/ghdl.nix          |    12 +-
+ .../compilers/yosys/plugins/symbiflow.nix     |    24 +-
+ .../compilers/yosys/plugins/synlig.nix        |    27 +-
+ pkgs/development/compilers/zig/hook.nix       |     3 +-
+ .../gnuradio-modules/limesdr/default.nix      |     3 +-
+ .../gnuradio-modules/mkDerivation.nix         |    25 +-
+ .../gnuradio-modules/osmosdr/default.nix      |    21 +-
+ .../gnuradio-modules/rds/default.nix          |     3 +-
+ .../haskell-modules/cabal2nix-unstable.nix    |    94 +-
+ .../haskell-modules/configuration-arm.nix     |     8 +-
+ .../haskell-modules/configuration-common.nix  |  1857 +--
+ .../haskell-modules/configuration-darwin.nix  |   380 +-
+ .../configuration-ghc-8.10.x.nix              |    25 +-
+ .../configuration-ghc-8.6.x.nix               |     4 +-
+ .../configuration-ghc-9.0.x.nix               |    17 +-
+ .../configuration-ghc-9.2.x.nix               |     4 +-
+ .../configuration-ghc-9.4.x.nix               |    56 +-
+ .../configuration-ghc-9.6.x.nix               |    97 +-
+ .../configuration-ghc-9.8.x.nix               |    13 +-
+ .../haskell-modules/configuration-ghcjs.nix   |    71 +-
+ .../haskell-modules/configuration-nix.nix     |  1190 +-
+ .../configuration-tensorflow.nix              |     5 +-
+ pkgs/development/haskell-modules/default.nix  |    15 +-
+ .../haskell-modules/generic-builder.nix       |   299 +-
+ .../haskell-modules/generic-stack-builder.nix |    33 +-
+ pkgs/development/haskell-modules/hoogle.nix   |    18 +-
+ .../haskell-modules/initial-packages.nix      |     2 +-
+ .../haskell-modules/lib/compose.nix           |   182 +-
+ .../haskell-modules/lib/default.nix           |     2 +-
+ .../haskell-modules/make-package-set.nix      |   958 +-
+ .../haskell-modules/non-hackage-packages.nix  |    20 +-
+ .../haskell-modules/with-packages-wrapper.nix |    75 +-
+ pkgs/development/julia-modules/default.nix    |    71 +-
+ pkgs/development/julia-modules/depot.nix      |     9 +-
+ pkgs/development/julia-modules/extra-libs.nix |     4 +-
+ .../julia-modules/extra-python-packages.nix   |    21 +-
+ .../julia-modules/package-closure.nix         |     4 +-
+ .../tests/julia-top-n/default.nix             |    20 +-
+ .../tests/top-julia-packages.nix              |    11 +-
+ pkgs/development/julia-modules/util.nix       |    12 +-
+ .../examples/abcl-package-set.nix             |     5 +-
+ .../examples/abcl-with-packages.nix           |     5 +-
+ .../examples/bordeaux-threads.nix             |     5 +-
+ .../examples/sbcl-with-bt.nix                 |     5 +-
+ .../lisp-packages.nix                         |   387 +-
+ .../lisp-modules-new-obsolete/packages.nix    |   550 +-
+ .../lisp-modules-new-obsolete/ql.nix          |    30 +-
+ .../lisp-modules-new-obsolete/shell.nix       |     2 +-
+ .../clwrapper/default.nix                     |    12 +-
+ .../lisp-modules-obsolete/define-package.nix  |   102 +-
+ .../lisp-modules-obsolete/lisp-packages.nix   |   512 +-
+ .../openssl-lib-marked.nix                    |     4 +-
+ .../quicklisp-to-nix-output/_1am.nix          |     8 +-
+ .../_3bmd-ext-code-blocks.nix                 |    34 +-
+ .../quicklisp-to-nix-output/acclimation.nix   |    10 +-
+ .../quicklisp-to-nix-output/alexandria.nix    |    12 +-
+ .../quicklisp-to-nix-output/anaphora.nix      |    10 +-
+ .../quicklisp-to-nix-output/array-utils.nix   |    10 +-
+ .../quicklisp-to-nix-output/arrows.nix        |    14 +-
+ .../quicklisp-to-nix-output/binomial-heap.nix |    10 +-
+ .../quicklisp-to-nix-output/binpack.nix       |    10 +-
+ .../bordeaux-threads.nix                      |    16 +-
+ .../buildnode-xhtml.nix                       |    56 +-
+ .../quicklisp-to-nix-output/buildnode.nix     |    54 +-
+ .../cffi-toolchain.nix                        |    22 +-
+ .../cffi-uffi-compat.nix                      |    22 +-
+ .../quicklisp-to-nix-output/cffi.nix          |    24 +-
+ .../quicklisp-to-nix-output/chanl.nix         |    18 +-
+ .../quicklisp-to-nix-output/chipz.nix         |    10 +-
+ .../quicklisp-to-nix-output/chunga.nix        |    10 +-
+ .../quicklisp-to-nix-output/cl-aa.nix         |    10 +-
+ .../quicklisp-to-nix-output/cl-annot.nix      |    10 +-
+ .../quicklisp-to-nix-output/cl-anonfun.nix    |     8 +-
+ .../quicklisp-to-nix-output/cl-ansi-text.nix  |    18 +-
+ .../cl-ascii-table.nix                        |    12 +-
+ .../quicklisp-to-nix-output/cl-async-repl.nix |    46 +-
+ .../quicklisp-to-nix-output/cl-async.nix      |    38 +-
+ .../quicklisp-to-nix-output/cl-base64.nix     |    12 +-
+ .../cl-cffi-gtk-gdk-pixbuf.nix                |    42 +-
+ .../cl-cffi-gtk-gdk.nix                       |    54 +-
+ .../cl-cffi-gtk-gio.nix                       |    42 +-
+ .../cl-cffi-gtk-glib.nix                      |    32 +-
+ .../cl-cffi-gtk-gobject.nix                   |    40 +-
+ .../quicklisp-to-nix-output/cl-cffi-gtk.nix   |    56 +-
+ .../cl-change-case.nix                        |    22 +-
+ .../quicklisp-to-nix-output/cl-colors2.nix    |    16 +-
+ .../quicklisp-to-nix-output/cl-containers.nix |    22 +-
+ .../quicklisp-to-nix-output/cl-cookie.nix     |    28 +-
+ .../quicklisp-to-nix-output/cl-css.nix        |     8 +-
+ .../quicklisp-to-nix-output/cl-csv.nix        |    30 +-
+ .../cl-custom-hash-table.nix                  |    10 +-
+ .../quicklisp-to-nix-output/cl-dbi.nix        |    20 +-
+ .../quicklisp-to-nix-output/cl-difflib.nix    |    12 +-
+ .../quicklisp-to-nix-output/cl-dot.nix        |    10 +-
+ .../quicklisp-to-nix-output/cl-emb.nix        |    10 +-
+ .../cl-environments.nix                       |    30 +-
+ .../quicklisp-to-nix-output/cl-form-types.nix |    38 +-
+ .../quicklisp-to-nix-output/cl-fuzz.nix       |    10 +-
+ .../quicklisp-to-nix-output/cl-geometry.nix   |    12 +-
+ .../quicklisp-to-nix-output/cl-heap.nix       |    10 +-
+ .../quicklisp-to-nix-output/cl-hooks.nix      |    22 +-
+ .../quicklisp-to-nix-output/cl-html-diff.nix  |    10 +-
+ .../quicklisp-to-nix-output/cl-html-parse.nix |    10 +-
+ .../cl-html5-parser.nix                       |    22 +-
+ .../quicklisp-to-nix-output/cl-l10n.nix       |    40 +-
+ .../quicklisp-to-nix-output/cl-libuv.nix      |    20 +-
+ .../quicklisp-to-nix-output/cl-locale.nix     |    34 +-
+ .../quicklisp-to-nix-output/cl-mustache.nix   |    10 +-
+ .../quicklisp-to-nix-output/cl-mysql.nix      |    16 +-
+ .../quicklisp-to-nix-output/cl-num-utils.nix  |    22 +-
+ .../quicklisp-to-nix-output/cl-paths-ttf.nix  |    14 +-
+ .../quicklisp-to-nix-output/cl-paths.nix      |    10 +-
+ .../quicklisp-to-nix-output/cl-pdf.nix        |    14 +-
+ .../cl-postgres_plus_local-time.nix           |    32 +-
+ .../cl-ppcre-unicode.nix                      |    22 +-
+ .../quicklisp-to-nix-output/cl-ppcre.nix      |    10 +-
+ .../quicklisp-to-nix-output/cl-prevalence.nix |    28 +-
+ .../quicklisp-to-nix-output/cl-protobufs.nix  |    22 +-
+ .../quicklisp-to-nix-output/cl-qprint.nix     |    16 +-
+ .../quicklisp-to-nix-output/cl-qrencode.nix   |    18 +-
+ .../quicklisp-to-nix-output/cl-reexport.nix   |    10 +-
+ .../quicklisp-to-nix-output/cl-semver.nix     |    18 +-
+ .../quicklisp-to-nix-output/cl-slice.nix      |    14 +-
+ .../quicklisp-to-nix-output/cl-smt-lib.nix    |    20 +-
+ .../quicklisp-to-nix-output/cl-smtp.nix       |    36 +-
+ .../cl-speedy-queue.nix                       |    12 +-
+ .../cl-syntax-annot.nix                       |    26 +-
+ .../cl-syntax-anonfun.nix                     |    24 +-
+ .../cl-syntax-markup.nix                      |    24 +-
+ .../quicklisp-to-nix-output/cl-syntax.nix     |    20 +-
+ .../quicklisp-to-nix-output/cl-syslog.nix     |    26 +-
+ .../quicklisp-to-nix-output/cl-test-more.nix  |    28 +-
+ .../cl-typesetting.nix                        |    16 +-
+ .../cl-unification.nix                        |    12 +-
+ .../quicklisp-to-nix-output/cl-utilities.nix  |    10 +-
+ .../quicklisp-to-nix-output/cl-vectors.nix    |    12 +-
+ .../quicklisp-to-nix-output/cl-webkit2.nix    |    46 +-
+ .../quicklisp-to-nix-output/cl-who.nix        |    10 +-
+ .../quicklisp-to-nix-output/cl-xmlspam.nix    |    28 +-
+ .../quicklisp-to-nix-output/cl_plus_ssl.nix   |    32 +-
+ .../clack-handler-hunchentoot.nix             |    68 +-
+ .../quicklisp-to-nix-output/clack-test.nix    |   118 +-
+ .../quicklisp-to-nix-output/clack.nix         |    38 +-
+ .../quicklisp-to-nix-output/clfswm.nix        |    10 +-
+ .../clsql-postgresql.nix                      |    22 +-
+ .../quicklisp-to-nix-output/clsql-uffi.nix    |    20 +-
+ .../quicklisp-to-nix-output/clsql.nix         |    18 +-
+ .../quicklisp-to-nix-output/clss.nix          |    16 +-
+ .../clump-binary-tree.nix                     |    12 +-
+ .../quicklisp-to-nix-output/clump.nix         |    18 +-
+ .../quicklisp-to-nix-output/clunit.nix        |     8 +-
+ .../quicklisp-to-nix-output/clunit2.nix       |     8 +-
+ .../quicklisp-to-nix-output/clx.nix           |    12 +-
+ .../quicklisp-to-nix-output/collectors.nix    |    22 +-
+ .../quicklisp-to-nix-output/colorize.nix      |    16 +-
+ .../command-line-arguments.nix                |    18 +-
+ .../quicklisp-to-nix-output/css-lite.nix      |     8 +-
+ .../css-selectors-simple-tree.nix             |    62 +-
+ .../quicklisp-to-nix-output/cxml-stp.nix      |    32 +-
+ .../quicklisp-to-nix-output/dbd-postgres.nix  |    36 +-
+ .../quicklisp-to-nix-output/dbd-sqlite3.nix   |    34 +-
+ .../quicklisp-to-nix-output/dbi-test.nix      |    30 +-
+ .../quicklisp-to-nix-output/dbi.nix           |    38 +-
+ .../quicklisp-to-nix-output/dbus.nix          |    60 +-
+ .../quicklisp-to-nix-output/defclass-std.nix  |    16 +-
+ .../quicklisp-to-nix-output/dfio.nix          |    36 +-
+ .../quicklisp-to-nix-output/do-urlencode.nix  |    16 +-
+ .../documentation-utils.nix                   |    14 +-
+ .../quicklisp-to-nix-output/eager-future2.nix |    20 +-
+ .../quicklisp-to-nix-output/esrap-peg.nix     |    22 +-
+ .../quicklisp-to-nix-output/fare-csv.nix      |     8 +-
+ .../quicklisp-to-nix-output/fare-mop.nix      |    16 +-
+ .../fare-quasiquote-extras.nix                |    52 +-
+ .../fare-quasiquote-optima.nix                |    50 +-
+ .../fare-quasiquote-readtable.nix             |    24 +-
+ .../fare-quasiquote.nix                       |    16 +-
+ .../quicklisp-to-nix-output/fare-utils.nix    |    12 +-
+ .../quicklisp-to-nix-output/fast-http.nix     |    30 +-
+ .../quicklisp-to-nix-output/fast-io.nix       |    26 +-
+ .../file-attributes.nix                       |    26 +-
+ .../quicklisp-to-nix-output/fiveam.nix        |    16 +-
+ .../quicklisp-to-nix-output/flexi-streams.nix |    14 +-
+ .../float-features.nix                        |    18 +-
+ .../quicklisp-to-nix-output/fn.nix            |    10 +-
+ .../quicklisp-to-nix-output/form-fiddle.nix   |    18 +-
+ .../generic-cl_dot_arithmetic.nix             |    78 +-
+ .../generic-cl_dot_comparison.nix             |    72 +-
+ .../generic-cl_dot_internal.nix               |    72 +-
+ .../generic-cl_dot_iterator.nix               |    80 +-
+ .../generic-cl_dot_lazy-seq.nix               |    94 +-
+ .../generic-cl_dot_map.nix                    |    88 +-
+ .../generic-cl_dot_math.nix                   |    78 +-
+ .../generic-cl_dot_sequence.nix               |    92 +-
+ .../generic-cl_dot_set.nix                    |    96 +-
+ .../quicklisp-to-nix-output/global-vars.nix   |    10 +-
+ .../quicklisp-to-nix-output/glsl-spec.nix     |    10 +-
+ .../quicklisp-to-nix-output/glsl-symbols.nix  |    12 +-
+ .../quicklisp-to-nix-output/heap.nix          |     8 +-
+ .../quicklisp-to-nix-output/html-encode.nix   |    10 +-
+ .../quicklisp-to-nix-output/http-body.nix     |    58 +-
+ .../hu_dot_dwim_dot_asdf.nix                  |    16 +-
+ .../hu_dot_dwim_dot_common-lisp.nix           |    16 +-
+ .../hu_dot_dwim_dot_def.nix                   |    30 +-
+ .../hu_dot_dwim_dot_defclass-star.nix         |    26 +-
+ ...im_dot_stefil_plus_hu_dot_dwim_dot_def.nix |    32 +-
+ ...il_plus_hu_dot_dwim_dot_def_plus_swank.nix |    42 +-
+ .../quicklisp-to-nix-output/hunchensocket.nix |    50 +-
+ .../quicklisp-to-nix-output/idna.nix          |    12 +-
+ .../quicklisp-to-nix-output/ieee-floats.nix   |    12 +-
+ .../inferior-shell.nix                        |    64 +-
+ .../introspect-environment.nix                |    12 +-
+ .../quicklisp-to-nix-output/iolib.nix         |    48 +-
+ .../iolib_dot_base.nix                        |    28 +-
+ .../iolib_dot_common-lisp.nix                 |    20 +-
+ .../quicklisp-to-nix-output/jpl-queues.nix    |    20 +-
+ .../quicklisp-to-nix-output/jpl-util.nix      |     8 +-
+ .../quicklisp-to-nix-output/lack.nix          |    42 +-
+ .../quicklisp-to-nix-output/lambda-fiddle.nix |    12 +-
+ .../quicklisp-to-nix-output/legit.nix         |    28 +-
+ .../quicklisp-to-nix-output/let-plus.nix      |    14 +-
+ .../quicklisp-to-nix-output/lev.nix           |    16 +-
+ .../quicklisp-to-nix-output/lfarm-client.nix  |    42 +-
+ .../quicklisp-to-nix-output/lfarm-common.nix  |    40 +-
+ .../quicklisp-to-nix-output/lfarm-ssl.nix     |    44 +-
+ .../quicklisp-to-nix-output/lift.nix          |    10 +-
+ .../quicklisp-to-nix-output/lisp-binary.nix   |    32 +-
+ .../quicklisp-to-nix-output/lisp-stat.nix     |    50 +-
+ .../quicklisp-to-nix-output/lisp-unit.nix     |    10 +-
+ .../quicklisp-to-nix-output/lisp-unit2.nix    |    32 +-
+ .../quicklisp-to-nix-output/lla.nix           |    28 +-
+ .../quicklisp-to-nix-output/local-time.nix    |    18 +-
+ .../quicklisp-to-nix-output/log4cl.nix        |    18 +-
+ .../quicklisp-to-nix-output/lparallel.nix     |    14 +-
+ .../quicklisp-to-nix-output/lquery.nix        |    22 +-
+ .../quicklisp-to-nix-output/make-hash.nix     |    10 +-
+ .../quicklisp-to-nix-output/map-set.nix       |     8 +-
+ .../quicklisp-to-nix-output/md5.nix           |     8 +-
+ .../quicklisp-to-nix-output/mgl-pax.nix       |    28 +-
+ .../misc-extensions.nix                       |    10 +-
+ .../quicklisp-to-nix-output/mmap.nix          |    24 +-
+ .../quicklisp-to-nix-output/myway.nix         |    24 +-
+ .../named-readtables.nix                      |    12 +-
+ .../quicklisp-to-nix-output/nibbles.nix       |    12 +-
+ .../quicklisp-to-nix-output/num-utils.nix     |    20 +-
+ .../quicklisp-to-nix-output/osicat.nix        |    20 +-
+ .../quicklisp-to-nix-output/parachute.nix     |    20 +-
+ .../quicklisp-to-nix-output/parenscript.nix   |    16 +-
+ .../parse-declarations-1_dot_0.nix            |    12 +-
+ .../quicklisp-to-nix-output/parse-float.nix   |    14 +-
+ .../quicklisp-to-nix-output/parse-number.nix  |    10 +-
+ .../parser-combinators.nix                    |    20 +-
+ .../parser_dot_common-rules.nix               |    30 +-
+ .../quicklisp-to-nix-output/pcall-queue.nix   |    14 +-
+ .../physical-quantities.nix                   |    14 +-
+ .../quicklisp-to-nix-output/plump.nix         |    18 +-
+ .../quicklisp-to-nix-output/postmodern.nix    |    54 +-
+ .../quicklisp-to-nix-output/ptester.nix       |     8 +-
+ .../quicklisp-to-nix-output/puri.nix          |    10 +-
+ .../pythonic-string-reader.nix                |    16 +-
+ .../quicklisp-to-nix-output/rt.nix            |     8 +-
+ .../quicklisp-to-nix-output/s-xml.nix         |    10 +-
+ .../quicklisp-to-nix-output/salza2.nix        |    18 +-
+ .../quicklisp-to-nix-output/select.nix        |    14 +-
+ .../quicklisp-to-nix-output/simple-date.nix   |    14 +-
+ .../simple-inferiors.nix                      |    24 +-
+ .../quicklisp-to-nix-output/simple-tasks.nix  |    20 +-
+ .../quicklisp-to-nix-output/smug.nix          |    12 +-
+ .../quicklisp-to-nix-output/sqlite.nix        |    18 +-
+ .../quicklisp-to-nix-output/stefil.nix        |    14 +-
+ .../quicklisp-to-nix-output/str.nix           |    24 +-
+ .../quicklisp-to-nix-output/string-case.nix   |    10 +-
+ .../quicklisp-to-nix-output/stumpwm.nix       |    14 +-
+ .../quicklisp-to-nix-output/sycamore.nix      |    16 +-
+ .../quicklisp-to-nix-output/symbol-munger.nix |    16 +-
+ .../quicklisp-to-nix-output/trees.nix         |    10 +-
+ .../quicklisp-to-nix-output/trivia.nix        |    48 +-
+ .../trivia_dot_balland2006.nix                |    48 +-
+ .../trivia_dot_level1.nix                     |    24 +-
+ .../trivia_dot_level2.nix                     |    38 +-
+ .../trivia_dot_quasiquote.nix                 |    50 +-
+ .../trivia_dot_trivial.nix                    |    44 +-
+ .../trivial-backtrace.nix                     |    10 +-
+ .../trivial-features.nix                      |    12 +-
+ .../trivial-garbage.nix                       |    12 +-
+ .../quicklisp-to-nix-output/trivial-mimes.nix |    12 +-
+ .../quicklisp-to-nix-output/trivial-shell.nix |    12 +-
+ .../quicklisp-to-nix-output/trivial-types.nix |    10 +-
+ .../quicklisp-to-nix-output/trivial-utf-8.nix |    14 +-
+ .../trivial-with-current-source-form.nix      |    14 +-
+ .../quicklisp-to-nix-output/uax-15.nix        |    16 +-
+ .../quicklisp-to-nix-output/uffi.nix          |     8 +-
+ .../quicklisp-to-nix-output/uiop.nix          |     8 +-
+ .../quicklisp-to-nix-output/unix-options.nix  |    10 +-
+ .../quicklisp-to-nix-output/unix-opts.nix     |    10 +-
+ .../utilities_dot_print-items.nix             |    16 +-
+ .../utilities_dot_print-tree.nix              |    18 +-
+ .../quicklisp-to-nix-output/uuid.nix          |    18 +-
+ .../quicklisp-to-nix-output/varjo.nix         |    36 +-
+ .../quicklisp-to-nix-output/vecto.nix         |    20 +-
+ .../quicklisp-to-nix-output/vom.nix           |     8 +-
+ .../wild-package-inferred-system.nix          |    14 +-
+ .../quicklisp-to-nix-output/wookie.nix        |    62 +-
+ .../quicklisp-to-nix-output/xembed.nix        |    12 +-
+ .../quicklisp-to-nix-output/xkeyboard.nix     |    12 +-
+ .../quicklisp-to-nix-output/xmls.nix          |    10 +-
+ .../quicklisp-to-nix-output/xsubseq.nix       |     8 +-
+ .../quicklisp-to-nix-output/yason.nix         |    14 +-
+ .../quicklisp-to-nix-output/zpb-ttf.nix       |    10 +-
+ .../quicklisp-to-nix-output/zpng.nix          |    14 +-
+ .../quicklisp-to-nix-overrides.nix            |   179 +-
+ .../quicklisp-to-nix.nix                      | 10875 ++++++++--------
+ .../lisp-modules-obsolete/shell.nix           |    76 +-
+ pkgs/development/node-packages/aliases.nix    |    11 +-
+ .../development/node-packages/composition.nix |     7 +-
+ pkgs/development/node-packages/default.nix    |    14 +-
+ pkgs/development/node-packages/node-env.nix   |   225 +-
+ pkgs/development/node-packages/overrides.nix  |    90 +-
+ .../node-packages/package-tests/prisma.nix    |     3 +-
+ .../ocaml-modules/afl-persistent/default.nix  |     6 +-
+ .../ocaml-modules/alcotest/default.nix        |    12 +-
+ .../ocaml-modules/alcotest/lwt.nix            |    10 +-
+ .../ocaml-modules/angstrom/default.nix        |     6 +-
+ .../ocaml-modules/apron/default.nix           |    15 +-
+ .../ocaml-modules/asai/default.nix            |     4 +-
+ .../asn1-combinators/default.nix              |    11 +-
+ .../ocaml-modules/atdgen/default.nix          |    11 +-
+ .../development/ocaml-modules/awa/default.nix |    41 +-
+ pkgs/development/ocaml-modules/awa/mirage.nix |    24 +-
+ pkgs/development/ocaml-modules/b0/default.nix |     5 +-
+ .../development/ocaml-modules/bap/default.nix |   179 +-
+ .../ocaml-modules/batteries/default.nix       |    10 +-
+ .../bigarray-overlap/default.nix              |     7 +-
+ .../ocaml-modules/biocaml/default.nix         |    18 +-
+ .../ocaml-modules/bitstring/ppx.nix           |    29 +-
+ .../ocaml-modules/bitv/default.nix            |    38 +-
+ .../development/ocaml-modules/bos/default.nix |    14 +-
+ .../development/ocaml-modules/brr/default.nix |     9 +-
+ .../development/ocaml-modules/bz2/default.nix |    56 +-
+ .../ocaml-modules/ca-certs/default.nix        |    18 +-
+ .../ocaml-modules/cairo2/default.nix          |    16 +-
+ .../ocaml-modules/camlimages/default.nix      |    11 +-
+ .../ocaml-modules/camlpdf/default.nix         |    42 +-
+ .../ocaml-modules/camlzip/default.nix         |    16 +-
+ .../ocaml-modules/camomile/0.8.5.nix          |    14 +-
+ .../ocaml-modules/camomile/default.nix        |    75 +-
+ .../ocaml-modules/caqti/default.nix           |    15 +-
+ .../ocaml-modules/carton/default.nix          |    35 +-
+ pkgs/development/ocaml-modules/carton/git.nix |    22 +-
+ pkgs/development/ocaml-modules/carton/lwt.nix |    25 +-
+ .../ocaml-modules/cfstream/default.nix        |     4 +-
+ .../ocaml-modules/chacha/default.nix          |    10 +-
+ .../ocaml-modules/checkseum/default.nix       |    13 +-
+ .../development/ocaml-modules/cil/default.nix |    58 +-
+ .../ocaml-modules/class_group_vdf/default.nix |    19 +-
+ .../ocaml-modules/cmarkit/default.nix         |    68 +-
+ .../ocaml-modules/cmdliner/1_1.nix            |     3 +-
+ .../ocaml-modules/cohttp/default.nix          |    15 +-
+ .../ocaml-modules/cohttp/lwt-jsoo.nix         |    14 +-
+ .../ocaml-modules/cohttp/lwt-unix.nix         |    13 +-
+ pkgs/development/ocaml-modules/cohttp/lwt.nix |     6 +-
+ .../ocaml-modules/cohttp/mirage.nix           |    27 +-
+ .../ocaml-modules/conduit/async.nix           |    14 +-
+ .../ocaml-modules/conduit/default.nix         |    12 +-
+ .../ocaml-modules/conduit/lwt-unix.nix        |    14 +-
+ .../ocaml-modules/conduit/mirage.nix          |    47 +-
+ .../ocaml-modules/containers/data.nix         |     7 +-
+ .../ocaml-modules/containers/default.nix      |    14 +-
+ .../development/ocaml-modules/cow/default.nix |    10 +-
+ .../ocaml-modules/cpdf/default.nix            |    60 +-
+ .../development/ocaml-modules/cpu/default.nix |     4 +-
+ .../ocaml-modules/crowbar/default.nix         |    22 +-
+ .../ocaml-modules/cryptgps/default.nix        |    68 +-
+ .../development/ocaml-modules/cstruct/ppx.nix |    12 +-
+ .../ocaml-modules/cstruct/sexp.nix            |    18 +-
+ .../ocaml-modules/ctypes/default.nix          |    86 +-
+ .../ocaml-modules/ctypes_stubs_js/default.nix |     9 +-
+ .../ocaml-modules/curly/default.nix           |    15 +-
+ .../development/ocaml-modules/dap/default.nix |    13 +-
+ .../ocaml-modules/dates_calc/default.nix      |     9 +-
+ .../development/ocaml-modules/dbf/default.nix |    10 +-
+ .../ocaml-modules/decompress/default.nix      |    20 +-
+ .../ocaml-modules/dedukti/default.nix         |     2 +-
+ .../ocaml-modules/digestif/default.nix        |    11 +-
+ .../development/ocaml-modules/dns/certify.nix |    17 +-
+ pkgs/development/ocaml-modules/dns/cli.nix    |    27 +-
+ .../ocaml-modules/dns/client-lwt.nix          |    24 +-
+ .../ocaml-modules/dns/client-mirage.nix       |    27 +-
+ pkgs/development/ocaml-modules/dns/client.nix |    26 +-
+ pkgs/development/ocaml-modules/dns/stub.nix   |    18 +-
+ .../ocaml-modules/dolmen/default.nix          |     7 +-
+ .../development/ocaml-modules/dolmen/loop.nix |     4 +-
+ .../development/ocaml-modules/dolmen/type.nix |     3 +-
+ .../domain-local-timeout/default.nix          |    12 +-
+ .../ocaml-modules/domain-name/default.nix     |     5 +-
+ .../ocaml-modules/dose3/default.nix           |    16 +-
+ .../ocaml-modules/dscheck/default.nix         |     4 +-
+ .../development/ocaml-modules/dum/default.nix |    12 +-
+ .../ocaml-modules/dypgen/default.nix          |    36 +-
+ .../ocaml-modules/earley/default.nix          |     5 +-
+ .../ocaml-modules/earlybird/default.nix       |    18 +-
+ .../ocaml-modules/easy-format/default.nix     |    17 +-
+ .../ocaml-modules/eigen/default.nix           |     4 +-
+ .../ocaml-modules/elina/default.nix           |     3 +-
+ .../ocaml-modules/elpi/default.nix            |    71 +-
+ .../ocaml-modules/erm_xml/default.nix         |    42 +-
+ .../ocaml-modules/erm_xmpp/default.nix        |    19 +-
+ .../ocaml-modules/expat/default.nix           |     3 +-
+ .../ocaml-modules/extlib/1.7.7.nix            |     9 +-
+ .../ocaml-modules/facile/default.nix          |     3 +-
+ .../ocaml-modules/farfadet/default.nix        |    48 +-
+ .../ocaml-modules/fdkaac/default.nix          |     5 +-
+ .../ocaml-modules/ffmpeg/default.nix          |     5 +-
+ .../ocaml-modules/ffmpeg/ffmpeg-av.nix        |    11 +-
+ .../ocaml-modules/ffmpeg/ffmpeg-avcodec.nix   |    10 +-
+ .../ocaml-modules/ffmpeg/ffmpeg-avdevice.nix  |    12 +-
+ .../ocaml-modules/ffmpeg/ffmpeg-avfilter.nix  |    10 +-
+ .../ocaml-modules/ffmpeg/ffmpeg-avutil.nix    |    11 +-
+ .../ffmpeg/ffmpeg-swresample.nix              |    11 +-
+ .../ocaml-modules/ffmpeg/ffmpeg-swscale.nix   |    10 +-
+ .../development/ocaml-modules/fmt/default.nix |    38 +-
+ .../ocaml-modules/fpath/default.nix           |    40 +-
+ .../ocaml-modules/functoria/default.nix       |    19 +-
+ .../ocaml-modules/functoria/runtime.nix       |     4 +-
+ .../ocaml-modules/functory/default.nix        |    20 +-
+ .../ocaml-modules/gapi-ocaml/default.nix      |    10 +-
+ .../ocaml-modules/gd4o/default.nix            |     3 +-
+ .../development/ocaml-modules/gen/default.nix |     8 +-
+ .../ocaml-modules/genspio/default.nix         |     7 +-
+ pkgs/development/ocaml-modules/gg/default.nix |     3 +-
+ .../development/ocaml-modules/git/default.nix |    82 +-
+ pkgs/development/ocaml-modules/git/paf.nix    |     3 +-
+ pkgs/development/ocaml-modules/git/unix.nix   |    92 +-
+ .../development/ocaml-modules/github/data.nix |     7 +-
+ .../ocaml-modules/github/default.nix          |    12 +-
+ .../development/ocaml-modules/github/jsoo.nix |     8 +-
+ .../development/ocaml-modules/github/unix.nix |    10 +-
+ .../ocaml-modules/gnuplot/default.nix         |     6 +-
+ .../ocaml-modules/graphql_ppx/default.nix     |     9 +-
+ .../ocaml-modules/hack_parallel/default.nix   |    10 +-
+ .../ocaml-modules/happy-eyeballs/default.nix  |    10 +-
+ .../ocaml-modules/hashcons/default.nix        |     6 +-
+ .../ocaml-modules/hidapi/default.nix          |    10 +-
+ .../ocaml-modules/httpaf/default.nix          |    10 +-
+ .../ocaml-modules/httpaf/lwt-unix.nix         |     3 +-
+ .../development/ocaml-modules/hxd/default.nix |    10 +-
+ .../ocaml-modules/index/default.nix           |    21 +-
+ .../ocaml-modules/inotify/default.nix         |     7 +-
+ .../ocaml-modules/integers/default.nix        |     4 +-
+ .../integers_stubs_js/default.nix             |     5 +-
+ .../ocaml-modules/ipaddr/cstruct.nix          |     6 +-
+ .../ocaml-modules/ipaddr/default.nix          |    10 +-
+ .../development/ocaml-modules/ipaddr/sexp.nix |     8 +-
+ .../development/ocaml-modules/iri/default.nix |     8 +-
+ .../ocaml-modules/irmin-watcher/default.nix   |     9 +-
+ .../ocaml-modules/irmin/containers.nix        |    10 +-
+ .../ocaml-modules/irmin/default.nix           |    25 +-
+ pkgs/development/ocaml-modules/irmin/fs.nix   |    11 +-
+ pkgs/development/ocaml-modules/irmin/git.nix  |    26 +-
+ .../ocaml-modules/irmin/graphql.nix           |    15 +-
+ pkgs/development/ocaml-modules/irmin/http.nix |    27 +-
+ .../ocaml-modules/irmin/mirage-git.nix        |    16 +-
+ .../ocaml-modules/irmin/mirage-graphql.nix    |    10 +-
+ .../ocaml-modules/irmin/mirage.nix            |     5 +-
+ pkgs/development/ocaml-modules/irmin/pack.nix |    20 +-
+ pkgs/development/ocaml-modules/irmin/test.nix |    19 +-
+ .../development/ocaml-modules/irmin/tezos.nix |    17 +-
+ .../ocaml-modules/iter/default.nix            |     8 +-
+ .../ocaml-modules/janestreet/janePackage.nix  |     2 +-
+ .../janestreet/janePackage_0_12.nix           |     2 +-
+ .../janestreet/janePackage_0_14.nix           |     5 +-
+ .../janestreet/janePackage_0_15.nix           |     5 +-
+ .../janestreet/janePackage_0_16.nix           |     5 +-
+ .../ocaml-modules/janestreet/old.nix          |    14 +-
+ .../ocaml-modules/javalib/default.nix         |     3 +-
+ .../ocaml-modules/jingoo/default.nix          |    13 +-
+ .../ocaml-modules/jwto/default.nix            |    13 +-
+ .../ocaml-modules/kafka/default.nix           |    10 +-
+ pkgs/development/ocaml-modules/kafka/lwt.nix  |     3 +-
+ .../ocaml-modules/kcas/default.nix            |     7 +-
+ pkgs/development/ocaml-modules/ke/default.nix |    10 +-
+ .../ocaml-modules/lablgl/default.nix          |   102 +-
+ .../ocaml-modules/lablgtk-extras/default.nix  |    46 +-
+ .../ocaml-modules/lablgtk/default.nix         |    65 +-
+ .../ocaml-modules/lablgtk3/default.nix        |     9 +-
+ .../ocaml-modules/labltk/default.nix          |   106 +-
+ .../ocaml-modules/lacaml/default.nix          |    10 +-
+ .../ocaml-modules/lambda-term/default.nix     |    46 +-
+ .../ocaml-modules/lambdapi/default.nix        |    10 +-
+ .../development/ocaml-modules/lem/default.nix |     3 +-
+ .../ocaml-modules/linksem/default.nix         |     3 +-
+ .../ocaml-modules/logs/default.nix            |    57 +-
+ .../ocaml-modules/lua-ml/default.nix          |    60 +-
+ .../ocaml-modules/lutils/default.nix          |     3 +-
+ .../development/ocaml-modules/luv/default.nix |     8 +-
+ .../development/ocaml-modules/lwt/default.nix |    10 +-
+ .../ocaml-modules/macaddr/cstruct.nix         |     6 +-
+ .../ocaml-modules/macaddr/default.nix         |     8 +-
+ .../ocaml-modules/macaddr/sexp.nix            |     8 +-
+ .../ocaml-modules/magic-trace/default.nix     |    12 +-
+ .../ocaml-modules/mariadb/default.nix         |    17 +-
+ .../development/ocaml-modules/mdx/default.nix |    25 +-
+ .../development/ocaml-modules/mec/default.nix |    15 +-
+ .../ocaml-modules/memtrace/default.nix        |     4 +-
+ .../ocaml-modules/menhir/default.nix          |     7 +-
+ pkgs/development/ocaml-modules/menhir/sdk.nix |     4 +-
+ .../ocaml-modules/metrics/influx.nix          |     7 +-
+ .../ocaml-modules/metrics/rusage.nix          |     7 +-
+ .../development/ocaml-modules/mew/default.nix |     7 +-
+ .../ocaml-modules/mew_vi/default.nix          |     7 +-
+ .../ocaml-modules/mimic/default.nix           |    15 +-
+ .../ocaml-modules/minisat/default.nix         |     8 +-
+ .../mirage-block-unix/default.nix             |    12 +-
+ .../ocaml-modules/mirage-block/default.nix    |     8 +-
+ .../mirage-bootvar-unix/default.nix           |     7 +-
+ .../ocaml-modules/mirage-channel/default.nix  |    12 +-
+ .../ocaml-modules/mirage-console/default.nix  |     7 +-
+ .../ocaml-modules/mirage-crypto/default.nix   |    18 +-
+ .../ocaml-modules/mirage-crypto/pk.nix        |    23 +-
+ .../ocaml-modules/mirage-crypto/rng-async.nix |    10 +-
+ .../ocaml-modules/mirage-crypto/rng-lwt.nix   |    11 +-
+ .../mirage-crypto/rng-mirage.nix              |    27 +-
+ .../ocaml-modules/mirage-crypto/rng.nix       |    11 +-
+ .../ocaml-modules/mirage-flow/unix.nix        |    10 +-
+ .../ocaml-modules/mirage-fs/default.nix       |     9 +-
+ .../ocaml-modules/mirage-kv/default.nix       |     4 +-
+ .../ocaml-modules/mirage-logs/default.nix     |     9 +-
+ .../ocaml-modules/mirage-nat/default.nix      |    15 +-
+ .../ocaml-modules/mirage-net/default.nix      |    10 +-
+ .../ocaml-modules/mirage-profile/default.nix  |    10 +-
+ .../mirage-random-test/default.nix            |     7 +-
+ .../ocaml-modules/mirage-vnetif/default.nix   |    15 +-
+ .../ocaml-modules/mirage/default.nix          |    14 +-
+ .../ocaml-modules/mirage/runtime.nix          |     9 +-
+ pkgs/development/ocaml-modules/mm/default.nix |    11 +-
+ .../ocaml-modules/morbig/default.nix          |    10 +-
+ pkgs/development/ocaml-modules/mtime/1_x.nix  |     3 +-
+ .../ocaml-modules/mtime/default.nix           |     3 +-
+ .../multipart-form-data/default.nix           |    11 +-
+ .../ocaml-modules/mysql/default.nix           |     4 +-
+ .../ocaml-modules/nonstd/default.nix          |     3 +-
+ .../ocaml-modules/note/default.nix            |     3 +-
+ .../ocaml-modules/notty/default.nix           |     5 +-
+ .../development/ocaml-modules/npy/default.nix |     4 +-
+ .../development/ocaml-modules/num/default.nix |     7 +-
+ .../ocaml-modules/ocaml-cairo/default.nix     |    64 +-
+ .../ocaml-freestanding/default.nix            |   103 +-
+ .../ocaml-modules/ocaml-gettext/stub.nix      |     5 +-
+ .../ocaml-modules/ocaml-libvirt/default.nix   |     3 +-
+ .../ocaml-modules/ocaml-lsp/default.nix       |     8 +-
+ .../ocaml-modules/ocaml-lsp/jsonrpc.nix       |    73 +-
+ .../ocaml-modules/ocaml-lsp/lsp.nix           |    25 +-
+ .../ocaml-migrate-parsetree/1.8.x.nix         |    36 +-
+ .../ocaml-migrate-parsetree/2.x.nix           |    29 +-
+ .../ocaml-modules/ocaml-monadic/default.nix   |     4 +-
+ .../ocaml-modules/ocaml-protoc/default.nix    |     4 +-
+ .../ocaml-modules/ocaml-r/default.nix         |     9 +-
+ .../ocaml-sat-solvers/default.nix             |     6 +-
+ .../ocaml-modules/ocaml-vdom/default.nix      |     2 +-
+ .../ocaml-modules/ocamlformat/generic.nix     |    54 +-
+ .../ocamlformat/ocamlformat-rpc-lib.nix       |     5 +-
+ .../ocaml-modules/ocamlformat/ocamlformat.nix |     3 +-
+ .../ocaml-modules/ocamlgraph/default.nix      |     8 +-
+ .../ocaml-modules/ocamlmake/default.nix       |     5 +-
+ .../ocaml-modules/ocamlnat/default.nix        |     4 +-
+ .../ocaml-modules/ocamlnet/default.nix        |    19 +-
+ .../ocaml-modules/ocp-ocamlres/default.nix    |    48 +-
+ .../ocaml-modules/ocsigen-server/default.nix  |    88 +-
+ .../ocaml-modules/ocsigen-start/default.nix   |    19 +-
+ .../ocaml-modules/ocsigen-toolkit/default.nix |    33 +-
+ .../ocaml-modules/ocsipersist/default.nix     |     3 +-
+ .../ocaml-modules/ocsipersist/lib.nix         |     7 +-
+ .../ocaml-modules/ocsipersist/pgsql.nix       |     3 +-
+ .../ocaml-modules/ocsipersist/sqlite.nix      |     3 +-
+ .../ocaml-modules/ocurl/default.nix           |    38 +-
+ .../ocaml-modules/odate/default.nix           |     4 +-
+ .../ocaml-modules/odoc-parser/default.nix     |    45 +-
+ .../ocaml-modules/odoc/default.nix            |    22 +-
+ .../ocaml-modules/opam-core/default.nix       |    10 +-
+ .../ocaml-modules/oseq/default.nix            |     7 +-
+ .../development/ocaml-modules/otr/default.nix |    21 +-
+ .../ocaml-modules/parse-argv/default.nix      |     5 +-
+ .../ocaml-modules/pcap-format/default.nix     |     4 +-
+ .../ocaml-modules/pgocaml/default.nix         |    26 +-
+ .../ocaml-modules/pgsolver/default.nix        |     6 +-
+ .../ocaml-modules/phylogenetics/default.nix   |     3 +-
+ .../ocaml-modules/piaf/default.nix            |     3 +-
+ .../ocaml-modules/piqi/default.nix            |     3 +-
+ pkgs/development/ocaml-modules/posix/base.nix |     7 +-
+ .../ocaml-modules/ppx_bap/default.nix         |     3 +-
+ .../ocaml-modules/ppx_deriving/default.nix    |    32 +-
+ .../ppx_deriving_protobuf/default.nix         |     9 +-
+ .../ppx_deriving_yaml/default.nix             |    10 +-
+ .../ppx_deriving_yojson/default.nix           |    30 +-
+ .../ocaml-modules/ppx_import/default.nix      |    21 +-
+ .../ocaml-modules/ppx_monad/default.nix       |     4 +-
+ .../ocaml-modules/ppx_show/default.nix        |     7 +-
+ .../ocaml-modules/ppx_tools/default.nix       |   113 +-
+ .../ocaml-modules/ppx_yojson_conv/default.nix |    18 +-
+ .../ocaml-modules/ppxlib/default.nix          |   178 +-
+ .../ocaml-modules/progress/default.nix        |    13 +-
+ .../ocaml-modules/ptime/default.nix           |    87 +-
+ .../ocaml-modules/ptmap/default.nix           |     4 +-
+ .../ocaml-modules/ptset/default.nix           |     4 +-
+ .../qcheck/multicoretests-util.nix            |     4 +-
+ .../qcheck/ppx_deriving_qcheck.nix            |     8 +-
+ .../ocaml-modules/rdbg/default.nix            |     2 +-
+ pkgs/development/ocaml-modules/re/default.nix |    24 +-
+ .../ocaml-modules/readline/default.nix        |     4 +-
+ .../ocaml-modules/reason-native/default.nix   |    60 +-
+ .../ocaml-modules/rock/default.nix            |     4 +-
+ .../ocaml-modules/rope/default.nix            |     5 +-
+ .../ocaml-modules/rpclib/default.nix          |    10 +-
+ .../ocaml-modules/rresult/default.nix         |     3 +-
+ .../ocaml-modules/saturn/default.nix          |     9 +-
+ .../ocaml-modules/saturn/lockfree.nix         |     4 +-
+ .../ocaml-modules/sawja/default.nix           |     5 +-
+ .../ocaml-modules/sedlex/default.nix          |    22 +-
+ .../ocaml-modules/slug/default.nix            |     8 +-
+ .../ocaml-modules/sodium/default.nix          |     9 +-
+ .../ocaml-modules/sosa/default.nix            |    11 +-
+ .../ocaml-modules/spacetime_lib/default.nix   |     3 +-
+ .../ocaml-modules/spelll/default.nix          |     4 +-
+ .../ocaml-modules/sqlite3/default.nix         |     3 +-
+ .../development/ocaml-modules/srt/default.nix |     4 +-
+ .../ocaml-modules/stringext/default.nix       |     9 +-
+ .../ocaml-modules/syslog-message/default.nix  |     9 +-
+ .../ocaml-modules/tcpip/default.nix           |    36 +-
+ .../ocaml-modules/tcslib/default.nix          |     6 +-
+ .../ocaml-modules/tdigest/default.nix         |     4 +-
+ .../ocaml-modules/terminal/default.nix        |    12 +-
+ .../ocaml-modules/tezos-base58/default.nix    |    12 +-
+ .../ocaml-modules/tiny_httpd/default.nix      |     4 +-
+ .../development/ocaml-modules/tls/default.nix |    22 +-
+ pkgs/development/ocaml-modules/tls/mirage.nix |    14 +-
+ .../ocaml-modules/toml/default.nix            |     7 +-
+ .../ocaml-modules/topkg/default.nix           |    46 +-
+ .../ocaml-modules/tsdl/default.nix            |    99 +-
+ .../ocaml-modules/tuntap/default.nix          |     8 +-
+ .../development/ocaml-modules/twt/default.nix |     3 +-
+ .../ocaml-modules/tyxml/default.nix           |     3 +-
+ .../development/ocaml-modules/uri/default.nix |     8 +-
+ pkgs/development/ocaml-modules/uri/sexp.nix   |    16 +-
+ .../ocaml-modules/uucp/default.nix            |    80 +-
+ .../ocaml-modules/uuidm/default.nix           |     5 +-
+ .../ocaml-modules/uunf/default.nix            |    82 +-
+ .../ocaml-modules/uuseg/default.nix           |    15 +-
+ .../ocaml-modules/uutf/default.nix            |     5 +-
+ .../ocaml-modules/vchan/default.nix           |    18 +-
+ pkgs/development/ocaml-modules/vg/default.nix |   108 +-
+ .../development/ocaml-modules/vlq/default.nix |     8 +-
+ .../ocaml-modules/wasm/default.nix            |    68 +-
+ .../ocaml-modules/webbrowser/default.nix      |    13 +-
+ .../ocaml-modules/webmachine/default.nix      |     8 +-
+ .../ocaml-modules/x509/default.nix            |    20 +-
+ .../ocaml-modules/xenstore/default.nix        |     9 +-
+ .../ocaml-modules/xmlm/default.nix            |    40 +-
+ .../ocaml-modules/yaml/default.nix            |    15 +-
+ .../ocaml-modules/yaml/yaml-sexp.nix          |     8 +-
+ .../ocaml-modules/yuujinchou/default.nix      |    31 +-
+ pkgs/development/ocaml-modules/z3/default.nix |    46 +-
+ .../ocaml-modules/zarith/default.nix          |    60 +-
+ .../development/ocaml-modules/zed/default.nix |     6 +-
+ .../ocaml-modules/zipc/default.nix            |    17 +-
+ .../development/ocaml-modules/zmq/default.nix |     2 +-
+ .../perl-modules/Bio-BigFile/default.nix      |    25 +-
+ pkgs/development/perl-modules/MNI/default.nix |     8 +-
+ .../perl-modules/Percona-Toolkit/default.nix  |    10 +-
+ .../development/perl-modules/Po4a/default.nix |    32 +-
+ .../WWW-YoutubeViewer/default.nix             |     6 +-
+ .../perl-modules/generic/default.nix          |    61 +-
+ .../perl-modules/maatkit/default.nix          |     6 +-
+ .../bootstrapped-pip/default.nix              |    14 +-
+ .../python2-modules/cffi/default.nix          |     3 +-
+ .../python2-modules/futures/default.nix       |     2 +-
+ .../python2-modules/hypothesis/default.nix    |    16 +-
+ .../python2-modules/jinja2/default.nix        |     3 +-
+ .../python2-modules/markupsafe/default.nix    |     2 +-
+ .../python2-modules/pygtk/default.nix         |    15 +-
+ .../python2-modules/pyparsing/default.nix     |     6 +-
+ .../python2-modules/pytest-xdist/default.nix  |    14 +-
+ .../python2-modules/pytest/default.nix        |    24 +-
+ .../python2-modules/setuptools/default.nix    |     7 +-
+ .../python2-modules/typing/default.nix        |    14 +-
+ .../python2-modules/wcwidth/default.nix       |     4 +-
+ .../ruby-modules/bundled-common/default.nix   |   101 +-
+ .../ruby-modules/bundled-common/functions.nix |   112 +-
+ .../ruby-modules/bundled-common/test.nix      |    74 +-
+ .../ruby-modules/bundler-app/default.nix      |    52 +-
+ .../ruby-modules/bundler-env/default.nix      |    75 +-
+ .../ruby-modules/bundler-env/test.nix         |    14 +-
+ .../ruby-modules/bundler-env/test/gemset.nix  |     2 +-
+ .../bundler-update-script/default.nix         |     3 +-
+ .../ruby-modules/gem-config/default.nix       |   222 +-
+ pkgs/development/ruby-modules/gem/default.nix |   467 +-
+ .../ruby-modules/rbenv/default.nix            |     4 +-
+ .../ruby-modules/testing/assertions.nix       |    12 +-
+ .../ruby-modules/testing/driver.nix           |    10 +-
+ .../ruby-modules/testing/stubs.nix            |    34 +-
+ .../ruby-modules/testing/tap-support.nix      |    14 +-
+ .../ruby-modules/testing/testing.nix          |    42 +-
+ .../ruby-modules/with-packages/default.nix    |    33 +-
+ .../with-packages/require_exceptions.nix      |     7 +-
+ .../ruby-modules/with-packages/test.nix       |    52 +-
+ 1226 files changed, 37097 insertions(+), 29058 deletions(-)
+ create mode 100644 nixos/modules/services/web-apps/tachidesk-server.md
+ create mode 100644 nixos/modules/services/web-apps/tachidesk-server.nix
 
-diff --git a/pkgs/by-name/ta/tachidesk-server/package.nix b/pkgs/by-name/ta/tachidesk-server/package.nix
-new file mode 100644
-index 000000000000..08160c6603f3
---- /dev/null
-+++ b/pkgs/by-name/ta/tachidesk-server/package.nix
-@@ -0,0 +1,52 @@
-+{ lib
-+, stdenvNoCC
-+, fetchurl
-+, makeWrapper
-+, jdk17_headless
-+}:
-+
-+let
-+  jdk = jdk17_headless;
-+in
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "tachidesk-server";
-+  version = "0.7.0";
-+  revision = 1197;
-+
-+  src = fetchurl {
-+    url = "https://github.com/Suwayomi/Tachidesk-Server/releases/download/v${finalAttrs.version}/Tachidesk-Server-v${finalAttrs.version}-r${toString finalAttrs.revision}.jar";
-+    hash = "sha256-4DO1WiBCu/8ypFgJdBmEwQXQ1xaWAlbt8N5TELomVVA=";
-+  };
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-+  dontUnpack = true;
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    makeWrapper ${jdk}/bin/java $out/bin/tachidesk-server \
-+      --add-flags "-Dsuwayomi.tachidesk.config.server.initialOpenInBrowserEnabled=false -jar $src"
-+
-+    runHook postBuild
-+  '';
-+
-+  meta = with lib; {
-+    description = "A free and open source manga reader server that runs extensions built for Tachiyomi.";
-+    longDescription = ''
-+      Tachidesk is an independent Tachiyomi compatible software and is not a Fork of Tachiyomi.
-+
-+      Tachidesk-Server is as multi-platform as you can get. Any platform that runs java and/or has a modern browser can run it. This includes Windows, Linux, macOS, chrome OS, etc.
-+    '';
-+    homepage = "https://github.com/Suwayomi/Tachidesk-Server";
-+    downloadPage = "https://github.com/Suwayomi/Tachidesk-Server/releases";
-+    changelog = "https://github.com/Suwayomi/Tachidesk-Server/releases/tag/v${finalAttrs.version}";
-+    license = licenses.mpl20;
-+    platforms = jdk.meta.platforms;
-+    maintainers = with maintainers; [ ratcornu ];
-+    mainProgram = "tachidesk-server";
-+  };
-+})
+[nixlore: this patch is 3597112 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/doc/default.nix b/doc/default.nix
+diff --git a/doc/doc-support/lib-function-locations.nix b/doc/doc-support/lib-function-locations.nix
+diff --git a/doc/shell.nix b/doc/shell.nix
+diff --git a/lib/ascii-table.nix b/lib/ascii-table.nix
+diff --git a/lib/asserts.nix b/lib/asserts.nix
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+diff --git a/lib/cli.nix b/lib/cli.nix
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+diff --git a/lib/debug.nix b/lib/debug.nix
+diff --git a/lib/default.nix b/lib/default.nix
+diff --git a/lib/deprecated.nix b/lib/deprecated.nix
+diff --git a/lib/fetchers.nix b/lib/fetchers.nix
+diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
+diff --git a/lib/fileset/internal.nix b/lib/fileset/internal.nix
+diff --git a/lib/fileset/mock-splitRoot.nix b/lib/fileset/mock-splitRoot.nix
+diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
+diff --git a/lib/flake.nix b/lib/flake.nix
+diff --git a/lib/generators.nix b/lib/generators.nix
+diff --git a/lib/kernel.nix b/lib/kernel.nix
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+diff --git a/lib/lists.nix b/lib/lists.nix
+diff --git a/lib/meta.nix b/lib/meta.nix
+diff --git a/lib/modules.nix b/lib/modules.nix
+diff --git a/lib/options.nix b/lib/options.nix
+diff --git a/lib/path/default.nix b/lib/path/default.nix
+diff --git a/lib/path/tests/default.nix b/lib/path/tests/default.nix
+diff --git a/lib/path/tests/prop.nix b/lib/path/tests/prop.nix
+diff --git a/lib/path/tests/unit.nix b/lib/path/tests/unit.nix
+diff --git a/lib/source-types.nix b/lib/source-types.nix
+diff --git a/lib/sources.nix b/lib/sources.nix
+diff --git a/lib/strings-with-deps.nix b/lib/strings-with-deps.nix
+diff --git a/lib/strings.nix b/lib/strings.nix
+diff --git a/lib/systems/architectures.nix b/lib/systems/architectures.nix
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+diff --git a/lib/systems/flake-systems.nix b/lib/systems/flake-systems.nix
+diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
+diff --git a/lib/tests/check-eval.nix b/lib/tests/check-eval.nix
+diff --git a/lib/tests/maintainer-module.nix b/lib/tests/maintainer-module.nix
+diff --git a/lib/tests/maintainers.nix b/lib/tests/maintainers.nix
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+diff --git a/lib/tests/modules/adhoc-freeformType-survives-type-merge.nix b/lib/tests/modules/adhoc-freeformType-survives-type-merge.nix
+diff --git a/lib/tests/modules/alias-with-priority-can-override.nix b/lib/tests/modules/alias-with-priority-can-override.nix
+diff --git a/lib/tests/modules/alias-with-priority.nix b/lib/tests/modules/alias-with-priority.nix
+diff --git a/lib/tests/modules/class-check.nix b/lib/tests/modules/class-check.nix
+diff --git a/lib/tests/modules/declare-attrsOf.nix b/lib/tests/modules/declare-attrsOf.nix
+diff --git a/lib/tests/modules/declare-attrsOfSub-any-enable.nix b/lib/tests/modules/declare-attrsOfSub-any-enable.nix
+diff --git a/lib/tests/modules/declare-bare-submodule.nix b/lib/tests/modules/declare-bare-submodule.nix
+diff --git a/lib/tests/modules/declare-lazyAttrsOf.nix b/lib/tests/modules/declare-lazyAttrsOf.nix
+diff --git a/lib/tests/modules/declare-mkPackageOption.nix b/lib/tests/modules/declare-mkPackageOption.nix
+diff --git a/lib/tests/modules/declare-submodule-via-evalModules.nix b/lib/tests/modules/declare-submodule-via-evalModules.nix
+diff --git a/lib/tests/modules/declare-submoduleWith-modules.nix b/lib/tests/modules/declare-submoduleWith-modules.nix
+diff --git a/lib/tests/modules/declare-submoduleWith-noshorthand.nix b/lib/tests/modules/declare-submoduleWith-noshorthand.nix
+diff --git a/lib/tests/modules/declare-submoduleWith-path.nix b/lib/tests/modules/declare-submoduleWith-path.nix
+diff --git a/lib/tests/modules/declare-submoduleWith-shorthand.nix b/lib/tests/modules/declare-submoduleWith-shorthand.nix
+diff --git a/lib/tests/modules/declare-submoduleWith-special.nix b/lib/tests/modules/declare-submoduleWith-special.nix
+diff --git a/lib/tests/modules/declare-variants.nix b/lib/tests/modules/declare-variants.nix
+diff --git a/lib/tests/modules/default.nix b/lib/tests/modules/default.nix
+diff --git a/lib/tests/modules/deferred-module.nix b/lib/tests/modules/deferred-module.nix
+diff --git a/lib/tests/modules/define-attrsOfSub-bar.nix b/lib/tests/modules/define-attrsOfSub-bar.nix
+diff --git a/lib/tests/modules/define-attrsOfSub-foo.nix b/lib/tests/modules/define-attrsOfSub-foo.nix
+diff --git a/lib/tests/modules/define-value-list.nix b/lib/tests/modules/define-value-list.nix
+diff --git a/lib/tests/modules/disable-module-bad-key.nix b/lib/tests/modules/disable-module-bad-key.nix
+diff --git a/lib/tests/modules/disable-module-with-key.nix b/lib/tests/modules/disable-module-with-key.nix
+diff --git a/lib/tests/modules/disable-module-with-toString-key.nix b/lib/tests/modules/disable-module-with-toString-key.nix
+diff --git a/lib/tests/modules/doRename-basic.nix b/lib/tests/modules/doRename-basic.nix
+diff --git a/lib/tests/modules/doRename-warnings.nix b/lib/tests/modules/doRename-warnings.nix
+diff --git a/lib/tests/modules/emptyValues.nix b/lib/tests/modules/emptyValues.nix
+diff --git a/lib/tests/modules/error-mkOption-in-config.nix b/lib/tests/modules/error-mkOption-in-config.nix
+diff --git a/lib/tests/modules/error-mkOption-in-submodule-config.nix b/lib/tests/modules/error-mkOption-in-submodule-config.nix
+diff --git a/lib/tests/modules/freeform-submodules.nix b/lib/tests/modules/freeform-submodules.nix
+diff --git a/lib/tests/modules/functionTo/list-order.nix b/lib/tests/modules/functionTo/list-order.nix
+diff --git a/lib/tests/modules/functionTo/merging-attrs.nix b/lib/tests/modules/functionTo/merging-attrs.nix
+diff --git a/lib/tests/modules/functionTo/merging-list.nix b/lib/tests/modules/functionTo/merging-list.nix
+diff --git a/lib/tests/modules/functionTo/trivial.nix b/lib/tests/modules/functionTo/trivial.nix
+diff --git a/lib/tests/modules/functionTo/wrong-type.nix b/lib/tests/modules/functionTo/wrong-type.nix
+diff --git a/lib/tests/modules/import-configuration.nix b/lib/tests/modules/import-configuration.nix
+diff --git a/lib/tests/modules/import-custom-arg.nix b/lib/tests/modules/import-custom-arg.nix
+diff --git a/lib/tests/modules/merge-module-with-key.nix b/lib/tests/modules/merge-module-with-key.nix
+diff --git a/lib/tests/modules/module-argument-default.nix b/lib/tests/modules/module-argument-default.nix
+diff --git a/lib/tests/modules/module-class-is-darwin.nix b/lib/tests/modules/module-class-is-darwin.nix
+diff --git a/lib/tests/modules/module-class-is-nixos.nix b/lib/tests/modules/module-class-is-nixos.nix
+diff --git a/lib/tests/modules/module-imports-_type-check.nix b/lib/tests/modules/module-imports-_type-check.nix
+diff --git a/lib/tests/modules/optionTypeFile.nix b/lib/tests/modules/optionTypeFile.nix
+diff --git a/lib/tests/modules/options-type-error-configuration.nix b/lib/tests/modules/options-type-error-configuration.nix
+diff --git a/lib/tests/modules/submoduleFiles.nix b/lib/tests/modules/submoduleFiles.nix
+diff --git a/lib/tests/modules/types-anything/mk-mods.nix b/lib/tests/modules/types-anything/mk-mods.nix
+diff --git a/lib/tests/nix-for-tests.nix b/lib/tests/nix-for-tests.nix
+diff --git a/lib/tests/packages-from-directory/a.nix b/lib/tests/packages-from-directory/a.nix
+diff --git a/lib/tests/packages-from-directory/b.nix b/lib/tests/packages-from-directory/b.nix
+diff --git a/lib/tests/packages-from-directory/c/not-a-namespace/not-a-package.nix b/lib/tests/packages-from-directory/c/not-a-namespace/not-a-package.nix
+diff --git a/lib/tests/packages-from-directory/c/package.nix b/lib/tests/packages-from-directory/c/package.nix
+diff --git a/lib/tests/packages-from-directory/c/support-definitions.nix b/lib/tests/packages-from-directory/c/support-definitions.nix
+diff --git a/lib/tests/packages-from-directory/my-namespace/d.nix b/lib/tests/packages-from-directory/my-namespace/d.nix
+diff --git a/lib/tests/packages-from-directory/my-namespace/e.nix b/lib/tests/packages-from-directory/my-namespace/e.nix
+diff --git a/lib/tests/packages-from-directory/my-namespace/f/package.nix b/lib/tests/packages-from-directory/my-namespace/f/package.nix
+diff --git a/lib/tests/packages-from-directory/my-namespace/my-sub-namespace/g.nix b/lib/tests/packages-from-directory/my-namespace/my-sub-namespace/g.nix
+diff --git a/lib/tests/packages-from-directory/my-namespace/my-sub-namespace/h.nix b/lib/tests/packages-from-directory/my-namespace/my-sub-namespace/h.nix
+diff --git a/lib/tests/release.nix b/lib/tests/release.nix
+diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
+diff --git a/lib/tests/teams.nix b/lib/tests/teams.nix
+diff --git a/lib/trivial.nix b/lib/trivial.nix
+diff --git a/lib/types.nix b/lib/types.nix
+diff --git a/lib/versions.nix b/lib/versions.nix
+diff --git a/lib/zip-int-bits.nix b/lib/zip-int-bits.nix
+diff --git a/maintainers/scripts/all-tarballs.nix b/maintainers/scripts/all-tarballs.nix
+diff --git a/maintainers/scripts/build.nix b/maintainers/scripts/build.nix
+diff --git a/maintainers/scripts/check-maintainers-sorted.nix b/maintainers/scripts/check-maintainers-sorted.nix
+diff --git a/maintainers/scripts/eval-release.nix b/maintainers/scripts/eval-release.nix
+diff --git a/maintainers/scripts/find-tarballs.nix b/maintainers/scripts/find-tarballs.nix
+diff --git a/maintainers/scripts/haskell/dependencies.nix b/maintainers/scripts/haskell/dependencies.nix
+diff --git a/maintainers/scripts/haskell/maintained-broken-pkgs.nix b/maintainers/scripts/haskell/maintained-broken-pkgs.nix
+diff --git a/maintainers/scripts/haskell/maintainer-handles.nix b/maintainers/scripts/haskell/maintainer-handles.nix
+diff --git a/maintainers/scripts/haskell/test-configurations.nix b/maintainers/scripts/haskell/test-configurations.nix
+diff --git a/maintainers/scripts/haskell/transitive-broken-packages.nix b/maintainers/scripts/haskell/transitive-broken-packages.nix
+diff --git a/maintainers/scripts/nix-generate-from-cpan.nix b/maintainers/scripts/nix-generate-from-cpan.nix
+diff --git a/maintainers/scripts/update-dotnet-lockfiles.nix b/maintainers/scripts/update-dotnet-lockfiles.nix
+diff --git a/maintainers/scripts/update-octave-shell.nix b/maintainers/scripts/update-octave-shell.nix
+diff --git a/maintainers/scripts/update.nix b/maintainers/scripts/update.nix
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+diff --git a/nixos/modules/services/web-apps/tachidesk-server.md b/nixos/modules/services/web-apps/tachidesk-server.md
+diff --git a/nixos/modules/services/web-apps/tachidesk-server.nix b/nixos/modules/services/web-apps/tachidesk-server.nix
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk13-darwin.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk13-darwin.nix
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk13-linux.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk13-linux.nix
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk14-darwin.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk14-darwin.nix
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk14-linux.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk14-linux.nix
+diff --git a/pkgs/development/compilers/alan/2.nix b/pkgs/development/compilers/alan/2.nix
+diff --git a/pkgs/development/compilers/alan/default.nix b/pkgs/development/compilers/alan/default.nix
+diff --git a/pkgs/development/compilers/apache-flex-sdk/default.nix b/pkgs/development/compilers/apache-flex-sdk/default.nix
+diff --git a/pkgs/development/compilers/aspectj/default.nix b/pkgs/development/compilers/aspectj/default.nix
+diff --git a/pkgs/development/compilers/ats/default.nix b/pkgs/development/compilers/ats/default.nix
+diff --git a/pkgs/development/compilers/ats2/default.nix b/pkgs/development/compilers/ats2/default.nix
+diff --git a/pkgs/development/compilers/ballerina/default.nix b/pkgs/development/compilers/ballerina/default.nix
+diff --git a/pkgs/development/compilers/bigloo/default.nix b/pkgs/development/compilers/bigloo/default.nix
+diff --git a/pkgs/development/compilers/binaryen/default.nix b/pkgs/development/compilers/binaryen/default.nix
+diff --git a/pkgs/development/compilers/blueprint/default.nix b/pkgs/development/compilers/blueprint/default.nix
+diff --git a/pkgs/development/compilers/bluespec/default.nix b/pkgs/development/compilers/bluespec/default.nix
+diff --git a/pkgs/development/compilers/bs-platform/build-bs-platform.nix b/pkgs/development/compilers/bs-platform/build-bs-platform.nix
+diff --git a/pkgs/development/compilers/carp/default.nix b/pkgs/development/compilers/carp/default.nix
+diff --git a/pkgs/development/compilers/ccl/default.nix b/pkgs/development/compilers/ccl/default.nix
+diff --git a/pkgs/development/compilers/chez-racket/default.nix b/pkgs/development/compilers/chez-racket/default.nix
+diff --git a/pkgs/development/compilers/chez-racket/shared.nix b/pkgs/development/compilers/chez-racket/shared.nix
+diff --git a/pkgs/development/compilers/chez/default.nix b/pkgs/development/compilers/chez/default.nix
+diff --git a/pkgs/development/compilers/chicken/4/chicken.nix b/pkgs/development/compilers/chicken/4/chicken.nix
+diff --git a/pkgs/development/compilers/chicken/4/default.nix b/pkgs/development/compilers/chicken/4/default.nix
+diff --git a/pkgs/development/compilers/chicken/4/egg2nix.nix b/pkgs/development/compilers/chicken/4/egg2nix.nix
+diff --git a/pkgs/development/compilers/chicken/4/eggDerivation.nix b/pkgs/development/compilers/chicken/4/eggDerivation.nix
+diff --git a/pkgs/development/compilers/chicken/4/eggs.nix b/pkgs/development/compilers/chicken/4/eggs.nix
+diff --git a/pkgs/development/compilers/chicken/4/fetchegg/default.nix b/pkgs/development/compilers/chicken/4/fetchegg/default.nix
+diff --git a/pkgs/development/compilers/chicken/5/egg2nix.nix b/pkgs/development/compilers/chicken/5/egg2nix.nix
+diff --git a/pkgs/development/compilers/chicken/5/eggDerivation.nix b/pkgs/development/compilers/chicken/5/eggDerivation.nix
+diff --git a/pkgs/development/compilers/chicken/5/overrides.nix b/pkgs/development/compilers/chicken/5/overrides.nix
+diff --git a/pkgs/development/compilers/clasp/default.nix b/pkgs/development/compilers/clasp/default.nix
+diff --git a/pkgs/development/compilers/clean/default.nix b/pkgs/development/compilers/clean/default.nix
+diff --git a/pkgs/development/compilers/cmucl/binary.nix b/pkgs/development/compilers/cmucl/binary.nix
+diff --git a/pkgs/development/compilers/computecpp/default.nix b/pkgs/development/compilers/computecpp/default.nix
+diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+diff --git a/pkgs/development/compilers/dale/default.nix b/pkgs/development/compilers/dale/default.nix
+diff --git a/pkgs/development/compilers/dart/default.nix b/pkgs/development/compilers/dart/default.nix
+diff --git a/pkgs/development/compilers/dictu/default.nix b/pkgs/development/compilers/dictu/default.nix
+diff --git a/pkgs/development/compilers/djgpp/default.nix b/pkgs/development/compilers/djgpp/default.nix
+diff --git a/pkgs/development/compilers/dmd/binary.nix b/pkgs/development/compilers/dmd/binary.nix
+diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
+diff --git a/pkgs/development/compilers/dotnet/combine-packages.nix b/pkgs/development/compilers/dotnet/combine-packages.nix
+diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
+diff --git a/pkgs/development/compilers/dotnet/versions/6.0.nix b/pkgs/development/compilers/dotnet/versions/6.0.nix
+diff --git a/pkgs/development/compilers/dotnet/versions/7.0.nix b/pkgs/development/compilers/dotnet/versions/7.0.nix
+diff --git a/pkgs/development/compilers/dotnet/versions/8.0.nix b/pkgs/development/compilers/dotnet/versions/8.0.nix
+diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
+diff --git a/pkgs/development/compilers/eli/default.nix b/pkgs/development/compilers/eli/default.nix
+diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
+diff --git a/pkgs/development/compilers/elm/fetchElmDeps.nix b/pkgs/development/compilers/elm/fetchElmDeps.nix
+diff --git a/pkgs/development/compilers/elm/makeDotElm.nix b/pkgs/development/compilers/elm/makeDotElm.nix
+diff --git a/pkgs/development/compilers/elm/packages/avh4-lib.nix b/pkgs/development/compilers/elm/packages/avh4-lib.nix
+diff --git a/pkgs/development/compilers/elm/packages/bimap.nix b/pkgs/development/compilers/elm/packages/bimap.nix
+diff --git a/pkgs/development/compilers/elm/packages/elm-format-lib.nix b/pkgs/development/compilers/elm/packages/elm-format-lib.nix
+diff --git a/pkgs/development/compilers/elm/packages/elm-format-test-lib.nix b/pkgs/development/compilers/elm/packages/elm-format-test-lib.nix
+diff --git a/pkgs/development/compilers/elm/packages/elm-format.nix b/pkgs/development/compilers/elm/packages/elm-format.nix
+diff --git a/pkgs/development/compilers/elm/packages/elm-instrument.nix b/pkgs/development/compilers/elm/packages/elm-instrument.nix
+diff --git a/pkgs/development/compilers/elm/packages/elm-json.nix b/pkgs/development/compilers/elm/packages/elm-json.nix
+diff --git a/pkgs/development/compilers/elm/packages/elm-srcs.nix b/pkgs/development/compilers/elm/packages/elm-srcs.nix
+diff --git a/pkgs/development/compilers/elm/packages/elm.nix b/pkgs/development/compilers/elm/packages/elm.nix
+diff --git a/pkgs/development/compilers/elm/packages/elmi-to-json.nix b/pkgs/development/compilers/elm/packages/elmi-to-json.nix
+diff --git a/pkgs/development/compilers/elm/packages/lamdera.nix b/pkgs/development/compilers/elm/packages/lamdera.nix
+diff --git a/pkgs/development/compilers/elm/packages/lib.nix b/pkgs/development/compilers/elm/packages/lib.nix
+diff --git a/pkgs/development/compilers/elm/packages/node-composition.nix b/pkgs/development/compilers/elm/packages/node-composition.nix
+diff --git a/pkgs/development/compilers/elm/packages/node-packages.nix b/pkgs/development/compilers/elm/packages/node-packages.nix
+diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
+diff --git a/pkgs/development/compilers/factor-lang/scope.nix b/pkgs/development/compilers/factor-lang/scope.nix
+diff --git a/pkgs/development/compilers/fasmg/default.nix b/pkgs/development/compilers/fasmg/default.nix
+diff --git a/pkgs/development/compilers/firrtl/default.nix b/pkgs/development/compilers/firrtl/default.nix
+diff --git a/pkgs/development/compilers/fpc/binary.nix b/pkgs/development/compilers/fpc/binary.nix
+diff --git a/pkgs/development/compilers/fpc/default.nix b/pkgs/development/compilers/fpc/default.nix
+diff --git a/pkgs/development/compilers/fpc/lazarus.nix b/pkgs/development/compilers/fpc/lazarus.nix
+diff --git a/pkgs/development/compilers/gambit/build.nix b/pkgs/development/compilers/gambit/build.nix
+diff --git a/pkgs/development/compilers/gambit/gambit-support.nix b/pkgs/development/compilers/gambit/gambit-support.nix
+diff --git a/pkgs/development/compilers/gavrasm/default.nix b/pkgs/development/compilers/gavrasm/default.nix
+diff --git a/pkgs/development/compilers/gcc-arm-embedded/10/default.nix b/pkgs/development/compilers/gcc-arm-embedded/10/default.nix
+diff --git a/pkgs/development/compilers/gcc-arm-embedded/11/default.nix b/pkgs/development/compilers/gcc-arm-embedded/11/default.nix
+diff --git a/pkgs/development/compilers/gcc-arm-embedded/12/default.nix b/pkgs/development/compilers/gcc-arm-embedded/12/default.nix
+diff --git a/pkgs/development/compilers/gcc-arm-embedded/13/default.nix b/pkgs/development/compilers/gcc-arm-embedded/13/default.nix
+diff --git a/pkgs/development/compilers/gcc-arm-embedded/6/default.nix b/pkgs/development/compilers/gcc-arm-embedded/6/default.nix
+diff --git a/pkgs/development/compilers/gcc-arm-embedded/7/default.nix b/pkgs/development/compilers/gcc-arm-embedded/7/default.nix
+diff --git a/pkgs/development/compilers/gcc-arm-embedded/8/default.nix b/pkgs/development/compilers/gcc-arm-embedded/8/default.nix
+diff --git a/pkgs/development/compilers/gcc-arm-embedded/9/default.nix b/pkgs/development/compilers/gcc-arm-embedded/9/default.nix
+diff --git a/pkgs/development/compilers/gcc/all.nix b/pkgs/development/compilers/gcc/all.nix
+diff --git a/pkgs/development/compilers/gcc/common/builder.nix b/pkgs/development/compilers/gcc/common/builder.nix
+diff --git a/pkgs/development/compilers/gcc/common/checksum.nix b/pkgs/development/compilers/gcc/common/checksum.nix
+diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+diff --git a/pkgs/development/compilers/gcc/common/extra-target-flags.nix b/pkgs/development/compilers/gcc/common/extra-target-flags.nix
+diff --git a/pkgs/development/compilers/gcc/common/libgcc-buildstuff.nix b/pkgs/development/compilers/gcc/common/libgcc-buildstuff.nix
+diff --git a/pkgs/development/compilers/gcc/common/libgcc.nix b/pkgs/development/compilers/gcc/common/libgcc.nix
+diff --git a/pkgs/development/compilers/gcc/common/platform-flags.nix b/pkgs/development/compilers/gcc/common/platform-flags.nix
+diff --git a/pkgs/development/compilers/gcc/common/pre-configure.nix b/pkgs/development/compilers/gcc/common/pre-configure.nix
+diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
+diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
+diff --git a/pkgs/development/compilers/gcc/versions.nix b/pkgs/development/compilers/gcc/versions.nix
+diff --git a/pkgs/development/compilers/gcl/default.nix b/pkgs/development/compilers/gcl/default.nix
+diff --git a/pkgs/development/compilers/gerbil/build.nix b/pkgs/development/compilers/gerbil/build.nix
+diff --git a/pkgs/development/compilers/gerbil/ftw.nix b/pkgs/development/compilers/gerbil/ftw.nix
+diff --git a/pkgs/development/compilers/gerbil/gerbil-crypto.nix b/pkgs/development/compilers/gerbil/gerbil-crypto.nix
+diff --git a/pkgs/development/compilers/gerbil/gerbil-ethereum.nix b/pkgs/development/compilers/gerbil/gerbil-ethereum.nix
+diff --git a/pkgs/development/compilers/gerbil/gerbil-leveldb.nix b/pkgs/development/compilers/gerbil/gerbil-leveldb.nix
+diff --git a/pkgs/development/compilers/gerbil/gerbil-libp2p.nix b/pkgs/development/compilers/gerbil/gerbil-libp2p.nix
+diff --git a/pkgs/development/compilers/gerbil/gerbil-libxml.nix b/pkgs/development/compilers/gerbil/gerbil-libxml.nix
+diff --git a/pkgs/development/compilers/gerbil/gerbil-libyaml.nix b/pkgs/development/compilers/gerbil/gerbil-libyaml.nix
+diff --git a/pkgs/development/compilers/gerbil/gerbil-lmdb.nix b/pkgs/development/compilers/gerbil/gerbil-lmdb.nix
+diff --git a/pkgs/development/compilers/gerbil/gerbil-mysql.nix b/pkgs/development/compilers/gerbil/gerbil-mysql.nix
+diff --git a/pkgs/development/compilers/gerbil/gerbil-persist.nix b/pkgs/development/compilers/gerbil/gerbil-persist.nix
+diff --git a/pkgs/development/compilers/gerbil/gerbil-poo.nix b/pkgs/development/compilers/gerbil/gerbil-poo.nix
+diff --git a/pkgs/development/compilers/gerbil/gerbil-support.nix b/pkgs/development/compilers/gerbil/gerbil-support.nix
+diff --git a/pkgs/development/compilers/gerbil/gerbil-utils.nix b/pkgs/development/compilers/gerbil/gerbil-utils.nix
+diff --git a/pkgs/development/compilers/gerbil/glow-lang.nix b/pkgs/development/compilers/gerbil/glow-lang.nix
+diff --git a/pkgs/development/compilers/gerbil/smug-gerbil.nix b/pkgs/development/compilers/gerbil/smug-gerbil.nix
+diff --git a/pkgs/development/compilers/gforth/default.nix b/pkgs/development/compilers/gforth/default.nix
+diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+diff --git a/pkgs/development/compilers/ghc/8.10.7-binary.nix b/pkgs/development/compilers/ghc/8.10.7-binary.nix
+diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+diff --git a/pkgs/development/compilers/ghc/8.6.5-binary.nix b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+diff --git a/pkgs/development/compilers/ghc/9.0.2.nix b/pkgs/development/compilers/ghc/9.0.2.nix
+diff --git a/pkgs/development/compilers/ghc/9.2.4-binary.nix b/pkgs/development/compilers/ghc/9.2.4-binary.nix
+diff --git a/pkgs/development/compilers/ghc/9.2.5.nix b/pkgs/development/compilers/ghc/9.2.5.nix
+diff --git a/pkgs/development/compilers/ghc/9.2.6.nix b/pkgs/development/compilers/ghc/9.2.6.nix
+diff --git a/pkgs/development/compilers/ghc/9.2.7.nix b/pkgs/development/compilers/ghc/9.2.7.nix
+diff --git a/pkgs/development/compilers/ghc/9.2.8.nix b/pkgs/development/compilers/ghc/9.2.8.nix
+diff --git a/pkgs/development/compilers/ghc/9.4.5.nix b/pkgs/development/compilers/ghc/9.4.5.nix
+diff --git a/pkgs/development/compilers/ghc/9.4.6.nix b/pkgs/development/compilers/ghc/9.4.6.nix
+diff --git a/pkgs/development/compilers/ghc/9.4.7.nix b/pkgs/development/compilers/ghc/9.4.7.nix
+diff --git a/pkgs/development/compilers/ghc/9.4.8.nix b/pkgs/development/compilers/ghc/9.4.8.nix
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+diff --git a/pkgs/development/compilers/ghcjs/8.10/common-overrides.nix b/pkgs/development/compilers/ghcjs/8.10/common-overrides.nix
+diff --git a/pkgs/development/compilers/ghcjs/8.10/configured-ghcjs-src.nix b/pkgs/development/compilers/ghcjs/8.10/configured-ghcjs-src.nix
+diff --git a/pkgs/development/compilers/ghcjs/8.10/default.nix b/pkgs/development/compilers/ghcjs/8.10/default.nix
+diff --git a/pkgs/development/compilers/ghcjs/8.10/stage0.nix b/pkgs/development/compilers/ghcjs/8.10/stage0.nix
+diff --git a/pkgs/development/compilers/ghcjs/ghcjs-base.nix b/pkgs/development/compilers/ghcjs/ghcjs-base.nix
+diff --git a/pkgs/development/compilers/ghdl/default.nix b/pkgs/development/compilers/ghdl/default.nix
+diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
+diff --git a/pkgs/development/compilers/gnat-bootstrap/default.nix b/pkgs/development/compilers/gnat-bootstrap/default.nix
+diff --git a/pkgs/development/compilers/gnu-cim/default.nix b/pkgs/development/compilers/gnu-cim/default.nix
+diff --git a/pkgs/development/compilers/gnu-cobol/default.nix b/pkgs/development/compilers/gnu-cobol/default.nix
+diff --git a/pkgs/development/compilers/gnu-smalltalk/default.nix b/pkgs/development/compilers/gnu-smalltalk/default.nix
+diff --git a/pkgs/development/compilers/go/1.19.nix b/pkgs/development/compilers/go/1.19.nix
+diff --git a/pkgs/development/compilers/go/1.20.nix b/pkgs/development/compilers/go/1.20.nix
+diff --git a/pkgs/development/compilers/go/1.21.nix b/pkgs/development/compilers/go/1.21.nix
+diff --git a/pkgs/development/compilers/haxe/default.nix b/pkgs/development/compilers/haxe/default.nix
+diff --git a/pkgs/development/compilers/hop/default.nix b/pkgs/development/compilers/hop/default.nix
+diff --git a/pkgs/development/compilers/idris2/default.nix b/pkgs/development/compilers/idris2/default.nix
+diff --git a/pkgs/development/compilers/idris2/tests.nix b/pkgs/development/compilers/idris2/tests.nix
+diff --git a/pkgs/development/compilers/inform6/default.nix b/pkgs/development/compilers/inform6/default.nix
+diff --git a/pkgs/development/compilers/inform7/default.nix b/pkgs/development/compilers/inform7/default.nix
+diff --git a/pkgs/development/compilers/intel-graphics-compiler/default.nix b/pkgs/development/compilers/intel-graphics-compiler/default.nix
+diff --git a/pkgs/development/compilers/intercal/default.nix b/pkgs/development/compilers/intercal/default.nix
+diff --git a/pkgs/development/compilers/ios-cross-compile/9.2.nix b/pkgs/development/compilers/ios-cross-compile/9.2.nix
+diff --git a/pkgs/development/compilers/ispc/default.nix b/pkgs/development/compilers/ispc/default.nix
+diff --git a/pkgs/development/compilers/jasmin/default.nix b/pkgs/development/compilers/jasmin/default.nix
+diff --git a/pkgs/development/compilers/javacard-devkit/default.nix b/pkgs/development/compilers/javacard-devkit/default.nix
+diff --git a/pkgs/development/compilers/jwasm/default.nix b/pkgs/development/compilers/jwasm/default.nix
+diff --git a/pkgs/development/compilers/koka/default.nix b/pkgs/development/compilers/koka/default.nix
+diff --git a/pkgs/development/compilers/kotlin/default.nix b/pkgs/development/compilers/kotlin/default.nix
+diff --git a/pkgs/development/compilers/kotlin/native.nix b/pkgs/development/compilers/kotlin/native.nix
+diff --git a/pkgs/development/compilers/ldc/binary.nix b/pkgs/development/compilers/ldc/binary.nix
+diff --git a/pkgs/development/compilers/ldc/bootstrap.nix b/pkgs/development/compilers/ldc/bootstrap.nix
+diff --git a/pkgs/development/compilers/ldc/generic.nix b/pkgs/development/compilers/ldc/generic.nix
+diff --git a/pkgs/development/compilers/lesscpy/default.nix b/pkgs/development/compilers/lesscpy/default.nix
+diff --git a/pkgs/development/compilers/llvm/10/clang/default.nix b/pkgs/development/compilers/llvm/10/clang/default.nix
+diff --git a/pkgs/development/compilers/llvm/10/compiler-rt/default.nix b/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
+diff --git a/pkgs/development/compilers/llvm/10/default.nix b/pkgs/development/compilers/llvm/10/default.nix
+diff --git a/pkgs/development/compilers/llvm/10/libcxx/default.nix b/pkgs/development/compilers/llvm/10/libcxx/default.nix
+diff --git a/pkgs/development/compilers/llvm/10/libcxxabi/default.nix b/pkgs/development/compilers/llvm/10/libcxxabi/default.nix
+diff --git a/pkgs/development/compilers/llvm/10/libunwind/default.nix b/pkgs/development/compilers/llvm/10/libunwind/default.nix
+diff --git a/pkgs/development/compilers/llvm/10/lld/default.nix b/pkgs/development/compilers/llvm/10/lld/default.nix
+diff --git a/pkgs/development/compilers/llvm/10/llvm/default.nix b/pkgs/development/compilers/llvm/10/llvm/default.nix
+diff --git a/pkgs/development/compilers/llvm/11/clang/default.nix b/pkgs/development/compilers/llvm/11/clang/default.nix
+diff --git a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
+diff --git a/pkgs/development/compilers/llvm/11/default.nix b/pkgs/development/compilers/llvm/11/default.nix
+diff --git a/pkgs/development/compilers/llvm/11/libcxx/default.nix b/pkgs/development/compilers/llvm/11/libcxx/default.nix
+diff --git a/pkgs/development/compilers/llvm/11/libcxxabi/default.nix b/pkgs/development/compilers/llvm/11/libcxxabi/default.nix
+diff --git a/pkgs/development/compilers/llvm/11/libunwind/default.nix b/pkgs/development/compilers/llvm/11/libunwind/default.nix
+diff --git a/pkgs/development/compilers/llvm/11/lld/default.nix b/pkgs/development/compilers/llvm/11/lld/default.nix
+diff --git a/pkgs/development/compilers/llvm/11/llvm/default.nix b/pkgs/development/compilers/llvm/11/llvm/default.nix
+diff --git a/pkgs/development/compilers/llvm/12/clang/default.nix b/pkgs/development/compilers/llvm/12/clang/default.nix
+diff --git a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
+diff --git a/pkgs/development/compilers/llvm/12/default.nix b/pkgs/development/compilers/llvm/12/default.nix
+diff --git a/pkgs/development/compilers/llvm/12/libcxx/default.nix b/pkgs/development/compilers/llvm/12/libcxx/default.nix
+diff --git a/pkgs/development/compilers/llvm/12/libcxxabi/default.nix b/pkgs/development/compilers/llvm/12/libcxxabi/default.nix
+diff --git a/pkgs/development/compilers/llvm/12/libunwind/default.nix b/pkgs/development/compilers/llvm/12/libunwind/default.nix
+diff --git a/pkgs/development/compilers/llvm/12/lld/default.nix b/pkgs/development/compilers/llvm/12/lld/default.nix
+diff --git a/pkgs/development/compilers/llvm/12/llvm/default.nix b/pkgs/development/compilers/llvm/12/llvm/default.nix
+diff --git a/pkgs/development/compilers/llvm/13/clang/default.nix b/pkgs/development/compilers/llvm/13/clang/default.nix
+diff --git a/pkgs/development/compilers/llvm/13/compiler-rt/default.nix b/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
+diff --git a/pkgs/development/compilers/llvm/13/default.nix b/pkgs/development/compilers/llvm/13/default.nix
+diff --git a/pkgs/development/compilers/llvm/13/libcxx/default.nix b/pkgs/development/compilers/llvm/13/libcxx/default.nix
+diff --git a/pkgs/development/compilers/llvm/13/libcxxabi/default.nix b/pkgs/development/compilers/llvm/13/libcxxabi/default.nix
+diff --git a/pkgs/development/compilers/llvm/13/libunwind/default.nix b/pkgs/development/compilers/llvm/13/libunwind/default.nix
+diff --git a/pkgs/development/compilers/llvm/13/lld/default.nix b/pkgs/development/compilers/llvm/13/lld/default.nix
+diff --git a/pkgs/development/compilers/llvm/13/llvm/default.nix b/pkgs/development/compilers/llvm/13/llvm/default.nix
+diff --git a/pkgs/development/compilers/llvm/14/clang/default.nix b/pkgs/development/compilers/llvm/14/clang/default.nix
+diff --git a/pkgs/development/compilers/llvm/14/compiler-rt/default.nix b/pkgs/development/compilers/llvm/14/compiler-rt/default.nix
+diff --git a/pkgs/development/compilers/llvm/14/default.nix b/pkgs/development/compilers/llvm/14/default.nix
+diff --git a/pkgs/development/compilers/llvm/14/libcxx/default.nix b/pkgs/development/compilers/llvm/14/libcxx/default.nix
+diff --git a/pkgs/development/compilers/llvm/14/libcxxabi/default.nix b/pkgs/development/compilers/llvm/14/libcxxabi/default.nix
+diff --git a/pkgs/development/compilers/llvm/14/libunwind/default.nix b/pkgs/development/compilers/llvm/14/libunwind/default.nix
+diff --git a/pkgs/development/compilers/llvm/14/lld/default.nix b/pkgs/development/compilers/llvm/14/lld/default.nix
+diff --git a/pkgs/development/compilers/llvm/14/llvm/default.nix b/pkgs/development/compilers/llvm/14/llvm/default.nix
+diff --git a/pkgs/development/compilers/llvm/14/openmp/default.nix b/pkgs/development/compilers/llvm/14/openmp/default.nix
+diff --git a/pkgs/development/compilers/llvm/15/clang/default.nix b/pkgs/development/compilers/llvm/15/clang/default.nix
+diff --git a/pkgs/development/compilers/llvm/15/compiler-rt/default.nix b/pkgs/development/compilers/llvm/15/compiler-rt/default.nix
+diff --git a/pkgs/development/compilers/llvm/15/default.nix b/pkgs/development/compilers/llvm/15/default.nix
+diff --git a/pkgs/development/compilers/llvm/15/libcxx/default.nix b/pkgs/development/compilers/llvm/15/libcxx/default.nix
+diff --git a/pkgs/development/compilers/llvm/15/libcxxabi/default.nix b/pkgs/development/compilers/llvm/15/libcxxabi/default.nix
+diff --git a/pkgs/development/compilers/llvm/15/libunwind/default.nix b/pkgs/development/compilers/llvm/15/libunwind/default.nix
+diff --git a/pkgs/development/compilers/llvm/15/lld/default.nix b/pkgs/development/compilers/llvm/15/lld/default.nix
+diff --git a/pkgs/development/compilers/llvm/15/llvm/default.nix b/pkgs/development/compilers/llvm/15/llvm/default.nix
+diff --git a/pkgs/development/compilers/llvm/15/openmp/default.nix b/pkgs/development/compilers/llvm/15/openmp/default.nix
+diff --git a/pkgs/development/compilers/llvm/16/clang/default.nix b/pkgs/development/compilers/llvm/16/clang/default.nix
+diff --git a/pkgs/development/compilers/llvm/16/compiler-rt/default.nix b/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
+diff --git a/pkgs/development/compilers/llvm/16/default.nix b/pkgs/development/compilers/llvm/16/default.nix
+diff --git a/pkgs/development/compilers/llvm/16/libcxx/default.nix b/pkgs/development/compilers/llvm/16/libcxx/default.nix
+diff --git a/pkgs/development/compilers/llvm/16/libcxxabi/default.nix b/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
+diff --git a/pkgs/development/compilers/llvm/16/libunwind/default.nix b/pkgs/development/compilers/llvm/16/libunwind/default.nix
+diff --git a/pkgs/development/compilers/llvm/16/lld/default.nix b/pkgs/development/compilers/llvm/16/lld/default.nix
+diff --git a/pkgs/development/compilers/llvm/16/llvm/default.nix b/pkgs/development/compilers/llvm/16/llvm/default.nix
+diff --git a/pkgs/development/compilers/llvm/16/openmp/default.nix b/pkgs/development/compilers/llvm/16/openmp/default.nix
+diff --git a/pkgs/development/compilers/llvm/17/clang/default.nix b/pkgs/development/compilers/llvm/17/clang/default.nix
+diff --git a/pkgs/development/compilers/llvm/17/compiler-rt/default.nix b/pkgs/development/compilers/llvm/17/compiler-rt/default.nix
+diff --git a/pkgs/development/compilers/llvm/17/default.nix b/pkgs/development/compilers/llvm/17/default.nix
+diff --git a/pkgs/development/compilers/llvm/17/libcxx/default.nix b/pkgs/development/compilers/llvm/17/libcxx/default.nix
+diff --git a/pkgs/development/compilers/llvm/17/libcxxabi/default.nix b/pkgs/development/compilers/llvm/17/libcxxabi/default.nix
+diff --git a/pkgs/development/compilers/llvm/17/libunwind/default.nix b/pkgs/development/compilers/llvm/17/libunwind/default.nix
+diff --git a/pkgs/development/compilers/llvm/17/lld/default.nix b/pkgs/development/compilers/llvm/17/lld/default.nix
+diff --git a/pkgs/development/compilers/llvm/17/llvm/default.nix b/pkgs/development/compilers/llvm/17/llvm/default.nix
+diff --git a/pkgs/development/compilers/llvm/17/openmp/default.nix b/pkgs/development/compilers/llvm/17/openmp/default.nix
+diff --git a/pkgs/development/compilers/llvm/8/clang/default.nix b/pkgs/development/compilers/llvm/8/clang/default.nix
+diff --git a/pkgs/development/compilers/llvm/8/compiler-rt/default.nix b/pkgs/development/compilers/llvm/8/compiler-rt/default.nix
+diff --git a/pkgs/development/compilers/llvm/8/default.nix b/pkgs/development/compilers/llvm/8/default.nix
+diff --git a/pkgs/development/compilers/llvm/8/libcxx/default.nix b/pkgs/development/compilers/llvm/8/libcxx/default.nix
+diff --git a/pkgs/development/compilers/llvm/8/libcxxabi/default.nix b/pkgs/development/compilers/llvm/8/libcxxabi/default.nix
+diff --git a/pkgs/development/compilers/llvm/8/libunwind/default.nix b/pkgs/development/compilers/llvm/8/libunwind/default.nix
+diff --git a/pkgs/development/compilers/llvm/8/lld/default.nix b/pkgs/development/compilers/llvm/8/lld/default.nix
+diff --git a/pkgs/development/compilers/llvm/8/lldb/default.nix b/pkgs/development/compilers/llvm/8/lldb/default.nix
+diff --git a/pkgs/development/compilers/llvm/8/llvm/default.nix b/pkgs/development/compilers/llvm/8/llvm/default.nix
+diff --git a/pkgs/development/compilers/llvm/9/clang/default.nix b/pkgs/development/compilers/llvm/9/clang/default.nix
+diff --git a/pkgs/development/compilers/llvm/9/compiler-rt/default.nix b/pkgs/development/compilers/llvm/9/compiler-rt/default.nix
+diff --git a/pkgs/development/compilers/llvm/9/default.nix b/pkgs/development/compilers/llvm/9/default.nix
+diff --git a/pkgs/development/compilers/llvm/9/libcxx/default.nix b/pkgs/development/compilers/llvm/9/libcxx/default.nix
+diff --git a/pkgs/development/compilers/llvm/9/libcxxabi/default.nix b/pkgs/development/compilers/llvm/9/libcxxabi/default.nix
+diff --git a/pkgs/development/compilers/llvm/9/libunwind/default.nix b/pkgs/development/compilers/llvm/9/libunwind/default.nix
+diff --git a/pkgs/development/compilers/llvm/9/lld/default.nix b/pkgs/development/compilers/llvm/9/lld/default.nix
+diff --git a/pkgs/development/compilers/llvm/9/lldb/default.nix b/pkgs/development/compilers/llvm/9/lldb/default.nix
+diff --git a/pkgs/development/compilers/llvm/9/llvm/default.nix b/pkgs/development/compilers/llvm/9/llvm/default.nix
+diff --git a/pkgs/development/compilers/llvm/common/libclc.nix b/pkgs/development/compilers/llvm/common/libclc.nix
+diff --git a/pkgs/development/compilers/llvm/git/clang/default.nix b/pkgs/development/compilers/llvm/git/clang/default.nix
+diff --git a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
+diff --git a/pkgs/development/compilers/llvm/git/default.nix b/pkgs/development/compilers/llvm/git/default.nix
+diff --git a/pkgs/development/compilers/llvm/git/libcxx/default.nix b/pkgs/development/compilers/llvm/git/libcxx/default.nix
+diff --git a/pkgs/development/compilers/llvm/git/libcxxabi/default.nix b/pkgs/development/compilers/llvm/git/libcxxabi/default.nix
+diff --git a/pkgs/development/compilers/llvm/git/libunwind/default.nix b/pkgs/development/compilers/llvm/git/libunwind/default.nix
+diff --git a/pkgs/development/compilers/llvm/git/lld/default.nix b/pkgs/development/compilers/llvm/git/lld/default.nix
+diff --git a/pkgs/development/compilers/llvm/git/llvm/default.nix b/pkgs/development/compilers/llvm/git/llvm/default.nix
+diff --git a/pkgs/development/compilers/llvm/git/openmp/default.nix b/pkgs/development/compilers/llvm/git/openmp/default.nix
+diff --git a/pkgs/development/compilers/llvm/multi.nix b/pkgs/development/compilers/llvm/multi.nix
+diff --git a/pkgs/development/compilers/lobster/default.nix b/pkgs/development/compilers/lobster/default.nix
+diff --git a/pkgs/development/compilers/manticore/default.nix b/pkgs/development/compilers/manticore/default.nix
+diff --git a/pkgs/development/compilers/matter-compiler/default.nix b/pkgs/development/compilers/matter-compiler/default.nix
+diff --git a/pkgs/development/compilers/matter-compiler/gemset.nix b/pkgs/development/compilers/matter-compiler/gemset.nix
+diff --git a/pkgs/development/compilers/mcpp/default.nix b/pkgs/development/compilers/mcpp/default.nix
+diff --git a/pkgs/development/compilers/mercury/default.nix b/pkgs/development/compilers/mercury/default.nix
+diff --git a/pkgs/development/compilers/mezzo/default.nix b/pkgs/development/compilers/mezzo/default.nix
+diff --git a/pkgs/development/compilers/minimacy/default.nix b/pkgs/development/compilers/minimacy/default.nix
+diff --git a/pkgs/development/compilers/mit-scheme/default.nix b/pkgs/development/compilers/mit-scheme/default.nix
+diff --git a/pkgs/development/compilers/mlton/20130715.nix b/pkgs/development/compilers/mlton/20130715.nix
+diff --git a/pkgs/development/compilers/mlton/20180207-binary.nix b/pkgs/development/compilers/mlton/20180207-binary.nix
+diff --git a/pkgs/development/compilers/mlton/from-git-source.nix b/pkgs/development/compilers/mlton/from-git-source.nix
+diff --git a/pkgs/development/compilers/mlton/meta.nix b/pkgs/development/compilers/mlton/meta.nix
+diff --git a/pkgs/development/compilers/mono/generic.nix b/pkgs/development/compilers/mono/generic.nix
+diff --git a/pkgs/development/compilers/mono/llvm.nix b/pkgs/development/compilers/mono/llvm.nix
+diff --git a/pkgs/development/compilers/mozart/binary.nix b/pkgs/development/compilers/mozart/binary.nix
+diff --git a/pkgs/development/compilers/mruby/default.nix b/pkgs/development/compilers/mruby/default.nix
+diff --git a/pkgs/development/compilers/mrustc/bootstrap.nix b/pkgs/development/compilers/mrustc/bootstrap.nix
+diff --git a/pkgs/development/compilers/mrustc/default.nix b/pkgs/development/compilers/mrustc/default.nix
+diff --git a/pkgs/development/compilers/mrustc/minicargo.nix b/pkgs/development/compilers/mrustc/minicargo.nix
+diff --git a/pkgs/development/compilers/neko/default.nix b/pkgs/development/compilers/neko/default.nix
+diff --git a/pkgs/development/compilers/nextpnr/default.nix b/pkgs/development/compilers/nextpnr/default.nix
+diff --git a/pkgs/development/compilers/nim/build-nim-package.nix b/pkgs/development/compilers/nim/build-nim-package.nix
+diff --git a/pkgs/development/compilers/nim/default.nix b/pkgs/development/compilers/nim/default.nix
+diff --git a/pkgs/development/compilers/nvidia-cg-toolkit/default.nix b/pkgs/development/compilers/nvidia-cg-toolkit/default.nix
+diff --git a/pkgs/development/compilers/obliv-c/default.nix b/pkgs/development/compilers/obliv-c/default.nix
+diff --git a/pkgs/development/compilers/ocaml/4.00.1.nix b/pkgs/development/compilers/ocaml/4.00.1.nix
+diff --git a/pkgs/development/compilers/ocaml/4.01.0.nix b/pkgs/development/compilers/ocaml/4.01.0.nix
+diff --git a/pkgs/development/compilers/ocaml/4.02.nix b/pkgs/development/compilers/ocaml/4.02.nix
+diff --git a/pkgs/development/compilers/ocaml/4.03.nix b/pkgs/development/compilers/ocaml/4.03.nix
+diff --git a/pkgs/development/compilers/ocaml/4.04.nix b/pkgs/development/compilers/ocaml/4.04.nix
+diff --git a/pkgs/development/compilers/ocaml/4.05.nix b/pkgs/development/compilers/ocaml/4.05.nix
+diff --git a/pkgs/development/compilers/ocaml/4.06.nix b/pkgs/development/compilers/ocaml/4.06.nix
+diff --git a/pkgs/development/compilers/ocaml/4.07.nix b/pkgs/development/compilers/ocaml/4.07.nix
+diff --git a/pkgs/development/compilers/ocaml/4.08.nix b/pkgs/development/compilers/ocaml/4.08.nix
+diff --git a/pkgs/development/compilers/ocaml/4.09.nix b/pkgs/development/compilers/ocaml/4.09.nix
+diff --git a/pkgs/development/compilers/ocaml/4.12.nix b/pkgs/development/compilers/ocaml/4.12.nix
+diff --git a/pkgs/development/compilers/ocaml/ber-metaocaml.nix b/pkgs/development/compilers/ocaml/ber-metaocaml.nix
+diff --git a/pkgs/development/compilers/ocaml/generic.nix b/pkgs/development/compilers/ocaml/generic.nix
+diff --git a/pkgs/development/compilers/odin/default.nix b/pkgs/development/compilers/odin/default.nix
+diff --git a/pkgs/development/compilers/open-watcom/v2.nix b/pkgs/development/compilers/open-watcom/v2.nix
+diff --git a/pkgs/development/compilers/open-watcom/wrapper.nix b/pkgs/development/compilers/open-watcom/wrapper.nix
+diff --git a/pkgs/development/compilers/opendylan/bin.nix b/pkgs/development/compilers/opendylan/bin.nix
+diff --git a/pkgs/development/compilers/opendylan/default.nix b/pkgs/development/compilers/opendylan/default.nix
+diff --git a/pkgs/development/compilers/openjdk/11.nix b/pkgs/development/compilers/openjdk/11.nix
+diff --git a/pkgs/development/compilers/openjdk/12.nix b/pkgs/development/compilers/openjdk/12.nix
+diff --git a/pkgs/development/compilers/openjdk/13.nix b/pkgs/development/compilers/openjdk/13.nix
+diff --git a/pkgs/development/compilers/openjdk/14.nix b/pkgs/development/compilers/openjdk/14.nix
+diff --git a/pkgs/development/compilers/openjdk/15.nix b/pkgs/development/compilers/openjdk/15.nix
+diff --git a/pkgs/development/compilers/openjdk/16.nix b/pkgs/development/compilers/openjdk/16.nix
+diff --git a/pkgs/development/compilers/openjdk/17.nix b/pkgs/development/compilers/openjdk/17.nix
+diff --git a/pkgs/development/compilers/openjdk/18.nix b/pkgs/development/compilers/openjdk/18.nix
+diff --git a/pkgs/development/compilers/openjdk/19.nix b/pkgs/development/compilers/openjdk/19.nix
+diff --git a/pkgs/development/compilers/openjdk/20.nix b/pkgs/development/compilers/openjdk/20.nix
+diff --git a/pkgs/development/compilers/openjdk/21.nix b/pkgs/development/compilers/openjdk/21.nix
+diff --git a/pkgs/development/compilers/openjdk/8.nix b/pkgs/development/compilers/openjdk/8.nix
+diff --git a/pkgs/development/compilers/openjdk/bootstrap.nix b/pkgs/development/compilers/openjdk/bootstrap.nix
+diff --git a/pkgs/development/compilers/openjdk/jre.nix b/pkgs/development/compilers/openjdk/jre.nix
+diff --git a/pkgs/development/compilers/openjdk/make-bootstrap.nix b/pkgs/development/compilers/openjdk/make-bootstrap.nix
+diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
+diff --git a/pkgs/development/compilers/openjdk/openjfx/15.nix b/pkgs/development/compilers/openjdk/openjfx/15.nix
+diff --git a/pkgs/development/compilers/openjdk/openjfx/17.nix b/pkgs/development/compilers/openjdk/openjfx/17.nix
+diff --git a/pkgs/development/compilers/openjdk/openjfx/19.nix b/pkgs/development/compilers/openjdk/openjfx/19.nix
+diff --git a/pkgs/development/compilers/openjdk/openjfx/20.nix b/pkgs/development/compilers/openjdk/openjfx/20.nix
+diff --git a/pkgs/development/compilers/openjdk/openjfx/21.nix b/pkgs/development/compilers/openjdk/openjfx/21.nix
+diff --git a/pkgs/development/compilers/openjdk/tests/hello-logging.nix b/pkgs/development/compilers/openjdk/tests/hello-logging.nix
+diff --git a/pkgs/development/compilers/openjdk/tests/hello.nix b/pkgs/development/compilers/openjdk/tests/hello.nix
+diff --git a/pkgs/development/compilers/openjdk/tests/test_jre_minimal.nix b/pkgs/development/compilers/openjdk/tests/test_jre_minimal.nix
+diff --git a/pkgs/development/compilers/openjdk/tests/test_jre_minimal_with_logging.nix b/pkgs/development/compilers/openjdk/tests/test_jre_minimal_with_logging.nix
+diff --git a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
+diff --git a/pkgs/development/compilers/oraclejdk/jdk11-linux.nix b/pkgs/development/compilers/oraclejdk/jdk11-linux.nix
+diff --git a/pkgs/development/compilers/orc/default.nix b/pkgs/development/compilers/orc/default.nix
+diff --git a/pkgs/development/compilers/osl/default.nix b/pkgs/development/compilers/osl/default.nix
+diff --git a/pkgs/development/compilers/owl-lisp/default.nix b/pkgs/development/compilers/owl-lisp/default.nix
+diff --git a/pkgs/development/compilers/p4c/default.nix b/pkgs/development/compilers/p4c/default.nix
+diff --git a/pkgs/development/compilers/pakcs/curry-frontend.nix b/pkgs/development/compilers/pakcs/curry-frontend.nix
+diff --git a/pkgs/development/compilers/pakcs/default.nix b/pkgs/development/compilers/pakcs/default.nix
+diff --git a/pkgs/development/compilers/picat/default.nix b/pkgs/development/compilers/picat/default.nix
+diff --git a/pkgs/development/compilers/polyml/5.6.nix b/pkgs/development/compilers/polyml/5.6.nix
+diff --git a/pkgs/development/compilers/purescript/psc-package/default.nix b/pkgs/development/compilers/purescript/psc-package/default.nix
+diff --git a/pkgs/development/compilers/purescript/purescript/default.nix b/pkgs/development/compilers/purescript/purescript/default.nix
+diff --git a/pkgs/development/compilers/purescript/purescript/test-minimal-module/default.nix b/pkgs/development/compilers/purescript/purescript/test-minimal-module/default.nix
+diff --git a/pkgs/development/compilers/qbe/default.nix b/pkgs/development/compilers/qbe/default.nix
+diff --git a/pkgs/development/compilers/qbe/test-can-run-hello-world.nix b/pkgs/development/compilers/qbe/test-can-run-hello-world.nix
+diff --git a/pkgs/development/compilers/rasm/default.nix b/pkgs/development/compilers/rasm/default.nix
+diff --git a/pkgs/development/compilers/reason/default.nix b/pkgs/development/compilers/reason/default.nix
+diff --git a/pkgs/development/compilers/rgbds/default.nix b/pkgs/development/compilers/rgbds/default.nix
+diff --git a/pkgs/development/compilers/rust/1_75.nix b/pkgs/development/compilers/rust/1_75.nix
+diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
+diff --git a/pkgs/development/compilers/rust/bootstrap.nix b/pkgs/development/compilers/rust/bootstrap.nix
+diff --git a/pkgs/development/compilers/rust/cargo-auditable-cargo-wrapper.nix b/pkgs/development/compilers/rust/cargo-auditable-cargo-wrapper.nix
+diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
+diff --git a/pkgs/development/compilers/rust/cargo_cross.nix b/pkgs/development/compilers/rust/cargo_cross.nix
+diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+diff --git a/pkgs/development/compilers/sagittarius-scheme/default.nix b/pkgs/development/compilers/sagittarius-scheme/default.nix
+diff --git a/pkgs/development/compilers/sbcl/2.x.nix b/pkgs/development/compilers/sbcl/2.x.nix
+diff --git a/pkgs/development/compilers/scala/2.x.nix b/pkgs/development/compilers/scala/2.x.nix
+diff --git a/pkgs/development/compilers/scala/bare.nix b/pkgs/development/compilers/scala/bare.nix
+diff --git a/pkgs/development/compilers/scala/default.nix b/pkgs/development/compilers/scala/default.nix
+diff --git a/pkgs/development/compilers/semeru-bin/jdk-darwin.nix b/pkgs/development/compilers/semeru-bin/jdk-darwin.nix
+diff --git a/pkgs/development/compilers/semeru-bin/jdk-linux.nix b/pkgs/development/compilers/semeru-bin/jdk-linux.nix
+diff --git a/pkgs/development/compilers/silice/default.nix b/pkgs/development/compilers/silice/default.nix
+diff --git a/pkgs/development/compilers/smlnj/bootstrap.nix b/pkgs/development/compilers/smlnj/bootstrap.nix
+diff --git a/pkgs/development/compilers/smlnj/default.nix b/pkgs/development/compilers/smlnj/default.nix
+diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
+diff --git a/pkgs/development/compilers/souffle/default.nix b/pkgs/development/compilers/souffle/default.nix
+diff --git a/pkgs/development/compilers/spasm-ng/default.nix b/pkgs/development/compilers/spasm-ng/default.nix
+diff --git a/pkgs/development/compilers/spirv-llvm-translator/default.nix b/pkgs/development/compilers/spirv-llvm-translator/default.nix
+diff --git a/pkgs/development/compilers/squeak/default.nix b/pkgs/development/compilers/squeak/default.nix
+diff --git a/pkgs/development/compilers/stalin/default.nix b/pkgs/development/compilers/stalin/default.nix
+diff --git a/pkgs/development/compilers/swi-prolog/default.nix b/pkgs/development/compilers/swi-prolog/default.nix
+diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
+diff --git a/pkgs/development/compilers/swift/default.nix b/pkgs/development/compilers/swift/default.nix
+diff --git a/pkgs/development/compilers/swift/foundation/default.nix b/pkgs/development/compilers/swift/foundation/default.nix
+diff --git a/pkgs/development/compilers/swift/libdispatch/default.nix b/pkgs/development/compilers/swift/libdispatch/default.nix
+diff --git a/pkgs/development/compilers/swift/sources.nix b/pkgs/development/compilers/swift/sources.nix
+diff --git a/pkgs/development/compilers/swift/swiftpm/cmake-glue.nix b/pkgs/development/compilers/swift/swiftpm/cmake-glue.nix
+diff --git a/pkgs/development/compilers/swift/swiftpm/default.nix b/pkgs/development/compilers/swift/swiftpm/default.nix
+diff --git a/pkgs/development/compilers/swift/wrapper/default.nix b/pkgs/development/compilers/swift/wrapper/default.nix
+diff --git a/pkgs/development/compilers/swift/xctest/default.nix b/pkgs/development/compilers/swift/xctest/default.nix
+diff --git a/pkgs/development/compilers/temurin-bin/jdk-darwin-base.nix b/pkgs/development/compilers/temurin-bin/jdk-darwin-base.nix
+diff --git a/pkgs/development/compilers/temurin-bin/jdk-darwin.nix b/pkgs/development/compilers/temurin-bin/jdk-darwin.nix
+diff --git a/pkgs/development/compilers/temurin-bin/jdk-linux-base.nix b/pkgs/development/compilers/temurin-bin/jdk-linux-base.nix
+diff --git a/pkgs/development/compilers/temurin-bin/jdk-linux.nix b/pkgs/development/compilers/temurin-bin/jdk-linux.nix
+diff --git a/pkgs/development/compilers/terra/default.nix b/pkgs/development/compilers/terra/default.nix
+diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+diff --git a/pkgs/development/compilers/urn/default.nix b/pkgs/development/compilers/urn/default.nix
+diff --git a/pkgs/development/compilers/urweb/default.nix b/pkgs/development/compilers/urweb/default.nix
+diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+diff --git a/pkgs/development/compilers/wla-dx/default.nix b/pkgs/development/compilers/wla-dx/default.nix
+diff --git a/pkgs/development/compilers/x11basic/default.nix b/pkgs/development/compilers/x11basic/default.nix
+diff --git a/pkgs/development/compilers/yasm/default.nix b/pkgs/development/compilers/yasm/default.nix
+diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
+diff --git a/pkgs/development/compilers/yosys/plugins/bluespec.nix b/pkgs/development/compilers/yosys/plugins/bluespec.nix
+diff --git a/pkgs/development/compilers/yosys/plugins/ghdl.nix b/pkgs/development/compilers/yosys/plugins/ghdl.nix
+diff --git a/pkgs/development/compilers/yosys/plugins/symbiflow.nix b/pkgs/development/compilers/yosys/plugins/symbiflow.nix
+diff --git a/pkgs/development/compilers/yosys/plugins/synlig.nix b/pkgs/development/compilers/yosys/plugins/synlig.nix
+diff --git a/pkgs/development/compilers/zig/hook.nix b/pkgs/development/compilers/zig/hook.nix
+diff --git a/pkgs/development/gnuradio-modules/limesdr/default.nix b/pkgs/development/gnuradio-modules/limesdr/default.nix
+diff --git a/pkgs/development/gnuradio-modules/mkDerivation.nix b/pkgs/development/gnuradio-modules/mkDerivation.nix
+diff --git a/pkgs/development/gnuradio-modules/osmosdr/default.nix b/pkgs/development/gnuradio-modules/osmosdr/default.nix
+diff --git a/pkgs/development/gnuradio-modules/rds/default.nix b/pkgs/development/gnuradio-modules/rds/default.nix
+diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable.nix b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
+diff --git a/pkgs/development/haskell-modules/configuration-arm.nix b/pkgs/development/haskell-modules/configuration-arm.nix
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+diff --git a/pkgs/development/haskell-modules/configuration-ghcjs.nix b/pkgs/development/haskell-modules/configuration-ghcjs.nix
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+diff --git a/pkgs/development/haskell-modules/configuration-tensorflow.nix b/pkgs/development/haskell-modules/configuration-tensorflow.nix
+diff --git a/pkgs/development/haskell-modules/default.nix b/pkgs/development/haskell-modules/default.nix
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+diff --git a/pkgs/development/haskell-modules/generic-stack-builder.nix b/pkgs/development/haskell-modules/generic-stack-builder.nix
+diff --git a/pkgs/development/haskell-modules/hoogle.nix b/pkgs/development/haskell-modules/hoogle.nix
+diff --git a/pkgs/development/haskell-modules/initial-packages.nix b/pkgs/development/haskell-modules/initial-packages.nix
+diff --git a/pkgs/development/haskell-modules/lib/compose.nix b/pkgs/development/haskell-modules/lib/compose.nix
+diff --git a/pkgs/development/haskell-modules/lib/default.nix b/pkgs/development/haskell-modules/lib/default.nix
+diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+diff --git a/pkgs/development/haskell-modules/non-hackage-packages.nix b/pkgs/development/haskell-modules/non-hackage-packages.nix
+diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+diff --git a/pkgs/development/julia-modules/default.nix b/pkgs/development/julia-modules/default.nix
+diff --git a/pkgs/development/julia-modules/depot.nix b/pkgs/development/julia-modules/depot.nix
+diff --git a/pkgs/development/julia-modules/extra-libs.nix b/pkgs/development/julia-modules/extra-libs.nix
+diff --git a/pkgs/development/julia-modules/extra-python-packages.nix b/pkgs/development/julia-modules/extra-python-packages.nix
+diff --git a/pkgs/development/julia-modules/package-closure.nix b/pkgs/development/julia-modules/package-closure.nix
+diff --git a/pkgs/development/julia-modules/tests/julia-top-n/default.nix b/pkgs/development/julia-modules/tests/julia-top-n/default.nix
+diff --git a/pkgs/development/julia-modules/tests/top-julia-packages.nix b/pkgs/development/julia-modules/tests/top-julia-packages.nix
+diff --git a/pkgs/development/julia-modules/util.nix b/pkgs/development/julia-modules/util.nix
+diff --git a/pkgs/development/lisp-modules-new-obsolete/examples/abcl-package-set.nix b/pkgs/development/lisp-modules-new-obsolete/examples/abcl-package-set.nix
+diff --git a/pkgs/development/lisp-modules-new-obsolete/examples/abcl-with-packages.nix b/pkgs/development/lisp-modules-new-obsolete/examples/abcl-with-packages.nix
+diff --git a/pkgs/development/lisp-modules-new-obsolete/examples/bordeaux-threads.nix b/pkgs/development/lisp-modules-new-obsolete/examples/bordeaux-threads.nix
+diff --git a/pkgs/development/lisp-modules-new-obsolete/examples/sbcl-with-bt.nix b/pkgs/development/lisp-modules-new-obsolete/examples/sbcl-with-bt.nix
+diff --git a/pkgs/development/lisp-modules-new-obsolete/lisp-packages.nix b/pkgs/development/lisp-modules-new-obsolete/lisp-packages.nix
+diff --git a/pkgs/development/lisp-modules-new-obsolete/packages.nix b/pkgs/development/lisp-modules-new-obsolete/packages.nix
+diff --git a/pkgs/development/lisp-modules-new-obsolete/ql.nix b/pkgs/development/lisp-modules-new-obsolete/ql.nix
+diff --git a/pkgs/development/lisp-modules-new-obsolete/shell.nix b/pkgs/development/lisp-modules-new-obsolete/shell.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/clwrapper/default.nix b/pkgs/development/lisp-modules-obsolete/clwrapper/default.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/define-package.nix b/pkgs/development/lisp-modules-obsolete/define-package.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/lisp-packages.nix b/pkgs/development/lisp-modules-obsolete/lisp-packages.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/openssl-lib-marked.nix b/pkgs/development/lisp-modules-obsolete/openssl-lib-marked.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/_1am.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/_1am.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/_3bmd-ext-code-blocks.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/_3bmd-ext-code-blocks.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/acclimation.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/acclimation.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/alexandria.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/alexandria.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/anaphora.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/anaphora.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/array-utils.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/array-utils.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/arrows.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/arrows.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/binomial-heap.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/binomial-heap.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/binpack.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/binpack.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/bordeaux-threads.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/bordeaux-threads.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/buildnode-xhtml.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/buildnode-xhtml.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/buildnode.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/buildnode.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cffi-toolchain.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cffi-toolchain.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cffi-uffi-compat.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cffi-uffi-compat.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cffi.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cffi.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/chanl.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/chanl.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/chipz.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/chipz.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/chunga.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/chunga.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-aa.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-aa.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-annot.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-annot.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-anonfun.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-anonfun.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-ansi-text.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-ansi-text.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-ascii-table.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-ascii-table.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-async-repl.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-async-repl.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-async.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-async.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-base64.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-base64.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cffi-gtk-gdk-pixbuf.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cffi-gtk-gdk-pixbuf.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cffi-gtk-gdk.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cffi-gtk-gdk.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cffi-gtk-gio.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cffi-gtk-gio.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cffi-gtk-glib.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cffi-gtk-glib.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cffi-gtk-gobject.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cffi-gtk-gobject.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cffi-gtk.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cffi-gtk.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-change-case.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-change-case.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-colors2.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-colors2.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-containers.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-containers.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cookie.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-cookie.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-css.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-css.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-csv.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-csv.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-custom-hash-table.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-custom-hash-table.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-dbi.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-dbi.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-difflib.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-difflib.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-dot.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-dot.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-emb.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-emb.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-environments.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-environments.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-form-types.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-form-types.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-fuzz.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-fuzz.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-geometry.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-geometry.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-heap.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-heap.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-hooks.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-hooks.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-html-diff.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-html-diff.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-html-parse.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-html-parse.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-html5-parser.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-html5-parser.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-l10n.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-l10n.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-libuv.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-libuv.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-locale.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-locale.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-mustache.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-mustache.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-mysql.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-mysql.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-num-utils.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-num-utils.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-paths-ttf.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-paths-ttf.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-paths.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-paths.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-pdf.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-pdf.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-postgres_plus_local-time.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-postgres_plus_local-time.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-ppcre-unicode.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-ppcre-unicode.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-ppcre.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-ppcre.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-prevalence.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-prevalence.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-protobufs.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-protobufs.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-qprint.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-qprint.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-qrencode.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-qrencode.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-reexport.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-reexport.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-semver.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-semver.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-slice.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-slice.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-smt-lib.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-smt-lib.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-smtp.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-smtp.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-speedy-queue.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-speedy-queue.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-syntax-annot.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-syntax-annot.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-syntax-anonfun.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-syntax-anonfun.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-syntax-markup.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-syntax-markup.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-syntax.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-syntax.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-syslog.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-syslog.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-test-more.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-test-more.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-typesetting.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-typesetting.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-unification.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-unification.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-utilities.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-utilities.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-vectors.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-vectors.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-webkit2.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-webkit2.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-who.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-who.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-xmlspam.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl-xmlspam.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl_plus_ssl.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cl_plus_ssl.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clack-handler-hunchentoot.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clack-handler-hunchentoot.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clack-test.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clack-test.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clack.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clack.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clfswm.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clfswm.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clsql-postgresql.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clsql-postgresql.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clsql-uffi.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clsql-uffi.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clsql.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clsql.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clss.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clss.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clump-binary-tree.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clump-binary-tree.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clump.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clump.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clunit.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clunit.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clunit2.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clunit2.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clx.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/clx.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/collectors.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/collectors.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/colorize.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/colorize.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/command-line-arguments.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/command-line-arguments.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/css-lite.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/css-lite.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/css-selectors-simple-tree.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/css-selectors-simple-tree.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cxml-stp.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/cxml-stp.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/dbd-postgres.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/dbd-postgres.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/dbd-sqlite3.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/dbd-sqlite3.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/dbi-test.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/dbi-test.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/dbi.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/dbi.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/dbus.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/dbus.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/defclass-std.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/defclass-std.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/dfio.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/dfio.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/do-urlencode.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/do-urlencode.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/documentation-utils.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/documentation-utils.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/eager-future2.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/eager-future2.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/esrap-peg.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/esrap-peg.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fare-csv.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fare-csv.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fare-mop.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fare-mop.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fare-quasiquote-extras.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fare-quasiquote-extras.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fare-quasiquote-optima.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fare-quasiquote-optima.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fare-quasiquote-readtable.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fare-quasiquote-readtable.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fare-quasiquote.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fare-quasiquote.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fare-utils.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fare-utils.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fast-http.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fast-http.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fast-io.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fast-io.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/file-attributes.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/file-attributes.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fiveam.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fiveam.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/flexi-streams.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/flexi-streams.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/float-features.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/float-features.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fn.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/fn.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/form-fiddle.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/form-fiddle.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_arithmetic.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_arithmetic.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_comparison.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_comparison.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_internal.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_internal.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_iterator.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_iterator.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_lazy-seq.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_lazy-seq.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_map.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_map.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_math.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_math.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_sequence.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_sequence.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_set.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/generic-cl_dot_set.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/global-vars.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/global-vars.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/glsl-spec.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/glsl-spec.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/glsl-symbols.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/glsl-symbols.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/heap.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/heap.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/html-encode.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/html-encode.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/http-body.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/http-body.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_asdf.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_asdf.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_common-lisp.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_common-lisp.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_def.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_def.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_defclass-star.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_defclass-star.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_stefil_plus_hu_dot_dwim_dot_def.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_stefil_plus_hu_dot_dwim_dot_def.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_stefil_plus_hu_dot_dwim_dot_def_plus_swank.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hu_dot_dwim_dot_stefil_plus_hu_dot_dwim_dot_def_plus_swank.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hunchensocket.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/hunchensocket.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/idna.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/idna.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/ieee-floats.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/ieee-floats.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/inferior-shell.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/inferior-shell.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/introspect-environment.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/introspect-environment.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/iolib.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/iolib.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/iolib_dot_base.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/iolib_dot_base.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/iolib_dot_common-lisp.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/iolib_dot_common-lisp.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/jpl-queues.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/jpl-queues.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/jpl-util.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/jpl-util.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lack.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lack.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lambda-fiddle.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lambda-fiddle.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/legit.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/legit.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/let-plus.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/let-plus.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lev.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lev.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lfarm-client.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lfarm-client.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lfarm-common.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lfarm-common.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lfarm-ssl.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lfarm-ssl.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lift.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lift.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lisp-binary.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lisp-binary.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lisp-stat.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lisp-stat.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lisp-unit.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lisp-unit.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lisp-unit2.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lisp-unit2.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lla.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lla.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/local-time.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/local-time.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/log4cl.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/log4cl.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lparallel.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lparallel.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lquery.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/lquery.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/make-hash.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/make-hash.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/map-set.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/map-set.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/md5.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/md5.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/mgl-pax.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/mgl-pax.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/misc-extensions.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/misc-extensions.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/mmap.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/mmap.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/myway.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/myway.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/named-readtables.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/named-readtables.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/nibbles.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/nibbles.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/num-utils.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/num-utils.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/osicat.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/osicat.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parachute.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parachute.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parenscript.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parenscript.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parse-declarations-1_dot_0.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parse-declarations-1_dot_0.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parse-float.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parse-float.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parse-number.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parse-number.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parser-combinators.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parser-combinators.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parser_dot_common-rules.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/parser_dot_common-rules.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/pcall-queue.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/pcall-queue.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/physical-quantities.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/physical-quantities.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/plump.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/plump.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/postmodern.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/postmodern.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/ptester.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/ptester.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/puri.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/puri.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/pythonic-string-reader.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/pythonic-string-reader.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/rt.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/rt.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/s-xml.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/s-xml.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/salza2.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/salza2.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/select.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/select.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/simple-date.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/simple-date.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/simple-inferiors.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/simple-inferiors.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/simple-tasks.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/simple-tasks.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/smug.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/smug.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/sqlite.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/sqlite.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/stefil.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/stefil.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/str.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/str.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/string-case.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/string-case.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/stumpwm.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/stumpwm.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/sycamore.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/sycamore.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/symbol-munger.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/symbol-munger.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trees.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trees.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivia.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivia.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivia_dot_balland2006.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivia_dot_balland2006.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivia_dot_level1.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivia_dot_level1.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivia_dot_level2.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivia_dot_level2.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivia_dot_quasiquote.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivia_dot_quasiquote.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivia_dot_trivial.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivia_dot_trivial.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-backtrace.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-backtrace.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-features.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-features.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-garbage.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-garbage.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-mimes.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-mimes.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-shell.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-shell.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-types.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-types.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-utf-8.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-utf-8.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-with-current-source-form.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/trivial-with-current-source-form.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/uax-15.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/uax-15.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/uffi.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/uffi.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/uiop.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/uiop.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/unix-options.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/unix-options.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/unix-opts.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/unix-opts.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/utilities_dot_print-items.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/utilities_dot_print-items.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/utilities_dot_print-tree.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/utilities_dot_print-tree.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/uuid.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/uuid.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/varjo.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/varjo.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/vecto.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/vecto.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/vom.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/vom.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/wild-package-inferred-system.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/wild-package-inferred-system.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/wookie.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/wookie.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/xembed.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/xembed.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/xkeyboard.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/xkeyboard.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/xmls.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/xmls.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/xsubseq.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/xsubseq.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/yason.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/yason.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/zpb-ttf.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/zpb-ttf.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/zpng.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-output/zpng.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-overrides.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix-overrides.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix.nix b/pkgs/development/lisp-modules-obsolete/quicklisp-to-nix.nix
+diff --git a/pkgs/development/lisp-modules-obsolete/shell.nix b/pkgs/development/lisp-modules-obsolete/shell.nix
+diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+diff --git a/pkgs/development/node-packages/composition.nix b/pkgs/development/node-packages/composition.nix
+diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
+diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
+diff --git a/pkgs/development/node-packages/package-tests/prisma.nix b/pkgs/development/node-packages/package-tests/prisma.nix
+diff --git a/pkgs/development/ocaml-modules/afl-persistent/default.nix b/pkgs/development/ocaml-modules/afl-persistent/default.nix
+diff --git a/pkgs/development/ocaml-modules/alcotest/default.nix b/pkgs/development/ocaml-modules/alcotest/default.nix
+diff --git a/pkgs/development/ocaml-modules/alcotest/lwt.nix b/pkgs/development/ocaml-modules/alcotest/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/angstrom/default.nix b/pkgs/development/ocaml-modules/angstrom/default.nix
+diff --git a/pkgs/development/ocaml-modules/apron/default.nix b/pkgs/development/ocaml-modules/apron/default.nix
+diff --git a/pkgs/development/ocaml-modules/asai/default.nix b/pkgs/development/ocaml-modules/asai/default.nix
+diff --git a/pkgs/development/ocaml-modules/asn1-combinators/default.nix b/pkgs/development/ocaml-modules/asn1-combinators/default.nix
+diff --git a/pkgs/development/ocaml-modules/atdgen/default.nix b/pkgs/development/ocaml-modules/atdgen/default.nix
+diff --git a/pkgs/development/ocaml-modules/awa/default.nix b/pkgs/development/ocaml-modules/awa/default.nix
+diff --git a/pkgs/development/ocaml-modules/awa/mirage.nix b/pkgs/development/ocaml-modules/awa/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/b0/default.nix b/pkgs/development/ocaml-modules/b0/default.nix
+diff --git a/pkgs/development/ocaml-modules/bap/default.nix b/pkgs/development/ocaml-modules/bap/default.nix
+diff --git a/pkgs/development/ocaml-modules/batteries/default.nix b/pkgs/development/ocaml-modules/batteries/default.nix
+diff --git a/pkgs/development/ocaml-modules/bigarray-overlap/default.nix b/pkgs/development/ocaml-modules/bigarray-overlap/default.nix
+diff --git a/pkgs/development/ocaml-modules/biocaml/default.nix b/pkgs/development/ocaml-modules/biocaml/default.nix
+diff --git a/pkgs/development/ocaml-modules/bitstring/ppx.nix b/pkgs/development/ocaml-modules/bitstring/ppx.nix
+diff --git a/pkgs/development/ocaml-modules/bitv/default.nix b/pkgs/development/ocaml-modules/bitv/default.nix
+diff --git a/pkgs/development/ocaml-modules/bos/default.nix b/pkgs/development/ocaml-modules/bos/default.nix
+diff --git a/pkgs/development/ocaml-modules/brr/default.nix b/pkgs/development/ocaml-modules/brr/default.nix
+diff --git a/pkgs/development/ocaml-modules/bz2/default.nix b/pkgs/development/ocaml-modules/bz2/default.nix
+diff --git a/pkgs/development/ocaml-modules/ca-certs/default.nix b/pkgs/development/ocaml-modules/ca-certs/default.nix
+diff --git a/pkgs/development/ocaml-modules/cairo2/default.nix b/pkgs/development/ocaml-modules/cairo2/default.nix
+diff --git a/pkgs/development/ocaml-modules/camlimages/default.nix b/pkgs/development/ocaml-modules/camlimages/default.nix
+diff --git a/pkgs/development/ocaml-modules/camlpdf/default.nix b/pkgs/development/ocaml-modules/camlpdf/default.nix
+diff --git a/pkgs/development/ocaml-modules/camlzip/default.nix b/pkgs/development/ocaml-modules/camlzip/default.nix
+diff --git a/pkgs/development/ocaml-modules/camomile/0.8.5.nix b/pkgs/development/ocaml-modules/camomile/0.8.5.nix
+diff --git a/pkgs/development/ocaml-modules/camomile/default.nix b/pkgs/development/ocaml-modules/camomile/default.nix
+diff --git a/pkgs/development/ocaml-modules/caqti/default.nix b/pkgs/development/ocaml-modules/caqti/default.nix
+diff --git a/pkgs/development/ocaml-modules/carton/default.nix b/pkgs/development/ocaml-modules/carton/default.nix
+diff --git a/pkgs/development/ocaml-modules/carton/git.nix b/pkgs/development/ocaml-modules/carton/git.nix
+diff --git a/pkgs/development/ocaml-modules/carton/lwt.nix b/pkgs/development/ocaml-modules/carton/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/cfstream/default.nix b/pkgs/development/ocaml-modules/cfstream/default.nix
+diff --git a/pkgs/development/ocaml-modules/chacha/default.nix b/pkgs/development/ocaml-modules/chacha/default.nix
+diff --git a/pkgs/development/ocaml-modules/checkseum/default.nix b/pkgs/development/ocaml-modules/checkseum/default.nix
+diff --git a/pkgs/development/ocaml-modules/cil/default.nix b/pkgs/development/ocaml-modules/cil/default.nix
+diff --git a/pkgs/development/ocaml-modules/class_group_vdf/default.nix b/pkgs/development/ocaml-modules/class_group_vdf/default.nix
+diff --git a/pkgs/development/ocaml-modules/cmarkit/default.nix b/pkgs/development/ocaml-modules/cmarkit/default.nix
+diff --git a/pkgs/development/ocaml-modules/cmdliner/1_1.nix b/pkgs/development/ocaml-modules/cmdliner/1_1.nix
+diff --git a/pkgs/development/ocaml-modules/cohttp/default.nix b/pkgs/development/ocaml-modules/cohttp/default.nix
+diff --git a/pkgs/development/ocaml-modules/cohttp/lwt-jsoo.nix b/pkgs/development/ocaml-modules/cohttp/lwt-jsoo.nix
+diff --git a/pkgs/development/ocaml-modules/cohttp/lwt-unix.nix b/pkgs/development/ocaml-modules/cohttp/lwt-unix.nix
+diff --git a/pkgs/development/ocaml-modules/cohttp/lwt.nix b/pkgs/development/ocaml-modules/cohttp/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/cohttp/mirage.nix b/pkgs/development/ocaml-modules/cohttp/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/conduit/async.nix b/pkgs/development/ocaml-modules/conduit/async.nix
+diff --git a/pkgs/development/ocaml-modules/conduit/default.nix b/pkgs/development/ocaml-modules/conduit/default.nix
+diff --git a/pkgs/development/ocaml-modules/conduit/lwt-unix.nix b/pkgs/development/ocaml-modules/conduit/lwt-unix.nix
+diff --git a/pkgs/development/ocaml-modules/conduit/mirage.nix b/pkgs/development/ocaml-modules/conduit/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/containers/data.nix b/pkgs/development/ocaml-modules/containers/data.nix
+diff --git a/pkgs/development/ocaml-modules/containers/default.nix b/pkgs/development/ocaml-modules/containers/default.nix
+diff --git a/pkgs/development/ocaml-modules/cow/default.nix b/pkgs/development/ocaml-modules/cow/default.nix
+diff --git a/pkgs/development/ocaml-modules/cpdf/default.nix b/pkgs/development/ocaml-modules/cpdf/default.nix
+diff --git a/pkgs/development/ocaml-modules/cpu/default.nix b/pkgs/development/ocaml-modules/cpu/default.nix
+diff --git a/pkgs/development/ocaml-modules/crowbar/default.nix b/pkgs/development/ocaml-modules/crowbar/default.nix
+diff --git a/pkgs/development/ocaml-modules/cryptgps/default.nix b/pkgs/development/ocaml-modules/cryptgps/default.nix
+diff --git a/pkgs/development/ocaml-modules/cstruct/ppx.nix b/pkgs/development/ocaml-modules/cstruct/ppx.nix
+diff --git a/pkgs/development/ocaml-modules/cstruct/sexp.nix b/pkgs/development/ocaml-modules/cstruct/sexp.nix
+diff --git a/pkgs/development/ocaml-modules/ctypes/default.nix b/pkgs/development/ocaml-modules/ctypes/default.nix
+diff --git a/pkgs/development/ocaml-modules/ctypes_stubs_js/default.nix b/pkgs/development/ocaml-modules/ctypes_stubs_js/default.nix
+diff --git a/pkgs/development/ocaml-modules/curly/default.nix b/pkgs/development/ocaml-modules/curly/default.nix
+diff --git a/pkgs/development/ocaml-modules/dap/default.nix b/pkgs/development/ocaml-modules/dap/default.nix
+diff --git a/pkgs/development/ocaml-modules/dates_calc/default.nix b/pkgs/development/ocaml-modules/dates_calc/default.nix
+diff --git a/pkgs/development/ocaml-modules/dbf/default.nix b/pkgs/development/ocaml-modules/dbf/default.nix
+diff --git a/pkgs/development/ocaml-modules/decompress/default.nix b/pkgs/development/ocaml-modules/decompress/default.nix
+diff --git a/pkgs/development/ocaml-modules/dedukti/default.nix b/pkgs/development/ocaml-modules/dedukti/default.nix
+diff --git a/pkgs/development/ocaml-modules/digestif/default.nix b/pkgs/development/ocaml-modules/digestif/default.nix
+diff --git a/pkgs/development/ocaml-modules/dns/certify.nix b/pkgs/development/ocaml-modules/dns/certify.nix
+diff --git a/pkgs/development/ocaml-modules/dns/cli.nix b/pkgs/development/ocaml-modules/dns/cli.nix
+diff --git a/pkgs/development/ocaml-modules/dns/client-lwt.nix b/pkgs/development/ocaml-modules/dns/client-lwt.nix
+diff --git a/pkgs/development/ocaml-modules/dns/client-mirage.nix b/pkgs/development/ocaml-modules/dns/client-mirage.nix
+diff --git a/pkgs/development/ocaml-modules/dns/client.nix b/pkgs/development/ocaml-modules/dns/client.nix
+diff --git a/pkgs/development/ocaml-modules/dns/stub.nix b/pkgs/development/ocaml-modules/dns/stub.nix
+diff --git a/pkgs/development/ocaml-modules/dolmen/default.nix b/pkgs/development/ocaml-modules/dolmen/default.nix
+diff --git a/pkgs/development/ocaml-modules/dolmen/loop.nix b/pkgs/development/ocaml-modules/dolmen/loop.nix
+diff --git a/pkgs/development/ocaml-modules/dolmen/type.nix b/pkgs/development/ocaml-modules/dolmen/type.nix
+diff --git a/pkgs/development/ocaml-modules/domain-local-timeout/default.nix b/pkgs/development/ocaml-modules/domain-local-timeout/default.nix
+diff --git a/pkgs/development/ocaml-modules/domain-name/default.nix b/pkgs/development/ocaml-modules/domain-name/default.nix
+diff --git a/pkgs/development/ocaml-modules/dose3/default.nix b/pkgs/development/ocaml-modules/dose3/default.nix
+diff --git a/pkgs/development/ocaml-modules/dscheck/default.nix b/pkgs/development/ocaml-modules/dscheck/default.nix
+diff --git a/pkgs/development/ocaml-modules/dum/default.nix b/pkgs/development/ocaml-modules/dum/default.nix
+diff --git a/pkgs/development/ocaml-modules/dypgen/default.nix b/pkgs/development/ocaml-modules/dypgen/default.nix
+diff --git a/pkgs/development/ocaml-modules/earley/default.nix b/pkgs/development/ocaml-modules/earley/default.nix
+diff --git a/pkgs/development/ocaml-modules/earlybird/default.nix b/pkgs/development/ocaml-modules/earlybird/default.nix
+diff --git a/pkgs/development/ocaml-modules/easy-format/default.nix b/pkgs/development/ocaml-modules/easy-format/default.nix
+diff --git a/pkgs/development/ocaml-modules/eigen/default.nix b/pkgs/development/ocaml-modules/eigen/default.nix
+diff --git a/pkgs/development/ocaml-modules/elina/default.nix b/pkgs/development/ocaml-modules/elina/default.nix
+diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
+diff --git a/pkgs/development/ocaml-modules/erm_xml/default.nix b/pkgs/development/ocaml-modules/erm_xml/default.nix
+diff --git a/pkgs/development/ocaml-modules/erm_xmpp/default.nix b/pkgs/development/ocaml-modules/erm_xmpp/default.nix
+diff --git a/pkgs/development/ocaml-modules/expat/default.nix b/pkgs/development/ocaml-modules/expat/default.nix
+diff --git a/pkgs/development/ocaml-modules/extlib/1.7.7.nix b/pkgs/development/ocaml-modules/extlib/1.7.7.nix
+diff --git a/pkgs/development/ocaml-modules/facile/default.nix b/pkgs/development/ocaml-modules/facile/default.nix
+diff --git a/pkgs/development/ocaml-modules/farfadet/default.nix b/pkgs/development/ocaml-modules/farfadet/default.nix
+diff --git a/pkgs/development/ocaml-modules/fdkaac/default.nix b/pkgs/development/ocaml-modules/fdkaac/default.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/default.nix b/pkgs/development/ocaml-modules/ffmpeg/default.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-av.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-av.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avcodec.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avcodec.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avdevice.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avdevice.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avfilter.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avfilter.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avutil.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avutil.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-swresample.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-swresample.nix
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-swscale.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-swscale.nix
+diff --git a/pkgs/development/ocaml-modules/fmt/default.nix b/pkgs/development/ocaml-modules/fmt/default.nix
+diff --git a/pkgs/development/ocaml-modules/fpath/default.nix b/pkgs/development/ocaml-modules/fpath/default.nix
+diff --git a/pkgs/development/ocaml-modules/functoria/default.nix b/pkgs/development/ocaml-modules/functoria/default.nix
+diff --git a/pkgs/development/ocaml-modules/functoria/runtime.nix b/pkgs/development/ocaml-modules/functoria/runtime.nix
+diff --git a/pkgs/development/ocaml-modules/functory/default.nix b/pkgs/development/ocaml-modules/functory/default.nix
+diff --git a/pkgs/development/ocaml-modules/gapi-ocaml/default.nix b/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
+diff --git a/pkgs/development/ocaml-modules/gd4o/default.nix b/pkgs/development/ocaml-modules/gd4o/default.nix
+diff --git a/pkgs/development/ocaml-modules/gen/default.nix b/pkgs/development/ocaml-modules/gen/default.nix
+diff --git a/pkgs/development/ocaml-modules/genspio/default.nix b/pkgs/development/ocaml-modules/genspio/default.nix
+diff --git a/pkgs/development/ocaml-modules/gg/default.nix b/pkgs/development/ocaml-modules/gg/default.nix
+diff --git a/pkgs/development/ocaml-modules/git/default.nix b/pkgs/development/ocaml-modules/git/default.nix
+diff --git a/pkgs/development/ocaml-modules/git/paf.nix b/pkgs/development/ocaml-modules/git/paf.nix
+diff --git a/pkgs/development/ocaml-modules/git/unix.nix b/pkgs/development/ocaml-modules/git/unix.nix
+diff --git a/pkgs/development/ocaml-modules/github/data.nix b/pkgs/development/ocaml-modules/github/data.nix
+diff --git a/pkgs/development/ocaml-modules/github/default.nix b/pkgs/development/ocaml-modules/github/default.nix
+diff --git a/pkgs/development/ocaml-modules/github/jsoo.nix b/pkgs/development/ocaml-modules/github/jsoo.nix
+diff --git a/pkgs/development/ocaml-modules/github/unix.nix b/pkgs/development/ocaml-modules/github/unix.nix
+diff --git a/pkgs/development/ocaml-modules/gnuplot/default.nix b/pkgs/development/ocaml-modules/gnuplot/default.nix
+diff --git a/pkgs/development/ocaml-modules/graphql_ppx/default.nix b/pkgs/development/ocaml-modules/graphql_ppx/default.nix
+diff --git a/pkgs/development/ocaml-modules/hack_parallel/default.nix b/pkgs/development/ocaml-modules/hack_parallel/default.nix
+diff --git a/pkgs/development/ocaml-modules/happy-eyeballs/default.nix b/pkgs/development/ocaml-modules/happy-eyeballs/default.nix
+diff --git a/pkgs/development/ocaml-modules/hashcons/default.nix b/pkgs/development/ocaml-modules/hashcons/default.nix
+diff --git a/pkgs/development/ocaml-modules/hidapi/default.nix b/pkgs/development/ocaml-modules/hidapi/default.nix
+diff --git a/pkgs/development/ocaml-modules/httpaf/default.nix b/pkgs/development/ocaml-modules/httpaf/default.nix
+diff --git a/pkgs/development/ocaml-modules/httpaf/lwt-unix.nix b/pkgs/development/ocaml-modules/httpaf/lwt-unix.nix
+diff --git a/pkgs/development/ocaml-modules/hxd/default.nix b/pkgs/development/ocaml-modules/hxd/default.nix
+diff --git a/pkgs/development/ocaml-modules/index/default.nix b/pkgs/development/ocaml-modules/index/default.nix
+diff --git a/pkgs/development/ocaml-modules/inotify/default.nix b/pkgs/development/ocaml-modules/inotify/default.nix
+diff --git a/pkgs/development/ocaml-modules/integers/default.nix b/pkgs/development/ocaml-modules/integers/default.nix
+diff --git a/pkgs/development/ocaml-modules/integers_stubs_js/default.nix b/pkgs/development/ocaml-modules/integers_stubs_js/default.nix
+diff --git a/pkgs/development/ocaml-modules/ipaddr/cstruct.nix b/pkgs/development/ocaml-modules/ipaddr/cstruct.nix
+diff --git a/pkgs/development/ocaml-modules/ipaddr/default.nix b/pkgs/development/ocaml-modules/ipaddr/default.nix
+diff --git a/pkgs/development/ocaml-modules/ipaddr/sexp.nix b/pkgs/development/ocaml-modules/ipaddr/sexp.nix
+diff --git a/pkgs/development/ocaml-modules/iri/default.nix b/pkgs/development/ocaml-modules/iri/default.nix
+diff --git a/pkgs/development/ocaml-modules/irmin-watcher/default.nix b/pkgs/development/ocaml-modules/irmin-watcher/default.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/containers.nix b/pkgs/development/ocaml-modules/irmin/containers.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/default.nix b/pkgs/development/ocaml-modules/irmin/default.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/fs.nix b/pkgs/development/ocaml-modules/irmin/fs.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/git.nix b/pkgs/development/ocaml-modules/irmin/git.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/graphql.nix b/pkgs/development/ocaml-modules/irmin/graphql.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/http.nix b/pkgs/development/ocaml-modules/irmin/http.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/mirage-git.nix b/pkgs/development/ocaml-modules/irmin/mirage-git.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/mirage-graphql.nix b/pkgs/development/ocaml-modules/irmin/mirage-graphql.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/mirage.nix b/pkgs/development/ocaml-modules/irmin/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/pack.nix b/pkgs/development/ocaml-modules/irmin/pack.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/test.nix b/pkgs/development/ocaml-modules/irmin/test.nix
+diff --git a/pkgs/development/ocaml-modules/irmin/tezos.nix b/pkgs/development/ocaml-modules/irmin/tezos.nix
+diff --git a/pkgs/development/ocaml-modules/iter/default.nix b/pkgs/development/ocaml-modules/iter/default.nix
+diff --git a/pkgs/development/ocaml-modules/janestreet/janePackage.nix b/pkgs/development/ocaml-modules/janestreet/janePackage.nix
+diff --git a/pkgs/development/ocaml-modules/janestreet/janePackage_0_12.nix b/pkgs/development/ocaml-modules/janestreet/janePackage_0_12.nix
+diff --git a/pkgs/development/ocaml-modules/janestreet/janePackage_0_14.nix b/pkgs/development/ocaml-modules/janestreet/janePackage_0_14.nix
+diff --git a/pkgs/development/ocaml-modules/janestreet/janePackage_0_15.nix b/pkgs/development/ocaml-modules/janestreet/janePackage_0_15.nix
+diff --git a/pkgs/development/ocaml-modules/janestreet/janePackage_0_16.nix b/pkgs/development/ocaml-modules/janestreet/janePackage_0_16.nix
+diff --git a/pkgs/development/ocaml-modules/janestreet/old.nix b/pkgs/development/ocaml-modules/janestreet/old.nix
+diff --git a/pkgs/development/ocaml-modules/javalib/default.nix b/pkgs/development/ocaml-modules/javalib/default.nix
+diff --git a/pkgs/development/ocaml-modules/jingoo/default.nix b/pkgs/development/ocaml-modules/jingoo/default.nix
+diff --git a/pkgs/development/ocaml-modules/jwto/default.nix b/pkgs/development/ocaml-modules/jwto/default.nix
+diff --git a/pkgs/development/ocaml-modules/kafka/default.nix b/pkgs/development/ocaml-modules/kafka/default.nix
+diff --git a/pkgs/development/ocaml-modules/kafka/lwt.nix b/pkgs/development/ocaml-modules/kafka/lwt.nix
+diff --git a/pkgs/development/ocaml-modules/kcas/default.nix b/pkgs/development/ocaml-modules/kcas/default.nix
+diff --git a/pkgs/development/ocaml-modules/ke/default.nix b/pkgs/development/ocaml-modules/ke/default.nix
+diff --git a/pkgs/development/ocaml-modules/lablgl/default.nix b/pkgs/development/ocaml-modules/lablgl/default.nix
+diff --git a/pkgs/development/ocaml-modules/lablgtk-extras/default.nix b/pkgs/development/ocaml-modules/lablgtk-extras/default.nix
+diff --git a/pkgs/development/ocaml-modules/lablgtk/default.nix b/pkgs/development/ocaml-modules/lablgtk/default.nix
+diff --git a/pkgs/development/ocaml-modules/lablgtk3/default.nix b/pkgs/development/ocaml-modules/lablgtk3/default.nix
+diff --git a/pkgs/development/ocaml-modules/labltk/default.nix b/pkgs/development/ocaml-modules/labltk/default.nix
+diff --git a/pkgs/development/ocaml-modules/lacaml/default.nix b/pkgs/development/ocaml-modules/lacaml/default.nix
+diff --git a/pkgs/development/ocaml-modules/lambda-term/default.nix b/pkgs/development/ocaml-modules/lambda-term/default.nix
+diff --git a/pkgs/development/ocaml-modules/lambdapi/default.nix b/pkgs/development/ocaml-modules/lambdapi/default.nix
+diff --git a/pkgs/development/ocaml-modules/lem/default.nix b/pkgs/development/ocaml-modules/lem/default.nix
+diff --git a/pkgs/development/ocaml-modules/linksem/default.nix b/pkgs/development/ocaml-modules/linksem/default.nix
+diff --git a/pkgs/development/ocaml-modules/logs/default.nix b/pkgs/development/ocaml-modules/logs/default.nix
+diff --git a/pkgs/development/ocaml-modules/lua-ml/default.nix b/pkgs/development/ocaml-modules/lua-ml/default.nix
+diff --git a/pkgs/development/ocaml-modules/lutils/default.nix b/pkgs/development/ocaml-modules/lutils/default.nix
+diff --git a/pkgs/development/ocaml-modules/luv/default.nix b/pkgs/development/ocaml-modules/luv/default.nix
+diff --git a/pkgs/development/ocaml-modules/lwt/default.nix b/pkgs/development/ocaml-modules/lwt/default.nix
+diff --git a/pkgs/development/ocaml-modules/macaddr/cstruct.nix b/pkgs/development/ocaml-modules/macaddr/cstruct.nix
+diff --git a/pkgs/development/ocaml-modules/macaddr/default.nix b/pkgs/development/ocaml-modules/macaddr/default.nix
+diff --git a/pkgs/development/ocaml-modules/macaddr/sexp.nix b/pkgs/development/ocaml-modules/macaddr/sexp.nix
+diff --git a/pkgs/development/ocaml-modules/magic-trace/default.nix b/pkgs/development/ocaml-modules/magic-trace/default.nix
+diff --git a/pkgs/development/ocaml-modules/mariadb/default.nix b/pkgs/development/ocaml-modules/mariadb/default.nix
+diff --git a/pkgs/development/ocaml-modules/mdx/default.nix b/pkgs/development/ocaml-modules/mdx/default.nix
+diff --git a/pkgs/development/ocaml-modules/mec/default.nix b/pkgs/development/ocaml-modules/mec/default.nix
+diff --git a/pkgs/development/ocaml-modules/memtrace/default.nix b/pkgs/development/ocaml-modules/memtrace/default.nix
+diff --git a/pkgs/development/ocaml-modules/menhir/default.nix b/pkgs/development/ocaml-modules/menhir/default.nix
+diff --git a/pkgs/development/ocaml-modules/menhir/sdk.nix b/pkgs/development/ocaml-modules/menhir/sdk.nix
+diff --git a/pkgs/development/ocaml-modules/metrics/influx.nix b/pkgs/development/ocaml-modules/metrics/influx.nix
+diff --git a/pkgs/development/ocaml-modules/metrics/rusage.nix b/pkgs/development/ocaml-modules/metrics/rusage.nix
+diff --git a/pkgs/development/ocaml-modules/mew/default.nix b/pkgs/development/ocaml-modules/mew/default.nix
+diff --git a/pkgs/development/ocaml-modules/mew_vi/default.nix b/pkgs/development/ocaml-modules/mew_vi/default.nix
+diff --git a/pkgs/development/ocaml-modules/mimic/default.nix b/pkgs/development/ocaml-modules/mimic/default.nix
+diff --git a/pkgs/development/ocaml-modules/minisat/default.nix b/pkgs/development/ocaml-modules/minisat/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-block-unix/default.nix b/pkgs/development/ocaml-modules/mirage-block-unix/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-block/default.nix b/pkgs/development/ocaml-modules/mirage-block/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-bootvar-unix/default.nix b/pkgs/development/ocaml-modules/mirage-bootvar-unix/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-channel/default.nix b/pkgs/development/ocaml-modules/mirage-channel/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-console/default.nix b/pkgs/development/ocaml-modules/mirage-console/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/default.nix b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/pk.nix b/pkgs/development/ocaml-modules/mirage-crypto/pk.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/rng-async.nix b/pkgs/development/ocaml-modules/mirage-crypto/rng-async.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/rng-lwt.nix b/pkgs/development/ocaml-modules/mirage-crypto/rng-lwt.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/rng-mirage.nix b/pkgs/development/ocaml-modules/mirage-crypto/rng-mirage.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-crypto/rng.nix b/pkgs/development/ocaml-modules/mirage-crypto/rng.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-flow/unix.nix b/pkgs/development/ocaml-modules/mirage-flow/unix.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-fs/default.nix b/pkgs/development/ocaml-modules/mirage-fs/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-kv/default.nix b/pkgs/development/ocaml-modules/mirage-kv/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-logs/default.nix b/pkgs/development/ocaml-modules/mirage-logs/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-nat/default.nix b/pkgs/development/ocaml-modules/mirage-nat/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-net/default.nix b/pkgs/development/ocaml-modules/mirage-net/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-profile/default.nix b/pkgs/development/ocaml-modules/mirage-profile/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-random-test/default.nix b/pkgs/development/ocaml-modules/mirage-random-test/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-vnetif/default.nix b/pkgs/development/ocaml-modules/mirage-vnetif/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage/default.nix b/pkgs/development/ocaml-modules/mirage/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage/runtime.nix b/pkgs/development/ocaml-modules/mirage/runtime.nix
+diff --git a/pkgs/development/ocaml-modules/mm/default.nix b/pkgs/development/ocaml-modules/mm/default.nix
+diff --git a/pkgs/development/ocaml-modules/morbig/default.nix b/pkgs/development/ocaml-modules/morbig/default.nix
+diff --git a/pkgs/development/ocaml-modules/mtime/1_x.nix b/pkgs/development/ocaml-modules/mtime/1_x.nix
+diff --git a/pkgs/development/ocaml-modules/mtime/default.nix b/pkgs/development/ocaml-modules/mtime/default.nix
+diff --git a/pkgs/development/ocaml-modules/multipart-form-data/default.nix b/pkgs/development/ocaml-modules/multipart-form-data/default.nix
+diff --git a/pkgs/development/ocaml-modules/mysql/default.nix b/pkgs/development/ocaml-modules/mysql/default.nix
+diff --git a/pkgs/development/ocaml-modules/nonstd/default.nix b/pkgs/development/ocaml-modules/nonstd/default.nix
+diff --git a/pkgs/development/ocaml-modules/note/default.nix b/pkgs/development/ocaml-modules/note/default.nix
+diff --git a/pkgs/development/ocaml-modules/notty/default.nix b/pkgs/development/ocaml-modules/notty/default.nix
+diff --git a/pkgs/development/ocaml-modules/npy/default.nix b/pkgs/development/ocaml-modules/npy/default.nix
+diff --git a/pkgs/development/ocaml-modules/num/default.nix b/pkgs/development/ocaml-modules/num/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-cairo/default.nix b/pkgs/development/ocaml-modules/ocaml-cairo/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-freestanding/default.nix b/pkgs/development/ocaml-modules/ocaml-freestanding/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-gettext/stub.nix b/pkgs/development/ocaml-modules/ocaml-gettext/stub.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-libvirt/default.nix b/pkgs/development/ocaml-modules/ocaml-libvirt/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/default.nix b/pkgs/development/ocaml-modules/ocaml-lsp/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix b/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix b/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/1.8.x.nix b/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/1.8.x.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/2.x.nix b/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/2.x.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-monadic/default.nix b/pkgs/development/ocaml-modules/ocaml-monadic/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-protoc/default.nix b/pkgs/development/ocaml-modules/ocaml-protoc/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-r/default.nix b/pkgs/development/ocaml-modules/ocaml-r/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-sat-solvers/default.nix b/pkgs/development/ocaml-modules/ocaml-sat-solvers/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-vdom/default.nix b/pkgs/development/ocaml-modules/ocaml-vdom/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocamlformat/generic.nix b/pkgs/development/ocaml-modules/ocamlformat/generic.nix
+diff --git a/pkgs/development/ocaml-modules/ocamlformat/ocamlformat-rpc-lib.nix b/pkgs/development/ocaml-modules/ocamlformat/ocamlformat-rpc-lib.nix
+diff --git a/pkgs/development/ocaml-modules/ocamlformat/ocamlformat.nix b/pkgs/development/ocaml-modules/ocamlformat/ocamlformat.nix
+diff --git a/pkgs/development/ocaml-modules/ocamlgraph/default.nix b/pkgs/development/ocaml-modules/ocamlgraph/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocamlmake/default.nix b/pkgs/development/ocaml-modules/ocamlmake/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocamlnat/default.nix b/pkgs/development/ocaml-modules/ocamlnat/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocamlnet/default.nix b/pkgs/development/ocaml-modules/ocamlnet/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocp-ocamlres/default.nix b/pkgs/development/ocaml-modules/ocp-ocamlres/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocsigen-server/default.nix b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocsigen-start/default.nix b/pkgs/development/ocaml-modules/ocsigen-start/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix b/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocsipersist/default.nix b/pkgs/development/ocaml-modules/ocsipersist/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocsipersist/lib.nix b/pkgs/development/ocaml-modules/ocsipersist/lib.nix
+diff --git a/pkgs/development/ocaml-modules/ocsipersist/pgsql.nix b/pkgs/development/ocaml-modules/ocsipersist/pgsql.nix
+diff --git a/pkgs/development/ocaml-modules/ocsipersist/sqlite.nix b/pkgs/development/ocaml-modules/ocsipersist/sqlite.nix
+diff --git a/pkgs/development/ocaml-modules/ocurl/default.nix b/pkgs/development/ocaml-modules/ocurl/default.nix
+diff --git a/pkgs/development/ocaml-modules/odate/default.nix b/pkgs/development/ocaml-modules/odate/default.nix
+diff --git a/pkgs/development/ocaml-modules/odoc-parser/default.nix b/pkgs/development/ocaml-modules/odoc-parser/default.nix
+diff --git a/pkgs/development/ocaml-modules/odoc/default.nix b/pkgs/development/ocaml-modules/odoc/default.nix
+diff --git a/pkgs/development/ocaml-modules/opam-core/default.nix b/pkgs/development/ocaml-modules/opam-core/default.nix
+diff --git a/pkgs/development/ocaml-modules/oseq/default.nix b/pkgs/development/ocaml-modules/oseq/default.nix
+diff --git a/pkgs/development/ocaml-modules/otr/default.nix b/pkgs/development/ocaml-modules/otr/default.nix
+diff --git a/pkgs/development/ocaml-modules/parse-argv/default.nix b/pkgs/development/ocaml-modules/parse-argv/default.nix
+diff --git a/pkgs/development/ocaml-modules/pcap-format/default.nix b/pkgs/development/ocaml-modules/pcap-format/default.nix
+diff --git a/pkgs/development/ocaml-modules/pgocaml/default.nix b/pkgs/development/ocaml-modules/pgocaml/default.nix
+diff --git a/pkgs/development/ocaml-modules/pgsolver/default.nix b/pkgs/development/ocaml-modules/pgsolver/default.nix
+diff --git a/pkgs/development/ocaml-modules/phylogenetics/default.nix b/pkgs/development/ocaml-modules/phylogenetics/default.nix
+diff --git a/pkgs/development/ocaml-modules/piaf/default.nix b/pkgs/development/ocaml-modules/piaf/default.nix
+diff --git a/pkgs/development/ocaml-modules/piqi/default.nix b/pkgs/development/ocaml-modules/piqi/default.nix
+diff --git a/pkgs/development/ocaml-modules/posix/base.nix b/pkgs/development/ocaml-modules/posix/base.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_bap/default.nix b/pkgs/development/ocaml-modules/ppx_bap/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_deriving/default.nix b/pkgs/development/ocaml-modules/ppx_deriving/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_deriving_protobuf/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_protobuf/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_deriving_yaml/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_yaml/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_import/default.nix b/pkgs/development/ocaml-modules/ppx_import/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_monad/default.nix b/pkgs/development/ocaml-modules/ppx_monad/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_show/default.nix b/pkgs/development/ocaml-modules/ppx_show/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_tools/default.nix b/pkgs/development/ocaml-modules/ppx_tools/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_yojson_conv/default.nix b/pkgs/development/ocaml-modules/ppx_yojson_conv/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppxlib/default.nix b/pkgs/development/ocaml-modules/ppxlib/default.nix
+diff --git a/pkgs/development/ocaml-modules/progress/default.nix b/pkgs/development/ocaml-modules/progress/default.nix
+diff --git a/pkgs/development/ocaml-modules/ptime/default.nix b/pkgs/development/ocaml-modules/ptime/default.nix
+diff --git a/pkgs/development/ocaml-modules/ptmap/default.nix b/pkgs/development/ocaml-modules/ptmap/default.nix
+diff --git a/pkgs/development/ocaml-modules/ptset/default.nix b/pkgs/development/ocaml-modules/ptset/default.nix
+diff --git a/pkgs/development/ocaml-modules/qcheck/multicoretests-util.nix b/pkgs/development/ocaml-modules/qcheck/multicoretests-util.nix
+diff --git a/pkgs/development/ocaml-modules/qcheck/ppx_deriving_qcheck.nix b/pkgs/development/ocaml-modules/qcheck/ppx_deriving_qcheck.nix
+diff --git a/pkgs/development/ocaml-modules/rdbg/default.nix b/pkgs/development/ocaml-modules/rdbg/default.nix
+diff --git a/pkgs/development/ocaml-modules/re/default.nix b/pkgs/development/ocaml-modules/re/default.nix
+diff --git a/pkgs/development/ocaml-modules/readline/default.nix b/pkgs/development/ocaml-modules/readline/default.nix
+diff --git a/pkgs/development/ocaml-modules/reason-native/default.nix b/pkgs/development/ocaml-modules/reason-native/default.nix
+diff --git a/pkgs/development/ocaml-modules/rock/default.nix b/pkgs/development/ocaml-modules/rock/default.nix
+diff --git a/pkgs/development/ocaml-modules/rope/default.nix b/pkgs/development/ocaml-modules/rope/default.nix
+diff --git a/pkgs/development/ocaml-modules/rpclib/default.nix b/pkgs/development/ocaml-modules/rpclib/default.nix
+diff --git a/pkgs/development/ocaml-modules/rresult/default.nix b/pkgs/development/ocaml-modules/rresult/default.nix
+diff --git a/pkgs/development/ocaml-modules/saturn/default.nix b/pkgs/development/ocaml-modules/saturn/default.nix
+diff --git a/pkgs/development/ocaml-modules/saturn/lockfree.nix b/pkgs/development/ocaml-modules/saturn/lockfree.nix
+diff --git a/pkgs/development/ocaml-modules/sawja/default.nix b/pkgs/development/ocaml-modules/sawja/default.nix
+diff --git a/pkgs/development/ocaml-modules/sedlex/default.nix b/pkgs/development/ocaml-modules/sedlex/default.nix
+diff --git a/pkgs/development/ocaml-modules/slug/default.nix b/pkgs/development/ocaml-modules/slug/default.nix
+diff --git a/pkgs/development/ocaml-modules/sodium/default.nix b/pkgs/development/ocaml-modules/sodium/default.nix
+diff --git a/pkgs/development/ocaml-modules/sosa/default.nix b/pkgs/development/ocaml-modules/sosa/default.nix
+diff --git a/pkgs/development/ocaml-modules/spacetime_lib/default.nix b/pkgs/development/ocaml-modules/spacetime_lib/default.nix
+diff --git a/pkgs/development/ocaml-modules/spelll/default.nix b/pkgs/development/ocaml-modules/spelll/default.nix
+diff --git a/pkgs/development/ocaml-modules/sqlite3/default.nix b/pkgs/development/ocaml-modules/sqlite3/default.nix
+diff --git a/pkgs/development/ocaml-modules/srt/default.nix b/pkgs/development/ocaml-modules/srt/default.nix
+diff --git a/pkgs/development/ocaml-modules/stringext/default.nix b/pkgs/development/ocaml-modules/stringext/default.nix
+diff --git a/pkgs/development/ocaml-modules/syslog-message/default.nix b/pkgs/development/ocaml-modules/syslog-message/default.nix
+diff --git a/pkgs/development/ocaml-modules/tcpip/default.nix b/pkgs/development/ocaml-modules/tcpip/default.nix
+diff --git a/pkgs/development/ocaml-modules/tcslib/default.nix b/pkgs/development/ocaml-modules/tcslib/default.nix
+diff --git a/pkgs/development/ocaml-modules/tdigest/default.nix b/pkgs/development/ocaml-modules/tdigest/default.nix
+diff --git a/pkgs/development/ocaml-modules/terminal/default.nix b/pkgs/development/ocaml-modules/terminal/default.nix
+diff --git a/pkgs/development/ocaml-modules/tezos-base58/default.nix b/pkgs/development/ocaml-modules/tezos-base58/default.nix
+diff --git a/pkgs/development/ocaml-modules/tiny_httpd/default.nix b/pkgs/development/ocaml-modules/tiny_httpd/default.nix
+diff --git a/pkgs/development/ocaml-modules/tls/default.nix b/pkgs/development/ocaml-modules/tls/default.nix
+diff --git a/pkgs/development/ocaml-modules/tls/mirage.nix b/pkgs/development/ocaml-modules/tls/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/toml/default.nix b/pkgs/development/ocaml-modules/toml/default.nix
+diff --git a/pkgs/development/ocaml-modules/topkg/default.nix b/pkgs/development/ocaml-modules/topkg/default.nix
+diff --git a/pkgs/development/ocaml-modules/tsdl/default.nix b/pkgs/development/ocaml-modules/tsdl/default.nix
+diff --git a/pkgs/development/ocaml-modules/tuntap/default.nix b/pkgs/development/ocaml-modules/tuntap/default.nix
+diff --git a/pkgs/development/ocaml-modules/twt/default.nix b/pkgs/development/ocaml-modules/twt/default.nix
+diff --git a/pkgs/development/ocaml-modules/tyxml/default.nix b/pkgs/development/ocaml-modules/tyxml/default.nix
+diff --git a/pkgs/development/ocaml-modules/uri/default.nix b/pkgs/development/ocaml-modules/uri/default.nix
+diff --git a/pkgs/development/ocaml-modules/uri/sexp.nix b/pkgs/development/ocaml-modules/uri/sexp.nix
+diff --git a/pkgs/development/ocaml-modules/uucp/default.nix b/pkgs/development/ocaml-modules/uucp/default.nix
+diff --git a/pkgs/development/ocaml-modules/uuidm/default.nix b/pkgs/development/ocaml-modules/uuidm/default.nix
+diff --git a/pkgs/development/ocaml-modules/uunf/default.nix b/pkgs/development/ocaml-modules/uunf/default.nix
+diff --git a/pkgs/development/ocaml-modules/uuseg/default.nix b/pkgs/development/ocaml-modules/uuseg/default.nix
+diff --git a/pkgs/development/ocaml-modules/uutf/default.nix b/pkgs/development/ocaml-modules/uutf/default.nix
+diff --git a/pkgs/development/ocaml-modules/vchan/default.nix b/pkgs/development/ocaml-modules/vchan/default.nix
+diff --git a/pkgs/development/ocaml-modules/vg/default.nix b/pkgs/development/ocaml-modules/vg/default.nix
+diff --git a/pkgs/development/ocaml-modules/vlq/default.nix b/pkgs/development/ocaml-modules/vlq/default.nix
+diff --git a/pkgs/development/ocaml-modules/wasm/default.nix b/pkgs/development/ocaml-modules/wasm/default.nix
+diff --git a/pkgs/development/ocaml-modules/webbrowser/default.nix b/pkgs/development/ocaml-modules/webbrowser/default.nix
+diff --git a/pkgs/development/ocaml-modules/webmachine/default.nix b/pkgs/development/ocaml-modules/webmachine/default.nix
+diff --git a/pkgs/development/ocaml-modules/x509/default.nix b/pkgs/development/ocaml-modules/x509/default.nix
+diff --git a/pkgs/development/ocaml-modules/xenstore/default.nix b/pkgs/development/ocaml-modules/xenstore/default.nix
+diff --git a/pkgs/development/ocaml-modules/xmlm/default.nix b/pkgs/development/ocaml-modules/xmlm/default.nix
+diff --git a/pkgs/development/ocaml-modules/yaml/default.nix b/pkgs/development/ocaml-modules/yaml/default.nix
+diff --git a/pkgs/development/ocaml-modules/yaml/yaml-sexp.nix b/pkgs/development/ocaml-modules/yaml/yaml-sexp.nix
+diff --git a/pkgs/development/ocaml-modules/yuujinchou/default.nix b/pkgs/development/ocaml-modules/yuujinchou/default.nix
+diff --git a/pkgs/development/ocaml-modules/z3/default.nix b/pkgs/development/ocaml-modules/z3/default.nix
+diff --git a/pkgs/development/ocaml-modules/zarith/default.nix b/pkgs/development/ocaml-modules/zarith/default.nix
+diff --git a/pkgs/development/ocaml-modules/zed/default.nix b/pkgs/development/ocaml-modules/zed/default.nix
+diff --git a/pkgs/development/ocaml-modules/zipc/default.nix b/pkgs/development/ocaml-modules/zipc/default.nix
+diff --git a/pkgs/development/ocaml-modules/zmq/default.nix b/pkgs/development/ocaml-modules/zmq/default.nix
+diff --git a/pkgs/development/perl-modules/Bio-BigFile/default.nix b/pkgs/development/perl-modules/Bio-BigFile/default.nix
+diff --git a/pkgs/development/perl-modules/MNI/default.nix b/pkgs/development/perl-modules/MNI/default.nix
+diff --git a/pkgs/development/perl-modules/Percona-Toolkit/default.nix b/pkgs/development/perl-modules/Percona-Toolkit/default.nix
+diff --git a/pkgs/development/perl-modules/Po4a/default.nix b/pkgs/development/perl-modules/Po4a/default.nix
+diff --git a/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix b/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix
+diff --git a/pkgs/development/perl-modules/generic/default.nix b/pkgs/development/perl-modules/generic/default.nix
+diff --git a/pkgs/development/perl-modules/maatkit/default.nix b/pkgs/development/perl-modules/maatkit/default.nix
+diff --git a/pkgs/development/python2-modules/bootstrapped-pip/default.nix b/pkgs/development/python2-modules/bootstrapped-pip/default.nix
+diff --git a/pkgs/development/python2-modules/cffi/default.nix b/pkgs/development/python2-modules/cffi/default.nix
+diff --git a/pkgs/development/python2-modules/futures/default.nix b/pkgs/development/python2-modules/futures/default.nix
+diff --git a/pkgs/development/python2-modules/hypothesis/default.nix b/pkgs/development/python2-modules/hypothesis/default.nix
+diff --git a/pkgs/development/python2-modules/jinja2/default.nix b/pkgs/development/python2-modules/jinja2/default.nix
+diff --git a/pkgs/development/python2-modules/markupsafe/default.nix b/pkgs/development/python2-modules/markupsafe/default.nix
+diff --git a/pkgs/development/python2-modules/pygtk/default.nix b/pkgs/development/python2-modules/pygtk/default.nix
+diff --git a/pkgs/development/python2-modules/pyparsing/default.nix b/pkgs/development/python2-modules/pyparsing/default.nix
+diff --git a/pkgs/development/python2-modules/pytest-xdist/default.nix b/pkgs/development/python2-modules/pytest-xdist/default.nix
+diff --git a/pkgs/development/python2-modules/pytest/default.nix b/pkgs/development/python2-modules/pytest/default.nix
+diff --git a/pkgs/development/python2-modules/setuptools/default.nix b/pkgs/development/python2-modules/setuptools/default.nix
+diff --git a/pkgs/development/python2-modules/typing/default.nix b/pkgs/development/python2-modules/typing/default.nix
+diff --git a/pkgs/development/python2-modules/wcwidth/default.nix b/pkgs/development/python2-modules/wcwidth/default.nix
+diff --git a/pkgs/development/ruby-modules/bundled-common/default.nix b/pkgs/development/ruby-modules/bundled-common/default.nix
+diff --git a/pkgs/development/ruby-modules/bundled-common/functions.nix b/pkgs/development/ruby-modules/bundled-common/functions.nix
+diff --git a/pkgs/development/ruby-modules/bundled-common/test.nix b/pkgs/development/ruby-modules/bundled-common/test.nix
+diff --git a/pkgs/development/ruby-modules/bundler-app/default.nix b/pkgs/development/ruby-modules/bundler-app/default.nix
+diff --git a/pkgs/development/ruby-modules/bundler-env/default.nix b/pkgs/development/ruby-modules/bundler-env/default.nix
+diff --git a/pkgs/development/ruby-modules/bundler-env/test.nix b/pkgs/development/ruby-modules/bundler-env/test.nix
+diff --git a/pkgs/development/ruby-modules/bundler-env/test/gemset.nix b/pkgs/development/ruby-modules/bundler-env/test/gemset.nix
+diff --git a/pkgs/development/ruby-modules/bundler-update-script/default.nix b/pkgs/development/ruby-modules/bundler-update-script/default.nix
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
+diff --git a/pkgs/development/ruby-modules/rbenv/default.nix b/pkgs/development/ruby-modules/rbenv/default.nix
+diff --git a/pkgs/development/ruby-modules/testing/assertions.nix b/pkgs/development/ruby-modules/testing/assertions.nix
+diff --git a/pkgs/development/ruby-modules/testing/driver.nix b/pkgs/development/ruby-modules/testing/driver.nix
+diff --git a/pkgs/development/ruby-modules/testing/stubs.nix b/pkgs/development/ruby-modules/testing/stubs.nix
+diff --git a/pkgs/development/ruby-modules/testing/tap-support.nix b/pkgs/development/ruby-modules/testing/tap-support.nix
+diff --git a/pkgs/development/ruby-modules/testing/testing.nix b/pkgs/development/ruby-modules/testing/testing.nix
+diff --git a/pkgs/development/ruby-modules/with-packages/default.nix b/pkgs/development/ruby-modules/with-packages/default.nix
+diff --git a/pkgs/development/ruby-modules/with-packages/require_exceptions.nix b/pkgs/development/ruby-modules/with-packages/require_exceptions.nix
+diff --git a/pkgs/development/ruby-modules/with-packages/test.nix b/pkgs/development/ruby-modules/with-packages/test.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/2920ae5b5baf5f9bcaa0184b01bc6d839d143032.patch
