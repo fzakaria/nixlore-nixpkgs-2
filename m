@@ -1,29 +1,46 @@
-From: "telotortium" <telotortium@users.noreply.github.com>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/anki-sync-server: init
-Date: Wed, 27 Sep 2023 23:18:09 +0000
-Message-ID: <257692.rc1339326168@nixpkgs.nixlore.dev>
-In-Reply-To: <257692.rc1339263401@nixpkgs.nixlore.dev>
-References: <257692@nixpkgs.nixlore.dev> <257692.rc1339263401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/tachidesk-server: init at 0.7.0
+Date: Wed, 27 Sep 2023 23:21:27 +0000
+Message-ID: <257733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257692#discussion_r1339326168
-X-GitHub-Login: telotortium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257733
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/anki-sync-server.md b/nixos/modules/services/misc/anki-sync-server.md
-> @@ -0,0 +1,68 @@
-> [...]
-> +## Alternatives {#module-services-anki-sync-server-alternatives}
-> +
-> +The [`ankisyncd` NixOS
-> +module](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/misc/ankisyncd.nix)
-> +provides similar functionality, but using a third-party implementation,
-> +[`anki-sync-server-rs`](https://github.com/ankicommunity/anki-sync-server-rs/).
-> +According to that project's README, it is "no longer maintained", and not
-> +recommended for Anki 2.1.64+.
+## Description of changes
 
-Ah, I got that impression based on the anki-sync-server-rs README: https://github.com/ankicommunity/anki-sync-server-rs/blob/5280f9f2034b29d77388df497ebcdb7d13cb5c94/README.md
+https://github.com/Suwayomi/Tachidesk-Server
 
-My original motivation is that I couldn't get ankisyncd to work on my machine for some reason.
+A free and open source manga reader server that runs extensions built for [Tachiyomi](https://tachiyomi.org/).
+
+Tested the program with different configurations on an headless server.
+
+Added a nixos module and a package called in the module.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257733
+base-commit: 910e4dbc9a9077cf83a0559f69b5194229b87148
