@@ -1,12 +1,12 @@
 From: "SamirTalwar" <SamirTalwar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] unixODBCDrivers.msodbcsql18: init at 18.1.1.1
-Date: Wed, 27 Sep 2023 20:33:18 +0000
-Message-ID: <197607.rc1339181039@nixpkgs.nixlore.dev>
-In-Reply-To: <197607.rc1338765060@nixpkgs.nixlore.dev>
-References: <197607@nixpkgs.nixlore.dev> <197607.rc1338765060@nixpkgs.nixlore.dev>
+Date: Wed, 27 Sep 2023 20:36:59 +0000
+Message-ID: <197607.rc1339185089@nixpkgs.nixlore.dev>
+In-Reply-To: <197607.rc1338791102@nixpkgs.nixlore.dev>
+References: <197607@nixpkgs.nixlore.dev> <197607.rc1338791102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197607#discussion_r1339181039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197607#discussion_r1339185089
 X-GitHub-Login: SamirTalwar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,11 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/unixODBCDrivers/default.nix b/pkgs/development/libraries/unixODBCDrivers/default.nix
 > @@ -181,6 +181,104 @@
-> [...]
-> +
-> +      postFixup = lib.strings.optionalString stdenv.targetPlatform.isLinux ''
-> +        patchelf --set-rpath ${lib.makeLibraryPath [ unixODBC openssl libkrb5 libuuid stdenv.cc.cc ]} \
-> +          $out/lib/libmsodbcsql-${versionMajor}.${versionMinor}.so.${versionAdditional}
-> +      '';
-> +
-> +      passthru = {
-> +        fancyName = "ODBC Driver ${versionMajor} for SQL Server";
+>      };
+>    };
+>  
+> +  msodbcsql18 = stdenv.mkDerivation rec {
 
-It's useful when building upon it to generate the `odbcinst.ini` file. [Here's an example.](https://github.com/hasura/graphql-engine/blob/47baf4addc33f5f88ecc2309691418a6753a2b11/nix/shell.nix#L20-L32)
+I've done this but note that `nix-update` is unlikely to work here. The URLs for macOS include a content hash and will therefore change completely.
+
+`msodbcsql17` should probably change too, but as I don't use it, I don't really want to touch it.
