@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clisp: 2.49 -> 2.50pre2023-01-12; 2.50pre20171114 -> remove
-Date: Tue, 26 Sep 2023 15:35:12 +0000
-Message-ID: <236927.c1735792030@nixpkgs.nixlore.dev>
-In-Reply-To: <236927@nixpkgs.nixlore.dev>
-References: <236927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koodousfinder: init at 0.1.0
+Date: Wed, 27 Sep 2023 12:18:23 +0000
+Message-ID: <236929.c1737279476@nixpkgs.nixlore.dev>
+In-Reply-To: <236929@nixpkgs.nixlore.dev>
+References: <236929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236927#issuecomment-1735792030
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236929#issuecomment-1737279476
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For upstreams who do more releases, I would actually expect the branch to be renamed to 3.0 or 2.49.1 like nothing has happened, but yeah probably `clisp` will do the simplest thing available with releases (if at all)
+This will need `stix2` and some of its friends.
+
+- #257664
