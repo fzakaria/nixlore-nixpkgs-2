@@ -1,40 +1,85 @@
-From: "arkivm" <arkivm@users.noreply.github.com>
+From: "Vikram Narayanan" <vikram186@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] selenium: 4.12.0 -> 4.14.0
-Date: Wed, 27 Sep 2023 22:02:16 +0000
-Message-ID: <257728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.selenium: 4.12.0 -> 4.14.0
+Date: Wed, 27 Sep 2023 22:02:17 +0000
+Message-ID: <257728.patch.b222b771cdf6@nixpkgs.nixlore.dev>
+In-Reply-To: <257728@nixpkgs.nixlore.dev>
+References: <257728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257728/commits/b222b771cdf67cbcd0bfa62f742bbbc1a3342168
 X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #181035, #230232
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Change log: https://github.com/SeleniumHQ/selenium/blob/e5a96349cea553359d2ad38d0e85c2b1f9928265/py/CHANGES#L1-L26
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257728
-base-commit: 0d2063b693f93b2be0d8f8f33f0bf277b365035f
+ .../python-modules/selenium/default.nix       | 30 ++++++++++++++-----
+ 1 file changed, 23 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/selenium/default.nix b/pkgs/development/python-modules/selenium/default.nix
+index fdb052a47499..086c53108976 100644
+--- a/pkgs/development/python-modules/selenium/default.nix
++++ b/pkgs/development/python-modules/selenium/default.nix
+@@ -8,12 +8,15 @@
+ , trio
+ , trio-websocket
+ , urllib3
++, pytest-trio
+ , nixosTests
++, stdenv
++, python
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "selenium";
+-  version = "4.12.0";
++  version = "4.14.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -23,18 +26,30 @@ buildPythonPackage rec {
+     repo = "selenium";
+     # check if there is a newer tag with or without -python suffix
+     rev = "refs/tags/selenium-${version}";
+-    hash = "sha256-A2lI40bPSIri/0yp6C3aJZBX5p6ON1fWGfJTcul9/2o=";
++    hash = "sha256-cTMCKfFLUlJDbTUQA3Z/pKCE1RQQRMb4K8hKKn9HqvU=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace py/selenium/webdriver/firefox/service.py \
+-      --replace 'DEFAULT_EXECUTABLE_PATH = "geckodriver"' 'DEFAULT_EXECUTABLE_PATH = "${geckodriver}/bin/geckodriver"'
+-  '';
+-
+   preConfigure = ''
+     cd py
+   '';
+ 
++  postInstall = ''
++    DST_PREFIX=$out/lib/${python.libPrefix}/site-packages/selenium/webdriver/
++    DST_REMOTE=$DST_PREFIX/remote/
++    DST_FF=$DST_PREFIX/firefox
++    cp ../rb/lib/selenium/webdriver/atoms/getAttribute.js $DST_REMOTE
++    cp ../rb/lib/selenium/webdriver/atoms/isDisplayed.js $DST_REMOTE
++    cp ../rb/lib/selenium/webdriver/atoms/findElements.js $DST_REMOTE
++    cp ../javascript/cdp-support/mutation-listener.js $DST_REMOTE
++    cp ../third_party/js/selenium/webdriver.json $DST_FF/webdriver_prefs.json
++  '' + lib.optionalString stdenv.isDarwin ''
++    mkdir -p $DST_PREFIX/common/macos
++    cp ../common/manager/macos/selenium-manager $DST_PREFIX/common/macos
++  '' + lib.optionalString stdenv.isLinux ''
++    mkdir -p $DST_PREFIX/common/linux/
++    cp ../common/manager/linux/selenium-manager $DST_PREFIX/common/linux/
++  '';
++
+   propagatedBuildInputs = [
+     certifi
+     trio
+@@ -44,6 +59,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
++    pytest-trio
+   ];
+ 
+   passthru.tests = {
