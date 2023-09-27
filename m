@@ -1,41 +1,66 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.orjson: 3.9.4 -> 3.9.7
-Date: Wed, 27 Sep 2023 17:20:12 +0000
-Message-ID: <257684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.orjson: 3.9.4 -> 3.9.7
+Date: Wed, 27 Sep 2023 17:20:13 +0000
+Message-ID: <257684.patch.c8645af398f3@nixpkgs.nixlore.dev>
+In-Reply-To: <257684@nixpkgs.nixlore.dev>
+References: <257684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257684/commits/c8645af398f3416ee59be6992aaff86a41cb7243
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/ijl/orjson/compare/refs/tags/3.9.4...3.9.7
 
 Changelog: https://github.com/ijl/orjson/blob/3.9.7/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257684
-base-commit: f7e03f48514acdcb5491c87afbcaefebc86b6c70
+ pkgs/development/python-modules/orjson/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/orjson/default.nix b/pkgs/development/python-modules/orjson/default.nix
+index 934b65298f4e..6d17d5c7dde4 100644
+--- a/pkgs/development/python-modules/orjson/default.nix
++++ b/pkgs/development/python-modules/orjson/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , stdenv
++, nix-update-script
+ , pythonOlder
+ , rustPlatform
+ , fetchFromGitHub
+@@ -16,7 +17,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "orjson";
+-  version = "3.9.4";
++  version = "3.9.7";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -25,13 +26,13 @@ buildPythonPackage rec {
+     owner = "ijl";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-WS4qynQmJIVdDf0sYK/HFVQ+F5nfoJwx/zzmaL6YTRc=";
++    hash = "sha256-VkCwvksUtgvFLSMy2fHLxrpZjcWYhincSM4fX/Gwl0I=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-hGUXPTiKvKygxQzxXAO/+bD34eLnpkhQ7r/g27E+d4I=";
++    hash = "sha256-IwWbd7LE/t1UEo/bdC0bXl2K8hYyvDPbyHLBIurfb/8=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -58,6 +59,8 @@ buildPythonPackage rec {
+     "orjson"
+   ];
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "Fast, correct Python JSON library supporting dataclasses, datetimes, and numpy";
+     homepage = "https://github.com/ijl/orjson";
