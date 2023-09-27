@@ -1,40 +1,149 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mastodon: reduce the amount of files information is spread across
-Date: Wed, 27 Sep 2023 23:00:20 +0000
-Message-ID: <257731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mastodon: reduce the amount of files information is spread across
+Date: Wed, 27 Sep 2023 23:00:21 +0000
+Message-ID: <257731.patch.591d32cdb14b@nixpkgs.nixlore.dev>
+In-Reply-To: <257731@nixpkgs.nixlore.dev>
+References: <257731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257731/commits/591d32cdb14b34e4a4bf5b5bbff3ddc96aadbfb0
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-On my local checkout I was still on mastodon 4.1.9 and I updated the package to 4.2.0 with this.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257731
-base-commit: e32a6abbe327a3dbf6b09d85fdff73c34efad0ee
+ pkgs/servers/mastodon/default.nix   | 18 ++++++++----------
+ pkgs/servers/mastodon/source.nix    |  7 ++++---
+ pkgs/servers/mastodon/update.sh     | 16 +++++++---------
+ pkgs/servers/mastodon/version.nix   |  1 -
+ pkgs/servers/mastodon/yarn-hash.nix |  1 -
+ 5 files changed, 19 insertions(+), 24 deletions(-)
+ delete mode 100644 pkgs/servers/mastodon/version.nix
+ delete mode 100644 pkgs/servers/mastodon/yarn-hash.nix
+
+diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
+index d75e148bf1e3..31a092359cfc 100644
+--- a/pkgs/servers/mastodon/default.nix
++++ b/pkgs/servers/mastodon/default.nix
+@@ -1,29 +1,27 @@
+-{ lib, stdenv, nodejs-slim, mkYarnPackage, fetchFromGitHub, bundlerEnv, nixosTests
++{ lib, stdenv, nodejs-slim, bundlerEnv, nixosTests
+ , yarn, callPackage, imagemagick, ffmpeg, file, ruby_3_0, writeShellScript
+ , fetchYarnDeps, fixup_yarn_lock
+ , brotli
+ 
+   # Allow building a fork or custom version of Mastodon:
+ , pname ? "mastodon"
+-, version ? import ./version.nix
+-, srcOverride ? null
+-, dependenciesDir ? ./.  # Expected to contain gemset.nix
+-, yarnHash ? import ./yarn-hash.nix
++, version ? srcOverride.version
++  # src is a package
++, srcOverride ? callPackage ./source.nix {}
++, gemset ? ./. + "/gemset.nix"
++, yarnHash ? srcOverride.yarnHash
+ }:
+ 
+ stdenv.mkDerivation rec {
+   inherit pname version;
+ 
+-  # Using overrideAttrs on src does not build the gems and modules with the overridden src.
+-  # Putting the callPackage up in the arguments list also does not work.
+-  src = if srcOverride != null then srcOverride else callPackage ./source.nix {};
++  src = srcOverride;
+ 
+   mastodonGems = bundlerEnv {
+     name = "${pname}-gems-${version}";
+-    inherit version;
++    inherit version gemset;
+     ruby = ruby_3_0;
+     gemdir = src;
+-    gemset = dependenciesDir + "/gemset.nix";
+     # This fix (copied from https://github.com/NixOS/nixpkgs/pull/76765) replaces the gem
+     # symlinks with directories, resolving this error when running rake:
+     #   /nix/store/451rhxkggw53h7253izpbq55nrhs7iv0-mastodon-gems-3.0.1/lib/ruby/gems/2.6.0/gems/bundler-1.17.3/lib/bundler/settings.rb:6:in `<module:Bundler>': uninitialized constant Bundler::Settings (NameError)
+diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
+index db090f192740..5ab107958827 100644
+--- a/pkgs/servers/mastodon/source.nix
++++ b/pkgs/servers/mastodon/source.nix
+@@ -1,12 +1,13 @@
+ # This file was generated by pkgs.mastodon.updateScript.
+-{ fetchFromGitHub, applyPatches }: let
++{ fetchFromGitHub, applyPatches }:
++applyPatches {
++  version = "4.1.9";
+   src = fetchFromGitHub {
+     owner = "mastodon";
+     repo = "mastodon";
+     rev = "v4.1.9";
+     hash = "sha256-xpE/mg2AeioW6NThUjLS+SBxGavG4w1xtp3BOMADfYo=";
+   };
+-in applyPatches {
+-  inherit src;
+   patches = [];
++  yarnHash = "sha256-e3rl/WuKXaUdeDEYvo1sSubuIwtBjkbguCYdAijwXOA=";
+ }
+diff --git a/pkgs/servers/mastodon/update.sh b/pkgs/servers/mastodon/update.sh
+index 78a67e95cad9..b30aee1ec06c 100755
+--- a/pkgs/servers/mastodon/update.sh
++++ b/pkgs/servers/mastodon/update.sh
+@@ -56,7 +56,7 @@ if [[ -z "$REVISION" ]]; then
+     VERSION="$(echo "$REVISION" | cut -c2-)"
+ fi
+ 
+-rm -f gemset.nix version.nix source.nix
++rm -f gemset.nix source.nix
+ cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
+ 
+ WORK_DIR=$(mktemp -d)
+@@ -77,23 +77,21 @@ trap cleanup EXIT
+ 
+ echo "Fetching source code $REVISION"
+ JSON=$(nix-prefetch-github "$OWNER" "$REPO" --rev "$REVISION" 2> $WORK_DIR/nix-prefetch-git.out)
+-HASH="$(echo "$JSON" | jq -r .hash)"
+-
+-echo "Creating version.nix"
+-echo "\"$VERSION\"" | sed 's/^"v/"/' > version.nix
++HASH=$(echo "$JSON" | jq -r .hash)
+ 
+ cat > source.nix << EOF
+ # This file was generated by pkgs.mastodon.updateScript.
+-{ fetchFromGitHub, applyPatches }: let
++{ fetchFromGitHub, applyPatches }:
++applyPatches {
++  version = "$VERSION";
+   src = fetchFromGitHub {
+     owner = "$OWNER";
+     repo = "$REPO";
+     rev = "$REVISION";
+     hash = "$HASH";
+   };
+-in applyPatches {
+-  inherit src;
+   patches = [$PATCHES];
++  yarnHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+ }
+ EOF
+ SOURCE_DIR="$(nix-build --no-out-link -E '(import <nixpkgs> {}).callPackage ./source.nix {}')"
+@@ -105,4 +103,4 @@ echo "" >> gemset.nix  # Create trailing newline to please EditorConfig checks
+ echo "Creating yarn-hash.nix"
+ YARN_HASH="$(prefetch-yarn-deps "$SOURCE_DIR/yarn.lock")"
+ YARN_HASH="$(nix hash to-sri --type sha256 "$YARN_HASH")"
+-printf '"%s"\n' "$YARN_HASH" > yarn-hash.nix
++sed -i "s/sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=/$YARN_HASH/g" source.nix
+diff --git a/pkgs/servers/mastodon/version.nix b/pkgs/servers/mastodon/version.nix
+deleted file mode 100644
+index 2647b9c70ad8..000000000000
+--- a/pkgs/servers/mastodon/version.nix
++++ /dev/null
+@@ -1 +0,0 @@
+-"4.1.9"
+diff --git a/pkgs/servers/mastodon/yarn-hash.nix b/pkgs/servers/mastodon/yarn-hash.nix
+deleted file mode 100644
+index f0e3e8a27af7..000000000000
+--- a/pkgs/servers/mastodon/yarn-hash.nix
++++ /dev/null
+@@ -1 +0,0 @@
+-"sha256-e3rl/WuKXaUdeDEYvo1sSubuIwtBjkbguCYdAijwXOA="
