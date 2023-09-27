@@ -1,27 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python3Packages.pythonImportsCheckHook: restrict to propagated build inputs
-Date: Wed, 27 Sep 2023 13:39:09 +0000
-Message-ID: <257527.rc1338628893@nixpkgs.nixlore.dev>
-In-Reply-To: <257527.rc1338377857@nixpkgs.nixlore.dev>
-References: <257527@nixpkgs.nixlore.dev> <257527.rc1338377857@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_bolt:_0.9.5_=E2=86=92_0.9.6?=
+Date: Wed, 27 Sep 2023 13:39:37 +0000
+Message-ID: <257528.merged.1695821977@nixpkgs.nixlore.dev>
+In-Reply-To: <257528@nixpkgs.nixlore.dev>
+References: <257528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257527#discussion_r1338628893
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257528
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/python-imports-check-hook.sh b/pkgs/development/interpreters/python/hooks/python-imports-check-hook.sh
-> @@ -1,13 +1,35 @@
-> [...]
-> +                <(echo "$program_PATH"       | sed -e 's/:/\n/g' | sort --unique) | tail -n+4
-> +            diff --unified --color=always \
-> +                <(echo "$PYTHONPATH"         | sed -e 's/:/\n/g' | sort --unique)  \
-> +                <(echo "$program_PYTHONPATH" | sed -e 's/:/\n/g' | sort --unique) | tail -n+4
-> +            true
-> +        )
-> +        (
-> +            buildPythonPath "$out $propagatedBuildInputs $propagatedNativeBuildInputs"
-
-Oh, I should look into that
+Merged into master as 05176e1f7e9f5ce24b565979e410448ac1c10b33.
