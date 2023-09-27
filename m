@@ -1,17 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow: 2.11.1 -> 2.13.0
-Date: Wed, 27 Sep 2023 10:51:30 +0000
-Message-ID: <255998.c1737161416@nixpkgs.nixlore.dev>
-In-Reply-To: <255998@nixpkgs.nixlore.dev>
-References: <255998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] controku: init at 1.1.0
+Date: Wed, 27 Sep 2023 12:48:00 +0000
+Message-ID: <256009.rc1338555367@nixpkgs.nixlore.dev>
+In-Reply-To: <256009.rc1336328616@nixpkgs.nixlore.dev>
+References: <256009@nixpkgs.nixlore.dev> <256009.rc1336328616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255998#issuecomment-1737161416
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256009#discussion_r1338555367
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll try (no CUDA setup here) to investigate this further.
+> diff --git a/pkgs/development/python-modules/ssdpy/default.nix b/pkgs/development/python-modules/ssdpy/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  format = "pyproject";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-SXHGoBD3fxR+zb7JWT8tkYfD+2Nliw9ewI9Me+I4dCU=";
+> +  };
+> +
+> +  nativeBuildInputs = [ setuptools ];
 
-I will be more than happy to help with testing ! I have access to Nvidia GPUs.
+Disabling tests that require networking access is the general procedure around Nixpkgs.
