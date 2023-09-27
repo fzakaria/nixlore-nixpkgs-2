@@ -1,15 +1,20 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] turso-cli: 0.82.0 -> 0.85.3
-Date: Wed, 27 Sep 2023 21:20:58 +0000
-Message-ID: <257627.r1647579585@nixpkgs.nixlore.dev>
-In-Reply-To: <257627@nixpkgs.nixlore.dev>
-References: <257627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] opencv3,opencv4: disable some unnecessary vendoring on Darwin
+Date: Wed, 27 Sep 2023 21:24:22 +0000
+Message-ID: <257726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257627#pullrequestreview-1647579585
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257726
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-23.05`, triggered by a label in #256444.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257726
+base-commit: e3f57c83f549254207f868a9902eae97df3df8c8
