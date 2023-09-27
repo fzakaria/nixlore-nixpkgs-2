@@ -1,40 +1,25 @@
-From: "traxys" <traxys@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] fit-trackee: init at 0.7.15
-Date: Mon, 25 Sep 2023 12:21:50 +0000
-Message-ID: <227869.c1733600851@nixpkgs.nixlore.dev>
+Date: Wed, 27 Sep 2023 13:06:26 +0000
+Message-ID: <227869.c1737364383@nixpkgs.nixlore.dev>
 In-Reply-To: <227869@nixpkgs.nixlore.dev>
 References: <227869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227869#issuecomment-1733600851
-X-GitHub-Login: traxys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227869#issuecomment-1737364383
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 227869` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  22 packages built:
-
-- fit-trackee
-- fit-trackee.dist
-- python310Packages.dramatiq
-- python310Packages.dramatiq.dist
-- python310Packages.flask-dramatiq
-- python310Packages.flask-dramatiq.dist
-- python310Packages.periodiq
-- python310Packages.periodiq.dist
-- python310Packages.staticmap
-- python310Packages.staticmap.dist
-- python310Packages.watchdog-gevent
-- python310Packages.watchdog-gevent.dist
-- python311Packages.dramatiq
-- python311Packages.dramatiq.dist
-- python311Packages.flask-dramatiq
-- python311Packages.flask-dramatiq.dist
-- python311Packages.periodiq
-- python311Packages.periodiq.dist
-- python311Packages.staticmap
-- python311Packages.staticmap.dist
-- python311Packages.watchdog-gevent
-- python311Packages.watchdog-gevent.dist
+For me, `fit-trackee` fails to build (at the end of the tests) with
+```
+================ 1079 passed, 977 warnings in 270.56s (0:04:30) ================
+stopping postgresql
+waiting for server to shut down....2023-09-27 13:04:09.038 UTC [1242] LOG:  received fast shutdown request
+2023-09-27 13:04:09.043 UTC [1242] LOG:  aborting any active transactions
+2023-09-27 13:04:09.044 UTC [1242] LOG:  background worker "logical replication launcher" (PID 1249) exited with exit code 1
+2023-09-27 13:04:09.045 UTC [1244] LOG:  shutting down
+........................................................... failed
+pg_ctl: server does not shut down
+```
