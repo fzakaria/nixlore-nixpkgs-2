@@ -1,15 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: 1.2.11.916.geb595a67 -> 1.2.13.661.ga588f749
-Date: Wed, 27 Sep 2023 13:40:19 +0000
-Message-ID: <256335.merged.1695822019@nixpkgs.nixlore.dev>
-In-Reply-To: <256335@nixpkgs.nixlore.dev>
-References: <256335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tortoisehg: Add qt5.qtwayland support
+Date: Wed, 27 Sep 2023 14:02:59 +0000
+Message-ID: <256326.rc1338665942@nixpkgs.nixlore.dev>
+In-Reply-To: <256326.rc1335046774@nixpkgs.nixlore.dev>
+References: <256326@nixpkgs.nixlore.dev> <256326.rc1335046774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256335
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256326#discussion_r1338665942
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55c100911bdff2ded75d349afa5bdee317876571.
+> diff --git a/pkgs/applications/version-management/tortoisehg/default.nix b/pkgs/applications/version-management/tortoisehg/default.nix
+> @@ -14,40 +14,44 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> +  # In python3Packages.buildPythonApplication doCheck is always true, and we
+> +  # override it to not run the default unittests
+>    checkPhase = ''
+> -    export QT_QPA_PLATFORM=offscreen
+> -    echo "test: thg smoke test"
+> -    $out/bin/thg -h > help.txt &
+> -    sleep 1s
+> -    if grep "list of commands" help.txt; then
+
+> Is there a reason for removing this test? You've basically reverted my change to a previous state, that was found to be not sufficient in a case of mercurial version mismatch - #156146 .
+
+Thanks for commenting @gbtb . Indeed this information was missing, I didn't know about the behavior you described in #156146. I now readded a simpler version of what was there before, with a comment, so that people like me in the future won't be tempted to do the same as I did. For next time, comments are better then commit messages, precisely for these kind of situations!
