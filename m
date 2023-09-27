@@ -1,29 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.pytest-postgresql: init at 5.0.0
-Date: Wed, 27 Sep 2023 23:12:15 +0000
-Message-ID: <257714.rc1339322485@nixpkgs.nixlore.dev>
-In-Reply-To: <257714.patch.46dfdf0c8370@nixpkgs.nixlore.dev>
-References: <257714@nixpkgs.nixlore.dev> <257714.patch.46dfdf0c8370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] makemkv 1.17.4 -> 1.17.5
+Date: Wed, 27 Sep 2023 23:12:16 +0000
+Message-ID: <257732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257714#discussion_r1339322485
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257732
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-postgresql/default.nix b/pkgs/development/python-modules/pytest-postgresql/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +    postgresql
-> +    pytestCheckHook
-> +  ];
-> +  pytestFlagsArray = [
-> +    "-p"
-> +    "no:postgresql"
-> +  ];
-> +  disabledTestPaths = [ "tests/docker/test_noproc_docker.py" ];  # required Docker
+Bot-based backport to `release-23.05`, triggered by a label in #257667.
 
-```suggestion
-  disabledTestPaths = [ "tests/docker/test_noproc_docker.py" ];  # requires Docker
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257732
+base-commit: e3f57c83f549254207f868a9902eae97df3df8c8
