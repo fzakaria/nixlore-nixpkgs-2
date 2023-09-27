@@ -1,27 +1,29 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lexmark-aex: init at 1.0
-Date: Wed, 27 Sep 2023 09:20:20 +0000
-Message-ID: <257224.rc1338320322@nixpkgs.nixlore.dev>
-In-Reply-To: <257224.patch.145f7181aad5@nixpkgs.nixlore.dev>
-References: <257224@nixpkgs.nixlore.dev> <257224.patch.145f7181aad5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pzip: init at 0.2.0
+Date: Wed, 27 Sep 2023 09:22:44 +0000
+Message-ID: <257498.rc1338323213@nixpkgs.nixlore.dev>
+In-Reply-To: <257498.patch.b75f6fb5db2f@nixpkgs.nixlore.dev>
+References: <257498@nixpkgs.nixlore.dev> <257498.patch.b75f6fb5db2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257224#discussion_r1338320322
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257498#discussion_r1338323213
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/le/lexmark-aex/package.nix b/pkgs/by-name/le/lexmark-aex/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +      install -Dm755 "${libdir}/$i" "$out/lib/cups/filter/$i"
-> +    done
-> +
-> +    # Install PPD.
-> +    install -Dm 0644 -t $out/share/cups/model/Lexmark *.ppd
-> +
-> +    cd ..
-> +    runHook postInstall
+> diff --git a/pkgs/by-name/pz/pzip/package.nix b/pkgs/by-name/pz/pzip/package.nix
+> @@ -0,0 +1,34 @@
+> +{ lib
+> +, buildGo121Module
 
-cd-ing into a dir is kinda meh and usually the preferred thing is to just write the full paths or to set a env var and prefix the paths with it
+Maybe you want to follow the "[Changing implicit attribute defaults](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md#changing-implicit-attribute-defaults)" guide and replace `buildGo121Module` with the generic `buildGoModule` and add the following part to the `pkgs/top-level/all-packages.nix` file:
+```nix
+  pzip = callPackage ../by-name/pz/pzip/package.nix {
+    buildGoModule = buildGo121Module;
+  };
+```
+
+```suggestion
+, buildGoModule
+```
