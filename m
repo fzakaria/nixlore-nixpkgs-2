@@ -1,47 +1,39 @@
-From: "TuftedDeer" <36223345+tufteddeer@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] makemkv 1.17.4 -> 1.17.5
-Date: Wed, 27 Sep 2023 16:05:18 +0000
-Message-ID: <257667.patch.e6f3059c2567@nixpkgs.nixlore.dev>
-In-Reply-To: <257667@nixpkgs.nixlore.dev>
-References: <257667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] collision: 3.5.0 -> 3.6.0
+Date: Wed, 27 Sep 2023 16:08:13 +0000
+Message-ID: <257668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257667/commits/e6f3059c25671fb39fdfdc501cea6666062685c9
-X-GitHub-Login: tufteddeer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257668
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/makemkv/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
+Update version
 
-diff --git a/pkgs/applications/video/makemkv/default.nix b/pkgs/applications/video/makemkv/default.nix
-index da22e9a10f11..42f356aac46d 100644
---- a/pkgs/applications/video/makemkv/default.nix
-+++ b/pkgs/applications/video/makemkv/default.nix
-@@ -14,21 +14,21 @@
- }:
- 
- let
--  version = "1.17.4";
-+  version = "1.17.5";
-   # Using two URLs as the first one will break as soon as a new version is released
-   src_bin = fetchurl {
-     urls = [
-       "http://www.makemkv.com/download/makemkv-bin-${version}.tar.gz"
-       "http://www.makemkv.com/download/old/makemkv-bin-${version}.tar.gz"
-     ];
--    sha256 = "68ebc6f9baba7be4429014b73bdf6da33516a399f011e9e535eb383aff97748b";
-+    sha256 = "ywCcMfaWAeL2bjFZJaCa0XW60EHyfFCW17Bt1QBN8E8=";
-   };
-   src_oss = fetchurl {
-     urls = [
-       "http://www.makemkv.com/download/makemkv-oss-${version}.tar.gz"
-       "http://www.makemkv.com/download/old/makemkv-oss-${version}.tar.gz"
-     ];
--    sha256 = "70e3599dd0a120ababa00d44c93ec8d2d001aea93e902355786ed90a7360cc99";
-+    sha256 = "/C9LDcUxF6tJkn2aQV+nMILRpK5H3wxOMMxHEMTC/CI=";
-   };
- 
- in mkDerivation {
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257668
+base-commit: cda101679dde20093ed8fbeb1d874354d01206a2
