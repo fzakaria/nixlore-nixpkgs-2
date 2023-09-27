@@ -1,19 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nginxModules.http=5Fproxy=5Fconnect=5Fmodule=5F?= =?utf-8?q?v{24,25}:_new_modules_for_up_t=E2=80=A6?=
-Date: Wed, 27 Sep 2023 17:57:25 +0000
-Message-ID: <257336.rc1338999131@nixpkgs.nixlore.dev>
-In-Reply-To: <257336.rc1337822121@nixpkgs.nixlore.dev>
-References: <257336@nixpkgs.nixlore.dev> <257336.rc1337822121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: 3.6.3 -> 3.6.4
+Date: Wed, 27 Sep 2023 18:19:55 +0000
+Message-ID: <257543.c1737873131@nixpkgs.nixlore.dev>
+In-Reply-To: <257543@nixpkgs.nixlore.dev>
+References: <257543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257336#discussion_r1338999131
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257543#issuecomment-1737873131
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-> @@ -311,6 +312,14 @@ let self = {
->      supports = with lib.versions; version: major version == "1" && minor version == "19";
-
-Sounds reasonable. Added a commit removing old broken modules.
+@GrahamcOfBorg build blender.passthru.tests
