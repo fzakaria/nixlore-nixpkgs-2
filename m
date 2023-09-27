@@ -1,24 +1,15 @@
-From: "kuznetsss" <kuznetsss@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: llvmPackages_17
-Date: Wed, 27 Sep 2023 14:39:47 +0000
-Message-ID: <257654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] tor-browser-bundle-bin: 12.5.4 -> 12.5.5
+Date: Wed, 27 Sep 2023 14:42:37 +0000
+Message-ID: <257612.merged.1695825757@nixpkgs.nixlore.dev>
+In-Reply-To: <257612@nixpkgs.nixlore.dev>
+References: <257612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257654
-X-GitHub-Login: kuznetsss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257612
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-The LLVM Project is a collection of modular and reusable compiler and toolchain technologies. 
-
-**Metadata**
-
-* homepage URL: https://llvm.org/
-* source URL: https://github.com/llvm/llvm-project
-* license: Apache License v2.0 with LLVM Exceptions
-* platforms: x86_64-darwin, aarch64-darwin, aarch64-linux, i686-linux, x86_64-linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/257654
+Merged into release-23.05 as b964b659c3454c3e8624e262d8f3fc68b89e0044.
