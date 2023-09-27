@@ -1,41 +1,31 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python3Packages.isbnlib: fix pythonImportsCheckPhase
-Date: Wed, 27 Sep 2023 00:05:07 +0000
-Message-ID: <257527.patch.a55c7f46ced2@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python3Packages.jax: fix pythonImportsCheckPhase
+Date: Wed, 27 Sep 2023 00:05:08 +0000
+Message-ID: <257527.patch.b2bd21fd69fc@nixpkgs.nixlore.dev>
 In-Reply-To: <257527@nixpkgs.nixlore.dev>
 References: <257527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257527/commits/a55c7f46ced2fa3b5d241b33b642665952959220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257527/commits/b2bd21fd69fc7d0eb6dc06bd5fc733c964a77a73
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/isbnlib/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/jax/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/isbnlib/default.nix b/pkgs/development/python-modules/isbnlib/default.nix
-index a1af373ad58e..c80c26eed623 100644
---- a/pkgs/development/python-modules/isbnlib/default.nix
-+++ b/pkgs/development/python-modules/isbnlib/default.nix
-@@ -4,6 +4,7 @@
- , nose
- , coverage
- , pythonOlder
-+, setuptools
- }:
+diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
+index 4f8235bac578..debfe20a264e 100644
+--- a/pkgs/development/python-modules/jax/default.nix
++++ b/pkgs/development/python-modules/jax/default.nix
+@@ -115,7 +115,7 @@ buildPythonPackage rec {
+     "tests/lax_test.py"
+   ];
  
- buildPythonPackage rec {
-@@ -18,6 +19,10 @@ buildPythonPackage rec {
-     hash = "sha256-lvkIZMd7AfVfoR5b/Kn9kJUB2YQvO8cQ1Oq4UZXZBTk=";
-   };
+-  pythonImportsCheck = [ "jax" ];
++  pythonImportsExtrasCheck = [ "jax" ]; # requires jaxlib
  
-+  propagatedBuildInputs = [
-+    setuptools # needed for 'pkg_resources'
-+  ];
-+
-   nativeCheckInputs = [
-     nose
-     coverage
+   meta = with lib; {
+     description = "Differentiate, compile, and transform Numpy code";
