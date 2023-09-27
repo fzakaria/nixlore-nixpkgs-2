@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
-Date: Wed, 27 Sep 2023 08:43:08 +0000
-Message-ID: <254798.c1736963542@nixpkgs.nixlore.dev>
-In-Reply-To: <254798@nixpkgs.nixlore.dev>
-References: <254798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rosenpass: refactor, add module and test
+Date: Wed, 27 Sep 2023 08:51:21 +0000
+Message-ID: <254813.c1736980776@nixpkgs.nixlore.dev>
+In-Reply-To: <254813@nixpkgs.nixlore.dev>
+References: <254813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1736963542
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254813#issuecomment-1736980776
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`palemoon-bin` is affected, fix: https://github.com/NixOS/nixpkgs/pull/257126
+@Majiir Bug I introduced yesterday (deletion of `services.rosenpass.settings.peers.*.extra_params` had some unintended side effects...) and FOD hash mismatch is resolved. Please reconsider.
