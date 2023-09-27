@@ -1,27 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ical2orgpy: 0.4.0 -> 0.5
-Date: Wed, 27 Sep 2023 12:29:29 +0000
-Message-ID: <257379.rc1338529901@nixpkgs.nixlore.dev>
-In-Reply-To: <257379.patch.913a580e08a3@nixpkgs.nixlore.dev>
-References: <257379@nixpkgs.nixlore.dev> <257379.patch.913a580e08a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heygpt: init at 0.4.0
+Date: Wed, 27 Sep 2023 12:38:39 +0000
+Message-ID: <257460.merged.1695818319@nixpkgs.nixlore.dev>
+In-Reply-To: <257460@nixpkgs.nixlore.dev>
+References: <257460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257379#discussion_r1338529901
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257460
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ical2orgpy/default.nix b/pkgs/tools/misc/ical2orgpy/default.nix
-> @@ -1,31 +1,41 @@
-> [...]
-> -  version = "0.4.0";
-> +  version = "0.5";
->  
-> -  src = fetchPypi {
-> -    inherit pname version;
-> -    sha256 = "sha256-7/kWW1oTSJXPJtN02uIDrFdNJ9ExKRUa3tUNA0oJSoc=";
-> -  };
-> +  format = "setuptools";
-
-I'm also surprised this is needed now.
+Merged into master as 52dce4809ca6fcf21ad4757466a341f4891dd603.
