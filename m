@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.merlin:_4.10_=E2=86=92_4.12?=
-Date: Wed, 27 Sep 2023 12:49:44 +0000
-Message-ID: <257624.merged.1695818984@nixpkgs.nixlore.dev>
-In-Reply-To: <257624@nixpkgs.nixlore.dev>
-References: <257624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hashlink: add haxelib library to output
+Date: Wed, 27 Sep 2023 12:53:25 +0000
+Message-ID: <257628.rc1338562601@nixpkgs.nixlore.dev>
+In-Reply-To: <257628.patch.53405816371a@nixpkgs.nixlore.dev>
+References: <257628@nixpkgs.nixlore.dev> <257628.patch.53405816371a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257624
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257628#discussion_r1338562601
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce860f6a1e0989d041556c45832b0b370a3d59a3.
+> diff --git a/pkgs/development/interpreters/hashlink/default.nix b/pkgs/development/interpreters/hashlink/default.nix
+> @@ -44,6 +44,17 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ getconf ];
+>  
+> +  # append default installPhase with library install for haxe
+> +  postInstall = let
+> +    haxelibPath =
+> +      "$out/lib/haxe/${pname}/${lib.replaceStrings [ "." ] [ "," ] version}";
+
+```suggestion
+      "$out/lib/haxe/hashlink/${lib.replaceStrings [ "." ] [ "," ] version}";
+```
