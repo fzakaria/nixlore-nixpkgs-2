@@ -1,15 +1,17 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keepassxc: 2.7.5 -> 2.7.6
-Date: Wed, 27 Sep 2023 08:06:30 +0000
-Message-ID: <256911.c1736906487@nixpkgs.nixlore.dev>
-In-Reply-To: <256911@nixpkgs.nixlore.dev>
-References: <256911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blender: enable path guiding support; openpgl: init at 0.5.0
+Date: Wed, 27 Sep 2023 08:23:18 +0000
+Message-ID: <256760.r1645901243@nixpkgs.nixlore.dev>
+In-Reply-To: <256760@nixpkgs.nixlore.dev>
+References: <256760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256911#issuecomment-1736906487
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256760#pullrequestreview-1645901243
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please, look for existing PRs before preparing/reviewing/merging a new one: https://github.com/NixOS/nixpkgs/pull/249505.
+Approved.
+
+Reviewed-by: nagy <nagy@users.noreply.github.com>
