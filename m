@@ -1,42 +1,55 @@
-From: "archer-65" <archer-65@users.noreply.github.com>
+From: "archer-65" <mario.liguori.056@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lieer: 1.4 -> 1.5
-Date: Wed, 27 Sep 2023 11:49:10 +0000
-Message-ID: <257640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lieer: 1.4 -> 1.5
+Date: Wed, 27 Sep 2023 11:49:11 +0000
+Message-ID: <257640.patch.f26ffec1d4ed@nixpkgs.nixlore.dev>
+In-Reply-To: <257640@nixpkgs.nixlore.dev>
+References: <257640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257640/commits/f26ffec1d4ed310f33697af6cc629c5508b3ff91
 X-GitHub-Login: archer-65
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Release update to 1.5.
-
-Migration from deprecated `oauth2client` to `google_auth_oauthlib` (https://github.com/gauteh/lieer/commit/2ccc4b45341c7f1d17e33a0e384411db65a3b651)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257640
-base-commit: 2a70c1590015b07606426fcde4c9ad398a0015c1
+ pkgs/applications/networking/lieer/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/lieer/default.nix b/pkgs/applications/networking/lieer/default.nix
+index 7ce2d07ce7dd..8c8932c91176 100644
+--- a/pkgs/applications/networking/lieer/default.nix
++++ b/pkgs/applications/networking/lieer/default.nix
+@@ -5,20 +5,20 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "lieer";
+-  version = "1.4";
++  version = "1.5";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "gauteh";
+     repo = "lieer";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-2LujfvsxMHHmYjYOnLJaLdSlzDeej+ehUr4YfVe903U=";
++    sha256 = "sha256-z3OGCjLsOi6K1udChlSih8X6e2qvT8kNhh2PWBGB9zU=";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
+     notmuch2
+-    oauth2client
+     google-api-python-client
++    google-auth-oauthlib
+     tqdm
+     setuptools
+   ];
+@@ -41,7 +41,7 @@ python3Packages.buildPythonApplication rec {
+     '';
+     homepage = "https://lieer.gaute.vetsj.com/";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ flokli ];
++    maintainers = with maintainers; [ archer-65 flokli ];
+     mainProgram = "gmi";
+   };
+ }
