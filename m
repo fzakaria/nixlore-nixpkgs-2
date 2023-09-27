@@ -1,40 +1,103 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "sund3RRR" <evenquantity@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] daikhan: init at 0.1.0
-Date: Wed, 27 Sep 2023 14:53:39 +0000
-Message-ID: <257656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] daikhan: init at 0.1.0
+Date: Wed, 27 Sep 2023 14:53:40 +0000
+Message-ID: <257656.patch.0f8d62db4e5e@nixpkgs.nixlore.dev>
+In-Reply-To: <257656@nixpkgs.nixlore.dev>
+References: <257656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257656/commits/0f8d62db4e5e3768175112dca1a613dc194b04aa
 X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Daikhan is a media player for the modern desktop.
-https://gitlab.com/daikhan/daikhan
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257656
-base-commit: fe814c51140c2e1cf8d7bbeced3a1922d8c2d6c1
+ pkgs/applications/video/daikhan/default.nix | 63 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/applications/video/daikhan/default.nix
+
+diff --git a/pkgs/applications/video/daikhan/default.nix b/pkgs/applications/video/daikhan/default.nix
+new file mode 100644
+index 000000000000..e1facdb910db
+--- /dev/null
++++ b/pkgs/applications/video/daikhan/default.nix
+@@ -0,0 +1,63 @@
++{ pkgs
++, lib
++, stdenv
++, callPackage
++, fetchFromGitLab
++, vala
++, meson
++, ninja
++, pkg-config
++, wrapGAppsHook4
++, gtk4
++, libadwaita
++, gst_all_1
++, xxHash
++, desktop-file-utils
++, appstream
++, appstream-glib
++, blueprint-compiler
++}:
++
++stdenv.mkDerivation rec {
++  pname = "daikhan";
++  version = "0.1.0";
++
++  src = fetchFromGitLab {
++    owner = "daikhan";
++    repo = "daikhan";
++    rev = "47522bf4f91a5c0d1770381c2b94023aef078a85";
++    hash = "sha256-IPRIJsvPMwA/YYiVwBPk73IE1Z/9hLgh20lIvp4DJVo=";
++  };
++
++  nativeBuildInputs = [
++    vala
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook4
++    appstream
++    desktop-file-utils
++    appstream-glib
++    blueprint-compiler
++  ];
++
++  buildInputs = [
++    gtk4
++    libadwaita
++    xxHash
++  ] ++ (with gst_all_1; [ 
++      gst-plugins-base
++      gst-plugins-good
++      gst-plugins-bad
++      gst-plugins-ugly
++      gstreamer
++      gst-plugins-rs
++    ]);
++
++  meta = with lib; {
++    description = "A media player for the modern desktop";
++    homepage = "https://gitlab.com/daikhan/daikhan";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ sund3RRR ];
++  };
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 38b4dd9d0077..b14d1dad0cc5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4954,6 +4954,8 @@ with pkgs;
+ 
+   dagger = callPackage ../development/tools/continuous-integration/dagger { };
+ 
++  daikhan = callPackage ../applications/video/daikhan { };
++
+   dale = callPackage ../development/compilers/dale { };
+ 
+   damon = callPackage ../tools/admin/damon { };
