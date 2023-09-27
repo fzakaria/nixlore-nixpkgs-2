@@ -1,28 +1,29 @@
-From: "Fryuni" <Fryuni@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] turso-cli: 0.82.0 -> 0.85.3
-Date: Wed, 27 Sep 2023 22:01:06 +0000
-Message-ID: <257627.rc1339269753@nixpkgs.nixlore.dev>
-In-Reply-To: <257627.rc1339231495@nixpkgs.nixlore.dev>
-References: <257627@nixpkgs.nixlore.dev> <257627.rc1339231495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/anki-sync-server: init
+Date: Wed, 27 Sep 2023 22:01:44 +0000
+Message-ID: <257692.rc1339270219@nixpkgs.nixlore.dev>
+In-Reply-To: <257692.patch.b474de47797e@nixpkgs.nixlore.dev>
+References: <257692@nixpkgs.nixlore.dev> <257692.patch.b474de47797e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257627#discussion_r1339269753
-X-GitHub-Login: Fryuni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257692#discussion_r1339270219
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/turso-cli/default.nix b/pkgs/development/tools/turso-cli/default.nix
-> @@ -1,27 +1,35 @@
->  {
->    lib,
-> -  buildGoModule,
-> +  buildGo121Module,
->    fetchFromGitHub,
->  }:
-> -buildGoModule rec {
-> +buildGo121Module rec {
+> diff --git a/nixos/modules/services/misc/anki-sync-server.nix b/nixos/modules/services/misc/anki-sync-server.nix
+> @@ -0,0 +1,153 @@
+> [...]
+> +    # each password file is passed as a systemd credential, which is mounted in
+> +    # a file system exposed to the service. Here we read the passwords from
+> +    # the credential files to pass them as environment variables to the Anki
+> +    # sync server.
+> +    ${
+> +      concatMapStringsSep
+> +      "\n"
+> +      (x: ''export SYNC_USER${toString x.i}=${strings.escapeShellArg x.user.username}:"''$(cat "''${CREDENTIALS_DIRECTORY}/"${strings.escapeShellArg x.user.username})"'')
 
-When I started the branch `buildGoModule` was using 1.20
-
-If that changed to 1.21 in the meantime than I can switch.
+```suggestion
+      (x: ''export SYNC_USER${toString x.i}=${escapeShellArg x.user.username}:"''$(cat "''${CREDENTIALS_DIRECTORY}/"${escapeShellArg x.user.username})"'')
+```
