@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "linyinfeng" <linyinfeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appcleaner: init at 3.6.8
-Date: Wed, 27 Sep 2023 05:18:29 +0000
-Message-ID: <242285.merged.1695791909@nixpkgs.nixlore.dev>
-In-Reply-To: <242285@nixpkgs.nixlore.dev>
-References: <242285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/iproute2: Remove import from derivation
+Date: Wed, 27 Sep 2023 09:19:54 +0000
+Message-ID: <242453.r1646013435@nixpkgs.nixlore.dev>
+In-Reply-To: <242453@nixpkgs.nixlore.dev>
+References: <242453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242285
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242453#pullrequestreview-1646013435
+X-GitHub-Login: linyinfeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 198f108a4b6714c47e8bb72505c1912bd4750871.
+Approved.
+
+Reviewed-by: linyinfeng <linyinfeng@users.noreply.github.com>
