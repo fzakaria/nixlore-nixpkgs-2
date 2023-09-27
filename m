@@ -1,45 +1,26 @@
-From: "figsoda" <figsoda@pm.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typos: 1.16.14 -> 1.16.15
-Date: Wed, 27 Sep 2023 16:48:44 +0000
-Message-ID: <257677.patch.dc79fa9012b2@nixpkgs.nixlore.dev>
-In-Reply-To: <257677@nixpkgs.nixlore.dev>
-References: <257677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.garth: 0.4.27 -> 0.4.29
+Date: Wed, 27 Sep 2023 16:52:14 +0000
+Message-ID: <257674.c1737759157@nixpkgs.nixlore.dev>
+In-Reply-To: <257674@nixpkgs.nixlore.dev>
+References: <257674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257677/commits/dc79fa9012b2991e3641a4b0f3d5d604556ba7d3
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257674#issuecomment-1737759157
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/crate-ci/typos/compare/v1.16.14...v1.16.15
+Result of `nixpkgs-review pr 257674` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/crate-ci/typos/blob/v1.16.15/CHANGELOG.md
----
- pkgs/development/tools/typos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+  8 packages built:
 
-diff --git a/pkgs/development/tools/typos/default.nix b/pkgs/development/tools/typos/default.nix
-index 36cfa9ca9888..54394924c538 100644
---- a/pkgs/development/tools/typos/default.nix
-+++ b/pkgs/development/tools/typos/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "typos";
--  version = "1.16.14";
-+  version = "1.16.15";
- 
-   src = fetchFromGitHub {
-     owner = "crate-ci";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-GFr5YpXWSQLvsX2FWLwK5MuIXAhWJ1DjEqvqM3lGEMY=";
-+    hash = "sha256-UniMMZVvhk1ImS5brgdiG162jl+W/V6UQ/Fvl9EopVc=";
-   };
- 
--  cargoHash = "sha256-M+WM8MxCbW1gh4IMyAsIP+Jtyuu35AUedF0TCzk67Fg=";
-+  cargoHash = "sha256-SfcAQekGzE6H59czzbuc9BvHnm1N1SL5DxWva10zNgo=";
- 
-   meta = with lib; {
-     description = "Source code spell checker";
+- python310Packages.garminconnect
+- python310Packages.garminconnect.dist
+- python310Packages.garth
+- python310Packages.garth.dist
+- python311Packages.garminconnect
+- python311Packages.garminconnect.dist
+- python311Packages.garth
+- python311Packages.garth.dist
