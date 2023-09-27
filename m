@@ -1,36 +1,51 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_easycrypt:_2022.04_=E2=86=92_2023.09?=
-Date: Wed, 27 Sep 2023 16:17:59 +0000
-Message-ID: <257669@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_easycrypt:_2022.04_=E2=86=92_2023.09?=
+Date: Wed, 27 Sep 2023 16:18:00 +0000
+Message-ID: <257669.patch.bcaf418b3500@nixpkgs.nixlore.dev>
+In-Reply-To: <257669@nixpkgs.nixlore.dev>
+References: <257669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257669/commits/bcaf418b3500e12164cca452d99494cf636c293b
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257669
-base-commit: 8a86b98f0ba1c405358f1b71ff8b5e1d317f5db2
+ .../science/logic/easycrypt/default.nix           | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/easycrypt/default.nix b/pkgs/applications/science/logic/easycrypt/default.nix
+index abd2b0cb2758..32243455ae5f 100644
+--- a/pkgs/applications/science/logic/easycrypt/default.nix
++++ b/pkgs/applications/science/logic/easycrypt/default.nix
+@@ -1,25 +1,16 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, ocamlPackages, why3 }:
++{ lib, stdenv, fetchFromGitHub, ocamlPackages, why3 }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "easycrypt";
+-  version = "2022.04";
++  version = "2023.09";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "r${version}";
+-    sha256 = "sha256:09rdwcj70lkamkhd895p284rfpz4bcnsf55mcimhiqncd2a21ml7";
++    hash = "sha256-9xavU9jRisZekPqC87EyiLXtZCGu/9QeGzq6BJGt1+Y=";
+   };
+ 
+-  patches = lib.lists.map fetchpatch [
+-    # Fix build with Why3 1.5
+-    { url = "https://github.com/EasyCrypt/easycrypt/commit/d226387432deb7f22738e1d5579346a2cbc9be7a.patch";
+-      hash = "sha256:1zvxij35fnr3h9b5wdl8ml17aqfx3a39rd4mgwmdvkapbg3pa4lm"; }
+-    # Fix build with Why3 1.6
+-    { url = "https://github.com/EasyCrypt/easycrypt/commit/876f2ed50a0434afdf2fb20e7c50b8a3e26bb06e.patch";
+-      hash = "sha256-UycfLZWYHNsppb7qHSRaAF4Y0UnwoFueEG0wUcBUPYE="; }
+-  ];
+-
+   nativeBuildInputs = with ocamlPackages; [
+     dune_3
+     findlib
