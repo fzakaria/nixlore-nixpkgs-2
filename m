@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ha-mqtt-discoverable-cli: init at 0.2.1
-Date: Wed, 27 Sep 2023 11:28:00 +0000
-Message-ID: <257230.merged.1695814080@nixpkgs.nixlore.dev>
-In-Reply-To: <257230@nixpkgs.nixlore.dev>
-References: <257230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: update grammars
+Date: Wed, 27 Sep 2023 11:50:54 +0000
+Message-ID: <257416.r1646275672@nixpkgs.nixlore.dev>
+In-Reply-To: <257416@nixpkgs.nixlore.dev>
+References: <257416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257230
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257416#pullrequestreview-1646275672
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec68439bdc77ee684a4b2846f03677c5c50920a9.
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
