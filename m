@@ -1,15 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.hist: 2.7.1 -> 2.7.2
-Date: Wed, 27 Sep 2023 02:10:51 +0000
-Message-ID: <257544.merged.1695780651@nixpkgs.nixlore.dev>
-In-Reply-To: <257544@nixpkgs.nixlore.dev>
-References: <257544@nixpkgs.nixlore.dev>
+Subject: Re: `fetchpatch2` allows lengths of commit hashes to change
+Date: Wed, 27 Sep 2023 02:13:33 +0000
+Message-ID: <257446.c1736563091@nixpkgs.nixlore.dev>
+In-Reply-To: <257446@nixpkgs.nixlore.dev>
+References: <257446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257544
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257446#issuecomment-1736563091
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5681b77ddef714aacd3ea2ac81845f9aa4db6991.
+Git auto scales the commit length depending on the amount of commits so that should be the issue
+
+https://github.com/orgs/community/discussions/12531
+
+`?full_index=1`
