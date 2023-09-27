@@ -1,31 +1,37 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.pyqt/5: fix pythonImportsCheckPhase
-Date: Wed, 27 Sep 2023 00:05:32 +0000
-Message-ID: <257527.patch.89fd7e036df5@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3Packages.pyquil: fix pythonImportsCheckPhase
+Date: Wed, 27 Sep 2023 00:05:33 +0000
+Message-ID: <257527.patch.179518778dd7@nixpkgs.nixlore.dev>
 In-Reply-To: <257527@nixpkgs.nixlore.dev>
 References: <257527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257527/commits/89fd7e036df55bbf3270cc3470bb1648a892c725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257527/commits/179518778dd73cffbf3691bc96523671e179de08
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyqt/5.x.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/python-modules/pyquil/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyqt/5.x.nix b/pkgs/development/python-modules/pyqt/5.x.nix
-index 6bb268d21995..805af8e99476 100644
---- a/pkgs/development/python-modules/pyqt/5.x.nix
-+++ b/pkgs/development/python-modules/pyqt/5.x.nix
-@@ -68,8 +68,6 @@ buildPythonPackage rec {
-     export MAKEFLAGS+="''${enableParallelBuilding:+-j$NIX_BUILD_CORES}"
-   '';
+diff --git a/pkgs/development/python-modules/pyquil/default.nix b/pkgs/development/python-modules/pyquil/default.nix
+index c822014dd843..1a7ecef2577f 100644
+--- a/pkgs/development/python-modules/pyquil/default.nix
++++ b/pkgs/development/python-modules/pyquil/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , buildPythonPackage
++, packaging
+ , deprecated
+ , fetchFromGitHub
+ , importlib-metadata
+@@ -52,6 +53,7 @@ buildPythonPackage rec {
+   ];
  
--  outputs = [ "out" "dev" ];
--
-   dontWrapQtApps = true;
- 
-   nativeBuildInputs = with libsForQt5; [
+   propagatedBuildInputs = [
++    packaging
+     deprecated
+     lark
+     networkx
