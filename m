@@ -1,17 +1,21 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] router: 1.19.0 -> 1.30.1
-Date: Wed, 27 Sep 2023 16:35:41 +0000
-Message-ID: <257553.c1737733416@nixpkgs.nixlore.dev>
-In-Reply-To: <257553@nixpkgs.nixlore.dev>
-References: <257553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ical2orgpy: 0.4.0 -> 0.5
+Date: Wed, 27 Sep 2023 16:35:49 +0000
+Message-ID: <257379.rc1338898525@nixpkgs.nixlore.dev>
+In-Reply-To: <257379.rc1338529162@nixpkgs.nixlore.dev>
+References: <257379@nixpkgs.nixlore.dev> <257379.rc1338529162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257553#issuecomment-1737733416
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257379#discussion_r1338898525
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think excluding the librusty update from the commit message is much more clear. Its a transitive dependency of router - not a standalone package.
+> diff --git a/pkgs/tools/misc/ical2orgpy/default.nix b/pkgs/tools/misc/ical2orgpy/default.nix
+> @@ -1,31 +1,41 @@
+> -{ lib, python3Packages, fetchPypi, ... }:
+> +{ lib
+> +, python3
 
-That is not clear to an outsider (me). Reading the patch/commit the librusty change looked unrelated to me.
+`python3` is preferred because we might eventually have to use `python3.override { packageOverrides = ... }`
