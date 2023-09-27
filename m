@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimUtils: buildVimPluginFrom2Nix renamed to buildVimPlugin
-Date: Wed, 27 Sep 2023 17:08:38 +0000
-Message-ID: <257487.merged.1695834518@nixpkgs.nixlore.dev>
-In-Reply-To: <257487@nixpkgs.nixlore.dev>
-References: <257487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goat: init at unstable-2022-08-15
+Date: Wed, 27 Sep 2023 17:12:41 +0000
+Message-ID: <257103.r1647206501@nixpkgs.nixlore.dev>
+In-Reply-To: <257103@nixpkgs.nixlore.dev>
+References: <257103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257487
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257103#pullrequestreview-1647206501
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ab2c9642991c787c38cc131e7c5c935bff9cd88.
+Approved.
+
+Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
