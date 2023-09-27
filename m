@@ -1,39 +1,77 @@
 From: "pigeonmoelleux" <pigeonmoelleux@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] maintainers: add ratcornu
-Date: Wed, 27 Sep 2023 23:21:28 +0000
-Message-ID: <257733.patch.0cc26f242e71@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] tachidesk: init at 0.7.0
+Date: Wed, 27 Sep 2023 23:21:29 +0000
+Message-ID: <257733.patch.54ac385d1edf@nixpkgs.nixlore.dev>
 In-Reply-To: <257733@nixpkgs.nixlore.dev>
 References: <257733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257733/commits/0cc26f242e71c5e95f10bb9b3d3e4ea056d2ef64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257733/commits/54ac385d1edf233b76cfe90604e2c5d07404e63b
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/ta/tachidesk-server/package.nix | 52 ++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/ta/tachidesk-server/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 31320d5eb44e..d20e41aae2b0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15445,6 +15445,16 @@
-     githubId = 1891350;
-     name = "Michael Raskin";
-   };
-+  ratcornu = {
-+    email = "ratcornu@skaven.org";
-+    github = "RatCornu";
-+    githubId = 98173832;
-+    name = "Balthazar Patiachvili";
-+    matrix = "@ratcornu:skweel.skaven.org";
-+    keys = [{
-+      fingerprint = "1B91 F087 3D06 1319 D3D0  7F91 FA47 BDA2 6048 9ADA";
-+    }];
+diff --git a/pkgs/by-name/ta/tachidesk-server/package.nix b/pkgs/by-name/ta/tachidesk-server/package.nix
+new file mode 100644
+index 000000000000..08160c6603f3
+--- /dev/null
++++ b/pkgs/by-name/ta/tachidesk-server/package.nix
+@@ -0,0 +1,52 @@
++{ lib
++, stdenvNoCC
++, fetchurl
++, makeWrapper
++, jdk17_headless
++}:
++
++let
++  jdk = jdk17_headless;
++in
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "tachidesk-server";
++  version = "0.7.0";
++  revision = 1197;
++
++  src = fetchurl {
++    url = "https://github.com/Suwayomi/Tachidesk-Server/releases/download/v${finalAttrs.version}/Tachidesk-Server-v${finalAttrs.version}-r${toString finalAttrs.revision}.jar";
++    hash = "sha256-4DO1WiBCu/8ypFgJdBmEwQXQ1xaWAlbt8N5TELomVVA=";
 +  };
-   ratsclub = {
-     email = "victor@freire.dev.br";
-     github = "ratsclub";
++
++  nativeBuildInputs = [
++    makeWrapper
++  ];
++
++  dontUnpack = true;
++
++  buildPhase = ''
++    runHook preBuild
++
++    makeWrapper ${jdk}/bin/java $out/bin/tachidesk-server \
++      --add-flags "-Dsuwayomi.tachidesk.config.server.initialOpenInBrowserEnabled=false -jar $src"
++
++    runHook postBuild
++  '';
++
++  meta = with lib; {
++    description = "A free and open source manga reader server that runs extensions built for Tachiyomi.";
++    longDescription = ''
++      Tachidesk is an independent Tachiyomi compatible software and is not a Fork of Tachiyomi.
++
++      Tachidesk-Server is as multi-platform as you can get. Any platform that runs java and/or has a modern browser can run it. This includes Windows, Linux, macOS, chrome OS, etc.
++    '';
++    homepage = "https://github.com/Suwayomi/Tachidesk-Server";
++    downloadPage = "https://github.com/Suwayomi/Tachidesk-Server/releases";
++    changelog = "https://github.com/Suwayomi/Tachidesk-Server/releases/tag/v${finalAttrs.version}";
++    license = licenses.mpl20;
++    platforms = jdk.meta.platforms;
++    maintainers = with maintainers; [ ratcornu ];
++    mainProgram = "tachidesk-server";
++  };
++})
