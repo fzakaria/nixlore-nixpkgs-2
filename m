@@ -1,37 +1,38 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python3Packages.jsonconversion: fix pythonImportsCheckPhase
-Date: Wed, 27 Sep 2023 00:05:13 +0000
-Message-ID: <257527.patch.cb47dd629343@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python3Packages.kajiki: fix pythonImportsCheckPhase
+Date: Wed, 27 Sep 2023 00:05:14 +0000
+Message-ID: <257527.patch.07b11cccb636@nixpkgs.nixlore.dev>
 In-Reply-To: <257527@nixpkgs.nixlore.dev>
 References: <257527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257527/commits/cb47dd629343c728883f171105c9ba13fe4109d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257527/commits/07b11cccb636d1ab4ec986ee5cfcc36ac6f7f967
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jsonconversion/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/kajiki/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/jsonconversion/default.nix b/pkgs/development/python-modules/jsonconversion/default.nix
-index a98798f05fb8..7e6159501c15 100644
---- a/pkgs/development/python-modules/jsonconversion/default.nix
-+++ b/pkgs/development/python-modules/jsonconversion/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchPypi, pytestCheckHook, numpy }:
-+{ lib, buildPythonPackage, fetchPypi, pytestCheckHook, numpy, setuptools }:
+diff --git a/pkgs/development/python-modules/kajiki/default.nix b/pkgs/development/python-modules/kajiki/default.nix
+index e11e16fbedbc..9e86b4dfc589 100644
+--- a/pkgs/development/python-modules/kajiki/default.nix
++++ b/pkgs/development/python-modules/kajiki/default.nix
+@@ -3,6 +3,7 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , linetable
++, setuptools
+ , pytestCheckHook
+ , pythonOlder
+ }:
+@@ -22,6 +23,7 @@ buildPythonPackage rec {
+   };
  
- buildPythonPackage rec {
-   pname = "jsonconversion";
-@@ -13,6 +13,8 @@ buildPythonPackage rec {
-     substituteInPlace setup.py --replace "'pytest-runner'" ""
-   '';
+   propagatedBuildInputs = [
++    setuptools # needed for 'pkg_resources'
+     linetable
+   ];
  
-+  propagatedBuildInputs = [ setuptools ]; # needed for 'pkg_resources'
-+
-   nativeCheckInputs = [ pytestCheckHook numpy ];
- 
-   pythonImportsCheck = [ "jsonconversion" ];
