@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.openai: 0.28.0 -> 0.28.1
-Date: Wed, 27 Sep 2023 04:27:43 +0000
-Message-ID: <257490.merged.1695788863@nixpkgs.nixlore.dev>
-In-Reply-To: <257490@nixpkgs.nixlore.dev>
-References: <257490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpinyin: Enable strictDeps
+Date: Wed, 27 Sep 2023 04:58:17 +0000
+Message-ID: <257506.r1645598651@nixpkgs.nixlore.dev>
+In-Reply-To: <257506@nixpkgs.nixlore.dev>
+References: <257506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257490
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257506#pullrequestreview-1645598651
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ba9c235651b71d9bf249329318e5e04d65a39b4.
+Approved.
+
+Reviewed-by: linsui <linsui@users.noreply.github.com>
