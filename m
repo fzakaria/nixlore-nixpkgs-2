@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] standardnotes: 3.167.2 -> 3.173.4
-Date: Wed, 27 Sep 2023 13:43:56 +0000
-Message-ID: <257485.merged.1695822236@nixpkgs.nixlore.dev>
-In-Reply-To: <257485@nixpkgs.nixlore.dev>
-References: <257485@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: yadm
+Date: Wed, 27 Sep 2023 13:44:26 +0000
+Message-ID: <257078.c1737431683@nixpkgs.nixlore.dev>
+In-Reply-To: <257078@nixpkgs.nixlore.dev>
+References: <257078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257485
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257078#issuecomment-1737431683
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as daacabee7ff9e8fa54124a98e556fe7d5875e27c.
+`nixpkgs-unstable` finally advanced in the last couple hours.
