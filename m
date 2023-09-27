@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pynobo: 1.6.1 -> 1.7.0
-Date: Wed, 27 Sep 2023 08:19:44 +0000
-Message-ID: <257597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pynobo: 1.6.1 -> 1.7.0
+Date: Wed, 27 Sep 2023 08:19:45 +0000
+Message-ID: <257597.patch.845a8acbff64@nixpkgs.nixlore.dev>
+In-Reply-To: <257597@nixpkgs.nixlore.dev>
+References: <257597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257597/commits/845a8acbff64edefadecda40a67f61268a168657
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/echoromeo/pynobo/compare/refs/tags/v1.6.1...v1.7.0
 
 Changelog: https://github.com/echoromeo/pynobo/releases/tag/v1.7.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257597
-base-commit: 42c4d51f912245d3c4c3efde02ee4ec5fb17babf
+ pkgs/development/python-modules/pynobo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pynobo/default.nix b/pkgs/development/python-modules/pynobo/default.nix
+index 1be7a78c44f3..783415a2c2fb 100644
+--- a/pkgs/development/python-modules/pynobo/default.nix
++++ b/pkgs/development/python-modules/pynobo/default.nix
+@@ -6,7 +6,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pynobo";
+-  version = "1.6.1";
++  version = "1.7.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+     owner = "echoromeo";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-T86d3HGu6hsc54+ocCbINsInH/qHL9+HhOXDQ0I8QGA=";
++    hash = "sha256-LJS4NJM+f+j53YzH8LradBDzHAsOprd4F7nH1cfC3B0=";
+   };
+ 
+   # Project has no tests
