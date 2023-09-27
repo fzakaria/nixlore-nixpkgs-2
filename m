@@ -1,29 +1,25 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goat: init at unstable-2022-08-15
-Date: Wed, 27 Sep 2023 16:15:32 +0000
-Message-ID: <257103.rc1338861779@nixpkgs.nixlore.dev>
-In-Reply-To: <257103.rc1338830506@nixpkgs.nixlore.dev>
-References: <257103@nixpkgs.nixlore.dev> <257103.rc1338830506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimUtils: buildVimPluginFrom2Nix renamed to buildVimPlugin
+Date: Wed, 27 Sep 2023 16:26:56 +0000
+Message-ID: <257487.rc1338882260@nixpkgs.nixlore.dev>
+In-Reply-To: <257487.rc1338777847@nixpkgs.nixlore.dev>
+References: <257487@nixpkgs.nixlore.dev> <257487.rc1338777847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257103#discussion_r1338861779
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257487#discussion_r1338882260
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/goat/package.nix b/pkgs/by-name/go/goat/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +, buildGoModule
-> +,
-> +}:
-> +buildGoModule rec {
-> +  pname = "goat";
-> +  # Upstream currently isn't doing tags/releases, so using the Go pseudo-versioning instead.
-> +  # See https://pkg.go.dev/github.com/blampe/goat?tab=versions.
-> +  version = "v0.0.0-20220815015552-07bb911fe310";
+> diff --git a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
+> @@ -16,8 +16,8 @@ rec {
+>      , namePrefix ? "vimplugin-"
+>      , src
+>      , unpackPhase ? ""
+> -    , configurePhase ? ""
+> -    , buildPhase ? ""
+> +    , configurePhase ? ":"
+> +    , buildPhase ? ":"
 
-I this documented somewhere? I'm always a bit lost where to find these standards.
-
-Thanks for reviewing!
+as I thought, these are not equivalent: `buildPhase ? ""` triggers the default builder so it will start building the default target of any Makefile, for instance aerial.nvim build will fail because it requires a whole new bunch of dependencies https://github.com/stevearc/aerial.nvim/blob/master/Makefile . I've put the default `buildPhase ? ":"` that skips the phase. It changes the behavior of buildVimPlugin but I dont think many use/need the current behavior. We can revisit before release if there are complaints.
