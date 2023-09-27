@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super: drop
-Date: Wed, 27 Sep 2023 22:40:15 +0000
-Message-ID: <257691.c1738200568@nixpkgs.nixlore.dev>
-In-Reply-To: <257691@nixpkgs.nixlore.dev>
-References: <257691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pybloom-live: init at 4.0.0
+Date: Wed, 27 Sep 2023 22:40:34 +0000
+Message-ID: <257665.merged.1695854434@nixpkgs.nixlore.dev>
+In-Reply-To: <257665@nixpkgs.nixlore.dev>
+References: <257665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257691#issuecomment-1738200568
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257665
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also has more security vulnerability; wouldn't recommend to use this: https://salsa.debian.org/debian/super/-/blob/master/debian/patches/13-Potential-format-string-vulnerability.patch
+Merged into master as 4fd25b5ed1b09de1b9de9e794835183e3ea40e24.
