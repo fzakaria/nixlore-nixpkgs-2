@@ -1,15 +1,15 @@
-From: "kip93" <kip93@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3 "Found duplicated packages in closure"
-Date: Wed, 27 Sep 2023 14:57:46 +0000
-Message-ID: <255810.c1737573420@nixpkgs.nixlore.dev>
-In-Reply-To: <255810@nixpkgs.nixlore.dev>
-References: <255810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-09-17
+Date: Wed, 27 Sep 2023 16:02:37 +0000
+Message-ID: <255658.merged.1695830557@nixpkgs.nixlore.dev>
+In-Reply-To: <255658@nixpkgs.nixlore.dev>
+References: <255658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255810#issuecomment-1737573420
-X-GitHub-Login: kip93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255658
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haven't had the time to properly look into it, but my intuition tells me that we should remove sphinx as a propagated build input in sphinx themes. I feel like a theme is just resource files, nothing more; having sphinx there does not make sense to me.
+Merged into master as 8a86b98f0ba1c405358f1b71ff8b5e1d317f5db2.
