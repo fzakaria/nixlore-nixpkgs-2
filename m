@@ -1,15 +1,27 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mastodon: generate and read yarn hash from dependencies dir
-Date: Wed, 27 Sep 2023 11:58:46 +0000
-Message-ID: <255009.merged.1695815926@nixpkgs.nixlore.dev>
-In-Reply-To: <255009@nixpkgs.nixlore.dev>
-References: <255009@nixpkgs.nixlore.dev>
+Date: Wed, 27 Sep 2023 13:14:18 +0000
+Message-ID: <255009.rc1338591308@nixpkgs.nixlore.dev>
+In-Reply-To: <255009.rc1333013464@nixpkgs.nixlore.dev>
+References: <255009@nixpkgs.nixlore.dev> <255009.rc1333013464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255009
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255009#discussion_r1338591308
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 962321fcc3e6e8f689266ccf46161b2642bdebd7.
+> diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
+> @@ -39,11 +40,11 @@ stdenv.mkDerivation rec {
+> [...]
+>      pname = "${pname}-modules";
+> -    inherit src version;
+> +    inherit src version yarnHash;
+>  
+>      yarnOfflineCache = fetchYarnDeps {
+>        yarnLock = "${src}/yarn.lock";
+> -      sha256 = "sha256-e3rl/WuKXaUdeDEYvo1sSubuIwtBjkbguCYdAijwXOA=";
+> +      hash = yarnHash;
+
+Wouldn't it then be a better idea to move it everything into one file?
