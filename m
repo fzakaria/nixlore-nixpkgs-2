@@ -1,53 +1,48 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Starship + undistract-me results in unusable shell
-Date: Wed, 27 Sep 2023 21:02:15 +0000
-Message-ID: <257720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/sshd: fix sshd.conf validity check
+Date: Wed, 27 Sep 2023 21:02:23 +0000
+Message-ID: <257721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257720
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257721
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
 
-See screenshot below - basically, I can still open a shell and type in commands, but they don't actually run at all.
+## Description of changes
+When using e.g. `{ addr = "[::]"; port = 22; }` at `listenAddresses`, the check fails because of an escaping issue[1] with
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Set `programs.bash.undistractMe.enable = true;` and `programs.starship.enable = true;`
-2. Run `sudo nixos-rebuild switch`
-3. Start a new Console
+    last 1 log lines:
+    > Invalid test mode specification -f
+    For full logs, run 'nix log /nix/store/c6pbpw5hjkjgipmarwyic9zyqr1xaix5-check-sshd-config.drv'
 
-### Expected behavior
+Using `lib.escapeShellArg` appears to solve the problem.
 
-These two features should be able to co-exist.
+[1] https://github.com/NixOS/nixpkgs/pull/256090#issuecomment-1738063528
 
-### Screenshots
+## Things done
 
-As you can see, the prompt is no longer usable at all:
-
-![image](https://github.com/NixOS/nixpkgs/assets/168301/aee56e35-7e80-45a2-91f8-55d162fe4515)
-
-### Additional information
-
-Worked around this by disabling undistract-me.
-
-### Notify maintainers
-
-@bbigras @danth @davidtwco @Br1ght0ne @Frostman @marsam @kira-bruneau 
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.55, NixOS, 23.05 (Stoat), 23.05.3759.261abe8a44a7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(root): `"nixos-23.05"`
- - channels(username): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/257720
+GitHub: https://github.com/NixOS/nixpkgs/pull/257721
+base-commit: 72e80946dbcd7c4a254349bfdcb61aff1d63a07a
