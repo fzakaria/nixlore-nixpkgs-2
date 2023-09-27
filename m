@@ -1,23 +1,42 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/flakehub-push: introduce
-Date: Wed, 27 Sep 2023 15:31:49 +0000
-Message-ID: <257651.c1737634494@nixpkgs.nixlore.dev>
-In-Reply-To: <257651@nixpkgs.nixlore.dev>
-References: <257651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-llvm-lines: 0.4.34 -> 0.4.35
+Date: Wed, 27 Sep 2023 15:32:40 +0000
+Message-ID: <257661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257651#issuecomment-1737634494
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257661
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think we should support any single corporate platforms in that way. Ideally we would instead have some pub sub infrastructure, that every interested party can use. This should be possible, since pushes to the nixos* branches are triggered by hydra finishing evaluations.
+Diff: https://github.com/dtolnay/cargo-llvm-lines/compare/0.4.34...0.4.35
 
-I think that makes sense and I agree in general. Also, though, I don't think that making a GitHub Workflow is a super special arrangement that is very exclusive: other projects could submit an action to run, too. There's a point where this actually does become a burden, and a pub-sub setup would make for a good improvement there. Is 1 action the threshold for it being a burden?
+Changelog: https://github.com/dtolnay/cargo-llvm-lines/releases/tag/0.4.35
 
-> The nixos branches are updated after completed hydra evaluations. The `-small` jobsets advance multiple times per day, the full jobsets at most once per day. Pulling two times per day sounds reasonable for me, even pulling 4, 8, 12 times per day would be fine.
+## Description of changes
 
-Yep, we could totally improve this on our end 👍.
+## Things done
 
-_(for transparency, I'm the CEO of DetSys and we make FlakeHub. I didn't ask PedroHLC to open this PR: our position was we'd like for this PR to be opened, but wanted it to be important enough where someone else cared enough to do it. I did help author the workflow since it isn't as straightforward as we'd like.)_
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257661
+base-commit: fe814c51140c2e1cf8d7bbeced3a1922d8c2d6c1
