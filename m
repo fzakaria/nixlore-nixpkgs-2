@@ -1,38 +1,46 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_lunarml:_unstable-2023-09-21_=E2=86=92_0.0.20230924?=
-Date: Wed, 27 Sep 2023 03:19:38 +0000
-Message-ID: <257551@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_lunarml:_unstable-2023-09-21_=E2=86=92_0.0.20230924?=
+Date: Wed, 27 Sep 2023 03:19:39 +0000
+Message-ID: <257551.patch.918618ee66b3@nixpkgs.nixlore.dev>
+In-Reply-To: <257551@nixpkgs.nixlore.dev>
+References: <257551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257551/commits/918618ee66b3f1b0a1f4e89be4a9821a947c1199
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257551
-base-commit: 9e69bdb431d5e5db29de818323bc0a600166ff64
+ pkgs/development/compilers/lunarml/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/lunarml/default.nix b/pkgs/development/compilers/lunarml/default.nix
+index 104b7ce688bc..35ebea77782f 100644
+--- a/pkgs/development/compilers/lunarml/default.nix
++++ b/pkgs/development/compilers/lunarml/default.nix
+@@ -5,16 +5,19 @@
+ , lua5_3
+ }:
+ 
++let
++  version = "0.0.20230924";
++in
+ stdenvNoCC.mkDerivation {
+-  pname = "lunarml";
++  inherit version;
+ 
+-  version = "unstable-2023-09-21";
++  pname = "lunarml";
+ 
+   src = fetchFromGitHub {
+     owner = "minoki";
+     repo = "LunarML";
+-    rev = "c6e23ae68149bda550ddb75c0df9f422aa379b3a";
+-    sha256 = "DY4gOCXfGV1OVdGXd6GGvbHlQdWWxMg5TZzkceeOu9o=";
++    rev = "refs/tags/v${version}";
++    sha256 = "QN5iJEpJJZZuUfY/z57bpOQHDU31ecmJPWQtkXsLmDg=";
+   };
+ 
+   outputs = [ "out" "doc" ];
