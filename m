@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils-noprefix: init at 0.0.20
-Date: Wed, 27 Sep 2023 19:45:13 +0000
-Message-ID: <256510.c1737978935@nixpkgs.nixlore.dev>
-In-Reply-To: <256510@nixpkgs.nixlore.dev>
-References: <256510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] `lib.fileset.trace`, `lib.fileset.traceVal`: init
+Date: Wed, 27 Sep 2023 19:48:11 +0000
+Message-ID: <256417.rc1339129180@nixpkgs.nixlore.dev>
+In-Reply-To: <256417.patch.5bbe67bf67b5@nixpkgs.nixlore.dev>
+References: <256417@nixpkgs.nixlore.dev> <256417.patch.5bbe67bf67b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256510#issuecomment-1737978935
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256417#discussion_r1339129180
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build uutils-coreutils-noprefix uutils-coreutils-noprefix.passthru.tests
+> diff --git a/lib/fileset/internal.nix b/lib/fileset/internal.nix
+> @@ -228,18 +235,114 @@ rec {
+> [...]
+> +          # TODO: Consider removing that information from the internal representation for performance.
+> +          # The file types can still be printed by querying them only during tracing
+> +          " (${tree})";
+> +
+> +      # Only for attribute set trees
+> +      traceTreeAttrs = prevLine: indent: tree:
+> +        # Make sure to print the previous line first
+> +        # TODO: This won't be necessary once https://github.com/NixOS/nixpkgs/pull/256544 is merged
+
+Merged!
