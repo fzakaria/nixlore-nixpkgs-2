@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon-bin: 32.3.1 -> 32.4.0.1
-Date: Wed, 27 Sep 2023 09:03:42 +0000
-Message-ID: <257126.c1737000125@nixpkgs.nixlore.dev>
-In-Reply-To: <257126@nixpkgs.nixlore.dev>
-References: <257126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.casbin: 1.28.0 -> 1.31.0
+Date: Wed, 27 Sep 2023 09:15:35 +0000
+Message-ID: <257546.r1646005208@nixpkgs.nixlore.dev>
+In-Reply-To: <257546@nixpkgs.nixlore.dev>
+References: <257546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257126#issuecomment-1737000125
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257546#pullrequestreview-1646005208
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #257614
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
