@@ -1,102 +1,42 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/anki-sync-server: minor cleanup
-Date: Wed, 27 Sep 2023 18:31:04 +0000
-Message-ID: <257692.patch.b474de47797e@nixpkgs.nixlore.dev>
-In-Reply-To: <257692@nixpkgs.nixlore.dev>
-References: <257692@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_nixos/stage-1-systemd:_fix_initrd-fstab_generation_?= =?utf-8?q?for_bind_mounts,_a=E2=80=A6?=
+Date: Wed, 27 Sep 2023 18:34:43 +0000
+Message-ID: <257693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257692/commits/b474de47797ef17172dfb1b4c0015696c59cf82d
-X-GitHub-Login: telotortium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257693
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/misc/anki-sync-server.nix        | 24 +++++++------------
- 1 file changed, 9 insertions(+), 15 deletions(-)
+…gain
 
-diff --git a/nixos/modules/services/misc/anki-sync-server.nix b/nixos/modules/services/misc/anki-sync-server.nix
-index d4805253834b..a65382009417 100644
---- a/nixos/modules/services/misc/anki-sync-server.nix
-+++ b/nixos/modules/services/misc/anki-sync-server.nix
-@@ -2,7 +2,6 @@
-   config,
-   lib,
-   pkgs,
--  utils,
-   ...
- }:
- with lib; let
-@@ -41,19 +40,14 @@ with lib; let
-   '';
- in {
-   options.services.anki-sync-server = {
--    enable = mkEnableOption (lib.mdDoc "anki-sync-server");
-+    enable = mkEnableOption "anki-sync-server";
- 
--    package = mkOption {
--      type = types.package;
--      default = pkgs.anki-sync-server;
--      defaultText = literalExpression "pkgs.anki-sync-server";
--      description = lib.mdDoc "The package to use for the anki-sync-server command.";
--    };
-+    package = mkPackageOption pkgs "anki-sync-server" { };
- 
-     address = mkOption {
-       type = types.str;
-       default = "::1";
--      description = lib.mdDoc ''
-+      description = ''
-         IP address anki-sync-server listens to.
-         Note host names are not resolved.
-       '';
-@@ -62,13 +56,13 @@ in {
-     port = mkOption {
-       type = types.port;
-       default = 27701;
--      description = lib.mdDoc "port anki-sync-server listens to";
-+      description = "Port number anki-sync-server listens to.";
-     };
- 
-     openFirewall = mkOption {
-       default = false;
-       type = types.bool;
--      description = lib.mdDoc "Whether to open the firewall for the specified port.";
-+      description = "Whether to open the firewall for the specified port.";
-     };
- 
-     users = mkOption {
-@@ -77,12 +71,12 @@ in {
-           options = {
-             username = mkOption {
-               type = str;
--              description = lib.mdDoc "User name accepted by anki-sync-server.";
-+              description = "User name accepted by anki-sync-server.";
-             };
-             password = mkOption {
-               type = nullOr str;
-               default = null;
--              description = lib.mdDoc ''
-+              description = ''
-                 Password accepted by anki-sync-server for the associated username.
-                 **WARNING**: This option is **not secure**. This password will
-                 be stored in *plaintext* and will be visible to *all users*.
-@@ -93,7 +87,7 @@ in {
-             passwordFile = mkOption {
-               type = nullOr path;
-               default = null;
--              description = lib.mdDoc ''
-+              description = ''
-                 File containing the password accepted by anki-sync-server for
-                 the associated username.  Make sure to make readable only by
-                 root.
-@@ -101,7 +95,7 @@ in {
-             };
-           };
-         });
--      description = lib.mdDoc "List of user-password pairs to provide to the sync server.";
-+      description = "List of user-password pairs to provide to the sync server.";
-     };
-   };
- 
+See https://github.com/NixOS/nixpkgs/pull/185089
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257693
+base-commit: 366d2f32dd917ed9c0c4d259d76276c12fcdfbdb
