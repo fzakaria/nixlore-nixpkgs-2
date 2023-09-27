@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sentence-splitter: init at 1.4
-Date: Wed, 27 Sep 2023 23:02:19 +0000
-Message-ID: <257438.c1738217592@nixpkgs.nixlore.dev>
-In-Reply-To: <257438@nixpkgs.nixlore.dev>
-References: <257438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] signal-desktop-beta: 6.30.0-beta.2 -> 6.31.0-beta.1, signal-desktop-beta: 6.31.0-beta.1 -> 6.32.0-beta.1
+Date: Wed, 27 Sep 2023 23:38:46 +0000
+Message-ID: <257169.c1738244294@nixpkgs.nixlore.dev>
+In-Reply-To: <257169@nixpkgs.nixlore.dev>
+References: <257169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257438#issuecomment-1738217592
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257169#issuecomment-1738244294
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1126
+Hmm that's fair :thinking: given that we'd probably have to do it manually anyway, I don't think there's a need to rush it. We could wait until the next one.
