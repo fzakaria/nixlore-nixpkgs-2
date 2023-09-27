@@ -1,46 +1,77 @@
-From: "KGB33" <KGB33@users.noreply.github.com>
+From: "Kelton Bassingthwaite" <keltonbassingthwaite@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] router: 1.19.0 -> 1.30.1
-Date: Wed, 27 Sep 2023 03:34:06 +0000
-Message-ID: <257553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] router: 1.19.0 -> 1.30.1
+Date: Wed, 27 Sep 2023 03:34:07 +0000
+Message-ID: <257553.patch.33c7a78ce79f@nixpkgs.nixlore.dev>
+In-Reply-To: <257553@nixpkgs.nixlore.dev>
+References: <257553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257553/commits/33c7a78ce79f61cb08bea2f46b03e0d5a5980ed6
 X-GitHub-Login: KGB33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-- Updated `router` (`v1.19.0` -> `1.30.1`) as it fails to build on Rust 1.72^
-(`unstable` is on 1.72.0). See https://github.com/apollographql/router/issues/3684 .
-
-- Updated `librusty_v8` (`0.60.1` -> `0.74.3`) to match the version in `router`'s `Cargo.lock`.
-
-- Added `cmake` build requirement.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+router v1.19.0 fails to build on Rust 1.72^ (unstable is on 1.72.0).
+See https://github.com/apollographql/router/issues/3684
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257553
-base-commit: 9e69bdb431d5e5db29de818323bc0a600166ff64
+ pkgs/servers/http/router/default.nix     |  8 +++++---
+ pkgs/servers/http/router/librusty_v8.nix | 10 +++++-----
+ 2 files changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/servers/http/router/default.nix b/pkgs/servers/http/router/default.nix
+index 31fc8332c96e..d8c38ec575c8 100644
+--- a/pkgs/servers/http/router/default.nix
++++ b/pkgs/servers/http/router/default.nix
+@@ -2,6 +2,7 @@
+ , callPackage
+ , fetchFromGitHub
+ , rustPlatform
++, cmake
+ , pkg-config
+ , protobuf
+ , elfutils
+@@ -9,18 +10,19 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "router";
+-  version = "1.19.0";
++  version = "1.30.1";
+ 
+   src = fetchFromGitHub {
+     owner = "apollographql";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-IuS7NmlTNmHHnnSZ+YIbV6BnxJW2xprOQ5mkz5FuJEQ=";
++    sha256 = "sha256-mQtIjfXDcEy5HfZbWauL0NQLPneGq9EJt/yB8zMuhSU=";
+   };
+ 
+-  cargoHash = "sha256-yeb+4lgRDssjkEx6bYfGIbn4DJGpZZ/JDmuwFjQ+U+8=";
++  cargoHash = "sha256-XCDU6cXw+Wf5MR6m+HCI8/VFRRylMywktZbd5k7Lcwo=";
+ 
+   nativeBuildInputs = [
++    cmake
+     pkg-config
+     protobuf
+   ];
+diff --git a/pkgs/servers/http/router/librusty_v8.nix b/pkgs/servers/http/router/librusty_v8.nix
+index 60c6b4caef88..b7d06c0db372 100644
+--- a/pkgs/servers/http/router/librusty_v8.nix
++++ b/pkgs/servers/http/router/librusty_v8.nix
+@@ -10,11 +10,11 @@ let
+   };
+ in
+ fetch_librusty_v8 {
+-  version = "0.60.1";
++  version = "0.74.3";
+   shas = {
+-    x86_64-linux = "sha256-P8H+XJqrt9jdKM885L1epMldp+stwmEw+0Gtd2x3r4g=";
+-    aarch64-linux = "sha256-frHpBP2pL3o4efFLHP2r3zsWJrNT93yYu2Qkxv+7m8Y=";
+-    x86_64-darwin = "sha256-taewoYBkyikqWueLSD9dW1EDjzkV68Xplid1UaLZgRM=";
+-    aarch64-darwin = "sha256-s2YEVbuYpiT/qrmE37aXk13MetrnJo6l+s1Q2y6b5kU=";
++    x86_64-linux = "sha256-8pa8nqA6rbOSBVnp2Q8/IQqh/rfYQU57hMgwU9+iz4A=";
++    aarch64-linux = "sha256-3kXOV8rlCNbNBdXgOtd3S94qO+JIKyOByA4WGX+XVP0=";
++    x86_64-darwin = "sha256-iBBVKZiSoo08YEQ8J/Rt1/5b7a+2xjtuS6QL/Wod5nQ=";
++    aarch64-darwin = "sha256-Djnuc3l/jQKvBf1aej8LG5Ot2wPT0m5Zo1B24l1UHsM=";
+   };
+ }
