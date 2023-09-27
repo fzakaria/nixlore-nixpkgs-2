@@ -1,27 +1,17 @@
-From: "Fryuni" <Fryuni@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] turso-cli: 0.82.0 -> 0.85.3
-Date: Wed, 27 Sep 2023 22:03:56 +0000
-Message-ID: <257627.rc1339272110@nixpkgs.nixlore.dev>
-In-Reply-To: <257627.rc1339228065@nixpkgs.nixlore.dev>
-References: <257627@nixpkgs.nixlore.dev> <257627.rc1339228065@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/stage-1-systemd:_fix_initrd-fstab_generat?= =?utf-8?q?ion_for_bind_mounts,_a=E2=80=A6?=
+Date: Wed, 27 Sep 2023 22:04:13 +0000
+Message-ID: <257693.r1647631284@nixpkgs.nixlore.dev>
+In-Reply-To: <257693@nixpkgs.nixlore.dev>
+References: <257693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257627#discussion_r1339272110
-X-GitHub-Login: Fryuni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257693#pullrequestreview-1647631284
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/turso-cli/default.nix b/pkgs/development/tools/turso-cli/default.nix
-> @@ -1,27 +1,35 @@
-> [...]
-> +  vendorHash = "sha256-OiLb+aLZfTLtxNWBJYyyrFXBGbsGKS5rjP+P6RQ94wE=";
-> +
-> +  # Build with production code
-> +  tags = ["prod"];
-> +  # Include version for `turso --version` reporting
-> +  preBuild = ''
-> +    echo "v${version} (nix build)" > internal/cmd/version.txt
-> +  '';
+Changes requested.
 
-I'll try it out when I get back home
+@NickCao This allows us to remove the `rootPrefix` argument from that function. Can you please do that? And then this looks good to me to merge.
