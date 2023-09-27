@@ -1,63 +1,83 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] mkosi: fix missing pefile dependency
-Date: Wed, 27 Sep 2023 16:36:52 +0000
-Message-ID: <257671.patch.c19e5ee30156@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] mkosi: add qemu for starting vms
+Date: Wed, 27 Sep 2023 16:36:53 +0000
+Message-ID: <257671.patch.8271210aaae3@nixpkgs.nixlore.dev>
 In-Reply-To: <257671@nixpkgs.nixlore.dev>
 References: <257671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257671/commits/c19e5ee3015637c3d40a427593baf9931455017c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257671/commits/8271210aaae3b6f2cc59530b147dcbebf6e56164
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When building a bootable image, mkosi will invoke python with a script
-that import pefile. We therefor add a python interpreter with the
-needed module and pass it over the intended env var.
+Adding the option to build mkosi with qemu support, which enables
+the usage of 'mkosi qemu' to boot the previously built image as VM.
+This will only work for host=target right now, further effort
+is required to allow target with different arch.
 
 Co-authored-by: Malte Poll <mp@edgeless.systems>
 Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
- pkgs/tools/virtualization/mkosi/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/tools/virtualization/mkosi/default.nix | 27 +++++++++++++++------
+ 1 file changed, 20 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/tools/virtualization/mkosi/default.nix b/pkgs/tools/virtualization/mkosi/default.nix
-index 69c9462c63d4..608d60387f5f 100644
+index 608d60387f5f..79a34b15fd4a 100644
 --- a/pkgs/tools/virtualization/mkosi/default.nix
 +++ b/pkgs/tools/virtualization/mkosi/default.nix
-@@ -1,10 +1,12 @@
+@@ -1,15 +1,22 @@
  { lib
  , fetchFromGitHub
-+, python3
++, stdenv
+ , python3
++, bubblewrap
++, systemd
++
++  # Python packages
  , setuptools
  , setuptools-scm
  , wheel
  , buildPythonApplication
  , pytestCheckHook
-+, pefile
- , bubblewrap
- , systemd
- , stdenv
-@@ -19,6 +21,10 @@ let
-     withEfi = true;
-     withUkify = true;
-   };
+ , pefile
+-, bubblewrap
+-, systemd
+-, stdenv
 +
-+  python3pefile = python3.withPackages (ps: with ps; [
-+    pefile
-+  ]);
- in
- buildPythonApplication rec {
-   pname = "mkosi";
-@@ -49,6 +55,10 @@ buildPythonApplication rec {
-     wheel
-   ];
++  # Optional dependencies
++, withQemu ? false
++, qemu
++, OVMF
+ }:
+ let
+   # For systemd features used by mkosi, see
+@@ -43,10 +50,14 @@ buildPythonApplication rec {
+   # Fix ctypes finding library
+   # https://github.com/NixOS/nixpkgs/issues/7307
+   patchPhase = lib.optionalString stdenv.isLinux ''
+-    substituteInPlace mkosi/run.py --replace \
+-      'ctypes.util.find_library("c")' "'${stdenv.cc.libc}/lib/libc.so.6'"
+-    substituteInPlace mkosi/__init__.py --replace \
+-      '/usr/lib/systemd/ukify' "${systemdForMkosi}/lib/systemd/ukify"
++    substituteInPlace mkosi/run.py \
++      --replace 'ctypes.util.find_library("c")' "'${stdenv.cc.libc}/lib/libc.so.6'"
++    substituteInPlace mkosi/__init__.py \
++      --replace '/usr/lib/systemd/ukify' "${systemdForMkosi}/lib/systemd/ukify"
++  '' + lib.optionalString withQemu ''
++    substituteInPlace mkosi/qemu.py \
++      --replace '/usr/share/ovmf/x64/OVMF_VARS.fd' "${OVMF.variables}" \
++      --replace '/usr/share/ovmf/x64/OVMF_CODE.fd' "${OVMF.firmware}"
+   '';
  
-+  makeWrapperArgs = [
-+    "--set MKOSI_INTERPRETER ${python3pefile}/bin/python3"
-+  ];
-+
+   nativeBuildInputs = [
+@@ -62,6 +73,8 @@ buildPythonApplication rec {
    propagatedBuildInputs = [
      systemdForMkosi
      bubblewrap
++  ] ++ lib.optional withQemu [
++    qemu
+   ];
+ 
+   postInstall = ''
