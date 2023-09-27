@@ -1,40 +1,72 @@
-From: "somasis" <somasis@users.noreply.github.com>
+From: "Kylie McClain" <kylie@somas.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hackneyed: 0.8.2 -> 0.9.1
-Date: Wed, 27 Sep 2023 01:55:59 +0000
-Message-ID: <257545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hackneyed: 0.8.2 -> 0.9.1
+Date: Wed, 27 Sep 2023 01:56:00 +0000
+Message-ID: <257545.patch.562376398d41@nixpkgs.nixlore.dev>
+In-Reply-To: <257545@nixpkgs.nixlore.dev>
+References: <257545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257545/commits/562376398d4108bee1ddd46c44864d9947f1301c
 X-GitHub-Login: somasis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://gitlab.com/Enthymeme/hackneyed-x11-cursors/-/tags/0.9.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257545
-base-commit: 0f2df4b9ecdf499192e2e48b9db40ceee8957b34
+ pkgs/data/icons/hackneyed/default.nix | 26 +++++++++++++++++++-------
+ 1 file changed, 19 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/data/icons/hackneyed/default.nix b/pkgs/data/icons/hackneyed/default.nix
+index 74aedaa3786e..e26a32b159ec 100644
+--- a/pkgs/data/icons/hackneyed/default.nix
++++ b/pkgs/data/icons/hackneyed/default.nix
+@@ -1,29 +1,41 @@
+-{ lib, fetchzip, stdenvNoCC, fetchFromGitLab, xcursorgen, imagemagick6, inkscape }:
++{ lib, stdenvNoCC, fetchFromGitLab, imagemagick, inkscape, xcursorgen }:
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "hackneyed";
+-  version = "0.8.2";
++  version = "0.9.1";
+ 
+   src = fetchFromGitLab {
+     owner = "Enthymeme";
+     repo = "hackneyed-x11-cursors";
+     rev = version;
+-    sha256 = "sha256-Wtrw/EzxCj4cAyfdBp0OJE4+c6FouW7+b6nFTLxdXNY=";
++    hash = "sha256-+7QtHgBuhJtQejiHeZ+QoedJo24LqSY51XRVLv9Ho2g=";
+   };
+ 
+-  buildInputs = [ imagemagick6 inkscape xcursorgen ];
++  nativeBuildInputs = [ imagemagick inkscape xcursorgen ];
+ 
+   postPatch = ''
+     patchShebangs *.sh
+-    substituteInPlace make-png.sh \
+-      --replace /usr/bin/inkscape ${inkscape}/bin/inkscape
+   '';
+ 
+   enableParallelBuilding = true;
+ 
+-  makeFlags = [ "PREFIX=$(out)" ];
++  makeFlags = [
++    "INKSCAPE=inkscape"
++    "INSTALL=install"
++    "PREFIX=$(out)"
++    "VERBOSE=1"
++    "XCURSORGEN=xcursorgen"
++  ];
++
+   buildFlags = [ "theme" "theme.left" ];
+ 
++  # The Makefile declares a dependency on the value of $(INKSCAPE) for some reason;
++  # it's unnecessary for building though.
++  prePatch = ''
++    substituteInPlace GNUmakefile \
++        --replace 'inkscape-version: $(INKSCAPE)' 'inkscape-version:'
++  '';
++
+   meta = with lib; {
+     homepage = "https://gitlab.com/Enthymeme/hackneyed-x11-cursors";
+     description = "A scalable cursor theme that resembles Windows 3.x/NT 3.x cursors";
