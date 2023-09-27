@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: fix broken build due to cbfs tests for now
-Date: Wed, 27 Sep 2023 11:18:15 +0000
-Message-ID: <257635.c1737198130@nixpkgs.nixlore.dev>
-In-Reply-To: <257635@nixpkgs.nixlore.dev>
-References: <257635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mypy-boto3-s3: 1.28.52 -> 1.28.55
+Date: Wed, 27 Sep 2023 11:21:59 +0000
+Message-ID: <257610.merged.1695813719@nixpkgs.nixlore.dev>
+In-Reply-To: <257610@nixpkgs.nixlore.dev>
+References: <257610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257635#issuecomment-1737198130
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257610
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please edit your commit message to mention explicitly the reason for disabling as mentioning issues are not "durable" data. :)
+Merged into master as 89d153d65eb0607dcbd9dd3b38fd31cfea0fbb65.
