@@ -1,45 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] python311Packages.dissect: 3.8.1 -> 3.9
-Date: Wed, 27 Sep 2023 09:18:18 +0000
-Message-ID: <257618.patch.9f0e76b6f89a@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] python311Packages.dissect-volume: disable failing tests
+Date: Wed, 27 Sep 2023 09:18:19 +0000
+Message-ID: <257618.patch.0168e735a91a@nixpkgs.nixlore.dev>
 In-Reply-To: <257618@nixpkgs.nixlore.dev>
 References: <257618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257618/commits/9f0e76b6f89a4d2807f47ad8b8f066efaf703f43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257618/commits/0168e735a91a68b12cb64809e385cfa659575e2c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect/compare/refs/tags/3.8.1...3.9
-
-Changelog: https://github.com/fox-it/dissect/releases/tag/3.9
 ---
- pkgs/development/python-modules/dissect/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/dissect-volume/default.nix          | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/dissect/default.nix b/pkgs/development/python-modules/dissect/default.nix
-index 01b1907a95df..e9b1c6b46a6e 100644
---- a/pkgs/development/python-modules/dissect/default.nix
-+++ b/pkgs/development/python-modules/dissect/default.nix
-@@ -32,16 +32,16 @@
+diff --git a/pkgs/development/python-modules/dissect-volume/default.nix b/pkgs/development/python-modules/dissect-volume/default.nix
+index 8ee277f36f2e..3cf3282c0b5b 100644
+--- a/pkgs/development/python-modules/dissect-volume/default.nix
++++ b/pkgs/development/python-modules/dissect-volume/default.nix
+@@ -43,6 +43,16 @@ buildPythonPackage rec {
+     "dissect.volume"
+   ];
  
- buildPythonPackage rec {
-   pname = "dissect";
--  version = "3.8.1";
-+  version = "3.9";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.8.1";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "fox-it";
-     repo = "dissect";
-     rev = "refs/tags/${version}";
--    hash = "sha256-WbKzmLeGsvzFA/bTTCqBEj/unbnzKQFzHFPRG411Cos=";
-+    hash = "sha256-lNa6GiX0hCZFVyiokBzEKGsvimSkUkgR1bkQMhxUbDw=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
++  disabledTests = [
++    # gzip.BadGzipFile: Not a gzipped file
++    "test_ddf_read"
++    "test_dm_thin"
++    "test_lvm_mirro"
++    "test_lvm_thin"
++    "test_md_raid0_zones"
++    "test_md_read"
++  ];
++
+   meta = with lib; {
+     description = "Dissect module implementing various utility functions for the other Dissect modules";
+     homepage = "https://github.com/fox-it/dissect.volume";
