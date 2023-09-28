@@ -1,15 +1,19 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zitadel: init at 2.37.2; nixos/zitadel: init
-Date: Thu, 28 Sep 2023 11:41:50 +0000
-Message-ID: <254896.c1738983042@nixpkgs.nixlore.dev>
-In-Reply-To: <254896@nixpkgs.nixlore.dev>
-References: <254896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deck: 1.26.0 -> 1.27.0
+Date: Thu, 28 Sep 2023 12:44:37 +0000
+Message-ID: <254728.c1739092639@nixpkgs.nixlore.dev>
+In-Reply-To: <254728@nixpkgs.nixlore.dev>
+References: <254728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254896#issuecomment-1738983042
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254728#issuecomment-1739092639
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything missing on this? I'm eager to try it out :+1:
+Result of `nixpkgs-review pr 254728` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- deck
