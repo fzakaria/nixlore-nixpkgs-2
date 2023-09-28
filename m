@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lldpd: 1.0.16 -> 1.0.17
-Date: Sat, 23 Sep 2023 18:56:13 +0000
-Message-ID: <234356.c1732387516@nixpkgs.nixlore.dev>
-In-Reply-To: <234356@nixpkgs.nixlore.dev>
-References: <234356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.requests: add some key reverse-dependencies to `passthru.tests`
+Date: Thu, 28 Sep 2023 23:03:50 +0000
+Message-ID: <234410.c1740105869@nixpkgs.nixlore.dev>
+In-Reply-To: <234410@nixpkgs.nixlore.dev>
+References: <234410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234356#issuecomment-1732387516
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234410#issuecomment-1740105869
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.05 with exitcode 1
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2699
