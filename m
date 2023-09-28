@@ -1,73 +1,180 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] libreoffice: reformat a bit kdeIntegration postPatch hook
-Date: Thu, 28 Sep 2023 16:12:56 +0000
-Message-ID: <257853.patch.159b8a6eb2f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] libreoffice: remove stale, unused patches
+Date: Thu, 28 Sep 2023 16:12:57 +0000
+Message-ID: <257853.patch.082984ef708e@nixpkgs.nixlore.dev>
 In-Reply-To: <257853@nixpkgs.nixlore.dev>
 References: <257853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257853/commits/159b8a6eb2f345d85de99b9ec5ffca538ae49e57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257853/commits/082984ef708e2f557c14bdeb259bb8163b1a253c
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Put the xdg-open -> kde-open5 substitution in the kdeIntegration
-conditioned block, also put the comment about it from above the
-postPatch near there.
 ---
- .../office/libreoffice/default.nix            | 33 +++++++++----------
- 1 file changed, 15 insertions(+), 18 deletions(-)
+ .../office/libreoffice/gpgme-1.18.patch       |  10 --
+ .../office/libreoffice/poppler-22-04-0.patch  | 100 ------------------
+ .../skip-failed-test-with-icu70.patch         |  29 -----
+ 3 files changed, 139 deletions(-)
+ delete mode 100644 pkgs/applications/office/libreoffice/gpgme-1.18.patch
+ delete mode 100644 pkgs/applications/office/libreoffice/poppler-22-04-0.patch
+ delete mode 100644 pkgs/applications/office/libreoffice/skip-failed-test-with-icu70.patch
 
-diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
-index a64d02aad0f2..051125cd5c3c 100644
---- a/pkgs/applications/office/libreoffice/default.nix
-+++ b/pkgs/applications/office/libreoffice/default.nix
-@@ -229,25 +229,7 @@ in stdenv.mkDerivation (finalAttrs: {
-       (x: lib.optional (x?dev) x.dev)
-       finalAttrs.buildInputs);
- 
--  ### QT/KDE
--  #
--  # configure.ac assumes that the first directory that contains headers and
--  # libraries during its checks contains *all* the relevant headers/libs which
--  # obviously doesn't work for us, so we have 2 options:
--  #
--  # 1. patch configure.ac in order to specify the direct paths to various Qt/KDE
--  # dependencies which is ugly and brittle, or
--  #
--  # 2. use symlinkJoin to pull in the relevant dependencies and just patch in
--  # that path which is *also* ugly, but far less likely to break
--  #
--  # The 2nd option is not very Nix'y, but I'll take robust over nice any day.
--  # Additionally, it's much easier to fix if LO breaks on the next upgrade (just
--  # add the missing dependencies to it).
-   postPatch = ''
--    substituteInPlace shell/source/unix/exec/shellexec.cxx \
--      --replace xdg-open ${if kdeIntegration then "kde-open5" else "xdg-open"}
--
-     # configure checks for header 'gpgme++/gpgmepp_version.h',
-     # and if it is found (no matter where) uses a hardcoded path
-     # in what presumably is an effort to make it possible to write
-@@ -258,6 +240,21 @@ in stdenv.mkDerivation (finalAttrs: {
-       'GPGMEPP_CFLAGS=-I/usr/include/gpgme++' \
-       'GPGMEPP_CFLAGS=-I${gpgme.dev}/include/gpgme++'
-   '' + optionalString kdeIntegration ''
-+    substituteInPlace shell/source/unix/exec/shellexec.cxx \
-+      --replace xdg-open kde-open5
-+    # configure.ac assumes that the first directory that contains headers and
-+    # libraries during its checks contains *all* the relevant headers/libs which
-+    # obviously doesn't work for us, so we have 2 options:
-+    #
-+    # 1. patch configure.ac in order to specify the direct paths to various Qt/KDE
-+    # dependencies which is ugly and brittle, or
-+    #
-+    # 2. use symlinkJoin to pull in the relevant dependencies and just patch in
-+    # that path which is *also* ugly, but far less likely to break
-+    #
-+    # The 2nd option is not very Nix'y, but I'll take robust over nice any day.
-+    # Additionally, it's much easier to fix if LO breaks on the next upgrade (just
-+    # add the missing dependencies to it).
-     substituteInPlace configure.ac \
-       --replace '$QT5INC ' '$QT5INC ${kdeDeps}/include ' \
-       --replace '$QT5LIB ' '$QT5LIB ${kdeDeps}/lib ' \
+diff --git a/pkgs/applications/office/libreoffice/gpgme-1.18.patch b/pkgs/applications/office/libreoffice/gpgme-1.18.patch
+deleted file mode 100644
+index f554371e91b8..000000000000
+--- a/pkgs/applications/office/libreoffice/gpgme-1.18.patch
++++ /dev/null
+@@ -1,10 +0,0 @@
+-The way this check mixes C and C++ started to cause issues since gpgme 1.18.0
+-But we can confidently skip the function check anyway.
+---- a/configure.ac
+-+++ b/configure.ac
+-@@ -12302,4 +12302 @@
+--        # progress_callback is the only func with plain C linkage
+--        # checking for it also filters out older, KDE-dependent libgpgmepp versions
+--        AC_CHECK_LIB(gpgmepp, progress_callback, [ GPGMEPP_LIBS=-lgpgmepp ],
+--            [AC_MSG_ERROR(gpgmepp not found or not functional)], [])
+-+        GPGMEPP_LIBS=-lgpgmepp
+diff --git a/pkgs/applications/office/libreoffice/poppler-22-04-0.patch b/pkgs/applications/office/libreoffice/poppler-22-04-0.patch
+deleted file mode 100644
+index c907bf1680b4..000000000000
+--- a/pkgs/applications/office/libreoffice/poppler-22-04-0.patch
++++ /dev/null
+@@ -1,100 +0,0 @@
+-Patch from OpenSUSE
+-https://build.opensuse.org/package/view_file/LibreOffice:Factory/libreoffice/poppler-22-04-0.patch?expand=1&rev=45e176f964509ebe3560d0dbf1ec8be9
+-Index: libreoffice-7.3.3.1/sdext/source/pdfimport/xpdfwrapper/pdfioutdev_gpl.cxx
+-===================================================================
+---- libreoffice-7.3.3.1.orig/sdext/source/pdfimport/xpdfwrapper/pdfioutdev_gpl.cxx
+-+++ libreoffice-7.3.3.1/sdext/source/pdfimport/xpdfwrapper/pdfioutdev_gpl.cxx
+-@@ -474,12 +474,21 @@ int PDFOutDev::parseFont( long long nNew
+-     {
+-         // TODO(P3): Unfortunately, need to read stream twice, since
+-         // we must write byte count to stdout before
+-+#if POPPLER_CHECK_VERSION(22, 04, 0) // readEmbFontFile signature changed
+-+        auto pBuf = gfxFont->readEmbFontFile( m_pDoc->getXRef());
+-+        if ( pBuf )
+-+        {
+-+            aNewFont.isEmbedded = true;
+-+            nSize = pBuf->size();
+-+        }
+-+#else
+-         char* pBuf = gfxFont->readEmbFontFile( m_pDoc->getXRef(), &nSize );
+-         if( pBuf )
+-         {
+-             aNewFont.isEmbedded = true;
+-             gfree(pBuf);
+-         }
+-+#endif
+-     }
+- 
+-     m_aFontMap[ nNewId ] = aNewFont;
+-@@ -492,21 +501,35 @@ void PDFOutDev::writeFontFile( GfxFont*
+-         return;
+- 
+-     int nSize = 0;
+-+#if POPPLER_CHECK_VERSION(22, 04, 0) // readEmbFontFile signature changed
+-+    auto pBuf = gfxFont->readEmbFontFile( m_pDoc->getXRef());
+-+    if ( !pBuf )
+-+        return;
+-+    nSize = pBuf->size();
+-+#else
+-     char* pBuf = gfxFont->readEmbFontFile( m_pDoc->getXRef(), &nSize );
+-     if( !pBuf )
+-         return;
+-+#endif
+- 
+-     // ---sync point--- see SYNC STREAMS above
+-     fflush(stdout);
+- 
+-+#if POPPLER_CHECK_VERSION(22, 04, 0) // readEmbFontFile signature changed
+-+    if( fwrite(pBuf->data(), sizeof(unsigned char), nSize, g_binary_out) != static_cast<size_t>(nSize) )
+-+    {
+-+#else
+-     if( fwrite(pBuf, sizeof(char), nSize, g_binary_out) != static_cast<size_t>(nSize) )
+-     {
+-         gfree(pBuf);
+-+#endif
+-         exit(1); // error
+-     }
+-     // ---sync point--- see SYNC STREAMS above
+-     fflush(g_binary_out);
+-+#if !POPPLER_CHECK_VERSION(22, 04, 0) // readEmbFontFile signature changed
+-     gfree(pBuf);
+-+#endif
+- }
+- 
+- #if POPPLER_CHECK_VERSION(0, 83, 0)
+-@@ -759,7 +782,11 @@ void PDFOutDev::updateFont(GfxState *sta
+- {
+-     assert(state);
+- 
+-+#if POPPLER_CHECK_VERSION(22, 04, 0)
+-+    std::shared_ptr<GfxFont> gfxFont = state->getFont();
+-+#else
+-     GfxFont *gfxFont = state->getFont();
+-+#endif
+-     if( !gfxFont )
+-         return;
+- 
+-@@ -776,7 +803,11 @@ void PDFOutDev::updateFont(GfxState *sta
+-         m_aFontMap.find( fontID );
+-     if( it == m_aFontMap.end() )
+-     {
+-+#if POPPLER_CHECK_VERSION(22, 04, 0)
+-+        nEmbedSize = parseFont( fontID, gfxFont.get(), state );
+-+#else
+-         nEmbedSize = parseFont( fontID, gfxFont, state );
+-+#endif
+-         it = m_aFontMap.find( fontID );
+-     }
+- 
+-@@ -806,7 +837,11 @@ void PDFOutDev::updateFont(GfxState *sta
+- 
+-     if (nEmbedSize)
+-     {
+-+#if POPPLER_CHECK_VERSION(22, 04, 0)
+-+        writeFontFile(gfxFont.get());
+-+#else
+-         writeFontFile(gfxFont);
+-+#endif
+-     }
+- }
+- 
+diff --git a/pkgs/applications/office/libreoffice/skip-failed-test-with-icu70.patch b/pkgs/applications/office/libreoffice/skip-failed-test-with-icu70.patch
+deleted file mode 100644
+index d3ae91835ada..000000000000
+--- a/pkgs/applications/office/libreoffice/skip-failed-test-with-icu70.patch
++++ /dev/null
+@@ -1,29 +0,0 @@
+---- a/i18npool/qa/cppunit/test_breakiterator.cxx
+-+++ b/i18npool/qa/cppunit/test_breakiterator.cxx
+-@@ -35,7 +35,7 @@ public:
+-     void testWeak();
+-     void testAsian();
+-     void testThai();
+--#if (U_ICU_VERSION_MAJOR_NUM > 51)
+-+#if (U_ICU_VERSION_MAJOR_NUM > 51 && U_ICU_VERSION_MAJOR_NUM < 70)
+-     void testLao();
+- #ifdef TODO
+-     void testNorthernThai();
+-@@ -52,7 +52,7 @@ public:
+-     CPPUNIT_TEST(testWeak);
+-     CPPUNIT_TEST(testAsian);
+-     CPPUNIT_TEST(testThai);
+--#if (U_ICU_VERSION_MAJOR_NUM > 51)
+-+#if (U_ICU_VERSION_MAJOR_NUM > 51 && U_ICU_VERSION_MAJOR_NUM < 70)
+-     CPPUNIT_TEST(testLao);
+- #ifdef TODO
+-     CPPUNIT_TEST(testKhmer);
+-@@ -843,7 +843,7 @@ void TestBreakIterator::testAsian()
+-     }
+- }
+- 
+--#if (U_ICU_VERSION_MAJOR_NUM > 51)
+-+#if (U_ICU_VERSION_MAJOR_NUM > 51 && U_ICU_VERSION_MAJOR_NUM < 70)
+- //A test to ensure that our Lao word boundary detection is useful
+- void TestBreakIterator::testLao()
+- {
