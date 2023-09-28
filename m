@@ -1,15 +1,21 @@
-From: "b3nj5m1n" <b3nj5m1n@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] onagre: fix add dependencies and wrap binary
-Date: Thu, 28 Sep 2023 20:48:16 +0000
-Message-ID: <235072.c1739982834@nixpkgs.nixlore.dev>
+Date: Thu, 28 Sep 2023 22:05:14 +0000
+Message-ID: <235072.c1740063363@nixpkgs.nixlore.dev>
 In-Reply-To: <235072@nixpkgs.nixlore.dev>
 References: <235072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235072#issuecomment-1739982834
-X-GitHub-Login: b3nj5m1n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235072#issuecomment-1740063363
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works for me on an AMD machine (RX 5700 XT) running sway, although it also doesn't use the desktop icons.
+IIRC the icons just won't work with this version.
+The current main branch of `onagre` should work, but it is sadly not released yet.
+You can look at a (hopefully) working build with icons here: 
+```
+ nix build github:a-kenji/dotfiles/update/onagre#nixosModules.home.onagre
+ nix run github:a-kenji/dotfiles/update/onagre#nixosModules.home.onagre
+```
