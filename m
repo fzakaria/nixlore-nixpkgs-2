@@ -1,15 +1,16 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Julow" <Julow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grimblast: init at unstable-2023-09-06
-Date: Wed, 27 Sep 2023 17:21:58 +0000
-Message-ID: <241197.merged.1695835318@nixpkgs.nixlore.dev>
-In-Reply-To: <241197@nixpkgs.nixlore.dev>
-References: <241197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] odig: Init at 0.0.9
+Date: Thu, 28 Sep 2023 10:05:13 +0000
+Message-ID: <241493.c1738854471@nixpkgs.nixlore.dev>
+In-Reply-To: <241493@nixpkgs.nixlore.dev>
+References: <241493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241197
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241493#issuecomment-1738854471
+X-GitHub-Login: Julow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 364d7f4ef6fe68908698f1b5dbf36225c3d13eb2.
+Hi, I just rebased. The added `buildTopkgPackage` function is critical to maintain the added package and has an approval.
+Can we merge this ?
