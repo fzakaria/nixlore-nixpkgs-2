@@ -1,23 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.4.7 -> 1.5.3
-Date: Thu, 28 Sep 2023 11:27:38 +0000
-Message-ID: <257701.rc1339976086@nixpkgs.nixlore.dev>
-In-Reply-To: <257701.rc1339962466@nixpkgs.nixlore.dev>
-References: <257701@nixpkgs.nixlore.dev> <257701.rc1339962466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colloid-gtk-theme: 2023-08-12 -> 2023.04.11
+Date: Thu, 28 Sep 2023 11:28:45 +0000
+Message-ID: <257751.c1738966433@nixpkgs.nixlore.dev>
+In-Reply-To: <257751@nixpkgs.nixlore.dev>
+References: <257751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257701#discussion_r1339976086
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257751#issuecomment-1738966433
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vencord/default.nix b/pkgs/misc/vencord/default.nix
-> @@ -36,13 +36,15 @@ buildNpmPackage rec {
->    # Supresses an error about esbuild's version.
->    npmRebuildFlags = [ "|| true" ];
->  
-> -  npmDepsHash = "sha256-GoVVOLg20oi0MJGLqevpiqHDM/7yaRJSQnM/tt+AkQ8=";
-> +  makeCacheWritable = true;
-
-Could you try regenerating it using `npm install --legacy-peer-deps -f`? That's what @FlafyDev and I have been doing IIRC
+This would be a downgrade.
