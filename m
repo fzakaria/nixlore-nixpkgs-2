@@ -1,32 +1,31 @@
-From: "ztzg" <ztzg@users.noreply.github.com>
+From: "Damien Diederen" <dd@crosstwine.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] treewide: fix invalid gentoo/distfiles urls
-Date: Thu, 28 Sep 2023 09:57:20 +0000
-Message-ID: <257808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nettools: fix url; avoid gentoo/distfiles which now uses hashed directories
+Date: Thu, 28 Sep 2023 09:57:21 +0000
+Message-ID: <257808.patch.ef42697f0a5e@nixpkgs.nixlore.dev>
+In-Reply-To: <257808@nixpkgs.nixlore.dev>
+References: <257808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257808/commits/ef42697f0a5e62ead973ddbacec59e9b16eb42ec
 X-GitHub-Login: ztzg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Gentoo recently updated its [distfile mirror directory structure](https://www.gentoo.org/glep/glep-0075.html#status):
-
-> As of 2019-10-18, the Gentoo Infrastructure team has successfully deployed the filename-hash BLAKE2B 8 layout on Gentoo mirrors. The previous flat directory structure has been removed on 2023-09-14.
-
-This set of patches updates the URLs of a few packages.
-
-This change in Gentoo raises some questions wrt. the discoverability of new releases, etc.; those are *not* addressed in the initial version of this PR (the hash prefixes were determined "manually").
-
-## Things done
-
-- Built on platform(s)
-  - [x ] x86_64-linux
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257808
-base-commit: a50cea84be6f4706e563b6785418b85977b79a0c
+ pkgs/os-specific/linux/net-tools/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/net-tools/default.nix b/pkgs/os-specific/linux/net-tools/default.nix
+index 9630b5c0c7a1..bedeaadc294e 100644
+--- a/pkgs/os-specific/linux/net-tools/default.nix
++++ b/pkgs/os-specific/linux/net-tools/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+   version = "2.10";
+ 
+   src = fetchurl {
+-    url = "mirror://gentoo/distfiles/${pname}-${version}.tar.xz";
++    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.xz";
+     sha256 = "sha256-smJDWlJB6Jv6UcPKvVEzdTlS96e3uT8y4Iy52W9YDWk=";
+   };
+ 
