@@ -1,40 +1,60 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "Robert James Hernandez" <rob@sarcasticadmin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pat: support libax25
-Date: Thu, 28 Sep 2023 22:27:42 +0000
-Message-ID: <257921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pat: support libax25
+Date: Thu, 28 Sep 2023 22:27:43 +0000
+Message-ID: <257921.patch.4be0eae955e5@nixpkgs.nixlore.dev>
+In-Reply-To: <257921@nixpkgs.nixlore.dev>
+References: <257921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257921/commits/4be0eae955e545485fd59142e5ad3fc850341c49
 X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Enabling `libax25` for `pat`, including man pages, and adding myself as a maintainer to the pkg.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257921
-base-commit: a45ba81da3fa33b522813b15df4f9a584ffee6e3
+ pkgs/applications/radio/pat/default.nix | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/radio/pat/default.nix b/pkgs/applications/radio/pat/default.nix
+index 58eefd0dbcd0..96211d33e691 100644
+--- a/pkgs/applications/radio/pat/default.nix
++++ b/pkgs/applications/radio/pat/default.nix
+@@ -1,4 +1,10 @@
+-{ lib, stdenv, buildGoModule, fetchFromGitHub }:
++{ lib
++, stdenv
++, buildGoModule
++, fetchFromGitHub
++, libax25
++, installShellFiles
++}:
+ 
+ buildGoModule rec {
+   pname = "pat";
+@@ -15,10 +21,25 @@ buildGoModule rec {
+ 
+   ldflags = [ "-s" "-w" ];
+ 
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  buildInputs = lib.optional stdenv.isLinux [ libax25 ];
++
++  # Needed by wl2k-go go module for libax25 to include support for Linux' AX.25 stack by linking against libax25.
++  # ref: https://github.com/la5nta/wl2k-go/blob/abe3ae5bf6a2eec670a21672d461d1c3e1d4c2f3/transport/ax25/ax25.go#L11-L17
++  tags = lib.optionals stdenv.isLinux [ "libax25" ];
++
++  postInstall = ''
++    installManPage man/pat-configure.1 man/pat.1
++  '';
++
+   meta = with lib; {
+     description = "Pat is a cross platform Winlink client written in Go.";
+     homepage = "https://getpat.io/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ dotemup ];
++    platforms = platforms.unix;
+   };
+ }
