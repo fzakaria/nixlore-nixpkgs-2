@@ -1,100 +1,108 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "stevalkr" <stevalkr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.click-aliases: 1.0.1 -> 1.0.2
-Date: Thu, 28 Sep 2023 07:24:18 +0000
-Message-ID: <257787.patch.2ab8087018e2@nixpkgs.nixlore.dev>
-In-Reply-To: <257787@nixpkgs.nixlore.dev>
-References: <257787@nixpkgs.nixlore.dev>
+Subject: Package request: evo
+Date: Thu, 28 Sep 2023 07:25:30 +0000
+Message-ID: <257788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257787/commits/2ab8087018e2829faf5a4a1e22be4c382fba8d9a
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257788
+X-GitHub-Login: stevalkr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../0001-Fix-quotes-in-test.patch             | 39 -------------------
- .../python-modules/click-aliases/default.nix  | 11 ++++--
- 2 files changed, 7 insertions(+), 43 deletions(-)
- delete mode 100644 pkgs/development/python-modules/click-aliases/0001-Fix-quotes-in-test.patch
+Python package for the evaluation of odometry and SLAM.
 
-diff --git a/pkgs/development/python-modules/click-aliases/0001-Fix-quotes-in-test.patch b/pkgs/development/python-modules/click-aliases/0001-Fix-quotes-in-test.patch
-deleted file mode 100644
-index 13cc6a68e8d3..000000000000
---- a/pkgs/development/python-modules/click-aliases/0001-Fix-quotes-in-test.patch
-+++ /dev/null
-@@ -1,39 +0,0 @@
--From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
--From: Nicolas Benes <nbenes.gh@xandea.de>
--Date: Mon, 12 Jun 2023 11:29:32 +0200
--Subject: [PATCH] Fix quotes in test
--
--
--diff --git a/tests/test_basic.py b/tests/test_basic.py
--index 077e6c0..90bbdc3 100644
----- a/tests/test_basic.py
--+++ b/tests/test_basic.py
--@@ -43,8 +43,8 @@ def test_foobar(runner):
-- 
-- TEST_INVALID = """Usage: cli [OPTIONS] COMMAND [ARGS]...
-- {}
---Error: No such command "bar".
---""".format('Try "cli --help" for help.\n' if _click7 else '')
--+Error: No such command 'bar'.
--+""".format("Try 'cli --help' for help.\n" if _click7 else '')
-- 
-- 
-- def test_invalid(runner):
--diff --git a/tests/test_foobar.py b/tests/test_foobar.py
--index fd6c4e6..ab0ad5d 100644
----- a/tests/test_foobar.py
--+++ b/tests/test_foobar.py
--@@ -44,8 +44,8 @@ def test_foobar(runner):
-- 
-- TEST_INVALID = """Usage: cli [OPTIONS] COMMAND [ARGS]...
-- {}
---Error: No such command "baz".
---""".format('Try "cli --help" for help.\n' if _click7 else '')
--+Error: No such command 'baz'.
--+""".format("Try 'cli --help' for help.\n" if _click7 else '')
-- 
-- 
-- def test_invalid(runner):
---- 
--2.40.1
--
-diff --git a/pkgs/development/python-modules/click-aliases/default.nix b/pkgs/development/python-modules/click-aliases/default.nix
-index 677cb1309fd7..7e2ed9b1bf5a 100644
---- a/pkgs/development/python-modules/click-aliases/default.nix
-+++ b/pkgs/development/python-modules/click-aliases/default.nix
-@@ -1,23 +1,26 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, poetry-core
- , click
- , pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "click-aliases";
--  version = "1.0.1";
-+  version = "1.0.2";
-+
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "click-contrib";
-     repo = "click-aliases";
-     rev = "v${version}";
--    hash = "sha256-vzWlCb4m9TdRaVz4DrlRRZ60+9gj60NoiALgvaIG0gA=";
-+    hash = "sha256-ZrNdxUMLRre0U9xCyyU8HjByNGMSXiuMDVjW9e88eyk=";
-   };
- 
--  patches = [
--    ./0001-Fix-quotes-in-test.patch
-+  nativeBuildInputs = [
-+    poetry-core
-   ];
- 
-   propagatedBuildInputs = [
+It is a wide-used benchmark tool for SLAM and odometry, so I wish we could have it in the repo. It has a dependency not in the repo too, I've made both of them work in my project but untested on other platforms.
+
+**Metadata**
+
+* homepage URL: https://github.com/MichaelGrupp/evo
+* source URL: https://github.com/MichaelGrupp/evo
+* license: gpl3
+* platforms: unix, linux, darwin, ...
+```nix
+        rosbags =
+          let
+            lib = pkgs.lib;
+            fetchFromGitLab = pkgs.fetchFromGitLab;
+
+            rosbags =
+              rec {
+                pname = "rosbags";
+                version = "v0.9.16";
+
+                src = fetchFromGitLab {
+                  owner = "ternaris";
+                  repo = "rosbags";
+                  rev = "refs/tags/${version}";
+                  sha256 = "sha256-gj9SLSd4cBO4/+oKM7BsHUmLJlXUQ2h6ntgaCGNg4Ds=";
+                };
+
+                doCheck = false;
+
+                propagatedBuildInputs = with pkgs.python311Packages; [
+                  lz4
+                  numpy
+                  zstandard
+                  ruamel-yaml
+                  ];
+
+                meta = with lib; {
+                  homepage = "https://gitlab.com/ternaris/rosbags";
+                  description = "Rosbags is the pure python library for everything rosbag";
+                  license = licenses.asl20;
+                  maintainers = with maintainers; [ etherswangel ];
+                };
+              };
+          in
+          pkgs.python311Packages.buildPythonPackage rosbags;
+
+        evo =
+          let
+            lib = pkgs.lib;
+            fetchFromGitHub = pkgs.fetchFromGitHub;
+
+            evo =
+              rec {
+                pname = "evo";
+                version = "v1.25.1";
+
+                src = fetchFromGitHub {
+                  owner = "MichaelGrupp";
+                  repo = "evo";
+                  rev = "refs/tags/${version}";
+                  sha256 = "sha256-gj9SLSd4cBO4/+oKM7BsHUmLJlXUQ2h6ntgaCGNg4Ds=";
+                };
+
+                doCheck = false;
+
+                propagatedBuildInputs = with pkgs.python311Packages; [
+                  numpy
+                  scipy
+                  pandas
+                  pyyaml
+                  pillow
+                  numexpr
+                  seaborn
+                  natsort
+                  colorama
+                  pygments
+                  matplotlib
+                  argcomplete
+                  ] ++ [
+                  rosbags
+                  ];
+
+                meta = with lib; {
+                  homepage = "https://github.com/MichaelGrupp/evo";
+                  description = "Python package for the evaluation of odometry and SLAM";
+                  license = licenses.gpl3;
+                  maintainers = with maintainers; [ etherswangel ];
+                };
+              };
+          in
+          pkgs.python311Packages.buildPythonApplication evo;
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/257788
