@@ -1,38 +1,83 @@
-From: "clerie" <clerie@users.noreply.github.com>
+From: "clerie" <git@clerie.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shelldap: 1.4.0 -> 1.5.1
-Date: Thu, 28 Sep 2023 06:37:33 +0000
-Message-ID: <257777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shelldap: 1.4.0 -> 1.5.1
+Date: Thu, 28 Sep 2023 06:37:34 +0000
+Message-ID: <257777.patch.46df5fb3f439@nixpkgs.nixlore.dev>
+In-Reply-To: <257777@nixpkgs.nixlore.dev>
+References: <257777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257777/commits/46df5fb3f439ec640f0b44a0fb8be8ea221f168c
 X-GitHub-Login: clerie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257777
-base-commit: 780adc2e3353454a1989f6ee90940537b12777f5
+ pkgs/tools/misc/shelldap/default.nix | 42 ++++++++++++++++++++++------
+ 1 file changed, 34 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/misc/shelldap/default.nix b/pkgs/tools/misc/shelldap/default.nix
+index c782b1292008..4bf0721ff24e 100644
+--- a/pkgs/tools/misc/shelldap/default.nix
++++ b/pkgs/tools/misc/shelldap/default.nix
+@@ -1,26 +1,52 @@
+-{ lib, fetchurl, perlPackages }:
++{ lib
++, fetchFromGitHub
++, perlPackages
++}:
++
+ perlPackages.buildPerlPackage rec {
+   pname = "shelldap";
+-  version = "1.4.0";
+-  src = fetchurl {
+-    url = "https://bitbucket.org/mahlon/shelldap/downloads/shelldap-${version}.tar.gz";
+-    sha256 = "07gkvvxcgw3pgkfy8p9mmidakciaq1rsq5zhmdqd8zcwgqkrr24i";
++  version = "1.5.1";
++
++  src = fetchFromGitHub {
++    owner = "mahlonsmith";
++    repo = "shelldap";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-67ttAXzu9pfeqjfhMfLMb9vWCXTrE+iUDCbamqswaLg=";
+   };
+-  buildInputs = with perlPackages; [ perl YAMLSyck perlldap AlgorithmDiff IOSocketSSL AuthenSASL TermReadLineGnu TermShell ];
++
++  buildInputs = with perlPackages; [
++    AlgorithmDiff
++    AuthenSASL
++    IOSocketSSL
++    perl
++    perlldap
++    TermReadLineGnu
++    TermShell
++    TieIxHash
++    YAMLSyck
++  ];
++
+   prePatch = ''
+     touch Makefile.PL
+   '';
++
+   installPhase = ''
+     runHook preInstall
+     install -Dm555 -t $out/bin shelldap
+     runHook preInstall
+   '';
++
++  # no make target 'test', not tests provided by source
++  doCheck = false;
++
+   outputs = [ "out" ];
++
+   meta = with lib; {
+-    homepage = "https://bitbucket.org/mahlon/shelldap/";
++    homepage = "https://github.com/mahlonsmith/shelldap/";
+     description = "A handy shell-like interface for browsing LDAP servers and editing their content";
++    changelog = "https://github.com/mahlonsmith/shelldap/blob/v${version}/CHANGELOG";
+     license = with licenses; [ bsd3 ];
+-    maintainers = with maintainers; [ tobiasBora ];
++    maintainers = with maintainers; [ clerie tobiasBora ];
+     platforms = platforms.linux;
+   };
+ }
