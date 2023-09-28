@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ray: clean up
-Date: Thu, 28 Sep 2023 15:15:20 +0000
-Message-ID: <256222.c1739501521@nixpkgs.nixlore.dev>
-In-Reply-To: <256222@nixpkgs.nixlore.dev>
-References: <256222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autoPatchelfHook: add `patchelfFlags` option
+Date: Thu, 28 Sep 2023 15:17:56 +0000
+Message-ID: <256525.r1649130701@nixpkgs.nixlore.dev>
+In-Reply-To: <256525@nixpkgs.nixlore.dev>
+References: <256525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256222#issuecomment-1739501521
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256525#pullrequestreview-1649130701
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2698
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
