@@ -1,17 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] git-workspace: 1.2.1 -> 1.3.0
-Date: Thu, 28 Sep 2023 15:09:51 +0000
-Message-ID: <257838.r1649114016@nixpkgs.nixlore.dev>
-In-Reply-To: <257838@nixpkgs.nixlore.dev>
-References: <257838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] commitizen: 3.7.0 -> 3.10.0
+Date: Thu, 28 Sep 2023 15:14:17 +0000
+Message-ID: <257776.r1649123368@nixpkgs.nixlore.dev>
+In-Reply-To: <257776@nixpkgs.nixlore.dev>
+References: <257776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257838#pullrequestreview-1649114016
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257776#pullrequestreview-1649123368
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
