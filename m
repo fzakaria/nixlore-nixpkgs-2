@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS on RISC-V
-Date: Fri, 07 Jul 2023 19:49:52 +0000
-Message-ID: <101651.c1625990833@nixpkgs.nixlore.dev>
+Date: Thu, 28 Sep 2023 13:14:31 +0000
+Message-ID: <101651.c1739141376@nixpkgs.nixlore.dev>
 In-Reply-To: <101651@nixpkgs.nixlore.dev>
 References: <101651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101651#issuecomment-1625990833
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101651#issuecomment-1739141376
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To build the image on buildPlatform=riscv64, these two patches are needed: #240348 #242019
+@fgaz Both merged now
