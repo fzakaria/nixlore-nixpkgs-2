@@ -1,17 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: fix invalid gentoo/distfiles urls
-Date: Thu, 28 Sep 2023 16:43:55 +0000
-Message-ID: <257808.r1649299926@nixpkgs.nixlore.dev>
-In-Reply-To: <257808@nixpkgs.nixlore.dev>
-References: <257808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uiua: init at unstable-2023-09-28
+Date: Thu, 28 Sep 2023 16:47:16 +0000
+Message-ID: <257673.rc1340424846@nixpkgs.nixlore.dev>
+In-Reply-To: <257673.rc1340413648@nixpkgs.nixlore.dev>
+References: <257673@nixpkgs.nixlore.dev> <257673.rc1340413648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257808#pullrequestreview-1649299926
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257673#discussion_r1340424846
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    owner = "uiua-lang";
+> +    repo = "uiua";
+> +    rev = "f5cd0bc4f1f2e34c8b75324c23e9b2db3f1c6727";
+> +    hash = "sha256-Os9soRokxxlh/+Jd5L0K/NWxiSBc8ILe6MAA92W95LI=";
+> +  };
+> +
+> +  # https://github.com/uiua-lang/uiua/issues/8
+> +  cargoLock.lockFile = ./Cargo.lock;
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Ohh, well, here I go, one moment.
