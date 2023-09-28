@@ -1,32 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.es-client: 8.9.0 -> 8.10.0, python311Packages.elastic-transport: 8.4.0 -> 8.4.1
-Date: Thu, 28 Sep 2023 06:37:47 +0000
-Message-ID: <257774.c1738553053@nixpkgs.nixlore.dev>
-In-Reply-To: <257774@nixpkgs.nixlore.dev>
-References: <257774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shelldap: 1.4.0 -> 1.5.1
+Date: Thu, 28 Sep 2023 06:41:33 +0000
+Message-ID: <257777.rc1339606316@nixpkgs.nixlore.dev>
+In-Reply-To: <257777.patch.46df5fb3f439@nixpkgs.nixlore.dev>
+References: <257777@nixpkgs.nixlore.dev> <257777.patch.46df5fb3f439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257774#issuecomment-1738553053
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257777#discussion_r1339606316
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 257774` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/shelldap/default.nix b/pkgs/tools/misc/shelldap/default.nix
+> @@ -1,26 +1,50 @@
+> [...]
+> +
+>    installPhase = ''
+>      runHook preInstall
+>      install -Dm555 -t $out/bin shelldap
+>      runHook preInstall
+>    '';
+> +
+> +  doCheck = false;
 
-  14 packages built:
-
-- elasticsearch-curator
-- elasticsearch-curator.dist
-- python310Packages.elastic-transport
-- python310Packages.elastic-transport.dist
-- python310Packages.elasticsearch8
-- python310Packages.elasticsearch8.dist
-- python310Packages.es-client
-- python310Packages.es-client.dist
-- python311Packages.elastic-transport
-- python311Packages.elastic-transport.dist
-- python311Packages.elasticsearch8
-- python311Packages.elasticsearch8.dist
-- python311Packages.es-client
-- python311Packages.es-client.dist
+please add a comment on why checks are disabled
