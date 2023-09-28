@@ -1,28 +1,24 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.walrus: init at 0.9.3
-Date: Thu, 28 Sep 2023 14:31:16 +0000
-Message-ID: <257655.rc1340248529@nixpkgs.nixlore.dev>
-In-Reply-To: <257655.patch.c890002d6853@nixpkgs.nixlore.dev>
-References: <257655@nixpkgs.nixlore.dev> <257655.patch.c890002d6853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nixpkgs: Rewrite overlays option docs
+Date: Thu, 28 Sep 2023 14:31:32 +0000
+Message-ID: <257843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257655#discussion_r1340248529
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257843
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/walrus/default.nix b/pkgs/development/python-modules/walrus/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    redis
-> +  ];
-> +
-> +  # requires redis instance running
-> +  doCheck = false;
+## Description of changes
 
-We may be able to run tests like `django-redis`.
-https://github.com/NixOS/nixpkgs/blob/6500b4580c2a1f3d0f980d32d285739d8e156d92/pkgs/development/python-modules/django-redis/default.nix#L55C8-L62
+Rewrite the NixOS option docs for `nixpkgs.overlays`, split off from https://github.com/NixOS/nixpkgs/pull/255132
+
+Done in the docs team with @fricklerhandwerk and @henrik-ch 
+## Things done
+
+- [x] Built the NixOS manual
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257843
+base-commit: a50cea84be6f4706e563b6785418b85977b79a0c
