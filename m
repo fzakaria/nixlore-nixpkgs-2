@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-sliding-sync: Fix missing lib.mdDoc
-Date: Thu, 28 Sep 2023 21:19:03 +0000
-Message-ID: <257887.merged.1695935943@nixpkgs.nixlore.dev>
-In-Reply-To: <257887@nixpkgs.nixlore.dev>
-References: <257887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] nixos/matrix-sliding-sync: Fix missing lib.mdDoc
+Date: Thu, 28 Sep 2023 21:19:35 +0000
+Message-ID: <257902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257887
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257902
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c9b48143d20f913c8419d0bdea2d68ff7f34943.
+Bot-based backport to `release-23.05`, triggered by a label in #257887.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257902
+base-commit: 5507ffc53179fef995a787daff7aea5ebc1505fd
