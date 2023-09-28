@@ -1,45 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tlsx: 1.1.4 -> 1.1.5
-Date: Thu, 28 Sep 2023 21:51:02 +0000
-Message-ID: <257911.patch.1da4d864dd6d@nixpkgs.nixlore.dev>
-In-Reply-To: <257911@nixpkgs.nixlore.dev>
-References: <257911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.boschshcpy: 0.2.68 -> 0.2.69
+Date: Thu, 28 Sep 2023 21:52:11 +0000
+Message-ID: <257907.c1740051626@nixpkgs.nixlore.dev>
+In-Reply-To: <257907@nixpkgs.nixlore.dev>
+References: <257907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257911/commits/1da4d864dd6d8dbab34911ba71167652b35fa264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257907#issuecomment-1740051626
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/projectdiscovery/tlsx/compare/v1.1.4...v1.1.5
+Result of `nixpkgs-review pr 257907` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/projectdiscovery/tlsx/releases/tag/v1.1.5
----
- pkgs/tools/security/tlsx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+  5 packages built:
 
-diff --git a/pkgs/tools/security/tlsx/default.nix b/pkgs/tools/security/tlsx/default.nix
-index 91f21c99710b..10915cad9ecd 100644
---- a/pkgs/tools/security/tlsx/default.nix
-+++ b/pkgs/tools/security/tlsx/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "tlsx";
--  version = "1.1.4";
-+  version = "1.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-EMTNd5NOvaFbVxv31j3pBU//mWQQpThswCT8bMNx5Qw=";
-+    hash = "sha256-lS/D3p8Q6Zu3/XxwkC77fPS9cXVrUTkDPGd46Y+krbo=";
-   };
- 
--  vendorHash = "sha256-5fS10G1YxtyhMZcpaqYy9P6eX/xQABYVZj1HX6WxQxo=";
-+  vendorHash = "sha256-aEsq9LwU/ZWvuZGGzZ4NEvMWFk1m/Sr9LOXiCA/X388=";
- 
-   # Tests require network access
-   doCheck = false;
+- home-assistant-component-tests.bosch_shc
+- python310Packages.boschshcpy
+- python310Packages.boschshcpy.dist
+- python311Packages.boschshcpy
+- python311Packages.boschshcpy.dist
