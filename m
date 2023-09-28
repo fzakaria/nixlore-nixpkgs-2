@@ -1,15 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `error: attribute 'class' missing` when mixing module system versions
-Date: Mon, 25 Sep 2023 18:30:11 +0000
-Message-ID: <232396.closed.1695666611@nixpkgs.nixlore.dev>
-In-Reply-To: <232396@nixpkgs.nixlore.dev>
-References: <232396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/chromium: add enablePlasmaBrowserIntegration option
+Date: Thu, 28 Sep 2023 18:26:34 +0000
+Message-ID: <232528.c1739813300@nixpkgs.nixlore.dev>
+In-Reply-To: <232528@nixpkgs.nixlore.dev>
+References: <232528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232396
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232528#issuecomment-1739813300
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I don't use vivaldi and don't have the time to verify them. Please create a separate PR.
+
+---
+
+@K900 so what do we do about this?
