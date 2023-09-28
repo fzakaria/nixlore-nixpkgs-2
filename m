@@ -1,27 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uiua: init at unstable-2023-09-28
-Date: Thu, 28 Sep 2023 17:02:31 +0000
-Message-ID: <257673.rc1340445357@nixpkgs.nixlore.dev>
-In-Reply-To: <257673.rc1340413648@nixpkgs.nixlore.dev>
-References: <257673@nixpkgs.nixlore.dev> <257673.rc1340413648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "vencord: 1.4.7 -> 1.5.3"
+Date: Thu, 28 Sep 2023 17:02:49 +0000
+Message-ID: <257847.c1739705232@nixpkgs.nixlore.dev>
+In-Reply-To: <257847@nixpkgs.nixlore.dev>
+References: <257847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257673#discussion_r1340445357
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257847#issuecomment-1739705232
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    owner = "uiua-lang";
-> +    repo = "uiua";
-> +    rev = "f5cd0bc4f1f2e34c8b75324c23e9b2db3f1c6727";
-> +    hash = "sha256-Os9soRokxxlh/+Jd5L0K/NWxiSBc8ILe6MAA92W95LI=";
-> +  };
-> +
-> +  # https://github.com/uiua-lang/uiua/issues/8
-> +  cargoLock.lockFile = ./Cargo.lock;
-
-Alright, it should be removed now, and it did seem to still build fine.
+I also wasn't able to build it locally. Not sure what's going on there
