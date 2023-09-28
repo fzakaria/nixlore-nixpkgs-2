@@ -1,40 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.torchsde: 0.2.4 -> 0.2.6
-Date: Thu, 28 Sep 2023 17:23:43 +0000
-Message-ID: <257865.patch.95fa09b70adb@nixpkgs.nixlore.dev>
-In-Reply-To: <257865@nixpkgs.nixlore.dev>
-References: <257865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixpkgs manual: add an alternative example in stdenv-separateDebugInfo
+Date: Thu, 28 Sep 2023 17:29:15 +0000
+Message-ID: <257861.rc1340471188@nixpkgs.nixlore.dev>
+In-Reply-To: <257861.rc1340458490@nixpkgs.nixlore.dev>
+References: <257861@nixpkgs.nixlore.dev> <257861.rc1340458490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257865/commits/95fa09b70adb606d8c23c9aa7540b8f1e81a6d70
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257861#discussion_r1340471188
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/torchsde/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -991,13 +991,45 @@ Hook executed at the end of the fixup phase.
+> [...]
+> +      pkgs.socat
+> +    ];
+> +
+> +    shellHook = ''
+> +      ${pkgs.lib.getBin pkgs.gdb}/bin/gdb ${pkgs.lib.getBin pkgs.socat}/bin/socat
+> +    '';
+> +  }
+> +```
 
-diff --git a/pkgs/development/python-modules/torchsde/default.nix b/pkgs/development/python-modules/torchsde/default.nix
-index 30e5a1235ddd..ba7b2e923612 100644
---- a/pkgs/development/python-modules/torchsde/default.nix
-+++ b/pkgs/development/python-modules/torchsde/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "torchsde";
--  version = "0.2.4";
-+  version = "0.2.6";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "google-research";
-     repo = "torchsde";
--    rev = "v${version}";
--    hash = "sha256-qQ7oswm0qTdq1xpQElt5cd3K0zskH+H/lgyEnxbCqsI=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-D0p2tL/VvkouXrXfRhMuCq8wMtzeoBTppWEG5vM1qCo=";
-   };
- 
-   postPatch = ''
+We may want to add some explanation to this, linking to the relevant concepts. It's quite likely someone will want to do debugging before they know all the details about Nixpkgs, so they could navigate from here:
+
+```
+This setup works as follows:
+- Add [overlays] to the package set, since debug symbols are disabled for `ncurses` and `readline` by default.
+- Create a derivation to combine all required debug symbols under one path with [`symlinkJoin`].
+- Set the environment variable `NIX_DEBUG_INFO_DIRS` in the shell. Nixpkgs patches `gdb` to use it for looking up debug symbols.
+- Run `gdb` on the `socat` binary on shell startup in the [`shellHook`]. Here we use [`lib.getBin`] to ensure that the correct derivation output is selected rather than the default one.
+```
