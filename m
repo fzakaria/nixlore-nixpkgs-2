@@ -1,17 +1,17 @@
-From: "Intuinewin" <Intuinewin@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rectangle: 0.72 -> 0.73
-Date: Thu, 28 Sep 2023 14:54:34 +0000
-Message-ID: <257816.r1649079182@nixpkgs.nixlore.dev>
-In-Reply-To: <257816@nixpkgs.nixlore.dev>
-References: <257816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] xrdp: 0.9.23 -> 0.9.23.1
+Date: Thu, 28 Sep 2023 14:54:56 +0000
+Message-ID: <257840.r1649080275@nixpkgs.nixlore.dev>
+In-Reply-To: <257840@nixpkgs.nixlore.dev>
+References: <257840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257816#pullrequestreview-1649079182
-X-GitHub-Login: Intuinewin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257840#pullrequestreview-1649080275
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Intuinewin <Intuinewin@users.noreply.github.com>
+Reviewed-by: chvp <chvp@users.noreply.github.com>
