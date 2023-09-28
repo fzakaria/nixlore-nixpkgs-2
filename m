@@ -1,17 +1,29 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "Fryuni" <Fryuni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: path '/nix/store/7a47nbg3myjqfl6r89ifr6yz3y04nk25-libidn2-2.3.4-bin' is not valid
-Date: Thu, 28 Sep 2023 20:46:16 +0000
-Message-ID: <257888.c1739980261@nixpkgs.nixlore.dev>
-In-Reply-To: <257888@nixpkgs.nixlore.dev>
-References: <257888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] turso-cli: 0.82.0 -> 0.85.3
+Date: Thu, 28 Sep 2023 20:46:59 +0000
+Message-ID: <257627.rc1340651046@nixpkgs.nixlore.dev>
+In-Reply-To: <257627.rc1339228065@nixpkgs.nixlore.dev>
+References: <257627@nixpkgs.nixlore.dev> <257627.rc1339228065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257888#issuecomment-1739980261
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257627#discussion_r1340651046
+X-GitHub-Login: Fryuni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-able to reproduce on my own system.
+> diff --git a/pkgs/development/tools/turso-cli/default.nix b/pkgs/development/tools/turso-cli/default.nix
+> @@ -1,27 +1,35 @@
+> [...]
+> +  vendorHash = "sha256-OiLb+aLZfTLtxNWBJYyyrFXBGbsGKS5rjP+P6RQ94wE=";
+> +
+> +  # Build with production code
+> +  tags = ["prod"];
+> +  # Include version for `turso --version` reporting
+> +  preBuild = ''
+> +    echo "v${version} (nix build)" > internal/cmd/version.txt
+> +  '';
 
-libidn2-2.3.4-bin seems to be a dependency of `steam-usr-target`
+Indeed, there are two problems with this.
+1. `go:embed` requires the file to be present and
+2. The `-X` argument for `ldFlags` cannot change an unexported variable
