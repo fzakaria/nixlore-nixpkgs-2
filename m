@@ -1,27 +1,30 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/rust-motd: allow ordering sections
-Date: Thu, 28 Sep 2023 01:29:00 +0000
-Message-ID: <256407.rc1339406853@nixpkgs.nixlore.dev>
-In-Reply-To: <256407.rc1337899537@nixpkgs.nixlore.dev>
-References: <256407@nixpkgs.nixlore.dev> <256407.rc1337899537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] `lib.fileset.trace`, `lib.fileset.traceVal`: init
+Date: Thu, 28 Sep 2023 02:16:39 +0000
+Message-ID: <256417.rc1339434574@nixpkgs.nixlore.dev>
+In-Reply-To: <256417.rc1339209800@nixpkgs.nixlore.dev>
+References: <256417@nixpkgs.nixlore.dev> <256417.rc1339209800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256407#discussion_r1339406853
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256417#discussion_r1339434574
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/rust-motd.nix b/nixos/modules/programs/rust-motd.nix
-> @@ -27,10 +55,43 @@ in {
+> diff --git a/lib/fileset/internal.nix b/lib/fileset/internal.nix
+> @@ -203,22 +210,22 @@ rec {
 > [...]
-> +      '';
-> +    };
->      settings = mkOption {
-> -      type = types.submodule {
-> +      type = types.attrsOf (types.submodule {
->          freeformType = format.type;
-> -      };
-> +      });
+>        This speeds up the source filter function
+>  
+>      Note that this function is strict, it evaluates the entire tree
+>  
+>      Type: Path -> filesetTree -> filesetTree
+>    */
+> -  _simplifyTree = path: tree:
+> +  _normaliseTreeFilter = path: tree:
 
-Fair! Btw `freeformType` isn't needed unless there's actual options declared. So in this case `type = types.attrsOf format.type` would be enough. Probably also more efficient.
+I also have an idea to do a transformation with `mapAttrs'` that could be used with a much simpler `foldl'` tracing: Carry some additional context with each node to denote depth, and add indentation to the keys directly. Then the trace wrapper has only three branches and needs no helpers:
+- `null`: skip
+- string value: trace value
+- attrs: trace name, recurse
