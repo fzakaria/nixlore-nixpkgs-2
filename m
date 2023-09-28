@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qutebrowser-qt5: replace qt5.qutebrowser
-Date: Thu, 28 Sep 2023 14:48:50 +0000
-Message-ID: <251671.r1649065247@nixpkgs.nixlore.dev>
-In-Reply-To: <251671@nixpkgs.nixlore.dev>
-References: <251671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Rstudio 2023 09 0 463
+Date: Thu, 28 Sep 2023 18:30:07 +0000
+Message-ID: <252047.c1739817652@nixpkgs.nixlore.dev>
+In-Reply-To: <252047@nixpkgs.nixlore.dev>
+References: <252047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251671#pullrequestreview-1649065247
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252047#issuecomment-1739817652
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general this looks good to me, but I think this kinda of change (defaulting to Qt6 instead Qt5) should have a entry in release notes.
+maybe fix #210826
