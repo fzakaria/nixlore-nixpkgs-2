@@ -1,23 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "malt3" <malt3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: fix invalid gentoo/distfiles urls
-Date: Thu, 28 Sep 2023 13:14:06 +0000
-Message-ID: <257808.rc1340137312@nixpkgs.nixlore.dev>
-In-Reply-To: <257808.patch.ef42697f0a5e@nixpkgs.nixlore.dev>
-References: <257808@nixpkgs.nixlore.dev> <257808.patch.ef42697f0a5e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] mkosi: 15.2-pre -> 17.1 & fixes & optional boot with qemu
+Date: Thu, 28 Sep 2023 13:23:06 +0000
+Message-ID: <257671.r1648865400@nixpkgs.nixlore.dev>
+In-Reply-To: <257671@nixpkgs.nixlore.dev>
+References: <257671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257808#discussion_r1340137312
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257671#pullrequestreview-1648865400
+X-GitHub-Login: malt3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/net-tools/default.nix b/pkgs/os-specific/linux/net-tools/default.nix
-> @@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
->    version = "2.10";
->  
->    src = fetchurl {
-> -    url = "mirror://gentoo/distfiles/${pname}-${version}.tar.xz";
-> +    url = "mirror://gentoo/distfiles/e8/${pname}-${version}.tar.xz";
+Approved.
 
-Could you replace them with URLs that don't break automatic updates, if possible?
+Reviewed-by: malt3 <malt3@users.noreply.github.com>
