@@ -1,58 +1,44 @@
-From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
+From: "the-furry-hubofeverything" <53921912+the-furry-hubofeverything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] blender: implement multiple versions, move to fetchFromGitea
-Date: Thu, 28 Sep 2023 06:57:01 +0000
-Message-ID: <257780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] blender: Switch to fetchFromGitea
+Date: Thu, 28 Sep 2023 06:57:02 +0000
+Message-ID: <257780.patch.2fb281fcfc0a@nixpkgs.nixlore.dev>
+In-Reply-To: <257780@nixpkgs.nixlore.dev>
+References: <257780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780/commits/2fb281fcfc0a62958d9d549d56b8eaaea7d52d3c
 X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Resolves #256845
-
-I've changed the `fetchurl` to `fetchFromGitea`, to find the tagged sources easier (at the cost of download speed, I've found projects.blender.org isn't as fast as downloads.blender.org).
-
-I ran into issues with applying the `draco.patch` to the addon repo, so I split it in two, patching each repo seperately.
-
-I've roughly referenced `pkgs/minecraft-servers/default.nix` for my json to packages implementation, since I don't have much experience with nixpkgs. If that's not okay, please let me know.
-
-**I moved a lot of the original code, but I kept it the same for the most part. I'm new to writing for nixpkgs, so I'm only implementing the parts I know and a major refactor of the original code is not within scope.**
-
-- [x] Moved to fetchFromGitea
-- [x] Implement version selection
-- [x] Add `isLTS` attribute
-- [x] Make `update.py`
-- [x] Figure out `blender-with-packages`
-- [x] Fix passthru test
-- [x] Format code according to `CONTRIBUTING.md`
-- [x] Added myself as maintainer
-- [x] fix up packages dependent on `blender-with-packages`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257780
-base-commit: d17c5a31dc5bba829599ac044b5903f5e21f36fd
+ pkgs/applications/misc/blender/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index e803c7eae840..deb5dbe0f9e2 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -1,4 +1,4 @@
+-{ config, stdenv, lib, fetchurl, fetchzip, boost, cmake, ffmpeg, gettext, glew
++{ config, stdenv, lib, fetchFromGitea, fetchzip, boost, cmake, ffmpeg, gettext, glew
+ , ilmbase, libepoxy, libXi, libX11, libXext, libXrender
+ , libjpeg, libpng, libsamplerate, libsndfile
+ , libtiff, libwebp, libGLU, libGL, openal, opencolorio, openexr, openimagedenoise, openimageio, openjpeg, python310Packages
+@@ -40,9 +40,12 @@ stdenv.mkDerivation (finalAttrs: rec {
+   pname = "blender";
+   version = "4.0.2";
+ 
+-  src = fetchurl {
+-    url = "https://download.blender.org/source/${pname}-${version}.tar.xz";
+-    hash = "sha256-qqDnKdp1kc+/RXcq92NFl32qp7EaCvNdmPkxPiRgd6M=";
++  src = fetchFromGitea {
++    domain = "projects.blender.org";
++    owner = "blender";
++    repo = "blender";
++    rev = "v${version}";
++    hash = "sha256-DLSiXfi+4F3a+mb96T9SWvM0dld5DQvQpHhFgePuwuQ=";
+   };
+ 
+   patches = [
