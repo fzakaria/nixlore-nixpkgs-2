@@ -1,12 +1,12 @@
 From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rosenpass: refactor, add module and test
-Date: Thu, 28 Sep 2023 06:25:58 +0000
-Message-ID: <254813.rc1339591920@nixpkgs.nixlore.dev>
-In-Reply-To: <254813.rc1337554450@nixpkgs.nixlore.dev>
-References: <254813@nixpkgs.nixlore.dev> <254813.rc1337554450@nixpkgs.nixlore.dev>
+Date: Thu, 28 Sep 2023 06:31:29 +0000
+Message-ID: <254813.rc1339596792@nixpkgs.nixlore.dev>
+In-Reply-To: <254813.rc1337555433@nixpkgs.nixlore.dev>
+References: <254813@nixpkgs.nixlore.dev> <254813.rc1337555433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254813#discussion_r1339591920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254813#discussion_r1339596792
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/networking/rosenpass/default.nix b/pkgs/tools/networking/rosenpass/default.nix
 > @@ -1,79 +1,46 @@
 > [...]
-> -  # new threads (which is used by `cargo test`) to be _big enough_
-> -  RUST_MIN_STACK = 8 * 1024 * 1024; # 8 MiB
-> +  # liboqs requires quite a lot of stack memory, thus we adjust
-> +  # Increase the default stack size picked for new threads (which is used
-> +  # by `cargo test`) to be _big enough_.
-> +  # Only set this value for the check phase (not as an environment variable for the derivation),
-> +  # because it is only required in this phase.
-> +  preCheck = "export RUST_MIN_STACK=${builtins.toString (8 * 1024 * 1024)}"; # 8 MiB
+> -    for file in doc/*.1
+> -    do
+> -      install -D $file $out/share/man/man1/''${file##*/}
+> -    done
+> -  '';
+> +  preBuild =
+> +    lib.optionalString targetPlatform.isAarch
+> +      ''NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -march=armv8-a+crypto"'';
 
-Wasn't it like that only the indented string is concatenated when merging attribute sets, while the single line string literal is overwritten?
+I did never test. I believe the crypto extension exists there as well, at least for `armv7a` there is a configuration in liboqs https://github.com/open-quantum-safe/liboqs/blob/main/CMakeLists.txt#L64-L69 .
