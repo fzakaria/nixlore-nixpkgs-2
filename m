@@ -1,42 +1,55 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] ssm-agent: 3.2.1478.0 -> 3.2.1630.0
-Date: Thu, 28 Sep 2023 12:30:55 +0000
-Message-ID: <257830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] ssm-agent: 3.2.1478.0 -> 3.2.1630.0
+Date: Thu, 28 Sep 2023 12:30:56 +0000
+Message-ID: <257830.patch.305ad04a9e9b@nixpkgs.nixlore.dev>
+In-Reply-To: <257830@nixpkgs.nixlore.dev>
+References: <257830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257830/commits/305ad04a9e9bf8932f20de1e27d6c369ed97ef7f
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/aws/amazon-ssm-agent/compare/3.2.1478.0...3.2.1630.0
 https://github.com/aws/amazon-ssm-agent/releases/tag/3.2.1630.0
 https://github.com/aws/amazon-ssm-agent/releases/tag/3.2.1542.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257830
-base-commit: d90e8fdfb7ea4885907c1570877197160cff2d44
+ .../applications/networking/cluster/ssm-agent/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/ssm-agent/default.nix b/pkgs/applications/networking/cluster/ssm-agent/default.nix
+index a073c9b6fd84..08996bf84d40 100644
+--- a/pkgs/applications/networking/cluster/ssm-agent/default.nix
++++ b/pkgs/applications/networking/cluster/ssm-agent/default.nix
+@@ -27,17 +27,17 @@ let
+ in
+ buildGoPackage rec {
+   pname = "amazon-ssm-agent";
+-  version = "3.2.1478.0";
++  version = "3.2.1630.0";
+ 
+   goPackagePath = "github.com/aws/${pname}";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   src = fetchFromGitHub {
+-    rev = version;
++    rev = "refs/tags/${version}";
+     owner = "aws";
+     repo = "amazon-ssm-agent";
+-    hash = "sha256-SS0N3Wcksk2vq52K6GYE9z4hrckXGqiuCuYPHkH4SWc=";
++    hash = "sha256-0tN0rBfz2VZ4UkYLFDGg9218O9vyyRT2Lrppu9TETao=";
+   };
+ 
+   patches = [
+@@ -49,7 +49,7 @@ buildGoPackage rec {
+     ./0002-version-gen-don-t-use-unnecessary-constants.patch
+   ];
+ 
+-  # See the list https://github.com/aws/amazon-ssm-agent/blob/3.2.1478.0/makefile#L120-L138
++  # See the list https://github.com/aws/amazon-ssm-agent/blob/3.2.1630.0/makefile#L120-L138
+   # The updater is not built because it cannot work on NixOS
+   subPackages = [
+     "core"
