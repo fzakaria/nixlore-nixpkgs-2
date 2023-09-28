@@ -1,63 +1,40 @@
-From: "mbey-mw" <mbey-mw@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nginx proxy suddenly fails with 'No such file or directory' on large POST
-Date: Thu, 28 Sep 2023 10:24:23 +0000
-Message-ID: <257812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unifont: 15.1.01 -> 15.1.02
+Date: Thu, 28 Sep 2023 10:25:29 +0000
+Message-ID: <257813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257812
-X-GitHub-Login: mbey-mw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257813
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When using nginx as a proxy with 'large' requests it stops working under certain conditions with error messages like
+## Description of changes
 
-```log
-Aug 30 16:37:38 master-d6fe9a19 nginx[630]: 2023/08/30 16:37:38 [crit] 630#630: *4513431 open() "/tmp/nginx_client_body/0000000009" failed (2: No such file or directory), client: 10.10.69.34, server: mdi-web, request: "PUT /api/rest/v1/blob/S6mLU5bKEGs?4k_hd_wallpapers_11.jpg HTTP/1.1", host: "10.10.69.92", referr>
-```
+Bump unifont.
 
-Seems that systemd-tmpfiles.service is deleting the subdirectory in tmp preventing nginx from functioning properly. This happens after 10 days of inactivity.
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Activate nginx.service
-2. Wait 10 days leaving the service unused
-3. Check existence of /tmp/systemd-private-%b-nginx.service-*/tmp/nginx_client_body
-
-### Expected behavior
-The directories in tmp created by nginx on startup are never deleted while nginx is running.
-
-Our current workaround is
-
-```nix
-  # do not delete the directories created upon nginx startup
-  systemd.tmpfiles.rules = [
-    "X /tmp/systemd-private-%b-nginx.service-*/tmp/nginx_*"
-  ];
-```
-
-This rule should be included automatically when nginx is enabled.
-
-### Additional context
-Seems to exist since #198314 (544c526393f15c946a77ed0f6f11f5d3b90e50b8). 
-
-### Notify maintainers
-
-@fpletz @ajs124 @raitobezarius
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[root@master-2337c24c:~]# nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.29, MDI master, 96dd4bff, nobuild`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/257812
+GitHub: https://github.com/NixOS/nixpkgs/pull/257813
+base-commit: 1e411c55166539b130b330dafcc4034152f8d4fd
