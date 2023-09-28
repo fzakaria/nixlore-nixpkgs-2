@@ -1,29 +1,39 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] RFC: lib.trivial.withAttrRemainder: Ergonomic pattern matching on attribute sets
-Date: Thu, 28 Sep 2023 11:45:09 +0000
-Message-ID: <257763.c1738987234@nixpkgs.nixlore.dev>
-In-Reply-To: <257763@nixpkgs.nixlore.dev>
-References: <257763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] remnote: 1.12.36 -> 1.12.43
+Date: Thu, 28 Sep 2023 11:49:17 +0000
+Message-ID: <257826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257763#issuecomment-1738987234
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257826
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tl;dr this is in support of an antipattern, and please optimize code for casual readers instead
+## Description of changes
+https://feedback.remnote.com/changelog/1-12-43
 
-> the proliferation of `{ a, ... }@args` followed by `builtins.removeAttrs args ["a"]`.
+## Things done
 
-While it certainly doesn't look great, this is actually an antipattern in the data model, and not a superficial "syntax" problem.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Ideally your data model (which includes the attrsets matched by lambdas) consists of either "records" or "dicts". See [Nix about JSON](https://nixos.org/manual/nix/stable/contributing/cli-guideline#returning-future-proof-json) for an analogous description in a JSON context.
-
-In addition to the dynamics described on that page, I might add that a combined dict + record does not allow the attribute names of the record to be checked for typos because they'd be assumed to be valid dict items instead.
-
-> handy
-
-Adding a function like this legitimizes the pattern, whereas we should actively try to avoid it, especially in new code.
-
-I can imagine using a function like this in existing code that needs to be adapted to a new case it wasn't originally designed for. In such a case I'd rather see explicitly what's going on rather than hiding the problem behind `args._more`, which is arguably rather magical and would not at all be obvious to a casual reader.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257826
+base-commit: 3ae29d85d9f4c586b88a34b6d954aa6ec8d2ff2a
