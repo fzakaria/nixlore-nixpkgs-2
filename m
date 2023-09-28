@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vault-ssh-helper: init at 0.2.1, nixosTests.vault-ssh-helper: init
-Date: Thu, 28 Sep 2023 09:34:11 +0000
-Message-ID: <252973.r1648302067@nixpkgs.nixlore.dev>
-In-Reply-To: <252973@nixpkgs.nixlore.dev>
-References: <252973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: suggest using `--runtime` on `systemctl edit`
+Date: Thu, 28 Sep 2023 14:27:48 +0000
+Message-ID: <252766.r1649012602@nixpkgs.nixlore.dev>
+In-Reply-To: <252766@nixpkgs.nixlore.dev>
+References: <252766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252973#pullrequestreview-1648302067
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252766#pullrequestreview-1649012602
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
