@@ -1,39 +1,34 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.done: 1.16.5 -> 1.17.0
-Date: Thu, 28 Sep 2023 00:57:20 +0000
-Message-ID: <257744.patch.c51302f081ce@nixpkgs.nixlore.dev>
-In-Reply-To: <257744@nixpkgs.nixlore.dev>
-References: <257744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/anki-sync-server: init
+Date: Thu, 28 Sep 2023 00:58:38 +0000
+Message-ID: <257692.rc1339390115@nixpkgs.nixlore.dev>
+In-Reply-To: <257692.rc1339263401@nixpkgs.nixlore.dev>
+References: <257692@nixpkgs.nixlore.dev> <257692.rc1339263401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257744/commits/c51302f081ce7c146ed699eb917b95f6d5b2d17d
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257692#discussion_r1339390115
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/franciscolourenco/done/compare/1.16.5...1.17.0
----
- pkgs/shells/fish/plugins/done.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/anki-sync-server.md b/nixos/modules/services/misc/anki-sync-server.md
+> @@ -0,0 +1,68 @@
+> [...]
+> +## Alternatives {#module-services-anki-sync-server-alternatives}
+> +
+> +The [`ankisyncd` NixOS
+> +module](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/misc/ankisyncd.nix)
+> +provides similar functionality, but using a third-party implementation,
+> +[`anki-sync-server-rs`](https://github.com/ankicommunity/anki-sync-server-rs/).
+> +According to that project's README, it is "no longer maintained", and not
+> +recommended for Anki 2.1.64+.
 
-diff --git a/pkgs/shells/fish/plugins/done.nix b/pkgs/shells/fish/plugins/done.nix
-index ffbd8dfdaa03..d5f8c4212603 100644
---- a/pkgs/shells/fish/plugins/done.nix
-+++ b/pkgs/shells/fish/plugins/done.nix
-@@ -2,13 +2,13 @@
- 
- buildFishPlugin rec {
-   pname = "done";
--  version = "1.16.5";
-+  version = "1.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "franciscolourenco";
-     repo = "done";
-     rev = version;
--    sha256 = "E0wveeDw1VzEH2kzn63q9hy1xkccfxQHBV2gVpu2IdQ=";
-+    hash = "sha256-H+PVoZZ0JdGPcQBib600dzaymlU6rPCSEi8VZXyi/Xc=";
-   };
- 
-   checkPlugins = [ fishtape ];
+Right, that note in the README is what got us started in the nixpkgs thread -- I didn't realize it also explicitly mentioned 1.64.
+
+As far as the protocol (and thus clients supported) go, anki-sync-server-rs uses the code from anki itself so they support exactly the same thing.
+As long as someone keeps rebasing the small anki patch in anki-sync-server-rs I don't expect any breakage in the short-medium term; I've spent much more time getting anki 23.10beta1 to build on nixpkgs (because of the cargo vendor thing) than updating the standalone server patch :|
+
+Long-term though I agree the standalone server is fragile so migrating to this makes more sense; when writing the nixosTest for ankisyncd I also painfully realized how non-nixos-y the old server is (having to run a command manually in the data dir to manage users), but I'd really like to be able to preserve data itself.
+
+I'll try to run the built in anki server and compare data directories this weekend
