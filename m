@@ -1,47 +1,135 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] neovim: heavy refactor
-Date: Thu, 28 Sep 2023 22:40:28 +0000
-Message-ID: <257924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] neovim: heavy refactor
+Date: Thu, 28 Sep 2023 22:40:29 +0000
+Message-ID: <257924.patch.47277b797759@nixpkgs.nixlore.dev>
+In-Reply-To: <257924@nixpkgs.nixlore.dev>
+References: <257924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257924/commits/47277b7977591cc3e982fefceea784ea0176bbcd
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Follow up of https://github.com/NixOS/nixpkgs/pull/237425#issuecomment-1738059902 .
-
-WIP, creating it ahead of time just to have a reference when cloing other issues
-
-Goal is to simplify the configuration of neovim. Right now we have several mechanisms to configure: override, wrapNeovim, makeNeovimConfig the latter being introduced by me but never documented as it didn't feel right. With the finalAttrs pattern we finally have self-documented parameters: launch a nix repl and explore neovim attributes, you can change them via overrideAttrs and they will automatically be taken into account.
-
-And we can get rid of makeNeovimConfig: we can expose everything in the wrapper derivation: user customRc, the generatedRc etc. No need to find back the correct setting in the override call to adjust something down the line.
-makeNeovimConfig will be kept for 23.11, not sure if it's going to be deprecated, depends how much time I can dedicate to this basically.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257924
-base-commit: 84358a978666b9792e521acd18277a09dee788e5
+ pkgs/applications/editors/neovim/wrapper.nix | 68 ++++++++++++++++----
+ 1 file changed, 55 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+index b19126b70c90..6045a3de5310 100644
+--- a/pkgs/applications/editors/neovim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/wrapper.nix
+@@ -35,29 +35,60 @@ let
+     , wrapRc ? true
+     , neovimRcContent ? ""
+     # entry to load in packpath
+-    , packpathDirs
++    # , packpathDirs
++
++    , plugins ? []
++
++    # user viml configuration
++    , customRC ? ""
++    # user lua code only, the full init.lua is built from this but plugin configs, customRC etc
++    , customRClua ? ""
+     , ...
+   }:
+-  let
++  assert withPython2 -> throw "Python2 support has been removed from the neovim wrapper, please remove withPython2 and python2Env.";
++
++  stdenv.mkDerivation (finalAttrs: let
++    # transform all plugins into an attrset
++    # { optional = bool; plugin = package; }
++    pluginsNormalized = neovimUtils.normalizePlugins plugins;
++
++    myVimPackage = neovimUtils.normalizedPluginsToVimPackage pluginsNormalized;
++
++    rubyEnv = bundlerEnv {
++      name = "neovim-ruby-env";
++      gemdir = ./ruby_provider;
++      postBuild = ''
++        ln -sf ${ruby}/bin/* $out/bin
++      '';
++    };
++
++
++    python3Env = python3Packages.python.withPackages (ps:
++      [ ps.pynvim ]
++      # ++ (extraPython3Packages ps)
++      ++ (lib.concatMap (f: f ps) pluginPython3Packages));
++
++    getDeps = attrname: map (plugin: plugin.${attrname} or (_: [ ]));
++
++    requiredPlugins = vimUtils.requiredPluginsForPackage myVimPackage;
++    pluginPython3Packages = getDeps "python3Dependencies" requiredPlugins;
++
++    packpathDirs.myNeovimPackages = myVimPackage;
+ 
+     wrapperArgsStr = if lib.isString wrapperArgs then wrapperArgs else lib.escapeShellArgs wrapperArgs;
+ 
++    # "--add-flags" (lib.escapeShellArgs flags)
++    # wrapper args used both when generating the manifest and in the final neovim executable
+     commonWrapperArgs =
+       # vim accepts a limited number of commands so we join them all
+           [
+-            "--add-flags" ''--cmd "lua ${providerLuaRc}"''
++            "--add-flags" ''--cmd "lua ${finalAttrs.providerLuaRc}"''
+             # (lib.intersperse "|" hostProviderViml)
+           ] ++ lib.optionals (packpathDirs.myNeovimPackages.start != [] || packpathDirs.myNeovimPackages.opt != []) [
+             "--add-flags" ''--cmd "set packpath^=${vimUtils.packDir packpathDirs}"''
+             "--add-flags" ''--cmd "set rtp^=${vimUtils.packDir packpathDirs}"''
+           ]
+           ;
+-
+-    providerLuaRc = neovimUtils.generateProviderRc {
+-      inherit withPython3 withNodeJs withPerl;
+-      withRuby = rubyEnv != null;
+-    };
+-
+     # If configure != {}, we can't generate the rplugin.vim file with e.g
+     # NVIM_SYSTEM_RPLUGIN_MANIFEST *and* NVIM_RPLUGIN_MANIFEST env vars set in
+     # the wrapper. That's why only when configure != {} (tested both here and
+@@ -67,7 +98,7 @@ let
+     finalMakeWrapperArgs =
+       [ "${neovim}/bin/nvim" "${placeholder "out"}/bin/nvim" ]
+       ++ [ "--set" "NVIM_SYSTEM_RPLUGIN_MANIFEST" "${placeholder "out"}/rplugin.vim" ]
+-      ++ lib.optionals wrapRc [ "--add-flags" "-u ${writeText "init.vim" neovimRcContent}" ]
++      ++ lib.optionals finalAttrs.wrapRc [ "--add-flags" "-u ${writeText "init.vim" neovimRcContent}" ]
+       ++ commonWrapperArgs
+       ;
+ 
+@@ -78,10 +109,21 @@ let
+   stdenv.mkDerivation (finalAttrs: {
+       name = "neovim-${lib.getVersion neovim}${extraName}";
+ 
++      inherit plugins;
++
+       __structuredAttrs = true;
+       dontUnpack = true;
+       inherit viAlias vimAlias withNodeJs withPython3 withPerl;
+-      inherit providerLuaRc packpathDirs;
++      inherit wrapRc;
++      inherit python3Env rubyEnv;
++      withRuby = rubyEnv != null;
++
++      providerLuaRc = neovimUtils.generateProviderRc finalAttrs;
++      inherit customRC;
++
++      # TODO generate it from plugins
++      # inherit packpathDirs;
++      inherit wrapperArgs;
+ 
+       # Remove the symlinks created by symlinkJoin which we need to perform
+       # extra actions upon
+@@ -93,8 +135,8 @@ let
+       + lib.optionalString finalAttrs.withPython3 ''
+         makeWrapper ${python3Env.interpreter} $out/bin/nvim-python3 --unset PYTHONPATH
+       ''
+-      + lib.optionalString (rubyEnv != null) ''
+-        ln -s ${rubyEnv}/bin/neovim-ruby-host $out/bin/nvim-ruby
++      + lib.optionalString (finalAttrs.rubyEnv != null) ''
++        ln -s ${finalAttrs.rubyEnv}/bin/neovim-ruby-host $out/bin/nvim-ruby
+       ''
+       + lib.optionalString finalAttrs.withNodeJs ''
+         ln -s ${nodePackages.neovim}/bin/neovim-node-host $out/bin/nvim-node
