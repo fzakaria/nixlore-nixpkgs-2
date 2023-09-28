@@ -1,42 +1,45 @@
-From: "wackbyte" <wackbyte@users.noreply.github.com>
+From: "wackbyte" <wackbyte@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.uiua-lang.uiua-vscode: init at 0.0.12
-Date: Thu, 28 Sep 2023 17:51:01 +0000
-Message-ID: <257871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.uiua-lang.uiua-vscode: init at 0.0.12
+Date: Thu, 28 Sep 2023 17:51:02 +0000
+Message-ID: <257871.patch.6c6a334f8f99@nixpkgs.nixlore.dev>
+In-Reply-To: <257871@nixpkgs.nixlore.dev>
+References: <257871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257871/commits/6c6a334f8f99211aff3d6c596a532a05aa7b4453
 X-GitHub-Login: wackbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds [Uiua](https://www.uiua.org/)'s VSCode extension.
-
-(Related: #257673)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257871
-base-commit: e5e88c99f3b322b4b6df22740d68d58f8db9b941
+ .../editors/vscode/extensions/default.nix        | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 1f5d14282d20..31fb5946b69e 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -3507,6 +3507,22 @@ let
+         };
+       };
+ 
++      uiua-lang.uiua-vscode = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "uiua-vscode";
++          publisher = "uiua-lang";
++          version = "0.0.12";
++          sha256 = "sha256-clVVRJihErAiZHcGImgFoxdD97o6S7NJm8BqfH41MFE=";
++        };
++        meta = {
++          description = "VSCode language extension for Uiua";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=uiua-lang.uiua-vscode";
++          homepage = "https://github.com/uiua-lang/uiua-vscode";
++          license = lib.licenses.mit;
++          maintainers = [ lib.maintainers.wackbyte ];
++        };
++      };
++
+       unifiedjs.vscode-mdx = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "vscode-mdx";
