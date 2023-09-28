@@ -1,36 +1,42 @@
 From: "Johann Wagner" <johann.wagner@wobcom.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add johannwagner
-Date: Thu, 28 Sep 2023 10:45:13 +0000
-Message-ID: <257819.patch.acff96dcdaaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add wdz team
+Date: Thu, 28 Sep 2023 10:45:14 +0000
+Message-ID: <257819.patch.66f07196b0d5@nixpkgs.nixlore.dev>
 In-Reply-To: <257819@nixpkgs.nixlore.dev>
 References: <257819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257819/commits/acff96dcdaaf400011efcb24f47d146b241fd6ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257819/commits/66f07196b0d5ca13d11d8efa60c0a4ffa2d8f376
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c109edf44dfa6804d7388ebc8675a39a3e0270b8)
+(cherry picked from commit 31f505551118c5629612e4854bd3dbe7bcb08991)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ maintainers/team-list.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7d052d47676f..9834260a8494 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7681,6 +7681,12 @@
-     githubId = 297653;
-     name = "Joe Salisbury";
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 81a148030d00..f6bc11915e20 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -838,6 +838,18 @@ with lib.maintainers; {
+     shortName = "Vim/Neovim";
    };
-+  johannwagner = {
-+    email = "nix@wagner.digital";
-+    github = "johannwagner";
-+    githubId = 12380026;
-+    name = "Johann Wagner";
+ 
++  wdz = {
++    members = [
++      n0emis
++      netali
++      vidister
++      johannwagner
++      yuka
++    ];
++    scope = "Group registration for WDZ GmbH team members who collectively maintain packages.";
++    shortName = "WDZ GmbH";
 +  };
-   johanot = {
-     email = "write@ownrisk.dk";
-     github = "johanot";
++
+   xfce = {
+     members = [
+       bobby285271
