@@ -1,23 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Update vim plugins
-Date: Thu, 28 Sep 2023 11:28:32 +0000
-Message-ID: <257125.rc1339977216@nixpkgs.nixlore.dev>
-In-Reply-To: <257125.rc1338985435@nixpkgs.nixlore.dev>
-References: <257125@nixpkgs.nixlore.dev> <257125.rc1338985435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Enchant 2.6.0
+Date: Thu, 28 Sep 2023 11:31:44 +0000
+Message-ID: <257127.c1738970289@nixpkgs.nixlore.dev>
+In-Reply-To: <257127@nixpkgs.nixlore.dev>
+References: <257127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257125#discussion_r1339977216
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257127#issuecomment-1738970289
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -165,6 +165,19 @@ self: super: {
->      meta.homepage = "https://github.com/sblumentritt/bitbake.vim/";
->    };
->  
-> +  # The GitHub repository returns 404, which breaks the update script
-> +  vim-pony = buildVimPluginFrom2Nix {
+> Looks like the inputs are still collapsed and url pointlessly split.
 
-something like `vim-pony = lib.warn "The source repository doesnt exist anymore" buildVimPluginFrom2Nix { `
+I removed the offending commit. If you don't like how `nixpkgs-fmt` formats the code, you may want to open a ticket there.
