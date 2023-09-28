@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "fwam" <fwam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vencord: 1.4.7 -> 1.5.3
-Date: Thu, 28 Sep 2023 11:16:14 +0000
-Message-ID: <257701.rc1339962466@nixpkgs.nixlore.dev>
-In-Reply-To: <257701.patch.17009f3ff7e1@nixpkgs.nixlore.dev>
-References: <257701@nixpkgs.nixlore.dev> <257701.patch.17009f3ff7e1@nixpkgs.nixlore.dev>
+Date: Thu, 28 Sep 2023 11:20:25 +0000
+Message-ID: <257701.rc1339967537@nixpkgs.nixlore.dev>
+In-Reply-To: <257701.rc1339962466@nixpkgs.nixlore.dev>
+References: <257701@nixpkgs.nixlore.dev> <257701.rc1339962466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257701#discussion_r1339962466
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257701#discussion_r1339967537
+X-GitHub-Login: fwam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  npmDepsHash = "sha256-GoVVOLg20oi0MJGLqevpiqHDM/7yaRJSQnM/tt+AkQ8=";
 > +  makeCacheWritable = true;
 
-Why is this needed?
+otherwise it has the issues with writing to cache, basically.
