@@ -1,40 +1,50 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.mdx:_2.3.0_=E2=86=92_2.3.1?=
-Date: Thu, 28 Sep 2023 08:52:35 +0000
-Message-ID: <257799@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.mdx:_2.3.0_=E2=86=92_2.3.1?=
+Date: Thu, 28 Sep 2023 08:52:36 +0000
+Message-ID: <257799.patch.ce037d233ecd@nixpkgs.nixlore.dev>
+In-Reply-To: <257799@nixpkgs.nixlore.dev>
+References: <257799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257799/commits/ce037d233ecd7f268c8369ef2461439246cf40a1
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/realworldocaml/mdx/blob/2.3.1/CHANGES.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257799
-base-commit: c6f7654c08e7a94d94753afc54d9584fb3974999
+ pkgs/development/ocaml-modules/mdx/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/mdx/default.nix b/pkgs/development/ocaml-modules/mdx/default.nix
+index 85a1a798b478..ccda3f38b5eb 100644
+--- a/pkgs/development/ocaml-modules/mdx/default.nix
++++ b/pkgs/development/ocaml-modules/mdx/default.nix
+@@ -1,23 +1,22 @@
+ { lib, fetchurl, buildDunePackage, ocaml, findlib
+ , alcotest
+-, astring, cppo, fmt, logs, ocaml-version, odoc-parser, lwt, re, csexp
++, astring, cppo, fmt, logs, ocaml-version, camlp-streams, lwt, re, csexp
+ , gitUpdater
+ }:
+ 
+ buildDunePackage rec {
+   pname = "mdx";
+-  version = "2.3.0";
++  version = "2.3.1";
+ 
+   minimalOCamlVersion = "4.08";
+-  duneVersion = "3";
+ 
+   src = fetchurl {
+     url = "https://github.com/realworldocaml/mdx/releases/download/${version}/mdx-${version}.tbz";
+-    hash = "sha256-MqCDmBAK/S0ueYi8O0XJtplxJx96twiFHe04Q8lHBmE=";
++    hash = "sha256-mkCkX6p41H4pOSvU/sJg0UAWysGweOSrAW6jrcCXQ/M=";
+   };
+ 
+   nativeBuildInputs = [ cppo ];
+-  propagatedBuildInputs = [ astring fmt logs csexp ocaml-version odoc-parser re findlib ];
++  propagatedBuildInputs = [ astring fmt logs csexp ocaml-version camlp-streams re findlib ];
+   checkInputs = [ alcotest lwt ];
+ 
+   doCheck = true;
