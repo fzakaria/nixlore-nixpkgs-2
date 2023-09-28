@@ -1,55 +1,43 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] ssm-agent: 3.2.1478.0 -> 3.2.1630.0
-Date: Thu, 28 Sep 2023 12:30:56 +0000
-Message-ID: <257830.patch.305ad04a9e9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] ssm-agent: add passthru.tests.version
+Date: Thu, 28 Sep 2023 12:30:57 +0000
+Message-ID: <257830.patch.bf08e5603218@nixpkgs.nixlore.dev>
 In-Reply-To: <257830@nixpkgs.nixlore.dev>
 References: <257830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257830/commits/305ad04a9e9bf8932f20de1e27d6c369ed97ef7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257830/commits/bf08e5603218b7cf94113068824a3f95bc24d340
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/aws/amazon-ssm-agent/compare/3.2.1478.0...3.2.1630.0
-https://github.com/aws/amazon-ssm-agent/releases/tag/3.2.1630.0
-https://github.com/aws/amazon-ssm-agent/releases/tag/3.2.1542.0
 ---
- .../applications/networking/cluster/ssm-agent/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/networking/cluster/ssm-agent/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/applications/networking/cluster/ssm-agent/default.nix b/pkgs/applications/networking/cluster/ssm-agent/default.nix
-index a073c9b6fd84..08996bf84d40 100644
+index 08996bf84d40..888693d82ab6 100644
 --- a/pkgs/applications/networking/cluster/ssm-agent/default.nix
 +++ b/pkgs/applications/networking/cluster/ssm-agent/default.nix
-@@ -27,17 +27,17 @@ let
- in
- buildGoPackage rec {
-   pname = "amazon-ssm-agent";
--  version = "3.2.1478.0";
-+  version = "3.2.1630.0";
+@@ -9,6 +9,8 @@
+ , util-linux
+ , bashInteractive
+ , overrideEtc ? true
++, testers
++, ssm-agent
+ }:
  
-   goPackagePath = "github.com/aws/${pname}";
+ let
+@@ -129,6 +131,11 @@ buildGoPackage rec {
+     wrapProgram $out/bin/amazon-ssm-agent --prefix PATH : ${bashInteractive}/bin
+   '';
  
-   nativeBuildInputs = [ makeWrapper ];
- 
-   src = fetchFromGitHub {
--    rev = version;
-+    rev = "refs/tags/${version}";
-     owner = "aws";
-     repo = "amazon-ssm-agent";
--    hash = "sha256-SS0N3Wcksk2vq52K6GYE9z4hrckXGqiuCuYPHkH4SWc=";
-+    hash = "sha256-0tN0rBfz2VZ4UkYLFDGg9218O9vyyRT2Lrppu9TETao=";
-   };
- 
-   patches = [
-@@ -49,7 +49,7 @@ buildGoPackage rec {
-     ./0002-version-gen-don-t-use-unnecessary-constants.patch
-   ];
- 
--  # See the list https://github.com/aws/amazon-ssm-agent/blob/3.2.1478.0/makefile#L120-L138
-+  # See the list https://github.com/aws/amazon-ssm-agent/blob/3.2.1630.0/makefile#L120-L138
-   # The updater is not built because it cannot work on NixOS
-   subPackages = [
-     "core"
++  passthru.tests.version = testers.testVersion {
++    package = ssm-agent;
++    command = "amazon-ssm-agent --version";
++  };
++
+   meta = with lib; {
+     description = "Agent to enable remote management of your Amazon EC2 instance configuration";
+     homepage = "https://github.com/aws/amazon-ssm-agent";
