@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [Backport release-23.05] matrix-sliding-sync: init at 0.99.10, nixos/matrix-sliding-sync: init
-Date: Thu, 28 Sep 2023 12:07:58 +0000
-Message-ID: <257824.r1648653661@nixpkgs.nixlore.dev>
-In-Reply-To: <257824@nixpkgs.nixlore.dev>
-References: <257824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] mkosi: 15.2-pre -> 17.1 & fixes & optional boot with qemu
+Date: Thu, 28 Sep 2023 12:09:49 +0000
+Message-ID: <257671.rc1340032203@nixpkgs.nixlore.dev>
+In-Reply-To: <257671.patch.1d319ed00f28@nixpkgs.nixlore.dev>
+References: <257671@nixpkgs.nixlore.dev> <257671.patch.1d319ed00f28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257824#pullrequestreview-1648653661
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257671#discussion_r1340032203
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/virtualization/mkosi/default.nix b/pkgs/tools/virtualization/mkosi/default.nix
+> @@ -1,44 +1,84 @@
+> [...]
+>  let
+>    # For systemd features used by mkosi, see
+>    # https://github.com/systemd/mkosi/blob/19bb5e274d9a9c23891905c4bcbb8f68955a701d/action.yaml#L64-L72
+> -  systemdForMkosi = systemd.override {
+> -    # Will be added in #243242
+> -    # withRepart = true;
+> -    # withBootloader = true;
+> +  systemdForMkosi = (systemd.overrideAttrs (oldAttrs: rec {
 
-if it works then it works
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Don't think `rec` is needed here
