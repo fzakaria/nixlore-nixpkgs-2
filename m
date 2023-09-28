@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[staging]_ffmpeg:_ffmpeg=5F5_=E2=86=92_ffmpeg?= =?utf-8?q?=5F6?=
-Date: Wed, 27 Sep 2023 17:14:11 +0000
-Message-ID: <251494.c1737789696@nixpkgs.nixlore.dev>
-In-Reply-To: <251494@nixpkgs.nixlore.dev>
-References: <251494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.afdko: 3.9.3 -> 3.9.7
+Date: Thu, 28 Sep 2023 00:50:26 +0000
+Message-ID: <251389.c1738291769@nixpkgs.nixlore.dev>
+In-Reply-To: <251389@nixpkgs.nixlore.dev>
+References: <251389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251494#issuecomment-1737789696
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251389#issuecomment-1738291769
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/35
+https://github.com/NixOS/nixpkgs/pull/249201 is merged as of #251878. Current status: https://nixpk.gs/pr-tracker.html?pr=251878
