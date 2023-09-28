@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coconutbattery: 3.9.12 -> 3.9.14
-Date: Thu, 28 Sep 2023 14:26:26 +0000
-Message-ID: <257709.merged.1695911186@nixpkgs.nixlore.dev>
-In-Reply-To: <257709@nixpkgs.nixlore.dev>
-References: <257709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] mkosi: 15.2-pre -> 17.1 & fixes & optional boot with qemu
+Date: Thu, 28 Sep 2023 14:27:39 +0000
+Message-ID: <257671.r1649012303@nixpkgs.nixlore.dev>
+In-Reply-To: <257671@nixpkgs.nixlore.dev>
+References: <257671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257709
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257671#pullrequestreview-1649012303
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b1203ae7c9bec6d5416059672675eca16ecff94.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
