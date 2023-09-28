@@ -1,19 +1,19 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lesspipe: add missing dependency on 'strings'
-Date: Thu, 28 Sep 2023 10:20:22 +0000
-Message-ID: <257797.c1738875075@nixpkgs.nixlore.dev>
-In-Reply-To: <257797@nixpkgs.nixlore.dev>
-References: <257797@nixpkgs.nixlore.dev>
+Subject: Re: Occasionally, buildNpmPackage fails to download node_modules
+Date: Thu, 28 Sep 2023 10:22:14 +0000
+Message-ID: <257805.c1738877463@nixpkgs.nixlore.dev>
+In-Reply-To: <257805@nixpkgs.nixlore.dev>
+References: <257805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257797#issuecomment-1738875075
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257805#issuecomment-1738877463
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 257797` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I think this is likely the same issue as #256873, I just haven't had time to dig into it
 
-  1 package built:
+> I believe it might be `npm`'s issue, rather than nix's, actually.
 
-- lesspipe
+It happens before `npm` touches stuff, so it's definitely something in our tooling
