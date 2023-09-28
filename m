@@ -1,36 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ergo: 5.0.13 -> 5.0.14
-Date: Thu, 28 Sep 2023 07:24:06 +0000
-Message-ID: <257786.patch.3ca5220a5b6a@nixpkgs.nixlore.dev>
-In-Reply-To: <257786@nixpkgs.nixlore.dev>
-References: <257786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.click-aliases: 1.0.1 -> 1.0.2
+Date: Thu, 28 Sep 2023 07:24:17 +0000
+Message-ID: <257787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257786/commits/3ca5220a5b6ac18aca26841d6789144e93abaafd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257787
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/ergo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/blockchains/ergo/default.nix b/pkgs/applications/blockchains/ergo/default.nix
-index 1fb3ee20330c..1945ae3eed67 100644
---- a/pkgs/applications/blockchains/ergo/default.nix
-+++ b/pkgs/applications/blockchains/ergo/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ergo";
--  version = "5.0.13";
-+  version = "5.0.14";
- 
-   src = fetchurl {
-     url = "https://github.com/ergoplatform/ergo/releases/download/v${version}/ergo-${version}.jar";
--    sha256 = "sha256-ZnWiP6Mk6EnrqPT+apSQ0igIEVHy+B8QVbsXRna7up0=";
-+    sha256 = "sha256-YcFjnDs1hAmkYmJlq3yvY/IP6P9SPVGknbzapl5C2B4=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Upstream doesn't provide a changelog, but the changes were quite small:
+https://github.com/click-contrib/click-aliases/compare/v1.0.1...v1.0.2
+
+Backporting because this is a patch release.
+
+~I also added `passthru.updateScript`.~
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+----
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- pynitrokey
+- pynitrokey.dist
+- python310Packages.click-aliases
+- python310Packages.click-aliases.dist
+- python311Packages.click-aliases
+- python311Packages.click-aliases.dist
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257787
+base-commit: 34d8d08fdd2bfa089dc670a6f3e5f0d645370925
