@@ -1,27 +1,17 @@
-From: "Fryuni" <Fryuni@users.noreply.github.com>
+From: "alejandrosame" <alejandrosame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] turso-cli: 0.82.0 -> 0.85.3
-Date: Thu, 28 Sep 2023 22:25:13 +0000
-Message-ID: <257627.rc1340717855@nixpkgs.nixlore.dev>
-In-Reply-To: <257627.rc1339228065@nixpkgs.nixlore.dev>
-References: <257627@nixpkgs.nixlore.dev> <257627.rc1339228065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixpkgs manual: add an alternative example in stdenv-separateDebugInfo
+Date: Thu, 28 Sep 2023 22:25:43 +0000
+Message-ID: <257861.c1740079855@nixpkgs.nixlore.dev>
+In-Reply-To: <257861@nixpkgs.nixlore.dev>
+References: <257861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257627#discussion_r1340717855
-X-GitHub-Login: Fryuni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257861#issuecomment-1740079855
+X-GitHub-Login: alejandrosame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/turso-cli/default.nix b/pkgs/development/tools/turso-cli/default.nix
-> @@ -1,27 +1,35 @@
-> [...]
-> +  vendorHash = "sha256-OiLb+aLZfTLtxNWBJYyyrFXBGbsGKS5rjP+P6RQ94wE=";
-> +
-> +  # Build with production code
-> +  tags = ["prod"];
-> +  # Include version for `turso --version` reporting
-> +  preBuild = ''
-> +    echo "v${version} (nix build)" > internal/cmd/version.txt
-> +  '';
+@fricklerhandwerk I applied all your proposals. The example rendering looks a bit wonky but I guess this can improve in future iterations of the documentation renderer.
 
-Ok, I'll change it to `v${version}`
+![image](https://github.com/NixOS/nixpkgs/assets/1078000/491fe098-a078-4213-aa00-37251a95b361)
