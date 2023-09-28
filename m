@@ -1,15 +1,17 @@
-From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Nordpass
-Date: Thu, 28 Sep 2023 17:43:08 +0000
-Message-ID: <230185.c1739757719@nixpkgs.nixlore.dev>
-In-Reply-To: <230185@nixpkgs.nixlore.dev>
-References: <230185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.beautifulsoup4: add some key reverse dependencies to `passthru.tests`
+Date: Thu, 28 Sep 2023 23:03:48 +0000
+Message-ID: <230360.c1740105840@nixpkgs.nixlore.dev>
+In-Reply-To: <230360@nixpkgs.nixlore.dev>
+References: <230360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/230185#issuecomment-1739757719
-X-GitHub-Login: coreyoconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230360#issuecomment-1740105840
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't open correctly when requested to by nordpass extension. Otherwise seems fine. Will open a PR shortly.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2699
