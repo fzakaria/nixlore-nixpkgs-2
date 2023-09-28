@@ -1,34 +1,27 @@
-From: "Valentin Gagarin" <valentin.gagarin@tweag.io>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] fix typos
-Date: Thu, 28 Sep 2023 16:59:23 +0000
-Message-ID: <257861.patch.fdf85e35662b@nixpkgs.nixlore.dev>
-In-Reply-To: <257861@nixpkgs.nixlore.dev>
-References: <257861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uiua: init at unstable-2023-09-28
+Date: Thu, 28 Sep 2023 17:00:16 +0000
+Message-ID: <257673.rc1340443078@nixpkgs.nixlore.dev>
+In-Reply-To: <257673.rc1340439448@nixpkgs.nixlore.dev>
+References: <257673@nixpkgs.nixlore.dev> <257673.rc1340439448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257861/commits/fdf85e35662bfa228f435bc83024b7ab2122b4e7
-X-GitHub-Login: alejandrosame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257673#discussion_r1340443078
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/stdenv/stdenv.chapter.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +  # https://github.com/uiua-lang/uiua/issues/8
+> +  cargoLock.lockFile = ./Cargo.lock;
+> +  postPatch = ''
+> +    ln -s ${./Cargo.lock} Cargo.lock
+> +  '';
+> +
+> +  doCheck = false;
 
-diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-index 7b5f25151286..366c519751c0 100644
---- a/doc/stdenv/stdenv.chapter.md
-+++ b/doc/stdenv/stdenv.chapter.md
-@@ -995,9 +995,9 @@ If set to `true`, the standard environment will enable debug information in C/C+
- 
- # Enable debug symbols for use with GDB
- 
--To make GDB find debug information for the `socat` package and its dependencies, you can use the following shell.nix`:
-+To make GDB find debug information for the `socat` package and its dependencies, you can use the following `shell.nix`:
- 
--```.nix
-+```nix
- let
-   pkgs = import ./. {
-     config = {};
+They were unreasonably slow for me, but I'll take another look.
