@@ -1,28 +1,23 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "cornedor" <cornedor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunarvim: init 1.3.0
-Date: Thu, 28 Sep 2023 05:24:22 +0000
-Message-ID: <257063.rc1339544226@nixpkgs.nixlore.dev>
-In-Reply-To: <257063.patch.266e0f99a483@nixpkgs.nixlore.dev>
-References: <257063@nixpkgs.nixlore.dev> <257063.patch.266e0f99a483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Update vim plugins
+Date: Thu, 28 Sep 2023 06:45:17 +0000
+Message-ID: <257125.rc1339609960@nixpkgs.nixlore.dev>
+In-Reply-To: <257125.rc1338985435@nixpkgs.nixlore.dev>
+References: <257125@nixpkgs.nixlore.dev> <257125.rc1338985435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257063#discussion_r1339544226
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257125#discussion_r1339609960
+X-GitHub-Login: cornedor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lunarvim/package.nix b/pkgs/by-name/lu/lunarvim/package.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +, fetchFromGitHub
-> +, fzf
-> +, git
-> +, lib
-> +, makeWrapper
-> +, neovim
-> +, nodePackages
-> +, python311
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -165,6 +165,19 @@ self: super: {
+>      meta.homepage = "https://github.com/sblumentritt/bitbake.vim/";
+>    };
+>  
+> +  # The GitHub repository returns 404, which breaks the update script
+> +  vim-pony = buildVimPluginFrom2Nix {
 
-any reason for pining python to 3.11 ? 
-3.11 is now default, was recently merged into staging https://github.com/NixOS/nixpkgs/pull/251878
+Sounds like a good idea, how could I add one?
