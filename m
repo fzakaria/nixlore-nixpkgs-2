@@ -1,40 +1,33 @@
-From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
+From: "Rebecca Kelly" <bk@ancilla.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gpodder: add mutagen to propagatedBuildInputs
-Date: Thu, 28 Sep 2023 20:23:05 +0000
-Message-ID: <257893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpodder: add mutagen to propagatedBuildInputs
+Date: Thu, 28 Sep 2023 20:23:06 +0000
+Message-ID: <257893.patch.2665991874fa@nixpkgs.nixlore.dev>
+In-Reply-To: <257893@nixpkgs.nixlore.dev>
+References: <257893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257893/commits/2665991874fa47b21fdd0e5f004dcfbd37b6a6e2
 X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Mutagen is an optional dependency, but is needed by the tagging extension. If it's missing, the extension won't work and you'll get a stack trace about it every time you run gpodder.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Mutagen is an optional dependency, but is needed by the tagging extension. If
+it's missing, the extension won't work and you'll get a stack trace about it
+every time you run gpodder.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257893
-base-commit: e32a6abbe327a3dbf6b09d85fdff73c34efad0ee
+ pkgs/applications/audio/gpodder/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/audio/gpodder/default.nix b/pkgs/applications/audio/gpodder/default.nix
+index 63e122bcf85f..2efba49cab75 100644
+--- a/pkgs/applications/audio/gpodder/default.nix
++++ b/pkgs/applications/audio/gpodder/default.nix
+@@ -63,6 +63,7 @@ python3Packages.buildPythonApplication rec {
+     eyeD3
+     podcastparser
+     html5lib
++    mutagen
+   ];
+ 
+   makeFlags = [
