@@ -1,15 +1,23 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Need help packaging a maven application that uses local resources in pom.xml
-Date: Thu, 28 Sep 2023 16:29:39 +0000
-Message-ID: <256728.c1739653258@nixpkgs.nixlore.dev>
-In-Reply-To: <256728@nixpkgs.nixlore.dev>
-References: <256728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Enable cross-compilation between both Darwin platforms
+Date: Thu, 28 Sep 2023 17:01:51 +0000
+Message-ID: <256590.rc1340444675@nixpkgs.nixlore.dev>
+In-Reply-To: <256590.patch.fc06820af94a@nixpkgs.nixlore.dev>
+References: <256590@nixpkgs.nixlore.dev> <256590.patch.fc06820af94a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256728#issuecomment-1739653258
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590#discussion_r1340444675
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe I need to send a change PR to the upstream pom.xml ? But I don't really know [my way around maven](https://i.kym-cdn.com/entries/icons/original/000/008/342/ihave.jpg) :)
+> diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
+> @@ -161,17 +187,7 @@ appleDerivation' stdenv {
+>        ln -s libSystem.tbd $out/lib/lib$name.tbd
+>      done
+>    '' + lib.optionalString withLibresolv ''
+> -
+> -    # This probably doesn't belong here, but we want to stay similar to glibc, which includes resolv internally...
+
+Maybe we should retain the motivation?
