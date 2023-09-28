@@ -1,27 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types: merge equal packages using `outPath` attribute
-Date: Thu, 21 Sep 2023 11:02:15 +0000
-Message-ID: <223064.rc1332879680@nixpkgs.nixlore.dev>
-In-Reply-To: <223064.rc1148391416@nixpkgs.nixlore.dev>
-References: <223064@nixpkgs.nixlore.dev> <223064.rc1148391416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: add withConfig function in passthru
+Date: Thu, 28 Sep 2023 22:40:47 +0000
+Message-ID: <223172.c1740091001@nixpkgs.nixlore.dev>
+In-Reply-To: <223172@nixpkgs.nixlore.dev>
+References: <223172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223064#discussion_r1332879680
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/223172#issuecomment-1740091001
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -466,7 +466,11 @@ rec {
-> [...]
->        check = x: isDerivation x || isStorePath x;
->        merge = loc: defs:
-> -        let res = mergeOneOption loc defs;
-> +        # See https://github.com/NixOS/nixpkgs/issues/222753 for design details.
-> +        # Reconcile packages using `outPath` equality
-> +        # `meta` attribute is ignored as it is not supposed
-> +        # to have any role in the actual contents of the derivation.
-> +        let res = mergeEqualOption loc (map (def: def.outPath) defs);
-
-Feel free to adopt this PR and bring it to completion, I am out of time on this stuff alas…
+closing in favor of https://github.com/NixOS/nixpkgs/pull/257924
