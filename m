@@ -1,170 +1,106 @@
 From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] neovimUtils: expose several utilities
-Date: Thu, 28 Sep 2023 22:40:30 +0000
-Message-ID: <257924.patch.9afa05391403@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] neovim: run hooks for build phase
+Date: Thu, 28 Sep 2023 22:40:31 +0000
+Message-ID: <257924.patch.7fbc6abb92b3@nixpkgs.nixlore.dev>
 In-Reply-To: <257924@nixpkgs.nixlore.dev>
 References: <257924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257924/commits/9afa053914034a7935321a43658054bf71c3e158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257924/commits/7fbc6abb92b39d75fa5e8efec68c5583fbb00d15
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+the latest changes skipped the postBuild hook which in turn would prevent the wrapping from being done
 ---
- pkgs/applications/editors/neovim/utils.nix | 122 +++++----------------
- 1 file changed, 27 insertions(+), 95 deletions(-)
+ pkgs/applications/editors/neovim/wrapper.nix | 23 ++++++++++----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
-index 865c52193281..742924ceb675 100644
---- a/pkgs/applications/editors/neovim/utils.nix
-+++ b/pkgs/applications/editors/neovim/utils.nix
-@@ -14,113 +14,43 @@
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+index 6045a3de5310..62357f46df87 100644
+--- a/pkgs/applications/editors/neovim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/wrapper.nix
+@@ -10,8 +10,7 @@
+ , lndir
+ }:
+ 
+-# unwrapped neovim
+-neovim:
++neovim-unwrapped:
+ 
  let
-   inherit (vimUtils) toVimPlugin;
+   wrapper = {
+@@ -96,7 +95,7 @@ let
+     # wrapper with most arguments we need, excluding those that cause problems to
+     # generate rplugin.vim, but still required for the final wrapper.
+     finalMakeWrapperArgs =
+-      [ "${neovim}/bin/nvim" "${placeholder "out"}/bin/nvim" ]
++      [ "${neovim-unwrapped}/bin/nvim" "${placeholder "out"}/bin/nvim" ]
+       ++ [ "--set" "NVIM_SYSTEM_RPLUGIN_MANIFEST" "${placeholder "out"}/rplugin.vim" ]
+       ++ lib.optionals finalAttrs.wrapRc [ "--add-flags" "-u ${writeText "init.vim" neovimRcContent}" ]
+       ++ commonWrapperArgs
+@@ -107,7 +106,7 @@ let
+   assert withPython2 -> throw "Python2 support has been removed from the neovim wrapper, please remove withPython2 and python2Env.";
  
--   /* returns everything needed for the caller to wrap its own neovim:
--   - the generated content of the future init.vim
--   - the arguments to wrap neovim with
--   The caller is responsible for writing the init.vim and adding it to the wrapped
--   arguments (["-u" writeText "init.vim" GENERATEDRC)]).
--   This makes it possible to write the config anywhere: on a per-project basis
--   .nvimrc or in $XDG_CONFIG_HOME/nvim/init.vim to avoid sideeffects.
--   Indeed, note that wrapping with `-u init.vim` has sideeffects like .nvimrc wont be loaded
--   anymore, $MYVIMRC wont be set etc
--   */
--  makeNeovimConfig =
--    { withPython3 ? true
--    /* the function you would have passed to python3.withPackages */
--    , extraPython3Packages ? (_: [ ])
--    , withNodeJs ? false
--    , withRuby ? true
--    /* the function you would have passed to lua.withPackages */
--    , extraLuaPackages ? (_: [ ])
--
--    # expects a list of plugin configuration
--    # expects { plugin=far-vim; config = "let g:far#source='rg'"; optional = false; }
--    , plugins ? []
--    # custom viml config appended after plugin-specific config
--    , customRC ? ""
--
--    # for forward compability, when adding new environments, haskell etc.
--    , ...
--    }@args:
--    let
--      rubyEnv = bundlerEnv {
--        name = "neovim-ruby-env";
--        gemdir = ./ruby_provider;
--        postBuild = ''
--          ln -sf ${ruby}/bin/* $out/bin
--        '';
--      };
--
--      # transform all plugins into an attrset
--      # { optional = bool; plugin = package; }
--      pluginsNormalized = let
-+  /* transform all plugins into an attrset
-+   { optional = bool; plugin = package; }
-+  */
-+  normalizePlugins = plugins:
-+      let
-         defaultPlugin = {
-           plugin = null;
-           config = null;
-           optional = false;
-         };
-       in
-+        # TODO use (coercedTo package (v: { plugin = v; }) pluginWithConfigType);
-         map (x: defaultPlugin // (if (x ? plugin) then x else { plugin = x; })) plugins;
+   stdenv.mkDerivation (finalAttrs: {
+-      name = "neovim-${lib.getVersion neovim}${extraName}";
++      name = "neovim-${lib.getVersion neovim-unwrapped}${extraName}";
  
--      pluginRC = lib.foldl (acc: p: if p.config != null then acc ++ [p.config] else acc) []  pluginsNormalized;
+       inherit plugins;
  
--      pluginsPartitioned = lib.partition (x: x.optional == true) pluginsNormalized;
--      requiredPlugins = vimUtils.requiredPluginsForPackage myVimPackage;
--      getDeps = attrname: map (plugin: plugin.${attrname} or (_: [ ]));
--      myVimPackage = {
--            start = map (x: x.plugin) pluginsPartitioned.wrong;
--            opt = map (x: x.plugin) pluginsPartitioned.right;
-+  /* accepts a list of
-+  */
-+  normalizedPluginsToVimPackage = normalizedPlugins:
-+    let
-+      pluginsPartitioned = lib.partition (x: x.optional == true) normalizedPlugins;
-+    in {
-+        start = map (x: x.plugin) pluginsPartitioned.wrong;
-+        opt = map (x: x.plugin) pluginsPartitioned.right;
+@@ -129,7 +128,7 @@ let
+       # extra actions upon
+       postBuild = lib.optionalString stdenv.isLinux ''
+         rm $out/share/applications/nvim.desktop
+-        substitute ${neovim}/share/applications/nvim.desktop $out/share/applications/nvim.desktop \
++        substitute ${neovim-unwrapped}/share/applications/nvim.desktop $out/share/applications/nvim.desktop \
+           --replace 'Name=Neovim' 'Name=Neovim wrapper'
+       ''
+       + lib.optionalString finalAttrs.withPython3 ''
+@@ -152,7 +151,7 @@ let
+       ''
+       + lib.optionalString (manifestRc != null) (let
+         manifestWrapperArgs =
+-          [ "${neovim}/bin/nvim" "${placeholder "out"}/bin/nvim-wrapper" ] ++ commonWrapperArgs;
++          [ "${neovim-unwrapped}/bin/nvim" "${placeholder "out"}/bin/nvim-wrapper" ] ++ commonWrapperArgs;
+       in ''
+         echo "Generating remote plugin manifest"
+         export NVIM_RPLUGIN_MANIFEST=$out/rplugin.vim
+@@ -191,29 +190,31 @@ let
+       '';
+ 
+     buildPhase = ''
++      runHook preBuild
+       mkdir -p $out
+-      for i in ${neovim}; do
++      for i in ${neovim-unwrapped}; do
+         lndir -silent $i $out
+       done
++      runHook postBuild
+     '';
+ 
+     preferLocalBuild = true;
+ 
+     nativeBuildInputs = [ makeWrapper lndir ];
+     passthru = {
+-      inherit providerLuaRc packpathDirs;
+-      unwrapped = neovim;
++      inherit packpathDirs;
++      unwrapped = neovim-unwrapped;
+       initRc = neovimRcContent;
+ 
+       tests = callPackage ./tests {
        };
+     };
  
--      pluginPython3Packages = getDeps "python3Dependencies" requiredPlugins;
--      python3Env = python3Packages.python.withPackages (ps:
--        [ ps.pynvim ]
--        ++ (extraPython3Packages ps)
--        ++ (lib.concatMap (f: f ps) pluginPython3Packages));
--
--      luaEnv = neovim-unwrapped.lua.withPackages(extraLuaPackages);
--
--      # as expected by packdir
--      packpathDirs.myNeovimPackages = myVimPackage;
--      ## Here we calculate all of the arguments to the 1st call of `makeWrapper`
--      # We start with the executable itself NOTE we call this variable "initial"
--      # because if configure != {} we need to call makeWrapper twice, in order to
--      # avoid double wrapping, see comment near finalMakeWrapperArgs
--      makeWrapperArgs =
--        let
--          binPath = lib.makeBinPath (lib.optionals withRuby [ rubyEnv ] ++ lib.optionals withNodeJs [ nodejs ]);
--        in
--        [
--          "--inherit-argv0"
--        ] ++ lib.optionals withRuby [
--          "--set" "GEM_HOME" "${rubyEnv}/${rubyEnv.ruby.gemPath}"
--        ] ++ lib.optionals (binPath != "") [
--          "--suffix" "PATH" ":" binPath
--        ] ++ lib.optionals (luaEnv != null) [
--          "--prefix" "LUA_PATH" ";" (neovim-unwrapped.lua.pkgs.luaLib.genLuaPathAbsStr luaEnv)
--          "--prefix" "LUA_CPATH" ";" (neovim-unwrapped.lua.pkgs.luaLib.genLuaCPathAbsStr luaEnv)
--        ];
--
--      manifestRc = vimUtils.vimrcContent ({ customRC = ""; }) ;
--      # we call vimrcContent without 'packages' to avoid the init.vim generation
--      neovimRcContent = vimUtils.vimrcContent ({
--        beforePlugins = "";
--        customRC = lib.concatStringsSep "\n" (pluginRC ++ [customRC]);
--        packages = null;
--      });
--    in
-+   /* returns everything needed for the caller to wrap its own neovim:
-+   - the generated content of the future init.vim
-+   - the arguments to wrap neovim with
-+   The caller is responsible for writing the init.vim and adding it to the wrapped
-+   arguments (["-u" writeText "init.vim" GENERATEDRC)]).
-+   This makes it possible to write the config anywhere: on a per-project basis
-+   .nvimrc or in $XDG_CONFIG_HOME/nvim/init.vim to avoid sideeffects.
-+   Indeed, note that wrapping with `-u init.vim` has sideeffects like .nvimrc wont be loaded
-+   anymore, $MYVIMRC wont be set etc
-+   */
-+  makeNeovimConfig = args: args // { wrapperArgs = []; };
- 
--    builtins.removeAttrs args ["plugins"] // {
--      wrapperArgs = makeWrapperArgs;
--      inherit packpathDirs;
--      inherit neovimRcContent;
--      inherit manifestRc;
--      inherit python3Env;
--      inherit luaEnv;
--      inherit withNodeJs;
--    } // lib.optionalAttrs withRuby {
--      inherit rubyEnv;
--    };
- 
- 
-   # to keep backwards compatibility for people using neovim.override
-@@ -236,6 +166,8 @@ in
-   inherit legacyWrapper;
-   inherit grammarToPlugin;
- 
-+  inherit normalizePlugins normalizedPluginsToVimPackage;
-+
-   inherit buildNeovimPlugin;
-   buildNeovimPluginFrom2Nix = lib.warn "buildNeovimPluginFrom2Nix was renamed to buildNeovimPlugin" buildNeovimPlugin;
- }
+-    meta = neovim.meta // {
++    meta = neovim-unwrapped.meta // {
+       # To prevent builds on hydra
+       hydraPlatforms = [];
+       # prefer wrapper over the package
+-      priority = (neovim.meta.priority or 0) - 1;
++      priority = (neovim-unwrapped.meta.priority or 0) - 1;
+     };
+   });
+ in
