@@ -1,40 +1,31 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/virtualisation: use mkDefault in networking.useNetworkd in oci-common
-Date: Thu, 28 Sep 2023 21:05:58 +0000
-Message-ID: <257900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/virtualisation: use mkDefault in networking.useNetworkd in oci-common
+Date: Thu, 28 Sep 2023 21:05:59 +0000
+Message-ID: <257900.patch.e514178339da@nixpkgs.nixlore.dev>
+In-Reply-To: <257900@nixpkgs.nixlore.dev>
+References: <257900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257900/commits/e514178339da1b3bfb32d48c192bbc3dfffc6bd1
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-To make it easier to disable for those folks who don't want to use systemd-networkd.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+To make it easier to disable for those folks who don't want to use
+systemd-networkd.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257900
-base-commit: c5aab8968dc91f0003fa894c94e2620770f2801d
+ nixos/modules/virtualisation/oci-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/oci-common.nix b/nixos/modules/virtualisation/oci-common.nix
+index ac9405e3ecfa..a620df063151 100644
+--- a/nixos/modules/virtualisation/oci-common.nix
++++ b/nixos/modules/virtualisation/oci-common.nix
+@@ -56,5 +56,5 @@ in
+ 
+   # Otherwise the instance may not have a working network-online.target,
+   # making the fetch-ssh-keys.service fail
+-  networking.useNetworkd = true;
++  networking.useNetworkd = lib.mkDefault true;
+ }
