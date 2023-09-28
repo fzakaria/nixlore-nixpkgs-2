@@ -1,32 +1,19 @@
-From: "Thibault Gagnaux" <thibault.gagnaux@bit.admin.ch>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lemminx: disable flaky test
-Date: Thu, 28 Sep 2023 07:10:27 +0000
-Message-ID: <257784.patch.49c4130466ad@nixpkgs.nixlore.dev>
-In-Reply-To: <257784@nixpkgs.nixlore.dev>
-References: <257784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype: 0.69.0 -> 0.69.1
+Date: Thu, 28 Sep 2023 07:14:34 +0000
+Message-ID: <257775.r1648059356@nixpkgs.nixlore.dev>
+In-Reply-To: <257775@nixpkgs.nixlore.dev>
+References: <257775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257784/commits/49c4130466ad7e6ee9439282c6e9628646308cdc
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257775#pullrequestreview-1648059356
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lemminx/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/le/lemminx/package.nix b/pkgs/by-name/le/lemminx/package.nix
-index fe078ba84acf..11fe3f070bba 100644
---- a/pkgs/by-name/le/lemminx/package.nix
-+++ b/pkgs/by-name/le/lemminx/package.nix
-@@ -56,7 +56,8 @@ maven.buildMavenPackage rec {
-     !XMLSchemaDiagnosticsTest,
-     !MissingChildElementCodeActionTest,
-     !XSDValidationExternalResourcesTest,
--    !DocumentLifecycleParticipantTest"
-+    !DocumentLifecycleParticipantTest,
-+    !DTDValidationExternalResourcesTest"
-   ];
- 
-   installPhase = ''
+Works well for me
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
