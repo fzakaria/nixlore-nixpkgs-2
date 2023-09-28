@@ -1,32 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] release-python.nix: add nixos-render-docs to tested set
-Date: Thu, 28 Sep 2023 07:57:58 +0000
-Message-ID: <257792.patch.73fd4ebd2f59@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python311Packages.astroquery: unbreak tests
+Date: Thu, 28 Sep 2023 07:57:59 +0000
+Message-ID: <257792.patch.0706efa1bc11@nixpkgs.nixlore.dev>
 In-Reply-To: <257792@nixpkgs.nixlore.dev>
 References: <257792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257792/commits/73fd4ebd2f59dd3beb7c04a249053b4fbdb02efd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257792/commits/0706efa1bc11b97cd2ce8be36c91367144c6f308
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/release-python.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/astroquery/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/release-python.nix b/pkgs/top-level/release-python.nix
-index 75e0b2def622..33080d5620f0 100644
---- a/pkgs/top-level/release-python.nix
-+++ b/pkgs/top-level/release-python.nix
-@@ -35,7 +35,8 @@ let
-       name = "python-tested";
-       meta.description = "Release-critical packages from the python package sets";
-       constituents = [
--        jobs.remarshal.x86_64-linux                     # Used in pkgs.formats helper
-+        jobs.nixos-render-docs.x86_64-linux              # Used in nixos manual
-+        jobs.remarshal.x86_64-linux                      # Used in pkgs.formats helper
-         jobs.python311Packages.buildcatrust.x86_64-linux # Used in pkgs.cacert
-         jobs.python311Packages.colorama.x86_64-linux     # Used in nixos test-driver
-         jobs.python311Packages.ptpython.x86_64-linux     # Used in nixos test-driver
+diff --git a/pkgs/development/python-modules/astroquery/default.nix b/pkgs/development/python-modules/astroquery/default.nix
+index 7b5a24378dde..610238559a2c 100644
+--- a/pkgs/development/python-modules/astroquery/default.nix
++++ b/pkgs/development/python-modules/astroquery/default.nix
+@@ -53,6 +53,11 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  pytestFlagsArray = [
++    # DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
++    "-W" "ignore::DeprecationWarning"
++  ];
++
+   # Tests must be run in the build directory. The tests create files
+   # in $HOME/.astropy so we need to set HOME to $TMPDIR.
+   preCheck = ''
+@@ -66,8 +71,6 @@ buildPythonPackage rec {
+     description = "Functions and classes to access online data resources";
+     homepage = "https://astroquery.readthedocs.io/";
+     license = licenses.bsd3;
+-    # Broken since a certain astropy update, due to API incompatibility
+-    broken = true;
+     maintainers = [ maintainers.smaret ];
+   };
+ }
