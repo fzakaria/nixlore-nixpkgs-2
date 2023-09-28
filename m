@@ -1,27 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Enable cross-compilation between both Darwin platforms
-Date: Thu, 28 Sep 2023 20:42:51 +0000
-Message-ID: <256590.rc1340647250@nixpkgs.nixlore.dev>
-In-Reply-To: <256590.rc1340391687@nixpkgs.nixlore.dev>
-References: <256590@nixpkgs.nixlore.dev> <256590.rc1340391687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blender: enable path guiding support; openpgl: init at 0.5.0
+Date: Thu, 28 Sep 2023 20:45:16 +0000
+Message-ID: <256760.rc1340649317@nixpkgs.nixlore.dev>
+In-Reply-To: <256760.rc1338793036@nixpkgs.nixlore.dev>
+References: <256760@nixpkgs.nixlore.dev> <256760.rc1338793036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590#discussion_r1340647250
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256760#discussion_r1340649317
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/16/default.nix b/pkgs/development/compilers/llvm/16/default.nix
-> @@ -317,9 +317,12 @@ in let
+> diff --git a/pkgs/by-name/op/openpgl/package.nix b/pkgs/by-name/op/openpgl/package.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> -      stdenv = if stdenv.hostPlatform.useLLVM or false || (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic)
-> -               then overrideCC stdenv buildLlvmTools.clangNoCompilerRtWithLibc
-> -               else stdenv;
-> +      # Build compiler-rt without CF to prevent an infinite recursion when cross-compiling to Darwin.
-> +      stdenv = if stdenv.hostPlatform.isDarwin && (stdenv.buildPlatform != stdenv.hostPlatform)
-> +        then overrideCC darwin.stdenvNoCF buildLlvmTools.clangNoCompilerRtWithLibc
-> +        else if stdenv.hostPlatform.useLLVM or false || stdenv.isDarwin
-> +        then overrideCC stdenv buildLlvmTools.clangNoCompilerRtWithLibc
+> +, cmake
+> +, fetchFromGitHub
+> +, ninja
+> +, stdenv
+> +, tbb
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
 
-Yes. Otherwise, the compiler-rt will try to build with a stdenv that requires compiler-rt.
+do you have numbers to back this up? unless there's a tangible advantage `rec` is strictly inferior, which is why the fix-style of mkDerivation was introduced in the first place
