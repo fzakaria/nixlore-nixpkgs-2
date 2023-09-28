@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: add systemd-tmpfiles exclusion of temporary directories
-Date: Thu, 28 Sep 2023 12:55:21 +0000
-Message-ID: <257828.c1739109517@nixpkgs.nixlore.dev>
-In-Reply-To: <257828@nixpkgs.nixlore.dev>
-References: <257828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: fix updateScript
+Date: Thu, 28 Sep 2023 12:56:06 +0000
+Message-ID: <257810.merged.1695905766@nixpkgs.nixlore.dev>
+In-Reply-To: <257810@nixpkgs.nixlore.dev>
+References: <257810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257828#issuecomment-1739109517
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257810
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How does that even happen? I've never seen this before.
+Merged into master as f3d8120d7d80cbf3517d7630fe2067b653d58f49.
