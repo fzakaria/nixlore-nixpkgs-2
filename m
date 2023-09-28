@@ -1,47 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jocelynthode" <jocelynthode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gleam: 0.30.5 -> 0.31.0
-Date: Thu, 28 Sep 2023 05:22:30 +0000
-Message-ID: <257764.patch.eba015404ef0@nixpkgs.nixlore.dev>
-In-Reply-To: <257764@nixpkgs.nixlore.dev>
-References: <257764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readarr: 0.3.5.2217 -> 0.3.6.2232
+Date: Thu, 28 Sep 2023 05:24:34 +0000
+Message-ID: <257568.r1647914270@nixpkgs.nixlore.dev>
+In-Reply-To: <257568@nixpkgs.nixlore.dev>
+References: <257568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257764/commits/eba015404ef05ada0749b8a028ba81b26552fea6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257568#pullrequestreview-1647914270
+X-GitHub-Login: jocelynthode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gleam/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/gleam/default.nix b/pkgs/development/compilers/gleam/default.nix
-index ea82d72a481a..496999c36ad3 100644
---- a/pkgs/development/compilers/gleam/default.nix
-+++ b/pkgs/development/compilers/gleam/default.nix
-@@ -12,13 +12,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gleam";
--  version = "0.30.5";
-+  version = "0.31.0";
- 
-   src = fetchFromGitHub {
-     owner = "gleam-lang";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-DOQhuSNIyP6K+M9a/uM8Cn6gyzpaH23+n4fux8otPWQ=";
-+    hash = "sha256-MLR7gY4NPb223NiPvTih88DQO2LvaYHsduWSH9QQa6M=";
-   };
- 
-   nativeBuildInputs = [ git pkg-config ];
-@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl ] ++
-     lib.optionals stdenv.isDarwin [ Security libiconv ];
- 
--  cargoHash = "sha256-CkMUconCw94Jvy7FhrOZvBbA8DAi91Ae5GFxGFBcEew=";
-+  cargoHash = "sha256-I+5Vrpy5/9wFMB2dQYH9aqf/VonkDyIAyJmSHm5S6mk=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+LGTM
+
+Reviewed-by: jocelynthode <jocelynthode@users.noreply.github.com>
