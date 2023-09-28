@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.58 -> 0.9.59
-Date: Thu, 28 Sep 2023 06:34:12 +0000
-Message-ID: <257724.merged.1695882852@nixpkgs.nixlore.dev>
-In-Reply-To: <257724@nixpkgs.nixlore.dev>
-References: <257724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mill: 0.11.2 -> 0.11.4
+Date: Thu, 28 Sep 2023 06:34:31 +0000
+Message-ID: <257761.r1647999117@nixpkgs.nixlore.dev>
+In-Reply-To: <257761@nixpkgs.nixlore.dev>
+References: <257761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257724
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257761#pullrequestreview-1647999117
+X-GitHub-Login: ZenithalHourlyRate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9f6c4e42df9296e3994fdf1f6af9ec99ec385bc.
+Approved.
+
+Reviewed-by: ZenithalHourlyRate <ZenithalHourlyRate@users.noreply.github.com>
