@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.pytest-postgresql: init at 5.0.0
-Date: Thu, 28 Sep 2023 01:11:16 +0000
-Message-ID: <257714.c1738303910@nixpkgs.nixlore.dev>
-In-Reply-To: <257714@nixpkgs.nixlore.dev>
-References: <257714@nixpkgs.nixlore.dev>
+Subject: Re: Starship + undistract-me results in unusable shell
+Date: Thu, 28 Sep 2023 01:15:10 +0000
+Message-ID: <257720.c1738306046@nixpkgs.nixlore.dev>
+In-Reply-To: <257720@nixpkgs.nixlore.dev>
+References: <257720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257714#issuecomment-1738303910
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257720#issuecomment-1738306046
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> starship seems to have some kind of undistract-me builtin
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1127
+Is this the [Command Duration in the config](https://starship.rs/config/#command-duration)? I can't find any documentation about it actually doing desktop notifications. Starship by default does show command runtime in the next prompt though, which fulfils one of the two most important features.
