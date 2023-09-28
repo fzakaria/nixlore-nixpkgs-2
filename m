@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exaile: 4.1.2 -> 4.1.3
-Date: Thu, 28 Sep 2023 02:58:25 +0000
-Message-ID: <257758.patch.8f1cc9e682b7@nixpkgs.nixlore.dev>
-In-Reply-To: <257758@nixpkgs.nixlore.dev>
-References: <257758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/check-by-name: Better error when base branch also fails
+Date: Thu, 28 Sep 2023 03:22:14 +0000
+Message-ID: <257735.rc1339471205@nixpkgs.nixlore.dev>
+In-Reply-To: <257735.patch.0dcdf60c38db@nixpkgs.nixlore.dev>
+References: <257735@nixpkgs.nixlore.dev> <257735.patch.0dcdf60c38db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257758/commits/8f1cc9e682b7b3f0d8e0fdb705ddc7f27d405f5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257735#discussion_r1339471205
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/exaile/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/check-by-name.yml b/.github/workflows/check-by-name.yml
+> @@ -51,4 +61,22 @@ jobs:
+> [...]
+> +            echo "The check fails on the base branch $GITHUB_BASE_REF, now checking the PR"
+> +            if check "$merged_sha"; then
+> +              echo "The check succeeds on the PR, so this fixes the base branch $GITHUB_BASE_REF, nicely done!"
+> +            else
+> +              echo "The check also fails on the PR, unknown if only this PRs changes would satisfy the check, the base branch $GITHUB_BASE_REF needs to be fixed"
+> +              false
+> +            fi
+> +          fi
 
-diff --git a/pkgs/applications/audio/exaile/default.nix b/pkgs/applications/audio/exaile/default.nix
-index c6000c86c639..767d3ecb6710 100644
---- a/pkgs/applications/audio/exaile/default.nix
-+++ b/pkgs/applications/audio/exaile/default.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exaile";
--  version = "4.1.2";
-+  version = "4.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "exaile";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-GZyCuPy57NhGwgbLMrRKW5xmc1Udon7WtsrD4upviuQ=";
-+    sha256 = "sha256-9SK0nvGdz2j6qp1JTmSuLezxX/kB93CZReSfAnfKZzg=";
-   };
- 
-   nativeBuildInputs = [
+Perhaps nicer to just present the information succinctly first?
+
+[FAIL] this PR
+[FAIL] master
+Looks like master is broken. master should be fixed first.
