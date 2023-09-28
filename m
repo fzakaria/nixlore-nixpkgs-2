@@ -1,45 +1,42 @@
-From: "sefidel" <sefidel@users.noreply.github.com>
+From: "sefidel" <contact@sefidel.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dendrite: 0.13.2 -> 0.13.3
-Date: Thu, 28 Sep 2023 11:40:18 +0000
-Message-ID: <257823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dendrite: 0.13.2 -> 0.13.3
+Date: Thu, 28 Sep 2023 11:40:19 +0000
+Message-ID: <257823.patch.6b871af2c03a@nixpkgs.nixlore.dev>
+In-Reply-To: <257823@nixpkgs.nixlore.dev>
+References: <257823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257823/commits/6b871af2c03a77abd61fde6a9998f6eddcc0d01e
 X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/matrix-org/dendrite/releases/tag/v0.13.3
-
-**Key changes**
-
-- Now requires Go 1.20.
-- Option for advertising the Sliding Sync proxy has been added.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257823
-base-commit: 3ae29d85d9f4c586b88a34b6d954aa6ec8d2ff2a
+ pkgs/servers/dendrite/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/dendrite/default.nix b/pkgs/servers/dendrite/default.nix
+index a9e1b47eddba..82ee6d59547a 100644
+--- a/pkgs/servers/dendrite/default.nix
++++ b/pkgs/servers/dendrite/default.nix
+@@ -3,16 +3,16 @@
+ 
+ buildGoModule rec {
+   pname = "matrix-dendrite";
+-  version = "0.13.2";
++  version = "0.13.3";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "dendrite";
+     rev = "v${version}";
+-    hash = "sha256-I8k3E/7RXJFIaEX1Zw6oFDT6UkQvZBZuyTxUZZQYr+s=";
++    hash = "sha256-wM9ayB3L9pc3696Ze5hVZPKGwrB5fD+64Wf8DUIjf1k=";
+   };
+ 
+-  vendorHash = "sha256-H2wtGjGTzqN8OXAI2ksCBgTJsmJYLQu5aFu9OP03/DA=";
++  vendorHash = "sha256-COljILLiAFoX8IShpAmLrxkw6yw7YQE4lpe8IR92j6g=";
+ 
+   subPackages = [
+     # The server
