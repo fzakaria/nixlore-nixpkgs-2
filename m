@@ -1,27 +1,29 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.catboost: 1.0.5 -> 1.2.2; build with cmake
-Date: Thu, 28 Sep 2023 12:58:59 +0000
-Message-ID: <235226.rc1340112115@nixpkgs.nixlore.dev>
-In-Reply-To: <235226.rc1326335453@nixpkgs.nixlore.dev>
-References: <235226@nixpkgs.nixlore.dev> <235226.rc1326335453@nixpkgs.nixlore.dev>
+Date: Thu, 28 Sep 2023 17:39:55 +0000
+Message-ID: <235226.c1739753918@nixpkgs.nixlore.dev>
+In-Reply-To: <235226@nixpkgs.nixlore.dev>
+References: <235226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235226#discussion_r1340112115
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235226#issuecomment-1739753918
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/catboost/default.nix b/pkgs/development/libraries/catboost/default.nix
-> @@ -0,0 +1,135 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    openssl
-> +    zlib
-> +  ] ++ lib.optionals stdenv.isDarwin [
-> +    libiconv
-> +  ] ++ lib.optionals cudaSupport [
-> +    cuda-redist
+Result of `nixpkgs-review pr 235226 --extra-nixpkgs-config '{ cudaCapabilities = [ "8.6" ]; cudaSupport = true; cudaForwardCompat = false; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks, that makes sense.
+  2 packages failed to build:
+
+- python310Packages.shap
+- python310Packages.shap.dist
+
+  6 packages built:
+
+- catboost
+- catboost.dev
+- python310Packages.catboost
+- python310Packages.catboost.dist
+- python311Packages.catboost
+- python311Packages.catboost.dist
