@@ -1,17 +1,19 @@
-From: "jslight90" <jslight90@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gitlab: 16.3.4 -> 16.4.1
-Date: Thu, 28 Sep 2023 19:48:55 +0000
-Message-ID: <256484.c1739913549@nixpkgs.nixlore.dev>
+Date: Thu, 28 Sep 2023 20:44:11 +0000
+Message-ID: <256484.r1649680241@nixpkgs.nixlore.dev>
 In-Reply-To: <256484@nixpkgs.nixlore.dev>
 References: <256484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256484#issuecomment-1739913549
-X-GitHub-Login: jslight90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256484#pullrequestreview-1649680241
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitLab 16.4.1 has been released.
+Approved.
 
-https://about.gitlab.com/releases/2023/09/28/security-release-gitlab-16-4-1-released/
+Deployed on x86_64-linux and looking good to me.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
