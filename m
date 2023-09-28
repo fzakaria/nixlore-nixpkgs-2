@@ -1,30 +1,27 @@
-From: "wingdeans" <wingdeans@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] web-ext: build with NODE_ENV=production
-Date: Thu, 28 Sep 2023 18:51:34 +0000
-Message-ID: <256175.c1739845109@nixpkgs.nixlore.dev>
-In-Reply-To: <256175@nixpkgs.nixlore.dev>
-References: <256175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sshd: Specify connection parameters for configuration validation
+Date: Thu, 28 Sep 2023 22:45:30 +0000
+Message-ID: <256090.rc1340727977@nixpkgs.nixlore.dev>
+In-Reply-To: <256090.patch.716bde190c4b@nixpkgs.nixlore.dev>
+References: <256090@nixpkgs.nixlore.dev> <256090.patch.716bde190c4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256175#issuecomment-1739845109
-X-GitHub-Login: wingdeans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256090#discussion_r1340727977
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Setting `NODE_ENV` as an attribute results in this error:
-> 
-> ```js
-> Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'shelljs' imported from /build/source/scripts/bu>
-> ```
-Apparently this was because `npm ci` doesn't install `devDependencies` when `NODE_ENV` is set to production.
+> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+> @@ -576,6 +574,21 @@ in
+> [...]
+> +          (lport: "sshd -G -T -C lport=${toString lport} -f ${sshconf} > /dev/null")
+> +          cfg.ports}
+> +        ${concatMapStringsSep "\n"
+> +          (la: "sshd -G -T -C laddr=${la.addr},lport=${toString la.port} -f ${sshconf} > /dev/null")
+> +          cfg.listenAddresses}
+> +        touch $out
+> +      '')
+> +    ];
 
-Using `--include=dev` in conjunction with `NODE_ENV` works and seems cleaner:
-```nix
-NODE_ENV = "production";
-npmInstallFlags = "--include=dev";
-```
-
-> @wingdeans Do you want to add yourself as maintainer?
-
-No thanks
+A comment what we are checking here wouldn't have hurt.
