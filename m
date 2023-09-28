@@ -1,46 +1,62 @@
-From: "nixdrin" <nixdrin@users.noreply.github.com>
+From: "nixdrin" <146267602+nixdrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] jetbrains: avoid LD_LIBRARY_PATH leaks
-Date: Thu, 28 Sep 2023 19:55:13 +0000
-Message-ID: <257890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] jetbrains: drop libstdc++.so.6 from LD_LIBRARY_PATH
+Date: Thu, 28 Sep 2023 19:55:14 +0000
+Message-ID: <257890.patch.8ff6850f2564@nixpkgs.nixlore.dev>
+In-Reply-To: <257890@nixpkgs.nixlore.dev>
+References: <257890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257890/commits/8ff6850f2564d26a91b30eb8f7993a7a2c3bf4bb
 X-GitHub-Login: nixdrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Most of the libraries listed in the LD_LIBRARY_PATH for the Jetbrains
+IDEs are loaded indirectly using JNA in Java code, e.g.
 
-See the ~~two~~ three commit messages. I also fixed Rider to properly patch binaries instead of relying on LD_LIBRARY_PATH.
+  myLibNotify = Native.load("libnotify.so.4", LibNotify.class); [1]
+  private val library = Native.load("secret-1", SecretLibrary::class.java) [2]
 
-Fixes #141593
+In this case the typical patching mechanism with Nix does not work
+because JNA does the library lookup at runtime with its own mechanism.
 
-I have tested this with CLion, I would appreciate help with testing other IDEs as well to be sure. Expectation is that everything should work as before, but now Nix can be properly used within the IDE terminal.
+However, there is one outlier: stdenv.cc.cc.lib is also added to the
+LD_LIBRARY_PATH for libstdc++.so.6 because it is reportedly needed
+for some "internals". It does not make sense to access libstdc++
+from Java code so it feels like this one was added to work around
+some native library or executable that should be patched instead
+of using LD_LIBRARY_PATH.
 
-## Things done
+Unfortunately, having libstdc++ in LD_LIBRARY_PATH can also easily
+cause ABI conflicts. This is because this variable is inherited into
+terminals opened within the IDE. Using a Nix environment there with
+different versions of libstdc++ easily causes errors such as
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-  - [x] CLion
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  - [x] CLion
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+  libstdc++.so.6: version `GLIBCXX_3.4.29' not found
 
+Most of the IDEs work just fine without having libstdc++ in
+LD_LIBRARY_PATH. Since it's not really clear why it has to be in
+there let's just drop it to avoid the ABI conflicts.
+
+[1]: https://github.com/JetBrains/intellij-community/blob/c0a703267a671bbbac2384fc226c82b2203db72b/platform/platform-impl/src/com/intellij/ui/LibNotifyWrapper.java#L40
+[2]: https://github.com/JetBrains/intellij-community/blob/c0a703267a671bbbac2384fc226c82b2203db72b/platform/credential-store/src/linuxSecretLibrary.kt#L38
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257890
-base-commit: ee22f3f978ef277fb130350eb6549870caae3a96
+ pkgs/applications/editors/jetbrains/linux.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/jetbrains/linux.nix b/pkgs/applications/editors/jetbrains/linux.nix
+index 2d6cbf5b8720..cbbde3590c16 100644
+--- a/pkgs/applications/editors/jetbrains/linux.nix
++++ b/pkgs/applications/editors/jetbrains/linux.nix
+@@ -107,9 +107,7 @@ with stdenv; lib.makeOverridable mkDerivation (rec {
+     wrapProgram  "$out/$pname/bin/${loName}.sh" \
+       --prefix PATH : "$out/libexec/${pname}:${lib.makeBinPath [ jdk coreutils gnugrep which git python3 ]}" \
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath ([
+-        # Some internals want libstdc++.so.6
+-        stdenv.cc.cc.lib libsecret e2fsprogs
+-        libnotify
++        libsecret e2fsprogs libnotify
+         # Required for Help -> Collect Logs
+         # in at least rider and goland
+         udev
