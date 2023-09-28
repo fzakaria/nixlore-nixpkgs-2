@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.pomodoro: 0.23.1 -> 0.24.0
-Date: Thu, 28 Sep 2023 01:00:09 +0000
-Message-ID: <257745.patch.5e5d80aaaaa7@nixpkgs.nixlore.dev>
-In-Reply-To: <257745@nixpkgs.nixlore.dev>
-References: <257745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.pytest-postgresql: init at 5.0.0
+Date: Thu, 28 Sep 2023 01:10:08 +0000
+Message-ID: <257714.c1738303291@nixpkgs.nixlore.dev>
+In-Reply-To: <257714@nixpkgs.nixlore.dev>
+References: <257714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257745/commits/5e5d80aaaaa7cc60fc8da840e02ef62a2644a7da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257714#issuecomment-1738303291
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/misc/pomodoro/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 257714` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/desktops/gnome/misc/pomodoro/default.nix b/pkgs/desktops/gnome/misc/pomodoro/default.nix
-index 4474c3c6a682..3067c5de5fb8 100644
---- a/pkgs/desktops/gnome/misc/pomodoro/default.nix
-+++ b/pkgs/desktops/gnome/misc/pomodoro/default.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-pomodoro";
--  version = "0.23.1";
-+  version = "0.24.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    hash = "sha256-0ZUTRrth5AfzI1E4JsuchbYeFwAbl9/XGBSYQ+AnNvM=";
-+    hash = "sha256-Yn0lDCFpc8o25iiPib1n1NEBeodNAdTzRWcnLbXUA5g=";
-   };
- 
-   patches = [
+  12 packages built:
+
+- python310Packages.mirakuru
+- python310Packages.mirakuru.dist
+- python310Packages.port-for
+- python310Packages.port-for.dist
+- python310Packages.pytest-postgresql
+- python310Packages.pytest-postgresql.dist
+- python311Packages.mirakuru
+- python311Packages.mirakuru.dist
+- python311Packages.port-for
+- python311Packages.port-for.dist
+- python311Packages.pytest-postgresql
+- python311Packages.pytest-postgresql.dist
+
+---
+
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package build on x86_64-linux
+- [x] executables tested on x86_64-linux
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.maintainers` is set
+- [x] build time only dependencies are declared in `nativeBuildInputs`
+- [x] source is fetched using the appropriate function
+- [x] the list of `phases` is not overridden
+- [x] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
+- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [x] patches that are remotely available are fetched rather than vendored
