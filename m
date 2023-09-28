@@ -1,15 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport 23.05] maintainers: add wdz team
-Date: Thu, 28 Sep 2023 11:56:49 +0000
-Message-ID: <257819.merged.1695902209@nixpkgs.nixlore.dev>
-In-Reply-To: <257819@nixpkgs.nixlore.dev>
-References: <257819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/flakehub-push: introduce
+Date: Thu, 28 Sep 2023 12:02:03 +0000
+Message-ID: <257651.c1739010304@nixpkgs.nixlore.dev>
+In-Reply-To: <257651@nixpkgs.nixlore.dev>
+References: <257651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257819
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257651#issuecomment-1739010304
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as fb72d4c596b78efc071616a52fcb1583f48791f3.
+Since recent developments made the mirrored one fully suitable for me, I'll close this PR for now.
+
+In the future, if someone feels inclined to bringing this responsibility in Nixpkgs' hands, feel free to re-create this PR. Opinions, tastes, and rules always change over time.
