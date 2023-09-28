@@ -1,58 +1,100 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.click-aliases: 1.0.1 -> 1.0.2
-Date: Thu, 28 Sep 2023 07:24:17 +0000
-Message-ID: <257787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.click-aliases: 1.0.1 -> 1.0.2
+Date: Thu, 28 Sep 2023 07:24:18 +0000
+Message-ID: <257787.patch.2ab8087018e2@nixpkgs.nixlore.dev>
+In-Reply-To: <257787@nixpkgs.nixlore.dev>
+References: <257787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257787/commits/2ab8087018e2829faf5a4a1e22be4c382fba8d9a
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upstream doesn't provide a changelog, but the changes were quite small:
-https://github.com/click-contrib/click-aliases/compare/v1.0.1...v1.0.2
-
-Backporting because this is a patch release.
-
-~I also added `passthru.updateScript`.~
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-----
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- pynitrokey
-- pynitrokey.dist
-- python310Packages.click-aliases
-- python310Packages.click-aliases.dist
-- python311Packages.click-aliases
-- python311Packages.click-aliases.dist
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257787
-base-commit: 34d8d08fdd2bfa089dc670a6f3e5f0d645370925
+ .../0001-Fix-quotes-in-test.patch             | 39 -------------------
+ .../python-modules/click-aliases/default.nix  | 11 ++++--
+ 2 files changed, 7 insertions(+), 43 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/click-aliases/0001-Fix-quotes-in-test.patch
+
+diff --git a/pkgs/development/python-modules/click-aliases/0001-Fix-quotes-in-test.patch b/pkgs/development/python-modules/click-aliases/0001-Fix-quotes-in-test.patch
+deleted file mode 100644
+index 13cc6a68e8d3..000000000000
+--- a/pkgs/development/python-modules/click-aliases/0001-Fix-quotes-in-test.patch
++++ /dev/null
+@@ -1,39 +0,0 @@
+-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+-From: Nicolas Benes <nbenes.gh@xandea.de>
+-Date: Mon, 12 Jun 2023 11:29:32 +0200
+-Subject: [PATCH] Fix quotes in test
+-
+-
+-diff --git a/tests/test_basic.py b/tests/test_basic.py
+-index 077e6c0..90bbdc3 100644
+---- a/tests/test_basic.py
+-+++ b/tests/test_basic.py
+-@@ -43,8 +43,8 @@ def test_foobar(runner):
+- 
+- TEST_INVALID = """Usage: cli [OPTIONS] COMMAND [ARGS]...
+- {}
+--Error: No such command "bar".
+--""".format('Try "cli --help" for help.\n' if _click7 else '')
+-+Error: No such command 'bar'.
+-+""".format("Try 'cli --help' for help.\n" if _click7 else '')
+- 
+- 
+- def test_invalid(runner):
+-diff --git a/tests/test_foobar.py b/tests/test_foobar.py
+-index fd6c4e6..ab0ad5d 100644
+---- a/tests/test_foobar.py
+-+++ b/tests/test_foobar.py
+-@@ -44,8 +44,8 @@ def test_foobar(runner):
+- 
+- TEST_INVALID = """Usage: cli [OPTIONS] COMMAND [ARGS]...
+- {}
+--Error: No such command "baz".
+--""".format('Try "cli --help" for help.\n' if _click7 else '')
+-+Error: No such command 'baz'.
+-+""".format("Try 'cli --help' for help.\n" if _click7 else '')
+- 
+- 
+- def test_invalid(runner):
+--- 
+-2.40.1
+-
+diff --git a/pkgs/development/python-modules/click-aliases/default.nix b/pkgs/development/python-modules/click-aliases/default.nix
+index 677cb1309fd7..7e2ed9b1bf5a 100644
+--- a/pkgs/development/python-modules/click-aliases/default.nix
++++ b/pkgs/development/python-modules/click-aliases/default.nix
+@@ -1,23 +1,26 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, poetry-core
+ , click
+ , pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "click-aliases";
+-  version = "1.0.1";
++  version = "1.0.2";
++
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "click-contrib";
+     repo = "click-aliases";
+     rev = "v${version}";
+-    hash = "sha256-vzWlCb4m9TdRaVz4DrlRRZ60+9gj60NoiALgvaIG0gA=";
++    hash = "sha256-ZrNdxUMLRre0U9xCyyU8HjByNGMSXiuMDVjW9e88eyk=";
+   };
+ 
+-  patches = [
+-    ./0001-Fix-quotes-in-test.patch
++  nativeBuildInputs = [
++    poetry-core
+   ];
+ 
+   propagatedBuildInputs = [
