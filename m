@@ -1,15 +1,27 @@
-From: "rouven0" <rouven0@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-vconsole-setup fails in stage 1 using systemd 254 when a font is specified in the config
-Date: Thu, 28 Sep 2023 21:26:35 +0000
-Message-ID: <257903.closed.1695936395@nixpkgs.nixlore.dev>
-In-Reply-To: <257903@nixpkgs.nixlore.dev>
-References: <257903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waycheck: init at 0.1.3
+Date: Thu, 28 Sep 2023 21:27:28 +0000
+Message-ID: <257821.rc1340685145@nixpkgs.nixlore.dev>
+In-Reply-To: <257821.rc1340586000@nixpkgs.nixlore.dev>
+References: <257821@nixpkgs.nixlore.dev> <257821.rc1340586000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257903
-X-GitHub-Login: rouven0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257821#discussion_r1340685145
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/wa/waycheck/package.nix b/pkgs/by-name/wa/waycheck/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    pkg-config
+> +    wrapGAppsHook
+> +  ];
+> +
+> +  buildInputs = [
+> +    glib
+> +    wayland
+> +    qt6.full
+
+I've improved it
