@@ -1,15 +1,27 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rosenpass: refactor, add module and test
-Date: Thu, 28 Sep 2023 06:33:11 +0000
-Message-ID: <254813.c1738548521@nixpkgs.nixlore.dev>
-In-Reply-To: <254813@nixpkgs.nixlore.dev>
-References: <254813@nixpkgs.nixlore.dev>
+Date: Thu, 28 Sep 2023 07:55:57 +0000
+Message-ID: <254813.rc1339691487@nixpkgs.nixlore.dev>
+In-Reply-To: <254813.rc1337547010@nixpkgs.nixlore.dev>
+References: <254813@nixpkgs.nixlore.dev> <254813.rc1337547010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254813#issuecomment-1738548521
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254813#discussion_r1339691487
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lorenzleutgeb What was the cause of the FOD error? And how did the tests fail?
+> diff --git a/nixos/modules/services/networking/rosenpass.nix b/nixos/modules/services/networking/rosenpass.nix
+> @@ -0,0 +1,220 @@
+> [...]
+> +with lib; let
+> +  cfg = config.services.rosenpass;
+> +  opt = options.services.rosenpass;
+> +  settingsFormat = pkgs.formats.toml { };
+> +in
+> +{
+> +  options.services.rosenpass = with types; {
+> +    enable = mkEnableOption "Rosenpass";
+
+@Pennae is the authority on this
