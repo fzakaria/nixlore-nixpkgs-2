@@ -1,40 +1,41 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] libreoffice: updates + updateScript + reformat
-Date: Thu, 28 Sep 2023 16:12:45 +0000
-Message-ID: <257853@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] mdds: 2.0.3 -> 2.1.1
+Date: Thu, 28 Sep 2023 16:12:46 +0000
+Message-ID: <257853.patch.d17e81101c8d@nixpkgs.nixlore.dev>
+In-Reply-To: <257853@nixpkgs.nixlore.dev>
+References: <257853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257853/commits/d17e81101c8de974938c257632def37086b93074
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://gitlab.com/mdds/mdds/-/compare/2.0.3...2.1.1
 
-## Things done
-
-**Haven't tested that it builds yet! Only tested that `configurePhase` is working.**
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://gitlab.com/mdds/mdds/-/blob/2.1.1/CHANGELOG
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257853
-base-commit: d1c9180c6d1f8fce9469436f48c1cb8180d7087d
+ pkgs/development/libraries/mdds/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mdds/default.nix b/pkgs/development/libraries/mdds/default.nix
+index 23059b91e7c0..ea60c32a08cd 100644
+--- a/pkgs/development/libraries/mdds/default.nix
++++ b/pkgs/development/libraries/mdds/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mdds";
+-  version = "2.0.3";
++  version = "2.1.1";
+ 
+   src = fetchFromGitLab {
+     owner = "mdds";
+     repo = "mdds";
+     rev = finalAttrs.version;
+-    hash = "sha256-Y9uBJKM34UTEj/3c1w69QHhvwFcMNlAohEco0O0B+xI=";
++    hash = "sha256-a412LpgDiYM8TMToaUrTlHtblYS1HehzrDOwvIAAxiA=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
