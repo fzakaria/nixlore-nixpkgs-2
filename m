@@ -1,17 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] newsboat: 2.32 -> 2.33
-Date: Thu, 28 Sep 2023 14:08:47 +0000
-Message-ID: <257255.r1648967832@nixpkgs.nixlore.dev>
+Date: Thu, 28 Sep 2023 14:08:57 +0000
+Message-ID: <257255.merged.1695910137@nixpkgs.nixlore.dev>
 In-Reply-To: <257255@nixpkgs.nixlore.dev>
 References: <257255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257255#pullrequestreview-1648967832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257255
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into master as fc59632216999165964f3390a5266a6efbcdb00d.
