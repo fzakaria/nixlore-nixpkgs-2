@@ -1,42 +1,39 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fishPlugins.done: 1.16.5 -> 1.17.0
-Date: Thu, 28 Sep 2023 00:57:19 +0000
-Message-ID: <257744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fishPlugins.done: 1.16.5 -> 1.17.0
+Date: Thu, 28 Sep 2023 00:57:20 +0000
+Message-ID: <257744.patch.c51302f081ce@nixpkgs.nixlore.dev>
+In-Reply-To: <257744@nixpkgs.nixlore.dev>
+References: <257744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257744/commits/c51302f081ce7c146ed699eb917b95f6d5b2d17d
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to latest version.
-
 Diff: https://github.com/franciscolourenco/done/compare/1.16.5...1.17.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257744
-base-commit: 3a9dad28a82e7ea06c12dc492a2733b31d320d3b
+ pkgs/shells/fish/plugins/done.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/fish/plugins/done.nix b/pkgs/shells/fish/plugins/done.nix
+index ffbd8dfdaa03..d5f8c4212603 100644
+--- a/pkgs/shells/fish/plugins/done.nix
++++ b/pkgs/shells/fish/plugins/done.nix
+@@ -2,13 +2,13 @@
+ 
+ buildFishPlugin rec {
+   pname = "done";
+-  version = "1.16.5";
++  version = "1.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "franciscolourenco";
+     repo = "done";
+     rev = version;
+-    sha256 = "E0wveeDw1VzEH2kzn63q9hy1xkccfxQHBV2gVpu2IdQ=";
++    hash = "sha256-H+PVoZZ0JdGPcQBib600dzaymlU6rPCSEi8VZXyi/Xc=";
+   };
+ 
+   checkPlugins = [ fishtape ];
