@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongoc: 1.24.3 -> 1.24.4
-Date: Thu, 28 Sep 2023 14:09:49 +0000
-Message-ID: <256807.merged.1695910189@nixpkgs.nixlore.dev>
-In-Reply-To: <256807@nixpkgs.nixlore.dev>
-References: <256807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.{onnxconverter-common,skl2onnx}: unpin protobuf
+Date: Thu, 28 Sep 2023 14:27:56 +0000
+Message-ID: <256603.c1739361448@nixpkgs.nixlore.dev>
+In-Reply-To: <256603@nixpkgs.nixlore.dev>
+References: <256603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256807
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256603#issuecomment-1739361448
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 935e7451d43f2f863aadabac1dacbd5cfd8d35aa.
+> If all parts can work with the latest protobuf, then that is fine. But please be clear about this in your pull request. The form exists for a reason.
+
+My bad. All done.
