@@ -1,40 +1,62 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "Mihai Fufezan" <fufexan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] helvum: 0.4.1 -> 0.5.1
-Date: Thu, 28 Sep 2023 12:35:16 +0000
-Message-ID: <257831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] helvum: 0.4.1 -> 0.5.1
+Date: Thu, 28 Sep 2023 12:35:17 +0000
+Message-ID: <257831.patch.931fa5e0a284@nixpkgs.nixlore.dev>
+In-Reply-To: <257831@nixpkgs.nixlore.dev>
+References: <257831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257831/commits/931fa5e0a284a5ee21e430a39e1130605f051e62
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to 0.5.1. Now uses libadwaita.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257831
-base-commit: 82233e812023900ef6dee659c00801cf7d9440e2
+ pkgs/applications/audio/helvum/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/helvum/default.nix b/pkgs/applications/audio/helvum/default.nix
+index 1ff9f667d5ff..6e3de0f14bb7 100644
+--- a/pkgs/applications/audio/helvum/default.nix
++++ b/pkgs/applications/audio/helvum/default.nix
+@@ -5,6 +5,7 @@
+ , fetchFromGitLab
+ , glib
+ , gtk4
++, libadwaita
+ , meson
+ , ninja
+ , pipewire
+@@ -17,20 +18,20 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "helvum";
+-  version = "0.4.1";
++  version = "0.5.1";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "pipewire";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-nBU8dk22tzVf60yznTYJBYRKG+ctwWl1epU90R0zXr0=";
++    hash = "sha256-9vlzLPpyZ9qtCEbCDvYhWDcV+8T63ukdos1l2U6fD+E=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-kzu8dzKob9KxKEP3ElUYCCTdyvbzi+jSXTaaaaPMhYg=";
++    hash = "sha256-Xebm3XlsO6kBoMnxJsOk/3SO7avVoaGqi2CVWBRzr88=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -49,6 +50,7 @@ stdenv.mkDerivation rec {
+     desktop-file-utils
+     glib
+     gtk4
++    libadwaita
+     pipewire
+   ];
+ 
