@@ -1,38 +1,40 @@
-From: "ramirez7" <ramirez7@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Allow callCabal2nix callers to tweak its source filtering
-Date: Thu, 28 Sep 2023 01:43:22 +0000
-Message-ID: <257730.c1738321919@nixpkgs.nixlore.dev>
-In-Reply-To: <257730@nixpkgs.nixlore.dev>
-References: <257730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes-helm: 3.12.2 -> 3.13.0
+Date: Thu, 28 Sep 2023 01:48:27 +0000
+Message-ID: <257749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257730#issuecomment-1738321919
-X-GitHub-Login: ramirez7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257749
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout I've incorporated your feedback:
+Diff: https://github.com/helm/helm/compare/v3.12.2...v3.13.0
 
-- I've extended `callCabal2nixWithOptions` in a backwards compatible way.
-  - Goes to show that using an attrset in general is a good default. It's a similar philosophy to JSON APIs always taking/returning objects instead of raw strings.
-- I use a more general `srcModifier` arg now.
-- I also wrote it in such a way that we still get attrset arg checking, which is nice.
-- I've updated my repro MR to use it. It still works great!
+## Description of changes
 
-re: whether this should be in upstream vs not:
+## Things done
 
-- I considered writing my own `callCabal2nix` but it felt like I was just copying the guts of this function. And it wasn't obvious that using the lower-level things was correct. So I preferred calling a proper library function.
-  - Would I have to just write my own wrapper around this?
-```nix
-let expr = self.haskellSrc2nix {
-          inherit name extraCabal2nixOptions;
-          src = if pkgs.lib.canCleanSource src
-                  then pkgs.lib.cleanSourceWith { inherit src filter; }
-                else src;
-        };
-in overrideCabal (orig: {
-  inherit src;
-}) (callPackageKeepDeriver expr args);
-```
-- While this is somewhat niche, I think if `callCabal2nix` is going to support `package.yaml`, it has to make an effort to actually support the format fully. YAML includes are one attraction of `package.yaml`, so I think nixpkgs having a somewhat easy way to support them (without writing your own `callCabal2nix`) would be nice.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257749
+base-commit: b58b0b0311f083da10dbb936539fe1cb85c1a6fb
