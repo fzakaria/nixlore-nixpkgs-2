@@ -1,15 +1,15 @@
-From: "danth" <danth@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Starship + undistract-me results in unusable shell
-Date: Thu, 28 Sep 2023 08:53:08 +0000
-Message-ID: <257720.c1738739481@nixpkgs.nixlore.dev>
-In-Reply-To: <257720@nixpkgs.nixlore.dev>
-References: <257720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-09-28
+Date: Thu, 28 Sep 2023 09:00:44 +0000
+Message-ID: <257792.c1738750543@nixpkgs.nixlore.dev>
+In-Reply-To: <257792@nixpkgs.nixlore.dev>
+References: <257792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257720#issuecomment-1738739481
-X-GitHub-Login: danth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257792#issuecomment-1738750543
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps the runtime counters are interfering with each other.
+Yes, we're really early into rebuilding, so as usual it will be OK to add more medium-rebuild stuff for a couple days.   (mainly avoid stdenv rebuilds)  But please, don't "over-use" it.
