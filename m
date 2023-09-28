@@ -1,136 +1,42 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] nixos/matrix-sliding-sync: init
-Date: Thu, 28 Sep 2023 11:44:11 +0000
-Message-ID: <257824.patch.fbe0d93c725c@nixpkgs.nixlore.dev>
-In-Reply-To: <257824@nixpkgs.nixlore.dev>
-References: <257824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] twspace-crawler: 1.12.8 -> 1.12.9
+Date: Thu, 28 Sep 2023 11:45:05 +0000
+Message-ID: <257825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257824/commits/fbe0d93c725c4110946e05728ccc462812cc9dda
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257825
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Emily <55066419+emilylange@users.noreply.github.com>
-(cherry picked from commit 18010665ca0caffb7b8f4abdde49034b2657307e)
----
- nixos/modules/module-list.nix                 |  1 +
- .../services/matrix/matrix-sliding-sync.nix   | 96 +++++++++++++++++++
- 2 files changed, 97 insertions(+)
- create mode 100644 nixos/modules/services/matrix/matrix-sliding-sync.nix
+Diff: https://github.com/HitomaruKonpaku/twspace-crawler/compare/3909facc10fe0308d425b609675919e1b9d1b06e...7875e534b257d4ba5a0cf8179a4772c87005fee6
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 99f1c0daa77e..fa8729b72775 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -594,6 +594,7 @@
-   ./services/matrix/mjolnir.nix
-   ./services/matrix/mx-puppet-discord.nix
-   ./services/matrix/pantalaimon.nix
-+  ./services/matrix/matrix-sliding-sync.nix
-   ./services/matrix/synapse.nix
-   ./services/misc/airsonic.nix
-   ./services/misc/ananicy.nix
-diff --git a/nixos/modules/services/matrix/matrix-sliding-sync.nix b/nixos/modules/services/matrix/matrix-sliding-sync.nix
-new file mode 100644
-index 000000000000..9bf4de3317cc
---- /dev/null
-+++ b/nixos/modules/services/matrix/matrix-sliding-sync.nix
-@@ -0,0 +1,96 @@
-+{ config, lib, pkgs, ... }:
-+
-+let
-+  cfg = config.services.matrix-synapse.sliding-sync;
-+in
-+{
-+  options.services.matrix-synapse.sliding-sync = {
-+    enable = lib.mkEnableOption (lib.mdDoc "sliding sync");
-+
-+    package = lib.mkPackageOption pkgs "matrix-sliding-sync" { };
-+
-+    settings = lib.mkOption {
-+      type = lib.types.submodule {
-+        freeformType = with lib.types; attrsOf str;
-+        options = {
-+          SYNCV3_SERVER = lib.mkOption {
-+            type = lib.types.str;
-+            description = lib.mdDoc ''
-+              The destination homeserver to talk to not including `/_matrix/` e.g `https://matrix.example.org`.
-+            '';
-+          };
-+
-+          SYNCV3_DB = lib.mkOption {
-+            type = lib.types.str;
-+            default = "postgresql:///matrix-sliding-sync?host=/run/postgresql";
-+            description = lib.mdDoc ''
-+              The postgres connection string.
-+              Refer to <https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING>.
-+            '';
-+          };
-+
-+          SYNCV3_BINDADDR = lib.mkOption {
-+            type = lib.types.str;
-+            default = "127.0.0.1:8009";
-+            example = "[::]:8008";
-+            description = lib.mdDoc "The interface and port to listen on.";
-+          };
-+
-+          SYNCV3_LOG_LEVEL = lib.mkOption {
-+            type = lib.types.enum [ "trace" "debug" "info" "warn" "error" "fatal" ];
-+            default = "info";
-+            description = lib.mdDoc "The level of verbosity for messages logged.";
-+          };
-+        };
-+      };
-+      default = { };
-+      description = ''
-+        Freeform environment variables passed to the sliding sync proxy.
-+        Refer to <https://github.com/matrix-org/sliding-sync#setup> for all supported values.
-+      '';
-+    };
-+
-+    createDatabase = lib.mkOption {
-+      type = lib.types.bool;
-+      default = true;
-+      description = lib.mdDoc ''
-+        Whether to enable and configure `services.postgres` to ensure that the database user `matrix-sliding-sync`
-+        and the database `matrix-sliding-sync` exist.
-+      '';
-+    };
-+
-+    environmentFile = lib.mkOption {
-+      type = lib.types.str;
-+      description = lib.mdDoc ''
-+        Environment file as defined in {manpage}`systemd.exec(5)`.
-+
-+        This must contain the {env}`SYNCV3_SECRET` variable which should
-+        be generated with {command}`openssl rand -hex 32`.
-+      '';
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    services.postgresql = lib.optionalAttrs cfg.createDatabase {
-+      enable = true;
-+      ensureDatabases = [ "matrix-sliding-sync" ];
-+      ensureUsers = [ rec {
-+        name = "matrix-sliding-sync";
-+        ensurePermissions."DATABASE \"${name}\"" = "ALL PRIVILEGES";
-+      } ];
-+    };
-+
-+    systemd.services.matrix-sliding-sync = {
-+      after = lib.optional cfg.createDatabase "postgresql.service";
-+      wantedBy = [ "multi-user.target" ];
-+      environment = cfg.settings;
-+      serviceConfig = {
-+        DynamicUser = true;
-+        EnvironmentFile = cfg.environmentFile;
-+        ExecStart = lib.getExe cfg.package;
-+        StateDirectory = "matrix-sliding-sync";
-+        WorkingDirectory = "%S/matrix-sliding-sync";
-+      };
-+    };
-+  };
-+}
+Changelog: https://github.com/HitomaruKonpaku/twspace-crawler/blob/7875e534b257d4ba5a0cf8179a4772c87005fee6/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257825
+base-commit: 3ae29d85d9f4c586b88a34b6d954aa6ec8d2ff2a
