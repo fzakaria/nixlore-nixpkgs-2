@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: 2.1.12 -> 2.1.13
-Date: Thu, 28 Sep 2023 08:48:08 +0000
-Message-ID: <257755.c1738732357@nixpkgs.nixlore.dev>
-In-Reply-To: <257755@nixpkgs.nixlore.dev>
-References: <257755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-09-28
+Date: Thu, 28 Sep 2023 08:50:01 +0000
+Message-ID: <257792.c1738735001@nixpkgs.nixlore.dev>
+In-Reply-To: <257792@nixpkgs.nixlore.dev>
+References: <257792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257755#issuecomment-1738732357
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257792#issuecomment-1738735001
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.1.13 supports Linux 6.5 while 2.2.0-rc only supports Linux 6.4.
+Would it be OK to push here a scipy update @mweinelt ? Or in a separate PR? It's `1.11.2 -> 1.11.3`, shouldn't introduce incompatibilities for dependent packages.
