@@ -1,42 +1,75 @@
-From: "alejandrosame" <alejandrosame@users.noreply.github.com>
+From: "Alejandro Sanchez Medina" <alejandrosanchzmedina@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixpkgs manual: add an alternative example in stdenv-separateDebugInfo
-Date: Thu, 28 Sep 2023 16:59:17 +0000
-Message-ID: <257861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixpkgs manual: add an alternative example in stdenv-separateDebugInfo
+Date: Thu, 28 Sep 2023 16:59:18 +0000
+Message-ID: <257861.patch.5b276d39201d@nixpkgs.nixlore.dev>
+In-Reply-To: <257861@nixpkgs.nixlore.dev>
+References: <257861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257861/commits/5b276d39201d974d9366c1df184858d44a5ba0cc
 X-GitHub-Login: alejandrosame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change gets rid of the indirect reference to `nix-env -i` usage and shows how to achieve the same goal with a shell expression.
-
-Closes #255130
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This change gets rid of the indirect reference to `nix-env -i` usage
+and shows how to achieve the same goal with a shell expression.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257861
-base-commit: d37aa6f414c01bfebb7c3ed6719e4051898ab817
+ doc/stdenv/stdenv.chapter.md | 42 +++++++++++++++++++++++++++++++-----
+ 1 file changed, 37 insertions(+), 5 deletions(-)
+
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+index 08ee0e349d02..b76d4be709bd 100644
+--- a/doc/stdenv/stdenv.chapter.md
++++ b/doc/stdenv/stdenv.chapter.md
+@@ -991,13 +991,45 @@ Hook executed at the end of the fixup phase.
+ 
+ If set to `true`, the standard environment will enable debug information in C/C++ builds. After installation, the debug information will be separated from the executables and stored in the output named `debug`. (This output is enabled automatically; you don’t need to set the `outputs` attribute explicitly.) To be precise, the debug information is stored in `debug/lib/debug/.build-id/XX/YYYY…`, where \<XXYYYY…\> is the \<build ID\> of the binary — a SHA-1 hash of the contents of the binary. Debuggers like GDB use the build ID to look up the separated debug information.
+ 
+-For example, with GDB, you can add
++For example, to make GDB able to find debug information for the `socat` package and its dependencies, you can use the following
++`shell.nix`:
++
++```.nix
++let
++  pkgs = import ./. {
++    config = {};
++    overlays = [
++      (final: prev: {
++        ncurses = prev.ncurses.overrideAttrs { separateDebugInfo = true; };
++        readline = prev.readline.overrideAttrs { separateDebugInfo = true; };
++      })
++    ];
++  };
+ 
+-```
+-set debug-file-directory ~/.nix-profile/lib/debug
+-```
++  myDebugInfoDirs = pkgs.symlinkJoin {
++    name = "myDebugInfoDirs";
++    paths = [
++      pkgs.glibc.debug
++      pkgs.ncurses.debug
++      pkgs.openssl.debug
++      pkgs.readline.debug
++    ];
++  };
++in
++  pkgs.mkShell {
+ 
+-to `~/.gdbinit`. GDB will then be able to find debug information installed via `nix-env -i`.
++    NIX_DEBUG_INFO_DIRS = "${pkgs.lib.getLib myDebugInfoDirs}/lib/debug";
++
++    packages = [
++      pkgs.gdb
++      pkgs.socat
++    ];
++
++    shellHook = ''
++      ${pkgs.lib.getBin pkgs.gdb}/bin/gdb ${pkgs.lib.getBin pkgs.socat}/bin/socat
++    '';
++  }
++```
+ 
+ ### The installCheck phase {#ssec-installCheck-phase}
+ 
