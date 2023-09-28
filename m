@@ -1,22 +1,27 @@
-From: "ign0tus" <ign0tus@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix: WakeOnLan policy
-Date: Thu, 28 Sep 2023 15:03:51 +0000
-Message-ID: <257510.rc1340299520@nixpkgs.nixlore.dev>
-In-Reply-To: <257510.rc1339950696@nixpkgs.nixlore.dev>
-References: <257510@nixpkgs.nixlore.dev> <257510.rc1339950696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.darkdetect: init at 0.8.0
+Date: Thu, 28 Sep 2023 15:08:50 +0000
+Message-ID: <257434.rc1340306139@nixpkgs.nixlore.dev>
+In-Reply-To: <257434.rc1340279774@nixpkgs.nixlore.dev>
+References: <257434@nixpkgs.nixlore.dev> <257434.rc1340279774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257510#discussion_r1340299520
-X-GitHub-Login: ign0tus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257434#discussion_r1340306139
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
-> @@ -80,6 +80,10 @@ in rec {
->      optional (attr ? ${name} && !elem attr.${name} values)
->        "Systemd ${group} field `${name}' cannot have value `${toString attr.${name}}'.";
->  
-> +  assertValuesAllOfOr = name: values: default:  group: attr:
+> diff --git a/pkgs/development/python-modules/darkdetect/default.nix b/pkgs/development/python-modules/darkdetect/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  pythonImportsCheck = [
+> +    "darkdetect"
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace darkdetect/_linux_detect.py \
+> +      --replace "gsettings" "${glib.bin}/bin/gsettings"
 
-I agree, that fits much better. I'll adjust it directly in the appropriate commit so as not to mess up the history.
+great
