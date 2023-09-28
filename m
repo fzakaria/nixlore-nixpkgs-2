@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geekbench_6: 6.1.0 -> 6.2.0; geekbench_{5,6}: add support for aarch64-linux
-Date: Thu, 28 Sep 2023 20:07:36 +0000
-Message-ID: <257804.merged.1695931656@nixpkgs.nixlore.dev>
-In-Reply-To: <257804@nixpkgs.nixlore.dev>
-References: <257804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.plugins: add new Rust plugin
+Date: Thu, 28 Sep 2023 20:12:03 +0000
+Message-ID: <257842.merged.1695931923@nixpkgs.nixlore.dev>
+In-Reply-To: <257842@nixpkgs.nixlore.dev>
+References: <257842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257804
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257842
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d24e5c4c30591a4ce4b6cd4a501faccf75b6d580.
+Merged into master as 2021f6a092cd2397625bde3604b4e46dd132fbff.
