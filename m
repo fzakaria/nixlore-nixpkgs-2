@@ -1,42 +1,75 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] geekbench_6: 6.1.0 -> 6.2.0; geekbench_{5,6}: add support for aarch64-linux
-Date: Thu, 28 Sep 2023 09:28:46 +0000
-Message-ID: <257804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] geekbench_5: add support for aarch64-linux
+Date: Thu, 28 Sep 2023 09:28:47 +0000
+Message-ID: <257804.patch.2a989fea100d@nixpkgs.nixlore.dev>
+In-Reply-To: <257804@nixpkgs.nixlore.dev>
+References: <257804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257804/commits/2a989fea100d2c6edd00dbefc05f52620eabdbee
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump Geekbench 6 to the latest release.
-
-Also add `aarch64-linux` support.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257804
-base-commit: c6f7654c08e7a94d94753afc54d9584fb3974999
+ pkgs/tools/misc/geekbench/5.nix | 29 ++++++++++++++++++++---------
+ 1 file changed, 20 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/tools/misc/geekbench/5.nix b/pkgs/tools/misc/geekbench/5.nix
+index 1fe03e76d518..7784b3632a73 100644
+--- a/pkgs/tools/misc/geekbench/5.nix
++++ b/pkgs/tools/misc/geekbench/5.nix
+@@ -8,14 +8,25 @@
+ , vulkan-loader
+ }:
+ 
+-stdenv.mkDerivation rec {
+-  pname = "geekbench";
++let
++  inherit (stdenv.hostPlatform.uname) processor;
+   version = "5.5.1";
+-
+-  src = fetchurl {
+-    url = "https://cdn.geekbench.com/Geekbench-${version}-Linux.tar.gz";
+-    sha256 = "sha256-MgN+VcPcjzYP4Wt/uxiNMTh+p1mA5I2M8CgzDjI5xAQ=";
++  sources = {
++    "x86_64-linux" = {
++      url = "https://cdn.geekbench.com/Geekbench-${version}-Linux.tar.gz";
++      hash = "sha256-MgN+VcPcjzYP4Wt/uxiNMTh+p1mA5I2M8CgzDjI5xAQ=";
++    };
++    "aarch64-linux" = {
++      url = "https://cdn.geekbench.com/Geekbench-${version}-LinuxARMPreview.tar.gz";
++      hash = "sha256-nrPKnsMqvw6+HGQAKxkQi/6lPEEca1VrDCaJUUuMvW8=";
++    };
+   };
++in
++stdenv.mkDerivation {
++  inherit version;
++  pname = "geekbench";
++
++  src = fetchurl (sources.${stdenv.system});
+ 
+   dontConfigure = true;
+   dontBuild = true;
+@@ -28,9 +39,9 @@ stdenv.mkDerivation rec {
+     runHook preInstall
+ 
+     mkdir -p $out/bin
+-    cp -r geekbench.plar geekbench5 geekbench_x86_64 $out/bin
++    cp -r geekbench.plar geekbench5 geekbench_${processor} $out/bin
+ 
+-    for f in geekbench5 geekbench_x86_64 ; do
++    for f in geekbench5 geekbench_${processor} ; do
+       wrapProgram $out/bin/$f \
+         --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [
+           addOpenGLRunpath.driverLink
+@@ -48,7 +59,7 @@ stdenv.mkDerivation rec {
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.unfree;
+     maintainers = [ maintainers.michalrus ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = builtins.attrNames sources;
+     mainProgram = "geekbench5";
+   };
+ }
