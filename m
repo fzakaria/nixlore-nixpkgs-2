@@ -1,27 +1,20 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shelldap: 1.4.0 -> 1.5.1
-Date: Thu, 28 Sep 2023 06:41:33 +0000
-Message-ID: <257777.rc1339606316@nixpkgs.nixlore.dev>
-In-Reply-To: <257777.patch.46df5fb3f439@nixpkgs.nixlore.dev>
-References: <257777@nixpkgs.nixlore.dev> <257777.patch.46df5fb3f439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.4.50 -> 2.4.51
+Date: Thu, 28 Sep 2023 06:47:57 +0000
+Message-ID: <257773.c1738563502@nixpkgs.nixlore.dev>
+In-Reply-To: <257773@nixpkgs.nixlore.dev>
+References: <257773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257777#discussion_r1339606316
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257773#issuecomment-1738563502
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/shelldap/default.nix b/pkgs/tools/misc/shelldap/default.nix
-> @@ -1,26 +1,50 @@
-> [...]
-> +
->    installPhase = ''
->      runHook preInstall
->      install -Dm555 -t $out/bin shelldap
->      runHook preInstall
->    '';
-> +
-> +  doCheck = false;
+Result of `nixpkgs-review pr 257773` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-please add a comment on why checks are disabled
+  2 packages built:
+
+- checkov
+- checkov.dist
