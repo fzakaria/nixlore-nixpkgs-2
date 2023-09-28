@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] composefs: init at 1.0.0
-Date: Thu, 28 Sep 2023 10:38:51 +0000
-Message-ID: <257449.merged.1695897531@nixpkgs.nixlore.dev>
-In-Reply-To: <257449@nixpkgs.nixlore.dev>
-References: <257449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kindletool: init at 1.6.5
+Date: Thu, 28 Sep 2023 10:59:39 +0000
+Message-ID: <257403.c1738928630@nixpkgs.nixlore.dev>
+In-Reply-To: <257403@nixpkgs.nixlore.dev>
+References: <257403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257449
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257403#issuecomment-1738928630
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c16411bedff508ad56bc84ed1c2d8d3c4d873a62.
+> also why is this called `kindle-tool` instead of `kindletool`?
+
+By mistake, fixed.
