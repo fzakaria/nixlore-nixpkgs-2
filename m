@@ -1,15 +1,18 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "FlafyDev" <FlafyDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] matrix-hookshot: 4.4.1 -> 4.5.1
-Date: Thu, 28 Sep 2023 15:00:47 +0000
-Message-ID: <257567.merged.1695913247@nixpkgs.nixlore.dev>
-In-Reply-To: <257567@nixpkgs.nixlore.dev>
-References: <257567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.4.7 -> 1.5.3
+Date: Thu, 28 Sep 2023 15:06:49 +0000
+Message-ID: <257701.c1739478089@nixpkgs.nixlore.dev>
+In-Reply-To: <257701@nixpkgs.nixlore.dev>
+References: <257701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257567
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257701#issuecomment-1739478089
+X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 2e201175ec2c35deff51365cd31e08371c849bd7.
+I don't think this should've been merged yet.. 
+ofborg couldn't build it and I also can't build it with `nix build github:NixOS/nixpkgs#vencord` or `nix build github:fwam/nixpkgs/vencord#vencord`
+
+https://github.com/NixOS/nixpkgs/runs/17211974849
