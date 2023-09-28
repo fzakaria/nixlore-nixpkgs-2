@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.podman: 4.6.0 -> 4.7.0
-Date: Thu, 28 Sep 2023 13:37:50 +0000
-Message-ID: <257814.merged.1695908270@nixpkgs.nixlore.dev>
-In-Reply-To: <257814@nixpkgs.nixlore.dev>
-References: <257814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-workspace: 1.2.1 -> 1.3.0
+Date: Thu, 28 Sep 2023 13:38:12 +0000
+Message-ID: <257681.merged.1695908292@nixpkgs.nixlore.dev>
+In-Reply-To: <257681@nixpkgs.nixlore.dev>
+References: <257681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257814
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257681
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c3d851299af1caaa8c35ab5814d8fd278900fc9.
+Merged into master as b2c86fea6f2eb31d9c082b085c62d026bda33090.
