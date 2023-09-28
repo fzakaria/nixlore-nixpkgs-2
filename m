@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: UX - virt-manager and dconf on non-gnome desktops
-Date: Thu, 28 Sep 2023 17:21:55 +0000
-Message-ID: <257171.c1739730388@nixpkgs.nixlore.dev>
-In-Reply-To: <257171@nixpkgs.nixlore.dev>
-References: <257171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: 3.6.3 -> 3.6.4
+Date: Thu, 28 Sep 2023 17:33:28 +0000
+Message-ID: <257543.merged.1695922408@nixpkgs.nixlore.dev>
+In-Reply-To: <257543@nixpkgs.nixlore.dev>
+References: <257543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257171#issuecomment-1739730388
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257543
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Have programs.dconf.enable = true; inside virt-manager by making a programs.virt-manager.enable option
-
-+1
+Merged into master as e4fc97efb1136ed31c82e552707284c965456231.
