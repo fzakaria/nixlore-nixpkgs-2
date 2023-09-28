@@ -1,40 +1,155 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "Enno Richter" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ollama: 0.0.17 -> 0.1.7
-Date: Thu, 28 Sep 2023 03:50:35 +0000
-Message-ID: <257760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llama-cpp: init at 1469
+Date: Thu, 28 Sep 2023 03:50:36 +0000
+Message-ID: <257760.patch.ff77d3c40992@nixpkgs.nixlore.dev>
+In-Reply-To: <257760@nixpkgs.nixlore.dev>
+References: <257760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257760/commits/ff77d3c409924c873cfa8dd25d8d99f7acb5467a
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated the package and added llama-cpp as a required dependency. Also added support for Metal, CUDA, ROCm hw acceleration.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257760
-base-commit: 8b1d659c6bda61723b373a4ea74a76c35c2af552
+ pkgs/by-name/ll/llama-cpp/package.nix | 130 ++++++++++++++++++++++++++
+ 1 file changed, 130 insertions(+)
+ create mode 100644 pkgs/by-name/ll/llama-cpp/package.nix
+
+diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+new file mode 100644
+index 000000000000..1c96f5d83a60
+--- /dev/null
++++ b/pkgs/by-name/ll/llama-cpp/package.nix
+@@ -0,0 +1,130 @@
++{ lib
++, cmake
++, darwin
++, fetchFromGitHub
++, nix-update-script
++, stdenv
++, symlinkJoin
++
++, config
++, cudaSupport ? config.cudaSupport
++, cudaPackages ? { }
++
++, rocmSupport ? false
++, rocmPackages ? { }
++
++, openclSupport ? false
++, clblast
++
++, openblasSupport ? true
++, openblas
++, pkg-config
++}:
++
++let
++  cudatoolkit_joined = symlinkJoin {
++    name = "${cudaPackages.cudatoolkit.name}-merged";
++    paths = [
++      cudaPackages.cudatoolkit.lib
++      cudaPackages.cudatoolkit.out
++    ] ++ lib.optionals (lib.versionOlder cudaPackages.cudatoolkit.version "11") [
++      # for some reason some of the required libs are in the targets/x86_64-linux
++      # directory; not sure why but this works around it
++      "${cudaPackages.cudatoolkit}/targets/${stdenv.system}"
++    ];
++  };
++  metalSupport = stdenv.isDarwin && stdenv.isAarch64;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "llama-cpp";
++  version = "1469";
++
++  src = fetchFromGitHub {
++    owner = "ggerganov";
++    repo = "llama.cpp";
++    rev = "refs/tags/b${finalAttrs.version}";
++    hash = "sha256-budBvpX2SnKekGTWHomvhW+4grB8EPd9OJbufNynHsc=";
++  };
++
++  postPatch = ''
++    substituteInPlace ./ggml-metal.m \
++      --replace '[bundle pathForResource:@"ggml-metal" ofType:@"metal"];' "@\"$out/bin/ggml-metal.metal\";"
++  '';
++
++  nativeBuildInputs = [ cmake ] ++ lib.optionals openblasSupport [ pkg-config ];
++
++  buildInputs = lib.optionals metalSupport
++    (with darwin.apple_sdk.frameworks; [
++      Accelerate
++      CoreGraphics
++      CoreVideo
++      Foundation
++      MetalKit
++    ])
++  ++ lib.optionals cudaSupport [
++    cudatoolkit_joined
++  ] ++ lib.optionals rocmSupport [
++    rocmPackages.clr
++    rocmPackages.hipblas
++    rocmPackages.rocblas
++  ] ++ lib.optionals openclSupport [
++    clblast
++  ] ++ lib.optionals openblasSupport [
++    openblas
++  ];
++
++  cmakeFlags = [
++    "-DLLAMA_NATIVE=OFF"
++    "-DLLAMA_BUILD_SERVER=ON"
++  ]
++  ++ lib.optionals metalSupport [
++    "-DCMAKE_C_FLAGS=-D__ARM_FEATURE_DOTPROD=1"
++    "-DLLAMA_METAL=ON"
++  ]
++  ++ lib.optionals cudaSupport [
++    "-DLLAMA_CUBLAS=ON"
++  ]
++  ++ lib.optionals rocmSupport [
++    "-DLLAMA_HIPBLAS=1"
++    "-DCMAKE_C_COMPILER=hipcc"
++    "-DCMAKE_CXX_COMPILER=hipcc"
++    "-DCMAKE_POSITION_INDEPENDENT_CODE=ON"
++  ]
++  ++ lib.optionals openclSupport [
++    "-DLLAMA_CLBLAST=ON"
++  ]
++  ++ lib.optionals openblasSupport [
++    "-DLLAMA_BLAS=ON"
++    "-DLLAMA_BLAS_VENDOR=OpenBLAS"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++
++    for f in bin/*; do
++      test -x "$f" || continue
++      cp "$f" $out/bin/llama-cpp-"$(basename "$f")"
++    done
++
++    ${lib.optionalString metalSupport "cp ./bin/ggml-metal.metal $out/bin/ggml-metal.metal"}
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script {
++    attrPath = "llama-cpp";
++    extraArgs = [ "--version-regex" "b(.*)" ];
++  };
++
++  meta = with lib; {
++    description = "Port of Facebook's LLaMA model in C/C++";
++    homepage = "https://github.com/ggerganov/llama.cpp/";
++    license = licenses.mit;
++    mainProgram = "llama-cpp-main";
++    maintainers = with maintainers; [ dit7ya elohmeier ];
++    broken = stdenv.isDarwin && stdenv.isx86_64;
++    platforms = platforms.unix;
++  };
++})
