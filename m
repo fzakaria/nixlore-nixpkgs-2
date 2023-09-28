@@ -1,15 +1,16 @@
 From: "fwam" <fwam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.4.7 -> 1.5.3
-Date: Thu, 28 Sep 2023 15:17:07 +0000
-Message-ID: <257701.c1739506280@nixpkgs.nixlore.dev>
-In-Reply-To: <257701@nixpkgs.nixlore.dev>
-References: <257701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "vencord: 1.4.7 -> 1.5.3"
+Date: Thu, 28 Sep 2023 15:19:59 +0000
+Message-ID: <257847.c1739513523@nixpkgs.nixlore.dev>
+In-Reply-To: <257847@nixpkgs.nixlore.dev>
+References: <257847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257701#issuecomment-1739506280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257847#issuecomment-1739513523
 X-GitHub-Login: fwam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Check #257805
+It builds, the issue is on the side of nix itself, probably.
+#257805
