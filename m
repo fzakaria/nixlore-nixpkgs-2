@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bumblebee-status: init at 2.2.0
-Date: Thu, 28 Sep 2023 09:09:49 +0000
-Message-ID: <254772.c1738763867@nixpkgs.nixlore.dev>
-In-Reply-To: <254772@nixpkgs.nixlore.dev>
-References: <254772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rosenpass: refactor, add module and test
+Date: Thu, 28 Sep 2023 09:25:05 +0000
+Message-ID: <254813.rc1339811592@nixpkgs.nixlore.dev>
+In-Reply-To: <254813.rc1337554450@nixpkgs.nixlore.dev>
+References: <254813@nixpkgs.nixlore.dev> <254813.rc1337554450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254772#issuecomment-1738763867
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254813#discussion_r1339811592
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/networking/rosenpass/default.nix b/pkgs/tools/networking/rosenpass/default.nix
+> @@ -1,79 +1,46 @@
+> [...]
+> -  # new threads (which is used by `cargo test`) to be _big enough_
+> -  RUST_MIN_STACK = 8 * 1024 * 1024; # 8 MiB
+> +  # liboqs requires quite a lot of stack memory, thus we adjust
+> +  # Increase the default stack size picked for new threads (which is used
+> +  # by `cargo test`) to be _big enough_.
+> +  # Only set this value for the check phase (not as an environment variable for the derivation),
+> +  # because it is only required in this phase.
+> +  preCheck = "export RUST_MIN_STACK=${builtins.toString (8 * 1024 * 1024)}"; # 8 MiB
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2697
+This was resolved by bumping Rosenpass to a revision that does not need the environment variable to be set anymore.
