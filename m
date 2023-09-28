@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "malt3" <malt3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flannel: 0.22.2 -> 0.22.3
-Date: Thu, 28 Sep 2023 13:35:06 +0000
-Message-ID: <257794.merged.1695908106@nixpkgs.nixlore.dev>
-In-Reply-To: <257794@nixpkgs.nixlore.dev>
-References: <257794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] mkosi: 15.2-pre -> 17.1 & fixes & optional boot with qemu
+Date: Thu, 28 Sep 2023 13:35:34 +0000
+Message-ID: <257671.r1648892644@nixpkgs.nixlore.dev>
+In-Reply-To: <257671@nixpkgs.nixlore.dev>
+References: <257671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257794
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257671#pullrequestreview-1648892644
+X-GitHub-Login: malt3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ace31831c8350069d642f063bba0badb3ca68014.
+Approved.
+
+Reviewed-by: malt3 <malt3@users.noreply.github.com>
