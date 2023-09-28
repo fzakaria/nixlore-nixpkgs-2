@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus: 1.14.8 -> 1.14.10
-Date: Thu, 28 Sep 2023 06:57:05 +0000
-Message-ID: <253430.merged.1695884225@nixpkgs.nixlore.dev>
-In-Reply-To: <253430@nixpkgs.nixlore.dev>
-References: <253430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.scipy: disable failing tests on aarch64-darwin
+Date: Thu, 28 Sep 2023 14:50:08 +0000
+Message-ID: <253531.c1739428936@nixpkgs.nixlore.dev>
+In-Reply-To: <253531@nixpkgs.nixlore.dev>
+References: <253531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253430
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253531#issuecomment-1739428936
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e6f5d9469e61782aadda5c0161bc7aa87b37b5b1.
+I just wanted to chime in and say thanks ❤️ because this is just what I needed right now. 🎉
