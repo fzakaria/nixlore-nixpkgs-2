@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.darkdetect: init at 0.8.0
-Date: Thu, 28 Sep 2023 14:51:46 +0000
-Message-ID: <257434.r1649069580@nixpkgs.nixlore.dev>
-In-Reply-To: <257434@nixpkgs.nixlore.dev>
-References: <257434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyvex: 9.2.69 -> 9.2.70
+Date: Thu, 28 Sep 2023 14:52:15 +0000
+Message-ID: <257521.c1739435341@nixpkgs.nixlore.dev>
+In-Reply-To: <257521@nixpkgs.nixlore.dev>
+References: <257521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257434#pullrequestreview-1649069580
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257521#issuecomment-1739435341
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+closing in favor of https://github.com/NixOS/nixpkgs/pull/257588
