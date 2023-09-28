@@ -1,30 +1,17 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] `lib.fileset.trace`, `lib.fileset.traceVal`: init
-Date: Thu, 28 Sep 2023 02:16:39 +0000
-Message-ID: <256417.rc1339434574@nixpkgs.nixlore.dev>
-In-Reply-To: <256417.rc1339209800@nixpkgs.nixlore.dev>
-References: <256417@nixpkgs.nixlore.dev> <256417.rc1339209800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] localproxy: use protobuf3_21
+Date: Thu, 28 Sep 2023 04:10:40 +0000
+Message-ID: <256427.c1738404469@nixpkgs.nixlore.dev>
+In-Reply-To: <256427@nixpkgs.nixlore.dev>
+References: <256427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256417#discussion_r1339434574
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256427#issuecomment-1738404469
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fileset/internal.nix b/lib/fileset/internal.nix
-> @@ -203,22 +210,22 @@ rec {
-> [...]
->        This speeds up the source filter function
->  
->      Note that this function is strict, it evaluates the entire tree
->  
->      Type: Path -> filesetTree -> filesetTree
->    */
-> -  _simplifyTree = path: tree:
-> +  _normaliseTreeFilter = path: tree:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I also have an idea to do a transformation with `mapAttrs'` that could be used with a much simpler `foldl'` tracing: Carry some additional context with each node to denote depth, and add indentation to the keys directly. Then the trace wrapper has only three branches and needs no helpers:
-- `null`: skip
-- string value: trace value
-- attrs: trace name, recurse
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2696
