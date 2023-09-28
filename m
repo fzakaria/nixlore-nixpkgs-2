@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deck: 1.26.0 -> 1.27.0
-Date: Thu, 28 Sep 2023 12:47:41 +0000
-Message-ID: <254728.merged.1695905261@nixpkgs.nixlore.dev>
-In-Reply-To: <254728@nixpkgs.nixlore.dev>
-References: <254728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rosenpass: refactor, add module and test
+Date: Thu, 28 Sep 2023 13:26:12 +0000
+Message-ID: <254813.c1739172125@nixpkgs.nixlore.dev>
+In-Reply-To: <254813@nixpkgs.nixlore.dev>
+References: <254813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254728
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254813#issuecomment-1739172125
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3e7a150b5b68bba0eb97590d695084127677cda.
+Is there a particular reason to restrict `meta.platforms` (e.g. upstream statements to that effect)? I think we should leave the platforms enabled unless we know that they don't work. I use `armv7l` and the expectation is that things may break, so `meta.platforms` doesn't have to be perfect.
