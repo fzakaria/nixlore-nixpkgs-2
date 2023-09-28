@@ -1,27 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-ai-generativelanguage: 0.3.2 -> 0.3.3
-Date: Thu, 28 Sep 2023 07:33:52 +0000
-Message-ID: <257785.c1738629685@nixpkgs.nixlore.dev>
-In-Reply-To: <257785@nixpkgs.nixlore.dev>
-References: <257785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: 2.1.12 -> 2.1.13
+Date: Thu, 28 Sep 2023 07:36:13 +0000
+Message-ID: <257755.rc1339666972@nixpkgs.nixlore.dev>
+In-Reply-To: <257755.rc1339659915@nixpkgs.nixlore.dev>
+References: <257755@nixpkgs.nixlore.dev> <257755.rc1339659915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257785#issuecomment-1738629685
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257755#discussion_r1339666972
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 257785` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/zfs/stable.nix b/pkgs/os-specific/linux/zfs/stable.nix
+> @@ -26,7 +27,7 @@ callPackage ./generic.nix args {
+>    ];
+>  
+>    # this package should point to the latest release.
+> -  version = "2.1.12";
+> +  version = "2.1.13";
 
-  9 packages built:
-
-- home-assistant-component-tests.google_generative_ai_conversation
-- python310Packages.google-ai-generativelanguage
-- python310Packages.google-ai-generativelanguage.dist
-- python310Packages.google-generativeai
-- python310Packages.google-generativeai.dist
-- python311Packages.google-ai-generativelanguage
-- python311Packages.google-ai-generativelanguage.dist
-- python311Packages.google-generativeai
-- python311Packages.google-generativeai.dist
+nevermind. This would be a downgrade.
