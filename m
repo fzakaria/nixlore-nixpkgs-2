@@ -1,27 +1,26 @@
-From: "SamirTalwar" <SamirTalwar@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] unixODBCDrivers.msodbcsql18: init at 18.1.1.1
-Date: Wed, 27 Sep 2023 20:55:41 +0000
-Message-ID: <197607.rc1339204909@nixpkgs.nixlore.dev>
-In-Reply-To: <197607.rc1338766616@nixpkgs.nixlore.dev>
-References: <197607@nixpkgs.nixlore.dev> <197607.rc1338766616@nixpkgs.nixlore.dev>
+Date: Thu, 28 Sep 2023 08:56:53 +0000
+Message-ID: <197607.rc1339773090@nixpkgs.nixlore.dev>
+In-Reply-To: <197607.rc1338791102@nixpkgs.nixlore.dev>
+References: <197607@nixpkgs.nixlore.dev> <197607.rc1338791102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197607#discussion_r1339204909
-X-GitHub-Login: SamirTalwar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197607#discussion_r1339773090
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/unixODBCDrivers/default.nix b/pkgs/development/libraries/unixODBCDrivers/default.nix
 > @@ -181,6 +181,104 @@
-> [...]
-> +          -change /usr/lib/libiconv.2.dylib ${libiconv}/lib/libiconv.2.dylib \
-> +          -change /opt/homebrew/lib/libodbcinst.2.dylib ${unixODBC}/lib/libodbcinst.2.dylib \
-> +          $out/lib/libmsodbcsql.${versionMajor}.dylib
-> +      '';
-> +
-> +      postFixup = lib.strings.optionalString stdenv.targetPlatform.isLinux ''
-> +        patchelf --set-rpath ${lib.makeLibraryPath [ unixODBC openssl libkrb5 libuuid stdenv.cc.cc ]} \
-> +          $out/lib/libmsodbcsql-${versionMajor}.${versionMinor}.so.${versionAdditional}
+>      };
+>    };
+>  
+> +  msodbcsql18 = stdenv.mkDerivation rec {
 
-Done!
+> I've done this but note that `nix-update` is unlikely to work here. The URLs for macOS include a content hash and will therefore change completely.
+> 
+> `msodbcsql17` should probably change too, but as I don't use it, I don't really want to touch it.
+
+Not sure what do you mean by "_a content hash_", but I agree that updating all of the hashes at once is currently impossible for `nix-update`, hence this shouldn't be a consideration.
