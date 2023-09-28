@@ -1,15 +1,15 @@
-From: "fwam" <fwam@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "vencord: 1.4.7 -> 1.5.3"
-Date: Thu, 28 Sep 2023 15:57:41 +0000
-Message-ID: <257847.c1739607216@nixpkgs.nixlore.dev>
-In-Reply-To: <257847@nixpkgs.nixlore.dev>
-References: <257847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] sing-box: 1.4.5 -> 1.4.6
+Date: Thu, 28 Sep 2023 16:01:09 +0000
+Message-ID: <257834.merged.1695916869@nixpkgs.nixlore.dev>
+In-Reply-To: <257834@nixpkgs.nixlore.dev>
+References: <257834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257847#issuecomment-1739607216
-X-GitHub-Login: fwam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257834
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg shut up
+Merged into release-23.05 as 748f21fa322de1bec0b38932bc09fdc0487a447a.
