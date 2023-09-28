@@ -1,23 +1,19 @@
-From: "ztzg" <ztzg@users.noreply.github.com>
+From: "Intuinewin" <Intuinewin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: fix invalid gentoo/distfiles urls
-Date: Thu, 28 Sep 2023 14:51:33 +0000
-Message-ID: <257808.rc1340281289@nixpkgs.nixlore.dev>
-In-Reply-To: <257808.rc1340137312@nixpkgs.nixlore.dev>
-References: <257808@nixpkgs.nixlore.dev> <257808.rc1340137312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rectangle: 0.72 -> 0.73
+Date: Thu, 28 Sep 2023 14:54:25 +0000
+Message-ID: <257816.c1739441789@nixpkgs.nixlore.dev>
+In-Reply-To: <257816@nixpkgs.nixlore.dev>
+References: <257816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257808#discussion_r1340281289
-X-GitHub-Login: ztzg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257816#issuecomment-1739441789
+X-GitHub-Login: Intuinewin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/net-tools/default.nix b/pkgs/os-specific/linux/net-tools/default.nix
-> @@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
->    version = "2.10";
->  
->    src = fetchurl {
-> -    url = "mirror://gentoo/distfiles/${pname}-${version}.tar.xz";
-> +    url = "mirror://gentoo/distfiles/e8/${pname}-${version}.tar.xz";
+Result of `nixpkgs-review pr 257816` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't know how to count that, but I see that `ofborg` added labels a few hours ago.  Should we trigger it to get updated estimates?
+  1 package built:
+
+- rectangle
