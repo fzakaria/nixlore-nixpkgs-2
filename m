@@ -1,75 +1,77 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] geekbench_5: add support for aarch64-linux
-Date: Thu, 28 Sep 2023 09:28:47 +0000
-Message-ID: <257804.patch.2a989fea100d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] geekbench_6: 6.1.0 -> 6.2.0
+Date: Thu, 28 Sep 2023 09:28:48 +0000
+Message-ID: <257804.patch.8f74b5500054@nixpkgs.nixlore.dev>
 In-Reply-To: <257804@nixpkgs.nixlore.dev>
 References: <257804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257804/commits/2a989fea100d2c6edd00dbefc05f52620eabdbee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257804/commits/8f74b5500054fb826a53f0f6fa06bcdabf604ee2
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also adds support to aarch64-linux.
 ---
- pkgs/tools/misc/geekbench/5.nix | 29 ++++++++++++++++++++---------
- 1 file changed, 20 insertions(+), 9 deletions(-)
+ pkgs/tools/misc/geekbench/6.nix | 30 +++++++++++++++++++++---------
+ 1 file changed, 21 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/tools/misc/geekbench/5.nix b/pkgs/tools/misc/geekbench/5.nix
-index 1fe03e76d518..7784b3632a73 100644
---- a/pkgs/tools/misc/geekbench/5.nix
-+++ b/pkgs/tools/misc/geekbench/5.nix
-@@ -8,14 +8,25 @@
+diff --git a/pkgs/tools/misc/geekbench/6.nix b/pkgs/tools/misc/geekbench/6.nix
+index 4c72ecf057a8..4ac5f1d0e49a 100644
+--- a/pkgs/tools/misc/geekbench/6.nix
++++ b/pkgs/tools/misc/geekbench/6.nix
+@@ -8,14 +8,26 @@
  , vulkan-loader
  }:
  
 -stdenv.mkDerivation rec {
--  pname = "geekbench";
 +let
 +  inherit (stdenv.hostPlatform.uname) processor;
-   version = "5.5.1";
--
--  src = fetchurl {
--    url = "https://cdn.geekbench.com/Geekbench-${version}-Linux.tar.gz";
--    sha256 = "sha256-MgN+VcPcjzYP4Wt/uxiNMTh+p1mA5I2M8CgzDjI5xAQ=";
++  version = "6.2.0";
 +  sources = {
 +    "x86_64-linux" = {
 +      url = "https://cdn.geekbench.com/Geekbench-${version}-Linux.tar.gz";
-+      hash = "sha256-MgN+VcPcjzYP4Wt/uxiNMTh+p1mA5I2M8CgzDjI5xAQ=";
++      hash = "sha256-QoxSw825qqx1vzhzW9TZg03BPNvgOCokBWARGUhjCGY=";
 +    };
 +    "aarch64-linux" = {
 +      url = "https://cdn.geekbench.com/Geekbench-${version}-LinuxARMPreview.tar.gz";
-+      hash = "sha256-nrPKnsMqvw6+HGQAKxkQi/6lPEEca1VrDCaJUUuMvW8=";
++      hash = "sha256-m2uz5Rk34rm9Bx3j5FjFigOIKaj2c4I+uXKzU4cK4D4=";
 +    };
-   };
++  };
++  geekbench_avx2 = lib.optionalString stdenv.isx86_64 "geekbench_avx2";
 +in
 +stdenv.mkDerivation {
 +  inherit version;
-+  pname = "geekbench";
-+
+   pname = "geekbench";
+-  version = "6.1.0";
+ 
+-  src = fetchurl {
+-    url = "https://cdn.geekbench.com/Geekbench-${version}-Linux.tar.gz";
+-    hash = "sha256-GBJHnT6tfLdZuaawwhEvqOFYcmM42DZxRxm7cJNi0aA=";
+-  };
 +  src = fetchurl (sources.${stdenv.system});
  
    dontConfigure = true;
    dontBuild = true;
-@@ -28,9 +39,9 @@ stdenv.mkDerivation rec {
+@@ -28,9 +40,9 @@ stdenv.mkDerivation rec {
      runHook preInstall
  
      mkdir -p $out/bin
--    cp -r geekbench.plar geekbench5 geekbench_x86_64 $out/bin
-+    cp -r geekbench.plar geekbench5 geekbench_${processor} $out/bin
+-    cp -r geekbench.plar geekbench-workload.plar geekbench6 geekbench_x86_64 geekbench_avx2 $out/bin
++    cp -r geekbench.plar geekbench-workload.plar geekbench6 geekbench_${processor} ${geekbench_avx2} $out/bin
  
--    for f in geekbench5 geekbench_x86_64 ; do
-+    for f in geekbench5 geekbench_${processor} ; do
+-    for f in geekbench6 geekbench_x86_64 geekbench_avx2 ; do
++    for f in geekbench6 geekbench_${processor} ${geekbench_avx2} ; do
        wrapProgram $out/bin/$f \
          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [
            addOpenGLRunpath.driverLink
-@@ -48,7 +59,7 @@ stdenv.mkDerivation rec {
+@@ -48,7 +60,7 @@ stdenv.mkDerivation rec {
      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
      license = licenses.unfree;
      maintainers = [ maintainers.michalrus ];
 -    platforms = [ "x86_64-linux" ];
 +    platforms = builtins.attrNames sources;
-     mainProgram = "geekbench5";
+     mainProgram = "geekbench6";
    };
  }
