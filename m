@@ -1,31 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/64] deepin desktop environment: v20 -> v23Beta
-Date: Thu, 28 Sep 2023 11:20:33 +0000
-Message-ID: <257400.rc1339967660@nixpkgs.nixlore.dev>
-In-Reply-To: <257400.patch.8e91f7c70d8a@nixpkgs.nixlore.dev>
-References: <257400@nixpkgs.nixlore.dev> <257400.patch.8e91f7c70d8a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Update vim plugins
+Date: Thu, 28 Sep 2023 11:28:32 +0000
+Message-ID: <257125.rc1339977216@nixpkgs.nixlore.dev>
+In-Reply-To: <257125.rc1338985435@nixpkgs.nixlore.dev>
+References: <257125@nixpkgs.nixlore.dev> <257125.rc1338985435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257400#discussion_r1339967660
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257125#discussion_r1339977216
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/go-package/dde-daemon/default.nix b/pkgs/desktops/deepin/go-package/dde-daemon/default.nix
-> @@ -32,61 +28,56 @@
-> [...]
-> -      inherit dbus;
-> +      src = ./0002-fix-custom-wallpapers-path.diff;
-> +      inherit coreutils;
->      })
->      (substituteAll {
-> -      src = ./0005-fix-custom-wallpapers-path.diff;
-> -      inherit coreutils;
-> +      src = ./0003-aviod-use-hardcode-path.diff;
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -165,6 +165,19 @@ self: super: {
+>      meta.homepage = "https://github.com/sblumentritt/bitbake.vim/";
+>    };
+>  
+> +  # The GitHub repository returns 404, which breaks the update script
+> +  vim-pony = buildVimPluginFrom2Nix {
 
-```suggestion
-      src = ./0003-avoid-use-hardcode-path.diff;
-```
-
-Typo.
+something like `vim-pony = lib.warn "The source repository doesnt exist anymore" buildVimPluginFrom2Nix { `
