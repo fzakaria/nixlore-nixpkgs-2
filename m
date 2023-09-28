@@ -1,27 +1,30 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] turso-cli: 0.82.0 -> 0.85.3
-Date: Thu, 28 Sep 2023 22:22:44 +0000
-Message-ID: <257627.rc1340716635@nixpkgs.nixlore.dev>
-In-Reply-To: <257627.rc1339228065@nixpkgs.nixlore.dev>
-References: <257627@nixpkgs.nixlore.dev> <257627.rc1339228065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.oss2: 2.18.1 -> 2.18.2
+Date: Thu, 28 Sep 2023 22:23:59 +0000
+Message-ID: <257918.c1740078552@nixpkgs.nixlore.dev>
+In-Reply-To: <257918@nixpkgs.nixlore.dev>
+References: <257918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257627#discussion_r1340716635
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257918#issuecomment-1740078552
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/turso-cli/default.nix b/pkgs/development/tools/turso-cli/default.nix
-> @@ -1,27 +1,35 @@
-> [...]
-> +  vendorHash = "sha256-OiLb+aLZfTLtxNWBJYyyrFXBGbsGKS5rjP+P6RQ94wE=";
-> +
-> +  # Build with production code
-> +  tags = ["prod"];
-> +  # Include version for `turso --version` reporting
-> +  preBuild = ''
-> +    echo "v${version} (nix build)" > internal/cmd/version.txt
-> +  '';
+Result of `nixpkgs-review pr 257918` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ok, happy to go ahead with this for the time being then. Only thing I'd suggest is having the `turso --version` output just either `v${version}` or `${version}` instead of `v${version} (nix build)`
+  12 packages built:
+
+- python310Packages.aiooss2
+- python310Packages.aiooss2.dist
+- python310Packages.oss2
+- python310Packages.oss2.dist
+- python310Packages.ossfs
+- python310Packages.ossfs.dist
+- python311Packages.aiooss2
+- python311Packages.aiooss2.dist
+- python311Packages.oss2
+- python311Packages.oss2.dist
+- python311Packages.ossfs
+- python311Packages.ossfs.dist
