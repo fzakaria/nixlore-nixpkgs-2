@@ -1,15 +1,22 @@
-From: "CyborgPotato" <CyborgPotato@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neuron-mpi: 8.2.2 -> 8.2.3
-Date: Thu, 28 Sep 2023 17:37:06 +0000
-Message-ID: <256805.c1739750314@nixpkgs.nixlore.dev>
-In-Reply-To: <256805@nixpkgs.nixlore.dev>
-References: <256805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Enable cross-compilation between both Darwin platforms
+Date: Thu, 28 Sep 2023 17:37:15 +0000
+Message-ID: <256590.rc1340479350@nixpkgs.nixlore.dev>
+In-Reply-To: <256590.r1649207815@nixpkgs.nixlore.dev>
+References: <256590@nixpkgs.nixlore.dev> <256590.r1649207815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256805#issuecomment-1739750314
-X-GitHub-Login: CyborgPotato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590#discussion_r1340479350
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Runs well! No issues in my testing.
+> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+> @@ -93,8 +93,6 @@ rec {
+>    # Best effort static binaries. Will still be linked to libSystem,
+>    # but more portable than Nix store binaries.
+>    makeStaticDarwin = stdenv: stdenv.override (old: {
+> -    # extraBuildInputs are dropped in cross.nix, but darwin still needs them
+
+Ah, this explains the CF buildInput additions, I guess.
