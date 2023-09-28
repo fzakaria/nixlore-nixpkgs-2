@@ -1,15 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] thunderbird*: 115.2.2 -> 115.2.3
-Date: Thu, 28 Sep 2023 14:49:49 +0000
-Message-ID: <257214.merged.1695912589@nixpkgs.nixlore.dev>
-In-Reply-To: <257214@nixpkgs.nixlore.dev>
-References: <257214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.darkdetect: init at 0.8.0
+Date: Thu, 28 Sep 2023 14:50:42 +0000
+Message-ID: <257434.rc1340279774@nixpkgs.nixlore.dev>
+In-Reply-To: <257434.patch.e0f93629bb74@nixpkgs.nixlore.dev>
+References: <257434@nixpkgs.nixlore.dev> <257434.patch.e0f93629bb74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257214
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257434#discussion_r1340279774
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 00ea258d3225a78c4f035b5d6c872d06d38963e0.
+> diff --git a/pkgs/development/python-modules/darkdetect/default.nix b/pkgs/development/python-modules/darkdetect/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  pythonImportsCheck = [
+> +    "darkdetect"
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace darkdetect/_linux_detect.py \
+> +      --replace "gsettings" "${glib.bin}/bin/gsettings"
+
+```suggestion
+      --replace '"gsettings"' '"${glib.bin}/bin/gsettings"'
+```
