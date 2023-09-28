@@ -1,37 +1,15 @@
-From: "Rebecca Kelly" <bk@ancilla.ca>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] game-music-emu: add zlib dependency
-Date: Thu, 28 Sep 2023 18:30:58 +0000
-Message-ID: <257878.patch.2e45dd5b0d32@nixpkgs.nixlore.dev>
-In-Reply-To: <257878@nixpkgs.nixlore.dev>
-References: <257878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libffi: remove --disable-exec-static-tramp flag
+Date: Thu, 28 Sep 2023 18:31:12 +0000
+Message-ID: <257742.c1739818957@nixpkgs.nixlore.dev>
+In-Reply-To: <257742@nixpkgs.nixlore.dev>
+References: <257742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257878/commits/2e45dd5b0d32c6adff4a8408c8d985ba3ae5ae47
-X-GitHub-Login: ToxicFrog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257742#issuecomment-1739818957
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It'll build without this, but won't support compressed formats like VGZ.
----
- pkgs/development/libraries/audio/game-music-emu/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/audio/game-music-emu/default.nix b/pkgs/development/libraries/audio/game-music-emu/default.nix
-index 2891f64afc5f..0f420745baef 100644
---- a/pkgs/development/libraries/audio/game-music-emu/default.nix
-+++ b/pkgs/development/libraries/audio/game-music-emu/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, cmake, removeReferencesTo }:
-+{ lib, stdenv, fetchurl, cmake, removeReferencesTo, zlib }:
- 
- stdenv.mkDerivation rec {
-   version = "0.6.3";
-@@ -10,6 +10,7 @@ stdenv.mkDerivation rec {
-   };
-   cmakeFlags = [ "-DENABLE_UBSAN=OFF" ];
-   nativeBuildInputs = [ cmake removeReferencesTo ];
-+  buildInputs = [ zlib ];
- 
-   # It used to reference it, in the past, but thanks to the postFixup hook, now
-   # it doesn't.
+@mweinelt is this relevant for python ffi?
