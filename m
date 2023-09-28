@@ -1,30 +1,50 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] ssm-agent: add anthonyroussel to maintainers
-Date: Thu, 28 Sep 2023 12:30:59 +0000
-Message-ID: <257830.patch.53499f6c2177@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] ssm-agent: add passthru.updateScript
+Date: Thu, 28 Sep 2023 12:31:00 +0000
+Message-ID: <257830.patch.62c2d2b52fea@nixpkgs.nixlore.dev>
 In-Reply-To: <257830@nixpkgs.nixlore.dev>
 References: <257830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257830/commits/53499f6c2177c122f69465d6af94e91bdd568f29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257830/commits/62c2d2b52fea9b40b2b2cdb7ff56b5783ea45da0
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/ssm-agent/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/cluster/ssm-agent/default.nix         | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/ssm-agent/default.nix b/pkgs/applications/networking/cluster/ssm-agent/default.nix
-index 6327ac37f9ff..ea017fa24b74 100644
+index ea017fa24b74..c27447d6631d 100644
 --- a/pkgs/applications/networking/cluster/ssm-agent/default.nix
 +++ b/pkgs/applications/networking/cluster/ssm-agent/default.nix
-@@ -142,6 +142,6 @@ buildGoPackage rec {
-     homepage = "https://github.com/aws/amazon-ssm-agent";
-     license = licenses.asl20;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ copumpkin manveru ];
-+    maintainers = with maintainers; [ copumpkin manveru anthonyroussel ];
+@@ -8,9 +8,10 @@
+ , dmidecode
+ , util-linux
+ , bashInteractive
+-, overrideEtc ? true
++, nix-update-script
+ , testers
+ , ssm-agent
++, overrideEtc ? true
+ }:
+ 
+ let
+@@ -131,9 +132,12 @@ buildGoPackage rec {
+     wrapProgram $out/bin/amazon-ssm-agent --prefix PATH : ${bashInteractive}/bin
+   '';
+ 
+-  passthru.tests.version = testers.testVersion {
+-    package = ssm-agent;
+-    command = "amazon-ssm-agent --version";
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.version = testers.testVersion {
++      package = ssm-agent;
++      command = "amazon-ssm-agent --version";
++    };
    };
- }
+ 
+   meta = with lib; {
