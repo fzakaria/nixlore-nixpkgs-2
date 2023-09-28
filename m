@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "fwam" <fwam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vencord: 1.4.7 -> 1.5.3
-Date: Thu, 28 Sep 2023 11:22:53 +0000
-Message-ID: <257701.rc1339970206@nixpkgs.nixlore.dev>
+Date: Thu, 28 Sep 2023 11:24:34 +0000
+Message-ID: <257701.rc1339972127@nixpkgs.nixlore.dev>
 In-Reply-To: <257701.rc1339962466@nixpkgs.nixlore.dev>
 References: <257701@nixpkgs.nixlore.dev> <257701.rc1339962466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257701#discussion_r1339970206
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257701#discussion_r1339972127
+X-GitHub-Login: fwam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  npmDepsHash = "sha256-GoVVOLg20oi0MJGLqevpiqHDM/7yaRJSQnM/tt+AkQ8=";
 > +  makeCacheWritable = true;
 
-I am wondering why this is needed now. How did you generate your updated package-lock.json?
+through `npm i` on `tags/v1.5.3` of `Vendicated/Vencord`
