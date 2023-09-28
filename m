@@ -1,27 +1,28 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.readmdict: init at 0.1.1
-Date: Thu, 28 Sep 2023 14:46:17 +0000
-Message-ID: <257437.rc1340273056@nixpkgs.nixlore.dev>
-In-Reply-To: <257437.rc1339307989@nixpkgs.nixlore.dev>
-References: <257437@nixpkgs.nixlore.dev> <257437.rc1339307989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qemu-qmp: init at 0.0.3
+Date: Thu, 28 Sep 2023 14:47:45 +0000
+Message-ID: <257530.rc1340275092@nixpkgs.nixlore.dev>
+In-Reply-To: <257530.patch.9201646f2ed5@nixpkgs.nixlore.dev>
+References: <257530@nixpkgs.nixlore.dev> <257530.patch.9201646f2ed5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257437#discussion_r1340273056
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257530#discussion_r1340275092
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/readmdict/default.nix b/pkgs/development/python-modules/readmdict/default.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/development/python-modules/qemu-qmp/default.nix b/pkgs/development/python-modules/qemu-qmp/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> +  nativeBuildInputs = [
-> +    poetry-core
-> +  ];
+> +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
 > +
-> +  propagatedBuildInputs = [
-> +    python-lzo
+> +  nativeBuildInputs = [
+> +    setuptools
+> +    setuptools-scm
+> +    wheel
 > +  ];
 > +
 
-The test might be trivial, but upstream may chose to add more in the future. Consider using `fetchFromGitHub`
+Can we run tests?
+All tests might require socket communication.
