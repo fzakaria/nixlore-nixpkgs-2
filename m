@@ -1,15 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/meme-bingo-web: fixed documentation for baseUrl option; updated meme-bingo-web
-Date: Thu, 28 Sep 2023 03:30:49 +0000
-Message-ID: <255383.r1647833587@nixpkgs.nixlore.dev>
-In-Reply-To: <255383@nixpkgs.nixlore.dev>
-References: <255383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: allow udev-trigger to run on lxd containers with nesting
+Date: Thu, 28 Sep 2023 07:17:03 +0000
+Message-ID: <255116.r1648063119@nixpkgs.nixlore.dev>
+In-Reply-To: <255116@nixpkgs.nixlore.dev>
+References: <255116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255383#pullrequestreview-1647833587
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255116#pullrequestreview-1648063119
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
