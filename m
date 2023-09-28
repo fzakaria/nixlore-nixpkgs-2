@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yabasic: 2.90.3 -> 2.90.4
-Date: Thu, 28 Sep 2023 16:35:01 +0000
-Message-ID: <257858.patch.052d20bb088b@nixpkgs.nixlore.dev>
-In-Reply-To: <257858@nixpkgs.nixlore.dev>
-References: <257858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixpkgs: Rewrite overlays option docs
+Date: Thu, 28 Sep 2023 16:35:32 +0000
+Message-ID: <257843.r1649285922@nixpkgs.nixlore.dev>
+In-Reply-To: <257843@nixpkgs.nixlore.dev>
+References: <257843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257858/commits/052d20bb088b6e36eb129a18ec20a66b1c653bb1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257843#pullrequestreview-1649285922
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/yabasic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/interpreters/yabasic/default.nix b/pkgs/development/interpreters/yabasic/default.nix
-index 9ede197c8144..ee4cb47b6829 100644
---- a/pkgs/development/interpreters/yabasic/default.nix
-+++ b/pkgs/development/interpreters/yabasic/default.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "yabasic";
--  version = "2.90.3";
-+  version = "2.90.4";
- 
-   src = fetchurl {
-     url = "http://www.yabasic.de/download/yabasic-${finalAttrs.version}.tar.gz";
--    hash = "sha256-ItmlkraNUE0qlq1RghUJcDq4MHb6HRKNoIRylugjboA=";
-+    hash = "sha256-td54SC1LnO3z07m3BsVDpiAsmokzB4xn4dbVdfeYH8M=";
-   };
- 
-   buildInputs = [
+Reviewed-by: roberth <roberth@users.noreply.github.com>
