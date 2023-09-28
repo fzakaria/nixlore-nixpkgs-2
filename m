@@ -1,83 +1,32 @@
-From: "clerie" <git@clerie.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shelldap: 1.4.0 -> 1.5.1
-Date: Thu, 28 Sep 2023 06:37:34 +0000
-Message-ID: <257777.patch.46df5fb3f439@nixpkgs.nixlore.dev>
-In-Reply-To: <257777@nixpkgs.nixlore.dev>
-References: <257777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.es-client: 8.9.0 -> 8.10.0, python311Packages.elastic-transport: 8.4.0 -> 8.4.1
+Date: Thu, 28 Sep 2023 06:37:47 +0000
+Message-ID: <257774.c1738553053@nixpkgs.nixlore.dev>
+In-Reply-To: <257774@nixpkgs.nixlore.dev>
+References: <257774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257777/commits/46df5fb3f439ec640f0b44a0fb8be8ea221f168c
-X-GitHub-Login: clerie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257774#issuecomment-1738553053
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/shelldap/default.nix | 42 ++++++++++++++++++++++------
- 1 file changed, 34 insertions(+), 8 deletions(-)
+Result of `nixpkgs-review pr 257774` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/shelldap/default.nix b/pkgs/tools/misc/shelldap/default.nix
-index c782b1292008..4bf0721ff24e 100644
---- a/pkgs/tools/misc/shelldap/default.nix
-+++ b/pkgs/tools/misc/shelldap/default.nix
-@@ -1,26 +1,52 @@
--{ lib, fetchurl, perlPackages }:
-+{ lib
-+, fetchFromGitHub
-+, perlPackages
-+}:
-+
- perlPackages.buildPerlPackage rec {
-   pname = "shelldap";
--  version = "1.4.0";
--  src = fetchurl {
--    url = "https://bitbucket.org/mahlon/shelldap/downloads/shelldap-${version}.tar.gz";
--    sha256 = "07gkvvxcgw3pgkfy8p9mmidakciaq1rsq5zhmdqd8zcwgqkrr24i";
-+  version = "1.5.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "mahlonsmith";
-+    repo = "shelldap";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-67ttAXzu9pfeqjfhMfLMb9vWCXTrE+iUDCbamqswaLg=";
-   };
--  buildInputs = with perlPackages; [ perl YAMLSyck perlldap AlgorithmDiff IOSocketSSL AuthenSASL TermReadLineGnu TermShell ];
-+
-+  buildInputs = with perlPackages; [
-+    AlgorithmDiff
-+    AuthenSASL
-+    IOSocketSSL
-+    perl
-+    perlldap
-+    TermReadLineGnu
-+    TermShell
-+    TieIxHash
-+    YAMLSyck
-+  ];
-+
-   prePatch = ''
-     touch Makefile.PL
-   '';
-+
-   installPhase = ''
-     runHook preInstall
-     install -Dm555 -t $out/bin shelldap
-     runHook preInstall
-   '';
-+
-+  # no make target 'test', not tests provided by source
-+  doCheck = false;
-+
-   outputs = [ "out" ];
-+
-   meta = with lib; {
--    homepage = "https://bitbucket.org/mahlon/shelldap/";
-+    homepage = "https://github.com/mahlonsmith/shelldap/";
-     description = "A handy shell-like interface for browsing LDAP servers and editing their content";
-+    changelog = "https://github.com/mahlonsmith/shelldap/blob/v${version}/CHANGELOG";
-     license = with licenses; [ bsd3 ];
--    maintainers = with maintainers; [ tobiasBora ];
-+    maintainers = with maintainers; [ clerie tobiasBora ];
-     platforms = platforms.linux;
-   };
- }
+  14 packages built:
+
+- elasticsearch-curator
+- elasticsearch-curator.dist
+- python310Packages.elastic-transport
+- python310Packages.elastic-transport.dist
+- python310Packages.elasticsearch8
+- python310Packages.elasticsearch8.dist
+- python310Packages.es-client
+- python310Packages.es-client.dist
+- python311Packages.elastic-transport
+- python311Packages.elastic-transport.dist
+- python311Packages.elasticsearch8
+- python311Packages.elasticsearch8.dist
+- python311Packages.es-client
+- python311Packages.es-client.dist
