@@ -1,19 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20230926 -> 20230928-1
-Date: Thu, 28 Sep 2023 19:01:13 +0000
-Message-ID: <257883.c1739856264@nixpkgs.nixlore.dev>
-In-Reply-To: <257883@nixpkgs.nixlore.dev>
-References: <257883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-utils: 1.2.9 -> 1.2.10
+Date: Thu, 28 Sep 2023 19:01:14 +0000
+Message-ID: <257743.c1739856292@nixpkgs.nixlore.dev>
+In-Reply-To: <257743@nixpkgs.nixlore.dev>
+References: <257743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257883#issuecomment-1739856264
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257743#issuecomment-1739856292
+X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 257883` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- signalbackup-tools
+Tested this locally. Ruby doesn't build, but that appears to be unrelated; the ALSA tools themselves are working fine.
