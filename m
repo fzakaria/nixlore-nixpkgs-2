@@ -1,22 +1,16 @@
-From: "ign0tus" <ign0tus@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix: WakeOnLan policy
-Date: Thu, 28 Sep 2023 18:12:43 +0000
-Message-ID: <257510.rc1340515501@nixpkgs.nixlore.dev>
-In-Reply-To: <257510.rc1339950696@nixpkgs.nixlore.dev>
-References: <257510@nixpkgs.nixlore.dev> <257510.rc1339950696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slurm: init at 0.4.4
+Date: Thu, 28 Sep 2023 19:05:51 +0000
+Message-ID: <257357.c1739861692@nixpkgs.nixlore.dev>
+In-Reply-To: <257357@nixpkgs.nixlore.dev>
+References: <257357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257510#discussion_r1340515501
-X-GitHub-Login: ign0tus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257357#issuecomment-1739861692
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
-> @@ -80,6 +80,10 @@ in rec {
->      optional (attr ? ${name} && !elem attr.${name} values)
->        "Systemd ${group} field `${name}' cannot have value `${toString attr.${name}}'.";
->  
-> +  assertValuesAllOfOr = name: values: default:  group: attr:
-
-Sorry for the inconvenience, I also adjusted the 2nd commit to only allow certain values by using `listOf enum [...]` as the type for the option to detect misconfigurations early.
+Successfully created backport PR for `release-23.05`:
+- #257885
