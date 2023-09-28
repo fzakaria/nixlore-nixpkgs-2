@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: support custom cargo profiles
-Date: Thu, 28 Sep 2023 21:07:34 +0000
-Message-ID: <256949.c1740007054@nixpkgs.nixlore.dev>
-In-Reply-To: <256949@nixpkgs.nixlore.dev>
-References: <256949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] transmission, transmission_4: set mainProgram and restore nixosTests
+Date: Thu, 28 Sep 2023 21:38:36 +0000
+Message-ID: <256866.r1649747840@nixpkgs.nixlore.dev>
+In-Reply-To: <256866@nixpkgs.nixlore.dev>
+References: <256866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256949#issuecomment-1740007054
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256866#pullrequestreview-1649747840
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-feel free to retarget staging-next if you want
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
