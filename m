@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] at: 3.1.23 -> 3.2.5
-Date: Thu, 21 Sep 2023 23:37:53 +0000
-Message-ID: <207172.r1638858111@nixpkgs.nixlore.dev>
-In-Reply-To: <207172@nixpkgs.nixlore.dev>
-References: <207172@nixpkgs.nixlore.dev>
+Subject: Re: pkgsStatic.xxx with Rust requires to recompile rustc
+Date: Thu, 28 Sep 2023 00:16:55 +0000
+Message-ID: <207435.c1738269721@nixpkgs.nixlore.dev>
+In-Reply-To: <207435@nixpkgs.nixlore.dev>
+References: <207435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207172#pullrequestreview-1638858111
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207435#issuecomment-1738269721
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+A relevant comment was left by @yu-re-ka here: https://github.com/NixOS/nixpkgs/pull/176694#issuecomment-1720737310
+
+> That a rustc derivation appears in the list is to be expected. Within that derivation is should only build the std lib though.
+
+Are you saying that this issue here cannot be fixed? There really is no way to statically compile Rust with the same compiler build as for dynamic compilation?
