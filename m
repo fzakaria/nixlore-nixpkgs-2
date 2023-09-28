@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gpt4all: init at 2.6.1
-Date: Thu, 28 Sep 2023 01:32:54 +0000
-Message-ID: <249553.c1738316268@nixpkgs.nixlore.dev>
-In-Reply-To: <249553@nixpkgs.nixlore.dev>
-References: <249553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openraPackages.engines.playtest: init at 20230808
+Date: Thu, 28 Sep 2023 06:46:43 +0000
+Message-ID: <249479.c1738562127@nixpkgs.nixlore.dev>
+In-Reply-To: <249479@nixpkgs.nixlore.dev>
+References: <249479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249553#issuecomment-1738316268
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249479#issuecomment-1738562127
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-in-distress/3604/73
+Update since a new playtest came out
