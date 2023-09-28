@@ -1,33 +1,42 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can `services.xserver.xkbOptions` be an attrset?
-Date: Thu, 28 Sep 2023 10:37:23 +0000
-Message-ID: <257817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams: remove (linux)
+Date: Thu, 28 Sep 2023 10:39:47 +0000
+Message-ID: <257818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257817
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257818
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+The linux flavour of the app is abandoned by upstream and likely affected by multiple vulnerabilities.
 
-Rather than a string, it would be nice if this option (like so many others) could be nixified and concatenated at build time rather than having to use a plain string.
+We have the (inofficial) teams-for-linux packaged as an alternative.
 
-### Steps to reproduce
+## Description of changes
 
-Set for example `xkbOptions = "compose:caps,terminate:ctrl_alt_bksp";`
+## Things done
 
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.55, NixOS, 23.05 (Stoat), 23.05.3759.261abe8a44a7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(root): `"nixos-23.05"`
- - channels(username): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/257817
+GitHub: https://github.com/NixOS/nixpkgs/pull/257818
+base-commit: edc4509348703f5f21b1fd356a56fb6deb9cc17e
