@@ -1,36 +1,17 @@
-From: "John Garcia" <jgarcia3788@yahoo.co.uk>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] remnote: 1.12.36 -> 1.12.43
-Date: Thu, 28 Sep 2023 11:49:18 +0000
-Message-ID: <257826.patch.96552558c48c@nixpkgs.nixlore.dev>
-In-Reply-To: <257826@nixpkgs.nixlore.dev>
-References: <257826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport 23.05] maintainers: add wdz team
+Date: Thu, 28 Sep 2023 11:50:40 +0000
+Message-ID: <257819.r1648601842@nixpkgs.nixlore.dev>
+In-Reply-To: <257819@nixpkgs.nixlore.dev>
+References: <257819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257826/commits/96552558c48ca8bd7c7869eaafafcad350882659
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257819#pullrequestreview-1648601842
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/remnote/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/remnote/default.nix b/pkgs/applications/misc/remnote/default.nix
-index b1039e17a757..42d5535f5535 100644
---- a/pkgs/applications/misc/remnote/default.nix
-+++ b/pkgs/applications/misc/remnote/default.nix
-@@ -6,11 +6,11 @@ stdenv.mkDerivation (finalAttrs: let
- in
- {
-   pname = "remnote";
--  version = "1.12.36";
-+  version = "1.12.43";
- 
-   src = fetchurl {
-     url = "https://download.remnote.io/remnote-desktop/RemNote-${version}.AppImage";
--    hash = "sha256-uVncAEKCuUvJCeKMqflWq3R6BVHfbt1Bo+PwNk/pOu4=";
-+    hash = "sha256-3GNp+0ZUZbUcBkE8DbIEDRYlWfG3HDTTS6wK3u42jJg=";
-   };
-   appexec = appimageTools.wrapType2 {
-     inherit pname version src;
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
