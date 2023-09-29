@@ -1,43 +1,27 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sing-box: 1.4.6 -> 1.5.0
-Date: Fri, 29 Sep 2023 13:15:10 +0000
-Message-ID: <258035.patch.686e47014e81@nixpkgs.nixlore.dev>
-In-Reply-To: <258035@nixpkgs.nixlore.dev>
-References: <258035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmlive: 5.3.0 -> 5.3.1
+Date: Fri, 29 Sep 2023 13:16:46 +0000
+Message-ID: <258025.rc1341352498@nixpkgs.nixlore.dev>
+In-Reply-To: <258025.rc1341343995@nixpkgs.nixlore.dev>
+References: <258025@nixpkgs.nixlore.dev> <258025.rc1341343995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258035/commits/686e47014e81b67802643d2cd9b71d18d1c36e99
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258025#discussion_r1341352498
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SagerNet/sing-box/compare/v1.4.6...v1.5.0
----
- pkgs/tools/networking/sing-box/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/video/dmlive/default.nix b/pkgs/applications/video/dmlive/default.nix
+> @@ -13,16 +13,16 @@
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "dmlive";
+> -  version = "5.3.0";
+> +  version = "5.3.1";
 
-diff --git a/pkgs/tools/networking/sing-box/default.nix b/pkgs/tools/networking/sing-box/default.nix
-index 51666f01e49a..8533d8c1a90f 100644
---- a/pkgs/tools/networking/sing-box/default.nix
-+++ b/pkgs/tools/networking/sing-box/default.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule rec {
-   pname = "sing-box";
--  version = "1.4.6";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "SagerNet";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-8T/jcf8t0VtM1/o3rDsuUVElpUVwPPu7Omv985SILQY=";
-+    hash = "sha256-Q5WSIh5k8cQPUlV0DHbg/g3aHVtsEb/lCWODg9SLTyM=";
-   };
- 
--  vendorHash = "sha256-e211xmxU8cmx5f8cDvzSg7l8ljvbLv5Dw+sWy35oEiM=";
-+  vendorHash = "sha256-YGnrZbc9oK//EVUtfBkQnuTfdn7kcTuOZM0+67BiWrA=";
- 
-   tags = [
-     "with_quic"
+It seems to be an upstream mistake since the version of dmlive and [revda](https://github.com/THMonster/Revda) used to be the same.
+
+That said, I am ok with keeping dmlive version unchanged.
+
+WDYT?
