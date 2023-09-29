@@ -1,37 +1,39 @@
-From: "gbtb" <goodbetterthebeast3@gmail.com>
+From: "Victor Fuentes" <vmfuentes64@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] rocketchat-desktop: 3.8.11 -> 3.9.7
-Date: Fri, 29 Sep 2023 07:29:16 +0000
-Message-ID: <257991.patch.5669fc7c3f8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] calamares-nixos-extensions 0.3.12 -> 0.3.13
+Date: Fri, 29 Sep 2023 07:29:17 +0000
+Message-ID: <257991.patch.1d402184a33f@nixpkgs.nixlore.dev>
 In-Reply-To: <257991@nixpkgs.nixlore.dev>
 References: <257991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/5669fc7c3f8a3e81d565407ecb1e7d6b73c1a57f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/1d402184a33f9974f8c42d618af84b25360df1ad
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 057cd2a739428b4c7b5168f1f39a67bc9f3d44e1)
+(cherry picked from commit a4a9bada52bfc37a586394dd170b689a4f343604)
 ---
- .../instant-messengers/rocketchat-desktop/default.nix         | 4 ++--
+ pkgs/tools/misc/calamares-nixos-extensions/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/rocketchat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/rocketchat-desktop/default.nix
-index 95bd9de69ee3..6bee6f1476a2 100644
---- a/pkgs/applications/networking/instant-messengers/rocketchat-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/rocketchat-desktop/default.nix
-@@ -4,11 +4,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "rocketchat-desktop";
--  version = "3.8.11";
-+  version = "3.9.7";
+diff --git a/pkgs/tools/misc/calamares-nixos-extensions/default.nix b/pkgs/tools/misc/calamares-nixos-extensions/default.nix
+index 455d1b223a7c..885ce09575aa 100644
+--- a/pkgs/tools/misc/calamares-nixos-extensions/default.nix
++++ b/pkgs/tools/misc/calamares-nixos-extensions/default.nix
+@@ -2,13 +2,13 @@
  
-   src = fetchurl {
-     url = "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/${version}/rocketchat-${version}-linux-amd64.deb";
--    sha256 = "sha256-gRMoLzCAXByLVtzYAZnhmbgbfsav6CkbP3ZE0NDdlMw=";
-+    hash = "sha256-DxY8cXWHBboH6Uh2i9DSJ2F8/OaGTRlIEaLzhQpXnKk=";
+ stdenv.mkDerivation rec {
+   pname = "calamares-nixos-extensions";
+-  version = "0.3.12";
++  version = "0.3.13";
+ 
+   src = fetchFromGitHub {
+     owner = "NixOS";
+     repo = "calamares-nixos-extensions";
+     rev = version;
+-    sha256 = "qNRlUz4+xxNNzyswKHOjbkaLx0qi8fiAly94fMOlryE=";
++    sha256 = "YCtm7OzPdhtV7/fQijJfZvZyX7oEk92F34CK2lnRHnI=";
    };
  
-   nativeBuildInputs = [
+   installPhase = ''
