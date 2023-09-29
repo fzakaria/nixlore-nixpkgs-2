@@ -1,35 +1,23 @@
 From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terraform-plugin-docs: init at v0.16.0
-Date: Fri, 29 Sep 2023 20:47:56 +0000
-Message-ID: <249387.rc1341779807@nixpkgs.nixlore.dev>
-In-Reply-To: <249387.rc1338089778@nixpkgs.nixlore.dev>
-References: <249387@nixpkgs.nixlore.dev> <249387.rc1338089778@nixpkgs.nixlore.dev>
+Date: Fri, 29 Sep 2023 20:50:29 +0000
+Message-ID: <249387.r1651460781@nixpkgs.nixlore.dev>
+In-Reply-To: <249387@nixpkgs.nixlore.dev>
+References: <249387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249387#discussion_r1341779807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249387#pullrequestreview-1651460781
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/terraform-plugin-docs/default.nix b/pkgs/development/tools/misc/terraform-plugin-docs/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X main.version=${version}"
-> +    "-X main.commit=${src.rev}"
-> +    "-linkmode external"
-> +    "-extldflags '-static -L${musl}/lib'"
-> +  ];
+Approved.
 
-@catouc Hello. Thanks for the explanation!
+Result of `nixpkgs-review pr 249387` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Using musl breaks darwin support, so I think you can rollback the `platforms` line (L44) to:
+1 package built:
 
-```nix
-    platforms = platforms.linux;
-```
+- terraform-plugin-docs
 
-What do you think?
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
