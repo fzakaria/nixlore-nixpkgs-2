@@ -1,41 +1,15 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] tests.nixpkgs-check-by-name: Fix non-reproducible test failures
-Date: Fri, 29 Sep 2023 07:28:28 +0000
-Message-ID: <257991.patch.d37146b8c60f@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] Merge pull request #256869 from LeSuisse/wasmtime-10.0.2-23.05
+Date: Fri, 29 Sep 2023 07:28:29 +0000
+Message-ID: <257991.patch.2d4d52b1f1ce@nixpkgs.nixlore.dev>
 In-Reply-To: <257991@nixpkgs.nixlore.dev>
 References: <257991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/d37146b8c60fb791fe6be233a3e453eeada772af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/2d4d52b1f1ce040729fd1a275d36375061de3959
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was an oversight in https://github.com/NixOS/nixpkgs/pull/254435
-
-(cherry picked from commit 1fe58cb05088030f4350662f5f04fe4bf3940656)
----
- pkgs/test/nixpkgs-check-by-name/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/test/nixpkgs-check-by-name/default.nix b/pkgs/test/nixpkgs-check-by-name/default.nix
-index cb8a672bc990..f69a134f568f 100644
---- a/pkgs/test/nixpkgs-check-by-name/default.nix
-+++ b/pkgs/test/nixpkgs-check-by-name/default.nix
-@@ -26,10 +26,13 @@ let
-         export NIX_STATE_DIR=$TEST_ROOT/var/nix
-         export NIX_STORE_DIR=$TEST_ROOT/store
- 
--        # cargo tests run in parallel by default, which would then run into
--        # https://github.com/NixOS/nix/issues/2706 unless the store is initialised first
-+        # Ensure that even if tests run in parallel, we don't get an error
-+        # We'd run into https://github.com/NixOS/nix/issues/2706 unless the store is initialised first
-         nix-store --init
-       '';
-+      # The tests use the shared environment variables,
-+      # so we cannot run them in parallel
-+      dontUseCargoParallelTests = true;
-       postCheck = ''
-         cargo fmt --check
-         cargo clippy -- -D warnings
+[nixlore: commit 2d4d52b1f1ce040729fd1a275d36375061de3959 is a merge and has no patch of its own.]
