@@ -1,53 +1,38 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.sip_4: fix py311 build
-Date: Fri, 29 Sep 2023 18:22:23 +0000
-Message-ID: <258078.patch.0db935899bb5@nixpkgs.nixlore.dev>
-In-Reply-To: <258078@nixpkgs.nixlore.dev>
-References: <258078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shelldap: build on darwin
+Date: Fri, 29 Sep 2023 18:27:30 +0000
+Message-ID: <258079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258078/commits/0db935899bb5fd3a27b431d1ce02a22f8c6b99a4
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258079
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PyFrame_GetBack was added in 3.9
+## Description of changes
 
-Patch from https://aur.archlinux.org/packages/python-sip4
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/sip/4.x.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/sip/4.x.nix b/pkgs/development/python-modules/sip/4.x.nix
-index d90d4ff20416..0e1db82e8af0 100644
---- a/pkgs/development/python-modules/sip/4.x.nix
-+++ b/pkgs/development/python-modules/sip/4.x.nix
-@@ -1,17 +1,25 @@
--{ lib, fetchurl, buildPythonPackage, python, isPyPy, pythonAtLeast, sip-module ? "sip" }:
-+{ lib, fetchurl, fetchpatch, buildPythonPackage, python, isPyPy, pythonAtLeast, sip-module ? "sip" }:
- 
- buildPythonPackage rec {
-   pname = sip-module;
-   version = "4.19.25";
-   format = "other";
- 
--  disabled = isPyPy || pythonAtLeast "3.11";
-+  disabled = isPyPy;
- 
-   src = fetchurl {
-     url = "https://www.riverbankcomputing.com/static/Downloads/sip/${version}/sip-${version}.tar.gz";
-     sha256 = "04a23cgsnx150xq86w1z44b6vr2zyazysy9mqax0fy346zlr77dk";
-   };
- 
-+  patches = lib.optionals (pythonAtLeast "3.11") [
-+    (fetchpatch {
-+      name = "sip-4-python3-11.patch";
-+      url = "https://aur.archlinux.org/cgit/aur.git/plain/python3-11.patch?h=sip4&id=67b5907227e68845cdfafcf050fedb89ed653585";
-+      sha256 = "sha256-cmuz2y5+T8EM/h03G2oboSnnOwrUjVKt2TUQaC9YAdE=";
-+    })
-+  ];
-+
-   configurePhase = ''
-     ${python.executable} ./configure.py \
-       --sip-module ${sip-module} \
+GitHub: https://github.com/NixOS/nixpkgs/pull/258079
+base-commit: ca0c8dc60891214290f5038407e88c7298740a2f
