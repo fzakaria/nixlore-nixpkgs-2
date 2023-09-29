@@ -1,55 +1,36 @@
-From: "Charles Hall" <charles@computer.surgery>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/18] colorized-logs: init at 2.6
-Date: Fri, 29 Sep 2023 03:11:25 +0000
-Message-ID: <257949.patch.015d7289717f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/18] alsa-utils: 1.2.9 -> 1.2.10
+Date: Fri, 29 Sep 2023 03:11:26 +0000
+Message-ID: <257949.patch.1bc7fba30356@nixpkgs.nixlore.dev>
 In-Reply-To: <257949@nixpkgs.nixlore.dev>
 References: <257949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257949/commits/015d7289717fbc3773dca6da663654579d0237c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257949/commits/1bc7fba303560331f3e32cd93f5e3c45f3c4d64c
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/colorized-logs/package.nix | 30 ++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/co/colorized-logs/package.nix
+ pkgs/os-specific/linux/alsa-project/alsa-utils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/colorized-logs/package.nix b/pkgs/by-name/co/colorized-logs/package.nix
-new file mode 100644
-index 000000000000..9913d0d765ba
---- /dev/null
-+++ b/pkgs/by-name/co/colorized-logs/package.nix
-@@ -0,0 +1,30 @@
-+{ cmake
-+, fetchFromGitHub
-+, lib
-+, stdenv
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "colorized-logs";
-+  version = "2.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "kilobyte";
-+    repo = "colorized-logs";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-QiZeIYeIWA3C7wYi2G2EItdW+jLjVrCbIYllur/RtY8=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  meta = {
-+    description = "Tools for logs with ANSI color";
-+    homepage = "https://github.com/kilobyte/colorized-logs";
-+    changelog = "https://github.com/kilobyte/colorized-logs/blob/v${finalAttrs.version}/ChangeLog";
-+    license = with lib.licenses; [ mit ];
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ CobaltCause ];
-+  };
-+})
+diff --git a/pkgs/os-specific/linux/alsa-project/alsa-utils/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-utils/default.nix
+index 07705f568a1d..0e615c9e7539 100644
+--- a/pkgs/os-specific/linux/alsa-project/alsa-utils/default.nix
++++ b/pkgs/os-specific/linux/alsa-project/alsa-utils/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "alsa-utils";
+-  version = "1.2.9";
++  version = "1.2.10";
+ 
+   src = fetchurl {
+     url = "mirror://alsa/utils/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-52I9RSVZX5LhHOJe6al/IEChTG5NzQJ6qW4Gy854F70=";
++    sha256 = "sha256-EEti7H8Cp84WynefSBVhbfHMIZM1A3g6kQe1lE+DBjo=";
+   };
+ 
+   nativeBuildInputs = [ gettext makeWrapper ];
