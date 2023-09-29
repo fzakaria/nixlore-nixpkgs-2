@@ -1,42 +1,65 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qgis, qgis-ltr: add patch for exiv2 0.28
-Date: Fri, 29 Sep 2023 23:33:59 +0000
-Message-ID: <258115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qgis, qgis-ltr: add patch for exiv2 0.28
+Date: Fri, 29 Sep 2023 23:34:00 +0000
+Message-ID: <258115.patch.b2ef0ae4cf1e@nixpkgs.nixlore.dev>
+In-Reply-To: <258115@nixpkgs.nixlore.dev>
+References: <258115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258115/commits/b2ef0ae4cf1e0c8fc6b8a13f5128a1b1eca3f7d8
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-There was the exiv2 0.28.0 upgrade a few months ago, which requires [the following packages](https://archlinux.org/todo/exiv2-028/) to be patched on Arch Linux. In Nixpkgs, there is more to fix and the upgrade (#231244) was blocked because it would still break 5 packages, including `qgis` and `qgis-ltr`.
-
-This PR provides the patches for both packages.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258115
-base-commit: 126741a71cc5aae1970ba871bf000ec8fd85af9a
+ pkgs/applications/gis/qgis/unwrapped-ltr.nix | 6 ++++++
+ pkgs/applications/gis/qgis/unwrapped.nix     | 6 ++++++
+ 2 files changed, 12 insertions(+)
+
+diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+index 6bade43a7449..83be13b95996 100644
+--- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
++++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , fetchFromGitHub
++, fetchpatch
+ , makeWrapper
+ , mkDerivation
+ , substituteAll
+@@ -138,6 +139,11 @@ in mkDerivation rec {
+       pyQt5PackageDir = "${py.pkgs.pyqt5}/${py.pkgs.python.sitePackages}";
+       qsciPackageDir = "${py.pkgs.qscintilla-qt5}/${py.pkgs.python.sitePackages}";
+     })
++    (fetchpatch {
++      name = "qgis-3.28.9-exiv2-0.28.patch";
++      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/sci-geosciences/qgis/files/qgis-3.28.9-exiv2-0.28.patch?id=002882203ad6a2b08ce035a18b95844a9f4b85d0";
++      hash = "sha256-mPRo0A7ko4GCHJrfJ2Ls0dUKvkFtDmhKekI2CR9StMw=";
++    })
+   ];
+ 
+   cmakeFlags = [
+diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+index 9ddef90fa2e0..8d01ce5f7a52 100644
+--- a/pkgs/applications/gis/qgis/unwrapped.nix
++++ b/pkgs/applications/gis/qgis/unwrapped.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , fetchFromGitHub
++, fetchpatch
+ , makeWrapper
+ , mkDerivation
+ , substituteAll
+@@ -141,6 +142,11 @@ in mkDerivation rec {
+       pyQt5PackageDir = "${py.pkgs.pyqt5}/${py.pkgs.python.sitePackages}";
+       qsciPackageDir = "${py.pkgs.qscintilla-qt5}/${py.pkgs.python.sitePackages}";
+     })
++    (fetchpatch {
++      name = "exiv2-0.28.patch";
++      url = "https://github.com/qgis/QGIS/commit/32f5418fc4f7bb2ee986dee1824ff2989c113a94.patch";
++      hash = "sha256-zWyf+kLro4ZyUJLX/nDjY0nLneTaI1DxHvRsvwoWq14=";
++    })
+   ];
+ 
+   # Add path to Qt platform plugins
