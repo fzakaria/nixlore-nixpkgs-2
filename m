@@ -1,47 +1,103 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] Migrate packages to by-name
-Date: Fri, 29 Sep 2023 04:14:17 +0000
-Message-ID: <257958@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] joshuto: migrate to by-name
+Date: Fri, 29 Sep 2023 04:14:18 +0000
+Message-ID: <257958.patch.96658b2c7fd7@nixpkgs.nixlore.dev>
+In-Reply-To: <257958@nixpkgs.nixlore.dev>
+References: <257958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257958/commits/96658b2c7fd7d32cf65a41cebc20b2c5c3c4faba
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- joshuto: migrate to by-name
-- just: migrate to by-name
-- cargo-make: migrate to by-name
-- wit-bindgen: migrate to by-name
-- sleek: migrate to by-name
-- sniffglue: migrate to by-name
-- eksctl: migrate to by-name
-- api-linter: migrate to by-name
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257958
-base-commit: cdd726e1deb44c031ee8975528d6b283ed8cf021
+ .../file-managers/joshuto/default.nix         | 28 -------------------
+ pkgs/by-name/jo/joshuto/package.nix           | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 28 insertions(+), 30 deletions(-)
+ delete mode 100644 pkgs/applications/file-managers/joshuto/default.nix
+ create mode 100644 pkgs/by-name/jo/joshuto/package.nix
+
+diff --git a/pkgs/applications/file-managers/joshuto/default.nix b/pkgs/applications/file-managers/joshuto/default.nix
+deleted file mode 100644
+index 937991ede40b..000000000000
+--- a/pkgs/applications/file-managers/joshuto/default.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{ lib, rustPlatform, fetchFromGitHub, stdenv, darwin }:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "joshuto";
+-  version = "0.9.5";
+-
+-  src = fetchFromGitHub {
+-    owner = "kamiyaa";
+-    repo = "joshuto";
+-    rev = "v${version}";
+-    hash = "sha256-b13CLfWidqfYhHC9wY84kd3elsjWGxBMGr5GXHzUhfs=";
+-  };
+-
+-  cargoHash = "sha256-gMX8hvt20V4XUd0nnXGA4fyOUfB7ZY1eeme9HgYopL0=";
+-
+-  buildInputs = lib.optionals stdenv.isDarwin [
+-    darwin.apple_sdk.frameworks.Foundation
+-  ];
+-
+-  meta = with lib; {
+-    description = "Ranger-like terminal file manager written in Rust";
+-    homepage = "https://github.com/kamiyaa/joshuto";
+-    changelog = "https://github.com/kamiyaa/joshuto/releases/tag/${src.rev}";
+-    license = licenses.lgpl3Only;
+-    maintainers = with maintainers; [ figsoda totoroot xrelkd ];
+-    mainProgram = "joshuto";
+-  };
+-}
+diff --git a/pkgs/by-name/jo/joshuto/package.nix b/pkgs/by-name/jo/joshuto/package.nix
+new file mode 100644
+index 000000000000..937991ede40b
+--- /dev/null
++++ b/pkgs/by-name/jo/joshuto/package.nix
+@@ -0,0 +1,28 @@
++{ lib, rustPlatform, fetchFromGitHub, stdenv, darwin }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "joshuto";
++  version = "0.9.5";
++
++  src = fetchFromGitHub {
++    owner = "kamiyaa";
++    repo = "joshuto";
++    rev = "v${version}";
++    hash = "sha256-b13CLfWidqfYhHC9wY84kd3elsjWGxBMGr5GXHzUhfs=";
++  };
++
++  cargoHash = "sha256-gMX8hvt20V4XUd0nnXGA4fyOUfB7ZY1eeme9HgYopL0=";
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Foundation
++  ];
++
++  meta = with lib; {
++    description = "Ranger-like terminal file manager written in Rust";
++    homepage = "https://github.com/kamiyaa/joshuto";
++    changelog = "https://github.com/kamiyaa/joshuto/releases/tag/${src.rev}";
++    license = licenses.lgpl3Only;
++    maintainers = with maintainers; [ figsoda totoroot xrelkd ];
++    mainProgram = "joshuto";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a4bd4110d378..b93be118a0d4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2909,8 +2909,6 @@ with pkgs;
+ 
+   felix-fm = callPackage ../applications/file-managers/felix-fm { };
+ 
+-  joshuto = callPackage ../applications/file-managers/joshuto { };
+-
+   krusader = libsForQt5.callPackage ../applications/file-managers/krusader { };
+ 
+   lesscpy = callPackage ../development/compilers/lesscpy { };
