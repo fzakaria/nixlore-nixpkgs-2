@@ -1,20 +1,17 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: clisp on x86_64-darwin in preConfigure
-Date: Fri, 29 Sep 2023 17:20:29 +0000
-Message-ID: <258050.c1741246529@nixpkgs.nixlore.dev>
-In-Reply-To: <258050@nixpkgs.nixlore.dev>
-References: <258050@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2023-5217 (libvpx heap buffer overflow) tracking
+Date: Fri, 29 Sep 2023 17:29:41 +0000
+Message-ID: <258048.c1741256969@nixpkgs.nixlore.dev>
+In-Reply-To: <258048@nixpkgs.nixlore.dev>
+References: <258048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258050#issuecomment-1741246529
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258048#issuecomment-1741256969
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been taking a look at this and I think there are two problems:
+Regarding `thedesk` (I'm the maintainer), this is a similar case as [threema-desktop](https://github.com/NixOS/nixpkgs/issues/258048#issuecomment-1741217036): application is using bundled electron version but the package contains the binary from the deb file.
 
-1. the configure phase is failing early in nix build, but not when you run it yourself manually (try `nix develop github:nixos/nixpkgs/nixpkgs-unstable#clisp && unpackPhase && cd source && patchPhase && configurePhase && buildPhase`--it will get much further than a standard `nix build ...#clisp`). I'm not sure what the problem is here.
-2. Once you get past configure, actual build of clisp is still broken with all the currently enabled flags on x86_64-darwin.
-
-I have a fix for issue 1, which is cosmetic, but at least it makes the build in nixpkgs "fail consistently". :)
+PR: https://github.com/NixOS/nixpkgs/pull/258075
