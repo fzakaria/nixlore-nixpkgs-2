@@ -1,43 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/18] python311Packages.opower: 0.0.34 -> 0.0.35
-Date: Fri, 29 Sep 2023 03:11:33 +0000
-Message-ID: <257949.patch.501a704d2fa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/18] tlsx: 1.1.4 -> 1.1.5
+Date: Fri, 29 Sep 2023 03:11:34 +0000
+Message-ID: <257949.patch.ed9edaa1bd97@nixpkgs.nixlore.dev>
 In-Reply-To: <257949@nixpkgs.nixlore.dev>
 References: <257949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257949/commits/501a704d2fa35c9fef8d6a0bb37c5d8354b7ac75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257949/commits/ed9edaa1bd97515862de60690f1fdd7854053189
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tronikos/opower/compare/refs/tags/v0.0.34...v0.0.35
+Diff: https://github.com/projectdiscovery/tlsx/compare/v1.1.4...v1.1.5
 
-Changelog: https://github.com/tronikos/opower/releases/tag/v0.0.35
+Changelog: https://github.com/projectdiscovery/tlsx/releases/tag/v1.1.5
 ---
- pkgs/development/python-modules/opower/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/tlsx/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
-index cafaf385a733..54b16712fef3 100644
---- a/pkgs/development/python-modules/opower/default.nix
-+++ b/pkgs/development/python-modules/opower/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/tools/security/tlsx/default.nix b/pkgs/tools/security/tlsx/default.nix
+index 91f21c99710b..10915cad9ecd 100644
+--- a/pkgs/tools/security/tlsx/default.nix
++++ b/pkgs/tools/security/tlsx/default.nix
+@@ -5,16 +5,16 @@
  
- buildPythonPackage rec {
-   pname = "opower";
--  version = "0.0.34";
-+  version = "0.0.35";
-   format = "pyproject";
+ buildGoModule rec {
+   pname = "tlsx";
+-  version = "1.1.4";
++  version = "1.1.5";
  
-   disabled = pythonOlder "3.9";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "tronikos";
-     repo = "opower";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-VIw0FRFhZpd9R5/j8ejgfy1p8/R2Gv8Wtjc3PDA4bqo=";
-+    hash = "sha256-bS9KsPMuzQ+4AXsVzKiCevZujU4iW2hZ+eSJheM4NRI=";
+   src = fetchFromGitHub {
+     owner = "projectdiscovery";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-EMTNd5NOvaFbVxv31j3pBU//mWQQpThswCT8bMNx5Qw=";
++    hash = "sha256-lS/D3p8Q6Zu3/XxwkC77fPS9cXVrUTkDPGd46Y+krbo=";
    };
  
-   pythonRemoveDeps = [
+-  vendorHash = "sha256-5fS10G1YxtyhMZcpaqYy9P6eX/xQABYVZj1HX6WxQxo=";
++  vendorHash = "sha256-aEsq9LwU/ZWvuZGGzZ4NEvMWFk1m/Sr9LOXiCA/X388=";
+ 
+   # Tests require network access
+   doCheck = false;
