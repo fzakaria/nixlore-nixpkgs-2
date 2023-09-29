@@ -1,17 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] bcachefs: 2023-06-28 -> 2023-09-22
-Date: Fri, 29 Sep 2023 12:44:45 +0000
-Message-ID: <256638.c1740840837@nixpkgs.nixlore.dev>
-In-Reply-To: <256638@nixpkgs.nixlore.dev>
-References: <256638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oelint-adv: init at 3.25.0, pythonPackages.oelint-parser: init at 2.11.3
+Date: Fri, 29 Sep 2023 12:49:35 +0000
+Message-ID: <256990.merged.1695991775@nixpkgs.nixlore.dev>
+In-Reply-To: <256990@nixpkgs.nixlore.dev>
+References: <256990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256638#issuecomment-1740840837
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256990
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's also probably feasible to enhance the update-script to use [their atom feeds](https://evilpiepirate.org/git/bcachefs.git/atom/?h=master) instead of fetching the git on every run.
-
-But let's keep update-script suggestions in another PR to reduce the review size?
+Merged into master as 1b27a51bfa59e4b5de230a7a49f987da308effb1.
