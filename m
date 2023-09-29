@@ -1,45 +1,42 @@
-From: "Samuel Ainsworth" <sam.ainsworth@getcruise.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ml-dtypes: fix build on aarch64-darwin
-Date: Fri, 29 Sep 2023 19:09:31 +0000
-Message-ID: <258084.patch.005e4b69839c@nixpkgs.nixlore.dev>
-In-Reply-To: <258084@nixpkgs.nixlore.dev>
-References: <258084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.aiowaqi: 1.1.0 -> 1.1.1
+Date: Fri, 29 Sep 2023 19:11:41 +0000
+Message-ID: <258085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258084/commits/005e4b69839c4cd38fd1d2fb033f0b7bbf1c6295
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258085
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ml-dtypes/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Diff: https://github.com/joostlek/python-waqi/compare/refs/tags/v1.1.0...v1.1.1
 
-diff --git a/pkgs/development/python-modules/ml-dtypes/default.nix b/pkgs/development/python-modules/ml-dtypes/default.nix
-index 08c4a02ca90c..9b99c06ce40a 100644
---- a/pkgs/development/python-modules/ml-dtypes/default.nix
-+++ b/pkgs/development/python-modules/ml-dtypes/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , pythonOlder
- , fetchFromGitHub
-+, fetchpatch
- , setuptools
- , pybind11
- , numpy
-@@ -27,6 +28,14 @@ buildPythonPackage rec {
-     fetchSubmodules = true;
-   };
- 
-+  patches = [
-+    # See https://github.com/jax-ml/ml_dtypes/issues/106.
-+    (fetchpatch {
-+      url = "https://github.com/jax-ml/ml_dtypes/commit/c082a2df6bc0686b35c4b4a303fd1990485e181f.patch";
-+      hash = "sha256-aVJy9vT00b98xOrJCdbCHSZBI3uyjafmN88Z2rjBS48=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace "numpy~=1.21.2" "numpy" \
+Changelog: https://github.com/joostlek/python-waqi/releases/tag/v1.1.1
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258085
+base-commit: a8c0e1f47040ddb9a05919815529c497676cf5cb
