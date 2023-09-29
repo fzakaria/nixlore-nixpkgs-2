@@ -1,16 +1,28 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.get-video-properties: remove vulnerable binaries
-Date: Fri, 29 Sep 2023 22:12:25 +0000
-Message-ID: <257947.c1741539311@nixpkgs.nixlore.dev>
-In-Reply-To: <257947@nixpkgs.nixlore.dev>
-References: <257947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gbar: init at unstable-2023-09-21
+Date: Fri, 29 Sep 2023 22:12:31 +0000
+Message-ID: <257557.rc1341829286@nixpkgs.nixlore.dev>
+In-Reply-To: <257557.patch.131661dee419@nixpkgs.nixlore.dev>
+References: <257557@nixpkgs.nixlore.dev> <257557.patch.131661dee419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257947#issuecomment-1741539311
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257557#discussion_r1341829286
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #258109
+> diff --git a/pkgs/by-name/gb/gbar/package.nix b/pkgs/by-name/gb/gbar/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    runHook postConfigure
+> +  '';
+> +
+> +  preBuild = ''
+> +    meson setup build -Dprefix=$out
+> +    cd build
+> +  '';
+> +
+
+```suggestion
+```
