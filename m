@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: create dummy crtstuff on loongarch64
-Date: Fri, 29 Sep 2023 20:54:37 +0000
-Message-ID: <258032.c1741477528@nixpkgs.nixlore.dev>
-In-Reply-To: <258032@nixpkgs.nixlore.dev>
-References: <258032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] utf8cpp: 3.2.4 -> 3.2.5
+Date: Fri, 29 Sep 2023 20:56:36 +0000
+Message-ID: <257993.merged.1696020996@nixpkgs.nixlore.dev>
+In-Reply-To: <257993@nixpkgs.nixlore.dev>
+References: <257993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258032#issuecomment-1741477528
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257993
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsCross.loongarch64-linux.freshBootstrapTools.bootstrapFiles
+Merged into master as 6a7da0cfdcbc4f47387627f3d4f320a526965ed5.
