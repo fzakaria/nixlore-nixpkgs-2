@@ -1,34 +1,27 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "wietsedv" <wietsedv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_20: 20.7.0 -> 20.8.0
-Date: Fri, 29 Sep 2023 10:58:35 +0000
-Message-ID: <258016.patch.d0829e587e66@nixpkgs.nixlore.dev>
-In-Reply-To: <258016@nixpkgs.nixlore.dev>
-References: <258016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audiobookshelf: init module
+Date: Fri, 29 Sep 2023 11:06:36 +0000
+Message-ID: <258012.rc1341234367@nixpkgs.nixlore.dev>
+In-Reply-To: <258012.rc1341169719@nixpkgs.nixlore.dev>
+References: <258012@nixpkgs.nixlore.dev> <258012.rc1341169719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258016/commits/d0829e587e66221a423a3cf261a9d81151c03caa
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258012#discussion_r1341234367
+X-GitHub-Login: wietsedv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nodejs/node/releases/tag/v20.8.0
----
- pkgs/development/web/nodejs/v20.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/audiobookshelf.nix b/nixos/modules/services/web-apps/audiobookshelf.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +        type = types.package;
+> +      };
+> +
+> +      dataDir = mkOption {
+> +        description = "Path to Audiobookshelf config and metadata.";
+> +        default = "/var/lib/audiobookshelf";
+> +        type = types.path;
+> +      };
 
-diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
-index 749358f5e464..a4c83d32a343 100644
---- a/pkgs/development/web/nodejs/v20.nix
-+++ b/pkgs/development/web/nodejs/v20.nix
-@@ -8,8 +8,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "20.7.0";
--  sha256 = "sha256-P8/c0FxGFRdIBZZZZnTfhbNc/OWX3QrjP1QW/E3xK+o=";
-+  version = "20.8.0";
-+  sha256 = "sha256-QSvoR65t9hAQup2jzD5r5bZ6oALjVOkZ9Z7INgNxcEw=";
-   patches = [
-     ./revert-arm64-pointer-auth.patch
-     ./disable-darwin-v8-system-instrumentation-node19.patch
+There is not. I have changed `dataDir` to be a name inside of `/var/lib`. This option is one of those nixpkgs conventions that lack standardization, so I find it difficult to know what to do with it.
