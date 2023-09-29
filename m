@@ -1,647 +1,279 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] treewide: remove cstrahan from meta.maintainers - part 1
-Date: Fri, 29 Sep 2023 03:25:03 +0000
-Message-ID: <257954.patch.f196a3c26165@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] treewide: remove cstrahan from meta.maintainers - part 2
+Date: Fri, 29 Sep 2023 03:25:04 +0000
+Message-ID: <257954.patch.35c8691e1eb8@nixpkgs.nixlore.dev>
 In-Reply-To: <257954@nixpkgs.nixlore.dev>
 References: <257954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257954/commits/f196a3c261650760609d3d2a6312ceaf1aff5cd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257954/commits/35c8691e1eb84b370fce5a540cc284c2c95dc13e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All the packages here are now orphaned.
+19 files modified with this removal
 ---
- pkgs/applications/editors/bviplus/default.nix                   | 2 +-
- pkgs/applications/editors/hexcurse/default.nix                  | 2 +-
- pkgs/applications/editors/ht/default.nix                        | 2 +-
- pkgs/applications/misc/rescuetime/default.nix                   | 2 +-
- pkgs/applications/misc/resp-app/default.nix                     | 2 +-
- pkgs/applications/misc/terminal-notifier/default.nix            | 2 +-
- pkgs/applications/misc/zathura/pdf-mupdf/default.nix            | 2 +-
- pkgs/applications/misc/zathura/pdf-poppler/default.nix          | 2 +-
- pkgs/applications/misc/zathura/ps/default.nix                   | 2 +-
- pkgs/applications/networking/cluster/cni/plugins.nix            | 2 +-
- .../rxvt-unicode-plugins/urxvt-font-size/default.nix            | 2 +-
- .../rxvt-unicode-plugins/urxvt-perl/default.nix                 | 2 +-
- pkgs/applications/version-management/vcprompt/default.nix       | 2 +-
- pkgs/data/icons/vanilla-dmz/default.nix                         | 2 +-
- pkgs/development/libraries/backward-cpp/default.nix             | 2 +-
- pkgs/development/libraries/capnproto/default.nix                | 2 +-
- pkgs/development/libraries/keybinder3/default.nix               | 2 +-
- pkgs/development/libraries/libmx/default.nix                    | 2 +-
- pkgs/development/libraries/libtsm/default.nix                   | 2 +-
- pkgs/development/libraries/libuchardet/default.nix              | 2 +-
- pkgs/development/libraries/libuv/default.nix                    | 2 +-
- pkgs/development/libraries/lightstep-tracer-cpp/default.nix     | 2 +-
- pkgs/development/libraries/linenoise-ng/default.nix             | 2 +-
- pkgs/development/libraries/mailcore2/default.nix                | 2 +-
- pkgs/development/tools/go-bindata/default.nix                   | 2 +-
- pkgs/development/tools/misc/chruby/default.nix                  | 2 +-
- pkgs/misc/cups/drivers/cnijfilter2/default.nix                  | 2 +-
- pkgs/misc/mnemonicode/default.nix                               | 2 +-
- pkgs/os-specific/linux/eventstat/default.nix                    | 2 +-
- pkgs/os-specific/linux/iomelt/default.nix                       | 2 +-
- pkgs/os-specific/linux/mbpfan/default.nix                       | 2 +-
- pkgs/os-specific/linux/pipework/default.nix                     | 2 +-
- pkgs/os-specific/linux/xsensors/default.nix                     | 2 +-
- pkgs/servers/http/spawn-fcgi/default.nix                        | 2 +-
- pkgs/servers/meteor/default.nix                                 | 2 +-
- pkgs/servers/x11/xquartz/default.nix                            | 2 +-
- pkgs/tools/X11/go-sct/default.nix                               | 2 +-
- pkgs/tools/admin/rset/default.nix                               | 2 +-
- pkgs/tools/misc/dbus-map/default.nix                            | 2 +-
- pkgs/tools/misc/logstash/contrib.nix                            | 2 +-
- pkgs/tools/misc/xsel/default.nix                                | 2 +-
- pkgs/tools/networking/biosdevname/default.nix                   | 2 +-
- pkgs/tools/package-management/apt/default.nix                   | 2 +-
- pkgs/tools/security/lastpass-cli/default.nix                    | 2 +-
- pkgs/tools/system/nq/default.nix                                | 2 +-
- pkgs/tools/system/psensor/default.nix                           | 2 +-
- pkgs/tools/system/xe/default.nix                                | 2 +-
- 47 files changed, 47 insertions(+), 47 deletions(-)
+ pkgs/applications/editors/vim/macvim.nix                     | 2 +-
+ pkgs/applications/misc/perkeep/default.nix                   | 2 +-
+ pkgs/applications/networking/browsers/w3m/default.nix        | 2 +-
+ pkgs/applications/networking/mailreaders/neomutt/default.nix | 2 +-
+ pkgs/data/fonts/iosevka/bin.nix                              | 1 -
+ pkgs/data/fonts/iosevka/default.nix                          | 1 -
+ pkgs/development/compilers/rust/rustc.nix                    | 2 +-
+ pkgs/development/libraries/rapidjson/default.nix             | 2 +-
+ pkgs/development/libraries/v8/default.nix                    | 2 +-
+ pkgs/development/python-modules/jupyterhub/default.nix       | 2 +-
+ pkgs/development/python-modules/pycapnp/default.nix          | 2 +-
+ pkgs/development/tools/misc/ycmd/default.nix                 | 2 +-
+ pkgs/development/tools/packer/default.nix                    | 2 +-
+ pkgs/development/tools/watchman/default.nix                  | 2 +-
+ pkgs/servers/nosql/mongodb/mongodb.nix                       | 2 +-
+ pkgs/servers/zookeeper/default.nix                           | 2 +-
+ pkgs/tools/filesystems/zkfuse/default.nix                    | 2 +-
+ pkgs/tools/security/doas/default.nix                         | 2 +-
+ pkgs/tools/security/mkpasswd/default.nix                     | 2 +-
+ 19 files changed, 17 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/applications/editors/bviplus/default.nix b/pkgs/applications/editors/bviplus/default.nix
-index f56fe637f83f..1cffe049c73d 100644
---- a/pkgs/applications/editors/bviplus/default.nix
-+++ b/pkgs/applications/editors/bviplus/default.nix
-@@ -34,6 +34,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://bviplus.sourceforge.net";
-     license = licenses.gpl3;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/applications/editors/hexcurse/default.nix b/pkgs/applications/editors/hexcurse/default.nix
-index 715693770c55..1c2e09695e5e 100644
---- a/pkgs/applications/editors/hexcurse/default.nix
-+++ b/pkgs/applications/editors/hexcurse/default.nix
-@@ -46,6 +46,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/LonnyGomes/hexcurse";
-     license = licenses.gpl2;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/applications/editors/ht/default.nix b/pkgs/applications/editors/ht/default.nix
-index 42b3f1495a31..c8a13738c910 100644
---- a/pkgs/applications/editors/ht/default.nix
-+++ b/pkgs/applications/editors/ht/default.nix
-@@ -24,6 +24,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://hte.sourceforge.net";
-     license = licenses.gpl2;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/applications/misc/rescuetime/default.nix b/pkgs/applications/misc/rescuetime/default.nix
-index ea97f8305fee..22a1964e466d 100644
---- a/pkgs/applications/misc/rescuetime/default.nix
-+++ b/pkgs/applications/misc/rescuetime/default.nix
-@@ -52,7 +52,7 @@ in mkDerivation rec {
-   meta = with lib; {
-     description = "Helps you understand your daily habits so you can focus and be more productive";
-     homepage    = "https://www.rescuetime.com";
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license     = licenses.unfree;
-     platforms   = [ "i686-linux" "x86_64-linux" ];
-diff --git a/pkgs/applications/misc/resp-app/default.nix b/pkgs/applications/misc/resp-app/default.nix
-index e9781d40db7b..b95bc98fdd3a 100644
---- a/pkgs/applications/misc/resp-app/default.nix
-+++ b/pkgs/applications/misc/resp-app/default.nix
-@@ -98,6 +98,6 @@ mkDerivation rec {
-     homepage = "https://resp.app/";
-     license = licenses.gpl3Only;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/applications/misc/terminal-notifier/default.nix b/pkgs/applications/misc/terminal-notifier/default.nix
-index cde53ef41654..19370fae0133 100644
---- a/pkgs/applications/misc/terminal-notifier/default.nix
-+++ b/pkgs/applications/misc/terminal-notifier/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-     homepage = "https://github.com/julienXX/terminal-notifier";
-     license = licenses.mit;
-     platforms  = platforms.darwin;
-diff --git a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
-index 25856f0e58df..002c753caff0 100644
---- a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
-+++ b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
-@@ -49,6 +49,6 @@ stdenv.mkDerivation rec {
-     '';
-     license = licenses.zlib;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/applications/misc/zathura/pdf-poppler/default.nix b/pkgs/applications/misc/zathura/pdf-poppler/default.nix
-index 57f33559c667..e482241bbd6c 100644
---- a/pkgs/applications/misc/zathura/pdf-poppler/default.nix
-+++ b/pkgs/applications/misc/zathura/pdf-poppler/default.nix
-@@ -23,6 +23,6 @@ stdenv.mkDerivation rec {
-     '';
-     license = licenses.zlib;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/applications/misc/zathura/ps/default.nix b/pkgs/applications/misc/zathura/ps/default.nix
-index 151a63af33e8..180001b52aeb 100644
---- a/pkgs/applications/misc/zathura/ps/default.nix
-+++ b/pkgs/applications/misc/zathura/ps/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-       '';
-     license = licenses.zlib;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
- 
-diff --git a/pkgs/applications/networking/cluster/cni/plugins.nix b/pkgs/applications/networking/cluster/cni/plugins.nix
-index ce6aece37803..8421c3157e5e 100644
---- a/pkgs/applications/networking/cluster/cni/plugins.nix
-+++ b/pkgs/applications/networking/cluster/cni/plugins.nix
-@@ -48,6 +48,6 @@ buildGoModule rec {
-     homepage = "https://www.cni.dev/plugins/";
-     license = licenses.asl20;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ cstrahan ] ++ teams.podman.members;
-+    maintainers = with maintainers; [ ] ++ teams.podman.members;
-   };
- }
-diff --git a/pkgs/applications/terminal-emulators/rxvt-unicode-plugins/urxvt-font-size/default.nix b/pkgs/applications/terminal-emulators/rxvt-unicode-plugins/urxvt-font-size/default.nix
-index 7824fa2a814b..ac2a5f09fb0f 100644
---- a/pkgs/applications/terminal-emulators/rxvt-unicode-plugins/urxvt-font-size/default.nix
-+++ b/pkgs/applications/terminal-emulators/rxvt-unicode-plugins/urxvt-font-size/default.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     description = "Change the urxvt font size on the fly";
-     homepage = "https://github.com/majutsushi/urxvt-font-size";
-     license = licenses.mit;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-     platforms = with platforms; unix;
-   };
- }
-diff --git a/pkgs/applications/terminal-emulators/rxvt-unicode-plugins/urxvt-perl/default.nix b/pkgs/applications/terminal-emulators/rxvt-unicode-plugins/urxvt-perl/default.nix
-index 9ecaffb185cc..f30507483fac 100644
---- a/pkgs/applications/terminal-emulators/rxvt-unicode-plugins/urxvt-perl/default.nix
-+++ b/pkgs/applications/terminal-emulators/rxvt-unicode-plugins/urxvt-perl/default.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation {
-     description = "Perl extensions for the rxvt-unicode terminal emulator";
-     homepage = "https://github.com/effigies/urxvt-perl";
-     license = licenses.gpl3;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-     platforms = with platforms; unix;
-   };
- }
-diff --git a/pkgs/applications/version-management/vcprompt/default.nix b/pkgs/applications/version-management/vcprompt/default.nix
-index d98f94477256..d4a4889f4a3f 100644
---- a/pkgs/applications/version-management/vcprompt/default.nix
-+++ b/pkgs/applications/version-management/vcprompt/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-       about the current working directory for various version control systems
-     '';
-     homepage    = "http://hg.gerg.ca/vcprompt";
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-     platforms   = with platforms; linux ++ darwin;
-     license = licenses.gpl2Plus;
-   };
-diff --git a/pkgs/data/icons/vanilla-dmz/default.nix b/pkgs/data/icons/vanilla-dmz/default.nix
-index 22b66b1c65dc..6e391aa19ef0 100644
---- a/pkgs/data/icons/vanilla-dmz/default.nix
-+++ b/pkgs/data/icons/vanilla-dmz/default.nix
-@@ -56,6 +56,6 @@ stdenvNoCC.mkDerivation rec {
-     description = "A style neutral scalable cursor theme";
-     platforms = platforms.all;
-     license = licenses.cc-by-sa-30;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/development/libraries/backward-cpp/default.nix b/pkgs/development/libraries/backward-cpp/default.nix
-index 125e3799f572..15556a4108c6 100644
---- a/pkgs/development/libraries/backward-cpp/default.nix
-+++ b/pkgs/development/libraries/backward-cpp/default.nix
-@@ -25,6 +25,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/bombela/backward-cpp";
-     license = licenses.mit;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/development/libraries/capnproto/default.nix b/pkgs/development/libraries/capnproto/default.nix
-index 809980c0b510..05e80893ebb0 100644
---- a/pkgs/development/libraries/capnproto/default.nix
-+++ b/pkgs/development/libraries/capnproto/default.nix
-@@ -31,6 +31,6 @@ stdenv.mkDerivation rec {
-     '';
-     license     = licenses.mit;
-     platforms   = platforms.all;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/development/libraries/keybinder3/default.nix b/pkgs/development/libraries/keybinder3/default.nix
-index cee48d5e9eff..e7bbd2b131d5 100644
---- a/pkgs/development/libraries/keybinder3/default.nix
-+++ b/pkgs/development/libraries/keybinder3/default.nix
-@@ -39,6 +39,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/kupferlauncher/keybinder/";
-     license = licenses.mit;
-     platforms = platforms.unix;
--    maintainers = [ maintainers.cstrahan ];
-+    maintainers = [ ];
-   };
- }
-diff --git a/pkgs/development/libraries/libmx/default.nix b/pkgs/development/libraries/libmx/default.nix
-index 23cb00618055..52d92840a346 100644
---- a/pkgs/development/libraries/libmx/default.nix
-+++ b/pkgs/development/libraries/libmx/default.nix
-@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
-         feature is the possibility setting style properties from a CSS format
-         file.'';
-     license = licenses.lgpl21;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-     platforms = with platforms; linux;
-   };
- }
-diff --git a/pkgs/development/libraries/libtsm/default.nix b/pkgs/development/libraries/libtsm/default.nix
-index 7c0868509f09..75773296fab2 100644
---- a/pkgs/development/libraries/libtsm/default.nix
-+++ b/pkgs/development/libraries/libtsm/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-     description = "Terminal-emulator State Machine";
-     homepage = "http://www.freedesktop.org/wiki/Software/kmscon/libtsm/";
-     license = licenses.mit;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-     platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/development/libraries/libuchardet/default.nix b/pkgs/development/libraries/libuchardet/default.nix
-index 389aa7c283f2..14bf7f7c09c7 100644
---- a/pkgs/development/libraries/libuchardet/default.nix
-+++ b/pkgs/development/libraries/libuchardet/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     description = "Mozilla's Universal Charset Detector C/C++ API";
-     homepage = "https://www.freedesktop.org/wiki/Software/uchardet/";
-     license = licenses.mpl11;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-     platforms = with platforms; unix;
-   };
- }
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index 113f83c1fc92..7be9bee23a25 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
-@@ -113,7 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "A multi-platform support library with a focus on asynchronous I/O";
-     homepage    = "https://libuv.org/";
-     changelog   = "https://github.com/libuv/libuv/blob/v${finalAttrs.version}/ChangeLog";
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-     platforms   = platforms.all;
-     license     = with licenses; [ mit isc bsd2 bsd3 cc-by-40 ];
-   };
-diff --git a/pkgs/development/libraries/lightstep-tracer-cpp/default.nix b/pkgs/development/libraries/lightstep-tracer-cpp/default.nix
-index 8ef4513a18dd..888e10d6a81d 100644
---- a/pkgs/development/libraries/lightstep-tracer-cpp/default.nix
-+++ b/pkgs/development/libraries/lightstep-tracer-cpp/default.nix
-@@ -31,6 +31,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://lightstep.com/";
-     license = licenses.mit;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/development/libraries/linenoise-ng/default.nix b/pkgs/development/libraries/linenoise-ng/default.nix
-index d19d6748147c..276756822746 100644
---- a/pkgs/development/libraries/linenoise-ng/default.nix
-+++ b/pkgs/development/libraries/linenoise-ng/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     homepage = "https://github.com/arangodb/linenoise-ng";
-     description = "A small, portable GNU readline replacement for Linux, Windows and MacOS which is capable of handling UTF-8 characters";
--    maintainers = with lib.maintainers; [ cstrahan ];
-+    maintainers = with lib.maintainers; [ ];
-     platforms = lib.platforms.all;
-     license = lib.licenses.bsd3;
-   };
-diff --git a/pkgs/development/libraries/mailcore2/default.nix b/pkgs/development/libraries/mailcore2/default.nix
-index 65e35217f80a..77e7669c0e12 100644
---- a/pkgs/development/libraries/mailcore2/default.nix
-+++ b/pkgs/development/libraries/mailcore2/default.nix
-@@ -54,6 +54,6 @@ stdenv.mkDerivation rec {
-     description = "A simple and asynchronous API to work with e-mail protocols IMAP, POP and SMTP";
-     homepage    = "http://libmailcore.com";
-     license     = licenses.bsd3;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/development/tools/go-bindata/default.nix b/pkgs/development/tools/go-bindata/default.nix
-index e08cab6a0f95..5d3e5d714f25 100644
---- a/pkgs/development/tools/go-bindata/default.nix
-+++ b/pkgs/development/tools/go-bindata/default.nix
-@@ -21,7 +21,7 @@ buildGoModule rec {
-     homepage = "https://github.com/kevinburke/go-bindata";
-     changelog = "https://github.com/kevinburke/go-bindata/blob/v${version}/CHANGELOG.md";
-     description = "A small utility which generates Go code from any file, useful for embedding binary data in a Go program";
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-     license = licenses.cc0;
-   };
- }
-diff --git a/pkgs/development/tools/misc/chruby/default.nix b/pkgs/development/tools/misc/chruby/default.nix
-index cbe223513272..31e7134e7e87 100644
---- a/pkgs/development/tools/misc/chruby/default.nix
-+++ b/pkgs/development/tools/misc/chruby/default.nix
-@@ -37,7 +37,7 @@ in stdenv.mkDerivation rec {
-     description = "Changes the current Ruby";
-     homepage = "https://github.com/postmodern/chruby";
-     license = licenses.mit;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-     mainProgram = "chruby-exec";
-     platforms = platforms.unix;
-   };
-diff --git a/pkgs/misc/cups/drivers/cnijfilter2/default.nix b/pkgs/misc/cups/drivers/cnijfilter2/default.nix
-index 8390d5e0ba84..8520ba7aff2e 100644
---- a/pkgs/misc/cups/drivers/cnijfilter2/default.nix
-+++ b/pkgs/misc/cups/drivers/cnijfilter2/default.nix
-@@ -145,6 +145,6 @@ stdenv.mkDerivation {
-     homepage = "https://hk.canon/en/support/0101048401/1";
-     license = licenses.unfree;
-     platforms = [ "i686-linux" "x86_64-linux" ];
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/misc/mnemonicode/default.nix b/pkgs/misc/mnemonicode/default.nix
-index 352dd038fb5a..4ecacaf418a1 100644
---- a/pkgs/misc/mnemonicode/default.nix
-+++ b/pkgs/misc/mnemonicode/default.nix
-@@ -22,6 +22,6 @@ stdenv.mkDerivation {
-     '';
-     license = licenses.mit;
-     platforms = platforms.all;
--    maintainers = [ maintainers.cstrahan ];
-+    maintainers = [ ];
-   };
- }
-diff --git a/pkgs/os-specific/linux/eventstat/default.nix b/pkgs/os-specific/linux/eventstat/default.nix
-index 88ac5add34a7..2c139cd3c865 100644
---- a/pkgs/os-specific/linux/eventstat/default.nix
-+++ b/pkgs/os-specific/linux/eventstat/default.nix
-@@ -23,6 +23,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/ColinIanKing/eventstat";
-     license = licenses.gpl2;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/os-specific/linux/iomelt/default.nix b/pkgs/os-specific/linux/iomelt/default.nix
-index 860a7b446328..0084a397d075 100644
---- a/pkgs/os-specific/linux/iomelt/default.nix
-+++ b/pkgs/os-specific/linux/iomelt/default.nix
-@@ -20,7 +20,7 @@ in stdenv.mkDerivation {
-   meta = with lib; {
-     description = "A simple yet effective way to benchmark disk IO in Linux systems";
-     homepage    = "http://www.iomelt.com";
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-     license = licenses.artistic2;
-     platforms   = platforms.linux;
-   };
-diff --git a/pkgs/os-specific/linux/mbpfan/default.nix b/pkgs/os-specific/linux/mbpfan/default.nix
-index 9a56249de39a..50fc74d7fa0a 100644
---- a/pkgs/os-specific/linux/mbpfan/default.nix
-+++ b/pkgs/os-specific/linux/mbpfan/default.nix
-@@ -19,6 +19,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/dgraziotin/mbpfan";
-     license = licenses.gpl3;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/os-specific/linux/pipework/default.nix b/pkgs/os-specific/linux/pipework/default.nix
-index ea274377ced9..3591303a8d0c 100644
---- a/pkgs/os-specific/linux/pipework/default.nix
-+++ b/pkgs/os-specific/linux/pipework/default.nix
-@@ -22,6 +22,6 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/jpetazzo/pipework";
-     license = licenses.asl20;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/os-specific/linux/xsensors/default.nix b/pkgs/os-specific/linux/xsensors/default.nix
-index 02ce560d8a94..e3639fefffa4 100644
---- a/pkgs/os-specific/linux/xsensors/default.nix
-+++ b/pkgs/os-specific/linux/xsensors/default.nix
-@@ -18,6 +18,6 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     license = licenses.gpl2;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/servers/http/spawn-fcgi/default.nix b/pkgs/servers/http/spawn-fcgi/default.nix
-index 77272694a89d..c57cc816524d 100644
---- a/pkgs/servers/http/spawn-fcgi/default.nix
-+++ b/pkgs/servers/http/spawn-fcgi/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     homepage    = "https://redmine.lighttpd.net/projects/spawn-fcgi";
-     description = "Provides an interface to external programs that support the FastCGI interface";
-     license     = licenses.bsd3;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-     platforms = with platforms; unix;
-   };
- }
-diff --git a/pkgs/servers/meteor/default.nix b/pkgs/servers/meteor/default.nix
-index 04f0ac3ac807..868c420d49ae 100644
---- a/pkgs/servers/meteor/default.nix
-+++ b/pkgs/servers/meteor/default.nix
-@@ -97,6 +97,6 @@ stdenv.mkDerivation {
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = licenses.mit;
-     platforms = builtins.attrNames srcs;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/servers/x11/xquartz/default.nix b/pkgs/servers/x11/xquartz/default.nix
-index cdb2122a612d..93b2869f8d2b 100644
---- a/pkgs/servers/x11/xquartz/default.nix
-+++ b/pkgs/servers/x11/xquartz/default.nix
-@@ -177,7 +177,7 @@ in stdenv.mkDerivation {
- 
-   meta = with lib; {
+diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
+index 8440d1fd6d9c..ce83128e98b1 100644
+--- a/pkgs/applications/editors/vim/macvim.nix
++++ b/pkgs/applications/editors/vim/macvim.nix
+@@ -180,7 +180,7 @@ stdenv.mkDerivation {
+     description = "Vim - the text editor - for macOS";
+     homepage    = "https://github.com/macvim-dev/macvim";
+     license = licenses.vim;
+-    maintainers = with maintainers; [ cstrahan lilyball ];
++    maintainers = with maintainers; [ lilyball ];
      platforms   = platforms.darwin;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-     license     = licenses.mit;
+     hydraPlatforms = []; # hydra can't build this as long as we rely on Xcode and sandboxProfile
+   };
+diff --git a/pkgs/applications/misc/perkeep/default.nix b/pkgs/applications/misc/perkeep/default.nix
+index 7ce8b03c08b5..da67c39ab585 100644
+--- a/pkgs/applications/misc/perkeep/default.nix
++++ b/pkgs/applications/misc/perkeep/default.nix
+@@ -55,6 +55,6 @@ buildGoModule rec {
+     description = "A way of storing, syncing, sharing, modelling and backing up content (née Camlistore)";
+     homepage = "https://perkeep.org";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ cstrahan danderson kalbasit ];
++    maintainers = with maintainers; [ danderson kalbasit ];
    };
  }
-diff --git a/pkgs/tools/X11/go-sct/default.nix b/pkgs/tools/X11/go-sct/default.nix
-index d52cd046da9f..585e28971b49 100644
---- a/pkgs/tools/X11/go-sct/default.nix
-+++ b/pkgs/tools/X11/go-sct/default.nix
-@@ -26,7 +26,7 @@ buildGoModule rec {
-     description = "Color temperature setting library and CLI that operates in a similar way to f.lux and Redshift";
-     homepage = "https://github.com/d4l3k/go-sct";
+diff --git a/pkgs/applications/networking/browsers/w3m/default.nix b/pkgs/applications/networking/browsers/w3m/default.nix
+index e4a064e79059..5d2ea47b34c6 100644
+--- a/pkgs/applications/networking/browsers/w3m/default.nix
++++ b/pkgs/applications/networking/browsers/w3m/default.nix
+@@ -95,7 +95,7 @@ in stdenv.mkDerivation rec {
+     homepage = "https://w3m.sourceforge.net/";
+     changelog = "https://github.com/tats/w3m/blob/v${version}/ChangeLog";
+     description = "A text-mode web browser";
+-    maintainers = with maintainers; [ cstrahan anthonyroussel ];
++    maintainers = with maintainers; [ anthonyroussel ];
+     platforms = platforms.unix;
      license = licenses.mit;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-     mainProgram = "sct";
+     mainProgram = "w3m";
+diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+index d57f0a0b1fac..9ac8c83dc5e7 100644
+--- a/pkgs/applications/networking/mailreaders/neomutt/default.nix
++++ b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+@@ -118,7 +118,7 @@ stdenv.mkDerivation rec {
+     description = "A small but very powerful text-based mail client";
+     homepage    = "http://www.neomutt.org";
+     license     = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ cstrahan erikryb jfrankenau vrthra ma27 raitobezarius ];
++    maintainers = with maintainers; [ erikryb jfrankenau vrthra ma27 raitobezarius ];
+     platforms   = platforms.unix;
    };
  }
-diff --git a/pkgs/tools/admin/rset/default.nix b/pkgs/tools/admin/rset/default.nix
-index f7c00fffb1cc..e164e133f985 100644
---- a/pkgs/tools/admin/rset/default.nix
-+++ b/pkgs/tools/admin/rset/default.nix
-@@ -43,6 +43,6 @@ stdenv.mkDerivation rec {
-     changelog = "https://github.com/eradman/rset/raw/${version}/NEWS";
+diff --git a/pkgs/data/fonts/iosevka/bin.nix b/pkgs/data/fonts/iosevka/bin.nix
+index dc7d132884c4..b8dc77e94098 100644
+--- a/pkgs/data/fonts/iosevka/bin.nix
++++ b/pkgs/data/fonts/iosevka/bin.nix
+@@ -33,7 +33,6 @@ in stdenv.mkDerivation rec {
+   meta = {
+     inherit (iosevka.meta) homepage downloadPage description license platforms;
+     maintainers = with lib.maintainers; [
+-      cstrahan
+       montchr
+     ];
+   };
+diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
+index 83dca9245161..73538779c54d 100644
+--- a/pkgs/data/fonts/iosevka/default.nix
++++ b/pkgs/data/fonts/iosevka/default.nix
+@@ -136,7 +136,6 @@ buildNpmPackage rec {
+     license = licenses.ofl;
+     platforms = platforms.all;
+     maintainers = with maintainers; [
+-      cstrahan
+       jfrankenau
+       ttuegel
+       babariviere
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index 869dd15df0be..0cf5020962cf 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -263,7 +263,7 @@ in stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://www.rust-lang.org/";
+     description = "A safe, concurrent, practical language";
+-    maintainers = with maintainers; [ cstrahan globin havvy ] ++ teams.rust.members;
++    maintainers = with maintainers; [ globin havvy ] ++ teams.rust.members;
+     license = [ licenses.mit licenses.asl20 ];
+     platforms = [
+       # Platforms with host tools from
+diff --git a/pkgs/development/libraries/rapidjson/default.nix b/pkgs/development/libraries/rapidjson/default.nix
+index f73e01b64764..d3233384d3eb 100644
+--- a/pkgs/development/libraries/rapidjson/default.nix
++++ b/pkgs/development/libraries/rapidjson/default.nix
+@@ -51,6 +51,6 @@ stdenv.mkDerivation rec {
+     homepage = "http://rapidjson.org/";
+     license = licenses.mit;
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ cstrahan dotlambda ];
++    maintainers = with maintainers; [ dotlambda ];
+   };
+ }
+diff --git a/pkgs/development/libraries/v8/default.nix b/pkgs/development/libraries/v8/default.nix
+index 73ff84034006..a9891a9d328c 100644
+--- a/pkgs/development/libraries/v8/default.nix
++++ b/pkgs/development/libraries/v8/default.nix
+@@ -174,7 +174,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://v8.dev/";
+     description = "Google's open source JavaScript engine";
+-    maintainers = with maintainers; [ cstrahan proglodyte matthewbauer ];
++    maintainers = with maintainers; [ proglodyte matthewbauer ];
+     platforms = platforms.unix;
+     license = licenses.bsd3;
+   };
+diff --git a/pkgs/development/python-modules/jupyterhub/default.nix b/pkgs/development/python-modules/jupyterhub/default.nix
+index 3f16022e2163..d6bdedc992ae 100644
+--- a/pkgs/development/python-modules/jupyterhub/default.nix
++++ b/pkgs/development/python-modules/jupyterhub/default.nix
+@@ -201,7 +201,7 @@ buildPythonPackage rec {
+     homepage = "https://jupyter.org/";
+     changelog = "https://github.com/jupyterhub/jupyterhub/blob/${version}/docs/source/reference/changelog.md";
+     license = licenses.bsd3;
+-    maintainers = with maintainers; [ ixxie cstrahan ];
++    maintainers = with maintainers; [ ixxie ];
+     # darwin: E   OSError: dlopen(/nix/store/43zml0mlr17r5jsagxr00xxx91hz9lky-openpam-20170430/lib/libpam.so, 6): image not found
+     broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
+   };
+diff --git a/pkgs/development/python-modules/pycapnp/default.nix b/pkgs/development/python-modules/pycapnp/default.nix
+index fc41822cebe3..64385cfd59cd 100644
+--- a/pkgs/development/python-modules/pycapnp/default.nix
++++ b/pkgs/development/python-modules/pycapnp/default.nix
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     homepage = "https://capnproto.github.io/pycapnp/";
+-    maintainers = with maintainers; [ cstrahan lukeadams ];
++    maintainers = with maintainers; [ lukeadams ];
+     license = licenses.bsd2;
+     # No support for capnproto 1.0 yet
+     # https://github.com/capnproto/pycapnp/issues/323
+diff --git a/pkgs/development/tools/misc/ycmd/default.nix b/pkgs/development/tools/misc/ycmd/default.nix
+index e09ecac29b3a..f281a70f8029 100644
+--- a/pkgs/development/tools/misc/ycmd/default.nix
++++ b/pkgs/development/tools/misc/ycmd/default.nix
+@@ -91,7 +91,7 @@ stdenv.mkDerivation {
+     description = "A code-completion and comprehension server";
+     homepage = "https://github.com/ycm-core/ycmd";
+     license = licenses.gpl3;
+-    maintainers = with maintainers; [ rasendubi cstrahan lnl7 siriobalmelli ];
++    maintainers = with maintainers; [ rasendubi lnl7 siriobalmelli ];
+     platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
+index 18dd6370bc78..5d948190ee19 100644
+--- a/pkgs/development/tools/packer/default.nix
++++ b/pkgs/development/tools/packer/default.nix
+@@ -31,7 +31,7 @@ buildGoModule rec {
+     description = "A tool for creating identical machine images for multiple platforms from a single source configuration";
+     homepage    = "https://www.packer.io";
+     license     = licenses.mpl20;
+-    maintainers = with maintainers; [ cstrahan zimbatm ma27 techknowlogick qjoly ];
++    maintainers = with maintainers; [ zimbatm ma27 techknowlogick qjoly ];
+     changelog   = "https://github.com/hashicorp/packer/blob/v${version}/CHANGELOG.md";
+   };
+ }
+diff --git a/pkgs/development/tools/watchman/default.nix b/pkgs/development/tools/watchman/default.nix
+index 6bd12510c13d..973a48a84bc8 100644
+--- a/pkgs/development/tools/watchman/default.nix
++++ b/pkgs/development/tools/watchman/default.nix
+@@ -99,7 +99,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Watches files and takes action when they change";
+     homepage = "https://facebook.github.io/watchman";
+-    maintainers = with maintainers; [ cstrahan kylesferrazza ];
++    maintainers = with maintainers; [ kylesferrazza ];
+     platforms = platforms.unix;
+     license = licenses.mit;
+   };
+diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
+index ff82755d8cd7..5be49f18891f 100644
+--- a/pkgs/servers/nosql/mongodb/mongodb.nix
++++ b/pkgs/servers/nosql/mongodb/mongodb.nix
+@@ -190,7 +190,7 @@ in stdenv.mkDerivation rec {
+     homepage = "http://www.mongodb.org";
+     inherit license;
+ 
+-    maintainers = with maintainers; [ bluescreen303 offline cstrahan ];
++    maintainers = with maintainers; [ bluescreen303 offline ];
+     platforms = subtractLists systems.doubles.i686 systems.doubles.unix;
+     broken = (versionOlder version "6.0" && stdenv.system == "aarch64-darwin");
+   };
+diff --git a/pkgs/servers/zookeeper/default.nix b/pkgs/servers/zookeeper/default.nix
+index d333494ea35d..1df644b9fbe7 100644
+--- a/pkgs/servers/zookeeper/default.nix
++++ b/pkgs/servers/zookeeper/default.nix
+@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://zookeeper.apache.org";
+     description = "Apache Zookeeper";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ nathan-gs cstrahan pradeepchhetri ztzg ];
++    maintainers = with maintainers; [ nathan-gs pradeepchhetri ztzg ];
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/tools/filesystems/zkfuse/default.nix b/pkgs/tools/filesystems/zkfuse/default.nix
+index c58dbff9ac73..320ccde4cc53 100644
+--- a/pkgs/tools/filesystems/zkfuse/default.nix
++++ b/pkgs/tools/filesystems/zkfuse/default.nix
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ cstrahan ztzg ];
++    maintainers = with maintainers; [ ztzg ];
+     license = licenses.asl20;
+   };
+ }
+diff --git a/pkgs/tools/security/doas/default.nix b/pkgs/tools/security/doas/default.nix
+index ad08cd8056be..03268bc98479 100644
+--- a/pkgs/tools/security/doas/default.nix
++++ b/pkgs/tools/security/doas/default.nix
+@@ -53,6 +53,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/Duncaen/OpenDoas";
      license = licenses.isc;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ cole-h cstrahan ];
++    maintainers = with maintainers; [ cole-h ];
    };
  }
-diff --git a/pkgs/tools/misc/dbus-map/default.nix b/pkgs/tools/misc/dbus-map/default.nix
-index 5960ba5c5731..56f89b2f0531 100644
---- a/pkgs/tools/misc/dbus-map/default.nix
-+++ b/pkgs/tools/misc/dbus-map/default.nix
-@@ -22,6 +22,6 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/taviso/dbusmap";
+diff --git a/pkgs/tools/security/mkpasswd/default.nix b/pkgs/tools/security/mkpasswd/default.nix
+index 439fd1543cf8..38c26a93b4e3 100644
+--- a/pkgs/tools/security/mkpasswd/default.nix
++++ b/pkgs/tools/security/mkpasswd/default.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation {
+     homepage = "https://packages.qa.debian.org/w/whois.html";
+     description = "Overfeatured front-end to crypt, from the Debian whois package";
      license = licenses.gpl2;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/tools/misc/logstash/contrib.nix b/pkgs/tools/misc/logstash/contrib.nix
-index d4c88dc32ed4..2d2f6272fddf 100644
---- a/pkgs/tools/misc/logstash/contrib.nix
-+++ b/pkgs/tools/misc/logstash/contrib.nix
-@@ -28,6 +28,6 @@ stdenv.mkDerivation rec {
-     homepage    = "https://github.com/elasticsearch/logstash-contrib";
-     license     = lib.licenses.asl20;
-     platforms   = lib.platforms.unix;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/tools/misc/xsel/default.nix b/pkgs/tools/misc/xsel/default.nix
-index 69061eb15b8b..e886ff331a2a 100644
---- a/pkgs/tools/misc/xsel/default.nix
-+++ b/pkgs/tools/misc/xsel/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation {
-     description = "Command-line program for getting and setting the contents of the X selection";
-     homepage = "http://www.kfish.org/software/xsel";
-     license = licenses.mit;
--    maintainers = [ maintainers.cstrahan ];
-+    maintainers = [ ];
-     platforms = lib.platforms.unix;
-   };
- }
-diff --git a/pkgs/tools/networking/biosdevname/default.nix b/pkgs/tools/networking/biosdevname/default.nix
-index f44574fb0364..0f7702acdcc8 100644
---- a/pkgs/tools/networking/biosdevname/default.nix
-+++ b/pkgs/tools/networking/biosdevname/default.nix
-@@ -23,6 +23,6 @@ stdenv.mkDerivation rec {
-     description = "Udev helper for naming devices per BIOS names";
-     license = licenses.gpl2;
-     platforms = ["x86_64-linux" "i686-linux"];
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/tools/package-management/apt/default.nix b/pkgs/tools/package-management/apt/default.nix
-index 74676827fb95..60bd420f1548 100644
---- a/pkgs/tools/package-management/apt/default.nix
-+++ b/pkgs/tools/package-management/apt/default.nix
-@@ -82,6 +82,6 @@ stdenv.mkDerivation rec {
-     changelog = "https://salsa.debian.org/apt-team/apt/-/raw/${version}/debian/changelog";
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/tools/security/lastpass-cli/default.nix b/pkgs/tools/security/lastpass-cli/default.nix
-index 45333391de04..c20157cb4194 100644
---- a/pkgs/tools/security/lastpass-cli/default.nix
-+++ b/pkgs/tools/security/lastpass-cli/default.nix
-@@ -57,6 +57,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/lastpass/lastpass-cli";
-     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ cstrahan fpletz ];
++    maintainers = with maintainers; [ fpletz ];
      platforms = platforms.unix;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/tools/system/nq/default.nix b/pkgs/tools/system/nq/default.nix
-index 133ce941faa5..46db1c612ff3 100644
---- a/pkgs/tools/system/nq/default.nix
-+++ b/pkgs/tools/system/nq/default.nix
-@@ -20,6 +20,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/chneukirchen/nq";
-     license = licenses.publicDomain;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/tools/system/psensor/default.nix b/pkgs/tools/system/psensor/default.nix
-index 6e3ccc45a034..33749f30be0c 100644
---- a/pkgs/tools/system/psensor/default.nix
-+++ b/pkgs/tools/system/psensor/default.nix
-@@ -28,6 +28,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://wpitchoune.net/psensor/";
-     license = licenses.mit;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/tools/system/xe/default.nix b/pkgs/tools/system/xe/default.nix
-index f31cdaab4c5a..133c7d873619 100644
---- a/pkgs/tools/system/xe/default.nix
-+++ b/pkgs/tools/system/xe/default.nix
-@@ -18,6 +18,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/chneukirchen/xe";
-     license = licenses.publicDomain;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ ];
    };
  }
