@@ -1,47 +1,41 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] wasmtime: 10.0.1 -> 10.0.2
-Date: Fri, 29 Sep 2023 07:28:27 +0000
-Message-ID: <257991.patch.321b7a8efe83@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] tests.nixpkgs-check-by-name: Fix non-reproducible test failures
+Date: Fri, 29 Sep 2023 07:28:28 +0000
+Message-ID: <257991.patch.d37146b8c60f@nixpkgs.nixlore.dev>
 In-Reply-To: <257991@nixpkgs.nixlore.dev>
 References: <257991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/321b7a8efe83bc0a02710698686be10d258526b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/d37146b8c60fb791fe6be233a3e453eeada772af
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-41880.
+This was an oversight in https://github.com/NixOS/nixpkgs/pull/254435
 
-Changelog:
-https://github.com/bytecodealliance/wasmtime/blob/v10.0.2/RELEASES.md
+(cherry picked from commit 1fe58cb05088030f4350662f5f04fe4bf3940656)
 ---
- pkgs/development/interpreters/wasmtime/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/test/nixpkgs-check-by-name/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
-index 253325975ec7..527e7dc8119f 100644
---- a/pkgs/development/interpreters/wasmtime/default.nix
-+++ b/pkgs/development/interpreters/wasmtime/default.nix
-@@ -2,17 +2,17 @@
+diff --git a/pkgs/test/nixpkgs-check-by-name/default.nix b/pkgs/test/nixpkgs-check-by-name/default.nix
+index cb8a672bc990..f69a134f568f 100644
+--- a/pkgs/test/nixpkgs-check-by-name/default.nix
++++ b/pkgs/test/nixpkgs-check-by-name/default.nix
+@@ -26,10 +26,13 @@ let
+         export NIX_STATE_DIR=$TEST_ROOT/var/nix
+         export NIX_STORE_DIR=$TEST_ROOT/store
  
- rustPlatform.buildRustPackage rec {
-   pname = "wasmtime";
--  version = "10.0.1";
-+  version = "10.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-UqjJVAmqITh7ixo71jfdQNZ5OLjmmmrk4b0saU2kyYo=";
-+    hash = "sha256-c9evMSNaY5vZ9NvuHuHoyi4o0nRtZ8G44XonAzYrBCk=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-fEDvxstvBP/e2G8KbTVQKdxafQXxz4mnqCAso16HYaY=";
-+  cargoHash = "sha256-fms77FmD+hmNF/Ta3CbPNXd+bTrTaVrDlsHEPNiPc1U=";
- 
-   cargoBuildFlags = [ "--package" "wasmtime-cli" "--package" "wasmtime-c-api" ];
- 
+-        # cargo tests run in parallel by default, which would then run into
+-        # https://github.com/NixOS/nix/issues/2706 unless the store is initialised first
++        # Ensure that even if tests run in parallel, we don't get an error
++        # We'd run into https://github.com/NixOS/nix/issues/2706 unless the store is initialised first
+         nix-store --init
+       '';
++      # The tests use the shared environment variables,
++      # so we cannot run them in parallel
++      dontUseCargoParallelTests = true;
+       postCheck = ''
+         cargo fmt --check
+         cargo clippy -- -D warnings
