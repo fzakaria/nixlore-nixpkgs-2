@@ -1,41 +1,64 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.py-nextbusnext: 0.1.5 -> 1.0.0
-Date: Fri, 29 Sep 2023 07:44:34 +0000
-Message-ID: <257992.patch.55a79dcfee38@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.py-nextbusnext: disable on unsupported Python releases
+Date: Fri, 29 Sep 2023 07:44:35 +0000
+Message-ID: <257992.patch.cc1bc258ceab@nixpkgs.nixlore.dev>
 In-Reply-To: <257992@nixpkgs.nixlore.dev>
 References: <257992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257992/commits/55a79dcfee38687c4f66f5575618873b90fad9a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257992/commits/cc1bc258ceab4fc39c8ae411e630424f0d29b0cf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ViViDboarder/py_nextbus/compare/v0.1.5...v1.0.0
 ---
- pkgs/development/python-modules/py-nextbusnext/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/py-nextbusnext/default.nix    | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/py-nextbusnext/default.nix b/pkgs/development/python-modules/py-nextbusnext/default.nix
-index 67e934dad1d1..6cdb785aa7f9 100644
+index 6cdb785aa7f9..2d01e0cf8ffa 100644
 --- a/pkgs/development/python-modules/py-nextbusnext/default.nix
 +++ b/pkgs/development/python-modules/py-nextbusnext/default.nix
-@@ -6,7 +6,7 @@
+@@ -2,18 +2,20 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pytestCheckHook
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "py-nextbusnext";
--  version = "0.1.5";
-+  version = "1.0.0";
- 
+   version = "1.0.0";
+-
    format = "setuptools";
  
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
++  disabled = pythonOlder "3.8";
++
+   src = fetchFromGitHub {
      owner = "ViViDboarder";
      repo = "py_nextbus";
-     rev = "v${version}";
--    hash = "sha256-uUHA8v5iTISmPaTgk0RvcLLRM34f3JXUjZClKGXdMoI=";
-+    hash = "sha256-044VDg7bQNNnRGiPZW9gwo3Bzq0LPYKTrd3EgmBOcGA=";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-044VDg7bQNNnRGiPZW9gwo3Bzq0LPYKTrd3EgmBOcGA=";
    };
  
-   nativeCheckInputs = [
+@@ -21,12 +23,14 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "py_nextbus" ];
++  pythonImportsCheck = [
++    "py_nextbus"
++  ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Minimalistic Python client for the NextBus public API";
+     homepage = "https://github.com/ViViDboarder/py_nextbus";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ dotlambda ];
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
+   };
+ }
