@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "halfdrie" <halfdrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update spyder dependencies declaration in postPatch in spyder's default .nix
-Date: Fri, 29 Sep 2023 13:22:57 +0000
-Message-ID: <257970.c1740891472@nixpkgs.nixlore.dev>
-In-Reply-To: <257970@nixpkgs.nixlore.dev>
-References: <257970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stash: init package and module at 0.22.1
+Date: Fri, 29 Sep 2023 13:23:27 +0000
+Message-ID: <258030.c1740892124@nixpkgs.nixlore.dev>
+In-Reply-To: <258030@nixpkgs.nixlore.dev>
+References: <258030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257970#issuecomment-1740891472
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258030#issuecomment-1740892124
+X-GitHub-Login: halfdrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. The web interface of GitHub is utterly useless. The only thing you will effectively use is the submit button.
-   1. Clone the repo, [pick your editor](https://www.nano-editor.org/) and a nice [terminal emulator](https://gnome-terminator.org/), the oldschool way.
-1. have  you tried `pythonRelaxDepsHook`?
+Something seems to go wrong with output evaluation of the frontend, but I do not understand what. The frontend should not be part of the final output anyway because it will be bundled inside of the backend...
