@@ -1,15 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audiobookshelf: init module
-Date: Fri, 29 Sep 2023 11:24:23 +0000
-Message-ID: <258012.r1650587050@nixpkgs.nixlore.dev>
-In-Reply-To: <258012@nixpkgs.nixlore.dev>
-References: <258012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.36.0 -> 1.37.1
+Date: Fri, 29 Sep 2023 11:24:26 +0000
+Message-ID: <257617.merged.1695986666@nixpkgs.nixlore.dev>
+In-Reply-To: <257617@nixpkgs.nixlore.dev>
+References: <257617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258012#pullrequestreview-1650587050
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257617
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as dc1b36497513a2a38db61a9cc8a74f0fcab6e863.
