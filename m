@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "dotemup" <dotemup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sqlparse: fix eval w/o aliases
-Date: Fri, 29 Sep 2023 02:24:09 +0000
-Message-ID: <257940.merged.1695954249@nixpkgs.nixlore.dev>
-In-Reply-To: <257940@nixpkgs.nixlore.dev>
-References: <257940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pat: support libax25
+Date: Fri, 29 Sep 2023 02:24:46 +0000
+Message-ID: <257921.r1649958685@nixpkgs.nixlore.dev>
+In-Reply-To: <257921@nixpkgs.nixlore.dev>
+References: <257921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257940
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257921#pullrequestreview-1649958685
+X-GitHub-Login: dotemup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cac13fd7eefe39216e9f3b82d41e7dce307ab522.
+Approved.
+
+Reviewed-by: dotemup <dotemup@users.noreply.github.com>
