@@ -1,63 +1,64 @@
 From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] fs-uae-launcher: 3.0.5 -> 3.1.68
-Date: Fri, 29 Sep 2023 07:28:24 +0000
-Message-ID: <257991.patch.72e6219336be@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] vice: 3.6.1 -> 3.7.1
+Date: Fri, 29 Sep 2023 07:28:25 +0000
+Message-ID: <257991.patch.1b6b78655511@nixpkgs.nixlore.dev>
 In-Reply-To: <257991@nixpkgs.nixlore.dev>
 References: <257991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/72e6219336be2c210d305712587beebcc3124f7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/1b6b786555113ebaed2f33eb0ee1270da9a2df83
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change was backported from this commit: e7ec942dea0ee69c24e46a8b70bc4c3993eef634
+(cherry picked from commit 4810dbf54611c91fe389a12184a388e0741b5fde)
 ---
- .../emulators/fs-uae/launcher.nix             | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ pkgs/applications/emulators/vice/default.nix | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/emulators/fs-uae/launcher.nix b/pkgs/applications/emulators/fs-uae/launcher.nix
-index e3f390034038..045a7e09130e 100644
---- a/pkgs/applications/emulators/fs-uae/launcher.nix
-+++ b/pkgs/applications/emulators/fs-uae/launcher.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/applications/emulators/vice/default.nix b/pkgs/applications/emulators/vice/default.nix
+index 45fb03f1ac42..f16ee43352f1 100644
+--- a/pkgs/applications/emulators/vice/default.nix
++++ b/pkgs/applications/emulators/vice/default.nix
+@@ -34,15 +34,6 @@ let
+       categories = [ "System" ];
+     })
  
+-    (makeDesktopItem {
+-      name = "x64";
+-      exec = "x64";
+-      comment = "VICE: C64 Emulator";
+-      desktopName = "VICE: C64 Emulator";
+-      genericName = "Commodore 64 emulator";
+-      categories = [ "System" ];
+-    })
+-
+     (makeDesktopItem {
+       name = "x64dtv";
+       exec = "x64dtv";
+@@ -55,8 +46,8 @@ let
+     (makeDesktopItem {
+       name = "x64sc";
+       exec = "x64sc";
+-      comment = "VICE: C64 SC Emulator";
+-      desktopName = "VICE: C64 SC Emulator";
++      comment = "VICE: C64 Emulator";
++      desktopName = "VICE: C64 Emulator";
+       genericName = "Commodore 64 SC emulator";
+       categories = [ "System" ];
+     })
+@@ -127,11 +118,11 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "fs-uae-launcher";
--  version = "3.0.5";
-+  version = "3.1.68";
+   pname = "vice";
+-  version = "3.6.1";
++  version = "3.7.1";
  
    src = fetchurl {
--    url = "https://fs-uae.net/stable/${version}/${pname}-${version}.tar.gz";
--    sha256 = "1dknra4ngz7bpppwqghmza1q68pn1yaw54p9ba0f42zwp427ly97";
-+    url = "https://fs-uae.net/files/FS-UAE-Launcher/Stable/${version}/fs-uae-launcher-${version}.tar.xz";
-+    hash = "sha256-42EERC2yeODx0HPbwr4vmpN80z6WSWi3WzJMOT+OwDA=";
+     url = "mirror://sourceforge/vice-emu/vice-${version}.tar.gz";
+-    sha256 = "sha256-IN+EyFGq8vUABRCSf20xsy8mmRbTUUZcNm3Ar8ncFQw=";
++    sha256 = "sha256-fjgR5gJNsGmL+8MhuzJFckRriFPQG0Bz8JhllXsMq5g=";
    };
  
    nativeBuildInputs = [
-@@ -33,15 +33,19 @@ stdenv.mkDerivation rec {
-   dontWrapQtApps = true;
- 
-   preFixup = ''
--      wrapQtApp "$out/bin/fs-uae-launcher" --set PYTHONPATH "$PYTHONPATH" \
--        --prefix PATH : ${lib.makeBinPath [ fsuae ]}
-+    wrapQtApp "$out/bin/fs-uae-launcher" \
-+      --set PYTHONPATH "$PYTHONPATH"
-+
-+    # fs-uae-launcher search side by side for fs-uae
-+    # see $src/fsgs/plugins/pluginexecutablefinder.py#find_executable
-+    ln -s ${fsuae}/bin/fs-uae $out/bin
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://fs-uae.net";
-     description = "Graphical front-end for the FS-UAE emulator";
--    license = licenses.gpl2Plus;
--    maintainers = with  maintainers; [ sander AndersonTorres ];
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ sander AndersonTorres ];
-     platforms = [ "i686-linux" "x86_64-linux" ];
-   };
- }
