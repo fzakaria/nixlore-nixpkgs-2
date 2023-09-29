@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Amanse" <Amanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] game-rs: init at 0.1.3
-Date: Fri, 29 Sep 2023 12:14:15 +0000
-Message-ID: <218590.rc1341293633@nixpkgs.nixlore.dev>
+Date: Fri, 29 Sep 2023 12:15:41 +0000
+Message-ID: <218590.rc1341294846@nixpkgs.nixlore.dev>
 In-Reply-To: <218590.rc1340721487@nixpkgs.nixlore.dev>
 References: <218590@nixpkgs.nixlore.dev> <218590.rc1340721487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218590#discussion_r1341293633
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218590#discussion_r1341294846
+X-GitHub-Login: Amanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  game-rs = callPackage ../misc/game-rs { };
 
-I'll do the rebase for you.
+thankyou so much😭 sorry for the inconvenience
