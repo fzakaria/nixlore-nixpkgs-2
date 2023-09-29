@@ -1,17 +1,22 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-semver: init at 0.1.1
-Date: Fri, 29 Sep 2023 07:34:49 +0000
-Message-ID: <257984.c1740439852@nixpkgs.nixlore.dev>
-In-Reply-To: <257984@nixpkgs.nixlore.dev>
-References: <257984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quorum: 2.5.0 -> 23.4.0
+Date: Fri, 29 Sep 2023 07:35:07 +0000
+Message-ID: <257967.rc1341018085@nixpkgs.nixlore.dev>
+In-Reply-To: <257967.patch.ebfac7d56693@nixpkgs.nixlore.dev>
+References: <257967@nixpkgs.nixlore.dev> <257967.patch.ebfac7d56693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257984#issuecomment-1740439852
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257967#discussion_r1341018085
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (I apologize for having too many mentions, I should've made this into a single PR if I did know I would be making this much progress in a day to make it easier to review 😅)
+> diff --git a/pkgs/applications/blockchains/quorum/default.nix b/pkgs/applications/blockchains/quorum/default.nix
+> @@ -1,39 +1,33 @@
+> -{ lib, fetchFromGitHub, buildGoPackage, git, which, removeReferencesTo, go }:
+> +{ lib, fetchFromGitHub, buildGoModule, git, which }:
 
-nw! Cool to see this much progress! did you see I wrote to you on matrix btw, I had some questions about guile on nix, I thought you'd be the best to ask.
+```suggestion
+{ lib, fetchFromGitHub, buildGoModule }:
+```
