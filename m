@@ -1,47 +1,50 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tor-browser: 12.5.5 -> 12.5.6
-Date: Fri, 29 Sep 2023 23:41:02 +0000
-Message-ID: <258116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor-browser: 12.5.5 -> 12.5.6
+Date: Fri, 29 Sep 2023 23:41:03 +0000
+Message-ID: <258116.patch.b6a2c2b93716@nixpkgs.nixlore.dev>
+In-Reply-To: <258116@nixpkgs.nixlore.dev>
+References: <258116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258116/commits/b6a2c2b937162f37da7314af68054111b2454e27
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://blog.torproject.org/new-release-tor-browser-1256/
-
-Security update:
-
-> * [Bug tor-browser#42135](https://gitlab.torproject.org/tpo/applications/tor-browser/-/issues/42135): Backport security fixes from Firefox 115.3.1 to 102.15.1
-> * [Bug tor-browser-build#40957](https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/issues/40957): Update subkey expiration date for Tor Browser gpg key
-
-Fixes the VP8 encoder bug. #258048.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258116
-base-commit: ed66c817ab4ec6f086d2ea7cb5770f380a84a5a3
+ .../networking/browsers/tor-browser/default.nix             | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/tor-browser/default.nix b/pkgs/applications/networking/browsers/tor-browser/default.nix
+index ce9a7c499813..7de6e40de233 100644
+--- a/pkgs/applications/networking/browsers/tor-browser/default.nix
++++ b/pkgs/applications/networking/browsers/tor-browser/default.nix
+@@ -92,7 +92,7 @@ lib.warnIf (useHardenedMalloc != null)
+   fteLibPath = lib.makeLibraryPath [ stdenv.cc.cc gmp ];
+ 
+   # Upstream source
+-  version = "12.5.5";
++  version = "12.5.6";
+ 
+   lang = "ALL";
+ 
+@@ -104,7 +104,7 @@ lib.warnIf (useHardenedMalloc != null)
+         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
+         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
+       ];
+-      hash = "sha256-FS1ywm/UJDZiSYPf0WHikoX/o6WGIP+lQQGFeD0g2dc=";
++      hash = "sha256-lZlGhyGDT9Vxox3ghfFSIZd3sazNyL23k0UtipaIGR8=";
+     };
+ 
+     i686-linux = fetchurl {
+@@ -114,7 +114,7 @@ lib.warnIf (useHardenedMalloc != null)
+         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
+         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
+       ];
+-      hash = "sha256-6ozGIQPC8QnZxS1oJ0ZEdZDMY2JkwRHs+7ZHUkqrL6U=";
++      hash = "sha256-3Z3S6P3wkZeC/lhgO7XDdDDQ6cpyOX+e3SBuh47aMl8=";
+     };
+   };
+ 
