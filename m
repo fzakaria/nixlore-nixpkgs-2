@@ -1,16 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvpx: Fix heap buffer overflow in vp8 encoder
-Date: Fri, 29 Sep 2023 04:38:23 +0000
-Message-ID: <257941.c1740305608@nixpkgs.nixlore.dev>
-In-Reply-To: <257941@nixpkgs.nixlore.dev>
-References: <257941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.05] firefox: 118.0.1, 115.3.1esr
+Date: Fri, 29 Sep 2023 04:38:40 +0000
+Message-ID: <257961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257941#issuecomment-1740305608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257961
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #257960
+Bot-based backport to `release-23.05`, triggered by a label in #257939.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257961
+base-commit: 088b5bdac0b1aeced642f97ec988cc1cd065a333
