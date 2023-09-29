@@ -1,27 +1,27 @@
 From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Enable cross-compilation between both Darwin platforms
-Date: Fri, 29 Sep 2023 13:27:23 +0000
-Message-ID: <256590.rc1341364066@nixpkgs.nixlore.dev>
-In-Reply-To: <256590.rc1340367730@nixpkgs.nixlore.dev>
-References: <256590@nixpkgs.nixlore.dev> <256590.rc1340367730@nixpkgs.nixlore.dev>
+Date: Fri, 29 Sep 2023 13:28:03 +0000
+Message-ID: <256590.rc1341365233@nixpkgs.nixlore.dev>
+In-Reply-To: <256590.rc1340379371@nixpkgs.nixlore.dev>
+References: <256590@nixpkgs.nixlore.dev> <256590.rc1340379371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590#discussion_r1341364066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590#discussion_r1341365233
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/compilers/llvm/11/default.nix b/pkgs/development/compilers/llvm/11/default.nix
-> @@ -248,9 +249,12 @@ let
+> @@ -271,23 +275,29 @@ let
 > [...]
+>      libcxx = callPackage ./libcxx {
 >        inherit llvm_meta;
-> -      stdenv = if (stdenv.hostPlatform.useLLVM or false) || (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) || (stdenv.hostPlatform.isRiscV && stdenv.hostPlatform.is32bit)
-> -               then overrideCC stdenv buildLlvmTools.clangNoCompilerRtWithLibc
+> -      stdenv = if (stdenv.hostPlatform.useLLVM or false) || (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)
+> -               then overrideCC stdenv buildLlvmTools.clangNoLibcxx
 > -               else stdenv;
-> +      # Build compiler-rt without CF to prevent an infinite recursion when cross-compiling to Darwin.
 > +      stdenv = if stdenv.hostPlatform.isDarwin && (stdenv.buildPlatform != stdenv.hostPlatform)
-> +        then overrideCC darwin.stdenvNoCF buildLlvmTools.clangNoCompilerRtWithLibc
-> +        else if stdenv.hostPlatform.useLLVM or false || stdenv.isDarwin || (stdenv.hostPlatform.isRiscV && stdenv.hostPlatform.is32bit)
+> +        then overrideCC darwin.stdenvNoCF buildLlvmTools.clangNoLibcxx
+> +        else if stdenv.hostPlatform.useLLVM or false || stdenv.isDarwin
 
-So it is intentional for native aarch64-darwin to not match the overrideCC case then. Good.
+Minor issue anyway, fine.
