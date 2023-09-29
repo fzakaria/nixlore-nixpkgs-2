@@ -1,19 +1,31 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 0.91.0 -> 0.92.0
-Date: Thu, 28 Sep 2023 23:49:25 +0000
-Message-ID: <257930.c1740133144@nixpkgs.nixlore.dev>
-In-Reply-To: <257930@nixpkgs.nixlore.dev>
-References: <257930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix broken genJqSecretsReplacementSnippet for jq 1.7
+Date: Fri, 29 Sep 2023 00:03:39 +0000
+Message-ID: <257932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257930#issuecomment-1740133144
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257932
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 257930` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+jq 1.7 updated it's behaviour and now throws an error if the first argument is an empty string. It now needs "." to pass the input through.
 
-  1 package built:
+## Description of changes
 
-- syft
+The jq update to 1.7 broke this utility function because passing an empty argument in the case
+of no defined secrets does not work anymore.
+jq 1.6, when given the "" command, just returns its input.
+jq 1.7, when given the "" command, returns an error suggesting using ".".
+
+I tested this with my local gitlab installation, which was broken because i had the default gitlab-workhorse configuration.
+
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257932
+base-commit: 664313df028dac65963a3271c1655f6f5023f31b
