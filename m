@@ -1,12 +1,12 @@
 From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/lib/test-driver: use QMP API to watch for VM state
-Date: Fri, 29 Sep 2023 19:54:32 +0000
-Message-ID: <257535.rc1341745079@nixpkgs.nixlore.dev>
+Date: Fri, 29 Sep 2023 19:58:08 +0000
+Message-ID: <257535.rc1341747470@nixpkgs.nixlore.dev>
 In-Reply-To: <257535.patch.f94876a65cb5@nixpkgs.nixlore.dev>
 References: <257535@nixpkgs.nixlore.dev> <257535.patch.f94876a65cb5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257535#discussion_r1341745079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257535#discussion_r1341747470
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,20 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,65 @@
 > [...]
 > +
-> +    def _readmsg(self) -> Dict[str, Any]:
-> +        line = self.reader.readline()
-> +        return json.loads(line)
+> +    def events(self) -> Iterator[Dict[str, Any]]:
+> +        while not self.pending_events.empty():
+> +            yield self.pending_events.get()
 > +
-> +    def _raise_unexpected_msg(self, msg: Dict[str, Any]) -> None:
-> +        m = json.dumps(msg, sort_keys=True, indent=4)
-> +        raise RuntimeError(f"Got unexpected qmp response: {m}")
+> +        res = self._readmsg()
+> +
+> +        if "event" not in res:
 
-I don't like that this class serializes useful information into a string and then throws it as a generic runtime error.
+it seems unfortunate that we have two different codepaths that use the _readmsg function.
 
-Can this PR please create a completely new throwable error class that:
-
-- inherits from runtime error
-- provides a nice [`__str__`](https://docs.python.org/3/reference/datamodel.html#object.__str__) method for everyone who just wants to print it
-- but also provides access to the actual object as an object
-
-This way users can decide themselves if they want to just print stuff or actually look into the error programmatically, instead of this chance be taken away due to premature serialization.
+Can this please be refactored in a way that there is a function that for example shakes the tree for new outputs, that is the only one which implements knowledge about what kind of keys can be expected in the QMP message outputs, and then have that be called from all the others?
