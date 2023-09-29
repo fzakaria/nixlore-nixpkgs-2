@@ -1,19 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CVE-2023-5217 (libvpx heap buffer overflow) tracking
-Date: Fri, 29 Sep 2023 18:20:39 +0000
-Message-ID: <258048.c1741312790@nixpkgs.nixlore.dev>
-In-Reply-To: <258048@nixpkgs.nixlore.dev>
-References: <258048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shelldap: 1.4.0 -> 1.5.1
+Date: Fri, 29 Sep 2023 18:26:03 +0000
+Message-ID: <257777.r1651295900@nixpkgs.nixlore.dev>
+In-Reply-To: <257777@nixpkgs.nixlore.dev>
+References: <257777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258048#issuecomment-1741312790
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257777#pullrequestreview-1651295900
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @WolfangAukang: indigenous-desktop, binary provenance, package seems obsolete
-> 
-> Not obsolete, they changed the repo name. I can build it from source, but the problem is that it does not work with an Electron version superior to 19.
+Approved.
 
-Then it should be marked `knownVulnerable`, because they use an end-of-life and vulnerable electron version. Please make that happen if you are opposed to removing it.
+Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
