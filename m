@@ -1,19 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/test-driver: use QMP API to watch for VM state
-Date: Fri, 29 Sep 2023 19:33:00 +0000
-Message-ID: <257535.c1741388878@nixpkgs.nixlore.dev>
-In-Reply-To: <257535@nixpkgs.nixlore.dev>
-References: <257535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ast-grep: 11.1 -> 12.2
+Date: Fri, 29 Sep 2023 19:48:55 +0000
+Message-ID: <257385.c1741404313@nixpkgs.nixlore.dev>
+In-Reply-To: <257385@nixpkgs.nixlore.dev>
+References: <257385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257535#issuecomment-1741388878
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257385#issuecomment-1741404313
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tfc I would like to get this merged as-is as any downstream consumer can start building things on the top of that.
-
-Once we understand more how we want to drive this, we can incrementally improve the new APIs.
-
-I also want to discuss the new APIs with @nikstur and @ElvishJerricco.
+That one seems to be unique to the nix build. I can't reproduce it in the source repo and per my reading of the code, it *should* panic.
