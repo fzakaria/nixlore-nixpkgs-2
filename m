@@ -1,37 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] firefox-unwrapped: 118.0 -> 118.0.1
-Date: Fri, 29 Sep 2023 01:58:09 +0000
-Message-ID: <257939.patch.61b404d2638b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] firefox-esr-115-unwrapped: 115.3.0esr -> 115.3.1esr
+Date: Fri, 29 Sep 2023 01:58:10 +0000
+Message-ID: <257939.patch.b916623e55dd@nixpkgs.nixlore.dev>
 In-Reply-To: <257939@nixpkgs.nixlore.dev>
 References: <257939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257939/commits/61b404d2638b06cf0649151ab119f0075710780b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257939/commits/b916623e55dd0547b2f1b783b5d74af6bc08988a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/118.0.1/releasenotes/
+https://www.mozilla.org/en-US/firefox/115.3.1/releasenotes/
 https://www.mozilla.org/en-US/security/advisories/mfsa2023-44/
 ---
  pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 58c65385b7e5..9284405b42eb 100644
+index 9284405b42eb..d821ed61c661 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -3,10 +3,10 @@
- {
-   firefox = buildMozillaMach rec {
-     pname = "firefox";
--    version = "118.0";
-+    version = "118.0.1";
+@@ -90,11 +90,11 @@
+ 
+   firefox-esr-115 = buildMozillaMach rec {
+     pname = "firefox-esr-115";
+-    version = "115.3.0esr";
++    version = "115.3.1esr";
+     applicationName = "Mozilla Firefox ESR";
      src = fetchurl {
        url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "7c34c43930bda84d17a241fe7e0f8e6ca262410423ae7e7cc8444224aea2d25a52acc9079064ba57f3350e3573eb23aeaf7a2d98136d17e6fa89a61aaf57155d";
-+      sha512 = "b1efa1afea70434dc2a18d335bb8b526883cde200f1503b8c5fd2e7db8285e6a999cfa3aac354ea1c15a91d13a46d68db37023235314240b59eb8f55e01554ad";
+-      sha512 = "4a85095620a61dc516cfce6f288ba491a99c72a78c6dfae264c1292f9eba902e3df7101b97a6f8531114ccce421c92586e143872798aafd7aabbe98a257692ee";
++      sha512 = "65cb6fc46bba03eed742bd67f8e36b63b19f2ad7b85d2f503595704a4e88f554758a1e66ba548c8efe97a76322fb2514db72e6ff4bb2992d1aaa86edc3af85f1";
      };
  
      meta = {
