@@ -1,15 +1,17 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ossia-score: init at 3.1.11
-Date: Mon, 04 Sep 2023 02:52:28 +0000
-Message-ID: <174802.c1704539012@nixpkgs.nixlore.dev>
-In-Reply-To: <174802@nixpkgs.nixlore.dev>
-References: <174802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mps: build with gcc10
+Date: Fri, 29 Sep 2023 17:48:55 +0000
+Message-ID: <175009.c1741278244@nixpkgs.nixlore.dev>
+In-Reply-To: <175009@nixpkgs.nixlore.dev>
+References: <175009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174802#issuecomment-1704539012
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175009#issuecomment-1741278244
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-soft bump
+I think we can close this PR:
+* it seems it was already (accidentally) switch to gcc10 by #175177
+* upstream has since released a new version that doesn't appear to have the problem anymore #258072
