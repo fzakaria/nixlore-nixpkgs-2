@@ -1,17 +1,16 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Improve the documentation of `lib.extends` and how it relates to overlays
-Date: Thu, 28 Sep 2023 15:46:34 +0000
-Message-ID: <248220.r1649188315@nixpkgs.nixlore.dev>
-In-Reply-To: <248220@nixpkgs.nixlore.dev>
-References: <248220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/picom: add `package` option
+Date: Fri, 29 Sep 2023 05:01:35 +0000
+Message-ID: <248390.c1740317566@nixpkgs.nixlore.dev>
+In-Reply-To: <248390@nixpkgs.nixlore.dev>
+References: <248390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248220#pullrequestreview-1649188315
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248390#issuecomment-1740317566
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+Successfully created backport PR for `release-23.05`:
+- #257963
