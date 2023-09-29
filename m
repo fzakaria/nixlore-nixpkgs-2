@@ -1,13 +1,13 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] audiobookshelf: init module
-Date: Fri, 29 Sep 2023 19:32:43 +0000
-Message-ID: <258012.rc1341730769@nixpkgs.nixlore.dev>
-In-Reply-To: <258012.rc1341720215@nixpkgs.nixlore.dev>
-References: <258012@nixpkgs.nixlore.dev> <258012.rc1341720215@nixpkgs.nixlore.dev>
+Date: Fri, 29 Sep 2023 19:34:29 +0000
+Message-ID: <258012.rc1341731964@nixpkgs.nixlore.dev>
+In-Reply-To: <258012.rc1341723391@nixpkgs.nixlore.dev>
+References: <258012@nixpkgs.nixlore.dev> <258012.rc1341723391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258012#discussion_r1341730769
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258012#discussion_r1341731964
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,12 +18,12 @@ Content-Transfer-Encoding: 8bit
 > +        type = types.str;
 > +      };
 > +
-> +      group = mkOption {
-> +        description = "Group under which Audiobookshelf runs.";
-> +        default = "audiobookshelf";
-> +        type = types.str;
+> +      openFirewall = mkOption {
+> +        description = "Open ports in the firewall for the Audiobookshelf web interface.";
+> +        default = false;
+> +        type = types.bool;
 > +      };
 
-I wonder if we could use `DynamicUser` _with_ `User`/`Group` for this use-case :thinking:.
+It would still be helpful for beginners. I wouldn't know this line by heart, and I'm not even a beginner anymore (I hope). Some [reverse proxy settings on github](https://github.com/advplyr/audiobookshelf#nginx-reverse-proxy) look sort of straightforward, but I'm still unsure whether you could fit them on a line readably.
 
-This is just me wondering aloud, not a change request on this PR.
+Also a reverse proxy setup might include further options like a domain name, or SSL.
