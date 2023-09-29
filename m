@@ -1,129 +1,119 @@
 From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/19] api-linter: migrate to by-name
-Date: Fri, 29 Sep 2023 04:14:25 +0000
-Message-ID: <257958.patch.1e55776098ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/19] intermodal: migrate to by-name
+Date: Fri, 29 Sep 2023 04:14:26 +0000
+Message-ID: <257958.patch.bd0d0f8e55ee@nixpkgs.nixlore.dev>
 In-Reply-To: <257958@nixpkgs.nixlore.dev>
 References: <257958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257958/commits/1e55776098ef4fb69a2f12fb8a75144f0ccc7eaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257958/commits/bd0d0f8e55ee57a1f5e609825f89bbfb37f2f2a2
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/api-linter/package.nix        | 41 +++++++++++++++++++
- pkgs/development/tools/api-linter/default.nix | 41 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 41 insertions(+), 43 deletions(-)
- create mode 100644 pkgs/by-name/ap/api-linter/package.nix
- delete mode 100644 pkgs/development/tools/api-linter/default.nix
+ pkgs/by-name/in/intermodal/package.nix | 36 ++++++++++++++++++++++++++
+ pkgs/tools/misc/intermodal/default.nix | 36 --------------------------
+ pkgs/top-level/all-packages.nix        |  2 --
+ 3 files changed, 36 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/by-name/in/intermodal/package.nix
+ delete mode 100644 pkgs/tools/misc/intermodal/default.nix
 
-diff --git a/pkgs/by-name/ap/api-linter/package.nix b/pkgs/by-name/ap/api-linter/package.nix
+diff --git a/pkgs/by-name/in/intermodal/package.nix b/pkgs/by-name/in/intermodal/package.nix
 new file mode 100644
-index 000000000000..69f25e8f317f
+index 000000000000..e4a296333569
 --- /dev/null
-+++ b/pkgs/by-name/ap/api-linter/package.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
++++ b/pkgs/by-name/in/intermodal/package.nix
+@@ -0,0 +1,36 @@
++{ lib, stdenv, rustPlatform, fetchFromGitHub, installShellFiles }:
 +
-+buildGoModule rec {
-+  pname = "api-linter";
-+  version = "1.57.1";
++rustPlatform.buildRustPackage rec {
++  pname = "intermodal";
++  version = "0.1.13";
 +
 +  src = fetchFromGitHub {
-+    owner = "googleapis";
-+    repo = "api-linter";
++    owner = "casey";
++    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-wDHn+1JYP7u96NZNryuneMeojcTd0JXKCikuCFBLcZI=";
++    hash = "sha256-hKMO7ZicXSYESXWKmDC2ILD996KoYDXS5HJExyXMdX4=";
 +  };
 +
-+  vendorHash = "sha256-qoUDBBoiddAGAIQa6Q87ne2+Cass8rA2rUpxH3QB9nM=";
++  cargoHash = "sha256-7vtUMG6mxAHKnbouyTsaUf1myJssxYoqAIOjc6m86Fo=";
 +
-+  subPackages = [ "cmd/api-linter" ];
++  # include_hidden test tries to use `chflags` on darwin
++  checkFlagsArray = lib.optionals stdenv.isDarwin [ "--skip=subcommand::torrent::create::tests::include_hidden" ];
 +
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
++  nativeBuildInputs = [ installShellFiles ];
 +
-+  # reference: https://github.com/googleapis/api-linter/blob/v1.57.1/.github/workflows/release.yaml#L76
-+  preBuild = ''
-+    cat > cmd/api-linter/version.go <<EOF
-+    package main
-+    const version = "${version}"
-+    EOF
++  postInstall = ''
++    installShellCompletion --cmd imdl \
++      --bash <($out/bin/imdl completions bash) \
++      --fish <($out/bin/imdl completions fish) \
++      --zsh  <($out/bin/imdl completions zsh)
 +  '';
 +
 +  meta = with lib; {
-+    description = "Linter for APIs defined in protocol buffers";
-+    homepage = "https://github.com/googleapis/api-linter/";
-+    changelog = "https://github.com/googleapis/api-linter/releases/tag/${src.rev}";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ xrelkd ];
++    description = "User-friendly and featureful command-line BitTorrent metainfo utility";
++    homepage = "https://github.com/casey/intermodal";
++    changelog = "https://github.com/casey/intermodal/releases/tag/v${version}";
++    license = licenses.cc0;
++    maintainers = with maintainers; [ Br1ght0ne xrelkd ];
++    mainProgram = "imdl";
 +  };
 +}
-diff --git a/pkgs/development/tools/api-linter/default.nix b/pkgs/development/tools/api-linter/default.nix
+diff --git a/pkgs/tools/misc/intermodal/default.nix b/pkgs/tools/misc/intermodal/default.nix
 deleted file mode 100644
-index 69f25e8f317f..000000000000
---- a/pkgs/development/tools/api-linter/default.nix
+index e4a296333569..000000000000
+--- a/pkgs/tools/misc/intermodal/default.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
--{ lib
--, buildGoModule
--, fetchFromGitHub
--}:
+@@ -1,36 +0,0 @@
+-{ lib, stdenv, rustPlatform, fetchFromGitHub, installShellFiles }:
 -
--buildGoModule rec {
--  pname = "api-linter";
--  version = "1.57.1";
+-rustPlatform.buildRustPackage rec {
+-  pname = "intermodal";
+-  version = "0.1.13";
 -
 -  src = fetchFromGitHub {
--    owner = "googleapis";
--    repo = "api-linter";
+-    owner = "casey";
+-    repo = pname;
 -    rev = "v${version}";
--    hash = "sha256-wDHn+1JYP7u96NZNryuneMeojcTd0JXKCikuCFBLcZI=";
+-    hash = "sha256-hKMO7ZicXSYESXWKmDC2ILD996KoYDXS5HJExyXMdX4=";
 -  };
 -
--  vendorHash = "sha256-qoUDBBoiddAGAIQa6Q87ne2+Cass8rA2rUpxH3QB9nM=";
+-  cargoHash = "sha256-7vtUMG6mxAHKnbouyTsaUf1myJssxYoqAIOjc6m86Fo=";
 -
--  subPackages = [ "cmd/api-linter" ];
+-  # include_hidden test tries to use `chflags` on darwin
+-  checkFlagsArray = lib.optionals stdenv.isDarwin [ "--skip=subcommand::torrent::create::tests::include_hidden" ];
 -
--  ldflags = [
--    "-s"
--    "-w"
--  ];
+-  nativeBuildInputs = [ installShellFiles ];
 -
--  # reference: https://github.com/googleapis/api-linter/blob/v1.57.1/.github/workflows/release.yaml#L76
--  preBuild = ''
--    cat > cmd/api-linter/version.go <<EOF
--    package main
--    const version = "${version}"
--    EOF
+-  postInstall = ''
+-    installShellCompletion --cmd imdl \
+-      --bash <($out/bin/imdl completions bash) \
+-      --fish <($out/bin/imdl completions fish) \
+-      --zsh  <($out/bin/imdl completions zsh)
 -  '';
 -
 -  meta = with lib; {
--    description = "Linter for APIs defined in protocol buffers";
--    homepage = "https://github.com/googleapis/api-linter/";
--    changelog = "https://github.com/googleapis/api-linter/releases/tag/${src.rev}";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ xrelkd ];
+-    description = "User-friendly and featureful command-line BitTorrent metainfo utility";
+-    homepage = "https://github.com/casey/intermodal";
+-    changelog = "https://github.com/casey/intermodal/releases/tag/v${version}";
+-    license = licenses.cc0;
+-    maintainers = with maintainers; [ Br1ght0ne xrelkd ];
+-    mainProgram = "imdl";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 36dec0f86daa..6e0eddd85995 100644
+index 6e0eddd85995..741886333d51 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3189,8 +3189,6 @@ with pkgs;
+@@ -9400,8 +9400,6 @@ with pkgs;
  
-   apfsprogs = callPackage ../tools/filesystems/apfsprogs { };
+   intel-media-sdk = callPackage ../development/libraries/intel-media-sdk { };
  
--  api-linter = callPackage ../development/tools/api-linter { };
+-  intermodal = callPackage ../tools/misc/intermodal { };
 -
-   apk-tools = callPackage ../tools/package-management/apk-tools {
-     lua = lua5_3;
-   };
+   internetarchive = with python3Packages; toPythonApplication internetarchive;
+ 
+   invidious = callPackage ../servers/invidious {
