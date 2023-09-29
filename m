@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "squalus" <squalus@squalus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] go-mockery: 2.33.3 -> 2.34.1
-Date: Fri, 29 Sep 2023 03:11:27 +0000
-Message-ID: <257949.patch.cad84530d15e@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] librewolf-unwrapped: 117.0.1-1 -> 118.0.1-1
+Date: Fri, 29 Sep 2023 03:11:28 +0000
+Message-ID: <257949.patch.95588e8f18c1@nixpkgs.nixlore.dev>
 In-Reply-To: <257949@nixpkgs.nixlore.dev>
 References: <257949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257949/commits/cad84530d15ea81408b21505de53cef3e137fab7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257949/commits/95588e8f18c198f159a637f00b9fe2d644da2a18
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/go-mockery/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/browsers/librewolf/src.json             | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/go-mockery/default.nix b/pkgs/development/tools/go-mockery/default.nix
-index 49425e5125e3..a0cfddc7bab0 100644
---- a/pkgs/development/tools/go-mockery/default.nix
-+++ b/pkgs/development/tools/go-mockery/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "go-mockery";
--  version = "2.33.3";
-+  version = "2.34.1";
- 
-   src = fetchFromGitHub {
-     owner = "vektra";
-     repo = "mockery";
-     rev = "v${version}";
--    sha256 = "sha256-ctq4DPlLsV9HCa2Vc+soQJu3DdrTyaHoSN9pZZtk+Mw=";
-+    sha256 = "sha256-c1imyCv/eqyTEHz6H18McKY+59swG84PcLG6HI1uQmE=";
-   };
- 
-   preCheck = ''
+diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
+index c5c2be0dc8ef..e4516cb42428 100644
+--- a/pkgs/applications/networking/browsers/librewolf/src.json
++++ b/pkgs/applications/networking/browsers/librewolf/src.json
+@@ -1,15 +1,15 @@
+ {
+-  "packageVersion": "117.0.1-1",
++  "packageVersion": "118.0.1-1",
+   "source": {
+-    "rev": "117.0.1-1",
+-    "sha256": "06j85b6v54vxj99hgrlibpsg6f8w8cqj912vz7gwyfa17pawax9z"
++    "rev": "118.0.1-1",
++    "sha256": "1wdqiif1la97w9b3xsz20xrcg2d1c0j13pdfcj7z23jz8846iqk4"
+   },
+   "settings": {
+     "rev": "9c862f06f970d69e00c1035e0d4774fb44fd84a6",
+     "sha256": "0ay58wrhfn0b56748phpn0ahz11ls9y8d2fd1z4zrj6dv398vlmb"
+   },
+   "firefox": {
+-    "version": "117.0.1",
+-    "sha512": "1583b0ad3b3b17c59bfbfb3e416074766327d0b926ef4f6c6b1e3b2d7cf6a18dec592b7d17fab9493ba1506f3540a02277096d28616dd29b6e7b9e93905f2071"
++    "version": "118.0.1",
++    "sha512": "b1efa1afea70434dc2a18d335bb8b526883cde200f1503b8c5fd2e7db8285e6a999cfa3aac354ea1c15a91d13a46d68db37023235314240b59eb8f55e01554ad"
+   }
+ }
