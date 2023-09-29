@@ -1,20 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: fail when `nixpkgs.config` is set with explicit `pkgs`, remove all `nixpkgs.config` usages in in-tree modules
-Date: Fri, 29 Sep 2023 13:46:26 +0000
-Message-ID: <257458.rc1341386612@nixpkgs.nixlore.dev>
-In-Reply-To: <257458.rc1341382886@nixpkgs.nixlore.dev>
-References: <257458@nixpkgs.nixlore.dev> <257458.rc1341382886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `lib.fileset`: Representation for empty file sets without a base path
+Date: Fri, 29 Sep 2023 14:26:11 +0000
+Message-ID: <257351.c1740981257@nixpkgs.nixlore.dev>
+In-Reply-To: <257351@nixpkgs.nixlore.dev>
+References: <257351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257458#discussion_r1341386612
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257351#issuecomment-1740981257
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/mlocate/default.nix b/pkgs/tools/misc/mlocate/default.nix
-> @@ -1,8 +1,6 @@
-> -{ lib, stdenv, fetchurl, config }:
-> +{ lib, stdenv, fetchurl, config, dbfile ? config.locate.dbfile or "/var/cache/locatedb" }:
+I now updated this to use `_internalIsEmptyBaseless`, I liked this one the most. I'd rather not bikeshed over the name any longer, this is not exposed in the API so it can also be changed later if desired.
 
-I guess someone wanted to put their locate database on some external storage?
+Furthermore, I added a section to the design document explaining why such a value is needed and the problem with alternatives. Valentin also confirmed in a meeting that he agrees with this being needed.
+
+I think this is ready to be merged, and unless there are any complaints in the next couple days I'll merge this myself.
