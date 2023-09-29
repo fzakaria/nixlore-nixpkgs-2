@@ -1,37 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] lldpd: 1.0.16 -> 1.0.17
-Date: Fri, 29 Sep 2023 07:28:51 +0000
-Message-ID: <257991.patch.376d85631778@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] routinator: 0.12.1 -> 0.12.2
+Date: Fri, 29 Sep 2023 07:28:52 +0000
+Message-ID: <257991.patch.2b0b8565d502@nixpkgs.nixlore.dev>
 In-Reply-To: <257991@nixpkgs.nixlore.dev>
 References: <257991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/376d85631778d025c8c55e417a3626b2e89646ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/2b0b8565d50286a44c761fb436f8ae5fd3e0f0c4
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 465abd47ea592fbe0507ae828acbde342c41b901)
+(cherry picked from commit 1940468c6febc0cbb465dfb1e91c84a78335970c)
 ---
- pkgs/tools/networking/lldpd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/routinator/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/lldpd/default.nix b/pkgs/tools/networking/lldpd/default.nix
-index 6107efff7871..d480b3e01c72 100644
---- a/pkgs/tools/networking/lldpd/default.nix
-+++ b/pkgs/tools/networking/lldpd/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/servers/routinator/default.nix b/pkgs/servers/routinator/default.nix
+index b971d2def92b..a56a5e491a03 100644
+--- a/pkgs/servers/routinator/default.nix
++++ b/pkgs/servers/routinator/default.nix
+@@ -7,16 +7,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "lldpd";
--  version = "1.0.16";
-+  version = "1.0.17";
+ rustPlatform.buildRustPackage rec {
+   pname = "routinator";
+-  version = "0.12.1";
++  version = "0.12.2";
  
-   src = fetchurl {
-     url = "https://media.luffy.cx/files/lldpd/${pname}-${version}.tar.gz";
--    sha256 = "sha256-47ORZQx7pnzqL+hNZ/201/yKoexc+G64u5hHEd+EZak=";
-+    sha256 = "sha256-k0MXfxRdK8pm7wPVlSgHnT8WY8YkseK50IJo79xhJ84=";
+   src = fetchFromGitHub {
+     owner = "NLnetLabs";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-QH4M6Kr6UiDJAaDtEn2GXQT9oSSz3lqkf+VE0GfOqeg=";
++    hash = "sha256-fblUr2gtlGMRAFbpWYDafskLmIls56e9b2GFD7ASZHM=";
    };
  
-   configureFlags = [
+-  cargoSha256 = "sha256-lzw26aat+Zk0E70H7/xwZ6azRMkknfQmTrE4wOJRwfo=";
++  cargoHash = "sha256-pvb/tZW4jqNSLgp+Ktakd3J1KVfCRtPgE0bgNst6ImQ=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
+ 
