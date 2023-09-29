@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "ezemtsov" <ezemtsov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode/vscodium: Random crashes
-Date: Fri, 29 Sep 2023 08:20:07 +0000
-Message-ID: <237978.c1740497841@nixpkgs.nixlore.dev>
-In-Reply-To: <237978@nixpkgs.nixlore.dev>
-References: <237978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-nuget-deps: support netrc and private repositories
+Date: Fri, 29 Sep 2023 11:26:00 +0000
+Message-ID: <237926.closed.1695986760@nixpkgs.nixlore.dev>
+In-Reply-To: <237926@nixpkgs.nixlore.dev>
+References: <237926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237978#issuecomment-1740497841
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237926
+X-GitHub-Login: ezemtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue as https://github.com/NixOS/nixpkgs/issues/246509?
+Closed without merging.
