@@ -1,17 +1,16 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] teams: mark as insecure (linux)
-Date: Fri, 29 Sep 2023 11:52:34 +0000
-Message-ID: <257994.r1650631866@nixpkgs.nixlore.dev>
-In-Reply-To: <257994@nixpkgs.nixlore.dev>
-References: <257994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 23.1.7 -> 23.2.1
+Date: Fri, 29 Sep 2023 11:52:50 +0000
+Message-ID: <258017.c1740766166@nixpkgs.nixlore.dev>
+In-Reply-To: <258017@nixpkgs.nixlore.dev>
+References: <258017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257994#pullrequestreview-1650631866
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258017#issuecomment-1740766166
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+I think we'll wait for 23.2.2 because the usual numbers are off by one:
+> The goal is that this Wednesday we'll have a final release, which will be tagged 23.2.1 due to an accidental 23.2.0 tag that was created earlier.
