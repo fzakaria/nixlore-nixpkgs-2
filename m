@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pantheon updates 2023-09-26
-Date: Fri, 29 Sep 2023 06:25:04 +0000
-Message-ID: <257432.merged.1695968704@nixpkgs.nixlore.dev>
-In-Reply-To: <257432@nixpkgs.nixlore.dev>
-References: <257432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [23.05] borgbackup: 1.2.4 -> 1.2.6
+Date: Fri, 29 Sep 2023 06:54:54 +0000
+Message-ID: <257289.c1740395375@nixpkgs.nixlore.dev>
+In-Reply-To: <257289@nixpkgs.nixlore.dev>
+References: <257289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257432
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257289#issuecomment-1740395375
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0dae4e8a9504cb315c6e05e20000ae0a8325eb2.
+WARNING: This upgrade requires manual steps: https://borgbackup.readthedocs.io/en/stable/changes.html#pre-1-2-5-archives-spoofing-vulnerability-cve-2023-36811. (I didn't know and hit `Data integrity error: Archive authentication did not verify`)
