@@ -1,44 +1,34 @@
-From: "EsAu79p" <EsAu79p@users.noreply.github.com>
+From: "EsAu79p" <abi@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aw-watcher-window-wayland: init at 0.1.0
-Date: Fri, 29 Sep 2023 23:30:04 +0000
-Message-ID: <258114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add esau79p
+Date: Fri, 29 Sep 2023 23:30:05 +0000
+Message-ID: <258114.patch.9c1a0b21b090@nixpkgs.nixlore.dev>
+In-Reply-To: <258114@nixpkgs.nixlore.dev>
+References: <258114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258114/commits/9c1a0b21b090a245d8735527b380bec9c8aa72d7
 X-GitHub-Login: EsAu79p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes  #234292
-## Description of changes
-
-A WIP part of ActivityWatch that gives compatibility with some wlroots based wayland compositors such as sway and hyprland.
-
-- homepage URL: https://activitywatch.net/
-- code: https://github.com/ActivityWatch/aw-watcher-window-wayland
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258114
-base-commit: ed66c817ab4ec6f086d2ea7cb5770f380a84a5a3
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e9e8f4363360..13029b148438 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5299,6 +5299,11 @@
+     githubId = 1855930;
+     name = "Ertugrul Söylemez";
+   };
++  esau79p = {
++    github = "EsAu79p";
++    githubId = 21313906;
++    name = "EsAu";
++  };
+   esclear = {
+     github = "esclear";
+     githubId = 7432848;
