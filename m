@@ -1,15 +1,31 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_alt-ergo:_2.4.3_=E2=86=92_2.5.1;_ocamlPackages.?= =?utf-8?q?ocplib-simplex:_0.4_=E2=86=92_0.5?=
-Date: Fri, 29 Sep 2023 04:43:44 +0000
-Message-ID: <256623.merged.1695962624@nixpkgs.nixlore.dev>
-In-Reply-To: <256623@nixpkgs.nixlore.dev>
-References: <256623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bcachefs: 2023-06-28 -> 2023-09-22
+Date: Fri, 29 Sep 2023 08:22:16 +0000
+Message-ID: <256638.c1740500465@nixpkgs.nixlore.dev>
+In-Reply-To: <256638@nixpkgs.nixlore.dev>
+References: <256638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256623
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256638#issuecomment-1740500465
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82aaf63703b1d875a97a0271f7516fa5028bbce2.
+@Madouura @Mic92 @PedroHLC @RaitoBezarius 
+```
+(finished: cleanup, in 0.11 seconds)
+kill vlan (pid 7)
+/nix/store/33ja3bxl9ynjfqa3iqqxvhrymh9hawij-vm-test-run-installer-bcachefs-encrypted
+/nix/store/4bspx6dxiirm6habw9sa17hnykkagfrz-vm-test-run-installer-bcachefs-multi
+/nix/store/7x7r7qak0npwifz59bmkx92hvbmkdlfl-vm-test-run-installer-bcachefs-simple
+/nix/store/3qh00xqppr5vjalwjvnfpdm9i5jjgdp3-vm-test-run-bcachefs
+```
+
+All tests are passing, and then rebased no new master.
+
+It only took me 3 days (in 3, 2-3 hour sessions) to recompile everything 😩 
+
+So I refuse to do that again on the new master (probably not a bad but it was compiling glibc).
+
+Accepting donations for a faster CPU.
