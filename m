@@ -1,27 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/rust-motd: allow ordering sections
-Date: Fri, 29 Sep 2023 09:19:12 +0000
-Message-ID: <256407.rc1341119128@nixpkgs.nixlore.dev>
-In-Reply-To: <256407.rc1337885955@nixpkgs.nixlore.dev>
-References: <256407@nixpkgs.nixlore.dev> <256407.rc1337885955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentofu: init at v1.6.0-alpha1
+Date: Fri, 29 Sep 2023 11:56:52 +0000
+Message-ID: <256307.rc1341276581@nixpkgs.nixlore.dev>
+In-Reply-To: <256307.patch.7a9c41090e11@nixpkgs.nixlore.dev>
+References: <256307@nixpkgs.nixlore.dev> <256307.patch.7a9c41090e11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256407#discussion_r1341119128
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256307#discussion_r1341276581
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/rust-motd.nix b/nixos/modules/programs/rust-motd.nix
-> @@ -27,10 +55,43 @@ in {
+> diff --git a/pkgs/applications/networking/cluster/opentofu/default.nix b/pkgs/applications/networking/cluster/opentofu/default.nix
+> @@ -0,0 +1,173 @@
 > [...]
-> +          order = [
-> +            "uptime"
-> +            "banner"
-> +          ];
-> +        }
-> +        ```
 > +
-> +        makes sure that `uptime` is placed before `banner` in the motd.
+> +    passthru = {
+> +      inherit plugins withPlugins;
+> +      tests = { inherit opentofu_plugins_test; };
+> +    };
+> +
+> +    postInstall = ''
+> +        # https://github.com/posener/complete/blob/9a4745ac49b29530e07dc2581745a218b646b7a3/cmd/install/bash.go#L8
 
-Done!
+You probably don't have to change this, but IIRC it's an antipattern to have comments in multi-line strings when avoidable, because changing/moving them means you have to rebuild.
+```suggestion
+    # https://github.com/posener/complete/blob/9a4745ac49b29530e07dc2581745a218b646b7a3/cmd/install/bash.go#L8
+    postInstall = ''
+```
