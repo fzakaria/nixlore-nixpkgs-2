@@ -1,119 +1,91 @@
 From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/19] intermodal: migrate to by-name
-Date: Fri, 29 Sep 2023 04:14:26 +0000
-Message-ID: <257958.patch.bd0d0f8e55ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/19] brook: migrate to by-name
+Date: Fri, 29 Sep 2023 04:14:27 +0000
+Message-ID: <257958.patch.6d631b983eb2@nixpkgs.nixlore.dev>
 In-Reply-To: <257958@nixpkgs.nixlore.dev>
 References: <257958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257958/commits/bd0d0f8e55ee57a1f5e609825f89bbfb37f2f2a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257958/commits/6d631b983eb20987d5664e00fcd99bd0c95b7943
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/in/intermodal/package.nix | 36 ++++++++++++++++++++++++++
- pkgs/tools/misc/intermodal/default.nix | 36 --------------------------
- pkgs/top-level/all-packages.nix        |  2 --
- 3 files changed, 36 insertions(+), 38 deletions(-)
- create mode 100644 pkgs/by-name/in/intermodal/package.nix
- delete mode 100644 pkgs/tools/misc/intermodal/default.nix
+ pkgs/by-name/br/brook/package.nix       | 22 ++++++++++++++++++++++
+ pkgs/tools/networking/brook/default.nix | 22 ----------------------
+ pkgs/top-level/all-packages.nix         |  2 --
+ 3 files changed, 22 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/by-name/br/brook/package.nix
+ delete mode 100644 pkgs/tools/networking/brook/default.nix
 
-diff --git a/pkgs/by-name/in/intermodal/package.nix b/pkgs/by-name/in/intermodal/package.nix
+diff --git a/pkgs/by-name/br/brook/package.nix b/pkgs/by-name/br/brook/package.nix
 new file mode 100644
-index 000000000000..e4a296333569
+index 000000000000..ed01beeb7838
 --- /dev/null
-+++ b/pkgs/by-name/in/intermodal/package.nix
-@@ -0,0 +1,36 @@
-+{ lib, stdenv, rustPlatform, fetchFromGitHub, installShellFiles }:
++++ b/pkgs/by-name/br/brook/package.nix
+@@ -0,0 +1,22 @@
++{ lib, buildGoModule, fetchFromGitHub }:
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "intermodal";
-+  version = "0.1.13";
++buildGoModule rec {
++  pname = "brook";
++  version = "20230606";
 +
 +  src = fetchFromGitHub {
-+    owner = "casey";
++    owner = "txthinking";
 +    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-hKMO7ZicXSYESXWKmDC2ILD996KoYDXS5HJExyXMdX4=";
++    sha256 = "sha256-F4muuU696YbKcPkpD1LAeyD8ghQAe65UdqV5wS1fATI=";
 +  };
 +
-+  cargoHash = "sha256-7vtUMG6mxAHKnbouyTsaUf1myJssxYoqAIOjc6m86Fo=";
-+
-+  # include_hidden test tries to use `chflags` on darwin
-+  checkFlagsArray = lib.optionals stdenv.isDarwin [ "--skip=subcommand::torrent::create::tests::include_hidden" ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installShellCompletion --cmd imdl \
-+      --bash <($out/bin/imdl completions bash) \
-+      --fish <($out/bin/imdl completions fish) \
-+      --zsh  <($out/bin/imdl completions zsh)
-+  '';
++  vendorHash = "sha256-uKlO1x5sGM8B1htmvRt9kND7tuH36iLN/Mev77vwZ6M=";
 +
 +  meta = with lib; {
-+    description = "User-friendly and featureful command-line BitTorrent metainfo utility";
-+    homepage = "https://github.com/casey/intermodal";
-+    changelog = "https://github.com/casey/intermodal/releases/tag/v${version}";
-+    license = licenses.cc0;
-+    maintainers = with maintainers; [ Br1ght0ne xrelkd ];
-+    mainProgram = "imdl";
++    homepage = "https://github.com/txthinking/brook";
++    description = "A cross-platform Proxy/VPN software";
++    license = with licenses; [ gpl3Only ];
++    maintainers = with maintainers; [ xrelkd ];
 +  };
 +}
-diff --git a/pkgs/tools/misc/intermodal/default.nix b/pkgs/tools/misc/intermodal/default.nix
+diff --git a/pkgs/tools/networking/brook/default.nix b/pkgs/tools/networking/brook/default.nix
 deleted file mode 100644
-index e4a296333569..000000000000
---- a/pkgs/tools/misc/intermodal/default.nix
+index ed01beeb7838..000000000000
+--- a/pkgs/tools/networking/brook/default.nix
 +++ /dev/null
-@@ -1,36 +0,0 @@
--{ lib, stdenv, rustPlatform, fetchFromGitHub, installShellFiles }:
+@@ -1,22 +0,0 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
 -
--rustPlatform.buildRustPackage rec {
--  pname = "intermodal";
--  version = "0.1.13";
+-buildGoModule rec {
+-  pname = "brook";
+-  version = "20230606";
 -
 -  src = fetchFromGitHub {
--    owner = "casey";
+-    owner = "txthinking";
 -    repo = pname;
 -    rev = "v${version}";
--    hash = "sha256-hKMO7ZicXSYESXWKmDC2ILD996KoYDXS5HJExyXMdX4=";
+-    sha256 = "sha256-F4muuU696YbKcPkpD1LAeyD8ghQAe65UdqV5wS1fATI=";
 -  };
 -
--  cargoHash = "sha256-7vtUMG6mxAHKnbouyTsaUf1myJssxYoqAIOjc6m86Fo=";
--
--  # include_hidden test tries to use `chflags` on darwin
--  checkFlagsArray = lib.optionals stdenv.isDarwin [ "--skip=subcommand::torrent::create::tests::include_hidden" ];
--
--  nativeBuildInputs = [ installShellFiles ];
--
--  postInstall = ''
--    installShellCompletion --cmd imdl \
--      --bash <($out/bin/imdl completions bash) \
--      --fish <($out/bin/imdl completions fish) \
--      --zsh  <($out/bin/imdl completions zsh)
--  '';
+-  vendorHash = "sha256-uKlO1x5sGM8B1htmvRt9kND7tuH36iLN/Mev77vwZ6M=";
 -
 -  meta = with lib; {
--    description = "User-friendly and featureful command-line BitTorrent metainfo utility";
--    homepage = "https://github.com/casey/intermodal";
--    changelog = "https://github.com/casey/intermodal/releases/tag/v${version}";
--    license = licenses.cc0;
--    maintainers = with maintainers; [ Br1ght0ne xrelkd ];
--    mainProgram = "imdl";
+-    homepage = "https://github.com/txthinking/brook";
+-    description = "A cross-platform Proxy/VPN software";
+-    license = with licenses; [ gpl3Only ];
+-    maintainers = with maintainers; [ xrelkd ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6e0eddd85995..741886333d51 100644
+index 741886333d51..6503488665fb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9400,8 +9400,6 @@ with pkgs;
+@@ -4450,8 +4450,6 @@ with pkgs;
  
-   intel-media-sdk = callPackage ../development/libraries/intel-media-sdk { };
+   brltty = callPackage ../tools/misc/brltty { };
  
--  intermodal = callPackage ../tools/misc/intermodal { };
+-  brook = callPackage ../tools/networking/brook { };
 -
-   internetarchive = with python3Packages; toPythonApplication internetarchive;
- 
-   invidious = callPackage ../servers/invidious {
+   broot = callPackage ../tools/misc/broot {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
