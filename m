@@ -1,38 +1,77 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] utahfs: remove
-Date: Fri, 29 Sep 2023 06:31:04 +0000
-Message-ID: <257987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] utahfs: remove
+Date: Fri, 29 Sep 2023 06:31:05 +0000
+Message-ID: <257987.patch.051e2a9601f8@nixpkgs.nixlore.dev>
+In-Reply-To: <257987@nixpkgs.nixlore.dev>
+References: <257987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257987/commits/051e2a9601f894e7caea12abc082a6aeb3e98387
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257987
-base-commit: f0dae4e8a9504cb315c6e05e20000ae0a8325eb2
+ .../networking/utahfs/default.nix             | 25 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 1 insertion(+), 27 deletions(-)
+ delete mode 100644 pkgs/applications/networking/utahfs/default.nix
+
+diff --git a/pkgs/applications/networking/utahfs/default.nix b/pkgs/applications/networking/utahfs/default.nix
+deleted file mode 100644
+index e867ff46e7de..000000000000
+--- a/pkgs/applications/networking/utahfs/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ buildGoPackage, lib, fetchFromGitHub }:
+-
+-buildGoPackage rec {
+-  pname = "utahfs";
+-  version = "1.0";
+-  src = fetchFromGitHub {
+-    owner = "cloudflare";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "1hpwch5fsqlxwpk5afawa1k5s0bx5c1cw0hvdllp7257lgly19fb";
+-  };
+-
+-  goPackagePath = "github.com/cloudflare/utahfs";
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/cloudflare/utahfs";
+-    description =
+-      "Encrypted storage system that provides a user-friendly FUSE drive backed by cloud storage";
+-    license = licenses.bsd3;
+-    maintainers = [ maintainers.snglth ];
+-    platforms = platforms.unix;
+-    # does not build with go 1.17: https://github.com/cloudflare/utahfs/issues/46
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index ab476185df7c..223a897968a3 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1849,6 +1849,7 @@ mapAliases ({
+   urxvt_vtwheel = rxvt-unicode-plugins.vtwheel; # Added 2020-02-02
+   usb_modeswitch = throw "'usb_modeswitch' has been renamed to/replaced by 'usb-modeswitch'"; # Converted to throw 2022-02-22
+   usbguard-nox = throw "'usbguard-nox' has been renamed to/replaced by 'usbguard'"; # Converted to throw 2023-09-10
++  utahfs = throw "utahfs has been removed, as it is broken and lack of maintenance from upstream"; # Added 2023-09-29
+   util-linuxCurses = util-linux; # Added 2022-04-12
+   utillinux = util-linux; # Added 2020-11-24
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a4bd4110d378..00b60c9fedda 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7830,8 +7830,6 @@ with pkgs;
+ 
+   vt-cli = callPackage ../tools/security/vt-cli { };
+ 
+-  utahfs = callPackage ../applications/networking/utahfs { };
+-
+   wakeonlan = callPackage ../tools/networking/wakeonlan { };
+ 
+   wallutils = callPackage ../tools/graphics/wallutils { };
