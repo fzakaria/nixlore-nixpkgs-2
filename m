@@ -1,27 +1,24 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] audiobookshelf: init module
-Date: Fri, 29 Sep 2023 10:04:47 +0000
-Message-ID: <258012.rc1341164680@nixpkgs.nixlore.dev>
-In-Reply-To: <258012.patch.483e3acfe68b@nixpkgs.nixlore.dev>
-References: <258012@nixpkgs.nixlore.dev> <258012.patch.483e3acfe68b@nixpkgs.nixlore.dev>
+Date: Fri, 29 Sep 2023 10:06:06 +0000
+Message-ID: <258012.rc1341166355@nixpkgs.nixlore.dev>
+In-Reply-To: <258012.r1650474678@nixpkgs.nixlore.dev>
+References: <258012@nixpkgs.nixlore.dev> <258012.r1650474678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258012#discussion_r1341164680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258012#discussion_r1341166355
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -18582,6 +18582,12 @@
-> [...]
->      name = "Wolf Honoré";
->    };
-> +  wietsedv = {
-> +    email = "wietsedv@proton.me";
-> +    github = "wietsedv";
-> +    githubId = 13139101;
-> +    name = "Wietse de Vries";
-> +  };
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -356,6 +356,7 @@ in
+>        rstudio-server = 324;
+>        localtimed = 325;
+>        automatic-timezoned = 326;
+> +      audiobookshelf = 327;
 
-Please split this into a different commit (`maintainers: add wietsedv`).
+No need for static uid, those are legacy.
+
+Just create `users.users.audiobookshelf` without it.
