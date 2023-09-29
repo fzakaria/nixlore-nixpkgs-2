@@ -1,12 +1,12 @@
 From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] audiobookshelf: init module
-Date: Fri, 29 Sep 2023 19:21:32 +0000
-Message-ID: <258012.rc1341723391@nixpkgs.nixlore.dev>
-In-Reply-To: <258012.patch.2b4340438182@nixpkgs.nixlore.dev>
-References: <258012@nixpkgs.nixlore.dev> <258012.patch.2b4340438182@nixpkgs.nixlore.dev>
+Date: Fri, 29 Sep 2023 19:23:58 +0000
+Message-ID: <258012.rc1341724957@nixpkgs.nixlore.dev>
+In-Reply-To: <258012.rc1341720215@nixpkgs.nixlore.dev>
+References: <258012@nixpkgs.nixlore.dev> <258012.rc1341720215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258012#discussion_r1341723391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258012#discussion_r1341724957
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,10 +18,10 @@ Content-Transfer-Encoding: 8bit
 > +        type = types.str;
 > +      };
 > +
-> +      openFirewall = mkOption {
-> +        description = "Open ports in the firewall for the Audiobookshelf web interface.";
-> +        default = false;
-> +        type = types.bool;
+> +      group = mkOption {
+> +        description = "Group under which Audiobookshelf runs.";
+> +        default = "audiobookshelf";
+> +        type = types.str;
 > +      };
 
-An alternative might be to configure an nginx reverse proxy. But it's ok not do that in this PR here.
+Ah I saw https://github.com/NixOS/nixpkgs/pull/245184#issuecomment-1740589609, seems like you have a use case for it.
