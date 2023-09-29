@@ -1,36 +1,37 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "gbtb" <goodbetterthebeast3@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] bind: disable tests on *all* 32-bit platforms
-Date: Fri, 29 Sep 2023 07:29:15 +0000
-Message-ID: <257991.patch.0ec35327344c@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] rocketchat-desktop: 3.8.11 -> 3.9.7
+Date: Fri, 29 Sep 2023 07:29:16 +0000
+Message-ID: <257991.patch.5669fc7c3f8a@nixpkgs.nixlore.dev>
 In-Reply-To: <257991@nixpkgs.nixlore.dev>
 References: <257991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/0ec35327344ca2f5bb237551eae539ca768729b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/5669fc7c3f8a3e81d565407ecb1e7d6b73c1a57f
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/250563#issuecomment-1702271179
-https://gitlab.isc.org/isc-projects/bind9/-/issues/4269#note_397062
-(cherry picked from commit 5842d103dc043697692265ecc65572b590e3ab37)
+(cherry picked from commit 057cd2a739428b4c7b5168f1f39a67bc9f3d44e1)
 ---
- pkgs/servers/dns/bind/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../instant-messengers/rocketchat-desktop/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
-index 9a0148ba496a..dc7d1eaec3fd 100644
---- a/pkgs/servers/dns/bind/default.nix
-+++ b/pkgs/servers/dns/bind/default.nix
-@@ -64,7 +64,9 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
-   # TODO: investigate the aarch64-linux failures; see this and linked discussions:
-   # https://github.com/NixOS/nixpkgs/pull/192962
--  doCheck = with stdenv.hostPlatform; !isStatic && !(isAarch64 && isLinux);
-+  doCheck = with stdenv.hostPlatform; !isStatic && !(isAarch64 && isLinux)
-+    # https://gitlab.isc.org/isc-projects/bind9/-/issues/4269
-+    && !is32bit;
-   checkTarget = "unit";
-   checkInputs = [
-     cmocka
+diff --git a/pkgs/applications/networking/instant-messengers/rocketchat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/rocketchat-desktop/default.nix
+index 95bd9de69ee3..6bee6f1476a2 100644
+--- a/pkgs/applications/networking/instant-messengers/rocketchat-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/rocketchat-desktop/default.nix
+@@ -4,11 +4,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "rocketchat-desktop";
+-  version = "3.8.11";
++  version = "3.9.7";
+ 
+   src = fetchurl {
+     url = "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/${version}/rocketchat-${version}-linux-amd64.deb";
+-    sha256 = "sha256-gRMoLzCAXByLVtzYAZnhmbgbfsav6CkbP3ZE0NDdlMw=";
++    hash = "sha256-DxY8cXWHBboH6Uh2i9DSJ2F8/OaGTRlIEaLzhQpXnKk=";
+   };
+ 
+   nativeBuildInputs = [
