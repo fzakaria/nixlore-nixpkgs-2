@@ -1,17 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SrEstegosaurio" <SrEstegosaurio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs-replicate: bump version 3.1.0
-Date: Fri, 29 Sep 2023 18:56:18 +0000
-Message-ID: <250845.r1651332380@nixpkgs.nixlore.dev>
-In-Reply-To: <250845@nixpkgs.nixlore.dev>
-References: <250845@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Hyprshot
+Date: Fri, 29 Sep 2023 23:10:09 +0000
+Message-ID: <250853.c1741571080@nixpkgs.nixlore.dev>
+In-Reply-To: <250853@nixpkgs.nixlore.dev>
+References: <250853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250845#pullrequestreview-1651332380
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250853#issuecomment-1741571080
+X-GitHub-Login: SrEstegosaurio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I'm pretty close to getting the derivation finished.
 
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+Although this would be my very first time contributing to `nixpkgs` and writing a derivation for a shellscript so I cannot guarantee the quality my first iteration. 😅
+
+I'll be more than happy to improve and fix ti in order to fit the required standards.
