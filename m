@@ -1,22 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mbey-mw" <mbey-mw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: support for Kerberos authentication
-Date: Fri, 29 Sep 2023 12:58:41 +0000
-Message-ID: <257989.rc1341333949@nixpkgs.nixlore.dev>
-In-Reply-To: <257989.rc1341038337@nixpkgs.nixlore.dev>
-References: <257989@nixpkgs.nixlore.dev> <257989.rc1341038337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: add systemd-tmpfiles exclusion of temporary directories
+Date: Fri, 29 Sep 2023 13:04:11 +0000
+Message-ID: <257828.c1740866608@nixpkgs.nixlore.dev>
+In-Reply-To: <257828@nixpkgs.nixlore.dev>
+References: <257828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257989#discussion_r1341333949
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257828#issuecomment-1740866608
+X-GitHub-Login: mbey-mw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
-> @@ -16,6 +16,7 @@
->  , enableWidevine ? false, widevine-cdm ? null
->  , commandLineArgs ? ""
->  , pulseSupport ? stdenv.isLinux, libpulseaudio
-> +, libkrb5
+> Could you add a NixOS test that fails before that PR and passes with that PR?
 
-You definitely can set this to true.
+I will try that in the second half of next week.
