@@ -1,45 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/18] tlsx: 1.1.4 -> 1.1.5
-Date: Fri, 29 Sep 2023 03:11:34 +0000
-Message-ID: <257949.patch.ed9edaa1bd97@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/18] python311Packages.neo4j: 5.12.0 -> 5.13.0
+Date: Fri, 29 Sep 2023 03:11:35 +0000
+Message-ID: <257949.patch.b7aac1efb65e@nixpkgs.nixlore.dev>
 In-Reply-To: <257949@nixpkgs.nixlore.dev>
 References: <257949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257949/commits/ed9edaa1bd97515862de60690f1fdd7854053189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257949/commits/b7aac1efb65e1c97dc64e5c26bb05a527a1e56b7
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/projectdiscovery/tlsx/compare/v1.1.4...v1.1.5
+Diff: https://github.com/neo4j/neo4j-python-driver/compare/refs/tags/5.12.0...5.13.0
 
-Changelog: https://github.com/projectdiscovery/tlsx/releases/tag/v1.1.5
+Changelog: https://github.com/neo4j/neo4j-python-driver/releases/tag/5.13.0
 ---
- pkgs/tools/security/tlsx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/neo4j/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/tlsx/default.nix b/pkgs/tools/security/tlsx/default.nix
-index 91f21c99710b..10915cad9ecd 100644
---- a/pkgs/tools/security/tlsx/default.nix
-+++ b/pkgs/tools/security/tlsx/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/development/python-modules/neo4j/default.nix b/pkgs/development/python-modules/neo4j/default.nix
+index 96790c04c450..9e31ebadf6bd 100644
+--- a/pkgs/development/python-modules/neo4j/default.nix
++++ b/pkgs/development/python-modules/neo4j/default.nix
+@@ -8,7 +8,7 @@
  
- buildGoModule rec {
-   pname = "tlsx";
--  version = "1.1.4";
-+  version = "1.1.5";
+ buildPythonPackage rec {
+   pname = "neo4j";
+-  version = "5.12.0";
++  version = "5.13.0";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-EMTNd5NOvaFbVxv31j3pBU//mWQQpThswCT8bMNx5Qw=";
-+    hash = "sha256-lS/D3p8Q6Zu3/XxwkC77fPS9cXVrUTkDPGd46Y+krbo=";
+   disabled = pythonOlder "3.7";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "neo4j";
+     repo = "neo4j-python-driver";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-feKKBbULkWxEgUaMROvmQph2YTAgSOVDRz/OnpzG9Ac=";
++    hash = "sha256-ykbKNLMnbAGUavyfRtF3q97FRLaeuKOt0pcWHtJ9mCY=";
    };
  
--  vendorHash = "sha256-5fS10G1YxtyhMZcpaqYy9P6eX/xQABYVZj1HX6WxQxo=";
-+  vendorHash = "sha256-aEsq9LwU/ZWvuZGGzZ4NEvMWFk1m/Sr9LOXiCA/X388=";
- 
-   # Tests require network access
-   doCheck = false;
+   propagatedBuildInputs = [
