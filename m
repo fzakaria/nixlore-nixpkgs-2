@@ -1,42 +1,38 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signal: fix tray icon
-Date: Fri, 29 Sep 2023 11:31:13 +0000
-Message-ID: <258018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal: fix tray icon
+Date: Fri, 29 Sep 2023 11:31:14 +0000
+Message-ID: <258018.patch.41f6a75f3fe0@nixpkgs.nixlore.dev>
+In-Reply-To: <258018@nixpkgs.nixlore.dev>
+References: <258018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258018/commits/41f6a75f3fe00653b77fdf56f92b6fc63bc9acf2
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 As suggested in
 <https://github.com/signalapp/Signal-Desktop/issues/6259>
 run Signal with `--use-tray-icon` to show icon in tray.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258018
-base-commit: dc1b36497513a2a38db61a9cc8a74f0fcab6e863
+ .../networking/instant-messengers/signal-desktop/generic.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
+index 71b3660ca65d..72a5c55e9cb6 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
+@@ -156,9 +156,10 @@ stdenv.mkDerivation rec {
+       --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
+     )
+ 
+-    # Fix the desktop link
++    # Fix the desktop link and fix showing application icon in tray
+     substituteInPlace $out/share/applications/${pname}.desktop \
+-      --replace "/opt/${dir}/${pname}" $out/bin/${pname}
++      --replace "/opt/${dir}/${pname}" $out/bin/${pname} \
++      --replace "bin/signal-desktop" "bin/signal-desktop --use-tray-icon"
+ 
+     autoPatchelf --no-recurse -- "$out/lib/${dir}/"
+     patchelf --add-needed ${libpulseaudio}/lib/libpulse.so "$out/lib/${dir}/resources/app.asar.unpacked/node_modules/@signalapp/ringrtc/build/linux/libringrtc-x64.node"
