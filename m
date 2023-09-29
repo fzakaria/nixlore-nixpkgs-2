@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sebastian Neubauer" <Sebastian.Neubauer@amd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] freeswitch: 1.10.9 -> 1.10.10
-Date: Fri, 29 Sep 2023 07:28:53 +0000
-Message-ID: <257991.patch.38ad2e048bdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] salt: 3006.1 -> 3006.2
+Date: Fri, 29 Sep 2023 07:28:54 +0000
+Message-ID: <257991.patch.27e0d8d6659e@nixpkgs.nixlore.dev>
 In-Reply-To: <257991@nixpkgs.nixlore.dev>
 References: <257991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/38ad2e048bddb5c1820e5b4167734c7572b6f86c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/27e0d8d6659eba440222b7a5127b9e608ae4d072
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0af1a3b6ced4db22e0cf86b46daa6241ee3f3ff5)
+Changelog: https://docs.saltproject.io/en/latest/topics/releases/3006.2.html
+
+Fixes CVE-2023-20897, CVE-2023-20898 and more.
+
+(cherry picked from commit 49b346105a56c3a0524d9e088a8ebeb78e0b1f00)
 ---
- pkgs/servers/sip/freeswitch/default.nix | 4 ++--
+ pkgs/tools/admin/salt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
-index d8a6882671e6..499bef7e2375 100644
---- a/pkgs/servers/sip/freeswitch/default.nix
-+++ b/pkgs/servers/sip/freeswitch/default.nix
-@@ -88,12 +88,12 @@ in
+diff --git a/pkgs/tools/admin/salt/default.nix b/pkgs/tools/admin/salt/default.nix
+index 109f038d9728..d0b4479dbd06 100644
+--- a/pkgs/tools/admin/salt/default.nix
++++ b/pkgs/tools/admin/salt/default.nix
+@@ -9,11 +9,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "freeswitch";
--  version = "1.10.9";
-+  version = "1.10.10";
-   src = fetchFromGitHub {
-     owner = "signalwire";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-65DH2HxiF8wqzmzbIqaQZjSa/JPERHIS2FW6F18c6Pw=";
-+    sha256 = "sha256-3Mm/hbMwnlwbtiOFlODtKItVyj34O3beZDlV8YoJmts=";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "salt";
+-  version = "3006.1";
++  version = "3006.2";
+ 
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    hash = "sha256-lVh71hHepq/7aQjQ7CaGy37bhMFBRLSFF3bxJ6YOxbk=";
++    hash = "sha256-+I0aJeIw2co9/eE9rdRmB6KxdQq1WoY1nFpCUedx8Wc=";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = with python3.pkgs; [
