@@ -1,15 +1,35 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ast-grep: 11.1 -> 12.2
-Date: Fri, 29 Sep 2023 19:48:55 +0000
-Message-ID: <257385.c1741404313@nixpkgs.nixlore.dev>
-In-Reply-To: <257385@nixpkgs.nixlore.dev>
-References: <257385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/test-driver: use QMP API to watch for VM state
+Date: Fri, 29 Sep 2023 19:54:32 +0000
+Message-ID: <257535.rc1341745079@nixpkgs.nixlore.dev>
+In-Reply-To: <257535.patch.f94876a65cb5@nixpkgs.nixlore.dev>
+References: <257535@nixpkgs.nixlore.dev> <257535.patch.f94876a65cb5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257385#issuecomment-1741404313
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257535#discussion_r1341745079
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That one seems to be unique to the nix build. I can't reproduce it in the source repo and per my reading of the code, it *should* panic.
+> diff --git a/nixos/lib/test-driver/test_driver/qmp.py b/nixos/lib/test-driver/test_driver/qmp.py
+> @@ -0,0 +1,65 @@
+> [...]
+> +
+> +    def _readmsg(self) -> Dict[str, Any]:
+> +        line = self.reader.readline()
+> +        return json.loads(line)
+> +
+> +    def _raise_unexpected_msg(self, msg: Dict[str, Any]) -> None:
+> +        m = json.dumps(msg, sort_keys=True, indent=4)
+> +        raise RuntimeError(f"Got unexpected qmp response: {m}")
+
+I don't like that this class serializes useful information into a string and then throws it as a generic runtime error.
+
+Can this PR please create a completely new throwable error class that:
+
+- inherits from runtime error
+- provides a nice [`__str__`](https://docs.python.org/3/reference/datamodel.html#object.__str__) method for everyone who just wants to print it
+- but also provides access to the actual object as an object
+
+This way users can decide themselves if they want to just print stuff or actually look into the error programmatically, instead of this chance be taken away due to premature serialization.
