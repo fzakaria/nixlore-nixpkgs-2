@@ -1,30 +1,20 @@
-From: "Auguste Baum" <auguste.apple@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3status: set `meta.mainProgram`
-Date: Fri, 29 Sep 2023 19:16:03 +0000
-Message-ID: <258088.patch.4cb52f9cdcf2@nixpkgs.nixlore.dev>
-In-Reply-To: <258088@nixpkgs.nixlore.dev>
-References: <258088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiowaqi: 1.1.0 -> 1.1.1
+Date: Fri, 29 Sep 2023 19:18:28 +0000
+Message-ID: <258085.c1741374056@nixpkgs.nixlore.dev>
+In-Reply-To: <258085@nixpkgs.nixlore.dev>
+References: <258085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258088/commits/4cb52f9cdcf266aa71a1814eb9ea246df98923be
-X-GitHub-Login: augustebaum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258085#issuecomment-1741374056
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/i3/status.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 258085` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/window-managers/i3/status.nix b/pkgs/applications/window-managers/i3/status.nix
-index 40666b2d2057..6c376fab2d4b 100644
---- a/pkgs/applications/window-managers/i3/status.nix
-+++ b/pkgs/applications/window-managers/i3/status.nix
-@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
-     maintainers = [ ];
-     license = lib.licenses.bsd3;
-     platforms = lib.platforms.all;
-+    mainProgram = "i3status";
-   };
- 
- }
+  2 packages built:
+
+- python311Packages.aiowaqi
+- python311Packages.aiowaqi.dist
