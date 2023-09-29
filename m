@@ -1,38 +1,17 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal: fix tray icon
-Date: Fri, 29 Sep 2023 11:31:14 +0000
-Message-ID: <258018.patch.41f6a75f3fe0@nixpkgs.nixlore.dev>
-In-Reply-To: <258018@nixpkgs.nixlore.dev>
-References: <258018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-{docker,podman}: use buildGoModule
+Date: Fri, 29 Sep 2023 11:32:40 +0000
+Message-ID: <257976.r1650600072@nixpkgs.nixlore.dev>
+In-Reply-To: <257976@nixpkgs.nixlore.dev>
+References: <257976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258018/commits/41f6a75f3fe00653b77fdf56f92b6fc63bc9acf2
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257976#pullrequestreview-1650600072
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As suggested in
-<https://github.com/signalapp/Signal-Desktop/issues/6259>
-run Signal with `--use-tray-icon` to show icon in tray.
----
- .../networking/instant-messengers/signal-desktop/generic.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-index 71b3660ca65d..72a5c55e9cb6 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-@@ -156,9 +156,10 @@ stdenv.mkDerivation rec {
-       --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
-     )
- 
--    # Fix the desktop link
-+    # Fix the desktop link and fix showing application icon in tray
-     substituteInPlace $out/share/applications/${pname}.desktop \
--      --replace "/opt/${dir}/${pname}" $out/bin/${pname}
-+      --replace "/opt/${dir}/${pname}" $out/bin/${pname} \
-+      --replace "bin/signal-desktop" "bin/signal-desktop --use-tray-icon"
- 
-     autoPatchelf --no-recurse -- "$out/lib/${dir}/"
-     patchelf --add-needed ${libpulseaudio}/lib/libpulse.so "$out/lib/${dir}/resources/app.asar.unpacked/node_modules/@signalapp/ringrtc/build/linux/libringrtc-x64.node"
+Reviewed-by: marsam <marsam@users.noreply.github.com>
