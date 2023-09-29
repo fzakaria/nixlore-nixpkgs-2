@@ -1,15 +1,25 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "tianyaochou" <tianyaochou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashfocus: 2.4.0 -> 2.4.1
-Date: Fri, 29 Sep 2023 16:28:34 +0000
-Message-ID: <257807.merged.1696004914@nixpkgs.nixlore.dev>
-In-Reply-To: <257807@nixpkgs.nixlore.dev>
-References: <257807@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: clisp on x86_64-darwin in preConfigure
+Date: Fri, 29 Sep 2023 16:29:11 +0000
+Message-ID: <258050.c1741178135@nixpkgs.nixlore.dev>
+In-Reply-To: <258050@nixpkgs.nixlore.dev>
+References: <258050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257807
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258050#issuecomment-1741178135
+X-GitHub-Login: tianyaochou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 780adc2e3353454a1989f6ee90940537b12777f5.
+Sorry, I wasn't clear. It fails at `preConfigure` stage, where the derivation configures modules. I did succeed to build it with
+```
+unpackPhase
+cd source
+patchPhase
+./configure --with-readline=true
+cd src
+make
+```
+
+Is there any difference in the way to build the package in nixpkgs from this?
