@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] domine: init at nightly-2023-08-10
-Date: Fri, 29 Sep 2023 14:23:16 +0000
-Message-ID: <245471.merged.1695997396@nixpkgs.nixlore.dev>
-In-Reply-To: <245471@nixpkgs.nixlore.dev>
-References: <245471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiobookshelf: init module
+Date: Fri, 29 Sep 2023 20:03:22 +0000
+Message-ID: <245184.c1741418175@nixpkgs.nixlore.dev>
+In-Reply-To: <245184@nixpkgs.nixlore.dev>
+References: <245184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245471
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245184#issuecomment-1741418175
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 679b746dfdb9173a893a2352162bbbaa5b99eff8.
+Thanks for your work on this, it inspired https://github.com/NixOS/nixpkgs/pull/258012 which was just merged. Feel free to add yourself as a maintainer, if you're interested.
