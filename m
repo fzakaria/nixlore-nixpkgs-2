@@ -1,27 +1,17 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rosenpass: refactor, add module and test
-Date: Thu, 28 Sep 2023 18:53:27 +0000
-Message-ID: <254813.rc1340553246@nixpkgs.nixlore.dev>
-In-Reply-To: <254813.rc1337547010@nixpkgs.nixlore.dev>
-References: <254813@nixpkgs.nixlore.dev> <254813.rc1337547010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/60] haskellPackages: update stackage and hackage
+Date: Fri, 29 Sep 2023 02:27:39 +0000
+Message-ID: <255037.c1740228922@nixpkgs.nixlore.dev>
+In-Reply-To: <255037@nixpkgs.nixlore.dev>
+References: <255037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254813#discussion_r1340553246
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255037#issuecomment-1740228922
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/rosenpass.nix b/nixos/modules/services/networking/rosenpass.nix
-> @@ -0,0 +1,220 @@
-> [...]
-> +with lib; let
-> +  cfg = config.services.rosenpass;
-> +  opt = options.services.rosenpass;
-> +  settingsFormat = pkgs.formats.toml { };
-> +in
-> +{
-> +  options.services.rosenpass = with types; {
-> +    enable = mkEnableOption "Rosenpass";
+Triggering eval after it was fixed on master.
 
-Alright. Added.
+@ofborg eval
