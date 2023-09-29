@@ -1,43 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] python311Packages.dvc-data: 2.16.4 -> 2.17.1
-Date: Fri, 29 Sep 2023 03:11:36 +0000
-Message-ID: <257949.patch.b69e6457f94a@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] python311Packages.boschshcpy: 0.2.68 -> 0.2.69
+Date: Fri, 29 Sep 2023 03:11:37 +0000
+Message-ID: <257949.patch.813e953f2075@nixpkgs.nixlore.dev>
 In-Reply-To: <257949@nixpkgs.nixlore.dev>
 References: <257949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257949/commits/b69e6457f94a353de391518d6424680837d48c6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257949/commits/813e953f20756d7e6586cca50882aad64765dd13
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/iterative/dvc-data/compare/refs/tags/2.16.4...2.17.1
-
-Changelog: https://github.com/iterative/dvc-data/releases/tag/2.17.1
+Diff: https://github.com/tschamm/boschshcpy/compare/0.2.68...0.2.69
 ---
- pkgs/development/python-modules/dvc-data/default.nix | 4 ++--
+ pkgs/development/python-modules/boschshcpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dvc-data/default.nix b/pkgs/development/python-modules/dvc-data/default.nix
-index 709e022c816f..7b7575801128 100644
---- a/pkgs/development/python-modules/dvc-data/default.nix
-+++ b/pkgs/development/python-modules/dvc-data/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/boschshcpy/default.nix b/pkgs/development/python-modules/boschshcpy/default.nix
+index a65ad69731f5..5f666c1fdfc8 100644
+--- a/pkgs/development/python-modules/boschshcpy/default.nix
++++ b/pkgs/development/python-modules/boschshcpy/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "dvc-data";
--  version = "2.16.4";
-+  version = "2.17.1";
-   format = "pyproject";
+   pname = "boschshcpy";
+-  version = "0.2.68";
++  version = "0.2.69";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "iterative";
+   disabled = pythonOlder "3.7";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "tschamm";
      repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-DvG1SFYDzLXhftfyCVbO9WNSZeRE2tRU1nbkIayJYv4=";
-+    hash = "sha256-Mb2dX2PXQVLI5HEOyxpfVh/9vL9BkQ8o8Ly3lYZ2eYI=";
+     rev = version;
+-    hash = "sha256-/W9Z1LjHpiAupA+D1tD+B0jmGhNbSo5aSv/nL2WSc8M=";
++    hash = "sha256-NXn92a+dhJhAfh92zvNQyrfNE7ZCCIl2er5569IXff8=";
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+   propagatedBuildInputs = [
