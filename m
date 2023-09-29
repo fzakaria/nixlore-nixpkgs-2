@@ -1,50 +1,82 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "Bruno Rodrigues" <bruno.rodrigues@mesr.etat.lu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Make Quarto available on all platforms
-Date: Fri, 29 Sep 2023 14:17:02 +0000
-Message-ID: <258043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] make quarto available for any platform
+Date: Fri, 29 Sep 2023 14:17:03 +0000
+Message-ID: <258043.patch.29e315c4d057@nixpkgs.nixlore.dev>
+In-Reply-To: <258043@nixpkgs.nixlore.dev>
+References: <258043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258043/commits/29e315c4d057a67fe8d091f0d6231c2d813876e1
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Makes Quarto version 1.3.450 available on any platform.
-
-Even though the linux amd64 tarball gets pulled, it builds successfully on an the platforms listed below.
-
-Fixes #251957
-
-Thanks to work done by @sagikazarmark
-
-pinging maintainers @MrTarantoga @minijackson
-
-fyi: @jbedo @Kupac @philipp-baumann
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258043
-base-commit: ed895961d176b724d5d4ccd3c609a926d04c1ab9
+ pkgs/development/libraries/quarto/default.nix | 23 +++++++++----------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
+index e87243fe8ef0..2aa36fba558a 100644
+--- a/pkgs/development/libraries/quarto/default.nix
++++ b/pkgs/development/libraries/quarto/default.nix
+@@ -7,12 +7,12 @@
+ , dart-sass
+ , rWrapper
+ , rPackages
+-, extraRPackages ? []
++, extraRPackages ? [ ]
+ , makeWrapper
+ , runCommand
+ , python3
+ , quarto
+-, extraPythonPackages ? ps: with ps; []
++, extraPythonPackages ? ps: with ps; [ ]
+ }:
+ 
+ stdenv.mkDerivation (final: {
+@@ -51,20 +51,20 @@ stdenv.mkDerivation (final: {
+   '';
+ 
+   installPhase = ''
+-      runHook preInstall
++    runHook preInstall
+ 
+-      mkdir -p $out/bin $out/share
++    mkdir -p $out/bin $out/share
+ 
+-      rm -r bin/tools
++    rm -r bin/tools
+ 
+-      mv bin/* $out/bin
+-      mv share/* $out/share
++    mv bin/* $out/bin
++    mv share/* $out/share
+ 
+-      runHook preInstall
++    runHook preInstall
+   '';
+ 
+   passthru.tests = {
+-    quarto-check = runCommand "quarto-check" {} ''
++    quarto-check = runCommand "quarto-check" { } ''
+       export HOME="$(mktemp -d)"
+       ${quarto}/bin/quarto check
+       touch $out
+@@ -74,14 +74,13 @@ stdenv.mkDerivation (final: {
+   meta = with lib; {
+     description = "Open-source scientific and technical publishing system built on Pandoc";
+     longDescription = ''
+-        Quarto is an open-source scientific and technical publishing system built on Pandoc.
+-        Quarto documents are authored using markdown, an easy to write plain text format.
++      Quarto is an open-source scientific and technical publishing system built on Pandoc.
++      Quarto documents are authored using markdown, an easy to write plain text format.
+     '';
+     homepage = "https://quarto.org/";
+     changelog = "https://github.com/quarto-dev/quarto-cli/releases/tag/v${version}";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ minijackson mrtarantoga ];
+-    platforms = [ "x86_64-linux" ];
+     sourceProvenance = with sourceTypes; [ binaryNativeCode binaryBytecode ];
+   };
+ })
