@@ -1,22 +1,17 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: support for Kerberos authentication
-Date: Fri, 29 Sep 2023 12:46:34 +0000
-Message-ID: <257989.rc1341321922@nixpkgs.nixlore.dev>
-In-Reply-To: <257989.rc1341038337@nixpkgs.nixlore.dev>
-References: <257989@nixpkgs.nixlore.dev> <257989.rc1341038337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst-lsp: set `meta.mainProgram`
+Date: Fri, 29 Sep 2023 12:50:08 +0000
+Message-ID: <258021.r1650714657@nixpkgs.nixlore.dev>
+In-Reply-To: <258021@nixpkgs.nixlore.dev>
+References: <258021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257989#discussion_r1341321922
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258021#pullrequestreview-1650714657
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
-> @@ -16,6 +16,7 @@
->  , enableWidevine ? false, widevine-cdm ? null
->  , commandLineArgs ? ""
->  , pulseSupport ? stdenv.isLinux, libpulseaudio
-> +, libkrb5
+Approved.
 
-Done, though I'd prefer it to be enabled by default :)
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
