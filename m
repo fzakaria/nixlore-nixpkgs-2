@@ -1,15 +1,17 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-{docker,podman}: use buildGoModule
-Date: Fri, 29 Sep 2023 11:32:47 +0000
-Message-ID: <257976.merged.1695987167@nixpkgs.nixlore.dev>
-In-Reply-To: <257976@nixpkgs.nixlore.dev>
-References: <257976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boohu: 0.13.0 -> 0.14.0
+Date: Fri, 29 Sep 2023 11:34:05 +0000
+Message-ID: <257936.r1650602158@nixpkgs.nixlore.dev>
+In-Reply-To: <257936@nixpkgs.nixlore.dev>
+References: <257936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257936#pullrequestreview-1650602158
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5d327e30a83270e49c746453a6fe43740ff3c88.
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
