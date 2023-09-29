@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/test-driver: reduce spam at boot hangs
-Date: Fri, 29 Sep 2023 01:48:10 +0000
-Message-ID: <257937.c1740206524@nixpkgs.nixlore.dev>
-In-Reply-To: <257937@nixpkgs.nixlore.dev>
-References: <257937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 117.0.1-1 -> 118.0.1-1
+Date: Fri, 29 Sep 2023 01:50:37 +0000
+Message-ID: <257920.merged.1695952237@nixpkgs.nixlore.dev>
+In-Reply-To: <257920@nixpkgs.nixlore.dev>
+References: <257920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257937#issuecomment-1740206524
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257920
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested successfully in a lanzaboote development.
+Merged into master as 3747e221671f904be4f13dc46ddc10368f80cc05.
