@@ -1,43 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.plexapi: 4.15.1 -> 4.15.3
-Date: Fri, 29 Sep 2023 07:07:30 +0000
-Message-ID: <257990.patch.c6367070a1d2@nixpkgs.nixlore.dev>
-In-Reply-To: <257990@nixpkgs.nixlore.dev>
-References: <257990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium,ungoogled-chromium: 117.0.5938.92 -> 117.0.5938.132
+Date: Fri, 29 Sep 2023 07:09:10 +0000
+Message-ID: <257886.r1650192116@nixpkgs.nixlore.dev>
+In-Reply-To: <257886@nixpkgs.nixlore.dev>
+References: <257886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257990/commits/c6367070a1d2d1ee6888f2dd006bb469a371478b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257886#pullrequestreview-1650192116
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pkkid/python-plexapi/compare/refs/tags/4.15.1...4.15.3
+Approved.
 
-Changelog: https://github.com/pkkid/python-plexapi/releases/tag/4.15.3
----
- pkgs/development/python-modules/plexapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/plexapi/default.nix b/pkgs/development/python-modules/plexapi/default.nix
-index c2623977be4c..d2ecca94cb4d 100644
---- a/pkgs/development/python-modules/plexapi/default.nix
-+++ b/pkgs/development/python-modules/plexapi/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "plexapi";
--  version = "4.15.1";
-+  version = "4.15.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "pkkid";
-     repo = "python-plexapi";
-     rev = "refs/tags/${version}";
--    hash = "sha256-mxVj98wbstUx/Abim7kzVVt/8kaAPVOhv4zt+PFgi3Y=";
-+    hash = "sha256-3Rnwo6KpOsfrIWmJjxh1DSDFoVqBckB0uZh5PdsjRO8=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: michaeladler <michaeladler@users.noreply.github.com>
