@@ -1,17 +1,19 @@
-From: "Fryuni" <Fryuni@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] turso-cli: 0.82.0 -> 0.85.3
-Date: Fri, 29 Sep 2023 18:20:30 +0000
-Message-ID: <257627.c1741312629@nixpkgs.nixlore.dev>
-In-Reply-To: <257627@nixpkgs.nixlore.dev>
-References: <257627@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2023-5217 (libvpx heap buffer overflow) tracking
+Date: Fri, 29 Sep 2023 18:20:39 +0000
+Message-ID: <258048.c1741312790@nixpkgs.nixlore.dev>
+In-Reply-To: <258048@nixpkgs.nixlore.dev>
+References: <258048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257627#issuecomment-1741312629
-X-GitHub-Login: Fryuni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258048#issuecomment-1741312790
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They had two releases with significant new features since I opened this PR 🤣 
+> > @WolfangAukang: indigenous-desktop, binary provenance, package seems obsolete
+> 
+> Not obsolete, they changed the repo name. I can build it from source, but the problem is that it does not work with an Electron version superior to 19.
 
-Daaaam
+Then it should be marked `knownVulnerable`, because they use an end-of-life and vulnerable electron version. Please make that happen if you are opposed to removing it.
