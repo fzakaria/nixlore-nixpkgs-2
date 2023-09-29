@@ -1,27 +1,17 @@
 From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] audiobookshelf: init module
-Date: Fri, 29 Sep 2023 20:01:09 +0000
-Message-ID: <258012.rc1341749553@nixpkgs.nixlore.dev>
-In-Reply-To: <258012.rc1341722081@nixpkgs.nixlore.dev>
-References: <258012@nixpkgs.nixlore.dev> <258012.rc1341722081@nixpkgs.nixlore.dev>
+Date: Fri, 29 Sep 2023 20:01:29 +0000
+Message-ID: <258012.r1651408935@nixpkgs.nixlore.dev>
+In-Reply-To: <258012@nixpkgs.nixlore.dev>
+References: <258012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258012#discussion_r1341749553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258012#pullrequestreview-1651408935
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/audiobookshelf.nix b/nixos/modules/services/web-apps/audiobookshelf.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +    };
-> +
-> +    networking.firewall = mkIf cfg.openFirewall {
-> +      allowedTCPPorts = [ cfg.port ];
-> +    };
-> +  };
-> +
-> +  meta.maintainers = with maintainers; [ wietsedv ];
+Approved.
 
-In fact, no need for you to do this. I'll do it the next time I come around touching this service.
+Reviewed-by: turion <turion@users.noreply.github.com>
