@@ -1,16 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update spyder dependencies declaration in postPatch in spyder's default .nix
-Date: Fri, 29 Sep 2023 11:55:58 +0000
-Message-ID: <257970.c1740769486@nixpkgs.nixlore.dev>
-In-Reply-To: <257970@nixpkgs.nixlore.dev>
-References: <257970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 0.91.0 -> 0.92.0
+Date: Fri, 29 Sep 2023 11:56:32 +0000
+Message-ID: <257930.merged.1695988592@nixpkgs.nixlore.dev>
+In-Reply-To: <257930@nixpkgs.nixlore.dev>
+References: <257930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257970#issuecomment-1740769486
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257930
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are 23k files named default.nix.
-Can you just be a little bit more specific?
+Merged into master as f1d249a007de3c4d5c62bf6c83a3d0ca5f20e284.
