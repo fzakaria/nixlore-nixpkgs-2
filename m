@@ -1,27 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.perf: fix path to dmesg
-Date: Fri, 29 Sep 2023 17:48:19 +0000
-Message-ID: <258027.rc1341652441@nixpkgs.nixlore.dev>
-In-Reply-To: <258027@nixpkgs.nixlore.dev>
-References: <258027@nixpkgs.nixlore.dev>
+Subject: Re: error: path '/nix/store/7a47nbg3myjqfl6r89ifr6yz3y04nk25-libidn2-2.3.4-bin' is not valid
+Date: Fri, 29 Sep 2023 17:59:35 +0000
+Message-ID: <257888.c1741289600@nixpkgs.nixlore.dev>
+In-Reply-To: <257888@nixpkgs.nixlore.dev>
+References: <257888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258027#discussion_r1341652441
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257888#issuecomment-1741289600
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/perf/perf-dmesg-path.diff b/pkgs/os-specific/linux/kernel/perf/perf-dmesg-path.diff
-> @@ -0,0 +1,13 @@
-> [...]
-> +--- tools/perf/util/evsel.c
-> ++++ tools/perf/util/evsel.c
-> +@@ -3053,7 +3053,7 @@ int evsel__open_strerror(struct evsel *evsel, struct target *target,
-> + 
-> + 	return scnprintf(msg, size,
-> + 	"The sys_perf_event_open() syscall returned with %d (%s) for event (%s).\n"
-> +-	"/bin/dmesg | grep -i perf may provide additional information.\n",
-> ++	"dmesg | grep -i perf may provide additional information.\n",
-
-could be a substituteInPlace instead
+Using this tip fixed this problem to me https://github.com/NixOS/nix/issues/9052#issuecomment-1740111801
