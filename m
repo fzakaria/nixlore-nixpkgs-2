@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deny: 0.14.2 -> 0.14.3
-Date: Fri, 29 Sep 2023 15:42:26 +0000
-Message-ID: <258041.merged.1696002146@nixpkgs.nixlore.dev>
-In-Reply-To: <258041@nixpkgs.nixlore.dev>
-References: <258041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.perf: fix path to dmesg
+Date: Fri, 29 Sep 2023 15:47:24 +0000
+Message-ID: <258027.r1651066574@nixpkgs.nixlore.dev>
+In-Reply-To: <258027@nixpkgs.nixlore.dev>
+References: <258027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258041
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258027#pullrequestreview-1651066574
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71f602f5eace2aeffac03da87ebbd8cfef51e24b.
+Approved.
+
+lgtm
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
