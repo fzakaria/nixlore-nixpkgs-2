@@ -1,44 +1,35 @@
-From: "wietsedv" <wietsedv@users.noreply.github.com>
+From: "Wietse de Vries" <wietsedvries@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] audiobookshelf: init module
-Date: Fri, 29 Sep 2023 10:03:05 +0000
-Message-ID: <258012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add wietsedv
+Date: Fri, 29 Sep 2023 10:03:06 +0000
+Message-ID: <258012.patch.483e3acfe68b@nixpkgs.nixlore.dev>
+In-Reply-To: <258012@nixpkgs.nixlore.dev>
+References: <258012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258012/commits/483e3acfe68b625d72a4ea8b60a4a784db4f1f59
 X-GitHub-Login: wietsedv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add audiobookshelf module. Two previous PRs seem to be outdated/abandoned: #201552 and #245184.
-
-This PR uses the test written by @dit7ya (#245184), but the main module is mostly written by myself.
-
-@rembo10 and @dit7ya, let me know if you want to be added as maintainers.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258012
-base-commit: dc1b36497513a2a38db61a9cc8a74f0fcab6e863
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cc0856f73c23..e21b3b132e75 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18582,6 +18582,12 @@
+     githubId = 7121530;
+     name = "Wolf Honoré";
+   };
++  wietsedv = {
++    email = "wietsedv@proton.me";
++    github = "wietsedv";
++    githubId = 13139101;
++    name = "Wietse de Vries";
++  };
+   wigust = {
+     name = "Oleg Pykhalov";
+     email = "go.wigust@gmail.com";
