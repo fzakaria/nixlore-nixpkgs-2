@@ -1,48 +1,855 @@
-From: "quinn-dougherty" <quinn-dougherty@users.noreply.github.com>
+From: "Quinn Dougherty" <quinnd@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Init: coqPackages.vcfloat at v2.1.1
-Date: Fri, 29 Sep 2023 04:18:42 +0000
-Message-ID: <257959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] `coqPackages.vcfloat`: init at version `v2.1.1`
+Date: Fri, 29 Sep 2023 04:18:43 +0000
+Message-ID: <257959.patch.bca5908585b1@nixpkgs.nixlore.dev>
+In-Reply-To: <257959@nixpkgs.nixlore.dev>
+References: <257959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257959/commits/bca5908585b190991873c2ce95dbcf7ca445e440
 X-GitHub-Login: quinn-dougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Closes https://github.com/NixOS/nixpkgs/issues/257548
-
-VCFloat: A Unified Coq Framework for Verifying C Programs with Floating-Point Computations
-
-Metadata
-    - homepage URL: https://verinum.org/
-    - source URL: https://github.com/VeriNum/vcfloat
-    - license: LGPL
-
-## Things done
-
-Built on `x86_64-linux`
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+To study floating point rounding errors in coq
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257959
-base-commit: 874b6543b7eb11357f3d17ed8fc5421ad8ecbffe
+ doc/hooks/mpi-check-hook.section.md           |    2 +-
+ doc/languages-frameworks/dotnet.section.md    |    2 +-
+ doc/languages-frameworks/haskell.section.md   |    4 +-
+ doc/languages-frameworks/php.section.md       |    2 +-
+ doc/languages-frameworks/vim.section.md       |    2 +-
+ lib/attrsets.nix                              |    8 +-
+ lib/default.nix                               |    1 +
+ lib/lists.nix                                 |   62 +-
+ lib/strings.nix                               |   58 +
+ lib/tests/misc.nix                            |   36 +-
+ lib/tests/modules.sh                          |    3 +
+ lib/tests/modules/gvariant.nix                |  142 +-
+ maintainers/maintainer-list.nix               |   22 +
+ .../manual/release-notes/rl-2105.section.md   |    2 +-
+ .../manual/release-notes/rl-2305.section.md   |    6 +-
+ .../manual/release-notes/rl-2311.section.md   |   32 +-
+ nixos/modules/misc/nixpkgs.nix                |   16 +-
+ .../services/matrix/matrix-sliding-sync.nix   |    4 +-
+ nixos/modules/services/misc/dysnomia.nix      |    2 +-
+ .../modules/services/networking/ssh/sshd.nix  |    2 +-
+ .../modules/services/torrent/transmission.nix |    2 +-
+ nixos/modules/tasks/filesystems.nix           |    9 +-
+ nixos/modules/virtualisation/oci-common.nix   |    2 +-
+ nixos/tests/openssh.nix                       |    2 +-
+ pkgs/README.md                                |    2 +-
+ pkgs/applications/audio/g4music/default.nix   |    9 +-
+ pkgs/applications/audio/helvum/default.nix    |    8 +-
+ .../blockchains/erigon/default.nix            |    6 +-
+ .../editors/jetbrains/plugins/plugins.json    |   14 +
+ .../jetbrains/plugins/specialPlugins.nix      |   12 +-
+ pkgs/applications/editors/rstudio/default.nix |   65 +-
+ .../rstudio/do-not-install-pandoc.patch       |   13 -
+ .../applications/editors/rstudio/package.json |   85 -
+ .../editors/rstudio/pandoc-nix-path.patch     |   17 +-
+ .../remove-quarto-from-generator.patch        |   32 -
+ .../editors/rstudio/use-system-node.patch     |   67 +-
+ .../editors/rstudio/use-system-quarto.patch   |   46 +
+ .../editors/vim/plugins/build-vim-plugin.nix  |    9 +-
+ .../editors/vim/plugins/default.nix           |    6 +-
+ .../editors/vim/plugins/generated.nix         | 2676 ++++++++--------
+ .../editors/vim/plugins/get-plugins.nix       |    4 +-
+ .../editors/vim/plugins/overrides.nix         |   38 +-
+ .../editors/vim/plugins/update.py             |    4 +-
+ .../editors/vim/plugins/vim-clap/default.nix  |    2 +-
+ .../editors/vim/plugins/vim-utils.nix         |    3 +-
+ .../vim/plugins/vim2nix/autoload/nix.vim      |    6 +-
+ .../emulators/retroarch/cores.nix             |   26 +-
+ .../emulators/retroarch/hashes.json           |    6 +
+ .../emulators/retroarch/update_cores.py       |    1 +
+ .../graphics/pixinsight/default.nix           |    4 +-
+ pkgs/applications/misc/blender/default.nix    |    6 +-
+ pkgs/applications/misc/hugo/default.nix       |    6 +-
+ .../misc/jetbrains-toolbox/default.nix        |    4 +-
+ pkgs/applications/misc/logseq/default.nix     |    4 +-
+ pkgs/applications/misc/lunatask/default.nix   |   12 +-
+ pkgs/applications/misc/obsidian/default.nix   |    6 +-
+ pkgs/applications/misc/oranda/default.nix     |    6 +-
+ pkgs/applications/misc/remnote/default.nix    |    4 +-
+ .../networking/avalanchego/default.nix        |    6 +-
+ .../networking/browsers/chromium/common.nix   |   14 +-
+ .../networking/browsers/chromium/default.nix  |   10 +-
+ .../networking/browsers/librewolf/src.json    |   10 +-
+ .../browsers/mullvad-browser/default.nix      |    2 +-
+ .../tor-browser-bundle-bin/default.nix        |  483 ---
+ .../tor-browser-bundle-bin/update.nix         |   62 -
+ .../browsers/tor-browser/default.nix          |  473 +++
+ .../browsers/tor-browser/update.nix           |   62 +
+ .../cluster/cloudfoundry-cli/default.nix      |    6 +-
+ .../networking/cluster/helm/default.nix       |    6 +-
+ .../networking/cluster/helmfile/default.nix   |    6 +-
+ .../networking/cluster/k3s/README.md          |    2 +-
+ pkgs/applications/networking/deck/default.nix |   14 +-
+ .../networking/dyndns/cfdyndns/Cargo.lock     | 2044 +++++++++++++
+ .../networking/dyndns/cfdyndns/default.nix    |   14 +-
+ .../feedreaders/newsboat/default.nix          |   14 +-
+ .../instant-messengers/discord/default.nix    |   24 +-
+ .../signalbackup-tools/default.nix            |    4 +-
+ .../kubo-migrator/all-migrations.nix          |    4 +-
+ .../networking/kubo-migrator/unwrapped.nix    |    6 +-
+ .../thunderbird-bin/release_sources.nix       |  530 ++--
+ .../mailreaders/thunderbird/packages.nix      |    4 +-
+ .../mailreaders/tutanota-desktop/default.nix  |    4 +-
+ .../networking/remote/xrdp/default.nix        |    4 +-
+ .../science/chemistry/mopac/default.nix       |    4 +-
+ pkgs/applications/science/math/sage/README.md |    2 +-
+ .../version-management/commitizen/default.nix |    9 +-
+ .../version-management/delta/default.nix      |    1 +
+ .../version-management/git-mit/default.nix    |    6 +-
+ .../git-when-merged/default.nix               |    4 +-
+ .../git-workspace/default.nix                 |   12 +-
+ .../version-management/tortoisehg/default.nix |   51 +-
+ pkgs/applications/video/hypnotix/default.nix  |    2 +
+ pkgs/applications/video/makemkv/default.nix   |    6 +-
+ .../virtualization/crun/default.nix           |    4 +-
+ pkgs/build-support/appimage/default.nix       |    1 +
+ pkgs/build-support/ocaml/topkg.nix            |   28 +
+ pkgs/by-name/ci/circle-flags/package.nix      |   36 +
+ pkgs/by-name/co/colorized-logs/package.nix    |   30 +
+ pkgs/by-name/co/comic-mandown/package.nix     |   17 +
+ pkgs/by-name/co/composefs/package.nix         |  101 +
+ pkgs/by-name/co/controku/package.nix          |    4 +
+ pkgs/by-name/go/goat/package.nix              |   26 +
+ pkgs/by-name/gr/grimblast/package.nix         |   61 +
+ pkgs/by-name/ju/justbuild/package.nix         |  175 ++
+ .../li/linux-wallpaperengine/package.nix      |   76 +
+ pkgs/by-name/op/openpgl/package.nix           |   41 +
+ pkgs/by-name/px/pxder/package.nix             |   66 +
+ pkgs/by-name/sl/slurm-nm/package.nix          |    4 +-
+ pkgs/by-name/tr/trealla/package.nix           |    4 +-
+ pkgs/data/fonts/unifont/default.nix           |    6 +-
+ pkgs/data/fonts/unifont_upper/default.nix     |    4 +-
+ .../v2ray-domain-list-community/default.nix   |    4 +-
+ pkgs/development/compilers/gleam/default.nix  |    6 +-
+ .../compilers/openjdk/darwin/17.nix           |   16 +-
+ .../coq-modules/vcfloat/default.nix           |   20 +
+ .../development/embedded/svdtools/default.nix |    6 +-
+ pkgs/development/haskell-modules/HACKING.md   |    2 +-
+ .../interpreters/yabasic/default.nix          |    4 +-
+ .../libraries/boringssl/default.nix           |   11 +-
+ .../libraries/capnproto/default.nix           |    4 +-
+ pkgs/development/libraries/dav1d/default.nix  |   16 +
+ pkgs/development/libraries/drogon/default.nix |    4 +-
+ pkgs/development/libraries/enchant/2.x.nix    |    4 +-
+ .../libraries/libetpan/default.nix            |    2 +
+ .../development/libraries/libicns/default.nix |   26 +-
+ .../libraries/librist/darwin.patch            |   14 +
+ .../development/libraries/librist/default.nix |    9 +-
+ pkgs/development/libraries/mongoc/default.nix |    4 +-
+ pkgs/development/libraries/opencv/3.x.nix     |   10 +
+ pkgs/development/libraries/opencv/4.x.nix     |   11 +
+ .../libraries/pipewire/wireplumber.nix        |   42 +-
+ pkgs/development/libraries/pplite/default.nix |   19 +
+ .../development/libraries/quictls/default.nix |    4 +-
+ .../development/libraries/xgboost/default.nix |    5 +-
+ .../lisp-modules-new-obsolete/doc/api.md      |    2 +-
+ .../lisp-modules-new-obsolete/doc/nix-cl.md   |    2 +-
+ pkgs/development/misc/resholve/README.md      |    2 +-
+ pkgs/development/node-packages/aliases.nix    |    2 +
+ .../node-packages/main-programs.nix           |    1 -
+ .../node-packages/node-packages.json          |    2 -
+ .../node-packages/node-packages.nix           |  189 --
+ .../ocaml-modules/apron/default.nix           |   17 +-
+ pkgs/development/ocaml-modules/b0/default.nix |   46 +
+ .../ocaml-modules/odig/default.nix            |   25 +
+ .../python-modules/aiocomelit/default.nix     |    4 +-
+ .../aiohttp-openmetrics/default.nix           |   13 +-
+ .../python-modules/aiostream/default.nix      |   35 +-
+ .../azure-storage-queue/default.nix           |    4 +-
+ .../bimmer-connected/default.nix              |    8 +-
+ .../python-modules/boschshcpy/default.nix     |    4 +-
+ .../python-modules/botocore-stubs/default.nix |    4 +-
+ .../python-modules/canals/default.nix         |    4 +-
+ .../python-modules/cloudflare/default.nix     |    4 +-
+ .../python-modules/comicon/default.nix        |   42 +
+ .../python-modules/controku/default.nix       |   52 +
+ .../python-modules/darkdetect/default.nix     |   44 +
+ .../python-modules/dbus-fast/default.nix      |    4 +-
+ .../python-modules/dns-lexicon/default.nix    |   84 +
+ .../python-modules/dvc-data/default.nix       |    4 +-
+ .../python-modules/ebooklib/default.nix       |   34 +
+ .../edk2-pytool-library/default.nix           |    4 +-
+ .../elastic-transport/default.nix             |    4 +-
+ .../python-modules/es-client/default.nix      |    4 +-
+ .../python-modules/exitcode/default.nix       |   40 +
+ .../python-modules/garth/default.nix          |    4 +-
+ .../google-ai-generativelanguage/default.nix  |    4 +-
+ .../google-cloud-logging/default.nix          |    4 +-
+ .../python-modules/hahomematic/default.nix    |   10 +-
+ .../python-modules/huey/default.nix           |    4 +-
+ .../python-modules/mandown/default.nix        |   65 +
+ .../python-modules/mobi/default.nix           |   44 +
+ .../python-modules/neo4j/default.nix          |    4 +-
+ .../python-modules/ntc-templates/default.nix  |    7 +-
+ .../python-modules/opower/default.nix         |    4 +-
+ .../python-modules/oss2/default.nix           |    4 +-
+ .../python-modules/podman/default.nix         |    4 +-
+ .../python-modules/pontos/default.nix         |    4 +-
+ .../python-modules/psychrolib/default.nix     |   43 +
+ .../py-dormakaba-dkey/default.nix             |    4 +-
+ .../python-modules/pybloom-live/default.nix   |   49 +
+ .../pyweatherflowudp/default.nix              |   62 +
+ .../python-modules/pywlroots/default.nix      |    6 +-
+ .../python-modules/qtile/default.nix          |   15 +-
+ .../sentence-splitter/default.nix             |   41 +
+ .../python-modules/simplemma/default.nix      |   36 +
+ .../python-modules/sqlparse/default.nix       |   10 +
+ .../python-modules/ssdpy/default.nix          |   48 +
+ .../python-modules/stix2-patterns/default.nix |   64 +
+ .../python-modules/xgboost/default.nix        |    4 +-
+ .../tools/analysis/checkov/default.nix        |    4 +-
+ .../tools/analysis/codeql/default.nix         |    4 +-
+ .../tools/build-managers/mill/default.nix     |    4 +-
+ pkgs/development/tools/cpm-cmake/default.nix  |    4 +-
+ pkgs/development/tools/electron/common.nix    |  204 ++
+ pkgs/development/tools/electron/default.nix   |   12 +
+ pkgs/development/tools/electron/info.json     | 2558 ++++++++++++++++
+ pkgs/development/tools/electron/update.py     |  277 ++
+ .../tools/electron/version-old.patch          |   42 +
+ pkgs/development/tools/electron/version.patch |   42 +
+ pkgs/development/tools/electron/wrapper.nix   |   28 +
+ pkgs/development/tools/esbuild/default.nix    |    4 +-
+ pkgs/development/tools/espup/default.nix      |   14 +-
+ pkgs/development/tools/go-mockery/default.nix |    4 +-
+ pkgs/development/tools/hclfmt/default.nix     |    6 +-
+ .../tools/language-servers/gopls/default.nix  |    1 +
+ .../perlnavigator/default.nix                 |    4 +-
+ .../tools/misc/one_gadget/Gemfile.lock        |    8 +-
+ .../tools/misc/one_gadget/default.nix         |    8 +-
+ .../tools/misc/one_gadget/gemset.nix          |   12 +-
+ .../tools/osslsigncode/default.nix            |    4 +-
+ .../grammars/tree-sitter-bash.json            |    9 +-
+ .../grammars/tree-sitter-beancount.json       |    9 +-
+ .../grammars/tree-sitter-bibtex.json          |    1 +
+ .../grammars/tree-sitter-c-sharp.json         |    1 +
+ .../tree-sitter/grammars/tree-sitter-c.json   |    9 +-
+ .../grammars/tree-sitter-clojure.json         |    1 +
+ .../grammars/tree-sitter-cmake.json           |    9 +-
+ .../grammars/tree-sitter-comment.json         |    9 +-
+ .../grammars/tree-sitter-commonlisp.json      |    9 +-
+ .../tree-sitter/grammars/tree-sitter-cpp.json |    9 +-
+ .../tree-sitter/grammars/tree-sitter-css.json |    9 +-
+ .../grammars/tree-sitter-cuda.json            |    9 +-
+ .../tree-sitter/grammars/tree-sitter-cue.json |    9 +-
+ .../grammars/tree-sitter-dart.json            |    9 +-
+ .../grammars/tree-sitter-devicetree.json      |    1 +
+ .../grammars/tree-sitter-dockerfile.json      |    1 +
+ .../tree-sitter/grammars/tree-sitter-dot.json |    1 +
+ .../tree-sitter/grammars/tree-sitter-eex.json |    1 +
+ .../grammars/tree-sitter-elisp.json           |    1 +
+ .../grammars/tree-sitter-elixir.json          |    1 +
+ .../tree-sitter/grammars/tree-sitter-elm.json |    9 +-
+ .../tree-sitter-embedded-template.json        |    1 +
+ .../grammars/tree-sitter-erlang.json          |    1 +
+ .../grammars/tree-sitter-fennel.json          |    1 +
+ .../grammars/tree-sitter-fish.json            |    1 +
+ .../grammars/tree-sitter-fortran.json         |    9 +-
+ .../grammars/tree-sitter-gdscript.json        |    1 +
+ .../grammars/tree-sitter-glimmer.json         |    1 +
+ .../grammars/tree-sitter-glsl.json            |    9 +-
+ .../tree-sitter/grammars/tree-sitter-go.json  |    9 +-
+ .../grammars/tree-sitter-godot-resource.json  |    1 +
+ .../grammars/tree-sitter-gomod.json           |    1 +
+ .../grammars/tree-sitter-gowork.json          |    1 +
+ .../grammars/tree-sitter-graphql.json         |    1 +
+ .../grammars/tree-sitter-haskell.json         |    9 +-
+ .../tree-sitter/grammars/tree-sitter-hcl.json |    9 +-
+ .../grammars/tree-sitter-heex.json            |    1 +
+ .../grammars/tree-sitter-hjson.json           |    1 +
+ .../grammars/tree-sitter-html.json            |    9 +-
+ .../grammars/tree-sitter-http.json            |    1 +
+ .../grammars/tree-sitter-janet-simple.json    |    1 +
+ .../grammars/tree-sitter-java.json            |    1 +
+ .../grammars/tree-sitter-javascript.json      |    9 +-
+ .../grammars/tree-sitter-jsdoc.json           |    9 +-
+ .../grammars/tree-sitter-json.json            |    9 +-
+ .../grammars/tree-sitter-json5.json           |    1 +
+ .../grammars/tree-sitter-jsonnet.json         |    9 +-
+ .../grammars/tree-sitter-julia.json           |    9 +-
+ .../grammars/tree-sitter-kotlin.json          |    1 +
+ .../grammars/tree-sitter-latex.json           |    1 +
+ .../grammars/tree-sitter-ledger.json          |    1 +
+ .../grammars/tree-sitter-llvm.json            |    9 +-
+ .../tree-sitter/grammars/tree-sitter-lua.json |    9 +-
+ .../grammars/tree-sitter-make.json            |    1 +
+ .../grammars/tree-sitter-markdown.json        |    9 +-
+ .../grammars/tree-sitter-nickel.json          |    9 +-
+ .../tree-sitter/grammars/tree-sitter-nix.json |    9 +-
+ .../grammars/tree-sitter-norg.json            |    1 +
+ .../tree-sitter/grammars/tree-sitter-nu.json  |    9 +-
+ .../grammars/tree-sitter-ocaml.json           |    9 +-
+ .../grammars/tree-sitter-org-nvim.json        |    9 +-
+ .../grammars/tree-sitter-perl.json            |    9 +-
+ .../tree-sitter/grammars/tree-sitter-pgn.json |    1 +
+ .../tree-sitter/grammars/tree-sitter-php.json |    9 +-
+ .../grammars/tree-sitter-pioasm.json          |    1 +
+ .../grammars/tree-sitter-prisma.json          |    1 +
+ .../tree-sitter/grammars/tree-sitter-pug.json |    9 +-
+ .../grammars/tree-sitter-python.json          |    9 +-
+ .../grammars/tree-sitter-ql-dbscheme.json     |    1 +
+ .../tree-sitter/grammars/tree-sitter-ql.json  |    1 +
+ .../grammars/tree-sitter-query.json           |    1 +
+ .../tree-sitter/grammars/tree-sitter-r.json   |    9 +-
+ .../grammars/tree-sitter-regex.json           |    9 +-
+ .../grammars/tree-sitter-rego.json            |    1 +
+ .../tree-sitter/grammars/tree-sitter-rst.json |    1 +
+ .../grammars/tree-sitter-ruby.json            |    1 +
+ .../grammars/tree-sitter-rust.json            |    9 +-
+ .../grammars/tree-sitter-scala.json           |    9 +-
+ .../grammars/tree-sitter-scheme.json          |    9 +-
+ .../grammars/tree-sitter-scss.json            |    1 +
+ .../grammars/tree-sitter-smithy.json          |    9 +-
+ .../grammars/tree-sitter-solidity.json        |    1 +
+ .../grammars/tree-sitter-sparql.json          |    1 +
+ .../tree-sitter/grammars/tree-sitter-sql.json |    9 +-
+ .../grammars/tree-sitter-supercollider.json   |    9 +-
+ .../grammars/tree-sitter-surface.json         |    1 +
+ .../grammars/tree-sitter-svelte.json          |    1 +
+ .../grammars/tree-sitter-tiger.json           |    9 +-
+ .../grammars/tree-sitter-tlaplus.json         |    1 +
+ .../grammars/tree-sitter-toml.json            |    1 +
+ .../tree-sitter/grammars/tree-sitter-tsq.json |    1 +
+ .../grammars/tree-sitter-turtle.json          |    1 +
+ .../grammars/tree-sitter-typescript.json      |    9 +-
+ .../grammars/tree-sitter-verilog.json         |    9 +-
+ .../tree-sitter/grammars/tree-sitter-vim.json |    1 +
+ .../tree-sitter/grammars/tree-sitter-vue.json |    1 +
+ .../grammars/tree-sitter-wing.json            |    9 +-
+ .../grammars/tree-sitter-yaml.json            |    1 +
+ .../grammars/tree-sitter-yang.json            |    1 +
+ .../tree-sitter/grammars/tree-sitter-zig.json |    1 +
+ .../tools/rust/cargo-binstall/default.nix     |    6 +-
+ .../tools/rust/cargo-dist/default.nix         |    6 +-
+ .../tools/rust/cargo-llvm-lines/default.nix   |    6 +-
+ .../tools/rust/cargo-make/default.nix         |    6 +-
+ .../tools/rust/cargo-nextest/default.nix      |    6 +-
+ pkgs/development/tools/typos/default.nix      |    6 +-
+ pkgs/development/web/flyctl/default.nix       |    6 +-
+ .../web/function-runner/default.nix           |    6 +-
+ pkgs/games/aaaaxy/default.nix                 |    6 +-
+ pkgs/games/atlauncher/default.nix             |   53 +-
+ pkgs/games/doom-ports/doomretro/default.nix   |    4 +-
+ pkgs/games/osu-lazer/bin.nix                  |    8 +-
+ pkgs/games/ultrastardx/default.nix            |    9 +-
+ pkgs/misc/vencord/default.nix                 |   10 +-
+ pkgs/misc/vencord/package-lock.json           | 1941 +++++-------
+ .../darwin/coconutbattery/default.nix         |    4 +-
+ pkgs/os-specific/darwin/raycast/default.nix   |    4 +-
+ pkgs/os-specific/darwin/rectangle/default.nix |    4 +-
+ .../linux/alsa-project/alsa-utils/default.nix |    4 +-
+ pkgs/os-specific/linux/net-tools/default.nix  |    2 +-
+ pkgs/os-specific/linux/nvidia-x11/default.nix |    6 +-
+ pkgs/os-specific/linux/pax-utils/default.nix  |    9 +-
+ pkgs/os-specific/linux/udisks/2-default.nix   |    4 +-
+ pkgs/servers/dns/coredns/default.nix          |   36 +-
+ pkgs/servers/fastnetmon-advanced/default.nix  |    4 +-
+ pkgs/servers/gotosocial/default.nix           |    6 +-
+ pkgs/servers/http/tomcat/tomcat-native.nix    |    4 +-
+ pkgs/servers/jackett/default.nix              |    4 +-
+ pkgs/servers/mastodon/default.nix             |   18 +-
+ pkgs/servers/mastodon/source.nix              |   12 +-
+ pkgs/servers/mastodon/update.sh               |   22 +-
+ pkgs/servers/mastodon/version.nix             |    1 -
+ pkgs/servers/mastodon/yarn-hash.nix           |    1 -
+ .../matrix-synapse/sliding-sync/default.nix   |    2 +-
+ pkgs/servers/nosql/ferretdb/default.nix       |    6 +-
+ pkgs/servers/readarr/default.nix              |    8 +-
+ pkgs/servers/scaphandre/default.nix           |    6 +-
+ pkgs/servers/tailscale/default.nix            |    6 +-
+ pkgs/servers/web-apps/engelsystem/default.nix |    4 +-
+ pkgs/servers/web-apps/lemmy/ui.nix            |    2 +-
+ pkgs/shells/fish/plugins/done.nix             |    4 +-
+ pkgs/test/vim/default.nix                     |    2 +-
+ pkgs/tools/admin/ansible/lint.nix             |    4 +-
+ pkgs/tools/admin/exoscale-cli/default.nix     |    4 +-
+ pkgs/tools/admin/granted/default.nix          |    6 +-
+ pkgs/tools/backup/mtx/default.nix             |    2 +-
+ pkgs/tools/graphics/gmic-qt/default.nix       |   13 +-
+ pkgs/tools/graphics/gmic/default.nix          |   13 +-
+ pkgs/tools/misc/esphome/dashboard.nix         |    4 +-
+ pkgs/tools/misc/esphome/default.nix           |    4 +-
+ pkgs/tools/misc/geekbench/5.nix               |   29 +-
+ pkgs/tools/misc/geekbench/6.nix               |   30 +-
+ pkgs/tools/misc/ical2orgpy/default.nix        |   36 +-
+ pkgs/tools/misc/phrase-cli/default.nix        |    7 +-
+ pkgs/tools/misc/twm/default.nix               |    6 +-
+ pkgs/tools/misc/twspace-crawler/default.nix   |    8 +-
+ pkgs/tools/misc/vector/Cargo.lock             | 2713 ++++++++++-------
+ pkgs/tools/misc/vector/default.nix            |   14 +-
+ .../vector/rust-1.71-unnecessary-mut.diff     |   22 -
+ pkgs/tools/networking/clash-meta/default.nix  |    2 +-
+ .../tools/networking/containerlab/default.nix |    6 +-
+ pkgs/tools/networking/findomain/default.nix   |    4 +-
+ pkgs/tools/networking/flannel/default.nix     |    6 +-
+ pkgs/tools/networking/sing-box/default.nix    |    6 +-
+ pkgs/tools/networking/vlan/default.nix        |    2 +-
+ .../disnix/disnixos/default.nix               |    4 +-
+ .../disnix/dysnomia/default.nix               |    4 +-
+ pkgs/tools/security/grype/default.nix         |    6 +-
+ ...s-to-dropped-sys_nerr-sys_errlist-fo.patch |   51 -
+ pkgs/tools/security/super/default.nix         |   56 -
+ pkgs/tools/security/tlsx/default.nix          |    6 +-
+ .../system/automatic-timezoned/default.nix    |    6 +-
+ pkgs/tools/text/hcledit/default.nix           |    6 +-
+ pkgs/tools/text/vale/default.nix              |    4 +-
+ pkgs/tools/virtualization/mkosi/default.nix   |   77 +-
+ pkgs/top-level/aliases.nix                    |    7 +-
+ pkgs/top-level/all-packages.nix               |   24 +-
+ pkgs/top-level/coq-packages.nix               |    1 +
+ pkgs/top-level/ocaml-packages.nix             |    6 +
+ pkgs/top-level/python-packages.nix            |   34 +-
+ 390 files changed, 12855 insertions(+), 6054 deletions(-)
+ delete mode 100644 pkgs/applications/editors/rstudio/do-not-install-pandoc.patch
+ delete mode 100644 pkgs/applications/editors/rstudio/package.json
+ delete mode 100644 pkgs/applications/editors/rstudio/remove-quarto-from-generator.patch
+ create mode 100644 pkgs/applications/editors/rstudio/use-system-quarto.patch
+ delete mode 100644 pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+ delete mode 100644 pkgs/applications/networking/browsers/tor-browser-bundle-bin/update.nix
+ create mode 100644 pkgs/applications/networking/browsers/tor-browser/default.nix
+ create mode 100644 pkgs/applications/networking/browsers/tor-browser/update.nix
+ create mode 100644 pkgs/applications/networking/dyndns/cfdyndns/Cargo.lock
+ create mode 100644 pkgs/build-support/ocaml/topkg.nix
+ create mode 100644 pkgs/by-name/ci/circle-flags/package.nix
+ create mode 100644 pkgs/by-name/co/colorized-logs/package.nix
+ create mode 100644 pkgs/by-name/co/comic-mandown/package.nix
+ create mode 100644 pkgs/by-name/co/composefs/package.nix
+ create mode 100644 pkgs/by-name/co/controku/package.nix
+ create mode 100644 pkgs/by-name/go/goat/package.nix
+ create mode 100644 pkgs/by-name/gr/grimblast/package.nix
+ create mode 100644 pkgs/by-name/ju/justbuild/package.nix
+ create mode 100644 pkgs/by-name/li/linux-wallpaperengine/package.nix
+ create mode 100644 pkgs/by-name/op/openpgl/package.nix
+ create mode 100644 pkgs/by-name/px/pxder/package.nix
+ create mode 100644 pkgs/development/coq-modules/vcfloat/default.nix
+ create mode 100644 pkgs/development/libraries/librist/darwin.patch
+ create mode 100644 pkgs/development/libraries/pplite/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/b0/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/odig/default.nix
+ create mode 100644 pkgs/development/python-modules/comicon/default.nix
+ create mode 100644 pkgs/development/python-modules/controku/default.nix
+ create mode 100644 pkgs/development/python-modules/darkdetect/default.nix
+ create mode 100644 pkgs/development/python-modules/dns-lexicon/default.nix
+ create mode 100644 pkgs/development/python-modules/ebooklib/default.nix
+ create mode 100644 pkgs/development/python-modules/exitcode/default.nix
+ create mode 100644 pkgs/development/python-modules/mandown/default.nix
+ create mode 100644 pkgs/development/python-modules/mobi/default.nix
+ create mode 100644 pkgs/development/python-modules/psychrolib/default.nix
+ create mode 100644 pkgs/development/python-modules/pybloom-live/default.nix
+ create mode 100644 pkgs/development/python-modules/pyweatherflowudp/default.nix
+ create mode 100644 pkgs/development/python-modules/sentence-splitter/default.nix
+ create mode 100644 pkgs/development/python-modules/simplemma/default.nix
+ create mode 100644 pkgs/development/python-modules/ssdpy/default.nix
+ create mode 100644 pkgs/development/python-modules/stix2-patterns/default.nix
+ create mode 100644 pkgs/development/tools/electron/common.nix
+ create mode 100644 pkgs/development/tools/electron/default.nix
+ create mode 100644 pkgs/development/tools/electron/info.json
+ create mode 100755 pkgs/development/tools/electron/update.py
+ create mode 100644 pkgs/development/tools/electron/version-old.patch
+ create mode 100644 pkgs/development/tools/electron/version.patch
+ create mode 100644 pkgs/development/tools/electron/wrapper.nix
+ delete mode 100644 pkgs/servers/mastodon/version.nix
+ delete mode 100644 pkgs/servers/mastodon/yarn-hash.nix
+ delete mode 100644 pkgs/tools/misc/vector/rust-1.71-unnecessary-mut.diff
+ delete mode 100644 pkgs/tools/security/super/0001-Remove-references-to-dropped-sys_nerr-sys_errlist-fo.patch
+ delete mode 100644 pkgs/tools/security/super/default.nix
+
+[nixlore: this patch is 1406243 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/doc/hooks/mpi-check-hook.section.md b/doc/hooks/mpi-check-hook.section.md
+diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
+diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+diff --git a/doc/languages-frameworks/php.section.md b/doc/languages-frameworks/php.section.md
+diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+diff --git a/lib/default.nix b/lib/default.nix
+diff --git a/lib/lists.nix b/lib/lists.nix
+diff --git a/lib/strings.nix b/lib/strings.nix
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+diff --git a/lib/tests/modules/gvariant.nix b/lib/tests/modules/gvariant.nix
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2105.section.md b/nixos/doc/manual/release-notes/rl-2105.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+diff --git a/nixos/modules/services/matrix/matrix-sliding-sync.nix b/nixos/modules/services/matrix/matrix-sliding-sync.nix
+diff --git a/nixos/modules/services/misc/dysnomia.nix b/nixos/modules/services/misc/dysnomia.nix
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
+diff --git a/nixos/modules/virtualisation/oci-common.nix b/nixos/modules/virtualisation/oci-common.nix
+diff --git a/nixos/tests/openssh.nix b/nixos/tests/openssh.nix
+diff --git a/pkgs/README.md b/pkgs/README.md
+diff --git a/pkgs/applications/audio/g4music/default.nix b/pkgs/applications/audio/g4music/default.nix
+diff --git a/pkgs/applications/audio/helvum/default.nix b/pkgs/applications/audio/helvum/default.nix
+diff --git a/pkgs/applications/blockchains/erigon/default.nix b/pkgs/applications/blockchains/erigon/default.nix
+diff --git a/pkgs/applications/editors/jetbrains/plugins/plugins.json b/pkgs/applications/editors/jetbrains/plugins/plugins.json
+diff --git a/pkgs/applications/editors/jetbrains/plugins/specialPlugins.nix b/pkgs/applications/editors/jetbrains/plugins/specialPlugins.nix
+diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
+diff --git a/pkgs/applications/editors/rstudio/do-not-install-pandoc.patch b/pkgs/applications/editors/rstudio/do-not-install-pandoc.patch
+diff --git a/pkgs/applications/editors/rstudio/package.json b/pkgs/applications/editors/rstudio/package.json
+diff --git a/pkgs/applications/editors/rstudio/pandoc-nix-path.patch b/pkgs/applications/editors/rstudio/pandoc-nix-path.patch
+diff --git a/pkgs/applications/editors/rstudio/remove-quarto-from-generator.patch b/pkgs/applications/editors/rstudio/remove-quarto-from-generator.patch
+diff --git a/pkgs/applications/editors/rstudio/use-system-node.patch b/pkgs/applications/editors/rstudio/use-system-node.patch
+diff --git a/pkgs/applications/editors/rstudio/use-system-quarto.patch b/pkgs/applications/editors/rstudio/use-system-quarto.patch
+diff --git a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
+diff --git a/pkgs/applications/editors/vim/plugins/default.nix b/pkgs/applications/editors/vim/plugins/default.nix
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+diff --git a/pkgs/applications/editors/vim/plugins/get-plugins.nix b/pkgs/applications/editors/vim/plugins/get-plugins.nix
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+diff --git a/pkgs/applications/editors/vim/plugins/update.py b/pkgs/applications/editors/vim/plugins/update.py
+diff --git a/pkgs/applications/editors/vim/plugins/vim-clap/default.nix b/pkgs/applications/editors/vim/plugins/vim-clap/default.nix
+diff --git a/pkgs/applications/editors/vim/plugins/vim-utils.nix b/pkgs/applications/editors/vim/plugins/vim-utils.nix
+diff --git a/pkgs/applications/editors/vim/plugins/vim2nix/autoload/nix.vim b/pkgs/applications/editors/vim/plugins/vim2nix/autoload/nix.vim
+diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
+diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
+diff --git a/pkgs/applications/emulators/retroarch/update_cores.py b/pkgs/applications/emulators/retroarch/update_cores.py
+diff --git a/pkgs/applications/graphics/pixinsight/default.nix b/pkgs/applications/graphics/pixinsight/default.nix
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
+diff --git a/pkgs/applications/misc/jetbrains-toolbox/default.nix b/pkgs/applications/misc/jetbrains-toolbox/default.nix
+diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
+diff --git a/pkgs/applications/misc/lunatask/default.nix b/pkgs/applications/misc/lunatask/default.nix
+diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
+diff --git a/pkgs/applications/misc/oranda/default.nix b/pkgs/applications/misc/oranda/default.nix
+diff --git a/pkgs/applications/misc/remnote/default.nix b/pkgs/applications/misc/remnote/default.nix
+diff --git a/pkgs/applications/networking/avalanchego/default.nix b/pkgs/applications/networking/avalanchego/default.nix
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
+diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/update.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/update.nix
+diff --git a/pkgs/applications/networking/browsers/tor-browser/default.nix b/pkgs/applications/networking/browsers/tor-browser/default.nix
+diff --git a/pkgs/applications/networking/browsers/tor-browser/update.nix b/pkgs/applications/networking/browsers/tor-browser/update.nix
+diff --git a/pkgs/applications/networking/cluster/cloudfoundry-cli/default.nix b/pkgs/applications/networking/cluster/cloudfoundry-cli/default.nix
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+diff --git a/pkgs/applications/networking/cluster/helmfile/default.nix b/pkgs/applications/networking/cluster/helmfile/default.nix
+diff --git a/pkgs/applications/networking/cluster/k3s/README.md b/pkgs/applications/networking/cluster/k3s/README.md
+diff --git a/pkgs/applications/networking/deck/default.nix b/pkgs/applications/networking/deck/default.nix
+diff --git a/pkgs/applications/networking/dyndns/cfdyndns/Cargo.lock b/pkgs/applications/networking/dyndns/cfdyndns/Cargo.lock
+diff --git a/pkgs/applications/networking/dyndns/cfdyndns/default.nix b/pkgs/applications/networking/dyndns/cfdyndns/default.nix
+diff --git a/pkgs/applications/networking/feedreaders/newsboat/default.nix b/pkgs/applications/networking/feedreaders/newsboat/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
+diff --git a/pkgs/applications/networking/kubo-migrator/all-migrations.nix b/pkgs/applications/networking/kubo-migrator/all-migrations.nix
+diff --git a/pkgs/applications/networking/kubo-migrator/unwrapped.nix b/pkgs/applications/networking/kubo-migrator/unwrapped.nix
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/release_sources.nix b/pkgs/applications/networking/mailreaders/thunderbird-bin/release_sources.nix
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+diff --git a/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix b/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix
+diff --git a/pkgs/applications/networking/remote/xrdp/default.nix b/pkgs/applications/networking/remote/xrdp/default.nix
+diff --git a/pkgs/applications/science/chemistry/mopac/default.nix b/pkgs/applications/science/chemistry/mopac/default.nix
+diff --git a/pkgs/applications/science/math/sage/README.md b/pkgs/applications/science/math/sage/README.md
+diff --git a/pkgs/applications/version-management/commitizen/default.nix b/pkgs/applications/version-management/commitizen/default.nix
+diff --git a/pkgs/applications/version-management/delta/default.nix b/pkgs/applications/version-management/delta/default.nix
+diff --git a/pkgs/applications/version-management/git-mit/default.nix b/pkgs/applications/version-management/git-mit/default.nix
+diff --git a/pkgs/applications/version-management/git-when-merged/default.nix b/pkgs/applications/version-management/git-when-merged/default.nix
+diff --git a/pkgs/applications/version-management/git-workspace/default.nix b/pkgs/applications/version-management/git-workspace/default.nix
+diff --git a/pkgs/applications/version-management/tortoisehg/default.nix b/pkgs/applications/version-management/tortoisehg/default.nix
+diff --git a/pkgs/applications/video/hypnotix/default.nix b/pkgs/applications/video/hypnotix/default.nix
+diff --git a/pkgs/applications/video/makemkv/default.nix b/pkgs/applications/video/makemkv/default.nix
+diff --git a/pkgs/applications/virtualization/crun/default.nix b/pkgs/applications/virtualization/crun/default.nix
+diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
+diff --git a/pkgs/build-support/ocaml/topkg.nix b/pkgs/build-support/ocaml/topkg.nix
+diff --git a/pkgs/by-name/ci/circle-flags/package.nix b/pkgs/by-name/ci/circle-flags/package.nix
+diff --git a/pkgs/by-name/co/colorized-logs/package.nix b/pkgs/by-name/co/colorized-logs/package.nix
+diff --git a/pkgs/by-name/co/comic-mandown/package.nix b/pkgs/by-name/co/comic-mandown/package.nix
+diff --git a/pkgs/by-name/co/composefs/package.nix b/pkgs/by-name/co/composefs/package.nix
+diff --git a/pkgs/by-name/co/controku/package.nix b/pkgs/by-name/co/controku/package.nix
+diff --git a/pkgs/by-name/go/goat/package.nix b/pkgs/by-name/go/goat/package.nix
+diff --git a/pkgs/by-name/gr/grimblast/package.nix b/pkgs/by-name/gr/grimblast/package.nix
+diff --git a/pkgs/by-name/ju/justbuild/package.nix b/pkgs/by-name/ju/justbuild/package.nix
+diff --git a/pkgs/by-name/li/linux-wallpaperengine/package.nix b/pkgs/by-name/li/linux-wallpaperengine/package.nix
+diff --git a/pkgs/by-name/op/openpgl/package.nix b/pkgs/by-name/op/openpgl/package.nix
+diff --git a/pkgs/by-name/px/pxder/package.nix b/pkgs/by-name/px/pxder/package.nix
+diff --git a/pkgs/by-name/sl/slurm-nm/package.nix b/pkgs/by-name/sl/slurm-nm/package.nix
+diff --git a/pkgs/by-name/tr/trealla/package.nix b/pkgs/by-name/tr/trealla/package.nix
+diff --git a/pkgs/data/fonts/unifont/default.nix b/pkgs/data/fonts/unifont/default.nix
+diff --git a/pkgs/data/fonts/unifont_upper/default.nix b/pkgs/data/fonts/unifont_upper/default.nix
+diff --git a/pkgs/data/misc/v2ray-domain-list-community/default.nix b/pkgs/data/misc/v2ray-domain-list-community/default.nix
+diff --git a/pkgs/development/compilers/gleam/default.nix b/pkgs/development/compilers/gleam/default.nix
+diff --git a/pkgs/development/compilers/openjdk/darwin/17.nix b/pkgs/development/compilers/openjdk/darwin/17.nix
+diff --git a/pkgs/development/coq-modules/vcfloat/default.nix b/pkgs/development/coq-modules/vcfloat/default.nix
+diff --git a/pkgs/development/embedded/svdtools/default.nix b/pkgs/development/embedded/svdtools/default.nix
+diff --git a/pkgs/development/haskell-modules/HACKING.md b/pkgs/development/haskell-modules/HACKING.md
+diff --git a/pkgs/development/interpreters/yabasic/default.nix b/pkgs/development/interpreters/yabasic/default.nix
+diff --git a/pkgs/development/libraries/boringssl/default.nix b/pkgs/development/libraries/boringssl/default.nix
+diff --git a/pkgs/development/libraries/capnproto/default.nix b/pkgs/development/libraries/capnproto/default.nix
+diff --git a/pkgs/development/libraries/dav1d/default.nix b/pkgs/development/libraries/dav1d/default.nix
+diff --git a/pkgs/development/libraries/drogon/default.nix b/pkgs/development/libraries/drogon/default.nix
+diff --git a/pkgs/development/libraries/enchant/2.x.nix b/pkgs/development/libraries/enchant/2.x.nix
+diff --git a/pkgs/development/libraries/libetpan/default.nix b/pkgs/development/libraries/libetpan/default.nix
+diff --git a/pkgs/development/libraries/libicns/default.nix b/pkgs/development/libraries/libicns/default.nix
+diff --git a/pkgs/development/libraries/librist/darwin.patch b/pkgs/development/libraries/librist/darwin.patch
+diff --git a/pkgs/development/libraries/librist/default.nix b/pkgs/development/libraries/librist/default.nix
+diff --git a/pkgs/development/libraries/mongoc/default.nix b/pkgs/development/libraries/mongoc/default.nix
+diff --git a/pkgs/development/libraries/opencv/3.x.nix b/pkgs/development/libraries/opencv/3.x.nix
+diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+diff --git a/pkgs/development/libraries/pipewire/wireplumber.nix b/pkgs/development/libraries/pipewire/wireplumber.nix
+diff --git a/pkgs/development/libraries/pplite/default.nix b/pkgs/development/libraries/pplite/default.nix
+diff --git a/pkgs/development/libraries/quictls/default.nix b/pkgs/development/libraries/quictls/default.nix
+diff --git a/pkgs/development/libraries/xgboost/default.nix b/pkgs/development/libraries/xgboost/default.nix
+diff --git a/pkgs/development/lisp-modules-new-obsolete/doc/api.md b/pkgs/development/lisp-modules-new-obsolete/doc/api.md
+diff --git a/pkgs/development/lisp-modules-new-obsolete/doc/nix-cl.md b/pkgs/development/lisp-modules-new-obsolete/doc/nix-cl.md
+diff --git a/pkgs/development/misc/resholve/README.md b/pkgs/development/misc/resholve/README.md
+diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+diff --git a/pkgs/development/node-packages/main-programs.nix b/pkgs/development/node-packages/main-programs.nix
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+diff --git a/pkgs/development/ocaml-modules/apron/default.nix b/pkgs/development/ocaml-modules/apron/default.nix
+diff --git a/pkgs/development/ocaml-modules/b0/default.nix b/pkgs/development/ocaml-modules/b0/default.nix
+diff --git a/pkgs/development/ocaml-modules/odig/default.nix b/pkgs/development/ocaml-modules/odig/default.nix
+diff --git a/pkgs/development/python-modules/aiocomelit/default.nix b/pkgs/development/python-modules/aiocomelit/default.nix
+diff --git a/pkgs/development/python-modules/aiohttp-openmetrics/default.nix b/pkgs/development/python-modules/aiohttp-openmetrics/default.nix
+diff --git a/pkgs/development/python-modules/aiostream/default.nix b/pkgs/development/python-modules/aiostream/default.nix
+diff --git a/pkgs/development/python-modules/azure-storage-queue/default.nix b/pkgs/development/python-modules/azure-storage-queue/default.nix
+diff --git a/pkgs/development/python-modules/bimmer-connected/default.nix b/pkgs/development/python-modules/bimmer-connected/default.nix
+diff --git a/pkgs/development/python-modules/boschshcpy/default.nix b/pkgs/development/python-modules/boschshcpy/default.nix
+diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
+diff --git a/pkgs/development/python-modules/canals/default.nix b/pkgs/development/python-modules/canals/default.nix
+diff --git a/pkgs/development/python-modules/cloudflare/default.nix b/pkgs/development/python-modules/cloudflare/default.nix
+diff --git a/pkgs/development/python-modules/comicon/default.nix b/pkgs/development/python-modules/comicon/default.nix
+diff --git a/pkgs/development/python-modules/controku/default.nix b/pkgs/development/python-modules/controku/default.nix
+diff --git a/pkgs/development/python-modules/darkdetect/default.nix b/pkgs/development/python-modules/darkdetect/default.nix
+diff --git a/pkgs/development/python-modules/dbus-fast/default.nix b/pkgs/development/python-modules/dbus-fast/default.nix
+diff --git a/pkgs/development/python-modules/dns-lexicon/default.nix b/pkgs/development/python-modules/dns-lexicon/default.nix
+diff --git a/pkgs/development/python-modules/dvc-data/default.nix b/pkgs/development/python-modules/dvc-data/default.nix
+diff --git a/pkgs/development/python-modules/ebooklib/default.nix b/pkgs/development/python-modules/ebooklib/default.nix
+diff --git a/pkgs/development/python-modules/edk2-pytool-library/default.nix b/pkgs/development/python-modules/edk2-pytool-library/default.nix
+diff --git a/pkgs/development/python-modules/elastic-transport/default.nix b/pkgs/development/python-modules/elastic-transport/default.nix
+diff --git a/pkgs/development/python-modules/es-client/default.nix b/pkgs/development/python-modules/es-client/default.nix
+diff --git a/pkgs/development/python-modules/exitcode/default.nix b/pkgs/development/python-modules/exitcode/default.nix
+diff --git a/pkgs/development/python-modules/garth/default.nix b/pkgs/development/python-modules/garth/default.nix
+diff --git a/pkgs/development/python-modules/google-ai-generativelanguage/default.nix b/pkgs/development/python-modules/google-ai-generativelanguage/default.nix
+diff --git a/pkgs/development/python-modules/google-cloud-logging/default.nix b/pkgs/development/python-modules/google-cloud-logging/default.nix
+diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
+diff --git a/pkgs/development/python-modules/huey/default.nix b/pkgs/development/python-modules/huey/default.nix
+diff --git a/pkgs/development/python-modules/mandown/default.nix b/pkgs/development/python-modules/mandown/default.nix
+diff --git a/pkgs/development/python-modules/mobi/default.nix b/pkgs/development/python-modules/mobi/default.nix
+diff --git a/pkgs/development/python-modules/neo4j/default.nix b/pkgs/development/python-modules/neo4j/default.nix
+diff --git a/pkgs/development/python-modules/ntc-templates/default.nix b/pkgs/development/python-modules/ntc-templates/default.nix
+diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
+diff --git a/pkgs/development/python-modules/oss2/default.nix b/pkgs/development/python-modules/oss2/default.nix
+diff --git a/pkgs/development/python-modules/podman/default.nix b/pkgs/development/python-modules/podman/default.nix
+diff --git a/pkgs/development/python-modules/pontos/default.nix b/pkgs/development/python-modules/pontos/default.nix
+diff --git a/pkgs/development/python-modules/psychrolib/default.nix b/pkgs/development/python-modules/psychrolib/default.nix
+diff --git a/pkgs/development/python-modules/py-dormakaba-dkey/default.nix b/pkgs/development/python-modules/py-dormakaba-dkey/default.nix
+diff --git a/pkgs/development/python-modules/pybloom-live/default.nix b/pkgs/development/python-modules/pybloom-live/default.nix
+diff --git a/pkgs/development/python-modules/pyweatherflowudp/default.nix b/pkgs/development/python-modules/pyweatherflowudp/default.nix
+diff --git a/pkgs/development/python-modules/pywlroots/default.nix b/pkgs/development/python-modules/pywlroots/default.nix
+diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
+diff --git a/pkgs/development/python-modules/sentence-splitter/default.nix b/pkgs/development/python-modules/sentence-splitter/default.nix
+diff --git a/pkgs/development/python-modules/simplemma/default.nix b/pkgs/development/python-modules/simplemma/default.nix
+diff --git a/pkgs/development/python-modules/sqlparse/default.nix b/pkgs/development/python-modules/sqlparse/default.nix
+diff --git a/pkgs/development/python-modules/ssdpy/default.nix b/pkgs/development/python-modules/ssdpy/default.nix
+diff --git a/pkgs/development/python-modules/stix2-patterns/default.nix b/pkgs/development/python-modules/stix2-patterns/default.nix
+diff --git a/pkgs/development/python-modules/xgboost/default.nix b/pkgs/development/python-modules/xgboost/default.nix
+diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
+diff --git a/pkgs/development/tools/analysis/codeql/default.nix b/pkgs/development/tools/analysis/codeql/default.nix
+diff --git a/pkgs/development/tools/build-managers/mill/default.nix b/pkgs/development/tools/build-managers/mill/default.nix
+diff --git a/pkgs/development/tools/cpm-cmake/default.nix b/pkgs/development/tools/cpm-cmake/default.nix
+diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
+diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+diff --git a/pkgs/development/tools/electron/update.py b/pkgs/development/tools/electron/update.py
+diff --git a/pkgs/development/tools/electron/version-old.patch b/pkgs/development/tools/electron/version-old.patch
+diff --git a/pkgs/development/tools/electron/version.patch b/pkgs/development/tools/electron/version.patch
+diff --git a/pkgs/development/tools/electron/wrapper.nix b/pkgs/development/tools/electron/wrapper.nix
+diff --git a/pkgs/development/tools/esbuild/default.nix b/pkgs/development/tools/esbuild/default.nix
+diff --git a/pkgs/development/tools/espup/default.nix b/pkgs/development/tools/espup/default.nix
+diff --git a/pkgs/development/tools/go-mockery/default.nix b/pkgs/development/tools/go-mockery/default.nix
+diff --git a/pkgs/development/tools/hclfmt/default.nix b/pkgs/development/tools/hclfmt/default.nix
+diff --git a/pkgs/development/tools/language-servers/gopls/default.nix b/pkgs/development/tools/language-servers/gopls/default.nix
+diff --git a/pkgs/development/tools/language-servers/perlnavigator/default.nix b/pkgs/development/tools/language-servers/perlnavigator/default.nix
+diff --git a/pkgs/development/tools/misc/one_gadget/Gemfile.lock b/pkgs/development/tools/misc/one_gadget/Gemfile.lock
+diff --git a/pkgs/development/tools/misc/one_gadget/default.nix b/pkgs/development/tools/misc/one_gadget/default.nix
+diff --git a/pkgs/development/tools/misc/one_gadget/gemset.nix b/pkgs/development/tools/misc/one_gadget/gemset.nix
+diff --git a/pkgs/development/tools/osslsigncode/default.nix b/pkgs/development/tools/osslsigncode/default.nix
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-bash.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-bash.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-beancount.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-beancount.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-bibtex.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-bibtex.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-c-sharp.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-c-sharp.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-c.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-c.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-clojure.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-clojure.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-cmake.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-cmake.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-comment.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-comment.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-commonlisp.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-commonlisp.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-cpp.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-cpp.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-css.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-css.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-cuda.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-cuda.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-cue.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-cue.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-dart.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-dart.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-devicetree.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-devicetree.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-dockerfile.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-dockerfile.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-dot.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-dot.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-eex.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-eex.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-elisp.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-elisp.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-elixir.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-elixir.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-elm.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-elm.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-embedded-template.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-embedded-template.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-erlang.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-erlang.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-fennel.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-fennel.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-fish.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-fish.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-fortran.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-fortran.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gdscript.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gdscript.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-glimmer.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-glimmer.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-glsl.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-glsl.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-go.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-go.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-godot-resource.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-godot-resource.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gomod.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gomod.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gowork.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-gowork.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-graphql.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-graphql.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-haskell.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-haskell.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-hcl.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-hcl.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-heex.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-heex.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-hjson.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-hjson.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-html.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-html.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-http.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-http.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-janet-simple.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-janet-simple.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-java.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-java.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-javascript.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-javascript.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-jsdoc.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-jsdoc.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-json.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-json.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-json5.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-json5.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-jsonnet.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-jsonnet.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-julia.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-julia.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-kotlin.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-kotlin.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-latex.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-latex.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-ledger.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-ledger.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-llvm.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-llvm.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-lua.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-lua.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-make.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-make.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-markdown.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-markdown.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-nickel.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-nickel.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-nix.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-nix.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-norg.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-norg.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-nu.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-nu.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-ocaml.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-ocaml.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-org-nvim.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-org-nvim.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-perl.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-perl.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-pgn.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-pgn.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-php.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-php.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-pioasm.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-pioasm.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-prisma.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-prisma.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-pug.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-pug.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-python.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-python.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-ql-dbscheme.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-ql-dbscheme.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-ql.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-ql.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-query.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-query.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-r.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-r.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-regex.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-regex.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-rego.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-rego.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-rst.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-rst.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-ruby.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-ruby.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-rust.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-rust.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-scala.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-scala.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-scheme.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-scheme.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-scss.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-scss.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-smithy.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-smithy.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-solidity.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-solidity.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-sparql.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-sparql.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-sql.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-sql.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-supercollider.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-supercollider.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-surface.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-surface.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-svelte.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-svelte.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-tiger.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-tiger.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-tlaplus.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-tlaplus.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-toml.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-toml.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-tsq.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-tsq.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-turtle.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-turtle.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-typescript.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-typescript.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-verilog.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-verilog.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-vim.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-vim.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-vue.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-vue.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-wing.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-wing.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-yaml.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-yaml.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-yang.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-yang.json
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-zig.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-zig.json
+diff --git a/pkgs/development/tools/rust/cargo-binstall/default.nix b/pkgs/development/tools/rust/cargo-binstall/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-dist/default.nix b/pkgs/development/tools/rust/cargo-dist/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-llvm-lines/default.nix b/pkgs/development/tools/rust/cargo-llvm-lines/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-make/default.nix b/pkgs/development/tools/rust/cargo-make/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-nextest/default.nix b/pkgs/development/tools/rust/cargo-nextest/default.nix
+diff --git a/pkgs/development/tools/typos/default.nix b/pkgs/development/tools/typos/default.nix
+diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
+diff --git a/pkgs/development/web/function-runner/default.nix b/pkgs/development/web/function-runner/default.nix
+diff --git a/pkgs/games/aaaaxy/default.nix b/pkgs/games/aaaaxy/default.nix
+diff --git a/pkgs/games/atlauncher/default.nix b/pkgs/games/atlauncher/default.nix
+diff --git a/pkgs/games/doom-ports/doomretro/default.nix b/pkgs/games/doom-ports/doomretro/default.nix
+diff --git a/pkgs/games/osu-lazer/bin.nix b/pkgs/games/osu-lazer/bin.nix
+diff --git a/pkgs/games/ultrastardx/default.nix b/pkgs/games/ultrastardx/default.nix
+diff --git a/pkgs/misc/vencord/default.nix b/pkgs/misc/vencord/default.nix
+diff --git a/pkgs/misc/vencord/package-lock.json b/pkgs/misc/vencord/package-lock.json
+diff --git a/pkgs/os-specific/darwin/coconutbattery/default.nix b/pkgs/os-specific/darwin/coconutbattery/default.nix
+diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
+diff --git a/pkgs/os-specific/darwin/rectangle/default.nix b/pkgs/os-specific/darwin/rectangle/default.nix
+diff --git a/pkgs/os-specific/linux/alsa-project/alsa-utils/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-utils/default.nix
+diff --git a/pkgs/os-specific/linux/net-tools/default.nix b/pkgs/os-specific/linux/net-tools/default.nix
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+diff --git a/pkgs/os-specific/linux/pax-utils/default.nix b/pkgs/os-specific/linux/pax-utils/default.nix
+diff --git a/pkgs/os-specific/linux/udisks/2-default.nix b/pkgs/os-specific/linux/udisks/2-default.nix
+diff --git a/pkgs/servers/dns/coredns/default.nix b/pkgs/servers/dns/coredns/default.nix
+diff --git a/pkgs/servers/fastnetmon-advanced/default.nix b/pkgs/servers/fastnetmon-advanced/default.nix
+diff --git a/pkgs/servers/gotosocial/default.nix b/pkgs/servers/gotosocial/default.nix
+diff --git a/pkgs/servers/http/tomcat/tomcat-native.nix b/pkgs/servers/http/tomcat/tomcat-native.nix
+diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
+diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
+diff --git a/pkgs/servers/mastodon/update.sh b/pkgs/servers/mastodon/update.sh
+diff --git a/pkgs/servers/mastodon/version.nix b/pkgs/servers/mastodon/version.nix
+diff --git a/pkgs/servers/mastodon/yarn-hash.nix b/pkgs/servers/mastodon/yarn-hash.nix
+diff --git a/pkgs/servers/matrix-synapse/sliding-sync/default.nix b/pkgs/servers/matrix-synapse/sliding-sync/default.nix
+diff --git a/pkgs/servers/nosql/ferretdb/default.nix b/pkgs/servers/nosql/ferretdb/default.nix
+diff --git a/pkgs/servers/readarr/default.nix b/pkgs/servers/readarr/default.nix
+diff --git a/pkgs/servers/scaphandre/default.nix b/pkgs/servers/scaphandre/default.nix
+diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+diff --git a/pkgs/servers/web-apps/engelsystem/default.nix b/pkgs/servers/web-apps/engelsystem/default.nix
+diff --git a/pkgs/servers/web-apps/lemmy/ui.nix b/pkgs/servers/web-apps/lemmy/ui.nix
+diff --git a/pkgs/shells/fish/plugins/done.nix b/pkgs/shells/fish/plugins/done.nix
+diff --git a/pkgs/test/vim/default.nix b/pkgs/test/vim/default.nix
+diff --git a/pkgs/tools/admin/ansible/lint.nix b/pkgs/tools/admin/ansible/lint.nix
+diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
+diff --git a/pkgs/tools/admin/granted/default.nix b/pkgs/tools/admin/granted/default.nix
+diff --git a/pkgs/tools/backup/mtx/default.nix b/pkgs/tools/backup/mtx/default.nix
+diff --git a/pkgs/tools/graphics/gmic-qt/default.nix b/pkgs/tools/graphics/gmic-qt/default.nix
+diff --git a/pkgs/tools/graphics/gmic/default.nix b/pkgs/tools/graphics/gmic/default.nix
+diff --git a/pkgs/tools/misc/esphome/dashboard.nix b/pkgs/tools/misc/esphome/dashboard.nix
+diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
+diff --git a/pkgs/tools/misc/geekbench/5.nix b/pkgs/tools/misc/geekbench/5.nix
+diff --git a/pkgs/tools/misc/geekbench/6.nix b/pkgs/tools/misc/geekbench/6.nix
+diff --git a/pkgs/tools/misc/ical2orgpy/default.nix b/pkgs/tools/misc/ical2orgpy/default.nix
+diff --git a/pkgs/tools/misc/phrase-cli/default.nix b/pkgs/tools/misc/phrase-cli/default.nix
+diff --git a/pkgs/tools/misc/twm/default.nix b/pkgs/tools/misc/twm/default.nix
+diff --git a/pkgs/tools/misc/twspace-crawler/default.nix b/pkgs/tools/misc/twspace-crawler/default.nix
+diff --git a/pkgs/tools/misc/vector/Cargo.lock b/pkgs/tools/misc/vector/Cargo.lock
+diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
+diff --git a/pkgs/tools/misc/vector/rust-1.71-unnecessary-mut.diff b/pkgs/tools/misc/vector/rust-1.71-unnecessary-mut.diff
+diff --git a/pkgs/tools/networking/clash-meta/default.nix b/pkgs/tools/networking/clash-meta/default.nix
+diff --git a/pkgs/tools/networking/containerlab/default.nix b/pkgs/tools/networking/containerlab/default.nix
+diff --git a/pkgs/tools/networking/findomain/default.nix b/pkgs/tools/networking/findomain/default.nix
+diff --git a/pkgs/tools/networking/flannel/default.nix b/pkgs/tools/networking/flannel/default.nix
+diff --git a/pkgs/tools/networking/sing-box/default.nix b/pkgs/tools/networking/sing-box/default.nix
+diff --git a/pkgs/tools/networking/vlan/default.nix b/pkgs/tools/networking/vlan/default.nix
+diff --git a/pkgs/tools/package-management/disnix/disnixos/default.nix b/pkgs/tools/package-management/disnix/disnixos/default.nix
+diff --git a/pkgs/tools/package-management/disnix/dysnomia/default.nix b/pkgs/tools/package-management/disnix/dysnomia/default.nix
+diff --git a/pkgs/tools/security/grype/default.nix b/pkgs/tools/security/grype/default.nix
+diff --git a/pkgs/tools/security/super/0001-Remove-references-to-dropped-sys_nerr-sys_errlist-fo.patch b/pkgs/tools/security/super/0001-Remove-references-to-dropped-sys_nerr-sys_errlist-fo.patch
+diff --git a/pkgs/tools/security/super/default.nix b/pkgs/tools/security/super/default.nix
+diff --git a/pkgs/tools/security/tlsx/default.nix b/pkgs/tools/security/tlsx/default.nix
+diff --git a/pkgs/tools/system/automatic-timezoned/default.nix b/pkgs/tools/system/automatic-timezoned/default.nix
+diff --git a/pkgs/tools/text/hcledit/default.nix b/pkgs/tools/text/hcledit/default.nix
+diff --git a/pkgs/tools/text/vale/default.nix b/pkgs/tools/text/vale/default.nix
+diff --git a/pkgs/tools/virtualization/mkosi/default.nix b/pkgs/tools/virtualization/mkosi/default.nix
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/bca5908585b190991873c2ce95dbcf7ca445e440.patch
