@@ -1,74 +1,44 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "EsAu79p" <EsAu79p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] justbuild: partial fixes for darwin
-Date: Fri, 29 Sep 2023 23:26:33 +0000
-Message-ID: <258113.patch.de37bc613c4d@nixpkgs.nixlore.dev>
-In-Reply-To: <258113@nixpkgs.nixlore.dev>
-References: <258113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aw-watcher-window-wayland: init at 0.1.0
+Date: Fri, 29 Sep 2023 23:30:04 +0000
+Message-ID: <258114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258113/commits/de37bc613c4d0ae379dba2a20c337ac420fc7e0a
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258114
+X-GitHub-Login: EsAu79p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They don't make the build successful, but most issues are removed.
-Darwin requires the gcc environment to build.
----
- pkgs/by-name/ju/justbuild/package.nix | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+Closes  #234292
+## Description of changes
 
-diff --git a/pkgs/by-name/ju/justbuild/package.nix b/pkgs/by-name/ju/justbuild/package.nix
-index fd9acbc6dc46..3403edcaaccf 100644
---- a/pkgs/by-name/ju/justbuild/package.nix
-+++ b/pkgs/by-name/ju/justbuild/package.nix
-@@ -1,5 +1,5 @@
- {
--  stdenv,
-+  gccStdenv,
-   fetchFromGitHub,
-   fetchurl,
- 
-@@ -23,6 +23,8 @@
-   curl,
-   libarchive,
- }:
-+let stdenv = gccStdenv;
-+in
- stdenv.mkDerivation rec {
-   pname = "justbuild";
-   version = "1.2.1";
-@@ -31,7 +33,14 @@ stdenv.mkDerivation rec {
-     owner = "just-buildsystem";
-     repo = "justbuild";
-     rev = "v${version}";
--    sha256 = "sha256-5Fz/ID7xKbt6pq2B5/MOS6f2xUnKGvmNAYuPboPwKJY=";
-+    sha256 = "sha256-36njngcGmRtYh/U3wkZUAU6ivPQ8qP8zVj1JzI9TuDY=";
-+
-+    # The source contains both test/end-to-end/targets and
-+    # test/end-to-end/TARGETS, causing issues on case-insensitive filesystems.
-+    # Remove them, since we're not running end-to-end tests.
-+    postFetch = ''
-+      rm -rf $out/test/end-to-end/targets $out/test/end-to-end/TARGETS
-+    '';
-   };
- 
-   bazelapi = fetchurl {
-@@ -91,6 +100,8 @@ stdenv.mkDerivation rec {
-     mv etc/repos.json.patched etc/repos.json
-     jq '.unknown.PATH = []' etc/toolchain/CC/TARGETS > etc/toolchain/CC/TARGETS.patched
-     mv etc/toolchain/CC/TARGETS.patched etc/toolchain/CC/TARGETS
-+  '' + lib.optionalString stdenv.isDarwin ''
-+    sed -ie 's|-Wl,-z,stack-size=8388608|-Wl,-stack_size,0x800000|' bin/bootstrap.py
-   '';
- 
-   /* The build phase follows the bootstrap procedure that is explained in
-@@ -131,7 +142,7 @@ stdenv.mkDerivation rec {
-     # Bootstrap just
-     export PACKAGE=YES
-     export NON_LOCAL_DEPS='[ "google_apis", "bazel_remote_apis" ]'
--    export JUST_BUILD_CONF=`echo $PATH | jq -R '{ ENV: { PATH: . }, "ADD_CFLAGS": ["-Wno-error=pedantic"], "ADD_CXXFLAGS": ["-Wno-error=pedantic"] }'`
-+    export JUST_BUILD_CONF=`echo $PATH | jq -R '{ ENV: { PATH: . }, "ADD_CFLAGS": ["-Wno-error=pedantic"], "ADD_CXXFLAGS": ["-Wno-error=pedantic", "-D__unix__", "-DFMT_HEADER_ONLY"], "ARCH": "'$(uname -m)'" }'`
- 
-     mkdir ../build
-     python3 ./bin/bootstrap.py `pwd` ../build "`pwd`/.distfiles"
+A WIP part of ActivityWatch that gives compatibility with some wlroots based wayland compositors such as sway and hyprland.
+
+- homepage URL: https://activitywatch.net/
+- code: https://github.com/ActivityWatch/aw-watcher-window-wayland
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258114
+base-commit: ed66c817ab4ec6f086d2ea7cb5770f380a84a5a3
