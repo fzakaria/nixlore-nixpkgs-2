@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ray: clean up
-Date: Thu, 28 Sep 2023 23:20:14 +0000
-Message-ID: <256222.r1649827728@nixpkgs.nixlore.dev>
-In-Reply-To: <256222@nixpkgs.nixlore.dev>
-References: <256222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zing: init at 24.03.0.0
+Date: Fri, 29 Sep 2023 02:27:51 +0000
+Message-ID: <256354.c1740229120@nixpkgs.nixlore.dev>
+In-Reply-To: <256354@nixpkgs.nixlore.dev>
+References: <256354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256222#pullrequestreview-1649827728
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256354#issuecomment-1740229120
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Triggering eval after it was fixed on master.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@ofborg eval
