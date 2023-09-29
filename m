@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-task: 3.29.1 -> 3.31.0
-Date: Fri, 29 Sep 2023 05:30:08 +0000
-Message-ID: <257974.patch.d5893e7e72dc@nixpkgs.nixlore.dev>
-In-Reply-To: <257974@nixpkgs.nixlore.dev>
-References: <257974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchelfUnstable: unstable-2023-09-19 -> unstable-2023-09-27
+Date: Fri, 29 Sep 2023 05:32:17 +0000
+Message-ID: <257971.c1740337041@nixpkgs.nixlore.dev>
+In-Reply-To: <257971@nixpkgs.nixlore.dev>
+References: <257971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257974/commits/d5893e7e72dcb7986eef03a3b0a2dd6d4f9280de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257971#issuecomment-1740337041
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/go-task/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 257971` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/go-task/default.nix b/pkgs/development/tools/go-task/default.nix
-index 0f0266d18cee..f03d51273454 100644
---- a/pkgs/development/tools/go-task/default.nix
-+++ b/pkgs/development/tools/go-task/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "go-task";
--  version = "3.29.1";
-+  version = "3.31.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = "task";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-RzXJCYiIxbSgXuUinS5ixKCobZtMx5MM/ilzSPzTdsI=";
-+    hash = "sha256-KkswkTgdhDzPLfbAdyhbo9IyYqxG5se0pt9QVTNZclM=";
-   };
- 
--  vendorHash = "sha256-+8nLU2mg7fiWSRu0w9ZMd5KvyFyYbNO1tyJpZASdc2c=";
-+  vendorHash = "sha256-ha2vJDh1rduoFU4a1Ta1cNWegAGt2VCq8N1emUYUZ64=";
- 
-   doCheck = false;
- 
+  1 package built:
+
+- patchelfUnstable
