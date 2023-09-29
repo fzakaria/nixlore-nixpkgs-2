@@ -1,33 +1,34 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] elixir_1_15: 1.15.5 -> 1.15.6
-Date: Fri, 29 Sep 2023 07:27:54 +0000
-Message-ID: <257991.patch.43257a0d289e@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] nextcloud25: 25.0.11 -> 25.0.12
+Date: Fri, 29 Sep 2023 07:27:55 +0000
+Message-ID: <257991.patch.039f416f942b@nixpkgs.nixlore.dev>
 In-Reply-To: <257991@nixpkgs.nixlore.dev>
 References: <257991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/43257a0d289e9f3fd5e3ad0dd022e911d9781a37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/039f416f942b2b6a3b7124b57090d270f1a3946b
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1cb3bbd9156c05c49ee5c4a9c46a8a3832dd82df)
+(cherry picked from commit 5c22d118614441806e8b3a51b60fc358e2c89065)
 ---
- pkgs/development/interpreters/elixir/1.15.nix | 4 ++--
+ pkgs/servers/nextcloud/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/elixir/1.15.nix b/pkgs/development/interpreters/elixir/1.15.nix
-index a37c413e8724..77663266225b 100644
---- a/pkgs/development/interpreters/elixir/1.15.nix
-+++ b/pkgs/development/interpreters/elixir/1.15.nix
-@@ -1,7 +1,7 @@
- { mkDerivation }:
- mkDerivation {
--  version = "1.15.5";
--  sha256 = "sha256-2M1xen5gwmtOu4ug0XkxYke6h+Bw89JkpQGMDhbtNa0=";
-+  version = "1.15.6";
-+  sha256 = "sha256-eRwyqylldsJOsGAwm61m7jX1yrVDrTPS0qO23lJkcKc=";
-   # https://hexdocs.pm/elixir/1.15.0/compatibility-and-deprecations.html#compatibility-between-elixir-and-erlang-otp
-   minimumOTPVersion = "24";
-   escriptPath = "lib/elixir/scripts/generate_app.escript";
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 5c0ead3ea5fa..a887c89ee70d 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -60,8 +60,8 @@ in {
+   '';
+ 
+   nextcloud25 = generic {
+-    version = "25.0.11";
+-    hash = "sha256-UkOCknG6t9uN8ry3dGZ0y7DS3KlQu7mS5K6UO+N+rtE=";
++    version = "25.0.12";
++    hash = "sha256-UgMYQkEdh7hjL47EEq14y0K9VIi+LT77/OSmhRykTYw=";
+     packages = nextcloud25Packages;
+   };
+ 
