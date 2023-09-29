@@ -1,49 +1,38 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] mattermost: 7.8.8 -> 7.8.11
-Date: Fri, 29 Sep 2023 07:28:48 +0000
-Message-ID: <257991.patch.6bb9e6d6840c@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] mutt: 2.2.10 -> 2.2.11
+Date: Fri, 29 Sep 2023 07:28:49 +0000
+Message-ID: <257991.patch.a3f1f3020183@nixpkgs.nixlore.dev>
 In-Reply-To: <257991@nixpkgs.nixlore.dev>
 References: <257991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/6bb9e6d6840c416299cf5085528d974f1f7aea69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/a3f1f3020183bf786e67222a9e440a1b0f98ebcb
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes MMSA-2023-00239, MMSA-2023-00232, MMSA-2023-00234, MMSA-2023-00210, MMSA-2023-00217,
-MMSA-2023-00223, MMSA-2023-00222, MMSA-2023-00230, MMSA-2023-00224 and MMSA-2023-00225.
-
-Changelog can be found here:
-https://docs.mattermost.com/install/self-managed-changelog.html#release-v7-8-extended-support-release
+(cherry picked from commit e95c64de4ebbb48700fac130617fa342c73fd9f5)
 ---
- pkgs/servers/mattermost/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/mailreaders/mutt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
-index 864856fad13f..6982a0012c36 100644
---- a/pkgs/servers/mattermost/default.nix
-+++ b/pkgs/servers/mattermost/default.nix
-@@ -7,18 +7,18 @@
+diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
+index d449ae7db817..f800ac02d5f6 100644
+--- a/pkgs/applications/networking/mailreaders/mutt/default.nix
++++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
+@@ -23,12 +23,12 @@ assert gpgmeSupport -> sslSupport;
  
- buildGoModule rec {
-   pname = "mattermost";
--  version = "7.8.8";
-+  version = "7.8.11";
+ stdenv.mkDerivation rec {
+   pname = "mutt";
+-  version = "2.2.10";
++  version = "2.2.11";
+   outputs = [ "out" "doc" "info" ];
  
-   src = fetchFromGitHub {
-     owner = "mattermost";
-     repo = "mattermost-server";
-     rev = "v${version}";
--    hash = "sha256-U12vAEyL7epfySonW1eYe2YHK2DLrKVX73ouAHysNls=";
-+    hash = "sha256-uelgzPj05e7rpEJUHzcZXQ6a+2fSkzQxHNyUd1pocGA=";
+   src = fetchurl {
+     url = "http://ftp.mutt.org/pub/mutt/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-TXc/IkIveQlve5S1e+5FZUrZolFl27NkY8WClbTNPYg=";
++    hash = "sha256-EjJc9m1f+KxL2H+sjbUshp3lLdJ4/DAc/VfVofn0Zcw=";
    };
  
-   webapp = fetchurl {
-     url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
--    hash = "sha256-Vzz2eIcvjts0e/+EUQzls5yPglcCtzaZr0XUf2By1sM=";
-+    hash = "sha256-vs779EQL2oU+anrjDO0AGyI6WYIZhFgtOD2zxoE2tJw=";
-   };
- 
-   vendorHash = "sha256-VvGLYOESyoBpFmIibHWxazliHcscMxf3KcQ46NQ4syk=";
+   patches = lib.optional smimeSupport (fetchpatch {
