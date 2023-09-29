@@ -1,15 +1,27 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 23.1.7 -> 23.2.1
-Date: Fri, 29 Sep 2023 16:46:36 +0000
-Message-ID: <258017.c1741199757@nixpkgs.nixlore.dev>
-In-Reply-To: <258017@nixpkgs.nixlore.dev>
-References: <258017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shelldap: 1.4.0 -> 1.5.1
+Date: Fri, 29 Sep 2023 16:49:46 +0000
+Message-ID: <257777.rc1341596415@nixpkgs.nixlore.dev>
+In-Reply-To: <257777.patch.46df5fb3f439@nixpkgs.nixlore.dev>
+References: <257777@nixpkgs.nixlore.dev> <257777.patch.46df5fb3f439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258017#issuecomment-1741199757
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257777#discussion_r1341596415
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- Ack. Re-opened. So far, Sway, my usual apps, and Halo: Infinite are all working fine. Maybe Halo even noticeably better, but that could be upgrade-itis.
+> diff --git a/pkgs/tools/misc/shelldap/default.nix b/pkgs/tools/misc/shelldap/default.nix
+> @@ -1,26 +1,52 @@
+> [...]
+> -    homepage = "https://bitbucket.org/mahlon/shelldap/";
+> +    homepage = "https://github.com/mahlonsmith/shelldap/";
+>      description = "A handy shell-like interface for browsing LDAP servers and editing their content";
+> +    changelog = "https://github.com/mahlonsmith/shelldap/blob/v${version}/CHANGELOG";
+>      license = with licenses; [ bsd3 ];
+> -    maintainers = with maintainers; [ tobiasBora ];
+> +    maintainers = with maintainers; [ clerie tobiasBora ];
+>      platforms = platforms.linux;
+
+What makes this linux-only? The readme lists several BSDs and Mac OS, so `platforms.unix`.
