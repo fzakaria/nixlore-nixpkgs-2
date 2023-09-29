@@ -1,25 +1,27 @@
-From: "tianyaochou" <tianyaochou@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: clisp on x86_64-darwin in preConfigure
-Date: Fri, 29 Sep 2023 16:29:11 +0000
-Message-ID: <258050.c1741178135@nixpkgs.nixlore.dev>
-In-Reply-To: <258050@nixpkgs.nixlore.dev>
-References: <258050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] blender: implement multiple versions, move to fetchFromGitea
+Date: Fri, 29 Sep 2023 16:30:41 +0000
+Message-ID: <257780.rc1341580442@nixpkgs.nixlore.dev>
+In-Reply-To: <257780.rc1340477902@nixpkgs.nixlore.dev>
+References: <257780@nixpkgs.nixlore.dev> <257780.rc1340477902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258050#issuecomment-1741178135
-X-GitHub-Login: tianyaochou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#discussion_r1341580442
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I wasn't clear. It fails at `preConfigure` stage, where the derivation configures modules. I did succeed to build it with
-```
-unpackPhase
-cd source
-patchPhase
-./configure --with-readline=true
-cd src
-make
-```
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -30874,15 +30874,15 @@ with pkgs;
+> [...]
+> -    inherit (darwin.apple_sdk.frameworks) Cocoa CoreGraphics ForceFeedback OpenAL OpenGL;
+> -  };
+> +  # Backwards compatibiility
+> +  blender = blenderPackages.latest; 
+> +  blender-hip = blenderPackages-hip.latest;
+>  
+> -  blender-with-packages = callPackage ../applications/misc/blender/wrapper.nix { };
+> +  blenderPackages = callPackage ../applications/misc/blender { };
 
-Is there any difference in the way to build the package in nixpkgs from this?
+The `_x` is omitted.
