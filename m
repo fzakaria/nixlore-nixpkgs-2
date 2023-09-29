@@ -1,43 +1,38 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] routinator: 0.12.1 -> 0.12.2
-Date: Fri, 29 Sep 2023 07:28:52 +0000
-Message-ID: <257991.patch.2b0b8565d502@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] freeswitch: 1.10.9 -> 1.10.10
+Date: Fri, 29 Sep 2023 07:28:53 +0000
+Message-ID: <257991.patch.38ad2e048bdd@nixpkgs.nixlore.dev>
 In-Reply-To: <257991@nixpkgs.nixlore.dev>
 References: <257991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/2b0b8565d50286a44c761fb436f8ae5fd3e0f0c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/38ad2e048bddb5c1820e5b4167734c7572b6f86c
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1940468c6febc0cbb465dfb1e91c84a78335970c)
+(cherry picked from commit 0af1a3b6ced4db22e0cf86b46daa6241ee3f3ff5)
 ---
- pkgs/servers/routinator/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/sip/freeswitch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/routinator/default.nix b/pkgs/servers/routinator/default.nix
-index b971d2def92b..a56a5e491a03 100644
---- a/pkgs/servers/routinator/default.nix
-+++ b/pkgs/servers/routinator/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
+index d8a6882671e6..499bef7e2375 100644
+--- a/pkgs/servers/sip/freeswitch/default.nix
++++ b/pkgs/servers/sip/freeswitch/default.nix
+@@ -88,12 +88,12 @@ in
  
- rustPlatform.buildRustPackage rec {
-   pname = "routinator";
--  version = "0.12.1";
-+  version = "0.12.2";
- 
+ stdenv.mkDerivation rec {
+   pname = "freeswitch";
+-  version = "1.10.9";
++  version = "1.10.10";
    src = fetchFromGitHub {
-     owner = "NLnetLabs";
+     owner = "signalwire";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-QH4M6Kr6UiDJAaDtEn2GXQT9oSSz3lqkf+VE0GfOqeg=";
-+    hash = "sha256-fblUr2gtlGMRAFbpWYDafskLmIls56e9b2GFD7ASZHM=";
+-    sha256 = "sha256-65DH2HxiF8wqzmzbIqaQZjSa/JPERHIS2FW6F18c6Pw=";
++    sha256 = "sha256-3Mm/hbMwnlwbtiOFlODtKItVyj34O3beZDlV8YoJmts=";
    };
  
--  cargoSha256 = "sha256-lzw26aat+Zk0E70H7/xwZ6azRMkknfQmTrE4wOJRwfo=";
-+  cargoHash = "sha256-pvb/tZW4jqNSLgp+Ktakd3J1KVfCRtPgE0bgNst6ImQ=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
- 
+   postPatch = ''
