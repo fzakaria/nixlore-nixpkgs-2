@@ -1,40 +1,43 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/18] python310Packages.sqlparse: fix eval w/o aliases
-Date: Fri, 29 Sep 2023 03:11:30 +0000
-Message-ID: <257949.patch.1c404b04494e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/18] python311Packages.oss2: 2.18.1 -> 2.18.2
+Date: Fri, 29 Sep 2023 03:11:31 +0000
+Message-ID: <257949.patch.251e76524b4c@nixpkgs.nixlore.dev>
 In-Reply-To: <257949@nixpkgs.nixlore.dev>
 References: <257949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257949/commits/1c404b04494e0b009418c79f382c7be233226c14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257949/commits/251e76524b4cdd4e58502674b2184637976a1b68
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/aliyun/aliyun-oss-python-sdk/compare/refs/tags/2.18.1...2.18.2
+
+Changelog: https://github.com/aliyun/aliyun-oss-python-sdk/releases/tag/2.18.2
 ---
- pkgs/development/python-modules/sqlparse/default.nix | 4 ++--
+ pkgs/development/python-modules/oss2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlparse/default.nix b/pkgs/development/python-modules/sqlparse/default.nix
-index e472c64a8f95..795647098caf 100644
---- a/pkgs/development/python-modules/sqlparse/default.nix
-+++ b/pkgs/development/python-modules/sqlparse/default.nix
-@@ -10,7 +10,7 @@
- , django
- , django_4
- , django-silk
--, pgadmin
-+, pgadmin4
- }:
+diff --git a/pkgs/development/python-modules/oss2/default.nix b/pkgs/development/python-modules/oss2/default.nix
+index 52fc79baed4c..62a98425a9d7 100644
+--- a/pkgs/development/python-modules/oss2/default.nix
++++ b/pkgs/development/python-modules/oss2/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-   '';
+   pname = "oss2";
+-  version = "2.18.1";
++  version = "2.18.2";
+   format = "setuptools";
  
-   passthru.tests = {
--    inherit django django_4 django-silk pgadmin;
-+    inherit django django_4 django-silk pgadmin4;
+   disabled = pythonOlder "3.7";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "aliyun";
+     repo = "aliyun-oss-python-sdk";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-4P2o10FhnLwRkhRYS+LzY+ugWPQgz+Tddn9XYR17018=";
++    hash = "sha256-xbbdzuaUvFnXA5glGr/1/s1Bm28d4XbtuvCKaj8Js68=";
    };
  
-   meta = with lib; {
+   nativeBuildInputs = [
