@@ -1,40 +1,35 @@
-From: "halfdrie" <halfdrie@users.noreply.github.com>
+From: "Half Drie" <halfdrie@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] stash: init package and module at 0.22.1
-Date: Fri, 29 Sep 2023 12:41:22 +0000
-Message-ID: <258030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add halfdrie
+Date: Fri, 29 Sep 2023 12:41:23 +0000
+Message-ID: <258030.patch.22f172bab328@nixpkgs.nixlore.dev>
+In-Reply-To: <258030@nixpkgs.nixlore.dev>
+References: <258030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258030/commits/22f172bab328162fc990a125553e12fdb296ca95
 X-GitHub-Login: halfdrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add [Stash](https://github.com/stashapp/stash) package and module. I have been running this for a while, and I have used the included `update.sh` to succesfully update the package locally.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258030
-base-commit: b84b384401e403d99ff999d63b4c52c2c0ce3667
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d3f781ccb80f..d97b7843d9bf 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6716,6 +6716,12 @@
+     githubId = 1498782;
+     name = "Jesse Haber-Kucharsky";
+   };
++  halfdrie = {
++    email = "halfdrie@proton.me";
++    github = "halfdrie";
++    githubId = 146439939;
++    name = "Half Drie";
++  };
+   hamburger1984 = {
+     email = "hamburger1984@gmail.com";
+     github = "hamburger1984";
