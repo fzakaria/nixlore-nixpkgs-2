@@ -1,30 +1,40 @@
-From: "Sophie Tauchert" <sophie@999eagle.moe>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] searxng: add 999eagle to maintainers
-Date: Fri, 29 Sep 2023 09:41:39 +0000
-Message-ID: <258008.patch.6cb37d614588@nixpkgs.nixlore.dev>
-In-Reply-To: <258008@nixpkgs.nixlore.dev>
-References: <258008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [23.05] php81: 8.1.23 -> 8.1.24, php82: 8.2.10 -> 8.2.11
+Date: Fri, 29 Sep 2023 09:45:08 +0000
+Message-ID: <258009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258008/commits/6cb37d6145880fb58b82af4f6558d77d66dfcf8a
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258009
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/searxng/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
-index fb1e8b22c011..db5c9f6b3419 100644
---- a/pkgs/by-name/se/searxng/package.nix
-+++ b/pkgs/by-name/se/searxng/package.nix
-@@ -73,6 +73,6 @@ python3.pkgs.toPythonModule (python3.pkgs.buildPythonApplication rec {
-     homepage = "https://github.com/searxng/searxng";
-     description = "A fork of Searx, a privacy-respecting, hackable metasearch engine";
-     license = licenses.agpl3Plus;
--    maintainers = with maintainers; [ SuperSandro2000 ];
-+    maintainers = with maintainers; [ SuperSandro2000 _999eagle ];
-   };
- })
+Backport of https://github.com/NixOS/nixpkgs/pull/257864.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258009
+base-commit: c710fc3c3e41e7b7e02dc40885f55aa341461678
