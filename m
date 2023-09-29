@@ -1,41 +1,67 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "Tungsten842" <886724vf@anonaddy.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] speexdsp: fix crashes with easyeffects
-Date: Fri, 29 Sep 2023 08:04:43 +0000
-Message-ID: <257996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] speexdsp: add withFftw3 flag
+Date: Fri, 29 Sep 2023 08:04:44 +0000
+Message-ID: <257996.patch.7c139daa0756@nixpkgs.nixlore.dev>
+In-Reply-To: <257996@nixpkgs.nixlore.dev>
+References: <257996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257996/commits/7c139daa07566f52947e242d1513d547f3d15d50
 X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This fixes easyeffect from crashing when using Speech Processor or other effects, should fix: https://github.com/NixOS/nixpkgs/issues/189481, https://github.com/NixOS/nixpkgs/issues/244778 and https://github.com/wwmm/easyeffects/issues/2548
-Many distros like [arch](https://gitlab.archlinux.org/archlinux/packaging/packages/speexdsp/-/blob/main/PKGBUILD?ref_type=heads) don't build speexdsp with fftw.
-I have also removed the build-fix.patch because it works just fine without it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257996
-base-commit: e4c7764b38930c8b99f4cea17eb367ed064abb9f
+ pkgs/development/libraries/speexdsp/default.nix | 16 +++++++++++-----
+ pkgs/top-level/all-packages.nix                 |  5 ++++-
+ 2 files changed, 15 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/speexdsp/default.nix b/pkgs/development/libraries/speexdsp/default.nix
+index 5e6f27f434ad..f73ebe0141a9 100644
+--- a/pkgs/development/libraries/speexdsp/default.nix
++++ b/pkgs/development/libraries/speexdsp/default.nix
+@@ -1,4 +1,11 @@
+-{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, fftw }:
++{ lib
++, stdenv
++, fetchurl
++, autoreconfHook
++, pkg-config
++, fftw
++, withFftw3 ? true
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "speexdsp";
+@@ -15,11 +22,10 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" "doc" ];
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+-  buildInputs = [ fftw ];
++  buildInputs = lib.optionals withFftw3 [ fftw ];
+ 
+-  configureFlags = [
+-    "--with-fft=gpl-fftw3"
+-  ] ++ lib.optional stdenv.isAarch64 "--disable-neon";
++  configureFlags = lib.optionals withFftw3 [ "--with-fft=gpl-fftw3" ]
++    ++ lib.optional stdenv.isAarch64 "--disable-neon";
+ 
+   meta = with lib; {
+     homepage = "https://www.speex.org/";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c01b5f225476..bf91ebcc72e1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27057,7 +27057,10 @@ with pkgs;
+ 
+   libcardiacarrest = callPackage ../misc/libcardiacarrest { };
+ 
+-  easyeffects = callPackage ../applications/audio/easyeffects { };
++  easyeffects = callPackage ../applications/audio/easyeffects {
++    # Fix crashes with speexdsp effects
++    speexdsp = speexdsp.override { withFftw3 = false; };
++  };
+ 
+   pulseeffects-legacy = callPackage ../applications/audio/pulseeffects-legacy { };
+ 
