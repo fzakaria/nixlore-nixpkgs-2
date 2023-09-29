@@ -1,17 +1,26 @@
-From: "Amanse" <Amanse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] game-rs: init at 0.1.3
-Date: Fri, 29 Sep 2023 19:36:17 +0000
-Message-ID: <258082.r1651381224@nixpkgs.nixlore.dev>
-In-Reply-To: <258082@nixpkgs.nixlore.dev>
-References: <258082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.garth: 0.4.31 -> 0.4.32
+Date: Fri, 29 Sep 2023 19:38:59 +0000
+Message-ID: <258086.c1741394733@nixpkgs.nixlore.dev>
+In-Reply-To: <258086@nixpkgs.nixlore.dev>
+References: <258086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258082#pullrequestreview-1651381224
-X-GitHub-Login: Amanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258086#issuecomment-1741394733
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 258086` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Amanse <Amanse@users.noreply.github.com>
+  8 packages built:
+
+- python310Packages.garminconnect
+- python310Packages.garminconnect.dist
+- python310Packages.garth
+- python310Packages.garth.dist
+- python311Packages.garminconnect
+- python311Packages.garminconnect.dist
+- python311Packages.garth
+- python311Packages.garth.dist
