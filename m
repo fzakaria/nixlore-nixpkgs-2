@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openblas: 0.3.21 -> 0.3.24
-Date: Fri, 29 Sep 2023 08:32:52 +0000
-Message-ID: <255443.rc1341072578@nixpkgs.nixlore.dev>
-In-Reply-To: <255443.patch.69a842077725@nixpkgs.nixlore.dev>
-References: <255443@nixpkgs.nixlore.dev> <255443.patch.69a842077725@nixpkgs.nixlore.dev>
+Date: Fri, 29 Sep 2023 08:59:54 +0000
+Message-ID: <255443.rc1341100052@nixpkgs.nixlore.dev>
+In-Reply-To: <255443.rc1341072578@nixpkgs.nixlore.dev>
+References: <255443@nixpkgs.nixlore.dev> <255443.rc1341072578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255443#discussion_r1341072578
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255443#discussion_r1341100052
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 >  
 >    patches = lib.optionals stdenv.hostPlatform.isLoongArch64 [
 
-Can this patch be applied unconditionally?
+I am not sure. The question is, if it still needed at all (see https://github.com/OpenMathLib/OpenBLAS/pull/3626#issuecomment-1735146632).
+@wegank can you test it on LongArch64?
