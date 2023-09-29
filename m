@@ -1,75 +1,38 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] debianutils: 5.8 -> 5.13
-Date: Fri, 29 Sep 2023 07:28:14 +0000
-Message-ID: <257991.patch.2bfbe4ccc5e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] perlPackages.MathCalcParser: mark as broken
+Date: Fri, 29 Sep 2023 07:28:15 +0000
+Message-ID: <257991.patch.fc8a28d56a8e@nixpkgs.nixlore.dev>
 In-Reply-To: <257991@nixpkgs.nixlore.dev>
 References: <257991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/2bfbe4ccc5e87c011ce65cb327e99a7755d4c701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/fc8a28d56a8e7882f09b70f886885c230c438116
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a7393a3f58a47c8eb7526ee5ad36b197ad312928)
----
- pkgs/by-name/de/debianutils/package.nix | 32 +++++++++++++++++--------
- 1 file changed, 22 insertions(+), 10 deletions(-)
+Apparently it hasn't succeeded for several months:
+https://hydra.nixos.org/job/nixpkgs/trunk/perl536Packages.MathCalcParser.x86_64-linux/all
+https://hydra.nixos.org/job/nixpkgs/trunk/perl538Packages.MathCalcParser.x86_64-linux/all
 
-diff --git a/pkgs/by-name/de/debianutils/package.nix b/pkgs/by-name/de/debianutils/package.nix
-index 4f5055cdc155..053c667d2ad3 100644
---- a/pkgs/by-name/de/debianutils/package.nix
-+++ b/pkgs/by-name/de/debianutils/package.nix
-@@ -1,29 +1,41 @@
- { lib
- , stdenv
--, fetchurl
-+, fetchFromGitLab
-+, autoreconfHook
-+, po4a
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "debianutils";
--  version = "5.8";
-+  version = "5.13";
- 
--  src = fetchurl {
--    url = "mirror://debian/pool/main/d/debianutils/debianutils_${finalAttrs.version}.orig.tar.gz";
--    hash = "sha256-WwhtJ+uQY95NdGdg0PrrQNlGT7hV/IqOf7k7A+/OxiI=";
-+  src = fetchFromGitLab {
-+    domain = "salsa.debian.org";
-+    owner = "debian";
-+    repo = "debianutils";
-+    rev = "debian/${finalAttrs.version}";
-+    hash = "sha256-h6swRil0sldRaZT7/LMEmV6Ah3zoppiHeGO3xTJlrac=";
-   };
- 
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    po4a
-+  ];
-+
-+  strictDeps = true;
-+
-   outputs = [ "out" "man" ];
- 
-   meta = {
-     homepage = "https://packages.debian.org/sid/debianutils";
-     description = "Miscellaneous utilities specific to Debian";
-     longDescription = ''
--       This package provides a number of small utilities which are used
--       primarily by the installation scripts of Debian packages, although you
--       may use them directly.
-+      This package provides a number of small utilities which are used primarily
-+      by the installation scripts of Debian packages, although you may use them
-+      directly.
- 
--       The specific utilities included are: add-shell installkernel ischroot
--       remove-shell run-parts savelog tempfile which
-+      The specific utilities included are: add-shell installkernel ischroot
-+      remove-shell run-parts savelog tempfile which
-     '';
-     license = with lib.licenses; [ gpl2Plus publicDomain smail ];
-     mainProgram = "ischroot";
+And I also caught the build eating lots of RAM, like 50G.
+That can cause issues for other builds running alongside.
+
+(cherry picked from commit 81e3ef436c31af9c11746d67c5e9251cba52c8c4)
+---
+ pkgs/top-level/perl-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 445edb44941f..4555f6db69ec 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -14513,6 +14513,7 @@ with self; {
+     meta = {
+       description = "Parse and evaluate mathematical expressions";
+       homepage = "https://github.com/Grinnz/Math-Calc-Parser";
++      broken = true;
+       license = with lib.licenses; [ artistic2 ];
+       maintainers = with maintainers; [ sgo ];
+     };
