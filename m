@@ -1,15 +1,17 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodejs: fix build with clang 16
-Date: Fri, 29 Sep 2023 15:12:11 +0000
-Message-ID: <253009.r1650980565@nixpkgs.nixlore.dev>
-In-Reply-To: <253009@nixpkgs.nixlore.dev>
-References: <253009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dungeondraft: init at 1.1.0.6
+Date: Fri, 29 Sep 2023 23:10:48 +0000
+Message-ID: <253034.c1741571360@nixpkgs.nixlore.dev>
+In-Reply-To: <253034@nixpkgs.nixlore.dev>
+References: <253034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253009#pullrequestreview-1650980565
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253034#issuecomment-1741571360
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks pretty good to me, only one nit. Still trying to run test builds.
+> How would you recommend I handle the two PRs where both need the maintainer but they add different packages?
+
+Do it in both. We can rebase it later.
