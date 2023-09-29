@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] guile-goblins: init at 0.11.0
-Date: Fri, 29 Sep 2023 22:23:28 +0000
-Message-ID: <258104.c1741546115@nixpkgs.nixlore.dev>
-In-Reply-To: <258104@nixpkgs.nixlore.dev>
-References: <258104@nixpkgs.nixlore.dev>
+Subject: Re: jax requires jaxlib at runtime
+Date: Fri, 29 Sep 2023 22:34:27 +0000
+Message-ID: <258089.c1741552357@nixpkgs.nixlore.dev>
+In-Reply-To: <258089@nixpkgs.nixlore.dev>
+References: <258089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258104#issuecomment-1741546115
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258089#issuecomment-1741552357
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build guile-goblins guile-goblins.passthru.tests
+This is intentional. Upstream separated the jax and jaxlib packages by design such that neither is an `install_requires` dependency on the other. This allows users to swap out compute backends without having to rebuild and reinstall the jax frontend in the process. So we follow that pattern in nixpkgs.
