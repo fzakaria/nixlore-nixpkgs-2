@@ -1,45 +1,70 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] element-{web,desktop}: 1.11.43 -> 1.11.45
-Date: Fri, 29 Sep 2023 11:42:31 +0000
-Message-ID: <258020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] element-{web,desktop}: 1.11.43 -> 1.11.45
+Date: Fri, 29 Sep 2023 11:42:32 +0000
+Message-ID: <258020.patch.0f744beb6283@nixpkgs.nixlore.dev>
+In-Reply-To: <258020@nixpkgs.nixlore.dev>
+References: <258020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258020/commits/0f744beb62833492c760d979156419017b1d453f
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
 ChangeLog: https://github.com/vector-im/element-web/releases/tag/v1.11.44
 ChangeLog: https://github.com/vector-im/element-web/releases/tag/v1.11.45
 
-Also, a few additional bugfixes for desktop on 1.11.44: https://github.com/vector-im/element-desktop/releases/tag/v1.11.44
+Also, a few additional bugfixes for desktop on 1.11.44:
+https://github.com/vector-im/element-desktop/releases/tag/v1.11.44
 
-The Electron update in desktop in 1.11.45 is not relevant for us because we don't use a vendored Electron.
+The Electron update in desktop in 1.11.45 is not relevant for us because
+we don't use a vendored Electron.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Finally, `jq` is needed for processing translations in `element-desktop`
+(`i18n:sort` in `package.json`).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258020
-base-commit: 2add93ab93d2b82227b546dc5f76651c74b405eb
+ .../instant-messengers/element/element-desktop.nix     |  3 ++-
+ .../networking/instant-messengers/element/pin.nix      | 10 +++++-----
+ 2 files changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+index f3ec46f3641c..7611f4dfa03f 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+@@ -7,6 +7,7 @@
+ , yarn
+ , nodejs
+ , fetchYarnDeps
++, jq
+ , electron
+ , element-web
+ , sqlcipher
+@@ -40,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: builtins.removeAttrs pinData [ "hashes" ] // {
+     sha256 = desktopYarnHash;
+   };
+ 
+-  nativeBuildInputs = [ yarn fixup_yarn_lock nodejs makeWrapper ]
++  nativeBuildInputs = [ yarn fixup_yarn_lock nodejs makeWrapper jq ]
+     ++ lib.optionals stdenv.isDarwin [ desktopToDarwinBundle ];
+ 
+   inherit seshat;
+diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
+index ef8b1e4b584b..5f0506b0220c 100644
+--- a/pkgs/applications/networking/instant-messengers/element/pin.nix
++++ b/pkgs/applications/networking/instant-messengers/element/pin.nix
+@@ -1,9 +1,9 @@
+ {
+-  "version" = "1.11.43";
++  "version" = "1.11.45";
+   "hashes" = {
+-    "desktopSrcHash" = "sha256-mFI3+IRBrJT6wTxoggLTGoB48FyBoRhQSmUKbC8sASI=";
+-    "desktopYarnHash" = "1w5blpdk61yqai6gwk9n28cf57crnahs6hr0p3xvwchbc9x50dfq";
+-    "webSrcHash" = "sha256-LF6SMHYP2mxxHnh1YcLYoTEME7SgTVMKa8lz1rVZ+HA=";
+-    "webYarnHash" = "0qvvhbj5mrrry2zcslz5n3pv4bpmdr5vsv446fm4cfvrj4awbz06";
++    "desktopSrcHash" = "sha256-SxpnvIctV738mMRmMiuLgr1InMrlWH39/6lTO0wu+vQ=";
++    "desktopYarnHash" = "09a2swngqjz4hahzvczhw0lh38y39glc1dkkhjkp4jqvmds9ni7n";
++    "webSrcHash" = "sha256-hImwZ7vzpupRulk9g5jhfv0sgZqmPXnggJjUUwZ+UCE=";
++    "webYarnHash" = "0r2xzq9630vky32hqp3h1skdgv3jiiffi8553yzzk4zr45nlvf9d";
+   };
+ }
