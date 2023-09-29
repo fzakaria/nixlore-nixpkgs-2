@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] guile-goblins: init at 0.11.0
-Date: Fri, 29 Sep 2023 23:10:48 +0000
-Message-ID: <258104.c1741571362@nixpkgs.nixlore.dev>
-In-Reply-To: <258104@nixpkgs.nixlore.dev>
-References: <258104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] nixos/networkd: allow state ranges in RequiredForOnline
+Date: Fri, 29 Sep 2023 23:17:00 +0000
+Message-ID: <258111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258104#issuecomment-1741571362
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258111
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the tests do not compile on aarch64-linux and do not succeed on darwin. Perhaps disable them on these platforms?
+Bot-based backport to `release-23.05`, triggered by a label in #242191.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258111
+base-commit: 1fef9816d0567e49c66cf44f35c353471bdc646a
