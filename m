@@ -1,69 +1,106 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Repackage Nimble in nimPackages
-Date: Fri, 29 Sep 2023 19:42:59 +0000
-Message-ID: <258093.patch.8da9607a8b73@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Remove Nimble from Nim wrapper
+Date: Fri, 29 Sep 2023 19:43:00 +0000
+Message-ID: <258093.patch.057e4f3ee3d0@nixpkgs.nixlore.dev>
 In-Reply-To: <258093@nixpkgs.nixlore.dev>
 References: <258093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258093/commits/8da9607a8b73026e148e30dc20544ed98673091c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258093/commits/057e4f3ee3d0d046b1b95d8531defbf19cb38470
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nim-packages/nimble/default.nix           | 30 +++++++++++++++++++
- pkgs/top-level/nim-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/nim-packages/nimble/default.nix
+ pkgs/development/compilers/nim/default.nix | 53 ++--------------------
+ 1 file changed, 3 insertions(+), 50 deletions(-)
 
-diff --git a/pkgs/development/nim-packages/nimble/default.nix b/pkgs/development/nim-packages/nimble/default.nix
-new file mode 100644
-index 000000000000..d89810bb94d4
---- /dev/null
-+++ b/pkgs/development/nim-packages/nimble/default.nix
-@@ -0,0 +1,30 @@
-+{ lib, buildNimPackage, fetchFromGitHub, nim, makeWrapper }:
-+
-+buildNimPackage (final: prev: {
-+  pname = "nimble";
-+  version = "0.14.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "nim-lang";
-+    repo = "nimble";
-+    rev = "v${final.version}";
-+    hash = "sha256-8b5yKvEl7c7wA/8cpdaN2CSvawQJzuRce6mULj3z/mI=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  doCheck = false; # it works on their machine
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/nimble \
-+      --suffix PATH : ${lib.makeBinPath [ nim ]}
-+  '';
-+
-+  meta = with lib; {
-+    description = "Package manager for the Nim programming language";
-+    homepage = "https://github.com/nim-lang/nimble";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ ehmry ];
-+    mainProgram = "nimble";
-+  };
-+})
-diff --git a/pkgs/top-level/nim-packages.nix b/pkgs/top-level/nim-packages.nix
-index c41d8193c67f..a9f24696074a 100644
---- a/pkgs/top-level/nim-packages.nix
-+++ b/pkgs/top-level/nim-packages.nix
-@@ -68,6 +68,8 @@ lib.makeScope newScope (self:
+diff --git a/pkgs/development/compilers/nim/default.nix b/pkgs/development/compilers/nim/default.nix
+index f18671242130..ee4d01d27b95 100644
+--- a/pkgs/development/compilers/nim/default.nix
++++ b/pkgs/development/compilers/nim/default.nix
+@@ -175,45 +175,8 @@ in {
+     ];
+   });
  
-     markdown = callPackage ../development/nim-packages/markdown { };
+-  nimble-unwrapped = stdenv.mkDerivation rec {
+-    pname = "nimble-unwrapped";
+-    version = "0.14.2";
+-    strictDeps = true;
+-
+-    src = fetchFromGitHub {
+-      owner = "nim-lang";
+-      repo = "nimble";
+-      rev = "v${version}";
+-      hash = "sha256-8b5yKvEl7c7wA/8cpdaN2CSvawQJzuRce6mULj3z/mI=";
+-    };
+-
+-    depsBuildBuild = [ nim-unwrapped ];
+-    buildInputs = [ openssl ] ++ lib.optional stdenv.isDarwin Security;
+-
+-    nimFlags = [ "--cpu:${nimHost.cpu}" "--os:${nimHost.os}" "-d:release" ];
+-
+-    buildPhase = ''
+-      runHook preBuild
+-      HOME=$NIX_BUILD_TOP nim c $nimFlags src/nimble
+-      runHook postBuild
+-    '';
+-
+-    installPhase = ''
+-      runHook preBuild
+-      install -Dt $out/bin src/nimble
+-      runHook postBuild
+-    '';
+-
+-    meta = with lib; {
+-      description = "Package manager for the Nim programming language";
+-      homepage = "https://github.com/nim-lang/nimble";
+-      license = licenses.bsd3;
+-      maintainers = with maintainers; [ ehmry ];
+-      mainProgram = "nimble";
+-    };
+-  };
+ } // (let
+-  wrapNim = { nim', nimble', patches }:
++  wrapNim = { nim', patches }:
+     let
+       targetPlatformConfig = stdenv.targetPlatform.config;
+       self = stdenv.mkDerivation (finalAttrs: {
+@@ -328,20 +291,11 @@ in {
+             $wrapperArgs
+           ln -s $out/bin/${targetPlatformConfig}-testament $out/bin/testament
  
-+    nimble = callPackage ../development/nim-packages/nimble { };
+-        '' + lib.strings.optionalString (nimble' != null) ''
+-          makeWrapper \
+-            ${nimble'}/bin/nimble $out/bin/${targetPlatformConfig}-nimble \
+-            --suffix PATH : $out/bin
+-          ln -s $out/bin/${targetPlatformConfig}-nimble $out/bin/nimble
+-
+         '' + ''
+           runHook postInstall
+         '';
+ 
+-        passthru = {
+-          nim = nim';
+-          nimble = nimble';
+-        };
++        passthru = { nim = nim'; };
+ 
+         meta = nim'.meta // {
+           description = nim'.meta.description
+@@ -356,13 +310,12 @@ in {
+ 
+   nim = wrapNim {
+     nim' = buildPackages.nim-unwrapped;
+-    nimble' = buildPackages.nimble-unwrapped;
+     patches = [ ./nim.cfg.patch ];
+   };
+ 
+   nim2 = wrapNim {
+     nim' = buildPackages.nim-unwrapped-2;
+-    nimble' = null;
+     patches = [ ./nim2.cfg.patch ];
+   };
 +
-     nimcrypto = callPackage ../development/nim-packages/nimcrypto { };
- 
-     nimbox = callPackage ../development/nim-packages/nimbox { };
+ })
