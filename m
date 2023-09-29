@@ -1,58 +1,41 @@
-From: "Quinn Dougherty" <quinnd@riseup.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] coqPackages.vcfloat: init at 2.1.1
-Date: Fri, 29 Sep 2023 20:02:39 +0000
-Message-ID: <258096.patch.c7634cf59a9d@nixpkgs.nixlore.dev>
-In-Reply-To: <258096@nixpkgs.nixlore.dev>
-References: <258096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.volvooncall: 0.10.3 -> 0.10.4
+Date: Fri, 29 Sep 2023 20:05:30 +0000
+Message-ID: <258097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258096/commits/c7634cf59a9d23569c5218435a2e72b8f32f3ddb
-X-GitHub-Login: quinn-dougherty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258097
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../coq-modules/vcfloat/default.nix           | 20 +++++++++++++++++++
- pkgs/top-level/coq-packages.nix               |  1 +
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/coq-modules/vcfloat/default.nix
+## Description of changes
+Diff: https://github.com/molobrakos/volvooncall/compare/refs/tags/v0.10.3...v0.10.4
 
-diff --git a/pkgs/development/coq-modules/vcfloat/default.nix b/pkgs/development/coq-modules/vcfloat/default.nix
-new file mode 100644
-index 000000000000..d5837812ae88
---- /dev/null
-+++ b/pkgs/development/coq-modules/vcfloat/default.nix
-@@ -0,0 +1,20 @@
-+{ lib, mkCoqDerivation, coq, interval, compcert, flocq, bignums, version ? null }:
-+
-+with lib; mkCoqDerivation {
-+  pname = "vcfloat";
-+  owner = "VeriNum";
-+  inherit version;
-+  defaultVersion = with versions; switch coq.coq-version [
-+    { case = range "8.16" "8.17"; out = "2.1.1"; }
-+  ] null;
-+  release."2.1.1".sha256 = "sha256-bd/XSQhyFUAnSm2bhZEZBWB6l4/Ptlm9JrWu6w9BOpw=";
-+  releaseRev = v: "v${v}";
-+
-+  propagatedBuildInputs = [ interval compcert flocq bignums ];
-+
-+  meta = {
-+    description = "A tool for Coq proofs about floating-point round-off error";
-+    maintainers = with maintainers; [ quinn-dougherty ];
-+    license = licenses.lgpl3Plus;
-+  };
-+}
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index fe3eb9ebe85d..078bbb80942a 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -120,6 +120,7 @@ let
-       tlc = callPackage ../development/coq-modules/tlc {};
-       topology = callPackage ../development/coq-modules/topology {};
-       trakt = callPackage ../development/coq-modules/trakt {};
-+      vcfloat = callPackage ../development/coq-modules/vcfloat {};
-       Velisarios = callPackage ../development/coq-modules/Velisarios {};
-       Verdi = callPackage ../development/coq-modules/Verdi {};
-       VST = callPackage ../development/coq-modules/VST ((lib.optionalAttrs
+Changelog: https://github.com/molobrakos/volvooncall/releases/tag/v0.10.4
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258097
+base-commit: 86dbce6d0788d602df543d08dfd9b692e69739e3
