@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pocket-updater-utility: 2.31.0 -> 2.37.0
-Date: Fri, 29 Sep 2023 04:39:22 +0000
-Message-ID: <253899.c1740306097@nixpkgs.nixlore.dev>
-In-Reply-To: <253899@nixpkgs.nixlore.dev>
-References: <253899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ratarmount: init at 0.14.0
+Date: Fri, 29 Sep 2023 12:57:15 +0000
+Message-ID: <253711.merged.1695992235@nixpkgs.nixlore.dev>
+In-Reply-To: <253711@nixpkgs.nixlore.dev>
+References: <253711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253899#issuecomment-1740306097
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253711
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1129
+Merged into master as 941f7fdfc06fac910d9a2744477607c4086e956d.
