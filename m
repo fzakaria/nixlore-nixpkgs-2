@@ -1,36 +1,40 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] OVMFFull: fix build on non-x86 platforms
-Date: Fri, 29 Sep 2023 18:03:35 +0000
-Message-ID: <258074.patch.388c7acd2036@nixpkgs.nixlore.dev>
-In-Reply-To: <258074@nixpkgs.nixlore.dev>
-References: <258074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thedesk: remove original binary from package
+Date: Fri, 29 Sep 2023 18:05:52 +0000
+Message-ID: <258075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258074/commits/388c7acd20362047809d3ae55407a75e6f7d3a33
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258075
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-e.g. aarch64
+## Description of changes
 
-`csmSupport` requires SeaBIOS, which is arguably x86 (i686 and x86_64) only.
+https://github.com/NixOS/nixpkgs/issues/258048#issuecomment-1741256969: remove `$out/opt/TheDesk/thedesk`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2b20db5644b5..4b66f6a6cb8d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27216,7 +27216,9 @@ with pkgs;
-   OVMF = callPackage ../applications/virtualization/OVMF { };
-   OVMFFull = callPackage ../applications/virtualization/OVMF {
-     secureBoot = true;
--    csmSupport = true;
-+    # CSM support is a BIOS emulation mechanism,
-+    # SeaBIOS is only available on x86.
-+    csmSupport = stdenv.hostPlatform.isx86;
-     httpSupport = true;
-     tpmSupport = true;
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/258075
+base-commit: 18cb9535fa54422737c4e2517d86cf90214f60cf
