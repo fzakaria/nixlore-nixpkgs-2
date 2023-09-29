@@ -1,42 +1,37 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.05] teams: mark as insecure (linux)
-Date: Fri, 29 Sep 2023 07:57:21 +0000
-Message-ID: <257994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams: mark as insecure (linux)
+Date: Fri, 29 Sep 2023 07:57:22 +0000
+Message-ID: <257994.patch.6d2c5cc62e23@nixpkgs.nixlore.dev>
+In-Reply-To: <257994@nixpkgs.nixlore.dev>
+References: <257994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257994/commits/6d2c5cc62e236e74df7d05caf7193f5a1bc82748
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Teams for Linux is EOL and has multiple serious security issues.
-
-Possible alternatives are the Teams Web Client and `teams-for-linux` an inofficial desktop client that wraps the Web Clinet as an electron app and is available and maintained in nixpkgs.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257994
-base-commit: ce210c81d3677233bedc9b70c70ab6d3e7f828f8
+ .../networking/instant-messengers/teams/default.nix        | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
+index f572a4c3f002..532f4ffecaa7 100644
+--- a/pkgs/applications/networking/instant-messengers/teams/default.nix
++++ b/pkgs/applications/networking/instant-messengers/teams/default.nix
+@@ -39,6 +39,13 @@ let
+     license = licenses.unfree;
+     maintainers = with maintainers; [ liff tricktron ];
+     platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
++    mainProgram = "teams";
++    knownVulnerabilities = [] ++ optionals stdenv.isLinux [
++        "CVE-2022-29257"
++        "CVE-2022-29247"
++        "CVE-2022-21718"
++        "CVE-2021-39184"
++      ];
+   };
+ 
+   linux = stdenv.mkDerivation rec {
