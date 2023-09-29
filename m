@@ -1,34 +1,40 @@
-From: "siryoussef" <53839210+siryoussef@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update default.nix
-Date: Fri, 29 Sep 2023 05:21:46 +0000
-Message-ID: <257970.patch.234d21e6a6f7@nixpkgs.nixlore.dev>
-In-Reply-To: <257970@nixpkgs.nixlore.dev>
-References: <257970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] patchelfUnstable: unstable-2023-09-19 -> unstable-2023-09-27
+Date: Fri, 29 Sep 2023 05:23:31 +0000
+Message-ID: <257971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257970/commits/234d21e6a6f764d8e08e8748a48c65cbd1549133
-X-GitHub-Login: siryoussef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257971
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixing dependency error
----
- pkgs/development/python-modules/spyder/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
-index 9722222905a0..fe0c06e6836b 100644
---- a/pkgs/development/python-modules/spyder/default.nix
-+++ b/pkgs/development/python-modules/spyder/default.nix
-@@ -106,7 +106,9 @@ buildPythonPackage rec {
-     sed -i /pyqtwebengine/d setup.py
-     substituteInPlace setup.py \
-       --replace "qdarkstyle>=3.0.2,<3.1.0" "qdarkstyle" \
--      --replace "ipython>=7.31.1,<8.0.0" "ipython"
-+      --replace "ipython>=7.31.1,<9.0.0,!=8.8.0,!=8.9.0,!=8.10.0,!=8.11.0,!=8.12.0,!=8.12.1" "ipython" \
-+      --replace "jedi>=0.17.2,<0.19.0" "jedi" \
-+      --replace "pylsp >=1.7.4,<1.8.0" "pylsp"
-   '';
- 
-   postInstall = ''
+Pick up https://github.com/NixOS/patchelf/pull/521 for Firefox.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257971
+base-commit: 82aaf63703b1d875a97a0271f7516fa5028bbce2
