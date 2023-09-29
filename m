@@ -1,24 +1,23 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] babashka: use upstream version of Clojure tools
-Date: Fri, 29 Sep 2023 14:58:35 +0000
-Message-ID: <257473.rc1341470508@nixpkgs.nixlore.dev>
-In-Reply-To: <257473.rc1339861127@nixpkgs.nixlore.dev>
-References: <257473@nixpkgs.nixlore.dev> <257473.rc1339861127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.pythonImportsCheckHook: restrict to propagated build inputs
+Date: Fri, 29 Sep 2023 15:41:56 +0000
+Message-ID: <257527.rc1341528254@nixpkgs.nixlore.dev>
+In-Reply-To: <257527.rc1341132503@nixpkgs.nixlore.dev>
+References: <257527@nixpkgs.nixlore.dev> <257527.rc1341132503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257473#discussion_r1341470508
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257527#discussion_r1341528254
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/babashka/default.nix b/pkgs/development/interpreters/babashka/default.nix
-> @@ -54,8 +54,18 @@ buildGraalvmNativeImage rec {
->        -s "https://api.github.com/repos/babashka/babashka/releases/latest" \
->        | jq -r '.tag_name')"
+> diff --git a/pkgs/development/python-modules/pytest-twisted/default.nix b/pkgs/development/python-modules/pytest-twisted/default.nix
+> @@ -18,7 +18,7 @@ buildPythonPackage rec {
+>      sha256 = "sha256-IJv1pkUs+/th3o8BWQLBTsgSZACRFQcHS7LuTOjf4xM=";
+>    };
 >  
-> -    # v0.6.2 -> 0.6.2
-> -    update-source-version babashka "''${latest_version/v/}"
-> +    if [ $(update-source-version babashka-unwrapped "''${latest_version/v/}" --print-changes) = "[]" ]; then
+> -  buildInputs = [
+> +  propagatedBuildInputs = [
 
-I tested the script locally and it works :) But you are right, better to wrap the expression
+shoot, thats a holdover from before i added `pythonImportsExtrasCheck`
