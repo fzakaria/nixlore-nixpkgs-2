@@ -1,27 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shelldap: 1.4.0 -> 1.5.1
-Date: Fri, 29 Sep 2023 16:49:46 +0000
-Message-ID: <257777.rc1341596415@nixpkgs.nixlore.dev>
-In-Reply-To: <257777.patch.46df5fb3f439@nixpkgs.nixlore.dev>
-References: <257777@nixpkgs.nixlore.dev> <257777.patch.46df5fb3f439@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: clisp on x86_64-darwin in preConfigure
+Date: Fri, 29 Sep 2023 16:50:28 +0000
+Message-ID: <258050.c1741204180@nixpkgs.nixlore.dev>
+In-Reply-To: <258050@nixpkgs.nixlore.dev>
+References: <258050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257777#discussion_r1341596415
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258050#issuecomment-1741204180
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/shelldap/default.nix b/pkgs/tools/misc/shelldap/default.nix
-> @@ -1,26 +1,52 @@
-> [...]
-> -    homepage = "https://bitbucket.org/mahlon/shelldap/";
-> +    homepage = "https://github.com/mahlonsmith/shelldap/";
->      description = "A handy shell-like interface for browsing LDAP servers and editing their content";
-> +    changelog = "https://github.com/mahlonsmith/shelldap/blob/v${version}/CHANGELOG";
->      license = with licenses; [ bsd3 ];
-> -    maintainers = with maintainers; [ tobiasBora ];
-> +    maintainers = with maintainers; [ clerie tobiasBora ];
->      platforms = platforms.linux;
-
-What makes this linux-only? The readme lists several BSDs and Mac OS, so `platforms.unix`.
+Sorry for removing the broken flag on x86_64 when I only tested aarch64.
