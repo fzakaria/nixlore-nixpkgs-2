@@ -1,49 +1,31 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.get-video-properties: remove vulnerable binaries
-Date: Fri, 29 Sep 2023 22:12:25 +0000
-Message-ID: <258109.patch.0a7f44c10103@nixpkgs.nixlore.dev>
-In-Reply-To: <258109@nixpkgs.nixlore.dev>
-References: <258109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] guile-goblins: init at 0.11.0
+Date: Fri, 29 Sep 2023 22:14:43 +0000
+Message-ID: <258104.rc1341830160@nixpkgs.nixlore.dev>
+In-Reply-To: <258104.patch.e8bb017e18f9@nixpkgs.nixlore.dev>
+References: <258104@nixpkgs.nixlore.dev> <258104.patch.e8bb017e18f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258109/commits/0a7f44c10103499a9e2001e96bbe448430900462
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258104#discussion_r1341830160
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We patched out their usage, but never removed the binaries from the
-package.
+> diff --git a/pkgs/by-name/gu/guile-goblins/package.nix b/pkgs/by-name/gu/guile-goblins/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +}:
+> +stdenv.mkDerivation rec {
+> +  pname = "guile-goblins";
+> +  version = "0.11.0";
+> +
+> +  src = fetchurl {
+> +    url =
+> +      "https://spritely.institute/files/releases/guile-goblins/guile-goblins-${version}.tar.gz";
 
-A good time to migrate the package to the headless version of ffmpeg.
+```suggestion
+    url = "https://spritely.institute/files/releases/guile-goblins/guile-goblins-${version}.tar.gz";
+```
 
-(cherry picked from commit 746a9744647ebc348caa2f32041bdaa5687c7e7d)
----
- .../python-modules/get-video-properties/default.nix        | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/get-video-properties/default.nix b/pkgs/development/python-modules/get-video-properties/default.nix
-index 89e01fedc13d..63b9515cf791 100644
---- a/pkgs/development/python-modules/get-video-properties/default.nix
-+++ b/pkgs/development/python-modules/get-video-properties/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, ffmpeg
-+, ffmpeg-headless
- }:
- 
- buildPythonPackage rec {
-@@ -20,7 +20,10 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace videoprops/__init__.py \
--      --replace "which('ffprobe')" "'${ffmpeg}/bin/ffprobe'"
-+      --replace "which('ffprobe')" "'${ffmpeg-headless}/bin/ffprobe'"
-+
-+    # unused and vulnerable to various CVEs
-+    rm -r videoprops/binary_dependencies
-   '';
- 
-   pythonImportsCheck = [ "videoprops" ];
+Still don't need that line break.
