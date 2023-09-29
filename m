@@ -1,13 +1,13 @@
-From: "clerie" <clerie@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shelldap: 1.4.0 -> 1.5.1
-Date: Fri, 29 Sep 2023 18:07:58 +0000
-Message-ID: <257777.rc1341667372@nixpkgs.nixlore.dev>
+Date: Fri, 29 Sep 2023 18:09:29 +0000
+Message-ID: <257777.rc1341668465@nixpkgs.nixlore.dev>
 In-Reply-To: <257777.rc1341596415@nixpkgs.nixlore.dev>
 References: <257777@nixpkgs.nixlore.dev> <257777.rc1341596415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257777#discussion_r1341667372
-X-GitHub-Login: clerie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257777#discussion_r1341668465
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [ clerie tobiasBora ];
 >      platforms = platforms.linux;
 
-In the initial PR the Darwin build was failing:
-https://github.com/NixOS/nixpkgs/pull/56933#issuecomment-471206963
-
-So builds got restricted to Linux only:
-https://github.com/NixOS/nixpkgs/pull/56933#issuecomment-499298699
-
-I'm not able to test this, but I think it is worth trying building it out on Darwin again.
+Yeah, let's try it. If ofborg can build darwin why not include it, and if not, set `broken = stdenv.isDarwin;`
