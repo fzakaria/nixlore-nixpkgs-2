@@ -1,148 +1,55 @@
-From: "Will Cohen" <willcohen@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] llvmPackages_16: 16.0.1 -> 16.0.6
-Date: Fri, 29 Sep 2023 07:28:16 +0000
-Message-ID: <257991.patch.7b8699c82c8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] chromium: 116.0.5845.187 -> 117.0.5938.88
+Date: Fri, 29 Sep 2023 07:28:17 +0000
+Message-ID: <257991.patch.e4615df20ecd@nixpkgs.nixlore.dev>
 In-Reply-To: <257991@nixpkgs.nixlore.dev>
 References: <257991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/7b8699c82c8d5c9520ff39ed7eaafe7dfed8eeb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/e4615df20ecd3d752e29ef615d41c1bcc7776029
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 251c55700d3ef977506c3f664888780f707f4a55)
+https://chromereleases.googleblog.com/2023/09/stable-channel-update-for-desktop_12.html
+https://chromereleases.googleblog.com/2023/09/stable-channel-update-for-desktop_15.html
 
-Reason: chromium 117.0.5938.88 does not build with 16.0.1
+This update includes 11 security fixes.
+
+CVEs:
+CVE-2023-4863 CVE-2023-4900 CVE-2023-4901 CVE-2023-4902 CVE-2023-4903
+CVE-2023-4904 CVE-2023-4905 CVE-2023-4906 CVE-2023-4907 CVE-2023-4908
+CVE-2023-4909
+
+(cherry picked from commit e4514334bb72b7300eec9ec55a2140162a5cf2b6)
 ---
- .../development/compilers/llvm/16/default.nix |  2 +-
- .../llvm/16/llvm/gnu-install-dirs.patch       | 47 ++++++++++++++-----
- 2 files changed, 36 insertions(+), 13 deletions(-)
+ .../networking/browsers/chromium/upstream-info.nix   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/16/default.nix b/pkgs/development/compilers/llvm/16/default.nix
-index 1304ef2bdbc0..db239fb8a815 100644
---- a/pkgs/development/compilers/llvm/16/default.nix
-+++ b/pkgs/development/compilers/llvm/16/default.nix
-@@ -25,7 +25,7 @@
-   #   rev-version = /* human readable version; i.e. "unstable-2022-26-07" */;
-   #   sha256 = /* checksum for this release, can omit if specifying your own `monorepoSrc` */;
-   # }
--, officialRelease ? { version = "16.0.1"; sha256 = "sha256-Vr978ZY0i0NkdE/uuwcTccshfAT61KIN6KNq0TdwBNE="; }
-+, officialRelease ? { version = "16.0.6"; sha256 = "sha256-fspqSReX+VD+Nl/Cfq+tDcdPtnQPV1IRopNDfd5VtUs="; }
-   # i.e.:
-   # {
-   #   version = /* i.e. "15.0.0" */;
-diff --git a/pkgs/development/compilers/llvm/16/llvm/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/16/llvm/gnu-install-dirs.patch
-index 0ef317af8cc7..1c2d52d59ef2 100644
---- a/pkgs/development/compilers/llvm/16/llvm/gnu-install-dirs.patch
-+++ b/pkgs/development/compilers/llvm/16/llvm/gnu-install-dirs.patch
-@@ -1,8 +1,8 @@
- diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 45399dc0537e..5d946e9e6583 100644
-+index 7e25e0407db2..72f031a82b75 100644
- --- a/CMakeLists.txt
- +++ b/CMakeLists.txt
--@@ -942,7 +942,7 @@ if (NOT TENSORFLOW_AOT_PATH STREQUAL "")
-+@@ -995,7 +995,7 @@ if (NOT TENSORFLOW_AOT_PATH STREQUAL "")
-    add_subdirectory(${TENSORFLOW_AOT_PATH}/xla_aot_runtime_src
-      ${CMAKE_ARCHIVE_OUTPUT_DIRECTORY}/tf_runtime)
-    install(TARGETS tf_xla_runtime EXPORT LLVMExports
-@@ -12,10 +12,10 @@ index 45399dc0537e..5d946e9e6583 100644
-    # Once we add more modules, we should handle this more automatically.
-    if (DEFINED LLVM_OVERRIDE_MODEL_HEADER_INLINERSIZEMODEL)
- diff --git a/cmake/modules/AddLLVM.cmake b/cmake/modules/AddLLVM.cmake
--index 057431208322..56f0dcb258da 100644
-+index 93e6d67551de..8d367457af5a 100644
- --- a/cmake/modules/AddLLVM.cmake
- +++ b/cmake/modules/AddLLVM.cmake
--@@ -844,8 +844,8 @@ macro(add_llvm_library name)
-+@@ -874,8 +874,8 @@ macro(add_llvm_library name)
-        get_target_export_arg(${name} LLVM export_to_llvmexports ${umbrella})
-        install(TARGETS ${name}
-                ${export_to_llvmexports}
-@@ -26,7 +26,7 @@ index 057431208322..56f0dcb258da 100644
-                RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}" COMPONENT ${name})
-  
-        if (NOT LLVM_ENABLE_IDE)
--@@ -2007,7 +2007,7 @@ function(llvm_install_library_symlink name dest type)
-+@@ -2043,7 +2043,7 @@ function(llvm_install_library_symlink name dest type)
-    set(full_name ${CMAKE_${type}_LIBRARY_PREFIX}${name}${CMAKE_${type}_LIBRARY_SUFFIX})
-    set(full_dest ${CMAKE_${type}_LIBRARY_PREFIX}${dest}${CMAKE_${type}_LIBRARY_SUFFIX})
-  
-@@ -35,7 +35,7 @@ index 057431208322..56f0dcb258da 100644
-    if(WIN32 AND "${type}" STREQUAL "SHARED")
-      set(output_dir "${CMAKE_INSTALL_BINDIR}")
-    endif()
--@@ -2271,15 +2271,15 @@ function(llvm_setup_rpath name)
-+@@ -2312,16 +2312,37 @@ function(llvm_setup_rpath name)
-  
-    if (APPLE)
-      set(_install_name_dir INSTALL_NAME_DIR "@rpath")
-@@ -49,7 +49,30 @@ index 057431208322..56f0dcb258da 100644
- -    set(_install_rpath "${LLVM_LIBRARY_OUTPUT_INTDIR}" "${CMAKE_INSTALL_PREFIX}/lib${LLVM_LIBDIR_SUFFIX}" ${extra_libdir})
- +    set(_install_rpath "${LLVM_LIBRARY_OUTPUT_INTDIR}" "${CMAKE_INSTALL_FULL_LIBDIR}${LLVM_LIBDIR_SUFFIX}" ${extra_libdir})
-    elseif(UNIX)
---    set(_install_rpath "\$ORIGIN/../lib${LLVM_LIBDIR_SUFFIX}" ${extra_libdir})
-+-    set(_build_rpath "\$ORIGIN/../lib${LLVM_LIBDIR_SUFFIX}" ${extra_libdir})
-+-    set(_install_rpath "\$ORIGIN/../lib${LLVM_LIBDIR_SUFFIX}")
-++    # Note that we add `extra_libdir` (aka `LLVM_LIBRARY_DIR` in our case) back
-++    # to `_install_rpath` here.
-++    #
-++    # In nixpkgs we do not build and install LLVM alongside rdeps of LLVM (i.e.
-++    # clang); instead LLVM is its own package and thus lands at its own nix
-++    # store path. This makes it so that the default relative rpath (`../lib/`)
-++    # does not point at the LLVM shared objects.
-++    #
-++    # More discussion here:
-++    #   - https://github.com/NixOS/nixpkgs/pull/235624#discussion_r1220150329
-++    #   - https://reviews.llvm.org/D146918 (16.0.5+)
-++    #
-++    # Note that we leave `extra_libdir` in `_build_rpath`: without FHS there is
-++    # no potential that this will result in us pulling in the "wrong" LLVM.
-++    # Adding this to the build rpath means we aren't forced to use
-++    # `installCheckPhase` instead of `checkPhase` (i.e. binaries in the build
-++    # dir, pre-install, will have the right rpath for LLVM).
-++    #
-++    # As noted in the differential above, an alternative solution is to have
-++    # all rdeps of nixpkgs' LLVM (that use the AddLLVM.cmake machinery) set
-++    # `CMAKE_INSTALL_RPATH`.
-++    set(_build_rpath "\$ORIGIN/../${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}" ${extra_libdir})
- +    set(_install_rpath "\$ORIGIN/../${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}" ${extra_libdir})
-      if(${CMAKE_SYSTEM_NAME} MATCHES "(FreeBSD|DragonFly)")
-        set_property(TARGET ${name} APPEND_STRING PROPERTY
-@@ -71,10 +94,10 @@ index 891c9e6d618c..8d963f3b0069 100644
-    list(APPEND ocaml_flags "-ldopt" "-Wl,-rpath,${ocaml_rpath}")
-  
- diff --git a/cmake/modules/CMakeLists.txt b/cmake/modules/CMakeLists.txt
--index d4b0ab959148..26ed981fd09f 100644
-+index d99af79aa38e..21e794224b99 100644
- --- a/cmake/modules/CMakeLists.txt
- +++ b/cmake/modules/CMakeLists.txt
--@@ -128,7 +128,7 @@ set(LLVM_CONFIG_INCLUDE_DIRS
-+@@ -127,7 +127,7 @@ set(LLVM_CONFIG_INCLUDE_DIRS
-    )
-  list(REMOVE_DUPLICATES LLVM_CONFIG_INCLUDE_DIRS)
-  
-@@ -84,7 +107,7 @@ index d4b0ab959148..26ed981fd09f 100644
-    "${LLVM_CONFIG_LIBRARY_DIR}"
-    # FIXME: Should there be other entries here?
- diff --git a/docs/CMake.rst b/docs/CMake.rst
--index 879b7b231d4c..9c31d14e8950 100644
-+index 7926de258ec8..5ae01adc3905 100644
- --- a/docs/CMake.rst
- +++ b/docs/CMake.rst
- @@ -250,7 +250,7 @@ description is in `LLVM-related variables`_ below.
-@@ -120,10 +143,10 @@ index 370005cd8d7d..7e790bc52111 100644
-  #define LLVM_INSTALL_PACKAGE_DIR "@LLVM_INSTALL_PACKAGE_DIR@"
-  #define LLVM_TARGETS_BUILT "@LLVM_TARGETS_BUILT@"
- diff --git a/tools/llvm-config/llvm-config.cpp b/tools/llvm-config/llvm-config.cpp
--index 2c6c55f89d38..f6d2068a0827 100644
-+index b1d795a0a349..de6cb1514f05 100644
- --- a/tools/llvm-config/llvm-config.cpp
- +++ b/tools/llvm-config/llvm-config.cpp
--@@ -369,7 +369,11 @@ int main(int argc, char **argv) {
-+@@ -366,7 +366,11 @@ int main(int argc, char **argv) {
-        sys::fs::make_absolute(ActivePrefix, Path);
-        ActiveBinDir = std::string(Path.str());
-      }
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index b7acecd869ac..70a3c45c5f4b 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -35,15 +35,15 @@
+     };
+     deps = {
+       gn = {
+-        rev = "4bd1a77e67958fb7f6739bd4542641646f264e5d";
+-        sha256 = "14h9jqspb86sl5lhh6q0kk2rwa9zcak63f8drp7kb3r4dx08vzsw";
++        rev = "811d332bd90551342c5cbd39e133aa276022d7f8";
++        sha256 = "0jlg3d31p346na6a3yk0x29pm6b7q03ck423n5n6mi8nv4ybwajq";
+         url = "https://gn.googlesource.com/gn";
+-        version = "2023-06-09";
++        version = "2023-08-01";
+       };
+     };
+-    sha256 = "152lyrw8k36gbmf4fmfny4ajqh0523y5d48yrshbgwn5klmbhaji";
+-    sha256bin64 = "118sk39939d52srws2vgs1mfizpikswxh5ihd9x053vzn0aj8cfa";
+-    version = "116.0.5845.187";
++    sha256 = "01n9aqnilsjrbpv5kkx3c6nxs9p5l5lfwxj67hd5s5g4740di4a6";
++    sha256bin64 = "1dhgagphdzbd19gkc7vpl1hxc9vn0l7sxny346qjlmrwafqlhbgi";
++    version = "117.0.5938.88";
+   };
+   ungoogled-chromium = {
+     deps = {
