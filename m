@@ -1,49 +1,39 @@
-From: "Hraban Luyat" <hraban@0brg.net>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clisp: fix preconfigure phase on x86_64-darwin
-Date: Fri, 29 Sep 2023 17:24:43 +0000
-Message-ID: <258067.patch.d34bc5bd3a5a@nixpkgs.nixlore.dev>
-In-Reply-To: <258067@nixpkgs.nixlore.dev>
-References: <258067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] peertube: 5.1.0 -> 5.2.1
+Date: Fri, 29 Sep 2023 17:27:51 +0000
+Message-ID: <258068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258067/commits/d34bc5bd3a5a28dde2772304a1d178f9374d22bd
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258068
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the module names has a `/` in it so the hard-coded technique to "jump
-back to the previous directory" by using `../..` doesn't work.
+## Description of changes
+Update Teertube to 5.2.1 version and update nginx configuration.
 
-N.B.: build is still broken. This only fixes the preconfigure phase.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/interpreters/clisp/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/interpreters/clisp/default.nix b/pkgs/development/interpreters/clisp/default.nix
-index cb0e547331c0..30a2f6787edc 100644
---- a/pkgs/development/interpreters/clisp/default.nix
-+++ b/pkgs/development/interpreters/clisp/default.nix
-@@ -82,13 +82,16 @@ stdenv.mkDerivation {
-   '';
- 
-   preConfigure = lib.optionalString stdenv.isDarwin (''
--    cd src
--    autoreconf -f -i -I m4 -I glm4
--    cd -
-+    (
-+      cd src
-+      autoreconf -f -i -I m4 -I glm4
-+    )
-   '' + lib.concatMapStrings (x: ''
--    cd modules/${x}
--    autoreconf -f -i -I ../../src -I ../../src/m4 -I ../../src/glm4
--    cd -
-+    (
-+      root="$PWD"
-+      cd modules/${x}
-+      autoreconf -f -i -I "$root/src" -I "$root/src/m4" -I "$root/src/glm4"
-+    )
-   '') withModules);
- 
-   configureFlags = [ "builddir" ]
+GitHub: https://github.com/NixOS/nixpkgs/pull/258068
+base-commit: ff75cea66debc664ef1b4791e2eaa046068323c3
