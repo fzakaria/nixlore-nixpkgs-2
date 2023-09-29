@@ -1,40 +1,66 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] picom-allusive: init at 0.3.1
-Date: Fri, 29 Sep 2023 04:57:52 +0000
-Message-ID: <257962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] picom-allusive: init at 0.3.1
+Date: Fri, 29 Sep 2023 04:57:53 +0000
+Message-ID: <257962.patch.07f6720e967d@nixpkgs.nixlore.dev>
+In-Reply-To: <257962@nixpkgs.nixlore.dev>
+References: <257962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257962/commits/07f6720e967d26e931afaab0b82585970f5e5b1e
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add picom-allusive (https://github.com/allusive-dev/picom-allusive)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257962
-base-commit: 82aaf63703b1d875a97a0271f7516fa5028bbce2
+ .../window-managers/picom/picom-allusive.nix  | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/picom/picom-allusive.nix
+
+diff --git a/pkgs/applications/window-managers/picom/picom-allusive.nix b/pkgs/applications/window-managers/picom/picom-allusive.nix
+new file mode 100644
+index 000000000000..447f2e9a95de
+--- /dev/null
++++ b/pkgs/applications/window-managers/picom/picom-allusive.nix
+@@ -0,0 +1,27 @@
++{ picom, lib, fetchFromGitHub, installShellFiles }:
++
++picom.overrideAttrs (oldAttrs: rec {
++  pname = "picom-allusive";
++  version = "0.3.1";
++
++  nativeBuildInputs = [ installShellFiles ] ++ oldAttrs.nativeBuildInputs;
++
++  src = fetchFromGitHub {
++    owner = "allusive-dev";
++    repo = "picom-allusive";
++    rev = version;
++    hash = "sha256-lk4Ll0mi9h3BAqwgOzFQw4WYKnSW9XTl3PjoK2E4WKg=";
++  };
++
++  postInstall = ''
++    chmod +x $out/bin/picom-trans
++    installManPage $src/man/picom.1.gz
++  '' + oldAttrs.postInstall;
++
++  meta = oldAttrs.meta // {
++    description = "A fork of picom featuring improved animations and other features";
++    homepage = "https://github.com/allusive-dev/picom-allusive";
++    licenses = with lib.licenses; [ mit mpl20 ];
++    maintainers = (with lib.maintainers; [ eclairevoyant ]) ++ oldAttrs.meta.maintainers;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a4bd4110d378..f02cfbcf5523 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36824,6 +36824,8 @@ with pkgs;
+ 
+   picom = callPackage ../applications/window-managers/picom { };
+ 
++  picom-allusive = callPackage ../applications/window-managers/picom/picom-allusive.nix { };
++
+   picom-jonaburg = callPackage ../applications/window-managers/picom/picom-jonaburg.nix { };
+ 
+   picom-next = callPackage ../applications/window-managers/picom/picom-next.nix { };
