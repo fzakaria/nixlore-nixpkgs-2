@@ -1,51 +1,34 @@
 From: "Sunghoon Kang" <me@hoon.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] flutter: revert patch changes
-Date: Fri, 29 Sep 2023 07:29:30 +0000
-Message-ID: <257991.patch.c18a82627815@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] flutter: revert unnecessary extension extraction
+Date: Fri, 29 Sep 2023 07:29:31 +0000
+Message-ID: <257991.patch.fc469a5da04f@nixpkgs.nixlore.dev>
 In-Reply-To: <257991@nixpkgs.nixlore.dev>
 References: <257991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/c18a826278151566a69494fee3b3edb09cb71f62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/fc469a5da04f4004d4b6f6a25fbff3e15e45d8d9
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sunghoon Kang <me@hoon.dev>
-(cherry picked from commit 77618bd28b141f57d39e037f60dba74b2bfbe3d1)
+(cherry picked from commit 37a10c3cb7f0117ef0e0662e2059c5fd0ce6a4ce)
 ---
- .../compilers/flutter/patches/flutter3/move-cache.patch     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/compilers/flutter/engine-artifacts/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/flutter/patches/flutter3/move-cache.patch b/pkgs/development/compilers/flutter/patches/flutter3/move-cache.patch
-index b7c9c5873945..cc6e5e8f49e0 100644
---- a/pkgs/development/compilers/flutter/patches/flutter3/move-cache.patch
-+++ b/pkgs/development/compilers/flutter/patches/flutter3/move-cache.patch
-@@ -7,7 +7,7 @@ index dd80b1e46e..8e54517765 100644
-  import 'convert.dart';
-  import 'features.dart';
- +import 'globals.dart' as globals;
--
-+ 
-  const String kFlutterRootEnvironmentVariableName = 'FLUTTER_ROOT'; // should point to //flutter/ (root of flutter/flutter repo)
-  const String kFlutterEngineEnvironmentVariableName = 'FLUTTER_ENGINE'; // should point to //engine/src/ (root of flutter/engine repo)
- @@ -318,8 +319,13 @@ class Cache {
-@@ -26,7 +26,7 @@ index dd80b1e46e..8e54517765 100644
-        _lock = lockFile.openSync(mode: FileMode.write);
-      } on FileSystemException catch (e) {
- @@ -378,8 +384,7 @@ class Cache {
--
-+ 
-    String get devToolsVersion {
-      if (_devToolsVersion == null) {
- -      const String devToolsDirPath = 'dart-sdk/bin/resources/devtools';
-@@ -40,7 +40,7 @@ index 1c31c1b5db..76c7210d3b 100644
- --- a/packages/flutter_tools/lib/src/cache.dart
- +++ b/packages/flutter_tools/lib/src/cache.dart
- @@ -529,6 +529,11 @@ class Cache {
--
-+ 
-    /// Return the top-level directory in the cache; this is `bin/cache`.
-    Directory getRoot() {
- +    const Platform platform = LocalPlatform();
+diff --git a/pkgs/development/compilers/flutter/engine-artifacts/default.nix b/pkgs/development/compilers/flutter/engine-artifacts/default.nix
+index 32533d277bc2..249e9217325b 100644
+--- a/pkgs/development/compilers/flutter/engine-artifacts/default.nix
++++ b/pkgs/development/compilers/flutter/engine-artifacts/default.nix
+@@ -135,8 +135,7 @@ let
+   mkArtifactDerivation = { platform ? null, variant ? null, subdirectory ? null, archive, ... }@args:
+     let
+       artifactDirectory = if platform == null then null else "${platform}${lib.optionalString (variant != null) "-${variant}"}";
+-      archiveExtension = ".${(lib.last (lib.splitString "." archive))}";
+-      archiveBasename = lib.removeSuffix archiveExtension archive;
++      archiveBasename = lib.removeSuffix ".${(lib.last (lib.splitString "." archive))}" archive;
+       overrideUnpackCmd = builtins.elem archive [ "FlutterEmbedder.framework.zip" "FlutterMacOS.framework.zip" ];
+     in
+     stdenv.mkDerivation ({
