@@ -1,21 +1,30 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make Quarto available on all platforms
+Subject: [PATCH 5/5] knot-dns: test exporter in passthru.tests
 Date: Fri, 29 Sep 2023 14:46:44 +0000
-Message-ID: <258043.c1741011672@nixpkgs.nixlore.dev>
-In-Reply-To: <258043@nixpkgs.nixlore.dev>
-References: <258043@nixpkgs.nixlore.dev>
+Message-ID: <258047.patch.d4b380d6a7ef@nixpkgs.nixlore.dev>
+In-Reply-To: <258047@nixpkgs.nixlore.dev>
+References: <258047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258043#issuecomment-1741011672
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258047/commits/d4b380d6a7efdb772c0fa31d4c3b4c15c3051c36
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wow I somehow missed that... but I’ve removed this line: https://github.com/NixOS/nixpkgs/blob/8a86b98f0ba1c405358f1b71ff8b5e1d317f5db2/pkgs/development/libraries/quarto/default.nix#L84
+---
+ pkgs/servers/dns/knot-dns/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-such that builds on any platform. I tested it on Github Actions (ubuntu x86_64 and macos x86_64) and on my RPI (ubuntu arm64). @sagikazarmark tested on an M1 Mac as well.
-
-I’ve had some trouble with Git, but the latest commit should be fine now. I’ll update the title.
-
-Sorry this is my first time contributing: how can I make only the last commit part of this PR?
+diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
+index afba49779c0f..bc18c91ef7fe 100644
+--- a/pkgs/servers/dns/knot-dns/default.nix
++++ b/pkgs/servers/dns/knot-dns/default.nix
+@@ -60,6 +60,7 @@ stdenv.mkDerivation rec {
+     inherit knot-resolver;
+   } // lib.optionalAttrs stdenv.isLinux {
+     inherit (nixosTests) knot kea;
++    prometheus-exporter = nixosTests.prometheus-exporters.knot;
+     # Some dependencies are very version-sensitive, so the might get dropped
+     # or embedded after some update, even if the nixPackagers didn't intend to.
+     # For non-linux I don't know a good replacement for `ldd`.
