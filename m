@@ -1,40 +1,29 @@
-From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.h5py: 3.8.0 -> 3.9.0
-Date: Fri, 29 Sep 2023 08:02:10 +0000
-Message-ID: <257995.patch.fb151286eefe@nixpkgs.nixlore.dev>
-In-Reply-To: <257995@nixpkgs.nixlore.dev>
-References: <257995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Init: coqPackages.vcfloat at v2.1.1
+Date: Fri, 29 Sep 2023 08:03:21 +0000
+Message-ID: <257959.rc1341044511@nixpkgs.nixlore.dev>
+In-Reply-To: <257959.patch.bca5908585b1@nixpkgs.nixlore.dev>
+References: <257959@nixpkgs.nixlore.dev> <257959.patch.bca5908585b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257995/commits/fb151286eefe7a5eac7d47fc6448f7f41134309d
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257959#discussion_r1341044511
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/h5py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/coq-modules/vcfloat/default.nix b/pkgs/development/coq-modules/vcfloat/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  releaseRev = v: "v${v}";
+> +  propagatedBuildInputs = [ interval compcert flocq bignums ];
+> +  meta = {
+> +    description =
+> +      "VCFloat is a tool for Coq proofs about floating-point round-off error.";
+> +    maintainers = with maintainers; [ quinn-dougherty ];
+> +  };
+> +}
 
-diff --git a/pkgs/development/python-modules/h5py/default.nix b/pkgs/development/python-modules/h5py/default.nix
-index 427caf0211e6..3fb20fad4c3b 100644
---- a/pkgs/development/python-modules/h5py/default.nix
-+++ b/pkgs/development/python-modules/h5py/default.nix
-@@ -21,7 +21,7 @@ let
-   mpi = hdf5.mpi;
-   mpiSupport = hdf5.mpiSupport;
- in buildPythonPackage rec {
--  version = "3.8.0";
-+  version = "3.9.0";
-   pname = "h5py";
-   format = "pyproject";
- 
-@@ -29,7 +29,7 @@ in buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-b+rYLwxAAM841T+cAweA2Bv6AiAhiu4TuQt3Ack32V8=";
-+    hash = "sha256-5gTbZSHB42fGvX+tI5yEf1PMRmRvLSZRNy0Frl6V+Bc=";
-   };
- 
-   # avoid strict pinning of numpy
+Is this auto-formatted with some kind of auto-formatter? I would prefer if you could follow a closer formatting style to what is currently done for Coq packages (see e.g., the example from the [documentation](https://nixos.org/manual/nixpkgs/unstable/#sec-language-coq)). In particular, make the `defaultVersion` more compact, add empty lines to give some space (that makes reading easier), do not add newlines between `=` and strings (release hash and description).
+
+This is also missing a `license` field.
