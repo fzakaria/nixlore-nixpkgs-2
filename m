@@ -1,32 +1,33 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] licenses: fix full name of inria-icesl
-Date: Fri, 29 Sep 2023 07:27:53 +0000
-Message-ID: <257991.patch.9b68223ffc12@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] elixir_1_15: 1.15.5 -> 1.15.6
+Date: Fri, 29 Sep 2023 07:27:54 +0000
+Message-ID: <257991.patch.43257a0d289e@nixpkgs.nixlore.dev>
 In-Reply-To: <257991@nixpkgs.nixlore.dev>
 References: <257991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/9b68223ffc12e0c07533fa8c0c3a5e7ad43a55d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/43257a0d289e9f3fd5e3ad0dd022e911d9781a37
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3f02691965e41d4fc948112d97e0167d559d99fc)
+(cherry picked from commit 1cb3bbd9156c05c49ee5c4a9c46a8a3832dd82df)
 ---
- lib/licenses.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/interpreters/elixir/1.15.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index e63bfbc7d9db..8fc4e9574357 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -568,7 +568,7 @@ in mkLicense lset) ({
-   };
- 
-   inria-icesl = {
--    fullName = "INRIA Non-Commercial License Agreement for IceSL";
-+    fullName = "End User License Agreement for IceSL Software";
-     url      = "https://icesl.loria.fr/assets/pdf/EULA_IceSL_binary.pdf";
-     free     = false;
-   };
+diff --git a/pkgs/development/interpreters/elixir/1.15.nix b/pkgs/development/interpreters/elixir/1.15.nix
+index a37c413e8724..77663266225b 100644
+--- a/pkgs/development/interpreters/elixir/1.15.nix
++++ b/pkgs/development/interpreters/elixir/1.15.nix
+@@ -1,7 +1,7 @@
+ { mkDerivation }:
+ mkDerivation {
+-  version = "1.15.5";
+-  sha256 = "sha256-2M1xen5gwmtOu4ug0XkxYke6h+Bw89JkpQGMDhbtNa0=";
++  version = "1.15.6";
++  sha256 = "sha256-eRwyqylldsJOsGAwm61m7jX1yrVDrTPS0qO23lJkcKc=";
+   # https://hexdocs.pm/elixir/1.15.0/compatibility-and-deprecations.html#compatibility-between-elixir-and-erlang-otp
+   minimumOTPVersion = "24";
+   escriptPath = "lib/elixir/scripts/generate_app.escript";
