@@ -1,23 +1,20 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] teams: mark as insecure (linux)
-Date: Fri, 29 Sep 2023 12:22:07 +0000
-Message-ID: <257994.rc1341300232@nixpkgs.nixlore.dev>
-In-Reply-To: <257994.rc1341271263@nixpkgs.nixlore.dev>
-References: <257994@nixpkgs.nixlore.dev> <257994.rc1341271263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmlgui: unstable-2023-06-12 -> unstable-2023-09-20
+Date: Fri, 29 Sep 2023 12:22:25 +0000
+Message-ID: <258024.r1650673318@nixpkgs.nixlore.dev>
+In-Reply-To: <258024@nixpkgs.nixlore.dev>
+References: <258024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257994#discussion_r1341300232
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258024#pullrequestreview-1650673318
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
-> @@ -39,6 +39,13 @@ let
->      license = licenses.unfree;
->      maintainers = with maintainers; [ liff tricktron ];
->      platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
+Approved.
 
-These are CVEs inherited from the outdated Electron Version (10.4.7, Chrome 85.something).
-The Mac app is still maintained and at a much higher version.
-(version History for Mac: https://learn.microsoft.com/en-us/officeupdates/teams-app-versioning)
+Only changes a single line in CI stuff, so it's fine:
+https://github.com/superctr/mmlgui/compare/d680f576aba769b0d63300fbed57a0e9e54dfa4b..a941dbcb34d2e1d56ac4489fbec5f893e9b8fb6d
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
