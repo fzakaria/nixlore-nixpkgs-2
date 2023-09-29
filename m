@@ -1,38 +1,78 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidia-{docker,podman}: use buildGoModule
-Date: Fri, 29 Sep 2023 05:48:49 +0000
-Message-ID: <257976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia-{docker,podman}: use buildGoModule
+Date: Fri, 29 Sep 2023 05:48:50 +0000
+Message-ID: <257976.patch.88fc33d348bb@nixpkgs.nixlore.dev>
+In-Reply-To: <257976@nixpkgs.nixlore.dev>
+References: <257976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257976/commits/88fc33d348bbd400aa30ad9ef15e771697acfbcf
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257976
-base-commit: 82aaf63703b1d875a97a0271f7516fa5028bbce2
+ .../nvidia-container-toolkit/default.nix      | 28 +++++++++++++------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix b/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
+index 9d32d9864ac0..a174c3031227 100644
+--- a/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
++++ b/pkgs/applications/virtualization/nvidia-container-toolkit/default.nix
+@@ -2,7 +2,7 @@
+ , glibc
+ , fetchFromGitLab
+ , makeWrapper
+-, buildGoPackage
++, buildGoModule
+ , linkFarm
+ , writeShellScript
+ , containerRuntimePath
+@@ -24,7 +24,7 @@ let
+     fi
+   '';
+ in
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "container-toolkit/container-toolkit";
+   version = "1.9.0";
+ 
+@@ -32,20 +32,30 @@ buildGoPackage rec {
+     owner = "nvidia";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-b4mybNB5FqizFTraByHk5SCsNO66JaISj18nLgLN7IA=";
++    hash = "sha256-b4mybNB5FqizFTraByHk5SCsNO66JaISj18nLgLN7IA=";
+   };
+ 
+-  goPackagePath = "github.com/NVIDIA/nvidia-container-toolkit";
++  vendorHash = null;
++
++  postPatch = ''
++    # replace the default hookDefaultFilePath to the $out path
++    substituteInPlace cmd/nvidia-container-runtime/main.go \
++      --replace '/usr/bin/nvidia-container-runtime-hook' '${placeholder "out"}/bin/nvidia-container-runtime-hook'
++  '';
+ 
+   ldflags = [ "-s" "-w" ];
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+-  preBuild = ''
+-    # replace the default hookDefaultFilePath to the $out path
+-    substituteInPlace go/src/github.com/NVIDIA/nvidia-container-toolkit/cmd/nvidia-container-runtime/main.go \
+-      --replace '/usr/bin/nvidia-container-runtime-hook' '${placeholder "out"}/bin/nvidia-container-runtime-hook'
+-  '';
++  checkFlags =
++    let
++      skippedTests = [
++        # Disable tests executing nvidia-container-runtime command.
++        "TestGoodInput"
++        "TestDuplicateHook"
++      ];
++    in
++    [ "-skip" "${builtins.concatStringsSep "|" skippedTests}" ];
+ 
+   postInstall = ''
+     mkdir -p $out/etc/nvidia-container-runtime
