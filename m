@@ -1,24 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NVMe Issues on recent kernels.
-Date: Fri, 29 Sep 2023 08:03:18 +0000
-Message-ID: <257159.c1740477056@nixpkgs.nixlore.dev>
-In-Reply-To: <257159@nixpkgs.nixlore.dev>
-References: <257159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fdk-aac: fix the license
+Date: Fri, 29 Sep 2023 08:13:36 +0000
+Message-ID: <257338.r1650284448@nixpkgs.nixlore.dev>
+In-Reply-To: <257338@nixpkgs.nixlore.dev>
+References: <257338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257159#issuecomment-1740477056
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257338#pullrequestreview-1650284448
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's annoying to capture but finally managed to get more info
+Approved.
 
-```
-I/O Cmd(0x2) @ LBA [..] I/O Error (sct 0x3 / sc 0x71)
-I/O error, dev nvme0n1, op 0x0:(READ) flags 0x8070phys_seg 13 prio class 2
-nvme nvme0: Disabling device after reset failure: -19
-```
-
-![image](https://github.com/NixOS/nixpkgs/assets/303897/a64db929-e69e-47d5-ae63-21ca0fcd93e3)
-![image](https://github.com/NixOS/nixpkgs/assets/303897/5d023157-1b5c-4cde-b4c6-d750ace02a64)
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
