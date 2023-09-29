@@ -1,15 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: clisp on x86_64-darwin in preConfigure
-Date: Fri, 29 Sep 2023 16:50:28 +0000
-Message-ID: <258050.c1741204180@nixpkgs.nixlore.dev>
-In-Reply-To: <258050@nixpkgs.nixlore.dev>
-References: <258050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] librewolf-unwrapped: 117.0.1-1 -> 118.0.1-1
+Date: Fri, 29 Sep 2023 16:52:56 +0000
+Message-ID: <257938.c1741206969@nixpkgs.nixlore.dev>
+In-Reply-To: <257938@nixpkgs.nixlore.dev>
+References: <257938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258050#issuecomment-1741204180
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257938#issuecomment-1741206969
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for removing the broken flag on x86_64 when I only tested aarch64.
+cc @mweinelt
