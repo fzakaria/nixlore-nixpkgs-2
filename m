@@ -1,140 +1,113 @@
 From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/19] cargo-make: migrate to by-name
-Date: Fri, 29 Sep 2023 04:14:20 +0000
-Message-ID: <257958.patch.ffde676a29da@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/19] wit-bindgen: migrate to by-name
+Date: Fri, 29 Sep 2023 04:14:21 +0000
+Message-ID: <257958.patch.519bfb0e3167@nixpkgs.nixlore.dev>
 In-Reply-To: <257958@nixpkgs.nixlore.dev>
 References: <257958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257958/commits/ffde676a29dafcefe07d823b63017f7f624cf303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257958/commits/519bfb0e31673540f7163952f9a053f345ba08a9
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-make/package.nix        | 47 +++++++++++++++++++
- .../tools/rust/cargo-make/default.nix         | 47 -------------------
- pkgs/top-level/all-packages.nix               |  1 -
- 3 files changed, 47 insertions(+), 48 deletions(-)
- create mode 100644 pkgs/by-name/ca/cargo-make/package.nix
- delete mode 100644 pkgs/development/tools/rust/cargo-make/default.nix
+ pkgs/by-name/wi/wit-bindgen/package.nix | 33 +++++++++++++++++++++++++
+ pkgs/tools/misc/wit-bindgen/default.nix | 33 -------------------------
+ pkgs/top-level/all-packages.nix         |  2 --
+ 3 files changed, 33 insertions(+), 35 deletions(-)
+ create mode 100644 pkgs/by-name/wi/wit-bindgen/package.nix
+ delete mode 100644 pkgs/tools/misc/wit-bindgen/default.nix
 
-diff --git a/pkgs/by-name/ca/cargo-make/package.nix b/pkgs/by-name/ca/cargo-make/package.nix
+diff --git a/pkgs/by-name/wi/wit-bindgen/package.nix b/pkgs/by-name/wi/wit-bindgen/package.nix
 new file mode 100644
-index 000000000000..f057155988c8
+index 000000000000..db2d5c1470fb
 --- /dev/null
-+++ b/pkgs/by-name/ca/cargo-make/package.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/by-name/wi/wit-bindgen/package.nix
+@@ -0,0 +1,33 @@
 +{ lib
 +, rustPlatform
 +, fetchFromGitHub
-+, pkg-config
-+, bzip2
-+, openssl
-+, stdenv
-+, darwin
 +}:
 +
 +rustPlatform.buildRustPackage rec {
-+  pname = "cargo-make";
-+  version = "0.37.2";
++  pname = "wit-bindgen";
++  version = "0.9.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "sagiegurari";
-+    repo = "cargo-make";
-+    rev = version;
-+    hash = "sha256-uYMPRbh2stIkNxehPnJPryIo+bGxDG7g+l4bTkEQWoY=";
++    owner = "bytecodealliance";
++    repo = "wit-bindgen";
++    rev = "wit-bindgen-cli-${version}";
++    hash = "sha256-ghWwFjpIOTM6//WQ8WySLzKzy2UlaahUjIxxwYUTQWo=";
 +  };
 +
-+  cargoHash = "sha256-CXGar3Xp6iBldBGOxjXRBGBwjNh4Kv6SwIkaNKEnkQs=";
++  cargoHash = "sha256-Ch/S0/ON2HVEGHJ7jDE9k5q9+/2ANtt8uGv3ze60I6M=";
 +
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    bzip2
-+    openssl
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk.frameworks.SystemConfiguration
-+  ];
-+
-+  # Some tests fail because they need network access.
-+  # However, Travis ensures a proper build.
++  # Some tests fail because they need network access to install the `wasm32-unknown-unknown` target.
++  # However, GitHub Actions ensures a proper build.
 +  # See also:
-+  #   https://travis-ci.org/sagiegurari/cargo-make
++  #   https://github.com/bytecodealliance/wit-bindgen/actions
++  #   https://github.com/bytecodealliance/wit-bindgen/blob/main/.github/workflows/main.yml
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "A Rust task runner and build tool";
-+    homepage = "https://github.com/sagiegurari/cargo-make";
-+    changelog = "https://github.com/sagiegurari/cargo-make/blob/${version}/CHANGELOG.md";
++    description = "A language binding generator for WebAssembly interface types";
++    homepage = "https://github.com/bytecodealliance/wit-bindgen";
 +    license = licenses.asl20;
-+    maintainers = with maintainers; [ figsoda xrelkd ];
-+    mainProgram = "cargo-make";
++    maintainers = with maintainers; [ xrelkd ];
++    mainProgram = "wit-bindgen";
 +  };
 +}
-diff --git a/pkgs/development/tools/rust/cargo-make/default.nix b/pkgs/development/tools/rust/cargo-make/default.nix
+diff --git a/pkgs/tools/misc/wit-bindgen/default.nix b/pkgs/tools/misc/wit-bindgen/default.nix
 deleted file mode 100644
-index f057155988c8..000000000000
---- a/pkgs/development/tools/rust/cargo-make/default.nix
+index db2d5c1470fb..000000000000
+--- a/pkgs/tools/misc/wit-bindgen/default.nix
 +++ /dev/null
-@@ -1,47 +0,0 @@
+@@ -1,33 +0,0 @@
 -{ lib
 -, rustPlatform
 -, fetchFromGitHub
--, pkg-config
--, bzip2
--, openssl
--, stdenv
--, darwin
 -}:
 -
 -rustPlatform.buildRustPackage rec {
--  pname = "cargo-make";
--  version = "0.37.2";
+-  pname = "wit-bindgen";
+-  version = "0.9.0";
 -
 -  src = fetchFromGitHub {
--    owner = "sagiegurari";
--    repo = "cargo-make";
--    rev = version;
--    hash = "sha256-uYMPRbh2stIkNxehPnJPryIo+bGxDG7g+l4bTkEQWoY=";
+-    owner = "bytecodealliance";
+-    repo = "wit-bindgen";
+-    rev = "wit-bindgen-cli-${version}";
+-    hash = "sha256-ghWwFjpIOTM6//WQ8WySLzKzy2UlaahUjIxxwYUTQWo=";
 -  };
 -
--  cargoHash = "sha256-CXGar3Xp6iBldBGOxjXRBGBwjNh4Kv6SwIkaNKEnkQs=";
+-  cargoHash = "sha256-Ch/S0/ON2HVEGHJ7jDE9k5q9+/2ANtt8uGv3ze60I6M=";
 -
--  nativeBuildInputs = [ pkg-config ];
--
--  buildInputs = [
--    bzip2
--    openssl
--  ] ++ lib.optionals stdenv.isDarwin [
--    darwin.apple_sdk.frameworks.SystemConfiguration
--  ];
--
--  # Some tests fail because they need network access.
--  # However, Travis ensures a proper build.
+-  # Some tests fail because they need network access to install the `wasm32-unknown-unknown` target.
+-  # However, GitHub Actions ensures a proper build.
 -  # See also:
--  #   https://travis-ci.org/sagiegurari/cargo-make
+-  #   https://github.com/bytecodealliance/wit-bindgen/actions
+-  #   https://github.com/bytecodealliance/wit-bindgen/blob/main/.github/workflows/main.yml
 -  doCheck = false;
 -
 -  meta = with lib; {
--    description = "A Rust task runner and build tool";
--    homepage = "https://github.com/sagiegurari/cargo-make";
--    changelog = "https://github.com/sagiegurari/cargo-make/blob/${version}/CHANGELOG.md";
+-    description = "A language binding generator for WebAssembly interface types";
+-    homepage = "https://github.com/bytecodealliance/wit-bindgen";
 -    license = licenses.asl20;
--    maintainers = with maintainers; [ figsoda xrelkd ];
--    mainProgram = "cargo-make";
+-    maintainers = with maintainers; [ xrelkd ];
+-    mainProgram = "wit-bindgen";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b1bf2bf4564a..d941842f46a1 100644
+index d941842f46a1..7656bdf74c5d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17313,7 +17313,6 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) CoreServices Security;
-   };
-   cargo-limit = callPackage ../development/tools/rust/cargo-limit { };
--  cargo-make = callPackage ../development/tools/rust/cargo-make { };
-   cargo-modules = callPackage ../development/tools/rust/cargo-modules { };
-   cargo-mommy = callPackage ../development/tools/rust/cargo-mommy { };
-   cargo-msrv = callPackage ../development/tools/rust/cargo-msrv {
+@@ -14547,8 +14547,6 @@ with pkgs;
+ 
+   wimboot = callPackage ../tools/misc/wimboot { };
+ 
+-  wit-bindgen = callPackage ../tools/misc/wit-bindgen { };
+-
+   wire = callPackage ../development/tools/wire { };
+ 
+   wireguard-tools = callPackage ../tools/networking/wireguard-tools { };
