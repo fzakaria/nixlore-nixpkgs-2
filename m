@@ -1,29 +1,21 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phoc: 0.27.0 -> 0.31.0
-Date: Fri, 29 Sep 2023 15:24:23 +0000
-Message-ID: <258051.rc1341502994@nixpkgs.nixlore.dev>
-In-Reply-To: <258051@nixpkgs.nixlore.dev>
-References: <258051@nixpkgs.nixlore.dev>
+Subject: Re: ytui-music is not working on my end
+Date: Fri, 29 Sep 2023 15:25:56 +0000
+Message-ID: <258033.c1741070349@nixpkgs.nixlore.dev>
+In-Reply-To: <258033@nixpkgs.nixlore.dev>
+References: <258033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258051#discussion_r1341502994
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258033#issuecomment-1741070349
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gm/gmobile/package.nix b/pkgs/by-name/gm/gmobile/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    libinput
-> +    glib
-> +    gtk3
-> +    gnome-desktop
-> +    # For keybindings settings schemas
-> +    gnome.mutter
-> +    wayland
-> +  ];
+We could update to the `main` tag. The only worry I have is breaking interop with tools like nix-update.
 
-These package dependencies are entirely copied from phoc's list of dependencies (as a placeholder).
+In the case of nix-update my main concern would be it getting the tag wrong and updating to the wrong version if ever upstream was to start using proper semver or another numerical versioning scheme after the main tag and associated release.
 
-TODO use gmobile's actual dependencies.
+For example, we update the version to match the main tag upstream and upstream releases 3.0.0. I'm not sure if nix-update would update the package to 3.0.0 as desired or if it'd keep it as main.
+
+I'll look into this and see what the best route to take would be to fix this.
