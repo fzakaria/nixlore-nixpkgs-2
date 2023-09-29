@@ -1,19 +1,21 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `lib.fileset`: Representation for empty file sets without a base path
-Date: Fri, 29 Sep 2023 14:26:11 +0000
-Message-ID: <257351.c1740981257@nixpkgs.nixlore.dev>
-In-Reply-To: <257351@nixpkgs.nixlore.dev>
-References: <257351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] babashka: use upstream version of Clojure tools
+Date: Fri, 29 Sep 2023 14:57:27 +0000
+Message-ID: <257473.c1741027411@nixpkgs.nixlore.dev>
+In-Reply-To: <257473@nixpkgs.nixlore.dev>
+References: <257473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257351#issuecomment-1740981257
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257473#issuecomment-1741027411
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I now updated this to use `_internalIsEmptyBaseless`, I liked this one the most. I'd rather not bikeshed over the name any longer, this is not exposed in the API so it can also be changed later if desired.
+Thanks @DerGuteMoritz , looks good. Before approving, just some minor suggestions:
+- Could you format the `clojure.nix` file with nixpkgs-fmt?
+- I think we should rename `clojure.nix` to `babashka-clojure.nix`, `babashka-clojure-tools.nix` or something similar, to make even clearer why we override clojure. Also, a comment about it and a link to https://github.com/borkdude/deps.clj#deps_clj_tools_version in `clojure.nix` or `wrapped.nix` would be nice.
+- Could you rebase and force push? I don't think nixpkgs repo has enabled the "squash and merge" feature.
 
-Furthermore, I added a section to the design document explaining why such a value is needed and the problem with alternatives. Valentin also confirmed in a meeting that he agrees with this being needed.
 
-I think this is ready to be merged, and unless there are any complaints in the next couple days I'll merge this myself.
+@SuperSandro2000 Could you confirm if that is what you had in mind about using an override? To me it looks good, but I want to confirm it.
