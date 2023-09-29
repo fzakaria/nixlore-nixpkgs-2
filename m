@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supersonic: init at 0.5.2
-Date: Fri, 29 Sep 2023 10:21:31 +0000
-Message-ID: <257973.c1740657495@nixpkgs.nixlore.dev>
-In-Reply-To: <257973@nixpkgs.nixlore.dev>
-References: <257973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.composer: 2.6.3 -> 2.6.4
+Date: Fri, 29 Sep 2023 10:25:21 +0000
+Message-ID: <258005.c1740661871@nixpkgs.nixlore.dev>
+In-Reply-To: <258005@nixpkgs.nixlore.dev>
+References: <258005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257973#issuecomment-1740657495
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258005#issuecomment-1740661871
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2700
+@GrahamcOfBorg build phpPackages.composer
