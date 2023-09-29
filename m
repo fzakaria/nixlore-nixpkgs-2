@@ -1,38 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.sqlparse: fix eval w/o aliases
-Date: Fri, 29 Sep 2023 02:13:59 +0000
-Message-ID: <257940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.sqlparse: fix eval w/o aliases
+Date: Fri, 29 Sep 2023 02:14:00 +0000
+Message-ID: <257940.patch.065822853270@nixpkgs.nixlore.dev>
+In-Reply-To: <257940@nixpkgs.nixlore.dev>
+References: <257940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257940/commits/065822853270944bfc313d7ea678fea36ab345f3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257940
-base-commit: 3747e221671f904be4f13dc46ddc10368f80cc05
+ pkgs/development/python-modules/sqlparse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sqlparse/default.nix b/pkgs/development/python-modules/sqlparse/default.nix
+index e472c64a8f95..795647098caf 100644
+--- a/pkgs/development/python-modules/sqlparse/default.nix
++++ b/pkgs/development/python-modules/sqlparse/default.nix
+@@ -10,7 +10,7 @@
+ , django
+ , django_4
+ , django-silk
+-, pgadmin
++, pgadmin4
+ }:
+ 
+ buildPythonPackage rec {
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
+   '';
+ 
+   passthru.tests = {
+-    inherit django django_4 django-silk pgadmin;
++    inherit django django_4 django-silk pgadmin4;
+   };
+ 
+   meta = with lib; {
