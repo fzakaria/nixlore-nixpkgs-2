@@ -1,19 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postfix: add systemd hardening directives
-Date: Fri, 29 Sep 2023 05:42:25 +0000
-Message-ID: <255227.c1740342653@nixpkgs.nixlore.dev>
-In-Reply-To: <255227@nixpkgs.nixlore.dev>
-References: <255227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.certbot-dns-ovh: init at 2.6.0 (follows python3Packages.certbot)
+Date: Fri, 29 Sep 2023 07:07:55 +0000
+Message-ID: <255362.c1740408316@nixpkgs.nixlore.dev>
+In-Reply-To: <255362@nixpkgs.nixlore.dev>
+References: <255362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255227#issuecomment-1740342653
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255362#issuecomment-1740408316
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am in favor of getting this PR in. (after the capability thing is fixed)
-
-Done.
-
-@tnias , if you're happy with the PR, please could you leave a review (per https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/reviewing-proposed-changes-in-a-pull-request ), this helps PR mergers have confidence in the PR.
+@domenkozar  It should be good now (barring any formatting / code quality issues).
