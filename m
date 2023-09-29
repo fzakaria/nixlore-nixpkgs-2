@@ -1,18 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "siryoussef" <siryoussef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvpx: Fix heap buffer overflow in vp8 encoder
-Date: Fri, 29 Sep 2023 03:27:06 +0000
-Message-ID: <257941.c1740259096@nixpkgs.nixlore.dev>
-In-Reply-To: <257941@nixpkgs.nixlore.dev>
-References: <257941@nixpkgs.nixlore.dev>
+Subject: Package request: Blivet-gui
+Date: Fri, 29 Sep 2023 03:29:45 +0000
+Message-ID: <257955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257941#issuecomment-1740259096
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257955
+X-GitHub-Login: siryoussef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Estimating rebuild amount by counting changed Hydra jobs (parallel=unset).
-   2085 x86_64-darwin
-   5921 x86_64-linux
+**Project description**
+
+**Metadata**
+
+* source URL: https://github.com/storaged-project/blivet-gui , https://github.com/storaged-project/blivet
+* license: gpl2
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/257955
