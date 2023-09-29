@@ -1,27 +1,15 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] audiobookshelf: init module
-Date: Fri, 29 Sep 2023 10:08:54 +0000
-Message-ID: <258012.rc1341169719@nixpkgs.nixlore.dev>
-In-Reply-To: <258012.patch.2b4340438182@nixpkgs.nixlore.dev>
-References: <258012@nixpkgs.nixlore.dev> <258012.patch.2b4340438182@nixpkgs.nixlore.dev>
+Date: Fri, 29 Sep 2023 10:11:51 +0000
+Message-ID: <258012.r1650474678@nixpkgs.nixlore.dev>
+In-Reply-To: <258012@nixpkgs.nixlore.dev>
+References: <258012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258012#discussion_r1341169719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258012#pullrequestreview-1650474678
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/audiobookshelf.nix b/nixos/modules/services/web-apps/audiobookshelf.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +        type = types.package;
-> +      };
-> +
-> +      dataDir = mkOption {
-> +        description = "Path to Audiobookshelf config and metadata.";
-> +        default = "/var/lib/audiobookshelf";
-> +        type = types.path;
-> +      };
-
-Is there a reason to have it outside of `/var/lib`?
+Changes requested.
