@@ -1,21 +1,19 @@
-From: "sullyj3" <sullyj3@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oil: 0.17.0 -> 0.18.0
-Date: Fri, 29 Sep 2023 04:21:48 +0000
-Message-ID: <255073.c1740285162@nixpkgs.nixlore.dev>
-In-Reply-To: <255073@nixpkgs.nixlore.dev>
-References: <255073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postfix: add systemd hardening directives
+Date: Fri, 29 Sep 2023 05:42:25 +0000
+Message-ID: <255227.c1740342653@nixpkgs.nixlore.dev>
+In-Reply-To: <255227@nixpkgs.nixlore.dev>
+References: <255227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255073#issuecomment-1740285162
-X-GitHub-Login: sullyj3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255227#issuecomment-1740342653
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I dont understand. Why ?
+> I am in favor of getting this PR in. (after the capability thing is fixed)
 
-The project has been [renamed](https://www.oilshell.org/blog/2023/03/release-0.14.2.html).
+Done.
 
-> Could you maybe also add mainProgram = "oil"; in the meta section ?
-
- `oil` the program has also been renamed to `ysh`. `oil` still works for now, but will be deprecated.
+@tnias , if you're happy with the PR, please could you leave a review (per https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/reviewing-proposed-changes-in-a-pull-request ), this helps PR mergers have confidence in the PR.
