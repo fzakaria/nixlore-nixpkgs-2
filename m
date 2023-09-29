@@ -1,15 +1,34 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] {php81, php82}: Bump {8.1.23 -> 8.1.24, 8.2.10 -> 8.2.11}
+Subject: [PATCH 051/100] linux_4_19: 4.19.294 -> 4.19.295
 Date: Fri, 29 Sep 2023 07:28:43 +0000
-Message-ID: <257991.c1740432879@nixpkgs.nixlore.dev>
+Message-ID: <257991.patch.b41408095f3c@nixpkgs.nixlore.dev>
 In-Reply-To: <257991@nixpkgs.nixlore.dev>
 References: <257991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991#issuecomment-1740432879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/b41408095f3c7a2fad06a3df0a7af58a300aa1e8
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Damn sorry for the noise, I just followed the steps in https://github.com/NixOS/nixpkgs/pull/257864#issuecomment-1740361411 to backport something in `release-23.05`... Terribly sorry.
+(cherry picked from commit 1ab54076a380dee9d5f3054da471c10adbc6ab76)
+---
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index fa69594e0ea4..535cdadd2786 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -28,8 +28,8 @@
+         "hash": "sha256:1w1x91slzg9ggakqhyxnmvz77v2cwfk8bz0knrpgz9qya9q5jxrf"
+     },
+     "4.19": {
+-        "version": "4.19.294",
+-        "hash": "sha256:03x0xsb8a369zdr81hg6xdl5n5v48k6iwnhj6r29725777lvvbfc"
++        "version": "4.19.295",
++        "hash": "sha256:1b1qslpk1kka7nxam48s22xsqd9qmp716hmibgfsjxl5y3jc4cmp"
+     },
+     "4.14": {
+         "version": "4.14.325",
