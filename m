@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.oci: 2.112.1 -> 2.112.2
-Date: Fri, 29 Sep 2023 13:47:59 +0000
-Message-ID: <258040.patch.d8df859780df@nixpkgs.nixlore.dev>
-In-Reply-To: <258040@nixpkgs.nixlore.dev>
-References: <258040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boohu: 0.13.0 -> 0.14.0
+Date: Fri, 29 Sep 2023 13:49:55 +0000
+Message-ID: <257936.merged.1695995395@nixpkgs.nixlore.dev>
+In-Reply-To: <257936@nixpkgs.nixlore.dev>
+References: <257936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258040/commits/d8df859780df08e10c60cbcfe1655506de9dcaf7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257936
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oci/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/oci/default.nix b/pkgs/development/python-modules/oci/default.nix
-index 62acb84d4f82..0c30ddd4f1ba 100644
---- a/pkgs/development/python-modules/oci/default.nix
-+++ b/pkgs/development/python-modules/oci/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "oci";
--  version = "2.112.1";
-+  version = "2.112.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "oracle";
-     repo = "oci-python-sdk";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-HPmAXLEoTEDVZh1npkcLQamEn/CehzM1FOgGOHUrBrg=";
-+    hash = "sha256-Khh1/lpgBtUb1pfV7wNkHA6dWiBpAS899zB4Elp1ULY=";
-   };
- 
-   pythonRelaxDeps = [
+Merged into master as 371426a412a0cfee8dc3670644b039476568d74d.
