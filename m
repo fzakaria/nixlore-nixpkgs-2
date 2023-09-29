@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "starzation" <starzation@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsStatic.lmdb
-Date: Fri, 29 Sep 2023 11:37:49 +0000
-Message-ID: <255634.closed.1695987469@nixpkgs.nixlore.dev>
-In-Reply-To: <255634@nixpkgs.nixlore.dev>
-References: <255634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] badlion-client: init at 3.15.0
+Date: Fri, 29 Sep 2023 13:11:55 +0000
+Message-ID: <255703.c1740876776@nixpkgs.nixlore.dev>
+In-Reply-To: <255703@nixpkgs.nixlore.dev>
+References: <255703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255634
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255703#issuecomment-1740876776
+X-GitHub-Login: starzation
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thank you @cafkafk for suggestion, I've updated it.
+
+Btw: My friend (@Ometic) ask me for maintain this package when he is not active and maybe not working with this anymore.
