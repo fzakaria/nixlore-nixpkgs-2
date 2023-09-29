@@ -1,42 +1,40 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.h5py: 3.8.0 -> 3.9.0
-Date: Fri, 29 Sep 2023 08:02:09 +0000
-Message-ID: <257995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.h5py: 3.8.0 -> 3.9.0
+Date: Fri, 29 Sep 2023 08:02:10 +0000
+Message-ID: <257995.patch.fb151286eefe@nixpkgs.nixlore.dev>
+In-Reply-To: <257995@nixpkgs.nixlore.dev>
+References: <257995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257995/commits/fb151286eefe7a5eac7d47fc6448f7f41134309d
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update Python package h5py.
-
-Didn't test compilation of all packages that depend on h5py because I expect that to be a lot.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/257995
-base-commit: c1fc10948e427640bc70658f948a31af6b1836c4
+ pkgs/development/python-modules/h5py/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/h5py/default.nix b/pkgs/development/python-modules/h5py/default.nix
+index 427caf0211e6..3fb20fad4c3b 100644
+--- a/pkgs/development/python-modules/h5py/default.nix
++++ b/pkgs/development/python-modules/h5py/default.nix
+@@ -21,7 +21,7 @@ let
+   mpi = hdf5.mpi;
+   mpiSupport = hdf5.mpiSupport;
+ in buildPythonPackage rec {
+-  version = "3.8.0";
++  version = "3.9.0";
+   pname = "h5py";
+   format = "pyproject";
+ 
+@@ -29,7 +29,7 @@ in buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-b+rYLwxAAM841T+cAweA2Bv6AiAhiu4TuQt3Ack32V8=";
++    hash = "sha256-5gTbZSHB42fGvX+tI5yEf1PMRmRvLSZRNy0Frl6V+Bc=";
+   };
+ 
+   # avoid strict pinning of numpy
