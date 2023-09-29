@@ -1,15 +1,25 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "kevinushey" <kevinushey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: RStudio's visual markdown editor stays loading forever
-Date: Thu, 28 Sep 2023 20:26:32 +0000
-Message-ID: <210826.c1739958536@nixpkgs.nixlore.dev>
+Date: Fri, 29 Sep 2023 03:51:43 +0000
+Message-ID: <210826.c1740270636@nixpkgs.nixlore.dev>
 In-Reply-To: <210826@nixpkgs.nixlore.dev>
 References: <210826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210826#issuecomment-1739958536
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210826#issuecomment-1740270636
+X-GitHub-Login: kevinushey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kevinushey, @jgutman, @jmcphers - Hi there! Huge Posit/RStudio fans here :) We've been supporting a version of the open source RStudio in nixpkgs for several years now (desktop and server), but we haven't had any luck getting the Visual Editor to work. Nixpkgs is a unique package manager that handles dependencies all the way down the stack, and we've done a bit of hacking to get it working nicely here. The Visual Editor has been tricky for us to crack, however, because we don't understand the mechanics under the hood. Would any of you be available to answer a few questions? We're happy to do the leg work and heavy lifting, but we could really use a few hints. @Kupac, @jbedo, @b-rodrigues, @cfhammill
+I can try to help. The main thing that stands out for this issue -- RStudio now bundles [Quarto](https://quarto.org/docs/download/), and uses the version of Pandoc bundled with Quarto -- hence the new path seen for `RSTUDIO_PANDOC`.
+
+Perhaps the key bit is that the default Pandoc path is now read from here:
+
+https://github.com/rstudio/rstudio/blob/7afe4f1a25b8426727c92ec7345e60c311238931/src/cpp/session/session-options.json#L713-L719
+
+and also see how the Pandoc path is set here:
+
+https://github.com/rstudio/rstudio/blob/7afe4f1a25b8426727c92ec7345e60c311238931/src/cpp/session/include/session/SessionConstants.hpp#L144-L148
+
+Based on that, and given the patch in https://github.com/NixOS/nixpkgs/blob/b3818a46e686f24561a28eaa9fcf35e18b8d8e89/pkgs/applications/editors/rstudio/pandoc-nix-path.patch, I think both of the Pandoc path constants need to be patched.
