@@ -1,79 +1,114 @@
-From: "Jade Lovelace" <software@lfcode.ca>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] linuxKernel.kernels: patch out nvme regression on 2017ish Dell laptops
-Date: Fri, 29 Sep 2023 07:28:12 +0000
-Message-ID: <257991.patch.5edd3db636b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] debianutils: migrate to by-name
+Date: Fri, 29 Sep 2023 07:28:13 +0000
+Message-ID: <257991.patch.9cbe6761ccfd@nixpkgs.nixlore.dev>
 In-Reply-To: <257991@nixpkgs.nixlore.dev>
 References: <257991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/5edd3db636b10d7818058328f2ea3f4578647a0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257991/commits/9cbe6761ccfd510bc4ef8b8917087c2c3738800d
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #253418
-
-(cherry picked from commit 9383646156d7e34c4e16c23ab09073c0ea0ac65e)
+(cherry picked from commit 41ea5b3609dd28974beda9b660ac5ab84b7ac4f7)
 ---
- pkgs/os-specific/linux/kernel/patches.nix | 10 ++++++++++
- pkgs/top-level/linux-kernels.nix          |  4 ++++
- 2 files changed, 14 insertions(+)
+ pkgs/by-name/de/debianutils/package.nix | 33 +++++++++++++++++++++++++
+ pkgs/tools/misc/debianutils/default.nix | 33 -------------------------
+ pkgs/top-level/all-packages.nix         |  2 --
+ 3 files changed, 33 insertions(+), 35 deletions(-)
+ create mode 100644 pkgs/by-name/de/debianutils/package.nix
+ delete mode 100644 pkgs/tools/misc/debianutils/default.nix
 
-diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
-index f941ca9f007a..ab3b4e56066e 100644
---- a/pkgs/os-specific/linux/kernel/patches.nix
-+++ b/pkgs/os-specific/linux/kernel/patches.nix
-@@ -19,6 +19,16 @@
-       patch = ./bridge-stp-helper.patch;
-     };
- 
-+  # Reverts the buggy commit causing https://bugzilla.kernel.org/show_bug.cgi?id=217802
-+  dell_xps_regression = {
-+    name = "dell_xps_regression";
-+    patch = fetchpatch {
-+      name = "Revert-101bd907b424-misc-rtsx-judge-ASPM-Mode-to-set.patch";
-+      url = "https://raw.githubusercontent.com/openSUSE/kernel-source/1b02b1528a26f4e9b577e215c114d8c5e773ee10/patches.suse/Revert-101bd907b424-misc-rtsx-judge-ASPM-Mode-to-set.patch";
-+      sha256 = "sha256-RHJdQ4p0msTOVPR+/dYiKuwwEoG9IpIBqT4dc5cJjf8=";
-+    };
+diff --git a/pkgs/by-name/de/debianutils/package.nix b/pkgs/by-name/de/debianutils/package.nix
+new file mode 100644
+index 000000000000..4f5055cdc155
+--- /dev/null
++++ b/pkgs/by-name/de/debianutils/package.nix
+@@ -0,0 +1,33 @@
++{ lib
++, stdenv
++, fetchurl
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "debianutils";
++  version = "5.8";
++
++  src = fetchurl {
++    url = "mirror://debian/pool/main/d/debianutils/debianutils_${finalAttrs.version}.orig.tar.gz";
++    hash = "sha256-WwhtJ+uQY95NdGdg0PrrQNlGT7hV/IqOf7k7A+/OxiI=";
 +  };
 +
-   request_key_helper =
-     { name = "request-key-helper";
-       patch = ./request-key-helper.patch;
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 99b6f7e30557..81bb641736a7 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -164,6 +164,7 @@ in {
-       kernelPatches = [
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-+        kernelPatches.dell_xps_regression
-       ];
-     };
++  outputs = [ "out" "man" ];
++
++  meta = {
++    homepage = "https://packages.debian.org/sid/debianutils";
++    description = "Miscellaneous utilities specific to Debian";
++    longDescription = ''
++       This package provides a number of small utilities which are used
++       primarily by the installation scripts of Debian packages, although you
++       may use them directly.
++
++       The specific utilities included are: add-shell installkernel ischroot
++       remove-shell run-parts savelog tempfile which
++    '';
++    license = with lib.licenses; [ gpl2Plus publicDomain smail ];
++    mainProgram = "ischroot";
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.all;
++  };
++})
+diff --git a/pkgs/tools/misc/debianutils/default.nix b/pkgs/tools/misc/debianutils/default.nix
+deleted file mode 100644
+index 4f5055cdc155..000000000000
+--- a/pkgs/tools/misc/debianutils/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "debianutils";
+-  version = "5.8";
+-
+-  src = fetchurl {
+-    url = "mirror://debian/pool/main/d/debianutils/debianutils_${finalAttrs.version}.orig.tar.gz";
+-    hash = "sha256-WwhtJ+uQY95NdGdg0PrrQNlGT7hV/IqOf7k7A+/OxiI=";
+-  };
+-
+-  outputs = [ "out" "man" ];
+-
+-  meta = {
+-    homepage = "https://packages.debian.org/sid/debianutils";
+-    description = "Miscellaneous utilities specific to Debian";
+-    longDescription = ''
+-       This package provides a number of small utilities which are used
+-       primarily by the installation scripts of Debian packages, although you
+-       may use them directly.
+-
+-       The specific utilities included are: add-shell installkernel ischroot
+-       remove-shell run-parts savelog tempfile which
+-    '';
+-    license = with lib.licenses; [ gpl2Plus publicDomain smail ];
+-    mainProgram = "ischroot";
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
+-    platforms = lib.platforms.all;
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7abd6d1ee143..7aed8315a663 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6770,8 +6770,6 @@ with pkgs;
  
-@@ -172,6 +173,7 @@ in {
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-         kernelPatches.export-rt-sched-migrate
-+        kernelPatches.dell_xps_regression
-       ];
-     };
+   dcfldd = callPackage ../tools/system/dcfldd { };
  
-@@ -179,6 +181,7 @@ in {
-       kernelPatches = [
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-+        kernelPatches.dell_xps_regression
-       ];
-     };
+-  debianutils = callPackage ../tools/misc/debianutils { };
+-
+   debian-devscripts = callPackage ../tools/misc/debian-devscripts { };
  
-@@ -186,6 +189,7 @@ in {
-       kernelPatches = [
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-+        kernelPatches.dell_xps_regression
-       ];
-     };
- 
+   debian-goodies = callPackage ../applications/misc/debian-goodies { };
