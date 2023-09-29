@@ -1,29 +1,17 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unit circular dependency when binding systemd.sockets.*.socketConfig.BindToDevice to a Wireguard interface
-Date: Fri, 29 Sep 2023 10:21:07 +0000
-Message-ID: <258013.c1740657031@nixpkgs.nixlore.dev>
-In-Reply-To: <258013@nixpkgs.nixlore.dev>
-References: <258013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supersonic: init at 0.5.2
+Date: Fri, 29 Sep 2023 10:21:31 +0000
+Message-ID: <257973.c1740657495@nixpkgs.nixlore.dev>
+In-Reply-To: <257973@nixpkgs.nixlore.dev>
+References: <257973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258013#issuecomment-1740657031
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257973#issuecomment-1740657495
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Declare that the socket should `After=wireguard-wg0.service`
-
-```
-  systemd.sockets.http-proxy = {
-    listenStreams = [ "0.0.0.0:80" ];
-    socketConfig = {
-      Accept = false;
-      BindToDevice = "wg0";
-    };
-    after = [ "wireguard-wg0.service" ];
-    wantedBy = [ "sockets.target" ];
-  };
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2700
