@@ -1,38 +1,42 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] guile-avahi: fix build on darwin
-Date: Fri, 29 Sep 2023 04:06:59 +0000
-Message-ID: <257956.patch.352209871027@nixpkgs.nixlore.dev>
-In-Reply-To: <257956@nixpkgs.nixlore.dev>
-References: <257956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] guile-lzma: init at 0.1.1
+Date: Fri, 29 Sep 2023 04:10:43 +0000
+Message-ID: <257957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257956/commits/3522098710277f92a60000ef5f6443b84df57561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257957
 X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gu/guile-avahi/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/gu/guile-avahi/package.nix b/pkgs/by-name/gu/guile-avahi/package.nix
-index 5059076f56d2..3ad6ff9dd2c3 100644
---- a/pkgs/by-name/gu/guile-avahi/package.nix
-+++ b/pkgs/by-name/gu/guile-avahi/package.nix
-@@ -19,12 +19,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-Yr+OiqaGv6DgsjxSoc4sAjy4OO/D+Q50vdSTPEeIrV8=";
-   };
- 
--  nativeBuildInputs = [ autoreconfHook pkg-config texinfo ];
-+  strictDeps = true;
-+  nativeBuildInputs = [ autoreconfHook guile pkg-config texinfo ];
-   buildInputs = [ guile ];
-   propagatedBuildInputs = [ avahi gmp ];
- 
-   doCheck = true;
-   makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-Wno-unused-function";
- 
-   meta = with lib; {
-     description = "Bindings to Avahi for GNU Guile";
+Add [guile-lzma](https://ngyro.com/software/guile-lzma.html). Will eventually be using this for packaging Guix.
+
+cc @cafkafk
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/257957
+base-commit: 8bb564a26f13d7cedc683eec66b84bcdcbd24b3f
