@@ -1,12 +1,12 @@
 From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] audiobookshelf: init module
-Date: Fri, 29 Sep 2023 19:43:25 +0000
-Message-ID: <258012.rc1341737778@nixpkgs.nixlore.dev>
+Date: Fri, 29 Sep 2023 20:00:06 +0000
+Message-ID: <258012.rc1341748821@nixpkgs.nixlore.dev>
 In-Reply-To: <258012.rc1341723391@nixpkgs.nixlore.dev>
 References: <258012@nixpkgs.nixlore.dev> <258012.rc1341723391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258012#discussion_r1341737778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258012#discussion_r1341748821
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        type = types.bool;
 > +      };
 
-See e.g. https://search.nixos.org/options?channel=23.05&show=services.xandikos.nginx.enable&from=0&size=50&sort=relevance&type=packages&query=nginx
+I see your point, but still I disagree. Anyways, we both agree that the present PR here is great without that option.
