@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libvpx: 1.13.0 -> 1.13.1
-Date: Sat, 30 Sep 2023 23:16:42 +0000
-Message-ID: <258295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvpx: 1.13.0 -> 1.13.1
+Date: Sat, 30 Sep 2023 23:16:43 +0000
+Message-ID: <258295.patch.2207fb33684c@nixpkgs.nixlore.dev>
+In-Reply-To: <258295@nixpkgs.nixlore.dev>
+References: <258295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258295/commits/2207fb33684c62f1e23e429ae8995f66b43fb7c3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,33 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/webmproject/libvpx/raw/v1.13.1/CHANGELOG
 
-Fixes a crash in the VP9 encoder.
-
 Fixes: CVE-2023-44488
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258295
-base-commit: 0eb4c474a0993d46bfab9b11066166155e102434
+ pkgs/development/libraries/libvpx/default.nix | 18 +++---------------
+ 1 file changed, 3 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/libraries/libvpx/default.nix b/pkgs/development/libraries/libvpx/default.nix
+index 3df8cce6f4b4..eb5b320b317b 100644
+--- a/pkgs/development/libraries/libvpx/default.nix
++++ b/pkgs/development/libraries/libvpx/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, perl, yasm
++{ lib, stdenv, fetchFromGitHub, perl, yasm
+ , vp8DecoderSupport ? true # VP8 decoder
+ , vp8EncoderSupport ? true # VP8 encoder
+ , vp9DecoderSupport ? true # VP9 decoder
+@@ -75,27 +75,15 @@ assert isCygwin -> unitTestsSupport && webmIOSupport && libyuvSupport;
+ 
+ stdenv.mkDerivation rec {
+   pname = "libvpx";
+-  version = "1.13.0";
++  version = "1.13.1";
+ 
+   src = fetchFromGitHub {
+     owner = "webmproject";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-IH+ZWbBUlU5fbciYe+dNGnTFFCte2BXxAlLcvmzdAeY=";
++    hash = "sha256-KTbzZ5/qCH+bCvatYZhFiWcT+L2duD40E2w/BUaRorQ=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # https://www.openwall.com/lists/oss-security/2023/09/28/5
+-      name = "CVE-2023-5217.patch";
+-      url = "https://github.com/webmproject/libvpx/commit/3fbd1dca6a4d2dad332a2110d646e4ffef36d590.patch";
+-      hash = "sha256-1hHUd/dNGm8dmdYYN60j1aOgC2pdIIq7vqJZ7mTXfps=";
+-      includes = [
+-        "vp8/encoder/onyx_if.c"
+-      ];
+-    })
+-  ];
+-
+   postPatch = ''
+     patchShebangs --build \
+       build/make/*.sh \
