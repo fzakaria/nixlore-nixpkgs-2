@@ -1,37 +1,29 @@
-From: "Samuel Ainsworth" <sam.ainsworth@getcruise.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jax: fix build on aarch64-darwin
-Date: Sat, 30 Sep 2023 01:50:02 +0000
-Message-ID: <258133.patch.97afe3b9eccf@nixpkgs.nixlore.dev>
-In-Reply-To: <258133@nixpkgs.nixlore.dev>
-References: <258133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Feat/tuxmux
+Date: Sat, 30 Sep 2023 01:50:34 +0000
+Message-ID: <258125.rc1341878675@nixpkgs.nixlore.dev>
+In-Reply-To: <258125.patch.832928dff065@nixpkgs.nixlore.dev>
+References: <258125@nixpkgs.nixlore.dev> <258125.patch.832928dff065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258133/commits/97afe3b9eccf32f25cd4eb35a1cf1d508ba80959
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258125#discussion_r1341878675
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jax/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/by-name/tu/tuxmux/package.nix b/pkgs/by-name/tu/tuxmux/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  pname = "tuxmux";
+> +  version = "0.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "edeneast";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-nqTfuZdfU25XQ223pP7HYvz6eAX54IPyVNZTRr6yrU0=";
 
-diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
-index a92148ada6bb..dbdf655e4007 100644
---- a/pkgs/development/python-modules/jax/default.nix
-+++ b/pkgs/development/python-modules/jax/default.nix
-@@ -94,6 +94,14 @@ buildPythonPackage rec {
-     "test_for_loop_fixpoint_correctly_identifies_loop_varying_residuals_unrolled_for_loop"
-     "testQdwhWithRandomMatrix3"
-     "testScanGrad_jit_scan"
-+
-+    # See https://github.com/google/jax/issues/17867.
-+    "test_array"
-+    "test_async"
-+    "test_copy0"
-+    "test_device_put"
-+    "test_make_array_from_callback"
-+    "test_make_array_from_single_device_arrays"
-   ];
- 
-   disabledTestPaths = lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
+```suggestion
+    hash = "sha256-nqTfuZdfU25XQ223pP7HYvz6eAX54IPyVNZTRr6yrU0=";
+```
