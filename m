@@ -1,40 +1,39 @@
-From: "dr460nf1r3" <dr460nf1r3@users.noreply.github.com>
+From: "Nico Jensch" <root@dr460nf1r3.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sweet-nova: unstable-2023-04-02 -> unstable-2023-09-30
-Date: Sat, 30 Sep 2023 12:06:34 +0000
-Message-ID: <258188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sweet-nova: unstable-2023-04-02 -> unstable-2023-09-30
+Date: Sat, 30 Sep 2023 12:06:35 +0000
+Message-ID: <258188.patch.1a55a0611bb8@nixpkgs.nixlore.dev>
+In-Reply-To: <258188@nixpkgs.nixlore.dev>
+References: <258188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258188/commits/1a55a0611bb874b92d67c3234f3d2687cbef9ca6
 X-GitHub-Login: dr460nf1r3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates `sweet-nova`. This contains changes to the Konsole theme.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (there are none)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258188
-base-commit: 67dc6203096bda559da4846285185722b035a745
+ pkgs/data/themes/sweet-nova/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/themes/sweet-nova/default.nix b/pkgs/data/themes/sweet-nova/default.nix
+index 5c89964eeaf6..22a16fa9284d 100644
+--- a/pkgs/data/themes/sweet-nova/default.nix
++++ b/pkgs/data/themes/sweet-nova/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenvNoCC.mkDerivation {
+   pname = "sweet-nova";
+-  version = "unstable-2023-04-02";
++  version = "unstable-2023-09-30";
+ 
+   src = fetchFromGitHub {
+     owner = "EliverLara";
+     repo = "Sweet";
+-    rev = "8a5d5a7d975567b5ae101b9f9d436fb1db2d9b24";
+-    hash = "sha256-FVcXBxcS5oFsvAUDcwit7EIfgIQznl8AYYxqQ797ddU=";
++    rev = "6e82150d7c3bb1e30ed9bd64de4d2ddd8e113205";
++    hash = "sha256-vy4SO1j4y/cUmbQJNqW1/EPJljEtaRrigYIg4yMKXr4=";
+   };
+ 
+   buildPhase = ''
