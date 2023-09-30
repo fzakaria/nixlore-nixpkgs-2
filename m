@@ -1,44 +1,40 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] armcord,mailspring: mark as insecure (CVE-2023-4863)
-Date: Sat, 30 Sep 2023 15:55:34 +0000
-Message-ID: <258217.patch.dddf103e8095@nixpkgs.nixlore.dev>
-In-Reply-To: <258217@nixpkgs.nixlore.dev>
-References: <258217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zf: 0.8.0 -> 0.9.0
+Date: Sat, 30 Sep 2023 15:58:44 +0000
+Message-ID: <258218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258217/commits/dddf103e809579a24346098f49fc9530454a492d
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258218
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #254798. Upstream has not provided any update for this critical
-vulnerability in > 2 weeks. These programs are also likely vulnerable to
-many more old vulnerabilities due to using EOL versions of Electron.
----
- .../networking/instant-messengers/armcord/default.nix            | 1 +
- pkgs/applications/networking/mailreaders/mailspring/default.nix  | 1 +
- 2 files changed, 2 insertions(+)
+Diff: natecraddock/zf@refs/tags/0.8.0...0.9.0
 
-diff --git a/pkgs/applications/networking/instant-messengers/armcord/default.nix b/pkgs/applications/networking/instant-messengers/armcord/default.nix
-index 1f0d01b6f905..1c7342c143df 100644
---- a/pkgs/applications/networking/instant-messengers/armcord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/armcord/default.nix
-@@ -138,5 +138,6 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ ludovicopiero wrmilling ];
-     platforms = [ "x86_64-linux" "aarch64-linux" ];
-     mainProgram = "armcord";
-+    knownVulnerabilities = [ "CVE-2023-4863" ];
-   };
- }
-diff --git a/pkgs/applications/networking/mailreaders/mailspring/default.nix b/pkgs/applications/networking/mailreaders/mailspring/default.nix
-index 9b5adb3a9772..4f61935faac1 100644
---- a/pkgs/applications/networking/mailreaders/mailspring/default.nix
-+++ b/pkgs/applications/networking/mailreaders/mailspring/default.nix
-@@ -99,5 +99,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://getmailspring.com";
-     downloadPage = "https://github.com/Foundry376/Mailspring";
-     platforms = [ "x86_64-linux" ];
-+    knownVulnerabilities = [ "CVE-2023-4863" ];
-   };
- }
+Changelog: https://github.com/natecraddock/zf/releases/tag/0.9.0## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258218
+base-commit: efb9f8b2dc98338f1c6827487ad7fc8bbeb4f9f0
