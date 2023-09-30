@@ -1,17 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: set mainProgram
-Date: Sat, 30 Sep 2023 18:34:28 +0000
-Message-ID: <258235.r1651734978@nixpkgs.nixlore.dev>
-In-Reply-To: <258235@nixpkgs.nixlore.dev>
-References: <258235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rdma-core: split outputs -> out, man, dev
+Date: Sat, 30 Sep 2023 18:36:03 +0000
+Message-ID: <258214.r1651735164@nixpkgs.nixlore.dev>
+In-Reply-To: <258214@nixpkgs.nixlore.dev>
+References: <258214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258235#pullrequestreview-1651734978
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258214#pullrequestreview-1651735164
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+Please order commits as to not break git bisect. (splitting the outputs should be the last commit, when the dependees are compatible with the change.)
