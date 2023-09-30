@@ -1,29 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Feat/tuxmux
-Date: Sat, 30 Sep 2023 01:50:34 +0000
-Message-ID: <258125.rc1341878675@nixpkgs.nixlore.dev>
-In-Reply-To: <258125.patch.832928dff065@nixpkgs.nixlore.dev>
-References: <258125@nixpkgs.nixlore.dev> <258125.patch.832928dff065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbook: init at 0.7.3
+Date: Sat, 30 Sep 2023 01:52:48 +0000
+Message-ID: <258128.rc1341878897@nixpkgs.nixlore.dev>
+In-Reply-To: <258128.rc1341878164@nixpkgs.nixlore.dev>
+References: <258128@nixpkgs.nixlore.dev> <258128.rc1341878164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258125#discussion_r1341878675
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258128#discussion_r1341878897
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/tuxmux/package.nix b/pkgs/by-name/tu/tuxmux/package.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/by-name/un/unbook/package.nix b/pkgs/by-name/un/unbook/package.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +  pname = "tuxmux";
-> +  version = "0.1.0";
+> +  nativeBuildInputs = [ makeWrapper ];
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "edeneast";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-nqTfuZdfU25XQ223pP7HYvz6eAX54IPyVNZTRr6yrU0=";
+> +  postInstall = ''
+> +    wrapProgram $out/bin/unbook --prefix PATH : ${lib.makeBinPath [ calibre ]}
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Ebook → self-contained HTML; an {epub, mobi, azw, azw3, lit, chm} converter that outputs a single HTML file with images inlined as data: URIs";
 
-```suggestion
-    hash = "sha256-nqTfuZdfU25XQ223pP7HYvz6eAX54IPyVNZTRr6yrU0=";
-```
+No, that looks perfect! Thanks
