@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.jax: reenable pytest-xdist
-Date: Sat, 30 Sep 2023 00:47:18 +0000
-Message-ID: <258122.rc1341872041@nixpkgs.nixlore.dev>
+Date: Sat, 30 Sep 2023 00:50:49 +0000
+Message-ID: <258122.rc1341872506@nixpkgs.nixlore.dev>
 In-Reply-To: <258122.rc1341869238@nixpkgs.nixlore.dev>
 References: <258122@nixpkgs.nixlore.dev> <258122.rc1341869238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258122#discussion_r1341872041
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258122#discussion_r1341872506
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    pytestFlagsArray = [
 > +    "--numprocesses=3"
 
-With two processes I'm still seeing ~13.2 GB of peak memory usage.
+Ok, let's keep the test suite single-threaded and then just fix the AMD CPU issue in this PR. We can always brainstorm what to do about pytest-xdist in the future.
