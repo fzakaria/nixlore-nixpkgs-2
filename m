@@ -1,22 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coredns: 1.11.0 -> 1.11.1
-Date: Sat, 30 Sep 2023 08:13:02 +0000
-Message-ID: <258136.c1741711493@nixpkgs.nixlore.dev>
-In-Reply-To: <258136@nixpkgs.nixlore.dev>
-References: <258136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission: sent a warning and alias it to transmission_3
+Date: Sat, 30 Sep 2023 08:14:03 +0000
+Message-ID: <258058.c1741711676@nixpkgs.nixlore.dev>
+In-Reply-To: <258058@nixpkgs.nixlore.dev>
+References: <258058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258136#issuecomment-1741711493
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258058#issuecomment-1741711676
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 258136` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Transmission 4 contains at least one regression causing data loss
 
-  4 packages built:
-
-- coredns
-- coredns.man
-- kuma
-- kuma-experimental
+Why do you consider it as "data loss"? It's not files that were already downloaded are deleted from your storage, but rather it is the "torrent configuration" loss. I personally don't think it is such a bad bug to live with.
