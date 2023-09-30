@@ -1,38 +1,135 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nixos/test-driver: modernize project setup and switch to new, stricter linting/type checking settings
-Date: Sat, 30 Sep 2023 08:34:30 +0000
-Message-ID: <258165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nixos/test-driver: convert to pyproject from setup.py
+Date: Sat, 30 Sep 2023 08:34:31 +0000
+Message-ID: <258165.patch.a1666863fdf1@nixpkgs.nixlore.dev>
+In-Reply-To: <258165@nixpkgs.nixlore.dev>
+References: <258165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258165/commits/a1666863fdf1861188e1378a6dde2a19b1efa1c0
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to limit it to non-functional changes here to make the review easier. We have a very diverse crowed with different levels of python knowledge. That's why it's better to be more strict with checks to have more consistent coding style.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This also makes configuration available if you just run those tools locally.
+Also use ruff instead of pylint because it's faster and more
+comprehensive.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258165
-base-commit: cad9cf0dacdf2fe87ce101d6a96f3c349cfdc8de
+ nixos/lib/test-driver/default.nix    | 20 ++++++++--------
+ nixos/lib/test-driver/pyproject.toml | 35 ++++++++++++++++++++++++++++
+ nixos/lib/test-driver/setup.py       | 14 -----------
+ 3 files changed, 45 insertions(+), 24 deletions(-)
+ create mode 100644 nixos/lib/test-driver/pyproject.toml
+ delete mode 100644 nixos/lib/test-driver/setup.py
+
+diff --git a/nixos/lib/test-driver/default.nix b/nixos/lib/test-driver/default.nix
+index 33313059fff7..6e01e00b4355 100644
+--- a/nixos/lib/test-driver/default.nix
++++ b/nixos/lib/test-driver/default.nix
+@@ -4,19 +4,20 @@
+ , qemu_pkg ? qemu_test
+ , coreutils
+ , imagemagick_light
+-, libtiff
+ , netpbm
+ , qemu_test
+ , socat
++, ruff
+ , tesseract4
+ , vde2
+ , extraPythonPackages ? (_ : [])
+ }:
+ 
+-python3Packages.buildPythonApplication rec {
++python3Packages.buildPythonApplication {
+   pname = "nixos-test-driver";
+   version = "1.1";
+   src = ./.;
++  format = "pyproject";
+ 
+   propagatedBuildInputs = [
+     coreutils
+@@ -31,14 +32,13 @@ python3Packages.buildPythonApplication rec {
+     ++ extraPythonPackages python3Packages;
+ 
+   doCheck = true;
+-  nativeCheckInputs = with python3Packages; [ mypy pylint black ];
++  nativeCheckInputs = with python3Packages; [ mypy ruff black ];
+   checkPhase = ''
+-    mypy --disallow-untyped-defs \
+-          --no-implicit-optional \
+-          --pretty \
+-          --no-color-output \
+-          --ignore-missing-imports ${src}/test_driver
+-    pylint --errors-only --enable=unused-import ${src}/test_driver
+-    black --check --diff ${src}/test_driver
++    echo -e "\x1b[32m## run mypy\x1b[0m"
++    mypy test_driver extract-docstrings.py
++    echo -e "\x1b[32m## run ruff\x1b[0m"
++    ruff .
++    echo -e "\x1b[32m## run black\x1b[0m"
++    black --check --diff .
+   '';
+ }
+diff --git a/nixos/lib/test-driver/pyproject.toml b/nixos/lib/test-driver/pyproject.toml
+new file mode 100644
+index 000000000000..68921bc9f850
+--- /dev/null
++++ b/nixos/lib/test-driver/pyproject.toml
+@@ -0,0 +1,35 @@
++[build-system]
++requires = ["setuptools"]
++build-backend = "setuptools.build_meta"
++
++[project]
++name = "nixos-test-driver"
++version = "0.0.0"
++
++[project.scripts]
++nixos-test-driver = "test_driver:main"
++generate-driver-symbols = "test_driver:generate_driver_symbols"
++
++[tool.setuptools.packages]
++find = {}
++
++[tool.setuptools.package-data]
++test_driver = ["py.typed"]
++
++[tool.ruff]
++line-length = 88
++
++select = ["E", "F", "I", "U", "N"]
++ignore = ["E501"]
++
++[tool.black]
++line-length = 88
++target-version = ['py39']
++include = '\.pyi?$'
++
++[tool.mypy]
++python_version = "3.10"
++warn_redundant_casts = true
++disallow_untyped_calls = true
++disallow_untyped_defs = true
++no_implicit_optional = true
+diff --git a/nixos/lib/test-driver/setup.py b/nixos/lib/test-driver/setup.py
+deleted file mode 100644
+index 1719b988db68..000000000000
+--- a/nixos/lib/test-driver/setup.py
++++ /dev/null
+@@ -1,14 +0,0 @@
+-from setuptools import setup, find_packages
+-
+-setup(
+-  name="nixos-test-driver",
+-  version='1.1',
+-  packages=find_packages(),
+-  package_data={"test_driver": ["py.typed"]},
+-  entry_points={
+-    "console_scripts": [
+-      "nixos-test-driver=test_driver:main",
+-      "generate-driver-symbols=test_driver:generate_driver_symbols"
+-    ]
+-  },
+-)
