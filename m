@@ -1,39 +1,72 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Bruno" <Bruno-Neumann@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] added settingsFile option to stalwart-mail
-Date: Sat, 30 Sep 2023 12:02:54 +0000
-Message-ID: <258187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Added a new settingsFile option.
+Date: Sat, 30 Sep 2023 12:02:55 +0000
+Message-ID: <258187.patch.199ae818047f@nixpkgs.nixlore.dev>
+In-Reply-To: <258187@nixpkgs.nixlore.dev>
+References: <258187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258187/commits/199ae818047f7b2f20270d704c8db2e98d216fa4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-I added the option settingsFile to the services.stalwart-mail so that you can import a config directly from a file instead of needing  to convert it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258187
-base-commit: 13b298364bc31e8429ae58610bf4e437dd92c83e
+ nixos/modules/services/mail/stalwart-mail.nix | 28 +++++++++++++------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/services/mail/stalwart-mail.nix b/nixos/modules/services/mail/stalwart-mail.nix
+index eb87d9f6f695..300e2417dd13 100644
+--- a/nixos/modules/services/mail/stalwart-mail.nix
++++ b/nixos/modules/services/mail/stalwart-mail.nix
+@@ -19,8 +19,20 @@ in {
+       description = mdDoc ''
+         Configuration options for the Stalwart email server.
+         See <https://stalw.art/docs/category/configuration> for available options.
++      '';
++    };
+ 
+-        By default, the module is configured to store everything locally.
++    settingsFile = mkOption {
++      type = types.path;
++      default = configFile;
++      defaultText = ''configFormat.generate "stalwart-mail.toml" config.services.stalwart-mail.settings'';
++      description = mdDoc ''
++        The path of the stalwart-mail server settings.toml file.
++        setting this options overrides [](#opt-services.stalwart-mail.settings).
++        ::: {.warning}
++        This file, along with any secret key it contains, will be copied
++        into the world-readable Nix store.
++        :::
+       '';
+     };
+   };
+@@ -30,12 +42,12 @@ in {
+     services.stalwart-mail.settings = {
+       global.tracing.method = mkDefault "stdout";
+       global.tracing.level = mkDefault "info";
+-      queue.path = mkDefault "${dataDir}/queue";
+-      report.path = mkDefault "${dataDir}/reports";
+-      store.db.path = mkDefault "${dataDir}/data/index.sqlite3";
+-      store.blob.type = mkDefault "local";
+-      store.blob.local.path = mkDefault "${dataDir}/data/blobs";
+-      resolver.type = mkDefault "system";
++      #queue.path = mkDefault "${dataDir}/queue";
++      #report.path = mkDefault "${dataDir}/reports";
++      #store.db.path = mkDefault "${dataDir}/data/index.sqlite3";
++      #store.blob.type = mkDefault "local";
++      #store.blob.local.path = mkDefault "${dataDir}/data/blobs";
++      #resolver.type = mkDefault "system";
+     };
+ 
+     systemd.services.stalwart-mail = {
+@@ -48,7 +60,7 @@ in {
+ 
+       serviceConfig = {
+         ExecStart =
+-          "${cfg.package}/bin/stalwart-mail --config=${configFile}";
++          "${cfg.package}/bin/stalwart-mail --config=${cfg.settingsFile}";
+ 
+         # Base from template resources/systemd/stalwart-mail.service
+         Type = "simple";
