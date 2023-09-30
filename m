@@ -1,18 +1,18 @@
 From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] electron_24-bin: 24.8.3 -> 24.8.5
-Date: Sat, 30 Sep 2023 05:08:42 +0000
-Message-ID: <258146.patch.622be904118c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] electron_25-bin: 25.8.1 -> 25.8.4
+Date: Sat, 30 Sep 2023 05:08:43 +0000
+Message-ID: <258146.patch.3b4f30eea211@nixpkgs.nixlore.dev>
 In-Reply-To: <258146@nixpkgs.nixlore.dev>
 References: <258146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258146/commits/622be904118caa1c8eb85ef0f234d6c57f24eca4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258146/commits/3b4f30eea21100b98a66c6fb5769453539b033ab
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/electron/electron/releases/tag/v24.8.5
+https://github.com/electron/electron/releases/tag/v25.8.4
 
 Resolves CVE-2023-5217
 ---
@@ -20,27 +20,27 @@ Resolves CVE-2023-5217
  1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/tools/electron/binary/default.nix b/pkgs/development/tools/electron/binary/default.nix
-index 5539245aa335..93983bd0641e 100644
+index 93983bd0641e..ea716396823f 100644
 --- a/pkgs/development/tools/electron/binary/default.nix
 +++ b/pkgs/development/tools/electron/binary/default.nix
-@@ -160,13 +160,13 @@ rec {
-     headers = "04k25z0d6xs2ar5mbbnr0phcs97kvxg28df3njhaniws6wf6qcmg";
+@@ -169,13 +169,13 @@ rec {
+     headers = "11909wjni9wvlinvp0d7gypmv4sqg7xv0bn5x2x8h4sfgqydzwr6";
    };
  
--  electron_24-bin = mkElectron "24.8.3" {
--    armv7l-linux = "93dc26ce72b2b4cafaf1c09091c23c764294a95da040b515963c5a269fc4112a";
--    aarch64-linux = "6684c37e427335818db146bb7b9c860be72ea582064fad349a54c62042676439";
--    x86_64-linux = "fcc2754fecdc6ffb814938ae7c806c8ab7d68c748d5906ae3e4b0f3d90eda2e1";
--    x86_64-darwin = "73f1913a9594057a47d473ff697c36ebb3d7d2fa012a24d301624af15fe9f251";
--    aarch64-darwin = "1b276595078b2733c33570a0d27309117711d176629580c09bd31e5e3edb21f2";
--    headers = "1rd0nww6gxvdzw6ja17gv5kd0wszjs9bcfspkp0iamsp5d9ixjf8";
-+  electron_24-bin = mkElectron "24.8.5" {
-+    armv7l-linux = "12063cec367c7ec5b018eb308aaf34cfc73997f325cd37d19703caba842520e2";
-+    aarch64-linux = "a36978af2296a9594035a8dd59c1f7199c68f3f530013a919fc10baec7471668";
-+    x86_64-linux = "bdb2ecc81462018a69f105eb0d121deff48b54831af31b7da664fc193969f352";
-+    x86_64-darwin = "5eb6f9f9f1860bb76267c85b0bc12cc0bd6158b3cc88a2b484e4896e80f6f693";
-+    aarch64-darwin = "49f8a31e3863496d009740ecb4ce95c08870874c284de7a13e8d12c6056c1c48";
-+    headers = "11909wjni9wvlinvp0d7gypmv4sqg7xv0bn5x2x8h4sfgqydzwr6";
+-  electron_25-bin = mkElectron "25.8.1" {
+-    armv7l-linux = "dd3390de2426a1cea9d3176e404b8fb250844a9b0e48cf01822fa66f3c3c4a48";
+-    aarch64-linux = "931208419f859f528e19805ae14b5b075213bc40dd20da9e03d8b71d849c147d";
+-    x86_64-linux = "de556aef0a80a8fe7b2b39d74ab0bdecc65d72bba3b7349460d18ef2a22fa323";
+-    x86_64-darwin = "fe61a3221d4c5dc9415dc2cce81010db61bb4a5ab5021d1023f48786dbaf0b28";
+-    aarch64-darwin = "985f4beee009ef6dbe7af75009a1b281aff591b989ee544bd4d2c814f9c4428d";
+-    headers = "1kkkxida3cbril65lmm0lkps787mhrrylzvp0j35rc1ip32b7sda";
++  electron_25-bin = mkElectron "25.8.4" {
++    armv7l-linux = "6301e6fde3e7c8149a5eca84c3817ba9ad3ffcb72e79318a355f025d7d3f8408";
++    aarch64-linux = "fbb6e06417b1741b94d59a6de5dcf3262bfb3fc98cffbcad475296c42d1cbe94";
++    x86_64-linux = "0cbbcaf90f3dc79dedec97d073ffe954530316523479c31b11781a141f8a87f6";
++    x86_64-darwin = "d4015cd251e58ef074d1f7f3e99bfbbe4cd6b690981f376fc642b2de955e8750";
++    aarch64-darwin = "5d83e2094a26bfe22e4c80e660ab088ec94ae3cc2d518c6efcac338f48cc0266";
++    headers = "10nbnjkmry1dn103jpc3p3jijq8l6zh3cm6k5fqk94nrbmjjdah9";
    };
  
-   electron_25-bin = mkElectron "25.8.1" {
+   electron_26-bin = mkElectron "26.2.1" {
