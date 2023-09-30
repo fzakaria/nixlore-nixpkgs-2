@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal: fix tray icon
-Date: Sat, 30 Sep 2023 06:00:08 +0000
-Message-ID: <258018.c1741689027@nixpkgs.nixlore.dev>
-In-Reply-To: <258018@nixpkgs.nixlore.dev>
-References: <258018@nixpkgs.nixlore.dev>
+Subject: Re: Postman throws OpenSSL error
+Date: Sat, 30 Sep 2023 06:24:22 +0000
+Message-ID: <258007.c1741693003@nixpkgs.nixlore.dev>
+In-Reply-To: <258007@nixpkgs.nixlore.dev>
+References: <258007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258018#issuecomment-1741689027
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258007#issuecomment-1741693003
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #258151
+Weird, I cannot repro the issue anymore either. I tried both with `HTTP` and `HTTPS` and the requests seem to be going through
