@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cornedor" <cornedor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.oauthenticator: 16.0.7 -> 16.1.0
-Date: Sat, 30 Sep 2023 18:16:14 +0000
-Message-ID: <258242.c1741829120@nixpkgs.nixlore.dev>
-In-Reply-To: <258242@nixpkgs.nixlore.dev>
-References: <258242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkSSLCert: 2.74.0 -> 2.75.0
+Date: Sat, 30 Sep 2023 18:21:37 +0000
+Message-ID: <258241.c1741830154@nixpkgs.nixlore.dev>
+In-Reply-To: <258241@nixpkgs.nixlore.dev>
+References: <258241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258242#issuecomment-1741829120
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258241#issuecomment-1741830154
+X-GitHub-Login: cornedor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 258242` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.oauthenticator
-- python310Packages.oauthenticator.dist
-- python311Packages.oauthenticator
-- python311Packages.oauthenticator.dist
+Result of `nixpkgs-review pr 258241` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
