@@ -1,41 +1,61 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unbook: init at 0.7.3
-Date: Sat, 30 Sep 2023 01:06:51 +0000
-Message-ID: <258128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unbook: init at 0.7.3
+Date: Sat, 30 Sep 2023 01:06:52 +0000
+Message-ID: <258128.patch.0d78d63be454@nixpkgs.nixlore.dev>
+In-Reply-To: <258128@nixpkgs.nixlore.dev>
+References: <258128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258128/commits/0d78d63be4542391becfa93bde3cd87029b3c152
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-Unbook is a command-line program for converting a DRM-free .epub, .mobi, .azw, .azw3, .lit, or .chm ebook to a self-contained HTML file.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Unbook is a command-line program for converting a DRM-free .epub, .mobi,
+.azw, .azw3, .lit, or .chm ebook to a self-contained HTML file.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258128
-base-commit: ed66c817ab4ec6f086d2ea7cb5770f380a84a5a3
+ pkgs/by-name/un/unbook/package.nix | 34 ++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/un/unbook/package.nix
+
+diff --git a/pkgs/by-name/un/unbook/package.nix b/pkgs/by-name/un/unbook/package.nix
+new file mode 100644
+index 000000000000..b567cad5dc5f
+--- /dev/null
++++ b/pkgs/by-name/un/unbook/package.nix
+@@ -0,0 +1,34 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, makeWrapper
++, calibre
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "unbook";
++  version = "0.7.3";
++
++  src = fetchFromGitHub {
++    owner = "ludios";
++    repo = "unbook";
++    rev = version;
++    hash = "sha256-KYnSIT/zIrbDFRWIaQRto0sPPmpJC8V7f00j4t/AsGQ=";
++  };
++
++  cargoHash = "sha256-AjyeTFgjl3XLplo8w9jne5FyKd2EciwbAKKiaDshpcA=";
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postInstall = ''
++    wrapProgram $out/bin/unbook --prefix PATH : ${lib.makeBinPath [ calibre ]}
++  '';
++
++  meta = with lib; {
++    description = "An ebook to self-contained-HTML converter";
++    homepage = "https://unbook.ludios.org";
++    license = licenses.cc0;
++    maintainers = with maintainers; [ jmbaur ];
++    mainProgram = "unbook";
++  };
++}
