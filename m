@@ -1,58 +1,25 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "python3Packages.jax: remove pytest-xdist"
-Date: Sat, 30 Sep 2023 00:13:02 +0000
-Message-ID: <258122.patch.bfd5c2606aa9@nixpkgs.nixlore.dev>
-In-Reply-To: <258122@nixpkgs.nixlore.dev>
-References: <258122@nixpkgs.nixlore.dev>
+Subject: Re: jax requires jaxlib at runtime
+Date: Sat, 30 Sep 2023 00:17:25 +0000
+Message-ID: <258089.c1741598987@nixpkgs.nixlore.dev>
+In-Reply-To: <258089@nixpkgs.nixlore.dev>
+References: <258089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258122/commits/bfd5c2606aa96083b3ab941ae3a071690dfe5451
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258089#issuecomment-1741598987
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit bddafba6a54a4ea07428a6ff0713898f81b25cca.
+> Fatal Python error: Segmentation fault
 
-Running without pytest-xdist leads to reliable crashes on both
-aarch64-linux (Ampere Q80-30) and x86_64-linux (Zen 3 Epyc) on hydra,
-which prevents the package from being cached.
+I've also seen these segfaults, and I find them to be concerning... If you (or any internet friends) have any ideas, I'd love to debug somehow. Seems like it only happens on certain CPUs.
 
-We revert this change to prevent the churn on downstream maintainers
-and consumers, that would otherwise have to build this expensive
-package locally, which does not work reliably.
----
- pkgs/development/python-modules/jax/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> Additionally, peak memory usage during tests with -j3 was ~15 GB for me, so I suggest we give pytest-xdist another chance, because that reduced test time down to 17 minutes.
 
-diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
-index dbdf655e4007..25ff005569a5 100644
---- a/pkgs/development/python-modules/jax/default.nix
-+++ b/pkgs/development/python-modules/jax/default.nix
-@@ -12,6 +12,7 @@
- , numpy
- , opt-einsum
- , pytestCheckHook
-+, pytest-xdist
- , pythonOlder
- , scipy
- , stdenv
-@@ -61,13 +62,18 @@ buildPythonPackage rec {
-     jaxlib'
-     matplotlib
-     pytestCheckHook
-+    pytest-xdist
-   ];
- 
-+  # high parallelism will result in the tests getting stuck
-+  dontUsePytestXdist = true;
-+
-   # NOTE: Don't run the tests in the expiremental directory as they require flax
-   # which creates a circular dependency. See https://discourse.nixos.org/t/how-to-nix-ify-python-packages-with-circular-dependencies/14648/2.
-   # Not a big deal, this is how the JAX docs suggest running the test suite
-   # anyhow.
-   pytestFlagsArray = [
-+    "--numprocesses=4"
-     "-W ignore::DeprecationWarning"
-     "tests/"
-   ];
+Ah yeah, this is a tough one. Enabling parallelism broke builds for me on nixpkgs-upkeep, hence the removal of pytest-xdist. I'm open to re-enabling pytest-xdist, so long as it doesn't break nixpkgs-upkeep builds.
+
+> peak memory usage during tests with -j3 was ~15 GB for me, so I suggest we give pytest-xdist another chance
+
+Not sure I follow... shouldn't increasing parallelism increase memory pressure? EDIT: upon re-reading, I see that you mean that 15GB should be small enough. Sadly, the GH Actions free runners only support 7G RAM ([docs](https://docs.github.com/en/actions/using-github-hosted-runners/about-github-hosted-runners/about-github-hosted-runners#supported-runners-and-hardware-resources)).
