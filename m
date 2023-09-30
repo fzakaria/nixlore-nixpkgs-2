@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql-shell-innovation: init at 8.1.1
-Date: Sat, 30 Sep 2023 02:10:30 +0000
-Message-ID: <256888.c1741630799@nixpkgs.nixlore.dev>
-In-Reply-To: <256888@nixpkgs.nixlore.dev>
-References: <256888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] time: refactor
+Date: Sat, 30 Sep 2023 02:10:31 +0000
+Message-ID: <257005.c1741630805@nixpkgs.nixlore.dev>
+In-Reply-To: <257005@nixpkgs.nixlore.dev>
+References: <257005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256888#issuecomment-1741630799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257005#issuecomment-1741630805
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
