@@ -1,17 +1,15 @@
-From: "n0emis" <n0emis@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ixp-manager: init at 6.3.1
-Date: Thu, 28 Sep 2023 10:49:49 +0000
-Message-ID: <241952.r1648460864@nixpkgs.nixlore.dev>
-In-Reply-To: <241952@nixpkgs.nixlore.dev>
-References: <241952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snipe-it: 6.1.1 -> 6.1.2
+Date: Sat, 30 Sep 2023 21:54:17 +0000
+Message-ID: <241945.closed.1696110857@nixpkgs.nixlore.dev>
+In-Reply-To: <241945@nixpkgs.nixlore.dev>
+References: <241945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241952#pullrequestreview-1648460864
-X-GitHub-Login: n0emis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241945
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: n0emis <n0emis@users.noreply.github.com>
+Closed without merging.
