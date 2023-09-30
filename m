@@ -1,34 +1,19 @@
-From: "mdarocha" <git@mdarocha.pl>
+From: "woojiq" <woojiq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fable: 4.1.4 -> 4.5.0
-Date: Sat, 30 Sep 2023 10:21:30 +0000
-Message-ID: <258174.patch.b18aa534bb1f@nixpkgs.nixlore.dev>
-In-Reply-To: <258174@nixpkgs.nixlore.dev>
-References: <258174@nixpkgs.nixlore.dev>
+Subject: Re: keyd configuration is order-sensitive but the order is not being preserved
+Date: Sat, 30 Sep 2023 10:22:14 +0000
+Message-ID: <258083.c1741734351@nixpkgs.nixlore.dev>
+In-Reply-To: <258083@nixpkgs.nixlore.dev>
+References: <258083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258174/commits/b18aa534bb1f3bc581befbb085074b5fa3de95bd
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258083#issuecomment-1741734351
+X-GitHub-Login: woojiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/fable/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+At this point, I think I'll add `extraConfig`. Why?
+1. Someone will want to save their config (except `ids` section) in raw string format (when moving from another OS).
+1. Though your suggestion looks fine to me, it's breaking changes anyway.
 
-diff --git a/pkgs/development/tools/fable/default.nix b/pkgs/development/tools/fable/default.nix
-index 4a2ec5126080..cf05403e0256 100644
---- a/pkgs/development/tools/fable/default.nix
-+++ b/pkgs/development/tools/fable/default.nix
-@@ -2,9 +2,9 @@
- 
- buildDotnetGlobalTool {
-   pname = "fable";
--  version = "4.1.4";
-+  version = "4.5.0";
- 
--  nugetSha256 = "sha256-9wMQj4+xmAprt80slet2wUW93fRyEhOhhNVGYbWGS3Y=";
-+  nugetSha256 = "sha256-KeNkS2fuZFnI8WVqSpIRjo2eA+XKuHLLpMIzDzgqXdg=";
- 
-   meta = with lib; {
-     description = "Fable is an F# to JavaScript compiler";
+Maybe in the future, if there are more advantages in your syntax, we will rewrite the module.
