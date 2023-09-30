@@ -1,40 +1,27 @@
-From: "Yaya" <github@uwu.is>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 6.30.2 -> 6.32.0, 6.32.0-beta.1 -> 6.33.0-beta.1
-Date: Sat, 30 Sep 2023 16:54:15 +0000
-Message-ID: <258229.patch.e85fab901175@nixpkgs.nixlore.dev>
-In-Reply-To: <258229@nixpkgs.nixlore.dev>
-References: <258229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.rapidfuzz: make numpy optional
+Date: Sat, 30 Sep 2023 16:59:01 +0000
+Message-ID: <258152.rc1341987371@nixpkgs.nixlore.dev>
+In-Reply-To: <258152.rc1341973032@nixpkgs.nixlore.dev>
+References: <258152@nixpkgs.nixlore.dev> <258152.rc1341973032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258229/commits/e85fab90117517b9eb933a8e591b70020e936bec
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258152#discussion_r1341987371
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-5217
----
- .../instant-messengers/signal-desktop/default.nix         | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/tools/audio/spotdl/default.nix b/pkgs/tools/audio/spotdl/default.nix
+> @@ -59,7 +59,9 @@ in python.pkgs.buildPythonApplication rec {
+>      soundcloud-v2
+>      bandcamp-api
+>      setuptools # for pkg_resources
+> -  ] ++ python-slugify.optional-dependencies.unidecode;
+> +  ] ++ python-slugify.optional-dependencies.unidecode
+> +    ++ rapidfuzz.optional-dependencies.full;
+> +    # https://github.com/NixOS/nixpkgs/pull/137296#pullrequestreview-751646500
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index fdda1b65ce5f..7ae6a8a11abe 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -1,12 +1,12 @@
- { callPackage }: builtins.mapAttrs (pname: attrs: callPackage ./generic.nix (attrs // { inherit pname; })) {
-   signal-desktop = {
-     dir = "Signal";
--    version = "6.30.2";
--    hash = "sha256-qz3eO+pTLK0J+XjAccrZIJdyoU1zyYyrnpQKeLRZvc8=";
-+    version = "6.32.0";
-+    hash = "sha256-FZ2wG3nkgIndeoUfXag/9jftXGDSY/MNpT8mqSZpJzA=";
-   };
-   signal-desktop-beta = {
-     dir = "Signal Beta";
--    version = "6.32.0-beta.1";
--    hash = "sha256-7G4vjnEQnYOIVwXmBt1yZULvDaWXWTDgZCLWCZUq2Gs=";
-+    version = "6.33.0-beta.1";
-+    hash = "sha256-FLCZvRYUysiE8BLMJVnn0hOkA3km0z383AjN6JvOyWI=";
-   };
- }
+> spotdl does not require the full feature of rapidfuzz and also does not mention numpy in any way. I am confused why it is required at all.
+
+I am also confused! I am not a spotdl user myself, so I am only making this change to not break spotdl.
