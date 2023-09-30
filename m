@@ -1,17 +1,17 @@
-From: "serge-sans-paille" <serge-sans-paille@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xeus: 3.1.1 -> 3.1.2
-Date: Sat, 30 Sep 2023 05:43:03 +0000
-Message-ID: <258126.r1651643215@nixpkgs.nixlore.dev>
-In-Reply-To: <258126@nixpkgs.nixlore.dev>
-References: <258126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.jax: reenable pytest-xdist
+Date: Sat, 30 Sep 2023 05:46:30 +0000
+Message-ID: <258122.c1741686867@nixpkgs.nixlore.dev>
+In-Reply-To: <258122@nixpkgs.nixlore.dev>
+References: <258122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258126#pullrequestreview-1651643215
-X-GitHub-Login: serge-sans-paille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258122#issuecomment-1741686867
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Can we make parallel testing at least optional? Because that way testing is way more fun: https://dl.thalheim.io/y5qgkcXBYmnZe0VyOZ3ESQ/20230930-074225.png
 
-Reviewed-by: serge-sans-paille <serge-sans-paille@users.noreply.github.com>
+[0001-python3.pkgs.jax-make-parallel-testing-optional.patch.txt](https://github.com/NixOS/nixpkgs/files/12774419/0001-python3.pkgs.jax-make-parallel-testing-optional.patch.txt)
