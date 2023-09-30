@@ -1,38 +1,67 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phototonic: refactor, add patch for exiv2 0.28
-Date: Sat, 30 Sep 2023 20:42:54 +0000
-Message-ID: <258272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phototonic: refactor, add patch for exiv2 0.28
+Date: Sat, 30 Sep 2023 20:42:55 +0000
+Message-ID: <258272.patch.fb3df1c9f953@nixpkgs.nixlore.dev>
+In-Reply-To: <258272@nixpkgs.nixlore.dev>
+References: <258272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258272/commits/fb3df1c9f953e81aa33c37052e476828e4bd3857
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258272
-base-commit: 7cdd86dc087553a9eb5013b19bd2c4e242e30bad
+ .../graphics/phototonic/default.nix           | 24 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/graphics/phototonic/default.nix b/pkgs/applications/graphics/phototonic/default.nix
+index 5044e60161cf..738f78cf347d 100644
+--- a/pkgs/applications/graphics/phototonic/default.nix
++++ b/pkgs/applications/graphics/phototonic/default.nix
+@@ -1,18 +1,26 @@
+-{ mkDerivation, lib, fetchFromGitHub, qtbase, qmake, exiv2 }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, qmake, wrapQtAppsHook, qtbase, exiv2 }:
+ 
+-mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "phototonic";
+   version = "2.1";
+ 
+   src = fetchFromGitHub {
+-    repo = "phototonic";
+     owner = "oferkv";
++    repo = "phototonic";
+     rev = "v${version}";
+-    sha256 = "0csidmxl1sfmn6gq81vn9f9jckb4swz3sgngnwqa4f75lr6604h7";
++    hash = "sha256-BxJgTKblOKIwt88+PT7XZE0mk0t2B4SfsdXpQHttUTM=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "exiv2-0.28.patch";
++      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/phototonic/-/raw/fcfa17307ad8988750cc09200188c9365c2c0b79/exiv2-0.28.patch";
++      hash = "sha256-EayJYM4qobUWosxV2Ylj+2eiyhk1jM8OfnFZDbVdGII=";
++    })
++  ];
++
++  nativeBuildInputs = [ qmake wrapQtAppsHook ];
+   buildInputs = [ qtbase exiv2 ];
+-  nativeBuildInputs = [ qmake ];
+ 
+   preConfigure = ''
+     sed -i 's;/usr;$$PREFIX/;g' phototonic.pro
+@@ -20,9 +28,9 @@ mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "An image viewer and organizer";
+-    homepage = "https://sourceforge.net/projects/phototonic/";
+-    license = licenses.gpl3;
+-    platforms = platforms.linux;
++    homepage = "https://github.com/oferkv/phototonic";
++    license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ pSub ];
++    platforms = platforms.linux;
+   };
+ }
