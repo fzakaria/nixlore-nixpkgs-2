@@ -1,45 +1,56 @@
-From: "figsoda" <figsoda@pm.me>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] fzf-make: 0.7.0 -> 0.8.0
-Date: Sat, 30 Sep 2023 14:19:50 +0000
-Message-ID: <258204.patch.3c5100d8e30e@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] bitmagnet: init at 0.0.6
+Date: Sat, 30 Sep 2023 14:19:51 +0000
+Message-ID: <258204.patch.a8c996f5a8f9@nixpkgs.nixlore.dev>
 In-Reply-To: <258204@nixpkgs.nixlore.dev>
 References: <258204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258204/commits/3c5100d8e30e5206ef4fcc48c7bec21bd4fd1e20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258204/commits/a8c996f5a8f980fb9f21ea45cbbc000cec6242ce
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kyu08/fzf-make/compare/v0.7.0...v0.8.0
-
-Changelog: https://github.com/kyu08/fzf-make/releases/tag/v0.8.0
 ---
- pkgs/development/tools/misc/fzf-make/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/bi/bitmagnet/package.nix | 31 +++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/bi/bitmagnet/package.nix
 
-diff --git a/pkgs/development/tools/misc/fzf-make/default.nix b/pkgs/development/tools/misc/fzf-make/default.nix
-index fdd13e3a2190..0ea3e9505e6a 100644
---- a/pkgs/development/tools/misc/fzf-make/default.nix
-+++ b/pkgs/development/tools/misc/fzf-make/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "fzf-make";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "kyu08";
-     repo = "fzf-make";
-     rev = "v${version}";
--    hash = "sha256-QxEYa8+sY7fQVvoXkUJOJkbumus2tYM6T1GmkJRnUHY=";
-+    hash = "sha256-VDPkucvp12pdnJkUxSTfU73X9CMvP/UU1ypBnN0Jp80=";
-   };
- 
--  cargoHash = "sha256-EpFSZlzzoZ+Wzsvj5pSk5UhesbftcTFn6t1ZUOHdZsk=";
-+  cargoHash = "sha256-mLbGV0hj571SiM1ZPiHnADYYICgP8ZfgnMTjo2npIgk=";
- 
-   nativeBuildInputs = [
-     makeBinaryWrapper
+diff --git a/pkgs/by-name/bi/bitmagnet/package.nix b/pkgs/by-name/bi/bitmagnet/package.nix
+new file mode 100644
+index 000000000000..a34802c5de1e
+--- /dev/null
++++ b/pkgs/by-name/bi/bitmagnet/package.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "bitmagnet";
++  version = "0.0.6";
++
++  src = fetchFromGitHub {
++    owner = "bitmagnet-io";
++    repo = "bitmagnet";
++    rev = "v${version}";
++    hash = "sha256-+KAIHg8M2CM+GRRv+htmev8MFe/Y1sJ8p+um/c7kI7c=";
++  };
++
++  vendorHash = "sha256-ydiZ3KMEiVkmdzhHjYYLJ7wuiKmwlMEn4OWrKSOnaSo=";
++
++  ldflags = [ "-s" "-w" ];
++
++  meta = {
++    description = "A self-hosted BitTorrent indexer, DHT crawler, and torrent search engine";
++    longDescription = ''
++      A self-hosted BitTorrent indexer, DHT crawler, content classifier and torrent search engine with web UI, GraphQL API and Servarr stack integration.
++    '';
++    homepage = "https://bitmagnet.io/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ eclairevoyant ];
++    mainProgram = "bitmagnet";
++  };
++}
