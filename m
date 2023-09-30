@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdrmerge: unstable-2020-11-12 -> unstable-2023-01-04
-Date: Sat, 30 Sep 2023 22:12:32 +0000
-Message-ID: <258264.merged.1696111952@nixpkgs.nixlore.dev>
-In-Reply-To: <258264@nixpkgs.nixlore.dev>
-References: <258264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phototonic: refactor, add patch for exiv2 0.28
+Date: Sat, 30 Sep 2023 22:13:28 +0000
+Message-ID: <258272.merged.1696112008@nixpkgs.nixlore.dev>
+In-Reply-To: <258272@nixpkgs.nixlore.dev>
+References: <258272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258272
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b8c07fb8fa24f334679a42b76494c68d4286f39.
+Merged into master as 748bc1d2012b1e55b6653dcf6c7e0ab74b2c8c0c.
