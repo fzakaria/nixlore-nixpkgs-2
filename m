@@ -1,38 +1,30 @@
-From: "mdarocha" <git@mdarocha.pl>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spicetify-cli: 2.23.2 -> 2.24.2
-Date: Sat, 30 Sep 2023 09:52:36 +0000
-Message-ID: <258170.patch.3d1959883229@nixpkgs.nixlore.dev>
-In-Reply-To: <258170@nixpkgs.nixlore.dev>
-References: <258170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coredns: 1.11.0 -> 1.11.1
+Date: Sat, 30 Sep 2023 10:02:59 +0000
+Message-ID: <258136.c1741730695@nixpkgs.nixlore.dev>
+In-Reply-To: <258136@nixpkgs.nixlore.dev>
+References: <258136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258170/commits/3d195988322966b95fc6658a07d3631804cc1210
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258136#issuecomment-1741730695
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/spicetify-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 258136` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/spicetify-cli/default.nix b/pkgs/applications/misc/spicetify-cli/default.nix
-index d90b67f1cab4..a6ce35369496 100644
---- a/pkgs/applications/misc/spicetify-cli/default.nix
-+++ b/pkgs/applications/misc/spicetify-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "spicetify-cli";
--  version = "2.23.2";
-+  version = "2.24.2";
- 
-   src = fetchFromGitHub {
-     owner = "spicetify";
-     repo = "spicetify-cli";
-     rev = "v${version}";
--    hash = "sha256-wL4aZt64NWlGabEjU885dv8WYz4MNPM4saDoraaRMjw=";
-+    hash = "sha256-jzEtXmlpt6foldLW57ZcpevX8CDc+c8iIynT5nOD9qY=";
-   };
- 
-   vendorHash = "sha256-rMMTUT7HIgYvxGcqR02VmxOh1ihE6xuIboDsnuOo09g=";
+  4 packages failed to build:
+
+- coredns
+- coredns.man
+- kuma
+- kuma-experimental
+```
+       > --- FAIL: TestCorefile1 (0.00s)
+       >     corefile_test.go:15: Expected an error got none
+       > Not executing TestPrometheusImports: faillint not found
+       > FAIL
+       > FAIL       github.com/coredns/coredns/test 7.101s
+       > FAIL
+```
