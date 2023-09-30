@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vipsdisp: 2.5.1 -> 2.6.0
-Date: Fri, 29 Sep 2023 07:26:46 +0000
-Message-ID: <254255.merged.1695972406@nixpkgs.nixlore.dev>
-In-Reply-To: <254255@nixpkgs.nixlore.dev>
-References: <254255@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_srb2_2.2.11_=E2=86=92_2.2.13?=
+Date: Sat, 30 Sep 2023 12:02:11 +0000
+Message-ID: <254167.closed.1696075331@nixpkgs.nixlore.dev>
+In-Reply-To: <254167@nixpkgs.nixlore.dev>
+References: <254167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254255
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254167
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca10207012d4cb20fe5b963b73ef79b7002c7c5c.
+Closed.
