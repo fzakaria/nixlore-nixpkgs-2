@@ -1,78 +1,93 @@
 From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] hyperscan: build chimera in static build
-Date: Sat, 30 Sep 2023 21:46:13 +0000
-Message-ID: <258283.patch.5bd593e49dbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.hyperscan: init at 0.6.0
+Date: Sat, 30 Sep 2023 21:46:14 +0000
+Message-ID: <258283.patch.40491590bd52@nixpkgs.nixlore.dev>
 In-Reply-To: <258283@nixpkgs.nixlore.dev>
 References: <258283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258283/commits/5bd593e49dbdb15d90a2a0826bb76618a13f078b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258283/commits/40491590bd52acaafa6e50b5c2f8b313617ba6e3
 X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/hyperscan/default.nix           | 27 +++++++++++++------
- 1 file changed, 19 insertions(+), 8 deletions(-)
+ .../python-modules/hyperscan/default.nix      | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hyperscan/default.nix
 
-diff --git a/pkgs/development/libraries/hyperscan/default.nix b/pkgs/development/libraries/hyperscan/default.nix
-index 0cfb4d2259b7..0b9765dac4cf 100644
---- a/pkgs/development/libraries/hyperscan/default.nix
-+++ b/pkgs/development/libraries/hyperscan/default.nix
-@@ -1,14 +1,16 @@
--{ lib, stdenv, fetchFromGitHub, cmake, ragel, python3
--, util-linux, fetchpatch
+diff --git a/pkgs/development/python-modules/hyperscan/default.nix b/pkgs/development/python-modules/hyperscan/default.nix
+new file mode 100644
+index 000000000000..342dda967cfe
+--- /dev/null
++++ b/pkgs/development/python-modules/hyperscan/default.nix
+@@ -0,0 +1,54 @@
 +{ lib
-+, stdenv
++, pkgs
++, buildPythonPackage
 +, fetchFromGitHub
-+, cmake
-+, ragel
-+, python3
-+, util-linux
-+, pkg-config
- , boost
++, pdm-backend
++, setuptools
++, wheel
 +, pcre
- , withStatic ? false # build only shared libs by default, build static+shared if true
- }:
- 
--# NOTICE: pkg-config, pcap and pcre intentionally omitted from build inputs
--#         pcap used only in examples, pkg-config used only to check for pcre
--#         which is fixed 8.41 version requirement (nixpkgs have 8.42+, and
--#         I not see any reason (for now) to backport 8.41.
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hyperscan";
-   version = "5.4.2";
-@@ -24,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [ boost ];
-   nativeBuildInputs = [
--    cmake ragel python3 util-linux
-+    cmake ragel python3 util-linux pkg-config
-   ];
- 
-   cmakeFlags = [
-@@ -34,6 +36,14 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional (withStatic) "-DBUILD_STATIC_AND_SHARED=ON"
-   ++ lib.optional (!withStatic) "-DBUILD_SHARED_LIBS=ON";
- 
-+  # hyperscan CMake is completely broken for chimera builds when pcre is compiled
-+  # the only option to make it build - building from source
-+  # In case pcre is built from source, chimera build is turned on by default
-+  preConfigure = lib.optional withStatic ''
-+    mkdir -p pcre
-+    tar xvf ${pcre.src} --strip-components 1 -C pcre
-+  '';
++, pkg-config
++, pytestCheckHook
++, pytest-mock
++}:
 +
-   postPatch = ''
-     sed -i '/examples/d' CMakeLists.txt
-     substituteInPlace libhs.pc.in \
-@@ -46,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook preCheck
++buildPythonPackage rec {
++  pname = "hyperscan";
++  version = "0.6.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "darvid";
++    repo = "python-hyperscan";
++    rev = "v${version}";
++    hash = "sha256-6PoV9rY9CkXkAMWN2QCnfU4S0OJD/6bzkqFgvEVqNjo=";
++  };
++
++  buildInputs = [
++    (pkgs.hyperscan.override { withStatic = true; })
++    # we need static pcre to be built, by default only shared library is built
++    (pcre.overrideAttrs { dontDisableStatic = 0; })
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
++    pdm-backend
++    setuptools
++    wheel
++  ];
++
++  pythonImportsCheck = [ "hyperscan" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-mock
++  ];
++
++  meta = with lib; {
++    description = "A CPython extension for the Hyperscan regular expression matching library";
++    homepage = "https://github.com/darvid/python-hyperscan";
++    changelog = "https://github.com/darvid/python-hyperscan/blob/${src.rev}/CHANGELOG.md";
++    platforms = [ "x86_64-linux" "x86_64-darwin" ];
++    license = licenses.mit;
++    maintainers = with maintainers; [ mbalatsko ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 89dc00c15554..f9b855ab94c5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5110,6 +5110,8 @@ self: super: with self; {
  
-     bin/unit-hyperscan
-+    ${lib.optionalString withStatic ''bin/unit-chimera''}
+   hyperframe = callPackage ../development/python-modules/hyperframe { };
  
-     runHook postCheck
-   '';
++  hyperscan = callPackage ../development/python-modules/hyperscan { };
++
+   hyperion-py = callPackage ../development/python-modules/hyperion-py { };
+ 
+   hyperlink = callPackage ../development/python-modules/hyperlink { };
