@@ -1,8 +1,8 @@
 From: "octodi" <octodi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] arjun: init at 2.2.1
-Date: Sat, 30 Sep 2023 15:34:27 +0000
-Message-ID: <258183.closed.1696088067@nixpkgs.nixlore.dev>
+Date: Sat, 30 Sep 2023 15:34:55 +0000
+Message-ID: <258183.reopened.1696088095@nixpkgs.nixlore.dev>
 In-Reply-To: <258183@nixpkgs.nixlore.dev>
 References: <258183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
