@@ -1,27 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lexmark-aex: init at 1.0
-Date: Sat, 30 Sep 2023 12:44:57 +0000
-Message-ID: <257224.rc1341955509@nixpkgs.nixlore.dev>
-In-Reply-To: <257224.rc1338283126@nixpkgs.nixlore.dev>
-References: <257224@nixpkgs.nixlore.dev> <257224.rc1338283126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] wyoming (1.1.0 -> 1.2.0), wyoming-piper (1.2.0 -> 1.3.2), webrtc-noise-gain (init), wyoming-openwakeword (init)
+Date: Sat, 30 Sep 2023 14:00:25 +0000
+Message-ID: <257555.c1741772925@nixpkgs.nixlore.dev>
+In-Reply-To: <257555@nixpkgs.nixlore.dev>
+References: <257555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257224#discussion_r1341955509
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257555#issuecomment-1741772925
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/le/lexmark-aex/package.nix b/pkgs/by-name/le/lexmark-aex/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  pname = "lexmark-aex";
-> +  version = "1.0";
-> +
-> +  dontPatchELF = true;
-> +  dontStrip = true;
-> +
-> +  src = fetchurl {
-> +    url = "https://downloads.lexmark.com/downloads/drivers/Lexmark-AEX-PPD-Files.tar.Z";
-
-Turns out that the debian package has a date in the URL. I switched to use that.
+Failing builds are due to jax tests segfaulting the python interpreter. Trying to address this in #258122.
