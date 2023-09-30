@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "heinwol" <heinwol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] krb5: 1.20.1 -> 1.20.2
-Date: Sat, 30 Sep 2023 13:06:38 +0000
-Message-ID: <255555.c1741762809@nixpkgs.nixlore.dev>
-In-Reply-To: <255555@nixpkgs.nixlore.dev>
-References: <255555@nixpkgs.nixlore.dev>
+Subject: Re: vscode: [packaging improvement]: lift `version`, `src`,`rev` one level higher to make it more convenient to override
+Date: Sat, 30 Sep 2023 14:32:05 +0000
+Message-ID: <255456.c1741778821@nixpkgs.nixlore.dev>
+In-Reply-To: <255456@nixpkgs.nixlore.dev>
+References: <255456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255555#issuecomment-1741762809
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255456#issuecomment-1741778821
+X-GitHub-Login: heinwol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should go via staging-23.05.
+@ppenguin Thanks for the overlay snippet by the way ^^. It really helped me to rollback a crashing version!
