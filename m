@@ -1,42 +1,57 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.composer: use `fetchgit`
-Date: Sat, 30 Sep 2023 21:45:29 +0000
-Message-ID: <258281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.composer: use `fetchgit`
+Date: Sat, 30 Sep 2023 21:45:30 +0000
+Message-ID: <258281.patch.1231c76417b7@nixpkgs.nixlore.dev>
+In-Reply-To: <258281@nixpkgs.nixlore.dev>
+References: <258281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258281/commits/1231c76417b709f177b93d50bc6da825babc539b
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Using `fetchgit` prevent the `composer.lock` from being stripped out when `fetchFromGitHub` is being used
-
-https://nixpk.gs/pr-tracker.html?pr=258281
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258281
-base-commit: c2c64c92b693d8de291d6ad4d1e42ca17a7017de
+ .../development/php-packages/composer/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+index d9d431aecccd..fd26cc0e4849 100644
+--- a/pkgs/development/php-packages/composer/default.nix
++++ b/pkgs/development/php-packages/composer/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, callPackage, fetchFromGitHub, php, unzip, _7zz, xz, git, curl, cacert, makeBinaryWrapper }:
++{ lib, callPackage, fetchgit, php, unzip, _7zz, xz, git, curl, cacert, makeBinaryWrapper }:
+ 
+ php.buildComposerProject (finalAttrs: {
+   composer = callPackage ../../../build-support/php/pkgs/composer-phar.nix { };
+@@ -6,11 +6,14 @@ php.buildComposerProject (finalAttrs: {
+   pname = "composer";
+   version = "2.6.4";
+ 
+-  src = fetchFromGitHub {
+-    owner = "composer";
+-    repo = "composer";
++
++  # We use `fetchgit` instead of `fetchFromGitHub` to ensure the existence
++  # of the `composer.lock` file, which is omitted in the archive downloaded
++  # via `fetchFromGitHub`.
++  src = fetchgit {
++    url = "https://github.com/composer/composer.git";
+     rev = finalAttrs.version;
+-    hash = "sha256-o7z2GBiYjTwDQR9ZFuOOV8zsKUuGqyA52dvwTzo4hVA=";
++    hash = "sha256-8lylMfTARff+gBZpIRqttmE0jeXdJnLHZKVmqHY3p+s=";
+   };
+ 
+   nativeBuildInputs = [ makeBinaryWrapper ];
+@@ -20,7 +23,7 @@ php.buildComposerProject (finalAttrs: {
+       --prefix PATH : ${lib.makeBinPath [ _7zz cacert curl git unzip xz ]}
+   '';
+ 
+-  vendorHash = "sha256-S6LprixkLIbD+qqvg+eYjWsDe+jFl9NO1qWztWYKPXs=";
++  vendorHash = "sha256-SG5RsKaP7zqJY2vjvULuNdf7w6tAGh7/dlxx2Pkfj2A=";
+ 
+   meta = {
+     changelog = "https://github.com/composer/composer/releases/tag/${finalAttrs.version}";
