@@ -1,38 +1,57 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python311Packages.hahomematic: 2023.9.5 -> 2023.9.8
-Date: Sat, 30 Sep 2023 16:40:09 +0000
-Message-ID: <258225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.hahomematic: 2023.9.5 -> 2023.9.6
+Date: Sat, 30 Sep 2023 16:40:10 +0000
+Message-ID: <258225.patch.50722cce83a3@nixpkgs.nixlore.dev>
+In-Reply-To: <258225@nixpkgs.nixlore.dev>
+References: <258225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258225/commits/50722cce83a32e7900a563916e39cf74762ade68
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/danielperna84/hahomematic/releases/tag/2023.9.6
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258225
-base-commit: 39faba1bd8b1cd050f16427e03629f9bcc3a41cc
+ pkgs/development/python-modules/hahomematic/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
+index 65af60473397..d6940951e1b2 100644
+--- a/pkgs/development/python-modules/hahomematic/default.nix
++++ b/pkgs/development/python-modules/hahomematic/default.nix
+@@ -2,6 +2,7 @@
+ , aiohttp
+ , buildPythonPackage
+ , fetchFromGitHub
++, freezegun
+ , orjson
+ , pydevccu
+ , pytest-aiohttp
+@@ -17,7 +18,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "hahomematic";
+-  version = "2023.9.5";
++  version = "2023.9.6";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.11";
+@@ -26,7 +27,7 @@ buildPythonPackage rec {
+     owner = "danielperna84";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-bs9rAlEgRYjQ2vEPfGxWo4sAn48hiC3IFh9VKVY33KY=";
++    hash = "sha256-KvtOxajBMd41QFxbEFJB3YRbBFG6V4ce49l4W8K/j3c=";
+   };
+ 
+   postPatch = ''
+@@ -48,6 +49,7 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
++    freezegun
+     pydevccu
+     pytest-aiohttp
+     pytestCheckHook
