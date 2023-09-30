@@ -1,19 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] homepage-dashboard: 0.6.35 -> 0.7.0
-Date: Sat, 30 Sep 2023 13:51:07 +0000
-Message-ID: <258106.r1651699732@nixpkgs.nixlore.dev>
-In-Reply-To: <258106@nixpkgs.nixlore.dev>
-References: <258106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update/fcitx5 5.1.1
+Date: Sat, 30 Sep 2023 13:51:08 +0000
+Message-ID: <258161.merged.1696081868@nixpkgs.nixlore.dev>
+In-Reply-To: <258161@nixpkgs.nixlore.dev>
+References: <258161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258106#pullrequestreview-1651699732
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258161
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-#256873 on ofborg, builds fine on my machine.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Merged into master as a04c3f02fea7cb3a0440d3822f4c12c0e4a71eae.
