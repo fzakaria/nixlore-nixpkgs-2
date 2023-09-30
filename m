@@ -1,15 +1,16 @@
-From: "jzbor" <jzbor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: uutils-coreutils-noprefix
-Date: Sat, 30 Sep 2023 12:14:43 +0000
-Message-ID: <256149.closed.1696076083@nixpkgs.nixlore.dev>
-In-Reply-To: <256149@nixpkgs.nixlore.dev>
-References: <256149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloat: unstable-2022-12-17 -> unstable-2023-09-18
+Date: Sat, 30 Sep 2023 15:26:41 +0000
+Message-ID: <256059.c1741789676@nixpkgs.nixlore.dev>
+In-Reply-To: <256059@nixpkgs.nixlore.dev>
+References: <256059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/256149
-X-GitHub-Login: jzbor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256059#issuecomment-1741789676
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-23.05`:
+- #258215
