@@ -1,104 +1,41 @@
-From: "ruro" <ruro@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOs: environment variables can't be reordered
-Date: Sat, 30 Sep 2023 00:59:08 +0000
-Message-ID: <258127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unbook: init at 0.7.3
+Date: Sat, 30 Sep 2023 01:06:51 +0000
+Message-ID: <258128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258127
-X-GitHub-Login: ruro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258128
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
 
-As far as I can tell, there is no way to specify the order in which the environment variables should be set using `environment.variables`, because it's a plain attribute set. The same is true for `environment.sessionVariables`, `environment.profileRelativeEnvVars` and `environment.profileRelativeSessionVariables`. This can lead to some problems.
+## Description of changes
 
-For example, some programs need the `LOCALE_ARCHIVE` environment variable to be set before attempting to set `LC_ALL`. So if you set
-```nix
-i18n = {
-  defaultLocale = "en_GB.UTF-8";
-  extraLocaleSettings.LC_ALL = config.i18n.defaultLocale;
-};
-```
-and try to run
-```sh
-env -i bash -l -c 'true'
-```
-you will get an error along the lines of
-```
-/nix/store/...-set-environment: line 31: warning: setlocale: LC_ALL: cannot change locale (en_GB.UTF-8)
-```
+Unbook is a command-line program for converting a DRM-free .epub, .mobi, .azw, .azw3, .lit, or .chm ebook to a self-contained HTML file.
 
-This is because the environment variables get sorted alphabetically and `LC_ALL` ends up being set before `LOCALE_ARCHIVE`:
-```sh
-export LC_ALL="en_GB.UTF-8"
-export LOCALE_ARCHIVE="/run/current-system/sw/lib/locale/locale-archive"
-```
+## Things done
 
----
-
-Another example of the problems this behaviour introduces is that variable interpolation will only work sometimes. For example, this works:
-```sh
-environment.sessionVariables = {
-  XDG_CONFIG_HOME       = "\$HOME/.custom_config_path";
-  ZDOTDIR               = "\$XDG_CONFIG_HOME/zsh";
-};
-```
-But this doesn't:
-```sh
-environment.sessionVariables = {
-  XDG_CONFIG_HOME       = "\$HOME/.custom_config_path";
-  WGETRC                = "\$XDG_CONFIG_HOME/wget";
-};
-```
-
-Because `"WGETRC"` sorts before `"XDG_CONFIG_HOME"` alphabetically.
-
-Unless you know how environment variables are implemented, this behaviour will probably be quite surprising to most users, and it can be hard to debug such issues (speaking from experience).
-
-### Suggested solution
-
-I think that the "easiest" way to fix this would be to allow `environment.variables`, `sessionVariables`, `profileRelativeEnvVars` and `profileRelativeSessionVariables` to accept an attribute set with extra configuration. This also allows us to future-proof this design somewhat (if we ever want to add more customization options in the future).
-
-So, for example, the following configuration
-```nix
-environment.sessionVariables = {
-  BBB_SOMETHING = {
-    value = "bar";
-    order = 10;
-  };
-  AAA_SOMETHING = {
-    value = "sorted alphabetically within each order group";
-    order = 10;
-  };
-
-  AAA_OLD_STYLE_ENVVAR = "same as specifying order 0";
-  BBB_NO_ORDER_SPECIFIED = {
-    value = "same as specifying order 0";
-  };
-
-  ZZZ_MY_ENV_VAR = {
-    value = "hello";
-    order = -42;
-  };
-};
-```
-will produce
-```sh
-# order -42
-export ZZZ_MY_ENV_VAR="hello"
-# order 0 (default)
-export AAA_OLD_STYLE_ENVVAR="same as specifying order 0"
-export BBB_NO_ORDER_SPECIFIED="same as specifying order 0"
-# order 10
-export AAA_SOMETHING="sorted alphabetically within each order group"
-export BBB_SOMETHING="bar"
-```
-
-If the order index is not specified, it will be assumed to be 0, negative indices will get sorted before the "default" `environment.variables` (and friends) and positive indices will get sorted after.
-
-It might also be useful to export all environment variables set by NixOs itself with a lower default index (say, -100) so that all "user set" environment variables (by default) are set after the NixOs-specific setup is done.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/258127
+GitHub: https://github.com/NixOS/nixpkgs/pull/258128
+base-commit: ed66c817ab4ec6f086d2ea7cb5770f380a84a5a3
