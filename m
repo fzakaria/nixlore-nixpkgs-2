@@ -1,18 +1,15 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_kapacitor_1.5.7_=E2=86=92_1.7.0?=
-Date: Sat, 30 Sep 2023 01:31:27 +0000
-Message-ID: <258037.c1741619550@nixpkgs.nixlore.dev>
-In-Reply-To: <258037@nixpkgs.nixlore.dev>
-References: <258037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] firefox-beta-bin-unwrapped: 118.0b9 -> 119.0b2
+Date: Sat, 30 Sep 2023 02:02:40 +0000
+Message-ID: <257999.merged.1696039360@nixpkgs.nixlore.dev>
+In-Reply-To: <257999@nixpkgs.nixlore.dev>
+References: <257999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258037#issuecomment-1741619550
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257999
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When you request for the update to 1.7.0 to you by any chance mean [1.7.0-rc2](https://github.com/influxdata/kapacitor/releases/tag/v1.7.0-rc2)? Because the lastest non-prerelease I see is [1.6.6](https://github.com/influxdata/kapacitor/releases/tag/v1.6.6) and I can also see that the package haven't been updated in three years so I think it is time (;
-
-Notify maintainers: 
-@offlinehacker
+Merged into release-23.05 as 32dcb45f66c0487e92db8303a798ebc548cadedc.
