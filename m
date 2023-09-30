@@ -1,48 +1,20 @@
-From: "Brendan Taylor" <bct@diffeq.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coredns: 1.11.0 -> 1.11.1
-Date: Sat, 30 Sep 2023 02:02:31 +0000
-Message-ID: <258136.patch.566f38863c1b@nixpkgs.nixlore.dev>
-In-Reply-To: <258136@nixpkgs.nixlore.dev>
-References: <258136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] tor-browser: 12.5.5 -> 12.5.6
+Date: Sat, 30 Sep 2023 02:03:05 +0000
+Message-ID: <258137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258136/commits/566f38863c1b978b0399351c0a0cb111195ebae6
-X-GitHub-Login: bct
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258137
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/coredns/coredns/releases/tag/v1.11.1
----
- pkgs/servers/dns/coredns/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #258116.
 
-diff --git a/pkgs/servers/dns/coredns/default.nix b/pkgs/servers/dns/coredns/default.nix
-index 2dcfc538be45..8078018625a2 100644
---- a/pkgs/servers/dns/coredns/default.nix
-+++ b/pkgs/servers/dns/coredns/default.nix
-@@ -4,7 +4,7 @@
- , fetchFromGitHub
- , installShellFiles
- , externalPlugins ? []
--, vendorHash ? "sha256-TvIswNQ7DL/MtYmMSxXf+VqKHcmzZVZwohOCvRWxBkY="
-+, vendorHash ? "sha256-tp22jj6DNnYFQhtAFW2uLo10ty//dyNqIDH2egDgbOw="
- }:
- 
- let
-@@ -14,13 +14,13 @@ let
-     builtins.map ({name, repo, version}: "${repo}@${version}") attrs;
- in buildGoModule rec {
-   pname = "coredns";
--  version = "1.11.0";
-+  version = "1.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "coredns";
-     repo = "coredns";
-     rev = "v${version}";
--    sha256 = "sha256-Mn8hOsODTlnl6PJaevMcyIKkIx/1Lk2HGA7fSSizR20=";
-+    sha256 = "sha256-XZoRN907PXNKV2iMn51H/lt8yPxhPupNfJ49Pymdm9Y=";
-   };
- 
-   inherit vendorHash;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258137
+base-commit: 32dcb45f66c0487e92db8303a798ebc548cadedc
