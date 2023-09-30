@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/60] haskellPackages: update stackage and hackage
-Date: Sat, 30 Sep 2023 19:42:12 +0000
-Message-ID: <255037.c1741845246@nixpkgs.nixlore.dev>
-In-Reply-To: <255037@nixpkgs.nixlore.dev>
-References: <255037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] translatelocally: 2023-08-25 -> 2023-09-14, fix aarch64-linux build
+Date: Sat, 30 Sep 2023 19:54:19 +0000
+Message-ID: <254580.c1741847331@nixpkgs.nixlore.dev>
+In-Reply-To: <254580@nixpkgs.nixlore.dev>
+References: <254580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255037#issuecomment-1741845246
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254580#issuecomment-1741847331
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mpscholten There are no patches applied to 9.6.*, I believe a similar problem should also exist for 9.6.2. The patch can probably be ported to 9.6.
+Superceeded by #258261.
