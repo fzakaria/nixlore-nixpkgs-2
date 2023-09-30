@@ -1,41 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkSSLCert: 2.74.0 -> 2.75.0
-Date: Sat, 30 Sep 2023 17:41:18 +0000
-Message-ID: <258241.patch.7e8df41fb929@nixpkgs.nixlore.dev>
-In-Reply-To: <258241@nixpkgs.nixlore.dev>
-References: <258241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] roam-research: add aarch64-darwin and x86_64-darwin support
+Date: Sat, 30 Sep 2023 17:45:49 +0000
+Message-ID: <258236.rc1341991579@nixpkgs.nixlore.dev>
+In-Reply-To: <258236.patch.e1004162a9a5@nixpkgs.nixlore.dev>
+References: <258236@nixpkgs.nixlore.dev> <258236.patch.e1004162a9a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258241/commits/7e8df41fb929522ab90a63f3e896b9e20444aa2f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258236#discussion_r1341991579
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/matteocorti/check_ssl_cert/compare/refs/tags/v2.74.0...v2.75.0
+> diff --git a/pkgs/applications/office/roam-research/linux.nix b/pkgs/applications/office/roam-research/linux.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +  pname = "roam-research";
+> +  version = "0.0.18";
+> +
+> +  src = fetchurl {
+> +    url =
+> +      "https://roam-electron-deploy.s3.us-east-2.amazonaws.com/${pname}_${version}_amd64.deb";
+> +    sha256 = "sha256-veDWBFZbODsdaO1UdfuC4w6oGCkeVBe+fqKn5XVHKDQ=";
+> +  };
 
-Changelog: https://github.com/matteocorti/check_ssl_cert/releases/tag/v2.75.0
----
- pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix b/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
-index be77ae102402..8a42cec07a80 100644
---- a/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
-+++ b/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "check_ssl_cert";
--  version = "2.74.0";
-+  version = "2.75.0";
- 
-   src = fetchFromGitHub {
-     owner = "matteocorti";
-     repo = "check_ssl_cert";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-LOvJXF8J11uL70fPs2r48mGFkxqjIgMvtDn0Xrt5myE=";
-+    hash = "sha256-Tz1ogwht6MCRUM4Knr7Ka0VNN2yUmh/lQrJNdPEUMiI=";
-   };
- 
-   nativeBuildInputs = [
+Common not being used here
