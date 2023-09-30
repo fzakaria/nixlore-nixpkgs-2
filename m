@@ -1,31 +1,64 @@
-From: "Sander van der Burg" <svanderburg@gmail.com>
+From: "chitao1234" <chitao1234@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fs-uae-launcher: allow side loading of fs-uae-device-helper to fix the detection of mouse and joystick devices
-Date: Sat, 30 Sep 2023 16:00:26 +0000
-Message-ID: <258219.patch.3b674351c22d@nixpkgs.nixlore.dev>
-In-Reply-To: <258219@nixpkgs.nixlore.dev>
-References: <258219@nixpkgs.nixlore.dev>
+Subject: Build failure: clash-meta
+Date: Sat, 30 Sep 2023 16:02:16 +0000
+Message-ID: <258220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258219/commits/3b674351c22d1e5bf9e0f7ef3bf4d2c6bde46d2d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258220
+X-GitHub-Login: chitao1234
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dc314535bec03ad321acb04f74beed30d6fc1f72)
----
- pkgs/applications/emulators/fs-uae/launcher.nix | 1 +
- 1 file changed, 1 insertion(+)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/emulators/fs-uae/launcher.nix b/pkgs/applications/emulators/fs-uae/launcher.nix
-index 045a7e09130e..244b5c773039 100644
---- a/pkgs/applications/emulators/fs-uae/launcher.nix
-+++ b/pkgs/applications/emulators/fs-uae/launcher.nix
-@@ -39,6 +39,7 @@ stdenv.mkDerivation rec {
-     # fs-uae-launcher search side by side for fs-uae
-     # see $src/fsgs/plugins/pluginexecutablefinder.py#find_executable
-     ln -s ${fsuae}/bin/fs-uae $out/bin
-+    ln -s ${fsuae}/bin/fs-uae-device-helper $out/bin
-   '';
- 
-   meta = {
+Steps to reproduce the behavior:
+1. nixos unstable
+2. `nix-env -iA nixos.clash-meta`
+
+### Build log
+
+```
+installing 'clash-meta-1.16.0'
+these 2 derivations will be built:
+  /nix/store/3aqvcx00zkq4ncqjn7pafzrj8lj6zdan-source.drv
+  /nix/store/1rw3bnh2wz82n2d5r72bzacqbx2dl779-clash-meta-1.16.0.drv
+building '/nix/store/3aqvcx00zkq4ncqjn7pafzrj8lj6zdan-source.drv'...
+
+trying https://github.com/MetaCubeX/Clash.Meta/archive/v1.16.0.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100  578k    0  578k    0     0   340k      0 --:--:--  0:00:01 --:--:--  580k
+unpacking source archive /build/v1.16.0.tar.gz
+error: hash mismatch in fixed-output derivation '/nix/store/3aqvcx00zkq4ncqjn7pafzrj8lj6zdan-source.drv':
+         specified: sha256-N7uCvzKBqOWYBfY1FBS9TjuHUfoKeMJF6o4k8C3f4z4=
+            got:    sha256-ORyjCYf2OPrSt/juiBk0Gf2Az4XoZipKBWWFXf8nIqE=
+error: 1 dependencies of derivation '/nix/store/1rw3bnh2wz82n2d5r72bzacqbx2dl779-clash-meta-1.16.0.drv' failed to build
+```
+
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@oluceps 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.37, NixOS, 23.11 (Tapir), 23.11pre529873.8a86b98f0ba1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/258220
