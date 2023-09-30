@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: executable fails to launch during installPhase on Linux - works later from nix-shell
-Date: Mon, 18 Sep 2023 03:28:07 +0000
-Message-ID: <252628.c1722705569@nixpkgs.nixlore.dev>
-In-Reply-To: <252628@nixpkgs.nixlore.dev>
-References: <252628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxHeaders: 6.4 -> 6.5
+Date: Sat, 30 Sep 2023 09:53:12 +0000
+Message-ID: <252587.c1741728847@nixpkgs.nixlore.dev>
+In-Reply-To: <252587@nixpkgs.nixlore.dev>
+References: <252587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252628#issuecomment-1722705569
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252587#issuecomment-1741728847
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+How would I go about fixing the following build failure (bisected back to this commit)? https://hydra.nixos.org/build/236408998/nixlog/1
 
-https://discourse.nixos.org/t/installphase-cannot-execute-binary-execve-cannot-find-the-file/32425/2
+I already created an upstream issue: https://github.com/wangyu-/udp2raw/issues/492
