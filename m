@@ -1,15 +1,27 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] signal-desktop: 6.30.2 -> 6.32.0, 6.32.0-beta.1 -> 6.33.0-beta.1
-Date: Sat, 30 Sep 2023 20:56:27 +0000
-Message-ID: <258229.merged.1696107387@nixpkgs.nixlore.dev>
-In-Reply-To: <258229@nixpkgs.nixlore.dev>
-References: <258229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.typerep-map: Fix build
+Date: Sat, 30 Sep 2023 21:10:10 +0000
+Message-ID: <258206.rc1342009218@nixpkgs.nixlore.dev>
+In-Reply-To: <258206.rc1342005864@nixpkgs.nixlore.dev>
+References: <258206@nixpkgs.nixlore.dev> <258206.rc1342005864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258229
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258206#discussion_r1342009218
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 57521989e677c0df221a29155a1bc5b11dcbb11b.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2732,4 +2732,16 @@ self: super: {
+> [...]
+> +  typerep-map = overrideSrc rec {
+> +    src = pkgs.fetchFromGitHub {
+> +      owner = "alaendle";
+> +      repo = "typerep-map";
+> +      rev = "444d377fac1d0941721233737ee65b631ea3d056";
+> +      sha256 = "sha256-BU/BvOI920QTW9MCfQyz+8zTRa0Ayx8i6R3matzRAIs";
+> +    };
+> +  } super.typerep-map;
+
+Looks like it builds with just the jailbreak 👍  Just pushed the changes and rebased the PR
