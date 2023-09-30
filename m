@@ -1,41 +1,56 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.tesla-powerwall: 0.3.19 -> 0.4.0
-Date: Sat, 30 Sep 2023 18:12:30 +0000
-Message-ID: <258248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.tesla-powerwall: 0.3.19 -> 0.4.0
+Date: Sat, 30 Sep 2023 18:12:31 +0000
+Message-ID: <258248.patch.b007433907f2@nixpkgs.nixlore.dev>
+In-Reply-To: <258248@nixpkgs.nixlore.dev>
+References: <258248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258248/commits/b007433907f22070e3df2d2ce5dc2e9e4549d5c1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/jrester/tesla_powerwall/compare/refs/tags/v0.3.19...v0.4.0
 
 Changelog: https://github.com/jrester/tesla_powerwall/blob/v0.4.0/CHANGELOG
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258248
-base-commit: 1f0e8ac1f9a783c4cfa0515483094eeff4315fe2
+ .../python-modules/tesla-powerwall/default.nix        | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tesla-powerwall/default.nix b/pkgs/development/python-modules/tesla-powerwall/default.nix
+index 50fc9b2be6bb..d40c434f953e 100644
+--- a/pkgs/development/python-modules/tesla-powerwall/default.nix
++++ b/pkgs/development/python-modules/tesla-powerwall/default.nix
+@@ -5,12 +5,13 @@
+ , pythonOlder
+ , requests
+ , responses
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "tesla-powerwall";
+-  version = "0.3.19";
+-  format = "setuptools";
++  version = "0.4.0";
++  format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -18,9 +19,13 @@ buildPythonPackage rec {
+     owner = "jrester";
+     repo = "tesla_powerwall";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ClrMgPAMBtDMfD6hCJIN1u4mp75QW+c3re28v3FreQg=";
++    hash = "sha256-IqUxWwEvrSEbLAEnHG84oCV75qO0L5LmgpHOfaM6G8o=";
+   };
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     requests
+   ];
