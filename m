@@ -1,19 +1,27 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] libreoffice: updates + updateScript + reformat
-Date: Sat, 30 Sep 2023 16:08:07 +0000
-Message-ID: <257853.c1741802066@nixpkgs.nixlore.dev>
-In-Reply-To: <257853@nixpkgs.nixlore.dev>
-References: <257853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aioprometheus: init at unstable-2023-03-14
+Date: Sat, 30 Sep 2023 16:29:07 +0000
+Message-ID: <258023.rc1341983008@nixpkgs.nixlore.dev>
+In-Reply-To: <258023.rc1341452560@nixpkgs.nixlore.dev>
+References: <258023@nixpkgs.nixlore.dev> <258023.rc1341452560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257853#issuecomment-1741802066
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258023#discussion_r1341983008
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems I'm too late, only just finished my build attempt  of libreoffice-fresh when the latest commit was a9b75ec64ed1fbcec309929f98c586bac5399b1d. First attempt failed because my tmp directory wasn't large enough. Second one failed for me too. Logs: 
+> diff --git a/pkgs/development/python-modules/aioprometheus/default.nix b/pkgs/development/python-modules/aioprometheus/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    aiohttp
+> +    starlette
+> +    quart
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    asynctest
 
-https://gist.github.com/nadir-yttrium/5c13025420dcf00effa56496a2f32138
-
-Took my machine ages. I can probably give it another try tomorrow with the up to date commit.
+Sounds great and tests are not failing on HEAD. Fixed
