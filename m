@@ -1,20 +1,15 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.greynoise: init at 2.0.1
-Date: Sat, 30 Sep 2023 08:41:56 +0000
-Message-ID: <258166.c1741716590@nixpkgs.nixlore.dev>
-In-Reply-To: <258166@nixpkgs.nixlore.dev>
-References: <258166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission: sent a warning and alias it to transmission_3
+Date: Sat, 30 Sep 2023 08:44:40 +0000
+Message-ID: <258058.c1741717031@nixpkgs.nixlore.dev>
+In-Reply-To: <258058@nixpkgs.nixlore.dev>
+References: <258058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258166#issuecomment-1741716590
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258058#issuecomment-1741717031
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 258166` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.greynoise
-- python311Packages.greynoise
+Yes, it loses torrent configuration in a way that downgrading does not restore. This is quite painful if you have large amount of affected torrents that you have configured. Thankfully, I had backups or I would be very annoyed.
