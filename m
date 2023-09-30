@@ -1,24 +1,19 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_structorizer:_3.32-11_=E2=86=92_3.32-12?=
-Date: Sat, 30 Sep 2023 12:31:56 +0000
-Message-ID: <258160.rc1341954483@nixpkgs.nixlore.dev>
-In-Reply-To: <258160.patch.c4c40cea8a39@nixpkgs.nixlore.dev>
-References: <258160@nixpkgs.nixlore.dev> <258160.patch.c4c40cea8a39@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luminanceHDR: add patch for exiv2 0.28
+Date: Sat, 30 Sep 2023 12:34:13 +0000
+Message-ID: <258176.c1741756332@nixpkgs.nixlore.dev>
+In-Reply-To: <258176@nixpkgs.nixlore.dev>
+References: <258176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258160#discussion_r1341954483
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258176#issuecomment-1741756332
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/structorizer/default.nix b/pkgs/applications/graphics/structorizer/default.nix
-> @@ -94,6 +95,8 @@ stdenv.mkDerivation rec {
->      runHook postInstall
->    '';
->  
-> +  passthru.updateScript = nix-update-script { };
-> +
->    meta = with lib; {
+Result of `nixpkgs-review pr 258176` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Add `mainProgram = "structorizer";`
+  1 package built:
+
+- luminanceHDR
