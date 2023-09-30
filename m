@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.dctorch: init at 0.1.2
-Date: Sat, 30 Sep 2023 01:53:40 +0000
-Message-ID: <258134.patch.3b4c9a0eb7c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.rotary-embedding-torch: init at 0.3.0
+Date: Sat, 30 Sep 2023 01:53:41 +0000
+Message-ID: <258134.patch.756eaa66121a@nixpkgs.nixlore.dev>
 In-Reply-To: <258134@nixpkgs.nixlore.dev>
 References: <258134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258134/commits/3b4c9a0eb7c30831a7bd20ff694ac27cca9641c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258134/commits/756eaa66121a5d88529964e9fcf28ab9d19dd0b8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,69 +14,75 @@ Content-Transfer-Encoding: 8bit
 
 Packaged as a dependency for k-diffusion.
 ---
- .../python-modules/dctorch/default.nix        | 42 +++++++++++++++++++
+ .../rotary-embedding-torch/default.nix        | 48 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/dctorch/default.nix
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rotary-embedding-torch/default.nix
 
-diff --git a/pkgs/development/python-modules/dctorch/default.nix b/pkgs/development/python-modules/dctorch/default.nix
+diff --git a/pkgs/development/python-modules/rotary-embedding-torch/default.nix b/pkgs/development/python-modules/rotary-embedding-torch/default.nix
 new file mode 100644
-index 000000000000..d44d00629cff
+index 000000000000..83b21e5b7823
 --- /dev/null
-+++ b/pkgs/development/python-modules/dctorch/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/rotary-embedding-torch/default.nix
+@@ -0,0 +1,48 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, poetry-core
-+, numpy
-+, scipy
++, fetchFromGitHub
++
++# build-system
++, setuptools
++, wheel
++
++# dependencies
++, einops
 +, torch
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dctorch";
-+  version = "0.1.2";
++  pname = "rotary-embedding-torch";
++  version = "0.3.0";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-TmfLAkiofrQNWYBhIlY4zafbZPgFftISCGloO/rlEG4=";
++  src = fetchFromGitHub {
++    owner = "lucidrains";
++    repo = "rotary-embedding-torch";
++    rev = version;
++    hash = "sha256-fGyBBPfvVq1iZ2m2NNjmHSK+iy76N/09Pt11YDyOyN4=";
 +  };
 +
 +  nativeBuildInputs = [
-+    poetry-core
++    setuptools
++    wheel
 +  ];
 +
 +  propagatedBuildInputs = [
-+    numpy
-+    scipy
++    einops
 +    torch
 +  ];
 +
 +  pythonImportsCheck = [
-+    "dctorch"
++    "rotary_embedding_torch"
 +  ];
 +
 +  doCheck = false; # no tests
 +
 +  meta = with lib; {
-+    description = "Fast discrete cosine transforms for pytorch";
-+    homepage = "https://pypi.org/project/dctorch/";
++    description = "Implementation of Rotary Embeddings, from the Roformer paper, in Pytorch";
++    homepage = "https://github.com/lucidrains/rotary-embedding-torch";
 +    license = licenses.mit;
 +    maintainers = teams.tts.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fdf90d36ba3d..9a81f118a9c9 100644
+index 9a81f118a9c9..202bfc754b80 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2607,6 +2607,8 @@ self: super: with self; {
+@@ -11509,6 +11509,8 @@ self: super: with self; {
  
-   dcmstack = callPackage ../development/python-modules/dcmstack { };
+   ropper = callPackage ../development/python-modules/ropper { };
  
-+  dctorch = callPackage ../development/python-modules/dctorch { };
++  rotary-embedding-torch = callPackage ../development/python-modules/rotary-embedding-torch { };
 +
-   ddt = callPackage ../development/python-modules/ddt { };
+   rouge-score = callPackage ../development/python-modules/rouge-score { };
  
-   deal = callPackage ../development/python-modules/deal { };
+   routeros-api = callPackage ../development/python-modules/routeros-api { };
