@@ -1,25 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.rapidfuzz: make numpy optional
-Date: Sat, 30 Sep 2023 17:23:08 +0000
-Message-ID: <258152.rc1341989555@nixpkgs.nixlore.dev>
-In-Reply-To: <258152.rc1341973032@nixpkgs.nixlore.dev>
-References: <258152@nixpkgs.nixlore.dev> <258152.rc1341973032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octant{,-desktop},starboard-octant-plugin: drop
+Date: Sat, 30 Sep 2023 17:23:10 +0000
+Message-ID: <258061.c1741818686@nixpkgs.nixlore.dev>
+In-Reply-To: <258061@nixpkgs.nixlore.dev>
+References: <258061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258152#discussion_r1341989555
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258061#issuecomment-1741818686
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/spotdl/default.nix b/pkgs/tools/audio/spotdl/default.nix
-> @@ -59,7 +59,9 @@ in python.pkgs.buildPythonApplication rec {
->      soundcloud-v2
->      bandcamp-api
->      setuptools # for pkg_resources
-> -  ] ++ python-slugify.optional-dependencies.unidecode;
-> +  ] ++ python-slugify.optional-dependencies.unidecode
-> +    ++ rapidfuzz.optional-dependencies.full;
-> +    # https://github.com/NixOS/nixpkgs/pull/137296#pullrequestreview-751646500
-
-Afaict spotdl also works without numpy. Please remove the second commit.
+It currently builds fine in hydra, another option might be to mark it as vulnerable/insecure and drop it later.
