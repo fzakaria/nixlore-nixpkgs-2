@@ -1,15 +1,17 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] translatelocally: 2023-08-25 -> 2023-09-14, fix aarch64-linux build
-Date: Sat, 30 Sep 2023 19:54:20 +0000
-Message-ID: <254580.closed.1696103660@nixpkgs.nixlore.dev>
-In-Reply-To: <254580@nixpkgs.nixlore.dev>
-References: <254580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastcdr: init at 1.1.1
+Date: Sat, 30 Sep 2023 21:04:58 +0000
+Message-ID: <254630.c1741859184@nixpkgs.nixlore.dev>
+In-Reply-To: <254630@nixpkgs.nixlore.dev>
+References: <254630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254580
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254630#issuecomment-1741859184
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1133
