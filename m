@@ -1,38 +1,31 @@
-From: "BridgerB" <BridgerB@users.noreply.github.com>
+From: "BridgerB" <6395506+BridgerB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update surrealdb.nix
-Date: Sat, 30 Sep 2023 19:34:18 +0000
-Message-ID: <258258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update surrealdb.nix
+Date: Sat, 30 Sep 2023 19:34:19 +0000
+Message-ID: <258258.patch.186f915ecf0c@nixpkgs.nixlore.dev>
+In-Reply-To: <258258@nixpkgs.nixlore.dev>
+References: <258258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258258/commits/186f915ecf0c3048a6f3bf8584b07702ed1e8799
 X-GitHub-Login: BridgerB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258258
-base-commit: 8a86b98f0ba1c405358f1b71ff8b5e1d317f5db2
+ nixos/modules/services/databases/surrealdb.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/databases/surrealdb.nix b/nixos/modules/services/databases/surrealdb.nix
+index 28bd97cd731e..1c0c191c7b93 100644
+--- a/nixos/modules/services/databases/surrealdb.nix
++++ b/nixos/modules/services/databases/surrealdb.nix
+@@ -50,7 +50,7 @@ in {
+       extraFlags = mkOption {
+         type = types.listOf types.str;
+         default = [];
+-        example = [ "--allow-all" "--auth" "--user root" "--pass root" ];
++        example = [ "--allow-all" "--auth" "--username root" "--password root" ];
+         description = lib.mdDoc ''
+           Specify a list of additional command line flags,
+           which get escaped and are then passed to surrealdb.
