@@ -1,27 +1,37 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ruro" <ruro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] roam-research: add aarch64-darwin and x86_64-darwin support
-Date: Sat, 30 Sep 2023 17:56:26 +0000
-Message-ID: <258236.rc1341992562@nixpkgs.nixlore.dev>
-In-Reply-To: <258236.patch.e1004162a9a5@nixpkgs.nixlore.dev>
-References: <258236@nixpkgs.nixlore.dev> <258236.patch.e1004162a9a5@nixpkgs.nixlore.dev>
+Subject: Python: `overridePythonAttrs` should support `final: prev:` style overrides
+Date: Sat, 30 Sep 2023 17:56:45 +0000
+Message-ID: <258246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258236#discussion_r1341992562
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258246
+X-GitHub-Login: ruro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/roam-research/linux.nix b/pkgs/applications/office/roam-research/linux.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ dpkg ];
-> +
-> +  unpackPhase = ''
-> +    mkdir pkg
-> +    dpkg-deb -x $src pkg
-> +    sourceRoot=pkg
-> +  '';
+After #119942, `mkDerivation` supports recursive definition of package attributes with
+```nix
+foo = mkDerivation (final: { });
+foo_v2 = foo.overrideAttrs (final: prev: { });
 
-dpkg now has a hook to unpack sources so this likely isn't needed anymore
+# instead of
+foo = mkDerivation rec { };
+foo_v2 = foo.overrideAttrs (prev: { });
+```
+
+The `buildPythonPackage.overridePythonAttrs` functionality originally introduced in #26155 should also support this style of overrides (to avoid the `rec` antipattern and make the overrides more composable).
+
+```nix
+pyfoo = buildPythonPackage (final: { });
+pyfoo_v2 = pyfoo.overridePythonAttrs (final: prev: { });
+
+# instead of
+pyfoo = buildPythonPackage rec { };
+pyfoo_v2 = pyfoo.overridePythonAttrs (prev: { });
+```
+
+Also, this probably belongs in #1819.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/258246
