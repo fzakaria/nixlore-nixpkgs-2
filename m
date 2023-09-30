@@ -1,93 +1,92 @@
-From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.hyperscan: init at 0.6.0
-Date: Sat, 30 Sep 2023 21:46:14 +0000
-Message-ID: <258283.patch.40491590bd52@nixpkgs.nixlore.dev>
-In-Reply-To: <258283@nixpkgs.nixlore.dev>
-References: <258283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.composer: fix vendor hash
+Date: Sat, 30 Sep 2023 21:48:04 +0000
+Message-ID: <258252.c1741866459@nixpkgs.nixlore.dev>
+In-Reply-To: <258252@nixpkgs.nixlore.dev>
+References: <258252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258283/commits/40491590bd52acaafa6e50b5c2f8b313617ba6e3
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258252#issuecomment-1741866459
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/hyperscan/default.nix      | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/hyperscan/default.nix
+I made a diff of the installation log, and here's the result:
 
-diff --git a/pkgs/development/python-modules/hyperscan/default.nix b/pkgs/development/python-modules/hyperscan/default.nix
-new file mode 100644
-index 000000000000..342dda967cfe
---- /dev/null
-+++ b/pkgs/development/python-modules/hyperscan/default.nix
-@@ -0,0 +1,54 @@
-+{ lib
-+, pkgs
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pdm-backend
-+, setuptools
-+, wheel
-+, pcre
-+, pkg-config
-+, pytestCheckHook
-+, pytest-mock
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "hyperscan";
-+  version = "0.6.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "darvid";
-+    repo = "python-hyperscan";
-+    rev = "v${version}";
-+    hash = "sha256-6PoV9rY9CkXkAMWN2QCnfU4S0OJD/6bzkqFgvEVqNjo=";
-+  };
-+
-+  buildInputs = [
-+    (pkgs.hyperscan.override { withStatic = true; })
-+    # we need static pcre to be built, by default only shared library is built
-+    (pcre.overrideAttrs { dontDisableStatic = 0; })
-+  ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    pdm-backend
-+    setuptools
-+    wheel
-+  ];
-+
-+  pythonImportsCheck = [ "hyperscan" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-mock
-+  ];
-+
-+  meta = with lib; {
-+    description = "A CPython extension for the Hyperscan regular expression matching library";
-+    homepage = "https://github.com/darvid/python-hyperscan";
-+    changelog = "https://github.com/darvid/python-hyperscan/blob/${src.rev}/CHANGELOG.md";
-+    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ mbalatsko ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 89dc00c15554..f9b855ab94c5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5110,6 +5110,8 @@ self: super: with self; {
- 
-   hyperframe = callPackage ../development/python-modules/hyperframe { };
- 
-+  hyperscan = callPackage ../development/python-modules/hyperscan { };
-+
-   hyperion-py = callPackage ../development/python-modules/hyperion-py { };
- 
-   hyperlink = callPackage ../development/python-modules/hyperlink { };
+```diff
+❯ diffoscope 1.txt 2.txt 
+--- 1.txt
++++ 2.txt
+@@ -14,19 +14,19 @@
+   - Locking composer/class-map-generator (1.1.0)
+   - Locking composer/metadata-minifier (1.0.0)
+   - Locking composer/pcre (2.1.0)
+   - Locking composer/semver (3.4.0)
+   - Locking composer/spdx-licenses (1.5.7)
+   - Locking composer/xdebug-handler (3.0.3)
+   - Locking justinrainbow/json-schema (v5.2.13)
+-  - Locking phpstan/phpstan (1.10.36)
++  - Locking phpstan/phpstan (1.10.35)
+   - Locking phpstan/phpstan-deprecation-rules (1.1.4)
+   - Locking phpstan/phpstan-phpunit (1.3.14)
+   - Locking phpstan/phpstan-strict-rules (1.5.1)
+-  - Locking phpstan/phpstan-symfony (1.3.4)
++  - Locking phpstan/phpstan-symfony (1.3.3)
+   - Locking psr/container (1.1.1)
+   - Locking psr/log (1.1.4)
+   - Locking react/promise (v3.0.0)
+   - Locking seld/jsonlint (1.10.0)
+   - Locking seld/phar-utils (1.2.1)
+   - Locking seld/signal-handler (2.0.2)
+   - Locking symfony/console (v5.4.28)
+@@ -39,15 +39,15 @@
+   - Locking symfony/polyfill-intl-normalizer (v1.28.0)
+   - Locking symfony/polyfill-mbstring (v1.28.0)
+   - Locking symfony/polyfill-php73 (v1.28.0)
+   - Locking symfony/polyfill-php80 (v1.28.0)
+   - Locking symfony/polyfill-php81 (v1.28.0)
+   - Locking symfony/process (v5.4.28)
+   - Locking symfony/service-contracts (v2.5.2)
+-  - Locking symfony/string (v5.4.29)
++  - Locking symfony/string (v5.4.26)
+ Writing lock file
+ 3 package suggestions were added by new dependencies, use `composer suggest` to see details.
+ No security vulnerability advisories found.
+ Using an autogenerated composer.lock file.
+ Finished composerRepositoryConfigureHook
+ building
+ Executing composerRepositoryBuildHook
+@@ -101,10 +101,10 @@
+   - Installing symfony/polyfill-php80 (v1.28.0): Extracting archive
+   - Downloading symfony/polyfill-php81 (v1.28.0)
+   - Installing symfony/polyfill-php81 (v1.28.0): Extracting archive
+   - Downloading symfony/process (v5.4.28)
+   - Installing symfony/process (v5.4.28): Extracting archive
+   - Downloading symfony/service-contracts (v2.5.2)
+   - Installing symfony/service-contracts (v2.5.2): Extracting archive
+-  - Downloading symfony/string (v5.4.29)
+-  - Installing symfony/string (v5.4.29): Extracting archive
++  - Downloading symfony/string (v5.4.26)
++  - Installing symfony/string (v5.4.26): Extracting archive
+ Local repository has been successfully created in /build/source/repository
+~/C/N/nixpkgs > master +1 -1 [!?] ✘                          
+```
+
+Now investigating how such things happen. Maybe it's an issue in the PHP/Composer builder... 
+
+I see in the log:
+
+```
+No composer.lock file found, consider adding one to your repository to ensure reproducible builds.
+```
+
+That's a real issue. We need to fix this asap.
+
+Issue identified... the `composer.lock` is stripped out of the Composer sources... see: https://github.com/composer/composer/blob/main/.gitattributes
+
+Issue fix in upcoming PR  => #258281
+
+I guess we can close this one.
+
+All this time I've been working with this builder and I've never saw that before !
