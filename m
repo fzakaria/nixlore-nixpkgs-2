@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netpbm: 11.3.5 -> 11.4.2
-Date: Sat, 30 Sep 2023 06:58:59 +0000
-Message-ID: <258156.patch.49fdb927f7cd@nixpkgs.nixlore.dev>
-In-Reply-To: <258156@nixpkgs.nixlore.dev>
-References: <258156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coredns: 1.11.0 -> 1.11.1
+Date: Sat, 30 Sep 2023 07:07:30 +0000
+Message-ID: <258136.c1741700270@nixpkgs.nixlore.dev>
+In-Reply-To: <258136@nixpkgs.nixlore.dev>
+References: <258136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258156/commits/49fdb927f7cd0034e1a015ddb72fb38105205144
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258136#issuecomment-1741700270
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/netpbm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/graphics/netpbm/default.nix b/pkgs/tools/graphics/netpbm/default.nix
-index f4fc086d86a6..2bc674b59470 100644
---- a/pkgs/tools/graphics/netpbm/default.nix
-+++ b/pkgs/tools/graphics/netpbm/default.nix
-@@ -20,14 +20,14 @@ stdenv.mkDerivation {
-   # Determine version and revision from:
-   # https://sourceforge.net/p/netpbm/code/HEAD/log/?path=/advanced
-   pname = "netpbm";
--  version = "11.3.5";
-+  version = "11.4.2";
- 
-   outputs = [ "bin" "out" "dev" ];
- 
-   src = fetchsvn {
-     url = "https://svn.code.sf.net/p/netpbm/code/advanced";
--    rev = "4636";
--    sha256 = "x9q7xhBhpWJfS3fbSEZE7ctnv+gL8U2IMy3GLiTEqag=";
-+    rev = "4709";
-+    sha256 = "HT1cw6y5cOTMrBolfXwhKtMQYBPCPPO+Flv3aWeOK0A=";
-   };
- 
-   nativeBuildInputs = [
+Edited the merge request message to point to the go default version bump instead of the kubo go version change.
