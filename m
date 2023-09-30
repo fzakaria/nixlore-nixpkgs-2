@@ -1,27 +1,25 @@
-From: "catouc" <catouc@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terraform-plugin-docs: init at v0.16.0
-Date: Sat, 30 Sep 2023 11:27:57 +0000
-Message-ID: <249387.rc1341947467@nixpkgs.nixlore.dev>
-In-Reply-To: <249387.rc1338089778@nixpkgs.nixlore.dev>
-References: <249387@nixpkgs.nixlore.dev> <249387.rc1338089778@nixpkgs.nixlore.dev>
+Date: Sat, 30 Sep 2023 12:09:05 +0000
+Message-ID: <249387.r1651686623@nixpkgs.nixlore.dev>
+In-Reply-To: <249387@nixpkgs.nixlore.dev>
+References: <249387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249387#discussion_r1341947467
-X-GitHub-Login: catouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249387#pullrequestreview-1651686623
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/terraform-plugin-docs/default.nix b/pkgs/development/tools/misc/terraform-plugin-docs/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X main.version=${version}"
-> +    "-X main.commit=${src.rev}"
-> +    "-linkmode external"
-> +    "-extldflags '-static -L${musl}/lib'"
-> +  ];
+Approved.
 
-For now I feel that would be the route, with a future to figure out on if we can add glibc back for darwin support. Did push the change for the support :)
+Great work! I think the PR is now ready to be merged :)
+
+Result of `nixpkgs-review pr 249387` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- terraform-plugin-docs
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
