@@ -1,43 +1,21 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bloat: unstable-2022-12-17 -> unstable-2023-09-18
-Date: Sat, 30 Sep 2023 15:26:41 +0000
-Message-ID: <258215.patch.a9bff0b3b635@nixpkgs.nixlore.dev>
-In-Reply-To: <258215@nixpkgs.nixlore.dev>
-References: <258215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.jax: reenable pytest-xdist
+Date: Sat, 30 Sep 2023 15:31:18 +0000
+Message-ID: <258122.c1741790894@nixpkgs.nixlore.dev>
+In-Reply-To: <258122@nixpkgs.nixlore.dev>
+References: <258122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258215/commits/a9bff0b3b63541a4698fd4efc63cd7f7066b4beb
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258122#issuecomment-1741790894
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d9d1ed167583941a009035c50669ab29c7eb4a2a)
----
- pkgs/servers/bloat/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+>My working theory is that without pytest-xdist things are conflicting within the same process, which leads to these crashes. The problem for us is, that upstream does not test without pytest-xdist, so we are on our own on this way.
+> 
+> The build failing on hydra was also already mentioned in https://github.com/NixOS/nixpkgs/pull/255992#issuecomment-1737115595, where ofborg didn't build the package due to python3Packages.jax not triggering the build, see https://github.com/NixOS/ofborg/issues/577. Please always reference the primary version we're currently using, e.g. python310Packages now, python311Packages soon.
+> 
+> Please accept the offer to migrate nixpkgs-upkeep to nix-community and let's revert https://github.com/NixOS/nixpkgs/commit/bddafba6a54a4ea07428a6ff0713898f81b25cca.
 
-diff --git a/pkgs/servers/bloat/default.nix b/pkgs/servers/bloat/default.nix
-index bbafb591824f..8db0a2ed962a 100644
---- a/pkgs/servers/bloat/default.nix
-+++ b/pkgs/servers/bloat/default.nix
-@@ -6,15 +6,15 @@
- 
- buildGoModule {
-   pname = "bloat";
--  version = "unstable-2022-12-17";
-+  version = "unstable-2023-09-18";
- 
-   src = fetchgit {
-     url = "git://git.freesoftwareextremist.com/bloat";
--    rev = "5147897c6c8ba3428ea6998f77241182ee8caa24";
--    sha256 = "sha256-/sSRzAAWO/KtXOD3lQsqaXc+lOuN7MJqbfASueLYBQk=";
-+    rev = "e50f12b6158ffae6b0b59f2902798ae86d263b5d";
-+    hash = "sha256-vejk2f/FC0gS8t16u37pVgp2qzaGRXfcEYzqyP+QbGY=";
-   };
- 
--  vendorSha256 = null;
-+  vendorHash = null;
- 
-   postInstall = ''
-     mkdir -p $out/share/bloat
+Ok, I think that makes sense. Let's merge this and then @Mic92 and I can sort out how to migrate nixpkgs-upkeep into nix-community.
