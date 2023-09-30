@@ -1,25 +1,15 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mypy-boto3-cognito-idp: init at 1.28.36
-Date: Sat, 30 Sep 2023 15:48:23 +0000
-Message-ID: <258216.c1741794950@nixpkgs.nixlore.dev>
-In-Reply-To: <258216@nixpkgs.nixlore.dev>
-References: <258216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-option: add withFlakeCompat flag
+Date: Sat, 30 Sep 2023 15:53:38 +0000
+Message-ID: <258212.c1741796068@nixpkgs.nixlore.dev>
+In-Reply-To: <258212@nixpkgs.nixlore.dev>
+References: <258212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258216#issuecomment-1741794950
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258212#issuecomment-1741796068
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 258216` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- python310Packages.dependency-injector
-- python310Packages.mypy-boto3-cognito-idp
-- python310Packages.mypy-boto3-s3
-- python311Packages.dependency-injector
-- python311Packages.mypy-boto3-cognito-idp
-- python311Packages.mypy-boto3-s3
-- toil
+Please add flake support in `nixos-option` itself.
