@@ -1,37 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mupdf: 1.23.0 -> 1.23.4
-Date: Sat, 30 Sep 2023 00:21:54 +0000
-Message-ID: <258123.patch.87b11107112f@nixpkgs.nixlore.dev>
-In-Reply-To: <258123@nixpkgs.nixlore.dev>
-References: <258123@nixpkgs.nixlore.dev>
+Subject: Re: jax requires jaxlib at runtime
+Date: Sat, 30 Sep 2023 00:22:17 +0000
+Message-ID: <258089.c1741600842@nixpkgs.nixlore.dev>
+In-Reply-To: <258089@nixpkgs.nixlore.dev>
+References: <258089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258123/commits/87b11107112f46c0ecc6e8194aaf3137a195de96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258089#issuecomment-1741600842
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mupdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I've also seen these segfaults, and I find them to be concerning... If you (or any internet friends) have any ideas, I'd love to debug somehow. Seems like it only happens on certain CPUs.
 
-diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
-index 606649d5bb12..c132452a2822 100644
---- a/pkgs/applications/misc/mupdf/default.nix
-+++ b/pkgs/applications/misc/mupdf/default.nix
-@@ -53,12 +53,12 @@ let
- 
- in
- stdenv.mkDerivation rec {
--  version = "1.23.0";
-+  version = "1.23.4";
-   pname = "mupdf";
- 
-   src = fetchurl {
-     url = "https://mupdf.com/downloads/archive/${pname}-${version}-source.tar.gz";
--    sha256 = "sha256-3kFAaS5pMULDEeAwrBVuOO4XXXq2wb4QxcmuljhGFk4=";
-+    sha256 = "sha256-3rA0ej+c4JZ2EdR5qKB7V+LHMLCq8J3OKO5Bq7msSDg=";
-   };
- 
-   patches = [ ./0001-Use-command-v-in-favor-of-which.patch
+I lack experience debugging crashes, and I would hope that the stack traces in the build logs are sufficient to go upstream. Especially because we see this on multiple machines. But I kinda expect Google not to care for our issues anyway.
+
+> Ah yeah, this is a tough one. Enabling parallelism broke builds for me on nixpkgs-upkeep, hence the removal of pytest-xdist. I'm open to re-enabling pytest-xdist, so long as it doesn't break nixpkgs-upkeep builds.
+
+I'm unaware of the specs of your nixpkgs-upkeep builders, but the ideal outcome would be to have it cached on cache.nixos.org.
+
+> Not sure I follow... shouldn't increasing parallelism increase memory pressure?
+
+Yes, I'm just saying this was peak memory usage while the test suite was running on my Ryzen 5600.
