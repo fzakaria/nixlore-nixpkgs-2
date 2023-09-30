@@ -1,38 +1,101 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nufraw: refactor, add patch for exiv2 0.28
-Date: Sat, 30 Sep 2023 21:10:30 +0000
-Message-ID: <258274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nufraw: refactor, add patch for exiv2 0.28
+Date: Sat, 30 Sep 2023 21:10:31 +0000
+Message-ID: <258274.patch.880b7a5f153a@nixpkgs.nixlore.dev>
+In-Reply-To: <258274@nixpkgs.nixlore.dev>
+References: <258274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258274/commits/880b7a5f153a1411be8eb02e68bef75a96eb60e6
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258274
-base-commit: f179420e7f6c6487a74e78b22631f53c86a715de
+ pkgs/applications/graphics/nufraw/default.nix | 27 ++++++++++++++-----
+ .../graphics/nufraw/move-extern-c.patch       | 21 ---------------
+ 2 files changed, 21 insertions(+), 27 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/nufraw/move-extern-c.patch
+
+diff --git a/pkgs/applications/graphics/nufraw/default.nix b/pkgs/applications/graphics/nufraw/default.nix
+index f6031bea069d..8b5966bbaf0a 100644
+--- a/pkgs/applications/graphics/nufraw/default.nix
++++ b/pkgs/applications/graphics/nufraw/default.nix
+@@ -1,6 +1,7 @@
+-{ stdenv
++{ lib
++, stdenv
+ , fetchurl
+-, lib
++, fetchpatch
+ 
+ , autoreconfHook
+ , bzip2
+@@ -49,14 +50,28 @@ stdenv.mkDerivation rec {
+     "--enable-dst-correction"
+   ];
+ 
++  env.NIX_CFLAGS_COMPILE = "-Wno-narrowing";
++
+   postInstall = lib.optionalString addThumbnailer ''
+     mkdir -p $out/share/thumbnailers
+     substituteAll ${./nufraw.thumbnailer} $out/share/thumbnailers/${pname}.thumbnailer
+   '';
+ 
+-  # Fixes an upstream issue where headers with templates were included in an extern-C scope
+-  # which caused the build to fail
+-  patches = [ ./move-extern-c.patch ];
++  patches = [
++    # Fixes an upstream issue where headers with templates were included in an extern-C scope
++    # which caused the build to fail
++    (fetchpatch {
++      name = "0001-nufraw-glib-2.70.patch";
++      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/gimp-nufraw/-/raw/3405bc864752dbd04f2d182a21b4108d6cc3aa95/0001-nufraw-glib-2.70.patch";
++      hash = "sha256-XgzgjikWTcqymHa7bKmruNZaeb2/lpN19HXoRUt5rTk=";
++    })
++  ] ++ lib.optionals (lib.versionAtLeast exiv2.version "0.28") [
++    (fetchpatch {
++      name = "0002-exiv2-error.patch";
++      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/gimp-nufraw/-/raw/3405bc864752dbd04f2d182a21b4108d6cc3aa95/0002-exiv2-error.patch";
++      hash = "sha256-40/Wwk1sWiaIWp077EYgP8jFO4k1cvf30heRDMYJw3M=";
++    })
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://nufraw.sourceforge.io/";
+@@ -70,6 +85,6 @@ stdenv.mkDerivation rec {
+       '';
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ asbachb ];
+-    platforms   = [ "x86_64-linux" "i686-linux" ];
++    platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/applications/graphics/nufraw/move-extern-c.patch b/pkgs/applications/graphics/nufraw/move-extern-c.patch
+deleted file mode 100644
+index 43a4942d3e62..000000000000
+--- a/pkgs/applications/graphics/nufraw/move-extern-c.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+-diff --git a/uf_glib.h b/uf_glib.h
+-index c1a17bd..8a10800 100644
+---- a/uf_glib.h
+-+++ b/uf_glib.h
+-@@ -13,13 +13,13 @@
+- #ifndef _UF_GLIB_H
+- #define _UF_GLIB_H
+- 
+-+#include <glib.h>
+-+#include <glib/gstdio.h>
+-+
+- #ifdef __cplusplus
+- extern "C" {
+- #endif
+- 
+--#include <glib.h>
+--#include <glib/gstdio.h>
+--
+- // g_win32_locale_filename_from_utf8 is needed only on win32
+- #ifdef _WIN32
+- #define uf_win32_locale_filename_from_utf8(__some_string__) \
