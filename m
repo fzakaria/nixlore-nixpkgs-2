@@ -1,20 +1,19 @@
-From: "balacij" <balacij@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotify fails during start
-Date: Mon, 25 Sep 2023 18:11:47 +0000
-Message-ID: <137349.c1734238293@nixpkgs.nixlore.dev>
-In-Reply-To: <137349@nixpkgs.nixlore.dev>
-References: <137349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rapidfuzz: 1.5.0 -> 1.6.0
+Date: Sat, 30 Sep 2023 07:33:09 +0000
+Message-ID: <137296.c1741704762@nixpkgs.nixlore.dev>
+In-Reply-To: <137296@nixpkgs.nixlore.dev>
+References: <137296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137349#issuecomment-1734238293
-X-GitHub-Login: balacij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137296#issuecomment-1741704762
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue, except without the UI. It just refuses to play anything and gives me no feedback. Running through the terminal shows the same gnutls notes. Running in X11, Wayland, deleting <.cache/.config>/spotify, running with `--no-sandbox`, adding the below snippet, all don't work. Using `spot` works fine, just missing a few features.
-```nix
-  networking.extraHosts = ''
-    104.199.65.124  ap-gew4.spotify.com
-  '';
-```
+> We could move numpy to an optiona-dependency though [maxbachmann/RapidFuzz@`a43deeb`/setup.py#L19](https://github.com/maxbachmann/RapidFuzz/blob/a43deeb823e0575eda22a1d7641e62c41170b016/setup.py#L19)
+
+> Please take a look at our docs for the standard way to do this in python [`fa3efb7`/doc/languages-frameworks/python.section.md#optional-extra-dependencies-python-optional-dependencies](https://github.com/NixOS/nixpkgs/blob/fa3efb7a1c26fe679c38b75a2f42b3b289448b50/doc/languages-frameworks/python.section.md#optional-extra-dependencies-python-optional-dependencies)
+
+I've finally got around to implement this in https://github.com/NixOS/nixpkgs/pull/258152. This is my first attempt in contribution to nixpkgs so do expect issues! Apologies in advance.
