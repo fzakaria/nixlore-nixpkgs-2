@@ -1,53 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] darklua: 0.10.2 -> 0.10.3
-Date: Sat, 30 Sep 2023 14:19:45 +0000
-Message-ID: <258204.patch.e69121565704@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] cargo-semver-checks: 0.23.0 -> 0.24.0
+Date: Sat, 30 Sep 2023 14:19:46 +0000
+Message-ID: <258204.patch.dd968e476983@nixpkgs.nixlore.dev>
 In-Reply-To: <258204@nixpkgs.nixlore.dev>
 References: <258204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258204/commits/e6912156570492827d3290286507d94740b182fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258204/commits/dd968e476983bfa0d54420667d641fcdfa92e862
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/darklua/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+Diff: https://github.com/obi1kenobi/cargo-semver-checks/compare/v0.23.0...v0.24.0
 
-diff --git a/pkgs/development/tools/darklua/default.nix b/pkgs/development/tools/darklua/default.nix
-index 18fbafe3b555..d10ef137a378 100644
---- a/pkgs/development/tools/darklua/default.nix
-+++ b/pkgs/development/tools/darklua/default.nix
-@@ -1,20 +1,27 @@
+Changelog: https://github.com/obi1kenobi/cargo-semver-checks/releases/tag/v0.24.0
+---
+ .../tools/rust/cargo-semver-checks/default.nix   | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-semver-checks/default.nix b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
+index 5f7d213dc90d..3bf3add13e16 100644
+--- a/pkgs/development/tools/rust/cargo-semver-checks/default.nix
++++ b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
+@@ -1,8 +1,7 @@
  { lib
-+, stdenv
-+, darwin
  , rustPlatform
  , fetchFromGitHub
- }:
+-, pkg-config
+-, libgit2_1_6
++, cmake
+ , zlib
+ , stdenv
+ , darwin
+@@ -11,24 +10,25 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "darklua";
--  version = "0.10.2";
-+  version = "0.10.3";
+   pname = "cargo-semver-checks";
+-  version = "0.23.0";
++  version = "0.24.0";
  
    src = fetchFromGitHub {
-     owner = "seaofvoices";
-     repo = "darklua";
+     owner = "obi1kenobi";
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-lZKf+05+qpQe21tMclYYUB9QBI6lC0vhNtsM4O3Jde4=";
-+    hash = "sha256-OgQOsc6upMJveUUJSGqvopsyoKs7ALd6pVYxCi5fmS8=";
+-    hash = "sha256-/yMZ7ZmvCPFkrnuobbNGmgGNw16J8yT0DEUza7PD/Ow=";
++    hash = "sha256-K6csc/jJ0iDegK9ZSOy1aNb0GSxSXHMSOVUtFEYUBhc=";
    };
  
--  cargoHash = "sha256-NnMjvi1H3VQGtklzXKPnZX1dOq3kCSiW8MnSvymtZ68=";
-+  cargoHash = "sha256-qq42K4cPrWu/92P4dpegZ/0Wv2ndCb5d5+DgEKzdhbw=";
-+
-+  buildInputs = lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk.frameworks.CoreServices
-+  ];
-+
+-  cargoHash = "sha256-u8hja6+T3NwcNub181TfuhI9+QFuIrgqIBlb1lm8+yk=";
++  cargoHash = "sha256-9tWzJ64UlMHQ61SRbEXACNDA+4hTPjQTBzSjEO+0rik=";
  
-   # error: linker `aarch64-linux-gnu-gcc` not found
-   postPatch = ''
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    cmake
++  ];
+ 
+   buildInputs = [
+-    libgit2_1_6
+     zlib
+   ] ++ lib.optionals stdenv.isDarwin [
+-    darwin.apple_sdk.frameworks.Security
++    darwin.apple_sdk.frameworks.SystemConfiguration
+   ];
+ 
+   nativeCheckInputs = [
