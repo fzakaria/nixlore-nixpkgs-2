@@ -1,75 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] python311Packages.flask-gravatar: fix flask 3.0 compat
-Date: Sat, 30 Sep 2023 23:37:31 +0000
-Message-ID: <258300.patch.8592e8e55408@nixpkgs.nixlore.dev>
-In-Reply-To: <258300@nixpkgs.nixlore.dev>
-References: <258300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dosbox-x: init at v2023.10.06
+Date: Sat, 30 Sep 2023 23:42:27 +0000
+Message-ID: <258301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258300/commits/8592e8e5540801bc9bd208c0419e3984ae34611b
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258301
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flask-gravatar/default.nix | 24 ++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/flask-gravatar/default.nix b/pkgs/development/python-modules/flask-gravatar/default.nix
-index a52feb8aecbf..1a305f017cee 100644
---- a/pkgs/development/python-modules/flask-gravatar/default.nix
-+++ b/pkgs/development/python-modules/flask-gravatar/default.nix
-@@ -1,7 +1,15 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, fetchpatch
-+
-+# build-system
-+, setuptools
-+
-+# dependencies
- , flask
-+
-+# tests
- , pytestCheckHook
- , pygments
- }:
-@@ -17,6 +25,14 @@ buildPythonPackage rec {
-     sha256 = "YGZfMcLGEokdto/4Aek+06CIHGyOw0arxk0qmSP1YuE=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      # flask 3.0 compat
-+      url = "https://github.com/zzzsochi/Flask-Gravatar/commit/d74d70d9695c464b602c96c2383d391b38ed51ac.patch";
-+      hash = "sha256-tCKkA2io/jhvrh6RhTeEw4AKnIZc9hsqTf2qItUsdjo=";
-+    })
-+  ];
-+
-   postPatch = ''
-     sed -i setup.py \
-      -e "s|tests_require=tests_require,||g" \
-@@ -28,6 +44,10 @@ buildPythonPackage rec {
-      --replace "--cov=flask_gravatar --cov-report=term-missing" ""
-   '';
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     flask
-   ];
-@@ -37,7 +57,9 @@ buildPythonPackage rec {
-     pygments
-   ];
- 
--  pythonImportsCheck = [ "flask_gravatar" ];
-+  pythonImportsCheck = [
-+    "flask_gravatar"
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/zzzsochi/Flask-Gravatar";
+Introduce [dosbox-x](https://github.com/joncampbell123/dosbox-x/), a fork of DosBox with a focus on emulating later stage systems such as Win98.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258301
+base-commit: ba10489eae3b2b2f665947b516e7043594a235c8
