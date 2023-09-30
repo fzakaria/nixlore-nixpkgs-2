@@ -1,31 +1,40 @@
-From: "offset---cyan" <offsetcyan@proton.me>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] guile-goblins: update maintainers
-Date: Sat, 30 Sep 2023 14:40:26 +0000
-Message-ID: <258210.patch.98e6102edb08@nixpkgs.nixlore.dev>
-In-Reply-To: <258210@nixpkgs.nixlore.dev>
-References: <258210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nwchem: remove test jobs from output
+Date: Sat, 30 Sep 2023 14:44:58 +0000
+Message-ID: <258211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258210/commits/98e6102edb081400478d24ef7d0f35abfba92b5a
-X-GitHub-Login: offsetcyan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258211
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gu/guile-goblins/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
+The tests are not needed to run the program.
+Removing the tests saves about 220 MB.
 
-diff --git a/pkgs/by-name/gu/guile-goblins/package.nix b/pkgs/by-name/gu/guile-goblins/package.nix
-index 6f05dfa5c1ad..5b1b5a797927 100644
---- a/pkgs/by-name/gu/guile-goblins/package.nix
-+++ b/pkgs/by-name/gu/guile-goblins/package.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-     description = "Spritely Goblins for Guile";
-     homepage = "https://spritely.institute/goblins/";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ grxnola ];
-+    maintainers = with maintainers; [ offsetcyan ];
-     platforms = guile.meta.platforms;
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258211
+base-commit: 7ac382de2411ac1af20c98941c354bf0e6861492
