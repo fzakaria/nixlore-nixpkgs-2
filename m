@@ -1,29 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lambda-mike" <lambda-mike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.rapidfuzz: make numpy optional
-Date: Sat, 30 Sep 2023 15:11:51 +0000
-Message-ID: <258152.rc1341973032@nixpkgs.nixlore.dev>
-In-Reply-To: <258152@nixpkgs.nixlore.dev>
-References: <258152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixosTests hostname fix
+Date: Sat, 30 Sep 2023 15:13:24 +0000
+Message-ID: <258199.rc1341973192@nixpkgs.nixlore.dev>
+In-Reply-To: <258199.rc1341968843@nixpkgs.nixlore.dev>
+References: <258199@nixpkgs.nixlore.dev> <258199.rc1341968843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258152#discussion_r1341973032
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258199#discussion_r1341973192
+X-GitHub-Login: lambda-mike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/spotdl/default.nix b/pkgs/tools/audio/spotdl/default.nix
-> @@ -59,7 +59,9 @@ in python.pkgs.buildPythonApplication rec {
->      soundcloud-v2
->      bandcamp-api
->      setuptools # for pkg_resources
-> -  ] ++ python-slugify.optional-dependencies.unidecode;
-> +  ] ++ python-slugify.optional-dependencies.unidecode
-> +    ++ rapidfuzz.optional-dependencies.full;
-> +    # https://github.com/NixOS/nixpkgs/pull/137296#pullrequestreview-751646500
+> diff --git a/nixos/tests/hostname.nix b/nixos/tests/hostname.nix
+> @@ -39,9 +38,13 @@ let
+> [...]
+>  
+> +        # This is returned by net tools (hostname, domainname) when domain is missing
+> +        emptyDomainNamePlaceholder="(none)"
+> +
+>          # The FQDN, domain name, and hostname detection should work as expected:
+> -        assert "${fqdn}" == machine.succeed("hostname --fqdn").strip()
+> -        assert "${optionalString (domain != null) domain}" == machine.succeed("dnsdomainname").strip()
+> +        assert "${hostName}" == machine.succeed("hostname").strip()
 
-```suggestion
-```
-the linked comment contains no reason or explanation, just an observation. We should find something that is more useful and probably just write it verbatim in the code.
-
-spotdl does not require the full feature of rapidfuzz and also does not mention numpy in any way. I am confused why it is required at all.
+When you enter a fresh NixOS VM and run these commands, this is what I get:
+![2023-09-30-170941_298x199_scrot](https://github.com/NixOS/nixpkgs/assets/61136584/03b836ff-6117-44ce-93ce-009d5711346a)
+Which is a different behaviour to what used to be in the tests assertions.
