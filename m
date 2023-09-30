@@ -1,45 +1,42 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] gtree: 1.9.11 -> 1.9.12
-Date: Sat, 30 Sep 2023 14:19:47 +0000
-Message-ID: <258204.patch.da2284901849@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] poethepoet: 0.24.0 -> 0.24.1
+Date: Sat, 30 Sep 2023 14:19:48 +0000
+Message-ID: <258204.patch.56125605d61e@nixpkgs.nixlore.dev>
 In-Reply-To: <258204@nixpkgs.nixlore.dev>
 References: <258204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258204/commits/da22849018497ff749a5e2497d75e0319954fb13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258204/commits/56125605d61e60ed0a8691e67f461828b98ada08
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ddddddO/gtree/compare/v1.9.11...v1.9.12
+Diff: https://github.com/nat-n/poethepoet/compare/v0.24.0...v0.24.1
 
-Changelog: https://github.com/ddddddO/gtree/releases/tag/v1.9.12
+Changelog: https://github.com/nat-n/poethepoet/releases/tag/v0.24.1
 ---
- pkgs/tools/text/gtree/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/po/poethepoet/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/gtree/default.nix b/pkgs/tools/text/gtree/default.nix
-index 951bbf4258cc..022ed0b0f0b6 100644
---- a/pkgs/tools/text/gtree/default.nix
-+++ b/pkgs/tools/text/gtree/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/by-name/po/poethepoet/package.nix b/pkgs/by-name/po/poethepoet/package.nix
+index 7505fb4531d5..be4dc7159a3e 100644
+--- a/pkgs/by-name/po/poethepoet/package.nix
++++ b/pkgs/by-name/po/poethepoet/package.nix
+@@ -5,14 +5,14 @@
  
- buildGoModule rec {
-   pname = "gtree";
--  version = "1.9.11";
-+  version = "1.9.12";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "poethepoet";
+-  version = "0.24.0";
++  version = "0.24.1";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "ddddddO";
-     repo = "gtree";
+     owner = "nat-n";
+     repo = "poethepoet";
      rev = "v${version}";
--    hash = "sha256-mB/Wftq6YB1aZFJaulNfSXEPYjiznA5rc9hsoCehc5A=";
-+    hash = "sha256-N4gw2SaNAcQULNxE+v4I+UhfziLH7zLs0cIP5mHGUx0=";
+-    hash = "sha256-fW457R8DvkHdgNcPatEf1nJNjMYTmliiRHrYyAAoZuo=";
++    hash = "sha256-cIIMwQF0jqGQhNyX2qDBeKZlUNvdC6sBTv5LCxk8MMQ=";
    };
  
--  vendorHash = "sha256-Td2DOMXA/E2ynsAKv+CLuS53pI9Bd4GkWcWBMqHrQ5o=";
-+  vendorHash = "sha256-3VNcis7G0k/WTt8APvFaVBoYTo+RhjpnT1cGWhQhXK0=";
- 
-   subPackages = [
-     "cmd/gtree"
+   nativeBuildInputs = [
