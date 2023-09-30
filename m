@@ -1,16 +1,15 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.walrus: init at 0.9.3
-Date: Sat, 30 Sep 2023 16:01:09 +0000
-Message-ID: <257655.c1741799917@nixpkgs.nixlore.dev>
-In-Reply-To: <257655@nixpkgs.nixlore.dev>
-References: <257655@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_libreoffice-fresh_7.5.4.1_=E2=86=92_7.6.2?=
+Date: Sat, 30 Sep 2023 16:08:04 +0000
+Message-ID: <257657.c1741802053@nixpkgs.nixlore.dev>
+In-Reply-To: <257657@nixpkgs.nixlore.dev>
+References: <257657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257655#issuecomment-1741799917
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257657#issuecomment-1741802053
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-@GrahamcOfBorg build python310Packages.walrus python311Packages.walrus
+Well that would be because I didn't know what I was doing. Thanks for the advice. I've tried to build it. Will comment on the issue.
