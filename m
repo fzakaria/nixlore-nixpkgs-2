@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Revert "Merge pull request #253760 from chivay/bootstrap-scrt""
-Date: Sat, 30 Sep 2023 19:17:47 +0000
-Message-ID: <256439.merged.1696101467@nixpkgs.nixlore.dev>
-In-Reply-To: <256439@nixpkgs.nixlore.dev>
-References: <256439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unpoller: 2.8.3 -> 2.9.2
+Date: Sat, 30 Sep 2023 22:31:20 +0000
+Message-ID: <256248.c1741873164@nixpkgs.nixlore.dev>
+In-Reply-To: <256248@nixpkgs.nixlore.dev>
+References: <256248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256439
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256248#issuecomment-1741873164
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0efa70d8114756ca5aeb875b7f3cf6d61543d62.
+@ofborg build unpoller unpoller.passthru.tests
