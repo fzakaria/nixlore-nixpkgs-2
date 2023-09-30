@@ -1,32 +1,66 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "arcayr" <arcayr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] roam-research: add aarch64-darwin and x86_64-darwin support
-Date: Sat, 30 Sep 2023 23:29:52 +0000
-Message-ID: <258236.rc1342019579@nixpkgs.nixlore.dev>
-In-Reply-To: <258236.patch.2d97d78d9d55@nixpkgs.nixlore.dev>
-References: <258236@nixpkgs.nixlore.dev> <258236.patch.2d97d78d9d55@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/virtualisation: add hostname option to oci-containers.
+Date: Sat, 30 Sep 2023 23:34:41 +0000
+Message-ID: <258299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258236#discussion_r1342019579
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258299
+X-GitHub-Login: arcayr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/roam-research/common.nix b/pkgs/applications/office/roam-research/common.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  version = "0.0.18";
-> +in
-> +{
-> +  inherit pname version;
-> +  sources = {
-> +    x86_64-darwin = fetchurl {
-> +      sha256 = "sha256-jyFNH3qrgrsftExL/b2t8bY3W3fYVz+Gp11AuaIMxbg=";
-> +      url = "https://roam-electron-deploy.s3.us-east-2.amazonaws.com/Roam+Research-${version}.dmg";
+## Description of changes
 
-```suggestion
-      url = "https://roam-electron-deploy.s3.us-east-2.amazonaws.com/Roam+Research-${version}.dmg";
-      hash = "sha256-jyFNH3qrgrsftExL/b2t8bY3W3fYVz+Gp11AuaIMxbg=";
+Adds the `hostname` option to the `virtualisation.oci-containers.<name>` set. This maps to the `--hostname` argument for podman and docker. While they can be set using `extraOptions` it's nicer to not. Being able to set the hostname also allows for dynamic container lookup using `dnsmasq` or `systemd-resolved` with the podman dns resolver.
+
+##### Reviewed points
+
+- [x] changes are backward compatible
+  - `hostname` is optional.
+- [ ] removed options are declared with `mkRemovedOptionModule`
+- [ ] changes that are not backward compatible are documented in release notes
+- [X] module tests succeed on ARCHITECTURE
+- [X] options types are appropriate
+- [X] options description is set
+- [X] options example is provided
+- [X] documentation affected by the changes is updated
+  - option documentation added.
+
+##### Possible improvements
+
+##### Comments
+
+Testing with the following set:
+```nix
+virtualisation.oci-containers.containers = {
+    "hello-world" = {
+      image = "docker.io/library/hello-world:latest";
+      autoStart = true;
+      hostname = "not-hello-world.podman";
+    };
+  };
+```
+```bash
+$ sudo podman inspect hello-world | jq .[].Config.Hostname
+"not-hello-world.podman"
+```
+```bash
+$ cat /nix/store/qz4z7mnadd69p7qhi637sgng6mf75gzg-unit-script-podman-hello-world-start/bin/podman-hello-world-start
+set -e
+exec podman run \
+  --rm \
+  --name='hello-world' \
+  --log-driver=journald \
+  --hostname='not-hello-world.podman' \
+  --cidfile=/run/podman-'hello-world'.ctr-id \
+  --cgroups=no-conmon \
+  --sdnotify=conmon \
+  -d \
+  --replace \
+  docker.io/library/hello-world:latest
 ```
 
-Also `sha256 -> hash` for the others.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258299
+base-commit: a2e2e61bb1c681bb04cc2c934102107ea7930047
