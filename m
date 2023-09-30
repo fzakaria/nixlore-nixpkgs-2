@@ -1,38 +1,45 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cassandra: use cassandra_4
-Date: Sat, 30 Sep 2023 14:28:51 +0000
-Message-ID: <258207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cassandra: use cassandra_4
+Date: Sat, 30 Sep 2023 14:28:52 +0000
+Message-ID: <258207.patch.0b757d681f4b@nixpkgs.nixlore.dev>
+In-Reply-To: <258207@nixpkgs.nixlore.dev>
+References: <258207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258207/commits/0b757d681f4b9fa91187ebb03e353cc20d74e9d6
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258207
-base-commit: 04ba740f89b23001077df136c216a885371533ad
+ nixos/doc/manual/release-notes/rl-2311.section.md | 2 ++
+ pkgs/top-level/all-packages.nix                   | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index dc8f989c686f..6aa7fd18d06a 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -38,6 +38,8 @@
+   true`. This is generally safe behavior, but for anyone needing to opt out from
+   the check `users.users.${USERNAME}.ignoreShellProgramCheck = true` will do the job.
+ 
++- Cassandra now defaults to 4.x, updated from 3.11.x.
++
+ ## New Services {#sec-release-23.11-new-services}
+ 
+ - [MCHPRS](https://github.com/MCHPR/MCHPRS), a multithreaded Minecraft server built for redstone. Available as [services.mchprs](#opt-services.mchprs.enable).
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a79e27a20611..40d0c872709a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26225,7 +26225,7 @@ with pkgs;
+     jre = pkgs.jdk11_headless;
+     python = python3;
+   };
+-  cassandra = cassandra_3_11;
++  cassandra = cassandra_4;
+ 
+   cassandra-cpp-driver = callPackage ../development/libraries/cassandra-cpp-driver/default.nix { };
+ 
