@@ -1,15 +1,15 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.composer: fix vendor hash
-Date: Sat, 30 Sep 2023 21:49:35 +0000
-Message-ID: <258252.closed.1696110575@nixpkgs.nixlore.dev>
-In-Reply-To: <258252@nixpkgs.nixlore.dev>
-References: <258252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add network library with IPv4 conversion functions.
+Date: Sat, 30 Sep 2023 21:53:26 +0000
+Message-ID: <258250.c1741867355@nixpkgs.nixlore.dev>
+In-Reply-To: <258250@nixpkgs.nixlore.dev>
+References: <258250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258252
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258250#issuecomment-1741867355
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+what about ipv6?
