@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Peertube should not serve remote avatars as lazy-static
-Date: Fri, 29 Sep 2023 17:29:40 +0000
-Message-ID: <245567.c1741256938@nixpkgs.nixlore.dev>
-In-Reply-To: <245567@nixpkgs.nixlore.dev>
-References: <245567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qmenumodel: init at 0.9.2
+Date: Sat, 30 Sep 2023 07:19:21 +0000
+Message-ID: <245911.c1741702379@nixpkgs.nixlore.dev>
+In-Reply-To: <245911@nixpkgs.nixlore.dev>
+References: <245911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245567#issuecomment-1741256938
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245911#issuecomment-1741702379
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gianmarcogg03 https://github.com/NixOS/nixpkgs/pull/258068
+Bumped to 0.9.2, resolved merge conflict.
