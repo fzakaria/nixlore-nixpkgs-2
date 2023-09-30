@@ -1,40 +1,16 @@
-From: "seth" <getchoo@tuta.io>
+From: "lambda-mike" <lambda-mike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prismlauncher: use addOpenGLRunpath.driverLink in wrapper
-Date: Sat, 30 Sep 2023 14:07:44 +0000
-Message-ID: <258200.patch.8ee08e5606ce@nixpkgs.nixlore.dev>
-In-Reply-To: <258200@nixpkgs.nixlore.dev>
-References: <258200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixosTests hostname fix
+Date: Sat, 30 Sep 2023 14:08:16 +0000
+Message-ID: <258199.c1741774471@nixpkgs.nixlore.dev>
+In-Reply-To: <258199@nixpkgs.nixlore.dev>
+References: <258199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258200/commits/8ee08e5606ced48ede86631002659191dad6b909
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258199#issuecomment-1741774471
+X-GitHub-Login: lambda-mike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cd1310ab07e9dad118bb2a77661f503cae55a99e)
----
- pkgs/games/prismlauncher/wrapper.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/games/prismlauncher/wrapper.nix b/pkgs/games/prismlauncher/wrapper.nix
-index c95a5c00bcf0..4b0aa418fb6a 100644
---- a/pkgs/games/prismlauncher/wrapper.nix
-+++ b/pkgs/games/prismlauncher/wrapper.nix
-@@ -3,6 +3,7 @@
- , symlinkJoin
- , prismlauncher-unwrapped
- , wrapQtAppsHook
-+, addOpenGLRunpath
- , qtbase  # needed for wrapQtAppsHook
- , qtsvg
- , qtwayland
-@@ -85,7 +86,7 @@ symlinkJoin {
-     in
-     [ "--prefix PRISMLAUNCHER_JAVA_PATHS : ${lib.makeSearchPath "bin/java" jdks}" ]
-     ++ lib.optionals stdenv.isLinux [
--      "--set LD_LIBRARY_PATH /run/opengl-driver/lib:${lib.makeLibraryPath runtimeLibs}"
-+      "--set LD_LIBRARY_PATH ${addOpenGLRunpath.driverLink}/lib:${lib.makeLibraryPath runtimeLibs}"
-       # xorg.xrandr needed for LWJGL [2.9.2, 3) https://github.com/LWJGL/lwjgl/issues/128
-       "--prefix PATH : ${lib.makeBinPath runtimePrograms}"
-     ];
+![2023-09-28-142439_1920x119_scrot](https://github.com/NixOS/nixpkgs/assets/61136584/040a3389-859b-4fc2-a5a7-f563c0a6bab6)
+Both tests are passing now, explicitDomain test was failing for the latest commit 34f0eec2b19b I checked on the master branch of nixpkgs (at that time).
