@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] usbrelay: 1.2 -> 1.2.1
-Date: Sat, 30 Sep 2023 21:45:34 +0000
-Message-ID: <258282.patch.cf9ee8abc588@nixpkgs.nixlore.dev>
-In-Reply-To: <258282@nixpkgs.nixlore.dev>
-References: <258282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.hyperscan: init at 0.6.0
+Date: Sat, 30 Sep 2023 21:46:10 +0000
+Message-ID: <258283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258282/commits/cf9ee8abc5886208d8a1285d7bc3c1605f2a394b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258283
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/usbrelay/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/usbrelay/default.nix b/pkgs/os-specific/linux/usbrelay/default.nix
-index 385f4da1142d..670de2028c4f 100644
---- a/pkgs/os-specific/linux/usbrelay/default.nix
-+++ b/pkgs/os-specific/linux/usbrelay/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, lib, fetchFromGitHub, hidapi, installShellFiles }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "usbrelay";
--  version = "1.2";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "darrylb123";
-     repo = "usbrelay";
-     rev = finalAttrs.version;
--    sha256 = "sha256-oJyHzbXOBKxLmPFZMS2jLF80frkiKjPJ89UwkenjIzs=";
-+    sha256 = "sha256-9jEiMmBEpqY4+nKh3H8N/JrLohp/7oPK3rPmRjp2gvc=";
-   };
- 
-   nativeBuildInputs = [
+- added package with Python bindings of `hyperscan`
+- `hyperscan`: build  on `x86_64-darwin`
+- `hyperscan`: build `chimera`
+- `secretscanner `: restricted platforms to `x86_64-linux`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258283
+base-commit: 99621efaebd8afe5c3df6be81fabc57bcd5439e8
