@@ -1,31 +1,17 @@
-From: "Rob" <86313040+robert-manchester@users.noreply.github.com>
+From: "Detegr" <Detegr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] remove tabs
-Date: Sat, 30 Sep 2023 14:14:00 +0000
-Message-ID: <258203.patch.a9d95ded63e4@nixpkgs.nixlore.dev>
-In-Reply-To: <258203@nixpkgs.nixlore.dev>
-References: <258203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] azure-functions-core-tools: build from source + update to 4.0.5413
+Date: Sat, 30 Sep 2023 14:16:02 +0000
+Message-ID: <258202.c1741775972@nixpkgs.nixlore.dev>
+In-Reply-To: <258202@nixpkgs.nixlore.dev>
+References: <258202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258203/commits/a9d95ded63e499febe6d12c43e225407755f2cb4
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258202#issuecomment-1741775972
+X-GitHub-Login: Detegr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/duckdb/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@mdarocha does this look reasonable? I think it does require some work though. The binary makes calls to external utilities that are not in the path of `func` at the moment. One of which is `gozip` that is a go module embedded in the repository. Also I wasn't sure how the previous dependencies were deduced. They were only used in `LD_LIBRARY_PATH` as far as I could tell, but checking with `ldd` there aren't any unresolved dependencies even without the dependencies.
 
-diff --git a/pkgs/development/libraries/duckdb/default.nix b/pkgs/development/libraries/duckdb/default.nix
-index b047b8ebffd0..ea152c0cc099 100644
---- a/pkgs/development/libraries/duckdb/default.nix
-+++ b/pkgs/development/libraries/duckdb/default.nix
-@@ -68,7 +68,7 @@ stdenv.mkDerivation rec {
-         "test/sql/storage/compression/patas/patas_read.test"
-         "test/sql/json/read_json_objects.test"
-         "test/sql/json/read_json.test"
--	"test/sql/json/table/read_json_objects.test"
-+        "test/sql/json/table/read_json_objects.test"
-         "test/sql/json/table/read_json.test"
-         "test/sql/copy/parquet/parquet_5968.test"
-         "test/fuzzer/pedro/buffer_manager_out_of_memory.test"
+I'm planning on still working on this when I have the time, but as you told in the previous PR you could help with this I wanted to present the current state of things.
