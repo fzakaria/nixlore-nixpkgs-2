@@ -1,58 +1,15 @@
-From: "Evils" <evils.devils@protonmail.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kicad: 7.0.7 -> 7.0.8
-Date: Sat, 30 Sep 2023 14:18:50 +0000
-Message-ID: <258205.patch.6d6e7afdc8c8@nixpkgs.nixlore.dev>
-In-Reply-To: <258205@nixpkgs.nixlore.dev>
-References: <258205@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] Merge pull request #259104 from NickCao/wayvnc
+Date: Sat, 30 Sep 2023 14:18:51 +0000
+Message-ID: <258204.patch.fb59e924301d@nixpkgs.nixlore.dev>
+In-Reply-To: <258204@nixpkgs.nixlore.dev>
+References: <258204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258205/commits/6d6e7afdc8c80e44b5dbfd50757439d9e3d91da2
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258204/commits/fb59e924301db3c6b9aa04969927fc3f1a53727d
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/electronics/kicad/versions.nix    | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/applications/science/electronics/kicad/versions.nix b/pkgs/applications/science/electronics/kicad/versions.nix
-index 9c98d7302f2b..088bb487b9e4 100644
---- a/pkgs/applications/science/electronics/kicad/versions.nix
-+++ b/pkgs/applications/science/electronics/kicad/versions.nix
-@@ -3,23 +3,23 @@
- {
-   "kicad" = {
-     kicadVersion = {
--      version =			"7.0.7";
-+      version =			"7.0.8";
-       src = {
--        rev =			"dc7665e950aa0d42de36e928af48be3b060ba5d1";
--        sha256 =		"1xbzf29rhqh6kl0vggdn2dblgp927096fc1lr3y4yw63b8n0qq50";
-+        rev =			"589f970445f049f6475b3ebf8a21ce84a1de1415";
-+        sha256 =		"1gaj833hm3avyb7gyjnl4jk9cckcmj8084y6q45ysjvh283rxsy4";
-       };
-     };
-     libVersion = {
--      version =			"7.0.7";
-+      version =			"7.0.8";
-       libSources = {
--        symbols.rev =		"c7df225d1c79b3ea842c77d928ce1f9bc1a63c5b";
--        symbols.sha256 =	"1wr754m4ykidds3i14gqhvyrj3mbkchp2hkfnr0rjsdaqf4zmqdf";
--        templates.rev =		"1561dd81d116a661a17147c3b941a3e96335eecc";
--        templates.sha256 =	"1qi20mrsfn4fxmr1fyphmil2i9p2nzmwk5rlfchc5aq2194nj3lq";
--        footprints.rev =	"ecb85886616b7a6bb957699037f6fb680ce01d30";
--        footprints.sha256 =	"0xnnivlqgcyaz9qay73p43jnvmvshp2b3fbh3569j7rmgi5pn8x0";
--        packages3d.rev =	"4fb0672db1d405b661d0cde8edb5d54ac0a95fc7";
--        packages3d.sha256 =	"141r5wd8s1bgyf77kvb9q14cpsiwwv4zmfzwbgcd42rflsk2lcbc";
-+        symbols.rev =		"df7fc7805470766c0663fc074e8e75345aad33f8";
-+        symbols.sha256 =	"176zb7df25vz3wbhs94plmpabcgzxsnzbqmpdyssqr7m2wb2424a";
-+        templates.rev =		"5397f6f1b9669d236fbbe33beeb3ae66f351c004";
-+        templates.sha256 =	"11582ldnv7hkljmhaym83962kixq1hjbfmdrn5laq7l4jk3l19vh";
-+        footprints.rev =	"ff0eb7942c7a5b43d4dda878cf8f55860566b3dc";
-+        footprints.sha256 =	"1560m5mwwq0jrjhr8zdh2xrm1w7pgr250p81xzhdc4wj7zsb0rrp";
-+        packages3d.rev =	"f4b5e8043bf07e1c042d8c408c1f6faac737c839";
-+        packages3d.sha256 =	"1ypy2nzs1x8i98jr5kmlxfd6y592qs22aq73yl8nq0s6640fc4kk";
-       };
-     };
-   };
+[nixlore: commit fb59e924301db3c6b9aa04969927fc3f1a53727d is a merge and has no patch of its own.]
