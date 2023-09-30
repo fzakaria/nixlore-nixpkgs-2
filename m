@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 117.0.2045.40 -> 117.0.2045.47
-Date: Sat, 30 Sep 2023 13:58:29 +0000
-Message-ID: <258155.c1741772565@nixpkgs.nixlore.dev>
-In-Reply-To: <258155@nixpkgs.nixlore.dev>
-References: <258155@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zulip:_5.10.2_=E2=86=92_5.10.3?=
+Date: Sat, 30 Sep 2023 13:58:31 +0000
+Message-ID: <258159.merged.1696082311@nixpkgs.nixlore.dev>
+In-Reply-To: <258159@nixpkgs.nixlore.dev>
+References: <258159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258155#issuecomment-1741772565
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258159
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #258197
+Merged into master as 544beb17d96089ae3b364611eaaee340821f2648.
