@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] wyoming (1.1.0 -> 1.2.0), wyoming-piper (1.2.0 -> 1.3.2), webrtc-noise-gain (init), wyoming-openwakeword (init)
-Date: Sat, 30 Sep 2023 14:00:34 +0000
-Message-ID: <257555.merged.1696082434@nixpkgs.nixlore.dev>
-In-Reply-To: <257555@nixpkgs.nixlore.dev>
-References: <257555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] mattermost-desktop: 5.3.1 -> 5.5.0
+Date: Sat, 30 Sep 2023 15:25:09 +0000
+Message-ID: <257243.c1741789441@nixpkgs.nixlore.dev>
+In-Reply-To: <257243@nixpkgs.nixlore.dev>
+References: <257243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257555
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257243#issuecomment-1741789441
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f33abce1654143d1cebf28322b59252c894c123b.
+No word from the maintainer about this. I can't test it either. Since the alternative is marking it as insecure via knownVulnerabilities, I'll take the bet and merge this backport instead.
