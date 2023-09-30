@@ -1,145 +1,41 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] eksctl: migrate to by-name
-Date: Sat, 30 Sep 2023 05:04:10 +0000
-Message-ID: <258145.patch.6ec5565e0ab7@nixpkgs.nixlore.dev>
-In-Reply-To: <258145@nixpkgs.nixlore.dev>
-References: <258145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] electron-bin 22/24/25/26 version bumps for CVE-2023-5217
+Date: Sat, 30 Sep 2023 05:08:40 +0000
+Message-ID: <258146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258145/commits/6ec5565e0ab76900439e37b932240390b3172ccf
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258146
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ek/eksctl/package.nix  | 49 +++++++++++++++++++++++++++++
- pkgs/tools/admin/eksctl/default.nix | 49 -----------------------------
- pkgs/top-level/all-packages.nix     |  2 --
- 3 files changed, 49 insertions(+), 51 deletions(-)
- create mode 100644 pkgs/by-name/ek/eksctl/package.nix
- delete mode 100644 pkgs/tools/admin/eksctl/default.nix
+## Description of changes
+Upstream released new versions on the 22.x 24.x 25.x 26.x branches for CVE-2023-5217
 
-diff --git a/pkgs/by-name/ek/eksctl/package.nix b/pkgs/by-name/ek/eksctl/package.nix
-new file mode 100644
-index 000000000000..8b26b891829f
---- /dev/null
-+++ b/pkgs/by-name/ek/eksctl/package.nix
-@@ -0,0 +1,49 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, installShellFiles
-+}:
-+
-+buildGoModule rec {
-+  pname = "eksctl";
-+  version = "0.160.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "weaveworks";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-fhsv4iiUO69TenK4MIGfQcVCBeYkKBcAEVZJPoNAixk=";
-+  };
-+
-+  vendorHash = "sha256-LiRzPJ7DBV0gsE9pJQ18l2grgk2WLkD8i83Fvr9asMM=";
-+
-+  doCheck = false;
-+
-+  subPackages = [ "cmd/eksctl" ];
-+
-+  tags = [ "netgo" "release" ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/weaveworks/eksctl/pkg/version.gitCommit=${src.rev}"
-+    "-X github.com/weaveworks/eksctl/pkg/version.buildDate=19700101-00:00:00"
-+  ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installShellCompletion --cmd eksctl \
-+      --bash <($out/bin/eksctl completion bash) \
-+      --fish <($out/bin/eksctl completion fish) \
-+      --zsh  <($out/bin/eksctl completion zsh)
-+  '';
-+
-+  meta = with lib; {
-+    description = "A CLI for Amazon EKS";
-+    homepage = "https://github.com/weaveworks/eksctl";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ xrelkd Chili-Man ];
-+    mainProgram = "eksctl";
-+  };
-+}
-diff --git a/pkgs/tools/admin/eksctl/default.nix b/pkgs/tools/admin/eksctl/default.nix
-deleted file mode 100644
-index 8b26b891829f..000000000000
---- a/pkgs/tools/admin/eksctl/default.nix
-+++ /dev/null
-@@ -1,49 +0,0 @@
--{ lib
--, buildGoModule
--, fetchFromGitHub
--, installShellFiles
--}:
--
--buildGoModule rec {
--  pname = "eksctl";
--  version = "0.160.0";
--
--  src = fetchFromGitHub {
--    owner = "weaveworks";
--    repo = pname;
--    rev = version;
--    hash = "sha256-fhsv4iiUO69TenK4MIGfQcVCBeYkKBcAEVZJPoNAixk=";
--  };
--
--  vendorHash = "sha256-LiRzPJ7DBV0gsE9pJQ18l2grgk2WLkD8i83Fvr9asMM=";
--
--  doCheck = false;
--
--  subPackages = [ "cmd/eksctl" ];
--
--  tags = [ "netgo" "release" ];
--
--  ldflags = [
--    "-s"
--    "-w"
--    "-X github.com/weaveworks/eksctl/pkg/version.gitCommit=${src.rev}"
--    "-X github.com/weaveworks/eksctl/pkg/version.buildDate=19700101-00:00:00"
--  ];
--
--  nativeBuildInputs = [ installShellFiles ];
--
--  postInstall = ''
--    installShellCompletion --cmd eksctl \
--      --bash <($out/bin/eksctl completion bash) \
--      --fish <($out/bin/eksctl completion fish) \
--      --zsh  <($out/bin/eksctl completion zsh)
--  '';
--
--  meta = with lib; {
--    description = "A CLI for Amazon EKS";
--    homepage = "https://github.com/weaveworks/eksctl";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ xrelkd Chili-Man ];
--    mainProgram = "eksctl";
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index aa17ee1d6921..85ba9911387e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5210,8 +5210,6 @@ with pkgs;
- 
-   ekam = callPackage ../development/tools/build-managers/ekam { };
- 
--  eksctl = callPackage ../tools/admin/eksctl { };
--
-   electronplayer = callPackage ../applications/video/electronplayer/electronplayer.nix { };
- 
-   electron-mail = callPackage ../applications/networking/mailreaders/electron-mail { };
+Ref #258048
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258146
+base-commit: e639783dd252d4f56aa83324ea67e3c43516725a
