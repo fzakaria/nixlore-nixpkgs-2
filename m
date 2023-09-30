@@ -1,43 +1,37 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_zulip:_5.10.2_=E2=86=92_5.10.3?=
-Date: Sat, 30 Sep 2023 08:06:08 +0000
-Message-ID: <258159@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_zulip:_5.10.2_=E2=86=92_5.10.3?=
+Date: Sat, 30 Sep 2023 08:06:09 +0000
+Message-ID: <258159.patch.14c4c81fa65e@nixpkgs.nixlore.dev>
+In-Reply-To: <258159@nixpkgs.nixlore.dev>
+References: <258159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258159/commits/14c4c81fa65ea39f51d6824e960a40915c2c320e
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upgrade the Zulip desktop app from 5.10.2 to 5.10.3.
-
-https://github.com/zulip/zulip-desktop/releases/v5.10.3
-https://github.com/zulip/zulip-desktop/compare/v5.10.2...v5.10.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258159
-base-commit: bf25d8782bc6b488e06636d22dcf2dda6b1d5e3e
+ .../networking/instant-messengers/zulip/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/zulip/default.nix b/pkgs/applications/networking/instant-messengers/zulip/default.nix
+index 12ae864b8042..e519b817e142 100644
+--- a/pkgs/applications/networking/instant-messengers/zulip/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zulip/default.nix
+@@ -5,11 +5,11 @@
+ 
+ let
+   pname = "zulip";
+-  version = "5.10.2";
++  version = "5.10.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/zulip/zulip-desktop/releases/download/v${version}/Zulip-${version}-x86_64.AppImage";
+-    hash = "sha256-lz9PiikIEgGWW1N5KeNJmtIRB+0zFjWsR92PY1r0+NU=";
++    hash = "sha256-AnaW/zH2Vng8lpzv6LHlzCUnNWJoLpsSpmD0iZfteFg=";
+     name="${pname}-${version}.AppImage";
+   };
+ 
