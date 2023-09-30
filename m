@@ -1,25 +1,15 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.hyperscan: init at 0.6.0
-Date: Sat, 30 Sep 2023 21:59:35 +0000
-Message-ID: <258283.c1741868419@nixpkgs.nixlore.dev>
-In-Reply-To: <258283@nixpkgs.nixlore.dev>
-References: <258283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biscuit-cli: 0.4.0 -> 0.4.1
+Date: Sat, 30 Sep 2023 22:00:01 +0000
+Message-ID: <258185.merged.1696111201@nixpkgs.nixlore.dev>
+In-Reply-To: <258185@nixpkgs.nixlore.dev>
+References: <258185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258283#issuecomment-1741868419
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258185
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 258283` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- hyperscan
-- noseyparker
-- python310Packages.hyperscan
-- python311Packages.hyperscan
-- rspamd
-- secretscanner
-- suricata
+Merged into master as abf56a5bd44c73895e369845f7a069ffabe287cb.
