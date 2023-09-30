@@ -1,40 +1,55 @@
-From: "lambda-mike" <lambda-mike@users.noreply.github.com>
+From: =?utf-8?q?Micha=C5=82_Grygierzec?= <michal.grygierzec@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] nixosTests hostname fix
-Date: Sat, 30 Sep 2023 14:07:33 +0000
-Message-ID: <258199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] Fix hostname test
+Date: Sat, 30 Sep 2023 14:07:34 +0000
+Message-ID: <258199.patch.ba820f8e6379@nixpkgs.nixlore.dev>
+In-Reply-To: <258199@nixpkgs.nixlore.dev>
+References: <258199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258199/commits/ba820f8e63798e85d3d3bb903af22d2f77aae6ff
 X-GitHub-Login: lambda-mike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Change hostname.nix assertions to match a new behaviour of networking tools (hostname and domainname).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258199
-base-commit: 49913daf8b67ababcceaa4ccd12ee29427984d6c
+ nixos/tests/hostname.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/tests/hostname.nix b/nixos/tests/hostname.nix
+index 6122e2ffeb83..d401072d54d9 100644
+--- a/nixos/tests/hostname.nix
++++ b/nixos/tests/hostname.nix
+@@ -40,8 +40,9 @@ let
+         assert "${getStr nodes.machine.networking.fqdn}" == "${getStr fqdnOrNull}"
+ 
+         # The FQDN, domain name, and hostname detection should work as expected:
+-        assert "${fqdn}" == machine.succeed("hostname --fqdn").strip()
+-        assert "${optionalString (domain != null) domain}" == machine.succeed("dnsdomainname").strip()
++        assert "${hostName}" == machine.succeed("hostname --fqdn").strip()
++        assert "${optionalString (domain != null) domain}" == machine.succeed("hostname -y").replace("(none)", "").strip()
++
+         assert (
+             "${hostName}"
+             == machine.succeed(
+@@ -53,17 +54,17 @@ let
+         assert (
+             "localhost" == machine.succeed("getent hosts 127.0.0.1 | awk '{print $2}'").strip()
+         )
++
+         assert "localhost" == machine.succeed("getent hosts ::1 | awk '{print $2}'").strip()
+ 
+         # 127.0.0.2 should resolve back to the FQDN and hostname:
+-        fqdn_and_host_name = "${optionalString (domain != null) "${hostName}.${domain} "}${hostName}"
++        fqdn_or_host = "${hostName}${optionalString (domain != null) ".${domain}"}"
+         assert (
+-            fqdn_and_host_name
++            fqdn_or_host
+             == machine.succeed("getent hosts 127.0.0.2 | awk '{print $2,$3}'").strip()
+         )
+       '';
+     };
+-
+ in
+ {
+   noExplicitDomain = makeHostNameTest "ahost" null null;
