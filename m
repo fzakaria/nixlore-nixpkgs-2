@@ -1,44 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jax: reenable pytest-xdist
-Date: Sat, 30 Sep 2023 14:18:20 +0000
-Message-ID: <258122.c1741776384@nixpkgs.nixlore.dev>
-In-Reply-To: <258122@nixpkgs.nixlore.dev>
-References: <258122@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] buildGoModule: deprecate vendorSha256 attribute
+Date: Sat, 30 Sep 2023 14:18:21 +0000
+Message-ID: <258204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258122#issuecomment-1741776384
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258204
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it is time to understand why it broke in the first place. It happend on both aarch64-linux and x86_64-linux in the same evaluation.
+## Description of changes
 
-https://hydra.nixos.org/build/236085123
-https://hydra.nixos.org/build/236077232
+No packages currently use `vendorSha256` in nixpkgs. It's better to deprecate it in case it is used again.
 
-The related commit range is displayed in https://hydra.nixos.org/api/scmdiff?rev1=4fc8d8b9ace09c69ba791cb0615d54b1f1bb6053&type=git&branch=&rev2=e35dcc04a3853da485a396bdd332217d0ac9054f&uri=https%3A%2F%2Fgithub.com%2FNixOS%2Fnixpkgs.git.
-```
-$ git log --grep=jax 4fc8d8b9ace09c69ba791cb0615d54b1f1bb6053..e35dcc04a3853da485a396bdd332217d0ac9054f
-commit 42efd8d7124b00e50aa7aafa6925118ce3afc74e
-Merge: 21c1f3920a6d bddafba6a54a
-Author: Samuel Ainsworth <skainsworth@gmail.com>
-Date:   Thu Sep 21 17:40:08 2023 -0400
+## Things done
 
-    Merge pull request #255992 from samuela/samuela/jax
-    
-    python3Packages.jax: remove pytest-xdist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-commit bddafba6a54a4ea07428a6ff0713898f81b25cca (origin/samuela/jax)
-Author: Samuel Ainsworth <skainsworth@gmail.com>
-Date:   Mon Sep 18 17:48:17 2023 -0700
-
-    python3Packages.jax: remove pytest-xdist
-    
-    This dependency has caused nothing but trouble for us since its introduction. It offers moderate test suite speedups, but at the cost of frequent OOM failures in CI, including Hydra and nixpkgs-upkeep. Furthermore, the test suite takes only 1.5 CPU-hrs, limiting xdist's utility.
-```
-My working theory is that without `pytest-xdist` things are conflicting within the same process, which leads to these crashes. The problem for us is, that upstream does not test without `pytest-xdist`, so we are on our own on this way.
-
-The build failing on hydra was also already mentioned in https://github.com/NixOS/nixpkgs/pull/255992#issuecomment-1737115595, where ofborg didn't build the package due to `python3Packages.jax` not triggering the build, see https://github.com/NixOS/ofborg/issues/577. Please always reference the primary version we're currently using, e.g. `python310Packages` now, `python311Packages` soon.
-
-Please accept the offer to migrate nixpkgs-upkeep to nix-community and let's revert bddafba6a54a4ea07428a6ff0713898f81b25cca.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258204
+base-commit: 7ac382de2411ac1af20c98941c354bf0e6861492
