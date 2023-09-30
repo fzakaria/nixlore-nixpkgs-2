@@ -1,15 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/test-driver: modernize project setup and switch to new, stricter linting/type checking settings
-Date: Sat, 30 Sep 2023 08:45:46 +0000
-Message-ID: <258165.merged.1696063546@nixpkgs.nixlore.dev>
-In-Reply-To: <258165@nixpkgs.nixlore.dev>
-References: <258165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.greynoise: init at 2.0.1
+Date: Sat, 30 Sep 2023 08:47:05 +0000
+Message-ID: <258166.c1741717392@nixpkgs.nixlore.dev>
+In-Reply-To: <258166@nixpkgs.nixlore.dev>
+References: <258166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258165
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258166#issuecomment-1741717392
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b22218f11c9b8c3cc4b3baa97969201238d6783.
+@GrahamcOfBorg build python310Packages.greynoise python311Packages.greynoise
