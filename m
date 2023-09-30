@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastcdr: init at 1.1.1
-Date: Sat, 30 Sep 2023 21:04:58 +0000
-Message-ID: <254630.c1741859184@nixpkgs.nixlore.dev>
-In-Reply-To: <254630@nixpkgs.nixlore.dev>
-References: <254630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/60] haskellPackages: update stackage and hackage
+Date: Sat, 30 Sep 2023 21:39:37 +0000
+Message-ID: <255037.c1741864990@nixpkgs.nixlore.dev>
+In-Reply-To: <255037@nixpkgs.nixlore.dev>
+References: <255037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254630#issuecomment-1741859184
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255037#issuecomment-1741864990
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1133
+@sternenseemann thanks! I've created a PR at https://github.com/NixOS/nixpkgs/pull/258280 that should add the missing patch. I couldn't fully test it yet as the build takes quite a while, but it seems to not fail right away so far 👍
