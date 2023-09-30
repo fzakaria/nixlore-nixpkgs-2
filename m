@@ -1,44 +1,39 @@
-From: "equirosa" <equirosa@users.noreply.github.com>
+From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signal-desktop: 6.31.0 -> 6.32.0, 6.32.0-beta.1 -> 6.33.0-beta.1
-Date: Sat, 30 Sep 2023 01:26:35 +0000
-Message-ID: <258129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop: 6.31.0 -> 6.32.0, 6.32.0-beta.1 -> 6.33.0-beta.1
+Date: Sat, 30 Sep 2023 01:26:36 +0000
+Message-ID: <258129.patch.2a2baae6c6de@nixpkgs.nixlore.dev>
+In-Reply-To: <258129@nixpkgs.nixlore.dev>
+References: <258129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258129/commits/2a2baae6c6de86ad7a4fadb0818bb57d726ee8ac
 X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates:
-- https://github.com/signalapp/Signal-Desktop/releases/tag/v6.32.0
-- https://github.com/signalapp/Signal-Desktop/releases/tag/v6.33.0-beta.1
-
-This update should address #258048
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258129
-base-commit: ed66c817ab4ec6f086d2ea7cb5770f380a84a5a3
+ .../instant-messengers/signal-desktop/default.nix         | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index d5b617d6f79e..7ae6a8a11abe 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -1,12 +1,12 @@
+ { callPackage }: builtins.mapAttrs (pname: attrs: callPackage ./generic.nix (attrs // { inherit pname; })) {
+   signal-desktop = {
+     dir = "Signal";
+-    version = "6.31.0";
+-    hash = "sha256-JYufuFbIYUR3F+MHGZjmDtwTHPDhWLTkjCDDz+8hDrQ=";
++    version = "6.32.0";
++    hash = "sha256-FZ2wG3nkgIndeoUfXag/9jftXGDSY/MNpT8mqSZpJzA=";
+   };
+   signal-desktop-beta = {
+     dir = "Signal Beta";
+-    version = "6.32.0-beta.1";
+-    hash = "sha256-7G4vjnEQnYOIVwXmBt1yZULvDaWXWTDgZCLWCZUq2Gs=";
++    version = "6.33.0-beta.1";
++    hash = "sha256-FLCZvRYUysiE8BLMJVnn0hOkA3km0z383AjN6JvOyWI=";
+   };
+ }
