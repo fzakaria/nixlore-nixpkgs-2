@@ -1,17 +1,17 @@
-From: "TLATER" <TLATER@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Minecraft client no longer works on NixOS
-Date: Wed, 20 Sep 2023 21:28:18 +0000
-Message-ID: <179323.c1728450984@nixpkgs.nixlore.dev>
-In-Reply-To: <179323@nixpkgs.nixlore.dev>
-References: <179323@nixpkgs.nixlore.dev>
+Subject: Re: dotnet package fetching experience
+Date: Sat, 30 Sep 2023 11:32:00 +0000
+Message-ID: <179136.c1741745702@nixpkgs.nixlore.dev>
+In-Reply-To: <179136@nixpkgs.nixlore.dev>
+References: <179136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179323#issuecomment-1728450984
-X-GitHub-Login: TLATER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179136#issuecomment-1741745702
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it should be marked as such, I'll send up a PR.
+I've made #258184, which fixes the problems you encountered with `fetch-deps` - you should be able to run `fetch-deps` when `nugetDeps` is set to `null`. I've also updated docs to hopefully make it more clear on how to generate the `deps.nix` file.
 
-Hm, scratch that, I'm not sure. The package still *partially* works, it's just broken for any Minecraft version younger than 1.19. Is this sufficiently broken to mark it broken?
+@YoshiRulz - good suggestion on the optimizations, they are unfortunately impossible now with changes to how the sdk-specific dependencies are structured.
