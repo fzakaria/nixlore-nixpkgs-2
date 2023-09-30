@@ -1,39 +1,35 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.05] gitlab: 16.3.4 -> 16.4.1
-Date: Sat, 30 Sep 2023 05:36:19 +0000
-Message-ID: <258148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ruby-modules/gem-config/re2: use our re2 instead of vendored
+Date: Sat, 30 Sep 2023 05:36:20 +0000
+Message-ID: <258148.patch.df8994e84427@nixpkgs.nixlore.dev>
+In-Reply-To: <258148@nixpkgs.nixlore.dev>
+References: <258148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258148/commits/df8994e8442752a0710be2f274236acab2068f86
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Manually cherry-picked from #256484
+required after 2.0.0
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 0d852914e7cc6bd16d3439ffade028eacd7d6e0a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258148
-base-commit: 32dcb45f66c0487e92db8303a798ebc548cadedc
+ pkgs/development/ruby-modules/gem-config/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index a9eb1f96ab84..39b825820b45 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -630,6 +630,9 @@ in
+ 
+   re2 = attrs: {
+     buildInputs = [ re2 ];
++    buildFlags = [
++      "--enable-system-libraries"
++    ];
+   };
+ 
+   rest-client = attrs: {
