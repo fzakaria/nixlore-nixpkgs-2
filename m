@@ -1,15 +1,17 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "johnpyp" <johnpyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-functions-core-tools: patch /bin/bash
-Date: Sat, 30 Sep 2023 07:16:58 +0000
-Message-ID: <258081.c1741701952@nixpkgs.nixlore.dev>
-In-Reply-To: <258081@nixpkgs.nixlore.dev>
-References: <258081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riffdiff: 2.25.2 -> 2.27.0
+Date: Sat, 30 Sep 2023 07:25:44 +0000
+Message-ID: <258117.r1651652541@nixpkgs.nixlore.dev>
+In-Reply-To: <258117@nixpkgs.nixlore.dev>
+References: <258117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258081#issuecomment-1741701952
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258117#pullrequestreview-1651652541
+X-GitHub-Login: johnpyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd prefer not to merge it like that. Try doing the source build, if you encounter problems I can try helping
+Approved.
+
+Reviewed-by: johnpyp <johnpyp@users.noreply.github.com>
