@@ -1,17 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.readmdict: init at 0.1.1
-Date: Sat, 30 Sep 2023 17:18:24 +0000
-Message-ID: <257437.r1651727172@nixpkgs.nixlore.dev>
-In-Reply-To: <257437@nixpkgs.nixlore.dev>
-References: <257437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: improve build phases output
+Date: Sat, 30 Sep 2023 18:54:07 +0000
+Message-ID: <257229.rc1341998011@nixpkgs.nixlore.dev>
+In-Reply-To: <257229.rc1336464578@nixpkgs.nixlore.dev>
+References: <257229@nixpkgs.nixlore.dev> <257229.rc1336464578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257437#pullrequestreview-1651727172
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257229#discussion_r1341998011
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1558,6 +1547,7 @@ genericBuild() {
+>              configurePhase ${preBuildPhases[*]:-} buildPhase checkPhase \
+>              ${preInstallPhases[*]:-} installPhase ${preFixupPhases[*]:-} fixupPhase installCheckPhase \
+>              ${preDistPhases[*]:-} distPhase ${postPhases[*]:-}";
+> +        echo "phases: $phases" | tr -s ' '
 
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+@Artturin , would you please review my changes ? Thank you very much.
