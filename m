@@ -1,40 +1,37 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <sam.ainsworth@getcruise.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.jax: fix build on aarch64-darwin
-Date: Sat, 30 Sep 2023 01:50:01 +0000
-Message-ID: <258133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.jax: fix build on aarch64-darwin
+Date: Sat, 30 Sep 2023 01:50:02 +0000
+Message-ID: <258133.patch.97afe3b9eccf@nixpkgs.nixlore.dev>
+In-Reply-To: <258133@nixpkgs.nixlore.dev>
+References: <258133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258133/commits/97afe3b9eccf32f25cd4eb35a1cf1d508ba80959
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR, in combination with https://github.com/NixOS/nixpkgs/pull/258084, fixes the python3Packages.jax build on aarch64-darwin.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258133
-base-commit: ed66c817ab4ec6f086d2ea7cb5770f380a84a5a3
+ pkgs/development/python-modules/jax/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
+index a92148ada6bb..dbdf655e4007 100644
+--- a/pkgs/development/python-modules/jax/default.nix
++++ b/pkgs/development/python-modules/jax/default.nix
+@@ -94,6 +94,14 @@ buildPythonPackage rec {
+     "test_for_loop_fixpoint_correctly_identifies_loop_varying_residuals_unrolled_for_loop"
+     "testQdwhWithRandomMatrix3"
+     "testScanGrad_jit_scan"
++
++    # See https://github.com/google/jax/issues/17867.
++    "test_array"
++    "test_async"
++    "test_copy0"
++    "test_device_put"
++    "test_make_array_from_callback"
++    "test_make_array_from_single_device_arrays"
+   ];
+ 
+   disabledTestPaths = lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
