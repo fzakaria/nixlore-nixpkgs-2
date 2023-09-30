@@ -1,42 +1,59 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "Marc Scholten" <marc@digitallyinduced.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.typerep-map: Fix build
-Date: Sat, 30 Sep 2023 14:23:45 +0000
-Message-ID: <258206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.typerep-map: Fix build
+Date: Sat, 30 Sep 2023 14:23:46 +0000
+Message-ID: <258206.patch.8e7c07d65aff@nixpkgs.nixlore.dev>
+In-Reply-To: <258206@nixpkgs.nixlore.dev>
+References: <258206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258206/commits/8e7c07d65aff56760077487cb3d638ad2c441dea
 X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes the build of the `typerep-map` package by using the PR at https://github.com/kowainik/typerep-map/pull/128
-
-This patch has been used [in IHP](https://github.com/digitallyinduced/ihp/blob/master/NixSupport/haskell-packages/typerep-map.nix) for a while and works well.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258206
-base-commit: c0831fce32bc37751102e5d9a1db078121fdb31f
+ pkgs/development/haskell-modules/configuration-common.nix    | 5 +++++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml    | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix        | 2 --
+ 3 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index af0ee3becb70..2741a8d8738b 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2732,4 +2732,9 @@ self: super: {
+ 
+   # The hackage source is somehow missing a file present in the repo (tests/ListStat.hs).
+   sym = dontCheck super.sym;
++
++  # Too strict bounds on base, ghc-prim, primitive
++  # https://github.com/kowainik/typerep-map/pull/128
++  typerep-map = doJailbreak super.typerep-map;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index c880c435bc41..24db1f59499e 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -5627,7 +5627,6 @@ broken-packages:
+   - type-operators # failure in job https://hydra.nixos.org/build/233232802 at 2023-09-02
+   - typeparams # failure in job https://hydra.nixos.org/build/233192078 at 2023-09-02
+   - type-prelude # failure in job https://hydra.nixos.org/build/233221195 at 2023-09-02
+-  - typerep-map # failure in job https://hydra.nixos.org/build/233202720 at 2023-09-02
+   - type-safe-avl # failure in job https://hydra.nixos.org/build/233203946 at 2023-09-02
+   - types-compat # failure in job https://hydra.nixos.org/build/233249850 at 2023-09-02
+   - type-settheory # failure in job https://hydra.nixos.org/build/233209513 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index cf8e95fb6d70..da1a56bda616 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -306618,8 +306618,6 @@ self: {
+        doHaddock = false;
+        description = "Efficient implementation of a dependent map with types as keys";
+        license = lib.licenses.mpl20;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "types-compat" = callPackage
