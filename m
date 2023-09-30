@@ -1,45 +1,45 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] hyperfine: 1.17.0 -> 1.18.0
-Date: Sat, 30 Sep 2023 14:19:55 +0000
-Message-ID: <258204.patch.1f3470709837@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] rsonpath: 0.8.2 -> 0.8.3
+Date: Sat, 30 Sep 2023 14:19:56 +0000
+Message-ID: <258204.patch.98ff20beeacc@nixpkgs.nixlore.dev>
 In-Reply-To: <258204@nixpkgs.nixlore.dev>
 References: <258204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258204/commits/1f347070983780895a2562211810782987719b2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258204/commits/98ff20beeacc4710a32e923136671d89d74e7516
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sharkdp/hyperfine/compare/v1.17.0...v1.18.0
+Diff: https://github.com/v0ldek/rsonpath/compare/v0.8.2...v0.8.3
 
-Changelog: https://github.com/sharkdp/hyperfine/blob/v1.18.0/CHANGELOG.md
+Changelog: https://github.com/v0ldek/rsonpath/blob/v0.8.3/CHANGELOG.md
 ---
- pkgs/tools/misc/hyperfine/default.nix | 6 +++---
+ pkgs/development/tools/misc/rsonpath/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/hyperfine/default.nix b/pkgs/tools/misc/hyperfine/default.nix
-index e37033839c83..420d1ae04eda 100644
---- a/pkgs/tools/misc/hyperfine/default.nix
-+++ b/pkgs/tools/misc/hyperfine/default.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/development/tools/misc/rsonpath/default.nix b/pkgs/development/tools/misc/rsonpath/default.nix
+index 30f04fe95987..fc9b48793faf 100644
+--- a/pkgs/development/tools/misc/rsonpath/default.nix
++++ b/pkgs/development/tools/misc/rsonpath/default.nix
+@@ -5,16 +5,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "hyperfine";
--  version = "1.17.0";
-+  version = "1.18.0";
+   pname = "rsonpath";
+-  version = "0.8.2";
++  version = "0.8.3";
  
    src = fetchFromGitHub {
-     owner = "sharkdp";
-     repo = "hyperfine";
+     owner = "v0ldek";
+     repo = "rsonpath";
      rev = "v${version}";
--    hash = "sha256-IUjOklkEiy/U2HjjMt1X1uSpIkTAYOPiPQ+70xvvxKA=";
-+    hash = "sha256-9YfnCHiG9TDOsEAcrrb0GOxdq39Q+TiltWKwnr3ObAQ=";
+-    hash = "sha256-3/xhYfo23aps3UjjUEcuLYg8JALfIpbCf6LO0F2IS20=";
++    hash = "sha256-gAoxWdczeaN4VqeQY0qJeLK8aABGhuwXf41QFKUxAG0=";
    };
  
--  cargoHash = "sha256-VjkcQueBODEADHdWOts2f3Zjar43hi0UXzVhvkK4o8I=";
-+  cargoHash = "sha256-E2y/hQNcpW6b/ZJBlsp+2RDH2OgpX4kbn36aBHA5X6U=";
+-  cargoHash = "sha256-2HVPqSkQU90ZAFG0tPbysCVIkd433fpTtTO1y4+ZUTU=";
++  cargoHash = "sha256-UXPVqc4RNIFKx0f/BPCfkJxilioXbRZSAgqQv1MzK7k=";
  
-   nativeBuildInputs = [ installShellFiles ];
-   buildInputs = lib.optional stdenv.isDarwin Security;
+   cargoBuildFlags = [ "-p=rsonpath" ];
+   cargoTestFlags = cargoBuildFlags;
