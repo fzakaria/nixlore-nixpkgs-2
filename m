@@ -1,31 +1,44 @@
-From: "octodi" <127038896+octodi@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update all-packages.nix
-Date: Sat, 30 Sep 2023 11:30:39 +0000
-Message-ID: <258183.patch.66fbe7fa459e@nixpkgs.nixlore.dev>
-In-Reply-To: <258183@nixpkgs.nixlore.dev>
-References: <258183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] buildDotnetModule small improvements
+Date: Sat, 30 Sep 2023 11:30:55 +0000
+Message-ID: <258184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258183/commits/66fbe7fa459e7ff896cf81af166f78fb4f5fa7c9
-X-GitHub-Login: octodi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258184
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7d405fcd2740..f2d91dba77a3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -266,6 +266,8 @@ with pkgs;
- 
-   altserver-linux = callPackage ../tools/misc/altserver-linux { };
- 
-+  arjun = callPackage ../tools/security/arjun { };
-+
-   asciicam = callPackage ../applications/video/asciicam { };
- 
-   asitop = pkgs.python3Packages.callPackage ../os-specific/darwin/asitop { };
+Eases initial dotnet package setup, fixing problems outlined in https://github.com/NixOS/nixpkgs/issues/179136
+
+Also introduced parsing of version passed to .NET, fixing problems like https://github.com/NixOS/nixpkgs/pull/250992#discussion_r1306761625
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@NixOS/dotnet
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258184
+base-commit: 9cb6c24f28b1da2aa10a95cb9b9406e29e5080d8
