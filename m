@@ -1,15 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] kubo: use buildGo120Module due to breakage after default go version bump
-Date: Sat, 30 Sep 2023 07:07:50 +0000
-Message-ID: <257901.merged.1696057670@nixpkgs.nixlore.dev>
-In-Reply-To: <257901@nixpkgs.nixlore.dev>
-References: <257901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] galene: 0.7.1 -> 0.7.2
+Date: Sat, 30 Sep 2023 07:30:55 +0000
+Message-ID: <258031.r1651653034@nixpkgs.nixlore.dev>
+In-Reply-To: <258031@nixpkgs.nixlore.dev>
+References: <258031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257901
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258031#pullrequestreview-1651653034
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 5603177e38d61e5012c565f320d0dec8e2678bcd.
+Approved.
+
+LGTM!
+
+Reviewed-by: erdnaxe <erdnaxe@users.noreply.github.com>
