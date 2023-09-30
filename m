@@ -1,43 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.meshtastic: 2.2.7 -> 2.2.8
-Date: Sat, 30 Sep 2023 17:14:20 +0000
-Message-ID: <258232.patch.21f14beca63c@nixpkgs.nixlore.dev>
-In-Reply-To: <258232@nixpkgs.nixlore.dev>
-References: <258232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mypy-boto3-cognito-idp: init at 1.28.36
+Date: Sat, 30 Sep 2023 17:14:29 +0000
+Message-ID: <258216.r1651726823@nixpkgs.nixlore.dev>
+In-Reply-To: <258216@nixpkgs.nixlore.dev>
+References: <258216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258232/commits/21f14beca63cb7225d045b347225f4e7df168c5b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258216#pullrequestreview-1651726823
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/meshtastic/Meshtastic-python/compare/refs/tags/2.2.7...2.2.8
+Approved.
 
-Changelog: https://github.com/meshtastic/python/releases/tag/2.2.8
----
- pkgs/development/python-modules/meshtastic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 258216` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/meshtastic/default.nix b/pkgs/development/python-modules/meshtastic/default.nix
-index 36dfaad8ab55..984f4e0329fd 100644
---- a/pkgs/development/python-modules/meshtastic/default.nix
-+++ b/pkgs/development/python-modules/meshtastic/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "meshtastic";
--  version = "2.2.7";
-+  version = "2.2.8";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "meshtastic";
-     repo = "Meshtastic-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-1XbD//nuTJkw5YefUURfMXjvjoZheadRcNI+SSIQ1LU=";
-+    hash = "sha256-2VkxKeoRgBCmA59XZT8wlrzvnJ6k2Q2ZLM72TB1atEw=";
-   };
- 
-   propagatedBuildInputs = [
+14 packages built:
+
+- python310Packages.dependency-injector
+- python310Packages.dependency-injector.dist
+- python310Packages.mypy-boto3-cognito-idp
+- python310Packages.mypy-boto3-cognito-idp.dist
+- python310Packages.mypy-boto3-s3
+- python310Packages.mypy-boto3-s3.dist
+- python311Packages.dependency-injector
+- python311Packages.dependency-injector.dist
+- python311Packages.mypy-boto3-cognito-idp
+- python311Packages.mypy-boto3-cognito-idp.dist
+- python311Packages.mypy-boto3-s3
+- python311Packages.mypy-boto3-s3.dist
+- toil
+- toil.dist
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
