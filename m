@@ -1,40 +1,38 @@
-From: "ydlr" <ydlr@users.noreply.github.com>
+From: "ydlr" <ydlr@ydlr.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mix2nix: version bump from 0.1.5 to 0.1.8
-Date: Sat, 30 Sep 2023 19:02:41 +0000
-Message-ID: <258251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mix2nix: version bump from 0.1.5 to 0.1.8
+Date: Sat, 30 Sep 2023 19:02:42 +0000
+Message-ID: <258251.patch.f49bc995f833@nixpkgs.nixlore.dev>
+In-Reply-To: <258251@nixpkgs.nixlore.dev>
+References: <258251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258251/commits/f49bc995f8332b40ed8b472ab0c30b49a63d062c
 X-GitHub-Login: ydlr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes issue where package names do not match hexpm.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258251
-base-commit: a473ea53e4b99b8df7fb51cd9e6c90bd09f836c6
+ pkgs/development/tools/mix2nix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/mix2nix/default.nix b/pkgs/development/tools/mix2nix/default.nix
+index 80ec10ce44ea..694afbc81207 100644
+--- a/pkgs/development/tools/mix2nix/default.nix
++++ b/pkgs/development/tools/mix2nix/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mix2nix";
+-  version = "0.1.5";
++  version = "0.1.8";
+ 
+   src = fetchFromGitHub {
+     owner = "ydlr";
+     repo = "mix2nix";
+     rev = version;
+-    sha256 = "0flsw8r4x27qxyrlazzjmjq3zkkppgw9krcdcqj7wbq06r2dck3q";
++    hash = "sha256-iWy5q6ERzg8hRZs+bFtR6drZ9yI8Qh1v+47q3q2fFTM=";
+   };
+ 
+   nativeBuildInputs = [ elixir ];
