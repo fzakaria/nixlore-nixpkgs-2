@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renderdoc: 1.28 -> 1.29
-Date: Sat, 30 Sep 2023 05:53:04 +0000
-Message-ID: <258150.patch.3b3c403a8407@nixpkgs.nixlore.dev>
-In-Reply-To: <258150@nixpkgs.nixlore.dev>
-References: <258150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] signal: fix tray icon
+Date: Sat, 30 Sep 2023 06:00:07 +0000
+Message-ID: <258151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258150/commits/3b3c403a84071426046a848f92fcc57219930f64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258151
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/renderdoc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #258018.
 
-diff --git a/pkgs/development/tools/renderdoc/default.nix b/pkgs/development/tools/renderdoc/default.nix
-index 6fed8e0389bc..8a79722a9894 100644
---- a/pkgs/development/tools/renderdoc/default.nix
-+++ b/pkgs/development/tools/renderdoc/default.nix
-@@ -32,13 +32,13 @@ let
- in
- mkDerivation rec {
-   pname = "renderdoc";
--  version = "1.28";
-+  version = "1.29";
- 
-   src = fetchFromGitHub {
-     owner = "baldurk";
-     repo = "renderdoc";
-     rev = "v${version}";
--    sha256 = "sha256-a8f/lbNcsWdYAmhNnTelyYX5J/XhINHRfguRFXQa3uY=";
-+    sha256 = "sha256-ViZMAuqbXN7upyVLc4arQy2EASHeoYViMGpCwZPEWuo=";
-   };
- 
-   buildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258151
+base-commit: 32dcb45f66c0487e92db8303a798ebc548cadedc
