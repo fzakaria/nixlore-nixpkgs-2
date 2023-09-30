@@ -1,15 +1,15 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CVE-2023-5217 (libvpx heap buffer overflow) tracking
-Date: Sat, 30 Sep 2023 06:56:16 +0000
-Message-ID: <258048.c1741698213@nixpkgs.nixlore.dev>
-In-Reply-To: <258048@nixpkgs.nixlore.dev>
-References: <258048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] kubo: use buildGo120Module due to breakage after default go version bump
+Date: Sat, 30 Sep 2023 07:07:50 +0000
+Message-ID: <257901.merged.1696057670@nixpkgs.nixlore.dev>
+In-Reply-To: <257901@nixpkgs.nixlore.dev>
+References: <257901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258048#issuecomment-1741698213
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257901
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://github.com/NixOS/nixpkgs/pull/258155
+Merged into staging-next as 5603177e38d61e5012c565f320d0dec8e2678bcd.
