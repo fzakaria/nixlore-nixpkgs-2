@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloat: unstable-2023-09-18 -> unstable-2023-09-24
-Date: Sat, 30 Sep 2023 15:24:47 +0000
-Message-ID: <258181.merged.1696087487@nixpkgs.nixlore.dev>
-In-Reply-To: <258181@nixpkgs.nixlore.dev>
-References: <258181@nixpkgs.nixlore.dev>
+Subject: Re: jax requires jaxlib at runtime
+Date: Sat, 30 Sep 2023 15:25:19 +0000
+Message-ID: <258089.c1741789463@nixpkgs.nixlore.dev>
+In-Reply-To: <258089@nixpkgs.nixlore.dev>
+References: <258089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258181
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258089#issuecomment-1741789463
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab5557f4558c1feddfbf1ca9fa8272fe38964c27.
+Thanks @Mic92 -- I didn't realize that was an option! I'd be open to moving nixpkgs-upkeep into nix-community. Seems like that could be a win-win?
