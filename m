@@ -1,36 +1,83 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "jtara1" <jtara1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ldtk: 1.4.0 -> 1.4.1
-Date: Sat, 30 Sep 2023 03:09:50 +0000
-Message-ID: <258140.patch.8f8ab8c1d5f2@nixpkgs.nixlore.dev>
-In-Reply-To: <258140@nixpkgs.nixlore.dev>
-References: <258140@nixpkgs.nixlore.dev>
+Subject: virtualisation.docker.rootless.daemon.settings is not working
+Date: Sat, 30 Sep 2023 03:27:24 +0000
+Message-ID: <258141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258140/commits/8f8ab8c1d5f2b2ce877ba0f82f1d424c552b350a
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258141
+X-GitHub-Login: jtara1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/ldtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+nixos option, `virtualisation.docker.rootless.daemon.settings`, is not equal to the `daemon.js` config file used with rootless `dockerd` and user systemd docker.service.
 
-diff --git a/pkgs/applications/editors/ldtk/default.nix b/pkgs/applications/editors/ldtk/default.nix
-index f82ee11c3f88..a9688241ab1d 100644
---- a/pkgs/applications/editors/ldtk/default.nix
-+++ b/pkgs/applications/editors/ldtk/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ldtk";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   src = fetchurl {
-     url = "https://github.com/deepnight/ldtk/releases/download/v${finalAttrs.version}/ubuntu-distribution.zip";
--    hash = "sha256-WuKzhE9r/yMqlV2bf/0AuNVKfxq/SlecmN3rHt6RjXo=";
-+    hash = "sha256-Qt6ADyIbhuxFGh7IP1WwcsvMtjOUZoTd99GeWt5s4UM=";
-   };
- 
-   nativeBuildInputs = [ unzip makeWrapper copyDesktopItems appimage-run ];
+### Steps To Reproduce
+Enable rootless docker and set some docker config settings
+```nix
+{ ... }: {
+  virtualisation.docker.rootless = {
+    enable = true;
+    daemon.settings.debug = false;
+  };
+}
+```
+For other dockerd config options, see https://docs.docker.com/engine/reference/commandline/dockerd/#on-linux
+
+Check contents of daemon.json loaded by rootless dockerd
+```shell
+srv=$(systemctl --user status docker)
+echo "$srv"
+
+cfg=$(echo "$srv" | grep '.*[0-9]+ dockerd --config-file=' | grep -o '/nix.*')
+echo "$cfg"
+
+cat "$cfg"
+```
+I get `{}` in the last line of stdout from the cmds. I expect it to be parsable as json with debug = false.
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+I expected the user docker.service dockerd to load daemon.json config file that is equal to
+```json
+{ "debug": false }
+```
+
+### Additional context
+Is this the testing of docker-rootless? https://github.com/NixOS/nixpkgs/blob/23.05/nixos/tests/docker-rootless.nix
+
+Doesn't seem like some of the config of this issue is covered in the test.
+
+I'm not familiar with the testing setup, but got this much to pass.
+
+editing nixos/tests/docker-rootless.nix
+```
+      machine.succeed("${sudo} systemctl --user status docker > /tmp/docker-status")
+```
+```sh
+  vim docker-rootless.nix 
+  drv=$(nix-instantiate docker-rootless.nix)
+  nix-store -r $drv
+```
+
+### Notify maintainers
+
+@abbradar 
+
+### Metadata
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.53, NixOS, 23.05 (Stoat), 23.05.20230927.5cfafa1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - channels(j): `""`
+ - channels(root): `"home-manager-23.05.tar.gz, nixos-23.05, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/258141
