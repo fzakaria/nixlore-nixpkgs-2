@@ -1,17 +1,25 @@
-From: "sg-qwt" <sg-qwt@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neil: Clojure tools not yet in expected location
-Date: Sat, 30 Sep 2023 11:12:26 +0000
-Message-ID: <258132.c1741742757@nixpkgs.nixlore.dev>
-In-Reply-To: <258132@nixpkgs.nixlore.dev>
-References: <258132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] furnace: 0.6pre16 -> 0.6pre18
+Date: Sat, 30 Sep 2023 11:16:52 +0000
+Message-ID: <258108.r1651680258@nixpkgs.nixlore.dev>
+In-Reply-To: <258108@nixpkgs.nixlore.dev>
+References: <258108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258132#issuecomment-1741742757
-X-GitHub-Login: sg-qwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258108#pullrequestreview-1651680258
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/tools/neil/default.nix#L26
+Approved.
 
-@jlesquembre Should L26 be changed to babashka-unwrapped? Looks like babashka-unwrapped is not affected by this bug?
+Result of `nixpkgs-review pr 258108` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- furnace
+
+Launches & works, LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
