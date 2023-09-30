@@ -1,40 +1,38 @@
-From: "woojiq" <woojiq@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keyd configuration is order-sensitive but the order is not being preserved
-Date: Sat, 30 Sep 2023 09:01:07 +0000
-Message-ID: <258083.c1741719456@nixpkgs.nixlore.dev>
-In-Reply-To: <258083@nixpkgs.nixlore.dev>
-References: <258083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lizard: init at 1.0
+Date: Sat, 30 Sep 2023 09:11:43 +0000
+Message-ID: <258167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258083#issuecomment-1741719456
-X-GitHub-Login: woojiq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258167
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello. I didn't know about these `keyd` possibilities (composite layers and `:<modifier set>`), thanks for showing them.
-Unforntunately in nix, there is no easy way to preserve the order of attributes. See:
-[1](https://stackoverflow.com/questions/60429398/nix-maintain-original-order-of-a-set)
-[2](https://github.com/nix-community/home-manager/issues/2519)
+## Description of changes
 
-The simplest solution I can see is to add `keyboards.<name>.extraConfig` option. E.g:
-```nix
-keyd = {
-  enable = true;
-  keyboards = {
-    default = {
-      settings = {
-        main = {
-          capslock = "layer(capslock)";
-        };
-      };
-      extraConfig = ''
-        [capslock:C]
-        [capslock+shift]
-        h = left
-      '';
-    };
-  };
-};
-```
-Will this solution satisfy you?
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258167
+base-commit: 7b22218f11c9b8c3cc4b3baa97969201238d6783
