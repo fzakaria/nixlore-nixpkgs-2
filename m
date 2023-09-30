@@ -1,38 +1,88 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "netali" <me@netali.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.flask-mysqldb: init at 2.0.0
-Date: Sat, 30 Sep 2023 22:10:59 +0000
-Message-ID: <258288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.flask-mysqldb: init at 2.0.0
+Date: Sat, 30 Sep 2023 22:11:00 +0000
+Message-ID: <258288.patch.122d004b66e3@nixpkgs.nixlore.dev>
+In-Reply-To: <258288@nixpkgs.nixlore.dev>
+References: <258288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258288/commits/122d004b66e352f431095202a9c274d5b1fed7bc
 X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258288
-base-commit: 75565166d67449ecfbb132d81da9e3a4bef29dc3
+ .../python-modules/flask-mysqldb/default.nix  | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-mysqldb/default.nix
+
+diff --git a/pkgs/development/python-modules/flask-mysqldb/default.nix b/pkgs/development/python-modules/flask-mysqldb/default.nix
+new file mode 100644
+index 000000000000..f0b7d59206fe
+--- /dev/null
++++ b/pkgs/development/python-modules/flask-mysqldb/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, setuptools
++, flask
++, mysqlclient
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "flask-mysqldb";
++  version = "2.0.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "alexferl";
++    repo = "flask-mysqldb";
++    rev = "v${version}";
++    hash = "sha256-RHAB9WGRzojH6eAOG61QguwF+4LssO9EcFjbWxoOtF4=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    flask
++    mysqlclient
++  ];
++
++  pythonImportsCheck = [
++    "flask_mysqldb"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "MySQL connection support for Flask";
++    homepage = "https://github.com/alexferl/flask-mysqldb";
++    changelog = "https://github.com/alexferl/flask-mysqldb/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ netali ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 89dc00c15554..2d71b85bc2c6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3957,6 +3957,8 @@ self: super: with self; {
+ 
+   flask-mongoengine = callPackage ../development/python-modules/flask-mongoengine { };
+ 
++  flask-mysqldb = callPackage ../development/python-modules/flask-mysqldb { };
++
+   flask-openid = callPackage ../development/python-modules/flask-openid { };
+ 
+   flask-paginate = callPackage ../development/python-modules/flask-paginate { };
