@@ -1,32 +1,20 @@
-From: =?utf-8?q?Micha=C5=82_Grygierzec?= <61136584+lambda-mike@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] Remove unused variable
-Date: Sat, 30 Sep 2023 14:07:41 +0000
-Message-ID: <258199.patch.976423b42ca3@nixpkgs.nixlore.dev>
-In-Reply-To: <258199@nixpkgs.nixlore.dev>
-References: <258199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] prismlauncher: use addOpenGLRunpath.driverLink in wrapper
+Date: Sat, 30 Sep 2023 14:07:43 +0000
+Message-ID: <258200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258199/commits/976423b42ca3301e355e204022ba04c403ecc8c2
-X-GitHub-Login: lambda-mike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258200
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Jörg Thalheim <Mic92@users.noreply.github.com>
----
- nixos/tests/hostname.nix | 2 --
- 1 file changed, 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #258105.
 
-diff --git a/nixos/tests/hostname.nix b/nixos/tests/hostname.nix
-index 8c597d122035..be19401df041 100644
---- a/nixos/tests/hostname.nix
-+++ b/nixos/tests/hostname.nix
-@@ -38,8 +38,6 @@ let
-         # Test if NixOS computes the correct FQDN (either a FQDN or an error/null):
-         assert "${getStr nodes.machine.networking.fqdn}" == "${getStr fqdnOrNull}"
- 
--        # This is returned by net tools (hostname, domainname) when domain is missing
--        emptyDomainNamePlaceholder="(none)"
- 
-         # The FQDN, domain name, and hostname detection should work as expected:
-         assert "${hostName}" == machine.succeed("hostname").strip()
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258200
+base-commit: f73e9d4bfc865434e194d8e2b25d5281a2c05769
