@@ -1,47 +1,58 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.jax: reenable pytest-xdist
-Date: Sat, 30 Sep 2023 00:13:01 +0000
-Message-ID: <258122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "python3Packages.jax: remove pytest-xdist"
+Date: Sat, 30 Sep 2023 00:13:02 +0000
+Message-ID: <258122.patch.bfd5c2606aa9@nixpkgs.nixlore.dev>
+In-Reply-To: <258122@nixpkgs.nixlore.dev>
+References: <258122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258122/commits/bfd5c2606aa96083b3ab941ae3a071690dfe5451
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-<del>The disabled tests have been crashing the python interpreter on hydra
-on multiple platforms. This is a problem that I could also reproduce origin
-a local Zen 3 machine, while my 8th Gen Intel machine had no such
-issues.</del>
+This reverts commit bddafba6a54a4ea07428a6ff0713898f81b25cca.
 
-Follow up on the root causes of #258089.
+Running without pytest-xdist leads to reliable crashes on both
+aarch64-linux (Ampere Q80-30) and x86_64-linux (Zen 3 Epyc) on hydra,
+which prevents the package from being cached.
 
-Revert #255992
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (Ryzen 5600)
-  - [x] aarch64-linux (Altra Q80-30)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin (fails in ml-dtypes tests)
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We revert this change to prevent the churn on downstream maintainers
+and consumers, that would otherwise have to build this expensive
+package locally, which does not work reliably.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258122
-base-commit: 7ac382de2411ac1af20c98941c354bf0e6861492
+ pkgs/development/python-modules/jax/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
+index dbdf655e4007..25ff005569a5 100644
+--- a/pkgs/development/python-modules/jax/default.nix
++++ b/pkgs/development/python-modules/jax/default.nix
+@@ -12,6 +12,7 @@
+ , numpy
+ , opt-einsum
+ , pytestCheckHook
++, pytest-xdist
+ , pythonOlder
+ , scipy
+ , stdenv
+@@ -61,13 +62,18 @@ buildPythonPackage rec {
+     jaxlib'
+     matplotlib
+     pytestCheckHook
++    pytest-xdist
+   ];
+ 
++  # high parallelism will result in the tests getting stuck
++  dontUsePytestXdist = true;
++
+   # NOTE: Don't run the tests in the expiremental directory as they require flax
+   # which creates a circular dependency. See https://discourse.nixos.org/t/how-to-nix-ify-python-packages-with-circular-dependencies/14648/2.
+   # Not a big deal, this is how the JAX docs suggest running the test suite
+   # anyhow.
+   pytestFlagsArray = [
++    "--numprocesses=4"
+     "-W ignore::DeprecationWarning"
+     "tests/"
+   ];
