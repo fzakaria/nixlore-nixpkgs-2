@@ -1,22 +1,35 @@
-From: "b3nj5m1n" <b3nj5m1n@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onagre: fix add dependencies and wrap binary
-Date: Fri, 29 Sep 2023 12:58:03 +0000
-Message-ID: <235072.c1740857520@nixpkgs.nixlore.dev>
-In-Reply-To: <235072@nixpkgs.nixlore.dev>
-References: <235072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smile: init at 2.8.1
+Date: Sat, 30 Sep 2023 16:47:43 +0000
+Message-ID: <235355.c1741811672@nixpkgs.nixlore.dev>
+In-Reply-To: <235355@nixpkgs.nixlore.dev>
+References: <235355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235072#issuecomment-1740857520
-X-GitHub-Login: b3nj5m1n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235355#issuecomment-1741811672
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> IIRC the icons just won't work with this version. The current main branch of `onagre` should work, but it is sadly not released yet. You can look at a (hopefully) working build with icons here:
-> 
-> ```
->  nix build github:a-kenji/dotfiles/update/onagre#nixosModules.home.onagre
->  nix run github:a-kenji/dotfiles/update/onagre#nixosModules.home.onagre
-> ```
+Run result on gnome wayland.
+```
+> ./smile 
 
-That does show the icons, very nice!
+(process:4127576): Gdk-WARNING **: 00:40:06.509: No such backend: *
+Traceback (most recent call last):
+  File "/nix/store/lv38n9bb0s5n2h2jvwv90f714ic52a39-smile-2.3.1/bin/.smile-wrapped", line 45, in <module>
+    from smile import main
+  File "/nix/store/lv38n9bb0s5n2h2jvwv90f714ic52a39-smile-2.3.1/share/smile/smile/main.py", line 9, in <module>
+    from .Picker import Picker
+  File "/nix/store/lv38n9bb0s5n2h2jvwv90f714ic52a39-smile-2.3.1/share/smile/smile/Picker.py", line 24, in <module>
+    from .components.CustomTagEntry import CustomTagEntry
+  File "/nix/store/lv38n9bb0s5n2h2jvwv90f714ic52a39-smile-2.3.1/share/smile/smile/components/CustomTagEntry.py", line 4, in <module>
+    from .CustomPopover import CustomPopover
+  File "/nix/store/lv38n9bb0s5n2h2jvwv90f714ic52a39-smile-2.3.1/share/smile/smile/components/CustomPopover.py", line 5, in <module>
+    gi.require_version('Adw', '1')
+  File "/nix/store/bybx4aya78qc5bw8yb94bsiayh3afmxx-python3.10-pygobject-3.44.1/lib/python3.10/site-packages/gi/__init__.py", line 126, in require_version
+    raise ValueError('Namespace %s not available' % namespace)
+ValueError: Namespace Adw not available
+```
+As the last review shows, missing dependencies. Add `libadwaita` into `buildInputs` could solve this.
