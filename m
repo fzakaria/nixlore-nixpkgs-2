@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.volvooncall: 0.10.3 -> 0.10.4
-Date: Sat, 30 Sep 2023 14:06:31 +0000
-Message-ID: <258097.merged.1696082791@nixpkgs.nixlore.dev>
-In-Reply-To: <258097@nixpkgs.nixlore.dev>
-References: <258097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher: use addOpenGLRunpath.driverLink in wrapper
+Date: Sat, 30 Sep 2023 14:07:06 +0000
+Message-ID: <258105.r1651701219@nixpkgs.nixlore.dev>
+In-Reply-To: <258105@nixpkgs.nixlore.dev>
+References: <258105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258105#pullrequestreview-1651701219
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cca00b8bc420a833994764634a695c2b0c8ffc1.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
