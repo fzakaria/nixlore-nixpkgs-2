@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsv: 0.3.6-alpha -> 0.3.7-alpha
-Date: Sat, 30 Sep 2023 00:00:11 +0000
-Message-ID: <258120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsv: 0.3.6-alpha -> 0.3.7-alpha
+Date: Sat, 30 Sep 2023 00:00:12 +0000
+Message-ID: <258120.patch.0ddbd5e61d9c@nixpkgs.nixlore.dev>
+In-Reply-To: <258120@nixpkgs.nixlore.dev>
+References: <258120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258120/commits/0ddbd5e61d9cdb1f8781fc1f8fa3c569f55bd825
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,35 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/liquidaty/zsv/compare/v0.3.6-alpha...0.3.7-alpha
 
 Changelog: https://github.com/liquidaty/zsv/releases/tag/v0.3.7-alpha
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258120
-base-commit: ed66c817ab4ec6f086d2ea7cb5770f380a84a5a3
+ pkgs/development/tools/zsv/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/zsv/default.nix b/pkgs/development/tools/zsv/default.nix
+index 7c262ba2035a..64782c225237 100644
+--- a/pkgs/development/tools/zsv/default.nix
++++ b/pkgs/development/tools/zsv/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zsv";
+-  version = "0.3.6-alpha";
++  version = "0.3.7-alpha";
+ 
+   src = fetchFromGitHub {
+     owner = "liquidaty";
+     repo = "zsv";
+     rev = "v${version}";
+-    hash = "sha256-P4xgWmNPBmuB87jsQvoyuRFCYkD4n/mTd04ZPfaf5ZE=";
++    hash = "sha256-1eyGy6StFKFisyxTV9EuAwV1ZhuGnN0/STwVo/xmXNw=";
+   };
+ 
+   nativeBuildInputs = [ perl ];
+@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "World's fastest (simd) CSV parser, with an extensible CLI";
+     homepage = "https://github.com/liquidaty/zsv";
++    changelog = "https://github.com/liquidaty/zsv/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ marsam ];
+     platforms = platforms.all;
