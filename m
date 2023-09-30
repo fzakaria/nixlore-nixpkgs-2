@@ -1,22 +1,27 @@
-From: "cornedor" <cornedor@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kicad: 7.0.7 -> 7.0.9
-Date: Sat, 30 Sep 2023 14:30:20 +0000
-Message-ID: <258205.c1741778517@nixpkgs.nixlore.dev>
-In-Reply-To: <258205@nixpkgs.nixlore.dev>
-References: <258205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixosTests hostname fix
+Date: Sat, 30 Sep 2023 14:32:29 +0000
+Message-ID: <258199.rc1341968843@nixpkgs.nixlore.dev>
+In-Reply-To: <258199.patch.976423b42ca3@nixpkgs.nixlore.dev>
+References: <258199@nixpkgs.nixlore.dev> <258199.patch.976423b42ca3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258205#issuecomment-1741778517
-X-GitHub-Login: cornedor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258199#discussion_r1341968843
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 258205` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/tests/hostname.nix b/nixos/tests/hostname.nix
+> @@ -39,9 +38,13 @@ let
+> [...]
+>  
+> +        # This is returned by net tools (hostname, domainname) when domain is missing
+> +        emptyDomainNamePlaceholder="(none)"
+> +
+>          # The FQDN, domain name, and hostname detection should work as expected:
+> -        assert "${fqdn}" == machine.succeed("hostname --fqdn").strip()
+> -        assert "${optionalString (domain != null) domain}" == machine.succeed("dnsdomainname").strip()
+> +        assert "${hostName}" == machine.succeed("hostname").strip()
 
-  4 packages marked as broken and skipped:
-
-- kicad
-- kicad-small
-- python310Packages.kicad
-- python311Packages.kicad
+Is there no --fqdn parameter anymore?
