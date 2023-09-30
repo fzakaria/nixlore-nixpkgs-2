@@ -1,27 +1,38 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.typerep-map: Fix build
-Date: Sat, 30 Sep 2023 21:10:10 +0000
-Message-ID: <258206.rc1342009218@nixpkgs.nixlore.dev>
-In-Reply-To: <258206.rc1342005864@nixpkgs.nixlore.dev>
-References: <258206@nixpkgs.nixlore.dev> <258206.rc1342005864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nufraw: refactor, add patch for exiv2 0.28
+Date: Sat, 30 Sep 2023 21:10:30 +0000
+Message-ID: <258274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258206#discussion_r1342009218
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258274
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2732,4 +2732,16 @@ self: super: {
-> [...]
-> +  typerep-map = overrideSrc rec {
-> +    src = pkgs.fetchFromGitHub {
-> +      owner = "alaendle";
-> +      repo = "typerep-map";
-> +      rev = "444d377fac1d0941721233737ee65b631ea3d056";
-> +      sha256 = "sha256-BU/BvOI920QTW9MCfQyz+8zTRa0Ayx8i6R3matzRAIs";
-> +    };
-> +  } super.typerep-map;
+## Description of changes
 
-Looks like it builds with just the jailbreak 👍  Just pushed the changes and rebased the PR
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258274
+base-commit: f179420e7f6c6487a74e78b22631f53c86a715de
