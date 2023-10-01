@@ -1,27 +1,30 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnucash: 5.3 -> 5.4
-Date: Sun, 01 Oct 2023 00:51:08 +0000
-Message-ID: <257227.rc1342024434@nixpkgs.nixlore.dev>
-In-Reply-To: <257227.patch.1ff75ec5120a@nixpkgs.nixlore.dev>
-References: <257227@nixpkgs.nixlore.dev> <257227.patch.1ff75ec5120a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunarvim: init 1.3.0
+Date: Sun, 01 Oct 2023 01:08:48 +0000
+Message-ID: <257063.rc1342030253@nixpkgs.nixlore.dev>
+In-Reply-To: <257063.patch.266e0f99a483@nixpkgs.nixlore.dev>
+References: <257063@nixpkgs.nixlore.dev> <257063.patch.266e0f99a483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257227#discussion_r1342024434
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257063#discussion_r1342030253
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
-> @@ -26,12 +27,12 @@
+> diff --git a/pkgs/by-name/lu/lunarvim/package.nix b/pkgs/by-name/lu/lunarvim/package.nix
+> @@ -0,0 +1,97 @@
 > [...]
->  stdenv.mkDerivation rec {
->    pname = "gnucash";
-> -  version = "5.3";
-> +  version = "5.4";
->  
->    # raw source code doesn't work out of box; fetchFromGitHub not usable
->    src = fetchurl {
->      url = "https://github.com/Gnucash/gnucash/releases/download/${version}/${pname}-${version}.tar.bz2";
+> +    neovim
+> +    ripgrep
+> +    lunar-python
+> +    tree-sitter
+> +    nodePackages.neovim
+> +  ];
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
 
-404 🤔
+```suggestion
+stdenvNoCC.mkDerivation (finalAttrs: {
+```
+I don't think we need a CC.
