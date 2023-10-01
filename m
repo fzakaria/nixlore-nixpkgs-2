@@ -1,15 +1,24 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "dundargoc" <dundargoc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc9{6,8}: work around output cycles on aarch64-darwin
-Date: Sun, 01 Oct 2023 15:06:46 +0000
-Message-ID: <258280.c1742109707@nixpkgs.nixlore.dev>
-In-Reply-To: <258280@nixpkgs.nixlore.dev>
-References: <258280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] refactor: clean up neovim file
+Date: Sun, 01 Oct 2023 15:10:41 +0000
+Message-ID: <258407.rc1342149269@nixpkgs.nixlore.dev>
+In-Reply-To: <258407.rc1342142033@nixpkgs.nixlore.dev>
+References: <258407@nixpkgs.nixlore.dev> <258407.rc1342142033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258280#issuecomment-1742109707
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258407#discussion_r1342149269
+X-GitHub-Login: dundargoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like `ormolu` is not failing anymore on the M1 runner. The build has now run [into a different issue](https://gitlab.haskell.org/ghc/ghc/-/issues/24041) which is unrelated to this change.
+> diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+> @@ -18,16 +18,8 @@
+>  let
+>    requiredLuaPkgs = ps: (with ps; [
+>      lpeg
+> -    luabitop
+> -    mpack
+>    ] ++ lib.optionals doCheck [
+
+I don't think it's possible to run tests with external busted at the moment. Still, that will probably be fixed later on so I it should probably stay. The others I don't think are needed at all.
