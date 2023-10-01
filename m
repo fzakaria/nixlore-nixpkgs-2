@@ -1,48 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluefish: 2.2.12 -> 2.2.14
-Date: Sun, 01 Oct 2023 23:44:53 +0000
-Message-ID: <258493.patch.f87dbd2357c1@nixpkgs.nixlore.dev>
-In-Reply-To: <258493@nixpkgs.nixlore.dev>
-References: <258493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hysteria: 2.0.2 -> 2.0.3
+Date: Sun, 01 Oct 2023 23:52:31 +0000
+Message-ID: <258494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258493/commits/f87dbd2357c1f1b1e100aefa924d9bab68442a9e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258494
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/bluefish/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+## Description of changes
+Diff https://github.com/apernet/hysteria/compare/app/v2.0.2...app/v2.0.3
 
-diff --git a/pkgs/applications/editors/bluefish/default.nix b/pkgs/applications/editors/bluefish/default.nix
-index 008ff8196d16..6a5d3cbd1f6a 100644
---- a/pkgs/applications/editors/bluefish/default.nix
-+++ b/pkgs/applications/editors/bluefish/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchurl
--, intltool
- , wrapGAppsHook
- , pkg-config
- , gtk
-@@ -14,14 +13,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bluefish";
--  version = "2.2.12";
-+  version = "2.2.14";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/bluefish/bluefish-${version}.tar.bz2";
--    sha256 = "0slyjx4b4l612505q02crk00pjg9d5wi8gm5gxvcs0f6l9dr1y8d";
-+    sha256 = "sha256-IszfnOTlyWIQY+bPfXOr+wc2q3pyvOCG0Gxc9e4SXt4=";
-   };
- 
--  nativeBuildInputs = [ intltool pkg-config wrapGAppsHook ];
-+  nativeBuildInputs = [ pkg-config wrapGAppsHook ];
-   buildInputs = [
-     gnome.adwaita-icon-theme
-     gtk
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258494
+base-commit: f8be2c43b4b1c1aec02f741ae909696b8410ebc1
