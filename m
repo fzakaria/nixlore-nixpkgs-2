@@ -1,15 +1,30 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Icy-Thought" <icy-thought@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] Merge pull request #259637 from r-ryantm/auto-update/assh
-Date: Sun, 01 Oct 2023 21:38:11 +0000
-Message-ID: <258483.patch.246cbb9e9067@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] tree-sitter-grammars: generate typst parser
+Date: Sun, 01 Oct 2023 21:38:12 +0000
+Message-ID: <258483.patch.df9c6eb7815f@nixpkgs.nixlore.dev>
 In-Reply-To: <258483@nixpkgs.nixlore.dev>
 References: <258483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258483/commits/246cbb9e906754bade4a14038a110eb1195d2982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258483/commits/df9c6eb7815f69edb4f69c48c97d9e848318b626
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 246cbb9e906754bade4a14038a110eb1195d2982 is a merge and has no patch of its own.]
+---
+ pkgs/development/tools/parsing/tree-sitter/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+index 804f771cdca3..f5c20e128ddb 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
+@@ -64,6 +64,7 @@ let
+         { tree-sitter-org-nvim = grammars'.tree-sitter-org-nvim // { language = "org"; }; } //
+         { tree-sitter-typescript = grammars'.tree-sitter-typescript // { location = "typescript"; }; } //
+         { tree-sitter-tsx = grammars'.tree-sitter-typescript // { location = "tsx"; }; } //
++        { tree-sitter-typst = grammars'.tree-sitter-typst // { generate = true; }; } //
+         { tree-sitter-markdown = grammars'.tree-sitter-markdown // { location = "tree-sitter-markdown"; }; } //
+         { tree-sitter-markdown-inline = grammars'.tree-sitter-markdown // { language = "markdown_inline"; location = "tree-sitter-markdown-inline"; }; } //
+         { tree-sitter-wing = grammars'.tree-sitter-wing // { location = "libs/tree-sitter-wing"; generate = true; }; };
