@@ -1,67 +1,39 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] trilium: remove atomEnv
-Date: Sun, 01 Oct 2023 16:51:02 +0000
-Message-ID: <258440.patch.cf1ff8be6b7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] vscode: remove atomEnv
+Date: Sun, 01 Oct 2023 16:51:03 +0000
+Message-ID: <258440.patch.73dca593c4cc@nixpkgs.nixlore.dev>
 In-Reply-To: <258440@nixpkgs.nixlore.dev>
 References: <258440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258440/commits/cf1ff8be6b7c76e8934d64be0ae5b4688a1a080a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258440/commits/73dca593c4cca1b2d33f4e50a2cb30537b66913a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/trilium/desktop.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ pkgs/applications/editors/vscode/generic.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/trilium/desktop.nix b/pkgs/applications/office/trilium/desktop.nix
-index 949e7505b893..dd3f41df5230 100644
---- a/pkgs/applications/office/trilium/desktop.nix
-+++ b/pkgs/applications/office/trilium/desktop.nix
-@@ -1,6 +1,7 @@
- { stdenv, lib, unzip, autoPatchelfHook
--, fetchurl, atomEnv, makeWrapper
--, makeDesktopItem, copyDesktopItems, wrapGAppsHook, libxshmfence
-+, fetchurl, makeWrapper
-+, alsa-lib, mesa, nss, nspr, systemd
-+, makeDesktopItem, copyDesktopItems, wrapGAppsHook
- , metaCommon
- }:
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index 39e4fbc966d7..e8ae861bf2fb 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -1,6 +1,6 @@
+ { stdenv, lib, makeDesktopItem
+ , unzip, libsecret, libXScrnSaver, libxshmfence, buildPackages
+-, atomEnv, at-spi2-atk, autoPatchelfHook
++, at-spi2-atk, autoPatchelfHook, alsa-lib, mesa, nss, nspr, xorg
+ , systemd, fontconfig, libdbusmenu, glib, buildFHSEnv, wayland
+ , libglvnd, libkrb5
  
-@@ -24,6 +25,7 @@ let
+@@ -67,7 +67,7 @@ let
+     };
  
-     src = fetchurl linuxSource;
+     buildInputs = [ libsecret libXScrnSaver libxshmfence ]
+-      ++ lib.optionals (!stdenv.isDarwin) ([ at-spi2-atk libkrb5 ] ++ atomEnv.packages);
++      ++ lib.optionals (!stdenv.isDarwin) [ alsa-lib at-spi2-atk libkrb5 mesa nss nspr systemd xorg.libxkbfile ];
  
-+    # TODO: migrate off autoPatchelfHook and use nixpkgs' electron
-     nativeBuildInputs = [
-       autoPatchelfHook
-       makeWrapper
-@@ -31,7 +33,14 @@ let
-       copyDesktopItems
-     ];
+     runtimeDependencies = lib.optionals stdenv.isLinux [ (lib.getLib systemd) fontconfig.lib libdbusmenu wayland libsecret ];
  
--    buildInputs = atomEnv.packages ++ [ libxshmfence ];
-+    buildInputs = [
-+      alsa-lib
-+      mesa
-+      nss
-+      nspr
-+      stdenv.cc.cc
-+      systemd
-+    ];
- 
-     desktopItems = [
-       (makeDesktopItem {
-@@ -64,8 +73,9 @@ let
-     '';
- 
-     # LD_LIBRARY_PATH "shouldn't" be needed, remove when possible :)
-+    # Error: libstdc++.so.6: cannot open shared object file: No such file or directory
-     preFixup = ''
--      gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : ${atomEnv.libPath})
-+      gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath buildInputs})
-     '';
- 
-     dontStrip = true;
