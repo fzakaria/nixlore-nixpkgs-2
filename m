@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvpx: 1.13.0 -> 1.13.1
-Date: Sun, 01 Oct 2023 07:08:37 +0000
-Message-ID: <258295.merged.1696144117@nixpkgs.nixlore.dev>
-In-Reply-To: <258295@nixpkgs.nixlore.dev>
-References: <258295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regbot: 0.5.1 -> 0.5.2
+Date: Sun, 01 Oct 2023 07:08:44 +0000
+Message-ID: <258297.merged.1696144124@nixpkgs.nixlore.dev>
+In-Reply-To: <258297@nixpkgs.nixlore.dev>
+References: <258297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258295
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258297
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 0a77d54fbb84606bdc78d539a0009641a1aaa5d5.
+Merged into master as 479a41341f338d3b4e3352541a6bfd6d4f476240.
