@@ -1,15 +1,18 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "brotherdust" <brotherdust@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.iniconfig: improve doCheck = false comment
-Date: Sat, 30 Sep 2023 19:05:50 +0000
-Message-ID: <255256.merged.1696100750@nixpkgs.nixlore.dev>
-In-Reply-To: <255256@nixpkgs.nixlore.dev>
-References: <255256@nixpkgs.nixlore.dev>
+Subject: Re: gitlab >=16.3.1 fails to start
+Date: Sun, 01 Oct 2023 03:00:49 +0000
+Message-ID: <255201.c1741936303@nixpkgs.nixlore.dev>
+In-Reply-To: <255201@nixpkgs.nixlore.dev>
+References: <255201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255256
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255201#issuecomment-1741936303
+X-GitHub-Login: brotherdust
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39c0c6f269a46b12e8f150a493cb18ad4be070e6.
+@CobaltCause I think it's related to this:
+https://github.com/NixOS/nixpkgs/pull/257932
+
+I've been banging my head on the same wall now for two days lol
