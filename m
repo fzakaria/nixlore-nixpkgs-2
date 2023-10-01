@@ -1,17 +1,29 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go, buildGoModule, buildGoPackage: default to 1.21
-Date: Sun, 01 Oct 2023 02:22:56 +0000
-Message-ID: <254878.c1741928683@nixpkgs.nixlore.dev>
-In-Reply-To: <254878@nixpkgs.nixlore.dev>
-References: <254878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watchmate: 0.4.4 -> 0.4.5
+Date: Sun, 01 Oct 2023 06:23:31 +0000
+Message-ID: <255011.rc1342083611@nixpkgs.nixlore.dev>
+In-Reply-To: <255011.patch.3c89358266d4@nixpkgs.nixlore.dev>
+References: <255011@nixpkgs.nixlore.dev> <255011.patch.3c89358266d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254878#issuecomment-1741928683
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255011#discussion_r1342083611
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  I'll merge this to staging and start pinning stuff on master.
+> diff --git a/pkgs/applications/misc/watchmate/default.nix b/pkgs/applications/misc/watchmate/default.nix
+> @@ -13,13 +13,13 @@
+> [...]
+> +  version = "0.4.5";
+>  
+>    src = fetchFromGitHub {
+>      owner = "azymohliad";
+>      repo = "watchmate";
+> -    rev = "v${version}";
+> -    hash = "sha256-+E1tyDfFSu3J89fXd75bdYxh+Z1zTwKL6AmMTNQBEYY=";
+> +    rev = "v0.4.5";
 
-I haven't done any pinning yet as I've been a bit sick but seems like a lot of the failed builds were spurious as they are now succeeding on staging-next, I might just wait and pin the stuff that doesn't build on hydra.
+```suggestion
+    rev = "v${version}";
+```
