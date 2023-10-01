@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fernando Ayats" <ayatsfer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] exportarr: 1.5.3 -> 1.5.5
-Date: Sun, 01 Oct 2023 21:37:50 +0000
-Message-ID: <258483.patch.4d9c11435f08@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] pkg-config: add meta.mainProgram
+Date: Sun, 01 Oct 2023 21:37:51 +0000
+Message-ID: <258483.patch.738bccbb41f2@nixpkgs.nixlore.dev>
 In-Reply-To: <258483@nixpkgs.nixlore.dev>
 References: <258483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258483/commits/4d9c11435f0831628e3736e9e5599d1e7f522f5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258483/commits/738bccbb41f22532fa82a8bc3adc6f3a9d4b723a
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/prometheus/exportarr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/misc/pkg-config/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/monitoring/prometheus/exportarr/default.nix b/pkgs/servers/monitoring/prometheus/exportarr/default.nix
-index cdd3b4c464ae..a7649ba17bb8 100644
---- a/pkgs/servers/monitoring/prometheus/exportarr/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/exportarr/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "exportarr";
--  version = "1.5.3";
-+  version = "1.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "onedr0p";
-     repo = "exportarr";
-     rev = "v${version}";
--    hash = "sha256-pjT4zzYONiHMv0YORHHvsBjBUsFQQ7yKNvUqnvgi2Pk=";
-+    hash = "sha256-qe3i/sukAkE3DNiSc5BsY9OFWoAVuLsuYStlPfpVZQQ=";
+diff --git a/pkgs/development/tools/misc/pkg-config/default.nix b/pkgs/development/tools/misc/pkg-config/default.nix
+index b883dab6cc14..5da91bccc120 100644
+--- a/pkgs/development/tools/misc/pkg-config/default.nix
++++ b/pkgs/development/tools/misc/pkg-config/default.nix
+@@ -48,5 +48,6 @@ stdenv.mkDerivation rec {
+     homepage = "http://pkg-config.freedesktop.org/wiki/";
+     platforms = platforms.all;
+     license = licenses.gpl2Plus;
++    mainProgram = "pkg-config";
    };
- 
--  vendorHash = "sha256-tSdGWtVHtas+3uvQiZhBreY2hODopZepApOVoFsERws=";
-+  vendorHash = "sha256-M+XDd2ubF4HLpFNPlhn++YXWwPwL6+5TMU+BDdkP+k0=";
- 
-   subPackages = [ "cmd/exportarr" ];
- 
+ }
