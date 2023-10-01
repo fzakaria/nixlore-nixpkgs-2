@@ -1,15 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "jue89" <jue89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ride: init at 4.5.4097
-Date: Sun, 01 Oct 2023 17:51:47 +0000
-Message-ID: <250627.c1742152160@nixpkgs.nixlore.dev>
-In-Reply-To: <250627@nixpkgs.nixlore.dev>
-References: <250627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.horizon-eda: init at 2.5.0
+Date: Sun, 01 Oct 2023 18:19:19 +0000
+Message-ID: <250633.rc1342169996@nixpkgs.nixlore.dev>
+In-Reply-To: <250633.rc1333497155@nixpkgs.nixlore.dev>
+References: <250633@nixpkgs.nixlore.dev> <250633.rc1333497155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250627#issuecomment-1742152160
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250633#discussion_r1342169996
+X-GitHub-Login: jue89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After looking at the newer versions more closely, I decided to go with the pre-release, as suggested.
+> diff --git a/pkgs/applications/science/electronics/horizon-eda/default.nix b/pkgs/applications/science/electronics/horizon-eda/default.nix
+> @@ -1,75 +1,33 @@
+> [...]
+>  
+> +let
+> +  base = callPackage ./base.nix { };
+> +in
+>  stdenv.mkDerivation rec {
+> -  pname = "horizon-eda";
+> -  version = "2.5.0";
+> +  inherit (base) pname version src meta CASROOT;
+
+I've added myself to the maintainers list
