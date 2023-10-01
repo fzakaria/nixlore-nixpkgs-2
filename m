@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] armcord,mailspring: mark as insecure (CVE-2023-4863)
-Date: Sun, 01 Oct 2023 15:18:10 +0000
-Message-ID: <258217.c1742112850@nixpkgs.nixlore.dev>
+Date: Sun, 01 Oct 2023 15:18:28 +0000
+Message-ID: <258217.c1742112927@nixpkgs.nixlore.dev>
 In-Reply-To: <258217@nixpkgs.nixlore.dev>
 References: <258217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258217#issuecomment-1742112850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258217#issuecomment-1742112927
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
