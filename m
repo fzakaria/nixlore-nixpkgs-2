@@ -1,38 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] arjun: init at 2.2.1
-Date: Sun, 01 Oct 2023 08:43:51 +0000
-Message-ID: <258344.r1651863091@nixpkgs.nixlore.dev>
-In-Reply-To: <258344@nixpkgs.nixlore.dev>
-References: <258344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.composer: use `fetchgit`
+Date: Sun, 01 Oct 2023 08:44:01 +0000
+Message-ID: <258281.rc1342100823@nixpkgs.nixlore.dev>
+In-Reply-To: <258281.patch.1231c76417b7@nixpkgs.nixlore.dev>
+References: <258281@nixpkgs.nixlore.dev> <258281.patch.1231c76417b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258344#pullrequestreview-1651863091
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258281#discussion_r1342100823
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+> @@ -1,16 +1,17 @@
+> [...]
+>  
+>    pname = "composer";
+>    version = "2.6.4";
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "composer";
+> -    repo = "composer";
+> +  # Using `fetchgit` prevent the `composer.lock` file from being stripped out
 
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.maintainers` is set
-- [x] package builds (see hhttps://github.com/NixOS/nixpkgs/pull/258344#issuecomment-1742001448)
-- [ ] all depending packages build
-- [x] tested on x86_64
+s/prevent/prevents/g I think?
 
-```bash
-...ew/pr-258344-3]$ ./results/arjun/bin/arjun 
-    _
-   /_| _ '
-  (  |/ /(//) v2.2.1
-      _/      
-
-[-] No target(s) specified
-```
-Looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Also, not sure if I follow here. What exactly does that mean?
