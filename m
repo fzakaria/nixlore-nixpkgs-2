@@ -1,17 +1,17 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eclipses: 2023-03 -> 2023-06
-Date: Fri, 29 Sep 2023 18:34:33 +0000
-Message-ID: <246202.c1741327655@nixpkgs.nixlore.dev>
-In-Reply-To: <246202@nixpkgs.nixlore.dev>
-References: <246202@nixpkgs.nixlore.dev>
+Subject: Re: Package request: dashy
+Date: Sun, 01 Oct 2023 10:40:43 +0000
+Message-ID: <246137.c1742038499@nixpkgs.nixlore.dev>
+In-Reply-To: <246137@nixpkgs.nixlore.dev>
+References: <246137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246202#issuecomment-1741327655
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246137#issuecomment-1742038499
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies for the delay, I missed your message 🙁
+I also have one https://git.yori.cc/yorick/dotfiles/src/branch/master/pkgs/dashy.nix
 
-Everything looks fine and I did a nixpkgs-review, which showed everything building OK. Thanks!
+It's a bit annoying because it likes to run `yarn build` at runtime when you change the config, even though I'm not sure it needs to. It also depends on nodejs 16, which is EOL
