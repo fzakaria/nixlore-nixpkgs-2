@@ -1,63 +1,36 @@
 From: "octodi" <127038896+octodi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] arjun: init at 2.2.1
-Date: Sun, 01 Oct 2023 06:20:31 +0000
-Message-ID: <258344.patch.4cafc9193b5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] maintainers: add octodi
+Date: Sun, 01 Oct 2023 06:20:32 +0000
+Message-ID: <258344.patch.1d8b69a1eab4@nixpkgs.nixlore.dev>
 In-Reply-To: <258344@nixpkgs.nixlore.dev>
 References: <258344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258344/commits/4cafc9193b5a6b08022b2471d6ebe989f470ec1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258344/commits/1d8b69a1eab478ab9dd569faae01ef9553effadb
 X-GitHub-Login: octodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/arjun/package.nix | 38 +++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/ar/arjun/package.nix
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/ar/arjun/package.nix b/pkgs/by-name/ar/arjun/package.nix
-new file mode 100644
-index 000000000000..5676a0907e22
---- /dev/null
-+++ b/pkgs/by-name/ar/arjun/package.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "arjun";
-+  version = "2.2.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "s0md3v";
-+    repo = "Arjun";
-+    rev = version;
-+    hash = "sha256-YxfUlD7aBwoYYsZE0zTZxoXg1TgU2yT1V+mglmsXtlo=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1a5642144d5c..068b1ad3d798 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12943,6 +12943,13 @@
+       fingerprint = "939E F8A5 CED8 7F50 5BB5  B2D0 24BC 2738 5F70 234F";
+     }];
+   };
++  octodi = {
++    name = "octodi";
++    email = "octodi@proton.me";
++    matrix = "@octodi:matrix.org";
++    github = "octodi";
++    githubId = 127038896;
 +  };
-+
-+  nativeBuildInputs = [
-+    python3.pkgs.setuptools
-+    python3.pkgs.wheel
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    requests
-+    dicttoxml
-+  ];
-+
-+  pythonImportsCheck = [ "arjun" ];
-+
-+  meta = with lib; {
-+    description = "HTTP parameter discovery suite";
-+    homepage = "https://github.com/s0md3v/Arjun";
-+    changelog = "https://github.com/s0md3v/Arjun/blob/${src.rev}/CHANGELOG.md";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ octodi ];
-+    mainProgram = "arjun";
-+  };
-+}
+   oddlama = {
+     email = "oddlama@oddlama.org";
+     github = "oddlama";
