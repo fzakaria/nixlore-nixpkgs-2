@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] thunderbird*: 115.2.3 -> 115.3.0
-Date: Sun, 01 Oct 2023 16:23:44 +0000
-Message-ID: <257844.merged.1696177424@nixpkgs.nixlore.dev>
-In-Reply-To: <257844@nixpkgs.nixlore.dev>
-References: <257844@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2023-5217 (libvpx heap buffer overflow) tracking
+Date: Sun, 01 Oct 2023 16:51:07 +0000
+Message-ID: <258048.c1742136877@nixpkgs.nixlore.dev>
+In-Reply-To: <258048@nixpkgs.nixlore.dev>
+References: <258048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257844
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258048#issuecomment-1742136877
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as fcf981a219ef7b910c83871ba202a883cbf7b3d6.
+We should take this opportunity to drop atom. https://atom.io redirects to https://github.blog/2022-06-08-sunsetting-atom/ which explicitly states ``No more security updates`` and the repo is archived since last November.
+
+#258440
