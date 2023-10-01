@@ -1,15 +1,17 @@
-From: "FrancescoDeSimone" <FrancescoDeSimone@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] Merge branch 'master' into wtf-nvim
-Date: Sun, 01 Oct 2023 13:48:53 +0000
-Message-ID: <258406.patch.a8afd83312e0@nixpkgs.nixlore.dev>
-In-Reply-To: <258406@nixpkgs.nixlore.dev>
-References: <258406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limesctl: 3.2.0 -> 3.2.1
+Date: Sun, 01 Oct 2023 13:51:06 +0000
+Message-ID: <258369.r1651907781@nixpkgs.nixlore.dev>
+In-Reply-To: <258369@nixpkgs.nixlore.dev>
+References: <258369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258406/commits/a8afd83312e0bf7adc32cdcf29b5ff0a5d7d6f55
-X-GitHub-Login: FrancescoDeSimone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258369#pullrequestreview-1651907781
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a8afd83312e0bf7adc32cdcf29b5ff0a5d7d6f55 is a merge and has no patch of its own.]
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
