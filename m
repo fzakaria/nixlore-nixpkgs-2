@@ -1,113 +1,80 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] azuredatastudio: remove atomEnv
-Date: Sun, 01 Oct 2023 16:51:05 +0000
-Message-ID: <258440.patch.a52ccbe54520@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] simplenote: remove atomEnv
+Date: Sun, 01 Oct 2023 16:51:06 +0000
+Message-ID: <258440.patch.604649162f1a@nixpkgs.nixlore.dev>
 In-Reply-To: <258440@nixpkgs.nixlore.dev>
 References: <258440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258440/commits/a52ccbe545206a0647c494b01134fd7014d131c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258440/commits/604649162f1a8cc7cc38b2cd7628bc491fa5b740
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/azuredatastudio/default.nix          | 72 ++++++++++++-------
- 1 file changed, 48 insertions(+), 24 deletions(-)
+ pkgs/applications/misc/simplenote/default.nix | 25 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/misc/azuredatastudio/default.nix b/pkgs/applications/misc/azuredatastudio/default.nix
-index 7e366d19d54c..f90bed6390f2 100644
---- a/pkgs/applications/misc/azuredatastudio/default.nix
-+++ b/pkgs/applications/misc/azuredatastudio/default.nix
-@@ -4,21 +4,31 @@
- , copyDesktopItems
+diff --git a/pkgs/applications/misc/simplenote/default.nix b/pkgs/applications/misc/simplenote/default.nix
+index 35f153393518..82008de9576b 100644
+--- a/pkgs/applications/misc/simplenote/default.nix
++++ b/pkgs/applications/misc/simplenote/default.nix
+@@ -1,5 +1,4 @@
+-{ atomEnv
+-, autoPatchelfHook
++{ autoPatchelfHook
+ , dpkg
+ , fetchurl
  , makeDesktopItem
- , makeWrapper
--, libuuid
--, libunwind
--, libxkbcommon
--, icu
--, openssl
--, zlib
--, curl
--, at-spi2-core
+@@ -7,7 +6,13 @@
+ , lib
+ , stdenv
+ , udev
 +, alsa-lib
- , at-spi2-atk
-+, at-spi2-core
-+, cairo
-+, cups
-+, curl
-+, dbus
-+, expat
-+, gdk-pixbuf
-+, glib
- , gnutar
--, atomEnv
--, libkrb5
-+, gtk3
-+, icu
- , libdrm
-+, libunwind
-+, libuuid
-+, libxkbcommon
- , mesa
-+, nspr
++, mesa
 +, nss
-+, openssl
-+, pango
++, nspr
 +, systemd
- , xorg
-+, zlib
+ , wrapGAppsHook
++, xorg
  }:
  
- # from justinwoo/azuredatastudio-nix
-@@ -115,20 +125,34 @@ stdenv.mkDerivation rec {
-   sqltoolsservicePath = "${targetPath}/resources/app/extensions/mssql/sqltoolsservice/Linux/4.7.1.6";
+ let
+@@ -40,9 +45,7 @@ let
+     inherit pname version meta;
  
-   rpath = lib.concatStringsSep ":" [
--    atomEnv.libPath
--    (
--      lib.makeLibraryPath [
--        libuuid
--        at-spi2-core
--        at-spi2-atk
--        stdenv.cc.cc.lib
--        libkrb5
--        libdrm
--        libxkbcommon
--        mesa
--        xorg.libxshmfence
--      ]
--    )
-+    (lib.makeLibraryPath [
+     src = fetchurl {
+-      url =
+-        "https://github.com/Automattic/simplenote-electron/releases/download/"
+-        + "v${version}/Simplenote-linux-${version}-amd64.deb";
++      url = "https://github.com/Automattic/simplenote-electron/releases/download/v${version}/Simplenote-linux-${version}-amd64.deb";
+       inherit sha256;
+     };
+ 
+@@ -61,6 +64,7 @@ let
+     dontPatchELF = true;
+     dontWrapGApps = true;
+ 
++    # TODO: migrate off autoPatchelfHook and use nixpkgs' electron
+     nativeBuildInputs = [
+       autoPatchelfHook
+       dpkg
+@@ -68,7 +72,16 @@ let
+       wrapGAppsHook
+     ];
+ 
+-    buildInputs = atomEnv.packages;
++    buildInputs = [
 +      alsa-lib
-+      at-spi2-atk
-+      cairo
-+      cups
-+      dbus
-+      expat
-+      gdk-pixbuf
-+      glib
-+      gtk3
 +      mesa
++      xorg.libXScrnSaver
++      xorg.libXtst
 +      nss
 +      nspr
-+      libdrm
-+      xorg.libX11
-+      xorg.libxcb
-+      xorg.libXcomposite
-+      xorg.libXdamage
-+      xorg.libXext
-+      xorg.libXfixes
-+      xorg.libXrandr
-+      xorg.libxshmfence
-+      libxkbcommon
-+      xorg.libxkbfile
-+      pango
-+      stdenv.cc.cc.lib
++      stdenv.cc.cc
 +      systemd
-+    ])
-     targetPath
-     sqltoolsserviceRpath
-   ];
++    ];
+ 
+     unpackPhase = "dpkg-deb -x $src .";
+ 
