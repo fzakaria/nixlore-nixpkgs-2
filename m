@@ -1,21 +1,30 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: fix wait-online on networking.useDHCP default configuration
-Date: Sun, 01 Oct 2023 23:17:11 +0000
-Message-ID: <258345.r1651976723@nixpkgs.nixlore.dev>
-In-Reply-To: <258345@nixpkgs.nixlore.dev>
-References: <258345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mediafire-dl: init at 2023-09-07
+Date: Sun, 01 Oct 2023 23:26:16 +0000
+Message-ID: <258468.rc1342202147@nixpkgs.nixlore.dev>
+In-Reply-To: <258468.patch.cab849dffd7d@nixpkgs.nixlore.dev>
+References: <258468@nixpkgs.nixlore.dev> <258468.patch.cab849dffd7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258345#pullrequestreview-1651976723
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258468#discussion_r1342202147
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a little confused here, so I'll sum up what I mentioned in the comments that confused me. When using `newtorking.useDHCP`, the problem was that we didn't want it to block waiting for *every* generically named interface that matches our `genericDhcpNetworks`, as it's quite common for a device to have many generic interfaces with only one plugged in. Previously, we used `RequiredForOnline = false;` so that `systemd-networkd-wait-online` wouldn't have to wait for all those interfaces. This was wrong because it caused `systemd-networkd-wait-online` to do nothing useful whatsoever.
+> diff --git a/pkgs/development/python-modules/mediafire-dl/default.nix b/pkgs/development/python-modules/mediafire-dl/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    "mediafire_dl"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Simple command-line script to download files from mediafire based on gdown";
+> +    homepage = "https://github.com/Juvenal-Yescas/mediafire-dl";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ pacien ];
 
-The new behavior in 254 is no longer allowing us to make that mistake. The systemd folks suggested that the behavior we actually want is the behavior of `--any`, not the old `RequiredForOnline=no` behavior. This way `systemd-networkd-wait-online` does actually wait for at least one interface to be configured, which is useful. But it *doesn't* require *all* of them to be configured, eliminating the need for the `RequiredForOnline` trick we used before that no longer works. And importantly, we only want any of this in the first place if we have `networking.useDHCP`; we don't want it when the user has explicit network configuration instead of `networking.useDHCP` because that indicates that they do actually want all those interfaces to become configured.
-
-So we should remove the `RequiredForOnline` trick, and we should set `anyInterface` so that it's enabled by default only if `networking.useDHCP` is enabled; otherwise enabling `anyInterface` is *not* a correct default, as explicit network configuration is in effect, so proper waiting is desired.
-
-Does that sound like the behavior we want?
+```suggestion
+    maintainers = with maintainers; [ pacien ];
+    mainProgram = "mediafire-dl";
+```
