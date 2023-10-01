@@ -1,16 +1,16 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: don't implicitly map missing user groups to `nogroup`
-Date: Sun, 01 Oct 2023 09:10:52 +0000
-Message-ID: <258363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: don't implicitly map missing user groups to `nogroup`
+Date: Sun, 01 Oct 2023 09:10:53 +0000
+Message-ID: <258363.patch.4349b88733a3@nixpkgs.nixlore.dev>
+In-Reply-To: <258363@nixpkgs.nixlore.dev>
+References: <258363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258363/commits/4349b88733a31247c839faa406a0da5db5ce8f1a
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 Before: `users.users.user1.group = "group-not-defined-anywhere-else"`
 would result in user1 having the primary group `nogroup`, assigned at
@@ -23,28 +23,39 @@ After: The configuration above results in this eval error:
   - The following users have a primary group that is undefined: user1
   Hint: Add this to your NixOS config:
     users.groups.group-not-defined-anywhere-else = {};
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258363
-base-commit: 58aa6737113478177ad861c2ff20e10bc8ce12af
+ nixos/modules/config/users-groups.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+index 785084209b00..f11a1f82fc2c 100644
+--- a/nixos/modules/config/users-groups.nix
++++ b/nixos/modules/config/users-groups.nix
+@@ -449,6 +449,8 @@ let
+   gidsAreUnique = idsAreUnique (filterAttrs (n: g: g.gid != null) cfg.groups) "gid";
+   sdInitrdUidsAreUnique = idsAreUnique (filterAttrs (n: u: u.uid != null) config.boot.initrd.systemd.users) "uid";
+   sdInitrdGidsAreUnique = idsAreUnique (filterAttrs (n: g: g.gid != null) config.boot.initrd.systemd.groups) "gid";
++  groupNames = lib.mapAttrsToList (n: g: g.name) cfg.groups;
++  usersWithoutExistingGroup = lib.filterAttrs (n: u: !lib.elem u.group groupNames) cfg.users;
+ 
+   spec = pkgs.writeText "users-groups.json" (builtins.toJSON {
+     inherit (cfg) mutableUsers;
+@@ -750,6 +752,18 @@ in {
+       { assertion = !cfg.enforceIdUniqueness || (sdInitrdUidsAreUnique && sdInitrdGidsAreUnique);
+         message = "systemd initrd UIDs and GIDs must be unique!";
+       }
++      { assertion = usersWithoutExistingGroup == {};
++        message =
++          let
++            errUsers = lib.attrNames usersWithoutExistingGroup;
++            missingGroups = lib.unique (lib.mapAttrsToList (n: u: u.group) usersWithoutExistingGroup);
++            mkConfigHint = group: "users.groups.${group} = {};";
++          in ''
++            The following users have a primary group that is undefined: ${lib.concatStringsSep " " errUsers}
++            Hint: Add this to your NixOS configuration:
++              ${lib.concatStringsSep "\n  " (map mkConfigHint missingGroups)}
++          '';
++      }
+       { # If mutableUsers is false, to prevent users creating a
+         # configuration that locks them out of the system, ensure that
+         # there is at least one "privileged" account that has a
