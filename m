@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] Merge pull request #259428 from SuperSandro2000/jupyter-server
-Date: Sun, 01 Oct 2023 21:38:45 +0000
-Message-ID: <258483.patch.247432f9c31f@nixpkgs.nixlore.dev>
-In-Reply-To: <258483@nixpkgs.nixlore.dev>
-References: <258483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rdma-core: split outputs -> out, man, dev
+Date: Sun, 01 Oct 2023 21:38:46 +0000
+Message-ID: <258214.c1742210064@nixpkgs.nixlore.dev>
+In-Reply-To: <258214@nixpkgs.nixlore.dev>
+References: <258214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258483/commits/247432f9c31f5ad8003b03376d2bd4b4239ef3a8
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258214#issuecomment-1742210064
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 247432f9c31f5ad8003b03376d2bd4b4239ef3a8 is a merge and has no patch of its own.]
+@bjornfor  thanks for the tip. I reordered the commits.
