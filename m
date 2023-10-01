@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] yunfaavatar: init at 0.2.0
-Date: Sun, 01 Oct 2023 10:15:50 +0000
-Message-ID: <255688.rc1342112155@nixpkgs.nixlore.dev>
+Date: Sun, 01 Oct 2023 10:31:16 +0000
+Message-ID: <255688.rc1342114020@nixpkgs.nixlore.dev>
 In-Reply-To: <255688.rc1342108943@nixpkgs.nixlore.dev>
 References: <255688@nixpkgs.nixlore.dev> <255688.rc1342108943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255688#discussion_r1342112155
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255688#discussion_r1342114020
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [yunfachi];
 > +    mainProgram = "yunfaavatar";
 
-that's not true. see #246386
+My bad.
