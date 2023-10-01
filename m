@@ -1,65 +1,40 @@
-From: "octodi" <octodi@proton.me>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amap: init at 5.4
-Date: Sun, 01 Oct 2023 16:30:21 +0000
-Message-ID: <258436.patch.29d656eeeb6c@nixpkgs.nixlore.dev>
-In-Reply-To: <258436@nixpkgs.nixlore.dev>
-References: <258436@nixpkgs.nixlore.dev>
+Subject: pyside6: does not include pyside6-uic
+Date: Sun, 01 Oct 2023 16:43:38 +0000
+Message-ID: <258437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258436/commits/29d656eeeb6cb5b28581d8f39b15992172f11d65
-X-GitHub-Login: octodi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258437
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amap/package.nix | 40 ++++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/am/amap/package.nix
+### Describe the bug
+pyside6 does not include any of the pyside tooling such as `pyside6-uic`. This is included in `pyside2-tools` but not for pyside6.
 
-diff --git a/pkgs/by-name/am/amap/package.nix b/pkgs/by-name/am/amap/package.nix
-new file mode 100644
-index 000000000000..bee6d779d5c3
---- /dev/null
-+++ b/pkgs/by-name/am/amap/package.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, stdenv
-+, pkgs
-+, fetchFromGitLab
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "amap";
-+  version = "5.4-4kali3";
-+
-+  src = fetchFromGitLab {
-+    group = "kalilinux";
-+    owner = "packages";
-+    repo = "amap";
-+    rev = "kali/${version}";
-+    hash = "sha256-lLx9oeSgGpDl3FfKxaVQzZoEwrCPrBHM6MGIKAD5h4U=";
-+  };
-+
-+  configurePhase = ''
-+    ./configure --prefix=$out
-+  '';
-+
-+  nativeBuildInputs = with pkgs; [
-+    autoconf
-+    automake
-+  ];
-+
-+  buildInputs = with pkgs; [
-+    libuecc
-+  ];
-+
-+  meta = with lib; {
-+    description = "A next generation scanning tool";
-+    homepage = "https://gitlab.com/kalilinux/packages/amap";
-+    changelog = "https://gitlab.com/packages/amap/-/blob/${src.rev}/CHANGES";
-+    license = licenses.gpl2Only;
-+    maintainers = with maintainers; [ octodi ];
-+    mainProgram = "amap";
-+  };
-+}
+### Expected behavior
+`pyside6-uic` is an available command and/or is provided by a new package (`pyside6-tools`)
+
+### Additional context
+I searched for this on multiple forums. Might be worth looking at this one: https://stackoverflow.com/questions/66672292/how-compile-uic-with-pyside6
+
+### Notify maintainers
+
+@gebner @Enzime
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.55, NixOS, 23.11 (Tapir), 23.11.20230925.6500b45`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - nixpkgs: `/nix/store/i6hq63805y784dml4j8pgkrz3lryxzld-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/258437
