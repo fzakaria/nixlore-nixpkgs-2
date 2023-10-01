@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polaris-web: 67 -> 68
-Date: Sun, 01 Oct 2023 01:52:10 +0000
-Message-ID: <258310.c1741922160@nixpkgs.nixlore.dev>
-In-Reply-To: <258310@nixpkgs.nixlore.dev>
-References: <258310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nest-mpi: 3.5 -> 3.6
+Date: Sun, 01 Oct 2023 01:53:05 +0000
+Message-ID: <258254.merged.1696125185@nixpkgs.nixlore.dev>
+In-Reply-To: <258254@nixpkgs.nixlore.dev>
+References: <258254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258310#issuecomment-1741922160
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258254
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build polaris polaris-web polaris.passthru.tests
+Merged into master as 0396d3b0fb7f62ddc79a506ad3e6124f01d2ed0a.
