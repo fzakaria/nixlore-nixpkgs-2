@@ -1,106 +1,119 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/30] rocmPackages.composable_kernel: unstable-2023-01-16 -> 5.7.0
-Date: Sun, 01 Oct 2023 04:12:19 +0000
-Message-ID: <258328.patch.a3a45bea58e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/30] rocmPackages.clr: replace rocm-opencl-icd
+Date: Sun, 01 Oct 2023 04:12:20 +0000
+Message-ID: <258328.patch.ae91d1330e83@nixpkgs.nixlore.dev>
 In-Reply-To: <258328@nixpkgs.nixlore.dev>
 References: <258328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258328/commits/a3a45bea58e965b90e1abcea08feed78035b32db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258328/commits/ae91d1330e833c8b20be31317cb6e27a43974ef5
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../5/composable_kernel/default.nix           | 24 ++++++++++---------
- pkgs/development/rocm-modules/5/default.nix   |  1 +
- 2 files changed, 14 insertions(+), 11 deletions(-)
+ .../rocm-modules/5/clr/default.nix            | 18 +++++++++++++++
+ pkgs/development/rocm-modules/5/clr/test.nix  | 23 +++++++++++++++++++
+ pkgs/development/rocm-modules/5/default.nix   |  2 +-
+ 3 files changed, 42 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/rocm-modules/5/clr/test.nix
 
-diff --git a/pkgs/development/rocm-modules/5/composable_kernel/default.nix b/pkgs/development/rocm-modules/5/composable_kernel/default.nix
-index 54bf1251c309..2372b27ebe52 100644
---- a/pkgs/development/rocm-modules/5/composable_kernel/default.nix
-+++ b/pkgs/development/rocm-modules/5/composable_kernel/default.nix
-@@ -1,10 +1,10 @@
+diff --git a/pkgs/development/rocm-modules/5/clr/default.nix b/pkgs/development/rocm-modules/5/clr/default.nix
+index d3f811dcc422..c0d4de8cbb7c 100644
+--- a/pkgs/development/rocm-modules/5/clr/default.nix
++++ b/pkgs/development/rocm-modules/5/clr/default.nix
+@@ -1,5 +1,6 @@
  { lib
  , stdenv
++, callPackage
  , fetchFromGitHub
--, unstableGitUpdater
-+, rocmUpdateScript
- , cmake
- , rocm-cmake
--, hip
-+, clr
- , openmp
- , clang-tools-extra
- , gtest
-@@ -15,7 +15,7 @@
+ , rocmUpdateScript
+ , makeWrapper
+@@ -13,6 +14,7 @@
+ , rocm-runtime
+ , roctracer
+ , rocminfo
++, rocm-smi
+ , numactl
+ , libGL
+ , libxml2
+@@ -35,6 +37,11 @@ in stdenv.mkDerivation (finalAttrs: {
+   pname = "clr";
+   version = "5.7.0";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "composable_kernel";
--  version = "unstable-2023-01-16";
-+  version = "5.7.0";
- 
-   outputs = [
-     "out"
-@@ -25,24 +25,21 @@ stdenv.mkDerivation (finalAttrs: {
-     "example"
-   ];
- 
--  # ROCm 5.6 should release composable_kernel as stable with a tag in the future
++  outputs = [
++    "out"
++    "icd"
++  ];
++
    src = fetchFromGitHub {
-     owner = "ROCmSoftwarePlatform";
-     repo = "composable_kernel";
--    rev = "80e05267417f948e4f7e63c0fe807106d9a0c0ef";
--    hash = "sha256-+c0E2UtlG/abweLwCWWjNHDO5ZvSIVKwwwettT9mqR4=";
-+    rev = "rocm-${finalAttrs.version}";
-+    hash = "sha256-Z9X+S2SijGJ8bhr9ghkkWicBUzLzs9fxPpqZxX6BBM4=";
-   };
+     owner = "ROCm-Developer-Tools";
+     repo = "clr";
+@@ -106,6 +113,10 @@ in stdenv.mkDerivation (finalAttrs: {
  
-   nativeBuildInputs = [
-     cmake
-     rocm-cmake
--    hip
-+    clr
-     clang-tools-extra
-   ];
- 
--  buildInputs = [
--    openmp
--  ];
-+  buildInputs = [ openmp ];
- 
-   cmakeFlags = [
-     "-DCMAKE_C_COMPILER=hipcc"
-@@ -71,7 +68,11 @@ stdenv.mkDerivation (finalAttrs: {
-     mv $out/bin/example_* $example/bin
+     # Just link rocminfo, it's easier
+     ln -s ${rocminfo}/bin/* $out/bin
++
++    # Replace rocm-opencl-icd functionality
++    mkdir -p $icd/etc/OpenCL/vendors
++    echo "$out/lib/libamdocl64.so" > $icd/etc/OpenCL/vendors/amdocl64.icd
    '';
  
--  passthru.updateScript = unstableGitUpdater { };
-+  passthru.updateScript = rocmUpdateScript {
-+    name = finalAttrs.pname;
-+    owner = finalAttrs.src.owner;
-+    repo = finalAttrs.src.repo;
-+  };
- 
-   # Times out otherwise
-   requiredSystemFeatures = [ "big-parallel" ];
-@@ -82,5 +83,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = with licenses; [ mit ];
-     maintainers = teams.rocm.members;
-     platforms = platforms.linux;
-+    broken = versions.minor finalAttrs.version != versions.minor stdenv.cc.version;
+   passthru = {
+@@ -134,6 +145,13 @@ in stdenv.mkDerivation (finalAttrs: {
+       owner = finalAttrs.src.owner;
+       repo = finalAttrs.src.repo;
+     };
++
++    impureTests = {
++      clr-icd = callPackage ./test.nix {
++        inherit rocm-smi;
++        clr = finalAttrs.finalPackage;
++      };
++    };
    };
- })
+ 
+   meta = with lib; {
+diff --git a/pkgs/development/rocm-modules/5/clr/test.nix b/pkgs/development/rocm-modules/5/clr/test.nix
+new file mode 100644
+index 000000000000..c02bb4da8886
+--- /dev/null
++++ b/pkgs/development/rocm-modules/5/clr/test.nix
+@@ -0,0 +1,23 @@
++{ lib
++, makeImpureTest
++, clinfo
++, clr
++, rocm-smi
++}:
++
++makeImpureTest {
++  name = "clr-icd";
++  testedPackage = "rocmPackages.clr";
++  nativeBuildInputs = [ clinfo rocm-smi ];
++  OCL_ICD_VENDORS = "${clr.icd}/etc/OpenCL/vendors";
++
++  testScript = ''
++    # Test fails if the number of platforms is 0
++    clinfo | grep -E 'Number of platforms * [1-9]'
++    rocm-smi | grep -A1 GPU
++  '';
++
++  meta = with lib; {
++    maintainers = teams.rocm.members;
++  };
++}
 diff --git a/pkgs/development/rocm-modules/5/default.nix b/pkgs/development/rocm-modules/5/default.nix
-index e0295f08720f..838874f398e2 100644
+index 838874f398e2..ac8a32ef5176 100644
 --- a/pkgs/development/rocm-modules/5/default.nix
 +++ b/pkgs/development/rocm-modules/5/default.nix
-@@ -237,6 +237,7 @@ in rec {
-   };
+@@ -86,7 +86,7 @@ in rec {
  
-   composable_kernel = callPackage ./composable_kernel {
-+    inherit rocmUpdateScript rocm-cmake clr;
-     inherit (llvm) openmp clang-tools-extra;
+   # Replaces hip, opencl-runtime, and rocclr
+   clr = callPackage ./clr {
+-    inherit rocmUpdateScript hip-common hipcc rocm-device-libs rocm-comgr rocm-runtime roctracer rocminfo;
++    inherit rocmUpdateScript hip-common hipcc rocm-device-libs rocm-comgr rocm-runtime roctracer rocminfo rocm-smi;
+     inherit (llvm) clang;
      stdenv = llvm.rocmClangStdenv;
    };
