@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka: 27.0.0 -> 27.1.0
-Date: Sun, 01 Oct 2023 12:05:47 +0000
-Message-ID: <258224.merged.1696161947@nixpkgs.nixlore.dev>
-In-Reply-To: <258224@nixpkgs.nixlore.dev>
-References: <258224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.python-roborock: 0.34.0 -> 0.34.5
+Date: Sun, 01 Oct 2023 12:06:17 +0000
+Message-ID: <258231.merged.1696161977@nixpkgs.nixlore.dev>
+In-Reply-To: <258231@nixpkgs.nixlore.dev>
+References: <258231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258231
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9d911114c8fec7a335387d0c04e3c8cfece9e3e.
+Merged into master as 4c83b3cf75b7e12eb129209ed7e74ac52c5a098b.
