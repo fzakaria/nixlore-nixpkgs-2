@@ -1,17 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] duckdb: 0.8.1 -> 0.9.0
-Date: Sun, 01 Oct 2023 19:07:27 +0000
-Message-ID: <257452.c1742171042@nixpkgs.nixlore.dev>
-In-Reply-To: <257452@nixpkgs.nixlore.dev>
-References: <257452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zutty: init at 0.14
+Date: Sun, 01 Oct 2023 19:20:34 +0000
+Message-ID: <257156.rc1342177431@nixpkgs.nixlore.dev>
+In-Reply-To: <257156.r1651950557@nixpkgs.nixlore.dev>
+References: <257156@nixpkgs.nixlore.dev> <257156.r1651950557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257452#issuecomment-1742171042
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257156#discussion_r1342177431
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bummer. I had to add `test/sql/copy/csv/code_cov/csv_disk_reload.test` back into the exclude list. perhaps i was too optimistic that some of these tests were more stable than from 0.8.1. after that change all succeed for me.
+> diff --git a/pkgs/applications/terminal-emulators/zutty/default.nix b/pkgs/applications/terminal-emulators/zutty/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +, freetype
+> +, wafHook
+> +, python3
+> +, libXmu
+> +, glew-egl
+> +, ucs-fonts
+> +}:
+> +stdenv.mkDerivation rec {
 
-seems like the merges from my PR need to get reverted for pkgs/development/python-modules/duckdb/default.nix and pkgs/development/libraries/duckdb/default.nix. only really need the cmake flags for the library, and then for python remove the autoinstall/autoload flags and add `  BUILD_HTTPFS = 1;` so the httpfs extension is built in for python
+```suggestion
+}:
+
+stdenv.mkDerivation (finalAttrs: {
+```
