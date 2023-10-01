@@ -1,15 +1,25 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.hyperscan: init at 0.6.0
-Date: Sun, 01 Oct 2023 08:58:02 +0000
-Message-ID: <258283.c1742012228@nixpkgs.nixlore.dev>
-In-Reply-To: <258283@nixpkgs.nixlore.dev>
-References: <258283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] arjun: init at 2.2.1
+Date: Sun, 01 Oct 2023 08:58:51 +0000
+Message-ID: <258344.c1742012413@nixpkgs.nixlore.dev>
+In-Reply-To: <258344@nixpkgs.nixlore.dev>
+References: <258344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258283#issuecomment-1742012228
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258344#issuecomment-1742012413
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Made some minor fixes and managed to add hyperscan build on `x86_64-darwin`! Will post `nixpkgs-review` result on both platforms shortly
+```bash
+git reset --hard HEAD~4
+git push -f
+```
+
+To keep the commit history clean it could be worth thinking about remove my two commits as well and fix it in the initial commit. So we would end-up with:
+
+```
+arjun: init at 2.2.1
+maintainers: add octodi
+```
