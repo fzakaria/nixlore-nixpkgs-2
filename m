@@ -1,25 +1,22 @@
 From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.django-webpush: init at 0.3.4
-Date: Sun, 01 Oct 2023 17:43:25 +0000
-Message-ID: <258404.rc1342166361@nixpkgs.nixlore.dev>
-In-Reply-To: <258404.patch.69e7400b0116@nixpkgs.nixlore.dev>
-References: <258404@nixpkgs.nixlore.dev> <258404.patch.69e7400b0116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xml2rfc: 3.18.0 -> 3.18.1
+Date: Sun, 01 Oct 2023 17:48:32 +0000
+Message-ID: <258293.c1742151447@nixpkgs.nixlore.dev>
+In-Reply-To: <258293@nixpkgs.nixlore.dev>
+References: <258293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258404#discussion_r1342166361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258293#issuecomment-1742151447
 X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-webpush/default.nix b/pkgs/development/python-modules/django-webpush/default.nix
-> @@ -0,0 +1,54 @@
-> +{ lib
-> +, buildPythonPackage
-> +, django
-> +, fetchFromGitHub
-> +, pytest-django
+Result of `nixpkgs-review pr 258293` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Unused
-```suggestion
-```
+  4 packages built:
+
+- xml2rfc (python310Packages.xml2rfc)
+- xml2rfc.dist (python310Packages.xml2rfc.dist)
+- python311Packages.xml2rfc
+- python311Packages.xml2rfc.dist
