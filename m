@@ -1,345 +1,83 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/30] rocm-related: move all relevant ROCm derivations to rocmPackages
-Date: Sun, 01 Oct 2023 04:12:11 +0000
-Message-ID: <258328.patch.575ce47fa405@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/30] pythonPackages: barectf: init at 3.1.2
+Date: Sun, 01 Oct 2023 04:12:12 +0000
+Message-ID: <258328.patch.5021abc8de0d@nixpkgs.nixlore.dev>
 In-Reply-To: <258328@nixpkgs.nixlore.dev>
 References: <258328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258328/commits/575ce47fa4051fbb5c234a10eed923d11257749a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258328/commits/5021abc8de0deec0eb36c14b193aff7b84bb1adc
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-clr: init at 5.7.0 (hipamd, opencl, rocclr merged)
 ---
- .../hip-common/0000-fixup-paths.patch         | 129 -------
- .../compilers/hip-common/default.nix          |  59 ---
- .../compilers/hip/0000-fixup-paths.patch      |  62 ---
- pkgs/development/compilers/hip/default.nix    | 197 ----------
- .../compilers/hipcc/0000-fixup-paths.patch    | 130 -------
- pkgs/development/compilers/hipcc/default.nix  |  62 ---
- pkgs/development/compilers/hipify/default.nix |  49 ---
- .../libraries/clang-ocl/default.nix           |  42 --
- .../libraries/composable_kernel/default.nix   |  86 -----
- .../development/libraries/hipblas/default.nix | 100 -----
- pkgs/development/libraries/hipcub/default.nix |  87 -----
- pkgs/development/libraries/hipfft/default.nix | 107 -----
- .../development/libraries/hipfort/default.nix |  66 ----
- .../libraries/hipsolver/default.nix           | 100 -----
- .../libraries/hipsparse/default.nix           | 136 -------
- .../libraries/migraphx/default.nix            | 160 --------
- pkgs/development/libraries/miopen/default.nix | 190 ---------
- pkgs/development/libraries/miopen/deps.nix    |  45 ---
- .../libraries/miopengemm/default.nix          | 123 ------
- pkgs/development/libraries/rccl/default.nix   |  83 ----
- .../libraries/rocalution/default.nix          | 115 ------
- .../development/libraries/rocblas/default.nix | 139 -------
- pkgs/development/libraries/rocclr/default.nix |  64 ---
- .../libraries/rocdbgapi/default.nix           | 101 -----
- pkgs/development/libraries/rocfft/default.nix | 243 ------------
- .../libraries/rocfft/device-install.patch     |  15 -
- .../rocfft/split-kernel-compilation.patch     | 124 ------
- .../libraries/rocm-comgr/cmake.patch          | 365 ------------------
- .../libraries/rocm-comgr/default.nix          |  56 ---
- .../libraries/rocm-core/default.nix           |  36 --
- .../libraries/rocm-device-libs/cmake.patch    |  43 ---
- .../libraries/rocm-device-libs/default.nix    |  50 ---
- .../libraries/rocm-opencl-icd/default.nix     |  26 --
- .../libraries/rocm-opencl-icd/test.nix        |  19 -
- .../libraries/rocm-opencl-runtime/default.nix |  69 ----
- .../libraries/rocm-runtime/default.nix        |  76 ----
- .../libraries/rocm-thunk/default.nix          |  60 ---
- .../development/libraries/rocmlir/default.nix | 106 -----
- .../development/libraries/rocprim/default.nix |  82 ----
- ...0000-dont-require-hsa_amd_aqlprofile.patch |  20 -
- .../libraries/rocprofiler/default.nix         |  66 ----
- .../libraries/rocr-debug-agent/default.nix    |  61 ---
- .../development/libraries/rocrand/default.nix |  85 ----
- .../libraries/rocsolver/default.nix           |  95 -----
- .../libraries/rocsparse/default.nix           | 146 -------
- pkgs/development/libraries/rocsparse/deps.nix | 222 -----------
- .../libraries/rocthrust/default.nix           |  84 ----
- .../libraries/roctracer/default.nix           | 106 -----
- .../rocwmma/0000-dont-fetch-googletest.patch  |  31 --
- .../development/libraries/rocwmma/default.nix | 146 -------
- .../development/libraries/tensile/default.nix |  42 --
- pkgs/development/libraries/ucx/default.nix    |   9 +-
- .../rocm-modules/5/clang-ocl/default.nix      |  42 ++
- .../rocm-modules/5/clr/default.nix            | 147 +++++++
- .../5/composable_kernel/default.nix           |  86 +++++
- pkgs/development/rocm-modules/5/default.nix   | 237 +++++++++++-
- .../rocm-modules/5/hip-common/default.nix     |  44 +++
- .../rocm-modules/5/hipblas/default.nix        | 100 +++++
- .../rocm-modules/5/hipcc/default.nix          |  46 +++
- .../rocm-modules/5/hipcub/default.nix         |  87 +++++
- .../rocm-modules/5/hipfft/default.nix         | 107 +++++
- .../rocm-modules/5/hipfort/default.nix        |  66 ++++
- .../rocm-modules/5/hipify/default.nix         |  50 +++
- .../rocm-modules/5/hipsolver/default.nix      | 100 +++++
- .../rocm-modules/5/hipsparse/default.nix      | 136 +++++++
- .../rocm-modules/5/migraphx/default.nix       | 160 ++++++++
- .../rocm-modules/5/miopen/default.nix         | 190 +++++++++
- .../rocm-modules/5/miopen/deps.nix            |  45 +++
- .../rocm-modules/5/miopengemm/default.nix     | 123 ++++++
- .../rocm-modules/5/rccl/default.nix           |  83 ++++
- .../rocm-modules/5/rdc/default.nix            | 126 ++++++
- .../rocm-modules/5/rocalution/default.nix     | 115 ++++++
- .../rocm-modules/5/rocblas/default.nix        | 139 +++++++
- .../rocm-modules/5/rocdbgapi/default.nix      | 112 ++++++
- .../rocm-modules/5/rocfft/default.nix         | 243 ++++++++++++
- .../5/rocfft/device-install.patch             |  15 +
- .../5/rocfft/split-kernel-compilation.patch   | 124 ++++++
- .../rocm-modules/5/rocgdb/default.nix         |  58 +++
- .../rocm-modules/5/rocm-cmake/default.nix     |  37 ++
- .../rocm-modules/5/rocm-comgr/default.nix     |  55 +++
- .../rocm-modules/5/rocm-core/default.nix      |  36 ++
- .../5/rocm-device-libs/cmake.patch            |  43 +++
- .../5/rocm-device-libs/default.nix            |  50 +++
- .../rocm-modules/5/rocm-runtime/default.nix   |  78 ++++
- .../rocm-modules/5/rocm-smi/cmake.patch       |  89 +++++
- .../rocm-modules/5/rocm-smi/default.nix       |  54 +++
- .../rocm-modules/5/rocm-thunk/default.nix     |  54 +++
- .../rocm-modules/5/rocminfo/default.nix       |  63 +++
- .../rocm-modules/5/rocmlir/default.nix        | 106 +++++
- .../rocm-modules/5/rocprim/default.nix        |  82 ++++
- .../rocm-modules/5/rocprofiler/default.nix    | 108 ++++++
- .../5/rocr-debug-agent/default.nix            |  59 +++
- .../rocm-modules/5/rocrand/default.nix        |  85 ++++
- .../rocm-modules/5/rocsolver/default.nix      |  95 +++++
- .../rocm-modules/5/rocsparse/default.nix      | 146 +++++++
- .../rocm-modules/5/rocsparse/deps.nix         | 222 +++++++++++
- .../rocm-modules/5/rocthrust/default.nix      |  84 ++++
- .../rocm-modules/5/roctracer/default.nix      | 105 +++++
- .../rocwmma/0000-dont-fetch-googletest.patch  |  31 ++
- .../rocm-modules/5/rocwmma/default.nix        | 146 +++++++
- .../rocm-modules/5/tensile/default.nix        |  42 ++
- pkgs/development/rocm-modules/5/update.nix    |   4 +-
- .../build-managers/rocm-cmake/default.nix     |  35 --
- pkgs/development/tools/misc/rdc/default.nix   | 125 ------
- .../development/tools/misc/rocgdb/default.nix |  58 ---
- pkgs/development/tools/rocminfo/default.nix   |  63 ---
- pkgs/tools/system/rocm-smi/cmake.patch        |  89 -----
- pkgs/tools/system/rocm-smi/default.nix        |  46 ---
- pkgs/top-level/all-packages.nix               | 215 +----------
- 109 files changed, 4660 insertions(+), 5541 deletions(-)
- delete mode 100644 pkgs/development/compilers/hip-common/0000-fixup-paths.patch
- delete mode 100644 pkgs/development/compilers/hip-common/default.nix
- delete mode 100644 pkgs/development/compilers/hip/0000-fixup-paths.patch
- delete mode 100644 pkgs/development/compilers/hip/default.nix
- delete mode 100644 pkgs/development/compilers/hipcc/0000-fixup-paths.patch
- delete mode 100644 pkgs/development/compilers/hipcc/default.nix
- delete mode 100644 pkgs/development/compilers/hipify/default.nix
- delete mode 100644 pkgs/development/libraries/clang-ocl/default.nix
- delete mode 100644 pkgs/development/libraries/composable_kernel/default.nix
- delete mode 100644 pkgs/development/libraries/hipblas/default.nix
- delete mode 100644 pkgs/development/libraries/hipcub/default.nix
- delete mode 100644 pkgs/development/libraries/hipfft/default.nix
- delete mode 100644 pkgs/development/libraries/hipfort/default.nix
- delete mode 100644 pkgs/development/libraries/hipsolver/default.nix
- delete mode 100644 pkgs/development/libraries/hipsparse/default.nix
- delete mode 100644 pkgs/development/libraries/migraphx/default.nix
- delete mode 100644 pkgs/development/libraries/miopen/default.nix
- delete mode 100644 pkgs/development/libraries/miopen/deps.nix
- delete mode 100644 pkgs/development/libraries/miopengemm/default.nix
- delete mode 100644 pkgs/development/libraries/rccl/default.nix
- delete mode 100644 pkgs/development/libraries/rocalution/default.nix
- delete mode 100644 pkgs/development/libraries/rocblas/default.nix
- delete mode 100644 pkgs/development/libraries/rocclr/default.nix
- delete mode 100644 pkgs/development/libraries/rocdbgapi/default.nix
- delete mode 100644 pkgs/development/libraries/rocfft/default.nix
- delete mode 100644 pkgs/development/libraries/rocfft/device-install.patch
- delete mode 100644 pkgs/development/libraries/rocfft/split-kernel-compilation.patch
- delete mode 100644 pkgs/development/libraries/rocm-comgr/cmake.patch
- delete mode 100644 pkgs/development/libraries/rocm-comgr/default.nix
- delete mode 100644 pkgs/development/libraries/rocm-core/default.nix
- delete mode 100644 pkgs/development/libraries/rocm-device-libs/cmake.patch
- delete mode 100644 pkgs/development/libraries/rocm-device-libs/default.nix
- delete mode 100644 pkgs/development/libraries/rocm-opencl-icd/default.nix
- delete mode 100644 pkgs/development/libraries/rocm-opencl-icd/test.nix
- delete mode 100644 pkgs/development/libraries/rocm-opencl-runtime/default.nix
- delete mode 100644 pkgs/development/libraries/rocm-runtime/default.nix
- delete mode 100644 pkgs/development/libraries/rocm-thunk/default.nix
- delete mode 100644 pkgs/development/libraries/rocmlir/default.nix
- delete mode 100644 pkgs/development/libraries/rocprim/default.nix
- delete mode 100644 pkgs/development/libraries/rocprofiler/0000-dont-require-hsa_amd_aqlprofile.patch
- delete mode 100644 pkgs/development/libraries/rocprofiler/default.nix
- delete mode 100644 pkgs/development/libraries/rocr-debug-agent/default.nix
- delete mode 100644 pkgs/development/libraries/rocrand/default.nix
- delete mode 100644 pkgs/development/libraries/rocsolver/default.nix
- delete mode 100644 pkgs/development/libraries/rocsparse/default.nix
- delete mode 100644 pkgs/development/libraries/rocsparse/deps.nix
- delete mode 100644 pkgs/development/libraries/rocthrust/default.nix
- delete mode 100644 pkgs/development/libraries/roctracer/default.nix
- delete mode 100644 pkgs/development/libraries/rocwmma/0000-dont-fetch-googletest.patch
- delete mode 100644 pkgs/development/libraries/rocwmma/default.nix
- delete mode 100644 pkgs/development/libraries/tensile/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/clang-ocl/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/clr/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/composable_kernel/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/hip-common/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/hipblas/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/hipcc/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/hipcub/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/hipfft/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/hipfort/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/hipify/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/hipsolver/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/hipsparse/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/migraphx/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/miopen/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/miopen/deps.nix
- create mode 100644 pkgs/development/rocm-modules/5/miopengemm/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rccl/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rdc/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocalution/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocblas/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocdbgapi/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocfft/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocfft/device-install.patch
- create mode 100644 pkgs/development/rocm-modules/5/rocfft/split-kernel-compilation.patch
- create mode 100644 pkgs/development/rocm-modules/5/rocgdb/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocm-cmake/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocm-comgr/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocm-core/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocm-device-libs/cmake.patch
- create mode 100644 pkgs/development/rocm-modules/5/rocm-device-libs/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocm-runtime/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocm-smi/cmake.patch
- create mode 100644 pkgs/development/rocm-modules/5/rocm-smi/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocm-thunk/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocminfo/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocmlir/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocprim/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocprofiler/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocr-debug-agent/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocrand/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocsolver/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocsparse/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocsparse/deps.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocthrust/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/roctracer/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/rocwmma/0000-dont-fetch-googletest.patch
- create mode 100644 pkgs/development/rocm-modules/5/rocwmma/default.nix
- create mode 100644 pkgs/development/rocm-modules/5/tensile/default.nix
- delete mode 100644 pkgs/development/tools/build-managers/rocm-cmake/default.nix
- delete mode 100644 pkgs/development/tools/misc/rdc/default.nix
- delete mode 100644 pkgs/development/tools/misc/rocgdb/default.nix
- delete mode 100644 pkgs/development/tools/rocminfo/default.nix
- delete mode 100644 pkgs/tools/system/rocm-smi/cmake.patch
- delete mode 100644 pkgs/tools/system/rocm-smi/default.nix
+ .../python-modules/barectf/default.nix        | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/barectf/default.nix
 
-[nixlore: this patch is 328847 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/compilers/hip-common/0000-fixup-paths.patch b/pkgs/development/compilers/hip-common/0000-fixup-paths.patch
-diff --git a/pkgs/development/compilers/hip-common/default.nix b/pkgs/development/compilers/hip-common/default.nix
-diff --git a/pkgs/development/compilers/hip/0000-fixup-paths.patch b/pkgs/development/compilers/hip/0000-fixup-paths.patch
-diff --git a/pkgs/development/compilers/hip/default.nix b/pkgs/development/compilers/hip/default.nix
-diff --git a/pkgs/development/compilers/hipcc/0000-fixup-paths.patch b/pkgs/development/compilers/hipcc/0000-fixup-paths.patch
-diff --git a/pkgs/development/compilers/hipcc/default.nix b/pkgs/development/compilers/hipcc/default.nix
-diff --git a/pkgs/development/compilers/hipify/default.nix b/pkgs/development/compilers/hipify/default.nix
-diff --git a/pkgs/development/libraries/clang-ocl/default.nix b/pkgs/development/libraries/clang-ocl/default.nix
-diff --git a/pkgs/development/libraries/composable_kernel/default.nix b/pkgs/development/libraries/composable_kernel/default.nix
-diff --git a/pkgs/development/libraries/hipblas/default.nix b/pkgs/development/libraries/hipblas/default.nix
-diff --git a/pkgs/development/libraries/hipcub/default.nix b/pkgs/development/libraries/hipcub/default.nix
-diff --git a/pkgs/development/libraries/hipfft/default.nix b/pkgs/development/libraries/hipfft/default.nix
-diff --git a/pkgs/development/libraries/hipfort/default.nix b/pkgs/development/libraries/hipfort/default.nix
-diff --git a/pkgs/development/libraries/hipsolver/default.nix b/pkgs/development/libraries/hipsolver/default.nix
-diff --git a/pkgs/development/libraries/hipsparse/default.nix b/pkgs/development/libraries/hipsparse/default.nix
-diff --git a/pkgs/development/libraries/migraphx/default.nix b/pkgs/development/libraries/migraphx/default.nix
-diff --git a/pkgs/development/libraries/miopen/default.nix b/pkgs/development/libraries/miopen/default.nix
-diff --git a/pkgs/development/libraries/miopen/deps.nix b/pkgs/development/libraries/miopen/deps.nix
-diff --git a/pkgs/development/libraries/miopengemm/default.nix b/pkgs/development/libraries/miopengemm/default.nix
-diff --git a/pkgs/development/libraries/rccl/default.nix b/pkgs/development/libraries/rccl/default.nix
-diff --git a/pkgs/development/libraries/rocalution/default.nix b/pkgs/development/libraries/rocalution/default.nix
-diff --git a/pkgs/development/libraries/rocblas/default.nix b/pkgs/development/libraries/rocblas/default.nix
-diff --git a/pkgs/development/libraries/rocclr/default.nix b/pkgs/development/libraries/rocclr/default.nix
-diff --git a/pkgs/development/libraries/rocdbgapi/default.nix b/pkgs/development/libraries/rocdbgapi/default.nix
-diff --git a/pkgs/development/libraries/rocfft/default.nix b/pkgs/development/libraries/rocfft/default.nix
-diff --git a/pkgs/development/libraries/rocfft/device-install.patch b/pkgs/development/libraries/rocfft/device-install.patch
-diff --git a/pkgs/development/libraries/rocfft/split-kernel-compilation.patch b/pkgs/development/libraries/rocfft/split-kernel-compilation.patch
-diff --git a/pkgs/development/libraries/rocm-comgr/cmake.patch b/pkgs/development/libraries/rocm-comgr/cmake.patch
-diff --git a/pkgs/development/libraries/rocm-comgr/default.nix b/pkgs/development/libraries/rocm-comgr/default.nix
-diff --git a/pkgs/development/libraries/rocm-core/default.nix b/pkgs/development/libraries/rocm-core/default.nix
-diff --git a/pkgs/development/libraries/rocm-device-libs/cmake.patch b/pkgs/development/libraries/rocm-device-libs/cmake.patch
-diff --git a/pkgs/development/libraries/rocm-device-libs/default.nix b/pkgs/development/libraries/rocm-device-libs/default.nix
-diff --git a/pkgs/development/libraries/rocm-opencl-icd/default.nix b/pkgs/development/libraries/rocm-opencl-icd/default.nix
-diff --git a/pkgs/development/libraries/rocm-opencl-icd/test.nix b/pkgs/development/libraries/rocm-opencl-icd/test.nix
-diff --git a/pkgs/development/libraries/rocm-opencl-runtime/default.nix b/pkgs/development/libraries/rocm-opencl-runtime/default.nix
-diff --git a/pkgs/development/libraries/rocm-runtime/default.nix b/pkgs/development/libraries/rocm-runtime/default.nix
-diff --git a/pkgs/development/libraries/rocm-thunk/default.nix b/pkgs/development/libraries/rocm-thunk/default.nix
-diff --git a/pkgs/development/libraries/rocmlir/default.nix b/pkgs/development/libraries/rocmlir/default.nix
-diff --git a/pkgs/development/libraries/rocprim/default.nix b/pkgs/development/libraries/rocprim/default.nix
-diff --git a/pkgs/development/libraries/rocprofiler/0000-dont-require-hsa_amd_aqlprofile.patch b/pkgs/development/libraries/rocprofiler/0000-dont-require-hsa_amd_aqlprofile.patch
-diff --git a/pkgs/development/libraries/rocprofiler/default.nix b/pkgs/development/libraries/rocprofiler/default.nix
-diff --git a/pkgs/development/libraries/rocr-debug-agent/default.nix b/pkgs/development/libraries/rocr-debug-agent/default.nix
-diff --git a/pkgs/development/libraries/rocrand/default.nix b/pkgs/development/libraries/rocrand/default.nix
-diff --git a/pkgs/development/libraries/rocsolver/default.nix b/pkgs/development/libraries/rocsolver/default.nix
-diff --git a/pkgs/development/libraries/rocsparse/default.nix b/pkgs/development/libraries/rocsparse/default.nix
-diff --git a/pkgs/development/libraries/rocsparse/deps.nix b/pkgs/development/libraries/rocsparse/deps.nix
-diff --git a/pkgs/development/libraries/rocthrust/default.nix b/pkgs/development/libraries/rocthrust/default.nix
-diff --git a/pkgs/development/libraries/roctracer/default.nix b/pkgs/development/libraries/roctracer/default.nix
-diff --git a/pkgs/development/libraries/rocwmma/0000-dont-fetch-googletest.patch b/pkgs/development/libraries/rocwmma/0000-dont-fetch-googletest.patch
-diff --git a/pkgs/development/libraries/rocwmma/default.nix b/pkgs/development/libraries/rocwmma/default.nix
-diff --git a/pkgs/development/libraries/tensile/default.nix b/pkgs/development/libraries/tensile/default.nix
-diff --git a/pkgs/development/libraries/ucx/default.nix b/pkgs/development/libraries/ucx/default.nix
-diff --git a/pkgs/development/rocm-modules/5/clang-ocl/default.nix b/pkgs/development/rocm-modules/5/clang-ocl/default.nix
-diff --git a/pkgs/development/rocm-modules/5/clr/default.nix b/pkgs/development/rocm-modules/5/clr/default.nix
-diff --git a/pkgs/development/rocm-modules/5/composable_kernel/default.nix b/pkgs/development/rocm-modules/5/composable_kernel/default.nix
-diff --git a/pkgs/development/rocm-modules/5/default.nix b/pkgs/development/rocm-modules/5/default.nix
-diff --git a/pkgs/development/rocm-modules/5/hip-common/default.nix b/pkgs/development/rocm-modules/5/hip-common/default.nix
-diff --git a/pkgs/development/rocm-modules/5/hipblas/default.nix b/pkgs/development/rocm-modules/5/hipblas/default.nix
-diff --git a/pkgs/development/rocm-modules/5/hipcc/default.nix b/pkgs/development/rocm-modules/5/hipcc/default.nix
-diff --git a/pkgs/development/rocm-modules/5/hipcub/default.nix b/pkgs/development/rocm-modules/5/hipcub/default.nix
-diff --git a/pkgs/development/rocm-modules/5/hipfft/default.nix b/pkgs/development/rocm-modules/5/hipfft/default.nix
-diff --git a/pkgs/development/rocm-modules/5/hipfort/default.nix b/pkgs/development/rocm-modules/5/hipfort/default.nix
-diff --git a/pkgs/development/rocm-modules/5/hipify/default.nix b/pkgs/development/rocm-modules/5/hipify/default.nix
-diff --git a/pkgs/development/rocm-modules/5/hipsolver/default.nix b/pkgs/development/rocm-modules/5/hipsolver/default.nix
-diff --git a/pkgs/development/rocm-modules/5/hipsparse/default.nix b/pkgs/development/rocm-modules/5/hipsparse/default.nix
-diff --git a/pkgs/development/rocm-modules/5/migraphx/default.nix b/pkgs/development/rocm-modules/5/migraphx/default.nix
-diff --git a/pkgs/development/rocm-modules/5/miopen/default.nix b/pkgs/development/rocm-modules/5/miopen/default.nix
-diff --git a/pkgs/development/rocm-modules/5/miopen/deps.nix b/pkgs/development/rocm-modules/5/miopen/deps.nix
-diff --git a/pkgs/development/rocm-modules/5/miopengemm/default.nix b/pkgs/development/rocm-modules/5/miopengemm/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rccl/default.nix b/pkgs/development/rocm-modules/5/rccl/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rdc/default.nix b/pkgs/development/rocm-modules/5/rdc/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocalution/default.nix b/pkgs/development/rocm-modules/5/rocalution/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocblas/default.nix b/pkgs/development/rocm-modules/5/rocblas/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocdbgapi/default.nix b/pkgs/development/rocm-modules/5/rocdbgapi/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocfft/default.nix b/pkgs/development/rocm-modules/5/rocfft/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocfft/device-install.patch b/pkgs/development/rocm-modules/5/rocfft/device-install.patch
-diff --git a/pkgs/development/rocm-modules/5/rocfft/split-kernel-compilation.patch b/pkgs/development/rocm-modules/5/rocfft/split-kernel-compilation.patch
-diff --git a/pkgs/development/rocm-modules/5/rocgdb/default.nix b/pkgs/development/rocm-modules/5/rocgdb/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocm-cmake/default.nix b/pkgs/development/rocm-modules/5/rocm-cmake/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocm-comgr/default.nix b/pkgs/development/rocm-modules/5/rocm-comgr/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocm-core/default.nix b/pkgs/development/rocm-modules/5/rocm-core/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocm-device-libs/cmake.patch b/pkgs/development/rocm-modules/5/rocm-device-libs/cmake.patch
-diff --git a/pkgs/development/rocm-modules/5/rocm-device-libs/default.nix b/pkgs/development/rocm-modules/5/rocm-device-libs/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocm-runtime/default.nix b/pkgs/development/rocm-modules/5/rocm-runtime/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocm-smi/cmake.patch b/pkgs/development/rocm-modules/5/rocm-smi/cmake.patch
-diff --git a/pkgs/development/rocm-modules/5/rocm-smi/default.nix b/pkgs/development/rocm-modules/5/rocm-smi/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocm-thunk/default.nix b/pkgs/development/rocm-modules/5/rocm-thunk/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocminfo/default.nix b/pkgs/development/rocm-modules/5/rocminfo/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocmlir/default.nix b/pkgs/development/rocm-modules/5/rocmlir/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocprim/default.nix b/pkgs/development/rocm-modules/5/rocprim/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocprofiler/default.nix b/pkgs/development/rocm-modules/5/rocprofiler/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocr-debug-agent/default.nix b/pkgs/development/rocm-modules/5/rocr-debug-agent/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocrand/default.nix b/pkgs/development/rocm-modules/5/rocrand/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocsolver/default.nix b/pkgs/development/rocm-modules/5/rocsolver/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocsparse/default.nix b/pkgs/development/rocm-modules/5/rocsparse/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocsparse/deps.nix b/pkgs/development/rocm-modules/5/rocsparse/deps.nix
-diff --git a/pkgs/development/rocm-modules/5/rocthrust/default.nix b/pkgs/development/rocm-modules/5/rocthrust/default.nix
-diff --git a/pkgs/development/rocm-modules/5/roctracer/default.nix b/pkgs/development/rocm-modules/5/roctracer/default.nix
-diff --git a/pkgs/development/rocm-modules/5/rocwmma/0000-dont-fetch-googletest.patch b/pkgs/development/rocm-modules/5/rocwmma/0000-dont-fetch-googletest.patch
-diff --git a/pkgs/development/rocm-modules/5/rocwmma/default.nix b/pkgs/development/rocm-modules/5/rocwmma/default.nix
-diff --git a/pkgs/development/rocm-modules/5/tensile/default.nix b/pkgs/development/rocm-modules/5/tensile/default.nix
-diff --git a/pkgs/development/rocm-modules/5/update.nix b/pkgs/development/rocm-modules/5/update.nix
-diff --git a/pkgs/development/tools/build-managers/rocm-cmake/default.nix b/pkgs/development/tools/build-managers/rocm-cmake/default.nix
-diff --git a/pkgs/development/tools/misc/rdc/default.nix b/pkgs/development/tools/misc/rdc/default.nix
-diff --git a/pkgs/development/tools/misc/rocgdb/default.nix b/pkgs/development/tools/misc/rocgdb/default.nix
-diff --git a/pkgs/development/tools/rocminfo/default.nix b/pkgs/development/tools/rocminfo/default.nix
-diff --git a/pkgs/tools/system/rocm-smi/cmake.patch b/pkgs/tools/system/rocm-smi/cmake.patch
-diff --git a/pkgs/tools/system/rocm-smi/default.nix b/pkgs/tools/system/rocm-smi/default.nix
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/575ce47fa4051fbb5c234a10eed923d11257749a.patch
+diff --git a/pkgs/development/python-modules/barectf/default.nix b/pkgs/development/python-modules/barectf/default.nix
+new file mode 100644
+index 000000000000..429e03fbe940
+--- /dev/null
++++ b/pkgs/development/python-modules/barectf/default.nix
+@@ -0,0 +1,44 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, poetry-core
++, pytestCheckHook
++, setuptools
++, jsonschema
++, pyyaml
++, jinja2
++, termcolor
++}:
++
++buildPythonPackage rec {
++  pname = "barectf";
++  version = "3.1.2";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "efficios";
++    repo = "barectf";
++    rev = "v${version}";
++    hash = "sha256-JelFfd3WS012dveNlIljhLdyPmgE9VEOXoZE3MBA/Gw=";
++  };
++
++  nativeBuildInputs = [ poetry-core ];
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  propagatedBuildInputs = [
++    setuptools # needs pkg_resources at runtime
++    jsonschema
++    pyyaml
++    jinja2
++    termcolor
++  ];
++
++  pythonImportsCheck = [ "barectf" ];
++
++  meta = with lib; {
++    description = "Generator of ANSI C tracers which output CTF data streams ";
++    homepage = "https://github.com/efficios/barectf";
++    license = licenses.mit;
++    maintainers = with maintainers; [ Madouura ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4521548cb3d8..c0857bf850f8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1297,6 +1297,8 @@ self: super: with self; {
+     inherit (pkgs.ocaml-ng.ocamlPackages) bap;
+   };
+ 
++  barectf = callPackage ../development/python-modules/barectf { };
++
+   baron = callPackage ../development/python-modules/baron { };
+ 
+   base36 = callPackage ../development/python-modules/base36 { };
