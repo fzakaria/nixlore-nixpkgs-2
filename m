@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] albert: 0.22.4 -> 0.22.9
-Date: Sun, 01 Oct 2023 15:41:11 +0000
-Message-ID: <258011.merged.1696174871@nixpkgs.nixlore.dev>
-In-Reply-To: <258011@nixpkgs.nixlore.dev>
-References: <258011@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_albert_0.22.4_=E2=86=92_0.22.9?=
+Date: Sun, 01 Oct 2023 15:41:12 +0000
+Message-ID: <258002.closed.1696174872@nixpkgs.nixlore.dev>
+In-Reply-To: <258002@nixpkgs.nixlore.dev>
+References: <258002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258002
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54397558e3933ba17009da13b32d1aa211be5c07.
+Closed.
