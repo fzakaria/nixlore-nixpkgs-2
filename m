@@ -1,30 +1,27 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_kaufkauflist:_2.2.0_=E2=86=92_3.0.0?=
-Date: Sun, 01 Oct 2023 22:54:23 +0000
-Message-ID: <258420.rc1342198919@nixpkgs.nixlore.dev>
-In-Reply-To: <258420.patch.41a80a152ef4@nixpkgs.nixlore.dev>
-References: <258420@nixpkgs.nixlore.dev> <258420.patch.41a80a152ef4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: fix wait-online on networking.useDHCP default configuration
+Date: Sun, 01 Oct 2023 22:56:04 +0000
+Message-ID: <258345.rc1342199074@nixpkgs.nixlore.dev>
+In-Reply-To: <258345.patch.28ab2b278d78@nixpkgs.nixlore.dev>
+References: <258345@nixpkgs.nixlore.dev> <258345.patch.28ab2b278d78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258420#discussion_r1342198919
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258345#discussion_r1342199074
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/kaufkauflist/default.nix b/pkgs/applications/misc/kaufkauflist/default.nix
-> @@ -1,31 +1,31 @@
-> -{ lib, buildPackages, buildGoModule, fetchFromGitHub, esbuild, buildNpmPackage, fetchFromGitea }:
-> +{ lib, buildPackages, fetchFromGitHub, buildNpmPackage, fetchFromGitea, nix-update-script}:
+> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+> @@ -2724,9 +2724,13 @@ let
+> [...]
+> +
+> +          Setting this option to false requires that a non-default network be configured and
+> +          `linkConfig.RequiredForOnline` to be set on it, since otherwise systemd will never
+> +          consider the system to be online.
+>          '';
+>          type = types.bool;
+> -        default = false;
+> +        default = true;
 
-```suggestion
-{ lib
-, buildPackages
-, fetchFromGitHub
-, buildNpmPackage
-, fetchFromGitea
-, nix-update-script
-}:
-```
-
-Small nit since the spacing is inconsistent
+Wait what? These shouldn't be enabled by default no matter what. They should be enabled (with `mkDefault`) when `networking.useDHCP` is true.
