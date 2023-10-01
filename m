@@ -1,45 +1,17 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildpack: 0.30.0 -> 0.31.0
-Date: Sun, 01 Oct 2023 12:14:24 +0000
-Message-ID: <258390.patch.7ea0a17b9a9c@nixpkgs.nixlore.dev>
-In-Reply-To: <258390@nixpkgs.nixlore.dev>
-References: <258390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] update duckdb to 0.9.0
+Date: Sun, 01 Oct 2023 12:32:40 +0000
+Message-ID: <258203.c1742066971@nixpkgs.nixlore.dev>
+In-Reply-To: <258203@nixpkgs.nixlore.dev>
+References: <258203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258390/commits/7ea0a17b9a9c3c52d350720b3922c859a7b11d85
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258203#issuecomment-1742066971
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/buildpacks/pack/compare/v0.30.0...v0.31.0
-
-Changelog: https://github.com/buildpacks/pack/releases/tag/v0.31.0
----
- pkgs/development/tools/buildpack/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/buildpack/default.nix b/pkgs/development/tools/buildpack/default.nix
-index 6756fe150893..0f09d2814068 100644
---- a/pkgs/development/tools/buildpack/default.nix
-+++ b/pkgs/development/tools/buildpack/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "pack";
--  version = "0.30.0";
-+  version = "0.31.0";
- 
-   src = fetchFromGitHub {
-     owner = "buildpacks";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-o9c1MUxyZpqk10UbW5y9JqX2Z62K7hDeSEiFGIUnoAs=";
-+    hash = "sha256-v46Yfj0gRT84R1vttKkpan28dkeJWHNgzKzI+ZVCiNc=";
-   };
- 
--  vendorHash = "sha256-k2ZgFjSO3yHS0pO7xZx6a5E4J35ou2AmjbiV2M9OGTk=";
-+  vendorHash = "sha256-KZ2nAd+5D5PFgSDhNeHg6Hnp+h7HqZ2CRsKUek0KZhM=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+`nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` passes -- not sure why i am not seeing the same failure in the lisp stuff as the other PR
+20 packages built:
+duckdb mycli mycli.dist python310Packages.duckdb python310Packages.duckdb-engine python310Packages.duckdb-engine.dist python310Packages.duckdb.dist python310Packages.ibis-framework python310Packages.ibis-framework.dist python310Packages.sqlglot python310Packages.sqlglot.dist python311Packages.duckdb python311Packages.duckdb-engine python311Packages.duckdb-engine.dist python311Packages.duckdb.dist python311Packages.ibis-framework python311Packages.ibis-framework.dist python311Packages.sqlglot python311Packages.sqlglot.dist sbclPackages.duckdb
