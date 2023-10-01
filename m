@@ -1,16 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refactor: clean up neovim file
-Date: Sun, 01 Oct 2023 14:14:35 +0000
-Message-ID: <258407.c1742095334@nixpkgs.nixlore.dev>
-In-Reply-To: <258407@nixpkgs.nixlore.dev>
-References: <258407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] girouette: init at 0.7.4
+Date: Sun, 01 Oct 2023 14:14:50 +0000
+Message-ID: <258411.r1651911648@nixpkgs.nixlore.dev>
+In-Reply-To: <258411@nixpkgs.nixlore.dev>
+References: <258411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258407#issuecomment-1742095334
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258411#pullrequestreview-1651911648
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-welcome to the family \o/ 
-You may find the configuring process for neovim very complex in nix and it sadly is. I've got a lot of cleanup I plan to do before the next nixos release (23.11) to simplify that so stay tuned (https://github.com/NixOS/nixpkgs/pull/257924)
+Changes requested.
+
+wait sorry shouldn't have approved before maintainer is sorted, ignore that.
