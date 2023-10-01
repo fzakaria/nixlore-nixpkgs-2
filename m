@@ -1,31 +1,18 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gnome2: remove reference to gdk_pixbuf (throw since 2022-02)
-Date: Sun, 01 Oct 2023 19:45:59 +0000
-Message-ID: <258462.patch.c0073d1ddaee@nixpkgs.nixlore.dev>
-In-Reply-To: <258462@nixpkgs.nixlore.dev>
-References: <258462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackfire: 2.21.0 -> 2.22.0
+Date: Sun, 01 Oct 2023 19:46:09 +0000
+Message-ID: <258454.c1742181377@nixpkgs.nixlore.dev>
+In-Reply-To: <258454@nixpkgs.nixlore.dev>
+References: <258454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258462/commits/c0073d1ddaeea2bba22a0848da7d24bdbfa446e6
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258454#issuecomment-1742181377
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> * Minor update
+> * Move to by-name folder
 
-diff --git a/pkgs/desktops/gnome-2/default.nix b/pkgs/desktops/gnome-2/default.nix
-index 2adc897d085d..76cb60f9f5f1 100644
---- a/pkgs/desktops/gnome-2/default.nix
-+++ b/pkgs/desktops/gnome-2/default.nix
-@@ -44,7 +44,7 @@ lib.makeScope pkgs.newScope (self: with self; {
- } // lib.optionalAttrs config.allowAliases {
-   inherit (pkgs)
-     # GTK Libs
--    glib glibmm atk atkmm cairo pango pangomm gdk_pixbuf gtkmm2 libcanberra-gtk2
-+    glib glibmm atk atkmm cairo pango pangomm gtkmm2 libcanberra-gtk2
- 
-     # Included for backwards compatibility
-     libsoup libwnck2 gtk-doc gnome-doc-utils
+That sounds like two commits. Can you make it so?
