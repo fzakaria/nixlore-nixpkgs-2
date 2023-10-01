@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.walrus: init at 0.9.3
-Date: Sun, 01 Oct 2023 14:04:37 +0000
-Message-ID: <257655.merged.1696169077@nixpkgs.nixlore.dev>
-In-Reply-To: <257655@nixpkgs.nixlore.dev>
-References: <257655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkd3d: 1.8 -> 1.9
+Date: Sun, 01 Oct 2023 14:30:07 +0000
+Message-ID: <258003.merged.1696170607@nixpkgs.nixlore.dev>
+In-Reply-To: <258003@nixpkgs.nixlore.dev>
+References: <258003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257655
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258003
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b675b5c772fa377a49947f808d558f507a89fda.
+Merged into master as f8387ffc769bd79dc220e9da40a0ca985b0d463b.
