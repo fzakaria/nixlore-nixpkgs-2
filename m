@@ -1,74 +1,51 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss-mdns: fix version number format, general cleanup
-Date: Sun, 01 Oct 2023 13:53:53 +0000
-Message-ID: <258408.patch.0f8f06733af0@nixpkgs.nixlore.dev>
-In-Reply-To: <258408@nixpkgs.nixlore.dev>
-References: <258408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] protobuf: introduce new upstream versioning scheme
+Date: Sun, 01 Oct 2023 13:55:57 +0000
+Message-ID: <258409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258408/commits/0f8f06733af064f766c7f3f0fe171774ab79fb11
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258409
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/nss-mdns/default.nix | 23 ++++++++++------------
- 1 file changed, 10 insertions(+), 13 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/networking/nss-mdns/default.nix b/pkgs/tools/networking/nss-mdns/default.nix
-index 9c1bb43a6732..f0c47fe945e1 100644
---- a/pkgs/tools/networking/nss-mdns/default.nix
-+++ b/pkgs/tools/networking/nss-mdns/default.nix
-@@ -2,27 +2,27 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nss-mdns";
--  version = "v0.15.1";
-+  version = "0.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "lathiat";
--    repo = pname;
--    rev = version;
-+    repo = "nss-mdns";
-+    rev = "v${version}";
-     hash = "sha256-iRaf9/gu9VkGi1VbGpxvC5q+0M8ivezCz/oAKEg5V1M=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
-+
-   # Note: Although `nss-mdns' works by talking to `avahi-daemon', it
-   # doesn't depend on the Avahi libraries.  Instead, it contains
-   # hand-written D-Bus code to talk to the Avahi daemon.
- 
--  configureFlags =
--    [ # Try to use the Avahi daemon before resolving on our own.
--      "--enable-avahi"
--
--      # Connect to the daemon at `/var/run/avahi-daemon/socket'.
--      "--localstatedir=/var"
--    ];
-+  configureFlags = [
-+    # Try to use the Avahi daemon before resolving on our own.
-+    "--enable-avahi"
-+    # Connect to the daemon at `/var/run/avahi-daemon/socket'.
-+    "--localstatedir=/var"
-+  ];
- 
-   meta = {
-     description = "The mDNS Name Service Switch (NSS) plug-in";
-@@ -33,13 +33,10 @@ stdenv.mkDerivation rec {
-       resolution by common Unix/Linux programs in the ad-hoc mDNS
-       domain `.local'.
-     '';
--
-     homepage = "http://0pointer.de/lennart/projects/nss-mdns/";
-     license = lib.licenses.lgpl2Plus;
--
-     # Supports both the GNU and FreeBSD NSS.
-     platforms = lib.platforms.gnu ++ lib.platforms.linux ++ lib.platforms.freebsd;
--
-     maintainers = [ ];
-   };
- }
+* python310Packages.protobuf3: use dedicated package definition
+  `python310Packages.protobuf3` is a legacy package with original versioning scheme. It's easier to mantain such a legacy dedicated package definition.
+* protobuf_{21,23,24}: init at 21.12, 23.4, 24.3
+  protobuf3_{21,23,24} will be kept as-is for compatibility. There will no new packages with `protobuf3_` prefix. When they become outdated we can remove them.
+  To avoid massive rebuilds, protobuf is kept to pointing to `protobuf3_24` right now.  A follow-up PR will use `protobuf_24`.
+  Future versions of protobuf will use the `protobuf_<majar version>` pattern.
+* python310Packages.protobuf: use pkgs.protobuf_24
+  * Refactor `pkgs/development/python-modules/protobuf/default.nix` to use new versioning scheme.
+  * Pin protobuf to new `protobuf_24` package
+    protobuf still points to `protobuf3_24`. A follow-up PR will undo this action with protobuf pointing to `protobuf_24`.
+
+On master for testing, will go to staging when ready.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258409
+base-commit: aca616eec24900694a6105e4066e62f32b311fc8
