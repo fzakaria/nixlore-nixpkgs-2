@@ -1,40 +1,42 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] octant{,-desktop}: mark as insecure (CVE-2023-5217)
-Date: Sun, 01 Oct 2023 18:10:13 +0000
-Message-ID: <258448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] octant{,-desktop}: mark as insecure (CVE-2023-5217)
+Date: Sun, 01 Oct 2023 18:10:14 +0000
+Message-ID: <258448.patch.da100fa4fff0@nixpkgs.nixlore.dev>
+In-Reply-To: <258448@nixpkgs.nixlore.dev>
+References: <258448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258448/commits/da100fa4fff0489c4e062edeb5363510487b064c
 X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Marks the package containing vulnerable Electron versions per request in #258061 and as a part of #258048
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258448
-base-commit: fcf981a219ef7b910c83871ba202a883cbf7b3d6
+ pkgs/applications/networking/cluster/octant/default.nix | 1 +
+ pkgs/applications/networking/cluster/octant/desktop.nix | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/networking/cluster/octant/default.nix b/pkgs/applications/networking/cluster/octant/default.nix
+index 733e4c04a9cc..b638a157f261 100644
+--- a/pkgs/applications/networking/cluster/octant/default.nix
++++ b/pkgs/applications/networking/cluster/octant/default.nix
+@@ -63,5 +63,6 @@ stdenv.mkDerivation rec {
+     license = licenses.asl20;
+     maintainers = with maintainers; [ jk ];
+     platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
++    knownVulnerabilities = [ "CVE-2023-5217" ];
+   };
+ }
+diff --git a/pkgs/applications/networking/cluster/octant/desktop.nix b/pkgs/applications/networking/cluster/octant/desktop.nix
+index b34e167e8c94..be58a52a6527 100644
+--- a/pkgs/applications/networking/cluster/octant/desktop.nix
++++ b/pkgs/applications/networking/cluster/octant/desktop.nix
+@@ -69,6 +69,7 @@ let
+     license = licenses.asl20;
+     maintainers = with maintainers; [ jk ];
+     platforms = [ "x86_64-linux" "x86_64-darwin" ];
++    knownVulnerabilities = [ "CVE-2023-5217" ];
+   };
+ 
+ in
