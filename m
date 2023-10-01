@@ -1,31 +1,32 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/22] kodi: make patch urls reproducible
-Date: Sun, 01 Oct 2023 16:08:05 +0000
-Message-ID: <258431.patch.789d8bab2f2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/22] arrpc: make patch urls reproducible
+Date: Sun, 01 Oct 2023 16:08:06 +0000
+Message-ID: <258431.patch.3154cd1c7fda@nixpkgs.nixlore.dev>
 In-Reply-To: <258431@nixpkgs.nixlore.dev>
 References: <258431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258431/commits/789d8bab2f2d2fe99df97b3fc02df863ed4c6454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258431/commits/3154cd1c7fda4b25fde0b6da24295dc4a26a7d42
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/kodi/unwrapped.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ar/arrpc/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
-index bb2c34083515..0f0008bd7a1c 100644
---- a/pkgs/applications/video/kodi/unwrapped.nix
-+++ b/pkgs/applications/video/kodi/unwrapped.nix
-@@ -116,7 +116,7 @@ in stdenv.mkDerivation {
-       # Remove with the next release: https://github.com/xbmc/xbmc/pull/23453
-       (fetchpatch {
-         name = "Fix fmt10 compat";
--        url = "https://github.com/xbmc/xbmc/pull/23453.patch";
-+        url = "https://github.com/xbmc/xbmc/compare/acca69baa2eae65123e78ee2f77249181725ef5d...26c164a28cfd18ceef7a1f2bbba5bf8a4a5a750c.patch";
-         hash = "sha256-zMUparbQ8gfgeXj8W3MDmPi5OgLNz/zGCJINU7H6Rx0=";
-       })
-     ];
+diff --git a/pkgs/by-name/ar/arrpc/package.nix b/pkgs/by-name/ar/arrpc/package.nix
+index 15ad34b39d7f..eeb4dd4fef25 100644
+--- a/pkgs/by-name/ar/arrpc/package.nix
++++ b/pkgs/by-name/ar/arrpc/package.nix
+@@ -21,7 +21,8 @@ buildNpmPackage {
+   # Remove after next release
+   patches = [
+     (fetchpatch {
+-      url = "https://github.com/OpenAsar/arrpc/pull/50.patch";
++      # https://github.com/OpenAsar/arrpc/pull/50
++      url = "https://github.com/OpenAsar/arrpc/commit/7fa6c90204450eb3952ce9cddfecb0a5ba5e4313.patch";
+       hash = "sha256-qFlrbe2a4x811wpmWUcGDe2CPlt9x3HI+/t0P2v4kPc=";
+     })
+   ];
