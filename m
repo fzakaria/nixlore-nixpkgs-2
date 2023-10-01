@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-bin: 115.3.0 -> 115.3.1
-Date: Sun, 01 Oct 2023 16:25:42 +0000
-Message-ID: <258433.merged.1696177542@nixpkgs.nixlore.dev>
-In-Reply-To: <258433@nixpkgs.nixlore.dev>
-References: <258433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] thunderbird-bin: 115.3.0 -> 115.3.1
+Date: Sun, 01 Oct 2023 16:26:12 +0000
+Message-ID: <258435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258433
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258435
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4c7764b38930c8b99f4cea17eb367ed064abb9f.
+Bot-based backport to `release-23.05`, triggered by a label in #258433.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258435
+base-commit: fcf981a219ef7b910c83871ba202a883cbf7b3d6
