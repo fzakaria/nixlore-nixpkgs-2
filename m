@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] cargo-binstall: 1.4.2 -> 1.4.3
-Date: Sun, 01 Oct 2023 21:38:54 +0000
-Message-ID: <258483.patch.3745b57677ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] Merge pull request #259666 from emilytrau/minimal-gcc-7
+Date: Sun, 01 Oct 2023 21:38:55 +0000
+Message-ID: <258483.patch.a7e95a4f752b@nixpkgs.nixlore.dev>
 In-Reply-To: <258483@nixpkgs.nixlore.dev>
 References: <258483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258483/commits/3745b57677ea55a20c192499c992fd6d28732a63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258483/commits/a7e95a4f752bf0a541fdf0819870149188bba26a
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-binstall/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-binstall/default.nix b/pkgs/development/tools/rust/cargo-binstall/default.nix
-index 177029648f12..9d05ace68ef6 100644
---- a/pkgs/development/tools/rust/cargo-binstall/default.nix
-+++ b/pkgs/development/tools/rust/cargo-binstall/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-binstall";
--  version = "1.4.2";
-+  version = "1.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "cargo-bins";
-     repo = "cargo-binstall";
-     rev = "v${version}";
--    hash = "sha256-x+fjngKdSS3ujWs2FbdcRSLi99wEuhi3f7uf7wEAvY8=";
-+    hash = "sha256-z69uGnXyzV4spa3pNMwZrqOX1i0RYCgo8dwfZ86MBlA=";
-   };
- 
--  cargoHash = "sha256-p/O8v08GjccJGMTvSdAFgOZAMG9jjXmvlJykzyne84w=";
-+  cargoHash = "sha256-/eXdbHDVzM4hHRfP/gw+IXZVDuZcergGyotnvQEKEiw=";
- 
-   nativeBuildInputs = [
-     pkg-config
+[nixlore: commit a7e95a4f752bf0a541fdf0819870149188bba26a is a merge and has no patch of its own.]
