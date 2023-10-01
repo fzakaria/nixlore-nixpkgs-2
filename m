@@ -1,15 +1,30 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-23.05] cups: 2.4.6 -> 2.4.7
-Date: Sun, 01 Oct 2023 17:07:42 +0000
-Message-ID: <257637.merged.1696180062@nixpkgs.nixlore.dev>
-In-Reply-To: <257637@nixpkgs.nixlore.dev>
-References: <257637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dtaidistance: init at 2.3.10
+Date: Sun, 01 Oct 2023 18:11:31 +0000
+Message-ID: <257845.rc1342169203@nixpkgs.nixlore.dev>
+In-Reply-To: <257845.patch.c8a72f1dbf4f@nixpkgs.nixlore.dev>
+References: <257845@nixpkgs.nixlore.dev> <257845.patch.c8a72f1dbf4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257637
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257845#discussion_r1342169203
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-23.05 as 8e81dc050bc5e4e490f0f0573f72693c03f6a553.
+> diff --git a/pkgs/development/python-modules/dtaidistance/default.nix b/pkgs/development/python-modules/dtaidistance/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  buildInputs = [ llvmPackages.openmp ];
+> +
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    homepage = "https://dtaidistance.readthedocs.io";
+> +    description = "Time series distances: Dynamic Time Warping (fast DTW implementation in C)";
+
+```suggestion
+    description = "Time series distances: Dynamic Time Warping (fast DTW implementation in C)";
+    changelog = "https://github.com/wannesm/dtaidistance/releases/tag/${src.rev}";
+```
