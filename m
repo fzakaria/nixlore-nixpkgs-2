@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.millheater: 0.11.5 -> 0.11.6
-Date: Sun, 01 Oct 2023 09:02:47 +0000
-Message-ID: <258354.merged.1696150967@nixpkgs.nixlore.dev>
-In-Reply-To: <258354@nixpkgs.nixlore.dev>
-References: <258354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrangel: 7.15.4 -> 7.16.0
+Date: Sun, 01 Oct 2023 09:03:34 +0000
+Message-ID: <258342.r1651865944@nixpkgs.nixlore.dev>
+In-Reply-To: <258342@nixpkgs.nixlore.dev>
+References: <258342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258354
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258342#pullrequestreview-1651865944
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40ad1deb222fc6cf0e0736f2974c9b5b93374b15.
+Approved.
+
+Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>
