@@ -1,37 +1,38 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raspberrypi-eeprom: add awk to wrapper
-Date: Sun, 01 Oct 2023 08:39:22 +0000
-Message-ID: <258360.patch.636f8ab84120@nixpkgs.nixlore.dev>
-In-Reply-To: <258360@nixpkgs.nixlore.dev>
-References: <258360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] arjun: init at 2.2.1
+Date: Sun, 01 Oct 2023 08:43:51 +0000
+Message-ID: <258344.r1651863091@nixpkgs.nixlore.dev>
+In-Reply-To: <258344@nixpkgs.nixlore.dev>
+References: <258344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258360/commits/636f8ab84120632a05dbba4a32159be24f2ade08
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258344#pullrequestreview-1651863091
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/raspberrypi-eeprom/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix b/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix
-index 3c19db403917..6a429a77c57b 100644
---- a/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix
-+++ b/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix
-@@ -1,5 +1,5 @@
- { stdenvNoCC, lib, fetchFromGitHub, makeWrapper
--, python3, binutils-unwrapped, findutils, kmod, pciutils, libraspberrypi
-+, python3, binutils-unwrapped, findutils, gawk, kmod, pciutils, libraspberrypi
- }:
- stdenvNoCC.mkDerivation rec {
-   pname = "raspberrypi-eeprom";
-@@ -40,6 +40,7 @@ stdenvNoCC.mkDerivation rec {
-         --prefix PATH : "${lib.makeBinPath ([
-           binutils-unwrapped
-           findutils
-+          gawk
-           kmod
-           pciutils
-           (placeholder "out")
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.maintainers` is set
+- [x] package builds (see hhttps://github.com/NixOS/nixpkgs/pull/258344#issuecomment-1742001448)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-258344-3]$ ./results/arjun/bin/arjun 
+    _
+   /_| _ '
+  (  |/ /(//) v2.2.1
+      _/      
+
+[-] No target(s) specified
+```
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
