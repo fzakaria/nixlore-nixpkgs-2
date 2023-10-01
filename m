@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] fh: 0.1.5 -> 0.1.6
-Date: Sun, 01 Oct 2023 21:38:21 +0000
-Message-ID: <258483.patch.fb2667364531@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] Merge pull request #259767 from r-ryantm/auto-update/f3d
+Date: Sun, 01 Oct 2023 21:38:22 +0000
+Message-ID: <258483.patch.84389d088838@nixpkgs.nixlore.dev>
 In-Reply-To: <258483@nixpkgs.nixlore.dev>
 References: <258483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258483/commits/fb26673645316dbb7a5a8d7648214241b21b105d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258483/commits/84389d08883860d184bb62c250af7480ce58e0b2
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/nix/fh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/nix/fh/default.nix b/pkgs/tools/nix/fh/default.nix
-index 9ee82ba6aa12..1cb74a60dcfa 100644
---- a/pkgs/tools/nix/fh/default.nix
-+++ b/pkgs/tools/nix/fh/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "fh";
--  version = "0.1.5";
-+  version = "0.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "DeterminateSystems";
-     repo = "fh";
-     rev = "v${version}";
--    hash = "sha256-DWuGtjwz3cIR1IxJV8Kwm7vn2LijGGuPX8TOcwFvWXc=";
-+    hash = "sha256-Pbw1yggqIzmY23DuxrmSSf9IbOy5olAqVWectq97j20=";
-   };
- 
--  cargoHash = "sha256-vZJRDVraDMSzBpZ8W6EENySJz44dkWdejSuvaYTFs6Q=";
-+  cargoHash = "sha256-vr5M2TAty9z/n9wdA/ANnRp7Hq5S3Hpa4dE7mA59Keg=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+[nixlore: commit 84389d08883860d184bb62c250af7480ce58e0b2 is a merge and has no patch of its own.]
