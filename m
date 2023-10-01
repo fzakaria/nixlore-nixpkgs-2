@@ -1,17 +1,24 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neil: Clojure tools not yet in expected location
-Date: Sun, 01 Oct 2023 09:52:02 +0000
-Message-ID: <258132.c1742026309@nixpkgs.nixlore.dev>
-In-Reply-To: <258132@nixpkgs.nixlore.dev>
-References: <258132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.hyperscan: init at 0.6.0
+Date: Sun, 01 Oct 2023 09:53:20 +0000
+Message-ID: <258283.c1742026584@nixpkgs.nixlore.dev>
+In-Reply-To: <258283@nixpkgs.nixlore.dev>
+References: <258283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258132#issuecomment-1742026309
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258283#issuecomment-1742026584
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sg-qwt Looking again to your stacktrace, I think that issue has been fixed in https://github.com/NixOS/nixpkgs/pull/253100, I can run `neil` with `nix run github:NixOS/nixpkgs/nixos-unstable#neil`.
+Result of `nixpkgs-review pr 258283` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Could you try to update you nixpkgs version? If you can't (or don't want to ), you could override the babashka version, with something like `pkgs.neil.override {babashka = pkgs.babashka-unwrapped;}` see https://nixos.org/manual/nixpkgs/stable/#sec-pkg-override
+  6 packages built:
+
+- hyperscan
+- hyperscan.dev
+- python310Packages.hyperscan
+- python310Packages.hyperscan.dist
+- python311Packages.hyperscan
+- python311Packages.hyperscan.dist
