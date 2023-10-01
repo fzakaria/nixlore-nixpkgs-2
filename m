@@ -1,52 +1,38 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.mat2: disable test_all_parametred test
-Date: Sun, 01 Oct 2023 11:56:44 +0000
-Message-ID: <258383.patch.0f9ecf1da34e@nixpkgs.nixlore.dev>
-In-Reply-To: <258383@nixpkgs.nixlore.dev>
-References: <258383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] buildNpmPackage: support makeWrapperArgs
+Date: Sun, 01 Oct 2023 11:57:05 +0000
+Message-ID: <258384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258383/commits/0f9ecf1da34ecaa078f674532a30b714808c6383
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258384
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`test_all_parametred` test is too sensitive.
-It frequently fails when exiftool is updated and adds support for new metadata.
+## Description of changes
 
-Also migrated `unittestCheckHook` to `pytestCheckHook` to be able to disable
-the test (not possible easily with unittest). We can do that safely
-since pytest also supports unittest test suites.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/mat2/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mat2/default.nix b/pkgs/development/python-modules/mat2/default.nix
-index 97b9090cc250..1646d3ac7246 100644
---- a/pkgs/development/python-modules/mat2/default.nix
-+++ b/pkgs/development/python-modules/mat2/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , stdenv
- , buildPythonPackage
--, unittestCheckHook
-+, pytestCheckHook
- , pythonOlder
- , fetchFromGitLab
- , substituteAll
-@@ -88,9 +88,12 @@ buildPythonPackage rec {
-     install -Dm 444 dolphin/mat2.desktop -t "$out/share/kservices5/ServiceMenus"
-   '';
- 
--  nativeCheckInputs = [ unittestCheckHook ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
--  unittestFlagsArray = [ "-v" ];
-+  disabledTests = [
-+    # Frequently fails when exiftool is updated and adds support for new metadata.
-+    "test_all_parametred"
-+  ];
- 
-   meta = with lib; {
-     description = "A handy tool to trash your metadata";
+GitHub: https://github.com/NixOS/nixpkgs/pull/258384
+base-commit: 70890d855e56ded11ce7721e7ee23cb704cfc78c
