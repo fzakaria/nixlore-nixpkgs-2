@@ -1,29 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.composer: use `fetchgit`
-Date: Sun, 01 Oct 2023 08:44:01 +0000
-Message-ID: <258281.rc1342100823@nixpkgs.nixlore.dev>
-In-Reply-To: <258281.patch.1231c76417b7@nixpkgs.nixlore.dev>
-References: <258281@nixpkgs.nixlore.dev> <258281.patch.1231c76417b7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] arjun: init at 2.2.1
+Date: Sun, 01 Oct 2023 08:46:05 +0000
+Message-ID: <258344.c1742009169@nixpkgs.nixlore.dev>
+In-Reply-To: <258344@nixpkgs.nixlore.dev>
+References: <258344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258281#discussion_r1342100823
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258344#issuecomment-1742009169
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
-> @@ -1,16 +1,17 @@
-> [...]
->  
->    pname = "composer";
->    version = "2.6.4";
->  
-> -  src = fetchFromGitHub {
-> -    owner = "composer";
-> -    repo = "composer";
-> +  # Using `fetchgit` prevent the `composer.lock` file from being stripped out
+[53bf26f](https://github.com/NixOS/nixpkgs/pull/258344/commits/53bf26fa2347aec5732f4d2fe70ef8a195b6bf76) and [7015c36](https://github.com/NixOS/nixpkgs/pull/258344/commits/7015c36a1005a58de5cf1e51eeb316c86527fff2) should be removed from this PR.
 
-s/prevent/prevents/g I think?
-
-Also, not sure if I follow here. What exactly does that mean?
+I suggest to create branches for changes `git checkout -b [new-package-name or something else] master`. Easier to keep track than working on `master`.
