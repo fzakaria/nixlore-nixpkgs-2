@@ -1,128 +1,44 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] wavebox: 10.117.21-2 -> 10.118.5-2
+Subject: [PATCH 0/1] [23.05] armcord,mailspring: mark as insecure (CVE-2023-4863)
 Date: Sun, 01 Oct 2023 15:51:49 +0000
-Message-ID: <258429.patch.93d7c04dac8a@nixpkgs.nixlore.dev>
-In-Reply-To: <258429@nixpkgs.nixlore.dev>
-References: <258429@nixpkgs.nixlore.dev>
+Message-ID: <258430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258429/commits/93d7c04dac8af7cc0b2b28cc0de7a00cb11bbafb
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258430
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refactor to remove let.
-Use nix-update in update script.
----
- .../instant-messengers/wavebox/default.nix    | 46 ++++++++++---------
- .../instant-messengers/wavebox/update.sh      | 14 +-----
- 2 files changed, 26 insertions(+), 34 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/wavebox/default.nix b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-index c7fedc51b582..21a8a4a96303 100644
---- a/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-@@ -4,6 +4,7 @@
- , gtk3
- , gtk4
- , libnotify
-+, copyDesktopItems
- , makeDesktopItem
- , makeWrapper
- , mesa
-@@ -17,26 +18,13 @@
- , xorg
- }:
- 
--let
--  version = "10.117.21-2";
--  desktopItem = makeDesktopItem rec {
--    name = "Wavebox";
--    exec = "wavebox";
--    icon = "wavebox";
--    desktopName = name;
--    genericName = name;
--    categories = [ "Network" "WebBrowser" ];
--  };
--
--  tarball = "Wavebox_${version}.tar.gz";
--
--in
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "wavebox";
--  inherit version;
-+  version = "10.118.5-2";
-+
-   src = fetchurl {
--    url = "https://download.wavebox.app/stable/linux/tar/${tarball}";
--    sha256 = "1g2mf3xmcaz3y6vwa65r4ccw71ddqj1cn12p0k1f1xawfl74kc5c";
-+    url = "https://download.wavebox.app/stable/linux/tar/Wavebox_${version}.tar.gz";
-+    sha256 = "sha256-TxMl8pdycCMY6NFi5MSLZg0p/+KmuAPQOm370bPMm/0=";
-   };
- 
-   # don't remove runtime deps
-@@ -44,7 +32,7 @@ stdenv.mkDerivation {
-   # ignore optional Qt 6 shim
-   autoPatchelfIgnoreMissingDeps = [ "libQt6Widgets.so.6" "libQt6Gui.so.6" "libQt6Core.so.6" ];
- 
--  nativeBuildInputs = [ autoPatchelfHook makeWrapper qt5.wrapQtAppsHook ];
-+  nativeBuildInputs = [ autoPatchelfHook makeWrapper qt5.wrapQtAppsHook copyDesktopItems ];
- 
-   buildInputs = with xorg; [
-     libXdmcp
-@@ -64,14 +52,28 @@ stdenv.mkDerivation {
- 
-   runtimeDependencies = [ (lib.getLib udev) libnotify gtk4 ];
- 
-+  desktopItems = [
-+    (makeDesktopItem rec {
-+      name = "Wavebox";
-+      exec = "wavebox";
-+      icon = "wavebox";
-+      desktopName = name;
-+      genericName = name;
-+      categories = [ "Network" "WebBrowser" ];
-+    })
-+  ];
-+
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir -p $out/bin $out/opt/wavebox
-     cp -r * $out/opt/wavebox
- 
--    # provide desktop item and icon
--    mkdir -p $out/share/applications $out/share/icons/hicolor/128x128/apps
--    ln -s ${desktopItem}/share/applications/* $out/share/applications
-+    # provide icon for desktop item
-+    mkdir -p $out/share/icons/hicolor/128x128/apps
-     ln -s $out/opt/wavebox/product_logo_128.png $out/share/icons/hicolor/128x128/apps/wavebox.png
-+
-+    runHook postInstall
-   '';
- 
-   postFixup = ''
-diff --git a/pkgs/applications/networking/instant-messengers/wavebox/update.sh b/pkgs/applications/networking/instant-messengers/wavebox/update.sh
-index dcf0339e8e3a..316f8bfbb7ec 100755
---- a/pkgs/applications/networking/instant-messengers/wavebox/update.sh
-+++ b/pkgs/applications/networking/instant-messengers/wavebox/update.sh
-@@ -1,15 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p coreutils curl jq
--set -euo pipefail
--
--cd $(dirname "${BASH_SOURCE[0]}")
--
--setKV () {
--    sed -i "s|$2 = \".*\"|$2 = \"${3:-}\"|" $1
--}
-+#!nix-shell -i bash -p nix-update curl jq
- 
- version=$(curl "https://download.wavebox.app/stable/linux/latest.json" | jq --raw-output '.["urls"]["tar"] | match("https://download.wavebox.app/stable/linux/tar/Wavebox_(.+).tar.gz").captures[0]["string"]')
--
--sha256_linux64=$(nix-prefetch-url --quiet https://download.wavebox.app/stable/linux/tar/Wavebox_${version}.tar.gz)
--setKV ./default.nix version $version
--setKV ./default.nix sha256 "$sha256_linux64"
-+nix-update wavebox --version "$version"
+Backport of #258217.
+
+See #254798. Upstream has not provided any update for this critical vulnerability in > 2 weeks. These programs are also likely vulnerable to many more old vulnerabilities due to using EOL versions of Electron.
+
+(cherry picked from commit dddf103e809579a24346098f49fc9530454a492d)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258430
+base-commit: 74316e15dfb2f7b7423af68728be8b02e7e5d9cb
