@@ -1,40 +1,43 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] polaris-web: 67 -> 68
-Date: Sun, 01 Oct 2023 01:28:08 +0000
-Message-ID: <258310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] polaris-web: 67 -> 68
+Date: Sun, 01 Oct 2023 01:28:09 +0000
+Message-ID: <258310.patch.d90059651ddb@nixpkgs.nixlore.dev>
+In-Reply-To: <258310@nixpkgs.nixlore.dev>
+References: <258310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258310/commits/d90059651ddbd6d03067667481f3141398e8f1fa
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Diff: https://github.com/agersant/polaris-web/compare/build-67...build-number-68
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258310
-base-commit: d2f79d7443e96b7ea2beb96528c322530f4a54b3
+ pkgs/servers/polaris/web.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/polaris/web.nix b/pkgs/servers/polaris/web.nix
+index d0c310c2ad86..19d35103281d 100644
+--- a/pkgs/servers/polaris/web.nix
++++ b/pkgs/servers/polaris/web.nix
+@@ -5,16 +5,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "polaris-web";
+-  version = "67";
++  version = "68";
+ 
+   src = fetchFromGitHub {
+     owner = "agersant";
+     repo = "polaris-web";
+     rev = "build-${version}";
+-    hash = "sha256-mhrgHNbqxLhhLWP4eu1A3ytrx9Q3X0EESL2LuTfgsBE=";
++    hash = "sha256-YvVNTqv/DQzRyMuDgDdtCyoQbt4EqVztGa0NO92pO/Q=";
+   };
+ 
+-  npmDepsHash = "sha256-lScXbxkJiRq5LLFkoz5oZsmKz8I/t1rZJVonfct9r+0=";
++  npmDepsHash = "sha256-c11CWJB76gX+Bxmqac3VxWjJxQVzYCaaf+pmQQpnOds=";
+ 
+   env.CYPRESS_INSTALL_BINARY = "0";
+ 
