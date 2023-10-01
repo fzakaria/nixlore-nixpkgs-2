@@ -1,43 +1,42 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] eza: 0.14.0 -> 0.14.1
-Date: Sun, 01 Oct 2023 21:37:43 +0000
-Message-ID: <258483.patch.dfdc60c3b2db@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] espup: 0.5.0 -> 0.6.1
+Date: Sun, 01 Oct 2023 21:37:44 +0000
+Message-ID: <258483.patch.219b22b3880b@nixpkgs.nixlore.dev>
 In-Reply-To: <258483@nixpkgs.nixlore.dev>
 References: <258483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258483/commits/dfdc60c3b2db0e49957c0351cc36e37d041bf376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258483/commits/219b22b3880b757c2c393aea6d10ff7df37c8f40
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 ---
- pkgs/by-name/ez/eza/package.nix | 6 +++---
+ pkgs/development/tools/espup/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ez/eza/package.nix b/pkgs/by-name/ez/eza/package.nix
-index 63eb8fbb6200..04f68bbd9f30 100644
---- a/pkgs/by-name/ez/eza/package.nix
-+++ b/pkgs/by-name/ez/eza/package.nix
-@@ -17,16 +17,16 @@
+diff --git a/pkgs/development/tools/espup/default.nix b/pkgs/development/tools/espup/default.nix
+index fdc21ffe63ec..927f002e547a 100644
+--- a/pkgs/development/tools/espup/default.nix
++++ b/pkgs/development/tools/espup/default.nix
+@@ -15,16 +15,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "eza";
--  version = "0.14.0";
-+  version = "0.14.1";
+   pname = "espup";
+-  version = "0.5.0";
++  version = "0.6.1";
  
    src = fetchFromGitHub {
-     owner = "eza-community";
-     repo = "eza";
+     owner = "esp-rs";
+     repo = "espup";
      rev = "v${version}";
--    hash = "sha256-T/3JUjeBw5r1E0hnMRWbMsuqKKHSVSC12HIgOAU0Gi4=";
-+    hash = "sha256-6Hb+Zt9brnmxVXVUPhJa6yh8fccrD56UXoCw/wZGowI=";
+-    hash = "sha256-Eb0Q+Ju5nTXL0XvNhAo4Mc+ZP/vOfld313H9/oI3I2U=";
++    hash = "sha256-2LSlnGte65eemlDw67mPhmf+RuLwnbavNyMYMLgrx/E=";
    };
  
--  cargoHash = "sha256-Wao9J684kSZT/StCNtBDJCdx9tiWTlU+WxCYHD6oeqw=";
-+  cargoHash = "sha256-01LuDse7bbq8jT7q8P9ncyQUqCAXR9pK6GmsaDUNYck=";
+-  cargoHash = "sha256-ZKku6ElEtYXxwqeWTDKcCuZ4Wgqonc0B9nMyNd0VcdU=";
++  cargoHash = "sha256-4Gm8nQIsZzaPYtqf7eAyX0iX0rUFBnEiavJR1qcc8/g=";
  
-   nativeBuildInputs = [ cmake pkg-config installShellFiles pandoc ];
-   buildInputs = [ zlib ]
+   nativeBuildInputs = [
+     pkg-config
