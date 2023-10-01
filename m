@@ -1,28 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunarvim: init 1.3.0
-Date: Sun, 01 Oct 2023 01:12:55 +0000
-Message-ID: <257063.rc1342030417@nixpkgs.nixlore.dev>
-In-Reply-To: <257063.patch.266e0f99a483@nixpkgs.nixlore.dev>
-References: <257063@nixpkgs.nixlore.dev> <257063.patch.266e0f99a483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stacks: 2.62 -> 2.65
+Date: Sun, 01 Oct 2023 01:20:19 +0000
+Message-ID: <257369.merged.1696123219@nixpkgs.nixlore.dev>
+In-Reply-To: <257369@nixpkgs.nixlore.dev>
+References: <257369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257063#discussion_r1342030417
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257369
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lunarvim/package.nix b/pkgs/by-name/lu/lunarvim/package.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir $out
-> +
-> +
-
-```suggestion
-```
+Merged into master as d2f79d7443e96b7ea2beb96528c322530f4a54b3.
