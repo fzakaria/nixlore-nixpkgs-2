@@ -1,10 +1,12 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: use `pkgs.config` instead of `config.nixpkgs.config`
-Date: Sun, 01 Oct 2023 17:49:53 +0000
-Message-ID: <258447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: use `pkgs.config` instead of `config.nixpkgs.config`
+Date: Sun, 01 Oct 2023 17:49:54 +0000
+Message-ID: <258447.patch.e53c99eb1726@nixpkgs.nixlore.dev>
+In-Reply-To: <258447@nixpkgs.nixlore.dev>
+References: <258447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258447/commits/e53c99eb17265d7000d95db909cd1494618deefa
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,48 @@ Content-Transfer-Encoding: 8bit
 `pkgs` may be passed in externally, in which case `config.nixpkgs.config` will not be set.
 
 Follow-up to #257458.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258447
-base-commit: 58aa6737113478177ad861c2ff20e10bc8ce12af
+ nixos/modules/hardware/all-firmware.nix          | 2 +-
+ nixos/modules/programs/firefox.nix               | 2 +-
+ nixos/modules/virtualisation/virtualbox-host.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/hardware/all-firmware.nix b/nixos/modules/hardware/all-firmware.nix
+index 9e7a01c58afe..08141bb0e87b 100644
+--- a/nixos/modules/hardware/all-firmware.nix
++++ b/nixos/modules/hardware/all-firmware.nix
+@@ -69,7 +69,7 @@ in {
+     })
+     (mkIf cfg.enableAllFirmware {
+       assertions = [{
+-        assertion = !cfg.enableAllFirmware || config.nixpkgs.config.allowUnfree;
++        assertion = !cfg.enableAllFirmware || pkgs.config.allowUnfree;
+         message = ''
+           the list of hardware.enableAllFirmware contains non-redistributable licensed firmware files.
+             This requires nixpkgs.config.allowUnfree to be true.
+diff --git a/nixos/modules/programs/firefox.nix b/nixos/modules/programs/firefox.nix
+index 43cf64cf1d82..83a3edaf813e 100644
+--- a/nixos/modules/programs/firefox.nix
++++ b/nixos/modules/programs/firefox.nix
+@@ -237,7 +237,7 @@ in
+           # copy-pasted from the wrapper; TODO: figure out fix
+           applicationName = cfg.package.binaryName or (lib.getName cfg.package);
+ 
+-          nixpkgsConfig = config.nixpkgs.config.${applicationName} or {};
++          nixpkgsConfig = pkgs.config.${applicationName} or {};
+           optionConfig = cfg.wrapperConfig;
+           nmhConfig = {
+             enableBrowserpass = nmh.browserpass;
+diff --git a/nixos/modules/virtualisation/virtualbox-host.nix b/nixos/modules/virtualisation/virtualbox-host.nix
+index b1565a09682a..9741ea090f79 100644
+--- a/nixos/modules/virtualisation/virtualbox-host.nix
++++ b/nixos/modules/virtualisation/virtualbox-host.nix
+@@ -91,7 +91,7 @@ in
+   };
+ 
+   config = mkIf cfg.enable (mkMerge [{
+-    warnings = mkIf (config.nixpkgs.config.virtualbox.enableExtensionPack or false)
++    warnings = mkIf (pkgs.config.virtualbox.enableExtensionPack or false)
+       ["'nixpkgs.virtualbox.enableExtensionPack' has no effect, please use 'virtualisation.virtualbox.host.enableExtensionPack'"];
+     boot.kernelModules = [ "vboxdrv" "vboxnetadp" "vboxnetflt" ];
+     boot.extraModulePackages = [ kernelModules ];
