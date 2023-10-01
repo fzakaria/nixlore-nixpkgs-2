@@ -1,17 +1,25 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrangel: 7.15.4 -> 7.16.0
-Date: Sun, 01 Oct 2023 09:03:34 +0000
-Message-ID: <258342.r1651865944@nixpkgs.nixlore.dev>
-In-Reply-To: <258342@nixpkgs.nixlore.dev>
-References: <258342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.hyperscan: init at 0.6.0
+Date: Sun, 01 Oct 2023 09:10:28 +0000
+Message-ID: <258283.c1742015840@nixpkgs.nixlore.dev>
+In-Reply-To: <258283@nixpkgs.nixlore.dev>
+References: <258283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258342#pullrequestreview-1651865944
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258283#issuecomment-1742015840
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 258283` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>
+  7 packages built:
+
+- hyperscan
+- noseyparker
+- python310Packages.hyperscan
+- python311Packages.hyperscan
+- rspamd
+- secretscanner
+- suricata
