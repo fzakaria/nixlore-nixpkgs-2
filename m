@@ -1,17 +1,19 @@
-From: "henkery" <henkery@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunatask: 1.7.5 -> 1.7.6
-Date: Sun, 01 Oct 2023 19:17:00 +0000
-Message-ID: <258438.r1651950200@nixpkgs.nixlore.dev>
-In-Reply-To: <258438@nixpkgs.nixlore.dev>
-References: <258438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eduke32: 20221225 -> 20230926
+Date: Sun, 01 Oct 2023 19:17:53 +0000
+Message-ID: <258457.c1742173753@nixpkgs.nixlore.dev>
+In-Reply-To: <258457@nixpkgs.nixlore.dev>
+References: <258457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258438#pullrequestreview-1651950200
-X-GitHub-Login: henkery
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258457#issuecomment-1742173753
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 258457` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: henkery <henkery@users.noreply.github.com>
+  1 package built:
+
+- eduke32
