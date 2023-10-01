@@ -1,15 +1,15 @@
-From: "kylejamesross" <kylejamesross@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: astrojs/language-server
-Date: Sun, 01 Oct 2023 18:18:18 +0000
-Message-ID: <255184.closed.1696184298@nixpkgs.nixlore.dev>
-In-Reply-To: <255184@nixpkgs.nixlore.dev>
-References: <255184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/stdenv/linux: Add powerpc64 bootstrap-files
+Date: Sun, 01 Oct 2023 22:15:34 +0000
+Message-ID: <255451.c1742219298@nixpkgs.nixlore.dev>
+In-Reply-To: <255451@nixpkgs.nixlore.dev>
+References: <255451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255184
-X-GitHub-Login: kylejamesross
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255451#issuecomment-1742219298
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Also readd it to make-bootstrap-tools-cross.nix if https://github.com/NixOS/nixpkgs/pull/258476 is merged before this
