@@ -1,40 +1,58 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] atom*: drop
-Date: Sun, 01 Oct 2023 16:50:58 +0000
-Message-ID: <258440@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] mattermost-desktop: remove no longer used atomEnv and autoPatchelfHook
+Date: Sun, 01 Oct 2023 16:50:59 +0000
+Message-ID: <258440.patch.dfc4125c0231@nixpkgs.nixlore.dev>
+In-Reply-To: <258440@nixpkgs.nixlore.dev>
+References: <258440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258440/commits/dfc4125c0231f8cadea5978fa425152095802287
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://atom.io redirects to https://github.blog/2022-06-08-sunsetting-atom/ which explicitly states ``No more security updates`` and the repo is archived since last November. This means atom is probably vulnerable to the recent libwebp and libvpx CVEs and probably more.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258440
-base-commit: 042d50a96cf55880914d007946a8c8182c9a6a48
+ .../mattermost-desktop/default.nix            | 20 +------------------
+ 1 file changed, 1 insertion(+), 19 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
+index 9ea8397e2446..7e3d8fc7a359 100644
+--- a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
+@@ -1,15 +1,8 @@
+ { lib
+ , stdenv
+ , fetchurl
+-, atomEnv
+ , electron_26
+-, systemd
+-, pulseaudio
+-, libxshmfence
+-, libnotify
+-, libappindicator-gtk3
+ , makeWrapper
+-, autoPatchelfHook
+ }:
+ 
+ let
+@@ -38,18 +31,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl (srcs."${system}" or (throw "Unsupported system ${system}"));
+ 
+-  nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
+-
+-  buildInputs = atomEnv.packages ++ [
+-    libxshmfence
+-  ];
+-
+-  runtimeDependencies = [
+-    (lib.getLib systemd)
+-    pulseaudio
+-    libnotify
+-    libappindicator-gtk3
+-  ];
++  nativeBuildInputs = [ makeWrapper ];
+ 
+   installPhase = ''
+     runHook preInstall
