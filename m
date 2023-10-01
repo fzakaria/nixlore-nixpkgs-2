@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: launch script uses coreutils tools
-Date: Sun, 01 Oct 2023 20:12:15 +0000
-Message-ID: <258463.c1742188174@nixpkgs.nixlore.dev>
-In-Reply-To: <258463@nixpkgs.nixlore.dev>
-References: <258463@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_kaufkauflist:_2.2.0_=E2=86=92_3.0.0?=
+Date: Sun, 01 Oct 2023 20:16:56 +0000
+Message-ID: <258420.c1742189500@nixpkgs.nixlore.dev>
+In-Reply-To: <258420@nixpkgs.nixlore.dev>
+References: <258420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258463#issuecomment-1742188174
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258420#issuecomment-1742189500
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> * Remove `buildPackages` and replace `buildPackages.buildGoModule` / `buildPackages.esbuild` with the ones already in the attribute set
 
-https://discourse.nixos.org/t/brave-autorun-not-working-brave-wrapped-line-46-exec-cat-not-found/29525/6
+It's needed for crosscompilation, see <https://github.com/NixOS/nixpkgs/pull/208964#discussion_r1068801499>.
