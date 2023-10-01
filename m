@@ -1,15 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] bloat: unstable-2023-09-18 -> unstable-2023-09-24
-Date: Sun, 01 Oct 2023 08:11:23 +0000
-Message-ID: <258349.merged.1696147883@nixpkgs.nixlore.dev>
-In-Reply-To: <258349@nixpkgs.nixlore.dev>
-References: <258349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.srsly: 2.4.7 -> 2.4.8
+Date: Sun, 01 Oct 2023 08:13:18 +0000
+Message-ID: <258322.r1651858552@nixpkgs.nixlore.dev>
+In-Reply-To: <258322@nixpkgs.nixlore.dev>
+References: <258322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258349
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258322#pullrequestreview-1651858552
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as fd2d77194ac774dd28b09b36d3eccde926291ad4.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
