@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clang-wrapper and gcc-wrapper: add `stdenv.cc.libcxx` to detect the standard C++ library
-Date: Sat, 19 Aug 2023 21:11:51 +0000
-Message-ID: <193086.merged.1692479511@nixpkgs.nixlore.dev>
-In-Reply-To: <193086@nixpkgs.nixlore.dev>
-References: <193086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update tree-sitter grammars and add tree-sitter-racket
+Date: Sun, 01 Oct 2023 21:24:51 +0000
+Message-ID: <193382.c1742206570@nixpkgs.nixlore.dev>
+In-Reply-To: <193382@nixpkgs.nixlore.dev>
+References: <193382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193086
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193382#issuecomment-1742206570
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af0400c50032e17d52091c3db0139c51541b80c0.
+Merge conflict, please open a new PR.
