@@ -1,27 +1,29 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speexdsp: fix crashes with easyeffects
-Date: Sun, 01 Oct 2023 10:19:22 +0000
-Message-ID: <257996.rc1342112569@nixpkgs.nixlore.dev>
-In-Reply-To: <257996.patch.7c139daa0756@nixpkgs.nixlore.dev>
-References: <257996@nixpkgs.nixlore.dev> <257996.patch.7c139daa0756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] structured attrs: prefer `NIX_ATTRS_*_FILE` over `.attrs.*`
+Date: Sun, 01 Oct 2023 10:46:53 +0000
+Message-ID: <257919.rc1342115867@nixpkgs.nixlore.dev>
+In-Reply-To: <257919.rc1342022086@nixpkgs.nixlore.dev>
+References: <257919@nixpkgs.nixlore.dev> <257919.rc1342022086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257996#discussion_r1342112569
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257919#discussion_r1342115867
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -27057,7 +27057,10 @@ with pkgs;
->  
->    libcardiacarrest = callPackage ../misc/libcardiacarrest { };
->  
-> -  easyeffects = callPackage ../applications/audio/easyeffects { };
-> +  easyeffects = callPackage ../applications/audio/easyeffects {
-> +    # Fix crashes with speexdsp effects
-> +    speexdsp = pkgs.speexdsp.override { withFftw3 = false; };
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -16,29 +16,15 @@ if (( "${NIX_DEBUG:-0}" >= 6 )); then
+> [...]
+> -    # https://github.com/NixOS/nix/commit/27ce722
+> -    if [[ -n "${ATTRS_JSON_FILE:-}" ]]; then
+> -        export NIX_ATTRS_JSON_FILE="$ATTRS_JSON_FILE"
+> -    fi
+> -
+> -    if [[ -n "${ATTRS_SH_FILE:-}" ]]; then
+> -        export NIX_ATTRS_SH_FILE="$ATTRS_SH_FILE"
+> -    fi
 
-```suggestion
-    speexdsp = speexdsp.override { withFftw3 = false; };
-```
+> Nix 2.3 is the minimum Nix supported and doesn't provide these vars
+
+This is not quite true, just use `ATTRS_SH_FILE` and `ATTRS_JSON_FILE` as in this removed snippet. Should be kept.
