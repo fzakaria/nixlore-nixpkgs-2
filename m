@@ -1,119 +1,50 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/30] rocmPackages.clr: replace rocm-opencl-icd
-Date: Sun, 01 Oct 2023 04:12:20 +0000
-Message-ID: <258328.patch.ae91d1330e83@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/30] nixos/doc: note ROCm changes
+Date: Sun, 01 Oct 2023 04:12:21 +0000
+Message-ID: <258328.patch.fb9321020577@nixpkgs.nixlore.dev>
 In-Reply-To: <258328@nixpkgs.nixlore.dev>
 References: <258328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258328/commits/ae91d1330e833c8b20be31317cb6e27a43974ef5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258328/commits/fb9321020577ac1ddaabc81488dbb700350eb4e5
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../rocm-modules/5/clr/default.nix            | 18 +++++++++++++++
- pkgs/development/rocm-modules/5/clr/test.nix  | 23 +++++++++++++++++++
- pkgs/development/rocm-modules/5/default.nix   |  2 +-
- 3 files changed, 42 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/rocm-modules/5/clr/test.nix
+ nixos/doc/manual/release-notes/rl-2311.section.md | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/development/rocm-modules/5/clr/default.nix b/pkgs/development/rocm-modules/5/clr/default.nix
-index d3f811dcc422..c0d4de8cbb7c 100644
---- a/pkgs/development/rocm-modules/5/clr/default.nix
-+++ b/pkgs/development/rocm-modules/5/clr/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , stdenv
-+, callPackage
- , fetchFromGitHub
- , rocmUpdateScript
- , makeWrapper
-@@ -13,6 +14,7 @@
- , rocm-runtime
- , roctracer
- , rocminfo
-+, rocm-smi
- , numactl
- , libGL
- , libxml2
-@@ -35,6 +37,11 @@ in stdenv.mkDerivation (finalAttrs: {
-   pname = "clr";
-   version = "5.7.0";
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index d1bbb5c389a7..39011f392986 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -26,6 +26,9 @@
  
-+  outputs = [
-+    "out"
-+    "icd"
-+  ];
-+
-   src = fetchFromGitHub {
-     owner = "ROCm-Developer-Tools";
-     repo = "clr";
-@@ -106,6 +113,10 @@ in stdenv.mkDerivation (finalAttrs: {
+ [`sudo-rs`]: https://github.com/memorysafety/sudo-rs/
  
-     # Just link rocminfo, it's easier
-     ln -s ${rocminfo}/bin/* $out/bin
++- All [ROCm](https://rocm.docs.amd.com/en/latest/) packages have been updated to 5.7.0.
++  - [ROCm](https://rocm.docs.amd.com/en/latest/) package attribute sets are versioned: `rocmPackages` -> `rocmPackages_5`.
 +
-+    # Replace rocm-opencl-icd functionality
-+    mkdir -p $icd/etc/OpenCL/vendors
-+    echo "$out/lib/libamdocl64.so" > $icd/etc/OpenCL/vendors/amdocl64.icd
-   '';
+ ## New Services {#sec-release-23.11-new-services}
  
-   passthru = {
-@@ -134,6 +145,13 @@ in stdenv.mkDerivation (finalAttrs: {
-       owner = finalAttrs.src.owner;
-       repo = finalAttrs.src.repo;
-     };
-+
-+    impureTests = {
-+      clr-icd = callPackage ./test.nix {
-+        inherit rocm-smi;
-+        clr = finalAttrs.finalPackage;
-+      };
-+    };
-   };
+ - [MCHPRS](https://github.com/MCHPR/MCHPRS), a multithreaded Minecraft server built for redstone. Available as [services.mchprs](#opt-services.mchprs.enable).
+@@ -148,6 +151,17 @@
  
-   meta = with lib; {
-diff --git a/pkgs/development/rocm-modules/5/clr/test.nix b/pkgs/development/rocm-modules/5/clr/test.nix
-new file mode 100644
-index 000000000000..c02bb4da8886
---- /dev/null
-+++ b/pkgs/development/rocm-modules/5/clr/test.nix
-@@ -0,0 +1,23 @@
-+{ lib
-+, makeImpureTest
-+, clinfo
-+, clr
-+, rocm-smi
-+}:
-+
-+makeImpureTest {
-+  name = "clr-icd";
-+  testedPackage = "rocmPackages.clr";
-+  nativeBuildInputs = [ clinfo rocm-smi ];
-+  OCL_ICD_VENDORS = "${clr.icd}/etc/OpenCL/vendors";
-+
-+  testScript = ''
-+    # Test fails if the number of platforms is 0
-+    clinfo | grep -E 'Number of platforms * [1-9]'
-+    rocm-smi | grep -A1 GPU
-+  '';
-+
-+  meta = with lib; {
-+    maintainers = teams.rocm.members;
-+  };
-+}
-diff --git a/pkgs/development/rocm-modules/5/default.nix b/pkgs/development/rocm-modules/5/default.nix
-index 838874f398e2..ac8a32ef5176 100644
---- a/pkgs/development/rocm-modules/5/default.nix
-+++ b/pkgs/development/rocm-modules/5/default.nix
-@@ -86,7 +86,7 @@ in rec {
+ - `consul` has been updated to `1.16.0`. See the [release note](https://github.com/hashicorp/consul/releases/tag/v1.16.0) for more details. Once a new Consul version has started and upgraded its data directory, it generally cannot be downgraded to the previous version.
  
-   # Replaces hip, opencl-runtime, and rocclr
-   clr = callPackage ./clr {
--    inherit rocmUpdateScript hip-common hipcc rocm-device-libs rocm-comgr rocm-runtime roctracer rocminfo;
-+    inherit rocmUpdateScript hip-common hipcc rocm-device-libs rocm-comgr rocm-runtime roctracer rocminfo rocm-smi;
-     inherit (llvm) clang;
-     stdenv = llvm.rocmClangStdenv;
-   };
++- `llvmPackages_rocm` has been moved to `rocmPackages.llvm`.
++
++- `hip`, `rocm-opencl-runtime`, `rocm-opencl-icd`, and `rocclr` have been combined into `rocmPackages.clr`.
++
++- `clang-ocl`, `clr`, `composable_kernel`, `hipblas`, `hipcc`, `hip-common`, `hipcub`,
++  `hipfft`, `hipfort`, `hipify`, `hipsolver`, `hipsparse`, `migraphx`, `miopen`, `miopengemm`,
++  `rccl`, `rdc`, `rocalution`, `rocblas`, `rocdgbapi`, `rocfft`, `rocgdb`, `rocm-cmake`,
++  `rocm-comgr`, `rocm-core`, `rocm-device-libs`, `rocminfo`, `rocmlir`, `rocm-runtime`,
++  `rocm-smi`, `rocm-thunk`, `rocprim`, `rocprofiler`, `rocrand`, `rocr-debug-agent`,
++  `rocsolver`, `rocsparse`, `rocthrust`, `roctracer`, `rocwmma`, and `tensile` have been moved to `rocmPackages`.
++
+ - `himalaya` has been updated to `0.8.0`, which drops the native TLS support (in favor of Rustls) and add OAuth 2.0 support. See the [release note](https://github.com/soywod/himalaya/releases/tag/v0.8.0) for more details.
+ 
+ - `nix-prefetch-git` now ignores global and user git config, to improve reproducibility.
