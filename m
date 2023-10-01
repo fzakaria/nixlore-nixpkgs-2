@@ -1,15 +1,15 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] update duckdb to 0.9.0
-Date: Sun, 01 Oct 2023 10:37:26 +0000
-Message-ID: <258203.c1742037634@nixpkgs.nixlore.dev>
-In-Reply-To: <258203@nixpkgs.nixlore.dev>
-References: <258203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edk2: fix build on x86_64-darwin
+Date: Sun, 01 Oct 2023 10:40:23 +0000
+Message-ID: <258309.merged.1696156823@nixpkgs.nixlore.dev>
+In-Reply-To: <258309@nixpkgs.nixlore.dev>
+References: <258309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258203#issuecomment-1742037634
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258309
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@robert-manchester Should we close this PR? https://github.com/NixOS/nixpkgs/pull/257452 is I think a bit further along.
+Merged into master as d18cca8d67121ff05717753843a2e5b5ac432bf9.
