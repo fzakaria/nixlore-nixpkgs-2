@@ -1,29 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] structured attrs: prefer `NIX_ATTRS_*_FILE` over `.attrs.*`
-Date: Sun, 01 Oct 2023 00:14:28 +0000
-Message-ID: <257919.rc1342022086@nixpkgs.nixlore.dev>
-In-Reply-To: <257919.patch.53c5f0841512@nixpkgs.nixlore.dev>
-References: <257919@nixpkgs.nixlore.dev> <257919.patch.53c5f0841512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio3: 3.3.7 -> 3.3.11
+Date: Sun, 01 Oct 2023 00:48:26 +0000
+Message-ID: <257800.merged.1696121306@nixpkgs.nixlore.dev>
+In-Reply-To: <257800@nixpkgs.nixlore.dev>
+References: <257800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257919#discussion_r1342022086
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257800
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -16,29 +16,15 @@ if (( "${NIX_DEBUG:-0}" >= 6 )); then
-> [...]
-> -    # https://github.com/NixOS/nix/commit/27ce722
-> -    if [[ -n "${ATTRS_JSON_FILE:-}" ]]; then
-> -        export NIX_ATTRS_JSON_FILE="$ATTRS_JSON_FILE"
-> -    fi
-> -
-> -    if [[ -n "${ATTRS_SH_FILE:-}" ]]; then
-> -        export NIX_ATTRS_SH_FILE="$ATTRS_SH_FILE"
-> -    fi
-
-Was added in https://github.com/nixos/nixpkgs/commit/1a29857b8a93f5259f0c2e919becc0bf9db24f85
-
-@sternenseemann
+Merged into master as cba1e5d52acb5251b418d0c95c3dcec7d5dc003b.
