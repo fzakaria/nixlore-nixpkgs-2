@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_srb2_2.2.11_=E2=86=92_2.2.13?=
-Date: Sat, 30 Sep 2023 12:02:11 +0000
-Message-ID: <254167.closed.1696075331@nixpkgs.nixlore.dev>
-In-Reply-To: <254167@nixpkgs.nixlore.dev>
-References: <254167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: default to v15 in 23.11
+Date: Sun, 01 Oct 2023 12:56:02 +0000
+Message-ID: <254268.c1742073204@nixpkgs.nixlore.dev>
+In-Reply-To: <254268@nixpkgs.nixlore.dev>
+References: <254268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254167
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254268#issuecomment-1742073204
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm sorry to come up with this now, i haven't seen this PR before it got merged. I think users will probably get confused that `services.postgresql.ensureUsers`/`ensureDatabases` will not "just" work (see #216989 for context). imo we should use postgresql 14 for less confusion (it's okay if you feel different)
