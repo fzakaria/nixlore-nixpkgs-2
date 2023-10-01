@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] f3d: 2.1.0 -> 2.2.1
-Date: Sun, 01 Oct 2023 21:37:52 +0000
-Message-ID: <258483.patch.262fc5e3920c@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] faas-cli: 0.16.14 -> 0.16.16
+Date: Sun, 01 Oct 2023 21:37:53 +0000
+Message-ID: <258483.patch.c676a22b13b6@nixpkgs.nixlore.dev>
 In-Reply-To: <258483@nixpkgs.nixlore.dev>
 References: <258483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258483/commits/262fc5e3920c77e74e57351d62b6d5ba1b4c7098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258483/commits/c676a22b13b61cca6ac496617645f19c42dc6735
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/f3d/default.nix | 4 ++--
+ pkgs/development/tools/faas-cli/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/f3d/default.nix b/pkgs/applications/graphics/f3d/default.nix
-index 918350b3fcb5..0207d3fa13e0 100644
---- a/pkgs/applications/graphics/f3d/default.nix
-+++ b/pkgs/applications/graphics/f3d/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "f3d";
--  version = "2.1.0";
-+  version = "2.2.1";
+diff --git a/pkgs/development/tools/faas-cli/default.nix b/pkgs/development/tools/faas-cli/default.nix
+index 2dfd3f5de4ea..09069eb883f7 100644
+--- a/pkgs/development/tools/faas-cli/default.nix
++++ b/pkgs/development/tools/faas-cli/default.nix
+@@ -18,13 +18,13 @@ let
+ in
+ buildGoModule rec {
+   pname = "faas-cli";
+-  version = "0.16.14";
++  version = "0.16.16";
  
    src = fetchFromGitHub {
-     owner = "f3d-app";
-     repo = "f3d";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-2LDHIeKgLUS2ujJUx2ZerXmZYB9rrT3PYvrtzV4vcHM=";
-+    hash = "sha256-3Pg8uvrUGPKPmsn24q5HPMg9dgvukAXBgSVTW0NiCME=";
+     owner = "openfaas";
+     repo = "faas-cli";
+     rev = version;
+-    sha256 = "sha256-6zMmm1I2lYt/+9OcesW54Pw0V5bdRYQK5eSYAtZ7Xmo=";
++    sha256 = "sha256-QYwUXZdix5GeOYF3F9XR4lIE9cKZGGgEOtROzirLw3o=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   vendorHash = null;
