@@ -1,38 +1,40 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/22] vampire: make patch urls reproducible
-Date: Sun, 01 Oct 2023 16:08:03 +0000
-Message-ID: <258431.patch.7cc9e7c28ece@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/22] hub: make patch urls reproducible
+Date: Sun, 01 Oct 2023 16:08:04 +0000
+Message-ID: <258431.patch.eef610491743@nixpkgs.nixlore.dev>
 In-Reply-To: <258431@nixpkgs.nixlore.dev>
 References: <258431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258431/commits/7cc9e7c28ecef3021462ae77b58f9640ff66f476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258431/commits/eef610491743bcbcbf2cff58ac1a7b7b3dcd12e8
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/logic/vampire/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/version-management/hub/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/vampire/default.nix b/pkgs/applications/science/logic/vampire/default.nix
-index 253c88705aea..a3c1aa3f131d 100644
---- a/pkgs/applications/science/logic/vampire/default.nix
-+++ b/pkgs/applications/science/logic/vampire/default.nix
-@@ -19,13 +19,13 @@ stdenv.mkDerivation rec {
-     # https://github.com/vprover/vampire/pull/54
+diff --git a/pkgs/applications/version-management/hub/default.nix b/pkgs/applications/version-management/hub/default.nix
+index 0ed9d70c4623..4486c71605da 100644
+--- a/pkgs/applications/version-management/hub/default.nix
++++ b/pkgs/applications/version-management/hub/default.nix
+@@ -23,13 +23,15 @@ buildGoModule rec {
+ 
+   patches = [
+     # Fix `fish` completions
++    # https://github.com/github/hub/pull/3036
      (fetchpatch {
-       name = "fix-apple-cygwin-defines.patch";
--      url = "https://github.com/vprover/vampire/pull/54.patch";
-+      url = "https://github.com/vprover/vampire/commit/b4bddd3bcac6a7688742da75c369b7b3213f6d1c.patch";
-       sha256 = "0i6nrc50wlg1dqxq38lkpx4rmfb3lf7s8f95l4jkvqp0nxa20cza";
+-      url = "https://github.com/github/hub/pull/3036.patch";
++      url = "https://github.com/github/hub/commit/439b7699e79471fc789929bcdea2f30bd719963e.patch";
+       hash = "sha256-pR/OkGa2ICR4n1pLNx8E2UTtLeDwFtXxeeTB94KFjC4=";
      })
-     # https://github.com/vprover/vampire/pull/55
+     # Fix `bash` completions
++    # https://github.com/github/hub/pull/2948
      (fetchpatch {
-       name = "fix-wait-any.patch";
--      url = "https://github.com/vprover/vampire/pull/55.patch";
-+      url = "https://github.com/vprover/vampire/commit/6da10eabb333aec54cdf13833ea33cb851159543.patch";
-       sha256 = "1pwfpwpl23bqsgkmmvw6bnniyvp5j9v8l3z9s9pllfabnfcrcz9l";
+-      url = "https://github.com/github/hub/pull/2948.patch";
++      url = "https://github.com/github/hub/commit/64b291006f208fc7db1d5be96ff7db5535f1d853.patch";
+       hash = "sha256-jGFFIvSKEIpTQY0Wz63cqciUk25MzPHv5Z1ox8l7wmo=";
      })
    ];
