@@ -1,68 +1,25 @@
-From: "linuxissuper" <m+nix@linuxistcool.de>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] girouette: init at 0.7.4
-Date: Sun, 01 Oct 2023 14:00:00 +0000
-Message-ID: <258411.patch.1f83264b9fa2@nixpkgs.nixlore.dev>
-In-Reply-To: <258411@nixpkgs.nixlore.dev>
-References: <258411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: Add jerrysm64 to maintainer-list
+Date: Sun, 01 Oct 2023 14:01:48 +0000
+Message-ID: <258323.rc1342140753@nixpkgs.nixlore.dev>
+In-Reply-To: <258323.rc1342131770@nixpkgs.nixlore.dev>
+References: <258323@nixpkgs.nixlore.dev> <258323.rc1342131770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258411/commits/1f83264b9fa2e2bc8c09a267eaf21e3c6cba4362
-X-GitHub-Login: linuxissuper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258323#discussion_r1342140753
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/girouette/package.nix | 43 +++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/gi/girouette/package.nix
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -8027,6 +8027,12 @@
+>      githubId = 854319;
+>      name = "Matt McHenry";
+>    };
+> +  jerrysm64 = {
+> +    email = "jerry.starke@icloud.com";
+> +    github = "jerrysm64";
+> +    githubID = "42114389";
 
-diff --git a/pkgs/by-name/gi/girouette/package.nix b/pkgs/by-name/gi/girouette/package.nix
-new file mode 100644
-index 000000000000..8cfd7dbf8ae1
---- /dev/null
-+++ b/pkgs/by-name/gi/girouette/package.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, pkg-config
-+, dbus
-+, openssl
-+, stdenv
-+, darwin
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "girouette";
-+  version = "0.7.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "gourlaysama";
-+    repo = "girouette";
-+    rev = "v${version}";
-+    hash = "sha256-CROd44lCCXlWF8X/9HyjtTjSlCUFkyke+BjkD4uUqXo=";
-+  };
-+
-+  cargoHash = "sha256-AkagcIewHGPBYrITzI1YNPSJIN13bViDU6tbC+IeakY=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    dbus
-+    openssl
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk.frameworks.Security
-+  ];
-+
-+  meta = with lib; {
-+    description = "Show the weather in the terminal, in style";
-+    homepage = "https://github.com/gourlaysama/girouette";
-+    changelog = "https://github.com/gourlaysama/girouette/blob/${src.rev}/CHANGELOG.md";
-+    license = with licenses; [ asl20 mit ];
-+    maintainers = with maintainers; [ linuxissuper ];
-+    mainProgram = "girouette";
-+  };
-+}
+Just fixed it. Can you double check my edits again, please?
