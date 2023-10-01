@@ -1,15 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.castepxbin: 0.2.0 -> 0.3.0
-Date: Sun, 01 Oct 2023 22:30:40 +0000
-Message-ID: <258095.merged.1696199440@nixpkgs.nixlore.dev>
-In-Reply-To: <258095@nixpkgs.nixlore.dev>
-References: <258095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rclone: add filesystem helpers
+Date: Sun, 01 Oct 2023 22:33:07 +0000
+Message-ID: <258487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258095
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258487
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de290361c29d59f018d225a7646da77c494e82d5.
+This adds a symlink to rclone: mount.rclone
+
+fixes #258478
+
+EDIT:
+also adds rclonefs, needed for non-root mounting
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258487
+base-commit: 142074c2a84ea2f018ed729e9ff6ee97c4f022b8
