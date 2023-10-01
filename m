@@ -1,15 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "octodi" <octodi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] or-tools: fix string_view compilation issue
-Date: Sun, 01 Oct 2023 05:58:23 +0000
-Message-ID: <258332.c1741970056@nixpkgs.nixlore.dev>
-In-Reply-To: <258332@nixpkgs.nixlore.dev>
-References: <258332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unsilence: init at 1.0.9
+Date: Sun, 01 Oct 2023 06:03:53 +0000
+Message-ID: <258179.c1741971163@nixpkgs.nixlore.dev>
+In-Reply-To: <258179@nixpkgs.nixlore.dev>
+References: <258179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258332#issuecomment-1741970056
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258179#issuecomment-1741971163
+X-GitHub-Login: octodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should mark this “Fixes #256266”. Otherwise looks good to me.
+New packages should go under `pkgs/by-name`. For [example](https://github.com/NixOS/nixpkgs/pull/258128/files)
