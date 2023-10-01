@@ -1,17 +1,18 @@
-From: "jue89" <jue89@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.horizon-eda: init at 2.5.0
-Date: Sun, 01 Oct 2023 18:52:13 +0000
-Message-ID: <250633.c1742167187@nixpkgs.nixlore.dev>
-In-Reply-To: <250633@nixpkgs.nixlore.dev>
-References: <250633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] texlive: overrideTeXConfig/withPackages
+Date: Sun, 01 Oct 2023 23:52:41 +0000
+Message-ID: <250805.c1742244157@nixpkgs.nixlore.dev>
+In-Reply-To: <250805@nixpkgs.nixlore.dev>
+References: <250805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250633#issuecomment-1742167187
-X-GitHub-Login: jue89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250805#issuecomment-1742244157
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I applied all your suggestions. `nix run nixpkgs#nixpkgs-review pr 250633` also looks like to work without complaints.
+Now with better documentation (including upgrade examples) https://github.com/NixOS/nixpkgs/blob/dd116774e4e9fe3a103c1284dc588ab34ada854e/doc/languages-frameworks/texlive.section.md
+and virtually 100% backward compatibility (now `withPackages` can cope with old style `passthru.pkgs` TeX packages).
 
-(And sorry @marsam for pinging ... I accidentally added an unrelated change. Already fixed that.)
+Note: we could start by merging the first commits only, to do more testing, then merge documentation & top level changes when ready. Writing the documentation was mainly an exercise to spot the remaining backward compatibility issues.
