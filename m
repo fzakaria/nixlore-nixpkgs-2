@@ -1,48 +1,16 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awsbck: 0.3.4 -> 0.3.5
-Date: Sun, 01 Oct 2023 08:55:07 +0000
-Message-ID: <258362.patch.182d3818309c@nixpkgs.nixlore.dev>
-In-Reply-To: <258362@nixpkgs.nixlore.dev>
-References: <258362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/knot: compatibility with 23.05 config
+Date: Sun, 01 Oct 2023 08:56:55 +0000
+Message-ID: <258361.c1742011947@nixpkgs.nixlore.dev>
+In-Reply-To: <258361@nixpkgs.nixlore.dev>
+References: <258361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258362/commits/182d3818309cee0a4cc512a0946727667baa1940
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258361#issuecomment-1742011947
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/awsbck/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/backup/awsbck/default.nix b/pkgs/tools/backup/awsbck/default.nix
-index f0ef8367e0ee..d8d54dad392d 100644
---- a/pkgs/tools/backup/awsbck/default.nix
-+++ b/pkgs/tools/backup/awsbck/default.nix
-@@ -8,21 +8,21 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "awsbck";
--  version = "0.3.4";
-+  version = "0.3.5";
- 
-   src = fetchFromGitHub {
-     owner = "beeb";
-     repo = "awsbck";
-     rev = "v${version}";
--    hash = "sha256-MDlFCbBAvGovhCO5uxXRQhIN4Fw9wav0afIBNzz3Mow=";
-+    hash = "sha256-BitR4f1VzYs5L7hT5OCbBbe4JvPIOPDQ9byKEkfBDBY=";
-   };
- 
-+  cargoHash = "sha256-J5BI6Gv20iAe2XCt1riLATCnlOg+pcj7q2Gzo2ZN0ms=";
-+
-   nativeBuildInputs = [ installShellFiles ];
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
- 
--  cargoSha256 = "sha256-p7t/QtihdP6dyJ7tKpNkqcyYJvFJG8+fPqSGH7DNAtg=";
--
-   doCheck = false;
- 
-   meta = with lib; {
+Still, the warning... maybe using `mkChangedOptionModule` was a bad idea?
+> trace: warning: The option `services.knot.extraConfig` defined in `makeTest parameters` has been changed to `services.knot.settingsFile` that has a different type. Please read `services.knot.settingsFile` documentation and update your configuration accordingly.
