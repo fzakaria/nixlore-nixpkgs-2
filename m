@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] Merge pull request #259232 from r-ryantm/auto-update/libaec
-Date: Sun, 01 Oct 2023 21:38:39 +0000
-Message-ID: <258483.patch.8b695819902b@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] Merge pull request #259539 from r-ryantm/auto-update/pgbackrest
+Date: Sun, 01 Oct 2023 21:38:40 +0000
+Message-ID: <258483.patch.5b7c69f8143a@nixpkgs.nixlore.dev>
 In-Reply-To: <258483@nixpkgs.nixlore.dev>
 References: <258483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258483/commits/8b695819902b7489522f4bbbc4c50d299624ef5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258483/commits/5b7c69f8143a85bb8648fe9d1bf4e8cf8d7530ee
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8b695819902b7489522f4bbbc4c50d299624ef5d is a merge and has no patch of its own.]
+[nixlore: commit 5b7c69f8143a85bb8648fe9d1bf4e8cf8d7530ee is a merge and has no patch of its own.]
