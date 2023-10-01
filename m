@@ -1,41 +1,37 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: fix RuntimeError issue when building for armv7l and riscv64
-Date: Sun, 01 Oct 2023 11:12:29 +0000
-Message-ID: <258373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: fix RuntimeError issue when building for armv7l and riscv64
+Date: Sun, 01 Oct 2023 11:12:30 +0000
+Message-ID: <258373.patch.7646ffb8bde3@nixpkgs.nixlore.dev>
+In-Reply-To: <258373@nixpkgs.nixlore.dev>
+References: <258373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258373/commits/7646ffb8bde3fd14ce823aea38bfd2c26d6aec26
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix for https://github.com/systemd/systemd/issues/29381
-
-## Things done
-
-- Built on platform(s)
-  - [X] armv7l-linux (cross, native)
-  - [X] riscv64-linux (cross)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258373
-base-commit: 5c5cb215693e3f6de2c5197551dfe7996e503899
+ pkgs/os-specific/linux/systemd/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index a9110e374339..bc1e9bef60b3 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -202,6 +202,14 @@ stdenv.mkDerivation (finalAttrs: {
+     ./0017-core-don-t-taint-on-unmerged-usr.patch
+     ./0018-tpm2_context_init-fix-driver-name-checking.patch
+     ./0019-systemctl-edit-suggest-systemdctl-edit-runtime-on-sy.patch
++
++    # Fix for `RuntimeError: ELF .dynamic section is missing.`
++    # https://github.com/systemd/systemd/issues/29381
++    # https://github.com/systemd/systemd/pull/29392
++    (fetchpatch {
++      url = "https://github.com/systemd/systemd/commit/cecbb162a3134b43d2ca160e13198c73ff34c3ef.patch";
++      hash = "sha256-hWpUosTDA18mYm5nIb9KnjwOlnzbEHgzha/WpyHoC54=";
++    })
+   ] ++ lib.optional stdenv.hostPlatform.isMusl (
+     let
+       oe-core = fetchzip {
