@@ -1,38 +1,88 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "Dennis Wuitz" <dennish@wuitz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.django-webpush: init at 0.3.4
-Date: Sun, 01 Oct 2023 13:42:12 +0000
-Message-ID: <258404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.django-webpush: init at 0.3.4
+Date: Sun, 01 Oct 2023 13:42:13 +0000
+Message-ID: <258404.patch.69e7400b0116@nixpkgs.nixlore.dev>
+In-Reply-To: <258404@nixpkgs.nixlore.dev>
+References: <258404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258404/commits/69e7400b011619b102e58a483c985422b52faba6
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258404
-base-commit: aef16f9cb42290dca27588d6229a668740a79296
+ .../python-modules/django-webpush/default.nix | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-webpush/default.nix
+
+diff --git a/pkgs/development/python-modules/django-webpush/default.nix b/pkgs/development/python-modules/django-webpush/default.nix
+new file mode 100644
+index 000000000000..44d670dfeede
+--- /dev/null
++++ b/pkgs/development/python-modules/django-webpush/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, buildPythonPackage
++, django
++, fetchFromGitHub
++, pythonOlder
++, pythonRelaxDepsHook
++, pywebpush
++, setuptools-scm
++}:
++
++buildPythonPackage rec {
++  pname = "django-webpush";
++  version = "0.3.4";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "safwanrahman";
++    repo = "django-webpush";
++    rev = "refs/tags/${version}";
++    hash = "sha256-Mwp53apdPpBcn7VfDbyDlvLAVAG65UUBhT0w9OKjKbU=";
++  };
++
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    django
++    pywebpush
++  ];
++
++  # nothing to test
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "webpush"
++  ];
++
++  meta = with lib; {
++    description = "A Package made for integrating and sending Web Push Notification in Django Application";
++    homepage = "https://github.com/safwanrahman/django-webpush/";
++    changelog = "https://github.com/safwanrahman/django-webpush/releases/tag/${src.rev}";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ derdennisop ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 565697d308fb..a3600fbded08 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3106,6 +3106,8 @@ self: super: with self; {
+ 
+   django-webpack-loader = callPackage ../development/python-modules/django-webpack-loader { };
+ 
++  django-webpush = callPackage ../development/python-modules/django-webpush { };
++
+   django-widget-tweaks = callPackage ../development/python-modules/django-widget-tweaks { };
+ 
+   dj-database-url = callPackage ../development/python-modules/dj-database-url { };
