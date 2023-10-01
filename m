@@ -1,26 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fwam" <fwam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Couldn't open links in vscode/ium-fhs with Brave Browser in KDE Plasma.
-Date: Sun, 01 Oct 2023 21:18:54 +0000
-Message-ID: <258464.c1742205110@nixpkgs.nixlore.dev>
-In-Reply-To: <258464@nixpkgs.nixlore.dev>
-References: <258464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] vencord: 1.4.7 -> 1.5.3
+Date: Sun, 01 Oct 2023 21:21:53 +0000
+Message-ID: <258469.r1651965498@nixpkgs.nixlore.dev>
+In-Reply-To: <258469@nixpkgs.nixlore.dev>
+References: <258469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258464#issuecomment-1742205110
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258469#pullrequestreview-1651965498
+X-GitHub-Login: fwam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Confirm box:
+Approved.
 
-I don't know the language in the screenshot and can't tell you what the actual problem is but it is surely not that chmod +x is missing on the desktop file. I checked some desktop files on my system and they all didn't have it.
-
-> * Try to open link with VSCodium
-> 
-> * Confirm box will popup
-> 
-> * After confirmation nothing happens
-
-
-Are you using vscodium-fhs? Can you reproduce this with ``xdg-open https://example.com``?
+Reviewed-by: fwam <fwam@users.noreply.github.com>
