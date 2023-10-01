@@ -1,17 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CVE-2023-5217 (libvpx heap buffer overflow) tracking
-Date: Sun, 01 Oct 2023 16:51:07 +0000
-Message-ID: <258048.c1742136877@nixpkgs.nixlore.dev>
-In-Reply-To: <258048@nixpkgs.nixlore.dev>
-References: <258048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.05] cups: 2.4.6 -> 2.4.7
+Date: Sun, 01 Oct 2023 17:07:29 +0000
+Message-ID: <257637.r1651934977@nixpkgs.nixlore.dev>
+In-Reply-To: <257637@nixpkgs.nixlore.dev>
+References: <257637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258048#issuecomment-1742136877
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257637#pullrequestreview-1651934977
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should take this opportunity to drop atom. https://atom.io redirects to https://github.blog/2022-06-08-sunsetting-atom/ which explicitly states ``No more security updates`` and the repo is archived since last November.
+Approved.
 
-#258440
+Cherry-picked to release-23.05 for testing, successfully built passthru.tests from #235748, macos 10.15 & nixos x86_64.
+
+`pkgsCross.aarch64-multiplatform` & `pkgsi686Linux` variants build happily.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
