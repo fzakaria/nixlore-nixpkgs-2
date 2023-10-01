@@ -1,22 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lexmark-aex: init at 1.0
-Date: Sun, 01 Oct 2023 07:35:39 +0000
-Message-ID: <257224.rc1342091482@nixpkgs.nixlore.dev>
-In-Reply-To: <257224.rc1342021562@nixpkgs.nixlore.dev>
-References: <257224@nixpkgs.nixlore.dev> <257224.rc1342021562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] duckdb: 0.8.1 -> 0.9.0
+Date: Sun, 01 Oct 2023 07:43:12 +0000
+Message-ID: <257452.c1741992791@nixpkgs.nixlore.dev>
+In-Reply-To: <257452@nixpkgs.nixlore.dev>
+References: <257452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257224#discussion_r1342091482
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257452#issuecomment-1741992791
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/misc/resholve/oildev.nix b/pkgs/development/misc/resholve/oildev.nix
-> @@ -13,6 +13,7 @@
->  , glibcLocales
->  , six
->  , typing
-> +, yajl
-
-I should really stop using `git commit -a`...
+Ignore me, I messed something stupid up there. I've moved on to the next error.
