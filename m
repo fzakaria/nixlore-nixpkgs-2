@@ -1,45 +1,61 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] tui-journal: 0.3.2 -> 0.3.3
-Date: Sun, 01 Oct 2023 21:39:06 +0000
-Message-ID: <258483.patch.0f373f52d305@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] whisper-ctranslate2: 0.2.7 -> 0.3.1
+Date: Sun, 01 Oct 2023 21:39:07 +0000
+Message-ID: <258483.patch.c04d238bf9b8@nixpkgs.nixlore.dev>
 In-Reply-To: <258483@nixpkgs.nixlore.dev>
 References: <258483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258483/commits/0f373f52d3058c05e7fe1f1cc8c7458adb3920d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258483/commits/c04d238bf9b892253cceef9b5f7097390e036e1b
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/AmmarAbouZor/tui-journal/compare/v0.3.2...v0.3.3
-
-Changelog: https://github.com/AmmarAbouZor/tui-journal/blob/v0.3.3/CHANGELOG.ron
 ---
- pkgs/applications/misc/tui-journal/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/audio/whisper-ctranslate2/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/tui-journal/default.nix b/pkgs/applications/misc/tui-journal/default.nix
-index 25e3058da9aa..39b674d4c3fe 100644
---- a/pkgs/applications/misc/tui-journal/default.nix
-+++ b/pkgs/applications/misc/tui-journal/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tui-journal";
--  version = "0.3.2";
-+  version = "0.3.3";
+diff --git a/pkgs/tools/audio/whisper-ctranslate2/default.nix b/pkgs/tools/audio/whisper-ctranslate2/default.nix
+index 6ca3226bf67a..7238a5493245 100644
+--- a/pkgs/tools/audio/whisper-ctranslate2/default.nix
++++ b/pkgs/tools/audio/whisper-ctranslate2/default.nix
+@@ -1,11 +1,11 @@
+ { lib
++, python3
+ , fetchFromGitHub
+ , nix-update-script
+-, python3
+ }:
+ let
+   pname = "whisper-ctranslate2";
+-  version = "0.2.7";
++  version = "0.3.1";
+ in
+ python3.pkgs.buildPythonApplication {
+   inherit pname version;
+@@ -15,7 +15,7 @@ python3.pkgs.buildPythonApplication {
  
    src = fetchFromGitHub {
-     owner = "AmmarAbouZor";
-     repo = "tui-journal";
-     rev = "v${version}";
--    hash = "sha256-ASozznbqtQc9bIzxbL94t2CHY2/PeXfR1DKfhTmsX74=";
-+    hash = "sha256-UK9Pq+QNEk+AeG5/ohyCiL+lSpENQfiR/Qm0nQGJGrg=";
+     owner = "Softcatala";
+-    repo = pname;
++    repo = "whisper-ctranslate2";
+     rev = version;
+     hash = "sha256-dUmQNKgH+SIlLhUEiaEGXUHZQDr3fidsAU2vATJiXBU=";
    };
+@@ -30,6 +30,15 @@ python3.pkgs.buildPythonApplication {
  
--  cargoHash = "sha256-H+j/i0Gfk7O2TLdw5FYHOrLy/jfMSF4cpzMtQ2XJn2M=";
-+  cargoHash = "sha256-TpNnb3usDkNlcejlSkXb5R1fgVlKNYBFAWi1fEn9uzI=";
+   passthru.updateScript = nix-update-script { };
  
-   nativeBuildInputs = [
-     pkg-config
++  nativeCheckInputs = with python3.pkgs; [
++    nose2
++  ];
++
++  checkPhase = ''
++    # Note: we are not running the `e2e-tests` because they require downloading models from the internet.
++    ${python3.interpreter} -m nose2 -s tests
++  '';
++
+   meta = with lib; {
+     description = "Whisper command line client compatible with original OpenAI client based on CTranslate2";
+     homepage = "https://github.com/Softcatala/whisper-ctranslate2";
