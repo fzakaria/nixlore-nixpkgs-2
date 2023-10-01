@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] update duckdb to 0.9.0
-Date: Sun, 01 Oct 2023 12:50:59 +0000
-Message-ID: <258203.closed.1696164659@nixpkgs.nixlore.dev>
-In-Reply-To: <258203@nixpkgs.nixlore.dev>
-References: <258203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: Add jerrysm64 to maintainer-list
+Date: Sun, 01 Oct 2023 12:51:05 +0000
+Message-ID: <258323.rc1342131770@nixpkgs.nixlore.dev>
+In-Reply-To: <258323.patch.8f313733d5bc@nixpkgs.nixlore.dev>
+References: <258323@nixpkgs.nixlore.dev> <258323.patch.8f313733d5bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258203
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258323#discussion_r1342131770
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -8027,6 +8027,12 @@
+>      githubId = 854319;
+>      name = "Matt McHenry";
+>    };
+> +  jerrysm64 = {
+> +    email = "jerry.starke@icloud.com";
+> +    github = "jerrysm64";
+> +    githubID = "42114389";
+
+```suggestion
+    githubId = "42114389";
+```
