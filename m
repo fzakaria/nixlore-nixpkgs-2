@@ -1,38 +1,48 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] awsbck: 0.3.4 -> 0.3.5
-Date: Sun, 01 Oct 2023 08:55:06 +0000
-Message-ID: <258362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] awsbck: 0.3.4 -> 0.3.5
+Date: Sun, 01 Oct 2023 08:55:07 +0000
+Message-ID: <258362.patch.182d3818309c@nixpkgs.nixlore.dev>
+In-Reply-To: <258362@nixpkgs.nixlore.dev>
+References: <258362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258362/commits/182d3818309cee0a4cc512a0946727667baa1940
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258362
-base-commit: c2c64c92b693d8de291d6ad4d1e42ca17a7017de
+ pkgs/tools/backup/awsbck/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/backup/awsbck/default.nix b/pkgs/tools/backup/awsbck/default.nix
+index f0ef8367e0ee..d8d54dad392d 100644
+--- a/pkgs/tools/backup/awsbck/default.nix
++++ b/pkgs/tools/backup/awsbck/default.nix
+@@ -8,21 +8,21 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "awsbck";
+-  version = "0.3.4";
++  version = "0.3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "beeb";
+     repo = "awsbck";
+     rev = "v${version}";
+-    hash = "sha256-MDlFCbBAvGovhCO5uxXRQhIN4Fw9wav0afIBNzz3Mow=";
++    hash = "sha256-BitR4f1VzYs5L7hT5OCbBbe4JvPIOPDQ9byKEkfBDBY=";
+   };
+ 
++  cargoHash = "sha256-J5BI6Gv20iAe2XCt1riLATCnlOg+pcj7q2Gzo2ZN0ms=";
++
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
+ 
+-  cargoSha256 = "sha256-p7t/QtihdP6dyJ7tKpNkqcyYJvFJG8+fPqSGH7DNAtg=";
+-
+   doCheck = false;
+ 
+   meta = with lib; {
