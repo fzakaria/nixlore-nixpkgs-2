@@ -1,36 +1,34 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/22] python3Packages.udatetime: make patch urls reproducible, update hash
-Date: Sun, 01 Oct 2023 16:08:13 +0000
-Message-ID: <258431.patch.20190215b0c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/22] orthorobot: make patch urls reproducible
+Date: Sun, 01 Oct 2023 16:08:14 +0000
+Message-ID: <258431.patch.291a2e809b85@nixpkgs.nixlore.dev>
 In-Reply-To: <258431@nixpkgs.nixlore.dev>
 References: <258431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258431/commits/20190215b0c97cbd7014fa2dda8d72d5f0acad73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258431/commits/291a2e809b85e209e817d1d60dafebb62d89695c
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/udatetime/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/games/orthorobot/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/udatetime/default.nix b/pkgs/development/python-modules/udatetime/default.nix
-index 49b56c5f1e30..17011e1b9073 100644
---- a/pkgs/development/python-modules/udatetime/default.nix
-+++ b/pkgs/development/python-modules/udatetime/default.nix
-@@ -15,9 +15,11 @@ buildPythonPackage rec {
+diff --git a/pkgs/games/orthorobot/default.nix b/pkgs/games/orthorobot/default.nix
+index 6ca70596458d..10bf3f9268e6 100644
+--- a/pkgs/games/orthorobot/default.nix
++++ b/pkgs/games/orthorobot/default.nix
+@@ -48,8 +48,10 @@ stdenv.mkDerivation rec {
  
    patches = [
-     # fix build with python 3.9
-+    # https://github.com/freach/udatetime/pull/33
+     # support for love11
++    # https://github.com/Stabyourself/orthorobot/pull/3
      (fetchpatch {
--      url = "https://github.com/freach/udatetime/pull/33.patch";
--      sha256 = "02wm7ivkv1viqn2wflgd10dgpddfqfrwacmrldigb1mwb79n554j";
-+      name = "freach-udatetime-pull-33.patch";
-+      url = "https://github.com/freach/udatetime/compare/75a07891426364f8bf0b44305b00bb1dd90534ae...2cfbc92cb274a80476a45c6c0d387c19e77a9f6e.patch";
-+      sha256 = "pPskJnie+9H3qKqf8X37sxB+CH3lpkj7IYl8HfiuV/4=";
+-      url = "https://github.com/Stabyourself/orthorobot/pull/3.patch";
++      name = "Stabyourself-orthorobot-pull-3.patch";
++      url = "https://github.com/Stabyourself/orthorobot/compare/48f07423950b29a94b04aefe268f2f951f55b62e...05856ba7dbf1bb86d0f16a5f511d8ee9f2176015.patch";
+       sha256 = "sha256-WHHP6QM7R5eEkVF+J2pGNnds/OKRIRXyon85wjd3GXI=";
      })
    ];
- 
