@@ -1,43 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.denonavr: 0.11.3 -> 0.11.4
-Date: Sun, 01 Oct 2023 14:53:13 +0000
-Message-ID: <258419.patch.607cf64e8218@nixpkgs.nixlore.dev>
-In-Reply-To: <258419@nixpkgs.nixlore.dev>
-References: <258419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.bellows: 0.36.4 -> 0.36.5
+Date: Sun, 01 Oct 2023 14:53:26 +0000
+Message-ID: <258418.c1742105973@nixpkgs.nixlore.dev>
+In-Reply-To: <258418@nixpkgs.nixlore.dev>
+References: <258418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258419/commits/607cf64e8218fc8dad270b3e8ededdea92b127b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258418#issuecomment-1742105973
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ol-iver/denonavr/compare/refs/tags/0.11.3...0.11.4
+Result of `nixpkgs-review pr 258418` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/ol-iver/denonavr/releases/tag/0.11.4
----
- pkgs/development/python-modules/denonavr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  15 packages built:
 
-diff --git a/pkgs/development/python-modules/denonavr/default.nix b/pkgs/development/python-modules/denonavr/default.nix
-index 534d960b49a8..acfa4dc0eb5c 100644
---- a/pkgs/development/python-modules/denonavr/default.nix
-+++ b/pkgs/development/python-modules/denonavr/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "denonavr";
--  version = "0.11.3";
-+  version = "0.11.4";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "ol-iver";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-QBy1nm09trAmL7KsPWgv5iMAOJ3Fkviug/o7a+tSSDA=";
-+    hash = "sha256-0+BjakGGnCbmiSHSipRifPkasfP1vvAWGvzyRufpsOk=";
-   };
- 
-   nativeBuildInputs = [
+- home-assistant-component-tests.hassio
+- home-assistant-component-tests.homeassistant_green
+- home-assistant-component-tests.homeassistant_hardware
+- home-assistant-component-tests.homeassistant_sky_connect
+- home-assistant-component-tests.homeassistant_yellow
+- home-assistant-component-tests.otbr
+- home-assistant-component-tests.zha
+- python310Packages.bellows
+- python310Packages.bellows.dist
+- python310Packages.universal-silabs-flasher
+- python310Packages.universal-silabs-flasher.dist
+- python311Packages.bellows
+- python311Packages.bellows.dist
+- python311Packages.universal-silabs-flasher
+- python311Packages.universal-silabs-flasher.dist
