@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] werf: 1.2.259 -> 1.2.263
-Date: Sun, 01 Oct 2023 10:57:50 +0000
-Message-ID: <258253.merged.1696157870@nixpkgs.nixlore.dev>
-In-Reply-To: <258253@nixpkgs.nixlore.dev>
-References: <258253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] buildGoModule: deprecate vendorSha256 attribute
+Date: Sun, 01 Oct 2023 11:02:09 +0000
+Message-ID: <258204.c1742043794@nixpkgs.nixlore.dev>
+In-Reply-To: <258204@nixpkgs.nixlore.dev>
+References: <258204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258253
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258204#issuecomment-1742043794
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 197971793bac7d6b3af4451fbdc0834ee343c13f.
+I guess `doc/languages-frameworks/go.section.md` has to be modified at the same time.
