@@ -1,41 +1,28 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Plasma Mobile: the screen locker is broken
-Date: Sun, 01 Oct 2023 09:22:28 +0000
-Message-ID: <258364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.hyperscan: init at 0.6.0
+Date: Sun, 01 Oct 2023 09:22:38 +0000
+Message-ID: <258283.c1742019211@nixpkgs.nixlore.dev>
+In-Reply-To: <258283@nixpkgs.nixlore.dev>
+References: <258283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258364
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258283#issuecomment-1742019211
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The screen locker doesn't work.
+Result of `nixpkgs-review pr 258283` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Lock the device
-2. wait some time(this doesn't always happen only after some minutes)
+  1 package failed to build:
 
-### Screenshots
-![photo_2023-10-01_11-18-06 cleaned](https://github.com/NixOS/nixpkgs/assets/24614168/e8386707-48dd-472b-a137-1d49f50cfe1c)
+- secretscanner
 
-### Notify maintainers
+  6 packages built:
 
- @ttuegel @nyanloutre
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.5, NixOS, 23.11 (Tapir), 23.11.20230929.f5892dd`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - nixpkgs: `/run/current-system/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/258364
+- hyperscan
+- hyperscan.dev
+- python310Packages.hyperscan
+- python310Packages.hyperscan.dist
+- python311Packages.hyperscan
+- python311Packages.hyperscan.dist
