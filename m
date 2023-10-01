@@ -1,42 +1,109 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steamguard-cli: 0.12.1 -> 0.12.2
-Date: Sun, 01 Oct 2023 11:21:35 +0000
-Message-ID: <258375.patch.edbf15cd9d22@nixpkgs.nixlore.dev>
-In-Reply-To: <258375@nixpkgs.nixlore.dev>
-References: <258375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.rapidfuzz: make numpy optional
+Date: Sun, 01 Oct 2023 11:29:18 +0000
+Message-ID: <258152.c1742050467@nixpkgs.nixlore.dev>
+In-Reply-To: <258152@nixpkgs.nixlore.dev>
+References: <258152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258375/commits/edbf15cd9d22f69a48857af9731c2c91c002b8c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258152#issuecomment-1742050467
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/steamguard-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 258152` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/steamguard-cli/default.nix b/pkgs/tools/security/steamguard-cli/default.nix
-index 08ed47b165e0..643a5ad07ef9 100644
---- a/pkgs/tools/security/steamguard-cli/default.nix
-+++ b/pkgs/tools/security/steamguard-cli/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "steamguard-cli";
--  version = "0.12.1";
-+  version = "0.12.2";
- 
-   src = fetchFromGitHub {
-     owner = "dyc3";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-i+q8hiElLuA1oHRLASiO/icEmhd1VqvV/zKGV0CSXms=";
-+    hash = "sha256-p3v7XiOXWH6F1oIiARr0K3sYOXCcNS97+THIG7k72wk=";
-   };
- 
--  cargoHash = "sha256-1K482GygV9SLpbpwF1iI3pwL0gcNo0eM2goKTgscK64=";
-+  cargoHash = "sha256-qQA7UdtFqGPyCRHdV+FfbQFiPaOeW4rT4dYC3BeHDw0=";
- 
-   meta = with lib; {
-     changelog = "https://github.com/dyc3/steamguard-cli/releases/tag/v${version}";
+  16 packages marked as broken and skipped:
+
+- pynitrokey
+- pynitrokey.dist
+- python310Packages.paddleocr
+- python310Packages.paddleocr.dist
+- python310Packages.paperwork-backend
+- python310Packages.paperwork-backend.dist
+- python310Packages.paperwork-shell
+- python310Packages.paperwork-shell.dist
+- python310Packages.unstructured-inference
+- python310Packages.unstructured-inference.dist
+- python311Packages.paperwork-backend
+- python311Packages.paperwork-backend.dist
+- python311Packages.paperwork-shell
+- python311Packages.paperwork-shell.dist
+- sublime-music
+- sublime-music.dist
+
+  8 packages failed to build:
+
+- ledger-autosync
+- ledger-autosync.dist
+- python310Packages.autofaiss
+- python310Packages.autofaiss.dist
+- python310Packages.videocr
+- python310Packages.videocr.dist
+- python311Packages.autofaiss
+- python311Packages.autofaiss.dist
+
+  61 packages built:
+
+- atomic-operator
+- atomic-operator.dist
+- creds
+- creds.dist
+- knowsmore
+- knowsmore.dist
+- paperless-ngx
+- poetry
+- poetry.dist
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-audit-plugin.dist
+- poetryPlugins.poetry-plugin-up
+- poetryPlugins.poetry-plugin-up.dist
+- python310Packages.cleo
+- python310Packages.cleo.dist
+- python310Packages.fire
+- python310Packages.fire.dist
+- python310Packages.fuzzywuzzy
+- python310Packages.fuzzywuzzy.dist
+- python310Packages.jiwer
+- python310Packages.jiwer.dist
+- python310Packages.levenshtein
+- python310Packages.levenshtein.dist
+- python310Packages.nkdfu
+- python310Packages.nkdfu.dist
+- python310Packages.pdf2docx
+- python310Packages.pdf2docx.dist
+- python310Packages.rapidfuzz
+- python310Packages.rapidfuzz.dist
+- python310Packages.syncedlyrics
+- python310Packages.syncedlyrics.dist
+- python310Packages.thefuzz
+- python310Packages.thefuzz.dist
+- trytond (python310Packages.trytond)
+- trytond.dist (python310Packages.trytond.dist)
+- python311Packages.cleo
+- python311Packages.cleo.dist
+- python311Packages.fire
+- python311Packages.fire.dist
+- python311Packages.fuzzywuzzy
+- python311Packages.fuzzywuzzy.dist
+- python311Packages.jiwer
+- python311Packages.jiwer.dist
+- python311Packages.levenshtein
+- python311Packages.levenshtein.dist
+- python311Packages.nkdfu
+- python311Packages.nkdfu.dist
+- python311Packages.pdf2docx
+- python311Packages.pdf2docx.dist
+- python311Packages.rapidfuzz
+- python311Packages.rapidfuzz.dist
+- python311Packages.syncedlyrics
+- python311Packages.syncedlyrics.dist
+- python311Packages.thefuzz
+- python311Packages.thefuzz.dist
+- python311Packages.trytond
+- python311Packages.trytond.dist
+- python311Packages.videocr
+- python311Packages.videocr.dist
+- spotdl
+- spotdl.dist
