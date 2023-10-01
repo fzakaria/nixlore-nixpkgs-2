@@ -1,42 +1,30 @@
-From: "mirrorwitch" <mirrorwitch@transmom.love>
+From: "mirrorwitch" <146672255+mirrorwitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] lolcat-rs: use fetchCrate (thx @xfix)
-Date: Sun, 01 Oct 2023 21:10:09 +0000
-Message-ID: <258479.patch.2350e5bc17fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] add mainProgram
+Date: Sun, 01 Oct 2023 21:10:10 +0000
+Message-ID: <258479.patch.3985a6bd7cd0@nixpkgs.nixlore.dev>
 In-Reply-To: <258479@nixpkgs.nixlore.dev>
 References: <258479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258479/commits/2350e5bc17fb794a568f4188c41992a77dc2fa57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258479/commits/3985a6bd7cd0d29aa184994fee4121d1697d457c
 X-GitHub-Login: mirrorwitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Donovan Glover <donovan@dglover.co>
 ---
- pkgs/tools/misc/lolcat-rs/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/tools/misc/lolcat-rs/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/tools/misc/lolcat-rs/default.nix b/pkgs/tools/misc/lolcat-rs/default.nix
-index 28934fe24a82..3b2e18fde1e2 100644
+index 3b2e18fde1e2..6b583b8f86be 100644
 --- a/pkgs/tools/misc/lolcat-rs/default.nix
 +++ b/pkgs/tools/misc/lolcat-rs/default.nix
-@@ -1,14 +1,13 @@
--{ lib, fetchgit, rustPlatform }:
-+{ lib, fetchCrate, rustPlatform }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "lolcat-rs";
-   version = "1.5.0";
- 
--  src = fetchgit {
--    # owner = "ur0";
--    url = "https://github.com/ur0/lolcat.git";
--    rev = "9621f625e1d4e7b3294facdc7a2c1cf866af722e";
--    hash = "sha256-zy8BD2F49H5jdHxMMlqUJQkHePkrApRL088xC79oP5g=";
-+  src = fetchCrate {
-+    crateName = "lolcat";
-+    inherit version;
-+    hash = "sha256-RVYmBfF9BlS9WSBcnptlgZ2nF7b7NC+58cZMHVX7SxQ=";
+@@ -17,5 +17,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/ur0/lolcat";
+     license = licenses.mit;
+     maintainers = with maintainers; [ mirrorwitch ];
++    mainProgram = "lolcat";
    };
- 
-   cargoHash = "sha256-hfcQsB4c+0/BmAV7Q0NUcGjedc35teDGRv5fDyyvp2c=";
+ }
