@@ -1,79 +1,40 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kernelPackages.nct6687d: init at unstable-2023-09-22
-Date: Sun, 01 Oct 2023 13:03:17 +0000
-Message-ID: <258397.patch.024951bf2430@nixpkgs.nixlore.dev>
-In-Reply-To: <258397@nixpkgs.nixlore.dev>
-References: <258397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_xanmod: add zzzsy as maintainer
+Date: Sun, 01 Oct 2023 13:06:54 +0000
+Message-ID: <258398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258397/commits/024951bf243040835ef9bc9bca125ab61088e787
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258398
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nct6687d/default.nix | 40 +++++++++++++++++++++
- pkgs/top-level/linux-kernels.nix            |  2 ++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/os-specific/linux/nct6687d/default.nix
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/nct6687d/default.nix b/pkgs/os-specific/linux/nct6687d/default.nix
-new file mode 100644
-index 000000000000..493d0e6af101
---- /dev/null
-+++ b/pkgs/os-specific/linux/nct6687d/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, kernel
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "nct6687d";
-+  version = "unstable-2023-09-22";
-+
-+  src = fetchFromGitHub {
-+    owner = "Fred78290";
-+    repo = "nct6687d";
-+    rev = "cdfe855342a9383a9c4c918d51576c36d989070d";
-+    hash = "sha256-iOLWxj4I6oYkNXFSkmw7meTQEnrIfb4Mw+/LkzgzDxM=";
-+  };
-+
-+  setSourceRoot = ''
-+    export sourceRoot=$(pwd)/source
-+  '';
-+
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
-+
-+  makeFlags = kernel.makeFlags ++ [
-+    "-C" "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+    "M=$(sourceRoot)"
-+  ];
-+
-+  buildFlags = [ "modules" ];
-+  installFlags = [ "INSTALL_MOD_PATH=${placeholder "out"}" ];
-+  installTargets = [ "modules_install" ];
-+
-+  meta = with lib; {
-+    description = "Kernel module for the Nuvoton NCT6687-R chipset found on many B550/B650 motherboards from ASUS and MSI";
-+    license = with licenses; [ gpl2Only ];
-+    homepage = "https://github.com/Fred78290/nct6687d/";
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ atemu ];
-+  };
-+}
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 7b746286f055..fb02b0378692 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -413,6 +413,8 @@ in {
- 
-     mbp2018-bridge-drv = callPackage ../os-specific/linux/mbp-modules/mbp2018-bridge-drv { };
- 
-+    nct6687d = callPackage ../os-specific/linux/nct6687d { };
-+
-     new-lg4ff = callPackage ../os-specific/linux/new-lg4ff { };
- 
-     nvidiabl = callPackage ../os-specific/linux/nvidiabl { };
+As suggested [here](https://github.com/NixOS/nixpkgs/pull/257822#issuecomment-1742071690), I added myself to the maintainers because I'm actively using xanmod nowadays
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258398
+base-commit: d7186d62bb68fac3c90f1d95515e613ef299e992
