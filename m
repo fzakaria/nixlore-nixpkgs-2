@@ -1,15 +1,15 @@
-From: "ReneHollander" <ReneHollander@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_rpi4,linuxKernel.kernels.linux_rpi3,linuxKernel.kernels.linux_rpi2,linuxKernel.kernels.linux_rpi1: Disable KUNIT when building the Raspberry Pi kernel
-Date: Sat, 30 Sep 2023 07:20:42 +0000
-Message-ID: <239633.closed.1696058442@nixpkgs.nixlore.dev>
-In-Reply-To: <239633@nixpkgs.nixlore.dev>
-References: <239633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libunwind: mark supported on loongarch64
+Date: Sun, 01 Oct 2023 21:15:24 +0000
+Message-ID: <239740.c1742204185@nixpkgs.nixlore.dev>
+In-Reply-To: <239740@nixpkgs.nixlore.dev>
+References: <239740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239633
-X-GitHub-Login: ReneHollander
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239740#issuecomment-1742204185
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Superseded by #253133.
