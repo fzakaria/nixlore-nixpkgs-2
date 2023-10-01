@@ -1,27 +1,17 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "xyzeva" <xyzeva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speexdsp: fix crashes with easyeffects
-Date: Sun, 01 Oct 2023 08:08:03 +0000
-Message-ID: <257996.rc1342096187@nixpkgs.nixlore.dev>
-In-Reply-To: <257996.rc1341178072@nixpkgs.nixlore.dev>
-References: <257996@nixpkgs.nixlore.dev> <257996.rc1341178072@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2023-5217 (libvpx heap buffer overflow) tracking
+Date: Sun, 01 Oct 2023 08:16:51 +0000
+Message-ID: <258048.c1742001206@nixpkgs.nixlore.dev>
+In-Reply-To: <258048@nixpkgs.nixlore.dev>
+References: <258048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257996#discussion_r1342096187
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258048#issuecomment-1742001206
+X-GitHub-Login: xyzeva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/speexdsp/default.nix b/pkgs/development/libraries/speexdsp/default.nix
-> @@ -1,25 +1,21 @@
-> [...]
-> 
->    outputs = [ "out" "dev" "doc" ];
-> 
->    nativeBuildInputs = [ autoreconfHook pkg-config ];
-> -  buildInputs = [ fftw ];
-> 
-> -  configureFlags = [
-> -    "--with-fft=gpl-fftw3"
+> In addition to the VP8 CVE above, there's now a VP9 CVE #258295 so maybe updating everything will need to be redone again?
 
-done
+We are talking about what to do with the new CVE on the matrix room, we are going to use the same tracking issue, probably
