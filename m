@@ -1,104 +1,150 @@
 From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.h5io: init at 0.1.9
-Date: Sun, 01 Oct 2023 15:00:16 +0000
-Message-ID: <258422.patch.0ba486ccbd80@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.pytest-harvest: init at 1.10.4
+Date: Sun, 01 Oct 2023 15:00:17 +0000
+Message-ID: <258422.patch.1f50f7954015@nixpkgs.nixlore.dev>
 In-Reply-To: <258422@nixpkgs.nixlore.dev>
 References: <258422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258422/commits/0ba486ccbd809e60c2b1ea193f50452f9269971e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258422/commits/1f50f7954015cec934ddc04ef58b82993697719d
 X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/h5io/default.nix           | 46 +++++++++++++++++++
- .../h5io/disable-pytest-cov.patch             | 11 +++++
+ .../python-modules/pytest-harvest/default.nix | 72 +++++++++++++++++++
+ .../pytest-harvest/fix-setup-py.patch         | 31 ++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/h5io/default.nix
- create mode 100644 pkgs/development/python-modules/h5io/disable-pytest-cov.patch
+ 3 files changed, 105 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-harvest/default.nix
+ create mode 100644 pkgs/development/python-modules/pytest-harvest/fix-setup-py.patch
 
-diff --git a/pkgs/development/python-modules/h5io/default.nix b/pkgs/development/python-modules/h5io/default.nix
+diff --git a/pkgs/development/python-modules/pytest-harvest/default.nix b/pkgs/development/python-modules/pytest-harvest/default.nix
 new file mode 100644
-index 000000000000..93d4fd88123c
+index 000000000000..c99f0c150120
 --- /dev/null
-+++ b/pkgs/development/python-modules/h5io/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/pytest-harvest/default.nix
+@@ -0,0 +1,72 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, pythonOlder
-+, numpy
-+, h5py
++, setuptools-scm
++, pytest-runner
++, pytest
++, decopatch
++, makefun
++, six
 +, pytestCheckHook
++, numpy
++, pandas
++, tabulate
++, pytest-cases
++, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "h5io";
-+  version = "0.1.9";
++  pname = "pytest-harvest";
++  version = "1.10.4";
 +  format = "setuptools";
 +
-+  disable = pythonOlder "3.7";
++  disable = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
-+    owner = "h5io";
-+    repo = "h5io";
-+    rev = "h5io-${version}";
-+    hash = "sha256-ZavcTg2DrapIbT/2NaOEfnwxJd2J5wWsgbxPDJAL+WU=";
++    owner = "smarie";
++    repo = "python-pytest-harvest";
++    rev = version;
++    hash = "sha256-ebzE63d7zt9G9HgbLHaE/USZZpUd3y3vd0kNdT/wWw0=";
 +  };
 +
 +  patches = [
-+    ./disable-pytest-cov.patch
++    ./fix-setup-py.patch
++  ];
++
++  # create file, that is created by setuptools_scm
++  # we disable this file creation as it touches internet
++  postPatch = ''
++    echo "version = '${version}'" > pytest_harvest/_version.py
++  '';
++
++  buildInputs = [ pytest ];
++
++  nativeBuildInputs = [
++    setuptools-scm
++    pytest-runner
 +  ];
 +
 +  propagatedBuildInputs = [
-+    numpy
-+    h5py
++    decopatch
++    makefun
++    six
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
++    numpy
++    pandas
++    tabulate
++    pytest-cases
 +  ];
 +
-+  pythonImportsCheck = [ "h5io" ];
++  pythonImportsCheck = [ "pytest_harvest" ];
 +
 +  meta = with lib; {
-+    description = "Read and write simple Python objects using HDF5";
-+    homepage = "https://github.com/h5io/h5io";
-+    changelog = "https://github.com/h5io/h5io/releases/tag/${src.rev}";
++    description = "Store data created during your `pytest` tests execution, and retrieve it at the end of the session, e.g. for applicative benchmarking purposes";
++    homepage = "https://github.com/smarie/python-pytest-harvest";
++    changelog = "https://github.com/smarie/python-pytest-harvest/releases/tag/${src.rev}";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ mbalatsko ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/h5io/disable-pytest-cov.patch b/pkgs/development/python-modules/h5io/disable-pytest-cov.patch
+diff --git a/pkgs/development/python-modules/pytest-harvest/fix-setup-py.patch b/pkgs/development/python-modules/pytest-harvest/fix-setup-py.patch
 new file mode 100644
-index 000000000000..ba79937f2f9b
+index 000000000000..3ba000209c7b
 --- /dev/null
-+++ b/pkgs/development/python-modules/h5io/disable-pytest-cov.patch
-@@ -0,0 +1,11 @@
-+diff --git a/setup.cfg b/setup.cfg
-+index 3280c08..24b71a4 100644
-+--- a/setup.cfg
-++++ b/setup.cfg
-+@@ -1,5 +1,4 @@
-+-[tool:pytest]
-+-addopts = --showlocals --durations=20 --doctest-modules -rs --cov-report= --doctest-ignore-import-errors --cov=h5io
-++
++++ b/pkgs/development/python-modules/pytest-harvest/fix-setup-py.patch
+@@ -0,0 +1,31 @@
++diff --git a/setup.py b/setup.py
++index 7ca6821..e0d270e 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -14,25 +14,4 @@ See also:
++ """
++ from setuptools import setup
 + 
-+ [flake8]
-+ exclude = __init__.py,*externals*,constants.py
++-
++-# (1) check required versions (from https://medium.com/@daveshawley/safely-using-setup-cfg-for-metadata-1babbe54c108)
++-import pkg_resources
++-
++-pkg_resources.require("setuptools>=39.2")
++-pkg_resources.require("setuptools_scm")
++-
++-
++-# (2) Generate download url using git version
++-from setuptools_scm import get_version  # noqa: E402
++-
++-URL = "https://github.com/smarie/python-pytest-harvest"
++-DOWNLOAD_URL = URL + "/tarball/" + get_version()
++-
++-
++-# (3) Call setup() with as little args as possible
++-setup(
++-    download_url=DOWNLOAD_URL,
++-    use_scm_version={
++-        "write_to": "pytest_harvest/_version.py"
++-    },  # we can't put `use_scm_version` in setup.cfg yet unfortunately
++-)
+++setup()
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 565697d308fb..828966049b94 100644
+index 828966049b94..47f926927284 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4807,6 +4807,8 @@ self: super: with self; {
-     inherit (pkgs) h3;
-   };
+@@ -10335,6 +10335,8 @@ self: super: with self; {
  
-+  h5io = callPackage ../development/python-modules/h5io { };
+   pytest-grpc = callPackage ../development/python-modules/pytest-grpc { };
+ 
++  pytest-harvest = callPackage ../development/python-modules/pytest-harvest { };
 +
-   h5netcdf = callPackage ../development/python-modules/h5netcdf { };
+   pytest-helpers-namespace = callPackage ../development/python-modules/pytest-helpers-namespace { };
  
-   h5py = callPackage ../development/python-modules/h5py { };
+   pytest-html = callPackage ../development/python-modules/pytest-html { };
