@@ -1,43 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: pyside6
-Date: Sun, 01 Oct 2023 17:01:27 +0000
-Message-ID: <258442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] fdk-aac: fix the license
+Date: Sun, 01 Oct 2023 17:03:59 +0000
+Message-ID: <258443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258442
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258443
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Bot-based backport to `release-23.05`, triggered by a label in #257338.
 
-Steps to reproduce the behavior:
-1. build pyside6
-2. fail
-
-### Build log
-
-https://gist.github.com/pearsche/0bd4b22481b6e1d02d5706bb76d1cdda
-
-### Notify maintainers
-
-@gebner @Enzime 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.5-zen1, NixOS, 23.11 (Tapir), 23.11.20230927.8a86b98`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `""`
- - nixpkgs: `not found`
-```
-:sweat_smile: I guess it says not found because i have no channels (i use flakes)
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/258442
+GitHub: https://github.com/NixOS/nixpkgs/pull/258443
+base-commit: fcf981a219ef7b910c83871ba202a883cbf7b3d6
