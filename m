@@ -1,48 +1,112 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/avahi-daemon: resolve mdns over only over ipv4
-Date: Sun, 01 Oct 2023 15:27:51 +0000
-Message-ID: <258424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/avahi-daemon: resolve mdns only over enabled protocols, disable ipv6 by default
+Date: Sun, 01 Oct 2023 15:27:52 +0000
+Message-ID: <258424.patch.bba808dbfa89@nixpkgs.nixlore.dev>
+In-Reply-To: <258424@nixpkgs.nixlore.dev>
+References: <258424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258424/commits/bba808dbfa89c8d974b248f4bf3c7716312dc704
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-For me this especially fixes network discovery of WLED devices after restarts.
-
-see https://github.com/lathiat/nss-mdns#:~:text=in%20such%20a%20situation%20causes%20long%20timeouts%20when%20resolving%20hosts especially:
+see https://github.com/lathiat/nss-mdns#:~:text=in%20such%20a%20situation%20causes%20long%20timeouts%20when%20resolving%20hosts
+especially:
 > libnss_mdns.so.2 resolves both IPv6 and IPv4 addresses, libnss_mdns4.so.2 only IPv4 addresses and
 > libnss_mdns6.so.2 only IPv6 addresses. Due to the fact that most mDNS responders only register local IPv4
 > addresses via mDNS, most people will want to use libnss_mdns4.so.2 exclusively. Using libnss_mdns.so.2
 > or libnss_mdns6.so.2 in such a situation causes long timeouts when resolving hosts since most modern
 > Unix/Linux applications check for IPv6 addresses first, followed by a lookup for IPv4.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258424
-base-commit: 3bc050455c6fd32d153f823ebc469c05883e3a51
+ .../manual/release-notes/rl-2405.section.md   |  3 ++
+ .../services/networking/avahi-daemon.nix      | 35 ++++++++++++++++---
+ 2 files changed, 33 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 9191a204a7a1..2a7526ff9058 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -30,6 +30,9 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+ - `mkosi` was updated to v19. Parts of the user interface have changed. Consult the
+   [release notes](https://github.com/systemd/mkosi/releases/tag/v19) for a list of changes.
+ 
++- `services.avahi.nssmdns` got split into `services.avahi.nssmdns4` and `services.avahi.nssmdns6` which enable the mDNS NSS switch for IPv4 and IPv6 respectively.
++  Since most mDNS responders only register IPv4 addresses, most users want to keep the IPv6 support disabled to avoid long timeouts.
++
+ ## Other Notable Changes {#sec-release-24.05-notable-changes}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
+index de51843ba6f9..4bf5badfa1f4 100644
+--- a/nixos/modules/services/networking/avahi-daemon.nix
++++ b/nixos/modules/services/networking/avahi-daemon.nix
+@@ -42,6 +42,7 @@ in
+ {
+   imports = [
+     (lib.mkRenamedOptionModule [ "services" "avahi" "interfaces" ] [ "services" "avahi" "allowInterfaces" ])
++    (lib.mkRenamedOptionModule [ "services" "avahi" "nssmdns" ] [ "services" "avahi" "nssmdns4" ])
+   ];
+ 
+   options.services.avahi = {
+@@ -93,7 +94,7 @@ in
+ 
+     ipv6 = mkOption {
+       type = types.bool;
+-      default = config.networking.enableIPv6;
++      default = false;
+       defaultText = literalExpression "config.networking.enableIPv6";
+       description = lib.mdDoc "Whether to use IPv6.";
+     };
+@@ -218,13 +219,28 @@ in
+       };
+     };
+ 
+-    nssmdns = mkOption {
++    nssmdns4 = mkOption {
++      type = types.bool;
++      default = false;
++      description = lib.mdDoc ''
++        Whether to enable the mDNS NSS (Name Service Switch) plug-in for IPv4.
++        Enabling it allows applications to resolve names in the `.local`
++        domain by transparently querying the Avahi daemon.
++      '';
++    };
++
++    nssmdns6 = mkOption {
+       type = types.bool;
+       default = false;
+       description = lib.mdDoc ''
+-        Whether to enable the mDNS NSS (Name Service Switch) plug-in.
++        Whether to enable the mDNS NSS (Name Service Switch) plug-in for IPv6.
+         Enabling it allows applications to resolve names in the `.local`
+         domain by transparently querying the Avahi daemon.
++
++        ::: {.note}
++        Due to the fact that most mDNS responders only register local IPv4 addresses,
++        most user want to leave this option disabled to avoid long timeouts when applications first resolve the none existing IPv6 address.
++        :::
+       '';
+     };
+ 
+@@ -257,8 +273,17 @@ in
+     users.groups.avahi = { };
+ 
+     system.nssModules = optional cfg.nssmdns pkgs.nssmdns;
+-    system.nssDatabases.hosts = optionals cfg.nssmdns (mkMerge [
+-      (mkBefore [ "mdns_minimal [NOTFOUND=return]" ]) # before resolve
++    system.nssDatabases.hosts = let
++      mdnsMinimal = if (cfg.nssmdns4 && cfg.nssmdns6) then
++        "mdns_minimal"
++      else if (!cfg.nssmdns4 && cfg.nssmdns6) then
++        "mdns6_minimal"
++      else if (cfg.nssmdns4 && !cfg.nssmdns6) then
++        "mdns4_minimal"
++      else
++        "";
++    in optionals (cfg.nssmdns4 || cfg.nssmdns6) (mkMerge [
++      (mkBefore [ "${mdnsMinimal} [NOTFOUND=return]" ]) # before resolve
+       (mkAfter [ "mdns" ]) # after dns
+     ]);
+ 
