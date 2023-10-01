@@ -1,40 +1,65 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "Marc Scholten" <marc@digitallyinduced.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.amazonka: Fix build
-Date: Sun, 01 Oct 2023 12:10:36 +0000
-Message-ID: <258387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.amazonka: Fix build
+Date: Sun, 01 Oct 2023 12:10:37 +0000
+Message-ID: <258387.patch.785895439e7c@nixpkgs.nixlore.dev>
+In-Reply-To: <258387@nixpkgs.nixlore.dev>
+References: <258387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258387/commits/785895439e7c986750f25823ab6fafbc1c896586
 X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes the build of the amazonka library by removing outdated patches that have been merged already
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258387
-base-commit: eff9c8e1f545a841ae02aa54ef5e00e78291788b
+ .../development/haskell-modules/configuration-common.nix | 9 ---------
+ .../configuration-hackage2nix/broken.yaml                | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix    | 2 --
+ 3 files changed, 12 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index af0ee3becb70..46257b6ab678 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1836,15 +1836,6 @@ self: super: {
+   vivid-osc = dontCheck super.vivid-osc;
+   vivid-supercollider = dontCheck super.vivid-supercollider;
+ 
+-  # while waiting for a new release: https://github.com/brendanhay/amazonka/pull/572
+-  amazonka = appendPatches [
+-    (fetchpatch {
+-      relative = "amazonka";
+-      url = "https://github.com/brendanhay/amazonka/commit/43ddd87b1ebd6af755b166e16336259ec025b337.patch";
+-      sha256 = "sha256-9Ed3qrLGRaNCdvqWMyg8ydAnqDkFqWKLLoObv/5jG54=";
+-    })
+-  ] (doJailbreak super.amazonka);
+-
+   # Test suite does not compile.
+   feed = dontCheck super.feed;
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index c880c435bc41..418a59918cc6 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -139,7 +139,6 @@ broken-packages:
+   - altfloat # failure in job https://hydra.nixos.org/build/233197874 at 2023-09-02
+   - alure # failure in job https://hydra.nixos.org/build/233230238 at 2023-09-02
+   - amazon-emailer # failure in job https://hydra.nixos.org/build/233220018 at 2023-09-02
+-  - amazonka # failure in job https://hydra.nixos.org/build/233220743 at 2023-09-02
+   - amazonka-iam-policy # failure in job https://hydra.nixos.org/build/233233098 at 2023-09-02
+   - amazon-products # failure in job https://hydra.nixos.org/build/233193877 at 2023-09-02
+   - AMI # failure in job https://hydra.nixos.org/build/233232505 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index cf8e95fb6d70..8c6f5c3d0e74 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -28679,8 +28679,6 @@ self: {
+        ];
+        description = "Comprehensive Amazon Web Services SDK";
+        license = lib.licenses.mpl20;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "amazonka-accessanalyzer" = callPackage
