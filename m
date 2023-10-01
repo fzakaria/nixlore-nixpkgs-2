@@ -1,15 +1,17 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/60] haskellPackages: update stackage and hackage
-Date: Sat, 30 Sep 2023 21:39:37 +0000
-Message-ID: <255037.c1741864990@nixpkgs.nixlore.dev>
-In-Reply-To: <255037@nixpkgs.nixlore.dev>
-References: <255037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go, buildGoModule, buildGoPackage: default to 1.21
+Date: Sun, 01 Oct 2023 02:22:56 +0000
+Message-ID: <254878.c1741928683@nixpkgs.nixlore.dev>
+In-Reply-To: <254878@nixpkgs.nixlore.dev>
+References: <254878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255037#issuecomment-1741864990
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254878#issuecomment-1741928683
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann thanks! I've created a PR at https://github.com/NixOS/nixpkgs/pull/258280 that should add the missing patch. I couldn't fully test it yet as the build takes quite a while, but it seems to not fail right away so far 👍
+>  I'll merge this to staging and start pinning stuff on master.
+
+I haven't done any pinning yet as I've been a bit sick but seems like a lot of the failed builds were spurious as they are now succeeding on staging-next, I might just wait and pin the stuff that doesn't build on hydra.
