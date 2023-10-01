@@ -1,21 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refactor: clean up neovim file
-Date: Sun, 01 Oct 2023 14:04:12 +0000
-Message-ID: <258407.rc1342141040@nixpkgs.nixlore.dev>
-In-Reply-To: <258407.patch.858c210661d7@nixpkgs.nixlore.dev>
-References: <258407@nixpkgs.nixlore.dev> <258407.patch.858c210661d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.radish-bdd: 0.16.1 -> 0.16.2
+Date: Sun, 01 Oct 2023 14:04:16 +0000
+Message-ID: <258238.merged.1696169056@nixpkgs.nixlore.dev>
+In-Reply-To: <258238@nixpkgs.nixlore.dev>
+References: <258238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258407#discussion_r1342141040
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258238
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
-> @@ -136,7 +119,6 @@ in
->          "-DLUA_PRG=${neovimLuaEnvOnBuild}/bin/luajit"
->        )
->      '' + lib.optionalString stdenv.isDarwin ''
-
-let's remove the whole conditional altogether then
+Merged into master as 6d11645a4945e49aff65a9b14bcc940dd92d3c0b.
