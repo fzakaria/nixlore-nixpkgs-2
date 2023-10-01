@@ -1,54 +1,20 @@
-From: "koralowiec" <36413794+koralowiec@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-neat: init at 2.0.3
-Date: Sun, 01 Oct 2023 12:50:06 +0000
-Message-ID: <258395.patch.8d19fd63b0db@nixpkgs.nixlore.dev>
-In-Reply-To: <258395@nixpkgs.nixlore.dev>
-References: <258395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] linux_xanmod, linux_xanmod_latest: 2023-09-28
+Date: Sun, 01 Oct 2023 12:50:26 +0000
+Message-ID: <258396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258395/commits/8d19fd63b0db2d43f99221cbbbdabf36c12e345e
-X-GitHub-Login: koralowiec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258396
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubectl-neat/package.nix | 29 ++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/ku/kubectl-neat/package.nix
+Bot-based backport to `release-23.05`, triggered by a label in #257822.
 
-diff --git a/pkgs/by-name/ku/kubectl-neat/package.nix b/pkgs/by-name/ku/kubectl-neat/package.nix
-new file mode 100644
-index 000000000000..c0ce31abb926
---- /dev/null
-+++ b/pkgs/by-name/ku/kubectl-neat/package.nix
-@@ -0,0 +1,29 @@
-+{ lib, buildGoModule, fetchFromGitHub, bash }:
-+
-+buildGoModule rec {
-+  pname = "kubectl-neat";
-+  version = "2.0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "itaysk";
-+    repo = "kubectl-neat";
-+    rev = "v${version}";
-+    hash = "sha256-j8v0zJDBqHzmLamIZPW9UvMe9bv/m3JUQKY+wsgMTFk=";
-+  };
-+
-+  vendorHash = "sha256-vGXoYR0DT9V1BD/FN/4szOal0clsLlqReTFkAd2beMw=";
-+
-+  postBuild = ''
-+    # Replace path to bash in a script
-+    # Without this change, there's a problem when running tests
-+    sed 's,#!/bin/bash,#!${bash}/bin/bash,' -i test/kubectl-stub
-+  '';
-+
-+  meta = with lib; {
-+    description = "Clean up Kubernetes yaml and json output to make it readable";
-+    homepage = "https://github.com/itaysk/kubectl-neat";
-+    changelog = "https://github.com/itaysk/kubectl-neat/releases/tag/v${version}";
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.koralowiec ];
-+  };
-+}
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258396
+base-commit: 96c84127d72c3b9f002cc072629ab96bc5531717
