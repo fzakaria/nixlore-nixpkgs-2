@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] exoscale-cli: 1.73.0 -> 1.74.2
-Date: Sun, 01 Oct 2023 21:37:49 +0000
-Message-ID: <258483.patch.b656e642e6a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] exportarr: 1.5.3 -> 1.5.5
+Date: Sun, 01 Oct 2023 21:37:50 +0000
+Message-ID: <258483.patch.4d9c11435f08@nixpkgs.nixlore.dev>
 In-Reply-To: <258483@nixpkgs.nixlore.dev>
 References: <258483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258483/commits/b656e642e6a9a1c75f7464f3dd9eb1e95c0d7c99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258483/commits/4d9c11435f0831628e3736e9e5599d1e7f522f5e
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/exoscale-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/monitoring/prometheus/exportarr/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
-index b74a59e47ee1..9a1edeef22d5 100644
---- a/pkgs/tools/admin/exoscale-cli/default.nix
-+++ b/pkgs/tools/admin/exoscale-cli/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/servers/monitoring/prometheus/exportarr/default.nix b/pkgs/servers/monitoring/prometheus/exportarr/default.nix
+index cdd3b4c464ae..a7649ba17bb8 100644
+--- a/pkgs/servers/monitoring/prometheus/exportarr/default.nix
++++ b/pkgs/servers/monitoring/prometheus/exportarr/default.nix
+@@ -6,16 +6,16 @@
  
  buildGoModule rec {
-   pname = "exoscale-cli";
--  version = "1.73.0";
-+  version = "1.74.2";
+   pname = "exportarr";
+-  version = "1.5.3";
++  version = "1.5.5";
  
    src = fetchFromGitHub {
-     owner = "exoscale";
-     repo = "cli";
+     owner = "onedr0p";
+     repo = "exportarr";
      rev = "v${version}";
--    sha256 = "sha256-46NRA+5SOJ451jF0KlTWu4STiTmRD1BjL3iQcGjdu2c=";
-+    sha256 = "sha256-Xssc8T4y8ZaFqOukAJkrKPSUBM0uTlGkI3M92XNLalk=";
+-    hash = "sha256-pjT4zzYONiHMv0YORHHvsBjBUsFQQ7yKNvUqnvgi2Pk=";
++    hash = "sha256-qe3i/sukAkE3DNiSc5BsY9OFWoAVuLsuYStlPfpVZQQ=";
    };
  
-   vendorHash = null;
+-  vendorHash = "sha256-tSdGWtVHtas+3uvQiZhBreY2hODopZepApOVoFsERws=";
++  vendorHash = "sha256-M+XDd2ubF4HLpFNPlhn++YXWwPwL6+5TMU+BDdkP+k0=";
+ 
+   subPackages = [ "cmd/exportarr" ];
+ 
