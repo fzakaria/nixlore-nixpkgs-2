@@ -1,38 +1,15 @@
-From: "mdarocha" <git@mdarocha.pl>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] fsautocomplete: 0.64.0 -> 0.64.1
-Date: Sun, 01 Oct 2023 21:38:04 +0000
-Message-ID: <258483.patch.02e466646c7a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_034/100]_Merge_pull_request_#259698_from_r-ryantm/auto-u?= =?utf-8?q?pdate/discordchatexpor=E2=80=A6?=
+Date: Sun, 01 Oct 2023 21:38:05 +0000
+Message-ID: <258483.patch.6e6aa9174bb3@nixpkgs.nixlore.dev>
 In-Reply-To: <258483@nixpkgs.nixlore.dev>
 References: <258483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258483/commits/02e466646c7ad85a5797ba6d2ed591f7bdfc3775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258483/commits/6e6aa9174bb3908cbd81a1e9f8617c3f6e0aa095
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/fsautocomplete/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/fsautocomplete/default.nix b/pkgs/development/tools/fsautocomplete/default.nix
-index 8b5d14779196..caba7da6411c 100644
---- a/pkgs/development/tools/fsautocomplete/default.nix
-+++ b/pkgs/development/tools/fsautocomplete/default.nix
-@@ -5,13 +5,13 @@ let
- in
- buildDotnetModule rec {
-   pname = "fsautocomplete";
--  version = "0.64.0";
-+  version = "0.64.1";
- 
-   src = fetchFromGitHub {
-     owner = "fsharp";
-     repo = "FsAutoComplete";
-     rev = "v${version}";
--    sha256 = "sha256-C01CsGHRy0/FFEofEN8xLM/QgnMI8aq2tr4qkEbxlsQ=";
-+    sha256 = "sha256-/1XJ09NKOlTjBLe3PvAceIIhk1AiSXenBOFjERKDZko=";
-   };
- 
-   nugetDeps = ./deps.nix;
+[nixlore: commit 6e6aa9174bb3908cbd81a1e9f8617c3f6e0aa095 is a merge and has no patch of its own.]
