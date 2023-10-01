@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] buildFHSEnvBubblewrap: allow being passed 'pname'
-Date: Sun, 01 Oct 2023 11:55:41 +0000
-Message-ID: <258382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildFHSEnvBubblewrap: allow being passed 'pname'
+Date: Sun, 01 Oct 2023 11:55:42 +0000
+Message-ID: <258382.patch.dd0b941381ef@nixpkgs.nixlore.dev>
+In-Reply-To: <258382@nixpkgs.nixlore.dev>
+References: <258382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258382/commits/dd0b941381efad86bd92efbdd4e9fb4c238f5c1c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #257122.
+`buildFHSEnvBubblewrap { pname = ...; }` currently results in eval error
+because args.name doesn't exist then. Fix it by only using args.name if
+it exists.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 70b5588b4e72555f6e788afc0acd3060ab828aef)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258382
-base-commit: 96c84127d72c3b9f002cc072629ab96bc5531717
+ pkgs/build-support/build-fhsenv-bubblewrap/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+index 6c9b71624c2b..59a9d9666ff3 100644
+--- a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
++++ b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+@@ -31,7 +31,7 @@ assert (pname != null || version != null) -> (name == null && pname != null); #
+ 
+ with builtins;
+ let
+-  pname = if args.name != null then args.name else args.pname;
++  pname = if args ? name && args.name != null then args.name else args.pname;
+   versionStr = lib.optionalString (version != null) ("-" + version);
+   name = pname + versionStr;
+ 
