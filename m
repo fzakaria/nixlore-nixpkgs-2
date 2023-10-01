@@ -1,17 +1,15 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 1.21.1 -> 1.21.2
-Date: Sun, 01 Oct 2023 12:05:10 +0000
-Message-ID: <258372.r1651892089@nixpkgs.nixlore.dev>
-In-Reply-To: <258372@nixpkgs.nixlore.dev>
-References: <258372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka: 27.0.0 -> 27.1.0
+Date: Sun, 01 Oct 2023 12:05:47 +0000
+Message-ID: <258224.merged.1696161947@nixpkgs.nixlore.dev>
+In-Reply-To: <258224@nixpkgs.nixlore.dev>
+References: <258224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258372#pullrequestreview-1651892089
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258224
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarcasticadmin <sarcasticadmin@users.noreply.github.com>
+Merged into master as a9d911114c8fec7a335387d0c04e3c8cfece9e3e.
