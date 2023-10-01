@@ -1,31 +1,33 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/22] volnoti: make patch urls reproducible
-Date: Sun, 01 Oct 2023 16:08:00 +0000
-Message-ID: <258431.patch.1fb576525324@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/22] neomutt: make patch urls reproducible
+Date: Sun, 01 Oct 2023 16:08:01 +0000
+Message-ID: <258431.patch.17ed52d535e5@nixpkgs.nixlore.dev>
 In-Reply-To: <258431@nixpkgs.nixlore.dev>
 References: <258431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258431/commits/1fb576525324d6a11f302fda9b6a84bd2fdb102e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258431/commits/17ed52d535e5536c0b3530ed4b9fd6fecefc19c2
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/volnoti/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/mailreaders/neomutt/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/volnoti/default.nix b/pkgs/applications/misc/volnoti/default.nix
-index d70918f2e7ce..b54df7e95168 100644
---- a/pkgs/applications/misc/volnoti/default.nix
-+++ b/pkgs/applications/misc/volnoti/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation {
-     # Fix dbus interface headers. See
-     # https://github.com/davidbrazdil/volnoti/pull/10
+diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+index 9ac8c83dc5e7..8d0bc45c4a02 100644
+--- a/pkgs/applications/networking/mailreaders/neomutt/default.nix
++++ b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+@@ -20,8 +20,9 @@ stdenv.mkDerivation rec {
+     # https://github.com/neomutt/neomutt/issues/3773#issuecomment-1493295144
+     ./fix-open-very-large-mailbox.patch
      (fetchpatch {
--      url = "https://github.com/davidbrazdil/volnoti/pull/10.patch";
-+      url = "https://github.com/davidbrazdil/volnoti/commit/623ad8ea5c3ac8720d00a2ced4b6163aae38c119.patch";
-       sha256 = "046zfdjmvhb7jrsgh04vfgi35sgy1zkrhd3bzdby3nvds1wslfam";
++      # https://github.com/neomutt/neomutt/pull/3933
+       name = "disable-incorrect-tests.patch";
+-      url = "https://github.com/neomutt/neomutt/pull/3933.patch";
++      url = "https://github.com/neomutt/neomutt/compare/f624551b86cdb53224b5b48304a808ca2815111e...a9a1d99e6c0fdf367188125451300fa89d3e801a.patch";
+       hash = "sha256-Plei063T8XyXF4/7/nAb6/4OyXz72vBAXHwls9WL1vM=";
+       excludes = [".github/workflows/macos.yml"];
      })
-   ];
