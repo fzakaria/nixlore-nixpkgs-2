@@ -1,40 +1,48 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] docs/javascript/buildNpmPackage: Document bin, man and npm pack behavior
-Date: Sun, 01 Oct 2023 11:57:06 +0000
-Message-ID: <258384.patch.384b1e5b9117@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] docs/javascript/buildNpmPackage: Document fetchNpmDeps
+Date: Sun, 01 Oct 2023 11:57:07 +0000
+Message-ID: <258384.patch.d6521ce18684@nixpkgs.nixlore.dev>
 In-Reply-To: <258384@nixpkgs.nixlore.dev>
 References: <258384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258384/commits/384b1e5b91172cd9a031745266779389f6e31e02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258384/commits/d6521ce1868450a6b3fd6840a391cb213d3d9631
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Lily Foster <lily@lily.flowers>
 ---
- doc/languages-frameworks/javascript.section.md | 4 ++++
- 1 file changed, 4 insertions(+)
+ doc/languages-frameworks/javascript.section.md | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-index fb1dd898c8a2..861db3679dee 100644
+index 861db3679dee..291629e3a711 100644
 --- a/doc/languages-frameworks/javascript.section.md
 +++ b/doc/languages-frameworks/javascript.section.md
-@@ -161,6 +161,8 @@ git config --global url."https://github.com/".insteadOf git://github.com/
+@@ -211,7 +211,7 @@ In the default `installPhase` set by `buildNpmPackage`, it uses `npm pack --json
  
- `buildNpmPackage` allows you to package npm-based projects in Nixpkgs without the use of an auto-generated dependencies file (as used in [node2nix](#javascript-node2nix)). It works by utilizing npm's cache functionality -- creating a reproducible cache that contains the dependencies of a project, and pointing npm to it.
+ #### prefetch-npm-deps {#javascript-buildNpmPackage-prefetch-npm-deps}
  
-+Here's an example:
-+
- ```nix
- { lib, buildNpmPackage, fetchFromGitHub }:
+-`prefetch-npm-deps` can calculate the hash of the dependencies of an npm project ahead of time.
++`prefetch-npm-deps` is a Nixpkgs package that calculates the hash of the dependencies of an npm project ahead of time.
  
-@@ -191,6 +193,8 @@ buildNpmPackage rec {
- }
+ ```console
+ $ ls
+@@ -221,6 +221,15 @@ $ prefetch-npm-deps package-lock.json
+ sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
  ```
  
-+In the default `installPhase` set by `buildNpmPackage`, it uses `npm pack --json --dry-run` to decide what files to install in `$out/lib/node_modules/$name/`, where `$name` is the `name` string defined in the package's `package.json`. Additionally, the `bin` and `man` keys in the source's `package.json` are used to decide what binaries and manpages are supposed to be installed. If these are not defined, `npm pack` may miss some files, and no binaries will be produced.
++#### fetchNpmDeps {#javascript-buildNpmPackage-fetchNpmDeps}
 +
- #### Arguments {#javascript-buildNpmPackage-arguments}
++`fetchNpmDeps` is a Nix function that requires the following mandatory arguments:
++
++- `src`: A directory / tarball with `package-lock.json` file
++- `hash`: The output hash of the node dependencies defined in `package-lock.json`.
++
++It returns a derivation with all `package-lock.json` dependencies downloaded into `$out/`, usable as an npm cache.
++
+ ### corepack {#javascript-corepack}
  
- * `npmDepsHash`: The output hash of the dependencies for this project. Can be calculated in advance with [`prefetch-npm-deps`](#javascript-buildNpmPackage-prefetch-npm-deps).
+ This package puts the corepack wrappers for pnpm and yarn in your PATH, and they will honor the `packageManager` setting in the `package.json`.
