@@ -1,15 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] awscli: 1.29.9 -> 1.29.57
-Date: Sun, 01 Oct 2023 12:58:39 +0000
-Message-ID: <258389.c1742073953@nixpkgs.nixlore.dev>
-In-Reply-To: <258389@nixpkgs.nixlore.dev>
-References: <258389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.composer: use `fetchgit`
+Date: Sun, 01 Oct 2023 13:02:43 +0000
+Message-ID: <258281.c1742075023@nixpkgs.nixlore.dev>
+In-Reply-To: <258281@nixpkgs.nixlore.dev>
+References: <258281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258389#issuecomment-1742073953
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258281#issuecomment-1742075023
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased against staging branch (500+ rebuilds)
+Auto merging this myself to avoid people reporting this issue in the upcoming days.
