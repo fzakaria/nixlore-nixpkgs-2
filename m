@@ -1,58 +1,62 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aioesphomeapi: 17.0.0 -> 17.0.1
-Date: Sun, 01 Oct 2023 18:59:37 +0000
-Message-ID: <258451.c1742169074@nixpkgs.nixlore.dev>
-In-Reply-To: <258451@nixpkgs.nixlore.dev>
-References: <258451@nixpkgs.nixlore.dev>
+Subject: Sage cannot start Jupyter notebook
+Date: Sun, 01 Oct 2023 19:05:40 +0000
+Message-ID: <258458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258451#issuecomment-1742169074
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258458
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 258451` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+Running `sage -n jupyter` fails.
 
-  40 packages built:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add `sageWithDocs` to `systemPackages`.
+2. Run `sage -n jupyter`.
+3. Observe error.
 
-- esphome
-- esphome.dist
-- home-assistant-component-tests.airthings_ble
-- home-assistant-component-tests.aranet
-- home-assistant-component-tests.bluemaestro
-- home-assistant-component-tests.bluetooth_adapters
-- home-assistant-component-tests.bluetooth_le_tracker
-- home-assistant-component-tests.bthome
-- home-assistant-component-tests.dormakaba_dkey
-- home-assistant-component-tests.esphome
-- home-assistant-component-tests.eufylife_ble
-- home-assistant-component-tests.fjaraskupan
-- home-assistant-component-tests.govee_ble
-- home-assistant-component-tests.homekit_controller
-- home-assistant-component-tests.ibeacon
-- home-assistant-component-tests.inkbird
-- home-assistant-component-tests.kegtron
-- home-assistant-component-tests.keymitt_ble
-- home-assistant-component-tests.ld2410_ble
-- home-assistant-component-tests.led_ble
-- home-assistant-component-tests.moat
-- home-assistant-component-tests.mopeka
-- home-assistant-component-tests.oralb
-- home-assistant-component-tests.qingping
-- home-assistant-component-tests.rapt_ble
-- home-assistant-component-tests.ruuvitag_ble
-- home-assistant-component-tests.sensirion_ble
-- home-assistant-component-tests.sensorpro
-- home-assistant-component-tests.sensorpush
-- home-assistant-component-tests.snooz
-- home-assistant-component-tests.switchbot
-- home-assistant-component-tests.thermobeacon
-- home-assistant-component-tests.thermopro
-- home-assistant-component-tests.tilt_ble
-- home-assistant-component-tests.xiaomi_ble
-- home-assistant-component-tests.yalexs_ble
-- python310Packages.aioesphomeapi
-- python310Packages.aioesphomeapi.dist
-- python311Packages.aioesphomeapi
-- python311Packages.aioesphomeapi.dist
+### Additional context
+Error log:
+```
+sage -n jupyter                    
+/nix/store/y63dna6c1kbilzzm56l9376xpi0z0mjs-python3-3.10.12-env/lib/python3.10/site-packages/sage/repl/ipython_kernel/install.py:271: UserWarning: the kernel named sagemath does not seem to correspond to this installation of SageMath; check your Jupyter configuration (see https://docs.jupyter.org/en/latest/use/jupyter-directories.html)
+  warnings.warn(f'the kernel named {ident} does not seem to correspond to this '
+┌────────────────────────────────────────────────────────────────────┐
+│ SageMath version 10.0, Release Date: 2023-05-20                    │
+│ Using Python 3.10.12. Type "help()" for help.                      │
+└────────────────────────────────────────────────────────────────────┘
+Please wait while the Sage Jupyter Notebook server starts...
+Traceback (most recent call last):
+  File "/nix/store/x0v3x539321f7krfhaai5g5mahjj0ka3-sage-with-env-10.0/bin/sage-notebook", line 32, in __init__
+    from notebook.notebookapp import main
+ModuleNotFoundError: No module named 'notebook.notebookapp'
+The Jupyter notebook is not installed (at least not in this Sage installation).
+You can install it by running
+  sage -i notebook
+Alternatively, you can follow the instructions at
+  https://doc.sagemath.org/html/en/installation/launching.html#setting-up-sagemath-as-a-jupyter-kernel-in-an-existing-jupyter-notebook-or-jupyterlab-installation
+to use Sage with an existing Jupyter notebook installation.
+
+```
+### Notify maintainers
+
+@collares
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.39, NixOS, 23.11 (Tapir), 23.11pre530560.f5892ddac112`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/258458
