@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "IceDBorn" <IceDBorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/nano:_add_enable,_package_option,_do_not_?= =?utf-8?q?create_/etc/nanorc_by_=E2=80=A6?=
-Date: Fri, 29 Sep 2023 16:06:00 +0000
-Message-ID: <244324.merged.1696003560@nixpkgs.nixlore.dev>
-In-Reply-To: <244324@nixpkgs.nixlore.dev>
-References: <244324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire-screenaudio: init at 0.3.2
+Date: Sun, 01 Oct 2023 13:47:07 +0000
+Message-ID: <244538.c1742087636@nixpkgs.nixlore.dev>
+In-Reply-To: <244538@nixpkgs.nixlore.dev>
+References: <244538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244324
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244538#issuecomment-1742087636
+X-GitHub-Login: IceDBorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb6c5f9f87f230ce7ecbdf088720bbc91422365b.
+@Kranzes @NobbZ
