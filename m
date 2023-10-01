@@ -1,44 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gqlgenc: 0.11.3 -> 0.15.1
-Date: Sun, 01 Oct 2023 11:20:13 +0000
-Message-ID: <258374.patch.8b2d05645a9d@nixpkgs.nixlore.dev>
-In-Reply-To: <258374@nixpkgs.nixlore.dev>
-References: <258374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.k-diffusion: 0.0.16 -> 0.1.0; python310Packages.dctorch: init at 0.1.2; python310Packages.rotary-embedded-torch: init at 0.3.0
+Date: Sun, 01 Oct 2023 11:20:49 +0000
+Message-ID: <258134.c1742048352@nixpkgs.nixlore.dev>
+In-Reply-To: <258134@nixpkgs.nixlore.dev>
+References: <258134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258374/commits/8b2d05645a9dfcdd0a4134adb064872528c3a07e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258134#issuecomment-1742048352
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gqlgenc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 258134` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/gqlgenc/default.nix b/pkgs/development/tools/gqlgenc/default.nix
-index 4f81b849a9ef..97a436c61b63 100644
---- a/pkgs/development/tools/gqlgenc/default.nix
-+++ b/pkgs/development/tools/gqlgenc/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "gqlgenc";
--  version = "0.11.3";
-+  version = "0.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "yamashou";
-     repo = "gqlgenc";
-     rev = "v${version}";
--    sha256 = "sha256-yMM6LR5Zviwr1OduSUxsSzdzrb+Lv5ILkVjXWD0b0FU=";
-+    sha256 = "sha256-yboht3dE8njp+q5RzdaM7Bc3BVsPr7HlVM1UbRN+Bds=";
-   };
- 
-   excludedPackages = [ "example" ];
- 
--  vendorHash = "sha256-d95w9cApLyYu+OOP4UM5/+4DDU2LqyHU8E3wSTW8c7Q=";
-+  vendorHash = "sha256-6iwNykvW1m+hl6FzMNbvvPpBNp8OQn2/vfJLmAj60Mw=";
- 
-   meta = with lib; {
-     description = "Go tool for building GraphQL client with gqlgen";
+  14 packages built:
+
+- python310Packages.dctorch
+- python310Packages.dctorch.dist
+- python310Packages.k-diffusion
+- python310Packages.k-diffusion.dist
+- python310Packages.rotary-embedding-torch
+- python310Packages.rotary-embedding-torch.dist
+- python311Packages.dctorch
+- python311Packages.dctorch.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.rotary-embedding-torch
+- python311Packages.rotary-embedding-torch.dist
+- tts
+- tts.dist
