@@ -1,19 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkg/lolcat-rs
-Date: Sun, 01 Oct 2023 22:39:39 +0000
-Message-ID: <258479.c1742225047@nixpkgs.nixlore.dev>
-In-Reply-To: <258479@nixpkgs.nixlore.dev>
-References: <258479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whitesur-gtk-theme: 2023-02-07 -> 2023-06-30
+Date: Sun, 01 Oct 2023 22:40:13 +0000
+Message-ID: <258316.merged.1696200013@nixpkgs.nixlore.dev>
+In-Reply-To: <258316@nixpkgs.nixlore.dev>
+References: <258316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258479#issuecomment-1742225047
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258316
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 258479` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- lolcat-rs
+Merged into master as d9035278d8975ae5d3028a5bbf288d8b44c7efa8.
