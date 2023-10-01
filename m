@@ -1,15 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: 2.12.16 -> 2.13.1
-Date: Sun, 01 Oct 2023 00:11:37 +0000
-Message-ID: <258010.closed.1696119097@nixpkgs.nixlore.dev>
-In-Reply-To: <258010@nixpkgs.nixlore.dev>
-References: <258010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] structured attrs: prefer `NIX_ATTRS_*_FILE` over `.attrs.*`
+Date: Sun, 01 Oct 2023 00:14:28 +0000
+Message-ID: <257919.rc1342022086@nixpkgs.nixlore.dev>
+In-Reply-To: <257919.patch.53c5f0841512@nixpkgs.nixlore.dev>
+References: <257919@nixpkgs.nixlore.dev> <257919.patch.53c5f0841512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258010
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257919#discussion_r1342022086
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -16,29 +16,15 @@ if (( "${NIX_DEBUG:-0}" >= 6 )); then
+> [...]
+> -    # https://github.com/NixOS/nix/commit/27ce722
+> -    if [[ -n "${ATTRS_JSON_FILE:-}" ]]; then
+> -        export NIX_ATTRS_JSON_FILE="$ATTRS_JSON_FILE"
+> -    fi
+> -
+> -    if [[ -n "${ATTRS_SH_FILE:-}" ]]; then
+> -        export NIX_ATTRS_SH_FILE="$ATTRS_SH_FILE"
+> -    fi
+
+Was added in https://github.com/nixos/nixpkgs/commit/1a29857b8a93f5259f0c2e919becc0bf9db24f85
+
+@sternenseemann
