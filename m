@@ -1,30 +1,30 @@
 From: "Jade Lovelace" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/41] nixos/tests: fix opensmtpd under network-online dep fix
-Date: Mon, 02 Oct 2023 21:57:14 +0000
-Message-ID: <258680.patch.c940ae656d84@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/41] nixos/tests: fix uptermd under network-online dep fix
+Date: Mon, 02 Oct 2023 21:57:15 +0000
+Message-ID: <258680.patch.d51e4a6443c0@nixpkgs.nixlore.dev>
 In-Reply-To: <258680@nixpkgs.nixlore.dev>
 References: <258680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680/commits/c940ae656d842717c0aaecb90fee3b339e54dea0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680/commits/d51e4a6443c0deb29510ad23f3e0f180aa9ba5d5
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/opensmtpd.nix | 1 +
+ nixos/tests/uptermd.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/nixos/tests/opensmtpd.nix b/nixos/tests/opensmtpd.nix
-index 17c1a569ba0d..d32f82ed33b8 100644
---- a/nixos/tests/opensmtpd.nix
-+++ b/nixos/tests/opensmtpd.nix
-@@ -104,6 +104,7 @@ import ./make-test-python.nix {
-   testScript = ''
+diff --git a/nixos/tests/uptermd.nix b/nixos/tests/uptermd.nix
+index 429e3c9dd5ff..469aa5047c27 100644
+--- a/nixos/tests/uptermd.nix
++++ b/nixos/tests/uptermd.nix
+@@ -28,6 +28,7 @@ in
      start_all()
  
-+    client.systemctl("start network-online.target")
-     client.wait_for_unit("network-online.target")
-     smtp1.wait_for_unit("opensmtpd")
-     smtp2.wait_for_unit("opensmtpd")
+     server.wait_for_unit("uptermd.service")
++    server.systemctl("start network-online.target")
+     server.wait_for_unit("network-online.target")
+ 
+     # wait for upterm port to be reachable
