@@ -1,22 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Enable cross-compilation between both Darwin platforms
-Date: Mon, 02 Oct 2023 02:02:01 +0000
-Message-ID: <256590.rc1342233943@nixpkgs.nixlore.dev>
-In-Reply-To: <256590.rc1340479350@nixpkgs.nixlore.dev>
-References: <256590@nixpkgs.nixlore.dev> <256590.rc1340479350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdf2djvu: 0.9.18.2 -> 0.9.19
+Date: Mon, 02 Oct 2023 05:32:03 +0000
+Message-ID: <256782.merged.1696224723@nixpkgs.nixlore.dev>
+In-Reply-To: <256782@nixpkgs.nixlore.dev>
+References: <256782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590#discussion_r1342233943
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256782
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-> @@ -93,8 +93,6 @@ rec {
->    # Best effort static binaries. Will still be linked to libSystem,
->    # but more portable than Nix store binaries.
->    makeStaticDarwin = stdenv: stdenv.override (old: {
-> -    # extraBuildInputs are dropped in cross.nix, but darwin still needs them
-
-Wait, never mind. The way the cross stdenv is written doesn’t expose `pkgsHostTarget`. It only provides `buildPackages`.
+Merged into master as 49787f4dfbb5acbce40ed0eea90677011de32456.
