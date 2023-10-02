@@ -1,26 +1,22 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openmw: 0.47.0 -> 0.48.0
-Date: Mon, 02 Oct 2023 14:15:50 +0000
-Message-ID: <245433.rc1342752276@nixpkgs.nixlore.dev>
-In-Reply-To: <245433.rc1330302943@nixpkgs.nixlore.dev>
-References: <245433@nixpkgs.nixlore.dev> <245433.rc1330302943@nixpkgs.nixlore.dev>
+Date: Mon, 02 Oct 2023 17:46:02 +0000
+Message-ID: <245433.c1743473365@nixpkgs.nixlore.dev>
+In-Reply-To: <245433@nixpkgs.nixlore.dev>
+References: <245433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245433#discussion_r1342752276
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245433#issuecomment-1743473365
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/openmw/tes3mp.nix b/pkgs/games/openmw/tes3mp.nix
-> @@ -86,8 +87,15 @@ let
->          --replace "\"./\"" "\"$out/bin/\""
->      '';
->  
-> -    # https://github.com/TES3MP/openmw-tes3mp/issues/552
-> -    patches = oldAttrs.patches ++ [ ./tes3mp.patch ];
-> +    patches = [
-> +      (fetchpatch {
-> +        url = "https://gitlab.com/OpenMW/openmw/-/merge_requests/1239.diff";
+Result of `nixpkgs-review pr 245433` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Makes sense. I updated it.
+  4 packages built:
+
+- openmw
+- openmw-tes3mp
+- portmod
+- portmod.dist
