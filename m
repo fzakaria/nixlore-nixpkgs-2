@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "9glenda" <9glenda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Easyeffects crashes when Echo Canceller is used
-Date: Sun, 01 Oct 2023 19:04:14 +0000
-Message-ID: <189481.closed.1696187054@nixpkgs.nixlore.dev>
-In-Reply-To: <189481@nixpkgs.nixlore.dev>
-References: <189481@nixpkgs.nixlore.dev>
+Subject: Re: nuclear error on launch
+Date: Mon, 02 Oct 2023 13:52:00 +0000
+Message-ID: <189436.closed.1696254720@nixpkgs.nixlore.dev>
+In-Reply-To: <189436@nixpkgs.nixlore.dev>
+References: <189436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189481
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189436
+X-GitHub-Login: 9glenda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
