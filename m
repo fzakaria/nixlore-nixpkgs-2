@@ -1,15 +1,21 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.28.1 -> 1.28.2
-Date: Mon, 02 Oct 2023 07:21:05 +0000
-Message-ID: <258324.merged.1696231265@nixpkgs.nixlore.dev>
-In-Reply-To: <258324@nixpkgs.nixlore.dev>
-References: <258324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.3.35 -> 6.3.36
+Date: Mon, 02 Oct 2023 07:22:18 +0000
+Message-ID: <258528.c1742516133@nixpkgs.nixlore.dev>
+In-Reply-To: <258528@nixpkgs.nixlore.dev>
+References: <258528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258324
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258528#issuecomment-1742516133
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16587d09a51c1ae446013e6290be1c1dda355da6.
+Result of `nixpkgs-review pr 258528` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- metasploit
+- msfpc
+- social-engineer-toolkit
