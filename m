@@ -1,30 +1,41 @@
-From: "qubitnano" <shane.longshore@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] remove from nativeBuildInputs
-Date: Mon, 02 Oct 2023 03:54:46 +0000
-Message-ID: <258516.patch.73f926dedf50@nixpkgs.nixlore.dev>
-In-Reply-To: <258516@nixpkgs.nixlore.dev>
-References: <258516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mermaid-cli: use fetchYarnDeps
+Date: Mon, 02 Oct 2023 03:57:50 +0000
+Message-ID: <258517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258516/commits/73f926dedf50c8c41205659900f53fde572a0656
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258517
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/duckstation/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+## Description of changes
+see https://github.com/NixOS/nixpkgs/issues/229475
 
-diff --git a/pkgs/applications/emulators/duckstation/default.nix b/pkgs/applications/emulators/duckstation/default.nix
-index 319edd9cbdf5..7ebdedb3b94f 100644
---- a/pkgs/applications/emulators/duckstation/default.nix
-+++ b/pkgs/applications/emulators/duckstation/default.nix
-@@ -41,7 +41,6 @@ stdenv.mkDerivation {
-     pkg-config
-     qttools
-     wrapQtAppsHook
--    libbacktrace
-   ]
-   ++ lib.optionals enableWayland [
-     extra-cmake-modules
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @ysndr who originally packaged it in https://github.com/NixOS/nixpkgs/pull/87766
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258517
+base-commit: 0c19eb6916ade1024700a42ef72ba69656053f3c
