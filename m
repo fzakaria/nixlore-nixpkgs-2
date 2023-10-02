@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_testing: 6.6-rc2 -> 6.6-rc3
-Date: Mon, 02 Oct 2023 12:06:43 +0000
-Message-ID: <257205.c1742895314@nixpkgs.nixlore.dev>
-In-Reply-To: <257205@nixpkgs.nixlore.dev>
-References: <257205@nixpkgs.nixlore.dev>
+Subject: Re: honk-initdb.service prevents honk.service from starting
+Date: Mon, 02 Oct 2023 12:23:51 +0000
+Message-ID: <257070.c1742918764@nixpkgs.nixlore.dev>
+In-Reply-To: <257070@nixpkgs.nixlore.dev>
+References: <257070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257205#issuecomment-1742895314
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257070#issuecomment-1742918764
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #258572
+Dear @eugeneia, is your issue fixed now ?
