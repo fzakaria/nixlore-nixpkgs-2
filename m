@@ -1,61 +1,38 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liblinphone: fix build
-Date: Mon, 02 Oct 2023 19:04:01 +0000
-Message-ID: <258637.patch.c42909d342e2@nixpkgs.nixlore.dev>
-In-Reply-To: <258637@nixpkgs.nixlore.dev>
-References: <258637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-tds: init at 1.13.0
+Date: Mon, 02 Oct 2023 19:08:06 +0000
+Message-ID: <258638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258637/commits/c42909d342e2bad6739a31e608f41ad62d545ce1
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258638
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/liblinphone/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/liblinphone/default.nix b/pkgs/development/libraries/liblinphone/default.nix
-index 33220f193b59..53c56fa36385 100644
---- a/pkgs/development/libraries/liblinphone/default.nix
-+++ b/pkgs/development/libraries/liblinphone/default.nix
-@@ -1,7 +1,7 @@
--{ bctoolbox
-+{ lib
-+, bc-soci
- , belcard
- , belle-sip
--, belr
- , cmake
- , doxygen
- , fetchFromGitLab
-@@ -10,12 +10,9 @@
- , lime
- , mediastreamer
- , python3
--, bc-soci
- , sqlite
--, lib
- , stdenv
- , xercesc
--, zxing-cpp
- }:
- 
- stdenv.mkDerivation rec {
-@@ -41,6 +38,7 @@ stdenv.mkDerivation rec {
-     "-DENABLE_STATIC=NO" # Do not build static libraries
-     "-DENABLE_UNIT_TESTS=NO" # Do not build test executables
-     "-DENABLE_STRICT=NO" # Do not build with -Werror
-+    "-DENABLE_QRCODE=NO" # Does not build with zxing-cpp 2
-   ];
- 
-   buildInputs = [
-@@ -58,7 +56,6 @@ stdenv.mkDerivation rec {
-     (python3.withPackages (ps: [ ps.pystache ps.six ]))
-     sqlite
-     xercesc
--    zxing-cpp
-   ];
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258638
+base-commit: f9442f42268c506d0ed5ae10c12ece8686ee3466
