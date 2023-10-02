@@ -1,37 +1,30 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: add systemd-tmpfiles exclusion of temporary directories
-Date: Mon, 02 Oct 2023 22:15:28 +0000
-Message-ID: <257828.r1653596260@nixpkgs.nixlore.dev>
-In-Reply-To: <257828@nixpkgs.nixlore.dev>
-References: <257828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.perf: fix path to dmesg
+Date: Mon, 02 Oct 2023 23:09:06 +0000
+Message-ID: <258027.rc1343245317@nixpkgs.nixlore.dev>
+In-Reply-To: <258027.rc1341652441@nixpkgs.nixlore.dev>
+References: <258027@nixpkgs.nixlore.dev> <258027.rc1341652441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257828#pullrequestreview-1653596260
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258027#discussion_r1343245317
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/kernel/perf/perf-dmesg-path.diff b/pkgs/os-specific/linux/kernel/perf/perf-dmesg-path.diff
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- tools/perf/util/evsel.c
+> ++++ tools/perf/util/evsel.c
+> +@@ -3053,7 +3053,7 @@ int evsel__open_strerror(struct evsel *evsel, struct target *target,
+> + 
+> + 	return scnprintf(msg, size,
+> + 	"The sys_perf_event_open() syscall returned with %d (%s) for event (%s).\n"
+> +-	"/bin/dmesg | grep -i perf may provide additional information.\n",
+> ++	"dmesg | grep -i perf may provide additional information.\n",
 
-Although I also didn't experience that before, the behavior seems easy to explain looking at our current default systemd-tmpfiles configs.
-
-We have in `/etc/tmpfiles.d/tmp.conf`:
+```suggestion
++	"\"dmesg | grep -i perf\" may provide additional information.\n",
 ```
-# Clear tmp directories separately, to make them easier to override
-q /tmp 1777 root root 10d
-q /var/tmp 1777 root root 30d
-```
-
-Furthermore in `/etc/tmpfiles.d/systemd-tmp.conf` the root tmp directories are explicitly excluded from cleanup with:
-```
-# Exclude namespace mountpoints created with PrivateTmp=yes
-x /tmp/systemd-private-%b-*
-X /tmp/systemd-private-%b-*/tmp
-x /var/tmp/systemd-private-%b-*
-X /var/tmp/systemd-private-%b-*/tmp
-```
-
-The PR looks reasonable enough to me.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+like this?
