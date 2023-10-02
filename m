@@ -1,71 +1,59 @@
 From: "Benjamin Lee" <benjamin@computer.surgery>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/soju: add adminSocket.enable option
-Date: Mon, 02 Oct 2023 05:16:50 +0000
-Message-ID: <258520.patch.5207bb723ab3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/soju: add sojuctl wrapper with config path
+Date: Mon, 02 Oct 2023 05:16:51 +0000
+Message-ID: <258520.patch.d772ac182f94@nixpkgs.nixlore.dev>
 In-Reply-To: <258520@nixpkgs.nixlore.dev>
 References: <258520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258520/commits/5207bb723ab36f402a5705f43d97eb49d342540a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258520/commits/d772ac182f949c6290b95b7ac6cd24265598d961
 X-GitHub-Login: olivia-fl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The config is a in an arbitrary nix store path, and is necessary to
+invoke sojuctl. Without the wrapper, you have to read the systemd unit
+or use a similar trick to find it.
 ---
- nixos/doc/manual/release-notes/rl-2405.section.md |  2 ++
- nixos/modules/services/networking/soju.nix        | 14 +++++++++++++-
- 2 files changed, 15 insertions(+), 1 deletion(-)
+ nixos/doc/manual/release-notes/rl-2405.section.md | 2 +-
+ nixos/modules/services/networking/soju.nix        | 6 ++++++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index 858f1d2a6138..b42acbfebaa2 100644
+index b42acbfebaa2..6038bf997d8b 100644
 --- a/nixos/doc/manual/release-notes/rl-2405.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -485,6 +485,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+@@ -485,7 +485,7 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
  
  - The `krb5` module has been rewritten and moved to `security.krb5`, moving all options but `security.krb5.enable` and `security.krb5.package` into `security.krb5.settings`.
  
-+- `services.soju` now has the option `adminSocket.enable`. This option defaults to `true`, and creates a unix admin socket at `/run/soju/admin`.
-+
+-- `services.soju` now has the option `adminSocket.enable`. This option defaults to `true`, and creates a unix admin socket at `/run/soju/admin`.
++- `services.soju` now has a wrapper for the `sojuctl` command, pointed at the service config file. It also has the new option `adminSocket.enable`, which creates a unix admin socket at `/run/soju/admin`.
+ 
  - Gitea 1.21 upgrade has several breaking changes, including:
    - Custom themes and other assets that were previously stored in `custom/public/*` now belong in `custom/public/assets/*`
-   - New instances of Gitea using MySQL now ignore the `[database].CHARSET` config option and always use the `utf8mb4` charset, existing instances should migrate via the `gitea doctor convert` CLI command.
 diff --git a/nixos/modules/services/networking/soju.nix b/nixos/modules/services/networking/soju.nix
-index 34798d15194d..f3a7dc1eea01 100644
+index f3a7dc1eea01..810957be65f5 100644
 --- a/nixos/modules/services/networking/soju.nix
 +++ b/nixos/modules/services/networking/soju.nix
-@@ -5,7 +5,10 @@ with lib;
- let
-   cfg = config.services.soju;
-   stateDir = "/var/lib/soju";
--  listenCfg = concatMapStringsSep "\n" (l: "listen ${l}") cfg.listen;
-+  runtimeDir = "/run/soju";
-+  listen = cfg.listen
-+    ++ optional cfg.adminSocket.enable "unix+admin://${runtimeDir}/admin";
-+  listenCfg = concatMapStringsSep "\n" (l: "listen ${l}") listen;
-   tlsCfg = optionalString (cfg.tlsCertificate != null)
-     "tls ${cfg.tlsCertificate} ${cfg.tlsCertificateKey}";
-   logCfg = optionalString cfg.enableMessageLogging
-@@ -68,6 +71,14 @@ in
-       description = lib.mdDoc "Whether to enable message logging.";
-     };
+@@ -25,6 +25,10 @@ let
  
-+    adminSocket.enable = mkOption {
-+      type = types.bool;
-+      default = true;
-+      description = lib.mdDoc ''
-+        Listen for admin connections from sojuctl at /run/soju/admin.
-+      '';
-+    };
+     ${cfg.extraConfig}
+   '';
 +
-     httpOrigins = mkOption {
-       type = types.listOf types.str;
-       default = [];
-@@ -119,6 +130,7 @@ in
-         Restart = "always";
-         ExecStart = "${cfg.package}/bin/soju -config ${configFile}";
-         StateDirectory = "soju";
-+        RuntimeDirectory = "soju";
-       };
-     };
-   };
++  sojuctl = pkgs.writeShellScriptBin "sojuctl" ''
++    exec ${cfg.package}/bin/sojuctl --config ${configFile} "$@"
++  '';
+ in
+ {
+   ###### interface
+@@ -120,6 +124,8 @@ in
+       }
+     ];
+ 
++    environment.systemPackages = [ sojuctl ];
++
+     systemd.services.soju = {
+       description = "soju IRC bouncer";
+       wantedBy = [ "multi-user.target" ];
