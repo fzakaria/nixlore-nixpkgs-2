@@ -1,40 +1,64 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.torchaudio: fix the cuda build
-Date: Mon, 02 Oct 2023 10:53:11 +0000
-Message-ID: <258563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.torchaudio: fix the cuda build
+Date: Mon, 02 Oct 2023 10:53:12 +0000
+Message-ID: <258563.patch.a6cd76d7e992@nixpkgs.nixlore.dev>
+In-Reply-To: <258563@nixpkgs.nixlore.dev>
+References: <258563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258563/commits/a6cd76d7e992db61629b7ee23766bc9fa886ca62
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes https://hercules-ci.com/accounts/github/SomeoneSerge/derivations/%2Fnix%2Fstore%2Fxk9mwdpfq0pf8lr7vpdbwa5wh7n61jbk-python3.10-torchaudio-2.0.2.drv/log?via-job=34212fa1-acc7-4d65-ac40-a96f256e4911
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258563
-base-commit: b5733119fd3dca14b68b911238c2707a6423c3d5
+ .../python-modules/torchaudio/default.nix     | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/torchaudio/default.nix b/pkgs/development/python-modules/torchaudio/default.nix
+index 3bd8003890d7..0b38925e0a2b 100644
+--- a/pkgs/development/python-modules/torchaudio/default.nix
++++ b/pkgs/development/python-modules/torchaudio/default.nix
+@@ -6,7 +6,7 @@
+ , ninja
+ , pybind11
+ , torch
+-, cudaSupport ? false
++, cudaSupport ? torch.cudaSupport
+ , cudaPackages
+ }:
+ 
+@@ -27,17 +27,30 @@ buildPythonPackage rec {
+       --replace "_fetch_archives(_parse_sources())" "pass"
+   '';
+ 
++  env = {
++    TORCH_CUDA_ARCH_LIST = "${lib.concatStringsSep ";" torch.cudaCapabilities}";
++  };
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+     ninja
+   ] ++ lib.optionals cudaSupport [
+-    cudaPackages.cudatoolkit
++    cudaPackages.cuda_nvcc
+   ];
+   buildInputs = [
+     pybind11
+   ] ++ lib.optionals cudaSupport [
+-    cudaPackages.cudnn
++    cudaPackages.libcurand.dev
++    cudaPackages.libcurand.lib
++    cudaPackages.cuda_cudart # cuda_runtime.h and libraries
++    cudaPackages.cuda_cccl.dev # <thrust/*>
++    cudaPackages.cuda_nvtx.dev
++    cudaPackages.cuda_nvtx.lib # -llibNVToolsExt
++    cudaPackages.libcublas.dev
++    cudaPackages.libcublas.lib
++    cudaPackages.libcufft.dev
++    cudaPackages.libcufft.lib
+   ];
+   propagatedBuildInputs = [
+     torch
