@@ -1,38 +1,94 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] impression: init at 2.1
-Date: Mon, 02 Oct 2023 21:20:25 +0000
-Message-ID: <258669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] impression: init at 2.1
+Date: Mon, 02 Oct 2023 21:20:26 +0000
+Message-ID: <258669.patch.5e99f75bb16d@nixpkgs.nixlore.dev>
+In-Reply-To: <258669@nixpkgs.nixlore.dev>
+References: <258669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258669/commits/5e99f75bb16da58ae1f659478a09472ca90f60d5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258669
-base-commit: 10da050984ccf62dd3dcb93b49fdbbf37bcd235f
+ pkgs/by-name/im/impression/package.nix | 69 ++++++++++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+ create mode 100644 pkgs/by-name/im/impression/package.nix
+
+diff --git a/pkgs/by-name/im/impression/package.nix b/pkgs/by-name/im/impression/package.nix
+new file mode 100644
+index 000000000000..5a196f3b41fb
+--- /dev/null
++++ b/pkgs/by-name/im/impression/package.nix
+@@ -0,0 +1,69 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, blueprint-compiler
++, cargo
++, desktop-file-utils
++, meson
++, ninja
++, pkg-config
++, rustPlatform
++, rustc
++, wrapGAppsHook4
++, cairo
++, dbus
++, gdk-pixbuf
++, glib
++, gtk4
++, libadwaita
++, pango
++}:
++
++stdenv.mkDerivation rec {
++  pname = "impression";
++  version = "2.1";
++
++  src = fetchFromGitLab {
++    owner = "adhami3310";
++    repo = "Impression";
++    rev = "v${version}";
++    hash = "sha256-Pq1Pz/uNBsk4UdtCwA5gmZoS+kiDrCbpum4ABW7oocA=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-eIfDuz4ewTzmLDKShro3VkoXAZEUOKu133eD/z75jjY=";
++  };
++
++  nativeBuildInputs = [
++    blueprint-compiler
++    cargo
++    desktop-file-utils
++    meson
++    ninja
++    pkg-config
++    rustPlatform.cargoSetupHook
++    rustc
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    cairo
++    dbus
++    gdk-pixbuf
++    glib
++    gtk4
++    libadwaita
++    pango
++  ];
++
++  meta = {
++    description = "Straight-forward and modern application to create bootable drives";
++    homepage = "https://gitlab.com/adhami3310/Impression";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "impression";
++    maintainers = with lib.maintainers; [ dotlambda ];
++    platforms = lib.platforms.linux;
++  };
++}
