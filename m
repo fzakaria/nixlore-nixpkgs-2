@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.plugwise: 0.33.0 -> 0.33.1
-Date: Mon, 02 Oct 2023 07:21:04 +0000
-Message-ID: <258538.c1742514769@nixpkgs.nixlore.dev>
-In-Reply-To: <258538@nixpkgs.nixlore.dev>
-References: <258538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.28.1 -> 1.28.2
+Date: Mon, 02 Oct 2023 07:21:05 +0000
+Message-ID: <258324.merged.1696231265@nixpkgs.nixlore.dev>
+In-Reply-To: <258324@nixpkgs.nixlore.dev>
+References: <258324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258538#issuecomment-1742514769
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258324
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 258538` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-component-tests.plugwise
-- python310Packages.plugwise
-- python310Packages.plugwise.dist
-- python311Packages.plugwise
-- python311Packages.plugwise.dist
+Merged into master as 16587d09a51c1ae446013e6290be1c1dda355da6.
