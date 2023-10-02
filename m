@@ -1,38 +1,30 @@
 From: "Jade Lovelace" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/41] nixos/tests: fix buildbot under network-online dep fix
-Date: Mon, 02 Oct 2023 21:57:30 +0000
-Message-ID: <258680.patch.9fe27a9567ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/41] nixos/tests: fix nfs/kerberos under network-online dep fix [BROKEN]
+Date: Mon, 02 Oct 2023 21:57:31 +0000
+Message-ID: <258680.patch.58aa87fb71d7@nixpkgs.nixlore.dev>
 In-Reply-To: <258680@nixpkgs.nixlore.dev>
 References: <258680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680/commits/9fe27a9567ab71284a4ea878f4fbe7320d8bd1ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680/commits/58aa87fb71d77a61fee0dc458f94b7185c37d8de
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/buildbot.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/tests/nfs/kerberos.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/tests/buildbot.nix b/nixos/tests/buildbot.nix
-index 2f6926313b7c..149d73bba09c 100644
---- a/nixos/tests/buildbot.nix
-+++ b/nixos/tests/buildbot.nix
-@@ -71,6 +71,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-     gitrepo.wait_for_unit("multi-user.target")
+diff --git a/nixos/tests/nfs/kerberos.nix b/nixos/tests/nfs/kerberos.nix
+index 1bace4058be5..5944b53319a0 100644
+--- a/nixos/tests/nfs/kerberos.nix
++++ b/nixos/tests/nfs/kerberos.nix
+@@ -105,6 +105,7 @@ in
+       server.wait_for_unit("rpc-gssd.service")
+       server.wait_for_unit("rpc-svcgssd.service")
  
-     with subtest("Repo is accessible via git daemon"):
-+        bbmaster.systemctl("start network-online.target")
-         bbmaster.wait_for_unit("network-online.target")
-         bbmaster.succeed("rm -rfv /tmp/fakerepo")
-         bbmaster.succeed("git clone git://gitrepo/fakerepo /tmp/fakerepo")
-@@ -78,6 +79,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-     with subtest("Master service and worker successfully connect"):
-         bbmaster.wait_for_unit("buildbot-master.service")
-         bbmaster.wait_until_succeeds("curl --fail -s --head http://bbmaster:8010")
-+        bbworker.systemctl("start network-online.target")
-         bbworker.wait_for_unit("network-online.target")
-         bbworker.succeed("nc -z bbmaster 8010")
-         bbworker.succeed("nc -z bbmaster 9989")
++      client.systemctl("start network-online.target")
+       client.wait_for_unit("network-online.target")
+ 
+       # add principals to client keytab
