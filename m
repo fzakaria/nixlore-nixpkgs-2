@@ -1,15 +1,19 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexRaw: 1.32.6.7468-07e0d4a7e -> 1.32.6.7557-1cf77d501
-Date: Sun, 01 Oct 2023 19:58:43 +0000
-Message-ID: <256056.merged.1696190323@nixpkgs.nixlore.dev>
-In-Reply-To: <256056@nixpkgs.nixlore.dev>
-References: <256056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport aws-sdk-cpp fix to 23.05
+Date: Mon, 02 Oct 2023 02:07:34 +0000
+Message-ID: <256102.c1742310706@nixpkgs.nixlore.dev>
+In-Reply-To: <256102@nixpkgs.nixlore.dev>
+References: <256102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256056
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256102#issuecomment-1742310706
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d964622da59a9911f1cedd37baf42d605204edfd.
+@edolstra can you restore this branch? Deleting the branch causes the following command to fail:
+
+```
+nix flake lock --override-input nix github:NixOS/nix/2.18.0
+```
