@@ -1,42 +1,42 @@
-From: "Daniel McCarney" <daniel@binaryparadox.net>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ldmud: 3.6.6 -> 3.6.7
-Date: Mon, 02 Oct 2023 21:18:04 +0000
-Message-ID: <258665.patch.5eb4f4936d76@nixpkgs.nixlore.dev>
-In-Reply-To: <258665@nixpkgs.nixlore.dev>
-References: <258665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] src-cli: 5.1.2 -> 5.2.0
+Date: Mon, 02 Oct 2023 21:18:30 +0000
+Message-ID: <258666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258665/commits/5eb4f4936d761f6aaf7c4af3adbdbaa40e58c95f
-X-GitHub-Login: cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258666
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates the LDMud game driver from v3.6.6 to v3.6.7. See the upstream
-release announcement[0] for more information.
+Diff: https://github.com/sourcegraph/src-cli/compare/5.1.2...5.2.0
 
-[0]: https://groups.google.com/g/ldmud-talk/c/6MYL6C9E2fA/m/54NWrg07AQAJ
+Changelog: https://github.com/sourcegraph/src-cli/blob/5.2.0/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/games/ldmud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/games/ldmud/default.nix b/pkgs/games/ldmud/default.nix
-index e676ce1a5cd7..41348fa0bcfa 100644
---- a/pkgs/games/ldmud/default.nix
-+++ b/pkgs/games/ldmud/default.nix
-@@ -28,13 +28,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ldmud";
--  version = "3.6.6";
-+  version = "3.6.7";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-2TaFt+T9B5Df6KWRQcbhY1E1D6NISb0oqLgyX47f5lI=";
-+    sha256 = "sha256-PkrjP7tSZMaj61Hsn++7+CumhqFPLbf0+eAI6afP9HA=";
-   };
- 
-   sourceRoot = "${src.name}/src";
+GitHub: https://github.com/NixOS/nixpkgs/pull/258666
+base-commit: 0c19eb6916ade1024700a42ef72ba69656053f3c
