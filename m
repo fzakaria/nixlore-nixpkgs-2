@@ -1,106 +1,31 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos-rebuild: run activation inside systemd-run
-Date: Mon, 02 Oct 2023 11:59:45 +0000
-Message-ID: <258571.patch.ecd89093e178@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] release-notes: document nixos-rebuild changes
+Date: Mon, 02 Oct 2023 11:59:46 +0000
+Message-ID: <258571.patch.1e79cca67938@nixpkgs.nixlore.dev>
 In-Reply-To: <258571@nixpkgs.nixlore.dev>
 References: <258571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258571/commits/ecd89093e178e50ead57e3338f25e637dd29310b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258571/commits/1e79cca679380dd9fa05e76c11a22815cfcde773
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right now, running `nixos-rebuild switch` in a remote system via SSH may
-put the system in an unusable state by restarting services (e.g.:
-network ones like systemd-networkd.service) during the update. This will
-cause the SSH to lose access to the TTY, stopping the process entirely.
-
-This commit wraps up the call to `switch-to-configuration` inside a
-systemd-run call, making the switch resiliant against TTY loss, since it
-will allocate its own TTY. For the user this should be entirely
-transparent though, with the only visible change is that the
-`switch-to-configuration` messages will be logged through journalctl
-(e.g.: `journalctl -u nixos-rebuild-switch-to-configuration`).
 ---
- .../linux/nixos-rebuild/nixos-rebuild.8       |  8 ++++
- .../linux/nixos-rebuild/nixos-rebuild.sh      | 38 +++++++++++++++++--
- 2 files changed, 42 insertions(+), 4 deletions(-)
+ nixos/doc/manual/release-notes/rl-2311.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8 b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8
-index b0ff5b0a672f..d947361b3bc5 100644
---- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8
-+++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.8
-@@ -421,6 +421,14 @@ nixpkgs=./my-nixpkgs
- Additional options to be passed to
- .Ic ssh
- on the command line.
-+.Ed
-+.
-+.It Ev NIXOS_SWITCH_USE_DIRTY_ENV
-+Expose the the current environment variables to post activation scripts. Will
-+skip usage of
-+.Ic systemd-run
-+during system activation. Possibly dangerous, specially in remote environments
-+(e.g.: via SSH). Will be removed in the future.
- .El
- .
- .
-diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-index 2f89642845e2..68e00690652e 100755
---- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-+++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-@@ -653,18 +653,48 @@ fi
- # If we're not just building, then make the new configuration the boot
- # default and/or activate it now.
- if [[ "$action" = switch || "$action" = boot || "$action" = test || "$action" = dry-activate ]]; then
-+    # Using systemd-run here to protect against PTY failures/network
-+    # disconnections during rebuild.
-+    # See: https://github.com/NixOS/nixpkgs/issues/39118
-+    cmd=(
-+        "systemd-run"
-+        "-E" "LOCALE_ARCHIVE" # Will be set to new value early in switch-to-configuration script, but interpreter starts out with old value
-+        "--collect"
-+        "--no-ask-password"
-+        "--pty"
-+        "--quiet"
-+        "--same-dir"
-+        "--service-type=exec"
-+        "--unit=nixos-rebuild-switch-to-configuration"
-+        "--wait"
-+    )
-+    # Check if we have a working systemd-run. In chroot environments we may have
-+    # a non-working systemd, so we fallback to not using systemd-run.
-+    # You may also want to explicitly set NIXOS_SWITCH_USE_DIRTY_ENV environment
-+    # variable, since systemd-run runs inside an isolated environment and
-+    # this may break some post-switch scripts. However keep in mind that this
-+    # may be dangerous in remote access (e.g. SSH).
-+    if [[ -n "$NIXOS_SWITCH_USE_DIRTY_ENV" ]]; then
-+        log "warning: skipping systemd-run since NIXOS_SWITCH_USE_DIRTY_ENV is set. This environment variable will be ignored in the future"
-+        cmd=()
-+    elif ! targetHostCmd "${cmd[@]}" true &>/dev/null; then
-+        logVerbose "Skipping systemd-run to switch configuration since it is not working in target host."
-+        cmd=("env" "-i" "LOCALE_ARCHIVE=$LOCALE_ARCHIVE")
-+    else
-+        logVerbose "Using systemd-run to switch configuration."
-+    fi
-     if [[ -z "$specialisation" ]]; then
--        cmd="$pathToConfig/bin/switch-to-configuration"
-+        cmd+=("$pathToConfig/bin/switch-to-configuration")
-     else
--        cmd="$pathToConfig/specialisation/$specialisation/bin/switch-to-configuration"
-+        cmd+=("$pathToConfig/specialisation/$specialisation/bin/switch-to-configuration")
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index e8562a7580c4..48649ba361e0 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -197,6 +197,8 @@
  
--        if [[ ! -f "$cmd" ]]; then
-+        if [[ ! -f "${cmd[-1]}" ]]; then
-             log "error: specialisation not found: $specialisation"
-             exit 1
-         fi
-     fi
+ - `fileSystems.<name>.autoResize` now uses `systemd-growfs` to resize the file system online in stage 2. This means that `f2fs` and `ext2` can no longer be auto resized, while `xfs` and `btrfs` now can be.
  
--    if ! targetHostCmd "$cmd" "$action"; then
-+    if ! targetHostCmd "${cmd[@]}" "$action"; then
-         log "warning: error(s) occurred while switching to the new configuration"
-         exit 1
-     fi
++- `nixos-rebuild {switch,boot,test,dry-activate}` now runs the system activation inside `systemd-run`, creating an ephemeral systemd service and protecting the system switch against issues like network disconnections during remote (e.g. SSH) sessions. This has the side effect of running the switch in an isolated environment, that could possible break post-switch scripts that depends on things like environment variables being set. If you want to opt-out from this behavior for now, you may set the `NIXOS_SWITCH_USE_DIRTY_ENV` environment variable before running `nixos-rebuild`. However, keep in mind that this option will be removed in the future.
++
+ - The `services.vaultwarden.config` option default value was changed to make Vaultwarden only listen on localhost, following the [secure defaults for most NixOS services](https://github.com/NixOS/nixpkgs/issues/100192).
+ 
+ - `services.lemmy.settings.federation` was removed in 0.17.0 and no longer has any effect. To enable federation, the hostname must be set in the configuration file and then federation must be enabled in the admin web UI. See the [release notes](https://github.com/LemmyNet/lemmy/blob/c32585b03429f0f76d1e4ff738786321a0a9df98/RELEASES.md#upgrade-instructions) for more details.
