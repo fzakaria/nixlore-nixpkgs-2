@@ -1,21 +1,15 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.paramiko: 2.11.0 -> 3.3.1
-Date: Mon, 02 Oct 2023 08:07:15 +0000
-Message-ID: <256796.r1652278669@nixpkgs.nixlore.dev>
-In-Reply-To: <256796@nixpkgs.nixlore.dev>
-References: <256796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs tests: unlock directly to the right keyring
+Date: Mon, 02 Oct 2023 09:06:23 +0000
+Message-ID: <256666.c1742655847@nixpkgs.nixlore.dev>
+In-Reply-To: <256666@nixpkgs.nixlore.dev>
+References: <256666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256796#pullrequestreview-1652278669
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256666#issuecomment-1742655847
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-`pyinfra` seems to work fine with the proposed changes
-
-Reviewed-by: totoroot <totoroot@users.noreply.github.com>
+Is this a new option? If so we may want to wait for #256638 to merge first.
