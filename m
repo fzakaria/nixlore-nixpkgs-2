@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fastfailures" <fastfailures@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hdf5plugin: 4.1.3 -> 4.2.0
-Date: Mon, 02 Oct 2023 10:48:11 +0000
-Message-ID: <255750.closed.1696243691@nixpkgs.nixlore.dev>
-In-Reply-To: <255750@nixpkgs.nixlore.dev>
-References: <255750@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tubearchivist
+Date: Mon, 02 Oct 2023 14:07:30 +0000
+Message-ID: <255819.c1743085293@nixpkgs.nixlore.dev>
+In-Reply-To: <255819@nixpkgs.nixlore.dev>
+References: <255819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255750
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/255819#issuecomment-1743085293
+X-GitHub-Login: fastfailures
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+duplicate: https://github.com/NixOS/nixpkgs/issues/248397
