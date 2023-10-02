@@ -1,18 +1,27 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] texlive: overrideTeXConfig/withPackages
-Date: Sun, 01 Oct 2023 23:52:41 +0000
-Message-ID: <250805.c1742244157@nixpkgs.nixlore.dev>
-In-Reply-To: <250805@nixpkgs.nixlore.dev>
-References: <250805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {,nixos/}rkvm: init
+Date: Mon, 02 Oct 2023 12:31:34 +0000
+Message-ID: <250792.rc1342626946@nixpkgs.nixlore.dev>
+In-Reply-To: <250792.patch.f3ad4def37a2@nixpkgs.nixlore.dev>
+References: <250792@nixpkgs.nixlore.dev> <250792.patch.f3ad4def37a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250805#issuecomment-1742244157
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250792#discussion_r1342626946
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now with better documentation (including upgrade examples) https://github.com/NixOS/nixpkgs/blob/dd116774e4e9fe3a103c1284dc588ab34ada854e/doc/languages-frameworks/texlive.section.md
-and virtually 100% backward compatibility (now `withPackages` can cope with old style `passthru.pkgs` TeX packages).
+> diff --git a/nixos/modules/services/misc/rkvm.nix b/nixos/modules/services/misc/rkvm.nix
+> @@ -0,0 +1,168 @@
+> [...]
+> +
+> +              key = mkOption {
+> +                type = types.path;
+> +                default = "/etc/rkvm/key.pem";
+> +                description = mdDoc ''
+> +                  TLS key path.
+> +                '';
+> +              };
 
-Note: we could start by merging the first commits only, to do more testing, then merge documentation & top level changes when ready. Writing the documentation was mainly an exercise to spot the remaining backward compatibility issues.
+The client doesn't use a key, only the certificate.
