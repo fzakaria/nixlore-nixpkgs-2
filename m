@@ -1,15 +1,15 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Qtile: 0.22.1 -> 0.23.0
-Date: Mon, 02 Oct 2023 09:05:14 +0000
-Message-ID: <257211.c1742653956@nixpkgs.nixlore.dev>
-In-Reply-To: <257211@nixpkgs.nixlore.dev>
-References: <257211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yajl: 2.1.0 -> unstable-2022-04-20
+Date: Mon, 02 Oct 2023 09:10:23 +0000
+Message-ID: <257470.c1742661846@nixpkgs.nixlore.dev>
+In-Reply-To: <257470@nixpkgs.nixlore.dev>
+References: <257470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257211#issuecomment-1742653956
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257470#issuecomment-1742661846
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qtile-extras updated here, reviews/merge appreciated: https://github.com/NixOS/nixpkgs/pull/258101
+I did see a lot of evaluation errors lately, rebased.
