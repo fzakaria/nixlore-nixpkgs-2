@@ -1,73 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asciinema-agg: 1.4.2 -> 1.4.3
-Date: Mon, 02 Oct 2023 14:42:13 +0000
-Message-ID: <258592.patch.d61adf2d13b9@nixpkgs.nixlore.dev>
-In-Reply-To: <258592@nixpkgs.nixlore.dev>
-References: <258592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-mit: 5.12.153 -> 5.12.154
+Date: Mon, 02 Oct 2023 14:46:14 +0000
+Message-ID: <258593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258592/commits/d61adf2d13b9350fb072ecbd6c696eaa03227098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258593
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/asciinema/agg/compare/v1.4.2...v1.4.3
+Diff: https://github.com/PurpleBooth/git-mit/compare/v5.12.153...v5.12.154
 
-Changelog: https://github.com/asciinema/agg/releases/tag/v1.4.3
+Changelog: https://github.com/PurpleBooth/git-mit/releases/tag/v5.12.154
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/misc/asciinema-agg/Cargo.lock  | 6 +++---
- pkgs/tools/misc/asciinema-agg/default.nix | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/tools/misc/asciinema-agg/Cargo.lock b/pkgs/tools/misc/asciinema-agg/Cargo.lock
-index f23b7500cc10..a1feb20f9a47 100644
---- a/pkgs/tools/misc/asciinema-agg/Cargo.lock
-+++ b/pkgs/tools/misc/asciinema-agg/Cargo.lock
-@@ -10,7 +10,7 @@ checksum = "f26201604c87b1e01bd3d98f8d5d9a8fcbb815e8cedb41ffccbeb4bf593a35fe"
- 
- [[package]]
- name = "agg"
--version = "1.4.2"
-+version = "1.4.3"
- dependencies = [
-  "anyhow",
-  "avt",
-@@ -152,8 +152,8 @@ checksum = "d468802bab17cbc0cc575e9b053f41e72aa36bfa6b7f55e3529ffa43161b97fa"
- 
- [[package]]
- name = "avt"
--version = "0.6.0"
--source = "git+https://github.com/asciinema/avt.git?tag=v0.6.0#168627cf65999720a6fce122e3419da0147d9296"
-+version = "0.8.0"
-+source = "git+https://github.com/asciinema/avt.git?tag=v0.8.0#aaec6a11896551296d2f49078f432756e8a0529d"
- dependencies = [
-  "rgb",
-  "serde",
-diff --git a/pkgs/tools/misc/asciinema-agg/default.nix b/pkgs/tools/misc/asciinema-agg/default.nix
-index 923768504c75..516051e11920 100644
---- a/pkgs/tools/misc/asciinema-agg/default.nix
-+++ b/pkgs/tools/misc/asciinema-agg/default.nix
-@@ -2,19 +2,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "agg";
--  version = "1.4.2";
-+  version = "1.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "asciinema";
-     repo = "agg";
-     rev = "v${version}";
--    sha256 = "sha256-pyXGWSL2HnRfcLo1V/pFKNI08B51ZvmJsYhl893CUl0=";
-+    sha256 = "sha256-WCUYnveTWWQOzhIViMkSnyQ6vgLs5HDLWa/xvfZMh3A=";
-   };
- 
-   cargoLock = {
-     lockFile = ./Cargo.lock;
-     outputHashes = {
--      "avt-0.6.0" = "sha256-JA1Ln90Pew6m5YOZp8weOC9JdKJqjFG0PDPNL2kDWUc=";
-+      "avt-0.8.0" = "sha256-5IN8P/2UWJ2EmkbbTSGWECTqiD8TeOd8LgwLZ+W2z90=";
-     };
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/258593
+base-commit: 028db4055373e227dec13d5d44132e09837a8176
