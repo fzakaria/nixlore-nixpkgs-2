@@ -1,38 +1,54 @@
 From: "Red Flag" <rflg@mailfence.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add rflg
-Date: Mon, 02 Oct 2023 05:21:00 +0000
-Message-ID: <258522.patch.1003573853c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lizard: init at 1.0
+Date: Mon, 02 Oct 2023 05:21:01 +0000
+Message-ID: <258522.patch.751668619ffa@nixpkgs.nixlore.dev>
 In-Reply-To: <258522@nixpkgs.nixlore.dev>
 References: <258522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258522/commits/1003573853c232c0a28fe96217354220f9a2c63b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258522/commits/751668619ffa5180ffbb2b7f0ae61b5e3e9d2070
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/li/lizard/package.nix | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/li/lizard/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4b680bffe5bd..6726825db100 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14665,6 +14665,15 @@
-     githubId = 165283;
-     name = "Alexey Kutepov";
-   };
-+  rflg = {
-+    email = "rflg@mailfence.com";
-+    github = "rf1g";
-+    githubId = 145844138;
-+    name = "Red Flag";
-+    keys = [{
-+      fingerprint = "D4B7 668A 816D A4DB 97F9  0932 A127 586A B6B7 6CE3";
-+    }];
+diff --git a/pkgs/by-name/li/lizard/package.nix b/pkgs/by-name/li/lizard/package.nix
+new file mode 100644
+index 000000000000..114f5adcee4a
+--- /dev/null
++++ b/pkgs/by-name/li/lizard/package.nix
+@@ -0,0 +1,29 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++}:
++
++stdenv.mkDerivation rec {
++  pname = "lizard";
++  version = "1.0";
++
++  src = fetchFromGitHub {
++    owner = "inikep";
++    repo = "lizard";
++    rev = "v${version}";
++    hash = "sha256-Tsp6+49PK+tXoe5rTIMHTkBeRGQMbyzzMrz0skwnlZc=";
 +  };
-   rgnns = {
-     email = "jglievano@gmail.com";
-     github = "rgnns";
++
++  makeFlags = [ "PREFIX=${placeholder "out"}" ];
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    description = "An efficient compressor with very fast decompression.";
++    homepage = "https://github.com/inikep/lizard";
++    changelog = "https://github.com/inikep/lizard/blob/${src.rev}/NEWS";
++    license = with licenses; [ bsd2 gpl2Plus ];
++    maintainers = with maintainers; [ rflg ];
++    platforms = platforms.all;
++  };
++}
