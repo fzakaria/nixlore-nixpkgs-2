@@ -1,31 +1,17 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "DavidTruby" <DavidTruby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_gvisor_20221102.1_=E2=86=92_20231003.0?=
-Date: Mon, 02 Oct 2023 22:53:32 +0000
-Message-ID: <258682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_17: init
+Date: Mon, 02 Oct 2023 22:54:08 +0000
+Message-ID: <258614.c1743882554@nixpkgs.nixlore.dev>
+In-Reply-To: <258614@nixpkgs.nixlore.dev>
+References: <258614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258682
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258614#issuecomment-1743882554
+X-GitHub-Login: DavidTruby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: gvisor
-- Latest released version: 20231003.0
-- Current version on the unstable channel: 20221102.1
-- Current version on the stable/release channel: 20221102.1
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@andrew-d @gpl
-
-Also, @thoughtpolice tried to update gvisor in #235852 but it was reverted later due to some issues.
-I've tried updating it myself but ran into some go mod issues. I'm not familiar with go and couldn't find a solution.
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/258682
+Anything I can do to help you with this? I work on LLVM (flang mostly) and use NixOS so would love to have this working!
+I can at the very least test on AArch64 Linux but can also take a concrete look at one of the issues you aren't working on?
+Edit: I notice you don't have MLIR or Flang in your works/broken list; I think it's worth adding these now that LLVM 17 is out as they're a lot more stable than they were in 16 and before.
