@@ -1,62 +1,39 @@
 From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qtile: sort build inputs
-Date: Mon, 02 Oct 2023 03:10:45 +0000
-Message-ID: <258510.patch.8f9d4bf6b703@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qtile: add iwlib as a build input
+Date: Mon, 02 Oct 2023 03:10:46 +0000
+Message-ID: <258510.patch.e6241c8e4085@nixpkgs.nixlore.dev>
 In-Reply-To: <258510@nixpkgs.nixlore.dev>
 References: <258510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258510/commits/8f9d4bf6b703c1b871b7544a8c6d38088735bce1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258510/commits/e6241c8e40854a187c50916c350c99407beb9075
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While the build inputs as brought in at the top are sorted, the ones
-listed in the derivation were not, so sorted them
+This is used for the wlan widget
 ---
- pkgs/development/python-modules/qtile/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/qtile/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
-index dd45055c420d..d8c610eff71b 100644
+index d8c610eff71b..7e6d4a826eeb 100644
 --- a/pkgs/development/python-modules/qtile/default.nix
 +++ b/pkgs/development/python-modules/qtile/default.nix
-@@ -60,31 +60,31 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [
-     pkg-config
--    setuptools-scm
-     setuptools
-+    setuptools-scm
-   ];
- 
-   propagatedBuildInputs = [
--    xcffib
+@@ -5,6 +5,7 @@
+ , dbus-next
+ , dbus-python
+ , glib
++, iwlib
+ , libdrm
+ , libinput
+ , libxkbcommon
+@@ -68,6 +69,7 @@ buildPythonPackage rec {
      (cairocffi.override { withXcffib = true; })
--    python-dateutil
--    dbus-python
      dbus-next
-+    dbus-python
+     dbus-python
++    iwlib
      mpd2
      psutil
      pulsectl-asyncio
--    pyxdg
-     pygobject3
-+    python-dateutil
-     pywayland
-     pywlroots
-+    pyxdg
-+    xcffib
-     xkbcommon
-   ];
- 
-   buildInputs = [
-     libinput
-+    libxkbcommon
-     wayland
-     wlroots
--    libxkbcommon
-     xcbutilwm
-   ];
- 
