@@ -1,24 +1,42 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild: run activation inside systemd-run
-Date: Mon, 02 Oct 2023 18:47:59 +0000
-Message-ID: <258571.c1743575746@nixpkgs.nixlore.dev>
-In-Reply-To: <258571@nixpkgs.nixlore.dev>
-References: <258571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] orogene: 0.3.32 -> 0.3.33
+Date: Mon, 02 Oct 2023 18:49:33 +0000
+Message-ID: <258635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258571#issuecomment-1743575746
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258635
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, I'm not concerned with other distros; running nixos-rebuild on another distro is meaningless. When you chroot to a NixOS file system and run `systemd-run`, it will not work, because there is no systemd running in that chroot. The `systemd-run` command will fail to connect to a system manager and it will fail.
+Diff: https://github.com/orogene/orogene/compare/v0.3.32...v0.3.33
 
-Tested after https://github.com/NixOS/nixpkgs/pull/258571/commits/2f6a7da9b111a9c617f0556f805ac694612a78a8:
-- Newly created VM in Gnome Boxes with NixOS Live ISO
-- Created a Ext4 filesystem, mounted it on `/mnt`
-- `nixos-generate-config --root /mnt`
-- `nixos-install --root /mnt`
-- `nixos-enter` and `nixos-rebuild switch --verbose`
+Changelog: https://github.com/orogene/orogene/blob/v0.3.33/CHANGELOG.md
 
-Result: the switch works and I can see the newly "Skipping systemd-run since it is not working in target host" message. It will fail later because of `busctl`, but this is unrelated to this branch because I can reproduce the same error in `master`.
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258635
+base-commit: dc439e41db1136d63f15fd42c0fa8b4f3b65f93b
