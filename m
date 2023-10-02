@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deepfilter-ladspa,nixos/deepfilter,nixos/rnnoise: init
-Date: Sun, 01 Oct 2023 21:55:53 +0000
-Message-ID: <240048.c1742214253@nixpkgs.nixlore.dev>
-In-Reply-To: <240048@nixpkgs.nixlore.dev>
-References: <240048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/environment: move XDG_CONFIG_DIRS to sessionVariables
+Date: Mon, 02 Oct 2023 18:47:49 +0000
+Message-ID: <239885.merged.1696272469@nixpkgs.nixlore.dev>
+In-Reply-To: <239885@nixpkgs.nixlore.dev>
+References: <239885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240048#issuecomment-1742214253
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239885
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm... Maybe `programs.pipewire-filters.{rnnoise,deepfilter}`? It's not like the modules are usable with pulseaudio or alsa...
+Merged into master as dc439e41db1136d63f15fd42c0fa8b4f3b65f93b.
