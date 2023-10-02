@@ -1,15 +1,23 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: temporal-cli lacks Hydra job for Darwin
-Date: Mon, 02 Oct 2023 15:15:57 +0000
-Message-ID: <243087.closed.1696259757@nixpkgs.nixlore.dev>
-In-Reply-To: <243087@nixpkgs.nixlore.dev>
-References: <243087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] systemd: 253.5 -> 254.3
+Date: Mon, 02 Oct 2023 22:06:55 +0000
+Message-ID: <243242.rc1343210775@nixpkgs.nixlore.dev>
+In-Reply-To: <243242.rc1342637895@nixpkgs.nixlore.dev>
+References: <243242@nixpkgs.nixlore.dev> <243242.rc1342637895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243087
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243242#discussion_r1343210775
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -146,17 +149,21 @@ assert withCoredump -> withCompression;
+>  assert withHomed -> withCryptsetup;
+>  assert withHomed -> withPam;
+>  assert withUkify -> withEfi;
+> +assert withRepart -> withCryptsetup;
+> +assert withBootloader -> withEfi;
+
+Same problem on armv5tel
