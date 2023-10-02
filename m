@@ -1,15 +1,34 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcachefs tests: unlock directly to the right keyring
-Date: Mon, 02 Oct 2023 09:35:16 +0000
-Message-ID: <256666.merged.1696239316@nixpkgs.nixlore.dev>
-In-Reply-To: <256666@nixpkgs.nixlore.dev>
-References: <256666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.maya: 0.3.3 -> 0.6.1
+Date: Mon, 02 Oct 2023 10:53:57 +0000
+Message-ID: <256787.c1742800407@nixpkgs.nixlore.dev>
+In-Reply-To: <256787@nixpkgs.nixlore.dev>
+References: <256787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256666
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256787#issuecomment-1742800407
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 313d0245a80a46c217c8b1ca91f097f921a28467.
+Result of `nixpkgs-review pr 256787` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  16 packages built:
+
+- python310Packages.flask-common
+- python310Packages.flask-common.dist
+- python310Packages.maya
+- python310Packages.maya.dist
+- python310Packages.secure
+- python310Packages.secure.dist
+- python310Packages.snaptime
+- python310Packages.snaptime.dist
+- python311Packages.flask-common
+- python311Packages.flask-common.dist
+- python311Packages.maya
+- python311Packages.maya.dist
+- python311Packages.secure
+- python311Packages.secure.dist
+- python311Packages.snaptime
+- python311Packages.snaptime.dist
