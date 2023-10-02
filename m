@@ -1,27 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosbox-x: init at v2023.10.06
-Date: Mon, 02 Oct 2023 17:56:37 +0000
-Message-ID: <258301.rc1342990395@nixpkgs.nixlore.dev>
-In-Reply-To: <258301.rc1342901213@nixpkgs.nixlore.dev>
-References: <258301@nixpkgs.nixlore.dev> <258301.rc1342901213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.middleclass: init at 4.1.1-0
+Date: Mon, 02 Oct 2023 17:57:36 +0000
+Message-ID: <258547.c1743488608@nixpkgs.nixlore.dev>
+In-Reply-To: <258547@nixpkgs.nixlore.dev>
+References: <258547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258301#discussion_r1342990395
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258547#issuecomment-1743488608
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/dosbox-x/default.nix b/pkgs/applications/emulators/dosbox-x/default.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +    glib
-> +    libpcap
-> +    libpng
-> +    libslirp
-> +    libXext
-> +    libxkbfile
-> +    libXrandr
-> +    nasm
-
-I see that it's checking for NASM and warning when it's not found, but if it's just for manually compiling optional stuff for the devs (for example the copy of MASTER.LIB in ref), and it's not used in the actual build, then no point in pulling it in. If someone wants to assemble examples or smth, then just `nix-shell -p nasm` & `nix-build -A dosbox-x.src` or `git clone`.
+The updater is kinda tricky at the moment as you have noticed. You can generate the nix code by running luarocks-nix https://github.com/nix-community/luarocks-nix `luarocks nix middleclass`. It seems to fail though. I have a bunch of fixes in different related areas and I was planning to run an update of the lua package set this week  so if you dont mind I can do it in your stead this week ?
