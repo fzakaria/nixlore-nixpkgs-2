@@ -1,22 +1,20 @@
-From: "mschuwalow" <mschuwalow@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.linuxBuilder: Allow specifying different guest architectures
-Date: Mon, 02 Oct 2023 01:01:03 +0000
-Message-ID: <258502.rc1342220713@nixpkgs.nixlore.dev>
-In-Reply-To: <258502.patch.921c9b972518@nixpkgs.nixlore.dev>
-References: <258502@nixpkgs.nixlore.dev> <258502.patch.921c9b972518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pkg/lolcat-rs
+Date: Mon, 02 Oct 2023 01:08:58 +0000
+Message-ID: <258479.c1742275447@nixpkgs.nixlore.dev>
+In-Reply-To: <258479@nixpkgs.nixlore.dev>
+References: <258479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258502#discussion_r1342220713
-X-GitHub-Login: mschuwalow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258479#issuecomment-1742275447
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/qemu-common.nix b/nixos/lib/qemu-common.nix
-> @@ -40,6 +40,7 @@ rec {
->        otherHostGuestMatrix = {
->          aarch64-darwin = {
->            aarch64-linux = "${qemuPkg}/bin/qemu-system-aarch64 -machine virt,gic-version=2,accel=hvf:tcg -cpu max";
-> +          x86_64-linux = "${qemuPkg}/bin/qemu-system-x86_64 -machine type=q35,accel=hvf:tcg -cpu max";
+There already is a faster lolcat https://github.com/NixOS/nixpkgs/blob/fe0b3b663e98c85db7f08ab3a4ac318c523c0684/pkgs/tools/misc/clolcat/default.nix it's repo hasn't been updated since 2018
 
-We could easily have more options here, but I don't have a system to test them on.
+There is also one rust lolcat already https://github.com/NixOS/nixpkgs/blob/fe0b3b663e98c85db7f08ab3a4ac318c523c0684/pkgs/tools/misc/dotacat/default.nix
+
+
+Please discuss with their maintainers @felipeqq2 and @traxys  to decide which one should be kept to not have  4 novelty program lolcats
