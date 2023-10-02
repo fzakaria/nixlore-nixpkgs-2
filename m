@@ -1,17 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.hyperscan: init at 0.6.0
-Date: Mon, 02 Oct 2023 07:23:12 +0000
-Message-ID: <258283.r1652217989@nixpkgs.nixlore.dev>
-In-Reply-To: <258283@nixpkgs.nixlore.dev>
-References: <258283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Upgrade nimPackages.jsony to 1.1.5
+Date: Mon, 02 Oct 2023 07:24:02 +0000
+Message-ID: <258340.c1742518139@nixpkgs.nixlore.dev>
+In-Reply-To: <258340@nixpkgs.nixlore.dev>
+References: <258340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258283#pullrequestreview-1652217989
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258340#issuecomment-1742518139
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+Nitter is the most popular Nim package we have and it dedends on jsony.
