@@ -1,27 +1,22 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dataprep-ml: init at 0.0.18
-Date: Mon, 02 Oct 2023 07:19:59 +0000
-Message-ID: <257079.rc1342348801@nixpkgs.nixlore.dev>
-In-Reply-To: <257079.rc1342315589@nixpkgs.nixlore.dev>
-References: <257079@nixpkgs.nixlore.dev> <257079.rc1342315589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yajl: 2.1.0 -> unstable-2022-04-20
+Date: Mon, 02 Oct 2023 07:22:44 +0000
+Message-ID: <257470.rc1342350810@nixpkgs.nixlore.dev>
+In-Reply-To: <257470.rc1342315352@nixpkgs.nixlore.dev>
+References: <257470@nixpkgs.nixlore.dev> <257470.rc1342315352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257079#discussion_r1342348801
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257470#discussion_r1342350810
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dataprep-ml/default.nix b/pkgs/development/python-modules/dataprep-ml/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +
-> +  # PyPI tarball has no tests
-> +  doCheck = false;
-> +
-> +  # Package import requires NLTK data to be downloaded
-> +  # It is the only way to set NLTK_DATA environment variable,
-> +  # so that it is available in pythonImportsCheck
-> +  env.NLTK_DATA = testNltkData;
+> diff --git a/pkgs/development/libraries/yajl/default.nix b/pkgs/development/libraries/yajl/default.nix
+> @@ -1,14 +1,14 @@
+>  { lib, stdenv, fetchFromGitHub, cmake }:
+>  
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (finalAttrs: {
 
-It searches for them in these dirs or in the dir specified in NLTK_DATA env variable, so I don't really know how to bake these data inside nix derivation
+Was working on this in parallel with the `composefs` PR and forgot that this one isn't pinned to a tagged commit. Will fix in a minute.
