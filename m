@@ -1,38 +1,67 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mobilizon: cleanup code a bit
-Date: Mon, 02 Oct 2023 01:12:52 +0000
-Message-ID: <258503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mobilizon: cleanup code a bit
+Date: Mon, 02 Oct 2023 01:12:53 +0000
+Message-ID: <258503.patch.204e0caee028@nixpkgs.nixlore.dev>
+In-Reply-To: <258503@nixpkgs.nixlore.dev>
+References: <258503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258503/commits/204e0caee0287f49b685ca96f722e09721d16d09
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258503
-base-commit: fe0b3b663e98c85db7f08ab3a4ac318c523c0684
+ pkgs/servers/mobilizon/common.nix  | 2 --
+ pkgs/servers/mobilizon/default.nix | 9 ++-------
+ 2 files changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/servers/mobilizon/common.nix b/pkgs/servers/mobilizon/common.nix
+index 35551a628c7f..39f1fd85f55b 100644
+--- a/pkgs/servers/mobilizon/common.nix
++++ b/pkgs/servers/mobilizon/common.nix
+@@ -19,6 +19,4 @@
+       })
+     ];
+   };
+-
+-
+ }
+diff --git a/pkgs/servers/mobilizon/default.nix b/pkgs/servers/mobilizon/default.nix
+index f35718c6d1b5..73ae391eadc2 100644
+--- a/pkgs/servers/mobilizon/default.nix
++++ b/pkgs/servers/mobilizon/default.nix
+@@ -1,14 +1,9 @@
+ { lib
+ , callPackage
+ , writeShellScriptBin
+-, writeText
+ , beamPackages
+-, yarn2nix
+ , mix2nix
+-, fetchFromGitLab
+ , fetchFromGitHub
+-, fetchgit
+-, fetchurl
+ , git
+ , cmake
+ , nixosTests
+@@ -16,7 +11,7 @@
+ }:
+ 
+ let
+-  inherit (beamPackages) mixRelease buildMix buildRebar3 fetchHex;
++  inherit (beamPackages) mixRelease buildMix;
+   common = callPackage ./common.nix { };
+ in
+ mixRelease rec {
+@@ -59,7 +54,7 @@ mixRelease rec {
+         });
+ 
+         # The remainder are Git dependencies (and their deps) that are not supported by mix2nix currently.
+-        web_push_encryption = buildMix rec {
++        web_push_encryption = buildMix {
+           name = "web_push_encryption";
+           version = "0.3.1";
+           src = fetchFromGitHub {
