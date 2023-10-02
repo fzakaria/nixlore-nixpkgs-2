@@ -1,15 +1,15 @@
-From: "erplsf" <erplsf@users.noreply.github.com>
+From: "byrongibson" <byrongibson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lightdm-mini-greeter not starting none+bspwm session
-Date: Fri, 22 Sep 2023 07:02:00 +0000
-Message-ID: <108289.c1730906632@nixpkgs.nixlore.dev>
-In-Reply-To: <108289@nixpkgs.nixlore.dev>
-References: <108289@nixpkgs.nixlore.dev>
+Subject: Re: package request: rkvm: Virtual KVM switch for Linux machines
+Date: Mon, 02 Oct 2023 04:54:29 +0000
+Message-ID: <108276.c1742398851@nixpkgs.nixlore.dev>
+In-Reply-To: <108276@nixpkgs.nixlore.dev>
+References: <108276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108289#issuecomment-1730906632
-X-GitHub-Login: erplsf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108276#issuecomment-1742398851
+X-GitHub-Login: byrongibson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm that this is also broken for `none+herbstluftwm` but works for `none+awesome` and `none+xmonad` on the latest release (23.x).
+What's the status on this, doesn't look like it's made it into the binary cache yet.  Is it a 23.11 addition?
