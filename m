@@ -1,15 +1,19 @@
-From: "jamesward" <jamesward@users.noreply.github.com>
+From: "Fabien-00" <Fabien-00@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: IntelliJ Bundled Markdown Plugin Broken
-Date: Tue, 26 Sep 2023 15:32:07 +0000
-Message-ID: <247148.c1735786785@nixpkgs.nixlore.dev>
-In-Reply-To: <247148@nixpkgs.nixlore.dev>
-References: <247148@nixpkgs.nixlore.dev>
+Subject: Re: Package request: AstrillVPN
+Date: Mon, 02 Oct 2023 12:49:14 +0000
+Message-ID: <247071.c1742955031@nixpkgs.nixlore.dev>
+In-Reply-To: <247071@nixpkgs.nixlore.dev>
+References: <247071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247148#issuecomment-1735786785
-X-GitHub-Login: jamesward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247071#issuecomment-1742955031
+X-GitHub-Login: Fabien-00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed that this is fixed.  Thank you!
+Hello , I'm also trying to make this work .
+I made a service in my configuration.nix that replicate the one the installation script is doing , I also copied the . application file .
+The problem I have right now is that I can't find the right gtk2 package in nixos , it just tells me that it can't find it when I try to launch the app .
+Also I contacted astrill , they told me that in china using the app is the only way , you can't generate OpenVPN or wire guard configurations and use a 3rd party app (maybe you didn't know that )
+Did you get any update ?
