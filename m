@@ -1,19 +1,15 @@
-From: "JonBoyleCoding" <JonBoyleCoding@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Service request: timew-sync-server
-Date: Mon, 02 Oct 2023 09:11:41 +0000
-Message-ID: <258553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dia: unstable-2022-12-14 -> unstable-2023-09-28
+Date: Mon, 02 Oct 2023 09:14:36 +0000
+Message-ID: <258527.merged.1696238076@nixpkgs.nixlore.dev>
+In-Reply-To: <258527@nixpkgs.nixlore.dev>
+References: <258527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258553
-X-GitHub-Login: JonBoyleCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258527
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A package already exists for [timew-sync-server](https://github.com/NixOS/nixpkgs/blob/nixos-23.05/pkgs/applications/misc/timew-sync-server/default.nix) - I would like to request a service be made for it if at all possible.
-
-Homepage: https://github.com/timewarrior-synchronize/timew-sync-server
-Maintainer: @joachimschmidt557
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/258553
+Merged into master as 4c969d6925c720369fda56dbab14b708170dab73.
