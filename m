@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.3.35 -> 6.3.36
-Date: Mon, 02 Oct 2023 15:33:47 +0000
-Message-ID: <258528.merged.1696260827@nixpkgs.nixlore.dev>
-In-Reply-To: <258528@nixpkgs.nixlore.dev>
-References: <258528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-azure-login: use fetchYarnDeps
+Date: Mon, 02 Oct 2023 15:45:57 +0000
+Message-ID: <258262.merged.1696261557@nixpkgs.nixlore.dev>
+In-Reply-To: <258262@nixpkgs.nixlore.dev>
+References: <258262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258528
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258262
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4047ba299f0c502f9eeffeed5bc9d84c739e2e8c.
+Merged into master as 7ea24a0f10dd1dc3ea3eab04ff49281410094f9e.
