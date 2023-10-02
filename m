@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3.pkgs.pygobject-stubs: init at 2.8.0
-Date: Wed, 27 Sep 2023 18:48:09 +0000
-Message-ID: <249663.rc1339060479@nixpkgs.nixlore.dev>
-In-Reply-To: <249663.patch.8b84d90d84c6@nixpkgs.nixlore.dev>
-References: <249663@nixpkgs.nixlore.dev> <249663.patch.8b84d90d84c6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bcachefs: support unlocking in systemd-based stage1
+Date: Mon, 02 Oct 2023 17:57:02 +0000
+Message-ID: <249556.c1743487893@nixpkgs.nixlore.dev>
+In-Reply-To: <249556@nixpkgs.nixlore.dev>
+References: <249556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249663#discussion_r1339060479
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249556#issuecomment-1743487893
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pygobject-stubs/default.nix b/pkgs/development/python-modules/pygobject-stubs/default.nix
-
-It might be useful to allow configuring what libraries to ship with: https://github.com/NixOS/nixpkgs/pull/218186/files#diff-b61c06d0505866d89c21357a22a9ef0af4d675df4566ae55ddba5497adf1dc0eR36
+@lheckemann I am sorry, I found out that the unlocking unit was actually not generated on my setup, which was due to the way I was patching nixpkgs. After a second trial, I can confirm this is working on my `x86_64-linux` laptop :)
