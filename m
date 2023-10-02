@@ -1,34 +1,42 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: RFC 140 migration plan
-Date: Mon, 02 Oct 2023 20:26:46 +0000
-Message-ID: <258650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] container2wasm: 0.4.0 -> 0.5.1
+Date: Mon, 02 Oct 2023 20:31:15 +0000
+Message-ID: <258651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258650
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258651
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's my current plan to implement [part 2 of RFC 140](https://github.com/NixOS/rfcs/blob/master/rfcs/0140-simple-package-paths.md#pr-2-automated-migration):
+Diff: https://github.com/ktock/container2wasm/compare/refs/tags/v0.4.0...v0.5.1
 
-0. Implement a strategy to make it easy to increase the strictness of the `pkgs/by-name` CI check:
-   - https://github.com/NixOS/nixpkgs/issues/256788
-   - https://github.com/NixOS/nixpkgs/pull/272395
-2. Require packages that use `pkgs/by-name` to not be defined with an `{ }` argument in `all-packages.nix`:
-   - https://github.com/NixOS/nixpkgs/pull/256792
-   - https://github.com/NixOS/nixpkgs/pull/272395
-   - https://github.com/NixOS/nixpkgs/pull/274591
-4. Require new packages using `callPackage` to use `pkgs/by-name`
-   - https://github.com/NixOS/nixpkgs/pull/278805
-   - https://github.com/NixOS/nixpkgs/pull/275539
-6. Try to migrate all packages that don't cause failures or output path changes
-   - https://github.com/NixOS/nixpkgs/pull/354531
-   - still left to do:
-     - defined in individual files
-     - with override (`callPackage ./foo.nix { foo = bar; }`)
+Changelog: https://github.com/ktock/container2wasm/releases/tag/v0.5.1
 
-Ping the Nixpkgs Architecture Team, @roberth @Ericson2314 @tomberek @aakropotkin @DavHau @phaer
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/258650
+GitHub: https://github.com/NixOS/nixpkgs/pull/258651
+base-commit: 73b01822c4409bcd4b0028d59d11fc044580e61d
