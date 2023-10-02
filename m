@@ -1,39 +1,44 @@
-From: "Jonathan Wilkins" <jonathan@wilkins.tech>
+From: "A1ca7raz" <A1ca7raz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] altair: Respect NIXOS_OZONE_WL to enable Wayland mode
-Date: Mon, 02 Oct 2023 12:27:01 +0000
-Message-ID: <258576.patch.f7c81d7cd3b2@nixpkgs.nixlore.dev>
-In-Reply-To: <258576@nixpkgs.nixlore.dev>
-References: <258576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thunderbird: add libcanberra to libs to fix notification sound
+Date: Mon, 02 Oct 2023 12:30:07 +0000
+Message-ID: <258577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258576/commits/f7c81d7cd3b2f2f4fbd089a11bcb919b02f442db
-X-GitHub-Login: evalexpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258577
+X-GitHub-Login: A1ca7raz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/altair-graphql-client/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/altair-graphql-client/default.nix b/pkgs/development/tools/altair-graphql-client/default.nix
-index dad7c397c5b1..bf8904f36dcc 100644
---- a/pkgs/development/tools/altair-graphql-client/default.nix
-+++ b/pkgs/development/tools/altair-graphql-client/default.nix
-@@ -1,4 +1,4 @@
--{ lib, appimageTools, fetchurl }:
-+{ lib, appimageTools, makeWrapper, fetchurl }:
- 
- let
-   pname = "altair";
-@@ -17,6 +17,10 @@ appimageTools.wrapType2 {
-   extraInstallCommands = ''
-     mv $out/bin/${pname}-${version} $out/bin/${pname}
- 
-+    source "${makeWrapper}/nix-support/setup-hook"
-+    wrapProgram $out/bin/${pname} \
-+        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-+
-     install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
-     substituteInPlace $out/share/applications/${pname}.desktop \
-       --replace 'Exec=AppRun' 'Exec=${pname}'
+Notification sound of thunderbird has broken for years.
+
+libcanberra which is in need for playing sounds was not included in LD_LIBRARY_PATH of thunderbird and firefox. So add it.
+
+Fix https://github.com/NixOS/nixpkgs/issues/149672
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258577
+base-commit: f3ec43dac40e7cd619ef87d9c099e9419beb28cd
