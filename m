@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.bthome-ble: 3.1.1 -> 3.2.0
-Date: Mon, 02 Oct 2023 10:48:39 +0000
-Message-ID: <258530.merged.1696243719@nixpkgs.nixlore.dev>
-In-Reply-To: <258530@nixpkgs.nixlore.dev>
-References: <258530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: add filesystem helpers
+Date: Mon, 02 Oct 2023 10:49:01 +0000
+Message-ID: <258487.c1742793931@nixpkgs.nixlore.dev>
+In-Reply-To: <258487@nixpkgs.nixlore.dev>
+References: <258487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258530
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258487#issuecomment-1742793931
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36feb5e9b3151f1e4bf9949a8eda719883218334.
+It's ready now.
