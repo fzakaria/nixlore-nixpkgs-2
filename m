@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/locate: rip out dbfile overrides
-Date: Mon, 02 Oct 2023 21:59:21 +0000
-Message-ID: <258575.rc1343206328@nixpkgs.nixlore.dev>
-In-Reply-To: <258575.patch.524181b5b817@nixpkgs.nixlore.dev>
-References: <258575@nixpkgs.nixlore.dev> <258575.patch.524181b5b817@nixpkgs.nixlore.dev>
+Date: Mon, 02 Oct 2023 22:01:02 +0000
+Message-ID: <258575.rc1343207304@nixpkgs.nixlore.dev>
+In-Reply-To: <258575.rc1343206328@nixpkgs.nixlore.dev>
+References: <258575@nixpkgs.nixlore.dev> <258575.rc1343206328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258575#discussion_r1343206328
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258575#discussion_r1343207304
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -    environment.systemPackages = [ (cfg.locate.override { dbfile = cfg.output; }) ];
 
-Now the option does not really work anymore. A more complete fix is/was available at #258434 which I am now going to rebase.
+I've checked the source code for both mlocate and plocate, and both respect `LOCATE_PATH` now, so it should work correctly in all cases without the override.
