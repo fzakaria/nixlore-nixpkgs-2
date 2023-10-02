@@ -1,19 +1,16 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesa broke rendering in Chromium/Chrome/Electron
-Date: Sun, 01 Oct 2023 16:49:15 +0000
-Message-ID: <244742.c1742136429@nixpkgs.nixlore.dev>
-In-Reply-To: <244742@nixpkgs.nixlore.dev>
-References: <244742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kalker: 2.0.3 -> 2.0.4
+Date: Mon, 02 Oct 2023 01:41:27 +0000
+Message-ID: <244571.c1742294471@nixpkgs.nixlore.dev>
+In-Reply-To: <244571@nixpkgs.nixlore.dev>
+References: <244571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244742#issuecomment-1742136429
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244571#issuecomment-1742294471
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The release cycle will soon start and @figsoda issue will have priority on that.
-
-In the meantime, the 2 security vulns ongoing are much worse than broken rendering and we have plenty of folks who can recognize this issue by now.
-
-The limit of pins being 3, here we are.
+Successfully created backport PR for `release-23.05`:
+- #258506
