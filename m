@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pkgs/stdenv/linux: Add powerpc64 bootstrap-files
-Date: Mon, 02 Oct 2023 08:02:58 +0000
-Message-ID: <255451.rc1342385227@nixpkgs.nixlore.dev>
-In-Reply-To: <255451@nixpkgs.nixlore.dev>
-References: <255451@nixpkgs.nixlore.dev>
+Date: Mon, 02 Oct 2023 10:08:08 +0000
+Message-ID: <255451.rc1342504855@nixpkgs.nixlore.dev>
+In-Reply-To: <255451.rc1342385227@nixpkgs.nixlore.dev>
+References: <255451@nixpkgs.nixlore.dev> <255451.rc1342385227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255451#discussion_r1342385227
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255451#discussion_r1342504855
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    mips64el-linux-gnuabi64  = mips64el-linux-gnuabi64;
 > +  powerpc64 = ppc64;
 
-Also a another one https://github.com/NixOS/nixpkgs/pull/258540
-
-(working on automating the bootstrap file updates, that's why it's changing so much)
+I could change it to `powerpc64-linux-gnuabielfv2`, but I think I'll wait for the exact formatting of these to be decided over in that PR.
