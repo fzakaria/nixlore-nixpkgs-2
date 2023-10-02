@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluefish: 2.2.12 -> 2.2.14
-Date: Mon, 02 Oct 2023 07:55:58 +0000
-Message-ID: <258493.r1652261893@nixpkgs.nixlore.dev>
-In-Reply-To: <258493@nixpkgs.nixlore.dev>
-References: <258493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Move Nimble out of Nim compiler wrapper
+Date: Mon, 02 Oct 2023 08:01:59 +0000
+Message-ID: <258093.c1742565449@nixpkgs.nixlore.dev>
+In-Reply-To: <258093@nixpkgs.nixlore.dev>
+References: <258093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258493#pullrequestreview-1652261893
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258093#issuecomment-1742565449
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `intltool` dependency should be removed.
+Hi, this broke master and causes eval errors on ofborg: https://gist.github.com/GrahamcOfBorg/7a33204709bf948180670867a9e22e02. I will push a new PR to fix it.
