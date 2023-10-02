@@ -1,29 +1,30 @@
 From: "Jade Lovelace" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/41] nixos/tests: fix ulogd under network-online dep fix
-Date: Mon, 02 Oct 2023 21:57:32 +0000
-Message-ID: <258680.patch.83ba37ca2d56@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/41] nixos/tests: fix 3proxy under network-online dep fix
+Date: Mon, 02 Oct 2023 21:57:33 +0000
+Message-ID: <258680.patch.f25957bb58b8@nixpkgs.nixlore.dev>
 In-Reply-To: <258680@nixpkgs.nixlore.dev>
 References: <258680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680/commits/83ba37ca2d566eb9c4748cd93e79d6838bb34147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680/commits/f25957bb58b833cdeadd78269ef7e5e33d793310
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/ulogd/ulogd.py | 1 +
+ nixos/tests/3proxy.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/nixos/tests/ulogd/ulogd.py b/nixos/tests/ulogd/ulogd.py
-index d20daa4d733a..76a8d0c6e24a 100644
---- a/nixos/tests/ulogd/ulogd.py
-+++ b/nixos/tests/ulogd/ulogd.py
-@@ -1,5 +1,6 @@
- start_all()
- machine.wait_for_unit("ulogd.service")
-+machine.systemctl("start network-online.target")
- machine.wait_for_unit("network-online.target")
+diff --git a/nixos/tests/3proxy.nix b/nixos/tests/3proxy.nix
+index 83d39de018a3..b80b4e166d48 100644
+--- a/nixos/tests/3proxy.nix
++++ b/nixos/tests/3proxy.nix
+@@ -134,6 +134,7 @@
+   testScript = ''
+     start_all()
  
- with subtest("Ulogd is running"):
++    peer0.systemctl("start network-online.target")
+     peer0.wait_for_unit("network-online.target")
+ 
+     peer1.wait_for_unit("3proxy.service")
