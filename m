@@ -1,19 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amap: init at 5.4
-Date: Mon, 02 Oct 2023 00:18:39 +0000
-Message-ID: <258436.r1651985134@nixpkgs.nixlore.dev>
-In-Reply-To: <258436@nixpkgs.nixlore.dev>
-References: <258436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: fix wait-online on networking.useDHCP default configuration
+Date: Mon, 02 Oct 2023 00:19:31 +0000
+Message-ID: <258345.c1742253453@nixpkgs.nixlore.dev>
+In-Reply-To: <258345@nixpkgs.nixlore.dev>
+References: <258345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258436#pullrequestreview-1651985134
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258345#issuecomment-1742253453
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Does that sound like the behavior we want
 
-Is there a reason to use `amap`? Upstream recommends to use `nmap` instead.
-
-Other distributions like Gentoo have [removed](https://repology.org/project/amap-pentesting/history) amap from their repositories.
+I think so. We can use the default behaviour of RequiredForOnline = true plus setting anyInterface in the useDHCP case, and let anyInterface otherwise default to off.
