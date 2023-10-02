@@ -1,17 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python: interpreter package not reproducible
-Date: Wed, 27 Sep 2023 17:38:59 +0000
-Message-ID: <188978.c1737821077@nixpkgs.nixlore.dev>
-In-Reply-To: <188978@nixpkgs.nixlore.dev>
-References: <188978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cura: 4.12.1 -> 5.1.0
+Date: Mon, 02 Oct 2023 15:02:13 +0000
+Message-ID: <189042.c1743186705@nixpkgs.nixlore.dev>
+In-Reply-To: <189042@nixpkgs.nixlore.dev>
+References: <189042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188978#issuecomment-1737821077
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189042#issuecomment-1743186705
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> python 3.11 is planned to become the default on unstable after the release of 23.05
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This is now on its way in #251878 / https://nixpk.gs/pr-tracker.html?pr=251878
+https://discourse.nixos.org/t/packaging-curaengine-5-4-0/33719/2
