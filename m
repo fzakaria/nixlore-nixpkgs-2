@@ -1,19 +1,17 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bumblebee-status: init at 2.2.0
-Date: Mon, 02 Oct 2023 15:52:14 +0000
-Message-ID: <254772.r1653037232@nixpkgs.nixlore.dev>
-In-Reply-To: <254772@nixpkgs.nixlore.dev>
-References: <254772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: minimal documentation of supported platforms
+Date: Mon, 02 Oct 2023 15:53:11 +0000
+Message-ID: <254741.r1653042674@nixpkgs.nixlore.dev>
+In-Reply-To: <254741@nixpkgs.nixlore.dev>
+References: <254741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254772#pullrequestreview-1653037232
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254741#pullrequestreview-1653042674
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Only minor comments. Still very clean, and IMO good to merge!
-
-Reviewed-by: lorenzleutgeb <lorenzleutgeb@users.noreply.github.com>
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
