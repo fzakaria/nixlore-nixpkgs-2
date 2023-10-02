@@ -1,88 +1,15 @@
-From: "Tobias Stenzel" <ts@flyingcircus.io>
+From: "DavidTruby" <DavidTruby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] percona-xtrabackup_8_0: 8.0.29-22 -> 8.0.34-29
-Date: Mon, 02 Oct 2023 23:27:52 +0000
-Message-ID: <258686.patch.4f267a0b7769@nixpkgs.nixlore.dev>
-In-Reply-To: <258686@nixpkgs.nixlore.dev>
-References: <258686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_17: init
+Date: Mon, 02 Oct 2023 23:37:45 +0000
+Message-ID: <258614.c1743921851@nixpkgs.nixlore.dev>
+In-Reply-To: <258614@nixpkgs.nixlore.dev>
+References: <258614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258686/commits/4f267a0b776931134e131c8b65c35c95e3b30483
-X-GitHub-Login: dpausp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258614#issuecomment-1743921851
+X-GitHub-Login: DavidTruby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.percona.com/percona-xtrabackup/8.0/release-notes/8.0/8.0.34-29.0.html
----
- pkgs/tools/backup/percona-xtrabackup/8_0.nix     |  4 ++--
- pkgs/tools/backup/percona-xtrabackup/generic.nix | 10 +++++-----
- pkgs/top-level/all-packages.nix                  |  1 -
- 3 files changed, 7 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/tools/backup/percona-xtrabackup/8_0.nix b/pkgs/tools/backup/percona-xtrabackup/8_0.nix
-index d5e1389d618e..5bdfd864daca 100644
---- a/pkgs/tools/backup/percona-xtrabackup/8_0.nix
-+++ b/pkgs/tools/backup/percona-xtrabackup/8_0.nix
-@@ -1,8 +1,8 @@
- { callPackage, ... } @ args:
- 
- callPackage ./generic.nix (args // {
--  version = "8.0.29-22";
--  sha256 = "sha256-dGpfU+IesAyr2s1AEjfYggOEkMGQ9JdEesu5PtJHNXA=";
-+  version = "8.0.34-29";
-+  hash = "sha256-dO5ciIIAnKj2t+fYhrtnY7MvBThoA+SymBzN8H07giM=";
- 
-   # includes https://github.com/Percona-Lab/libkmip.git
-   fetchSubmodules = true;
-diff --git a/pkgs/tools/backup/percona-xtrabackup/generic.nix b/pkgs/tools/backup/percona-xtrabackup/generic.nix
-index 3bcf09ca43f9..112a3f556204 100644
---- a/pkgs/tools/backup/percona-xtrabackup/generic.nix
-+++ b/pkgs/tools/backup/percona-xtrabackup/generic.nix
-@@ -1,8 +1,8 @@
- { lib, stdenv, fetchFromGitHub, bison, boost, cmake, makeWrapper, pkg-config
- , curl, cyrus_sasl, libaio, libedit, libev, libevent, libgcrypt, libgpg-error, lz4
--, ncurses, numactl, openssl, protobuf, valgrind, xxd, zlib
-+, ncurses, numactl, openssl, procps, protobuf, valgrind, xxd, zlib
- , perlPackages
--, version, sha256, fetchSubmodules ? false, extraPatches ? [], extraPostInstall ? "", ...
-+, version, hash, fetchSubmodules ? false, extraPatches ? [], extraPostInstall ? "", ...
- }:
- 
- stdenv.mkDerivation rec {
-@@ -13,14 +13,14 @@ stdenv.mkDerivation rec {
-     owner = "percona";
-     repo = "percona-xtrabackup";
-     rev = "${pname}-${version}";
--    inherit sha256 fetchSubmodules;
-+    inherit hash fetchSubmodules;
-   };
- 
-   nativeBuildInputs = [ bison boost cmake makeWrapper pkg-config ];
- 
-   buildInputs = [
-     (curl.override { inherit openssl; }) cyrus_sasl libaio libedit libevent libev libgcrypt libgpg-error lz4
--    ncurses numactl openssl protobuf valgrind xxd zlib
-+    ncurses numactl openssl procps protobuf valgrind xxd zlib
-   ] ++ (with perlPackages; [ perl DBI DBDmysql ]);
- 
-   patches = extraPatches;
-@@ -52,6 +52,6 @@ stdenv.mkDerivation rec {
-     homepage = "http://www.percona.com/software/percona-xtrabackup";
-     license = licenses.lgpl2;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ izorkin ];
-+    maintainers = teams.flyingcircus.members ++ [ maintainers.izorkin ];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5856e264d59b..952bbe9ef8e4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11864,7 +11864,6 @@ with pkgs;
-   percona-xtrabackup = percona-xtrabackup_8_0;
-   percona-xtrabackup_8_0 = callPackage ../tools/backup/percona-xtrabackup/8_0.nix {
-     boost = boost177;
--    openssl = openssl_1_1;
-   };
- 
-   pick = callPackage ../tools/misc/pick { };
+FWIW I had a quick look and the libunwind issue isn't actually to do with libunwind; I can't use the clang built from this to build a C file that includes <stddef.h> either. I guess the wrapper isn't setting some of the include locations correctly?
