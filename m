@@ -1,43 +1,70 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.blinkpy: use pyproject
-Date: Mon, 02 Oct 2023 21:47:01 +0000
-Message-ID: <258676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.blinkpy: use pyproject
+Date: Mon, 02 Oct 2023 21:47:02 +0000
+Message-ID: <258676.patch.2cf2e55e8e03@nixpkgs.nixlore.dev>
+In-Reply-To: <258676@nixpkgs.nixlore.dev>
+References: <258676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258676/commits/2cf2e55e8e0306280f895ea58c8f9a638071aeb9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-blocked by https://github.com/home-assistant/core/pull/98571
-
-## Description of changes
-Diff: https://github.com/fronzbot/blinkpy/compare/refs/tags/v0.21.0...v0.22.0
-
-Changelog: https://github.com/fronzbot/blinkpy/blob/v0.22.0/CHANGES.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258676
-base-commit: 40f43be98117c4fe54a4e0fcf9b1a79aafe3d822
+ .../python-modules/blinkpy/default.nix           | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/blinkpy/default.nix b/pkgs/development/python-modules/blinkpy/default.nix
+index 619e181e8d56..f40eb9b0b44f 100644
+--- a/pkgs/development/python-modules/blinkpy/default.nix
++++ b/pkgs/development/python-modules/blinkpy/default.nix
+@@ -6,16 +6,16 @@
+ , pytestCheckHook
+ , python-dateutil
+ , python-slugify
+-, pythonAtLeast
+ , pythonOlder
+ , requests
++, setuptools
+ , sortedcontainers
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "blinkpy";
+   version = "0.22.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+@@ -26,6 +26,10 @@ buildPythonPackage rec {
+     hash = "sha256-r8kf5L6bvtivqd9dSi8om1wIi8IHmipKFckNMPT515I=";
+   };
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     aiofiles
+     aiohttp
+@@ -49,16 +53,10 @@ buildPythonPackage rec {
+     "blinkpy.sync_module"
+   ];
+ 
+-  disabledTests = lib.optionals (pythonAtLeast "3.10") [
+-    "test_download_video_exit"
+-    "test_parse_camera_not_in_list"
+-    "test_parse_downloaded_items"
+-  ];
+-
+   meta = with lib; {
+     description = "Python library for the Blink Camera system";
+     homepage = "https://github.com/fronzbot/blinkpy";
+-    changelog = "https://github.com/fronzbot/blinkpy/releases/tag/v${version}";
++    changelog = "https://github.com/fronzbot/blinkpy/blob/${src.rev}/CHANGES.rst";
+     license = licenses.mit;
+     maintainers = with maintainers; [ dotlambda ];
+   };
