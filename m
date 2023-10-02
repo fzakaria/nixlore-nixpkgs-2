@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.prawcore: 2.3.0 -> 2.4.0
-Date: Mon, 02 Oct 2023 07:11:01 +0000
-Message-ID: <258535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.prawcore: 2.3.0 -> 2.4.0
+Date: Mon, 02 Oct 2023 07:11:02 +0000
+Message-ID: <258535.patch.594795213b59@nixpkgs.nixlore.dev>
+In-Reply-To: <258535@nixpkgs.nixlore.dev>
+References: <258535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258535/commits/594795213b5939efb6d7062781143b8ade1c8a43
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,78 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/praw-dev/prawcore/compare/refs/tags/v2.3.0...v2.4.0
 
 Changelog: https://github.com/praw-dev/prawcore/blob/v2.4.0/CHANGES.rst
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258535
-base-commit: 6d0a1d4ceb3fde07b375fbfad6ba7eab353fc105
+ .../python-modules/prawcore/default.nix       | 39 ++++++++++++-------
+ 1 file changed, 25 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/prawcore/default.nix b/pkgs/development/python-modules/prawcore/default.nix
+index 3591476927cc..9a8ecea7b3c2 100644
+--- a/pkgs/development/python-modules/prawcore/default.nix
++++ b/pkgs/development/python-modules/prawcore/default.nix
+@@ -1,27 +1,36 @@
+ { lib
+-, buildPythonPackage
+-, fetchPypi
+-, requests
+-, testfixtures
+-, mock
+-, requests-toolbelt
+ , betamax
+-, betamax-serializers
+ , betamax-matchers
++, betamax-serializers
++, buildPythonPackage
++, fetchFromGitHub
++, flit-core
++, mock
+ , pytestCheckHook
+ , pythonOlder
++, requests
++, requests-toolbelt
++, testfixtures
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "prawcore";
+-  version = "2.3.0";
+-  disabled = pythonOlder "3.6";
++  version = "2.4.0";
++  pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0vgmhjddqxnz5vy70dyqvakak51fg1nk6j3xavkc83d8nzacrwfs";
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "praw-dev";
++    repo = "prawcore";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-tECZRx6VgyiJDKHvj4Rf1sknFqUhz3sDFEsAMOeB7/g=";
+   };
+ 
++  nativeBuildInputs = [
++    flit-core
++  ];
++
+   propagatedBuildInputs = [
+     requests
+   ];
+@@ -36,13 +45,15 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "prawcore" ];
++  pythonImportsCheck = [
++    "prawcore"
++  ];
+ 
+   meta = with lib; {
+     description = "Low-level communication layer for PRAW";
+     homepage = "https://praw.readthedocs.org/";
++    changelog = "https://github.com/praw-dev/prawcore/blob/v${version}/CHANGES.rst";
+     license = licenses.bsd2;
+-    platforms = platforms.all;
+     maintainers = with maintainers; [ fab ];
+   };
+ }
