@@ -1,30 +1,30 @@
 From: "Jade Lovelace" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/41] nixos/tests: fix hostname under network-online dep fix [BROKEN]
-Date: Mon, 02 Oct 2023 21:57:28 +0000
-Message-ID: <258680.patch.9067ecf283d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/41] nixos/tests: fix acme under network-online dep fix
+Date: Mon, 02 Oct 2023 21:57:29 +0000
+Message-ID: <258680.patch.274466d1fc8e@nixpkgs.nixlore.dev>
 In-Reply-To: <258680@nixpkgs.nixlore.dev>
 References: <258680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680/commits/9067ecf283d13646c8272d03a88e96031a9a92fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680/commits/274466d1fc8e0d462fd1feaa95cd1580162b857d
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/hostname.nix | 1 +
+ nixos/tests/acme.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/nixos/tests/hostname.nix b/nixos/tests/hostname.nix
-index 6122e2ffeb83..dffec956bc0b 100644
---- a/nixos/tests/hostname.nix
-+++ b/nixos/tests/hostname.nix
-@@ -34,6 +34,7 @@ let
+diff --git a/nixos/tests/acme.nix b/nixos/tests/acme.nix
+index e5f2d4c7934a..272782dc2f62 100644
+--- a/nixos/tests/acme.nix
++++ b/nixos/tests/acme.nix
+@@ -522,6 +522,7 @@ in {
+           'curl --data \'{"host": "${caDomain}", "addresses": ["${nodes.acme.networking.primaryIPAddress}"]}\' http://${dnsServerIP nodes}:8055/add-a'
+       )
  
-         machine = ${hostName}
++      acme.systemctl("start network-online.target")
+       acme.wait_for_unit("network-online.target")
+       acme.wait_for_unit("pebble.service")
  
-+        machine.systemctl("start network-online.target")
-         machine.wait_for_unit("network-online.target")
- 
-         # Test if NixOS computes the correct FQDN (either a FQDN or an error/null):
