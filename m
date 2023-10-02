@@ -1,48 +1,48 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] linux-rt_5_10: 5.10.180-rt89 -> 5.10.194-rt95
-Date: Mon, 02 Oct 2023 07:31:04 +0000
-Message-ID: <258543.patch.d928e497d596@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] linux-rt_5_15: 5.15.129-rt67 -> 5.15.133-rt69
+Date: Mon, 02 Oct 2023 07:31:05 +0000
+Message-ID: <258543.patch.a012fd2df1b1@nixpkgs.nixlore.dev>
 In-Reply-To: <258543@nixpkgs.nixlore.dev>
 References: <258543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258543/commits/d928e497d596086a8b4ea65255eab15838def8d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258543/commits/a012fd2df1b1d9e92d366b726c220678b5c6c0e2
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-rt-5.10.nix | 6 +++---
+ pkgs/os-specific/linux/kernel/linux-rt-5.15.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-index eb2031b129da..249f89a449b3 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
+index 6d3955f20128..0050e77bb565 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
 @@ -6,7 +6,7 @@
  , ... } @ args:
  
  let
--  version = "5.10.180-rt89"; # updated by ./update-rt.sh
-+  version = "5.10.194-rt95"; # updated by ./update-rt.sh
+-  version = "5.15.129-rt67"; # updated by ./update-rt.sh
++  version = "5.15.133-rt69"; # updated by ./update-rt.sh
    branch = lib.versions.majorMinor version;
    kversion = builtins.elemAt (lib.splitString "-" version) 0;
  in buildLinux (args // {
-@@ -17,14 +17,14 @@ in buildLinux (args // {
+@@ -18,14 +18,14 @@ in buildLinux (args // {
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
--    sha256 = "0a8cicvcyl5w4vi7gxhgd59ny44gj9cbv4z5pnwn9jgny55rm0ys";
-+    sha256 = "15fr7krhpmqz0xqjg78m2xvfllbni3xh8xyhxh9ni31ppd3mw394";
+-    sha256 = "0ribh1jalbnapfrjzjk5kqg6nypalkn5ayin5cwkwiziwiycj3km";
++    sha256 = "1paxzzcagc7s8i491zjny43rxhfamafyly438kj8hyw96iwmx17g";
    };
  
    kernelPatches = let rt-patch = {
      name = "rt";
      patch = fetchurl {
        url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--      sha256 = "00m6psnjam26x70f8wpssvjp6v49dyllp356fpfbhjqmj7y142bm";
-+      sha256 = "02p01a9jpv92v0dfg6hj90wcrgy3sqjpaadrw44mnsqk4q5ndh70";
+-      sha256 = "1qh2v8i2sa334mkfwx9k8jjvqpp21bj2wmvvdib8wfxbnjnj3vzy";
++      sha256 = "0iikbpb1wcf7fm18j230cd4p4cksr0k6041c8w0gvznws8mr3dww";
      };
    }; in [ rt-patch ] ++ kernelPatches;
  
