@@ -1,59 +1,46 @@
-From: "Majiir Paktu" <majiir@nabaal.net>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/network-interfaces-systemd: don't set network-level domains
-Date: Mon, 02 Oct 2023 21:53:08 +0000
-Message-ID: <258677.patch.0ba49949b087@nixpkgs.nixlore.dev>
-In-Reply-To: <258677@nixpkgs.nixlore.dev>
-References: <258677@nixpkgs.nixlore.dev>
+Subject: github-runner: ssh is using the system global ssh_config, and a non-sensical location for known_hosts
+Date: Mon, 02 Oct 2023 21:53:51 +0000
+Message-ID: <258678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258677/commits/0ba49949b087f0b358dafc118588f80dabcc885e
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258678
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd.network(5) describes Domains= as a "list of domains which should
-be resolved using the DNS servers on this link." This setting is read by
-systemd-resolved.service, and it's used to configure both search domains
-and DNS query routing.
+### Describe the bug
 
-Adding the search domains from `networking.search` is unnecessary
-because these are already configured globally in `resolved.conf` through
-the default value of `services.resolved.domains`.
+I am losing my mind with GitHub Actions.
 
-Adding the system's `networking.domain` to each network is unexpected
-and probably incorrect. A user may not expect that the domain is in
-effect automatically added to the search domains even if not specified
-in `networking.search`.
+This current issue feels like it might be a mis-configuration issue with our GitHub Runner service.
 
-Both of these network-level assignments are problematic in cases where
-the NixOS networkd module is not managing every interface on the system.
-In that scenario, the managed interfaces will have Domains= set while
-the others do not. That will cause systemd-resolved to route DNS queries
-for the search domains and the system domain to only those managed
-interfaces.
+When I'm trying to use `git push`... over SSH, I'm having issues with host key verification issues.
+
+Adding a `-vvv` revealed that SSH is:
+
+1. Trying to load my global SSH configuration.
+2. Trying to load SSH Host keys from a non-sensical location instead of the runner's home dir
+
+```
+debug1: Reading configuration data /etc/ssh/ssh_config
+debug1: /etc/ssh/ssh_config line 5: Applying options for *
+debug2: resolving "github.com" port 22
+debug1: Connecting to github.com [140.82.113.3] port 22.
+debug1: Connection established.
+debug1: identity file /run/secrets/github-colebot-sshkey type 3
+debug1: identity file /run/secrets/github-colebot-sshkey-cert type -1
+debug1: Local version string SSH-2.0-OpenSSH_9.4
+debug1: Remote protocol version 2.0, remote software version babeld-70f1bac9
+debug1: compat_banner: no match: babeld-70f1bac9
+debug2: fd 3 setting O_NONBLOCK
+debug1: Authenticating to github.com:22 as 'git'
+debug1: load_hostkeys: fopen /.ssh/known_hosts: No such file or directory
+debug1: load_hostkeys: fopen /.ssh/known_hosts2: No such file or directory
+```
+
+cc: @veehaitch
+
 ---
- nixos/modules/tasks/network-interfaces-systemd.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
-index 679567cbb730..2181ee336370 100644
---- a/nixos/modules/tasks/network-interfaces-systemd.nix
-+++ b/nixos/modules/tasks/network-interfaces-systemd.nix
-@@ -28,7 +28,6 @@ let
-     # TODO: warn the user that any address configured on those interfaces will be useless
-     ++ concatMap (i: attrNames (filterAttrs (_: config: config.type != "internal") i.interfaces)) (attrValues cfg.vswitches);
- 
--  domains = cfg.search ++ (optional (cfg.domain != null) cfg.domain);
-   genericNetwork = override:
-     let gateway = optional (cfg.defaultGateway != null && (cfg.defaultGateway.address or "") != "") cfg.defaultGateway.address
-       ++ optional (cfg.defaultGateway6 != null && (cfg.defaultGateway6.address or "") != "") cfg.defaultGateway6.address;
-@@ -40,8 +39,6 @@ let
-         };
-     in optionalAttrs (gateway != [ ]) {
-       routes = override (map makeGateway gateway);
--    } // optionalAttrs (domains != [ ]) {
--      domains = override domains;
-     };
- 
-   genericDhcpNetworks = initrd: mkIf cfg.useDHCP {
+GitHub: https://github.com/NixOS/nixpkgs/issues/258678
