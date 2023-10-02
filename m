@@ -1,19 +1,15 @@
-From: "michimussato" <michimussato@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mongodb-4_4
-Date: Mon, 02 Oct 2023 16:55:50 +0000
-Message-ID: <258489.c1743398641@nixpkgs.nixlore.dev>
-In-Reply-To: <258489@nixpkgs.nixlore.dev>
-References: <258489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aliases: cleanup throws from before 2023-01-01
+Date: Mon, 02 Oct 2023 17:01:51 +0000
+Message-ID: <258462.c1743414793@nixpkgs.nixlore.dev>
+In-Reply-To: <258462@nixpkgs.nixlore.dev>
+References: <258462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258489#issuecomment-1743398641
-X-GitHub-Login: michimussato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258462#issuecomment-1743414793
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah well, looks like it. Thanks @wegank for testing.
-```console
-[60862.829242] Out of memory: Killed process 85692 (cc1plus) total-vm:2596216kB, anon-rss:2054900kB, file-rss:0kB, shmem-rss:0kB, UID:30001 pgtables:5044kB oom_score_adj:0
-```
-I don't currently have more memory. I'll try to increase swap...
+I disagree with 'we need to have a warning first' since we don't have infrastructure and that shouldn't cause stagnation in cleaning up. This process is good enough for now to at least be able to do cleanups. I do agree with aliases in 1 release, then throws in the next, then removal.
