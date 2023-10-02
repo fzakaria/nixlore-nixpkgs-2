@@ -1,27 +1,38 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.torchaudio: fix the cuda build
+Subject: [PATCH 0/1] linux/update-mainline.py: log to stderr
 Date: Mon, 02 Oct 2023 11:49:55 +0000
-Message-ID: <258563.rc1342588679@nixpkgs.nixlore.dev>
-In-Reply-To: <258563.patch.7e0b4a80205a@nixpkgs.nixlore.dev>
-References: <258563@nixpkgs.nixlore.dev> <258563.patch.7e0b4a80205a@nixpkgs.nixlore.dev>
+Message-ID: <258570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258563#discussion_r1342588679
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258570
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-> @@ -436,11 +436,7 @@ in buildPythonPackage rec {
-> [...]
->      # To help debug when a package is broken due to CUDA support
->      inherit brokenConditions;
-> -  } // lib.optionalAttrs cudaSupport {
-> -    # NOTE: supportedCudaCapabilities isn't computed unless cudaSupport is true, so we can't use
-> -    #   it in the passthru set above because a downstream package might try to access it even
-> -    #   when cudaSupport is false. Better to have it missing than null or an empty list by default.
-> -    cudaCapabilities = supportedCudaCapabilities;
-> +    cudaCapabilities = if cudaSupport then supportedCudaCapabilities else [ ];
+## Description of changes
 
-@ConnorBaker objections?
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258570
+base-commit: 061e2b87d39e76993c4a33629825fdc5ceaec436
