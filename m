@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-mit: 5.12.153 -> 5.12.154
-Date: Mon, 02 Oct 2023 19:43:00 +0000
-Message-ID: <258593.merged.1696275780@nixpkgs.nixlore.dev>
-In-Reply-To: <258593@nixpkgs.nixlore.dev>
-References: <258593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jql: 7.0.3 -> 7.0.4
+Date: Mon, 02 Oct 2023 19:43:14 +0000
+Message-ID: <258594.r1653381975@nixpkgs.nixlore.dev>
+In-Reply-To: <258594@nixpkgs.nixlore.dev>
+References: <258594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258594#pullrequestreview-1653381975
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5727adceac731cdd97f3b31583943f75334e0ce0.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
