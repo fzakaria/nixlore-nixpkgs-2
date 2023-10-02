@@ -1,52 +1,143 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] release.nix: generate bootstrap tools for musl
-Date: Mon, 02 Oct 2023 10:56:10 +0000
-Message-ID: <258564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] release.nix: namespace bootstrap tools with triples
+Date: Mon, 02 Oct 2023 10:56:11 +0000
+Message-ID: <258564.patch.1da4b5c99e4a@nixpkgs.nixlore.dev>
+In-Reply-To: <258564@nixpkgs.nixlore.dev>
+References: <258564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258564/commits/1da4b5c99e4a8b85531d38922ce658cef1d7cfcc
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This will allow buliding bootstrap tools for platforms with
+non-default libcs, like *-unknown-linux-musl.
 
-This is a fresh attempt at https://github.com/NixOS/nixpkgs/pull/169793, done in a way that should make @Ericson2314 happier — i.e., all `bootstrapTools` jobs are switched to use config triples.
+This gets rid of limitedSupportSystems/systemsWithAnySupport.  There
+was no need to use systemsWithAnySupport for supportDarwin, because it
+was always equivalent to supportedSystems for that purpose, and the
+only other way it was used was for determining which platforms to
+build the bootstrap tools for, so we might as well use a more explicit
+parameter for that, and then we can change how it works without
+affecting the rest of the Hydra jobs.
 
-This will allow us to regenerate our woefully out-of-date aarch64-unknown-linux-gnu musl bootstrap tools, which can't compile lots of modern code.
+Not affecting the rest of the Hydra jobs is important, because if we
+changed all jobs to use config triples, we'd end up renaming every
+Hydra job.  That might still be worth thinking about at some point,
+but it's unnecessary at this point (and would be a lot of work).
 
-We could technically also do i686-unknown-linux-musl bootstrap tools, but I don't know if there's demand for that, so it's best to wait and see if somebody asks for it before we commit Hydra to it.
-
-I've tested the switch to triples by running
+I've checked by running
 
     nix-eval-jobs --force-recurse pkgs/top-level/release.nix
 
-both before and after this change, and diffing the results to verify that no new errors are introduced, the derivations for all bootstrap tools are the same, and that the only changes aside from the bootstrap tool jobs being renamed are to derivations that include the Nixpkgs source tree.
-
-Closes #169793.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+that the actual bootstrap tools derivations are unaffected by this
+change, and that the only other jobs that change are ones that depend
+on the hash of all of Nixpkgs.  Of the other jobset entrypoints that
+end up importing pkgs/top-level/release.nix, none used the
+limitedSupportedSystems parameter, so they should all be unaffected as
+well.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258564
-base-commit: 679733b3adb6ab06154adb93c345e75fd3f1c2ab
+ maintainers/scripts/all-tarballs.nix        |  2 +-
+ pkgs/stdenv/darwin/make-bootstrap-tools.nix |  2 +-
+ pkgs/top-level/release.nix                  | 27 ++++++++++++---------
+ 3 files changed, 18 insertions(+), 13 deletions(-)
+
+diff --git a/maintainers/scripts/all-tarballs.nix b/maintainers/scripts/all-tarballs.nix
+index 6a4de8a4b951..83236e6fa91e 100644
+--- a/maintainers/scripts/all-tarballs.nix
++++ b/maintainers/scripts/all-tarballs.nix
+@@ -12,5 +12,5 @@ import ../../pkgs/top-level/release.nix
+     scrubJobs = false;
+     # No need to evaluate on i686.
+     supportedSystems = [ "x86_64-linux" ];
+-    limitedSupportedSystems = [];
++    bootstrapConfigs = [];
+   }
+diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+index 46ba25f8603b..448d6ecd9f17 100644
+--- a/pkgs/stdenv/darwin/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+@@ -211,7 +211,7 @@ in rec {
+   };
+ 
+   bootstrapTools = derivation {
+-    inherit (localSystem) system;
++    inherit (stdenv.hostPlatform) system;
+ 
+     name = "bootstrap-tools";
+     builder = "${bootstrapFiles.tools}/bin/bash";
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index ad5f351b9c87..cfd89a893862 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -10,9 +10,16 @@
+ */
+ { nixpkgs ? { outPath = (import ../../lib).cleanSource ../..; revCount = 1234; shortRev = "abcdef"; revision = "0000000000000000000000000000000000000000"; }
+ , officialRelease ? false
+-  # The platforms for which we build Nixpkgs.
++  # The platform doubles for which we build Nixpkgs.
+ , supportedSystems ? [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ]
+-, limitedSupportedSystems ? [ "i686-linux" ]
++  # The platform triples for which we build bootstrap tools.
++, bootstrapConfigs ? [
++    "aarch64-apple-darwin"
++    "aarch64-unknown-linux-gnu"
++    "i686-unknown-linux-gnu"
++    "x86_64-apple-darwin"
++    "x86_64-unknown-linux-gnu"
++  ]
+   # Strip most of attributes when evaluating to spare memory usage
+ , scrubJobs ? true
+   # Attributes passed to nixpkgs. Don't build packages marked as unfree.
+@@ -35,12 +42,10 @@ with import ./release-lib.nix { inherit supportedSystems scrubJobs nixpkgsArgs;
+ 
+ let
+ 
+-  systemsWithAnySupport = supportedSystems ++ limitedSupportedSystems;
+-
+   supportDarwin = lib.genAttrs [
+     "x86_64"
+     "aarch64"
+-  ] (arch: builtins.elem "${arch}-darwin" systemsWithAnySupport);
++  ] (arch: builtins.elem "${arch}-darwin" supportedSystems);
+ 
+   nonPackageJobs =
+     { tarball = import ./make-tarball.nix { inherit pkgs nixpkgs officialRelease supportedSystems; };
+@@ -177,21 +182,21 @@ let
+         };
+ 
+       stdenvBootstrapTools = with lib;
+-        genAttrs systemsWithAnySupport (system:
+-          if hasSuffix "-linux" system then
++        genAttrs bootstrapConfigs (config:
++          if hasInfix "-linux-" config then
+             let
+               bootstrap = import ../stdenv/linux/make-bootstrap-tools.nix {
+                 pkgs = import ../.. {
+-                  localSystem = { inherit system; };
++                  localSystem = { inherit config; };
+                 };
+               };
+             in {
+               inherit (bootstrap) dist test;
+             }
+-          else if hasSuffix "-darwin" system then
++          else if hasSuffix "-darwin" config then
+             let
+               bootstrap = import ../stdenv/darwin/make-bootstrap-tools.nix {
+-                localSystem = { inherit system; };
++                localSystem = { inherit config; };
+               };
+             in {
+               # Lightweight distribution and test
+@@ -201,7 +206,7 @@ let
+               #inherit (bootstrap.test-pkgs) stdenv;
+             }
+           else
+-            abort "No bootstrap implementation for system: ${system}"
++            abort "No bootstrap implementation for system: ${config}"
+         );
+     };
+ 
