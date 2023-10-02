@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.maya: 0.3.3 -> 0.6.1
-Date: Mon, 02 Oct 2023 10:54:44 +0000
-Message-ID: <256787.merged.1696244084@nixpkgs.nixlore.dev>
-In-Reply-To: <256787@nixpkgs.nixlore.dev>
-References: <256787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bcachefs: 2023-06-28 -> 2023-09-22
+Date: Mon, 02 Oct 2023 12:27:59 +0000
+Message-ID: <256638.rc1342623467@nixpkgs.nixlore.dev>
+In-Reply-To: <256638.rc1334926596@nixpkgs.nixlore.dev>
+References: <256638@nixpkgs.nixlore.dev> <256638.rc1334926596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256787
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256638#discussion_r1342623467
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14149be3e5dd2f15811cc96b842c32e324842cf7.
+> diff --git a/pkgs/os-specific/linux/kernel/update.sh b/pkgs/os-specific/linux/kernel/update.sh
+> @@ -12,3 +12,6 @@ COMMIT=1 ./update-libre.sh || echo "update-libre failed with exit code $?"
+>  
+>  echo "Update linux-hardened"
+>  COMMIT=1 ./hardened/update.py || echo "update-hardened failed with exit code $?"
+> +
+> +echo Update linux-testing-bcacehfs
+
+The issue now is that we are dropping 6.4 in #258569, so actually, it would be good to extract the meaningful part to bump to 6.5 and get it ready ASAP even before November.
