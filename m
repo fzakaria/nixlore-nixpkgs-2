@@ -1,24 +1,17 @@
-From: "allusive-dev" <allusive-dev@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] picom-allusive: init for 0.3.1
-Date: Mon, 02 Oct 2023 11:09:50 +0000
-Message-ID: <257979.c1742821776@nixpkgs.nixlore.dev>
+Date: Mon, 02 Oct 2023 11:10:59 +0000
+Message-ID: <257979.r1652538240@nixpkgs.nixlore.dev>
 In-Reply-To: <257979@nixpkgs.nixlore.dev>
 References: <257979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257979#issuecomment-1742821776
-X-GitHub-Login: allusive-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257979#pullrequestreview-1652538240
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Code-wise, looks good to me (LGTM).
-> 
-> Needs to squash the commits though in only 2:
-> 
-> ```
-> maintainers: add allusive
-> picom-allusive: init for 0.3.1
-> ```
+Changes requested.
 
-Done
+Something went wrong with your rebase: you are now pulling unrelated packages (e.g.: Firefox) changes.
