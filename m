@@ -1,34 +1,24 @@
-From: "yuuyins" <yuuyins@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_gtk4_4.10.4_=E2=86=92_4.13.1?=
-Date: Mon, 02 Oct 2023 18:46:11 +0000
-Message-ID: <258634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild: run activation inside systemd-run
+Date: Mon, 02 Oct 2023 18:47:59 +0000
+Message-ID: <258571.c1743575746@nixpkgs.nixlore.dev>
+In-Reply-To: <258571@nixpkgs.nixlore.dev>
+References: <258571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258634
-X-GitHub-Login: yuuyins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258571#issuecomment-1743575746
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/gtk/4.x.nix to 4.13.1 (https://gitlab.gnome.org/GNOME/gtk/-/tags/4.13.1). Needed for https://github.com/NixOS/nixpkgs/pull/253765. See
-- https://github.com/NixOS/nixpkgs/pull/253765#issuecomment-1712910525
-- https://gitlab.zrythm.org/zrythm/zrythm/-/blob/master/meson.build?ref_type=heads#L894
+> No, I'm not concerned with other distros; running nixos-rebuild on another distro is meaningless. When you chroot to a NixOS file system and run `systemd-run`, it will not work, because there is no systemd running in that chroot. The `systemd-run` command will fail to connect to a system manager and it will fail.
 
----
+Tested after https://github.com/NixOS/nixpkgs/pull/258571/commits/2f6a7da9b111a9c617f0556f805ac694612a78a8:
+- Newly created VM in Gnome Boxes with NixOS Live ISO
+- Created a Ext4 filesystem, mounted it on `/mnt`
+- `nixos-generate-config --root /mnt`
+- `nixos-install --root /mnt`
+- `nixos-enter` and `nixos-rebuild switch --verbose`
 
-- Package name: gtk4
-- Latest released version: 4.13.1
-
-- Current version on the unstable channel: 4.10.4
-- Current version on the stable/release channel: 4.10.3
-
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/258634
+Result: the switch works and I can see the newly "Skipping systemd-run since it is not working in target host" message. It will fail later because of `busctl`, but this is unrelated to this branch because I can reproduce the same error in `master`.
