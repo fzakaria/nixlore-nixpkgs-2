@@ -1,15 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] gitlab: 16.3.4 -> 16.4.1
-Date: Mon, 02 Oct 2023 13:18:13 +0000
-Message-ID: <258148.merged.1696252693@nixpkgs.nixlore.dev>
-In-Reply-To: <258148@nixpkgs.nixlore.dev>
-References: <258148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss-mdns: fix version number format, general cleanup
+Date: Mon, 02 Oct 2023 13:25:52 +0000
+Message-ID: <258408.r1652749324@nixpkgs.nixlore.dev>
+In-Reply-To: <258408@nixpkgs.nixlore.dev>
+References: <258408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258148
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258408#pullrequestreview-1652749324
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 26864637ec5b0d1ff5b6d55a234a1e4549156a7d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
