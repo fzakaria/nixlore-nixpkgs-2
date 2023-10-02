@@ -1,27 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/clevis: init & support for zfs, bcachefs and luks
-Date: Mon, 02 Oct 2023 17:06:34 +0000
-Message-ID: <257525.rc1342946718@nixpkgs.nixlore.dev>
-In-Reply-To: <257525.r1653146386@nixpkgs.nixlore.dev>
-References: <257525@nixpkgs.nixlore.dev> <257525.r1653146386@nixpkgs.nixlore.dev>
+Date: Mon, 02 Oct 2023 17:08:32 +0000
+Message-ID: <257525.c1743423983@nixpkgs.nixlore.dev>
+In-Reply-To: <257525@nixpkgs.nixlore.dev>
+References: <257525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1342946718
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#issuecomment-1743423983
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/tang.nix b/nixos/modules/services/security/tang.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable (mkMerge [
-> +    {
-> +      systemd.services."tangd@" = {
-> +        description = "Tang Server";
-> +        wantedBy = [ "multi-user.target" ];
+> Maybe rebase it on #247037 ?
 
-Socket activated services should not be wanted by `multi-user.target`
+Oops sorry wasn't aware of the existence of #247037. Your tang module seems more advanced, I am favorable to rebasing on your PR :)
