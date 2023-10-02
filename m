@@ -1,65 +1,46 @@
 From: "aherrmann" <aherrmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cc-wrapper mktemp invokation incompatible with MacOS
-Date: Mon, 02 Oct 2023 16:32:36 +0000
-Message-ID: <258607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] MacOS compatible mktemp in cc-wrapper
+Date: Mon, 02 Oct 2023 16:38:34 +0000
+Message-ID: <258608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258608
 X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The [`cc-wrapper` invokes `mktemp` with the `--tmpdir` flag](https://github.com/NixOS/nixpkgs/blob/f5892ddac112a1e9b3612c39af1b72987ee5783a/pkgs/build-support/cc-wrapper/cc-wrapper.sh#L249), which [is not supported on MacOS](https://www.unix.com/man-page/osx/1/mktemp/).
+## Description of changes
 
-### Steps To Reproduce
-I do not have a short reproducer. However, the issue was observed on [this GitHub actions CI run](https://github.com/tweag/rules_nixpkgs/actions/runs/6351506068/job/17252837990?pr=423#step:6:1221) in a cgo context.
-```
-  # runtime/cgo
-  mktemp: illegal option -- -
-  usage: mktemp [-d] [-q] [-t prefix] [-u] template ...
-         mktemp [-d] [-q] [-u] -t prefix 
-```
-The issue can be resolved by applying the following change to `cc-wrapper.sh`:
-```diff
-@@ -246,7 +246,7 @@ if [[ -e @out@/nix-support/cc-wrapper-hook ]]; then
- fi
+Closes https://github.com/NixOS/nixpkgs/issues/258607
 
- if (( "${NIX_CC_USE_RESPONSE_FILE:-@use_response_file_by_default@}" >= 1 )); then
--    responseFile=$(mktemp --tmpdir cc-params.XXXXXX)
-+    responseFile=$(mktemp "${TMPDIR:-/tmp}/cc-params.XXXXXX")
-     trap 'rm -f -- "$responseFile"' EXIT
-     printf "%q\n" \
-        ${extraBefore+"${extraBefore[@]}"} \
-```
-### Expected behavior
-The `mktemp` error should not have occurred. The code under test used to work, and failed after an update of the nixpkgs revision in use from ea4c80b39be4c09702b0cb3b42eab59e2 to 6500b4580c2a1f3d0f980d32d285739d8e156d92.
+The commit 6f2b3ba027f0d74614ba1b21f15ea45b0beb0385 introduced a `mktemp` invokation that uses the `--tmpdir` flag, which is not available on MacOS.
 
-### Screenshots
-n/a
+This changes the invokation to a portable one based on the following StackOverflow answer https://stackoverflow.com/a/31397073/841562 .
 
-### Additional context
-The commit range includes the following two commits that touch on `mktemp`:
-- 520a544ee5f90541b8a457b12d3d17f74f80d515 adds `mktemp --tmpdir` to the strip setup-hook
-- 6f2b3ba027f0d74614ba1b21f15ea45b0beb0385 adds `mktemp --tmpdir` to the cc-wrapper for response file handling
-The latter one seems to be the cause of the issue.
+## Things done
 
-Similar issues were described in https://github.com/NixOS/nixpkgs/issues/254104#issuecomment-1718173892 and https://github.com/numtide/devshell/issues/10#issuecomment-1516612414.
+I have tested the patch in isolation by patching the cc-wrapper at the use-site, see [this commit](https://github.com/tweag/rules_nixpkgs/pull/423/commits/925f8e45901af3f00157fde62a2e28adfa3a89ed#diff-340ffce062c391b686d542c87cde6bd7e8eb8dad0645b59908adf62aead50f2fR32).
 
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 21.6.0, macOS 12.6.3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/258607
+GitHub: https://github.com/NixOS/nixpkgs/pull/258608
+base-commit: 96a8a16dac0c36030c0a68e3ba3535621a1500b2
