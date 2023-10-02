@@ -1,15 +1,43 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mindsdb-evaluator: init at 0.0.11
-Date: Mon, 02 Oct 2023 20:38:30 +0000
-Message-ID: <258630.merged.1696279110@nixpkgs.nixlore.dev>
-In-Reply-To: <258630@nixpkgs.nixlore.dev>
-References: <258630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: add missing nginx.8 manpage
+Date: Mon, 02 Oct 2023 20:39:50 +0000
+Message-ID: <258652.c1743731077@nixpkgs.nixlore.dev>
+In-Reply-To: <258652@nixpkgs.nixlore.dev>
+References: <258652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258630
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258652#issuecomment-1743731077
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8eda1efc8696e4161bdea960b3953bc443498ec7.
+Result of `nixpkgs-review pr 258652` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages marked as broken and skipped:
+
+- devpi-client
+- devpi-client.dist
+- devpi-server
+- devpi-server.dist
+
+  3 packages failed to build:
+
+- openresty
+- openresty.doc
+- openresty.man
+
+  12 packages built:
+
+- nginx
+- nginx.doc
+- nginx.man
+- nginxMainline
+- nginxMainline.doc
+- nginxMainline.man
+- nginxQuic
+- nginxQuic.doc
+- nginxQuic.man
+- nginxShibboleth
+- nginxShibboleth.doc
+- nginxShibboleth.man
