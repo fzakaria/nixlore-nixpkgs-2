@@ -1,30 +1,20 @@
-From: "singron" <singron@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flexget requires transmission-rpc>=4.1.4,<5.0.0
-Date: Mon, 02 Oct 2023 01:40:40 +0000
-Message-ID: <258504.c1742294085@nixpkgs.nixlore.dev>
-In-Reply-To: <258504@nixpkgs.nixlore.dev>
-References: <258504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] kalker: 2.0.3 -> 2.0.4
+Date: Mon, 02 Oct 2023 01:41:26 +0000
+Message-ID: <258506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258504#issuecomment-1742294085
-X-GitHub-Login: singron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258506
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Workaround:
+Bot-based backport to `release-23.05`, triggered by a label in #244571.
 
-1. Save the last transmission-rpc 4 version in nixpkgs to transmission-rpc-4.nix: [link](https://raw.githubusercontent.com/NixOS/nixpkgs/35e670cae6bc4b7113efc9cdc8fe552dee3e896b/pkgs/development/python-modules/transmission-rpc/default.nix)
-2. Add it to an overlay
-```nix
-let pyOverlay = python-self: python-super: {
-    # Flexget requires transmission-rpc 4, but nixpkgs uses v7
-    # https://github.com/NixOS/nixpkgs/issues/258504
-    transmission-rpc = python-self.callPackage ./transmission-rpc-4.nix {};
-  };
-in
-self: super: {
-  python3 = super.python3.override { packageOverrides = pyOverlay; };
-}
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258506
+base-commit: 3392a338395fa307578fe189ff77dfebae1d7c34
