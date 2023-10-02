@@ -1,19 +1,33 @@
-From: "ppenguin" <ppenguin@users.noreply.github.com>
+From: "ManUtopiK" <ManUtopiK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request - Kopia
-Date: Fri, 29 Sep 2023 19:25:57 +0000
-Message-ID: <163024.c1741381463@nixpkgs.nixlore.dev>
-In-Reply-To: <163024@nixpkgs.nixlore.dev>
-References: <163024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dcpj315w{lpr, -cupswrapper}: init at 1.1.3
+Date: Mon, 02 Oct 2023 21:49:59 +0000
+Message-ID: <162871.c1743819572@nixpkgs.nixlore.dev>
+In-Reply-To: <162871@nixpkgs.nixlore.dev>
+References: <162871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163024#issuecomment-1741381463
-X-GitHub-Login: ppenguin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162871#issuecomment-1743819572
+X-GitHub-Login: ManUtopiK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tecosaur did you have any progress on the module? I'm considering the same, so we might cooperate on it. Shouldn't be too hard to do it incrementally, start with basic functionality and extend later.
+Hi! I got this printer and interested to get it working. I copied your file and tried to import `default.nix` in `configuration.nix` but it return `[error](error: anonymous function at /etc/nixos/brother/default.nix:1:1 called with unexpected argument 'config')`.
+I'm new to nixos. I followed [this guide](https://nixos.org/manual/nixos/stable/#sec-importing-modules). I'm not sure if I can do that with this module...
+```nix
+{ config, pkgs, ... }:
 
-> Randomly stumbled upon this implementation - https://github.com/xddxdd/nixos-config/blob/8eeba4e85b70a6ccf0830d8fb743c34a12d6239e/nixos/server-components/backup.nix which might be useful if someone wants to tackle this.
+let
+  unstable = import <nixos-unstable> { config.allowUnfree = true; };
+in
+{
+  imports =
+    [ # Include the results of the hardware scan.
+      <nixos-hardware/framework>
+      ./hardware-configuration.nix
+      ./brother/default.nix
+    ];
 
-This could sure give some inspiration, though I'd probably structure the settings a bit differently to make it more suitable for a nixos module and to have clearer mappings of the `repo`, `snapshot` and `sources` abstractions.
+  # Bootloader.
+...
+```
