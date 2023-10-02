@@ -1,22 +1,28 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yajl: 2.1.0 -> unstable-2022-04-20
-Date: Mon, 02 Oct 2023 06:28:39 +0000
-Message-ID: <257470.rc1342315352@nixpkgs.nixlore.dev>
-In-Reply-To: <257470.patch.67f2ad5e8806@nixpkgs.nixlore.dev>
-References: <257470@nixpkgs.nixlore.dev> <257470.patch.67f2ad5e8806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dataprep-ml: init at 0.0.18
+Date: Mon, 02 Oct 2023 06:28:48 +0000
+Message-ID: <257079.rc1342315589@nixpkgs.nixlore.dev>
+In-Reply-To: <257079.patch.283ab0a6394e@nixpkgs.nixlore.dev>
+References: <257079@nixpkgs.nixlore.dev> <257079.patch.283ab0a6394e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257470#discussion_r1342315352
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257079#discussion_r1342315589
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/yajl/default.nix b/pkgs/development/libraries/yajl/default.nix
-> @@ -1,14 +1,14 @@
->  { lib, stdenv, fetchFromGitHub, cmake }:
->  
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/development/python-modules/dataprep-ml/default.nix b/pkgs/development/python-modules/dataprep-ml/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +
+> +  # PyPI tarball has no tests
+> +  doCheck = false;
+> +
+> +  # Package import requires NLTK data to be downloaded
+> +  # It is the only way to set NLTK_DATA environment variable,
+> +  # so that it is available in pythonImportsCheck
+> +  env.NLTK_DATA = testNltkData;
 
-This isn't used in this commit.
+It's a bit tricky.
+I feel like we need to do something about type-infer.
