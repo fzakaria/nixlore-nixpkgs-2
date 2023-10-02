@@ -1,68 +1,40 @@
-From: "chitao1234" <chitao1234@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `stretchly` unable to load preload script welcome.js
-Date: Mon, 02 Oct 2023 07:28:37 +0000
-Message-ID: <258542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] linux_testing: 6.6-rc3 -> 6.6-rc4 (plus some rt updates)
+Date: Mon, 02 Oct 2023 07:31:02 +0000
+Message-ID: <258543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258542
-X-GitHub-Login: chitao1234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258543
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
-`stretchly` launches, but cannot select language in the welcome screen. If I open the "preference" from tray, no text is displayed.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-shell -p stretchly`
-2. `stretchly`
-3. Use Ctrl+Shift+I to open devtools, found error.
+Hardened update script failed.  Didn't look into it.
 
-### Expected behavior
-A clear and concise description of what you expected to happen.
-The app should display normally.
+## Things done
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-![Screenshot_20231002_151349](https://github.com/NixOS/nixpkgs/assets/25598632/934145eb-83f9-4cbc-8664-6471d63aac34)
-![Screenshot_20231002_152235](https://github.com/NixOS/nixpkgs/assets/25598632/f50b745c-705e-4d47-b880-2bb69b360483)
-
-### Additional context
-Add any other context about the problem here.
-Running on NixOS unstable.
-The log from devtool:
-```
-VM4 sandbox_bundle:2 Unable to load preload script: /nix/store/zj6g4zs6jaddv4msa6sf5lbj1pqhjkjb-stretchly-1.8.1/share/stretchly/app.asar/welcome.js
-(anonymous) @ VM4 sandbox_bundle:2
-
-VM4 sandbox_bundle:2 Error: module not found: @electron/remote
-    at preloadRequire (VM4 sandbox_bundle:2:82751)
-    at <anonymous>:3:16
-    at runPreloadScript (VM4 sandbox_bundle:2:83503)
-    at VM4 sandbox_bundle:2:83762
-    at VM4 sandbox_bundle:2:83917
-    at ___electron_webpack_init__ (VM4 sandbox_bundle:2:83921)
-    at VM4 sandbox_bundle:2:84044
-```
-### Notify maintainers
-@oxalica
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.4-xanmod1, NixOS, 23.11 (Tapir), 23.11pre529873.8a86b98f0ba1`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/258542
+GitHub: https://github.com/NixOS/nixpkgs/pull/258543
+base-commit: f902cb49892d300ff15cb237e48aa1cad79d68c3
