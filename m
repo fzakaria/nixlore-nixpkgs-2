@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.camomile:_1.0.2_=E2=86=92_2.0.0?=
-Date: Mon, 02 Oct 2023 06:21:20 +0000
-Message-ID: <257196.merged.1696227680@nixpkgs.nixlore.dev>
-In-Reply-To: <257196@nixpkgs.nixlore.dev>
-References: <257196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yajl: 2.1.0 -> unstable-2022-04-20
+Date: Mon, 02 Oct 2023 06:22:32 +0000
+Message-ID: <257470.c1742453972@nixpkgs.nixlore.dev>
+In-Reply-To: <257470@nixpkgs.nixlore.dev>
+References: <257470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257196
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257470#issuecomment-1742453972
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b56f06f3e8c6f48973a43765f4b02c756ba30da4.
+Done, I considered moving the package to by-name, but I'm not the maintainer so I decided to leave it until the official migration.
