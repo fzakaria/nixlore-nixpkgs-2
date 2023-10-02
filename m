@@ -1,57 +1,19 @@
 From: "octodi" <octodi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amap: init at 5.4
-Date: Mon, 02 Oct 2023 05:51:57 +0000
-Message-ID: <258436.rc1342299325@nixpkgs.nixlore.dev>
-In-Reply-To: <258436.rc1342205505@nixpkgs.nixlore.dev>
-References: <258436@nixpkgs.nixlore.dev> <258436.rc1342205505@nixpkgs.nixlore.dev>
+Date: Mon, 02 Oct 2023 05:54:01 +0000
+Message-ID: <258436.c1742433441@nixpkgs.nixlore.dev>
+In-Reply-To: <258436@nixpkgs.nixlore.dev>
+References: <258436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258436#discussion_r1342299325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258436#issuecomment-1742433441
 X-GitHub-Login: octodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amap/package.nix b/pkgs/by-name/am/amap/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    libuecc
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "A next generation scanning tool";
-> +    homepage = "https://gitlab.com/kalilinux/packages/amap";
-> +    changelog = "https://gitlab.com/packages/amap/-/blob/${src.rev}/CHANGES";
-> +    license = licenses.gpl2Only;
+> Is there a reason to use `amap`? Upstream recommends to use `nmap` instead.
+> 
+> Other distributions like Gentoo have [removed](https://repology.org/project/amap-pentesting/history) amap from their repositories.
 
-`
-			LICENCE FOR AMAP (all version)
-                     by van Hauser <vh@thc.org>
-
-1. This software comes with no warrenty or promised features. If it works
-for you - fine. It just comes "AS-IS", which means as a bunch of bits and bytes.
-
-2. Anyone may use this software and pass it on to other persons or companies
-as long as it is not charged for! (except for a small transfer/medium fee)
-
-3. This tool may *NOT* be used for illegal purpose. Please check the law
-which affects your doing. I will have got no liability for any damage etc.
-done with this tool legally or illegaly.
-
-4. If this tool is used while providing a commercial service (e.g. as part
-of a penetration test) the report has to state the tools name and version,
-and additionally the authors (van Hauser and Dj RevMoon) and the distribution
-homepage (http://www.thc.org).
-
-5. If this tool is used within a commercial tool (being called out of such a
-tool or being incorporated), the report generated has to state the tools name
-and version, and additionally the authors (van Hauser and Dj RevMoon) and the
-distribution homepage (http://www.thc.org). A tool is "commercial" if it either
-costs money to purchase it, has a license fee, and/or has costs for upgrades.
-Additionally, a commercial version or license etc. must be made available to
-the author free of charge.
-
-6. In all other respects the GPL 2.0 applies
-`
-
-Yup it uses custom license with [GPL2](https://gitlab.com/kalilinux/packages/amap/-/blob/kali/master/LICENSE.GNU), so should I change it?
+I was adding it because it was in [kali](https://www.kali.org/tools/amap/) repo, blackarch also doesn't include it
