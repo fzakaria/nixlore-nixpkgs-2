@@ -1,39 +1,32 @@
 From: "qubitnano" <shane.longshore@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] duckstation: unstable-2023-04-14 -> unstable-2023-09-30
-Date: Mon, 02 Oct 2023 03:54:39 +0000
-Message-ID: <258516.patch.6938e6458568@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] disable check due to bin/common-tests not found
+Date: Mon, 02 Oct 2023 03:54:40 +0000
+Message-ID: <258516.patch.7315345b3baf@nixpkgs.nixlore.dev>
 In-Reply-To: <258516@nixpkgs.nixlore.dev>
 References: <258516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258516/commits/6938e645856837c35d2637851dcb56a3a0838030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258516/commits/7315345b3baf5d9e6ae27ad504d64d84517773d7
 X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/duckstation/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/emulators/duckstation/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/emulators/duckstation/default.nix b/pkgs/applications/emulators/duckstation/default.nix
-index 87470f561413..e056f303cb13 100644
+index e056f303cb13..e61d072dd62b 100644
 --- a/pkgs/applications/emulators/duckstation/default.nix
 +++ b/pkgs/applications/emulators/duckstation/default.nix
-@@ -24,13 +24,13 @@
+@@ -92,7 +92,8 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
  
- stdenv.mkDerivation {
-   pname = "duckstation";
--  version = "unstable-2023-04-14";
-+  version = "unstable-2023-09-30";
- 
-   src = fetchFromGitHub {
-     owner = "stenzek";
-     repo = "duckstation";
--    rev = "5fee6f5abee7f3aad65da5523e57896e10e2a53a";
--    sha256 = "sha256-sRs/b4GVXhF3zrOef8DSBKJJGYECUER/nNWZAqv7suA=";
-+    rev = "d5608bf12df7a7e03750cb94a08a3d7999034ae2";
-+    hash = "sha256-ktfZgacjkN6GQb1vLmyTZMr8QmmH12qAvFSIBTjgRSs=";
-   };
- 
-   nativeBuildInputs = [
+-  doCheck = true;
++  #common-tests not found as of 2023-09-30
++  doCheck = false;
+   checkPhase = ''
+     runHook preCheck
+     bin/common-tests
