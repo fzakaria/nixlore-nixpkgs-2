@@ -1,24 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblinphone: fix build
-Date: Mon, 02 Oct 2023 21:07:11 +0000
-Message-ID: <258637.rc1343165518@nixpkgs.nixlore.dev>
-In-Reply-To: <258637.patch.c42909d342e2@nixpkgs.nixlore.dev>
-References: <258637@nixpkgs.nixlore.dev> <258637.patch.c42909d342e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goaccess: 1.7.2 -> 1.8
+Date: Mon, 02 Oct 2023 21:07:32 +0000
+Message-ID: <258654.c1743767566@nixpkgs.nixlore.dev>
+In-Reply-To: <258654@nixpkgs.nixlore.dev>
+References: <258654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258637#discussion_r1343165518
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258654#issuecomment-1743767566
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/liblinphone/default.nix b/pkgs/development/libraries/liblinphone/default.nix
-> @@ -41,6 +38,7 @@ stdenv.mkDerivation rec {
->      "-DENABLE_STATIC=NO" # Do not build static libraries
->      "-DENABLE_UNIT_TESTS=NO" # Do not build test executables
->      "-DENABLE_STRICT=NO" # Do not build with -Werror
-> +    "-DENABLE_QRCODE=NO" # Do not work with zxing-cpp 2
+Result of `nixpkgs-review pr 258654` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    "-DENABLE_QRCODE=NO" # Does not build with zxing-cpp 2
-```
+  1 package built:
+
+- goaccess
