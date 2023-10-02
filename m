@@ -1,41 +1,41 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.asvetliakov.vscode-neovim: 0.0.97 -> 0.8.2
-Date: Mon, 02 Oct 2023 15:04:57 +0000
-Message-ID: <258596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.asvetliakov.vscode-neovim: 0.0.97 -> 0.8.2
+Date: Mon, 02 Oct 2023 15:04:58 +0000
+Message-ID: <258596.patch.5ee4a4454f54@nixpkgs.nixlore.dev>
+In-Reply-To: <258596@nixpkgs.nixlore.dev>
+References: <258596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258596/commits/5ee4a4454f5472482d2f204101bf12a0141e366f
 X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* Closes #258498
-* Adds myself as a maintainer
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258596
-base-commit: a95049d91792fde0cee7544ecfc2587ebd54e47d
+ pkgs/applications/editors/vscode/extensions/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 1f5d14282d20..8dfe3963028e 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -343,11 +343,16 @@ let
+         mktplcRef = {
+           name = "vscode-neovim";
+           publisher = "asvetliakov";
+-          version = "0.0.97";
+-          sha256 = "sha256-rNGW8WB3jBSjThiB0j4/ORKMRAaxFiMiBfaa+dbGu/w=";
++          version = "0.8.2";
++          sha256 = "0kw9asv91s37ql61blbb8pr7wb6c2ba1klchal53chp6ib55v5kn";
+         };
+         meta = {
++          changelog = "https://marketplace.visualstudio.com/items/asvetliakov.vscode-neovim/changelog";
++          description = "Vim-mode for VS Code using embedded Neovim";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=asvetliakov.vscode-neovim";
+           license = lib.licenses.mit;
++          homepage = "https://github.com/vscode-neovim/vscode-neovim";
++          maintainers = [ lib.maintainers.mikaelfangel ];
+         };
+       };
+ 
