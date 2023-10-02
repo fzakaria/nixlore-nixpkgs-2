@@ -1,15 +1,15 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "inclyc" <inclyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/device-tree: Add more options to the module
-Date: Fri, 29 Sep 2023 04:28:57 +0000
-Message-ID: <251898.c1740299620@nixpkgs.nixlore.dev>
-In-Reply-To: <251898@nixpkgs.nixlore.dev>
-References: <251898@nixpkgs.nixlore.dev>
+Subject: Re: lib/modules: how can we find the line number of the declaration of an option
+Date: Mon, 02 Oct 2023 15:24:49 +0000
+Message-ID: <251556.c1743228078@nixpkgs.nixlore.dev>
+In-Reply-To: <251556@nixpkgs.nixlore.dev>
+References: <251556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251898#issuecomment-1740299620
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251556#issuecomment-1743228078
+X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is ready to merge in my opinion, but I don't have merge access. We will need to wait for someone in the committers group.
+Closing because #249243 has been merged
