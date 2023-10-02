@@ -1,28 +1,21 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: fail when `nixpkgs.config` is set with explicit `pkgs`, remove all `nixpkgs.config` usages in in-tree modules
-Date: Mon, 02 Oct 2023 12:01:52 +0000
-Message-ID: <257458.c1742888804@nixpkgs.nixlore.dev>
-In-Reply-To: <257458@nixpkgs.nixlore.dev>
-References: <257458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: remove `with lib;` and friends
+Date: Mon, 02 Oct 2023 12:04:14 +0000
+Message-ID: <257091.r1652606982@nixpkgs.nixlore.dev>
+In-Reply-To: <257091@nixpkgs.nixlore.dev>
+References: <257091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257458#issuecomment-1742888804
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257091#pullrequestreview-1652606982
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The locate change doesn't work at all:
+I'm not going to block this, but I also don't fully agree that `meta = with lib; ` is problematic.
 
-```
-       error: attribute 'override' missing
+The nix.dev documentation rightfully says
 
-       at /home/qyliss/src/nixpkgs/nixos/modules/misc/locate.nix:233:37:
+> Do not use with at the top of a Nix file. Explicitly assign names in a let expression.
 
-          232|
-          233|     environment.systemPackages = [ (cfg.locate.override { dbfile = cfg.output; }) ];
-             |                                     ^
-          234|
-```
-
-(Config is just `services.locate.enable = true;`.)
+But many uses removed here are not at the top of a Nix file.
