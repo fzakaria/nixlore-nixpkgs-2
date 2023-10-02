@@ -1,25 +1,29 @@
-From: "kostek001" <kostek001@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Couldn't open links in vscode/ium-fhs with Brave Browser in KDE Plasma.
-Date: Mon, 02 Oct 2023 16:14:13 +0000
-Message-ID: <258464.c1743312928@nixpkgs.nixlore.dev>
-In-Reply-To: <258464@nixpkgs.nixlore.dev>
-References: <258464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosbox-x: init at v2023.10.06
+Date: Mon, 02 Oct 2023 16:16:40 +0000
+Message-ID: <258301.rc1342901213@nixpkgs.nixlore.dev>
+In-Reply-To: <258301.patch.464c8ec98ff0@nixpkgs.nixlore.dev>
+References: <258301@nixpkgs.nixlore.dev> <258301.patch.464c8ec98ff0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258464#issuecomment-1743312928
-X-GitHub-Login: kostek001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258301#discussion_r1342901213
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I'm using vscodium-fhs.
+> diff --git a/pkgs/applications/emulators/dosbox-x/default.nix b/pkgs/applications/emulators/dosbox-x/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +    glib
+> +    libpcap
+> +    libpng
+> +    libslirp
+> +    libXext
+> +    libxkbfile
+> +    libXrandr
+> +    nasm
 
-When I use Firefox as your default browser, the problem does not occur.
-Firefox shortcut by default has execution permissions:
-![image](https://github.com/NixOS/nixpkgs/assets/69671514/6f34f32a-8a3b-4500-ab2a-cbd871202ef1)
+If this is supposed to be used at build time, then it should be in `nativeBuildInputs`. `buildInputs` isn't supposed to make binaries available at build time - setting `strictDeps = true;` will enforce this separation the same way cross-compiling would (I would recommend this in general to enforce good practices).
 
-Confirm box in english:
-![image](https://github.com/NixOS/nixpkgs/assets/69671514/dca35e08-e335-4cc2-b10b-4e8e25ad087d)
-
-I can't reproduce this with xdg-open, it only happens in vscode/ium-fhs.
-On vscode/ium, the problem does not occur.
+But, is NASM *actually* being used in our case? I can only really find references to it in the vendored SDL1 which we don't use, and a vendored FLAC library where I'm not sure if that is being used for anything. Could you try to dig around and see if this is actually used for anything in the build we'd be trying to do?
