@@ -1,30 +1,31 @@
 From: "Jade Lovelace" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/41] nixos/buildbot: master also wants network-online.target
-Date: Mon, 02 Oct 2023 21:57:25 +0000
-Message-ID: <258680.patch.81a3fa04cada@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/41] nixos/tests: fix curl-impersonate under network-online dep fix
+Date: Mon, 02 Oct 2023 21:57:26 +0000
+Message-ID: <258680.patch.deb9370b88ba@nixpkgs.nixlore.dev>
 In-Reply-To: <258680@nixpkgs.nixlore.dev>
 References: <258680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680/commits/81a3fa04cadaeec78299b0bb3c039fb38d13542a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680/commits/deb9370b88baaad1816bb69d97fe977265ad499a
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/continuous-integration/buildbot/master.nix  | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/tests/curl-impersonate.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/continuous-integration/buildbot/master.nix b/nixos/modules/services/continuous-integration/buildbot/master.nix
-index 446d19b8fd5a..c86cb81e5df4 100644
---- a/nixos/modules/services/continuous-integration/buildbot/master.nix
-+++ b/nixos/modules/services/continuous-integration/buildbot/master.nix
-@@ -268,6 +268,7 @@ in {
-     systemd.services.buildbot-master = {
-       description = "Buildbot Continuous Integration Server.";
-       after = [ "network-online.target" ];
-+      wants = [ "network-online.target" ];
-       wantedBy = [ "multi-user.target" ];
-       path = cfg.packages ++ cfg.pythonPackages python.pkgs;
-       environment.PYTHONPATH = "${python.withPackages (self: cfg.pythonPackages self ++ [ package ])}/${python.sitePackages}";
+diff --git a/nixos/tests/curl-impersonate.nix b/nixos/tests/curl-impersonate.nix
+index 7954e9e5584c..33b10da1dfd0 100644
+--- a/nixos/tests/curl-impersonate.nix
++++ b/nixos/tests/curl-impersonate.nix
+@@ -144,6 +144,8 @@ in {
+     start_all()
+ 
+     with subtest("Wait for network"):
++        web.systemctl("start network-online.target")
++        curl.systemctl("start network-online.target")
+         web.wait_for_unit("network-online.target")
+         curl.wait_for_unit("network-online.target")
+ 
