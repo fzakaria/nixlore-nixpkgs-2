@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svdtools: 0.3.1 -> 0.3.3
-Date: Mon, 02 Oct 2023 19:46:12 +0000
-Message-ID: <258609.merged.1696275972@nixpkgs.nixlore.dev>
-In-Reply-To: <258609@nixpkgs.nixlore.dev>
-References: <258609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veilid: 0.2.1 -> 0.2.3
+Date: Mon, 02 Oct 2023 19:57:27 +0000
+Message-ID: <258598.merged.1696276647@nixpkgs.nixlore.dev>
+In-Reply-To: <258598@nixpkgs.nixlore.dev>
+References: <258598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258609
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258598
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ead3d13c1a603fa337a6bfd7f5c376f668c908d.
+Merged into master as 15de3b878a1fab784ddeae4c33cbc56381748505.
