@@ -1,38 +1,42 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux/update-mainline.py: log to stderr
-Date: Mon, 02 Oct 2023 11:49:55 +0000
-Message-ID: <258570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux/update-mainline.py: log to stderr
+Date: Mon, 02 Oct 2023 11:49:56 +0000
+Message-ID: <258570.patch.1d97c79a086c@nixpkgs.nixlore.dev>
+In-Reply-To: <258570@nixpkgs.nixlore.dev>
+References: <258570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258570/commits/1d97c79a086c47dd146355fb051852b6c2471691
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258570
-base-commit: 061e2b87d39e76993c4a33629825fdc5ceaec436
+ pkgs/os-specific/linux/kernel/update-mainline.py | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/update-mainline.py b/pkgs/os-specific/linux/kernel/update-mainline.py
+index df8257fa0ef0..30b9ebec984c 100755
+--- a/pkgs/os-specific/linux/kernel/update-mainline.py
++++ b/pkgs/os-specific/linux/kernel/update-mainline.py
+@@ -89,8 +89,8 @@ def main():
+     soup = BeautifulSoup(kernel_org.read().decode(), "lxml")
+     release_table = soup.find(id="releases")
+     if not release_table or isinstance(release_table, NavigableString):
+-        print(release_table)
+-        print("Failed to find the release table on https://kernel.org")
++        print(release_table, file=sys.stderr)
++        print("Failed to find the release table on https://kernel.org", file=sys.stderr)
+         sys.exit(1)
+ 
+     releases = release_table.find_all("tr")
+@@ -111,7 +111,7 @@ def main():
+         else:
+             message = f"linux_{nixpkgs_branch}: {old_version} -> {kernel.version}"
+ 
+-        print(message)
++        print(message, file=sys.stderr)
+ 
+         all_kernels[branch] = {
+             "version": kernel.version,
