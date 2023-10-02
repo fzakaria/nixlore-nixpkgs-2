@@ -1,19 +1,23 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: init at 0.17.0
-Date: Mon, 02 Oct 2023 21:12:58 +0000
-Message-ID: <258341.c1743774487@nixpkgs.nixlore.dev>
-In-Reply-To: <258341@nixpkgs.nixlore.dev>
-References: <258341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add network library with IPv4 conversion functions.
+Date: Mon, 02 Oct 2023 21:18:07 +0000
+Message-ID: <258250.r1653530331@nixpkgs.nixlore.dev>
+In-Reply-To: <258250@nixpkgs.nixlore.dev>
+References: <258250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258341#issuecomment-1743774487
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258250#pullrequestreview-1653530331
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I was trying to package this from source but they don't commit the lockfiles (`package.lock`) :/ .
-> 
-> You can still package it by creating your own lock files. (Though I'd file an upstream issue and see if they'd add them)
+Changes requested.
 
-I just sent a PR fixing that  https://github.com/usebruno/bruno/pull/293
+Nice, this would be very handy!
+
+I think it's a bit too big all together though, could you split this into smaller PRs? That would make incremental reviews and merges much easier.
+
+Ideally we'd also have a design document like we have for the [path library](https://github.com/NixOS/nixpkgs/tree/master/lib/path#path-library) and the [fileset library](https://github.com/NixOS/nixpkgs/tree/master/lib/fileset#file-set-library). This would include arguments for why the library is design the way it is, such as why these specific functios were chosen, that alternatives would be worse, etc.
+
+In particular I feel like the amount of conversion functions is a bit too much, could this be improved?
