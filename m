@@ -1,16 +1,28 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patchelfUnstable: unstable-2023-04-25 -> unstable-2023-06-08
-Date: Fri, 29 Sep 2023 05:08:30 +0000
-Message-ID: <238692.c1740322092@nixpkgs.nixlore.dev>
-In-Reply-To: <238692@nixpkgs.nixlore.dev>
-References: <238692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: optionally disable overriding fileSystems
+Date: Mon, 02 Oct 2023 08:58:28 +0000
+Message-ID: <238847.rc1342438572@nixpkgs.nixlore.dev>
+In-Reply-To: <238847.patch.62e95d095d38@nixpkgs.nixlore.dev>
+References: <238847@nixpkgs.nixlore.dev> <238847.patch.62e95d095d38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238692#issuecomment-1740322092
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238847#discussion_r1342438572
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #257965
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -291,4 +291,10 @@ The module update takes care of the new config syntax and the data itself (user
+>    can automatically format the root device by setting
+>    `virtualisation.fileSystems."/".autoFormat = true;`.
+>  
+> +- The `qemu-vm.nix` module now supports disabling overriding `fileSystems` with
+> +  `virtualisation.fileSystems`. This enables the user to boot VMs from
+> +  "external" disk images not created by the qemu-vm module and using modularly
+> +  set `fileSystems`. You can stop the qemu-vm module from overriding
+
+```suggestion
+  "external" disk images not created by the qemu-vm module.
+  You can stop the qemu-vm module from overriding
+```
