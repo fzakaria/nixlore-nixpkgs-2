@@ -1,46 +1,30 @@
 From: "Jade Lovelace" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/41] nixos/tests: fix networking under network-online dep fix
-Date: Mon, 02 Oct 2023 21:57:27 +0000
-Message-ID: <258680.patch.cc63754f5677@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/41] nixos/tests: fix hostname under network-online dep fix [BROKEN]
+Date: Mon, 02 Oct 2023 21:57:28 +0000
+Message-ID: <258680.patch.9067ecf283d1@nixpkgs.nixlore.dev>
 In-Reply-To: <258680@nixpkgs.nixlore.dev>
 References: <258680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680/commits/cc63754f5677b318f2db9e0a2e70ca36b4931687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680/commits/9067ecf283d13646c8272d03a88e96031a9a92fd
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/networking.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ nixos/tests/hostname.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
-index 768d0cfa2238..6bd89902eedb 100644
---- a/nixos/tests/networking.nix
-+++ b/nixos/tests/networking.nix
-@@ -130,6 +130,7 @@ let
-           start_all()
+diff --git a/nixos/tests/hostname.nix b/nixos/tests/hostname.nix
+index 6122e2ffeb83..dffec956bc0b 100644
+--- a/nixos/tests/hostname.nix
++++ b/nixos/tests/hostname.nix
+@@ -34,6 +34,7 @@ let
  
-           client.wait_for_unit("network.target")
-+          router.systemctl("start network-online.target")
-           router.wait_for_unit("network-online.target")
+         machine = ${hostName}
  
-           with subtest("Make sure DHCP server is not started"):
-@@ -222,6 +223,7 @@ let
-           start_all()
++        machine.systemctl("start network-online.target")
+         machine.wait_for_unit("network-online.target")
  
-           client.wait_for_unit("network.target")
-+          router.systemctl("start network-online.target")
-           router.wait_for_unit("network-online.target")
- 
-           with subtest("Wait until we have an ip address on each interface"):
-@@ -849,6 +851,7 @@ let
- 
-           client.wait_for_unit("network.target")
-           client_with_privacy.wait_for_unit("network.target")
-+          router.systemctl("start network-online.target")
-           router.wait_for_unit("network-online.target")
- 
-           with subtest("Wait until we have an ip address"):
+         # Test if NixOS computes the correct FQDN (either a FQDN or an error/null):
