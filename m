@@ -1,32 +1,31 @@
 From: "Jade Lovelace" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/41] nixos/ircd-hybrid: fix evaluation error
-Date: Mon, 02 Oct 2023 21:57:43 +0000
-Message-ID: <258680.patch.c80398e5d232@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/41] fix: rxe under network-online.target change [UNSURE IF CORRECT]
+Date: Mon, 02 Oct 2023 21:57:44 +0000
+Message-ID: <258680.patch.1b514b3e1031@nixpkgs.nixlore.dev>
 In-Reply-To: <258680@nixpkgs.nixlore.dev>
 References: <258680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680/commits/c80398e5d2325c31a4a884b407607b34aa752abc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680/commits/1b514b3e10319b2d596879467cb13efdc18d970f
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/ircd-hybrid/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/modules/services/networking/rxe.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/ircd-hybrid/default.nix b/nixos/modules/services/networking/ircd-hybrid/default.nix
-index 554b0f7bb8b4..64a34cc52d25 100644
---- a/nixos/modules/services/networking/ircd-hybrid/default.nix
-+++ b/nixos/modules/services/networking/ircd-hybrid/default.nix
-@@ -125,7 +125,8 @@ in
+diff --git a/nixos/modules/services/networking/rxe.nix b/nixos/modules/services/networking/rxe.nix
+index 7dbb4823b4bc..07437ed71195 100644
+--- a/nixos/modules/services/networking/rxe.nix
++++ b/nixos/modules/services/networking/rxe.nix
+@@ -33,7 +33,7 @@ in {
  
-     systemd.services.ircd-hybrid = {
-       description = "IRCD Hybrid server";
--      after = [ "started networking" ];
-+      wants = [ "network-online.target" ];
-+      after = [ "network-online.target" ];
        wantedBy = [ "multi-user.target" ];
-       script = "${ircdService}/bin/control start";
-     };
+       after = [ "systemd-modules-load.service" "network-online.target" ];
+-      wants = [ "network-pre.target" ];
++      wants = [ "network-pre.target" "network-online.target" ];
+ 
+       serviceConfig = {
+         Type = "oneshot";
