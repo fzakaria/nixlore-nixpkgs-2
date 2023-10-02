@@ -1,40 +1,28 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2023.9.1 -> 2023.9.2
-Date: Mon, 02 Oct 2023 14:11:49 +0000
-Message-ID: <258589.patch.02199cf57500@nixpkgs.nixlore.dev>
-In-Reply-To: <258589@nixpkgs.nixlore.dev>
-References: <258589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/release-combined: make gitlab a channel blocker
+Date: Mon, 02 Oct 2023 14:12:46 +0000
+Message-ID: <258573.c1743095066@nixpkgs.nixlore.dev>
+In-Reply-To: <258573@nixpkgs.nixlore.dev>
+References: <258573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258589/commits/02199cf57500a57540215738165eafcb9e5ceba3
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258573#issuecomment-1743095066
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2023.9.2
----
- pkgs/tools/misc/esphome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@ofborg test gitlab
 
-diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index 1a962feddd70..e8995c38baee 100644
---- a/pkgs/tools/misc/esphome/default.nix
-+++ b/pkgs/tools/misc/esphome/default.nix
-@@ -16,14 +16,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2023.9.1";
-+  version = "2023.9.2";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-Uyq5pej1RZXfgh10I5WGxB3V/2y0xZOVNgQ2F6lnR3g=";
-+    hash = "sha256-DWzeK5NIkf8zsK4auD2A5pU5F0pBtkTe2B1UdXwyfOI=";
-   };
- 
-   postPatch = ''
+2 Oct 2023 16:05:42 Vladimír Čunát ***@***.***>:
+
+> 
+> ***@***.**** requested changes on this pull request.
+> 
+> The test should get fixed first. As the channel went past the error, I see no reason to block it for this before the test gets fixed.
+> 
+> —
+> Reply to this email directly, view it on GitHub[https://github.com/NixOS/nixpkgs/pull/258573#pullrequestreview-1652825471], or unsubscribe[https://github.com/notifications/unsubscribe-auth/AURNSZJXBSGE4S7LAE44253X5LC3JAVCNFSM6AAAAAA5PKFCJSVHI2DSMVQWIX3LMV43YUDVNRWFEZLROVSXG5CSMV3GSZLXHMYTMNJSHAZDKNBXGE].
+> You are receiving this because you authored the thread.
+> [Tracking image][https://github.com/notifications/beacon/AURNSZOP23EUP654PUO264LX5LC3JA5CNFSM6AAAAAA5PKFCJSWGG33NNVSW45C7OR4XAZNRKB2WY3CSMVYXKZLTORJGK5TJMV32UY3PNVWWK3TUL5UWJTTCQQOX6.gif]
+>
