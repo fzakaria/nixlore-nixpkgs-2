@@ -1,30 +1,17 @@
-From: "Jade Lovelace" <software@lfcode.ca>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/41] nixos/tests: fix ssh-audit under network-online dep fix
-Date: Mon, 02 Oct 2023 21:57:49 +0000
-Message-ID: <258680.patch.1323e3115da4@nixpkgs.nixlore.dev>
-In-Reply-To: <258680@nixpkgs.nixlore.dev>
-References: <258680@nixpkgs.nixlore.dev>
+Subject: Re: github-runner: ssh is using the system global ssh_config, and a non-sensical location for known_hosts
+Date: Mon, 02 Oct 2023 21:57:50 +0000
+Message-ID: <258678.c1743827819@nixpkgs.nixlore.dev>
+In-Reply-To: <258678@nixpkgs.nixlore.dev>
+References: <258678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680/commits/1323e3115da413467ac973018af640ee216cab82
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258678#issuecomment-1743827819
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/ssh-audit.nix | 1 +
- 1 file changed, 1 insertion(+)
+I guess loading the global ssh_config makes sense since github runner doesn't encourage/enforce/anything any sort of sandboxing.
 
-diff --git a/nixos/tests/ssh-audit.nix b/nixos/tests/ssh-audit.nix
-index bd6255b8044d..25772aba3ea0 100644
---- a/nixos/tests/ssh-audit.nix
-+++ b/nixos/tests/ssh-audit.nix
-@@ -70,6 +70,7 @@ import ./make-test-python.nix (
-       ${serverName}.succeed("${pkgs.ssh-audit}/bin/ssh-audit 127.0.0.1")
- 
-       # Wait for client to be able to connect to the server
-+      ${clientName}.systemctl("start network-online.target")
-       ${clientName}.wait_for_unit("network-online.target")
- 
-       # Set up trusted private key
+However, I'm pretty stumped on why SSH is using `/.ssh/known_hosts` instead of `$HOME/.ssh/known_hosts`.
