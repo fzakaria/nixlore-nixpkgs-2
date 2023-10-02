@@ -1,41 +1,68 @@
-From: "mschuwalow" <mschuwalow@users.noreply.github.com>
+From: "Maxim Schuwalow" <maxim.schuwalow@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darwin.linuxBuilder: Allow specifying different guest architectures
-Date: Mon, 02 Oct 2023 00:59:54 +0000
-Message-ID: <258502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darwin.linuxBuilder: Allow specifying different guest architectures
+Date: Mon, 02 Oct 2023 00:59:55 +0000
+Message-ID: <258502.patch.921c9b972518@nixpkgs.nixlore.dev>
+In-Reply-To: <258502@nixpkgs.nixlore.dev>
+References: <258502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258502/commits/921c9b972518fef9dfc6f0254f850bb51681d94a
 X-GitHub-Login: mschuwalow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add additional configuration options to the darwin.linux-builder and support more host/guest combinations in qemu.
-Goal of this is to make it easier to run linux builders for a different arch. Tested locally on an aarch64 host with an x86 linux guest.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258502
-base-commit: e0b78ab95b4b23fa4395ff7a93ccff3a14353616
+ nixos/lib/qemu-common.nix          |  1 +
+ pkgs/top-level/darwin-packages.nix | 15 ++++++++-------
+ 2 files changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/lib/qemu-common.nix b/nixos/lib/qemu-common.nix
+index 4fff2e0a6f15..ba0782d9fa46 100644
+--- a/nixos/lib/qemu-common.nix
++++ b/nixos/lib/qemu-common.nix
+@@ -40,6 +40,7 @@ rec {
+       otherHostGuestMatrix = {
+         aarch64-darwin = {
+           aarch64-linux = "${qemuPkg}/bin/qemu-system-aarch64 -machine virt,gic-version=2,accel=hvf:tcg -cpu max";
++          x86_64-linux = "${qemuPkg}/bin/qemu-system-x86_64 -machine type=q35,accel=hvf:tcg -cpu max";
+         };
+         x86_64-darwin = {
+           x86_64-linux = "${qemuPkg}/bin/qemu-system-x86_64 -machine type=q35,accel=hvf:tcg -cpu max";
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index ed049340332c..97347593580c 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -223,24 +223,25 @@ impure-cmds // appleSourcePackages // chooseLibs // {
+   discrete-scroll = callPackage ../os-specific/darwin/discrete-scroll { };
+ 
+   # See doc/builders/special/darwin-builder.section.md
+-  linux-builder = lib.makeOverridable ({ modules }:
++  linux-builder = lib.makeOverridable ({ modules, guestSystem }:
+     let
+-      toGuest = builtins.replaceStrings [ "darwin" ] [ "linux" ];
+-
+       nixos = import ../../nixos {
+         configuration = {
+           imports = [
+             ../../nixos/modules/profiles/macos-builder.nix
+           ] ++ modules;
+ 
+-          virtualisation.host = { inherit pkgs; };
++          # Default to the same pkgs as the host system, but allow overriding.
++          virtualisation.host.pkgs = lib.mkOverride 900 pkgs;
+         };
+ 
+-        system = toGuest stdenv.hostPlatform.system;
++        system = guestSystem;
+       };
+-
+     in
+-      nixos.config.system.build.macos-builder-installer) { modules = [ ]; };
++      nixos.config.system.build.macos-builder-installer) {
++        modules = [ ];
++        guestSystem = builtins.replaceStrings [ "darwin" ] [ "linux" ] stdenv.hostPlatform.system;
++      };
+ 
+ } // lib.optionalAttrs config.allowAliases {
+   builder = throw "'darwin.builder' has been changed and renamed to 'darwin.linux-builder'. The default ssh port is now 31022. Please update your configuration or override the port back to 22. See https://nixos.org/manual/nixpkgs/unstable/#sec-darwin-builder"; # added 2023-07-06
