@@ -1,41 +1,48 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shipwright: 7.0.2 -> 7.1.1
-Date: Mon, 02 Oct 2023 03:49:50 +0000
-Message-ID: <258470.r1652074630@nixpkgs.nixlore.dev>
-In-Reply-To: <258470@nixpkgs.nixlore.dev>
-References: <258470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] duckstation: unstable-2023-04-14 -> unstable-2023-09-30
+Date: Mon, 02 Oct 2023 03:54:38 +0000
+Message-ID: <258516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258470#pullrequestreview-1652074630
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258516
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when running `nixpkgs-rewview pr 258470`
+## Description of changes
 
-```
-error: builder for '/nix/store/bcqhn5kgngj6mm0ryrq936h515p2hdxd-oot-debug.z64.drv' failed with exit code 1;
-       last 10 log lines:
-       > The supported variants are:
-       >  - debug: Ocarina of Time Debug PAL GC (not Master Quest)
-       >  - pal-gc: Ocarina of Time PAL GameCube (may lead to crashes and instability)
-       >
-       > This is optional if you have imported an Ocarina of Time Master Quest ROM.
-       > If so, please set oot.enable to false and ootMq.enable to true.
-       > If both are enabled, Ship of Harkinian will be built with both ROMs.
-       >
-       > ***
-       >
-       For full logs, run 'nix log /nix/store/bcqhn5kgngj6mm0ryrq936h515p2hdxd-oot-debug.z64.drv'.
-error: 1 dependencies of derivation '/nix/store/09ra8lmbqhza0px9sfjvbbb90yqj5j1r-shipwright-7.1.1.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/5s5ksxaighscndnmchnd2p34zc1x0df9-review-shell.drv' failed to build
+Update to the latest commit which actually compiles now under gcc.
 
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/258470
+bin/common-tests is built again when BUILD_TESTS=ON
 
-1 package failed to build:
-shipwright
-```
+cmake said libbacktrace is an option for crashes so I added that but not sure if needed in buildInputs.
 
-This does seem to be on purpose thou
+ENABLE_WAYLAND cmake flag is defaulted on in upstream so it can probably be removed. USE_DRMKMS was removed.
+
+The last commit is a hack to fix the version number not showing in the build. Ideas are welcome, it should probably be a different PR. We can probably just assign the git tag variable to our package's version or rev and call it a day. This and the branch are the only ones in the titlebar, the date and hash seem to be used for autoupdating which isn't a feature here.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258516
+base-commit: 0c19eb6916ade1024700a42ef72ba69656053f3c
