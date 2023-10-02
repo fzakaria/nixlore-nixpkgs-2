@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] discord-canary: 0.0.312 -> 0.0.314
-Date: Mon, 02 Oct 2023 05:54:21 +0000
-Message-ID: <258525.patch.cec7bbec36bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] discord-development: 0.0.8795 -> 0.0.8797
+Date: Mon, 02 Oct 2023 05:54:22 +0000
+Message-ID: <258525.patch.51c30df0c783@nixpkgs.nixlore.dev>
 In-Reply-To: <258525@nixpkgs.nixlore.dev>
 References: <258525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258525/commits/cec7bbec36bda4f48d698310a48c92ff3a79e5d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258525/commits/51c30df0c783d9f016768b5b94c913e4ac70f176
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 41066090012b..0ac46b875ae1 100644
+index 0ac46b875ae1..2e2cba5462af 100644
 --- a/pkgs/applications/networking/instant-messengers/discord/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -8,7 +8,7 @@ let
-   } else {
+@@ -9,7 +9,7 @@ let
      stable = "0.0.278";
      ptb = "0.0.77";
--    canary = "0.0.312";
-+    canary = "0.0.314";
-     development = "0.0.8795";
+     canary = "0.0.314";
+-    development = "0.0.8795";
++    development = "0.0.8797";
    };
    version = versions.${branch};
-@@ -42,7 +42,7 @@ let
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
--        hash = "sha256-iV131kzFcN2+eqUetqZShKqjAQfm64y6bxzAddV7wuw=";
-+        hash = "sha256-SbCEao9Nh3cqCRD7FsHoKMVdy8T1y5tZAAGWHE6bSz0=";
+   srcs = rec {
+@@ -46,7 +46,7 @@ let
        };
        development = fetchurl {
          url = "https://dl-development.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
+-        hash = "sha256-d/i7LHbJbbUUk/7iU63Xh4RWxs8ZyiCpZSS68JFW2Ps=";
++        hash = "sha256-ra0El4Y7SqanY6ZBbHE1Y+pqel4OD7nXKKfg/vndULo=";
+       };
+     };
+     aarch64-darwin = x86_64-darwin;
