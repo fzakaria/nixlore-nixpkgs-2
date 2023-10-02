@@ -1,43 +1,81 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "jtara1" <jtara1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffutils: disable tests on aarch64 musl
-Date: Mon, 02 Oct 2023 23:54:09 +0000
-Message-ID: <258689.patch.d57fa98fc1c7@nixpkgs.nixlore.dev>
-In-Reply-To: <258689@nixpkgs.nixlore.dev>
-References: <258689@nixpkgs.nixlore.dev>
+Subject: kdeconnect-kde needs ports 1714:1764 open for udp and tcp
+Date: Mon, 02 Oct 2023 23:57:37 +0000
+Message-ID: <258690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258689/commits/d57fa98fc1c72e1a76892511790c3bdea9ec5939
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258690
+X-GitHub-Login: jtara1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests have never worked on aarch64 musl, so this restores the
-previous behaviour on that platform of building successfully even
-though the tests don't pass.
+### Describe the bug
+kdeconnect-kde needs certain ports open for tcp and udp
 
-Since the tests work on x86_64 musl, and not aarch64 musl, my best
-guess having not looked too closely is that the difference is because
-aarch64 is stuck on ancient bootstrap tools for musl that cause all
-sorts of problems.  Hopefully we can revert this once the bootstrap
-tools are updated.  Having diffutils building is a prerequisite to
-doing that.
+### Steps To Reproduce
+Install the pkg as user or system pkg
+```
+{ pkgs, ... }:
+{
+  environment.systemPackages = with pkgs; [
+    libsForQt5.kdeconnect-kde
+  ];
+}
+```
+```
+sudo nixos-rebuild switch
+```
+Install the app from the relevant app store on your phone
 
-Fixes: 9588972fe983 ("diffutils: 3.9 -> 3.10")
+Connect computer and phone to same network.
+
+Attempt to discover device in either app. It's not there.
+
+### Expected behavior
+Devices should be available for pairing
+
+### Solution
+in your nixos config, add
+```
+  networking.firewall.interfaces.enp42s0.allowedUDPPortRanges = [
+    {
+      from = 1714;
+      to = 1764;
+    }
+  ];
+  networking.firewall.interfaces.enp42s0.allowedTCPPortRanges = [
+    {
+      from = 1714;
+      to = 1764;
+    }
+  ];
+```
+```
+sudo nixos-rebuild switch
+```
+close then open the kdeconnect app on computer
+
+### Additional context
+https://userbase.kde.org/KDEConnect#I_have_two_devices_running_KDE_Connect_on_the_same_network.2C_but_they_can.27t_see_each_other
+
+### Notify maintainers
+
+@FRidh
+
+### Metadata
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.55, NixOS, 23.05 (Stoat), 23.05.20230927.5cfafa1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - channels(j): `""`
+ - channels(root): `"home-manager-23.05.tar.gz, nixos-23.05, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+tested with kdeconnect-kde from unstable nixpkgs
+
 ---
- pkgs/tools/text/diffutils/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/text/diffutils/default.nix b/pkgs/tools/text/diffutils/default.nix
-index 040f363fa55d..35e0fb5e6b96 100644
---- a/pkgs/tools/text/diffutils/default.nix
-+++ b/pkgs/tools/text/diffutils/default.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-     lib.optional (coreutils != null) "PR_PROGRAM=${coreutils}/bin/pr"
-     ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) "gl_cv_func_getopt_gnu=yes";
- 
--  doCheck = true;
-+  doCheck = !(stdenv.buildPlatform.isAarch64 && stdenv.buildPlatform.isMusl);
- 
-   meta = with lib; {
-     homepage = "https://www.gnu.org/software/diffutils/diffutils.html";
+GitHub: https://github.com/NixOS/nixpkgs/issues/258690
