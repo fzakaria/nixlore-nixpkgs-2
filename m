@@ -1,47 +1,58 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] discord: Add update script for darwin
-Date: Mon, 02 Oct 2023 05:54:19 +0000
-Message-ID: <258525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] discord: Add update script for darwin
+Date: Mon, 02 Oct 2023 05:54:20 +0000
+Message-ID: <258525.patch.2958e1b60ae7@nixpkgs.nixlore.dev>
+In-Reply-To: <258525@nixpkgs.nixlore.dev>
+References: <258525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258525/commits/2958e1b60ae7ca80d07c69b1c7c9582616b4c3c3
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Runnable on linux with
+
 ```
 nix-shell maintainers/scripts/update.nix --argstr commit true --argstr package pkgsCross.aarch64-darwin.discord
 ```
+
 The generated commit will have the pkgsCross prefix so that has to be
 removed manually
 
 `pkgsCross.aarch64-darwin.discord-canary: 0.0.312 -> 0.0.314`
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258525
-base-commit: 49787f4dfbb5acbce40ed0eea90677011de32456
+ .../instant-messengers/discord/darwin.nix       | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/darwin.nix b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
+index ef3a9031bb9f..c6f901639693 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/darwin.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
+@@ -1,4 +1,4 @@
+-{ pname, version, src, meta, stdenv, binaryName, desktopName, lib, undmg, makeWrapper
++{ pname, version, src, meta, stdenv, binaryName, desktopName, lib, undmg, makeWrapper, writeScript
+ , branch
+ , withOpenASAR ? false, openasar
+ , withVencord ? false, vencord }:
+@@ -31,4 +31,19 @@ stdenv.mkDerivation {
+     echo '{"name":"discord","main":"index.js"}' > $out/Applications/${desktopName}.app/Contents/Resources/app.asar/package.json
+     echo 'require("${vencord}/patcher.js")' > $out/Applications/${desktopName}.app/Contents/Resources/app.asar/index.js
+   '';
++
++  passthru = {
++    updateScript = writeScript "discord-update-script" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p curl gnugrep common-updater-scripts
++      set -x
++      set -eou pipefail;
++      url=$(curl -sI "https://discordapp.com/api/download/${
++        builtins.replaceStrings [ "discord-" "discord" ] [ "" "stable" ] pname
++      }?platform=osx&format=dmg" | grep -oP 'location: \K\S+')
++      version=''${url##https://dl*.discordapp.net/apps/osx/}
++      version=''${version%%/*.dmg}
++      update-source-version ${lib.optionalString (!stdenv.buildPlatform.isDarwin) "pkgsCross.aarch64-darwin."}${pname} "$version" --file=./pkgs/applications/networking/instant-messengers/discord/default.nix --version-key=${branch}
++    '';
++  };
+ }
