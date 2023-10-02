@@ -1,25 +1,19 @@
 From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vapoursynth: 63 -> 64
-Date: Mon, 02 Oct 2023 04:07:45 +0000
-Message-ID: <258388.c1742373413@nixpkgs.nixlore.dev>
+Date: Mon, 02 Oct 2023 04:09:36 +0000
+Message-ID: <258388.r1652082285@nixpkgs.nixlore.dev>
 In-Reply-To: <258388@nixpkgs.nixlore.dev>
 References: <258388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258388#issuecomment-1742373413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258388#pullrequestreview-1652082285
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 258388` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  7 packages built:
+I checked `vapoursynth` gave help output and `vapoursynth-editor` gui popped up fine
 
-- python310Packages.vapoursynth
-- python310Packages.vapoursynth.dist
-- python311Packages.vapoursynth
-- python311Packages.vapoursynth.dist
-- vapoursynth
-- vapoursynth-editor
-- vapoursynth-mvtools
+Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>
