@@ -1,25 +1,24 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet-sdk_6: 6.0.413 -> 6.0.414, dotnet-sdk: 7.0.400 -> 7.0.401, dotnet-sdk_8: 8.0.100-preview.5.23303.2 -> 8.0.100-rc.1.23455.8
-Date: Mon, 02 Oct 2023 11:29:53 +0000
-Message-ID: <254991.c1742847076@nixpkgs.nixlore.dev>
-In-Reply-To: <254991@nixpkgs.nixlore.dev>
-References: <254991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: minimal documentation of supported platforms
+Date: Mon, 02 Oct 2023 14:26:40 +0000
+Message-ID: <254741.rc1342766112@nixpkgs.nixlore.dev>
+In-Reply-To: <254741.patch.b19e9bebdc8e@nixpkgs.nixlore.dev>
+References: <254741@nixpkgs.nixlore.dev> <254741.patch.b19e9bebdc8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254991#issuecomment-1742847076
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254741#discussion_r1342766112
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/doc/using/platform-support.chapter.md b/doc/using/platform-support.chapter.md
+> @@ -0,0 +1,16 @@
+> +# Platform Support {#chap-platform-support}
+> +
+> +Below is a list of well-supported supported platforms, in terms of both CI resources and developer attention:
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-254991-to-release-23.05 origin/release-23.05
-cd .worktree/backport-254991-to-release-23.05
-git checkout -b backport-254991-to-release-23.05
-ancref=$(git merge-base c3772a501fe1b4c1e0aed7da11a56676f261a262 ab466279f2f85293341206aa37b70ce541ce0f17)
-git cherry-pick -x $ancref..ab466279f2f85293341206aa37b70ce541ce0f17
+```suggestion
+Packages receive varying degrees of support, both in terms of maintainer attention and available computation resources for continuous integration (CI). 
+Below is a list of well-supported supported platforms:
 ```
