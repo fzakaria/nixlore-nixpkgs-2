@@ -1,12 +1,12 @@
 From: "dundargoc" <dundargoc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] refactor: clean up neovim file
-Date: Mon, 02 Oct 2023 18:05:43 +0000
-Message-ID: <258407.rc1342998113@nixpkgs.nixlore.dev>
+Date: Mon, 02 Oct 2023 18:06:38 +0000
+Message-ID: <258407.rc1342998825@nixpkgs.nixlore.dev>
 In-Reply-To: <258407.rc1342142033@nixpkgs.nixlore.dev>
 References: <258407@nixpkgs.nixlore.dev> <258407.rc1342142033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258407#discussion_r1342998113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258407#discussion_r1342998825
 X-GitHub-Login: dundargoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,6 @@ Content-Transfer-Encoding: 8bit
 > -    mpack
 >    ] ++ lib.optionals doCheck [
 
-Well, no, because those are build dependencies rather than test dependencies. Using external build deps works fine.
+> nixpkgs is more flexible but let's use system libraries if possible
+
+I think we already are? The things I removed are either outdated or only for tests.
