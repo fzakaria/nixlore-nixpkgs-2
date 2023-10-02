@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Release_Schedule?=
-Date: Mon, 02 Oct 2023 19:35:47 +0000
-Message-ID: <258640.c1743639098@nixpkgs.nixlore.dev>
-In-Reply-To: <258640@nixpkgs.nixlore.dev>
-References: <258640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatterino2: 2.4.5 -> 2.4.6
+Date: Mon, 02 Oct 2023 19:35:54 +0000
+Message-ID: <258627.r1653372085@nixpkgs.nixlore.dev>
+In-Reply-To: <258627@nixpkgs.nixlore.dev>
+References: <258627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258640#issuecomment-1743639098
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258627#pullrequestreview-1653372085
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/lets-have-a-great-23-11-release-cycle/33765/1
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
