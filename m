@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dia: unstable-2022-12-14 -> unstable-2023-09-28
-Date: Mon, 02 Oct 2023 08:17:16 +0000
-Message-ID: <258527.r1652293963@nixpkgs.nixlore.dev>
-In-Reply-To: <258527@nixpkgs.nixlore.dev>
-References: <258527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.pytest-repeat: 0.9.1 -> 0.9.2
+Date: Mon, 02 Oct 2023 08:17:53 +0000
+Message-ID: <258533.c1742587421@nixpkgs.nixlore.dev>
+In-Reply-To: <258533@nixpkgs.nixlore.dev>
+References: <258533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258527#pullrequestreview-1652293963
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258533#issuecomment-1742587421
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+@OfBorg eval
