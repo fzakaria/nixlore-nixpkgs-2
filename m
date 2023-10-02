@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.chispa: 0.9.3 -> 0.9.4
-Date: Mon, 02 Oct 2023 03:14:09 +0000
-Message-ID: <258511.patch.fea59e85c337@nixpkgs.nixlore.dev>
-In-Reply-To: <258511@nixpkgs.nixlore.dev>
-References: <258511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: fix wait-online on networking.useDHCP default configuration
+Date: Mon, 02 Oct 2023 03:21:33 +0000
+Message-ID: <258345.rc1342254563@nixpkgs.nixlore.dev>
+In-Reply-To: <258345.patch.28ab2b278d78@nixpkgs.nixlore.dev>
+References: <258345@nixpkgs.nixlore.dev> <258345.patch.28ab2b278d78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258511/commits/fea59e85c337eea1211f9ff524ab676770d99239
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258345#discussion_r1342254563
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/chispa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -91,6 +91,10 @@
+>  
+>  ## Backward Incompatibilities {#sec-release-23.11-incompatibilities}
+>  
+> +- `network-online.target` is no longer required by `multi-user.target`. This improves overall boot times and is consistent with the behaviour of other distributions.
+> +
+> +  Relatedly, `network-online.target` has been fixed to no longer time out for systems with `networking.useDHCP = true` and `systemd.network.enable = true`.
 
-diff --git a/pkgs/development/python-modules/chispa/default.nix b/pkgs/development/python-modules/chispa/default.nix
-index 352a27c515dc..e72c3990e367 100644
---- a/pkgs/development/python-modules/chispa/default.nix
-+++ b/pkgs/development/python-modules/chispa/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "chispa";
--  version = "0.9.3";
-+  version = "0.9.4";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "MrPowers";
-     repo = "chispa";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-C+fodrQ7PztGzFHAi9SF+rkwtf4bdjDE2u0uORDXBbE=";
-+    hash = "sha256-VF7k0u7QpoG3PXvU5M7jrM9pht6xeRUpYH9znMdLOxk=";
-   };
- 
-   nativeBuildInputs = [
+Should probably say `networking.useNetworkd` instead of `systemd.network.enable`, since the generic network is only configured when the former is enabled.
