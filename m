@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] container2wasm: 0.4.0 -> 0.5.1
-Date: Mon, 02 Oct 2023 20:37:08 +0000
-Message-ID: <258651.c1743727501@nixpkgs.nixlore.dev>
-In-Reply-To: <258651@nixpkgs.nixlore.dev>
-References: <258651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mindsdb-evaluator: init at 0.0.11
+Date: Mon, 02 Oct 2023 20:38:30 +0000
+Message-ID: <258630.merged.1696279110@nixpkgs.nixlore.dev>
+In-Reply-To: <258630@nixpkgs.nixlore.dev>
+References: <258630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258651#issuecomment-1743727501
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258630
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 258651` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- container2wasm
+Merged into master as 8eda1efc8696e4161bdea960b3953bc443498ec7.
