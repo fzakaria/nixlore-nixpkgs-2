@@ -1,30 +1,40 @@
 From: "Jade Lovelace" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/41] nixos/tests: fix guix under network-online dep fix
-Date: Mon, 02 Oct 2023 21:57:47 +0000
-Message-ID: <258680.patch.843b3e7aa982@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/41] nixos/tests: fix installer under network-online dep fix
+Date: Mon, 02 Oct 2023 21:57:48 +0000
+Message-ID: <258680.patch.e7451cacf995@nixpkgs.nixlore.dev>
 In-Reply-To: <258680@nixpkgs.nixlore.dev>
 References: <258680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680/commits/843b3e7aa982e4c24407aabf2537ef529561b465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680/commits/e7451cacf995ffc11e4441605e435b4c63c8e5f8
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/guix/publish.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/tests/installer.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/nixos/tests/guix/publish.nix b/nixos/tests/guix/publish.nix
-index a15e00b0fa98..eb56fc97478c 100644
---- a/nixos/tests/guix/publish.nix
-+++ b/nixos/tests/guix/publish.nix
-@@ -80,6 +80,7 @@ in {
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index 21d5e1470d8e..7576fae41f83 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -158,7 +158,9 @@ let
+       start_all()
+       ${optionalString clevisTest ''
+       tang.wait_for_unit("sockets.target")
++      tang.systemctl("start network-online.target")
+       tang.wait_for_unit("network-online.target")
++      machine.systemctl("start network-online.target")
+       machine.wait_for_unit("network-online.target")
+       ''}
+       machine.wait_for_unit("multi-user.target")
+@@ -187,6 +189,7 @@ let
  
-     # Now it's the client turn to make use of it.
-     substitute_server = "http://server.local:${toString publishPort}"
-+    client.systemctl("start network-online.target")
-     client.wait_for_unit("network-online.target")
-     response = client.succeed(f"curl {substitute_server}")
-     assert "Guix Substitute Server" in response
+       ${optionalString clevisTest ''
+         with subtest("Create the Clevis secret with Tang"):
++             machine.systemctl("start network-online.target")
+              machine.wait_for_unit("network-online.target")
+              machine.succeed('echo -n password | clevis encrypt sss \'{"t": 2, "pins": {"tpm2": {}, "tang": {"url": "http://192.168.1.2"}}}\' -y > /mnt/etc/nixos/clevis-secret.jwe')''}
+ 
