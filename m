@@ -1,15 +1,15 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosbox-x: init at v2023.10.06
-Date: Mon, 02 Oct 2023 17:17:49 +0000
-Message-ID: <258301.c1743436045@nixpkgs.nixlore.dev>
-In-Reply-To: <258301@nixpkgs.nixlore.dev>
-References: <258301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] azure-functions-core-tools: build from source + update to 4.0.5413
+Date: Mon, 02 Oct 2023 17:23:10 +0000
+Message-ID: <258202.c1743443118@nixpkgs.nixlore.dev>
+In-Reply-To: <258202@nixpkgs.nixlore.dev>
+References: <258202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258301#issuecomment-1743436045
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258202#issuecomment-1743443118
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me go through your points but would absolutely love some co-maintainership. Feel free to PR to the branch I have
+Add `executables = [ "func" ]` to `buildDotnetModule`, cause currently _a lot_ of executables get created in `bin`
