@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/locate: rip out dbfile overrides
-Date: Mon, 02 Oct 2023 12:58:09 +0000
-Message-ID: <258575.merged.1696251489@nixpkgs.nixlore.dev>
-In-Reply-To: <258575@nixpkgs.nixlore.dev>
-References: <258575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] linux_testing: 6.6-rc2 -> 6.6-rc3
+Date: Mon, 02 Oct 2023 13:04:12 +0000
+Message-ID: <258572.merged.1696251852@nixpkgs.nixlore.dev>
+In-Reply-To: <258572@nixpkgs.nixlore.dev>
+References: <258572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258575
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258572
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 469a38c061a234ae5c42f60e550665b2a5450bec.
+Merged into release-23.05 as 87feaf6bf57cd25ba78d000ca0a646a921174cc7.
