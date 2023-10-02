@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "shadyalfred" <shadyalfred@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gonic: allow gonic to perform non-local DNS resolution
-Date: Mon, 02 Oct 2023 13:40:19 +0000
-Message-ID: <258486.c1743038467@nixpkgs.nixlore.dev>
-In-Reply-To: <258486@nixpkgs.nixlore.dev>
-References: <258486@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bumblebee
+Date: Mon, 02 Oct 2023 13:57:25 +0000
+Message-ID: <258495.c1743067881@nixpkgs.nixlore.dev>
+In-Reply-To: <258495@nixpkgs.nixlore.dev>
+References: <258495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258486#issuecomment-1743038467
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258495#issuecomment-1743067881
+X-GitHub-Login: shadyalfred
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On systems using `systemd-resolved`,  `/etc/resolv.conf` can be a symlink to `/run/systemd/resolve/stub-resolv.conf`, does this still work in that case?
+Solved
+https://github.com/NixOS/nixpkgs/issues/30185#issuecomment-505789872
++  `services.xserver.videoDrivers = ["intel"];`
