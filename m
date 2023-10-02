@@ -1,44 +1,68 @@
-From: "MisterPeModder" <MisterPeModder@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shipwright: 7.0.2 -> 7.1.1
-Date: Mon, 02 Oct 2023 23:15:39 +0000
-Message-ID: <258470.c1743902989@nixpkgs.nixlore.dev>
-In-Reply-To: <258470@nixpkgs.nixlore.dev>
-References: <258470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mermaid-cli: use fetchYarnDeps
+Date: Mon, 02 Oct 2023 23:37:50 +0000
+Message-ID: <258517.c1743921915@nixpkgs.nixlore.dev>
+In-Reply-To: <258517@nixpkgs.nixlore.dev>
+References: <258517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258470#issuecomment-1743902989
-X-GitHub-Login: MisterPeModder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258517#issuecomment-1743921915
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> when running `nixpkgs-rewview pr 258470`
-> 
-> ```
-> error: builder for '/nix/store/bcqhn5kgngj6mm0ryrq936h515p2hdxd-oot-debug.z64.drv' failed with exit code 1;
->        last 10 log lines:
->        > The supported variants are:
->        >  - debug: Ocarina of Time Debug PAL GC (not Master Quest)
->        >  - pal-gc: Ocarina of Time PAL GameCube (may lead to crashes and instability)
->        >
->        > This is optional if you have imported an Ocarina of Time Master Quest ROM.
->        > If so, please set oot.enable to false and ootMq.enable to true.
->        > If both are enabled, Ship of Harkinian will be built with both ROMs.
->        >
->        > ***
->        >
->        For full logs, run 'nix log /nix/store/bcqhn5kgngj6mm0ryrq936h515p2hdxd-oot-debug.z64.drv'.
-> error: 1 dependencies of derivation '/nix/store/09ra8lmbqhza0px9sfjvbbb90yqj5j1r-shipwright-7.1.1.drv' failed to build
-> error: 1 dependencies of derivation '/nix/store/5s5ksxaighscndnmchnd2p34zc1x0df9-review-shell.drv' failed to build
-> 
-> Link to currently reviewing PR:
-> https://github.com/NixOS/nixpkgs/pull/258470
-> 
-> 1 package failed to build:
-> shipwright
-> ```
-> 
-> This does seem to be on purpose thou
+Result of `nixpkgs-review pr 258517` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The way this package is currently setup requires manual setup unfortunately.
-Running `nix-store --add-fixed sha1 oot-debug.z64` did the trick for me, the file had to be called exactly `oot-debug.z64` tough. (sha1 cee6bc3c2a634b41728f2af8da54d9bf8cc14099).
+  2 packages marked as broken and skipped:
+
+- code-server
+- mx-puppet-discord
+
+  45 packages built:
+
+- balena-cli
+- coder
+- commitlint
+- create-cycle-app
+- emacsPackages.lsp-bridge
+- fast-cli
+- graphite-cli
+- jellyseerr
+- joplin
+- lemmy-ui
+- lessc
+- lighthouse
+- lv_img_conv
+- mastodon-bot
+- mermaid-cli
+- n8n
+- nodehun
+- pgrok
+- pgrok.server
+- pm2
+- postcss-cli
+- pot
+- pscid
+- pyright
+- snyk
+- styx
+- styx.lib
+- styx.themes
+- theLoungePlugins.plugins.closepms
+- theLoungePlugins.plugins.giphy
+- theLoungePlugins.themes.flat-blue
+- theLoungePlugins.themes.flat-dark
+- uppy-companion
+- vimPlugins.coc-docker
+- vimPlugins.coc-emmet
+- vimPlugins.coc-go
+- vimPlugins.coc-markdownlint
+- vimPlugins.coc-metals
+- vimPlugins.coc-pyright
+- vimPlugins.coc-r-lsp
+- vimPlugins.coc-snippets
+- vimPlugins.coc-stylelint
+- vscode-extensions.ms-python.vscode-pylance
+- vscode-extensions.rust-lang.rust-analyzer
+- wrangler
