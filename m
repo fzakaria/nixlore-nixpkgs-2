@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux_testing: 6.6-rc3 -> 6.6-rc4 (plus some rt updates)
-Date: Mon, 02 Oct 2023 13:05:07 +0000
-Message-ID: <258543.c1742979123@nixpkgs.nixlore.dev>
-In-Reply-To: <258543@nixpkgs.nixlore.dev>
-References: <258543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlx42: init at 2.3.2
+Date: Mon, 02 Oct 2023 13:15:28 +0000
+Message-ID: <258259.merged.1696252528@nixpkgs.nixlore.dev>
+In-Reply-To: <258259@nixpkgs.nixlore.dev>
+References: <258259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258543#issuecomment-1742979123
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258259
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #258579
+Merged into master as a2e77ed24f47bebda2146b9df7e9c57ec03f8b72.
