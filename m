@@ -1,29 +1,19 @@
-From: "pho" <pho@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_veilid_0.2.1_=E2=86=92_0.2.3?=
-Date: Mon, 02 Oct 2023 14:04:47 +0000
-Message-ID: <258587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.0.5 -> 2.1.0
+Date: Mon, 02 Oct 2023 14:05:19 +0000
+Message-ID: <258585.c1743081507@nixpkgs.nixlore.dev>
+In-Reply-To: <258585@nixpkgs.nixlore.dev>
+References: <258585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258587
-X-GitHub-Login: pho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258585#issuecomment-1743081507
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: veilid
-- Latest released version: 0.2.3
+Result of `nixpkgs-review pr 258585` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- Current version on the unstable channel: 0.2.1
-- Current version on the stable/release channel: -
+  1 package built:
 
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@bbigras
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/258587
+- fastfetch
