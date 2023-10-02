@@ -1,40 +1,44 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wine64Packages.unstable: 8.14 -> 8.17
-Date: Mon, 02 Oct 2023 01:35:19 +0000
-Message-ID: <258505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wine64Packages.unstable: 8.14 -> 8.17
+Date: Mon, 02 Oct 2023 01:35:20 +0000
+Message-ID: <258505.patch.5044948673f0@nixpkgs.nixlore.dev>
+In-Reply-To: <258505@nixpkgs.nixlore.dev>
+References: <258505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258505/commits/5044948673f029bbad99a39383ef7269c92bb0da
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://www.winehq.org/announce/8.17
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258505
-base-commit: fe0b3b663e98c85db7f08ab3a4ac318c523c0684
+ pkgs/applications/emulators/wine/sources.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
+index aca987417558..ff3c8271a53b 100644
+--- a/pkgs/applications/emulators/wine/sources.nix
++++ b/pkgs/applications/emulators/wine/sources.nix
+@@ -69,9 +69,9 @@ in rec {
+ 
+   unstable = fetchurl rec {
+     # NOTE: Don't forget to change the hash for staging as well.
+-    version = "8.14";
++    version = "8.17";
+     url = "https://dl.winehq.org/wine/source/8.x/wine-${version}.tar.xz";
+-    hash = "sha256-4YNu9msYJfqdoEKDDASVsqw5SBVENkNGaXnuif3X+vQ=";
++    hash = "sha256-8BeFvTFix05l3rE6oK3XEeN8SERUcZvt0OjCsaNGm34=";
+     inherit (stable) patches;
+ 
+     ## see http://wiki.winehq.org/Gecko
+@@ -117,7 +117,7 @@ in rec {
+   staging = fetchFromGitHub rec {
+     # https://github.com/wine-staging/wine-staging/releases
+     inherit (unstable) version;
+-    hash = "sha256-ct/RGXt9B6F3PHbirX8K03AZ0Kunitd2HmI0N5k6VHI=";
++    hash = "sha256-8uxXyt3zu+LuFJbTQD+bv+Zmnzb18Dhlo3ign1lFT2s=";
+     owner = "wine-staging";
+     repo = "wine-staging";
+     rev = "v${version}";
