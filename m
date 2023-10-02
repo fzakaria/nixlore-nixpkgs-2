@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BlankParticle" <blankparticle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] keepassxc: 2.7.4 -> 2.7.5
-Date: Mon, 02 Oct 2023 20:41:10 +0000
-Message-ID: <258653.patch.721838201c1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] maintainers: add blankparticle to maintainer-list
+Date: Mon, 02 Oct 2023 20:41:11 +0000
+Message-ID: <258653.patch.dd1e68c3b54c@nixpkgs.nixlore.dev>
 In-Reply-To: <258653@nixpkgs.nixlore.dev>
 References: <258653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258653/commits/721838201c1fb713fba11b894cf68a17e926a09d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258653/commits/dd1e68c3b54cd867167c7e8c919607072aab0b3e
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cc23d764f113d98073e81f357b459c354e93a56b)
+(cherry picked from commit 2058c02bad2e5840a2d06d289e98402088d6e411)
 ---
- pkgs/applications/misc/keepassxc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/applications/misc/keepassxc/default.nix b/pkgs/applications/misc/keepassxc/default.nix
-index 3c74b6e91751..5b5ed2326d88 100644
---- a/pkgs/applications/misc/keepassxc/default.nix
-+++ b/pkgs/applications/misc/keepassxc/default.nix
-@@ -40,13 +40,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "keepassxc";
--  version = "2.7.4";
-+  version = "2.7.5";
- 
-   src = fetchFromGitHub {
-     owner = "keepassxreboot";
-     repo = "keepassxc";
-     rev = version;
--    sha256 = "sha256-amedKK9nplLVJTldeabN3/c+g/QesrdH+qx+rba2/4s=";
-+    sha256 = "sha256-OBEjczUIkY3pQXJfsuNj9Bm2TIbVWEHqMSolQnSfvLE=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 385160949d28..f03802649d27 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2120,6 +2120,15 @@
+     github = "blaggacao";
+     githubId = 7548295;
    };
- 
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang (toString [
++  blankparticle = {
++    name = "BlankParticle";
++    email = "blankparticle@gmail.com";
++    github = "BlankParticle";
++    githubId = 130567419;
++    keys = [{
++      fingerprint = "1757 64C3 7065 AA8D 614D  41C9 0ACE 126D 7B35 9261";
++    }];
++  };
+   blanky0230 = {
+     email = "blanky0230@gmail.com";
+     github = "blanky0230";
