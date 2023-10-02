@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.66.0 -> 2.69.0
-Date: Mon, 02 Oct 2023 14:05:11 +0000
-Message-ID: <258343.closed.1696255511@nixpkgs.nixlore.dev>
-In-Reply-To: <258343@nixpkgs.nixlore.dev>
-References: <258343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildNpmPackage: support makeWrapperArgs
+Date: Mon, 02 Oct 2023 14:11:05 +0000
+Message-ID: <258384.c1743092028@nixpkgs.nixlore.dev>
+In-Reply-To: <258384@nixpkgs.nixlore.dev>
+References: <258384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258343
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258384#issuecomment-1743092028
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for the suggestion @lilyinstarlight . I improved the docs in general, including `man` and `bin` key mentioned now.
