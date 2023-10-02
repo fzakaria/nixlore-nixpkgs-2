@@ -1,41 +1,39 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] release.nix: generate bootstrap tools for musl
-Date: Mon, 02 Oct 2023 10:56:12 +0000
-Message-ID: <258564.patch.ac279b4e1b71@nixpkgs.nixlore.dev>
-In-Reply-To: <258564@nixpkgs.nixlore.dev>
-References: <258564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eza: 0.13.1 -> 0.14.0
+Date: Mon, 02 Oct 2023 11:22:39 +0000
+Message-ID: <258565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258564/commits/ac279b4e1b714f7363e55b3b51a89b38296b8b0b
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258565
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will allow us to regenerate our woefully out-of-date
-aarch64-unknown-linux-gnu musl bootstrap tools, which can't compile
-lots of modern code.
+## Description of changes
+Changelog: https://github.com/eza-community/eza/releases/tag/v0.14.0
 
-We could technically also do i686-unknown-linux-musl bootstrap tools,
-but I don't know if there's demand for that, so it's best to wait and
-see if somebody asks for it before we commit Hydra to it.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/release.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index cfd89a893862..6f9db1f5769b 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -16,9 +16,11 @@
- , bootstrapConfigs ? [
-     "aarch64-apple-darwin"
-     "aarch64-unknown-linux-gnu"
-+    "aarch64-unknown-linux-musl"
-     "i686-unknown-linux-gnu"
-     "x86_64-apple-darwin"
-     "x86_64-unknown-linux-gnu"
-+    "x86_64-unknown-linux-musl"
-   ]
-   # Strip most of attributes when evaluating to spare memory usage
- , scrubJobs ? true
+GitHub: https://github.com/NixOS/nixpkgs/pull/258565
+base-commit: 3b55340933e392ee18e89361c80edb6adc43cc30
