@@ -1,30 +1,30 @@
 From: "Jade Lovelace" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/41] nixos/paperless: fix network-online.target dependencies
-Date: Mon, 02 Oct 2023 21:57:13 +0000
-Message-ID: <258680.patch.80edf319fedd@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/41] nixos/tests: fix opensmtpd under network-online dep fix
+Date: Mon, 02 Oct 2023 21:57:14 +0000
+Message-ID: <258680.patch.c940ae656d84@nixpkgs.nixlore.dev>
 In-Reply-To: <258680@nixpkgs.nixlore.dev>
 References: <258680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680/commits/80edf319fedd0a067e8145312140a76caf95731a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258680/commits/c940ae656d842717c0aaecb90fee3b339e54dea0
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/paperless.nix | 1 +
+ nixos/tests/opensmtpd.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-index 3c6832958f59..ca34a327dbdf 100644
---- a/nixos/modules/services/misc/paperless.nix
-+++ b/nixos/modules/services/misc/paperless.nix
-@@ -297,6 +297,7 @@ in
-       wantedBy = [ "paperless-scheduler.service" ];
-       before = [ "paperless-scheduler.service" ];
-       after = [ "network-online.target" ];
-+      wants = [ "network-online.target" ];
-       serviceConfig = defaultServiceConfig // {
-         User = cfg.user;
-         Type = "oneshot";
+diff --git a/nixos/tests/opensmtpd.nix b/nixos/tests/opensmtpd.nix
+index 17c1a569ba0d..d32f82ed33b8 100644
+--- a/nixos/tests/opensmtpd.nix
++++ b/nixos/tests/opensmtpd.nix
+@@ -104,6 +104,7 @@ import ./make-test-python.nix {
+   testScript = ''
+     start_all()
+ 
++    client.systemctl("start network-online.target")
+     client.wait_for_unit("network-online.target")
+     smtp1.wait_for_unit("opensmtpd")
+     smtp2.wait_for_unit("opensmtpd")
