@@ -1,24 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pywerview: 0.5.1 -> 0.5.2
-Date: Mon, 02 Oct 2023 19:42:54 +0000
-Message-ID: <258642.c1743648503@nixpkgs.nixlore.dev>
-In-Reply-To: <258642@nixpkgs.nixlore.dev>
-References: <258642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-mit: 5.12.153 -> 5.12.154
+Date: Mon, 02 Oct 2023 19:43:00 +0000
+Message-ID: <258593.merged.1696275780@nixpkgs.nixlore.dev>
+In-Reply-To: <258593@nixpkgs.nixlore.dev>
+References: <258593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258642#issuecomment-1743648503
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258593
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 258642` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- crackmapexec
-- crackmapexec.dist
-- python310Packages.pywerview
-- python310Packages.pywerview.dist
-- python311Packages.pywerview
-- python311Packages.pywerview.dist
+Merged into master as 5727adceac731cdd97f3b31583943f75334e0ce0.
