@@ -1,17 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "zk395" <zk395@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: dashy
-Date: Sun, 01 Oct 2023 10:40:43 +0000
-Message-ID: <246137.c1742038499@nixpkgs.nixlore.dev>
-In-Reply-To: <246137@nixpkgs.nixlore.dev>
-References: <246137@nixpkgs.nixlore.dev>
+Subject: Re: imhex: File opening does not work
+Date: Mon, 02 Oct 2023 22:12:57 +0000
+Message-ID: <246512.c1743843359@nixpkgs.nixlore.dev>
+In-Reply-To: <246512@nixpkgs.nixlore.dev>
+References: <246512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246137#issuecomment-1742038499
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246512#issuecomment-1743843359
+X-GitHub-Login: zk395
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also have one https://git.yori.cc/yorick/dotfiles/src/branch/master/pkgs/dashy.nix
-
-It's a bit annoying because it likes to run `yarn build` at runtime when you change the config, even though I'm not sure it needs to. It also depends on nodejs 16, which is EOL
+If you're on a wlroots-based window manager, you are probably going to have to additionally install the GTK portal backend. The wlroots one does not seem to have support for the file chooser. Additional discussion: https://github.com/WerWolv/ImHex/issues/723
