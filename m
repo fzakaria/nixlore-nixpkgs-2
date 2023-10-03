@@ -1,18 +1,27 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] davinci-resolve: 18.5.1 -> 18.6.2; add studio variant; various improvements
-Date: Mon, 02 Oct 2023 15:32:49 +0000
-Message-ID: <255577.c1743242702@nixpkgs.nixlore.dev>
-In-Reply-To: <255577@nixpkgs.nixlore.dev>
-References: <255577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytensor: 2.11.3 -> 2.17.1
+Date: Tue, 03 Oct 2023 00:47:04 +0000
+Message-ID: <255882.rc1343292916@nixpkgs.nixlore.dev>
+In-Reply-To: <255882.patch.87e84b2c7fc0@nixpkgs.nixlore.dev>
+References: <255882@nixpkgs.nixlore.dev> <255882.patch.87e84b2c7fc0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255577#issuecomment-1743242702
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255882#discussion_r1343292916
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PAI5REECHO The “Cannot mix incompatible Qt library (5.15.10) with this library (5.15.2)” is surprising since I don’t get that at all. Can you try:
+> diff --git a/pkgs/development/python-modules/pytensor/default.nix b/pkgs/development/python-modules/pytensor/default.nix
+> @@ -16,21 +16,22 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "pymc-devs";
+> -    repo = pname;
+> +    repo = "pytensor";
+>      rev = "refs/tags/rel-${version}";
+> -    hash = "sha256-4GDur8S19i8pZkywKHZUelmd2e0jZmC5HzF7o2esDl4=";
+> +    hash = "";
 
-- Removing (or moving out of the way) the whole `~/.local/share/DaVinciResolve` dir? Perhaps it has some bad state Resolve has internally.
-- If you’re running NixOS 23.05, try cherry-picking all the commits (or otherwise applying) onto 23.05 (or really whatever your current nixpkgs commit is) and building atop that instead? Perhaps there is an issue with the semi-impure GPU drivers in `/run/opengl-driver`.
+Evaluation is broken because the source hash is missing.
