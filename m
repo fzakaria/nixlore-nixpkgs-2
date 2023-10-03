@@ -1,38 +1,19 @@
-From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] albert: 0.22.9 -> 0.22.14
-Date: Tue, 03 Oct 2023 22:13:19 +0000
-Message-ID: <258869.patch.1f8679c6e922@nixpkgs.nixlore.dev>
-In-Reply-To: <258869@nixpkgs.nixlore.dev>
-References: <258869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] glibc: cherry-pick fix for CVE-2023-4911 "Looney Tunables"
+Date: Tue, 03 Oct 2023 22:22:58 +0000
+Message-ID: <258857.r1656221403@nixpkgs.nixlore.dev>
+In-Reply-To: <258857@nixpkgs.nixlore.dev>
+References: <258857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258869/commits/1f8679c6e922ba14bdeca992ab49c73689f52abd
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258857#pullrequestreview-1656221403
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/albert/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/applications/misc/albert/default.nix b/pkgs/applications/misc/albert/default.nix
-index 186e33a959ea..950228ad29a5 100644
---- a/pkgs/applications/misc/albert/default.nix
-+++ b/pkgs/applications/misc/albert/default.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "albert";
--  version = "0.22.9";
-+  version = "0.22.14";
- 
-   src = fetchFromGitHub {
-     owner = "albertlauncher";
-     repo = "albert";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-MhZHklb//VH2GkAzK46P7EwCIa50l5y+2VssrgpTlWA=";
-+    sha256 = "sha256-cAxdCjaCqEkwjL+OXW7ONkS7OpKfey3bUYmGzJyV+g8=";
-     fetchSubmodules = true;
-   };
- 
+Please update the patch tarball. The patch is already on the 2.38 & 2.37 release branch, so we can just update the patchlevel.
+
+Also, this has the side-effect that we'd also fix https://nvd.nist.gov/vuln/detail/CVE-2023-5156 (which I just learned about while checking the diff from 2.38 on staging and now).
