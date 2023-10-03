@@ -1,62 +1,49 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ruby: fix build with content-addressed derivations
-Date: Tue, 03 Oct 2023 03:03:50 +0000
-Message-ID: <258705.patch.f391429b917a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] neovim: fix build with content-addressed derivations
+Date: Tue, 03 Oct 2023 03:03:51 +0000
+Message-ID: <258705.patch.9305ed35ec7f@nixpkgs.nixlore.dev>
 In-Reply-To: <258705@nixpkgs.nixlore.dev>
 References: <258705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258705/commits/f391429b917a2f9ffb4136808c73fe3e11e46acd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258705/commits/9305ed35ec7f38c6fed16e9d6d0dcd788f007b4d
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/ruby/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/editors/neovim/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index d650a03331eb..884369451f47 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -82,7 +82,7 @@ let
+diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+index 9bf6fb51bdff..d3aff4d18479 100644
+--- a/pkgs/applications/editors/neovim/default.nix
++++ b/pkgs/applications/editors/neovim/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, gettext, msgpack-c, libtermkey, libiconv
++{ lib, stdenv, fetchFromGitHub, removeReferencesTo, cmake, gettext, msgpack-c, libtermkey, libiconv
+ , libuv, lua, ncurses, pkg-config
+ , unibilium, gperf
+ , libvterm-neovim
+@@ -98,6 +98,7 @@ in
+       cmake
+       gettext
+       pkg-config
++      removeReferencesTo
+     ];
  
-         strictDeps = true;
+     # extra programs test via `make functionaltest`
+@@ -116,8 +117,11 @@ in
+       sed -i src/nvim/po/CMakeLists.txt \
+         -e "s|\$<TARGET_FILE:nvim|\${stdenv.hostPlatform.emulator buildPackages} &|g"
+     '';
++    postInstall = ''
++      find "$out" -type f -exec remove-references-to -t ${stdenv.cc} '{}' +
++    '';
+     # check that the above patching actually works
+-    disallowedReferences = [ stdenv.cc ] ++ lib.optional (lua != codegenLua) codegenLua;
++    disallowedRequisites = [ stdenv.cc ] ++ lib.optional (lua != codegenLua) codegenLua;
  
--        nativeBuildInputs = [ autoreconfHook bison ]
-+        nativeBuildInputs = [ autoreconfHook bison removeReferencesTo ]
-           ++ (op docSupport groff)
-           ++ (ops (dtraceSupport && stdenv.isLinux) [ systemtap libsystemtap ])
-           ++ ops yjitSupport [ rustPlatform.cargoSetupHook cargo rustc ]
-@@ -225,10 +225,10 @@ let
-           ${
-             lib.optionalString (!jitSupport) ''
-               # Get rid of the CC runtime dependency
--              ${removeReferencesTo}/bin/remove-references-to \
-+              remove-references-to \
-                 -t ${stdenv.cc} \
-                 $out/lib/libruby*
--              ${removeReferencesTo}/bin/remove-references-to \
-+              remove-references-to \
-                 -t ${stdenv.cc} \
-                 $rbConfig
-               sed -i '/CC_VERSION_MESSAGE/d' $rbConfig
-@@ -270,7 +270,7 @@ let
-           cp ${./rbconfig.rb} $devdoc/lib/ruby/site_ruby/rbconfig.rb
-         '' + opString useBaseRuby ''
-           # Prevent the baseruby from being included in the closure.
--          ${removeReferencesTo}/bin/remove-references-to \
-+          remove-references-to \
-             -t ${baseRuby} \
-             $rbConfig $out/lib/libruby*
-         '';
-@@ -290,7 +290,7 @@ let
-         '';
-         doInstallCheck = true;
- 
--        disallowedRequisites = op (!jitSupport) stdenv.cc.cc
-+        disallowedRequisites = op (!jitSupport) stdenv.cc
-           ++ op useBaseRuby baseRuby;
- 
-         meta = with lib; {
+     cmakeFlags = [
+       # Don't use downloaded dependencies. At the end of the configurePhase one
