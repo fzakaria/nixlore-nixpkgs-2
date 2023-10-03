@@ -1,46 +1,44 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "pokon548" <pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.greenlet: 2.0.2 -> 3.0.0
-Date: Tue, 03 Oct 2023 08:13:36 +0000
-Message-ID: <258759.patch.640b268164ff@nixpkgs.nixlore.dev>
-In-Reply-To: <258759@nixpkgs.nixlore.dev>
-References: <258759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zhixi: init at 2.1.3.1
+Date: Tue, 03 Oct 2023 08:24:35 +0000
+Message-ID: <258760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258759/commits/640b268164ff95c76067037d9aa8c5fe44261717
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258760
+X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/development/python-modules/greenlet/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/greenlet/default.nix b/pkgs/development/python-modules/greenlet/default.nix
-index 3c5049a8a619..bfbf5db0ad9d 100644
---- a/pkgs/development/python-modules/greenlet/default.nix
-+++ b/pkgs/development/python-modules/greenlet/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, isPyPy
- , objgraph
- , psutil
- , pytestCheckHook
-@@ -10,12 +9,12 @@
- 
- buildPythonPackage rec {
-   pname = "greenlet";
--  version = "2.0.2";
-+  version = "3.0.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-58jcE699sJe+1koFHS3Unp8K9JXCaZXACp7oQmkNNMA=";
-+    hash = "sha256-GYNOP5H0hUQq3B7kQBcexdmkhAofe9Xtl4M1RHGc4Qs=";
-   };
- 
-   nativeCheckInputs = [
+zhixi is a full-platform mind mapping and diagramming software that is lightweight and easy to use. Specified for lightweight and collaboration.
+
+~~Please ignore update notice from the app, as it will wrongly download Windows prebuilt binary.~~ Reported to officials and will be fixed soon.
+
+Website: https://www.zhixi.com/
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258760
+base-commit: 9c7e292aa3c53a845fbab948fdd377c9aef4759f
