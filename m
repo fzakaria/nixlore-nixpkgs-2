@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/locate: #258575 followup
-Date: Tue, 03 Oct 2023 05:58:21 +0000
-Message-ID: <258434.merged.1696312701@nixpkgs.nixlore.dev>
-In-Reply-To: <258434@nixpkgs.nixlore.dev>
-References: <258434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zf: 0.8.0 -> 0.9.0
+Date: Tue, 03 Oct 2023 05:58:24 +0000
+Message-ID: <258218.c1744260334@nixpkgs.nixlore.dev>
+In-Reply-To: <258218@nixpkgs.nixlore.dev>
+References: <258218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258434
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258218#issuecomment-1744260334
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d2e9d8ddf72543c3caf02fad45cc80570916704.
+Result of `nixpkgs-review pr 258218` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zf
