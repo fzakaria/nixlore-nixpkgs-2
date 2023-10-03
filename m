@@ -1,44 +1,22 @@
-From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.types-aiobotocore-macie: init at 2.6.0
-Date: Tue, 03 Oct 2023 12:32:34 +0000
-Message-ID: <258788.patch.0891a6335435@nixpkgs.nixlore.dev>
-In-Reply-To: <258788@nixpkgs.nixlore.dev>
-References: <258788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckstation: unstable-2023-04-14 -> unstable-2023-09-30
+Date: Tue, 03 Oct 2023 12:35:23 +0000
+Message-ID: <258661.rc1344028255@nixpkgs.nixlore.dev>
+In-Reply-To: <258661.rc1343855745@nixpkgs.nixlore.dev>
+References: <258661@nixpkgs.nixlore.dev> <258661.rc1343855745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258788/commits/0891a63354353b08b7553439655bef3270221ed4
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258661#discussion_r1344028255
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/types-aiobotocore-packages/default.nix       | 2 ++
- pkgs/top-level/python-packages.nix                              | 2 ++
- 2 files changed, 4 insertions(+)
+> diff --git a/pkgs/applications/emulators/duckstation/default.nix b/pkgs/applications/emulators/duckstation/default.nix
+> @@ -61,9 +78,9 @@ stdenv.mkDerivation {
+>    ++ cubeb.passthru.backendLibs;
+>  
+>    cmakeFlags = [
+> -    "-DUSE_DRMKMS=ON"
 
-diff --git a/pkgs/development/python-modules/types-aiobotocore-packages/default.nix b/pkgs/development/python-modules/types-aiobotocore-packages/default.nix
-index f70d3f6f0387..da3a837f0a97 100644
---- a/pkgs/development/python-modules/types-aiobotocore-packages/default.nix
-+++ b/pkgs/development/python-modules/types-aiobotocore-packages/default.nix
-@@ -448,5 +448,7 @@ rec {
- 
-   types-aiobotocore-machinelearning = buildTypesAiobotocorePackage "machinelearning" "2.6.0" "sha256-VZajCqSzofQLUBrXbMzdaPmbIDNp5YuUUk1wberVcFs=";
- 
-+  types-aiobotocore-macie = buildTypesAiobotocorePackage "macie" "2.6.0" "sha256-gbl7jEgjk4twoxGM+WRg4MZ/nkGg7btiPOsPptR7yfw=";
-+
-   types-aiobotocore-xray = buildTypesAiobotocorePackage "xray" "2.6.0" "sha256-DPirH1s636ZW6VKyD4wMiJEfM+u9NknH0ODLQagaLrs=";
- }
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f4b8e6e20d3a..cc1468ba8d2d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14549,6 +14549,8 @@ self: super: with self; {
- 
-     types-aiobotocore-machinelearning
- 
-+    types-aiobotocore-macie
-+
-     types-aiobotocore-xray
- 
-   ;
+How precisely? libGL is not an explicit input.
