@@ -1,15 +1,15 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "witchof0x20" <witchof0x20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrapGAppsHook should allow specifying search directories
-Date: Mon, 02 Oct 2023 08:36:43 +0000
-Message-ID: <247926.c1742613524@nixpkgs.nixlore.dev>
-In-Reply-To: <247926@nixpkgs.nixlore.dev>
-References: <247926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xivlauncher: added optional gamemode support
+Date: Tue, 03 Oct 2023 06:49:58 +0000
+Message-ID: <247984.c1744312275@nixpkgs.nixlore.dev>
+In-Reply-To: <247984@nixpkgs.nixlore.dev>
+References: <247984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247926#issuecomment-1742613524
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247984#issuecomment-1744312275
+X-GitHub-Login: witchof0x20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm curious. Why did you not want to use`wrapGApps`?
+Closing this due to some upstream stuff
