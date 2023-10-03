@@ -1,38 +1,85 @@
 From: "Majiir Paktu" <majiir@nabaal.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/test-instrumentation: fix unsetting of defaultGateway
-Date: Tue, 03 Oct 2023 01:13:49 +0000
-Message-ID: <258695.patch.088da23f9ea4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/network-interfaces-systemd: support defaultGateway.interface
+Date: Tue, 03 Oct 2023 01:13:50 +0000
+Message-ID: <258695.patch.c11b788d1a6a@nixpkgs.nixlore.dev>
 In-Reply-To: <258695@nixpkgs.nixlore.dev>
 References: <258695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258695/commits/088da23f9ea4ed95da0f7842689774c0ab1837a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258695/commits/c11b788d1a6a2bed6187602a4cf2f3d1542098e7
 X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The empty string is coerced to an attrset:
+When interface and address are both specified, we can set Gateway= on
+the named interface. The existing logic assumes interface is not set
+(since it's guarded by assertion) so we now disable it when interface
+has a value.
 
-    { address = ""; interface = null; metric = null; }
-
-The new defaultGateway logic (correctly) complains that interface must
-be defined when using networkd. We instead clear defaultGateway by
-setting it to its actual default value, which is null.
+As a bonus, we now support the defaultGateway.metric option when
+interface is set.
 ---
- nixos/modules/testing/test-instrumentation.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../tasks/network-interfaces-systemd.nix      | 27 +++++++++++++------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/testing/test-instrumentation.nix b/nixos/modules/testing/test-instrumentation.nix
-index 6dc4091bad17..c91e54f5a4d7 100644
---- a/nixos/modules/testing/test-instrumentation.nix
-+++ b/nixos/modules/testing/test-instrumentation.nix
-@@ -128,7 +128,7 @@ in
-     boot.consoleLogLevel = 7;
+diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
+index 53097e21c642..8d1969dad065 100644
+--- a/nixos/modules/tasks/network-interfaces-systemd.nix
++++ b/nixos/modules/tasks/network-interfaces-systemd.nix
+@@ -28,9 +28,24 @@ let
+     # TODO: warn the user that any address configured on those interfaces will be useless
+     ++ concatMap (i: attrNames (filterAttrs (_: config: config.type != "internal") i.interfaces)) (attrValues cfg.vswitches);
  
-     # Prevent tests from accessing the Internet.
--    networking.defaultGateway = mkOverride 150 "";
-+    networking.defaultGateway = mkOverride 150 null;
-     networking.nameservers = mkOverride 150 [ ];
- 
-     system.requiredKernelConfig = with config.lib.kernelConfig; [
++  defaultGateways = mkMerge (forEach [ cfg.defaultGateway cfg.defaultGateway6 ] (gateway:
++    optionalAttrs (gateway != null && gateway.interface != null) {
++      networks."40-${gateway.interface}" = {
++        matchConfig.Name = gateway.interface;
++        routes = [{
++          routeConfig = {
++            Gateway = gateway.address;
++          } // optionalAttrs (gateway.metric != null) {
++            Metric = gateway.metric;
++          };
++        }];
++      };
++    }
++  ));
++
+   genericNetwork = override:
+-    let gateway = optional (cfg.defaultGateway != null && (cfg.defaultGateway.address or "") != "") cfg.defaultGateway.address
+-      ++ optional (cfg.defaultGateway6 != null && (cfg.defaultGateway6.address or "") != "") cfg.defaultGateway6.address;
++    let gateway = optional (cfg.defaultGateway != null && (cfg.defaultGateway.address or "") != "" && cfg.defaultGateway.interface == null) cfg.defaultGateway.address
++      ++ optional (cfg.defaultGateway6 != null && (cfg.defaultGateway6.address or "") != "" && cfg.defaultGateway6.interface == null) cfg.defaultGateway6.address;
+         makeGateway = gateway: {
+           routeConfig = {
+             Gateway = gateway;
+@@ -198,6 +213,7 @@ in
+     # initrd.systemd.network.enable. By setting the latter and not the
+     # former, the user retains full control over the configuration.
+     boot.initrd.systemd.network = mkMerge [
++      defaultGateways
+       (genericDhcpNetworks true)
+       interfaceNetworks
+       bridgeNetworks
+@@ -213,12 +229,6 @@ in
+     assertions = [ {
+       assertion = cfg.defaultGatewayWindowSize == null;
+       message = "networking.defaultGatewayWindowSize is not supported by networkd.";
+-    } {
+-      assertion = cfg.defaultGateway == null || cfg.defaultGateway.interface == null;
+-      message = "networking.defaultGateway.interface is not supported by networkd.";
+-    } {
+-      assertion = cfg.defaultGateway6 == null || cfg.defaultGateway6.interface == null;
+-      message = "networking.defaultGateway6.interface is not supported by networkd.";
+     } ] ++ flip mapAttrsToList cfg.bridges (n: { rstp, ... }: {
+       assertion = !rstp;
+       message = "networking.bridges.${n}.rstp is not supported by networkd.";
+@@ -233,6 +243,7 @@ in
+       mkMerge [ {
+         enable = true;
+       }
++      defaultGateways
+       (genericDhcpNetworks false)
+       interfaceNetworks
+       bridgeNetworks
