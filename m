@@ -1,39 +1,32 @@
 From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] luarocks-nix: unstable-2023-02-26 -> unstable-2023-09-08
-Date: Tue, 03 Oct 2023 15:51:39 +0000
-Message-ID: <258819.patch.d83aab96a0fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] update-luarocks-package: update script
+Date: Tue, 03 Oct 2023 15:51:40 +0000
+Message-ID: <258819.patch.12776aa73661@nixpkgs.nixlore.dev>
 In-Reply-To: <258819@nixpkgs.nixlore.dev>
 References: <258819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258819/commits/d83aab96a0fc9c8fcc8187966e2e939c25d8ec53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258819/commits/12776aa73661c9a7ad65ad2f6fbdd13d0463daab
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+else nixpkgs-review fails
 ---
- pkgs/development/tools/misc/luarocks/luarocks-nix.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ maintainers/scripts/update-luarocks-packages | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/luarocks/luarocks-nix.nix b/pkgs/development/tools/misc/luarocks/luarocks-nix.nix
-index 941a582cead0..20acab5a8584 100644
---- a/pkgs/development/tools/misc/luarocks/luarocks-nix.nix
-+++ b/pkgs/development/tools/misc/luarocks/luarocks-nix.nix
-@@ -2,13 +2,13 @@
- 
- luarocks.overrideAttrs (old: {
-   pname = "luarocks-nix";
--  version = "unstable-2023-02-26";
-+  version = "unstable-2023-10-19";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "luarocks-nix";
--    rev = "4cfea3d5d826db4cfbc809ef8bb5f0a9f3a18919";
--    sha256 = "sha256-7L8B+/C7Kzt25Ec+OsM2rliYB2/wyZQ3OT63V7AaOxo=";
-+    rev = "4240b25b95d7165cde66fc2acaf5a0f9ad40fd0c";
-+    sha256 = "sha256-dqFFYehBgK0RqH0/1GtZXq7XLGCcc3Kfadq8ICYNCWk=";
-   };
- 
-   patches = [ ];
+diff --git a/maintainers/scripts/update-luarocks-packages b/maintainers/scripts/update-luarocks-packages
+index 32c2b44260b3..8045c46782cc 100755
+--- a/maintainers/scripts/update-luarocks-packages
++++ b/maintainers/scripts/update-luarocks-packages
+@@ -103,7 +103,7 @@ class LuaEditor(pluginupdate.Editor):
+             header2 = textwrap.dedent(
+                 # header2 = inspect.cleandoc(
+                 """
+-                { self, stdenv, lib, fetchurl, fetchgit, callPackage, ... } @ args:
++				{ stdenv, lib, fetchurl, fetchgit, callPackage, ... }:
+                 final: prev:
+                 {
+             """
