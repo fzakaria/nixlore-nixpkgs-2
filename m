@@ -1,17 +1,17 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vencord: 1.5.3 -> 1.5.5
-Date: Tue, 03 Oct 2023 16:01:38 +0000
-Message-ID: <258809.r1655584935@nixpkgs.nixlore.dev>
-In-Reply-To: <258809@nixpkgs.nixlore.dev>
-References: <258809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/no-x-libs: fix build packages
+Date: Tue, 03 Oct 2023 16:03:30 +0000
+Message-ID: <258812.c1745279811@nixpkgs.nixlore.dev>
+In-Reply-To: <258812@nixpkgs.nixlore.dev>
+References: <258812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258809#pullrequestreview-1655584935
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258812#issuecomment-1745279811
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Pipewire rebuild needs to go into staging.
 
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+Ups.. Fixed.
