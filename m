@@ -1,40 +1,39 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grimblast: unstable-2023-09-06 -> unstable-2023-10-03
-Date: Tue, 03 Oct 2023 13:40:42 +0000
-Message-ID: <258798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grimblast: unstable-2023-09-06 -> unstable-2023-10-03
+Date: Tue, 03 Oct 2023 13:40:43 +0000
+Message-ID: <258798.patch.8c801a049909@nixpkgs.nixlore.dev>
+In-Reply-To: <258798@nixpkgs.nixlore.dev>
+References: <258798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258798/commits/8c801a04990931b3dd86b35054f47c9331c4d6ac
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds `--wait N` option.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258798
-base-commit: 122ce602c5da78642018c6a9e948aabe55060727
+ pkgs/by-name/gr/grimblast/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gr/grimblast/package.nix b/pkgs/by-name/gr/grimblast/package.nix
+index 3edcc40ce91c..c997f6205ef4 100644
+--- a/pkgs/by-name/gr/grimblast/package.nix
++++ b/pkgs/by-name/gr/grimblast/package.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "grimblast";
+-  version = "unstable-2023-09-06";
++  version = "unstable-2023-10-03";
+ 
+   src = fetchFromGitHub {
+     owner = "hyprwm";
+     repo = "contrib";
+-    rev = "5b67181fced4fb06d26afcf9614b35765c576168";
+-    hash = "sha256-W23nMGmDnyBgxO8O/9jcZtiSpa0taMNcRAD1das/ttw=";
++    rev = "2e3f8ac2a3f1334fd2e211b07ed76b4215bb0542";
++    hash = "sha256-rb954Rc+IyUiiXoIuQOJRp0//zH/WeMYZ3yJ5CccODA=";
+   };
+ 
+   strictDeps = true;
