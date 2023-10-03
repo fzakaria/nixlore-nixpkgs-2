@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] searxng: move to pkgs/by-name, unstable-2023-07-19 -> unstable-2023-10-01
-Date: Tue, 03 Oct 2023 13:20:29 +0000
-Message-ID: <258008.c1744966531@nixpkgs.nixlore.dev>
-In-Reply-To: <258008@nixpkgs.nixlore.dev>
-References: <258008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/check-by-name: Better error when base branch also fails
+Date: Tue, 03 Oct 2023 13:20:35 +0000
+Message-ID: <257735.r1655201051@nixpkgs.nixlore.dev>
+In-Reply-To: <257735@nixpkgs.nixlore.dev>
+References: <257735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258008#issuecomment-1744966531
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257735#pullrequestreview-1655201051
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-whatever, fine for me if you take care of it but if it doesn't work we just revert it.
+Approved.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
