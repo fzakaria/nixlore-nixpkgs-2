@@ -1,37 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] littlefs-fuse: 2.4.1 -> 2.7.2
-Date: Tue, 03 Oct 2023 04:12:28 +0000
-Message-ID: <258714.patch.e4d4cb8ad989@nixpkgs.nixlore.dev>
-In-Reply-To: <258714@nixpkgs.nixlore.dev>
-References: <258714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vegeta: 12.11.0 -> 12.11.1
+Date: Tue, 03 Oct 2023 04:12:33 +0000
+Message-ID: <258715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258714/commits/e4d4cb8ad989f3b9ae86c6508439873420fb63ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258715
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/littlefs-fuse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 
-diff --git a/pkgs/tools/filesystems/littlefs-fuse/default.nix b/pkgs/tools/filesystems/littlefs-fuse/default.nix
-index daec12b50411..637e24483d8e 100644
---- a/pkgs/tools/filesystems/littlefs-fuse/default.nix
-+++ b/pkgs/tools/filesystems/littlefs-fuse/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "littlefs-fuse";
--  version = "2.4.1";
-+  version = "2.7.2";
-   src = fetchFromGitHub {
-     owner = "littlefs-project";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-+EUZluBtgZiziTEIfXIhkRIBu/Pe78qmL18TQHkfHO4=";
-+    hash = "sha256-ybaZbAomrIaEdYfQtbZirkozRarEUxjsf6hgTMu5uIY=";
-   };
-   buildInputs = [ fuse ];
-   installPhase = ''
+## Description of changes
+Diff: https://github.com/tsenart/vegeta/compare/v12.11.0...v12.11.1
+Changelog: https://github.com/tsenart/vegeta/releases/tag/v12.11.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258715
+base-commit: 3d513d835995d52454670293c7169bbdbd0ef5d7
