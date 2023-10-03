@@ -1,32 +1,40 @@
-From: "fiksn" <fiksn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: cherry-pick fix for CVE-2023-4911 "Looney Tunables"
-Date: Tue, 03 Oct 2023 22:56:39 +0000
-Message-ID: <258856.c1745852710@nixpkgs.nixlore.dev>
-In-Reply-To: <258856@nixpkgs.nixlore.dev>
-References: <258856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electron_24: build from source
+Date: Tue, 03 Oct 2023 22:58:31 +0000
+Message-ID: <258871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258856#issuecomment-1745852710
-X-GitHub-Login: fiksn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258871
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Until this gets merged I am running an overlay like this on my machine:
-```
-self: super:
-let fetchpatch = (import super.path { }).fetchpatch; in
-{
-  glibc = super.glibc.overrideAttrs (old: rec {
-    patches = old.patches ++ [
-      (fetchpatch {
-        name = "CVE-2023-4911.patch";
-        url = "https://sourceware.org/git/?p=glibc.git;a=commitdiff_plain;h=1056e5b4c3f2d90ed2b4a55f96add28da2f4c8fa;hp=0d5f9ea97f1b39f2a855756078771673a68497e1";
-        hash = "sha256-3J55jF0I7AUHyh8QAFCDcBCpfymmnlgrlMcSM1/dM6I=";
-        excludes = [ "*tst-env-setuid-tunables.c*" ];
-      })
-    ];
-  });
-}
-```
-this should be equivalent or am I missing something?
+## Description of changes
+I tested this by building bitwarden desktop and successful launching and using it.
+This removes the last electron-bin from my system. I first didn't thought it was that easy but it was so I am upstreaming it. :)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258871
+base-commit: bc16dfe4b34c9bbc95cee03c656c8871acc4e347
