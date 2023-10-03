@@ -1,45 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "heywoodlh" <heywoodlh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcef: 116.0.24 -> 117.1.5
-Date: Tue, 03 Oct 2023 23:44:08 +0000
-Message-ID: <258878.patch.4ead3e55b0d8@nixpkgs.nixlore.dev>
-In-Reply-To: <258878@nixpkgs.nixlore.dev>
-References: <258878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jetporch init at unstable-2023-10-16
+Date: Tue, 03 Oct 2023 23:52:20 +0000
+Message-ID: <258879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258878/commits/4ead3e55b0d8fa6a20bc1bb5f2084193642c13b2
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258879
+X-GitHub-Login: heywoodlh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a6759db47c1ad79f5441f0912035df271fa99008)
----
- pkgs/development/libraries/libcef/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/libcef/default.nix b/pkgs/development/libraries/libcef/default.nix
-index 63c72b7a8ced..b648e06ad904 100644
---- a/pkgs/development/libraries/libcef/default.nix
-+++ b/pkgs/development/libraries/libcef/default.nix
-@@ -66,16 +66,16 @@ let
-       projectArch = "x86_64";
-     };
-   };
--  platforms."aarch64-linux".sha256 = "0q7bd44zj8m493pqviw3xhnygls5p7dvwafgvsflkwn1jzxjbjgg";
--  platforms."x86_64-linux".sha256 = "1gc7rc8x7lrz05dqgzd3yzhvqh4j63495d7b23cwhpyzq2viwgyg";
-+  platforms."aarch64-linux".sha256 = "0c034h0hcsff4qmibizjn2ik5pq1jb4p6f0a4k6nrkank9m0x7ap";
-+  platforms."x86_64-linux".sha256 = "02pj4dgfswpaglxkmbd9970znixlv82wna4xxhwjh7i5ps24a0n6";
- 
-   platformInfo = builtins.getAttr stdenv.targetPlatform.system platforms;
- in
- stdenv.mkDerivation rec {
-   pname = "cef-binary";
--  version = "116.0.24";
--  gitRevision = "5332865";
--  chromiumVersion = "116.0.5845.190";
-+  version = "117.1.5";
-+  gitRevision = "f1b94ea";
-+  chromiumVersion = "117.0.5938.132";
- 
-   src = fetchurl {
-     url = "https://cef-builds.spotifycdn.com/cef_binary_${version}+g${gitRevision}+chromium-${chromiumVersion}_${platformInfo.platformStr}_minimal.tar.bz2";
+Initial commit of [JetPorch](https://www.jetporch.com/) version unstable-2023-10-16 [rev 6ca8a26c0514a31c359bad081ef55980dd509912](https://git.sr.ht/~mpdehaan/jetporch/tree/6ca8a26c0514a31c359bad081ef55980dd509912).
+
+## Things done
+
+~Plan to build on Linux later, just wanted to get the PR put together.~
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258879
+base-commit: e6910fd16e77f1f5f15cd5e22d725d6afd6ef5ee
