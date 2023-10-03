@@ -1,15 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "evalexpr" <evalexpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vencord: 1.5.3 -> 1.5.5
-Date: Tue, 03 Oct 2023 18:37:54 +0000
-Message-ID: <258809.c1745519696@nixpkgs.nixlore.dev>
-In-Reply-To: <258809@nixpkgs.nixlore.dev>
-References: <258809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] altair: Respect NIXOS_OZONE_WL to enable Wayland mode
+Date: Tue, 03 Oct 2023 18:40:26 +0000
+Message-ID: <258576.c1745523006@nixpkgs.nixlore.dev>
+In-Reply-To: <258576@nixpkgs.nixlore.dev>
+References: <258576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258809#issuecomment-1745519696
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258576#issuecomment-1745523006
+X-GitHub-Login: evalexpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you should backport NOW
+This has been tested by original issue reporter.
