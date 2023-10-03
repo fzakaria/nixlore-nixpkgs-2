@@ -1,62 +1,25 @@
-From: "Yongun Seong" <nevivurn@nevi.dev>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unison-fsmonitor: init at 0.3.3
-Date: Tue, 03 Oct 2023 10:23:39 +0000
-Message-ID: <258773.patch.796a49ec8d28@nixpkgs.nixlore.dev>
-In-Reply-To: <258773@nixpkgs.nixlore.dev>
-References: <258773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zhixi: init at 2.1.3.1
+Date: Tue, 03 Oct 2023 10:32:34 +0000
+Message-ID: <258760.rc1343884377@nixpkgs.nixlore.dev>
+In-Reply-To: <258760.r1654882147@nixpkgs.nixlore.dev>
+References: <258760@nixpkgs.nixlore.dev> <258760.r1654882147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258773/commits/796a49ec8d28370964d2aeda6e1feb573de9c145
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258760#discussion_r1343884377
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unison-fsmonitor/package.nix | 37 ++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/un/unison-fsmonitor/package.nix
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -32940,6 +32940,8 @@ with pkgs;
+>  
+>    wmfs = callPackage ../applications/window-managers/wmfs { };
+>  
+> +  zhixi = callPackage ../by-name/zh/zhixi/package.nix { };
+> +
 
-diff --git a/pkgs/by-name/un/unison-fsmonitor/package.nix b/pkgs/by-name/un/unison-fsmonitor/package.nix
-new file mode 100644
-index 000000000000..6cc8913d3982
---- /dev/null
-+++ b/pkgs/by-name/un/unison-fsmonitor/package.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, rustPlatform
-+, darwin
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "unison-fsmonitor";
-+  version = "0.3.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "autozimu";
-+    repo = "unison-fsmonitor";
-+    rev = "v${version}";
-+    hash = "sha256-JA0WcHHDNuQOal/Zy3yDb+O3acZN3rVX1hh0rOtRR+8=";
-+  };
-+  cargoHash = "sha256-aqAa0F1NSJI1nckTjG5C7VLxaLjJgD+9yK/IpclSMqs=";
-+
-+  buildInputs = lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk.frameworks.CoreServices
-+  ];
-+
-+  checkFlags = [
-+    # accesses /usr/bin/env
-+    "--skip=test_follow_link"
-+  ];
-+
-+  meta = {
-+    homepage = "https://github.com/autozimu/unison-fsmonitor";
-+    description = "fsmonitor implementation for darwin";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ nevivurn ];
-+    platforms = lib.platforms.darwin;
-+    mainProgram = "unison-fsmonitor";
-+  };
-+}
+You should be able to remove this line now, since the package is in `pkgs/by-name`
+```suggestion
+```
