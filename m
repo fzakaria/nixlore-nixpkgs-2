@@ -1,38 +1,79 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glooctl: 1.15.4 -> 1.15.7
-Date: Tue, 03 Oct 2023 23:14:14 +0000
-Message-ID: <258875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glooctl: 1.15.4 -> 1.15.7
+Date: Tue, 03 Oct 2023 23:14:15 +0000
+Message-ID: <258875.patch.813f9b92073b@nixpkgs.nixlore.dev>
+In-Reply-To: <258875@nixpkgs.nixlore.dev>
+References: <258875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258875/commits/813f9b92073b5afffd538644d267a94795522bb9
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258875
-base-commit: 1105e85d0b683ff9ffe10005566af1801e7cfdb3
+ .../networking/cluster/glooctl/default.nix    | 31 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/glooctl/default.nix b/pkgs/applications/networking/cluster/glooctl/default.nix
+index be6cef66b1bc..24447a40bec5 100644
+--- a/pkgs/applications/networking/cluster/glooctl/default.nix
++++ b/pkgs/applications/networking/cluster/glooctl/default.nix
+@@ -1,36 +1,45 @@
+-{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++}:
+ 
+ buildGoModule rec {
+   pname = "glooctl";
+-  version = "1.15.4";
++  version = "1.15.7";
+ 
+   src = fetchFromGitHub {
+     owner = "solo-io";
+     repo = "gloo";
+     rev = "v${version}";
+-    hash = "sha256-dQvvWlfCCc9QZFdOryX0bvLVdoBlhVMeP8MqQAYKua4=";
++    hash = "sha256-sGJfQ9sALQPxne+Q1Rf8PhCHBHupbWrIShk1dqFEPhk=";
+   };
+ 
++  vendorHash = "sha256-KaBq1VCGWv3K50DDelS0hOQkXnK1ufBiXBtbPQFzwMY=";
++
+   subPackages = [ "projects/gloo/cli/cmd" ];
+-  vendorHash = "sha256-FU8Siea+oH4xtSVwGk/dcivS6eNpIkWZiZqQ3EX9dwI=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
++  strictDeps = true;
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/solo-io/gloo/pkg/version.Version=${version}"
++  ];
++
+   postInstall = ''
+     mv $out/bin/cmd $out/bin/glooctl
+-
+-    export HOME=$TMP
+     installShellCompletion --cmd glooctl \
+       --bash <($out/bin/glooctl completion bash) \
+       --zsh <($out/bin/glooctl completion zsh)
+   '';
+ 
+-  ldflags = [ "-s" "-w" "-X github.com/solo-io/gloo/pkg/version.Version=${version}" ];
+-
+-  meta = with lib; {
++  meta = {
+     description = "glooctl is the unified CLI for Gloo";
+     homepage = "https://docs.solo.io/gloo-edge/latest/reference/cli/glooctl/";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ nelsonjeppesen ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ ];
+   };
+ }
