@@ -1,76 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.podcastparser: 0.6.5 -> 0.6.10
-Date: Tue, 03 Oct 2023 07:35:34 +0000
-Message-ID: <258752.patch.c5085c69d904@nixpkgs.nixlore.dev>
-In-Reply-To: <258752@nixpkgs.nixlore.dev>
-References: <258752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.age: support more PostgreSQL versions
+Date: Tue, 03 Oct 2023 07:35:48 +0000
+Message-ID: <258753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258752/commits/c5085c69d904df872b68c85b7bd4c9a558ec6757
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258753
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/podcastparser/default.nix  | 39 +++++++++++++------
- 1 file changed, 27 insertions(+), 12 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/podcastparser/default.nix b/pkgs/development/python-modules/podcastparser/default.nix
-index 31472409ee71..d844a19f902e 100644
---- a/pkgs/development/python-modules/podcastparser/default.nix
-+++ b/pkgs/development/python-modules/podcastparser/default.nix
-@@ -1,26 +1,41 @@
--{ lib, buildPythonPackage, fetchFromGitHub, nose }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
-+, pythonOlder
-+}:
- 
- buildPythonPackage rec {
-   pname = "podcastparser";
--  version = "0.6.5";
-+  version = "0.6.10";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "gpodder";
-     repo = "podcastparser";
--    rev = version;
--    sha256 = "1s83iq0mxcikxv6gi003iyavl1ai3siw1d7arijh0g28l0fff23a";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-P9wVyxTO0nz/DfuBhCE+VjhH1uYx4jBd30Ca26yBzbo=";
-   };
- 
--  nativeCheckInputs = [ nose ];
--
--  checkPhase = ''
--    nosetests test_*.py
-+  postPatch = ''
-+    substituteInPlace pytest.ini \
-+      --replace "--cov=podcastparser --cov-report html --doctest-modules" ""
-   '';
- 
--  meta = {
--    description = "podcastparser is a simple, fast and efficient podcast parser written in Python.";
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "podcastparser"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Module to parse podcasts";
-     homepage = "http://gpodder.org/podcastparser/";
--    license = lib.licenses.bsd2;
--    maintainers = with lib.maintainers; [ mic92 ];
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ mic92 ];
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258753
+base-commit: 49dd2005023f21fc6462765b8ef35c59ef1bf0a6
