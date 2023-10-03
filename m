@@ -1,8 +1,8 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Problems running pip for python 3.10
-Date: Tue, 03 Oct 2023 12:14:01 +0000
-Message-ID: <222093.closed.1696335241@nixpkgs.nixlore.dev>
+Date: Tue, 03 Oct 2023 12:14:13 +0000
+Message-ID: <222093.reopened.1696335253@nixpkgs.nixlore.dev>
 In-Reply-To: <222093@nixpkgs.nixlore.dev>
 References: <222093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
