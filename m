@@ -1,12 +1,12 @@
 From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python3Packages.types-aiobotocore-iotwireless: init at 2.6.0
-Date: Tue, 03 Oct 2023 12:31:59 +0000
-Message-ID: <258788.patch.5380fb71d20f@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python3Packages.types-aiobotocore-ivs: init at 2.6.0
+Date: Tue, 03 Oct 2023 12:32:00 +0000
+Message-ID: <258788.patch.819d54c8f0bd@nixpkgs.nixlore.dev>
 In-Reply-To: <258788@nixpkgs.nixlore.dev>
 References: <258788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258788/commits/5380fb71d20f6c819886a524988240faeaa25d0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258788/commits/819d54c8f0bdb2b71ae344993aef42f0fd98c1f7
 X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,26 +18,26 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/types-aiobotocore-packages/default.nix b/pkgs/development/python-modules/types-aiobotocore-packages/default.nix
-index 6413efc4723d..81fd85537a1d 100644
+index 81fd85537a1d..b67dfc08de39 100644
 --- a/pkgs/development/python-modules/types-aiobotocore-packages/default.nix
 +++ b/pkgs/development/python-modules/types-aiobotocore-packages/default.nix
-@@ -378,5 +378,7 @@ rec {
+@@ -380,5 +380,7 @@ rec {
  
-   types-aiobotocore-iottwinmaker = buildTypesAiobotocorePackage "iottwinmaker" "2.6.0" "sha256-/h85AoG+poq4t0EvpXdofWfbaEBD6CiCxhdaGKLi4C0=";
+   types-aiobotocore-iotwireless = buildTypesAiobotocorePackage "iotwireless" "2.6.0" "sha256-kuOboqDTHpdSW6vD/JGOdLL2U639wM+2V2KaSm1j0xo=";
  
-+  types-aiobotocore-iotwireless = buildTypesAiobotocorePackage "iotwireless" "2.6.0" "sha256-kuOboqDTHpdSW6vD/JGOdLL2U639wM+2V2KaSm1j0xo=";
++  types-aiobotocore-ivs = buildTypesAiobotocorePackage "ivs" "2.6.0" "sha256-CiMKW2suhsU2dZsLQkL3hK2qKRJ56FS4Ix7Dt347bMA=";
 +
    types-aiobotocore-xray = buildTypesAiobotocorePackage "xray" "2.6.0" "sha256-DPirH1s636ZW6VKyD4wMiJEfM+u9NknH0ODLQagaLrs=";
  }
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 210867afb4cf..a02b73ea7512 100644
+index a02b73ea7512..1c3b472e7ab5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14479,6 +14479,8 @@ self: super: with self; {
+@@ -14481,6 +14481,8 @@ self: super: with self; {
  
-     types-aiobotocore-iottwinmaker
+     types-aiobotocore-iotwireless
  
-+    types-aiobotocore-iotwireless
++    types-aiobotocore-ivs
 +
      types-aiobotocore-xray
  
