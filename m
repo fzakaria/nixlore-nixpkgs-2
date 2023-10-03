@@ -1,38 +1,72 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.age: support more PostgreSQL versions
-Date: Tue, 03 Oct 2023 07:35:48 +0000
-Message-ID: <258753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.age: support more PostgreSQL versions
+Date: Tue, 03 Oct 2023 07:35:49 +0000
+Message-ID: <258753.patch.cf5cea07bd71@nixpkgs.nixlore.dev>
+In-Reply-To: <258753@nixpkgs.nixlore.dev>
+References: <258753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258753/commits/cf5cea07bd71ffdb7b5140da7f430559ef41d20b
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258753
-base-commit: 49dd2005023f21fc6462765b8ef35c59ef1bf0a6
+ pkgs/servers/sql/postgresql/ext/age.nix | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/age.nix b/pkgs/servers/sql/postgresql/ext/age.nix
+index 5e88b2fdebca..c0de0c30d5a7 100644
+--- a/pkgs/servers/sql/postgresql/ext/age.nix
++++ b/pkgs/servers/sql/postgresql/ext/age.nix
+@@ -1,14 +1,23 @@
+-{ lib, stdenv, fetchFromGitHub, bison, flex, postgresql }:
++{ lib, stdenv, bison, fetchFromGitHub, flex, perl, postgresql }:
+ 
++let
++  hashes = {
++    "15" = "sha256-1vmwoflbU3++PFDcsLt9gyLkuzMRGNCD7vWl7/6Q+SE=";
++    "14" = "sha256-w93Q499sZRk4q85A9yqKQjGUd9Pl8UL8K1D3W7mHRTU=";
++    "13" = "sha256-Sot7FR0oW7kWA680pNCMCmlflu4RfJTSWZn9mrXrpzw=";
++    "12" = "sha256-XezcXoHHLCD1/2OHmKhxome2pdjOsYAfZlpvOoU3aS4=";
++    "11" = "sha256-ZkNAIMO69BxF3knQ+jcUBVuDgcoZXZccF5O+acpZ81M=";
++  };
++in
+ stdenv.mkDerivation rec {
+   pname = "age";
+-  version = "1.1.0-rc0";
++  version = "1.4.0-rc0";
+ 
+   src = fetchFromGitHub {
+     owner = "apache";
+     repo = "age";
+-    rev = "v${version}";
+-    sha256 = "sha256-7qQGiiFkGbS/j7ouP2Joj5EGT+ferIgYYMoTe9jmTqQ=";
++    rev = "PG${lib.versions.major postgresql.version}/v${builtins.replaceStrings ["."] ["_"] version}";
++    hash = hashes.${lib.versions.major postgresql.version} or (throw "Source for Age is not available for ${postgresql.version}");
+   };
+ 
+   buildInputs = [ postgresql ];
+@@ -16,6 +25,7 @@ stdenv.mkDerivation rec {
+   makeFlags = [
+     "BISON=${bison}/bin/bison"
+     "FLEX=${flex}/bin/flex"
++    "PERL=${perl}/bin/perl"
+   ];
+ 
+   installPhase = ''
+@@ -54,11 +64,10 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = with lib; {
+-    # Only supports PostgreSQL 11 https://github.com/apache/age/issues/225
+-    broken = versions.major postgresql.version != "11";
++    broken = !builtins.elem (versions.major postgresql.version) (builtins.attrNames hashes);
+     description = "A graph database extension for PostgreSQL";
+     homepage = "https://age.apache.org/";
+-    changelog = "https://github.com/apache/age/raw/v${version}/RELEASE";
++    changelog = "https://github.com/apache/age/raw/v${src.rev}/RELEASE";
+     maintainers = with maintainers; [ ];
+     platforms = postgresql.meta.platforms;
+     license = licenses.asl20;
