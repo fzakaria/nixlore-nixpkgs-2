@@ -1,17 +1,17 @@
-From: "aldoborrero" <aldoborrero@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recyclarr: 5.3.1 -> 6.0.1
-Date: Tue, 03 Oct 2023 12:55:40 +0000
-Message-ID: <258376.c1744914595@nixpkgs.nixlore.dev>
-In-Reply-To: <258376@nixpkgs.nixlore.dev>
-References: <258376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] atom*: drop
+Date: Tue, 03 Oct 2023 13:12:24 +0000
+Message-ID: <258440.c1744952542@nixpkgs.nixlore.dev>
+In-Reply-To: <258440@nixpkgs.nixlore.dev>
+References: <258440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258376#issuecomment-1744914595
-X-GitHub-Login: aldoborrero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258440#issuecomment-1744952542
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cafkafk my bad! Yeah, my suggestion won't block anything in this PR so better to have it merged. 
+We can write that into the error message but I don't think we can just alias it without any user action required.
 
-I just wanted to have the ball rolling to discuss it (but we can move it to another place if necessary).
+But IMO people should just migrate to vscode ;)
