@@ -1,336 +1,191 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] connman: refactor
-Date: Tue, 03 Oct 2023 03:11:06 +0000
-Message-ID: <258707.patch.336d09d47856@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixos/connman: refactor
+Date: Tue, 03 Oct 2023 03:11:07 +0000
+Message-ID: <258707.patch.142059415dc0@nixpkgs.nixlore.dev>
 In-Reply-To: <258707@nixpkgs.nixlore.dev>
 References: <258707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258707/commits/336d09d478565a85498d3ba04751308206c1e21d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258707/commits/142059415dc047a4a309697ad89388e687858d06
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Remove references to null
-- rec-less
-- use lib.strings
 ---
- .../networking/connman/connman/default.nix    | 242 +++++++++---------
- pkgs/tools/networking/connman/default.nix     |   2 +-
- 2 files changed, 115 insertions(+), 129 deletions(-)
+ nixos/modules/services/networking/connman.nix | 69 +++++++++----------
+ 1 file changed, 31 insertions(+), 38 deletions(-)
 
-diff --git a/pkgs/tools/networking/connman/connman/default.nix b/pkgs/tools/networking/connman/connman/default.nix
-index 7697a8efad89..a90fb1ffd727 100644
---- a/pkgs/tools/networking/connman/connman/default.nix
-+++ b/pkgs/tools/networking/connman/connman/default.nix
-@@ -1,67 +1,72 @@
- { lib
--, nixosTests
- , stdenv
- , fetchurl
- , fetchpatch
--, pkg-config
- , autoreconfHook
-+, dbus
- , file
- , glib
--# always required runtime dependencies
--, dbus
--, libmnl
- , gnutls
-+, iptables
-+, libmnl
-+, libnftnl # for nftables
-+, nixosTests
-+, openconnect
-+, openvpn
-+, pkg-config
-+, polkit
-+, ppp
-+, pptp
- , readline
--# configurable options
--, firewallType ? "iptables" # or "nftables"
--, iptables ? null
--, libnftnl ? null # for nftables
-+, vpnc
- , dnsType ? "internal" # or "systemd-resolved"
--# optional features which are turned *on* by default
--, enableOpenconnect ? true
--, openconnect ? null
--, enableOpenvpn ? true
--, openvpn ? null
--, enableVpnc ? true
--, vpnc ? true
--, enablePolkit ? true
--, polkit ? null
--, enablePptp ? true
--, pptp ? null
--, ppp ? null
--, enableLoopback ? true
--, enableEthernet ? true
--, enableWireguard ? true
--, enableGadget ? true
--, enableWifi ? true
- , enableBluetooth ? true
--, enableOfono ? true
--, enableDundee ? true
--, enablePacrunner ? true
--, enableNeard ? true
--, enableWispr ? true
--, enableTools ? true
--, enableStats ? true
- , enableClient ? true
- , enableDatafiles ? true
--# optional features which are turned *off* by default
--, enableNetworkManager ? false
-+, enableDundee ? true
-+, enableEthernet ? true
-+, enableGadget ? true
- , enableHh2serialGps ? false
--, enableL2tp ? false
- , enableIospm ? false
-+, enableL2tp ? false
-+, enableLoopback ? true
-+, enableNeard ? true
-+, enableNetworkManager ? null
-+, enableNetworkManagerCompatibility ?
-+  if enableNetworkManager == null
-+  then false
-+  else lib.warn "enableNetworkManager option is deprecated; use enableNetworkManagerCompatibility instead" enableNetworkManager
-+, enableOfono ? true
-+, enableOpenconnect ? true
-+, enableOpenvpn ? true
-+, enablePacrunner ? true
-+, enablePolkit ? true
-+, enablePptp ? true
-+, enableStats ? true
- , enableTist ? false
-+, enableTools ? true
-+, enableVpnc ? true
-+, enableWifi ? true
-+, enableWireguard ? true
-+, enableWispr ? true
-+, firewallType ? "iptables" # or "nftables"
- }:
+diff --git a/nixos/modules/services/networking/connman.nix b/nixos/modules/services/networking/connman.nix
+index 498991419579..c626945ccd0c 100644
+--- a/nixos/modules/services/networking/connman.nix
++++ b/nixos/modules/services/networking/connman.nix
+@@ -1,55 +1,59 @@
+ { config, lib, pkgs, ... }:
  
-+let
-+  inherit (lib)
-+    enableFeature
-+    enableFeatureAs
-+    optionals
-+    withFeatureAs;
-+in
- assert lib.asserts.assertOneOf "firewallType" firewallType [ "iptables" "nftables" ];
- assert lib.asserts.assertOneOf "dnsType" dnsType [ "internal" "systemd-resolved" ];
+-with pkgs;
+-with lib;
 -
--let inherit (lib) optionals; in
--
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "connman";
-   version = "1.42";
-+
-   src = fetchurl {
--    url = "mirror://kernel/linux/network/connman/${pname}-${version}.tar.xz";
-+    url = "mirror://kernel/linux/network/connman/connman-${finalAttrs.version}.tar.xz";
-     hash = "sha256-o+a65G/Age8una48qk92Sd6JLD3mIsICg6wMqBQjwqo=";
-   };
+ let
+   cfg = config.services.connman;
+   configFile = pkgs.writeText "connman.conf" ''
+     [General]
+-    NetworkInterfaceBlacklist=${concatStringsSep "," cfg.networkInterfaceBlacklist}
++    NetworkInterfaceBlacklist=${lib.concatStringsSep "," cfg.networkInterfaceBlacklist}
  
-@@ -77,114 +82,95 @@ stdenv.mkDerivation rec {
-     })
+     ${cfg.extraConfig}
+   '';
+   enableIwd = cfg.wifi.backend == "iwd";
+ in {
++  meta.maintainers = with lib.maintainers; [ AndersonTorres ];
+ 
+   imports = [
+-    (mkRenamedOptionModule [ "networking" "connman" ] [ "services" "connman" ])
++    (lib.mkRenamedOptionModule [ "networking" "connman" ] [ "services" "connman" ])
    ];
  
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    file
-+    pkg-config
-+  ];
-+
-   buildInputs = [
-     glib
-     dbus
-     libmnl
-     gnutls
-     readline
--  ] ++ optionals (enableOpenconnect) [ openconnect ]
--    ++ optionals (firewallType == "iptables") [ iptables ]
--    ++ optionals (firewallType == "nftables") [ libnftnl ]
--    ++ optionals (enablePolkit) [ polkit ]
--    ++ optionals (enablePptp) [ pptp ppp ]
-+  ]
-+  ++ optionals (firewallType == "iptables") [ iptables ]
-+  ++ optionals (firewallType == "nftables") [ libnftnl ]
-+  ++ optionals (enableOpenconnect) [ openconnect ]
-+  ++ optionals (enablePolkit) [ polkit ]
-+  ++ optionals (enablePptp) [ pptp ppp ]
-   ;
+   ###### interface
  
--  nativeBuildInputs = [
--    pkg-config
--    file
--    autoreconfHook  # as long as we're patching configure.ac
--  ];
+   options = {
 -
--  # fix invalid path to 'file'
-   postPatch = ''
--    sed -i "s/\/usr\/bin\/file/file/g" ./configure
-+    sed -i "s@/usr/bin/file@file@g" ./configure
-   '';
+     services.connman = {
+-
+-      enable = mkOption {
+-        type = types.bool;
++      enable = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = lib.mdDoc ''
+           Whether to use ConnMan for managing your network connections.
+         '';
+       };
  
-   configureFlags = [
-     # directories flags
-     "--sysconfdir=/etc"
-     "--localstatedir=/var"
--    "--with-dbusconfdir=${placeholder "out"}/share"
--    "--with-dbusdatadir=${placeholder "out"}/share"
--    "--with-tmpfilesdir=${placeholder "out"}/lib/tmpfiles.d"
--    "--with-systemdunitdir=${placeholder "out"}/lib/systemd/system"
--    "--with-dns-backend=${dnsType}"
--    "--with-firewall=${firewallType}"
-+  ] ++ [
-     # production build flags
--    "--disable-maintainer-mode"
--    "--enable-session-policy-local=builtin"
-+    (enableFeature false "maintainer-mode")
-+    (enableFeatureAs true "session-policy-local" "builtin")
-     # for building and running tests
--    # "--enable-tests" # installs the tests, we don't want that
--    "--enable-tools"
--  ]
--    ++ optionals (!enableLoopback) [ "--disable-loopback" ]
--    ++ optionals (!enableEthernet) [ "--disable-ethernet" ]
--    ++ optionals (!enableWireguard) [ "--disable-wireguard" ]
--    ++ optionals (!enableGadget) [ "--disable-gadget" ]
--    ++ optionals (!enableWifi) [ "--disable-wifi" ]
--    # enable IWD support for wifi as it doesn't require any new dependencies
--    # and it's easier for the NixOS module to use only one connman package when
--    # IWD is requested
--    ++ optionals (enableWifi) [ "--enable-iwd" ]
--    ++ optionals (!enableBluetooth) [ "--disable-bluetooth" ]
--    ++ optionals (!enableOfono) [ "--disable-ofono" ]
--    ++ optionals (!enableDundee) [ "--disable-dundee" ]
--    ++ optionals (!enablePacrunner) [ "--disable-pacrunner" ]
--    ++ optionals (!enableNeard) [ "--disable-neard" ]
--    ++ optionals (!enableWispr) [ "--disable-wispr" ]
--    ++ optionals (!enableTools) [ "--disable-tools" ]
--    ++ optionals (!enableStats) [ "--disable-stats" ]
--    ++ optionals (!enableClient) [ "--disable-client" ]
--    ++ optionals (!enableDatafiles) [ "--disable-datafiles" ]
--    ++ optionals (enableOpenconnect) [
--      "--enable-openconnect=builtin"
--      "--with-openconnect=${openconnect}/sbin/openconnect"
--    ]
--    ++ optionals (enableOpenvpn) [
--      "--enable-openvpn=builtin"
--      "--with-openvpn=${openvpn}/sbin/openvpn"
--    ]
--    ++ optionals (enableVpnc) [
--      "--enable-vpnc=builtin"
--      "--with-vpnc=${vpnc}/sbin/vpnc"
--    ]
--    ++ optionals (enablePolkit) [
--      "--enable-polkit"
--    ]
--    ++ optionals (enablePptp) [
--      "--enable-pptp"
--      "--with-pptp=${pptp}/sbin/pptp"
--    ]
--    ++ optionals (!enableWireguard) [
--      "--disable-wireguard"
--    ]
--    ++ optionals (enableNetworkManager) [
--      "--enable-nmcompat"
--    ]
--    ++ optionals (enableHh2serialGps) [
--      "--enable-hh2serial-gps"
--    ]
--    ++ optionals (enableL2tp) [
--      "--enable-l2tp"
--    ]
--    ++ optionals (enableIospm) [
--      "--enable-iospm"
--    ]
--    ++ optionals (enableTist) [
--      "--enable-tist"
--    ]
--  ;
-+    # (enableFeature true "tests") # installs the tests, we don't want that
-+    (enableFeature true "tools")
-+    (enableFeature enableLoopback "loopback")
-+    (enableFeature enableEthernet "ethernet")
-+    (enableFeature enableWireguard "wireguard")
-+    (enableFeature enableGadget "gadget")
-+    (enableFeature enableWifi "wifi")
-+    # enable IWD support for wifi as it doesn't require any new dependencies and
-+    # it's easier for the NixOS module to use only one connman package when IWD
-+    # is requested
-+    (enableFeature enableWifi "iwd")
-+    (enableFeature enableBluetooth "bluetooth")
-+    (enableFeature enableOfono "ofono")
-+    (enableFeature enableDundee "dundee")
-+    (enableFeature enablePacrunner "pacrunner")
-+    (enableFeature enableNeard "neard")
-+    (enableFeature enableWispr "wispr")
-+    (enableFeature enableTools "tools")
-+    (enableFeature enableStats "stats")
-+    (enableFeature enableClient "client")
-+    (enableFeature enableDatafiles "datafiles")
-+    (enableFeature enablePolkit "polkit")
-+    (enableFeature enablePptp "pptp")
-+    (enableFeature enableWireguard "wireguard")
-+    (enableFeature enableNetworkManagerCompatibility "nmcompat")
-+    (enableFeature enableHh2serialGps "hh2serial-gps")
-+    (enableFeature enableL2tp "l2tp")
-+    (enableFeature enableIospm "iospm")
-+    (enableFeature enableTist "tist")
-+  ] ++ [
-+    (enableFeatureAs enableOpenconnect "openconnect" "builtin")
-+    (enableFeatureAs enableOpenvpn "openvpn" "builtin")
-+    (enableFeatureAs enableVpnc "vpnc" "builtin")
-+  ] ++ [
-+    (withFeatureAs true "dbusconfdir" "${placeholder "out"}/share")
-+    (withFeatureAs true "dbusdatadir" "${placeholder "out"}/share")
-+    (withFeatureAs true "tmpfilesdir" "${placeholder "out"}/tmpfiles.d")
-+    (withFeatureAs true "systemdunitdir" "${placeholder "out"}/systemd/system")
-+    (withFeatureAs true "dns-backend" "${dnsType}")
-+    (withFeatureAs true "firewall" "${firewallType}")
-+    (withFeatureAs enableOpenconnect "openconnect" "${openconnect}/sbin/openconnect")
-+    (withFeatureAs enableOpenvpn "openvpn" "${openvpn}/sbin/openvpn")
-+    (withFeatureAs enableVpnc "vpnc" "${vpnc}/sbin/vpnc")
-+    (withFeatureAs enablePptp "pptp" "${pptp}/sbin/pptp")
-+  ];
+-      enableVPN = mkOption {
+-        type = types.bool;
++      package = lib.mkOption {
++        type = lib.types.package;
++        description = lib.mdDoc "The connman package / build flavor";
++        default = pkgs.connman;
++        defaultText = lib.literalExpression "pkgs.connman";
++        example = lib.literalExpression "pkgs.connmanFull";
++      };
++
++      enableVPN = lib.mkOption {
++        type = lib.types.bool;
+         default = true;
+         description = lib.mdDoc ''
+           Whether to enable ConnMan VPN service.
+         '';
+       };
  
-   doCheck = true;
+-      extraConfig = mkOption {
+-        type = types.lines;
++      extraConfig = lib.mkOption {
++        type = lib.types.lines;
+         default = "";
+         description = lib.mdDoc ''
+           Configuration lines appended to the generated connman configuration file.
+         '';
+       };
  
-   passthru.tests.connman = nixosTests.connman;
+-      networkInterfaceBlacklist = mkOption {
+-        type = with types; listOf str;
++      networkInterfaceBlacklist = lib.mkOption {
++        type = with lib.types; listOf str;
+         default = [ "vmnet" "vboxnet" "virbr" "ifb" "ve" ];
+         description = lib.mdDoc ''
+           Default blacklisted interfaces, this includes NixOS containers interfaces (ve).
+@@ -57,8 +61,8 @@ in {
+       };
  
--  meta = with lib; {
-+  meta = {
-     description = "A daemon for managing internet connections";
--    homepage = "https://git.kernel.org/pub/scm/network/connman/connman.git/";
--    maintainers = with maintainers; [ eclairevoyant ];
--    platforms = platforms.linux;
--    license = licenses.gpl2Only;
-+    homepage = "https://git.kernel.org/pub/scm/network/connman/connman.git/about/";
-+    license = lib.licenses.gpl2Only;
-+    mainProgram = "connmanctl";
-+    maintainers = with lib.maintainers; [ eclairevoyant AndersonTorres ];
-+    platforms = lib.platforms.linux;
+       wifi = {
+-        backend = mkOption {
+-          type = types.enum [ "wpa_supplicant" "iwd" ];
++        backend = lib.mkOption {
++          type = lib.types.enum [ "wpa_supplicant" "iwd" ];
+           default = "wpa_supplicant";
+           description = lib.mdDoc ''
+             Specify the Wi-Fi backend used.
+@@ -67,31 +71,20 @@ in {
+         };
+       };
+ 
+-      extraFlags = mkOption {
+-        type = with types; listOf str;
++      extraFlags = lib.mkOption {
++        type = with lib.types; listOf str;
+         default = [ ];
+         example = [ "--nodnsproxy" ];
+         description = lib.mdDoc ''
+           Extra flags to pass to connmand
+         '';
+       };
+-
+-      package = mkOption {
+-        type = types.package;
+-        description = lib.mdDoc "The connman package / build flavor";
+-        default = connman;
+-        defaultText = literalExpression "pkgs.connman";
+-        example = literalExpression "pkgs.connmanFull";
+-      };
+-
+     };
+-
    };
--}
-+})
-diff --git a/pkgs/tools/networking/connman/default.nix b/pkgs/tools/networking/connman/default.nix
-index 4cc9e5e2b318..6c2ea19c54fc 100644
---- a/pkgs/tools/networking/connman/default.nix
-+++ b/pkgs/tools/networking/connman/default.nix
-@@ -8,7 +8,7 @@ lib.makeScope pkgs.newScope (self: with self; {
-   connmanFull = connman.override {
-     # TODO: Why is this in `connmanFull` and not the default build? See TODO in
-     # nixos/modules/services/networking/connman.nix (near the assertions)
--    enableNetworkManager = true;
-+    enableNetworkManagerCompatibility = true;
-     enableHh2serialGps = true;
-     enableL2tp = true;
-     enableIospm = true;
+ 
+   ###### implementation
+ 
+-  config = mkIf cfg.enable {
+-
++  config = lib.mkIf cfg.enable {
+     assertions = [{
+       assertion = !config.networking.useDHCP;
+       message = "You can not use services.connman with networking.useDHCP";
+@@ -107,8 +100,8 @@ in {
+     systemd.services.connman = {
+       description = "Connection service";
+       wantedBy = [ "multi-user.target" ];
+-      after = [ "syslog.target" ] ++ optional enableIwd "iwd.service";
+-      requires = optional enableIwd "iwd.service";
++      after = [ "syslog.target" ] ++ lib.optional enableIwd "iwd.service";
++      requires = lib.optional enableIwd "iwd.service";
+       serviceConfig = {
+         Type = "dbus";
+         BusName = "net.connman";
+@@ -117,13 +110,13 @@ in {
+           "${cfg.package}/sbin/connmand"
+           "--config=${configFile}"
+           "--nodaemon"
+-        ] ++ optional enableIwd "--wifi=iwd_agent"
++        ] ++ lib.optional enableIwd "--wifi=iwd_agent"
+           ++ cfg.extraFlags);
+         StandardOutput = "null";
+       };
+     };
+ 
+-    systemd.services.connman-vpn = mkIf cfg.enableVPN {
++    systemd.services.connman-vpn = lib.mkIf cfg.enableVPN {
+       description = "ConnMan VPN service";
+       wantedBy = [ "multi-user.target" ];
+       after = [ "syslog.target" ];
+@@ -136,7 +129,7 @@ in {
+       };
+     };
+ 
+-    systemd.services.net-connman-vpn = mkIf cfg.enableVPN {
++    systemd.services.net-connman-vpn = lib.mkIf cfg.enableVPN {
+       description = "D-BUS Service";
+       serviceConfig = {
+         Name = "net.connman.vpn";
+@@ -150,9 +143,9 @@ in {
+     networking = {
+       useDHCP = false;
+       wireless = {
+-        enable = mkIf (!enableIwd) true;
++        enable = lib.mkIf (!enableIwd) true;
+         dbusControlled = true;
+-        iwd = mkIf enableIwd {
++        iwd = lib.mkIf enableIwd {
+           enable = true;
+         };
+       };
