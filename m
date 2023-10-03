@@ -1,38 +1,82 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mabl" <mabl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openexr_3: 3.2.0 -> 3.2.1
-Date: Tue, 03 Oct 2023 05:43:56 +0000
-Message-ID: <258729.patch.4d71dbe492b3@nixpkgs.nixlore.dev>
-In-Reply-To: <258729@nixpkgs.nixlore.dev>
-References: <258729@nixpkgs.nixlore.dev>
+Subject: Re: Package request: HyperHDR
+Date: Tue, 03 Oct 2023 05:46:11 +0000
+Message-ID: <258617.c1744250709@nixpkgs.nixlore.dev>
+In-Reply-To: <258617@nixpkgs.nixlore.dev>
+References: <258617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258729/commits/4d71dbe492b3654c8e6745b2ff520f91969722f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258617#issuecomment-1744250709
+X-GitHub-Login: mabl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openexr/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Alright, I got this to build myself. The biggest showstopper that I found is the mdns library. It is downloaded by cmake (which cannot be disabled) instead of using submodules like the other dependencies do.  However, this is fixed in master so I have simply used that for now.
+```nix
+{ stdenv, lib, fetchFromGitHub
+, cmake, wrapQtAppsHook, perl
+, pkg-config, alsa-lib
+, flatbuffers, protobuf, mbedtls
+, hidapi, libcec, libusb1
+, libX11, libxcb, libXrandr, python3
+, qtbase, qtserialport, qtsvg, qtx11extras
+}:
 
-diff --git a/pkgs/development/libraries/openexr/3.nix b/pkgs/development/libraries/openexr/3.nix
-index a5ce27e270e4..826c7b2c854f 100644
---- a/pkgs/development/libraries/openexr/3.nix
-+++ b/pkgs/development/libraries/openexr/3.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openexr";
--  version = "3.2.0";
-+  version = "3.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "AcademySoftwareFoundation";
-     repo = "openexr";
-     rev = "v${version}";
--    hash = "sha256-cV+qgx3WzdotypgpZhVFxzdKAU2rNVw0KWSdkeN0gLk=";
-+    hash = "sha256-ycn2RbHM/vIDUGGGnfNZ0Zm0qjjKRRNhkMD11PkpGF0=";
-   };
- 
-   outputs = [ "bin" "dev" "out" "doc" ];
+stdenv.mkDerivation rec {
+  pname = "hyperhdr";
+  version = "19.0.0.0";
+
+  src = fetchFromGitHub {
+    owner = "awawa-dev";
+    repo = pname;
+    #rev = "v${version}";
+    rev = "bc366b5";
+    sha256 = "sha256-6WphQkmgQ88mHmoe6KXtzOYLis0+JGJZMI1ntK0iGXg=";
+    fetchSubmodules = true;
+  };
+
+  buildInputs = [
+    hidapi
+    libusb1
+    libX11
+    libxcb
+    libXrandr
+    alsa-lib
+    flatbuffers
+    protobuf
+    pkg-config
+    mbedtls
+    python3
+    qtbase
+    qtserialport
+    qtsvg
+    qtx11extras
+  ] ++ lib.optional stdenv.isLinux libcec;
+
+  nativeBuildInputs = [
+    cmake wrapQtAppsHook
+  ] ++ lib.optional stdenv.isDarwin perl; # for macos bundle
+
+#   patchPhase =  ''
+#   '' ;
+
+  cmakeFlags = [
+    "-DENABLE_DEPLOY_DEPENDENCIES=OFF"
+    "-DUSE_SYSTEM_FLATBUFFERS_LIBS=ON"
+    "-DUSE_SYSTEM_PROTO_LIBS=ON"
+    "-DUSE_SYSTEM_MBEDTLS_LIBS=ON"
+    # "-DENABLE_BONJOUR=OFF"  # Bonjour library is uncleanly downloaded in version <=19.
+    # "-DUSE_SYSTEM_QMDNS_LIBS=ON"  # qmdnsengine not in nixpkgs yet
+  ];
+
+  meta = with lib; {
+    description = "An opensource Bias or Ambient Lighting implementation";
+    homepage = "https://github.com/hyperion-project/hyperion.ng";
+    license = licenses.mit;
+    maintainers = with maintainers; [];
+    platforms = platforms.unix;
+  };
+}
+
+```
