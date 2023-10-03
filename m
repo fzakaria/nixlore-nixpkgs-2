@@ -1,43 +1,120 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] convco: 0.4.2 -> 0.4.3
-Date: Tue, 03 Oct 2023 10:55:27 +0000
-Message-ID: <258777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] convco: move to pkgs/by-name
+Date: Tue, 03 Oct 2023 10:55:28 +0000
+Message-ID: <258777.patch.4f694f3ab879@nixpkgs.nixlore.dev>
+In-Reply-To: <258777@nixpkgs.nixlore.dev>
+References: <258777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258777/commits/4f694f3ab8798be2b6a8b4af14ed410b91a41ebb
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Convco hasn't had a release in a while, and the current version in nixpkgs allows invalid scopes https://github.com/convco/convco/issues/145. Until they release the next version, I feel it would probably be best to update this, since I'm pretty sure nothing controversial has happened.
-
-While here, I moved it to the new `pkgs/by-name`.
-
-Also, if you were okay with it, I added myself as maintainer as well. I use this actively on eza, but also for nearly all commits I make, so I'm very invested in the tool and how well it functions. If not, I can ofc remove the commit adding me.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258777
-base-commit: d1c9180c6d1f8fce9469436f48c1cb8180d7087d
+ pkgs/by-name/co/convco/package.nix        | 35 +++++++++++++++++++++++
+ pkgs/development/tools/convco/default.nix | 35 -----------------------
+ pkgs/top-level/all-packages.nix           |  4 ---
+ 3 files changed, 35 insertions(+), 39 deletions(-)
+ create mode 100644 pkgs/by-name/co/convco/package.nix
+ delete mode 100644 pkgs/development/tools/convco/default.nix
+
+diff --git a/pkgs/by-name/co/convco/package.nix b/pkgs/by-name/co/convco/package.nix
+new file mode 100644
+index 000000000000..69f32e6ee2d0
+--- /dev/null
++++ b/pkgs/by-name/co/convco/package.nix
+@@ -0,0 +1,35 @@
++{ stdenv
++, lib
++, rustPlatform
++, fetchFromGitHub
++, cmake
++, libiconv
++, openssl
++, pkg-config
++, darwin
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "convco";
++  version = "0.4.2";
++
++  src = fetchFromGitHub {
++    owner = "convco";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-RNUMLc4lY18tsOr2vmpkYdQ2poVOQxsSVl5PEuhzQxw=";
++  };
++
++  cargoHash = "sha256-ChB4w9qnSzuOGTPYfpAJS2icy9wi1RjONCsfT+3vlRo=";
++
++  nativeBuildInputs = [ cmake pkg-config ];
++
++  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ libiconv darwin.apple_sdk.frameworks.Security ];
++
++  meta = with lib; {
++    description = "A Conventional commit cli";
++    homepage = "https://github.com/convco/convco";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ hoverbear ];
++  };
++}
+diff --git a/pkgs/development/tools/convco/default.nix b/pkgs/development/tools/convco/default.nix
+deleted file mode 100644
+index 9b735d2af215..000000000000
+--- a/pkgs/development/tools/convco/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{ stdenv
+-, lib
+-, rustPlatform
+-, fetchFromGitHub
+-, cmake
+-, libiconv
+-, openssl
+-, pkg-config
+-, Security
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "convco";
+-  version = "0.4.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "convco";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-RNUMLc4lY18tsOr2vmpkYdQ2poVOQxsSVl5PEuhzQxw=";
+-  };
+-
+-  cargoHash = "sha256-ChB4w9qnSzuOGTPYfpAJS2icy9wi1RjONCsfT+3vlRo=";
+-
+-  nativeBuildInputs = [ cmake pkg-config ];
+-
+-  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ libiconv Security ];
+-
+-  meta = with lib; {
+-    description = "A Conventional commit cli";
+-    homepage = "https://github.com/convco/convco";
+-    license = with licenses; [ mit ];
+-    maintainers = with maintainers; [ hoverbear ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9718a46468eb..19b00c845d0d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17382,10 +17382,6 @@ with pkgs;
+ 
+   critcmp = callPackage ../development/tools/rust/critcmp { };
+ 
+-  convco = callPackage ../development/tools/convco {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
+-
+   devspace = callPackage ../development/tools/misc/devspace { };
+ 
+   djlint = callPackage ../development/tools/djlint { };
