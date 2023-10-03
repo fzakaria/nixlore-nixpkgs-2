@@ -1,43 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cloudlist: 1.0.3 -> 1.0.4
-Date: Tue, 03 Oct 2023 07:54:08 +0000
-Message-ID: <258756.patch.66405ee9eecd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cloudlist: add changelog to meta
+Date: Tue, 03 Oct 2023 07:54:09 +0000
+Message-ID: <258756.patch.5b4d701e32e0@nixpkgs.nixlore.dev>
 In-Reply-To: <258756@nixpkgs.nixlore.dev>
 References: <258756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258756/commits/66405ee9eecd7da65dea4018ba268e206a449324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258756/commits/5b4d701e32e006e5c865f7eec2868daa47ee3145
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/projectdiscovery/cloudlist/compare/v1.0.3...v1.0.4
 ---
- pkgs/tools/security/cloudlist/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/cloudlist/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/security/cloudlist/default.nix b/pkgs/tools/security/cloudlist/default.nix
-index d9f97553b0f6..1c7afc636b4d 100644
+index 1c7afc636b4d..b3e13d1691e8 100644
 --- a/pkgs/tools/security/cloudlist/default.nix
 +++ b/pkgs/tools/security/cloudlist/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "cloudlist";
--  version = "1.0.3";
-+  version = "1.0.4";
- 
+@@ -10,7 +10,7 @@ buildGoModule rec {
    src = fetchFromGitHub {
      owner = "projectdiscovery";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-PWOC+Y+tCr5LqWJpSVoIeOquO2vMb06KW25pBEER3Ys=";
-+    sha256 = "sha256-m0b7gtbI9i1tD8HduEAF+Mo2UpI4gqldEO8q4u+Wo3E=";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     sha256 = "sha256-m0b7gtbI9i1tD8HduEAF+Mo2UpI4gqldEO8q4u+Wo3E=";
    };
  
--  vendorHash = "sha256-FesvXH29thy6B9VXZnuvllJ+9VQR4i6q1JzrULaU82s=";
-+  vendorHash = "sha256-GHQnI4T6y/p+BlQyrNJmIaSek0sC1J3UwcuvDQH5gCI=";
- 
+@@ -19,6 +19,7 @@ buildGoModule rec {
    meta = with lib; {
      description = "Tool for listing assets from multiple cloud providers";
+     homepage = "https://github.com/projectdiscovery/cloudlist";
++    changelog = "https://github.com/projectdiscovery/cloudlist/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
