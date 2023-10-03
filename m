@@ -1,39 +1,54 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] netdata: fix build without cloud support
-Date: Tue, 03 Oct 2023 13:51:21 +0000
-Message-ID: <258801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] netdata: fix build without cloud support
+Date: Tue, 03 Oct 2023 13:51:22 +0000
+Message-ID: <258801.patch.11e05fb51579@nixpkgs.nixlore.dev>
+In-Reply-To: <258801@nixpkgs.nixlore.dev>
+References: <258801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258801/commits/11e05fb515796718107764a8a4786ed6e118366e
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build netdata without cloud support.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258801
-base-commit: c0e79c30687d96494fe77c1e117bc12acd9cfd6b
+ pkgs/tools/system/netdata/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+index f380bf4fd6f6..eccd6ba8ca76 100644
+--- a/pkgs/tools/system/netdata/default.nix
++++ b/pkgs/tools/system/netdata/default.nix
+@@ -2,13 +2,13 @@
+ , CoreFoundation, IOKit, libossp_uuid
+ , nixosTests
+ , netdata-go-plugins
+-, bash, curl, jemalloc, libuv, zlib, libyaml
++, bash, curl, jemalloc, json_c, libuv, zlib, libyaml
+ , libcap, libuuid, lm_sensors, protobuf
+ , withCups ? false, cups
+ , withDBengine ? true, lz4
+ , withIpmi ? (!stdenv.isDarwin), freeipmi
+ , withNetfilter ? (!stdenv.isDarwin), libmnl, libnetfilter_acct
+-, withCloud ? (!stdenv.isDarwin), json_c
++, withCloud ? (!stdenv.isDarwin)
+ , withCloudUi ? false
+ , withConnPubSub ? false, google-cloud-cpp, grpc
+ , withConnPrometheus ? false, snappy
+@@ -42,14 +42,13 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config makeWrapper protobuf ];
+   # bash is only used to rewrite shebangs
+-  buildInputs = [ bash curl jemalloc libuv zlib libyaml ]
++  buildInputs = [ bash curl jemalloc json_c libuv zlib libyaml ]
+     ++ lib.optionals stdenv.isDarwin [ CoreFoundation IOKit libossp_uuid ]
+     ++ lib.optionals (!stdenv.isDarwin) [ libcap libuuid ]
+     ++ lib.optionals withCups [ cups ]
+     ++ lib.optionals withDBengine [ lz4 ]
+     ++ lib.optionals withIpmi [ freeipmi ]
+     ++ lib.optionals withNetfilter [ libmnl libnetfilter_acct ]
+-    ++ lib.optionals withCloud [ json_c ]
+     ++ lib.optionals withConnPubSub [ google-cloud-cpp grpc ]
+     ++ lib.optionals withConnPrometheus [ snappy ]
+     ++ lib.optionals (withCloud || withConnPrometheus) [ protobuf ]
