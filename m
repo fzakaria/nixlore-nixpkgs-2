@@ -1,17 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpx-viewer:_0.4.0_=E2=86=92_0.5.0?=
-Date: Tue, 03 Oct 2023 18:01:36 +0000
-Message-ID: <256727.r1655821064@nixpkgs.nixlore.dev>
-In-Reply-To: <256727@nixpkgs.nixlore.dev>
-References: <256727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Enable cross-compilation between both Darwin platforms
+Date: Tue, 03 Oct 2023 18:23:43 +0000
+Message-ID: <256590.rc1344541697@nixpkgs.nixlore.dev>
+In-Reply-To: <256590.rc1340385941@nixpkgs.nixlore.dev>
+References: <256590@nixpkgs.nixlore.dev> <256590.rc1340385941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256727#pullrequestreview-1655821064
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590#discussion_r1344541697
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/llvm/11/default.nix b/pkgs/development/compilers/llvm/11/default.nix
+> @@ -271,23 +275,29 @@ let
+> [...]
+>      };
+>  
+>      libcxxabi = callPackage ./libcxxabi {
+>        inherit llvm_meta;
+> -      stdenv = if (stdenv.hostPlatform.useLLVM or false) || (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)
+> -               then overrideCC stdenv buildLlvmTools.clangNoLibcxx
+> -               else stdenv;
+> +      stdenv = if stdenv.hostPlatform.isDarwin && (stdenv.buildPlatform != stdenv.hostPlatform)
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+The convention is to keep it `(stdenv.buildPlatform != stdenv.hostPlatform)` to make sure it's clear what _kind_ of cross this is.
