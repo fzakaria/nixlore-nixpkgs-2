@@ -1,17 +1,25 @@
-From: "ciferkey" <ciferkey@users.noreply.github.com>
+From: "gianmarcogg03" <gianmarcogg03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xivlauncher: 1.0.4 -> 1.0.6
-Date: Tue, 03 Oct 2023 18:46:08 +0000
-Message-ID: <258794.c1745530902@nixpkgs.nixlore.dev>
-In-Reply-To: <258794@nixpkgs.nixlore.dev>
-References: <258794@nixpkgs.nixlore.dev>
+Subject: Package request: SearXNG
+Date: Tue, 03 Oct 2023 18:48:20 +0000
+Message-ID: <258844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258794#issuecomment-1745530902
-X-GitHub-Login: ciferkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258844
+X-GitHub-Login: gianmarcogg03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@witchof0x20 missed your PR since I only searched issues not PRs :facepalm:. Thank you for coordinating though!
+**Project description**
 
-Will 1.0.6 be imminent since https://github.com/goatcorp/FFXIVQuickLauncher/releases/tag/6.3.10 just dropped?
+SearXNG is a privacy-friendly meta-search engine, derived from the old Searx project, which aggregates results from more than 70 search services.
+
+**Metadata**
+
+* homepage URL: https://searxng.org
+* source URL: https://github.com/searxng/searxng
+* license: AGPL v3
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/258844
