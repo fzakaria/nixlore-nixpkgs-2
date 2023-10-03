@@ -1,24 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.es-client: 8.10.0 -> 8.10.3
-Date: Tue, 03 Oct 2023 06:41:49 +0000
-Message-ID: <258740.c1744303532@nixpkgs.nixlore.dev>
-In-Reply-To: <258740@nixpkgs.nixlore.dev>
-References: <258740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild: run activation inside systemd-run
+Date: Tue, 03 Oct 2023 06:43:31 +0000
+Message-ID: <258571.rc1343578909@nixpkgs.nixlore.dev>
+In-Reply-To: <258571.patch.ecd89093e178@nixpkgs.nixlore.dev>
+References: <258571@nixpkgs.nixlore.dev> <258571.patch.ecd89093e178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258740#issuecomment-1744303532
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258571#discussion_r1343578909
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 258740` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+> @@ -653,18 +653,41 @@ fi
+> [...]
+> +    # Using systemd-run here to protect against PTY failures/network
+> +    # disconnections during rebuild.
+> +    # See: https://github.com/NixOS/nixpkgs/issues/39118
+> +    cmd=(
+> +        "systemd-run"
+> +        "-E" "LOCALE_ARCHIVE"
+> +        "-E" "NIX_PATH"
+> +        "-E" "PATH"
 
-  6 packages built:
-
-- elasticsearch-curator
-- elasticsearch-curator.dist
-- python310Packages.es-client
-- python310Packages.es-client.dist
-- python311Packages.es-client
-- python311Packages.es-client.dist
+This value comes from the old system, not the new system. I wonder if that's intentional...
+(but not a regression fwiw)
