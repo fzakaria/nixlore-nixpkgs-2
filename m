@@ -1,38 +1,48 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kitty-themes: unstable-2023-06-01 -> unstable-2023-09-15
-Date: Tue, 03 Oct 2023 23:13:10 +0000
-Message-ID: <258874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kitty-themes: unstable-2023-06-01 -> unstable-2023-09-15
+Date: Tue, 03 Oct 2023 23:13:11 +0000
+Message-ID: <258874.patch.1a83a15a7b0f@nixpkgs.nixlore.dev>
+In-Reply-To: <258874@nixpkgs.nixlore.dev>
+References: <258874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258874/commits/1a83a15a7b0f4c591740ad9a0fc0d8714d092b80
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258874
-base-commit: 1105e85d0b683ff9ffe10005566af1801e7cfdb3
+ pkgs/applications/terminal-emulators/kitty/themes.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/kitty/themes.nix b/pkgs/applications/terminal-emulators/kitty/themes.nix
+index 07563345bd1a..6ca522e4090f 100644
+--- a/pkgs/applications/terminal-emulators/kitty/themes.nix
++++ b/pkgs/applications/terminal-emulators/kitty/themes.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "kitty-themes";
+-  version = "unstable-2023-06-01";
++  version = "unstable-2023-09-15";
+ 
+   src = fetchFromGitHub {
+     owner = "kovidgoyal";
+     repo = "kitty-themes";
+-    rev = "f765eb1715d79c6cb3ad3d571342d612f21b810e";
+-    hash = "sha256-Y3N8cyqEsY/kB2xMIlPYnbuYUs8grzepPx/11maG4bo=";
++    rev = "c9c12d20f83b9536febb21e4b53e176c0ccccb51";
++    hash = "sha256-dhzYTHaaTrbE5k+xEC01Y9jGb+ZmEyvWMb4a2WWKGCw=";
+   };
+ 
+   dontConfigure = true;
+@@ -30,7 +30,7 @@ stdenvNoCC.mkDerivation rec {
+     homepage = "https://github.com/kovidgoyal/kitty-themes";
+     description = "Themes for the kitty terminal emulator";
+     license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ AndersonTorres nelsonjeppesen ];
++    maintainers = with lib.maintainers; [ ];
+     platforms = lib.platforms.all;
+   };
+ }
