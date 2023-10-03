@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-23.05] discord: Add update script for darwin
-Date: Tue, 03 Oct 2023 20:29:09 +0000
-Message-ID: <258859.reopened.1696364949@nixpkgs.nixlore.dev>
-In-Reply-To: <258859@nixpkgs.nixlore.dev>
-References: <258859@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SearXNG
+Date: Tue, 03 Oct 2023 20:32:09 +0000
+Message-ID: <258844.c1745680766@nixpkgs.nixlore.dev>
+In-Reply-To: <258844@nixpkgs.nixlore.dev>
+References: <258844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258859
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258844#issuecomment-1745680766
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+See https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/servers/web-apps/searxng/default.nix
