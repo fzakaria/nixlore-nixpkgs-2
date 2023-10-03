@@ -1,19 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis, qgis-ltr: add patch for exiv2 0.28
-Date: Tue, 03 Oct 2023 08:22:45 +0000
-Message-ID: <258115.r1654622862@nixpkgs.nixlore.dev>
-In-Reply-To: <258115@nixpkgs.nixlore.dev>
-References: <258115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jwx: 2.0.12 -> 2.0.13
+Date: Tue, 03 Oct 2023 09:29:46 +0000
+Message-ID: <258370.merged.1696325386@nixpkgs.nixlore.dev>
+In-Reply-To: <258370@nixpkgs.nixlore.dev>
+References: <258370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258115#pullrequestreview-1654622862
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258370
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@wegank , thank you very much for this change. Looks good to me now.
-
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+Merged into master as e2b8feae8470705c3f331901ae057da3095cea10.
