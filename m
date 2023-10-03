@@ -1,41 +1,15 @@
-From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-session: fix session crash in gnome-boxes
-Date: Tue, 03 Oct 2023 14:24:05 +0000
-Message-ID: <258808.patch.237cd25a162e@nixpkgs.nixlore.dev>
-In-Reply-To: <258808@nixpkgs.nixlore.dev>
-References: <258808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netdata: fix build without cloud support
+Date: Tue, 03 Oct 2023 14:24:32 +0000
+Message-ID: <258801.c1745088636@nixpkgs.nixlore.dev>
+In-Reply-To: <258801@nixpkgs.nixlore.dev>
+References: <258801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258808/commits/237cd25a162eb59cdbf5d801112780ff0ed138f2
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258801#issuecomment-1745088636
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/core/gnome-session/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/desktops/gnome/core/gnome-session/default.nix b/pkgs/desktops/gnome/core/gnome-session/default.nix
-index dcafff9e0ecf..3b33d289ddb0 100644
---- a/pkgs/desktops/gnome/core/gnome-session/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-session/default.nix
-@@ -1,4 +1,5 @@
- { fetchurl
-+, fetchpatch
- , lib
- , stdenv
- , substituteAll
-@@ -47,6 +48,12 @@ stdenv.mkDerivation rec {
-       dbusLaunch = "${dbus.lib}/bin/dbus-launch";
-       bash = "${bash}/bin/bash";
-     })
-+    # See #226355. Can be removed on update to v45.
-+    (fetchpatch {
-+      name = "fix-gnome-boxes-crash.patch";
-+      url = "https://gitlab.gnome.org/GNOME/gnome-session/commit/fab1a3b91677035d541de2c141f8073c4057342c.patch";
-+      hash = "sha256-2xeoNgV8UDexkufXDqimAplX0GC99tUWUqjw3kfN+5Q=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+Update PR.
