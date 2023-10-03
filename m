@@ -1,27 +1,29 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] `lib.fileset.trace`, `lib.fileset.traceVal`: init
-Date: Tue, 03 Oct 2023 15:58:03 +0000
-Message-ID: <256417.rc1344348103@nixpkgs.nixlore.dev>
-In-Reply-To: <256417.rc1344334598@nixpkgs.nixlore.dev>
-References: <256417@nixpkgs.nixlore.dev> <256417.rc1344334598@nixpkgs.nixlore.dev>
+Date: Tue, 03 Oct 2023 16:21:20 +0000
+Message-ID: <256417.rc1344391170@nixpkgs.nixlore.dev>
+In-Reply-To: <256417.rc1344331293@nixpkgs.nixlore.dev>
+References: <256417@nixpkgs.nixlore.dev> <256417.rc1344331293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256417#discussion_r1344348103
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256417#discussion_r1344391170
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fileset/tests.sh b/lib/fileset/tests.sh
-> @@ -101,16 +118,113 @@ expectFailure() {
+> diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
+> @@ -278,4 +281,115 @@ If a directory does not recursively contain any file, it is omitted from the sto
 > [...]
-> +
-> +            # Start inotifywait in the background to monitor all excluded paths
-> +            coproc watcher {
-> +                # inotifywait outputs a string on stderr when ready
-> +                # Redirect it to stdout so we can access it from the coproc's stdout fd
-> +                # exec so that the coprocess is inotify itself, making the kill below work correctly
-> +                # See below why we listen to both open and delete_self events
-> +                exec inotifywait --format='%e %w' --event open,delete_self --monitor "$@" 2>&1
+> +      trace: /home/user/src/myProject
+> +      trace: - Makefile (regular)
+> +      trace: - src (all files in directory)
+> +      trace: - tests
+> +      trace:   - run.sh (regular)
+> +      "/nix/store/...-source"
+> +  */
+> +  traceVal =
 
-As long as it passes in CI I think it's okay, this does allow some nice tests that would be impossible otherwise. (Btw this already existed before this PR, I just refactored the code here)
+> This function is only intended for debugging purposes.
+
+I misinterpreted that, but only when reading it in this function. Got it now. `{lib,lib.fileset}.trace{,Val}` commutes.
