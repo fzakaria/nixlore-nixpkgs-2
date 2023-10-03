@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustc: support clang-based stdenv
-Date: Tue, 03 Oct 2023 13:18:27 +0000
-Message-ID: <257950.rc1344093863@nixpkgs.nixlore.dev>
+Date: Tue, 03 Oct 2023 13:20:08 +0000
+Message-ID: <257950.rc1344096314@nixpkgs.nixlore.dev>
 In-Reply-To: <257950.rc1344091403@nixpkgs.nixlore.dev>
 References: <257950@nixpkgs.nixlore.dev> <257950.rc1344091403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257950#discussion_r1344093863
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257950#discussion_r1344096314
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ccForTarget  = ccPrefixForStdenv pkgsBuildTarget.targetPackages.stdenv;
 > +    cxxForTarget  = cxxPrefixForStdenv pkgsBuildTarget.targetPackages.stdenv;
 
-Hm, right, I do not know very well the use cases of `CC` / `CXX` outside of Rust bootstrapping.
+(I'm fine with adding this just for rustc, because when rustc updates to an appopriate version of the crate, we can undo it, but if we were to set this for all Rust builds (which I think we'd need to to get them to work if they hadn't updated cc), we'll be stuck with it forever.)
