@@ -1,30 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild: run activation inside systemd-run
-Date: Tue, 03 Oct 2023 06:34:02 +0000
-Message-ID: <258571.rc1343569488@nixpkgs.nixlore.dev>
-In-Reply-To: <258571.patch.ecd89093e178@nixpkgs.nixlore.dev>
-References: <258571@nixpkgs.nixlore.dev> <258571.patch.ecd89093e178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.censys: 2.2.6 -> 2.2.7
+Date: Tue, 03 Oct 2023 06:34:26 +0000
+Message-ID: <258734.c1744295742@nixpkgs.nixlore.dev>
+In-Reply-To: <258734@nixpkgs.nixlore.dev>
+References: <258734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258571#discussion_r1343569488
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258734#issuecomment-1744295742
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-> @@ -653,18 +653,41 @@ fi
-> [...]
->  if [[ "$action" = switch || "$action" = boot || "$action" = test || "$action" = dry-activate ]]; then
-> +    # Using systemd-run here to protect against PTY failures/network
-> +    # disconnections during rebuild.
-> +    # See: https://github.com/NixOS/nixpkgs/issues/39118
-> +    cmd=(
-> +        "systemd-run"
-> +        "-E" "LOCALE_ARCHIVE"
-> +        "-E" "NIX_PATH"
+Result of `nixpkgs-review pr 258734` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`switch-to-configuration` should not use `NIX_PATH` because everything has already been built. At this point nothing should need to call Nix commands anymore.
+  6 packages built:
 
-```suggestion
-```
+- python310Packages.censys
+- python310Packages.censys.dist
+- python311Packages.censys
+- python311Packages.censys.dist
+- theharvester
+- theharvester.dist
