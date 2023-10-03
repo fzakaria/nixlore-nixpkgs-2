@@ -1,15 +1,24 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc_cli: 1.58.1 -> 1.59.0
-Date: Tue, 03 Oct 2023 14:00:56 +0000
-Message-ID: <258718.merged.1696341656@nixpkgs.nixlore.dev>
-In-Reply-To: <258718@nixpkgs.nixlore.dev>
-References: <258718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vegeta: 12.11.0 -> 12.11.1
+Date: Tue, 03 Oct 2023 14:01:42 +0000
+Message-ID: <258715.rc1344159977@nixpkgs.nixlore.dev>
+In-Reply-To: <258715.patch.9bb85cc5c840@nixpkgs.nixlore.dev>
+References: <258715@nixpkgs.nixlore.dev> <258715.patch.9bb85cc5c840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258715#discussion_r1344159977
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c6112820753a6f67a92ebd153270722c1892ef6.
+> diff --git a/pkgs/tools/networking/vegeta/default.nix b/pkgs/tools/networking/vegeta/default.nix
+> @@ -5,17 +5,17 @@
+>  
+>  buildGoModule rec {
+>    pname = "vegeta";
+> -  version = "12.11.0";
+> +  version = "12.11.1";
+>    rev = "e04d9c0df8177e8633bff4afe7b39c2f3a9e7dea";
+
+What's this rev for?
