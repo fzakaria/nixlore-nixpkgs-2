@@ -1,27 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] picom-allusive: init for 0.3.1
-Date: Tue, 03 Oct 2023 21:30:41 +0000
-Message-ID: <258711.rc1344766100@nixpkgs.nixlore.dev>
-In-Reply-To: <258711.rc1343938825@nixpkgs.nixlore.dev>
-References: <258711@nixpkgs.nixlore.dev> <258711.rc1343938825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nload: enable on darwin
+Date: Tue, 03 Oct 2023 21:31:11 +0000
+Message-ID: <258864.c1745757599@nixpkgs.nixlore.dev>
+In-Reply-To: <258864@nixpkgs.nixlore.dev>
+References: <258864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258711#discussion_r1344766100
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258864#issuecomment-1745757599
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/picom/picom-allusive.nix b/pkgs/applications/window-managers/picom/picom-allusive.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    hash = "sha256-lk4Ll0mi9h3BAqwgOzFQw4WYKnSW9XTl3PjoK2E4WKg=";
-> +  };
-> +
-> +  postInstall = ''
-> +    chmod +x $out/bin/picom-trans
-> +  '' + oldAttrs.postInstall;
-> +
-> +  meta = with lib; {
-
-it's lib licen*s*es with an s
+The patch should be applied on all platforms, if it does not break anything on linux. Ideally of course upstreamed.
