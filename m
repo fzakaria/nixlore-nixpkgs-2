@@ -1,45 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mapcidr: 1.1.9 -> 1.1.10
-Date: Tue, 03 Oct 2023 07:51:29 +0000
-Message-ID: <258754.patch.c8c80e3590c2@nixpkgs.nixlore.dev>
-In-Reply-To: <258754@nixpkgs.nixlore.dev>
-References: <258754@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gtk4_4.10.4_=E2=86=92_4.13.1?=
+Date: Tue, 03 Oct 2023 07:52:31 +0000
+Message-ID: <258634.c1744396352@nixpkgs.nixlore.dev>
+In-Reply-To: <258634@nixpkgs.nixlore.dev>
+References: <258634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258754/commits/c8c80e3590c2f5a40f758bce196c4bac86b9a0fb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258634#issuecomment-1744396352
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/projectdiscovery/mapcidr/compare/refs/tags/v1.1.9...v1.1.10
+https://github.com/NixOS/nixpkgs/pull/247766 will have 4.12.3. 
 
-Changelog: https://github.com/projectdiscovery/mapcidr/releases/tag/v1.1.10
----
- pkgs/tools/misc/mapcidr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+4.13.1 is an unstable release, [no distros are shipping it](https://repology.org/project/gtk/versions), we likely won't start looking at it before we start packaging GNOME 46.
 
-diff --git a/pkgs/tools/misc/mapcidr/default.nix b/pkgs/tools/misc/mapcidr/default.nix
-index 773aa7589fa5..cbaf2ee51b4c 100644
---- a/pkgs/tools/misc/mapcidr/default.nix
-+++ b/pkgs/tools/misc/mapcidr/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "mapcidr";
--  version = "1.1.9";
-+  version = "1.1.10";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-/DKUB7ylOUh1kj1l5C6TbhfgmagJcTBFCoqjQIsbWg4=";
-+    hash = "sha256-4VBIcdlK3tHUNQT8FRJuzlUcgM17SSFWYi4zys7zgZU=";
-   };
- 
--  vendorHash = "sha256-YQEXOxu2IPvXNvqw0bzHnx0ALC/W4x9sU4m1GgvVH+g=";
-+  vendorHash = "sha256-HBX8Npd4jy5YXx70GV8h3woM6ArcgMWqu8dybj/wdRU=";
- 
-   modRoot = ".";
-   subPackages = [
+Looking at [the zrythm commit](https://gitlab.zrythm.org/zrythm/zrythm/-/commit/859879528ef1a31a9fb9a16d758d7420665d684c) that bumps the GTK version requirement, it makes use of `GskPath`, `GskPathBuilder`, according to the [GTK NEWS](https://gitlab.gnome.org/GNOME/gtk/-/blob/main/NEWS), these APIs are still considered experimental, and may change until 4.14.
