@@ -1,27 +1,43 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "witchof0x20" <witchof0x20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild: run activation inside systemd-run
-Date: Tue, 03 Oct 2023 09:14:43 +0000
-Message-ID: <258571.rc1343780796@nixpkgs.nixlore.dev>
-In-Reply-To: <258571.rc1343578909@nixpkgs.nixlore.dev>
-References: <258571@nixpkgs.nixlore.dev> <258571.rc1343578909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xivlauncher: 1.0.4 -> 1.0.5
+Date: Tue, 03 Oct 2023 09:15:40 +0000
+Message-ID: <258767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258571#discussion_r1343780796
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258767
+X-GitHub-Login: witchof0x20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-> @@ -653,18 +653,41 @@ fi
-> [...]
-> +    # Using systemd-run here to protect against PTY failures/network
-> +    # disconnections during rebuild.
-> +    # See: https://github.com/NixOS/nixpkgs/issues/39118
-> +    cmd=(
-> +        "systemd-run"
-> +        "-E" "LOCALE_ARCHIVE"
-> +        "-E" "NIX_PATH"
-> +        "-E" "PATH"
+## Description of changes
+Update xivlauncher: 1.0.4 no longer updates the game properly.
 
-Yes, not needed. Will remove it too.
+Sorry about the format changes, vim did them with nixpkgs-fmt automatically. If they're too bothersome, I can revert.
+
+changelog: https://github.com/goatcorp/XIVLauncher.Core/releases/tag/1.0.5
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258767
+base-commit: 9c3f0aeb549393656cf9223c0e75e6bafa435c4e
