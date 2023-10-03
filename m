@@ -1,25 +1,48 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nload: enable on darwin
-Date: Tue, 03 Oct 2023 21:22:26 +0000
-Message-ID: <258864.rc1344758441@nixpkgs.nixlore.dev>
-In-Reply-To: <258864.rc1344753434@nixpkgs.nixlore.dev>
-References: <258864@nixpkgs.nixlore.dev> <258864.rc1344753434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] lib/options: mkPackageOption: document better, add pkgsText and usePname options, refactor
+Date: Tue, 03 Oct 2023 21:26:29 +0000
+Message-ID: <258866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258864#discussion_r1344758441
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258866
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/nload/default.nix b/pkgs/applications/networking/nload/default.nix
-> @@ -20,9 +20,10 @@ stdenv.mkDerivation rec {
->        name = "nload-0.7.4-Eliminate-flicker-on-some-terminals.patch";
->        sha256 = "10yppy5l50wzpcvagsqkbyf1rcan6aj30am4rw8hmkgnbidf4zbq";
->      })
-> -  ];
-> +  ] ++ lib.optional stdenv.isDarwin ./macos.patch;
+## Description of changes
 
-brew fetches it from https://sourceforge.net/p/nload/bugs/_discuss/thread/c9b68d8e/4a65/attachment/devreader-bsd.cpp.patch but that patch contains only one of the changes
+I have noticed that changes to `mkPackageOption` have left the documentation behind. I have updated the documentation.
 
-the other change is embedded inline here, which is very ugly: https://raw.githubusercontent.com/Homebrew/homebrew-core/master/Formula/n/nload.rb
+I also noticed the documentation encourages users to pass alternative package sets to the function,
+but as it is implemented, this would lead to end-user confusion. I have added a parameter that alleviates this.
+
+I added another parameter that could be useful in niche cases, which has necessitated a refactor,
+but I think the refactor leaves the function easier to read anyways. However, for this change in particular I request feedback.
+
+I have only done rudimentary tests by inspecting the output of the function in `nix repl`.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258866
+base-commit: e2071a1ad08edbbf4ba48b4f4bee7e35ac126e29
