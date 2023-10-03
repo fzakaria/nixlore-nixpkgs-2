@@ -1,69 +1,25 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/searx: little makeover
-Date: Tue, 03 Oct 2023 14:58:02 +0000
-Message-ID: <258813.patch.e793d18455b8@nixpkgs.nixlore.dev>
-In-Reply-To: <258813@nixpkgs.nixlore.dev>
-References: <258813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] release.nix: generate bootstrap tools for musl
+Date: Tue, 03 Oct 2023 15:01:45 +0000
+Message-ID: <258564.rc1344266519@nixpkgs.nixlore.dev>
+In-Reply-To: <258564.rc1344229566@nixpkgs.nixlore.dev>
+References: <258564@nixpkgs.nixlore.dev> <258564.rc1344229566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258813/commits/e793d18455b876f8273e94f8de602966f6fd9c5a
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258564#discussion_r1344266519
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/searx.nix | 17 +++++------------
- 1 file changed, 5 insertions(+), 12 deletions(-)
+> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+> @@ -11,8 +11,8 @@
+>  { nixpkgs ? { outPath = (import ../../lib).cleanSource ../..; revCount = 1234; shortRev = "abcdef"; revision = "0000000000000000000000000000000000000000"; }
+>  , officialRelease ? false
+>    # The platforms for which we build Nixpkgs.
+> -, supportedSystems ? [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ]
+> -, limitedSupportedSystems ? [ "i686-linux" ]
+> +, supportedSystems ? [ "x86_64-unknown-linux-gnu" "x86_64-apple-darwin" "aarch64-unknown-linux-gnu" "aarch64-apple-darwin" ]
+> +, limitedSupportedSystems ? [ "aarch64-unknown-linux-musl" "i686-unknown-linux-gnu" "x86_64-unknown-linux-musl" ]
 
-diff --git a/nixos/modules/services/networking/searx.nix b/nixos/modules/services/networking/searx.nix
-index 575631a64d23..8054f01d705f 100644
---- a/nixos/modules/services/networking/searx.nix
-+++ b/nixos/modules/services/networking/searx.nix
-@@ -43,12 +43,8 @@ in
-       [ "services" "searx" "settingsFile" ])
-   ];
- 
--  ###### interface
--
-   options = {
--
-     services.searx = {
--
-       enable = mkOption {
-         type = types.bool;
-         default = false;
-@@ -190,9 +186,6 @@ in
- 
-   };
- 
--
--  ###### implementation
--
-   config = mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package ];
- 
-@@ -234,10 +227,10 @@ in
-       };
-     };
- 
--    systemd.services.uwsgi = mkIf (cfg.runInUwsgi)
--      { requires = [ "searx-init.service" ];
--        after = [ "searx-init.service" ];
--      };
-+    systemd.services.uwsgi = mkIf cfg.runInUwsgi {
-+      requires = [ "searx-init.service" ];
-+      after = [ "searx-init.service" ];
-+    };
- 
-     services.searx.settings = {
-       # merge NixOS settings with defaults settings.yml
-@@ -245,7 +238,7 @@ in
-       redis.url = lib.mkIf cfg.redisCreateLocally "unix://${config.services.redis.servers.searx.unixSocket}";
-     };
- 
--    services.uwsgi = mkIf (cfg.runInUwsgi) {
-+    services.uwsgi = mkIf cfg.runInUwsgi {
-       enable = true;
-       plugins = [ "python3" ];
- 
+It actually looks like there are callers of this file that I forgot to update, so I'll fix that too.
