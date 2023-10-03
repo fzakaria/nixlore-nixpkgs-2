@@ -1,19 +1,22 @@
-From: "pokon548" <pokon548@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zhixi: init at 2.1.3.1
-Date: Tue, 03 Oct 2023 10:09:33 +0000
-Message-ID: <258760.c1744649248@nixpkgs.nixlore.dev>
-In-Reply-To: <258760@nixpkgs.nixlore.dev>
-References: <258760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckstation: unstable-2023-04-14 -> unstable-2023-09-30
+Date: Tue, 03 Oct 2023 10:10:16 +0000
+Message-ID: <258661.rc1343855745@nixpkgs.nixlore.dev>
+In-Reply-To: <258661.patch.bb5ab0afcfa1@nixpkgs.nixlore.dev>
+References: <258661@nixpkgs.nixlore.dev> <258661.patch.bb5ab0afcfa1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258760#issuecomment-1744649248
-X-GitHub-Login: pokon548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258661#discussion_r1343855745
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Please ignore update notice from the app, as it will wrongly download Windows prebuilt binary.
-> 
-> Maybe it would be good with some way of making users aware of this (somehow)?
+> diff --git a/pkgs/applications/emulators/duckstation/default.nix b/pkgs/applications/emulators/duckstation/default.nix
+> @@ -61,9 +78,9 @@ stdenv.mkDerivation {
+>    ++ cubeb.passthru.backendLibs;
+>  
+>    cmakeFlags = [
+> -    "-DUSE_DRMKMS=ON"
 
-Maybe by adding `lib.warn` to print a warning to stdout?
+If I'm not mistaken, with that removed, `mesa` can be removed from the dependencies.
