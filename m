@@ -1,23 +1,27 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nload: enable on darwin
-Date: Tue, 03 Oct 2023 21:29:48 +0000
-Message-ID: <258864.rc1344765392@nixpkgs.nixlore.dev>
-In-Reply-To: <258864.rc1344753434@nixpkgs.nixlore.dev>
-References: <258864@nixpkgs.nixlore.dev> <258864.rc1344753434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] picom-allusive: init for 0.3.1
+Date: Tue, 03 Oct 2023 21:30:41 +0000
+Message-ID: <258711.rc1344766100@nixpkgs.nixlore.dev>
+In-Reply-To: <258711.rc1343938825@nixpkgs.nixlore.dev>
+References: <258711@nixpkgs.nixlore.dev> <258711.rc1343938825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258864#discussion_r1344765392
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258711#discussion_r1344766100
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/nload/default.nix b/pkgs/applications/networking/nload/default.nix
-> @@ -20,9 +20,10 @@ stdenv.mkDerivation rec {
->        name = "nload-0.7.4-Eliminate-flicker-on-some-terminals.patch";
->        sha256 = "10yppy5l50wzpcvagsqkbyf1rcan6aj30am4rw8hmkgnbidf4zbq";
->      })
-> -  ];
-> +  ] ++ lib.optional stdenv.isDarwin ./macos.patch;
+> diff --git a/pkgs/applications/window-managers/picom/picom-allusive.nix b/pkgs/applications/window-managers/picom/picom-allusive.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    hash = "sha256-lk4Ll0mi9h3BAqwgOzFQw4WYKnSW9XTl3PjoK2E4WKg=";
+> +  };
+> +
+> +  postInstall = ''
+> +    chmod +x $out/bin/picom-trans
+> +  '' + oldAttrs.postInstall;
+> +
+> +  meta = with lib; {
 
-I first tried to fetch the one patch. but that failed to apply. so I just combined both in a file
+it's lib licen*s*es with an s
