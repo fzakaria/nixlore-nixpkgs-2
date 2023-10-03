@@ -1,48 +1,111 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] lib/options: mkPackageOption: document better, add pkgsText and usePname options, refactor
-Date: Tue, 03 Oct 2023 21:26:29 +0000
-Message-ID: <258866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] lib/options: correct and improve documentation of mkPackageOption
+Date: Tue, 03 Oct 2023 21:26:30 +0000
+Message-ID: <258866.patch.19241f5618f7@nixpkgs.nixlore.dev>
+In-Reply-To: <258866@nixpkgs.nixlore.dev>
+References: <258866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258866/commits/19241f5618f73974a3bd79853f5869c4f1dde537
 X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I have noticed that changes to `mkPackageOption` have left the documentation behind. I have updated the documentation.
-
-I also noticed the documentation encourages users to pass alternative package sets to the function,
-but as it is implemented, this would lead to end-user confusion. I have added a parameter that alleviates this.
-
-I added another parameter that could be useful in niche cases, which has necessitated a refactor,
-but I think the refactor leaves the function easier to read anyways. However, for this change in particular I request feedback.
-
-I have only done rudimentary tests by inspecting the output of the function in `nix repl`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258866
-base-commit: e2071a1ad08edbbf4ba48b4f4bee7e35ac126e29
+ lib/options.nix | 49 ++++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 36 insertions(+), 13 deletions(-)
+
+diff --git a/lib/options.nix b/lib/options.nix
+index c42bc1e6c67e..7491055933f4 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -108,8 +108,8 @@ rec {
+      package a module should use for some purpose.
+ 
+      The package is specified in the third argument under `default` as a list of strings
+-     representing its attribute path in nixpkgs (or another package set).
+-     Because of this, you need to pass nixpkgs itself (or a subset) as the first argument.
++     representing its attribute path in nixpkgs.
++     Because of this, you need to pass nixpkgs itself as the first argument.
+ 
+      The second argument may be either a string or a list of strings.
+      It provides the display name of the package in the description of the generated option
+@@ -118,43 +118,66 @@ rec {
+ 
+      To include extra information in the description, pass `extraDescription` to
+      append arbitrary text to the generated description.
++
+      You can also pass an `example` value, either a literal string or an attribute path.
+ 
+-     The default argument can be omitted if the provided name is
+-     an attribute of pkgs (if name is a string) or a
+-     valid attribute path in pkgs (if name is a list).
++     The `default` argument can be omitted if the provided name is
++     an attribute of pkgs (if `name` is a string) or a valid attribute path in pkgs (if `name` is a list).
++     You can also set `default` to just a string in which case it is interpreted as an attribute name
++     (a singleton attribute path, if you will).
+ 
+      If you wish to explicitly provide no default, pass `null` as `default`.
+ 
+-     Type: mkPackageOption :: pkgs -> (string|[string]) -> { default? :: [string], example? :: null|string|[string], extraDescription? :: string } -> option
++     If you want users to be able to set no package, pass `nullable = true`.
++     In this mode a `default = null` will not be interpreted as no default and is interpreted literally.
++
++     Type: mkPackageOption :: pkgs -> (string|[string]) -> { nullable? :: bool, default? :: string|[string], example? :: null|string|[string], extraDescription? :: string } -> option
+ 
+      Example:
+        mkPackageOption pkgs "hello" { }
+-       => { _type = "option"; default = «derivation /nix/store/3r2vg51hlxj3cx5vscp0vkv60bqxkaq0-hello-2.10.drv»; defaultText = { ... }; description = "The hello package to use."; type = { ... }; }
++       => { ...; default = pkgs.hello; defaultText = literalExpression "pkgs.hello"; description = "The hello package to use."; type = package; }
+ 
+      Example:
+        mkPackageOption pkgs "GHC" {
+          default = [ "ghc" ];
+          example = "pkgs.haskell.packages.ghc92.ghc.withPackages (hkgs: [ hkgs.primes ])";
+        }
+-       => { _type = "option"; default = «derivation /nix/store/jxx55cxsjrf8kyh3fp2ya17q99w7541r-ghc-8.10.7.drv»; defaultText = { ... }; description = "The GHC package to use."; example = { ... }; type = { ... }; }
++       => { ...; default = pkgs.ghc; defaultText = literalExpression "pkgs.ghc"; description = "The GHC package to use."; example = literalExpression "pkgs.haskell.packages.ghc92.ghc.withPackages (hkgs: [ hkgs.primes ])"; type = package; }
+ 
+      Example:
+-       mkPackageOption pkgs [ "python39Packages" "pytorch" ] {
++       mkPackageOption pkgs [ "python3Packages" "pytorch" ] {
+          extraDescription = "This is an example and doesn't actually do anything.";
+        }
+-       => { _type = "option"; default = «derivation /nix/store/gvqgsnc4fif9whvwd9ppa568yxbkmvk8-python3.9-pytorch-1.10.2.drv»; defaultText = { ... }; description = "The pytorch package to use. This is an example and doesn't actually do anything."; type = { ... }; }
++       => { ...; default = pkgs.python3Packages.pytorch; defaultText = literalExpression "pkgs.python3Packages.pytorch"; description = "The pytorch package to use. This is an example and doesn't actually do anything."; type = package; }
++
++     Example:
++       mkPackageOption pkgs "nushell" {
++         nullable = true;
++       }
++       => { ...; default = pkgs.nushell; defaultText = literalExpression "pkgs.nushell"; description = "The nushell package to use."; type = nullOr package; }
+ 
++     Example:
++       mkPackageOption pkgs "coreutils" {
++         default = null;
++       }
++       => { ...; description = "The coreutils package to use."; type = package; }
++
++     Example:
++       mkPackageOption pkgs "dbus" {
++         nullable = true;
++         default = null;
++       }
++       => { ...; default = null; description = "The dbus package to use."; type = nullOr package; }
+   */
+   mkPackageOption =
+-    # Package set (a specific version of nixpkgs or a subset)
++    # Package set (an instantiation of nixpkgs such as pkgs in modules)
+     pkgs:
+       # Name for the package, shown in option description
+       name:
+       {
+-        # Whether the package can be null, for example to disable installing a package altogether.
++        # Whether the package can be null, for example to disable installing a package altogether (defaults to false)
+         nullable ? false,
+-        # The attribute path where the default package is located (may be omitted)
++        # The attribute path where the default package is located (may be omitted, in which case it is copied from `name`)
+         default ? name,
+         # A string or an attribute path to use as an example (may be omitted)
+         example ? null,
