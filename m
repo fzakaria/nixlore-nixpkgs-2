@@ -1,33 +1,22 @@
-From: "c4710n" <c4710n@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: erlang and elixir broken on macOS Sonoma
-Date: Tue, 03 Oct 2023 06:32:43 +0000
-Message-ID: <257880.c1744294048@nixpkgs.nixlore.dev>
-In-Reply-To: <257880@nixpkgs.nixlore.dev>
-References: <257880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-09-28
+Date: Tue, 03 Oct 2023 08:24:48 +0000
+Message-ID: <257792.c1744455146@nixpkgs.nixlore.dev>
+In-Reply-To: <257792@nixpkgs.nixlore.dev>
+References: <257792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257880#issuecomment-1744294048
-X-GitHub-Login: c4710n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257792#issuecomment-1744455146
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And, you can also use an overlay for this. It will override erlang at very low level, so you don't have to override erlang related packages separately.
-
-```nix
-_final: prev: {
-  beam = prev.beam // {
-    interpreters = prev.beam.interpreters // {
-      erlang_26 = prev.beam.interpreters.erlang_26.overrideAttrs (_finalAttrs: prevAttrs: {
-        configureFlags = prevAttrs.configureFlags ++ [ "--disable-jit" ];
-      });
-
-      erlang_25 = prev.beam.interpreters.erlang_25.overrideAttrs (_finalAttrs: prevAttrs: {
-        configureFlags = prevAttrs.configureFlags ++ [ "--disable-jit" ];
-      });
-    };
-  };
-}
-```
-
-> I don't know how to override a nested attrset so far. Sorry for the ugly code.
+- [x] `nix` won't build on `*-darwin` (the default even)
+  https://hydra.nixos.org/build/237037805/nixlog/3/tail
+- [x] `python3*Packages.pycurl` looks the same:
+    https://hydra.nixos.org/build/236840872/nixlog/2/tail
+- [x] also `bind`
+  https://hydra.nixos.org/build/236768741/nixlog/4/tail 
+  
+Probably resolved all these by downgrading libkrb5 again in db3429f8c7c4d
