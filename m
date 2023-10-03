@@ -1,19 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: init at 0.17.0
-Date: Tue, 03 Oct 2023 21:15:26 +0000
-Message-ID: <258341.c1745737525@nixpkgs.nixlore.dev>
-In-Reply-To: <258341@nixpkgs.nixlore.dev>
-References: <258341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmake: 2.8.2 -> 2.8.3
+Date: Tue, 03 Oct 2023 21:33:29 +0000
+Message-ID: <258403.merged.1696368809@nixpkgs.nixlore.dev>
+In-Reply-To: <258403@nixpkgs.nixlore.dev>
+References: <258403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258341#issuecomment-1745737525
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258403
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 258341` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- bruno
+Merged into master as 12fc4fee4c47ca5536770777f3d5cc66910112cf.
