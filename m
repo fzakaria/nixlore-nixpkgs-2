@@ -1,29 +1,26 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Xyz00777" <Xyz00777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild: run activation inside systemd-run
-Date: Tue, 03 Oct 2023 19:34:21 +0000
-Message-ID: <258571.rc1344631996@nixpkgs.nixlore.dev>
-In-Reply-To: <258571.rc1344055744@nixpkgs.nixlore.dev>
-References: <258571@nixpkgs.nixlore.dev> <258571.rc1344055744@nixpkgs.nixlore.dev>
+Subject: Re: nixos/paperless: paperless-scheduler.service fails to start: Failed to set up mount namespacing
+Date: Tue, 03 Oct 2023 19:35:55 +0000
+Message-ID: <258823.c1745601439@nixpkgs.nixlore.dev>
+In-Reply-To: <258823@nixpkgs.nixlore.dev>
+References: <258823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258571#discussion_r1344631996
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258823#issuecomment-1745601439
+X-GitHub-Login: Xyz00777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-> @@ -653,18 +653,45 @@ fi
-> [...]
-> +    # You may also want to explicitly set NIXOS_IGNORE_SYSTEMD_RUN environment
-> +    # variable, since systemd-run runs inside an isolated environment and
-> +    # this may break some post-switch scripts. However keep in mind that this
-> +    # may be dangerous in remote access (e.g. SSH).
-> +    if [[ -z "$NIXOS_IGNORE_SYSTEMD_RUN" ]] && targetHostCmd "${cmd[@]}" true &>/dev/null; then
-> +        logVerbose "Using systemd-run to switch the configuration."
-> +    else
-> +        logVerbose "Skipping systemd-run to switch configuration since it is not working in target host or NIXOS_IGNORE_SYSTEMD_RUN env is set."
++1 habe die selbe fehlermeldung
 
-@ElvishJerricco you're right!
-
-The warning should only apply when `NIXOS_IGNORE_SYSTEMD_RUN` is set.
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.35, NixOS, 23.11 (Tapir), 23.11pre531320.0c7ffbc66e6d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
