@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unrar: 6.2.5 -> 6.2.11
-Date: Wed, 27 Sep 2023 10:13:21 +0000
-Message-ID: <228260.closed.1695809601@nixpkgs.nixlore.dev>
-In-Reply-To: <228260@nixpkgs.nixlore.dev>
-References: <228260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searx: pin flask-babel to 2.0.0
+Date: Tue, 03 Oct 2023 14:58:12 +0000
+Message-ID: <228078.c1745156285@nixpkgs.nixlore.dev>
+In-Reply-To: <228078@nixpkgs.nixlore.dev>
+References: <228078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228260
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228078#issuecomment-1745156285
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I started this in #258813
