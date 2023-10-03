@@ -1,15 +1,17 @@
 From: "witchof0x20" <witchof0x20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xivlauncher: 1.0.4 -> 1.0.5
-Date: Tue, 03 Oct 2023 17:06:52 +0000
-Message-ID: <258767.closed.1696352812@nixpkgs.nixlore.dev>
-In-Reply-To: <258767@nixpkgs.nixlore.dev>
-References: <258767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xivlauncher: 1.0.4 -> 1.0.6
+Date: Tue, 03 Oct 2023 17:07:40 +0000
+Message-ID: <258794.r1655725482@nixpkgs.nixlore.dev>
+In-Reply-To: <258794@nixpkgs.nixlore.dev>
+References: <258794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258794#pullrequestreview-1655725482
 X-GitHub-Login: witchof0x20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: witchof0x20 <witchof0x20@users.noreply.github.com>
