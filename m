@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-ai-generativelanguage: 0.3.3 -> 0.3.4
-Date: Tue, 03 Oct 2023 06:59:03 +0000
-Message-ID: <258739.c1744322396@nixpkgs.nixlore.dev>
-In-Reply-To: <258739@nixpkgs.nixlore.dev>
-References: <258739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] percona-xtrabackup_8_0: 8.0.29-22 -> 8.0.34-29
+Date: Tue, 03 Oct 2023 07:03:22 +0000
+Message-ID: <258686.r1654478263@nixpkgs.nixlore.dev>
+In-Reply-To: <258686@nixpkgs.nixlore.dev>
+References: <258686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258739#issuecomment-1744322396
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258686#pullrequestreview-1654478263
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 258739` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  9 packages built:
-
-- home-assistant-component-tests.google_generative_ai_conversation
-- python310Packages.google-ai-generativelanguage
-- python310Packages.google-ai-generativelanguage.dist
-- python310Packages.google-generativeai
-- python310Packages.google-generativeai.dist
-- python311Packages.google-ai-generativelanguage
-- python311Packages.google-ai-generativelanguage.dist
-- python311Packages.google-generativeai
-- python311Packages.google-generativeai.dist
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
