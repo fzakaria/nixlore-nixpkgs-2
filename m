@@ -1,37 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] retroarchBare: 1.16.0 -> 1.16.0.3
-Date: Tue, 03 Oct 2023 19:21:51 +0000
-Message-ID: <258848.patch.d69860bf7f01@nixpkgs.nixlore.dev>
-In-Reply-To: <258848@nixpkgs.nixlore.dev>
-References: <258848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffutils: disable tests on aarch64 musl
+Date: Tue, 03 Oct 2023 19:26:35 +0000
+Message-ID: <258689.c1745588212@nixpkgs.nixlore.dev>
+In-Reply-To: <258689@nixpkgs.nixlore.dev>
+References: <258689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258848/commits/d69860bf7f01c922a3f13b1a5763d005a54f7bca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258689#issuecomment-1745588212
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`nix build --impure --expr "with import ./. { crossSystem = { config = \"x86_64-unknown-linux-musl\"; }; }; diffutils"`
+fails too
 
-diff --git a/pkgs/applications/emulators/retroarch/default.nix b/pkgs/applications/emulators/retroarch/default.nix
-index 4bbf63bb1c34..6b7da614cdbe 100644
---- a/pkgs/applications/emulators/retroarch/default.nix
-+++ b/pkgs/applications/emulators/retroarch/default.nix
-@@ -46,12 +46,12 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "retroarch-bare";
--  version = "1.16.0";
-+  version = "1.16.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "RetroArch";
--    hash = "sha256-aP3/IDs18Q32efFlp4XYDKpdoAm2+QwzhrMxmt3pSvE=";
-+    hash = "sha256-BT+LzRDoQF03aNT2Kg7YaSWhK74CvOOiHUeHDtFpe9s=";
-     rev = "v${version}";
-   };
- 
+```
+FAIL: test-getopt-gnu
+=====================
+test-getopt.h:659: assertion 'optind == 2' failed
+FAIL test-getopt-gnu (exit status: 134)
+FAIL: test-getopt-posix
+=======================
+test-getopt.h:659: assertion 'optind == 2' failed
+FAIL test-getopt-posix (exit status: 134)
+SKIP: test-mbrtowc1.sh
+======================
+```
+
+`pkgsMusl.diffutils` builds
