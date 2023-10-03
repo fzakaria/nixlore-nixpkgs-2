@@ -1,27 +1,31 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] appimageTools: add libmpg123 to the environment
-Date: Tue, 03 Oct 2023 19:42:15 +0000
-Message-ID: <258852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dex: fix start with latest systemd update
+Date: Tue, 03 Oct 2023 19:43:35 +0000
+Message-ID: <258853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258852
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258853
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+With those settings starting dex crashed with:
+```
+Oct 03 21:37:51 hydrogen (tart-pre)[11048]: dex.service: Failed to set up mount namespacing: /run/systemd/mount-rootfs/sys/fs/cgroup/system.slice/dex.service/memory.pressure: No such file or directory
+Oct 03 21:37:51 hydrogen (tart-pre)[11048]: dex.service: Failed at step NAMESPACE spawning /nix/store/q8clp1lm8jznxf9330jd8cwc6mdy6glz-dex-start-pre: No such file or directory
+```
 ## Description of changes
-Added libmpg123 to environment for appimages. This is to fix the Slippi Online appimage that comes with the Slippi Launcher and currently fails to run with `undefined symbol: mpg123_info2`.
 
 ## Things done
 
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
 - [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
+- [x] Tested, as applicable:
   - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
   - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
   - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
@@ -35,5 +39,5 @@ Added libmpg123 to environment for appimages. This is to fix the Slippi Online a
 - [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258852
-base-commit: 41a95526e9c65e98cbc39ae02e202d11cf1d1bf4
+GitHub: https://github.com/NixOS/nixpkgs/pull/258853
+base-commit: 6cb97f4788f4c890c587ae726df00199ce911a0a
