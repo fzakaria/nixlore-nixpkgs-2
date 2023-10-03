@@ -1,15 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "witchof0x20" <witchof0x20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtcreator fails to build in nixus-unstable
-Date: Tue, 03 Oct 2023 17:22:02 +0000
-Message-ID: <258786.c1745409782@nixpkgs.nixlore.dev>
-In-Reply-To: <258786@nixpkgs.nixlore.dev>
-References: <258786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xivlauncher: 1.0.4 -> 1.0.6
+Date: Tue, 03 Oct 2023 17:25:24 +0000
+Message-ID: <258794.c1745414491@nixpkgs.nixlore.dev>
+In-Reply-To: <258794@nixpkgs.nixlore.dev>
+References: <258794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258786#issuecomment-1745409782
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258794#issuecomment-1745414491
+X-GitHub-Login: witchof0x20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, thank you for letting me know, @khaneliman and @wineee! I started worrying it failed just on my systems, because I even tried to pin down qtcreator on my last working flake nixpkgs commit hash, but the build process still failed...
+Also this will need a backport when ready
