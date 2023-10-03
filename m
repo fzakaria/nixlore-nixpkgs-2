@@ -1,23 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/make-squashfs.nix: allow disabling compression
-Date: Tue, 03 Oct 2023 19:46:19 +0000
-Message-ID: <256709.rc1344647958@nixpkgs.nixlore.dev>
-In-Reply-To: <256709.rc1334693558@nixpkgs.nixlore.dev>
-References: <256709@nixpkgs.nixlore.dev> <256709.rc1334693558@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpx-viewer:_0.4.0_=E2=86=92_0.5.0?=
+Date: Tue, 03 Oct 2023 20:05:59 +0000
+Message-ID: <256727.merged.1696363559@nixpkgs.nixlore.dev>
+In-Reply-To: <256727@nixpkgs.nixlore.dev>
+References: <256727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256709#discussion_r1344647958
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256727
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-squashfs.nix b/nixos/lib/make-squashfs.nix
-> @@ -8,6 +8,9 @@
->    comp ? "xz -Xdict-size 100%"
->  }:
->  
-> +let
-> +  compFlag = if comp == "none" then "-no-compression" else "-comp ${comp}";
-
-(Hope it's okay, I'm going to mark this as resolved, I did at least get rid of the stringy-"none" business. And I re-tested this change with `isoImage.compression = null` and testing it with my flake script that builds the ISO and tests it.)
+Merged into master as 1a6b49ed47afa18676bcd6e7cd4c0550b847c156.
