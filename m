@@ -1,23 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `lib.fileset`: Representation for empty file sets without a base path
-Date: Tue, 03 Oct 2023 20:00:42 +0000
-Message-ID: <257351.rc1344663418@nixpkgs.nixlore.dev>
-In-Reply-To: <257351.rc1344343997@nixpkgs.nixlore.dev>
-References: <257351@nixpkgs.nixlore.dev> <257351.rc1344343997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prefetch-yarn-deps: Fix handling of scoped packages
+Date: Tue, 03 Oct 2023 20:05:15 +0000
+Message-ID: <257337.c1745644442@nixpkgs.nixlore.dev>
+In-Reply-To: <257337@nixpkgs.nixlore.dev>
+References: <257337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257351#discussion_r1344663418
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257337#issuecomment-1745644442
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fileset/README.md b/lib/fileset/README.md
-> @@ -41,9 +41,16 @@ An attribute set with these values:
->  - `_type` (constant string `"fileset"`):
->    Tag to indicate this value is a file set.
->  
-> -- `_internalVersion` (constant `2`, the current version):
-> +- `_internalVersion` (constant `3`, the current version):
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Now done in https://github.com/NixOS/nixpkgs/pull/258832 (already merged myself)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2716
