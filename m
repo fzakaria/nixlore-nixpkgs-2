@@ -1,53 +1,27 @@
-From: "V" <v@anomalous.eu>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyside6: fix building against qt 6.5.3
-Date: Tue, 03 Oct 2023 14:32:19 +0000
-Message-ID: <258810.patch.b3314b317c1d@nixpkgs.nixlore.dev>
-In-Reply-To: <258810@nixpkgs.nixlore.dev>
-References: <258810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] release.nix: generate bootstrap tools for musl
+Date: Tue, 03 Oct 2023 14:32:27 +0000
+Message-ID: <258564.rc1344210457@nixpkgs.nixlore.dev>
+In-Reply-To: <258564@nixpkgs.nixlore.dev>
+References: <258564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258810/commits/b3314b317c1d9bb1849a671cfbb452fe3c9aca0f
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258564#discussion_r1344210457
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In https://codereview.qt-project.org/c/qt/qtbase/+/372719, certain
-logging macro definitions were changed slightly, altering their
-semantics, and requiring changes to callsites. Despite the Qt Project
-releasing version 6.5.3 of the base library, they've yet to give pyside
-the same treatment, so let's pull in the fix until that changes.
+> diff --git a/nixos/release.nix b/nixos/release.nix
+> @@ -77,36 +77,37 @@ let
+> [...]
+>  
+> -      tarball = config.system.build.tarball;
+> +      tarball = nixosConfig.system.build.tarball;
+>  
+>      in
+>        tarball //
+>          { meta = {
+> -            description = "NixOS system tarball for ${system} - ${stdenv.hostPlatform.linux-kernel.name}";
 
-Change-Id: Ic9edabcf1b3d96bf62fbd9356366a9982ab9ecae
-Fixes: #258442
----
- pkgs/development/python-modules/pyside6/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/development/python-modules/pyside6/default.nix b/pkgs/development/python-modules/pyside6/default.nix
-index be99c0a086fb..e03516742527 100644
---- a/pkgs/development/python-modules/pyside6/default.nix
-+++ b/pkgs/development/python-modules/pyside6/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , stdenv
-+, fetchpatch2
- , cmake
- , ninja
- , python
-@@ -15,6 +16,15 @@ stdenv.mkDerivation rec {
- 
-   sourceRoot = "pyside-setup-everywhere-src-${version}/sources/${pname}";
- 
-+  patches = [
-+    # Needed to build against qt 6.5.3, until pyside 6.5.3 is released
-+    (fetchpatch2 {
-+      url = "https://code.qt.io/cgit/pyside/pyside-setup.git/patch/sources/pyside6?id=63ef7628091c8827e3d0d688220d3ae165587eb2";
-+      hash = "sha256-TN1xdBkrzZhNontShMC1SKyJK6a8fOk/Di3zX3kv5+I=";
-+      stripLen = 2;
-+    })
-+  ];
-+
-   # FIXME: cmake/Macros/PySideModules.cmake supposes that all Qt frameworks on macOS
-   # reside in the same directory as QtCore.framework, which is not true for Nix.
-   postPatch = lib.optionalString stdenv.isLinux ''
+Is this `stdenv` still in scope?
