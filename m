@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] aliases: cleanup throws from before 2023-01-01
-Date: Tue, 03 Oct 2023 21:57:13 +0000
-Message-ID: <258462.c1745789801@nixpkgs.nixlore.dev>
-In-Reply-To: <258462@nixpkgs.nixlore.dev>
-References: <258462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: init at 0.17.0
+Date: Tue, 03 Oct 2023 22:01:52 +0000
+Message-ID: <258341.r1656198676@nixpkgs.nixlore.dev>
+In-Reply-To: <258341@nixpkgs.nixlore.dev>
+References: <258341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258462#issuecomment-1745789801
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258341#pullrequestreview-1656198676
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Solving conflict
+Approved.
+
+Reviewed-by: lucasew <lucasew@users.noreply.github.com>
