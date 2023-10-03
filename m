@@ -1,93 +1,66 @@
 From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] spfft: init at 1.0.6
-Date: Tue, 03 Oct 2023 20:50:30 +0000
-Message-ID: <258863.patch.0365c4b1d07a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] costa: init at 2.2.2
+Date: Tue, 03 Oct 2023 20:50:31 +0000
+Message-ID: <258863.patch.3a7879533e3d@nixpkgs.nixlore.dev>
 In-Reply-To: <258863@nixpkgs.nixlore.dev>
 References: <258863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258863/commits/0365c4b1d07ad7d67388068d19e1d5055aec8dc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258863/commits/3a7879533e3d3d8f0ddbb1945942575b3a812d8b
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-spfft: fix openmp on darwin
+costa: limit to linux
 ---
- pkgs/by-name/sp/spfft/package.nix | 67 +++++++++++++++++++++++++++++++
- 1 file changed, 67 insertions(+)
- create mode 100644 pkgs/by-name/sp/spfft/package.nix
+ pkgs/by-name/co/costa/package.nix | 40 +++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/co/costa/package.nix
 
-diff --git a/pkgs/by-name/sp/spfft/package.nix b/pkgs/by-name/sp/spfft/package.nix
+diff --git a/pkgs/by-name/co/costa/package.nix b/pkgs/by-name/co/costa/package.nix
 new file mode 100644
-index 000000000000..dcc43ccd2446
+index 000000000000..3dacce655055
 --- /dev/null
-+++ b/pkgs/by-name/sp/spfft/package.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/by-name/co/costa/package.nix
+@@ -0,0 +1,40 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
-+, fftw
 +, cmake
 +, mpi
-+, gfortran
++, scalapack
 +, llvmPackages
-+, gpuBackend ? "none"
-+, cudaPackages
-+, hip
-+, rocfft
-+, hipfft
 +}:
 +
-+assert builtins.elem gpuBackend [ "none" "cuda" "rocm" ];
-+
 +stdenv.mkDerivation rec {
-+  pname = "SpFFT";
-+  version = "1.0.6";
++  pname = "COSTA";
++  version = "2.2.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "eth-cscs";
 +    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-70fPbIYbW50CoMdRS93hZKSbMEIQvZGFNE+eiRvuw0o=";
++    hash = "sha256-jiAyZXC7wiuEnOLsQFFLxhN3AsGXN09q/gHC2Hrb2gg=";
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    gfortran
-+  ];
++  nativeBuildInputs = [ cmake ];
 +
-+  buildInputs = [
-+    fftw
-+  ]
-+  ++ lib.optional (gpuBackend == "cuda") cudaPackages.cudatoolkit
-+  ++ lib.optionals (gpuBackend == "rocm") [ hip rocfft hipfft ]
-+  ++ lib.optional stdenv.isDarwin llvmPackages.openmp
-+  ;
++  buildInputs = [ scalapack ] ++ lib.optional stdenv.isDarwin llvmPackages.openmp;
 +
 +  propagatedBuildInputs = [ mpi ];
 +
 +  cmakeFlags = [
-+    "-DSPFFT_OMP=ON"
-+    "-DSPFFT_MPI=ON"
-+    "-DSPFFT_SINGLE_PRECISION=OFF"
-+    "-DSPFFT_FORTRAN=ON"
-+    # Required due to broken CMake files
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ]
-+  ++ lib.optional (gpuBackend == "cuda") "-DSPFFT_GPU_BACKEND=CUDA"
-+  ++ lib.optionals (gpuBackend == "rocm") [
-+    "-DSPFFT_GPU_BACKEND=ROCM"
-+    "-DHIP_ROOT_DIR=${hip}"
++    "-DCOSTA_SCALAPACK=CUSTOM"
++    "-DSCALAPACK_ROOT=${scalapack}"
 +  ];
 +
 +
 +  meta = with lib; {
-+    description = "Sparse 3D FFT library with MPI, OpenMP, CUDA and ROCm support";
-+    homepage = "https://github.com/eth-cscs/SpFFT";
++    description = "Distributed Communication-Optimal Shuffle and Transpose Algorithm";
++    homepage = "https://github.com/eth-cscs/COSTA";
 +    license = licenses.bsd3;
-+    maintainers = [ maintainers.sheepforce ];
 +    platforms = platforms.linux;
++    maintainers = [ maintainers.sheepforce ];
 +  };
 +}
