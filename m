@@ -1,22 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckstation: unstable-2023-04-14 -> unstable-2023-09-30
-Date: Tue, 03 Oct 2023 12:35:23 +0000
-Message-ID: <258661.rc1344028255@nixpkgs.nixlore.dev>
-In-Reply-To: <258661.rc1343855745@nixpkgs.nixlore.dev>
-References: <258661@nixpkgs.nixlore.dev> <258661.rc1343855745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.cffi: 1.15.1 -> 1.16.0
+Date: Tue, 03 Oct 2023 12:37:26 +0000
+Message-ID: <258785.c1744881252@nixpkgs.nixlore.dev>
+In-Reply-To: <258785@nixpkgs.nixlore.dev>
+References: <258785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258661#discussion_r1344028255
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258785#issuecomment-1744881252
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/duckstation/default.nix b/pkgs/applications/emulators/duckstation/default.nix
-> @@ -61,9 +78,9 @@ stdenv.mkDerivation {
->    ++ cubeb.passthru.backendLibs;
->  
->    cmakeFlags = [
-> -    "-DUSE_DRMKMS=ON"
-
-How precisely? libGL is not an explicit input.
+Looks like the rebase succeeded without issues.
