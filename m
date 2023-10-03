@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/sddm: enable Wayland support
-Date: Tue, 03 Oct 2023 10:06:33 +0000
-Message-ID: <242009.rc1343851267@nixpkgs.nixlore.dev>
+Date: Tue, 03 Oct 2023 10:08:34 +0000
+Message-ID: <242009.rc1343853707@nixpkgs.nixlore.dev>
 In-Reply-To: <242009.rc1343849431@nixpkgs.nixlore.dev>
 References: <242009@nixpkgs.nixlore.dev> <242009.rc1343849431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242009#discussion_r1343851267
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242009#discussion_r1343853707
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      DisplayServer = if cfg.wayland.enable then "wayland" else "x11";
 
-No? It'll just merge your settings on top.
+Right, I missed the proper context of this.
