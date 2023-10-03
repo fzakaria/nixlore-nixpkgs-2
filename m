@@ -1,42 +1,31 @@
-From: "johnchildren" <johnchildren@users.noreply.github.com>
+From: "John Children" <john.children@cambridgequantum.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tempo: enable darwin build
-Date: Tue, 03 Oct 2023 16:22:59 +0000
-Message-ID: <258826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tempo: enable darwin build
+Date: Tue, 03 Oct 2023 16:23:00 +0000
+Message-ID: <258826.patch.61894e23d663@nixpkgs.nixlore.dev>
+In-Reply-To: <258826@nixpkgs.nixlore.dev>
+References: <258826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258826/commits/61894e23d6632e7159625a8777e83315f05a74c2
 X-GitHub-Login: johnchildren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tempo publishes releases for both amd64 and arm64 darwin so should not be an issue to build for this platform.
-
-Example GitHub release page for the current tag: https://github.com/grafana/tempo/releases/tag/v2.2.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Tempo publishes releases for both amd64 and arm64 darwin so should not
+be an issue to build for this platform.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258826
-base-commit: eae9f6dd6c6fe13811298a6d0455cea3de443fee
+ pkgs/servers/tracing/tempo/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/servers/tracing/tempo/default.nix b/pkgs/servers/tracing/tempo/default.nix
+index 8681e704130e..2a992d01ad6a 100644
+--- a/pkgs/servers/tracing/tempo/default.nix
++++ b/pkgs/servers/tracing/tempo/default.nix
+@@ -38,6 +38,5 @@ buildGoModule rec {
+     license = licenses.asl20;
+     homepage = "https://grafana.com/oss/tempo/";
+     maintainers = with maintainers; [ willibutz ];
+-    platforms = platforms.linux;
+   };
+ }
