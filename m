@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffutils: disable tests on aarch64 musl
-Date: Tue, 03 Oct 2023 19:51:26 +0000
-Message-ID: <258689.c1745626391@nixpkgs.nixlore.dev>
-In-Reply-To: <258689@nixpkgs.nixlore.dev>
-References: <258689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild: run activation inside systemd-run
+Date: Tue, 03 Oct 2023 19:54:59 +0000
+Message-ID: <258571.rc1344656865@nixpkgs.nixlore.dev>
+In-Reply-To: <258571.rc1344055744@nixpkgs.nixlore.dev>
+References: <258571@nixpkgs.nixlore.dev> <258571.rc1344055744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258689#issuecomment-1745626391
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258571#discussion_r1344656865
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what the best thing to do about x86_64 cross is — I think maybe I'd prefer to leave that and hope somebody actually tries to debug it at some point, because for that we don't have an excuse (of old bootstrap tools).
+> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+> @@ -653,18 +653,45 @@ fi
+> [...]
+> +    # You may also want to explicitly set NIXOS_IGNORE_SYSTEMD_RUN environment
+> +    # variable, since systemd-run runs inside an isolated environment and
+> +    # this may break some post-switch scripts. However keep in mind that this
+> +    # may be dangerous in remote access (e.g. SSH).
+> +    if [[ -z "$NIXOS_IGNORE_SYSTEMD_RUN" ]] && targetHostCmd "${cmd[@]}" true &>/dev/null; then
+> +        logVerbose "Using systemd-run to switch the configuration."
+> +    else
+> +        logVerbose "Skipping systemd-run to switch configuration since it is not working in target host or NIXOS_IGNORE_SYSTEMD_RUN env is set."
+
+Fixed @roberth @ElvishJerricco.
