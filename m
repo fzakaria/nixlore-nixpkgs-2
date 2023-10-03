@@ -1,42 +1,92 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] cp2k: enable SIRIUS planewave code and optimisations
-Date: Tue, 03 Oct 2023 20:50:28 +0000
-Message-ID: <258863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] spla: init at 1.0.6
+Date: Tue, 03 Oct 2023 20:50:29 +0000
+Message-ID: <258863.patch.5b7e0ad0962c@nixpkgs.nixlore.dev>
+In-Reply-To: <258863@nixpkgs.nixlore.dev>
+References: <258863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258863/commits/5b7e0ad0962ca3e50879d008f0ea98ead9ee051f
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR enables a set of new features for CP2K, namely the Planewave-Code SIRIUS with k-point sampling. Consequently, SIRIUS and its dependencies were also added in this PR. Furthermore, I've tried to enable GPU acceleration for CP2K. The `cudatoolkit` seems to be broken on current master (or not working on machines with pure AMD hardware?), but the AMD version compiles fine.
-
-Otherwise, the GPU versions, especially CUDA, are mainly untested as I'm lacking this hardware.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+spla: fix openmp on darwin
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258863
-base-commit: 4f69c3fe2c1aa9432ab8df1518024ddf963dc02f
+ pkgs/by-name/sp/spla/package.nix | 66 ++++++++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/sp/spla/package.nix
+
+diff --git a/pkgs/by-name/sp/spla/package.nix b/pkgs/by-name/sp/spla/package.nix
+new file mode 100644
+index 000000000000..3143fbeb7316
+--- /dev/null
++++ b/pkgs/by-name/sp/spla/package.nix
+@@ -0,0 +1,66 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, cmake
++, mpi
++, blas
++, gfortran
++, llvmPackages
++, gpuBackend ? "none"
++, cudaPackages
++, hip
++, rocblas
++}:
++
++assert builtins.elem gpuBackend [ "none" "cuda" "rocm" ];
++
++stdenv.mkDerivation rec {
++  pname = "spla";
++  version = "1.5.5";
++
++  src = fetchFromGitHub {
++    owner = "eth-cscs";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-71QpwTsRogH+6Bik9DKwezl9SqwoLxQt4SZ7zw5X6DE=";
++  };
++
++  postPatch = ''
++    substituteInPlace src/gpu_util/gpu_blas_api.hpp \
++      --replace '#include <rocblas.h>' '#include <rocblas/rocblas.h>'
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    gfortran
++  ];
++
++  buildInputs = [
++    blas
++  ]
++  ++ lib.optional (gpuBackend == "cuda") cudaPackages.cudatoolkit
++  ++ lib.optionals (gpuBackend == "rocm") [ hip rocblas rocblas ]
++  ++ lib.optional stdenv.isDarwin llvmPackages.openmp
++  ;
++
++  propagatedBuildInputs = [ mpi ];
++
++  cmakeFlags = [
++    "-DSPLA_OMP=ON"
++    "-DSPLA_FORTRAN=ON"
++    "-DSPLA_INSTALL=ON"
++    # Required due to broken CMake files
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++  ]
++  ++ lib.optional (gpuBackend == "cuda") "-DSPLA_GPU_BACKEND=CUDA"
++  ++ lib.optional (gpuBackend == "rocm") [ "-DSPLA_GPU_BACKEND=ROCM" ]
++  ;
++
++  meta = with lib; {
++    description = "Specialized Parallel Linear Algebra, providing distributed GEMM functionality for specific matrix distributions with optional GPU acceleration";
++    homepage = "https://github.com/eth-cscs/spla";
++    license = licenses.bsd3;
++    maintainers = [ maintainers.sheepforce ];#
++  };
++}
