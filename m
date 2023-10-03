@@ -1,15 +1,23 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add `mainProgram` to nwg-drawer
-Date: Tue, 03 Oct 2023 16:24:20 +0000
-Message-ID: <258815.r1655646463@nixpkgs.nixlore.dev>
-In-Reply-To: <258815@nixpkgs.nixlore.dev>
-References: <258815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netdata: fix build without cloud support
+Date: Tue, 03 Oct 2023 16:24:31 +0000
+Message-ID: <258801.rc1344397292@nixpkgs.nixlore.dev>
+In-Reply-To: <258801.rc1344376922@nixpkgs.nixlore.dev>
+References: <258801@nixpkgs.nixlore.dev> <258801.rc1344376922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258815#pullrequestreview-1655646463
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258801#discussion_r1344397292
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please reword the commit message to `nwg-drawer: add meta.mainProgram`.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10213,6 +10213,10 @@ with pkgs;
+>      inherit (darwin.apple_sdk.frameworks) CoreFoundation IOKit;
+>      protobuf = protobuf3_21;
+>    };
+> +  netdataCloud = netdata.override {
+> +    withCloud = true;
+
+Fixed.
