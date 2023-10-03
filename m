@@ -1,42 +1,46 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vegeta: 12.11.0 -> 12.11.1
-Date: Tue, 03 Oct 2023 04:12:33 +0000
-Message-ID: <258715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vegeta: 12.11.0 -> 12.11.1
+Date: Tue, 03 Oct 2023 04:12:34 +0000
+Message-ID: <258715.patch.58a61b8995af@nixpkgs.nixlore.dev>
+In-Reply-To: <258715@nixpkgs.nixlore.dev>
+References: <258715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258715/commits/58a61b8995aff265c251bc0e41475147cd7841f0
 X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
-
-## Description of changes
 Diff: https://github.com/tsenart/vegeta/compare/v12.11.0...v12.11.1
 Changelog: https://github.com/tsenart/vegeta/releases/tag/v12.11.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258715
-base-commit: 3d513d835995d52454670293c7169bbdbd0ef5d7
+ pkgs/tools/networking/vegeta/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/vegeta/default.nix b/pkgs/tools/networking/vegeta/default.nix
+index 17efa4336bf5..05fab861f3d7 100644
+--- a/pkgs/tools/networking/vegeta/default.nix
++++ b/pkgs/tools/networking/vegeta/default.nix
+@@ -5,17 +5,17 @@
+ 
+ buildGoModule rec {
+   pname = "vegeta";
+-  version = "12.11.0";
++  version = "12.11.1";
+   rev = "e04d9c0df8177e8633bff4afe7b39c2f3a9e7dea";
+ 
+   src = fetchFromGitHub {
+     owner = "tsenart";
+     repo = "vegeta";
+     rev = "v${version}";
+-    sha256 = "sha256-dqVwz4nc+QDD5M2ajLtnoEnvaka/n6KxqCvRH63Za4g=";
++    sha256 = "sha256-09DowdlbCsBQsAuAqC2QyUYvZHz7QmttO8Q6KHQCqLo=";
+   };
+ 
+-  vendorHash = "sha256-Pq8MRfwYhgk5YWEmBisBrV2F7Ztn18MdpRFZ9r/1y7A=";
++  vendorHash = "sha256-5MvcZLg+NDDsqlpVV2FhTiEhXUJHq7eaP7Pba3iIipo=";
+ 
+   subPackages = [ "." ];
+ 
