@@ -1,27 +1,15 @@
-From: "arkivm" <arkivm@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] selenium: 4.12.0 -> 4.14.0
-Date: Tue, 03 Oct 2023 19:19:34 +0000
-Message-ID: <257728.c1745578448@nixpkgs.nixlore.dev>
-In-Reply-To: <257728@nixpkgs.nixlore.dev>
-References: <257728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ligo: 0.72.0 -> 1.0.0
+Date: Tue, 03 Oct 2023 19:43:33 +0000
+Message-ID: <257704.merged.1696362213@nixpkgs.nixlore.dev>
+In-Reply-To: <257704@nixpkgs.nixlore.dev>
+References: <257704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257728#issuecomment-1745578448
-X-GitHub-Login: arkivm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257704
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> These changes leads to a chrome crash for me. With 4.8 atleast chrome was starting successfully, but hitting the linked bug.
-
-Care to post a MWE that triggers this bug? Also post on which arch you encounter this crash. On `aarch64-darwin` the following example works.
-```python
-#!/usr/bin/env python3
-
-from selenium import webdriver
-
-driver = webdriver.Chrome()
-driver.get("https://nixos.org")
-print(driver.title)
-driver.close()
-```
+Merged into master as d30afdf08975270d62d92634e75069d7e7bcdf3f.
