@@ -1,33 +1,27 @@
-From: "Tim Kleinschmidt" <tim.kleinschmidt@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_vscode-extensions.charliermarsh.ruff:_2023.38.0_?= =?utf-8?q?=E2=86=92_2023.40.0?=
-Date: Tue, 03 Oct 2023 09:12:22 +0000
-Message-ID: <258766.patch.05914706637c@nixpkgs.nixlore.dev>
-In-Reply-To: <258766@nixpkgs.nixlore.dev>
-References: <258766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild: run activation inside systemd-run
+Date: Tue, 03 Oct 2023 09:14:43 +0000
+Message-ID: <258571.rc1343780796@nixpkgs.nixlore.dev>
+In-Reply-To: <258571.rc1343578909@nixpkgs.nixlore.dev>
+References: <258571@nixpkgs.nixlore.dev> <258571.rc1343578909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258766/commits/05914706637c8fc05a0617876fa47d0c62ea511e
-X-GitHub-Login: Azd325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258571#discussion_r1343780796
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+> @@ -653,18 +653,41 @@ fi
+> [...]
+> +    # Using systemd-run here to protect against PTY failures/network
+> +    # disconnections during rebuild.
+> +    # See: https://github.com/NixOS/nixpkgs/issues/39118
+> +    cmd=(
+> +        "systemd-run"
+> +        "-E" "LOCALE_ARCHIVE"
+> +        "-E" "NIX_PATH"
+> +        "-E" "PATH"
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 1f5d14282d20..d0a6df037831 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -700,8 +700,8 @@ let
-         mktplcRef = {
-           name = "ruff";
-           publisher = "charliermarsh";
--          version = "2023.38.0";
--          sha256 = "sha256-Gcw+X8e8MrTflotHUwkrdP/DD/6AX/kEgtRiqvqyqRM=";
-+          version = "2023.40.0";
-+          sha256 = "sha256-Ym76WtKvz18NgxH9o8O/Ozn+/AtqLvjJs8ffLhPOWkQ=";
-         };
-         meta = {
-           license = lib.licenses.mit;
+Yes, not needed. Will remove it too.
