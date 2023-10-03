@@ -1,41 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2023.9.2 -> 2023.9.3
-Date: Tue, 03 Oct 2023 08:41:32 +0000
-Message-ID: <258763.patch.439ddf78b2f2@nixpkgs.nixlore.dev>
-In-Reply-To: <258763@nixpkgs.nixlore.dev>
-References: <258763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zhixi: init at 2.1.3.1
+Date: Tue, 03 Oct 2023 08:41:59 +0000
+Message-ID: <258760.rc1343731460@nixpkgs.nixlore.dev>
+In-Reply-To: <258760.r1654664189@nixpkgs.nixlore.dev>
+References: <258760@nixpkgs.nixlore.dev> <258760.r1654664189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258763/commits/439ddf78b2f2ce263494b1fb84e15d8ee9ea964d
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258760#discussion_r1343731460
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2023.9.3
-https://github.com/esphome/esphome/compare/2023.9.2...2023.9.3
----
- pkgs/tools/misc/esphome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/zhixi/default.nix b/pkgs/applications/misc/zhixi/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "zhixi";
+> +  version = "2.1.3.1";
+> +
+> +  src = fetchurl {
+> +    url = "https://cdn-resource.zhixi.com/application/soft_package/channel/80004201/21C8B557/software/2.1.3.1/jIgnVa/zhixilinux_21C8B557.deb";
+> +    sha256 = "sha256-lyrtQcalSs+Z8My2AEf1K6n+Jk++4EqaDEdG33oz61M=";
 
-diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index e8995c38baee..b791cac21bd4 100644
---- a/pkgs/tools/misc/esphome/default.nix
-+++ b/pkgs/tools/misc/esphome/default.nix
-@@ -16,14 +16,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2023.9.2";
-+  version = "2023.9.3";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-DWzeK5NIkf8zsK4auD2A5pU5F0pBtkTe2B1UdXwyfOI=";
-+    hash = "sha256-SyXEiGh1/s9EJ0UPYC8R04JUYkCPhCtNUcGvVCycKGM=";
-   };
- 
-   postPatch = ''
+```suggestion
+    hash = "sha256-lyrtQcalSs+Z8My2AEf1K6n+Jk++4EqaDEdG33oz61M=";
+```
