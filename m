@@ -1,34 +1,59 @@
 From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ubootClearfog: fix filesToInstall
-Date: Tue, 03 Oct 2023 02:42:16 +0000
-Message-ID: <258701.patch.d5adf322208a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ubootTools: fix cross-compile
+Date: Tue, 03 Oct 2023 02:42:17 +0000
+Message-ID: <258701.patch.1b6f79e13727@nixpkgs.nixlore.dev>
 In-Reply-To: <258701@nixpkgs.nixlore.dev>
 References: <258701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258701/commits/d5adf322208a13aa5e79be8678f2a0d806eba4a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258701/commits/1b6f79e137273fcb04fedca1dcdd3b467975c0dd
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There does not exist a file to install at $BUILD/u-boot-spl.bin, but
-there is a file named $BUILD/u-boot-with-spl.bin, which is most likely
-the file that a user wants to boot their clearfog device with.
+The mkimage tool requires openssl for the host platform.
 ---
- pkgs/misc/uboot/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/misc/uboot/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index e50459b55481..4d47bb404b57 100644
+index 4d47bb404b57..9f8548709797 100644
 --- a/pkgs/misc/uboot/default.nix
 +++ b/pkgs/misc/uboot/default.nix
-@@ -184,7 +184,7 @@ in {
-   ubootClearfog = buildUBoot {
-     defconfig = "clearfog_defconfig";
-     extraMeta.platforms = ["armv7l-linux"];
--    filesToInstall = ["u-boot-spl.kwb"];
-+    filesToInstall = ["u-boot-with-spl.kwb"];
-   };
+@@ -57,6 +57,8 @@ let
  
-   ubootCubieboard2 = buildUBoot {
+     nativeBuildInputs = [
+       ncurses # tools/kwboot
++      libuuid # tools/mkeficapsule
++      gnutls # tools/mkeficapsule
+       bc
+       bison
+       flex
+@@ -71,11 +73,7 @@ let
+     ];
+     depsBuildBuild = [ buildPackages.stdenv.cc ];
+ 
+-    buildInputs = [
+-      ncurses # tools/kwboot
+-      libuuid # tools/mkeficapsule
+-      gnutls # tools/mkeficapsule
+-    ];
++    strictDeps = true;
+ 
+     hardeningDisable = [ "all" ];
+ 
+@@ -131,6 +129,13 @@ in {
+ 
+     outputs = [ "out" "man" ];
+ 
++    buildInputs = [
++      ncurses # tools/kwboot
++      libuuid # tools/mkeficapsule
++      gnutls # tools/mkeficapsule
++      openssl # tools/mkimage
++    ];
++
+     postInstall = ''
+       installManPage doc/*.1
+     '';
