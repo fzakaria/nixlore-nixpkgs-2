@@ -1,65 +1,142 @@
 From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] costa: init at 2.2.2
-Date: Tue, 03 Oct 2023 20:50:31 +0000
-Message-ID: <258863.patch.3a7879533e3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] sirius: init at 7.4.3
+Date: Tue, 03 Oct 2023 20:50:32 +0000
+Message-ID: <258863.patch.7b50f783336f@nixpkgs.nixlore.dev>
 In-Reply-To: <258863@nixpkgs.nixlore.dev>
 References: <258863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258863/commits/3a7879533e3d3d8f0ddbb1945942575b3a812d8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258863/commits/7b50f783336f57e5d39b160d78b8aa24d6b07ca3
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-costa: limit to linux
+sirius: limit to linux
 ---
- pkgs/by-name/co/costa/package.nix | 40 +++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/co/costa/package.nix
+ pkgs/by-name/si/sirius/package.nix | 117 +++++++++++++++++++++++++++++
+ 1 file changed, 117 insertions(+)
+ create mode 100644 pkgs/by-name/si/sirius/package.nix
 
-diff --git a/pkgs/by-name/co/costa/package.nix b/pkgs/by-name/co/costa/package.nix
+diff --git a/pkgs/by-name/si/sirius/package.nix b/pkgs/by-name/si/sirius/package.nix
 new file mode 100644
-index 000000000000..3dacce655055
+index 000000000000..05d049a7d45b
 --- /dev/null
-+++ b/pkgs/by-name/co/costa/package.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/by-name/si/sirius/package.nix
+@@ -0,0 +1,117 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
 +, cmake
++, pkg-config
 +, mpi
++, mpiCheckPhaseHook
++, openssh
++, gfortran
++, blas
++, lapack
++, gsl
++, libxc
++, hdf5
++, spglib
++, spfft
++, spla
++, costa
 +, scalapack
++, boost
++, eigen
++, libvdwxc
 +, llvmPackages
++, gpuBackend ? "none"
++, cudaPackages
++, hip
++, rocblas
 +}:
 +
++assert builtins.elem gpuBackend [ "none" "cuda" "rocm" ];
++
 +stdenv.mkDerivation rec {
-+  pname = "COSTA";
-+  version = "2.2.2";
++  pname = "SIRIUS";
++  version = "7.4.3";
 +
 +  src = fetchFromGitHub {
-+    owner = "eth-cscs";
++    owner = "electronic-structure";
 +    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-jiAyZXC7wiuEnOLsQFFLxhN3AsGXN09q/gHC2Hrb2gg=";
++    hash = "sha256-s4rO+dePvtvn41wxCvbqgQGrEckWmfng7sPX2M8OPB0=";
 +  };
 +
-+  nativeBuildInputs = [ cmake ];
++  postPatch = ''
++    substituteInPlace src/gpu/acc_blas_api.hpp \
++      --replace '#include <rocblas.h>' '#include <rocblas/rocblas.h>'
++  '';
 +
-+  buildInputs = [ scalapack ] ++ lib.optional stdenv.isDarwin llvmPackages.openmp;
++  nativeBuildInputs = [
++    cmake
++    gfortran
++    pkg-config
++  ];
++
++  buildInputs = [
++    blas
++    lapack
++    gsl
++    libxc
++    hdf5
++    spglib
++    spfft
++    spla
++    costa
++    scalapack
++    boost
++    eigen
++    libvdwxc
++  ]
++  ++ lib.optional (gpuBackend == "cuda") cudaPackages.cudatoolkit
++  ++ lib.optionals (gpuBackend == "rocm") [ hip rocblas ]
++  ++ lib.optional stdenv.isDarwin llvmPackages.openmp
++  ;
 +
 +  propagatedBuildInputs = [ mpi ];
 +
 +  cmakeFlags = [
-+    "-DCOSTA_SCALAPACK=CUSTOM"
-+    "-DSCALAPACK_ROOT=${scalapack}"
++    "-DUSE_SCALAPACK=ON"
++    "-DBUILD_TESTING=ON"
++    "-DUSE_VDWXC=ON"
++    "-DCREATE_FORTRAN_BINDINGS=ON"
++    "-DUSE_OPENMP=ON"
++    "-DBUILD_TESTING=ON"
++  ]
++  ++ lib.optionals (gpuBackend == "cuda") [
++    "-DUSE_CUDA=ON"
++    "-DCUDA_TOOLKIT_ROOT_DIR=${cudaPackages.cudatoolkit}"
++  ]
++  ++ lib.optionals (gpuBackend == "rocm") [
++    "-DUSE_ROCM=ON"
++    "-DHIP_ROOT_DIR=${hip}"
 +  ];
 +
++  doCheck = true;
++
++  # Can not run parallel checks generally as it requires exactly multiples of 4 MPI ranks
++  checkPhase = ''
++    runHook preCheck
++
++    ctest --output-on-failure --label-exclude integration_test
++    ctest --output-on-failure -L cpu_serial
++
++    runHook postCheck
++  '';
++
++  nativeCheckInputs = [
++    mpiCheckPhaseHook
++    openssh
++  ];
 +
 +  meta = with lib; {
-+    description = "Distributed Communication-Optimal Shuffle and Transpose Algorithm";
-+    homepage = "https://github.com/eth-cscs/COSTA";
-+    license = licenses.bsd3;
++    description = "Domain specific library for electronic structure calculations";
++    homepage = "https://github.com/electronic-structure/SIRIUS";
++    license = licenses.bsd2;
 +    platforms = platforms.linux;
 +    maintainers = [ maintainers.sheepforce ];
 +  };
