@@ -1,15 +1,28 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust.toRustTargetForUseInEnvVars: support custom targets
-Date: Tue, 03 Oct 2023 12:30:05 +0000
-Message-ID: <257411.merged.1696336205@nixpkgs.nixlore.dev>
-In-Reply-To: <257411@nixpkgs.nixlore.dev>
-References: <257411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison: reduce closure size when enableX11 = false
+Date: Tue, 03 Oct 2023 12:45:47 +0000
+Message-ID: <257413.rc1344041700@nixpkgs.nixlore.dev>
+In-Reply-To: <257413.patch.1b94c25f6367@nixpkgs.nixlore.dev>
+References: <257413@nixpkgs.nixlore.dev> <257413.patch.1b94c25f6367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257411
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257413#discussion_r1344041700
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 1cbe5c3e8ba7ad5701291acce3ac78dadf388231.
+> diff --git a/pkgs/applications/networking/sync/unison/default.nix b/pkgs/applications/networking/sync/unison/default.nix
+> @@ -26,9 +26,10 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    strictDeps = true;
+>  
+> -  nativeBuildInputs = [ glib wrapGAppsHook ocamlPackages.ocaml ]
+> -    ++ lib.optional enableX11 copyDesktopItems;
+> -  buildInputs = [ gsettings-desktop-schemas ncurses zlib ]
+> +  nativeBuildInputs = [ ocamlPackages.ocaml ]
+> +    ++ lib.optional enableX11 [ copyDesktopItems glib wrapGAppsHook ];
+
+```suggestion
+    ++ lib.optionals enableX11 [ copyDesktopItems glib wrapGAppsHook ];
+```
