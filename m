@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "witchof0x20" <witchof0x20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_17: init
-Date: Tue, 03 Oct 2023 19:44:46 +0000
-Message-ID: <258614.c1745617394@nixpkgs.nixlore.dev>
-In-Reply-To: <258614@nixpkgs.nixlore.dev>
-References: <258614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xivlauncher: 1.0.4 -> 1.0.6
+Date: Tue, 03 Oct 2023 19:46:17 +0000
+Message-ID: <258794.c1745619344@nixpkgs.nixlore.dev>
+In-Reply-To: <258794@nixpkgs.nixlore.dev>
+References: <258794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258614#issuecomment-1745617394
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258794#issuecomment-1745619344
+X-GitHub-Login: witchof0x20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have commit bit actually (unless they removed it for me being inactive) I have just been slow / doing other things. Feel free to stalk me on phabricator and see what things are still open.
+AFAIK 1.0.6 should be Soon but I'm not sure how soon. Given the extra work for doing a backport I think it makes sense to wait.
