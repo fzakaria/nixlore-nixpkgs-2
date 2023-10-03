@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CVE-2023-4863 (libwebp heap buffer overflow) tracking
-Date: Tue, 03 Oct 2023 02:34:30 +0000
-Message-ID: <254798.c1744069946@nixpkgs.nixlore.dev>
-In-Reply-To: <254798@nixpkgs.nixlore.dev>
-References: <254798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zitadel: init at 2.37.2; nixos/zitadel: init
+Date: Tue, 03 Oct 2023 05:11:19 +0000
+Message-ID: <254896.merged.1696309879@nixpkgs.nixlore.dev>
+In-Reply-To: <254896@nixpkgs.nixlore.dev>
+References: <254896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254798#issuecomment-1744069946
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254896
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unpinning due to closing
+Merged into master as 638d19ac92232265a6e7031878ea35a0734c8def.
