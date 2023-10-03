@@ -1,42 +1,42 @@
-From: "Linus Karl" <linus@lotz.li>
+From: "johnchildren" <johnchildren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] indi-full: wrap indiserver to set correct prefix
-Date: Tue, 03 Oct 2023 16:21:18 +0000
-Message-ID: <258825.patch.bc9b360bcff2@nixpkgs.nixlore.dev>
-In-Reply-To: <258825@nixpkgs.nixlore.dev>
-References: <258825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tempo: enable darwin build
+Date: Tue, 03 Oct 2023 16:22:59 +0000
+Message-ID: <258826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258825/commits/bc9b360bcff29d74b0e112102dbb4c099d59768d
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258826
+X-GitHub-Login: johnchildren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/astronomy/indilib/indi-with-drivers.nix    | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-with-drivers.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-with-drivers.nix
-index 5ec1acdf21e9..f1201df1d8a0 100644
---- a/pkgs/development/libraries/science/astronomy/indilib/indi-with-drivers.nix
-+++ b/pkgs/development/libraries/science/astronomy/indilib/indi-with-drivers.nix
-@@ -1,4 +1,4 @@
--{ buildEnv, indilib ? indilib, pname ? "indi-with-drivers", version ? null, extraDrivers ? null }:
-+{ buildEnv, makeBinaryWrapper, indilib ? indilib, pname ? "indi-with-drivers", version ? null, extraDrivers ? null }:
- 
- buildEnv {
-   name = "${pname}-${version}";
-@@ -6,5 +6,13 @@ buildEnv {
-     indilib
-   ]
-   ++ extraDrivers;
-+
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+
-+  postBuild = ''
-+    makeBinaryWrapper ${indilib}/bin/indiserver $out/bin/indiserver --set-default INDIPREFIX $out
-+  '';
-+
-+
-   inherit (indilib) meta;
- }
+Tempo publishes releases for both amd64 and arm64 darwin so should not be an issue to build for this platform.
+
+Example GitHub release page for the current tag: https://github.com/grafana/tempo/releases/tag/v2.2.3
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258826
+base-commit: eae9f6dd6c6fe13811298a6d0455cea3de443fee
