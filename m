@@ -1,15 +1,26 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "guissalustiano" <guissalustiano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: normcap
-Date: Wed, 20 Sep 2023 20:37:17 +0000
-Message-ID: <166228.closed.1695242237@nixpkgs.nixlore.dev>
-In-Reply-To: <166228@nixpkgs.nixlore.dev>
-References: <166228@nixpkgs.nixlore.dev>
+Subject: Re: Allow unfree packages with `nix shell`
+Date: Tue, 03 Oct 2023 22:08:25 +0000
+Message-ID: <166220.c1745803058@nixpkgs.nixlore.dev>
+In-Reply-To: <166220@nixpkgs.nixlore.dev>
+References: <166220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166228
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/166220#issuecomment-1745803058
+X-GitHub-Login: guissalustiano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+You also could add in nxpkg import
+```
+{ pkgs ? (import <nixpkgs> { 
+    config.allowUnfree = true;
+    config.segger-jlink.acceptLicense = true; 
+}), ... }:
+pkgs.mkShell {
+  packages = with pkgs; [
+    nrfconnect
+  ];
+}
+```
