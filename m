@@ -1,20 +1,28 @@
 From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 2023.9.2 -> 2023.9.3
-Date: Tue, 03 Oct 2023 09:38:51 +0000
-Message-ID: <258763.c1744601393@nixpkgs.nixlore.dev>
-In-Reply-To: <258763@nixpkgs.nixlore.dev>
-References: <258763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mml: init at 1.0.0
+Date: Tue, 03 Oct 2023 09:46:06 +0000
+Message-ID: <258758.rc1343824451@nixpkgs.nixlore.dev>
+In-Reply-To: <258758.rc1343736708@nixpkgs.nixlore.dev>
+References: <258758@nixpkgs.nixlore.dev> <258758.rc1343736708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258763#issuecomment-1744601393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258758#discussion_r1343824451
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 258763` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -32701,6 +32701,8 @@ with pkgs;
+>  
+>    meerk40t-camera = callPackage ../applications/misc/meerk40t/camera.nix { };
+>  
+> +  mml = callPackage ../tools/text/mml { };
 
-  2 packages built:
+> Sorry if the question sounds stupid
 
-- esphome
-- esphome.dist
+It doesn't!
+
+You can read more here https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#name-based-package-directories
+
+Basically, by adding it as `pkgs/by-name/mm/mml/package.nix` you don't have to put it in top-level
