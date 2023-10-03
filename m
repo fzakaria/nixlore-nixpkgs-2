@@ -1,12 +1,12 @@
 From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python3Packages.types-aiobotocore-evidently: init at 2.6.0
-Date: Tue, 03 Oct 2023 12:31:13 +0000
-Message-ID: <258788.patch.304a343bf0a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python3Packages.types-aiobotocore-finspace: init at 2.6.0
+Date: Tue, 03 Oct 2023 12:31:14 +0000
+Message-ID: <258788.patch.d738e8165cf6@nixpkgs.nixlore.dev>
 In-Reply-To: <258788@nixpkgs.nixlore.dev>
 References: <258788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258788/commits/304a343bf0a5b782c931d2887c5b016f0abe30e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258788/commits/d738e8165cf6c28766eb5ba6da0996b5cf0b9aee
 X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,26 +18,26 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/types-aiobotocore-packages/default.nix b/pkgs/development/python-modules/types-aiobotocore-packages/default.nix
-index 1e6fef3c765d..9028c4e25b41 100644
+index 9028c4e25b41..914d5f0a2b30 100644
 --- a/pkgs/development/python-modules/types-aiobotocore-packages/default.nix
 +++ b/pkgs/development/python-modules/types-aiobotocore-packages/default.nix
-@@ -286,5 +286,7 @@ rec {
+@@ -288,5 +288,7 @@ rec {
  
-   types-aiobotocore-events = buildTypesAiobotocorePackage "events" "2.6.0" "sha256-X0r0VZ/ZWYrn2NdE5dJrcS74OyWIvWMDJGSNheIOm0A=";
+   types-aiobotocore-evidently = buildTypesAiobotocorePackage "evidently" "2.6.0" "sha256-ec9XPmiGjhH+MsW81JtH13KACasiWqtmxOC/O8ewbgE=";
  
-+  types-aiobotocore-evidently = buildTypesAiobotocorePackage "evidently" "2.6.0" "sha256-ec9XPmiGjhH+MsW81JtH13KACasiWqtmxOC/O8ewbgE=";
++  types-aiobotocore-finspace = buildTypesAiobotocorePackage "finspace" "2.6.0" "sha256-fPG/13VJzvdfoADYZXTZ2ssdJrKQ/MEic6rhsNUE4tU=";
 +
    types-aiobotocore-xray = buildTypesAiobotocorePackage "xray" "2.6.0" "sha256-DPirH1s636ZW6VKyD4wMiJEfM+u9NknH0ODLQagaLrs=";
  }
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 385144a021e5..71b9189b67ad 100644
+index 71b9189b67ad..cbb9ec9da077 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14387,6 +14387,8 @@ self: super: with self; {
+@@ -14389,6 +14389,8 @@ self: super: with self; {
  
-     types-aiobotocore-events
+     types-aiobotocore-evidently
  
-+    types-aiobotocore-evidently
++    types-aiobotocore-finspace
 +
      types-aiobotocore-xray
  
