@@ -1,13 +1,13 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "ghostbuster91" <ghostbuster91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] httpx: init at 0.43.3
-Date: Tue, 03 Oct 2023 16:10:45 +0000
-Message-ID: <257088.rc1344374645@nixpkgs.nixlore.dev>
+Date: Tue, 03 Oct 2023 16:17:33 +0000
+Message-ID: <257088.rc1344385729@nixpkgs.nixlore.dev>
 In-Reply-To: <257088.rc1336410737@nixpkgs.nixlore.dev>
 References: <257088@nixpkgs.nixlore.dev> <257088.rc1336410737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257088#discussion_r1344374645
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257088#discussion_r1344385729
+X-GitHub-Login: ghostbuster91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +mavenJdk17.buildMavenPackage rec {
 > +  pname = "svchttpx";
 
-httpx-cli`?
+thanks, good idea :+1:
