@@ -1,28 +1,31 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.catboost: 1.0.5 -> 1.2.2; build with cmake
-Date: Mon, 02 Oct 2023 23:46:20 +0000
-Message-ID: <235226.c1743928904@nixpkgs.nixlore.dev>
-In-Reply-To: <235226@nixpkgs.nixlore.dev>
-References: <235226@nixpkgs.nixlore.dev>
+Date: Tue, 03 Oct 2023 11:03:17 +0000
+Message-ID: <235226.rc1343920083@nixpkgs.nixlore.dev>
+In-Reply-To: <235226.rc1326334240@nixpkgs.nixlore.dev>
+References: <235226@nixpkgs.nixlore.dev> <235226.rc1326334240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235226#issuecomment-1743928904
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235226#discussion_r1343920083
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@natsukium, @SomeoneSerge - are you able to run the GPU version successfully with CLI and/or Python? I started a branch on your work to add the R package, and everything is working except for the GPU. My branch is [here](https://github.com/nviets/nixpkgs/blob/catboost122R/pkgs/development/libraries/catboost/default.nix), and I am waiting for this one to merge before opening the draft PR. Mine fails on:
+> diff --git a/pkgs/development/libraries/catboost/default.nix b/pkgs/development/libraries/catboost/default.nix
+> @@ -0,0 +1,135 @@
+> [...]
+> +      --replace "\''${YASM_BIN}" "${yasm}/bin/yasm"
+> +
+> +    shopt -s globstar
+> +    for cmakelists in **/CMakeLists.*; do
+> +      sed -i "s/OpenSSL::OpenSSL/OpenSSL::SSL/g" $cmakelists
+> +      ${lib.optionalString (lib.versionOlder cudaVersion "11.8") ''
+> +        sed -i 's/-gencode=arch=compute_89,code=sm_89//g' $cmakelists
+> +        sed -i 's/-gencode=arch=compute_90,code=sm_90//g' $cmakelists
 
-```
-➜ ./result/bin/Rscript test.R
-Loading required package: ggplot2
-Loading required package: lattice
-Error in catboost.train(pool_train, pool_test, params) :
-  /build/source/catboost/cuda/cuda_lib/cuda_base.h:281: CUDA error 35: CUDA driver version is insufficient for CUDA runtime version
-Execution halted
-```
+I just tested this in https://github.com/SomeoneSerge/nixpkgs/pull/8/commits/9780f86c4a3938c166959895cad8cdb2b3104fde and it doesn't work because upstream passes some ad hoc flags instead of using `CMAKE_CUDA_ARCHITECTURES`:
 
-I guess my two questions are 1) am I handling the R library build correctly because I'm not sure if its supposed to reference the /build/* directory like that and 2) why is it failing on this CUDA message? I tried several versions of CUDA, which makes me think I'm missing a header file or something.
+https://github.com/catboost/catboost/blob/ad3934317eb5357781e2389f1c24582c01f738ca/catboost/cuda/ctrs/CMakeLists.linux-x86_64-cuda.txt#L34-L56 https://github.com/catboost/catboost/blob/ad3934317eb5357781e2389f1c24582c01f738ca/cmake/cuda.cmake#L163-L165
 
-Your work looks good to go, so I don't want this question to hold up your merge. We can check it out on my follow up PR later. Thanks!
+I think we should contact upstream about changing that
