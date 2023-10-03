@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cloudlist: 1.0.3 -> 1.0.4
-Date: Tue, 03 Oct 2023 08:01:18 +0000
-Message-ID: <258756.c1744413572@nixpkgs.nixlore.dev>
-In-Reply-To: <258756@nixpkgs.nixlore.dev>
-References: <258756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdctl: 1.5.0 -> 1.6.0
+Date: Tue, 03 Oct 2023 08:04:54 +0000
+Message-ID: <258728.merged.1696320294@nixpkgs.nixlore.dev>
+In-Reply-To: <258728@nixpkgs.nixlore.dev>
+References: <258728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258756#issuecomment-1744413572
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258728
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 258756` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cloudlist
+Merged into master as ea65a5d7aee5d694e0cd28c64c4f2d695d39db35.
