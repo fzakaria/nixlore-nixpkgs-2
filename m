@@ -1,23 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `lib.fileset`: Representation for empty file sets without a base path
-Date: Tue, 03 Oct 2023 16:05:19 +0000
-Message-ID: <257351.rc1344360505@nixpkgs.nixlore.dev>
-In-Reply-To: <257351.rc1344343997@nixpkgs.nixlore.dev>
-References: <257351@nixpkgs.nixlore.dev> <257351.rc1344343997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] httpx: init at 0.43.3
+Date: Tue, 03 Oct 2023 16:10:45 +0000
+Message-ID: <257088.rc1344374645@nixpkgs.nixlore.dev>
+In-Reply-To: <257088.rc1336410737@nixpkgs.nixlore.dev>
+References: <257088@nixpkgs.nixlore.dev> <257088.rc1336410737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257351#discussion_r1344360505
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257088#discussion_r1344374645
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fileset/README.md b/lib/fileset/README.md
-> @@ -41,9 +41,16 @@ An attribute set with these values:
->  - `_type` (constant string `"fileset"`):
->    Tag to indicate this value is a file set.
->  
-> -- `_internalVersion` (constant `2`, the current version):
-> +- `_internalVersion` (constant `3`, the current version):
+> diff --git a/pkgs/by-name/sv/svchttpx/package.nix b/pkgs/by-name/sv/svchttpx/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +let
+> +  mavenJdk17 = maven.override {
+> +    jdk = graalvm17-ce;
+> +  };
+> +  metadataVersion = "0.3.4";
+> +in
+> +mavenJdk17.buildMavenPackage rec {
+> +  pname = "svchttpx";
 
-I view `lib/fileset/README.md` as the internal contributor documentation, where I think this makes sense to have. It's not part of the public interface, but you need to know about it to contribute, which can mean to change the internals
+httpx-cli`?
