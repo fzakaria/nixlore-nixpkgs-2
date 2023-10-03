@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.gspread: 5.11.2 -> 5.11.3
-Date: Tue, 03 Oct 2023 12:52:47 +0000
-Message-ID: <258792.patch.f9fa7059a15d@nixpkgs.nixlore.dev>
-In-Reply-To: <258792@nixpkgs.nixlore.dev>
-References: <258792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild: run activation inside systemd-run
+Date: Tue, 03 Oct 2023 12:54:15 +0000
+Message-ID: <258571.rc1344055744@nixpkgs.nixlore.dev>
+In-Reply-To: <258571.patch.ecd89093e178@nixpkgs.nixlore.dev>
+References: <258571@nixpkgs.nixlore.dev> <258571.patch.ecd89093e178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258792/commits/f9fa7059a15d28762aa9d3055000b4bd75db2ee3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258571#discussion_r1344055744
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gspread/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+> @@ -653,18 +653,45 @@ fi
+> [...]
+> +    # You may also want to explicitly set NIXOS_IGNORE_SYSTEMD_RUN environment
+> +    # variable, since systemd-run runs inside an isolated environment and
+> +    # this may break some post-switch scripts. However keep in mind that this
+> +    # may be dangerous in remote access (e.g. SSH).
+> +    if [[ -z "$NIXOS_IGNORE_SYSTEMD_RUN" ]] && targetHostCmd "${cmd[@]}" true &>/dev/null; then
+> +        logVerbose "Using systemd-run to switch the configuration."
+> +    else
+> +        logVerbose "Skipping systemd-run to switch configuration since it is not working in target host or NIXOS_IGNORE_SYSTEMD_RUN env is set."
 
-diff --git a/pkgs/development/python-modules/gspread/default.nix b/pkgs/development/python-modules/gspread/default.nix
-index 6cc48c1c828d..285a552ac933 100644
---- a/pkgs/development/python-modules/gspread/default.nix
-+++ b/pkgs/development/python-modules/gspread/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "gspread";
--  version = "5.11.2";
-+  version = "5.11.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "burnash";
-     repo = "gspread";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-geP01U34HzBSmA8FTTaTMlv508hzGBXFiASjGw3uUmQ=";
-+    hash = "sha256-O6uhT8zfCGiGr0v8pEMZ4uLuDAdFpiTie7EC3rphZQI=";
-   };
- 
-   nativeBuildInputs = [
+I think this should be a warning, because this option is not sustainable in the long run.
+We can burden neither users nor maintainers with this distinction, so it should only exist as an escape hatch for a limited time. (A year?)
+Scripts that relied on this should be fixed.
