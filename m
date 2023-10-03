@@ -1,15 +1,22 @@
 From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zhixi: init at 2.1.3.1
-Date: Tue, 03 Oct 2023 08:43:49 +0000
-Message-ID: <258760.r1654664189@nixpkgs.nixlore.dev>
-In-Reply-To: <258760@nixpkgs.nixlore.dev>
-References: <258760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mml: init at 1.0.0
+Date: Tue, 03 Oct 2023 08:45:34 +0000
+Message-ID: <258758.rc1343736708@nixpkgs.nixlore.dev>
+In-Reply-To: <258758.r1654671065@nixpkgs.nixlore.dev>
+References: <258758@nixpkgs.nixlore.dev> <258758.r1654671065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258760#pullrequestreview-1654664189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258758#discussion_r1343736708
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -32701,6 +32701,8 @@ with pkgs;
+>  
+>    meerk40t-camera = callPackage ../applications/misc/meerk40t/camera.nix { };
+>  
+> +  mml = callPackage ../tools/text/mml { };
+
+Consider initializing this in `pkgs/by-name` instead
