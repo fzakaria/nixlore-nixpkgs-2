@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] symfony-cli: 5.5.9 -> 5.5.10
-Date: Tue, 03 Oct 2023 15:51:45 +0000
-Message-ID: <258820.patch.deeb07725fb8@nixpkgs.nixlore.dev>
-In-Reply-To: <258820@nixpkgs.nixlore.dev>
-References: <258820@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] nelua: unstable-2023-01-21 -> unstable-2023-09-16
+Date: Tue, 03 Oct 2023 15:51:46 +0000
+Message-ID: <258819.patch.fa76053442d2@nixpkgs.nixlore.dev>
+In-Reply-To: <258819@nixpkgs.nixlore.dev>
+References: <258819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258820/commits/deeb07725fb8ecefdccc30c8cb66d5489a67e0e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258819/commits/fa76053442d2af3dba6783da0709b986b3032cd2
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/symfony-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/nelua/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/symfony-cli/default.nix b/pkgs/development/tools/symfony-cli/default.nix
-index 2a1bbbeed512..d626027ee186 100644
---- a/pkgs/development/tools/symfony-cli/default.nix
-+++ b/pkgs/development/tools/symfony-cli/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/development/interpreters/nelua/default.nix b/pkgs/development/interpreters/nelua/default.nix
+index 8030980b7788..fe4448c2f8d6 100644
+--- a/pkgs/development/interpreters/nelua/default.nix
++++ b/pkgs/development/interpreters/nelua/default.nix
+@@ -2,13 +2,13 @@
  
- buildGoModule rec {
-   pname = "symfony-cli";
--  version = "5.5.9";
-+  version = "5.5.10";
-   vendorHash = "sha256-eeVi/O4p7bF4CPqJBCpLfx1Yc5vZZ3b8RV5ERcIL8H4=";
+ stdenv.mkDerivation {
+   pname = "nelua";
+-  version = "unstable-2023-01-21";
++  version = "unstable-2023-09-16";
  
    src = fetchFromGitHub {
-     owner = "symfony-cli";
-     repo = "symfony-cli";
-     rev = "v${version}";
--    hash = "sha256-dQ7ImNSnWD2u9cY9VEBlum45YqlhHgczAkD70QJFr68=";
-+    hash = "sha256-n0R+J41lJYxswMnknYAAEKwwIqOremZF73cRBYfD3CE=";
+     owner = "edubart";
+     repo = "nelua-lang";
+-    rev = "d10cc61bc54050b07874a8597f8df20534885105";
+-    hash = "sha256-HyNYqhPCQVBJqEcAUUXfvycXE8tWIMIUJJMTIV48ne8=";
++    rev = "596fcca5c77932da8a07c249de59a9dff3099495";
++    hash = "sha256-gXTlAxW7s3VBiC1fGU0aUlGspHlvyY7FC5KLeU2FyGQ=";
    };
  
-   ldflags = [
+   makeFlags = [ "PREFIX=$(out)" ];
