@@ -1,38 +1,88 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Connman refactor
-Date: Tue, 03 Oct 2023 03:11:04 +0000
-Message-ID: <258707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] lib: refactor
+Date: Tue, 03 Oct 2023 03:11:05 +0000
+Message-ID: <258707.patch.474c5b6ddf8b@nixpkgs.nixlore.dev>
+In-Reply-To: <258707@nixpkgs.nixlore.dev>
+References: <258707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258707/commits/474c5b6ddf8bd2549d28e01ffe433c56e8df9230
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- rename `(enable|with)Feature(As|)` inputs to more descriptive names
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258707
-base-commit: 0e79eaf4a587c3485079a116fd3fa26da828e18e
+ lib/strings.nix | 27 +++++++++++++++------------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
+
+diff --git a/lib/strings.nix b/lib/strings.nix
+index d7642ce10faf..628669d86bbd 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -854,7 +854,7 @@ rec {
+     assert (lib.isBool flag);
+     mesonOption feature (if flag then "enabled" else "disabled");
+ 
+-  /* Create an --{enable,disable}-<feat> string that can be passed to
++  /* Create an --{enable,disable}-<feature> string that can be passed to
+      standard GNU Autoconf scripts.
+ 
+      Example:
+@@ -863,11 +863,12 @@ rec {
+        enableFeature false "shared"
+        => "--disable-shared"
+   */
+-  enableFeature = enable: feat:
+-    assert isString feat; # e.g. passing openssl instead of "openssl"
+-    "--${if enable then "enable" else "disable"}-${feat}";
++  enableFeature = flag: feature:
++    assert lib.isBool flag;
++    assert lib.isString feature; # e.g. passing openssl instead of "openssl"
++    "--${if flag then "enable" else "disable"}-${feature}";
+ 
+-  /* Create an --{enable-<feat>=<value>,disable-<feat>} string that can be passed to
++  /* Create an --{enable-<feature>=<value>,disable-<feature>} string that can be passed to
+      standard GNU Autoconf scripts.
+ 
+      Example:
+@@ -876,9 +877,10 @@ rec {
+        enableFeatureAs false "shared" (throw "ignored")
+        => "--disable-shared"
+   */
+-  enableFeatureAs = enable: feat: value: enableFeature enable feat + optionalString enable "=${value}";
++  enableFeatureAs = flag: feature: value:
++    enableFeature flag feature + optionalString flag "=${value}";
+ 
+-  /* Create an --{with,without}-<feat> string that can be passed to
++  /* Create an --{with,without}-<feature> string that can be passed to
+      standard GNU Autoconf scripts.
+ 
+      Example:
+@@ -887,11 +889,11 @@ rec {
+        withFeature false "shared"
+        => "--without-shared"
+   */
+-  withFeature = with_: feat:
+-    assert isString feat; # e.g. passing openssl instead of "openssl"
+-    "--${if with_ then "with" else "without"}-${feat}";
++  withFeature = flag: feature:
++    assert isString feature; # e.g. passing openssl instead of "openssl"
++    "--${if flag then "with" else "without"}-${feature}";
+ 
+-  /* Create an --{with-<feat>=<value>,without-<feat>} string that can be passed to
++  /* Create an --{with-<feature>=<value>,without-<feature>} string that can be passed to
+      standard GNU Autoconf scripts.
+ 
+      Example:
+@@ -900,7 +902,8 @@ rec {
+        withFeatureAs false "shared" (throw "ignored")
+        => "--without-shared"
+   */
+-  withFeatureAs = with_: feat: value: withFeature with_ feat + optionalString with_ "=${value}";
++  withFeatureAs = flag: feature: value:
++    withFeature flag feature + optionalString flag "=${value}";
+ 
+   /* Create a fixed width string with additional prefix to match
+      required width.
