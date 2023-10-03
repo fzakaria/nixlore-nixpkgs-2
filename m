@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "rski" <rski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tinygo: 0.26.0 -> 0.30.0
-Date: Tue, 03 Oct 2023 09:56:02 +0000
-Message-ID: <251527.rc1343837202@nixpkgs.nixlore.dev>
+Date: Tue, 03 Oct 2023 10:00:00 +0000
+Message-ID: <251527.rc1343842606@nixpkgs.nixlore.dev>
 In-Reply-To: <251527.rc1343832054@nixpkgs.nixlore.dev>
 References: <251527@nixpkgs.nixlore.dev> <251527.rc1343832054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251527#discussion_r1343837202
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251527#discussion_r1343842606
+X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    llvmPackages = llvmPackages_14;
 > +    llvmPackages = llvmPackages_15;
 
-well spotted,  release notes say that 16 is default now, but it doesn't build with 16. I only did 0.30.0 update yesterday so haven't had a chance to look into it.
+if 15 works, no reason to delay this PR to make 16 work. That could be left for the future
