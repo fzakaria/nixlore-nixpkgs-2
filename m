@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ugrep: 4.1.0 -> 4.2.0
-Date: Tue, 03 Oct 2023 15:55:00 +0000
-Message-ID: <258821.patch.c42eb947e62c@nixpkgs.nixlore.dev>
-In-Reply-To: <258821@nixpkgs.nixlore.dev>
-References: <258821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: 5.5.9 -> 5.5.10
+Date: Tue, 03 Oct 2023 15:57:37 +0000
+Message-ID: <258820.r1655571227@nixpkgs.nixlore.dev>
+In-Reply-To: <258820@nixpkgs.nixlore.dev>
+References: <258820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258821/commits/c42eb947e62c96c8832c2ec37a4ce1fdf13e144d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258820#pullrequestreview-1655571227
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/ugrep/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/text/ugrep/default.nix b/pkgs/tools/text/ugrep/default.nix
-index edfc8cce6d08..878f342101ca 100644
---- a/pkgs/tools/text/ugrep/default.nix
-+++ b/pkgs/tools/text/ugrep/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ugrep";
--  version = "4.1.0";
-+  version = "4.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "Genivia";
-     repo = "ugrep";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-FZGZ60+SGCFOfdUOlUXMZee4Il0UmT8zRmsAVX6bGYY=";
-+    hash = "sha256-wK952anodjsYvJQhM3V6SXZnt1+jbRTfgN+GfuuhPr8=";
-   };
- 
-   buildInputs = [
+Reviewed-by: drupol <drupol@users.noreply.github.com>
