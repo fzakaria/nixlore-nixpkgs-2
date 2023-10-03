@@ -1,17 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.xtensor-python: 0.25.1 -> 0.26.1
-Date: Wed, 27 Sep 2023 16:06:58 +0000
-Message-ID: <225904.c1737690891@nixpkgs.nixlore.dev>
-In-Reply-To: <225904@nixpkgs.nixlore.dev>
-References: <225904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.django-shortuuidfield: init at 0.1.3
+Date: Tue, 03 Oct 2023 09:28:16 +0000
+Message-ID: <225789.c1744583767@nixpkgs.nixlore.dev>
+In-Reply-To: <225789@nixpkgs.nixlore.dev>
+References: <225789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225904#issuecomment-1737690891
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225789#issuecomment-1744583767
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks, I'll test it tomorrow. Would it be possible to add the `useXsimd` argument again, though? That keeps the package usable on ARM, and it can default to `true` in other cases.
-
-Great idea! Done. I did not use introduce a `useXsimd` argument, but I simply hardcoded this logic using `null` as a buildInput. It should also be tested that if xsimd is found then cmake picks it up automatically, and no cmake flag is needed...
+Seems you were trying to merge your fork's master branch into this one. To rebase against `upstream/master`, do the following:
+1. Undo the merge: `git reset --hard HEAD~1`
+2. Squash the commits together as Sandro suggested (for example with `git rebase -i HEAD~2`)
+3. Rebase against upstream/master and force-push the result onto this branch:
+   ```
+   git fetch upstream
+   git rebase upstream/master
+   # Resolve merge conflicts
+   git push --force-with-lease
+   ```
