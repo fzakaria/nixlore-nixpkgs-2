@@ -1,21 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport staging-23.05] openssl: 3.0.10 -> 3.0.11
-Date: Tue, 03 Oct 2023 00:25:55 +0000
-Message-ID: <256302.r1653863712@nixpkgs.nixlore.dev>
+Date: Tue, 03 Oct 2023 00:26:49 +0000
+Message-ID: <256302.merged.1696292809@nixpkgs.nixlore.dev>
 In-Reply-To: <256302@nixpkgs.nixlore.dev>
 References: <256302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256302#pullrequestreview-1653863712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256302
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Cherry-picked to `release-23.05` for testing, successfully built `passthru.tests` and `curl.tests` on macos 10.15.
-
-Built `passthru.tests`, `curl.tests` (apart from `nginx-http3` - not going to build full nixos system..) `pkgsStatic`, `pkgsMusl`, `pkgsCross.aarch64-multiplatform`, `pkgsi686Linux`.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Merged into staging-23.05 as 0d1de01252c06842ac543d95b5cc6988ceaefff7.
