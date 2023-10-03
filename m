@@ -1,23 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Whil-" <Whil-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netdata: fix build without cloud support
-Date: Tue, 03 Oct 2023 16:24:31 +0000
-Message-ID: <258801.rc1344397292@nixpkgs.nixlore.dev>
-In-Reply-To: <258801.rc1344376922@nixpkgs.nixlore.dev>
-References: <258801@nixpkgs.nixlore.dev> <258801.rc1344376922@nixpkgs.nixlore.dev>
+Subject: Package request: sanesidebuttons (aarch64-darwin)
+Date: Tue, 03 Oct 2023 16:24:47 +0000
+Message-ID: <258827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258801#discussion_r1344397292
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258827
+X-GitHub-Login: Whil-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10213,6 +10213,10 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) CoreFoundation IOKit;
->      protobuf = protobuf3_21;
->    };
-> +  netdataCloud = netdata.override {
-> +    withCloud = true;
+**Project description**
 
-Fixed.
+A macOS menu bar app that enables system-wide navigation functionality for side buttons on third-party mice.
+
+SaneSideButtons is a fork of the abandoned [SensibleSideButtons](https://github.com/archagon/sensible-side-buttons).
+
+**Metadata**
+
+* homepage URL: https://janhuelsmann.com/sanesidebuttons
+* source URL: https://github.com/thealpa/SaneSideButtons
+* license: gpl2
+* platforms: darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/258827
