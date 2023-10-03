@@ -1,38 +1,84 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "Samuel Tardieu" <sam@rfc1149.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.imgtool: init at 1.10.0
-Date: Tue, 03 Oct 2023 20:14:56 +0000
-Message-ID: <258858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.imgtool: init at 1.10.0
+Date: Tue, 03 Oct 2023 20:14:57 +0000
+Message-ID: <258858.patch.8a8899aebec0@nixpkgs.nixlore.dev>
+In-Reply-To: <258858@nixpkgs.nixlore.dev>
+References: <258858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258858/commits/8a8899aebec0485f5d8f24692c80bd4fa0086e19
 X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258858
-base-commit: 9606c209b83b772aea897eeb1468aec9d21033c3
+ .../python-modules/imgtool/default.nix        | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/imgtool/default.nix
+
+diff --git a/pkgs/development/python-modules/imgtool/default.nix b/pkgs/development/python-modules/imgtool/default.nix
+new file mode 100644
+index 000000000000..88ceeb233706
+--- /dev/null
++++ b/pkgs/development/python-modules/imgtool/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, setuptools
++, cbor2
++, click
++, cryptography
++, intelhex
++}:
++
++buildPythonPackage rec {
++  pname = "imgtool";
++  version = "1.10.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-A7NOdZNKw9lufEK2vK8Rzq9PRT98bybBfXJr0YMQS0A=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    cbor2
++    click
++    cryptography
++    intelhex
++  ];
++
++  pythonImportsCheck = [
++    "imgtool"
++  ];
++
++  meta = with lib; {
++    description = "MCUboot's image signing and key management";
++    homepage = "https://github.com/mcu-tools/mcuboot";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ samueltardieu ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 84c900aa0ef9..42dd7ff7886c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5246,6 +5246,8 @@ self: super: with self; {
+ 
+   imgsize = callPackage ../development/python-modules/imgsize { };
+ 
++  imgtool = callPackage ../development/python-modules/imgtool { };
++
+   iminuit = callPackage ../development/python-modules/iminuit { };
+ 
+   immutabledict = callPackage ../development/python-modules/immutabledict { };
