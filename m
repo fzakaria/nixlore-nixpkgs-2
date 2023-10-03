@@ -1,40 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.google-cloud-bigquery-datatransfer: 3.12.0 -> 3.12.1
-Date: Tue, 03 Oct 2023 07:25:07 +0000
-Message-ID: <258746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.google-cloud-bigquery-datatransfer: 3.12.0 -> 3.12.1
+Date: Tue, 03 Oct 2023 07:25:08 +0000
+Message-ID: <258746.patch.378b8fc2c7d5@nixpkgs.nixlore.dev>
+In-Reply-To: <258746@nixpkgs.nixlore.dev>
+References: <258746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258746/commits/378b8fc2c7d5d55dbc9584963c9d99aa6c63c7e8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/googleapis/python-bigquery-datatransfer/blob/v3.12.1/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258746
-base-commit: 49dd2005023f21fc6462765b8ef35c59ef1bf0a6
+ .../google-cloud-bigquery-datatransfer/default.nix       | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix b/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
+index 7c4a0df032e2..d64bd1bf7340 100644
+--- a/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
++++ b/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
+@@ -14,14 +14,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "google-cloud-bigquery-datatransfer";
+-  version = "3.12.0";
++  version = "3.12.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-5jxcN69FPuAZ7xiBcBu5+aE+q4OU9OlM+i9bd6vMnJI=";
++    hash = "sha256-uEWnQIGs4yybuukzgrAqaduFYKNW9h/WouX2MzSVgUg=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -43,6 +43,11 @@ buildPythonPackage rec {
+     "google.cloud.bigquery_datatransfer_v1"
+   ];
+ 
++  disabledTests = [
++    # Tests require project ID
++    "test_list_data_sources"
++  ];
++
+   meta = with lib; {
+     description = "BigQuery Data Transfer API client library";
+     homepage = "https://github.com/googleapis/python-bigquery-datatransfer";
