@@ -1,50 +1,95 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] bump luarocks packages
-Date: Tue, 03 Oct 2023 15:51:36 +0000
-Message-ID: <258819@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] luaPackages: update csv files
+Date: Tue, 03 Oct 2023 15:51:37 +0000
+Message-ID: <258819.patch.9429b5692a0c@nixpkgs.nixlore.dev>
+In-Reply-To: <258819@nixpkgs.nixlore.dev>
+References: <258819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258819/commits/9429b5692a0cf09f28d30e29ff80c7c6c915f717
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-WIP: bump luarocks package-set . Waiting to fix several luarocks upstream
-before starting
-
-- [x] lua-iconv: moved to lunarmodules with fixed rockspecs https://github.com/luarocks/luarocks-site/issues/199#issuecomment-1717484507
-- [x] mimetypes: moved to lunarmodules with fixed rockspecs
-- [x] basexx: patch merged, we can use upstream again
-- [x] https://gitlab.com/peterbillam/pjb_lua/-/issues/2 (for now I've just removed it from the generated set and put directly in overrides)
-- [x] https://github.com/JorjBauer/lua-cyrussasl/issues/6 wrong source, for now I've dropped it
-- luarocks-nix: unstable-2023-02-26 -> unstable-2023-09-08
-- [x] generateLuarocksConfig: add defaults to ease its usage
-- wip
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- luaPackages.basexx: use upstream
+- luaPackages.nui-nvim: fix name in csv file
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258819
-base-commit: 3039676d8a35ca49b3c05ff7ac7bfe5bac869641
+ maintainers/scripts/luarocks-packages.csv | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index f03ef4fa09c9..083470054eab 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -1,9 +1,9 @@
+ name,src,ref,server,version,luaversion,maintainers
+ alt-getopt,,,,,,arobyn
+ bit32,,,,5.3.0-1,5.1,lblasc
+-argparse,https://github.com/luarocks/argparse.git,,,,,
+-basexx,https://github.com/teto/basexx.git,,,,,
+-binaryheap,https://github.com/Tieske/binaryheap.lua,,,,,vcunat
++argparse,,,,,,
++basexx,,,,,,
++binaryheap,,,,,,vcunat
+ busted,,,,,,
+ cassowary,,,,,,marsam alerque
+ cldr,,,,,,alerque
+@@ -12,8 +12,8 @@ cosmo,,,,,,marsam
+ coxpcall,,,,1.17.0-1,,
+ cqueues,,,,,,vcunat
+ cyan,,,,,,
+-cyrussasl,https://github.com/JorjBauer/lua-cyrussasl.git,,,,,
+-digestif,https://github.com/astoff/digestif.git,,,0.2-1,5.3,
++cyrussasl,,,,,,
++digestif,https://github.com/astoff/digestif.git,,,,5.3,
+ dkjson,,,,,,
+ fennel,,,,,,misterio77
+ ferris.nvim,,,,,,mrcjkb
+@@ -25,7 +25,7 @@ http,,,,0.3-0,,vcunat
+ inspect,,,,,,
+ jsregexp,,,,,,
+ ldbus,,,http://luarocks.org/dev,,,
+-ldoc,https://github.com/stevedonovan/LDoc.git,,,,,
++ldoc,,,,,,
+ lgi,,,,,,
+ linenoise,https://github.com/hoelzro/lua-linenoise.git,,,,,
+ ljsyscall,,,,,5.1,lblasc
+@@ -41,7 +41,6 @@ lrexlib-posix,,,,,,
+ lua-cjson,,,,,,
+ lua-cmsgpack,,,,,,
+ lua-curl,,,,,,
+-lua-iconv,,,,,,
+ lua-lsp,,,,,,
+ lua-messagepack,,,,,,
+ lua-protobuf,,,,,,lockejan
+@@ -83,17 +82,18 @@ luaunit,,,,,,lockejan
+ luautf8,,,,,,pstn
+ luazip,,,,,,
+ lua-yajl,,,,,,pstn
++lua-iconv,,,,7.0.0,,
+ luuid,,,,,,
+ luv,,,,1.44.2-1,,
+ lush.nvim,https://github.com/rktjmp/lush.nvim,,,,,teto
+ lyaml,,,,,,lblasc
+-magick,,,,,,donovanglover
++magick,,,,,5.1,donovanglover
+ markdown,,,,,,
+ mediator_lua,,,,,,
+ middleclass,,,,,,
+ mpack,,,,,,
+ moonscript,https://github.com/leafo/moonscript.git,dev-1,,,,arobyn
+-nui-nvim,,,,,,mrcjkb
++nui.nvim,,,,,,mrcjkb
+ nvim-client,https://github.com/neovim/lua-client.git,,,,,
+ nvim-cmp,https://github.com/hrsh7th/nvim-cmp,,,,,
+ penlight,https://github.com/lunarmodules/Penlight.git,,,,,alerque
+@@ -105,7 +105,7 @@ say,https://github.com/Olivine-Labs/say.git,,,,,
+ serpent,,,,,,lockejan
+ sqlite,,,,,,
+ std._debug,https://github.com/lua-stdlib/_debug.git,,,,,
+-std.normalize,https://github.com/lua-stdlib/normalize.git,,,,,
++std.normalize,,,,,,
+ stdlib,,,,41.2.2,,vyp
+ teal-language-server,,,http://luarocks.org/dev,,,
+ telescope.nvim,,,,,5.1,
