@@ -1,41 +1,35 @@
-From: "allusive-dev" <allusive-dev@users.noreply.github.com>
+From: "allusive-dev" <jasper@allusive.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] picom-allusive: init for 0.3.1
-Date: Tue, 03 Oct 2023 03:32:48 +0000
-Message-ID: <258711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add allusive
+Date: Tue, 03 Oct 2023 03:32:49 +0000
+Message-ID: <258711.patch.acf6f9c869b3@nixpkgs.nixlore.dev>
+In-Reply-To: <258711@nixpkgs.nixlore.dev>
+References: <258711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258711/commits/acf6f9c869b3b3b582bebba4902bb59f20946ac5
 X-GitHub-Login: allusive-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add picom-allusive: https://github.com/allusive-dev/picom-allusive
-Add `allusive` to maintainers list
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258711
-base-commit: 840b0698a4f637f9781ffbfeb6b4ab0e0ea47008
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8b771a03a051..3cf95809416f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -829,6 +829,12 @@
+     githubId = 5892756;
+     name = "Alec Snyder";
+   };
++  allusive = {
++    email = "jasper@allusive.dev";
++    name = "Allusive";
++    github = "allusive-dev";
++    githubId = 99632976;
++  };
+   almac = {
+     email = "alma.cemerlic@gmail.com";
+     github = "a1mac";
