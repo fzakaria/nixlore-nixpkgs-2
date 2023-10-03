@@ -1,22 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netdata: fix build without cloud support
-Date: Tue, 03 Oct 2023 17:17:37 +0000
-Message-ID: <258801.rc1344462664@nixpkgs.nixlore.dev>
-In-Reply-To: <258801.rc1344457465@nixpkgs.nixlore.dev>
-References: <258801@nixpkgs.nixlore.dev> <258801.rc1344457465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckstation: unstable-2023-04-14 -> unstable-2023-09-30
+Date: Tue, 03 Oct 2023 17:21:13 +0000
+Message-ID: <258661.merged.1696353673@nixpkgs.nixlore.dev>
+In-Reply-To: <258661@nixpkgs.nixlore.dev>
+References: <258661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258801#discussion_r1344462664
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258661
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-> @@ -336,6 +336,8 @@ The module update takes care of the new config syntax and the data itself (user
->  
->  - Suricata was upgraded from 6.0 to 7.0 and no longer considers HTTP/2 support as experimental, see [upstream release notes](https://forum.suricata.io/t/suricata-7-0-0-released/3715) for more details.
->  
-> +- Cloud support is disabled by default in `netdata` package. To enable Cloud support need use `netdataCloud` package.
-
-Thanks, fixed.
+Merged into master as ed77460cc1796a738f577732c4a7b0d207676054.
