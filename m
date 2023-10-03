@@ -1,39 +1,43 @@
-From: "Yaya" <github@uwu.is>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snipe-it: 6.2.0 -> 6.2.1
-Date: Tue, 03 Oct 2023 10:53:16 +0000
-Message-ID: <258776.patch.0a54393ce9ed@nixpkgs.nixlore.dev>
-In-Reply-To: <258776@nixpkgs.nixlore.dev>
-References: <258776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] convco: 0.4.2 -> 0.4.3
+Date: Tue, 03 Oct 2023 10:55:27 +0000
+Message-ID: <258777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258776/commits/0a54393ce9edfadd7c8c2ee801cafc6d19e382ec
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258777
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/snipe/snipe-it/releases/tag/v6.2.1
----
- pkgs/servers/web-apps/snipe-it/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
+Convco hasn't had a release in a while, and the current version in nixpkgs allows invalid scopes https://github.com/convco/convco/issues/145. Until they release the next version, I feel it would probably be best to update this, since I'm pretty sure nothing controversial has happened.
 
-diff --git a/pkgs/servers/web-apps/snipe-it/default.nix b/pkgs/servers/web-apps/snipe-it/default.nix
-index 7cf37ea10152..7d511db2654d 100644
---- a/pkgs/servers/web-apps/snipe-it/default.nix
-+++ b/pkgs/servers/web-apps/snipe-it/default.nix
-@@ -36,13 +36,13 @@ let
- 
- in package.override rec {
-   pname = "snipe-it";
--  version = "6.2.0";
-+  version = "6.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "snipe";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0s8w98jd81cg3rr2h6i63qm72idxdbhgliz2bdka91cqq0zh6d88";
-+    sha256 = "0kx5j9a2fbj9zy0i9r01z3lsbqlf488kn5b42fjs47nfzk1yznvx";
-   };
- 
-   passthru.tests = nixosTests.snipe-it;
+While here, I moved it to the new `pkgs/by-name`.
+
+Also, if you were okay with it, I added myself as maintainer as well. I use this actively on eza, but also for nearly all commits I make, so I'm very invested in the tool and how well it functions. If not, I can ofc remove the commit adding me.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258777
+base-commit: d1c9180c6d1f8fce9469436f48c1cb8180d7087d
