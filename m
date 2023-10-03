@@ -1,47 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.textdistance: add changelog to meta
-Date: Tue, 03 Oct 2023 09:59:23 +0000
-Message-ID: <258772.patch.e66ba395c4cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.textdistance: add format
+Date: Tue, 03 Oct 2023 09:59:24 +0000
+Message-ID: <258772.patch.43e2f8dcbdce@nixpkgs.nixlore.dev>
 In-Reply-To: <258772@nixpkgs.nixlore.dev>
 References: <258772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258772/commits/e66ba395c4cd8afddf50cec33f11af635695f8c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258772/commits/43e2f8dcbdcebcb30af8454ae8e4780e77585454
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- disable on unsupported Python releases
 ---
- .../python-modules/textdistance/default.nix            | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/textdistance/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/textdistance/default.nix b/pkgs/development/python-modules/textdistance/default.nix
-index 56492ac13d5e..cc36960c952a 100644
+index cc36960c952a..2c2d5ee23adf 100644
 --- a/pkgs/development/python-modules/textdistance/default.nix
 +++ b/pkgs/development/python-modules/textdistance/default.nix
-@@ -1,4 +1,7 @@
--{ lib, buildPythonPackage, fetchPypi }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+}:
+@@ -1,11 +1,15 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "textdistance";
-@@ -12,11 +15,14 @@ buildPythonPackage rec {
-   # There aren't tests
-   doCheck = false;
+   version = "4.6.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
--  pythonImportsCheck = [ "textdistance" ];
-+  pythonImportsCheck = [
-+    "textdistance"
-+  ];
- 
-   meta = with lib; {
-     description = "Python library for comparing distance between two or more sequences";
-     homepage = "https://github.com/life4/textdistance";
-+    changelog = "https://github.com/life4/textdistance/releases/tag/${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ];
-   };
+   src = fetchPypi {
+     inherit pname version;
