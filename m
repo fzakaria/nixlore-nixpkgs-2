@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] olivetin: init at 2023.03.25
-Date: Tue, 03 Oct 2023 08:45:56 +0000
-Message-ID: <256045.c1744505314@nixpkgs.nixlore.dev>
-In-Reply-To: <256045@nixpkgs.nixlore.dev>
-References: <256045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-npm-package: give a hint when npm prune fails
+Date: Tue, 03 Oct 2023 18:24:06 +0000
+Message-ID: <255984.c1745499285@nixpkgs.nixlore.dev>
+In-Reply-To: <255984@nixpkgs.nixlore.dev>
+References: <255984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256045#issuecomment-1744505314
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255984#issuecomment-1745499285
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2713
+@lilyinstarlight ping
