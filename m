@@ -1,23 +1,23 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-studio-plugins.obs-move-transition: 2.9.1 -> 2.9.4
-Date: Tue, 03 Oct 2023 17:57:59 +0000
-Message-ID: <248976.r1655815226@nixpkgs.nixlore.dev>
-In-Reply-To: <248976@nixpkgs.nixlore.dev>
-References: <248976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-studio-plugins.obs-shaderfilter: v1.22 -> 2.0.0
+Date: Tue, 03 Oct 2023 17:59:14 +0000
+Message-ID: <248980.rc1344515742@nixpkgs.nixlore.dev>
+In-Reply-To: <248980.patch.76df4cbbf895@nixpkgs.nixlore.dev>
+References: <248980@nixpkgs.nixlore.dev> <248980.patch.76df4cbbf895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248976#pullrequestreview-1655815226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248980#discussion_r1344515742
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/video/obs-studio/plugins/obs-shaderfilter.nix b/pkgs/applications/video/obs-studio/plugins/obs-shaderfilter.nix
+> @@ -8,13 +8,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "obs-shaderfilter";
+> -  version = "v1.22";
+> +  version = "2.0.0";
 
-Result of `nixpkgs-review pr 248976` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- obs-studio-plugins.obs-move-transition
-
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+Looks like 2.1.1 was released last week, would you like to update to that now?
