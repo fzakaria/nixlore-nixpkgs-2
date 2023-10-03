@@ -1,27 +1,25 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Enable cross-compilation between both Darwin platforms
-Date: Tue, 03 Oct 2023 19:32:39 +0000
-Message-ID: <256590.rc1344630045@nixpkgs.nixlore.dev>
-In-Reply-To: <256590.rc1340385941@nixpkgs.nixlore.dev>
-References: <256590@nixpkgs.nixlore.dev> <256590.rc1340385941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/make-squashfs.nix: allow disabling compression
+Date: Tue, 03 Oct 2023 19:45:25 +0000
+Message-ID: <256709.rc1344647056@nixpkgs.nixlore.dev>
+In-Reply-To: <256709.rc1334693558@nixpkgs.nixlore.dev>
+References: <256709@nixpkgs.nixlore.dev> <256709.rc1334693558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590#discussion_r1344630045
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256709#discussion_r1344647056
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/11/default.nix b/pkgs/development/compilers/llvm/11/default.nix
-> @@ -271,23 +275,29 @@ let
-> [...]
->      };
+> diff --git a/nixos/lib/make-squashfs.nix b/nixos/lib/make-squashfs.nix
+> @@ -8,6 +8,9 @@
+>    comp ? "xz -Xdict-size 100%"
+>  }:
 >  
->      libcxxabi = callPackage ./libcxxabi {
->        inherit llvm_meta;
-> -      stdenv = if (stdenv.hostPlatform.useLLVM or false) || (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)
-> -               then overrideCC stdenv buildLlvmTools.clangNoLibcxx
-> -               else stdenv;
-> +      stdenv = if stdenv.hostPlatform.isDarwin && (stdenv.buildPlatform != stdenv.hostPlatform)
+> +let
+> +  compFlag = if comp == "none" then "-no-compression" else "-comp ${comp}";
 
-In that case, should the compiler-rt changes also follow this pattern?
+I went ahead and updated it to be `libs.types.nullOr lib.types.string` but I don't really want to do any larger changes right now.  I don't have the stomach for researching every enum value it can take, especially since it seems as you say it can take on arbitrary values depending on the compressor chosen.
+
+Also, this change reminds fairly easy to grok, given that the implementation is in a separate nix file that takes its own parameters, and interpolates them into some bash script. I feel comfortable with this change and it seems like a net improvement. Someone could add more later if they wanted to further customize the squashfs builder.
