@@ -1,29 +1,31 @@
 From: "aykevl" <aykevl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tinygo: 0.26.0 -> 0.30.0
-Date: Tue, 03 Oct 2023 20:31:47 +0000
-Message-ID: <251527.rc1344703736@nixpkgs.nixlore.dev>
+Date: Tue, 03 Oct 2023 20:47:14 +0000
+Message-ID: <251527.rc1344720923@nixpkgs.nixlore.dev>
 In-Reply-To: <251527.patch.16ef368cfbf7@nixpkgs.nixlore.dev>
 References: <251527@nixpkgs.nixlore.dev> <251527.patch.16ef368cfbf7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251527#discussion_r1344703736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251527#discussion_r1344720923
 X-GitHub-Login: aykevl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/tinygo/default.nix b/pkgs/development/compilers/tinygo/default.nix
-> @@ -121,27 +122,30 @@ buildGoModule rec {
+> diff --git a/pkgs/development/compilers/tinygo/0002-Add-clang-header-path.patch b/pkgs/development/compilers/tinygo/0002-Add-clang-header-path.patch
+> @@ -18,38 +12,35 @@ index 121398fa..a589988b 100644
 > [...]
-> +      finalRoot=$out/share/tinygo
-> +
-> +      for target in thumbv6m-unknown-unknown-eabi-cortex-m0 thumbv6m-unknown-unknown-eabi-cortex-m0plus thumbv7em-unknown-unknown-eabi-cortex-m4; do
-> +        mkdir -p $finalRoot/pkg/$target
-> +        for lib in compiler-rt picolibc; do
-> +          ${tinygoForBuild} build-library -target=''${target#*eabi-} -o $finalRoot/pkg/$target/$lib $lib
-> +        done
->        done
+> -@@ -30,7 +30,7 @@ var Picolibc = Library{
+> - 			"-D_IEEE_LIBM",
+> +@@ -32,7 +32,7 @@ var Picolibc = Library{
+>   			"-D__OBSOLETE_MATH_FLOAT=1", // use old math code that doesn't expect a FPU
+>   			"-D__OBSOLETE_MATH_DOUBLE=0",
+> + 			"-D_WANT_IO_C99_FORMATS",
+>  -			"-nostdlibinc",
+>  +			"-isystem", "@clang_include@",
 
-It might be easier to remove these. They aren't necessary, they're only used to make the first build slightly faster.
+Kind of unrelated to this PR, but can somebody please explain why this hack is needed?
 
-(If these are removed, I think the `stripDebugList` can also be removed).
+I looked into it, and it appears that Nix separates the Clang compiler from the include files that it needs. Hence why Clang can't find them. These include files are not just some library that could be added, they are required for the compiler to work correctly. Instead, it looks like these header files are stored in a separate resource directory with a clang wrapper.
+
+I'm sure there's a reason for this, but it doesn't make a lot of sense to me. It would help to know why it works like this so that TinyGo can perhaps better adapt to the Nix ecosystem.
