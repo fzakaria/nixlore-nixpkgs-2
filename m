@@ -1,13 +1,13 @@
-From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/flake: set up NIX_PATH and system flake registry automatically
-Date: Tue, 03 Oct 2023 00:34:52 +0000
-Message-ID: <254405.rc1343283327@nixpkgs.nixlore.dev>
-In-Reply-To: <254405.rc1343226355@nixpkgs.nixlore.dev>
-References: <254405@nixpkgs.nixlore.dev> <254405.rc1343226355@nixpkgs.nixlore.dev>
+Date: Tue, 03 Oct 2023 00:47:26 +0000
+Message-ID: <254405.rc1343293215@nixpkgs.nixlore.dev>
+In-Reply-To: <254405.rc1343225078@nixpkgs.nixlore.dev>
+References: <254405@nixpkgs.nixlore.dev> <254405.rc1343225078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254405#discussion_r1343283327
-X-GitHub-Login: IreneKnapp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254405#discussion_r1343293215
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,7 +21,7 @@ Content-Transfer-Encoding: 8bit
 > +        defaultText = "config.nixpkgs.flake.source != null";
 > +
 > +        description = mdDoc ''
-> +          Whether to pin nixpkgs in the system-wide flake registry (`/etc/nix/registry.json`) to the
-> +          version of nixpkgs that the NixOS system has been built with.
+> +          Whether to create `/etc/nix/inputs/nixpkgs` as a symlink to the version of nixpkgs that
+> +          the NixOS system was built with and set `NIX_PATH` to include `/etc/nix/inputs/nixpkgs`.
 
-ah! that's nice and simple. the clearest way to say that might be "by referencing it in the store"?
+Yep. I will word this more carefully.
