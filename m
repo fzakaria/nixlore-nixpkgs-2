@@ -1,39 +1,46 @@
-From: "BlankParticle" <BlankParticle@users.noreply.github.com>
+From: "BlankParticle" <blankparticle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotify: use `hash` instead of `sha512` in update script
-Date: Tue, 03 Oct 2023 11:23:40 +0000
-Message-ID: <258780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spotify: use hash instead of sha512 in update script
+Date: Tue, 03 Oct 2023 11:23:41 +0000
+Message-ID: <258780.patch.bf06bb0f8924@nixpkgs.nixlore.dev>
+In-Reply-To: <258780@nixpkgs.nixlore.dev>
+References: <258780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258780/commits/bf06bb0f8924be3e5c71d2009cf96381ad9c7990
 X-GitHub-Login: BlankParticle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-Fixed update script for spotify to use `hash` instead of `sha512`
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258780
-base-commit: 6d847579f752028bddea5e0e07bf20c04ed84d2c
+ pkgs/applications/audio/spotify/update.sh | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/audio/spotify/update.sh b/pkgs/applications/audio/spotify/update.sh
+index 8c466e836cd2..9bd983755c71 100755
+--- a/pkgs/applications/audio/spotify/update.sh
++++ b/pkgs/applications/audio/spotify/update.sh
+@@ -39,12 +39,11 @@ snap_info=($(
+ # just for human consumption. Revision is just an integer that gets increased
+ # by one every (stable or unstable) release.
+ revision="${snap_info[0]}"
+-sha512="${snap_info[1]}"
++# We need to escape the slashes
++hash="$(nix-hash --to-sri --type sha512 ${snap_info[1]} | sed 's|/|\\/|g')"
+ upstream_version="${snap_info[2]}"
+ last_updated="${snap_info[3]}"
+-
+ echo "Latest $channel release is $upstream_version from $last_updated."
+-
+ #
+ # read the current spotify version from the currently *committed* nix expression
+ #
+@@ -70,7 +69,7 @@ echo "Updating from ${current_nix_version} to ${upstream_version}, released on $
+ # search-and-replace revision, hash and version
+ sed --regexp-extended \
+   -e 's/rev\s*=\s*"[0-9]+"\s*;/rev = "'"${revision}"'";/' \
+-  -e 's/sha512\s*=\s*"[^"]*"\s*;/sha512 = "'"${sha512}"'";/' \
++  -e 's/hash\s*=\s*"[^"]*"\s*;/hash = "'"${hash}"'";/' \
+   -e 's/version\s*=\s*".*"\s*;/version = "'"${upstream_version}"'";/' \
+   -i "$spotify_nix"
+ 
