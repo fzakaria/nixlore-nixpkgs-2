@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zwave-js: module init, zwave-js-server: init at 1.33.0
-Date: Tue, 03 Oct 2023 12:14:45 +0000
-Message-ID: <230380.c1744843315@nixpkgs.nixlore.dev>
-In-Reply-To: <230380@nixpkgs.nixlore.dev>
-References: <230380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.beautifulsoup4: add some key reverse dependencies to `passthru.tests`
+Date: Tue, 03 Oct 2023 20:41:42 +0000
+Message-ID: <230360.merged.1696365702@nixpkgs.nixlore.dev>
+In-Reply-To: <230360@nixpkgs.nixlore.dev>
+References: <230360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230380#issuecomment-1744843315
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230360
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know we talked about this, but after checking it out I wanted to defer to @dotlambda, because he already reviewed it.
+Merged into master as 2b0441960d1be15ac560e41740bb10440eeaf605.
