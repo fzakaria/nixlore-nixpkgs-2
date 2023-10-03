@@ -1,15 +1,15 @@
-From: "witchof0x20" <witchof0x20@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xivlauncher: added optional gamemode support
-Date: Tue, 03 Oct 2023 06:49:58 +0000
-Message-ID: <247984.closed.1696315798@nixpkgs.nixlore.dev>
-In-Reply-To: <247984@nixpkgs.nixlore.dev>
-References: <247984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.platformdirs: 3.9.1 -> 3.10.0
+Date: Tue, 03 Oct 2023 07:44:06 +0000
+Message-ID: <247750.c1744383261@nixpkgs.nixlore.dev>
+In-Reply-To: <247750@nixpkgs.nixlore.dev>
+References: <247750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247984
-X-GitHub-Login: witchof0x20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247750#issuecomment-1744383261
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This update has already been done.
