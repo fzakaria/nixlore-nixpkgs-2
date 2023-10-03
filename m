@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] `lib.fileset.trace`, `lib.fileset.traceVal`: init
-Date: Tue, 03 Oct 2023 16:26:05 +0000
-Message-ID: <256417.rc1344399160@nixpkgs.nixlore.dev>
+Date: Tue, 03 Oct 2023 16:26:56 +0000
+Message-ID: <256417.rc1344401207@nixpkgs.nixlore.dev>
 In-Reply-To: <256417.rc1344395058@nixpkgs.nixlore.dev>
 References: <256417@nixpkgs.nixlore.dev> <256417.rc1344395058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256417#discussion_r1344399160
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256417#discussion_r1344401207
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    if config != { } then
 > +      throw "lib.fileset.trace: The first argument must be { }. In the future this can allow configuration of the trace format."
 
-Ohh that's a great suggestion. It annoyed me myself already when I forgot the `{}` argument.
-
-It does explode the function space a bit, because you then have `trace`, `traceWith`, `traceVal` and `traceValWith`. I think that would be okay though.
-
-I'll work towards this.
+You could refactor the function space with `concatMapAttrs` ;)
