@@ -1,17 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bootstrap-tools-cross: Rename bootstrap file jobs to be more descriptive
-Date: Tue, 03 Oct 2023 20:39:13 +0000
-Message-ID: <258540.r1656089686@nixpkgs.nixlore.dev>
-In-Reply-To: <258540@nixpkgs.nixlore.dev>
-References: <258540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpscorrelate: add patch for exiv2 0.28
+Date: Tue, 03 Oct 2023 20:42:51 +0000
+Message-ID: <258276.c1745694975@nixpkgs.nixlore.dev>
+In-Reply-To: <258276@nixpkgs.nixlore.dev>
+References: <258276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258540#pullrequestreview-1656089686
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258276#issuecomment-1745694975
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 258276` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+  1 package built:
+
+- gpscorrelate
