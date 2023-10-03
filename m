@@ -1,26 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "futu2" <futu2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.auth0-python: 4.4.0 -> 4.4.2
-Date: Tue, 03 Oct 2023 07:21:10 +0000
-Message-ID: <258743.c1744349990@nixpkgs.nixlore.dev>
-In-Reply-To: <258743@nixpkgs.nixlore.dev>
-References: <258743@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_shotcut_21.09.20_=E2=86=92_23.09.29?=
+Date: Tue, 03 Oct 2023 07:21:35 +0000
+Message-ID: <258744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258743#issuecomment-1744349990
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258744
+X-GitHub-Login: futu2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 258743` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: shotcut
+- Latest released version: 23.09.29
 
-  8 packages built:
+- Current version on the unstable channel: 21.09.20
+- Current version on the stable/release channel: 21.09.20
 
-- python310Packages.aiobiketrax
-- python310Packages.aiobiketrax.dist
-- python310Packages.auth0-python
-- python310Packages.auth0-python.dist
-- python311Packages.aiobiketrax
-- python311Packages.aiobiketrax.dist
-- python311Packages.auth0-python
-- python311Packages.auth0-python.dist
+- [ ] Checked the [shotcut: 21.09.20 -> 23.07.29](https://github.com/NixOS/nixpkgs/pull/257835)
+But it's not the newest version
+
+**Notify maintainers**
+
+@goibhniu @woffs @peti
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/258744
