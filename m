@@ -1,38 +1,40 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kexec-tools: 2.0.26 -> 2.0.27
-Date: Tue, 03 Oct 2023 19:04:19 +0000
-Message-ID: <258845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kexec-tools: 2.0.26 -> 2.0.27
+Date: Tue, 03 Oct 2023 19:04:20 +0000
+Message-ID: <258845.patch.b2e23b872c48@nixpkgs.nixlore.dev>
+In-Reply-To: <258845@nixpkgs.nixlore.dev>
+References: <258845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258845/commits/b2e23b872c487fc157129ade6c60bf6a13271150
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258845
-base-commit: e61356b9863f71e7b965f9b8ac3820e7d71af1a0
+ pkgs/os-specific/linux/kexec-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kexec-tools/default.nix b/pkgs/os-specific/linux/kexec-tools/default.nix
+index 2df5c0454ddc..9291a18c96d4 100644
+--- a/pkgs/os-specific/linux/kexec-tools/default.nix
++++ b/pkgs/os-specific/linux/kexec-tools/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "kexec-tools";
+-  version = "2.0.26";
++  version = "2.0.27";
+ 
+   src = fetchurl {
+     urls = [
+       "mirror://kernel/linux/utils/kernel/kexec/${pname}-${version}.tar.xz"
+       "http://horms.net/projects/kexec/kexec-tools/${pname}-${version}.tar.xz"
+     ];
+-    sha256 = "sha256-f+NqBkEBzVxRXkGyvjk9zjyoitzlnW7maOCvfAxFcM0=";
++    sha256 = "sha256-ONeLz6M6iJKDJLV9yB9Qwd/Cee7eRegJV8oY9OhLgYc=";
+   };
+ 
+   patches = [
