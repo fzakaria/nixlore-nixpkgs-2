@@ -1,15 +1,15 @@
-From: "yuuyins" <yuuyins@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrythm: 1.0.0-beta.4.9.1 -> 1.0.0-beta.4.12.5
-Date: Tue, 03 Oct 2023 22:03:02 +0000
-Message-ID: <253765.c1745796046@nixpkgs.nixlore.dev>
-In-Reply-To: <253765@nixpkgs.nixlore.dev>
-References: <253765@nixpkgs.nixlore.dev>
+Subject: Re: meson: build fails with python 3.12
+Date: Tue, 03 Oct 2023 23:08:36 +0000
+Message-ID: <253751.c1745864558@nixpkgs.nixlore.dev>
+In-Reply-To: <253751@nixpkgs.nixlore.dev>
+References: <253751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253765#issuecomment-1745796046
-X-GitHub-Login: yuuyins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253751#issuecomment-1745864558
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Nyabinary No. Need to wait until the likely stable release of GTK 4.14 and then addition to Nixpkgs.
+Should we wait the next release that fixes this?
