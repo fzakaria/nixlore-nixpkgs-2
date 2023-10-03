@@ -1,17 +1,17 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zhixi: init at 2.1.3.1
-Date: Tue, 03 Oct 2023 10:40:40 +0000
-Message-ID: <258760.r1654895429@nixpkgs.nixlore.dev>
+Date: Tue, 03 Oct 2023 10:41:29 +0000
+Message-ID: <258760.c1744703164@nixpkgs.nixlore.dev>
 In-Reply-To: <258760@nixpkgs.nixlore.dev>
 References: <258760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258760#pullrequestreview-1654895429
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258760#issuecomment-1744703164
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1137
