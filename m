@@ -1,19 +1,29 @@
-From: "hexop" <hexop@users.noreply.github.com>
+From: "aykevl" <aykevl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [23.05] dendrite: 0.12.0 -> 0.13.3
-Date: Tue, 03 Oct 2023 17:16:24 +0000
-Message-ID: <251451.c1745401798@nixpkgs.nixlore.dev>
-In-Reply-To: <251451@nixpkgs.nixlore.dev>
-References: <251451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinygo: 0.26.0 -> 0.30.0
+Date: Tue, 03 Oct 2023 20:31:47 +0000
+Message-ID: <251527.rc1344703736@nixpkgs.nixlore.dev>
+In-Reply-To: <251527.patch.16ef368cfbf7@nixpkgs.nixlore.dev>
+References: <251527@nixpkgs.nixlore.dev> <251527.patch.16ef368cfbf7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251451#issuecomment-1745401798
-X-GitHub-Login: hexop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251527#discussion_r1344703736
+X-GitHub-Login: aykevl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251451` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/compilers/tinygo/default.nix b/pkgs/development/compilers/tinygo/default.nix
+> @@ -121,27 +122,30 @@ buildGoModule rec {
+> [...]
+> +      finalRoot=$out/share/tinygo
+> +
+> +      for target in thumbv6m-unknown-unknown-eabi-cortex-m0 thumbv6m-unknown-unknown-eabi-cortex-m0plus thumbv7em-unknown-unknown-eabi-cortex-m4; do
+> +        mkdir -p $finalRoot/pkg/$target
+> +        for lib in compiler-rt picolibc; do
+> +          ${tinygoForBuild} build-library -target=''${target#*eabi-} -o $finalRoot/pkg/$target/$lib $lib
+> +        done
+>        done
 
-  1 package built:
+It might be easier to remove these. They aren't necessary, they're only used to make the first build slightly faster.
 
-- dendrite
+(If these are removed, I think the `stripDebugList` can also be removed).
