@@ -1,15 +1,144 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pymyq: 3.1.10 -> 3.1.11
-Date: Tue, 03 Oct 2023 01:40:13 +0000
-Message-ID: <258660.merged.1696297213@nixpkgs.nixlore.dev>
-In-Reply-To: <258660@nixpkgs.nixlore.dev>
-References: <258660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.zeroconf: 0.115.0 -> 0.115.1
+Date: Tue, 03 Oct 2023 01:42:57 +0000
+Message-ID: <258662.c1744031209@nixpkgs.nixlore.dev>
+In-Reply-To: <258662@nixpkgs.nixlore.dev>
+References: <258662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258662#issuecomment-1744031209
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 905ff595ccc269f466ce0382d961f3138b9d1161.
+Result of `nixpkgs-review pr 258662` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- frigate
+
+  122 packages built:
+
+- calibre
+- cinnamon.warpinator
+- cura
+- displaycal
+- displaycal.dist
+- dpt-rp1-py
+- dpt-rp1-py.dist
+- esphome
+- esphome.dist
+- expliot
+- expliot.dist
+- gnomecast
+- gnomecast.dist
+- home-assistant-cli
+- home-assistant-cli.dist
+- ledfx
+- ledfx.dist
+- mkchromecast
+- mkchromecast.dist
+- moonraker
+- octoprint
+- octoprint.dist
+- onthespot
+- onthespot.dist
+- opendrop
+- opendrop.dist
+- platformio
+- platformio-core
+- platformio-core.dist
+- platformio-core.udev
+- pulseaudio-dlna
+- pulseaudio-dlna.dist
+- python310Packages.aiobafi6
+- python310Packages.aiobafi6.dist
+- python310Packages.aioesphomeapi
+- python310Packages.aioesphomeapi.dist
+- python310Packages.aiohomekit
+- python310Packages.aiohomekit.dist
+- python310Packages.boschshcpy
+- python310Packages.boschshcpy.dist
+- python310Packages.devolo-home-control-api
+- python310Packages.devolo-home-control-api.dist
+- python310Packages.devolo-plc-api
+- python310Packages.devolo-plc-api.dist
+- python310Packages.envoy-reader
+- python310Packages.envoy-reader.dist
+- python310Packages.envoy-utils
+- python310Packages.envoy-utils.dist
+- python310Packages.hap-python
+- python310Packages.hap-python.dist
+- python310Packages.libpurecool
+- python310Packages.libpurecool.dist
+- python310Packages.librespot
+- python310Packages.librespot.dist
+- python310Packages.libsoundtouch
+- python310Packages.libsoundtouch.dist
+- python310Packages.netdisco
+- python310Packages.netdisco.dist
+- python310Packages.openwebifpy
+- python310Packages.openwebifpy.dist
+- python310Packages.pyatv
+- python310Packages.pyatv.dist
+- python310Packages.pychromecast
+- python310Packages.pychromecast.dist
+- python310Packages.python-miio
+- python310Packages.python-miio.dist
+- python310Packages.python-rabbitair
+- python310Packages.python-rabbitair.dist
+- python310Packages.pyvizio
+- python310Packages.pyvizio.dist
+- python310Packages.webthing
+- python310Packages.webthing.dist
+- python310Packages.zeroconf
+- python310Packages.zeroconf.dist
+- python311Packages.aiobafi6
+- python311Packages.aiobafi6.dist
+- python311Packages.aioesphomeapi
+- python311Packages.aioesphomeapi.dist
+- python311Packages.aiohomekit
+- python311Packages.aiohomekit.dist
+- python311Packages.boschshcpy
+- python311Packages.boschshcpy.dist
+- python311Packages.devolo-home-control-api
+- python311Packages.devolo-home-control-api.dist
+- python311Packages.devolo-plc-api
+- python311Packages.devolo-plc-api.dist
+- python311Packages.envoy-reader
+- python311Packages.envoy-reader.dist
+- python311Packages.envoy-utils
+- python311Packages.envoy-utils.dist
+- python311Packages.hap-python
+- python311Packages.hap-python.dist
+- python311Packages.libpurecool
+- python311Packages.libpurecool.dist
+- python311Packages.librespot
+- python311Packages.librespot.dist
+- python311Packages.libsoundtouch
+- python311Packages.libsoundtouch.dist
+- python311Packages.netdisco
+- python311Packages.netdisco.dist
+- python311Packages.openwebifpy
+- python311Packages.openwebifpy.dist
+- python311Packages.pyatv
+- python311Packages.pyatv.dist
+- python311Packages.pychromecast
+- python311Packages.pychromecast.dist
+- python311Packages.pyenphase
+- python311Packages.pyenphase.dist
+- python311Packages.python-miio
+- python311Packages.python-miio.dist
+- python311Packages.python-rabbitair
+- python311Packages.python-rabbitair.dist
+- python311Packages.pyvizio
+- python311Packages.pyvizio.dist
+- python311Packages.webthing
+- python311Packages.webthing.dist
+- python311Packages.zeroconf
+- python311Packages.zeroconf.dist
+- sublime-music
+- sublime-music.dist
+- tauon
+- unbook
