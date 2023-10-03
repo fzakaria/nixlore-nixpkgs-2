@@ -1,38 +1,19 @@
-From: "Michael Hoang" <enzime@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qalculate-gtk: generate bundle on macOS
-Date: Tue, 03 Oct 2023 14:33:14 +0000
-Message-ID: <258811.patch.a03367cae4c7@nixpkgs.nixlore.dev>
-In-Reply-To: <258811@nixpkgs.nixlore.dev>
-References: <258811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] release.nix: generate bootstrap tools for musl
+Date: Tue, 03 Oct 2023 14:34:39 +0000
+Message-ID: <258564.r1655372997@nixpkgs.nixlore.dev>
+In-Reply-To: <258564@nixpkgs.nixlore.dev>
+References: <258564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258811/commits/a03367cae4c733ffda3ac18e156544b6d494581b
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258564#pullrequestreview-1655372997
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/qalculate-gtk/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/science/math/qalculate-gtk/default.nix b/pkgs/applications/science/math/qalculate-gtk/default.nix
-index 191ee7a00fdb..ade614c89b0f 100644
---- a/pkgs/applications/science/math/qalculate-gtk/default.nix
-+++ b/pkgs/applications/science/math/qalculate-gtk/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, intltool, autoreconfHook, pkg-config, libqalculate, gtk3, curl, wrapGAppsHook }:
-+{ lib, stdenv, fetchFromGitHub, intltool, autoreconfHook, pkg-config, libqalculate, gtk3, curl, wrapGAppsHook, desktopToDarwinBundle }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qalculate-gtk";
-@@ -13,7 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   hardeningDisable = [ "format" ];
- 
--  nativeBuildInputs = [ intltool pkg-config autoreconfHook wrapGAppsHook ];
-+  nativeBuildInputs = [ intltool pkg-config autoreconfHook wrapGAppsHook ]
-+    ++ lib.optionals stdenv.isDarwin [ desktopToDarwinBundle ];
-   buildInputs = [ libqalculate gtk3 curl ];
-   enableParallelBuilding = true;
- 
+Very excited for this! Just have on question
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
