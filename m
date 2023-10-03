@@ -1,49 +1,40 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/paperless: paperless-scheduler.service fails to start: Failed to set up mount namespacing
-Date: Tue, 03 Oct 2023 16:14:19 +0000
-Message-ID: <258823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aioboto3: init at 11.3.0
+Date: Tue, 03 Oct 2023 16:19:37 +0000
+Message-ID: <258824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258823
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258824
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-My paperless-ngx install has been broken for some time; it looks like paperless-scheduler.service fails to start, which means that paperless-consumer.service and paperless-web.service can't run:
-```
-systemd[1]: Starting Paperless Celery Beat...
-(re-start)[3839110]: paperless-scheduler.service: Failed to set up mount namespacing: /run/systemd/mount-rootfs/sys/fs/cgroup/system.slice/paperless-scheduler.service/memory.pressure: No such file or directory
-(re-start)[3839110]: paperless-scheduler.service: Failed at step NAMESPACE spawning /nix/store/z7g0qz9wyrhv5qkgmaimbz5ckmv6sflz-unit-script-paperless-scheduler-pre-start/bin/paperless-scheduler-pre-start: No such file or directory
-systemd[1]: paperless-scheduler.service: Control process exited, code=exited, status=226/NAMESPACE
-systemd[1]: paperless-scheduler.service: Failed with result 'exit-code'.
-systemd[1]: Failed to start Paperless Celery Beat.
-```
-I don't have any idea at all how to debug this, sorry.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior: `systemctl start paperless-web.service`
+Wrapper to use boto3 resources with the aiobotocore async backend
 
-### Expected behavior
-paperless should work!
+## Things done
 
-### Notify maintainers
-
-paperless-ngx maintainers: @lukegb @gador @erikarvstedt @leona-ya
-nixos/paperless maintainers: @erikarvstedt @Flakebi @leona-ya
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.4, NixOS, 23.11 (Tapir), 23.11.20230929.f5892dd`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - nixpkgs: `/etc/nixpkgs/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/258823
+GitHub: https://github.com/NixOS/nixpkgs/pull/258824
+base-commit: c0838e12afa82d81668ab8550983e0521f117790
