@@ -1,15 +1,23 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python3Packages.mypy-boto3-*: init at 1.28.*, python311Packages.boto3-stubs: init at 1.28.28
-Date: Tue, 03 Oct 2023 07:43:48 +0000
-Message-ID: <258679.merged.1696319028@nixpkgs.nixlore.dev>
-In-Reply-To: <258679@nixpkgs.nixlore.dev>
-References: <258679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.podcastparser: 0.6.5 -> 0.6.10
+Date: Tue, 03 Oct 2023 07:48:26 +0000
+Message-ID: <258752.c1744389655@nixpkgs.nixlore.dev>
+In-Reply-To: <258752@nixpkgs.nixlore.dev>
+References: <258752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258752#issuecomment-1744389655
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f9c54a8aec711a714979f7324948eaef9160d2f.
+Result of `nixpkgs-review pr 258752` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- gpodder
+- python310Packages.podcastparser
+- python310Packages.podcastparser.dist
+- python311Packages.podcastparser
+- python311Packages.podcastparser.dist
