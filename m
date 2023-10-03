@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eunomia-cc: init at 1.0.11
-Date: Tue, 03 Oct 2023 09:18:05 +0000
-Message-ID: <212119.rc1343785486@nixpkgs.nixlore.dev>
+Date: Tue, 03 Oct 2023 09:18:41 +0000
+Message-ID: <212119.rc1343786267@nixpkgs.nixlore.dev>
 In-Reply-To: <212119.r1654737203@nixpkgs.nixlore.dev>
 References: <212119@nixpkgs.nixlore.dev> <212119.r1654737203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212119#discussion_r1343785486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212119#discussion_r1343786267
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/compilers/eunomia-bpf/eunomia-cc/default.nix b/pkgs/development/compilers/eunomia-bpf/eunomia-cc/default.nix
 > @@ -0,0 +1,128 @@
 > [...]
-> +        runHook preInstall
-> +        cp -r $src $out
-> +        runHook postInstall
-> +      '';
-> +    };
-> +
-> +in
-> +llvmPackages_16.stdenv.mkDerivation rec{
+> +, rustc
+> +, elfutils
+> +, zlib
+> +, ...
+> +}:
+> +let
+> +  bpftool =
+> +    stdenv.mkDerivation {
 
-Another one:
+Inconsistent with other indentation in the file, again I'd suggest:
 
 ```suggestion
-in llvmPackages_16.stdenv.mkDerivation rec{
+  bpftool = stdenv.mkDerivation {
 ```
