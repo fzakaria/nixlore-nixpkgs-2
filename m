@@ -1,54 +1,42 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.jaxlib: 0.4.16 -> 0.4.17
-Date: Wed, 04 Oct 2023 07:07:09 +0000
-Message-ID: <258951.patch.104503168a08@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.jax: 0.4.16 -> 0.4.17
+Date: Wed, 04 Oct 2023 07:07:10 +0000
+Message-ID: <258951.patch.f7b2405bd407@nixpkgs.nixlore.dev>
 In-Reply-To: <258951@nixpkgs.nixlore.dev>
 References: <258951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258951/commits/104503168a083adb15b5a37b3699f84f50766da7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258951/commits/f7b2405bd40734eb557426383ca4780f84af79ee
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jaxlib/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/jax/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-index 6fb960f684c6..36b8f25ec555 100644
---- a/pkgs/development/python-modules/jaxlib/default.nix
-+++ b/pkgs/development/python-modules/jaxlib/default.nix
-@@ -54,7 +54,7 @@ let
-   inherit (cudaPackages) backendStdenv cudatoolkit cudaFlags cudnn nccl;
- 
-   pname = "jaxlib";
+diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
+index 25ff005569a5..4f8235bac578 100644
+--- a/pkgs/development/python-modules/jax/default.nix
++++ b/pkgs/development/python-modules/jax/default.nix
+@@ -27,8 +27,8 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "jax";
 -  version = "0.4.16";
+-  format = "pyproject";
 +  version = "0.4.17";
++  pyproject = true;
  
-   meta = with lib; {
-     description = "JAX is Autograd and XLA, brought together for high-performance machine learning research.";
-@@ -151,7 +151,7 @@ let
-       repo = "jax";
-       # google/jax contains tags for jax and jaxlib. Only use jaxlib tags!
-       rev = "refs/tags/${pname}-v${version}";
--      hash = "sha256-q+8CXGxK8JX0bUMK4KJB3qV/EaLHg68D1B5UrtRz0Eg=";
-+      hash = "sha256-Lxi/lBBq7VlsT6CgnXPFcwbRU+T8630rBdm693E2jok=";
-     };
+   disabled = pythonOlder "3.9";
  
-     nativeBuildInputs = [
-@@ -264,10 +264,10 @@ let
-       ];
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+     repo = pname;
+     # google/jax contains tags for jax and jaxlib. Only use jax tags!
+     rev = "refs/tags/${pname}-v${version}";
+-    hash = "sha256-q+8CXGxK8JX0bUMK4KJB3qV/EaLHg68D1B5UrtRz0Eg=";
++    hash = "sha256-Lxi/lBBq7VlsT6CgnXPFcwbRU+T8630rBdm693E2jok=";
+   };
  
-       sha256 = (if cudaSupport then {
--        x86_64-linux = "sha256-6HkrEWAPjGPj4zRxahl0FLiV7WZO/6zsdCX8STfV5EE=";
-+        x86_64-linux = "sha256-nRvvFAuP/9D8BWWVPjuZijVtk+F9IrBBHsNc5Daluy4=";
-       } else {
--        x86_64-linux = "sha256-MDnuJwJ/xKnC72Qub0ETYj5uQB2r8/AgGm10oqmzzcc=";
--        aarch64-linux = "sha256-aVUm612VNEsjZLDrtiOPTqSk1t+AhmOx+pOG3bZdOAw=";
-+        x86_64-linux = "sha256-pPIJOELN62GqUuaKpcpaqHu7wbJHiZgtb2PVUPRr1Ek=";
-+        aarch64-linux = "sha256-Q0PYZkOkUYUHVtSHZDlWitslDZbjNq6yRZv/ZkhTmyc=";
-       }).${stdenv.system} or (throw "jaxlib: unsupported system: ${stdenv.system}");
-     };
- 
+   nativeBuildInputs = [
