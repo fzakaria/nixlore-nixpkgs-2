@@ -1,18 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.linuxBuilder: Allow specifying different guest architectures
-Date: Wed, 04 Oct 2023 16:07:21 +0000
-Message-ID: <258502.c1747218375@nixpkgs.nixlore.dev>
-In-Reply-To: <258502@nixpkgs.nixlore.dev>
-References: <258502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.icontract: 2.6.2 -> 2.6.3
+Date: Wed, 04 Oct 2023 16:40:43 +0000
+Message-ID: <258554.merged.1696437643@nixpkgs.nixlore.dev>
+In-Reply-To: <258554@nixpkgs.nixlore.dev>
+References: <258554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258502#issuecomment-1747218375
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258554
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you sure performance is acceptable when the architecture is different? IIRC `tart` + Rosetta would be best for running `x86_64-linux` on `aarch64-darwin`.
-
-Assuming it is, could you add an attribute like `linux-builder-intel` with the overrides pre-applied?
-That will take care of caching the default system configuration on cache.nixos.org and it makes it easy to use, because to be fair - while my suggestion makes things simpler, it doesn't really make it easier.
+Merged into master as 15ee38975df95cfbbca5d6e41c612602a41474c7.
