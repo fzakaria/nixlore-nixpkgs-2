@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] {,nixos/}rkvm: init
-Date: Wed, 04 Oct 2023 14:55:37 +0000
-Message-ID: <250792.rc1345950198@nixpkgs.nixlore.dev>
+Date: Wed, 04 Oct 2023 15:10:52 +0000
+Message-ID: <250792.rc1346043034@nixpkgs.nixlore.dev>
 In-Reply-To: <250792.rc1343701365@nixpkgs.nixlore.dev>
 References: <250792@nixpkgs.nixlore.dev> <250792.rc1343701365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250792#discussion_r1345950198
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250792#discussion_r1346043034
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        default = { };
 > +        description = mdDoc "Structured server dameon configuration";
 
-I'll just quickly reopen this in case you forgot
-
-edit: If I can figure out how to reopen it at least...
+pushed just now
