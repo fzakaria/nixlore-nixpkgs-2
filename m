@@ -1,40 +1,43 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Joachim Breitner" <mail@joachim-breitner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/55] haskellPackages: update stackage and hackage
-Date: Wed, 04 Oct 2023 20:23:31 +0000
-Message-ID: <259060@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/55] haskell: Only report non-broken packages to Hackage
+Date: Wed, 04 Oct 2023 20:23:32 +0000
+Message-ID: <259060.patch.75340d54b4d2@nixpkgs.nixlore.dev>
+In-Reply-To: <259060@nixpkgs.nixlore.dev>
+References: <259060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259060/commits/75340d54b4d24961d8fe53fbcac9dfe762d0d4fc
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### This Merge
+Claiming that a hackage package is available in nixpkgs when we
+explicitly mark it as broken is less helpful, so let's filter them out.
 
-This PR is the regular merge of the `haskell-updates` branch into `master`.
+This changes the number of reported packages from 17137 to 10937.
 
-This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
-
-We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
-
-### haskellPackages Workflow Summary
-
-Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
-
-The short version is this:
-* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
-* The community fixes builds of Haskell packages on that branch.
-* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
-* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
-* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
-
-More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
-
+Fixes #243512
 ---
+ pkgs/development/haskell-modules/package-list.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-This is the follow-up to #255037. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/259060
-base-commit: 9aa726b4481455bc8508e2721b0ee183e1ff7e47
+diff --git a/pkgs/development/haskell-modules/package-list.nix b/pkgs/development/haskell-modules/package-list.nix
+index 50daaf136231..abddb9f2e58f 100644
+--- a/pkgs/development/haskell-modules/package-list.nix
++++ b/pkgs/development/haskell-modules/package-list.nix
+@@ -10,12 +10,13 @@ let
+     let
+       version = pkg.version or "";
+     in
+-    lib.optionalString (isPvpVersion version)
++    lib.optionalString (isPvpVersion version && !pkg.meta.broken)
+       ''"${name}","${version}","http://hydra.nixos.org/job/nixpkgs/trunk/haskellPackages.${name}.x86_64-linux"'';
+   all-haskellPackages = builtins.toFile "all-haskellPackages" (lib.concatStringsSep "\n" (lib.filter (x: x != "") (lib.mapAttrsToList pkgLine haskellPackages)));
+ in
+ runCommand "hackage-package-list" { }
+   # This command will make a join between all packages on hackage and haskellPackages.*.
++  # It ignores packages marked as broken.
+   # It creates a valid csv file which can be uploaded to hackage.haskell.org.
+   # The call is wrapped in echo $(...) to trim trailing newline, which hackage requires.
+   ''
