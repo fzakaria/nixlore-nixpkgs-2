@@ -1,44 +1,49 @@
-From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.kaggle: add myself (mbalatsko) as maintainer
-Date: Wed, 04 Oct 2023 15:41:26 +0000
-Message-ID: <259015.patch.a6fb4577bf8a@nixpkgs.nixlore.dev>
-In-Reply-To: <259015@nixpkgs.nixlore.dev>
-References: <259015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-wtf: 1.1.1 -> 1.2.1
+Date: Wed, 04 Oct 2023 15:42:53 +0000
+Message-ID: <259014.c1747168158@nixpkgs.nixlore.dev>
+In-Reply-To: <259014@nixpkgs.nixlore.dev>
+References: <259014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259015/commits/a6fb4577bf8adac3ff57bceaed5a328d7ac8f71b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259014#issuecomment-1747168158
 X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kaggle/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 259014` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/kaggle/default.nix b/pkgs/development/python-modules/kaggle/default.nix
-index 9aee2541cec4..e2cb5e76f046 100644
---- a/pkgs/development/python-modules/kaggle/default.nix
-+++ b/pkgs/development/python-modules/kaggle/default.nix
-@@ -13,11 +13,11 @@
- 
- buildPythonPackage rec {
-   pname = "kaggle";
--  version = "1.5.16";
-+  version = "1.5.13";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-prNUL1kM80GlrUQdWuAhvpO9ZEQclsdYsVSQNJWjpgA=";
-+    sha256 = "sha256-g2TFbDYSXLgZWHbZEdC8nvvBcxZ+ljuenveTeJupp/4=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -44,6 +44,6 @@ buildPythonPackage rec {
-     description = "Official API for https://www.kaggle.com, accessible using a command line tool implemented in Python 3";
-     homepage = "https://github.com/Kaggle/kaggle-api";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ mbalatsko ];
-   };
- }
+  4 packages marked as broken and skipped:
+
+- python310Packages.flask-appbuilder
+- python310Packages.flask-appbuilder.dist
+- python311Packages.flask-appbuilder
+- python311Packages.flask-appbuilder.dist
+
+  24 packages built:
+
+- apache-airflow
+- apache-airflow.dist
+- calibre-web
+- calibre-web.dist
+- changedetection-io
+- changedetection-io.dist
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- python310Packages.flask-admin
+- python310Packages.flask-admin.dist
+- python310Packages.flask-mongoengine
+- python310Packages.flask-mongoengine.dist
+- python310Packages.flask-security-too
+- python310Packages.flask-security-too.dist
+- python310Packages.flask-wtf
+- python310Packages.flask-wtf.dist
+- python311Packages.flask-admin
+- python311Packages.flask-admin.dist
+- python311Packages.flask-mongoengine
+- python311Packages.flask-mongoengine.dist
+- python311Packages.flask-wtf
+- python311Packages.flask-wtf.dist
