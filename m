@@ -1,40 +1,55 @@
-From: "BlankParticle" <BlankParticle@users.noreply.github.com>
+From: "BlankParticle" <blankparticle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bun: 1.0.3 -> 1.0.4
-Date: Wed, 04 Oct 2023 03:07:10 +0000
-Message-ID: <258911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bun: 1.0.3 -> 1.0.4
+Date: Wed, 04 Oct 2023 03:07:11 +0000
+Message-ID: <258911.patch.3e2a62eb916d@nixpkgs.nixlore.dev>
+In-Reply-To: <258911@nixpkgs.nixlore.dev>
+References: <258911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258911/commits/3e2a62eb916d8928a2c4c17ef8a022c7e9fa6eef
 X-GitHub-Login: BlankParticle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-update `bun` to 1.0.4
-https://github.com/oven-sh/bun/releases/tag/bun-v1.0.4
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258911
-base-commit: d1c9180c6d1f8fce9469436f48c1cb8180d7087d
+ pkgs/development/web/bun/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
+index 06d2e93cdfa6..8b6c7c962c48 100644
+--- a/pkgs/development/web/bun/default.nix
++++ b/pkgs/development/web/bun/default.nix
+@@ -12,7 +12,7 @@
+ }:
+ 
+ stdenvNoCC.mkDerivation rec {
+-  version = "1.0.3";
++  version = "1.0.4";
+   pname = "bun";
+ 
+   src = passthru.sources.${stdenvNoCC.hostPlatform.system} or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
+@@ -51,19 +51,19 @@ stdenvNoCC.mkDerivation rec {
+     sources = {
+       "aarch64-darwin" = fetchurl {
+         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-aarch64.zip";
+-        hash = "sha256-M0OG9V+TVqUqNuEDvpPCJR1KvILty7M59JiYjOsRjS0=";
++        hash = "sha256-ko0DFCYUfuww3qrz4yUde6Mr4yPVcMJwwGdrG9Fiwhg=";
+       };
+       "aarch64-linux" = fetchurl {
+         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-aarch64.zip";
+-        hash = "sha256-0Nto5EikWEvW6PCX6801qxDdlB1PtWJ1iym0mwh/YJI=";
++        hash = "sha256-0KFAvfyTJU1z/KeKVbxFx6+Ijz4YzMsCMiytom730QI=";
+       };
+       "x86_64-darwin" = fetchurl {
+         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-x64.zip";
+-        hash = "sha256-3GUQk7Nv5Nx25SPk+Z+6EDNEsDbLW68IOXmLt8NkSYQ=";
++        hash = "sha256-YEIXthisgNx+99wZF8hZ1T3MU20Yeyms3/q1UGDAwso=";
+       };
+       "x86_64-linux" = fetchurl {
+         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-x64.zip";
+-        hash = "sha256-8xMBU3jloMsdekejKrnswWfzXhxwvsHFNgcUf4hn0W4=";
++        hash = "sha256-lEEIrmIEcIdE2SqnKlVxpiq9ae2wNRepHY61jWqk584=";
+       };
+     };
+     updateScript = writeShellScript "update-bun" ''
