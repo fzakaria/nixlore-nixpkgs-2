@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/no-x-libs: fix build packages
-Date: Wed, 04 Oct 2023 23:18:56 +0000
-Message-ID: <258812.rc1346574014@nixpkgs.nixlore.dev>
-In-Reply-To: <258812.r1658629866@nixpkgs.nixlore.dev>
-References: <258812@nixpkgs.nixlore.dev> <258812.r1658629866@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
+Date: Wed, 04 Oct 2023 23:19:14 +0000
+Message-ID: <259040.c1747776558@nixpkgs.nixlore.dev>
+In-Reply-To: <259040@nixpkgs.nixlore.dev>
+References: <259040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258812#discussion_r1346574014
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259040#issuecomment-1747776558
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-> @@ -167,6 +167,7 @@ stdenv.mkDerivation (finalAttrs: {
->      "-Dtracker3=${lib.boolToString trackerSupport}"
->      "-Dbroadway_backend=${lib.boolToString broadwaySupport}"
->      "-Dx11_backend=${lib.boolToString x11Support}"
-> +    "-Dwayland_backend=${lib.boolToString waylandSupport}"
-
-I think this is fine but I really don't know
+OCaml looks to be missing from the list. cc @ulrikstrid @vbgl
