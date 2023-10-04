@@ -1,15 +1,23 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 2.35.0 -> 2.36.0
-Date: Wed, 04 Oct 2023 12:11:28 +0000
-Message-ID: <258887.c1746749855@nixpkgs.nixlore.dev>
-In-Reply-To: <258887@nixpkgs.nixlore.dev>
-References: <258887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] php.buildComposerProject: warn about outdated vendorHash
+Date: Wed, 04 Oct 2023 12:12:01 +0000
+Message-ID: <258985.r1657380496@nixpkgs.nixlore.dev>
+In-Reply-To: <258985@nixpkgs.nixlore.dev>
+References: <258985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258887#issuecomment-1746749855
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258985#pullrequestreview-1657380496
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/pull/258847
+Approved.
+
+Nice one!
+
+I don't mind removing the possibility to build a package without `composer.lock` file because this is definitely not reproducible, so getting rid of that make sense.
+
+For the rest, nothing to add here, just a big thanks!
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
