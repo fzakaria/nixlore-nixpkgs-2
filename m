@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal: 1.16.0 -> 1.18.0
-Date: Wed, 04 Oct 2023 20:15:06 +0000
-Message-ID: <258924.c1747574423@nixpkgs.nixlore.dev>
-In-Reply-To: <258924@nixpkgs.nixlore.dev>
-References: <258924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cp2k: enable SIRIUS planewave code and optimisations
+Date: Wed, 04 Oct 2023 20:21:07 +0000
+Message-ID: <258863.rc1346415497@nixpkgs.nixlore.dev>
+In-Reply-To: <258863.patch.dcd7efd1f993@nixpkgs.nixlore.dev>
+References: <258863@nixpkgs.nixlore.dev> <258863.patch.dcd7efd1f993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258924#issuecomment-1747574423
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258863#discussion_r1346415497
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This upgrade requires configuration changes, we already have it in #247766
+> diff --git a/pkgs/applications/science/chemistry/cp2k/default.nix b/pkgs/applications/science/chemistry/cp2k/default.nix
+> @@ -1,15 +1,59 @@
+> [...]
+> +, spfft
+>  , enableElpa ? false
+>  , elpa
+> -} :
+> +, gpuBackend ? "none"
+> +, cudaPackages
+> +, gpuVersion ? "Mi100"
+> +, gpuArch ? "gfx908"
+
+This seem very specific. Is there a reason for this combo? Does it apply to rocm, CUDA, or both?
