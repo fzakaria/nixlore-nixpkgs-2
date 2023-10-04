@@ -1,61 +1,26 @@
-From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
+From: "lodi" <lodi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flask-wtf: 1.1.1 -> 1.2.1
-Date: Wed, 04 Oct 2023 15:27:10 +0000
-Message-ID: <259014.patch.349a36cd1114@nixpkgs.nixlore.dev>
-In-Reply-To: <259014@nixpkgs.nixlore.dev>
-References: <259014@nixpkgs.nixlore.dev>
+Subject: Re: borgbackup not cached and unable to build
+Date: Wed, 04 Oct 2023 15:27:45 +0000
+Message-ID: <259000.c1747125678@nixpkgs.nixlore.dev>
+In-Reply-To: <259000@nixpkgs.nixlore.dev>
+References: <259000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259014/commits/349a36cd11144cbc9c3f7e88149a19bf36fb07d5
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259000#issuecomment-1747125678
+X-GitHub-Login: lodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lepture/flask-wtf/compare/v1.1.1...v1.2.1
----
- .../python-modules/flask-wtf/default.nix      | 20 ++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+I have the same issue.  Checking https://hydra.nixos.org/build/237177954 I think the problem might be related to this commit:
+```
+commit 378fbaff985bb69424db700f0ec67aad8f83ad6f
+Merge: 4b786de43927 54068e71ebb3
+Author: Nick Cao <nickcao@nichi.co>
+Date:   Mon Oct 2 09:50:22 2023 -0400
 
-diff --git a/pkgs/development/python-modules/flask-wtf/default.nix b/pkgs/development/python-modules/flask-wtf/default.nix
-index 4954f19f91de..d8df303a8f8c 100644
---- a/pkgs/development/python-modules/flask-wtf/default.nix
-+++ b/pkgs/development/python-modules/flask-wtf/default.nix
-@@ -1,24 +1,30 @@
- { lib
--, fetchPypi
--, fetchpatch
-+, fetchFromGitHub
- , buildPythonPackage
- , flask
- , itsdangerous
- , wtforms
- , email-validator
- , pytestCheckHook
-+, hatchling
- }:
- 
- buildPythonPackage rec {
-   pname = "flask-wtf";
--  version = "1.1.1";
-+  version = "1.2.1";
-+  pyproject = true;
- 
--  src = fetchPypi {
--    pname = "Flask-WTF";
--    inherit version;
--    hash = "sha256-QcQkTprmJtY77UKuR4W5Bme4hbFTXVpAleH2MGDRKqk=";
-+  src = fetchFromGitHub {
-+    owner = "lepture";
-+    repo = "flask-wtf";
-+    rev = "v${version}";
-+    sha256 = "sha256-FU82oGIL6X9/29FPZ87ModNKjLtJuR1lQ2mM1facNls=";
-   };
- 
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-   propagatedBuildInputs = [
-     flask
-     itsdangerous
+    Merge pull request #256497 from NickCao/python-msgpack
+    
+    python310Packages.msgpack: 1.0.5 -> 1.0.7
+```
+Apparently borg requires a very specific version of `msgpack`, and therefore supplies its own copy.  But it looks like nix package is picking up the system `msgpack` if the commit above is breaking the application.
