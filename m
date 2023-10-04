@@ -1,23 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] {,nixos/}rkvm: init
-Date: Wed, 04 Oct 2023 17:26:16 +0000
-Message-ID: <250792.c1747339690@nixpkgs.nixlore.dev>
+Date: Wed, 04 Oct 2023 17:34:15 +0000
+Message-ID: <250792.c1747351363@nixpkgs.nixlore.dev>
 In-Reply-To: <250792@nixpkgs.nixlore.dev>
 References: <250792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250792#issuecomment-1747339690
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250792#issuecomment-1747351363
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you clarify what comments you refer to as nitpicking?
+nixpkgs is a volunteer project and I'm not currently able to volunteer, so feel free to commit the changes you want yourself; no objections there. I've already had rkvm working on my NixOS systems working for a month, and [the code](https://github.com/ckiee/nixfiles/tree/09df5089ff6caada1f8e715da3dbf9562363f6a4/modules/rkvm.nix) is freely available which is more than enough.
 
-Since you make changes for two of my three new comments, it is likely that you think [the comment](https://github.com/NixOS/nixpkgs/pull/250792#discussion_r1346159368) about `network.target` is nitpicking.  No, it is not.  I regard that as an error since `man systemd.special` says clearly that what you do is wrong.  It may works well but it is still wrong.
-
-> it's unreasonably taking up hours
-
-I do not understand what takes you hours to do since the changes you made according to reviews clearly does not need that much time.
-
-I understand that nitpicking comments can be tiring.  So I seldom give them and when I do leave one, I say clearly that it is nitpicking.
+Nothing more was implied, and regaining focus after addressing the latest comments takes a while — maybe longer for me than for you. Thank you for your understanding (:
