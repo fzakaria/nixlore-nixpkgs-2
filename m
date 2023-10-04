@@ -1,29 +1,29 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_python310Packages.textual_0.37.1_=E2=86=92_0.38?= =?utf-8?q?.1?=
-Date: Wed, 04 Oct 2023 16:33:11 +0000
-Message-ID: <259028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/bit-representation: init
+Date: Wed, 04 Oct 2023 16:34:59 +0000
+Message-ID: <258834.rc1346166414@nixpkgs.nixlore.dev>
+In-Reply-To: <258834.rc1344692513@nixpkgs.nixlore.dev>
+References: <258834@nixpkgs.nixlore.dev> <258834.rc1344692513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259028
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258834#discussion_r1346166414
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name:
-- Latest released version:
+> diff --git a/lib/bit-representation.nix b/lib/bit-representation.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +      a = 10;
+> +      b = 11;
+> +      c = 12;
+> +      d = 13;
+> +      e = 14;
+> +      f = 15;
+> +    };
+> +  };
 
-- Current version on the unstable channel: 0.37.1
-- Current version on the stable/release channel: 0.24.1
+It can be standarized to be uppercase. Right now I am lowercasing all text before splitting into chars.
 
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@joelkoen @ryantm
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/259028
+BTW why not keep it this way? It's shorter and the bigger charsets are just supersets of the smaller ones.
