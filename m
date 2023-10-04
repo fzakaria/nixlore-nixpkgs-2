@@ -1,66 +1,61 @@
 From: "Aidan Gauland" <aidalgol@fastmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] nushellPlugins: fix check phases
-Date: Wed, 04 Oct 2023 08:23:44 +0000
-Message-ID: <258961.patch.7b0417d1cda6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] nushellPlugins: correct homepage URL
+Date: Wed, 04 Oct 2023 08:23:45 +0000
+Message-ID: <258961.patch.6f954aca3db6@nixpkgs.nixlore.dev>
 In-Reply-To: <258961@nixpkgs.nixlore.dev>
 References: <258961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258961/commits/7b0417d1cda6d7275b7d0c2e56495a614e265dcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258961/commits/6f954aca3db6ec9a7841251eb52b09946e8484b9
 X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+URL was pointing to main branch, rather than the tag corresponding to
+the package verion.
 ---
- pkgs/shells/nushell/plugins/formats.nix | 4 +++-
- pkgs/shells/nushell/plugins/gstat.nix   | 4 +++-
- pkgs/shells/nushell/plugins/query.nix   | 5 +++--
- 3 files changed, 9 insertions(+), 4 deletions(-)
+ pkgs/shells/nushell/plugins/formats.nix | 2 +-
+ pkgs/shells/nushell/plugins/gstat.nix   | 2 +-
+ pkgs/shells/nushell/plugins/query.nix   | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/shells/nushell/plugins/formats.nix b/pkgs/shells/nushell/plugins/formats.nix
-index dac2e4b14381..710ecf92bf08 100644
+index 710ecf92bf08..974121f88e2e 100644
 --- a/pkgs/shells/nushell/plugins/formats.nix
 +++ b/pkgs/shells/nushell/plugins/formats.nix
-@@ -15,7 +15,9 @@ rustPlatform.buildRustPackage {
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = lib.optionals stdenv.isDarwin [ IOKit Foundation ];
-   cargoBuildFlags = [ "--package nu_plugin_formats" ];
--  doCheck = false;
-+  checkPhase = ''
-+    cargo test --manifest-path crates/nu_plugin_formats/Cargo.toml
-+  '';
+@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage {
+   '';
    meta = with lib; {
      description = "A formats plugin for Nushell";
-     homepage = "https://github.com/nushell/nushell/tree/main/crates/nu_plugin_formats";
+-    homepage = "https://github.com/nushell/nushell/tree/main/crates/nu_plugin_formats";
++    homepage = "https://github.com/nushell/nushell/tree/${version}/crates/nu_plugin_formats";
+     license = licenses.mpl20;
+     maintainers = with maintainers; [ viraptor ];
+     platforms = with platforms; all;
 diff --git a/pkgs/shells/nushell/plugins/gstat.nix b/pkgs/shells/nushell/plugins/gstat.nix
-index 91730af6596b..ba974ad2443c 100644
+index ba974ad2443c..d78642b41554 100644
 --- a/pkgs/shells/nushell/plugins/gstat.nix
 +++ b/pkgs/shells/nushell/plugins/gstat.nix
-@@ -15,7 +15,9 @@ rustPlatform.buildRustPackage {
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
-   cargoBuildFlags = [ "--package nu_plugin_gstat" ];
--  doCheck = false; # some tests fail
-+  checkPhase = ''
-+    cargo test --manifest-path crates/nu_plugin_gstat/Cargo.toml
-+  '';
+@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage {
+   '';
    meta = with lib; {
      description = "A git status plugin for Nushell";
-     homepage = "https://github.com/nushell/nushell/tree/main/crates/nu_plugin_gstat";
+-    homepage = "https://github.com/nushell/nushell/tree/main/crates/nu_plugin_gstat";
++    homepage = "https://github.com/nushell/nushell/tree/${version}/crates/nu_plugin_gstat";
+     license = licenses.mpl20;
+     maintainers = with maintainers; [ mrkkrp ];
+     platforms = with platforms; all;
 diff --git a/pkgs/shells/nushell/plugins/query.nix b/pkgs/shells/nushell/plugins/query.nix
-index feaeb7f63d11..d13170d275ad 100644
+index d13170d275ad..cc7106ae1c89 100644
 --- a/pkgs/shells/nushell/plugins/query.nix
 +++ b/pkgs/shells/nushell/plugins/query.nix
-@@ -19,8 +19,9 @@ rustPlatform.buildRustPackage {
+@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage {
  
-   cargoBuildFlags = [ "--package nu_plugin_query" ];
- 
--  # compilation fails with a missing symbol
--  doCheck = false;
-+  checkPhase = ''
-+    cargo test --manifest-path crates/nu_plugin_query/Cargo.toml
-+  '';
- 
-   passthru = {
-     updateScript = nix-update-script { };
+   meta = with lib; {
+     description = "A Nushell plugin to query JSON, XML, and various web data";
+-    homepage = "https://github.com/nushell/nushell/tree/main/crates/nu_plugin_query";
++    homepage = "https://github.com/nushell/nushell/tree/${version}/crates/nu_plugin_query";
+     license = licenses.mpl20;
+     maintainers = with maintainers; [ happysalada ];
+     platforms = with platforms; all;
