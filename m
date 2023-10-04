@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.{jax,jaxlib,jaxlib-bin}: 0.4.16 -> 0.4.17
-Date: Wed, 04 Oct 2023 09:42:09 +0000
-Message-ID: <258951.c1746513409@nixpkgs.nixlore.dev>
-In-Reply-To: <258951@nixpkgs.nixlore.dev>
-References: <258951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catatonit: 0.1.7 -> 0.2.0
+Date: Wed, 04 Oct 2023 09:43:59 +0000
+Message-ID: <258952.rc1345514380@nixpkgs.nixlore.dev>
+In-Reply-To: <258952.rc1345494596@nixpkgs.nixlore.dev>
+References: <258952@nixpkgs.nixlore.dev> <258952.rc1345494596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258951#issuecomment-1746513409
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258952#discussion_r1345514380
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pytensor` is failing exactly the same way on `master`... so it is unrelated to this update.
+> diff --git a/pkgs/applications/virtualization/catatonit/default.nix b/pkgs/applications/virtualization/catatonit/default.nix
+
+Done, I think `gpl2Plus` is right?
