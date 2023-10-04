@@ -1,38 +1,37 @@
 From: "mirrorwitch" <mirrorwitch@transmom.love>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add mirrorwitch
-Date: Wed, 04 Oct 2023 16:56:42 +0000
-Message-ID: <259030.patch.0f5ee019be4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] licenses: add Anti-Capitalist Software License v1.4
+Date: Wed, 04 Oct 2023 16:56:43 +0000
+Message-ID: <259030.patch.f30c6636932e@nixpkgs.nixlore.dev>
 In-Reply-To: <259030@nixpkgs.nixlore.dev>
 References: <259030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259030/commits/0f5ee019be4cb7153248c53b1b75bae45f7a9ee0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259030/commits/f30c6636932e8911d2be35e28bcb1938936b3f21
 X-GitHub-Login: mirrorwitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ lib/licenses.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 068b1ad3d798..b25c581458e5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11560,6 +11560,15 @@
-     githubId = 1776903;
-     name = "Andrew Abbott";
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 615a6b388153..a4deabc48a49 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -30,6 +30,14 @@ in mkLicense lset) ({
+     fullName = "Abstyles License";
    };
-+  mirrorwitch = {
-+    email = "mirrorwitch@transmom.love";
-+    github = "mirrorwitch";
-+    githubId = 146672255;
-+    name = "mirrorwitch";
-+    keys = [{
-+        fingerprint = "C3E7 F8C4 9CBC 9320 D360  B117 8516 D0FA 7D8F 58FC";
-+    }];
+ 
++  acsl14 = {
++    fullName = "Anti-Capitalist Software License v1.4";
++    url = "https://anticapitalist.software/";
++    /* restrictions on corporations apply for both use and redistribution */
++    free = false;
++    redistributable = false;
 +  };
-   Misaka13514 = {
-     name = "Misaka13514";
-     email = "Misaka13514@gmail.com";
++
+   afl20 = {
+     spdxId = "AFL-2.0";
+     fullName = "Academic Free License v2.0";
