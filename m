@@ -1,26 +1,38 @@
-From: "ciferkey" <ciferkey@users.noreply.github.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xivlauncher: 1.0.4 -> 1.0.6
-Date: Wed, 04 Oct 2023 12:16:21 +0000
-Message-ID: <258794.c1746757817@nixpkgs.nixlore.dev>
-In-Reply-To: <258794@nixpkgs.nixlore.dev>
-References: <258794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyrate-limiter: 2.10.0 -> 3.1.0
+Date: Wed, 04 Oct 2023 12:17:25 +0000
+Message-ID: <258990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258794#issuecomment-1746757817
-X-GitHub-Login: ciferkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258990
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a heads up I'll be away most of the day if 1.0.6 drops. If it drops this even though I'll keep my eye out and get this PR updated.
+## Description of changes
 
-> I'm still quite new to nixos and that file doesn't work as is and i don't know how to adapt it to make it work in my computer, 
+## Things done
 
-@Exaltia normally I would use an [Overlay](https://nixos.wiki/wiki/Overlays) to build a package with a different version. However I'm not sure if that would work for `xivlauncher` due to `deps.nix` which also needs to change each update.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-
-> neither do i know how to use the forked repo as a nixpkgs source for my computer
-
-For myself right now I had to build and test the binary as a part of making this update. When I was learning how to add and modify nixpkgs [this](https://ryantm.github.io/nixpkgs/contributing/quick-start/#chap-quick-start) was a good resource. You could technically clone my fork and use `nix-env` as described on that page to install 1.0.5.
-
-Hopefully though we can just get this merged in soon once 1.0.6 drops.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258990
+base-commit: e0b78ab95b4b23fa4395ff7a93ccff3a14353616
