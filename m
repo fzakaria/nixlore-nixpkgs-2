@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.garth: 0.4.36 -> 0.4.37
-Date: Wed, 04 Oct 2023 18:29:14 +0000
-Message-ID: <259025.merged.1696444154@nixpkgs.nixlore.dev>
-In-Reply-To: <259025@nixpkgs.nixlore.dev>
-References: <259025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: remove usage of `name`
+Date: Wed, 04 Oct 2023 18:29:32 +0000
+Message-ID: <258670.c1747427751@nixpkgs.nixlore.dev>
+In-Reply-To: <258670@nixpkgs.nixlore.dev>
+References: <258670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259025
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258670#issuecomment-1747427751
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b6f1249744924973e9c701c1d8d3f56ea97eced.
+Result of `nixpkgs-review pr 258670` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
