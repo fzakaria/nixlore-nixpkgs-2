@@ -1,44 +1,73 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/paperless: fix start with latest systemd
-Date: Wed, 04 Oct 2023 20:10:05 +0000
-Message-ID: <259056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/paperless: fix start with latest systemd
+Date: Wed, 04 Oct 2023 20:10:06 +0000
+Message-ID: <259056.patch.6249a0983d1f@nixpkgs.nixlore.dev>
+In-Reply-To: <259056@nixpkgs.nixlore.dev>
+References: <259056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259056/commits/6249a0983d1fba22ff629aaabaea172432f83cf9
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-After the last systemd update, paperless didn't start at all (see linked issue for details). ~~I'm not sure whether this is the best approach, but imho it should be fixed, and then we can find the best solution.~~
-
-fixes  #258823
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Also tested manually with postgresql.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259056
-base-commit: c1aa47d1a11b34f6f9017a83f463707e7533c2fb
+ nixos/modules/services/misc/paperless.nix | 28 ++---------------------
+ 1 file changed, 2 insertions(+), 26 deletions(-)
+
+diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+index 74a3b49ac9a6..9b8bd62809c5 100644
+--- a/nixos/modules/services/misc/paperless.nix
++++ b/nixos/modules/services/misc/paperless.nix
+@@ -36,18 +36,7 @@ let
+ 
+   # Secure the services
+   defaultServiceConfig = {
+-    TemporaryFileSystem = "/:ro";
+-    BindReadOnlyPaths = [
+-      "/nix/store"
+-      "-/etc/resolv.conf"
+-      "-/etc/nsswitch.conf"
+-      "-/etc/hosts"
+-      "-/etc/localtime"
+-      "-/etc/ssl/certs"
+-      "-/etc/static/ssl/certs"
+-      "-/run/postgresql"
+-    ] ++ (optional enableRedis redisServer.unixSocket);
+-    BindPaths = [
++    ReadWritePaths = [
+       cfg.consumptionDir
+       cfg.dataDir
+       cfg.mediaDir
+@@ -66,11 +55,9 @@ let
+     PrivateUsers = true;
+     ProtectClock = true;
+     # Breaks if the home dir of the user is in /home
+-    # Also does not add much value in combination with the TemporaryFileSystem.
+     # ProtectHome = true;
+     ProtectHostname = true;
+-    # Would re-mount paths ignored by temporary root
+-    #ProtectSystem = "strict";
++    ProtectSystem = "strict";
+     ProtectControlGroups = true;
+     ProtectKernelLogs = true;
+     ProtectKernelModules = true;
+@@ -319,17 +306,6 @@ in
+         Type = "oneshot";
+         # Enable internet access
+         PrivateNetwork = false;
+-        # Restrict write access
+-        BindPaths = [];
+-        BindReadOnlyPaths = [
+-          "/nix/store"
+-          "-/etc/resolv.conf"
+-          "-/etc/nsswitch.conf"
+-          "-/etc/ssl/certs"
+-          "-/etc/static/ssl/certs"
+-          "-/etc/hosts"
+-          "-/etc/localtime"
+-        ];
+         ExecStart = let pythonWithNltk = pkg.python.withPackages (ps: [ ps.nltk ]); in ''
+           ${pythonWithNltk}/bin/python -m nltk.downloader -d '${nltkDir}' punkt snowball_data stopwords
+         '';
