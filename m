@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus: 2.46.0 -> 2.47.0
-Date: Wed, 04 Oct 2023 08:20:25 +0000
-Message-ID: <258724.merged.1696407625@nixpkgs.nixlore.dev>
-In-Reply-To: <258724@nixpkgs.nixlore.dev>
-References: <258724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] revive: 1.3.3 -> 1.3.4
+Date: Wed, 04 Oct 2023 08:20:54 +0000
+Message-ID: <258938.merged.1696407654@nixpkgs.nixlore.dev>
+In-Reply-To: <258938@nixpkgs.nixlore.dev>
+References: <258938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258724
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258938
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb0b874a5182574e3abb47a81ebb482bc991859f.
+Merged into master as 8921c70ce0c66f5f6719a591a5cddc4bd3b2635c.
