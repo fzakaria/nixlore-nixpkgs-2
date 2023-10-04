@@ -1,19 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/security/wrappers: use musl rather than glibc and explicitly unset insecure env vars
-Date: Wed, 04 Oct 2023 18:15:15 +0000
-Message-ID: <259039.r1658225774@nixpkgs.nixlore.dev>
+Date: Wed, 04 Oct 2023 18:16:14 +0000
+Message-ID: <259039.c1747409480@nixpkgs.nixlore.dev>
 In-Reply-To: <259039@nixpkgs.nixlore.dev>
 References: <259039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259039#pullrequestreview-1658225774
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259039#issuecomment-1747409480
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Usage of `pkgs.pkgsStatic` is usually frowned upon inside nixpkgs (because it reimports nixpkgs I believe), but this provides us with a way to counteract the vulnerability quickly and maybe perfect this idea on the long run.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+I think the musl / static linking part of the patch is a wise idea even in the absence of a current CVE, but I'd like to get this merged fairly quickly given that we currently have an unpatched local privesc vulnerability with ~public exploits.
