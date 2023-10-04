@@ -1,21 +1,15 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosbox-x: init at v2023.10.06
-Date: Wed, 04 Oct 2023 22:24:37 +0000
-Message-ID: <258301.c1747731338@nixpkgs.nixlore.dev>
-In-Reply-To: <258301@nixpkgs.nixlore.dev>
-References: <258301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use `pkgs.config` instead of `config.nixpkgs.config`
+Date: Wed, 04 Oct 2023 22:31:23 +0000
+Message-ID: <258447.c1747737445@nixpkgs.nixlore.dev>
+In-Reply-To: <258447@nixpkgs.nixlore.dev>
+References: <258447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258301#issuecomment-1747731338
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258447#issuecomment-1747737445
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hadn't seen the new layout yet, thanks for sharing. Using nixpkgs SDL2 gives us wayland support IIRC, I think the vendored one didn't support it.
-
-Were you able to test `aarch64-darwin` ?
-
-> I've force-pushed some minor style changes, nothing functionality-related. I hope you don't mind.
-
-On the contrary, very glad of the help. Thanks again.
+This seems to break my flake checks with `pkgs.nixosTest`. Here I define [them](https://github.com/rhoriguchi/nixos-setup/blob/a55f2008f9880373c45a366ad2a29ef174d4cf8a/checks/default.nix) and here's a [test](https://github.com/rhoriguchi/nixos-setup/blob/a55f2008f9880373c45a366ad2a29ef174d4cf8a/checks/adguardhome.nix)
