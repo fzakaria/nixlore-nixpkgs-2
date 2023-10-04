@@ -1,39 +1,27 @@
-From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mrsqm: 0.0.4 -> 0.0.5
-Date: Wed, 04 Oct 2023 12:58:35 +0000
-Message-ID: <258993.patch.02360cbe6ced@nixpkgs.nixlore.dev>
-In-Reply-To: <258993@nixpkgs.nixlore.dev>
-References: <258993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] php.buildComposerProject: warn about outdated vendorHash
+Date: Wed, 04 Oct 2023 13:00:45 +0000
+Message-ID: <258985.rc1345759482@nixpkgs.nixlore.dev>
+In-Reply-To: <258985.patch.8b03b46cc8b9@nixpkgs.nixlore.dev>
+References: <258985@nixpkgs.nixlore.dev> <258985.patch.8b03b46cc8b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258993/commits/02360cbe6cedba1173168fe8c1a67fe94cdb0cb8
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258985#discussion_r1345759482
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mrsqm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/php/hooks/composer-install-hook.sh b/pkgs/build-support/php/hooks/composer-install-hook.sh
+> @@ -22,12 +22,34 @@ composerInstallConfigureHook() {
+> [...]
+> +            update
+> +
+> +        mkdir -p $out
+> +        cp composer.lock $out/
+> +
+> +        echo
+> +        echo 'No composer.lock file found, consider adding one to your repository to ensure reproducible builds.'
+> +        echo 'In the meantime, a composer.lock file has been generated for you in $out/composer.lock'
 
-diff --git a/pkgs/development/python-modules/mrsqm/default.nix b/pkgs/development/python-modules/mrsqm/default.nix
-index 3bbe69f2d4e5..0168dc107144 100644
---- a/pkgs/development/python-modules/mrsqm/default.nix
-+++ b/pkgs/development/python-modules/mrsqm/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "mrsqm";
--  version = "0.0.4";
-+  version = "0.0.5";
-   format = "setuptools";
- 
-   disable = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-kg9GSgtBpnCF+09jyP5TRwZh0tifxx4WRtQGn8bLH8c=";
-+    hash = "sha256-VlAbyTWQCj6fgndEPI1lQKvL+D6TJnqglIT8dRZyEWc=";
-   };
- 
-   buildInputs = [ fftw ];
+Please don't do this. this means all broken packages will go unnoticed, as can be seen in https://github.com/NixOS/nixpkgs/pull/255176#issuecomment-1746785204
