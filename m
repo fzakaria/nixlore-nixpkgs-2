@@ -1,15 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "9ary" <9ary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svix-server: init at 1.13.0
-Date: Fri, 15 Sep 2023 05:59:49 +0000
-Message-ID: <220934.c1720721245@nixpkgs.nixlore.dev>
-In-Reply-To: <220934@nixpkgs.nixlore.dev>
-References: <220934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine-nine-standalone: init at 0.9
+Date: Wed, 04 Oct 2023 09:09:07 +0000
+Message-ID: <220853.c1746457216@nixpkgs.nixlore.dev>
+In-Reply-To: <220853@nixpkgs.nixlore.dev>
+References: <220853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220934#issuecomment-1720721245
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220853#issuecomment-1746457216
+X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bumped to 1.12.0
+Closing this for now due to loss of interest (I don't need this anymore, and upstream is very unresponsive and unwilling to cooperate with packagers).
