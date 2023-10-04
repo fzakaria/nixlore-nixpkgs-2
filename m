@@ -1,56 +1,38 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/sway: add enableRealtime option
-Date: Wed, 04 Oct 2023 21:34:54 +0000
-Message-ID: <259066.patch.63fce4ce48e3@nixpkgs.nixlore.dev>
-In-Reply-To: <259066@nixpkgs.nixlore.dev>
-References: <259066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] join-desktop: drop
+Date: Wed, 04 Oct 2023 21:35:24 +0000
+Message-ID: <259067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259066/commits/63fce4ce48e3706db40010ce3b0a432c70caa1ab
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259067
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This option wraps the `sway` binary to allow it to request realtime
-scheduling (SCHED_RR). This allow for possible lower latency, specially
-when the system is under high load.
+## Description of changes
 
-Available since Sway 1.8. See:
-- https://github.com/swaywm/sway/pull/6994
-- https://github.com/swaywm/sway/releases/tag/1.8
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/programs/wayland/sway.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/nixos/modules/programs/wayland/sway.nix b/nixos/modules/programs/wayland/sway.nix
-index 698d9c2b46c4..de739faabee9 100644
---- a/nixos/modules/programs/wayland/sway.nix
-+++ b/nixos/modules/programs/wayland/sway.nix
-@@ -42,6 +42,11 @@ in {
-       <https://github.com/swaywm/sway/wiki> and
-       "man 5 sway" for more information'');
- 
-+    enableRealtime = mkEnableOption (lib.mdDoc ''
-+      add CAP_SYS_NICE capability on `sway` binary for realtime scheduling
-+      privileges. This may improve latency and reduce stuttering, specially in
-+      high load scenarios'') // { default = true; };
-+
-     package = mkOption {
-       type = with types; nullOr package;
-       default = defaultSwayPackage;
-@@ -149,6 +154,14 @@ in {
-             "sway/config".source = mkOptionDefault "${cfg.package}/etc/sway/config";
-           };
-         };
-+        security.wrappers = mkIf (cfg.enableRealtime && cfg.package != null) {
-+          sway = {
-+            owner = "root";
-+            group = "root";
-+            source = "${cfg.package}/bin/sway";
-+            capabilities = "cap_sys_nice+ep";
-+          };
-+        };
-         # To make a Sway session available if a display manager like SDDM is enabled:
-         services.xserver.displayManager.sessionPackages = optionals (cfg.package != null) [ cfg.package ]; }
-       (import ./wayland-session.nix { inherit lib pkgs; })
+GitHub: https://github.com/NixOS/nixpkgs/pull/259067
+base-commit: 07c70a41ab26b1f83596585481a737c87a5ea515
