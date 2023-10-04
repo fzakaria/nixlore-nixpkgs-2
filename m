@@ -1,38 +1,30 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xzoom: drop name
-Date: Wed, 04 Oct 2023 14:04:34 +0000
-Message-ID: <259002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xzoom: drop name
+Date: Wed, 04 Oct 2023 14:04:35 +0000
+Message-ID: <259002.patch.a3e4bd5deda3@nixpkgs.nixlore.dev>
+In-Reply-To: <259002@nixpkgs.nixlore.dev>
+References: <259002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259002/commits/a3e4bd5deda387978dceb60892f55ef8193de74c
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259002
-base-commit: caf7f31b754b12dbfc57bac2d1bbae067581821d
+ pkgs/tools/X11/xzoom/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/tools/X11/xzoom/default.nix b/pkgs/tools/X11/xzoom/default.nix
+index 979e2725098d..7ba6bbee223d 100644
+--- a/pkgs/tools/X11/xzoom/default.nix
++++ b/pkgs/tools/X11/xzoom/default.nix
+@@ -1,7 +1,6 @@
+ { lib, stdenv, fetchurl, libX11, libXext, libXt, imake, gccmakedep}:
+ 
+ stdenv.mkDerivation rec {
+-  name = "${pname}-${version}";
+   pname = "xzoom";
+   version = "0.3";
+   patch = "24";
