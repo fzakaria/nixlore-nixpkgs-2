@@ -1,15 +1,16 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "Ypnose" <Ypnose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dorion: init
-Date: Wed, 04 Oct 2023 00:26:15 +0000
-Message-ID: <253572.c1745937011@nixpkgs.nixlore.dev>
-In-Reply-To: <253572@nixpkgs.nixlore.dev>
-References: <253572@nixpkgs.nixlore.dev>
+Subject: Re: Package request: s-nail
+Date: Wed, 04 Oct 2023 09:11:05 +0000
+Message-ID: <253604.c1746460384@nixpkgs.nixlore.dev>
+In-Reply-To: <253604@nixpkgs.nixlore.dev>
+References: <253604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253572#issuecomment-1745937011
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253604#issuecomment-1746460384
+X-GitHub-Login: Ypnose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compiles and builds for me! The client itself also works!
+Hello,
+If it can help you, this is the s-nail [pkg](https://github.com/Ypnose/nix-yp/blob/master/s-nail/default.nix) I use in my private repo.
