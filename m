@@ -1,27 +1,19 @@
-From: "Niols" <Niols@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] headache: 1.06 -> 1.07
-Date: Wed, 04 Oct 2023 10:14:44 +0000
-Message-ID: <242104.rc1345553030@nixpkgs.nixlore.dev>
-In-Reply-To: <242104.rc1345304192@nixpkgs.nixlore.dev>
-References: <242104@nixpkgs.nixlore.dev> <242104.rc1345304192@nixpkgs.nixlore.dev>
+Date: Wed, 04 Oct 2023 11:46:25 +0000
+Message-ID: <242104.c1746709806@nixpkgs.nixlore.dev>
+In-Reply-To: <242104@nixpkgs.nixlore.dev>
+References: <242104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242104#discussion_r1345553030
-X-GitHub-Login: Niols
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242104#issuecomment-1746709806
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/headache/default.nix b/pkgs/development/tools/headache/default.nix
-> @@ -1,22 +1,24 @@
-> [...]
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "sha256-BA7u09MKYMyspFX8AcAkDVA6UUG5DKAdbIDdt+b3Fc4=";
-> +    sha256 = "sha256-RL80ggcJSJFu2UTECUNP6KufRhR8ZnG7sQeYzhrw37g=";
->    };
->  
->    propagatedBuildInputs = [
->      (camomile.override { version = "1.0.2"; })
+Result of `nixpkgs-review pr 242104` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Indeed! I think it's what made me start #242103 months ago!
+  1 package built:
+
+- headache
