@@ -1,77 +1,35 @@
 From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aiohttp-socks: 0.8.1 -> 0.8.4
-Date: Wed, 04 Oct 2023 14:30:18 +0000
-Message-ID: <259006.patch.6ea22d846258@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.aiohttp-sock: add mbalatsko as maintainer
+Date: Wed, 04 Oct 2023 14:30:19 +0000
+Message-ID: <259006.patch.0f857f9932a4@nixpkgs.nixlore.dev>
 In-Reply-To: <259006@nixpkgs.nixlore.dev>
 References: <259006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259006/commits/6ea22d8462587f415cd15fdcd798e544af08fb1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259006/commits/0f857f9932a4d56de2bee119b3fe1d4b21cbd411
 X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiohttp-socks/default.nix  | 43 ++++++++++++++-----
- 1 file changed, 32 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/aiohttp-socks/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiohttp-socks/default.nix b/pkgs/development/python-modules/aiohttp-socks/default.nix
-index 9b157264a7e9..f04c2b477e0a 100644
+index f04c2b477e0a..4266c6eeb658 100644
 --- a/pkgs/development/python-modules/aiohttp-socks/default.nix
 +++ b/pkgs/development/python-modules/aiohttp-socks/default.nix
-@@ -1,22 +1,43 @@
--{ lib, fetchPypi, buildPythonPackage, pythonOlder, aiohttp, python-socks, attrs }:
-+{ lib
-+, fetchFromGitHub
-+, buildPythonPackage
-+, pythonOlder
-+, aiohttp
-+, python-socks
-+, attrs
-+, pytestCheckHook
-+, pytest-asyncio
-+, trustme
-+, flask
-+, anyio
-+, tiny-proxy
-+}:
+@@ -39,9 +39,10 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "aiohttp-socks";
--  version = "0.8.1";
-+  version = "0.8.4";
+   pythonImportsCheck = [ "aiohttp_socks" ];
  
--  src = fetchPypi {
--    inherit version;
--    pname = "aiohttp_socks";
--    hash = "sha256-duWEJDS5Ts3EWNRZ8MJcD7buMh3FRKA+bJiO3P7QWz0=";
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "romis2012";
-+    repo = "aiohttp-socks";
-+    rev = "v${version}";
-+    hash = "sha256-KQeZxwxvWvjS24DoS6G/AIZ9tCpZZtnpJ8adVB+TQpA=";
-   };
- 
--  propagatedBuildInputs = [ aiohttp attrs python-socks ];
-+  propagatedBuildInputs = [ aiohttp python-socks ];
- 
--  # Checks needs internet access
--  doCheck = false;
--  pythonImportsCheck = [ "aiohttp_socks" ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
-+    trustme
-+    flask
-+    anyio
-+    tiny-proxy
-+  ];
- 
--  disabled = pythonOlder "3.5.3";
-+  pythonImportsCheck = [ "aiohttp_socks" ];
- 
-   meta = {
+-  meta = {
++  meta = with lib; {
      description = "SOCKS proxy connector for aiohttp";
+-    license = lib.licenses.asl20;
++    license = licenses.asl20;
+     homepage = "https://github.com/romis2012/aiohttp-socks";
++    maintainers = with maintainers; [ mbalatsko ];
+   };
+ }
