@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arkade: 0.10.7 -> 0.10.10
-Date: Wed, 04 Oct 2023 01:54:01 +0000
-Message-ID: <258903.patch.e71326dbdc93@nixpkgs.nixlore.dev>
-In-Reply-To: <258903@nixpkgs.nixlore.dev>
-References: <258903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: cherry-pick fix for CVE-2023-4911 "Looney Tunables"
+Date: Wed, 04 Oct 2023 01:59:17 +0000
+Message-ID: <258856.c1746011333@nixpkgs.nixlore.dev>
+In-Reply-To: <258856@nixpkgs.nixlore.dev>
+References: <258856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258903/commits/e71326dbdc935847e65eca1166d048b7e0568b8e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258856#issuecomment-1746011333
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/arkade/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> this should be equivalent or am I missing something?
 
-diff --git a/pkgs/applications/networking/cluster/arkade/default.nix b/pkgs/applications/networking/cluster/arkade/default.nix
-index 851caeed60e3..269f97ac3948 100644
---- a/pkgs/applications/networking/cluster/arkade/default.nix
-+++ b/pkgs/applications/networking/cluster/arkade/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "arkade";
--  version = "0.10.7";
-+  version = "0.10.10";
- 
-   src = fetchFromGitHub {
-     owner = "alexellis";
-     repo = "arkade";
-     rev = version;
--    hash = "sha256-6KgQR8QIgbrI2XhORhDjcC2PK+XbmDWNBjjjE3qOAhQ=";
-+    hash = "sha256-Lu/itKaF7mSG/jwg2sA4wNkbzBWdDY4pfwHB0elI1Bc=";
-   };
- 
-   CGO_ENABLED = 0;
+What you wrote will build glibc twice... first it will build an unpatched `glibc` and use that to build `curl` and `fetchPatch` in order to download the fix.  Then it will rebuild `glibc` a second time with the fix.
+
+For personal use, probably not a big deal.  Avoiding build-everything-twice is why I had to put a copy of the patch in the PR.
+
+You might be able to avoid this by using `fetchurlBoot` and the cgit url for the single-file patch (it's nice that cgit offers this!)  [The URL you want](https://sourceware.org/git/?p=glibc.git;a=blobdiff_plain;f=elf%2Fdl-tunables.c;h=cae67efa0aacb9984c49874dcb95f170ecd1d86d;hp=62b7332d95b61ce3428040522271f6e93e9d53ed;hb=1056e5b4c3f2d90ed2b4a55f96add28da2f4c8fa;hpb=0d5f9ea97f1b39f2a855756078771673a68497e1) is the one that's ~in the `.nix` file in my PR as a comment~ at the top of the `.patch` file in this PR.  We can't do this in nixpkgs either though, because the patches that cgit spits out aren't guaranteed to be bit-for-bit identical when you upgrade cgit -- things like header formatting and whitespace often change.
+
+PS, you can drop the `rec` keyword.
