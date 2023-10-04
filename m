@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] php.buildComposerProject: warn about outdated vendorHash
-Date: Wed, 04 Oct 2023 13:06:28 +0000
-Message-ID: <258985.c1746842178@nixpkgs.nixlore.dev>
-In-Reply-To: <258985@nixpkgs.nixlore.dev>
-References: <258985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clarity-city: init at 1.0.0
+Date: Wed, 04 Oct 2023 13:06:45 +0000
+Message-ID: <258967.c1746842663@nixpkgs.nixlore.dev>
+In-Reply-To: <258967@nixpkgs.nixlore.dev>
+References: <258967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258985#issuecomment-1746842178
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258967#issuecomment-1746842663
+X-GitHub-Login: sagikazarmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build phpPackages.composer phpPackages.psysh pdepend
+Squash done
