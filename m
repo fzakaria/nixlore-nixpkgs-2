@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aiounifi: 62 -> 63
-Date: Wed, 04 Oct 2023 18:30:53 +0000
-Message-ID: <257694.merged.1696444253@nixpkgs.nixlore.dev>
-In-Reply-To: <257694@nixpkgs.nixlore.dev>
-References: <257694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] minimal-bootstrap.*: rebuild packages with musl
+Date: Wed, 04 Oct 2023 19:39:05 +0000
+Message-ID: <257559.c1747521852@nixpkgs.nixlore.dev>
+In-Reply-To: <257559@nixpkgs.nixlore.dev>
+References: <257559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257694
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257559#issuecomment-1747521852
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as c4d279f7137b4a59e66bcdb6bdcafaabc5b08ed7.
+We can also circle back to mes musl dedup at the end.
