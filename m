@@ -1,153 +1,212 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python310Packages.torch: 2.0.1 -> 2.1.1
-Date: Wed, 04 Oct 2023 21:38:44 +0000
-Message-ID: <259068.patch.8cb8035e87d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python310Packages.torch-bin: 2.0.1 -> 2.1.1
+Date: Wed, 04 Oct 2023 21:38:45 +0000
+Message-ID: <259068.patch.0c2ce32d2a85@nixpkgs.nixlore.dev>
 In-Reply-To: <259068@nixpkgs.nixlore.dev>
 References: <259068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068/commits/8cb8035e87d758a466f0b02b2b9fb90a5a23149d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068/commits/0c2ce32d2a857cdf318423ef1b953b60053cca0f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/torch/default.nix          | 20 +++---
- .../torch/fix-cmake-cuda-toolkit.patch        | 65 +++++++++++++++++++
- 2 files changed, 77 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/development/python-modules/torch/fix-cmake-cuda-toolkit.patch
+ pkgs/development/python-modules/torch/bin.nix |  3 +-
+ .../python-modules/torch/binary-hashes.nix    | 98 +++++++++----------
+ .../python-modules/torch/prefetch.sh          | 12 +--
+ 3 files changed, 56 insertions(+), 57 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-index dae916a18525..49ed033bd6a1 100644
---- a/pkgs/development/python-modules/torch/default.nix
-+++ b/pkgs/development/python-modules/torch/default.nix
-@@ -20,6 +20,7 @@
-   Accelerate, CoreServices, libobjc,
- 
-   # Propagated build inputs
-+  fsspec,
-   filelock,
-   jinja2,
-   networkx,
-@@ -127,7 +128,7 @@ let
- in buildPythonPackage rec {
-   pname = "torch";
-   # Don't forget to update torch-bin to the same version.
+diff --git a/pkgs/development/python-modules/torch/bin.nix b/pkgs/development/python-modules/torch/bin.nix
+index 3259f1fca185..74eefd071890 100644
+--- a/pkgs/development/python-modules/torch/bin.nix
++++ b/pkgs/development/python-modules/torch/bin.nix
+@@ -9,7 +9,6 @@
+ , future
+ , numpy
+ , autoPatchelfHook
+-, patchelf
+ , pyyaml
+ , requests
+ , setuptools
+@@ -25,7 +24,7 @@ let
+   pyVerNoDot = builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion;
+   srcs = import ./binary-hashes.nix version;
+   unsupported = throw "Unsupported system";
 -  version = "2.0.1";
 +  version = "2.1.1";
-   format = "setuptools";
+ in buildPythonPackage {
+   inherit version;
  
-   disabled = pythonOlder "3.8.0";
-@@ -143,10 +144,13 @@ in buildPythonPackage rec {
-     repo = "pytorch";
-     rev = "refs/tags/v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-xUj77yKz3IQ3gd/G32pI4OhL3LoN1zS7eFg0/0nZp5I=";
-+    hash = "sha256-01+uqHvPbQVXKLohGWfsCsZOjb7xmfjBKkTGUGMEdAI=";
+diff --git a/pkgs/development/python-modules/torch/binary-hashes.nix b/pkgs/development/python-modules/torch/binary-hashes.nix
+index 7b1cc4e18011..42eed4485ebf 100644
+--- a/pkgs/development/python-modules/torch/binary-hashes.nix
++++ b/pkgs/development/python-modules/torch/binary-hashes.nix
+@@ -6,86 +6,86 @@
+ # To add a new version, run "prefetch.sh 'new-version'" to paste the generated file as follows.
+ 
+ version : builtins.getAttr version {
+-  "2.0.1" = {
++  "2.1.1" = {
+     x86_64-linux-38 = {
+-      name = "torch-2.0.1-cp38-cp38-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu118/torch-2.0.1%2Bcu118-cp38-cp38-linux_x86_64.whl";
+-      hash = "sha256-LOOKbk6nxLf1uqUeZSQ6X2h/bhmreRW6WypDEQX1C74=";
++      name = "torch-2.1.1-cp38-cp38-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu121/torch-2.1.1%2Bcu121-cp38-cp38-linux_x86_64.whl";
++      hash = "sha256-h8y2g+ZCqYuO8FRV722GRntiB1pDJfTV+aouiTL2Bzk=";
+     };
+     x86_64-linux-39 = {
+-      name = "torch-2.0.1-cp39-cp39-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu118/torch-2.0.1%2Bcu118-cp39-cp39-linux_x86_64.whl";
+-      hash = "sha256-61XynbV0TtqKlvVZTmN9rtDVIngnMAXedZlw5nz6alo=";
++      name = "torch-2.1.1-cp39-cp39-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu121/torch-2.1.1%2Bcu121-cp39-cp39-linux_x86_64.whl";
++      hash = "sha256-KCRfYtEHPCfW8N4DqBrUnVMzxGBlke2I/tHtuX8FUz0=";
+     };
+     x86_64-linux-310 = {
+-      name = "torch-2.0.1-cp310-cp310-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu118/torch-2.0.1%2Bcu118-cp310-cp310-linux_x86_64.whl";
+-      hash = "sha256-p6SdRZv0hi9k97waaL7M+IgcL6nz4FaWCOFrpvhev3s=";
++      name = "torch-2.1.1-cp310-cp310-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu121/torch-2.1.1%2Bcu121-cp310-cp310-linux_x86_64.whl";
++      hash = "sha256-7HbRE1DI6IejTTZgLNN/UGObyc2p+upNQ/IHDpeS5KQ=";
+     };
+     x86_64-linux-311 = {
+-      name = "torch-2.0.1-cp311-cp311-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu118/torch-2.0.1%2Bcu118-cp311-cp311-linux_x86_64.whl";
+-      hash = "sha256-FDtsZYwX1DN24t+6osEG01Y51hXl6N7EQpzx5RDdjWE=";
++      name = "torch-2.1.1-cp311-cp311-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu121/torch-2.1.1%2Bcu121-cp311-cp311-linux_x86_64.whl";
++      hash = "sha256-g7/hE036irhlU8Fdpd/6GQqG2CKvr+jqbeEWnBDZcao=";
+     };
+     x86_64-darwin-38 = {
+-      name = "torch-2.0.1-cp38-none-macosx_10_9_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torch-2.0.1-cp38-none-macosx_10_9_x86_64.whl";
+-      hash = "sha256-Gttg02nyZQysjpqVsdV1jiXVJqNICPdEjQvVmeSukHI=";
++      name = "torch-2.1.1-cp38-none-macosx_10_9_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.1.1-cp38-none-macosx_10_9_x86_64.whl";
++      hash = "sha256-1WsDIXZFjir0cJYnu9LCD+KRfv+M0Ien/jE6zM9c4vE=";
+     };
+     x86_64-darwin-39 = {
+-      name = "torch-2.0.1-cp39-none-macosx_10_9_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torch-2.0.1-cp39-none-macosx_10_9_x86_64.whl";
+-      hash = "sha256-xi35k1K9buWlqNGDJFIRBDXReLUWTeRQgxo6jMFNxoA=";
++      name = "torch-2.1.1-cp39-none-macosx_10_9_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.1.1-cp39-none-macosx_10_9_x86_64.whl";
++      hash = "sha256-cVtQ2MHeXaVSSmgofrAA9z4CbnTV9rErxFDvaZX89fk=";
+     };
+     x86_64-darwin-310 = {
+-      name = "torch-2.0.1-cp310-none-macosx_10_9_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torch-2.0.1-cp310-none-macosx_10_9_x86_64.whl";
+-      hash = "sha256-Vn+E1lftxVgtcWkAVD5uYjU9videYc3DbtpJKeRt+ec=";
++      name = "torch-2.1.1-cp310-none-macosx_10_9_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.1.1-cp310-none-macosx_10_9_x86_64.whl";
++      hash = "sha256-Hh5frd1DqPLA4OIr6s0eI1ouRHeU2AdIPJSp4xtUp1g=";
+     };
+     x86_64-darwin-311 = {
+-      name = "torch-2.0.1-cp311-none-macosx_10_9_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torch-2.0.1-cp311-none-macosx_10_9_x86_64.whl";
+-      hash = "sha256-72VEJ9kWABKYZGRONd7qdh+x/hMXEBgLlSpvLiIHB14=";
++      name = "torch-2.1.1-cp311-none-macosx_10_9_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.1.1-cp311-none-macosx_10_9_x86_64.whl";
++      hash = "sha256-pwWTgG8dfmtTZX2WgQUY2g+I7yYIyYpAKVV2W4x51Sw=";
+     };
+     aarch64-darwin-38 = {
+-      name = "torch-2.0.1-cp38-none-macosx_11_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torch-2.0.1-cp38-none-macosx_11_0_arm64.whl";
+-      hash = "sha256-G8/8FrieKWgmszuY21Fm+ZDjtyZUorkGc+gXsWxQ4ys=";
++      name = "torch-2.1.1-cp38-none-macosx_11_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.1.1-cp38-none-macosx_11_0_arm64.whl";
++      hash = "sha256-KeO5CowoH2ZggEqTnR9CGGBMgBYuUh4ebYyFVzJZAqA=";
+     };
+     aarch64-darwin-39 = {
+-      name = "torch-2.0.1-cp39-none-macosx_11_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torch-2.0.1-cp39-none-macosx_11_0_arm64.whl";
+-      hash = "sha256-ZxolZeP2O4/o5Crj42rSSf5eVnQ16ie5TtqmcqfQxBY=";
++      name = "torch-2.1.1-cp39-none-macosx_11_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.1.1-cp39-none-macosx_11_0_arm64.whl";
++      hash = "sha256-22foclx29Mf08C51UbsW6BuhoZEoZ7w117uW0r6MeLQ=";
+     };
+     aarch64-darwin-310 = {
+-      name = "torch-2.0.1-cp310-none-macosx_11_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torch-2.0.1-cp310-none-macosx_11_0_arm64.whl";
+-      hash = "sha256-eHtaeKp5F0Zem5Y5m4g5IMiKCPTrY7Wl0tGhbifS+Js=";
++      name = "torch-2.1.1-cp310-none-macosx_11_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.1.1-cp310-none-macosx_11_0_arm64.whl";
++      hash = "sha256-52vzxcNUh08dpGXIUqL7YO5svOMG6TUzeIV2DwgPm6o=";
+     };
+     aarch64-darwin-311 = {
+-      name = "torch-2.0.1-cp311-none-macosx_11_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torch-2.0.1-cp311-none-macosx_11_0_arm64.whl";
+-      hash = "sha256-JapDyoDc3zLxPaBMUD7Hr9+Od+OgGD3YXNPlOyhC5Sc=";
++      name = "torch-2.1.1-cp311-none-macosx_11_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.1.1-cp311-none-macosx_11_0_arm64.whl";
++      hash = "sha256-4xL36C5JVl92Z7C7+VWasMWXBj2TBEdAeBwCrNWoeXg=";
+     };
+     aarch64-linux-38 = {
+-      name = "torch-2.0.1-cp38-cp38-manylinux2014_aarch64.whl";
+-      url = "https://download.pytorch.org/whl/torch-2.0.1-cp38-cp38-manylinux2014_aarch64.whl";
+-      hash = "sha256-CIIkN1X/KIlejm3GvCbrz1qgkR7YGyoS8kH8SwkHWxM=";
++      name = "torch-2.1.1-cp38-cp38-manylinux_2_17_aarch64.manylinux2014_aarch64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.1.1-cp38-cp38-manylinux_2_17_aarch64.manylinux2014_aarch64.whl";
++      hash = "sha256-nKD8vz1bpkTWqFcsg6mrvfX3/1dbw4Up72wYWjpxvek=";
+     };
+     aarch64-linux-39 = {
+-      name = "torch-2.0.1-cp39-cp39-manylinux2014_aarch64.whl";
+-      url = "https://download.pytorch.org/whl/torch-2.0.1-cp39-cp39-manylinux2014_aarch64.whl";
+-      hash = "sha256-Qj4K4le3VrtFpLSQcgRnctGtDFkiZcUIAHDgdn2k5JA=";
++      name = "torch-2.1.1-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.1.1-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl";
++      hash = "sha256-sxIwvQWEJOVtun+JkoDbxqyLmUjkOQLgyEpEZmsewVE=";
+     };
+     aarch64-linux-310 = {
+-      name = "torch-2.0.1-cp310-cp310-manylinux2014_aarch64.whl";
+-      url = "https://download.pytorch.org/whl/torch-2.0.1-cp310-cp310-manylinux2014_aarch64.whl";
+-      hash = "sha256-NZv6rZTRzaAqt3XcHMOG1YVxIym7R7h0FgfvbvSVB0c=";
++      name = "torch-2.1.1-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.1.1-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl";
++      hash = "sha256-hP79YzVkFsDNIFeGN8zbuCFkmTQA7Re1fJUd1jdtzug=";
+     };
+     aarch64-linux-311 = {
+-      name = "torch-2.0.1-cp311-cp311-manylinux2014_aarch64.whl";
+-      url = "https://download.pytorch.org/whl/torch-2.0.1-cp311-cp311-manylinux2014_aarch64.whl";
+-      hash = "sha256-tgGbHeSXjpbaoh1qPrtB6IoLR0iY/iUf2WGJWHQIhz4=";
++      name = "torch-2.1.1-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torch-2.1.1-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl";
++      hash = "sha256-YbUbM8YXN8KHBYsMMGHmqdPDY4Y+SglPgEvEhoiKGIo=";
+     };
    };
+ }
+diff --git a/pkgs/development/python-modules/torch/prefetch.sh b/pkgs/development/python-modules/torch/prefetch.sh
+index be3e4ec755bd..7b9c26de35f2 100755
+--- a/pkgs/development/python-modules/torch/prefetch.sh
++++ b/pkgs/development/python-modules/torch/prefetch.sh
+@@ -5,9 +5,9 @@ set -eou pipefail
  
--  patches = lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
-+  patches = lib.optionals cudaSupport [
-+    ./fix-cmake-cuda-toolkit.patch
-+  ]
-+  ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
-     # pthreadpool added support for Grand Central Dispatch in April
-     # 2020. However, this relies on functionality (DISPATCH_APPLY_AUTO)
-     # that is available starting with macOS 10.13. However, our current
-@@ -188,12 +192,11 @@ in buildPythonPackage rec {
-         'message(FATAL_ERROR "Found NCCL header version and library version' \
-         'message(WARNING "Found NCCL header version and library version'
-   ''
--  # TODO(@connorbaker): Remove this patch after 2.1.0 lands.
-+  # Remove PyTorch's FindCUDAToolkit.cmake and to use CMake's default.
-+  # We do not remove the entirety of cmake/Modules_CUDA_fix because we need FindCUDNN.cmake.
-   + lib.optionalString cudaSupport ''
--    substituteInPlace torch/utils/cpp_extension.py \
--      --replace \
--        "'8.6', '8.9'" \
--        "'8.6', '8.7', '8.9'"
-+    rm cmake/Modules/FindCUDAToolkit.cmake
-+    rm -rf cmake/Modules_CUDA_fix/{upstream,FindCUDA.cmake}
-   ''
-   # error: no member named 'aligned_alloc' in the global namespace; did you mean simply 'aligned_alloc'
-   # This lib overrided aligned_alloc hence the error message. Tltr: his function is linkable but not in header.
-@@ -377,6 +380,7 @@ in buildPythonPackage rec {
-     pyyaml
+ version=$1
  
-     # From install_requires:
-+    fsspec
-     filelock
-     typing-extensions
-     sympy
-diff --git a/pkgs/development/python-modules/torch/fix-cmake-cuda-toolkit.patch b/pkgs/development/python-modules/torch/fix-cmake-cuda-toolkit.patch
-new file mode 100644
-index 000000000000..508118cc2e8a
---- /dev/null
-+++ b/pkgs/development/python-modules/torch/fix-cmake-cuda-toolkit.patch
-@@ -0,0 +1,65 @@
-+From aa7e7cfd5a5fe0c839406c1b197b81ef955a7ef5 Mon Sep 17 00:00:00 2001
-+From: Gaetan Lepage <gaetan@glepage.com>
-+Date: Thu, 23 Nov 2023 00:39:26 +0100
-+Subject: [PATCH] fix-cmake-cuda-toolkit
-+
-+---
-+ CMakeLists.txt               |  4 ----
-+ cmake/public/cuda.cmake      | 12 +++++++++---
-+ tools/setup_helpers/cmake.py |  2 ++
-+ 3 files changed, 11 insertions(+), 7 deletions(-)
-+
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 3a48eaf4e29..3aaeef2593a 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -1152,10 +1152,6 @@ if(BUILD_SHARED_LIBS)
-+       ${PROJECT_SOURCE_DIR}/cmake/Modules_CUDA_fix
-+       DESTINATION share/cmake/Caffe2/
-+       COMPONENT dev)
-+-  install(FILES
-+-      ${PROJECT_SOURCE_DIR}/cmake/Modules/FindCUDAToolkit.cmake
-+-      DESTINATION share/cmake/Caffe2/
-+-      COMPONENT dev)
-+   install(FILES
-+       ${PROJECT_SOURCE_DIR}/cmake/Modules/FindCUSPARSELT.cmake
-+       DESTINATION share/cmake/Caffe2/
-+diff --git a/cmake/public/cuda.cmake b/cmake/public/cuda.cmake
-+index 32f3ba375b5..c8b666e4c78 100644
-+--- a/cmake/public/cuda.cmake
-++++ b/cmake/public/cuda.cmake
-+@@ -62,9 +62,15 @@ cmake_policy(POP)
-+ 
-+ if(NOT CMAKE_CUDA_COMPILER_VERSION STREQUAL CUDAToolkit_VERSION OR
-+     NOT CUDA_INCLUDE_DIRS STREQUAL CUDAToolkit_INCLUDE_DIR)
-+-  message(FATAL_ERROR "Found two conflicting CUDA installs:\n"
-+-                      "V${CMAKE_CUDA_COMPILER_VERSION} in '${CUDA_INCLUDE_DIRS}' and\n"
-+-                      "V${CUDAToolkit_VERSION} in '${CUDAToolkit_INCLUDE_DIR}'")
-++  if(CUDA_INCLUDE_DIRS IN_LIST CUDAToolkit_INCLUDE_DIR)
-++    message(STATUS "CUDA_INCLUDE_DIRS is a substring of CUDAToolkit_INCLUDE_DIR. "
-++                   "Setting CUDA_INCLUDE_DIRS to CUDAToolkit_INCLUDE_DIR.")
-++    set(CUDA_INCLUDE_DIRS "${CUDAToolkit_INCLUDE_DIR}")
-++  else()
-++    message(FATAL_ERROR "Found two conflicting CUDA installs:\n"
-++                        "V${CMAKE_CUDA_COMPILER_VERSION} in '${CUDA_INCLUDE_DIRS}' and\n"
-++                        "V${CUDAToolkit_VERSION} in '${CUDAToolkit_INCLUDE_DIR}'")
-++  endif()
-+ endif()
-+ 
-+ if(NOT TARGET CUDA::nvToolsExt)
-+diff --git a/tools/setup_helpers/cmake.py b/tools/setup_helpers/cmake.py
-+index fb19b66dfba..3f83bef32fe 100644
-+--- a/tools/setup_helpers/cmake.py
-++++ b/tools/setup_helpers/cmake.py
-+@@ -207,6 +207,8 @@ class CMake:
-+                     "BUILDING_WITH_TORCH_LIBS",
-+                     "CUDA_HOST_COMPILER",
-+                     "CUDA_NVCC_EXECUTABLE",
-++                    "CUDAToolkit_ROOT",
-++                    "CUDAToolkit_INCLUDE_DIR",
-+                     "CUDA_SEPARABLE_COMPILATION",
-+                     "CUDNN_LIBRARY",
-+                     "CUDNN_INCLUDE_DIR",
-+-- 
-+2.42.0
-+
+-linux_cuda_version="cu118"
++linux_cuda_version="cu121"
+ linux_cuda_bucket="https://download.pytorch.org/whl/${linux_cuda_version}"
+-linux_cpu_bucket="https://download.pytorch.org/whl"
++linux_cpu_bucket="https://download.pytorch.org/whl/cpu"
+ darwin_bucket="https://download.pytorch.org/whl/cpu"
+ 
+ url_and_key_list=(
+@@ -23,10 +23,10 @@ url_and_key_list=(
+   "aarch64-darwin-39 $darwin_bucket/torch-${version}-cp39-none-macosx_11_0_arm64.whl torch-${version}-cp39-none-macosx_11_0_arm64.whl"
+   "aarch64-darwin-310 $darwin_bucket/torch-${version}-cp310-none-macosx_11_0_arm64.whl torch-${version}-cp310-none-macosx_11_0_arm64.whl"
+   "aarch64-darwin-311 $darwin_bucket/torch-${version}-cp311-none-macosx_11_0_arm64.whl torch-${version}-cp311-none-macosx_11_0_arm64.whl"
+-  "aarch64-linux-38 $linux_cpu_bucket/torch-${version}-cp38-cp38-manylinux2014_aarch64.whl torch-${version}-cp38-cp38-manylinux2014_aarch64.whl"
+-  "aarch64-linux-39 $linux_cpu_bucket/torch-${version}-cp39-cp39-manylinux2014_aarch64.whl torch-${version}-cp39-cp39-manylinux2014_aarch64.whl"
+-  "aarch64-linux-310 $linux_cpu_bucket/torch-${version}-cp310-cp310-manylinux2014_aarch64.whl torch-${version}-cp310-cp310-manylinux2014_aarch64.whl"
+-  "aarch64-linux-311 $linux_cpu_bucket/torch-${version}-cp311-cp311-manylinux2014_aarch64.whl torch-${version}-cp311-cp311-manylinux2014_aarch64.whl"
++  "aarch64-linux-38 $linux_cpu_bucket/torch-${version}-cp38-cp38-manylinux_2_17_aarch64.manylinux2014_aarch64.whl torch-${version}-cp38-cp38-manylinux_2_17_aarch64.manylinux2014_aarch64.whl"
++  "aarch64-linux-39 $linux_cpu_bucket/torch-${version}-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl torch-${version}-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl"
++  "aarch64-linux-310 $linux_cpu_bucket/torch-${version}-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl torch-${version}-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl"
++  "aarch64-linux-311 $linux_cpu_bucket/torch-${version}-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl torch-${version}-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl"
+ )
+ 
+ hashfile="binary-hashes-$version.nix"
