@@ -1,16 +1,19 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos: add per-user groups by default
-Date: Wed, 04 Oct 2023 15:13:50 +0000
-Message-ID: <199705.c1747099004@nixpkgs.nixlore.dev>
+Date: Wed, 04 Oct 2023 16:24:50 +0000
+Message-ID: <199705.c1747247785@nixpkgs.nixlore.dev>
 In-Reply-To: <199705@nixpkgs.nixlore.dev>
 References: <199705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199705#issuecomment-1747099004
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199705#issuecomment-1747247785
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unless the `users` group is retained, this PR should adjust this Line in the hardened Profile:
-https://github.com/NixOS/nixpkgs/blob/fc66242d50cf5a4cc221b0a9a7bb4e03242ef58c/nixos/modules/profiles/hardened.nix#L20
+> Unless the `users` group is retained, this PR should adjust this Line in the hardened Profile:
+> 
+> https://github.com/NixOS/nixpkgs/blob/fc66242d50cf5a4cc221b0a9a7bb4e03242ef58c/nixos/modules/profiles/hardened.nix#L20
+
+Good catch!
