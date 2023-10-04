@@ -1,17 +1,33 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security/wrappers: use musl rather than glibc and explicitly unset insecure env vars
-Date: Wed, 04 Oct 2023 19:04:21 +0000
-Message-ID: <259039.c1747475849@nixpkgs.nixlore.dev>
-In-Reply-To: <259039@nixpkgs.nixlore.dev>
-References: <259039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xivlauncher: 1.0.4 -> 1.0.6
+Date: Wed, 04 Oct 2023 19:07:03 +0000
+Message-ID: <258794.rc1346338318@nixpkgs.nixlore.dev>
+In-Reply-To: <258794.rc1346306158@nixpkgs.nixlore.dev>
+References: <258794@nixpkgs.nixlore.dev> <258794.rc1346306158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259039#issuecomment-1747475849
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258794#discussion_r1346338318
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What I also don't really like about this is that in the (admittedly unlikely) case an updated glibc adds more insecure environment variables, they must be added manually here as well.
+> diff --git a/pkgs/games/xivlauncher/default.nix b/pkgs/games/xivlauncher/default.nix
+> @@ -13,7 +13,7 @@ in
+>        owner = "goatcorp";
+>        repo = "XIVLauncher.Core";
+>        inherit rev;
+> -      hash = "sha256-HbOo1aCBYnLXI2QZEBSRQNchHD2/fo50M2ZnIXkRn6Y=";
+> +      hash = "sha256-nGCaVALgx3wNLgy77dxc7Am3zZjmi10kqSEhZi/WFyA=";
 
-That's definitely worth taking into consideration. We could grab sysdeps/generic/unsecvars.h from glibc and use that directly, rather than hardcoding the list here.
+that's not the hash I get fwiw:
+
+```console
+$ nix-prefetch-github goatcorp XIVLauncher.Core --rev 1.0.6
+{
+    "owner": "goatcorp",
+    "repo": "XIVLauncher.Core",
+    "rev": "072aca4db439749e92fb189a2f762c57410fdda8",
+    "hash": "sha256-NpdaPntaLrxf+4BH1d7kvDmjAuYqQJsTB+QHBDCm5fU="
+}
+```
