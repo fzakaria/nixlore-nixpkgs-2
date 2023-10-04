@@ -1,26 +1,22 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] php.buildComposerProject: warn about outdated vendorHash
-Date: Wed, 04 Oct 2023 12:27:33 +0000
-Message-ID: <258985.c1746775452@nixpkgs.nixlore.dev>
-In-Reply-To: <258985@nixpkgs.nixlore.dev>
-References: <258985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clarity-city: init at 1.0.0
+Date: Wed, 04 Oct 2023 12:30:12 +0000
+Message-ID: <258967.rc1345718399@nixpkgs.nixlore.dev>
+In-Reply-To: <258967.r1657398910@nixpkgs.nixlore.dev>
+References: <258967@nixpkgs.nixlore.dev> <258967.r1657398910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258985#issuecomment-1746775452
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258967#discussion_r1345718399
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-review says:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -29309,6 +29309,8 @@ with pkgs;
+>  
+>    chunk = callPackage ../data/fonts/chunk { };
+>  
+> +  clarity-city = callPackage ../data/fonts/clarity-city { };
 
-6 packages failed to build:
-pdepend php81Packages.psysh php82Packages.php-parallel-lint php82Packages.psysh php83Packages.php-parallel-lint php83Packages.psysh
-
-19 packages built:
-adminer bookstack php81Packages.box php81Packages.castor php81Packages.composer php81Packages.php-parallel-lint php82Packages.box php82Packages.castor php82Packages.composer php83Packages.box php83Packages.castor php83Packages.composer phpactor phpdocumentor pixelfed platformsh robo snipe-it vimPlugins.phpactor
-
-
-psysh, pdepend seem to be because of missing lockfiles.
-
-Can you take care of that or ping the appropriate maintainers?
+Use the new [`pkgs/by-name`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name) format so you don't have to edit this file
