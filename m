@@ -1,49 +1,40 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crudini: 0.9.4 -> 0.9.5
-Date: Wed, 04 Oct 2023 21:14:29 +0000
-Message-ID: <259063.patch.44eea67683ec@nixpkgs.nixlore.dev>
-In-Reply-To: <259063@nixpkgs.nixlore.dev>
-References: <259063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rio: set meta.mainProgram
+Date: Wed, 04 Oct 2023 21:15:42 +0000
+Message-ID: <259064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259063/commits/44eea67683ec477d2c6cecdbf9e6f9585e95d0f9
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259064
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/crudini/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/crudini/default.nix b/pkgs/tools/misc/crudini/default.nix
-index 1e25413b151f..fa4e7cc34a48 100644
---- a/pkgs/tools/misc/crudini/default.nix
-+++ b/pkgs/tools/misc/crudini/default.nix
-@@ -8,24 +8,16 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "crudini";
--  version = "0.9.4";
-+  version = "0.9.5";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "pixelb";
-     repo = "crudini";
-     rev = version;
--    hash = "sha256-jbTOaCF/ZqRpM0scDBBAcV5bSYg/QhBPbM9R5cONZ2o=";
-+    hash = "sha256-BU4u7uBsNyDOwWUjOIlBWcf1AeUXXZ+johAe+bjws1U=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "add-missing-install-file.patch";
--      url = "https://github.com/pixelb/crudini/commit/d433e4d9c4106ae26985e3f4b2efa593bdd5c274.patch";
--      hash = "sha256-aDGzoG4i2tvYeL8m1WoqwNFNHe4xR1dGk+XDt3f3i5E=";
--    })
--  ];
--
-   postPatch = ''
-     patchShebangs crudini.py crudini-help tests/test.sh
-   '';
+Set `meta.mainProgram` for `rio`
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259064
+base-commit: bc16dfe4b34c9bbc95cee03c656c8871acc4e347
