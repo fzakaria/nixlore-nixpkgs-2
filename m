@@ -1,43 +1,66 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ast-grep: 0.12.2 -> 0.12.4
-Date: Wed, 04 Oct 2023 10:33:28 +0000
-Message-ID: <258971.patch.4c3dbd50cfa0@nixpkgs.nixlore.dev>
-In-Reply-To: <258971@nixpkgs.nixlore.dev>
-References: <258971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix inkscape extensions
+Date: Wed, 04 Oct 2023 10:35:35 +0000
+Message-ID: <258885.c1746603039@nixpkgs.nixlore.dev>
+In-Reply-To: <258885@nixpkgs.nixlore.dev>
+References: <258885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258971/commits/4c3dbd50cfa0fe5cb3f2a3786f4a15e409602dc0
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258885#issuecomment-1746603039
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christina Sørensen <christina@cafkafk.com>
----
- pkgs/by-name/as/ast-grep/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 258885` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/as/ast-grep/package.nix b/pkgs/by-name/as/ast-grep/package.nix
-index d275939e87cc..3ac77c214afc 100644
---- a/pkgs/by-name/as/ast-grep/package.nix
-+++ b/pkgs/by-name/as/ast-grep/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ast-grep";
--  version = "0.12.2";
-+  version = "0.12.4";
- 
-   src = fetchFromGitHub {
-     owner = "ast-grep";
-     repo = "ast-grep";
-     rev = version;
--    hash = "sha256-N9hfHgzqwV/G3/xNY2Vx1i2dW6BcABJ/4lkhnLuvIns=";
-+    hash = "sha256-rWfuPk8PWxOmy/WDXGnqBCuGPEI7tBwuOc0IP2FhAq8=";
-   };
- 
--  cargoHash = "sha256-3ntsPC6OWtSN3MH+3wN2BgOqH69jiW93/xfLY+niARI=";
-+  cargoHash = "sha256-M3eNvY8UwsnV9mvkGD//u1zTiJzV1ce7ODyQjnDSZTo=";
- 
-   # error: linker `aarch64-linux-gnu-gcc` not found
-   postPatch = ''
+  3 packages marked as broken and skipped:
+
+- hackneyed
+- spring
+- springLobby
+
+  42 packages built:
+
+- adapta-gtk-theme
+- arc-theme
+- arx-libertatis
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- ayu-theme-gtk
+- capitaine-cursors
+- cinnamon.cinnamon-screensaver
+- cinnamon.iso-flags-png-320x420
+- cinnamon.iso-flags-svg
+- clevis
+- clevis.man
+- coreboot-configurator
+- dblatexFull
+- disorderfs
+- emojione
+- fim
+- hikounomizu
+- inkscape
+- inkscape-extensions.hexmap
+- inkscape-with-extensions
+- iso-flags
+- k40-whisperer
+- kabeljau
+- rep (kakounePlugins.rep)
+- luksmeta
+- mate.mate-utils
+- mojave-gtk-theme
+- numix-cursor-theme
+- numix-solarized-gtk-theme
+- plata-theme
+- pop-gtk-theme
+- python310Packages.diagrams
+- python310Packages.diagrams.dist
+- python311Packages.diagrams
+- python311Packages.diagrams.dist
+- tang
+- tang.man
+- volantes-cursors
+- wpa_supplicant_gui
