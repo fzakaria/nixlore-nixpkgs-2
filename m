@@ -1,17 +1,29 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] blender: implement multiple versions, move to fetchFromGitea
-Date: Wed, 04 Oct 2023 13:39:57 +0000
-Message-ID: <257780.c1746902027@nixpkgs.nixlore.dev>
+Date: Wed, 04 Oct 2023 13:46:56 +0000
+Message-ID: <257780.rc1345827740@nixpkgs.nixlore.dev>
 In-Reply-To: <257780@nixpkgs.nixlore.dev>
 References: <257780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#issuecomment-1746902027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#discussion_r1345827740
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-blender-with-packages basically do what python.with-packages does. Blender 2.x still uses python 3.9 and 3.x python 3.10 and we had a problem with linking which python packages are supported for each blender version. 
+> diff --git a/pkgs/applications/misc/blender/derivation.nix b/pkgs/applications/misc/blender/derivation.nix
+> @@ -0,0 +1,268 @@
+> [...]
+> +, openpgl
+> +, mesa
+> +, runCommand
+> +, version, hashes, isLTS
+> +}:
+> +
+> +let
+> +  python = python310Packages.python;
 
-As far as I remember it takes blender as the first parameter and from a passthru attribute gets which python package set it supports (like python.pkgs).
+I think its better to parametrize this pythonPackages thing and then expose it in passthrough.
+
+All blender 3.x so far are based on python 3.10 but it may be not true in the near future then it would be a tech debt for the next touching this and a wrapper generator might get things wrong.
