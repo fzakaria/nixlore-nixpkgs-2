@@ -1,20 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.ocamlformat:_0.26.0_=E2=86=92_0.2?= =?utf-8?q?6.1?=
-Date: Wed, 04 Oct 2023 07:01:25 +0000
-Message-ID: <257454.c1746256734@nixpkgs.nixlore.dev>
-In-Reply-To: <257454@nixpkgs.nixlore.dev>
-References: <257454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix: WakeOnLan policy
+Date: Wed, 04 Oct 2023 08:36:16 +0000
+Message-ID: <257510.merged.1696408576@nixpkgs.nixlore.dev>
+In-Reply-To: <257510@nixpkgs.nixlore.dev>
+References: <257510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257454#issuecomment-1746256734
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257510
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 257454` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- ligo
-- ocamlformat (ocamlformat_0_26_1)
+Merged into master as 42f2e2daddab11a555b94cc97287017851f98a91.
