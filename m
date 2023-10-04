@@ -1,149 +1,103 @@
-From: "edef" <edef@edef.eu>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/security/wrappers: use musl rather than glibc and explicitly unset insecure env vars
-Date: Wed, 04 Oct 2023 17:54:24 +0000
-Message-ID: <259039.patch.09325d24b685@nixpkgs.nixlore.dev>
-In-Reply-To: <259039@nixpkgs.nixlore.dev>
-References: <259039@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?NixOS_23.11_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
+Date: Wed, 04 Oct 2023 18:01:50 +0000
+Message-ID: <259040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259039/commits/09325d24b685a3ab5507dc906ab4019696d33d59
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259040
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This mitigates CVE-2023-4911, crucially without a mass-rebuild.
+Hi, we are [figsoda](https://github.com/figsoda) & [Ryan Lahfa](https://github.com/RaitoBezarius), the [release managers](https://nixos.github.io/release-wiki/Release-Managers.html) for NixOS 23.11 ("_Tapir_").
 
-We drop insecure environment variables explicitly, including
-glibc-specific ones, since musl doesn't do this by default.
+As we approach the next release of NixOS, it's time to discuss the upcoming feature freeze period. We want to ensure that this release is as stable and reliable as possible, and your contributions are crucial to achieving that goal, here are the two upcoming dates in that context:
 
-Change-Id: I591a817e6d4575243937d9ccab51c23a96bed6f9
+- **2023-10-16**: Restrict breaking changes to [Release Critical Packages](https://nixos.github.io/release-wiki/Release-Critical-Packages.html)
+- **2023-10-30**: Restrict all breaking changes except for desktop environments.
+
+The complete timeline is available here:
+
+- https://github.com/NixOS/nixpkgs/issues/258640
+
+The first restriction will be in place in 12 days, therefore, we encourage all teams to check in now and mention possible roadblocks, so we get a good overview of what's ahead.
+
+# Blockers
+
+Whether you were pinged or not, we encourage everyone to create issues for release blockers and add them to the [23.11 Blockers project](https://github.com/orgs/NixOS/projects/24) (It is not public yet, so you might not be able to see this if you are not in the organization).
+
+# Check-in
+
+Please comment your status quo and possible issues as soon as possible. We'll check teams once they have checked in.
+
+If you think some subsystem, person or team should be added or removed from this list, update `maintainers/team-list.nix` in time before the next feature freeze announcement.
+
+# Desktop environments
+
+- [x] Cinnamon: @bobby285271 @mkg20001
+- [x] Deepin: @wineee
+- [ ] Enlightenment: @NixOS/enlightenment
+- [x] GNOME: @NixOS/gnome @bobby285271 @dasj19 @amaxine
+- [ ] LXQt: @NixOS/lxqt
+- [x] Lomiri: @OPNA2608
+- [ ] Lumina: @NixOS/lumina
+- [x] MATE: @bobby285271 @johannesloetzsch @romildo
+- [x] Pantheon: @NixOS/pantheon
+- [x] Qt / KDE: @NixOS/qt-kde
+- [x] Xfce: @bobby285271 @romildo @muscaln
+
+# Platforms
+
+- [x] Darwin: @NixOS/darwin-maintainers
+
+# Languages ecosystem
+
+- [x] BEAM: @NixOS/beam @minijackson
+- [ ] C: @matthewbauer @Mic92
+- [x] Coq: @CohenCyril @Zimmi48 @siraben @vbgl @Alizter
+- [x] Dhall: @Gabriella439 @ehmry
+- [ ] Go: @NixOS/golang
+- [ ] Haskell: Haskell: @NixOS/haskell
+- [x] Lisp: @NixOS/lisp @hraban
+- [x] Lua: @NixOS/lua
+- [x] Node.js: @lilyinstarlight @marsam @winterqt
+- [x] Ocaml: @NixOS/ocaml
+- [x] PHP: @NixOS/php
+- [x] Perl: @stigtsp
+- [x] Python: @FRidh @mweinelt @jonringer @tjni
+- [x] R: @bcdarwin @jbedo
+- [ ] Ruby: @marsam
+- [x] Rust: @NixOS/rust
+- [x] Zig: @AndersonTorres @figsoda
+
+# Compilers, build systems
+
+- [ ] Bazel: @mboes @marsam @uri-canva @avdv @olebedev @groodt @aherrmann @ylecornec
+- [x] LLVM: @dtzWill @Ericson2314 @lovek323 @primeos @alyssais @RaitoBezarius @rrbutani @sternenseemann
+
+# Modules
+
+- [ ] ACME: @aanderse @andrew-d @arianvp @emilazy @flokli @m1cr0man
+- [x] systemd: @NixOS/systemd
+
+# Internals
+
+- [ ] Docs: @asymmetric @ryantm
+- [ ] Marketing: @garbas @tomberek
+- [x] Module system: @infinisil @roberth
+- [ ] Nix/nix-cli ecosystem: @edolstra @grahamc @nbp
+- [x] NixOS tests: @tfc
+
+# Everyone Else
+
+@NixOS/nixpkgs-committers @NixOS/release-engineers
+
+# Finally
+
+No issue is too big or too small, but let's remember that we are all working on the project voluntarily in our free time here, so let's focus on issues that can be realistically addressed in the remaining time before the release.
+
+We thank everyone for their contribution!
+
 ---
- nixos/modules/security/wrappers/default.nix | 23 +++++++++-
- nixos/modules/security/wrappers/wrapper.c   | 49 +++++++++++++++++++++
- nixos/modules/security/wrappers/wrapper.nix |  4 +-
- 3 files changed, 73 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
-index ad65f80bb2ca..a8bb0650b11a 100644
---- a/nixos/modules/security/wrappers/default.nix
-+++ b/nixos/modules/security/wrappers/default.nix
-@@ -5,8 +5,29 @@ let
- 
-   parentWrapperDir = dirOf wrapperDir;
- 
--  securityWrapper = sourceProg : pkgs.callPackage ./wrapper.nix {
-+  # This is security-sensitive code, and glibc vulns happen from time to time.
-+  # musl is security-focused and generally more minimal, so it's a better choice here.
-+  # The dynamic linker is still a fairly complex piece of code, and the wrappers are
-+  # quite small, so linking it statically is more appropriate.
-+  securityWrapper = sourceProg : pkgs.pkgsStatic.callPackage ./wrapper.nix {
-     inherit sourceProg;
-+
-+    # glibc definitions of insecure environment variables
-+    #
-+    # We extract the single header file we need into its own derivation,
-+    # so that we don't have to pull full glibc sources to build wrappers.
-+    #
-+    # They're taken from pkgs.glibc so that we don't have to keep as close
-+    # an eye on glibc changes. Not every relevant variable is in this header,
-+    # so we maintain a slightly stricter list in wrapper.c itself as well.
-+    unsecvars = lib.overrideDerivation (pkgs.srcOnly pkgs.glibc)
-+      ({ name, ... }: {
-+        name = "${name}-unsecvars";
-+        installPhase = ''
-+          mkdir $out
-+          cp sysdeps/generic/unsecvars.h $out
-+        '';
-+      });
-   };
- 
-   fileModeType =
-diff --git a/nixos/modules/security/wrappers/wrapper.c b/nixos/modules/security/wrappers/wrapper.c
-index 2cf1727a31c8..cf19c7a4aa45 100644
---- a/nixos/modules/security/wrappers/wrapper.c
-+++ b/nixos/modules/security/wrappers/wrapper.c
-@@ -17,6 +17,9 @@
- #include <syscall.h>
- #include <byteswap.h>
- 
-+// imported from glibc
-+#include "unsecvars.h"
-+
- #ifndef SOURCE_PROG
- #error SOURCE_PROG should be defined via preprocessor commandline
- #endif
-@@ -151,9 +154,55 @@ static int make_caps_ambient(const char *self_path) {
-     return 0;
- }
- 
-+// These are environment variable aliases for glibc tunables.
-+// This list shouldn't grow further, since this is a legacy mechanism.
-+// Any future tunables are expected to only be accessible through GLIBC_TUNABLES.
-+//
-+// They are not included in the glibc-provided UNSECURE_ENVVARS list,
-+// since any SUID executable ignores them. This wrapper also serves
-+// executables that are merely granted ambient capabilities, rather than
-+// being SUID, and hence don't run in secure mode. We'd like them to
-+// defend those in depth as well, so we clear these explicitly.
-+//
-+// Except for MALLOC_CHECK_ (which is marked SXID_ERASE), these are all
-+// marked SXID_IGNORE (ignored in secure mode), so even the glibc version
-+// of this wrapper would leave them intact.
-+#define UNSECURE_ENVVARS_TUNABLES \
-+    "MALLOC_CHECK_\0" \
-+    "MALLOC_TOP_PAD_\0" \
-+    "MALLOC_PERTURB_\0" \
-+    "MALLOC_MMAP_THRESHOLD_\0" \
-+    "MALLOC_TRIM_THRESHOLD_\0" \
-+    "MALLOC_MMAP_MAX_\0" \
-+    "MALLOC_ARENA_MAX\0" \
-+    "MALLOC_ARENA_TEST\0"
-+
- int main(int argc, char **argv) {
-     ASSERT(argc >= 1);
- 
-+    int debug = getenv(wrapper_debug) != NULL;
-+
-+    // Drop insecure environment variables explicitly
-+    //
-+    // glibc does this automatically in SUID binaries, but we'd like to cover this:
-+    //
-+    //  a) before it gets to glibc
-+    //  b) in binaries that are only granted ambient capabilities by the wrapper,
-+    //     but don't run with an altered effective UID/GID, nor directly gain
-+    //     capabilities themselves, and thus don't run in secure mode.
-+    //
-+    // We're using musl, which doesn't drop environment variables in secure mode,
-+    // and we'd also like glibc-specific variables to be covered.
-+    //
-+    // If we don't explicitly unset them, it's quite easy to just set LD_PRELOAD,
-+    // have it passed through to the wrapped program, and gain privileges.
-+    for (char *unsec = UNSECURE_ENVVARS_TUNABLES UNSECURE_ENVVARS; *unsec; unsec = strchr(unsec, 0) + 1) {
-+        if (debug) {
-+            fprintf(stderr, "unsetting %s\n", unsec);
-+        }
-+        unsetenv(unsec);
-+    }
-+
-     // Read the capabilities set on the wrapper and raise them in to
-     // the ambient set so the program we're wrapping receives the
-     // capabilities too!
-diff --git a/nixos/modules/security/wrappers/wrapper.nix b/nixos/modules/security/wrappers/wrapper.nix
-index aec43412404e..da2fca98d5c5 100644
---- a/nixos/modules/security/wrappers/wrapper.nix
-+++ b/nixos/modules/security/wrappers/wrapper.nix
-@@ -1,4 +1,4 @@
--{ stdenv, linuxHeaders, sourceProg, debug ? false }:
-+{ stdenv, unsecvars, linuxHeaders, sourceProg, debug ? false }:
- # For testing:
- # $ nix-build -E 'with import <nixpkgs> {}; pkgs.callPackage ./wrapper.nix { parentWrapperDir = "/run/wrappers"; debug = true; }'
- stdenv.mkDerivation {
-@@ -16,6 +16,6 @@ stdenv.mkDerivation {
-   dontStrip = debug;
-   installPhase = ''
-     mkdir -p $out/bin
--    $CC $CFLAGS ${./wrapper.c} -o $out/bin/security-wrapper
-+    $CC $CFLAGS ${./wrapper.c} -I${unsecvars} -o $out/bin/security-wrapper
-   '';
- }
+GitHub: https://github.com/NixOS/nixpkgs/issues/259040
