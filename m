@@ -1,29 +1,21 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Remove `NIXOS_SWITCH_USE_DIRTY_ENV` escape hatch
-Date: Wed, 04 Oct 2023 11:02:04 +0000
-Message-ID: <258977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nushellPlugins: fixes
+Date: Wed, 04 Oct 2023 11:02:05 +0000
+Message-ID: <258961.c1746642545@nixpkgs.nixlore.dev>
+In-Reply-To: <258961@nixpkgs.nixlore.dev>
+References: <258961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258977
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258961#issuecomment-1746642545
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Problem
+Hey, thanks a lot for coming around !
 
-`NIXOS_SWITCH_USE_DIRTY_ENV` should not be relied on and only exists as an escape hatch because
- - it increases the scope of what the community may have to support
- - users can not decide a priori whether they should use this or not
- - its use can not be configured statically as part of the NixOS config (and should not, for the above reasons)
+The problem with inheriting source and version is that when nushell gets updated, then the update script thinks the plugins are up to date and doesnt run.
 
-### Additional context
+I had it like that originally but ended up leaving the version hard coded.
 
-- Introduced in  https://github.com/NixOS/nixpkgs/pull/258571
-
-### Notify maintainers
-
-@thiagokokada
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/258977
+Did you find a way around that ?
