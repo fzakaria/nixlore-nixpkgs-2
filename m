@@ -1,15 +1,19 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
-Date: Wed, 04 Oct 2023 21:15:05 +0000
-Message-ID: <259040.c1747652754@nixpkgs.nixlore.dev>
-In-Reply-To: <259040@nixpkgs.nixlore.dev>
-References: <259040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openssh*: 9.4p1 -> 9.5p1
+Date: Wed, 04 Oct 2023 21:15:18 +0000
+Message-ID: <259051.c1747653031@nixpkgs.nixlore.dev>
+In-Reply-To: <259051@nixpkgs.nixlore.dev>
+References: <259051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259040#issuecomment-1747652754
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259051#issuecomment-1747653031
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No blockers for Dhall
+Result of `nixpkgs-review pr 259051` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- openssh_hpn
