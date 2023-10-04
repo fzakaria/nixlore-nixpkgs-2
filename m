@@ -1,12 +1,12 @@
 From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] {,nixos/}rkvm: init
-Date: Wed, 04 Oct 2023 13:59:59 +0000
-Message-ID: <250792.rc1345848933@nixpkgs.nixlore.dev>
-In-Reply-To: <250792.rc1343653052@nixpkgs.nixlore.dev>
-References: <250792@nixpkgs.nixlore.dev> <250792.rc1343653052@nixpkgs.nixlore.dev>
+Date: Wed, 04 Oct 2023 14:01:21 +0000
+Message-ID: <250792.rc1345851098@nixpkgs.nixlore.dev>
+In-Reply-To: <250792.rc1342639955@nixpkgs.nixlore.dev>
+References: <250792@nixpkgs.nixlore.dev> <250792.rc1342639955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250792#discussion_r1345848933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250792#discussion_r1345851098
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/misc/rkvm.nix b/nixos/modules/services/misc/rkvm.nix
 > @@ -0,0 +1,168 @@
 > [...]
-> +            freeformType = toml.type;
-> +            options = {
-> +              listen = mkOption {
-> +                type = types.str;
-> +                default = "0.0.0.0:5258";
-> +                description = mdDoc ''
-> +                  Network listen address including a port. Leave blank to listen on all available network interfaces.
-> +                  On *NIX you can specify an absolute path to listen on a UNIX domain socket.
+> +
+> +                  _A list of key names is available in <https://github.com/htrefil/rkvm/blob/master/switch-keys.md>._
+> +                '';
+> +              };
+> +
+> +              certificate = mkOption {
+> +                type = types.path;
+> +                default = "/etc/rkvm/certificate.pem";
 
-This was plain wrong, now corrected to what rkvm *actually* supports.
+But it's not service state that's managed autonomously? Like we aren't running `rkvm-certificate-gen` for the user, it's something that's up to them to manage. 
+
+Maybe we _should_ autogenerate a pair if it's missing.
