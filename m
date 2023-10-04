@@ -1,15 +1,15 @@
-From: "plarpoon" <plarpoon@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Onedriver
-Date: Tue, 03 Oct 2023 22:21:42 +0000
-Message-ID: <252398.c1745817016@nixpkgs.nixlore.dev>
-In-Reply-To: <252398@nixpkgs.nixlore.dev>
-References: <252398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ghc: 9.4.6 -> 9.4.7
+Date: Wed, 04 Oct 2023 20:24:02 +0000
+Message-ID: <252362.merged.1696451042@nixpkgs.nixlore.dev>
+In-Reply-To: <252362@nixpkgs.nixlore.dev>
+References: <252362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252398#issuecomment-1745817016
-X-GitHub-Login: plarpoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252362
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am very excited about this one, I am actually a DM in a D&D campaign and onedriver has always been my best tool for rapid storage and edit of the stuff. Thanks everyone!
+Merged into haskell-updates as aa816d495869ed84a681905c45c1a2e006be2821.
