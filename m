@@ -1,46 +1,44 @@
-From: "ktaf" <ktaf@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.locate.enable = true; throws error in rebuild!
-Date: Wed, 04 Oct 2023 11:45:26 +0000
-Message-ID: <258984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] php.buildComposerProject: warn about outdated vendorHash
+Date: Wed, 04 Oct 2023 11:47:41 +0000
+Message-ID: <258985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258984
-X-GitHub-Login: ktaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258985
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-After this commit 524181b, while I have services.locate.enable = true; in my configuration.nix, rebuilding NixOS throws errors!
+## Description of changes
 
-Most searchable one:
+Adding similar restrictions and warnings as we have in buildRustPackage etc. to prevent the most common pitfalls of fixed-output derivations (forgetting to update the hash).
 
-error: attribute 'override' missing
-environment.systemPackages = [ (cfg.locate.override { dbfile = cfg.output; }) ];
+The good thing is that the composer.lock was already unconditionally copied to the fixed-output-derivation, so this does not require updating any hashes for existing packages.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add services.locate.enable = true; in configuration.nix
-2. sudo nixos-rebuild switch --flake .#USER
+This also disallows the use without a lockfile, which I would argue is necessary as otherwise it's going to break sooner than later. Maybe more improvement is necessary to make it easier to package things that don't have a lockfile, similar to cargoPatches which allows patching the source to add/modify a Cargo.lock.
 
-### Expected behavior
-Rebuild pkgs...
-### Screenshots
-![Screenshot-2023-10-04T14:40:35](https://github.com/NixOS/nixpkgs/assets/16401735/3fd1d70d-434c-459a-b52b-56527338a75f)
+## Things done
 
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.5, NixOS, 23.11 (Tapir), 23.11.20231001.fdd898f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(kourosh): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos````
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/258984
+GitHub: https://github.com/NixOS/nixpkgs/pull/258985
+base-commit: 9c5014c5d11c92d73bb3597e1baffab3fd3f3b57
