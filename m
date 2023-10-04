@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ciferkey" <ciferkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
-Date: Wed, 04 Oct 2023 18:49:10 +0000
-Message-ID: <259040.c1747453994@nixpkgs.nixlore.dev>
-In-Reply-To: <259040@nixpkgs.nixlore.dev>
-References: <259040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xivlauncher: 1.0.4 -> 1.0.6
+Date: Wed, 04 Oct 2023 18:50:12 +0000
+Message-ID: <258794.rc1346318426@nixpkgs.nixlore.dev>
+In-Reply-To: <258794.rc1346305981@nixpkgs.nixlore.dev>
+References: <258794@nixpkgs.nixlore.dev> <258794.rc1346305981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259040#issuecomment-1747453994
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258794#discussion_r1346318426
+X-GitHub-Login: ciferkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Qt 6.6 is scheduled to release on 2023/10/10, but since Qt 6.5 is the LTS release, we may keep that for 23.11 as well.
+> diff --git a/pkgs/games/xivlauncher/default.nix b/pkgs/games/xivlauncher/default.nix
+> @@ -3,7 +3,7 @@
+>  , useSteamRun ? true }:
+>  
+>  let
+> -  rev = "1.0.4";
+> +  rev = "1.0.5";
+
+I'm not at my desktop right now but does deps.nix also need an update to build or is it using the same versions?
