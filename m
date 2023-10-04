@@ -1,19 +1,17 @@
-From: "NukaDuka" <NukaDuka@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] hadoop: 3.3.5 -> 3.3.6, build container executor from source
-Date: Wed, 04 Oct 2023 09:33:12 +0000
-Message-ID: <256449.r1657093479@nixpkgs.nixlore.dev>
-In-Reply-To: <256449@nixpkgs.nixlore.dev>
-References: <256449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] `lib.fileset.trace`, `lib.fileset.traceVal`: init
+Date: Wed, 04 Oct 2023 09:35:15 +0000
+Message-ID: <256417.c1746501535@nixpkgs.nixlore.dev>
+In-Reply-To: <256417@nixpkgs.nixlore.dev>
+References: <256417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256449#pullrequestreview-1657093479
-X-GitHub-Login: NukaDuka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256417#issuecomment-1746501535
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the diff link! That helps a lot.
 
-Looks good to me.
-
-Reviewed-by: NukaDuka <NukaDuka@users.noreply.github.com>
+I don't see a test case for `trace (unions [ ])`. Could you add it?
