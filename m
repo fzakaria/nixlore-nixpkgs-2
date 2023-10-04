@@ -1,17 +1,29 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using `gnu = true;` fails due to `services.xserver.startGnuPGAgent` no longer being an option.
-Date: Wed, 04 Oct 2023 11:01:24 +0000
-Message-ID: <258877.c1746641525@nixpkgs.nixlore.dev>
-In-Reply-To: <258877@nixpkgs.nixlore.dev>
-References: <258877@nixpkgs.nixlore.dev>
+Subject: Remove `NIXOS_SWITCH_USE_DIRTY_ENV` escape hatch
+Date: Wed, 04 Oct 2023 11:02:04 +0000
+Message-ID: <258977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258877#issuecomment-1746641525
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258977
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having had a look at that module (https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/config/gnu.nix), IMO it should just be removed.
+### Problem
 
-`lsh`? really?
+`NIXOS_SWITCH_USE_DIRTY_ENV` should not be relied on and only exists as an escape hatch because
+ - it increases the scope of what the community may have to support
+ - users can not decide a priori whether they should use this or not
+ - its use can not be configured statically as part of the NixOS config (and should not, for the above reasons)
+
+### Additional context
+
+- Introduced in  https://github.com/NixOS/nixpkgs/pull/258571
+
+### Notify maintainers
+
+@thiagokokada
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/258977
