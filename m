@@ -1,49 +1,31 @@
 From: "Matthias Thym" <git@thym.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mdl: 0.12.0 -> 0.13.0
-Date: Wed, 04 Oct 2023 23:10:32 +0000
-Message-ID: <259079.patch.df8069d91c17@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mdl: add totoroot as maintainer
+Date: Wed, 04 Oct 2023 23:10:33 +0000
+Message-ID: <259079.patch.288c1bbe42bb@nixpkgs.nixlore.dev>
 In-Reply-To: <259079@nixpkgs.nixlore.dev>
 References: <259079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259079/commits/df8069d91c1768ffba7290a36f871660bf78b924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259079/commits/288c1bbe42bbf2a260bb6afaed01b3afeb0eb4f9
 X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/mdl/Gemfile.lock | 2 +-
- pkgs/development/tools/misc/mdl/gemset.nix   | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/misc/mdl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/mdl/Gemfile.lock b/pkgs/development/tools/misc/mdl/Gemfile.lock
-index 40fb2f51a60d..0e01c85002b4 100644
---- a/pkgs/development/tools/misc/mdl/Gemfile.lock
-+++ b/pkgs/development/tools/misc/mdl/Gemfile.lock
-@@ -8,7 +8,7 @@ GEM
-       rexml
-     kramdown-parser-gfm (1.1.0)
-       kramdown (~> 2.0)
--    mdl (0.12.0)
-+    mdl (0.13.0)
-       kramdown (~> 2.3)
-       kramdown-parser-gfm (~> 1.1)
-       mixlib-cli (~> 2.1, >= 2.1.1)
-diff --git a/pkgs/development/tools/misc/mdl/gemset.nix b/pkgs/development/tools/misc/mdl/gemset.nix
-index 1fd09e878088..7c9f7b003789 100644
---- a/pkgs/development/tools/misc/mdl/gemset.nix
-+++ b/pkgs/development/tools/misc/mdl/gemset.nix
-@@ -48,10 +48,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1gk42gayn8d2084ak6wvdwch00wb0acvncglfdhi5n0ap93q6wb6";
-+      sha256 = "1a463jx8v4a3lgmmfalq73c337d66hc21q4vnfar1qf4lhk5wyi0";
-       type = "gem";
-     };
--    version = "0.12.0";
-+    version = "0.13.0";
+diff --git a/pkgs/development/tools/misc/mdl/default.nix b/pkgs/development/tools/misc/mdl/default.nix
+index ada686f2498a..e7f280cf4cf5 100644
+--- a/pkgs/development/tools/misc/mdl/default.nix
++++ b/pkgs/development/tools/misc/mdl/default.nix
+@@ -11,7 +11,7 @@ bundlerApp {
+     description = "A tool to check markdown files and flag style issues";
+     homepage = "https://github.com/markdownlint/markdownlint";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ gerschtli manveru nicknovitski ];
++    maintainers = with maintainers; [ gerschtli manveru nicknovitski totoroot ];
+     platforms = platforms.all;
    };
-   mixlib-cli = {
-     groups = ["default"];
+ }
