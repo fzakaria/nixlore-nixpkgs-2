@@ -1,25 +1,45 @@
-From: "dbaynard" <dbaynard@users.noreply.github.com>
+From: "xyzeva" <xyzeva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pg_selfupdate doesn't build with postgresql-16 on macos
-Date: Wed, 04 Oct 2023 20:29:53 +0000
-Message-ID: <257827.c1747593946@nixpkgs.nixlore.dev>
-In-Reply-To: <257827@nixpkgs.nixlore.dev>
-References: <257827@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2023-5217 (libvpx heap buffer overflow) tracking
+Date: Wed, 04 Oct 2023 20:53:00 +0000
+Message-ID: <258048.c1747624373@nixpkgs.nixlore.dev>
+In-Reply-To: <258048@nixpkgs.nixlore.dev>
+References: <258048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257827#issuecomment-1747593946
-X-GitHub-Login: dbaynard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258048#issuecomment-1747624373
+X-GitHub-Login: xyzeva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following some digging through the postgres history, I was able to get the original to build using this.
+One mass-ping for everyone:
 
-```nix
-pg_safeupdate.overrideAttrs (old: {
-  buildFlags = [ ''DLSUFFIX=".so"'' ];
-});
-```
-
-This fixes it the _other_ way, ensuring that the build script creates the `.so` file.
-
-So there are two options; I'm not sure which is preferable, but the same one should be rolled out across all the plugin definitions. I think the right option is to follow the change from postgres, and use the `hostPlatform` shared library extension.
+mattermost-desktop: @jokogr 
+caprine-bin: @ShamrockLee 
+wire-desktop: @arianvp, @Kiwi, @toonn 
+keybase-gui: @Avaq, @rvolosatovs, @puffnfresh, @np, @Br1ght0ne, @kf5grd
+figma-linux: @ercao, @kashw2 
+insomnia: @markus1189, @babariviere, @kashw2 
+freeswitch: drop, no maintainers (cc @mweinelt)
+popcorntime: @onny 
+snapmaker-luban: @simonkampe 
+keeweb: @sikmir 
+zotero: @i077 
+polar-bookshelf: @noneucat 
+join-desktop: @SuperSandro2000 
+passky-desktop: @akkesm 
+isabelle: @jwiegley, @jvanbruegge 
+onlyoffice: @nh2, @GTrunSec 
+jellyseer: @camillemndn
+yesplaymusic: @LostAttractor
+obs-studio: @jb55, @MP2E, @deviant, @materusPL
+pulsar: @COLAMAroro 
+simplenote: @Kiwi
+cypress: @thorstenweber83, @mmahut, @Craftzman7 
+premid: @natto1784
+tidal-hifi: @qbit, @spikespaz 
+radicle-upstream: @d-xo 
+jetbrains.mps: @rasendubi
+jetbrains.pycharm-community: @GenericNerdyUsername, @tymscar
+jetbrains.idea-community: @edwtjo, @gytis-ivaskevicius, @steinybot, @AnatolyPopov, @tymscar
+qtwebengine: @milahu, @NickCao
