@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.kaggle: 1.5.13 -> 1.5.16
-Date: Wed, 04 Oct 2023 17:25:47 +0000
-Message-ID: <259015.merged.1696440347@nixpkgs.nixlore.dev>
-In-Reply-To: <259015@nixpkgs.nixlore.dev>
-References: <259015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] appimageTools: add libmpg123 to the environment
+Date: Wed, 04 Oct 2023 17:29:16 +0000
+Message-ID: <258852.c1747343939@nixpkgs.nixlore.dev>
+In-Reply-To: <258852@nixpkgs.nixlore.dev>
+References: <258852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259015
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258852#issuecomment-1747343939
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21eae3c0fe39b8ea31b865a21fcd576c821a7b7a.
+I must have misread it yesterday, I believed mpg123 was part of the list, but it is not. Since this file contains a section for packages that are not explicitly mentioned, but are required by one or more appimages, I think it could be included. However, I will first open an issue in the relevant slippi repo to see if it can be added there.
