@@ -1,27 +1,17 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alice-vision: init at 3.0.0, add 3.1.0
-Date: Wed, 04 Oct 2023 12:21:48 +0000
-Message-ID: <256115.rc1345707531@nixpkgs.nixlore.dev>
-In-Reply-To: <256115.rc1332244603@nixpkgs.nixlore.dev>
-References: <256115@nixpkgs.nixlore.dev> <256115.rc1332244603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-tools: 34.0.1 -> 34.0.4
+Date: Wed, 04 Oct 2023 22:13:59 +0000
+Message-ID: <256092.c1747721351@nixpkgs.nixlore.dev>
+In-Reply-To: <256092@nixpkgs.nixlore.dev>
+References: <256092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256115#discussion_r1345707531
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256092#issuecomment-1747721351
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/alice-vision/3.0.0.nix b/pkgs/development/libraries/alice-vision/3.0.0.nix
-> @@ -0,0 +1,225 @@
-> [...]
-> +  '';
-> +
-> +  # Disable warning causing compile error on certain Clang versions
-> +  CXXFLAGS = lib.optionalString stdenv.cc.isClang "-Wno-c++11-narrowing";
-> +
-> +  cmakeFlags =
-> +    let
-> +      cmakeOption = name: enabled: "-D${name}:BOOL=" + (if enabled then "ON" else "OFF");
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Any blockers left?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2719
