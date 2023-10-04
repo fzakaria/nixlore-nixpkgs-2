@@ -1,22 +1,26 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {,nixos/}rkvm: init
-Date: Wed, 04 Oct 2023 13:52:11 +0000
-Message-ID: <250792.rc1345835856@nixpkgs.nixlore.dev>
-In-Reply-To: <250792.rc1343705770@nixpkgs.nixlore.dev>
-References: <250792@nixpkgs.nixlore.dev> <250792.rc1343705770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.horizon-eda: init at 2.5.0
+Date: Wed, 04 Oct 2023 13:53:07 +0000
+Message-ID: <250633.rc1345837282@nixpkgs.nixlore.dev>
+In-Reply-To: <250633.patch.4c6208810136@nixpkgs.nixlore.dev>
+References: <250633@nixpkgs.nixlore.dev> <250633.patch.4c6208810136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250792#discussion_r1345835856
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250633#discussion_r1345837282
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/rkvm.nix b/nixos/modules/services/misc/rkvm.nix
-> @@ -0,0 +1,168 @@
-> +{ config, pkgs, lib, ... }:
-> +
-> +with lib;
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4993,6 +4993,8 @@ self: super: with self; {
+>  
+>    hopcroftkarp = callPackage ../development/python-modules/hopcroftkarp { };
+>  
+> +  horizon-eda = callPackage ../development/python-modules/horizon-eda { };
 
-Why? ripgrep in Doom shows 23139 usages of `with lib;` in nixpkgs:
-![screenshot](https://github.com/NixOS/nixpkgs/assets/25263210/d88bb6e4-765b-44fa-b941-13902ae175c8)
+```suggestion
+  horizon-eda = callPackage ../development/python-modules/horizon-eda { 
+    inherit (pkgs) mesa;
+  };
+```
