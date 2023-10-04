@@ -1,42 +1,32 @@
-From: "felixsanz" <felixsanz@users.noreply.github.com>
+From: =?utf-8?q?F=C3=A9lix_Sanz?= <felixsanz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update podman's containers.nix to include ghcr.io in registries.search
-Date: Wed, 04 Oct 2023 17:47:49 +0000
-Message-ID: <259037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update containers.nix to include ghcr.io in registries.search
+Date: Wed, 04 Oct 2023 17:47:50 +0000
+Message-ID: <259037.patch.cf4ee4236856@nixpkgs.nixlore.dev>
+In-Reply-To: <259037@nixpkgs.nixlore.dev>
+References: <259037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259037/commits/cf4ee4236856eee7ef905635f987479d67e4bca7
 X-GitHub-Login: felixsanz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 GitHub Container Registry is very common, almost on par with docker.io and quay.io. Should it be added as default value? :)
-
-## Description of changes
-
-Added `ghcr.io` to `default = [ "docker.io" "quay.io" ];`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259037
-base-commit: 3b79cc4bcd9c09b5aa68ea1957c25e437dc6bc58
+ nixos/modules/virtualisation/containers.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+index 3e33cabf2660..cabc7df03780 100644
+--- a/nixos/modules/virtualisation/containers.nix
++++ b/nixos/modules/virtualisation/containers.nix
+@@ -66,7 +66,7 @@ in
+     registries = {
+       search = mkOption {
+         type = types.listOf types.str;
+-        default = [ "docker.io" "quay.io" ];
++        default = [ "docker.io" "quay.io" "ghcr.io" ];
+         description = lib.mdDoc ''
+           List of repositories to search.
+         '';
