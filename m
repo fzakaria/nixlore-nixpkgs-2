@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wallust: add `passthru.updateScript`
-Date: Wed, 04 Oct 2023 13:54:48 +0000
-Message-ID: <258976.r1657601441@nixpkgs.nixlore.dev>
+Date: Wed, 04 Oct 2023 13:54:54 +0000
+Message-ID: <258976.merged.1696427694@nixpkgs.nixlore.dev>
 In-Reply-To: <258976@nixpkgs.nixlore.dev>
 References: <258976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258976#pullrequestreview-1657601441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258976
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 0eb2eac0f09e84e9a25191334734ae949218b3fb.
