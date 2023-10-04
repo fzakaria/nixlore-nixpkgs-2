@@ -1,12 +1,12 @@
 From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] imhex: move to `pkgs/by-name`
-Date: Wed, 04 Oct 2023 08:40:13 +0000
-Message-ID: <258964.patch.b2cb9c6fb940@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] imhex: add cafkafk to maintainers
+Date: Wed, 04 Oct 2023 08:40:14 +0000
+Message-ID: <258964.patch.0d917d162111@nixpkgs.nixlore.dev>
 In-Reply-To: <258964@nixpkgs.nixlore.dev>
 References: <258964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258964/commits/b2cb9c6fb9409537143e5813e9187ef45692e089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258964/commits/0d917d162111ac58ba43fe882cc1370a3e1eee65
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,215 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 ---
- pkgs/applications/editors/imhex/default.nix | 90 ---------------------
- pkgs/by-name/im/imhex/package.nix           | 90 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 -
- 3 files changed, 90 insertions(+), 92 deletions(-)
- delete mode 100644 pkgs/applications/editors/imhex/default.nix
- create mode 100644 pkgs/by-name/im/imhex/package.nix
+ pkgs/by-name/im/imhex/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/imhex/default.nix b/pkgs/applications/editors/imhex/default.nix
-deleted file mode 100644
-index f5d3976232a8..000000000000
---- a/pkgs/applications/editors/imhex/default.nix
-+++ /dev/null
-@@ -1,90 +0,0 @@
--{ lib
--, stdenv
--, cmake
--, llvm
--, fetchFromGitHub
--, mbedtls
--, gtk3
--, pkg-config
--, capstone
--, dbus
--, libGLU
--, glfw3
--, file
--, perl
--, python3
--, jansson
--, curl
--, fmt_8
--, nlohmann_json
--, yara
--, rsync
--}:
--
--let
--  # FIXME: unstable, stable needs #252945 (details in #258964)
--  # Next version bump should be stabilized
--  version = "unstable-2023-10-01";
--  patterns_version = "1.31.0";
--
--  patterns_src = fetchFromGitHub {
--    owner = "WerWolv";
--    repo = "ImHex-Patterns";
--    rev = "ImHex-v${patterns_version}";
--    hash = "sha256-lTTXu9RxoD582lXWI789gNcWvJmxmBIlBRIiyY3DseM=";
--  };
--
--in
--stdenv.mkDerivation rec {
--  pname = "imhex";
--  inherit version;
--
--  src = fetchFromGitHub {
--    fetchSubmodules = true;
--    owner = "WerWolv";
--    repo = pname;
--    rev = "a62ede784018f9d5aaf40587f71a1271429ab50b";
--    hash = "sha256-lIk8oPEkkkkkkkkkkkkuh2hIx/Qg1kf9tTFvH3gX8XA=";
--  };
--
--  nativeBuildInputs = [ cmake llvm python3 perl pkg-config rsync ];
--
--  buildInputs = [
--    capstone
--    curl
--    dbus
--    file
--    fmt_8
--    glfw3
--    gtk3
--    jansson
--    libGLU
--    mbedtls
--    nlohmann_json
--    yara
--  ];
--
--  cmakeFlags = [
--    "-DIMHEX_OFFLINE_BUILD=ON"
--    "-DUSE_SYSTEM_CAPSTONE=ON"
--    "-DUSE_SYSTEM_CURL=ON"
--    "-DUSE_SYSTEM_FMT=ON"
--    "-DUSE_SYSTEM_LLVM=ON"
--    "-DUSE_SYSTEM_NLOHMANN_JSON=ON"
--    "-DUSE_SYSTEM_YARA=ON"
--  ];
--
--  # rsync is used here so we can not copy the _schema.json files
--  postInstall = ''
--    mkdir -p $out/share/imhex
--    rsync -av --exclude="*_schema.json" ${patterns_src}/{constants,encodings,includes,magic,patterns} $out/share/imhex
--  '';
--
--  meta = with lib; {
--    description = "Hex Editor for Reverse Engineers, Programmers and people who value their retinas when working at 3 AM";
--    homepage = "https://github.com/WerWolv/ImHex";
--    license = with licenses; [ gpl2Only ];
--    maintainers = with maintainers; [ luis kashw2 ];
--    platforms = platforms.linux;
--  };
--}
 diff --git a/pkgs/by-name/im/imhex/package.nix b/pkgs/by-name/im/imhex/package.nix
-new file mode 100644
-index 000000000000..8156992edd3d
---- /dev/null
+index 8156992edd3d..2f1a6b927df2 100644
+--- a/pkgs/by-name/im/imhex/package.nix
 +++ b/pkgs/by-name/im/imhex/package.nix
-@@ -0,0 +1,90 @@
-+{ lib
-+, stdenv
-+, cmake
-+, llvm
-+, fetchFromGitHub
-+, mbedtls
-+, gtk3
-+, pkg-config
-+, capstone
-+, dbus
-+, libGLU
-+, glfw3
-+, file
-+, perl
-+, python3
-+, jansson
-+, curl
-+, fmt_8
-+, nlohmann_json
-+, yara
-+, rsync
-+}:
-+
-+let
-+  # FIXME: unstable, stable needs #252945 (details in #258964)
-+  # Next version bump should be stabilized
-+  version = "unstable-2023-10-01";
-+  patterns_version = "1.31.0";
-+
-+  patterns_src = fetchFromGitHub {
-+    owner = "WerWolv";
-+    repo = "ImHex-Patterns";
-+    rev = "ImHex-v${patterns_version}";
-+    hash = "sha256-lTTXu9RxoD582lXWI789gNcWvJmxmBIlBRIiyY3DseM=";
-+  };
-+
-+in
-+stdenv.mkDerivation rec {
-+  pname = "imhex";
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    fetchSubmodules = true;
-+    owner = "WerWolv";
-+    repo = pname;
-+    rev = "a62ede784018f9d5aaf40587f71a1271429ab50b";
-+    hash = "sha256-L3ncmM7Ro60DvOF/Y0fjo2Smlw2LL8cPa8H6yVGdGAk=";
-+  };
-+
-+  nativeBuildInputs = [ cmake llvm python3 perl pkg-config rsync ];
-+
-+  buildInputs = [
-+    capstone
-+    curl
-+    dbus
-+    file
-+    fmt_8
-+    glfw3
-+    gtk3
-+    jansson
-+    libGLU
-+    mbedtls
-+    nlohmann_json
-+    yara
-+  ];
-+
-+  cmakeFlags = [
-+    "-DIMHEX_OFFLINE_BUILD=ON"
-+    "-DUSE_SYSTEM_CAPSTONE=ON"
-+    "-DUSE_SYSTEM_CURL=ON"
-+    "-DUSE_SYSTEM_FMT=ON"
-+    "-DUSE_SYSTEM_LLVM=ON"
-+    "-DUSE_SYSTEM_NLOHMANN_JSON=ON"
-+    "-DUSE_SYSTEM_YARA=ON"
-+  ];
-+
-+  # rsync is used here so we can not copy the _schema.json files
-+  postInstall = ''
-+    mkdir -p $out/share/imhex
-+    rsync -av --exclude="*_schema.json" ${patterns_src}/{constants,encodings,includes,magic,patterns} $out/share/imhex
-+  '';
-+
-+  meta = with lib; {
-+    description = "Hex Editor for Reverse Engineers, Programmers and people who value their retinas when working at 3 AM";
-+    homepage = "https://github.com/WerWolv/ImHex";
-+    license = with licenses; [ gpl2Only ];
-+    maintainers = with maintainers; [ luis kashw2 ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9718a46468eb..fa6637308c9c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33064,8 +33064,6 @@ with pkgs;
- 
-   imgp = python3Packages.callPackage ../applications/graphics/imgp { };
- 
--  imhex = callPackage ../applications/editors/imhex { };
--
-   inframap = callPackage ../applications/networking/cluster/inframap { };
- 
-   inkcut = libsForQt5.callPackage ../applications/misc/inkcut { };
+@@ -84,7 +84,7 @@ stdenv.mkDerivation rec {
+     description = "Hex Editor for Reverse Engineers, Programmers and people who value their retinas when working at 3 AM";
+     homepage = "https://github.com/WerWolv/ImHex";
+     license = with licenses; [ gpl2Only ];
+-    maintainers = with maintainers; [ luis kashw2 ];
++    maintainers = with maintainers; [ luis kashw2 cafkafk ];
+     platforms = platforms.linux;
+   };
+ }
