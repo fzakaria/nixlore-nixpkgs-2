@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fakeroot: patch missing store path references
-Date: Wed, 04 Oct 2023 06:00:12 +0000
-Message-ID: <257462.merged.1696399212@nixpkgs.nixlore.dev>
-In-Reply-To: <257462@nixpkgs.nixlore.dev>
-References: <257462@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.ocamlformat:_0.26.0_=E2=86=92_0.2?= =?utf-8?q?6.1?=
+Date: Wed, 04 Oct 2023 06:16:30 +0000
+Message-ID: <257454.c1746204409@nixpkgs.nixlore.dev>
+In-Reply-To: <257454@nixpkgs.nixlore.dev>
+References: <257454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257462
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257454#issuecomment-1746204409
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0aa8bd2dd97422b91ecb177cc93de1466be3da77.
+Result of `nixpkgs-review pr 257454` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- ligo
+- ocamlformat (ocamlformat_0_26_1)
