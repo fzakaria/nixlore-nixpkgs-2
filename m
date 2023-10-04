@@ -1,45 +1,46 @@
-From: "Smona" <Smona@users.noreply.github.com>
+From: "Mel Bourgeois" <mason.bourgeois@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rot8: 0.1.5 -> 1.0.0
-Date: Wed, 04 Oct 2023 23:48:28 +0000
-Message-ID: <259081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rot8: 0.1.5 -> 1.0.0
+Date: Wed, 04 Oct 2023 23:48:29 +0000
+Message-ID: <259081.patch.ace51036362e@nixpkgs.nixlore.dev>
+In-Reply-To: <259081@nixpkgs.nixlore.dev>
+References: <259081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259081/commits/ace51036362e6ac4b308c6731a0f94521f5099b1
 X-GitHub-Login: Smona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Release Page](https://github.com/efernau/rot8/releases/tag/v1.0.0)
-
-### Changelog
-
-- Add wayland support.
-- Support running scripts before and after rotation.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259081
-base-commit: 9f20229c6cf12577bb428fb025b06138f0808384
+ pkgs/tools/misc/rot8/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/rot8/default.nix b/pkgs/tools/misc/rot8/default.nix
+index 5747e72918a3..aa4d925f5aed 100644
+--- a/pkgs/tools/misc/rot8/default.nix
++++ b/pkgs/tools/misc/rot8/default.nix
+@@ -2,19 +2,19 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rot8";
+-  version = "0.1.5";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "efernau";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-i+VLVA/XKZiFPEeFHR3CpZKi8CWA/tiaZJerciqQHJ0=";
++    hash = "sha256-dHx3vFY0ztyTIlzUi22TYphPD5hvgfHrWaaeoGxnvW0=";
+   };
+ 
+-  cargoHash = "sha256-Zz3RK79pMBn9JcpOVHf8vrvQzOJuV7anm136HcTBhJE=";
++  cargoHash = "sha256-KDg6Ggnm6Cl/1fXqNcc7/jRFJ6KTLVGveJ6Fs3NLlHE=";
+ 
+   meta = with lib; {
+-    description = "screen rotation daemon for X11 and sway";
++    description = "screen rotation daemon for X11 and wlroots";
+     homepage = "https://github.com/efernau/rot8";
+     license = licenses.mit;
+     maintainers = [ maintainers.smona ];
