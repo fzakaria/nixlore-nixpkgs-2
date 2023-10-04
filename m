@@ -1,29 +1,44 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild: run activation inside systemd-run
-Date: Wed, 04 Oct 2023 10:16:53 +0000
-Message-ID: <258571.rc1345555455@nixpkgs.nixlore.dev>
-In-Reply-To: <258571.rc1345481867@nixpkgs.nixlore.dev>
-References: <258571@nixpkgs.nixlore.dev> <258571.rc1345481867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] uhd: build with utils by default
+Date: Wed, 04 Oct 2023 10:19:16 +0000
+Message-ID: <258968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258571#discussion_r1345555455
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258968
+X-GitHub-Login: hexagonal-sun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-> @@ -653,18 +653,48 @@ fi
-> [...]
-> +    # You may also want to explicitly set NIXOS_IGNORE_SYSTEMD_RUN environment
-> +    # variable, since systemd-run runs inside an isolated environment and
-> +    # this may break some post-switch scripts. However keep in mind that this
-> +    # may be dangerous in remote access (e.g. SSH).
-> +    if [[ -n "$NIXOS_IGNORE_SYSTEMD_RUN" ]]; then
-> +        log "warning: skipping systemd-run since NIXOS_IGNORE_SYSTEMD_RUN is set. This environment variable will be ignored in the future"
-> +        cmd=()
-> +    elif ! targetHostCmd "${cmd[@]}" true &>/dev/null; then
+## Description of changes
 
-I took a look at the `switch-configuration` and it seems that this is in Perl and I am not really comfortable in modifying it.
+Build the uhd package with utils enabled by default. The increase in the
+closure size is relatively small, circa 18%. However, this is a very
+large package to be manually compiled, especially on older systems.
 
-Is this extra round-trip a blocker for this PR? Or could we leave this as-is and change it later?
+On balance, it makes sense to build the uhd utilities as the default.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258968
+base-commit: 0b97c6657ef6789250c59c4d231f9d6ef7724463
