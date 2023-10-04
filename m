@@ -1,31 +1,36 @@
 From: "techknowlogick" <techknowlogick@gitea.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] teleport: add techknowlogick to maintainers
-Date: Wed, 04 Oct 2023 06:22:54 +0000
-Message-ID: <258943.patch.971ffedcd87f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] teleport_11: 11.3.10 -> 11.3.25
+Date: Wed, 04 Oct 2023 06:22:55 +0000
+Message-ID: <258943.patch.96a6484fd29b@nixpkgs.nixlore.dev>
 In-Reply-To: <258943@nixpkgs.nixlore.dev>
 References: <258943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258943/commits/971ffedcd87f3a1f670f75bbaa4256153827fe96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258943/commits/96a6484fd29b0c7cc5bd6843bf67b35c0f14de01
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/teleport/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/teleport/11/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/teleport/generic.nix b/pkgs/servers/teleport/generic.nix
-index 8ff61ce862b6..2598315f1c52 100644
---- a/pkgs/servers/teleport/generic.nix
-+++ b/pkgs/servers/teleport/generic.nix
-@@ -158,7 +158,7 @@ buildGoModule rec {
-     description = "Certificate authority and access plane for SSH, Kubernetes, web applications, and databases";
-     homepage = "https://goteleport.com/";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ arianvp justinas sigma tomberek freezeboy ];
-+    maintainers = with maintainers; [ arianvp justinas sigma tomberek freezeboy techknowlogick ];
-     platforms = platforms.unix;
-     # go-libfido2 is broken on platforms with less than 64-bit because it defines an array
-     # which occupies more than 31 bits of address space.
+diff --git a/pkgs/servers/teleport/11/default.nix b/pkgs/servers/teleport/11/default.nix
+index c917f897e05d..269ec4f78ad8 100644
+--- a/pkgs/servers/teleport/11/default.nix
++++ b/pkgs/servers/teleport/11/default.nix
+@@ -1,9 +1,9 @@
+ { callPackage, ... }@args:
+ callPackage ../generic.nix ({
+-  version = "11.3.10";
+-  hash = "sha256-h7G+VPVG+swBo0VHDIQiCDPhsK7MHfkF8/Bagh/KzCg=";
+-  vendorHash = "sha256-GB024L8c8YRNUySZEPB5HEXss1wcT1gUxM4wUoB4zpQ=";
+-  yarnHash = "sha256-6qaXHFMhlAhDo6drjUfvgQHgpMbeO8+Y1MZXVCHfelE=";
++  version = "11.3.25";
++  hash = "sha256-KIbRn90BUJp8Uc8GMHuIMMSn5tJQbxzE0ntngx1ELaE=";
++  vendorHash = "sha256-hjMv/H4dlinlv3ku7i1km2/b+6uCdbznHtVOMIjDlUc=";
++  yarnHash = "sha256-hip0WQVZpx2qfVDmEy4nk4UFYEjX1Xhj8HsIIQ8PF1Y=";
+   cargoLock = {
+     lockFile = ./Cargo.lock;
+     outputHashes = {
