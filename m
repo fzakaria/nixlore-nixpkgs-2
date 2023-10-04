@@ -1,67 +1,48 @@
-From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiohue: 4.6.2 -> 4.7.0
-Date: Wed, 04 Oct 2023 14:57:19 +0000
-Message-ID: <259010.patch.39268ca26dad@nixpkgs.nixlore.dev>
-In-Reply-To: <259010@nixpkgs.nixlore.dev>
-References: <259010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiohttp-socks: 0.8.1 -> 0.8.4
+Date: Wed, 04 Oct 2023 14:57:44 +0000
+Message-ID: <259006.c1747051423@nixpkgs.nixlore.dev>
+In-Reply-To: <259006@nixpkgs.nixlore.dev>
+References: <259006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259010/commits/39268ca26dad237d4dfd442cbf9e4ceb7846b5ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259006#issuecomment-1747051423
 X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/aiohue/compare/refs/tags/4.6.2...4.7.0
+Result of `nixpkgs-review pr 259006` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/home-assistant-libs/aiohue/releases/tag/4.7.0
----
- .../development/python-modules/aiohue/default.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+  30 packages built:
 
-diff --git a/pkgs/development/python-modules/aiohue/default.nix b/pkgs/development/python-modules/aiohue/default.nix
-index efd590e7e827..f3de14ffa402 100644
---- a/pkgs/development/python-modules/aiohue/default.nix
-+++ b/pkgs/development/python-modules/aiohue/default.nix
-@@ -6,12 +6,15 @@
- , fetchFromGitHub
- , pytestCheckHook
- , pythonOlder
-+, setuptools
-+, pytest-asyncio
-+, pytest-aiohttp
- }:
- 
- buildPythonPackage rec {
-   pname = "aiohue";
--  version = "4.6.2";
--  format = "setuptools";
-+  version = "4.7.0";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -19,9 +22,13 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-DzslGfKwsXXWWhbTb0apJCsnNdnUe7AbvrRT8ZnPbVU=";
-+    hash = "sha256-t48rUPAM0XpbDreCwHU/smoyhPtxhwrpDkb1170GkQM=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     awesomeversion
-     aiohttp
-@@ -30,6 +37,8 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-+    pytest-asyncio
-+    pytest-aiohttp
-   ];
- 
-   pythonImportsCheck = [
+- electrum
+- electrum-grs
+- electrum-grs.dist
+- electrum-ltc
+- electrum-ltc.dist
+- electrum.dist
+- maigret
+- maigret.dist
+- matrix-commander
+- matrix-commander.dist
+- mirage-im
+- opsdroid
+- opsdroid.dist
+- pantalaimon
+- pantalaimon-headless
+- pantalaimon-headless.dist
+- pantalaimon.dist
+- python310Packages.aiogram
+- python310Packages.aiogram.dist
+- python310Packages.aiohttp-socks
+- python310Packages.aiohttp-socks.dist
+- python310Packages.matrix-nio
+- python310Packages.matrix-nio.dist
+- python311Packages.aiogram
+- python311Packages.aiogram.dist
+- python311Packages.aiohttp-socks
+- python311Packages.aiohttp-socks.dist
+- python311Packages.matrix-nio
+- python311Packages.matrix-nio.dist
+- weechatScripts.weechat-matrix
