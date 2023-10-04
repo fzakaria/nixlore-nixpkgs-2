@@ -1,15 +1,20 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentofu: init at v1.6.0-alpha1
-Date: Tue, 03 Oct 2023 22:21:39 +0000
-Message-ID: <256307.c1745816957@nixpkgs.nixlore.dev>
-In-Reply-To: <256307@nixpkgs.nixlore.dev>
-References: <256307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.zelus{,-gtk}: init at 2.2
+Date: Wed, 04 Oct 2023 05:59:28 +0000
+Message-ID: <256411.c1746187812@nixpkgs.nixlore.dev>
+In-Reply-To: <256411@nixpkgs.nixlore.dev>
+References: <256411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256307#issuecomment-1745816957
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256411#issuecomment-1746187812
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build opentofu opentofu.passthru.tests
+Result of `nixpkgs-review pr 256411` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
