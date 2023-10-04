@@ -1,15 +1,15 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "sylvesterroos" <sylvesterroos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: OrcaSlicer
-Date: Sun, 01 Oct 2023 15:57:12 +0000
-Message-ID: <239390.c1742123213@nixpkgs.nixlore.dev>
-In-Reply-To: <239390@nixpkgs.nixlore.dev>
-References: <239390@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Morewaita
+Date: Wed, 04 Oct 2023 09:07:41 +0000
+Message-ID: <239550.c1746454806@nixpkgs.nixlore.dev>
+In-Reply-To: <239550@nixpkgs.nixlore.dev>
+References: <239550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239390#issuecomment-1742123213
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239550#issuecomment-1746454806
+X-GitHub-Login: sylvesterroos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is unlikely I will have time to work around the build issue I encountered before then (though admittedly I haven’t looked into it), enjoy your vacation!
+This seems to be the associated PR: https://github.com/NixOS/nixpkgs/pull/214057
