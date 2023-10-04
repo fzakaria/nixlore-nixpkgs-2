@@ -1,16 +1,27 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] imhex: 1.30.1 -> unstable-2023-10-01
-Date: Wed, 04 Oct 2023 09:17:29 +0000
-Message-ID: <258964.c1746471366@nixpkgs.nixlore.dev>
-In-Reply-To: <258964@nixpkgs.nixlore.dev>
-References: <258964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild: run activation inside systemd-run
+Date: Wed, 04 Oct 2023 09:19:40 +0000
+Message-ID: <258571.rc1345481867@nixpkgs.nixlore.dev>
+In-Reply-To: <258571.patch.ecd89093e178@nixpkgs.nixlore.dev>
+References: <258571@nixpkgs.nixlore.dev> <258571.patch.ecd89093e178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258964#issuecomment-1746471366
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258571#discussion_r1345481867
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe it's reasonable to go unstable until next release.
-![2023-10-04_11-15](https://github.com/NixOS/nixpkgs/assets/89321978/f8497659-11fb-4875-a089-dbe2868b401c)
+> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+> @@ -653,18 +653,48 @@ fi
+> [...]
+> +    # You may also want to explicitly set NIXOS_IGNORE_SYSTEMD_RUN environment
+> +    # variable, since systemd-run runs inside an isolated environment and
+> +    # this may break some post-switch scripts. However keep in mind that this
+> +    # may be dangerous in remote access (e.g. SSH).
+> +    if [[ -n "$NIXOS_IGNORE_SYSTEMD_RUN" ]]; then
+> +        log "warning: skipping systemd-run since NIXOS_IGNORE_SYSTEMD_RUN is set. This environment variable will be ignored in the future"
+> +        cmd=()
+> +    elif ! targetHostCmd "${cmd[@]}" true &>/dev/null; then
+
+When using `--target-host`, this is an extra ssh roundtrip that could be avoided if we make `switch-to-configuration` responsible for re-execing itself in `systemd-run` - ie move all the new logic into that command (or a custom wrapper for it).
