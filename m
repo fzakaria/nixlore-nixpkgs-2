@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fuc: 1.1.7 -> 1.1.8
-Date: Wed, 04 Oct 2023 08:01:21 +0000
-Message-ID: <258956.patch.dbf8215f3c3a@nixpkgs.nixlore.dev>
-In-Reply-To: <258956@nixpkgs.nixlore.dev>
-References: <258956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-stage-1: Default to full systemd build.
+Date: Wed, 04 Oct 2023 08:03:00 +0000
+Message-ID: <258920.rc1345374039@nixpkgs.nixlore.dev>
+In-Reply-To: <258920.r1656910379@nixpkgs.nixlore.dev>
+References: <258920@nixpkgs.nixlore.dev> <258920.r1656910379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258956/commits/dbf8215f3c3afb0aab05980ed1dcef264ec2c06d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258920#discussion_r1345374039
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fuc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1743,6 +1743,8 @@ mapAliases ({
+>    syncthing-cli = syncthing; # Added 2021-04-06
+>    synology-drive = throw "synology-drive has been superseded by synology-drive-client"; # Added 2021-11-26
+>    system_config_printer = throw "'system_config_printer' has been renamed to/replaced by 'system-config-printer'"; # Converted to throw 2022-02-22
+> +  systemdStage1 = systemd;
+> +  systemdStage1Network = systemd;
 
-diff --git a/pkgs/tools/misc/fuc/default.nix b/pkgs/tools/misc/fuc/default.nix
-index 33e34e2b6323..86b52fc094c2 100644
---- a/pkgs/tools/misc/fuc/default.nix
-+++ b/pkgs/tools/misc/fuc/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "fuc";
--  version = "1.1.7";
-+  version = "1.1.8";
- 
-   src = fetchFromGitHub {
-     owner = "SUPERCILEX";
-     repo = "fuc";
-     rev = version;
--    hash = "sha256-Ii0X2QGvUE+wDD7pKN3Mws4VqnwGJFdpjjv3oJRn/pY=";
-+    hash = "sha256-jVJhV9uy49hWmBw8LVmrid/DswbdD/SOtDc1tZgBQnk=";
-   };
- 
--  cargoHash = "sha256-08MQCKfkusnE9fuuJOlKeDESwmf8ajU7qMjujN2o5bU=";
-+  cargoHash = "sha256-94NdaJfIcTB6o4+iZXvuqm0OlAQrChGZEy2E7/yMxqE=";
- 
-   RUSTC_BOOTSTRAP = 1;
- 
+I'd just drop theses aliases entirely, these were only supposed to be used in as a systemd stage1, and you already refactored all call sites (and this is what's currently conflicting the PR)
