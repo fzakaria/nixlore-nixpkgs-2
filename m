@@ -1,126 +1,35 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] join-desktop: drop
-Date: Wed, 04 Oct 2023 21:35:25 +0000
-Message-ID: <259067.patch.50dd7641917a@nixpkgs.nixlore.dev>
-In-Reply-To: <259067@nixpkgs.nixlore.dev>
-References: <259067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sway: add enableRealtime option
+Date: Wed, 04 Oct 2023 21:36:17 +0000
+Message-ID: <259066.c1747676812@nixpkgs.nixlore.dev>
+In-Reply-To: <259066@nixpkgs.nixlore.dev>
+References: <259066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259067/commits/50dd7641917ac88f153cf7311debe839c747f34f
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259066#issuecomment-1747676812
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/join-desktop/default.nix             | 74 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 1 insertion(+), 76 deletions(-)
- delete mode 100644 pkgs/applications/misc/join-desktop/default.nix
+To test:
 
-diff --git a/pkgs/applications/misc/join-desktop/default.nix b/pkgs/applications/misc/join-desktop/default.nix
-deleted file mode 100644
-index 369aae038633..000000000000
---- a/pkgs/applications/misc/join-desktop/default.nix
-+++ /dev/null
-@@ -1,74 +0,0 @@
--{ lib
--, stdenv
--, fetchurl
--, alsa-lib
--, autoPatchelfHook
--, dpkg
--, gtk3
--, makeWrapper
--, mesa
--, nss
--, systemd
--, xorg
--}:
--
--stdenv.mkDerivation rec {
--  pname = "join-desktop";
--  version = "1.1.2";
--
--  src = fetchurl {
--    url = "https://github.com/joaomgcd/JoinDesktop/releases/download/v${version}/com.joaomgcd.join_${version}_amd64.deb";
--    sha256 = "sha256-k1LX/HC3tfL4Raipo7wp/LnfrPa38x8NBeKRyHJ72CU=";
--  };
--
--  nativeBuildInputs = [
--    autoPatchelfHook
--    dpkg
--    makeWrapper
--  ];
--
--  buildInputs = [
--    alsa-lib
--    gtk3
--    mesa
--    nss
--    xorg.libXScrnSaver
--    xorg.libXtst
--  ];
--
--  unpackPhase = "dpkg-deb -x $src .";
--
--  runtimeDependencies = [
--    (lib.getLib systemd)
--    # TODO: check if they are required
--    # libnotify
--    # libappindicator
--  ];
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/bin $out/share/join-desktop
--
--    mv usr/share/* $out/share
--    mv opt/Join\ Desktop/* $out/share/join-desktop
--
--    ln -s $out/share/join-desktop/com.joaomgcd.join $out/bin/
--
--    substituteInPlace $out/share/applications/com.joaomgcd.join.desktop \
--      --replace "/opt/Join Desktop/com.joaomgcd.join" "com.joaomgcd.join"
--
--    runHook postInstall
--  '';
--
--  meta = with lib; {
--    homepage = "https://github.com/joaomgcd/JoinDesktop/";
--    description = "Desktop app for Join";
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    # on https://joaoapps.com/join/desktop/ "Join Desktop is an open source app" but no license
--    license = licenses.free;
--    platforms = [ "x86_64-linux" ];
--    maintainers = with maintainers; [ SuperSandro2000 ];
--  };
--
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 5ea4c7d94385..89686b869bf0 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -368,6 +368,7 @@ mapAliases ({
-   jfbpdf = throw "'jfbpdf' has been removed, because it depends on an outdated and insecure version of mupdf"; # Added 2023-06-27
-   jfbview = throw "'jfbview' has been removed, because it depends on an outdated and insecure version of mupdf"; # Added 2023-06-27
-   jira-cli = throw "jira-cli was removed because it is no longer maintained"; # Added 2023-02-28
-+  join-desktop = throw "'join-desktop' has been removed because it is unmaintained upstream"; # Added 2023-10-04
- 
-   # Julia
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c460de1f2d2c..986e9379c02f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30706,8 +30706,6 @@ with pkgs;
- 
-   jxplorer  = callPackage ../applications/networking/jxplorer {};
- 
--  join-desktop = callPackage ../applications/misc/join-desktop { };
--
-   joincap = callPackage ../tools/security/joincap { };
- 
-   json-plot = callPackage ../applications/graphics/json-plot { };
+```
+ps -cTa | grep sway
+3691858 3691858 RR   41 tty7     00:00:02 sway
+3691858 3691861 TS   39 tty7     00:00:00 sway:cs0
+3691858 3691862 B    39 tty7     00:00:00 sway:disk$0
+3691858 3691863 TS   39 tty7     00:00:00 sway:sh0
+3691858 3691864 B    39 tty7     00:00:00 sway:shlo0
+3691858 3691865 TS   39 tty7     00:00:00 sway:gdrv0
+3691858 3691866 TS   39 tty7     00:00:00 sway:gl0
+3691858 3691867 TS   39 tty7     00:00:00 sway:sh1
+3691858 3691868 TS   39 tty7     00:00:00 sway:sh2
+3691858 3691869 TS   39 tty7     00:00:00 sway:sh3
+3691858 3691870 B    39 tty7     00:00:00 sway:disk$0
+3691858 3691871 TS   39 tty7     00:00:00 sway:sh0
+3691858 3691872 B    39 tty7     00:00:00 sway:shlo0
+3691879 3691879 TS   39 tty7     00:00:00 swaybg
+```
+
+You can see that the main `sway` binary is running with `RR` class for scheduling, that is for `SCHED_RR` (see: https://unix.stackexchange.com/a/407615).
