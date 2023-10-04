@@ -1,88 +1,40 @@
-From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rq: enable redis tests
-Date: Wed, 04 Oct 2023 20:20:28 +0000
-Message-ID: <259059.patch.c0fc913a5f38@nixpkgs.nixlore.dev>
-In-Reply-To: <259059@nixpkgs.nixlore.dev>
-References: <259059@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/55] haskellPackages: update stackage and hackage
+Date: Wed, 04 Oct 2023 20:23:31 +0000
+Message-ID: <259060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259059/commits/c0fc913a5f383ce1291e4f33d26ea4e2b04415bd
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259060
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/rq/default.nix | 29 +++++++++++++++++--
- pkgs/top-level/python-packages.nix            |  4 ++-
- 2 files changed, 29 insertions(+), 4 deletions(-)
+### This Merge
 
-diff --git a/pkgs/development/python-modules/rq/default.nix b/pkgs/development/python-modules/rq/default.nix
-index b8e19d46f790..1016a9d02546 100644
---- a/pkgs/development/python-modules/rq/default.nix
-+++ b/pkgs/development/python-modules/rq/default.nix
-@@ -4,6 +4,10 @@
- , pythonOlder
- , click
- , redis
-+, redisServer
-+, pytestCheckHook
-+, psutil
-+, sentry-sdk
- }:
- 
- buildPythonPackage rec {
-@@ -25,8 +29,27 @@ buildPythonPackage rec {
-     redis
-   ];
- 
--  # Tests require a running Redis rerver
--  doCheck = false;
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    psutil
-+    sentry-sdk
-+  ];
-+
-+  pytestFlagsArray = [
-+    "tests/test_worker.py"
-+  ];
-+
-+  preCheck = ''
-+    ${redisServer}/bin/redis-server &
-+    REDIS_PID=$!
-+
-+    substituteInPlace tests/test_worker.py \
-+      --replace "'rqworker'" "'$out/bin/rqworker'"
-+  '';
-+
-+  postCheck = ''
-+    kill $REDIS_PID
-+  '';
- 
-   pythonImportsCheck = [
-     "rq"
-@@ -34,7 +57,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Library for creating background jobs and processing them";
--    homepage = "https://github.com/nvie/rq/";
-+    homepage = "https://github.com/rq/rq/";
-     changelog = "https://github.com/rq/rq/releases/tag/v${version}";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ mrmebelman ];
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a3e8bb1255b9..d17f940c51ce 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12291,7 +12291,9 @@ self: super: with self; {
- 
-   rpyc = callPackage ../development/python-modules/rpyc { };
- 
--  rq = callPackage ../development/python-modules/rq { };
-+  rq = (callPackage ../development/python-modules/rq {
-+    redisServer = pkgs.redis;
-+  });
- 
-   rsa = callPackage ../development/python-modules/rsa { };
- 
+This PR is the regular merge of the `haskell-updates` branch into `master`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
+
+---
+
+This is the follow-up to #255037. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259060
+base-commit: 9aa726b4481455bc8508e2721b0ee183e1ff7e47
