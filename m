@@ -1,15 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "matthewpi" <matthewpi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xf86videosiliconmotion: 1.7.9 -> 1.7.10
-Date: Wed, 04 Oct 2023 02:19:09 +0000
-Message-ID: <258425.merged.1696385949@nixpkgs.nixlore.dev>
-In-Reply-To: <258425@nixpkgs.nixlore.dev>
-References: <258425@nixpkgs.nixlore.dev>
+Subject: Re: 1password op commandline no longer works since desktop app integration was introduced
+Date: Wed, 04 Oct 2023 02:27:46 +0000
+Message-ID: <258139.c1746032870@nixpkgs.nixlore.dev>
+In-Reply-To: <258139@nixpkgs.nixlore.dev>
+References: <258139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258425
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258139#issuecomment-1746032870
+X-GitHub-Login: matthewpi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1c9180c6d1f8fce9469436f48c1cb8180d7087d.
+~~I cannot reproduce this, it's working fine for me.  I use both browser extensions hooked into the 1Password GUI app, the SSH agent, and occasionally the `op` CLI.~~
+
+Versions:
+- `_1password-gui-beta`: 1Password for Linux 8.10.16 (81016043)
+- `_1password`: 2.21.0
+
+If you disable the `Use rich approval prompt` setting (under the Developer tab) it works.  I have been running with that setting disabled for awhile now since in a previous update (I believe when they added the new prompt), it was broken on NixOS but I'm unsure if that was ever resolved.
