@@ -1,21 +1,34 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opentofu: init at v1.6.0-alpha1
-Date: Wed, 04 Oct 2023 19:29:00 +0000
-Message-ID: <256307.c1747509102@nixpkgs.nixlore.dev>
-In-Reply-To: <256307@nixpkgs.nixlore.dev>
-References: <256307@nixpkgs.nixlore.dev>
+Date: Wed, 04 Oct 2023 21:22:05 +0000
+Message-ID: <256307.rc1346482363@nixpkgs.nixlore.dev>
+In-Reply-To: <256307.patch.7a9c41090e11@nixpkgs.nixlore.dev>
+References: <256307@nixpkgs.nixlore.dev> <256307.patch.7a9c41090e11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256307#issuecomment-1747509102
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256307#discussion_r1346482363
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @azahi yeah not sure what's up with that or how we want to proceed, whether it be removing the tests or ignoring them for the time being.
+> diff --git a/pkgs/applications/networking/cluster/opentofu/default.nix b/pkgs/applications/networking/cluster/opentofu/default.nix
+> @@ -0,0 +1,173 @@
+> [...]
+> +  package =  buildGoModule rec {
+> +    pname = "opentofu";
+> +    version = "v1.6.0-alpha1";
+> +
+> +    src = fetchFromGitHub {
+> +      owner = "opentofu";
+> +      repo = "opentofu";
+> +      rev = "${version}";
 
-The PR looks good and I also want to see this merged. I guess we can just disable checks for now and leave a comment explaining the reasoning. The most important part is to not to forget about all of that later :)
+```suggestion
+    version = "1.6.0-alpha1";
 
-> Could be related to that
-
-I think they broke something on their end. It just returns "Missing Authentication Token".
+    src = fetchFromGitHub {
+      owner = "opentofu";
+      repo = "opentofu";
+      rev = "v${version}";
+```
