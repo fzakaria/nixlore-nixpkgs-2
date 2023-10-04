@@ -1,19 +1,19 @@
 From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] headache: 1.06 -> 1.07
-Date: Wed, 04 Oct 2023 11:46:25 +0000
-Message-ID: <242104.c1746709806@nixpkgs.nixlore.dev>
+Date: Wed, 04 Oct 2023 11:47:25 +0000
+Message-ID: <242104.r1657335262@nixpkgs.nixlore.dev>
 In-Reply-To: <242104@nixpkgs.nixlore.dev>
 References: <242104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242104#issuecomment-1746709806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242104#pullrequestreview-1657335262
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 242104` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Looks good now, I guess we would want the commits squashed? @vbgl
 
-- headache
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
