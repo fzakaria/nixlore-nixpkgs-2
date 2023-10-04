@@ -1,40 +1,63 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.gpiozero: 1.6.2 -> 2.0
-Date: Wed, 04 Oct 2023 01:45:37 +0000
-Message-ID: <258901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.gpiozero: 1.6.2 -> 2.0
+Date: Wed, 04 Oct 2023 01:45:38 +0000
+Message-ID: <258901.patch.8ef11ee7a677@nixpkgs.nixlore.dev>
+In-Reply-To: <258901@nixpkgs.nixlore.dev>
+References: <258901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258901/commits/8ef11ee7a677c3fae27f07ae6ab2f83673b6aa2b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://gpiozero.readthedocs.io/en/latest/changelog.html#release-2-0-2023-09-12
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x]  x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258901
-base-commit: cdfc61c6ad88c3f2a28a2bdf172096a66f5bb6bb
+ pkgs/development/python-modules/gpiozero/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gpiozero/default.nix b/pkgs/development/python-modules/gpiozero/default.nix
+index 587f3c9e3015..2d5873aa24e1 100644
+--- a/pkgs/development/python-modules/gpiozero/default.nix
++++ b/pkgs/development/python-modules/gpiozero/default.nix
+@@ -4,14 +4,13 @@
+ , sphinx-rtd-theme
+ , sphinxHook
+ , colorzero
+-, mock
+ , pythonOlder
+ , pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "gpiozero";
+-  version = "1.6.2";
++  version = "2.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -20,9 +19,14 @@ buildPythonPackage rec {
+     owner = "gpiozero";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-dmFc3DNTlEajYQ5e8QK2WfehwYwAsWyG2cxKg5ykEaI=";
++    hash = "sha256-6qSB9RMypNXNj+Ds1nyzB7iaeHXvF0swSubrJSn2L34=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace " --cov" ""
++  '';
++
+   outputs = [
+     "out"
+     "doc"
+@@ -38,7 +42,6 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
+-    mock
+     pytestCheckHook
+   ];
+ 
