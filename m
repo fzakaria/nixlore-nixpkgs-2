@@ -1,29 +1,25 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild: run activation inside systemd-run
-Date: Wed, 04 Oct 2023 09:23:25 +0000
-Message-ID: <258571.rc1345486994@nixpkgs.nixlore.dev>
-In-Reply-To: <258571.patch.ecd89093e178@nixpkgs.nixlore.dev>
-References: <258571@nixpkgs.nixlore.dev> <258571.patch.ecd89093e178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] soundfont-arachno: init at 1.0
+Date: Wed, 04 Oct 2023 09:24:53 +0000
+Message-ID: <258963.rc1345489126@nixpkgs.nixlore.dev>
+In-Reply-To: <258963@nixpkgs.nixlore.dev>
+References: <258963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258571#discussion_r1345486994
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258963#discussion_r1345489126
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-> @@ -653,18 +653,48 @@ fi
-> [...]
-> +    # this may break some post-switch scripts. However keep in mind that this
-> +    # may be dangerous in remote access (e.g. SSH).
-> +    if [[ -n "$NIXOS_IGNORE_SYSTEMD_RUN" ]]; then
-> +        log "warning: skipping systemd-run since NIXOS_IGNORE_SYSTEMD_RUN is set. This environment variable will be ignored in the future"
-> +        cmd=()
-> +    elif ! targetHostCmd "${cmd[@]}" true &>/dev/null; then
-> +        logVerbose "Skipping systemd-run to switch configuration since it is not working in target host."
-> +        cmd=()
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -118,6 +118,11 @@ in mkLicense lset) ({
+>      fullName = "Apache License 2.0 with LLVM Exceptions";
+>    };
+>  
+> +  arachnosoft = {
+> +    fullName = "Arachnosoft License";
+> +    url = "http://www.arachnosoft.com/main/download.php?id=soundfont-sf2"; # license included in sources
+> +  };
 
-In this case we should clean the environment, for consistency with normal deployments.
-
-`NIXOS_IGNORE_SYSTEMD_RUN` should perhaps be `NIXOS_SWITCH_USE_DIRTY_ENV`.
+I think people (and programs) will expect the license URL to be a place where the text of the license can be seen, not a software download, so if this license is not online at all, it probably makes more sense to just use `licenses.free` or `licenses.unfree`.
