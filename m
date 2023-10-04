@@ -1,39 +1,85 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nushell: as login shell via module
-Date: Wed, 04 Oct 2023 08:08:00 +0000
-Message-ID: <258957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nushell: init MVP for module
+Date: Wed, 04 Oct 2023 08:08:01 +0000
+Message-ID: <258957.patch.a794e98bf64c@nixpkgs.nixlore.dev>
+In-Reply-To: <258957@nixpkgs.nixlore.dev>
+References: <258957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258957/commits/a794e98bf64ce3936bccc5be1b5d8ae42141b753
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Pls ignore for now
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258957
-base-commit: d89aa11c894f55c268353abab71f6d7d5cd11cfb
+ nixos/modules/module-list.nix      |  1 +
+ nixos/modules/programs/nushell.nix | 46 ++++++++++++++++++++++++++++++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 nixos/modules/programs/nushell.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 4e2275cc661d..6eb84e3180ad 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -226,6 +226,7 @@
+   ./programs/noisetorch.nix
+   ./programs/npm.nix
+   ./programs/ns-usbloader.nix
++  ./programs/nushell.nix
+   ./programs/oblogout.nix
+   ./programs/oddjobd.nix
+   ./programs/openvpn3.nix
+diff --git a/nixos/modules/programs/nushell.nix b/nixos/modules/programs/nushell.nix
+new file mode 100644
+index 000000000000..81892425a8c5
+--- /dev/null
++++ b/nixos/modules/programs/nushell.nix
+@@ -0,0 +1,46 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++
++  cfge = config.environment;
++
++  cfg = config.programs.nushell;
++
++in
++
++{
++
++  options = {
++
++    programs.nushell = {
++
++      enable = mkOption {
++        default = false;
++        description = lib.mdDoc ''
++          Whether to configure nushell as an interactive shell.
++        '';
++        type = types.bool;
++      };
++
++    };
++
++  };
++
++  config = mkIf cfg.enable {
++
++    environment = mkMerge [
++      { systemPackages = [ pkgs.nushell ]; }
++
++      {
++        shells = [
++          "/run/current-system/sw/bin/nu"
++          "${pkgs.nushell}${pkgs.nushell.passthru.shellPath}"
++        ];
++      }
++    ];
++
++  };
++
++}
