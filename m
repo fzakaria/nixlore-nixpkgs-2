@@ -1,15 +1,15 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uhd: build with utils by default
-Date: Wed, 04 Oct 2023 19:17:58 +0000
-Message-ID: <258968.c1747494303@nixpkgs.nixlore.dev>
-In-Reply-To: <258968@nixpkgs.nixlore.dev>
-References: <258968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security/wrappers: use musl rather than glibc and explicitly unset insecure env vars
+Date: Wed, 04 Oct 2023 19:18:34 +0000
+Message-ID: <259039.c1747495127@nixpkgs.nixlore.dev>
+In-Reply-To: <259039@nixpkgs.nixlore.dev>
+References: <259039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258968#issuecomment-1747494303
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259039#issuecomment-1747495127
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. I've updated the body of the PR to reflect the current change-set.
+You pushed the insecure version again.
