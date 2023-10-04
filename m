@@ -1,15 +1,24 @@
-From: "Arjun31415" <Arjun31415@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add `mainProgram` to nwg-drawer
-Date: Wed, 04 Oct 2023 12:34:38 +0000
-Message-ID: <258815.c1746787217@nixpkgs.nixlore.dev>
-In-Reply-To: <258815@nixpkgs.nixlore.dev>
-References: <258815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clarity-city: init at 1.0.0
+Date: Wed, 04 Oct 2023 12:36:54 +0000
+Message-ID: <258967.rc1345727128@nixpkgs.nixlore.dev>
+In-Reply-To: <258967.r1657428631@nixpkgs.nixlore.dev>
+References: <258967@nixpkgs.nixlore.dev> <258967.r1657428631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258815#issuecomment-1746787217
-X-GitHub-Login: Arjun31415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258967#discussion_r1345727128
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was sleepy when I did it 🥲. Anyways fixed now @bjornfor
+> diff --git a/pkgs/data/fonts/clarity-city/default.nix b/pkgs/data/fonts/clarity-city/default.nix
+> @@ -0,0 +1,33 @@
+> +{ lib, stdenvNoCC, fetchFromGitHub }:
+> +
+> +stdenvNoCC.mkDerivation rec {
+
+```suggestion
+stdenvNoCC.mkDerivation (finalAttrs: {
+```
+Prefer `finalAttrs` over `rec`
