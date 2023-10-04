@@ -1,17 +1,18 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] darwin.linuxBuilder: Allow specifying different guest architectures
-Date: Wed, 04 Oct 2023 16:02:06 +0000
-Message-ID: <258502.c1747209526@nixpkgs.nixlore.dev>
+Date: Wed, 04 Oct 2023 16:07:21 +0000
+Message-ID: <258502.c1747218375@nixpkgs.nixlore.dev>
 In-Reply-To: <258502@nixpkgs.nixlore.dev>
 References: <258502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258502#issuecomment-1747209526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258502#issuecomment-1747218375
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I didn't find any tests for the existing linux-builder.
+Are you sure performance is acceptable when the architecture is different? IIRC `tart` + Rosetta would be best for running `x86_64-linux` on `aarch64-darwin`.
 
-I think you're right about that. Unfortunately it's tricky to test this one. It's only defined for darwin as of yet, and it seems that we'd need nested virtualization to make such a test work. That's assuming nix-darwin though - maybe something can be improvised with a `nix --store $PWD/local-store -j 0` call instead?
+Assuming it is, could you add an attribute like `linux-builder-intel` with the overrides pre-applied?
+That will take care of caching the default system configuration on cache.nixos.org and it makes it easy to use, because to be fair - while my suggestion makes things simpler, it doesn't really make it easier.
