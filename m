@@ -1,31 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protobuf: 24.3 -> 24.4
-Date: Wed, 04 Oct 2023 21:11:47 +0000
-Message-ID: <259062.patch.73cd37cec957@nixpkgs.nixlore.dev>
-In-Reply-To: <259062@nixpkgs.nixlore.dev>
-References: <259062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/paperless: fix start with latest systemd
+Date: Wed, 04 Oct 2023 21:12:07 +0000
+Message-ID: <259056.rc1346472246@nixpkgs.nixlore.dev>
+In-Reply-To: <259056.rc1346455355@nixpkgs.nixlore.dev>
+References: <259056@nixpkgs.nixlore.dev> <259056.rc1346455355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259062/commits/73cd37cec957de7756ce8b6f7f506581ad8825ec
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259056#discussion_r1346472246
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/protobuf/24.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -71,7 +71,8 @@ let
+>      ProtectHostname = true;
+>      # Would re-mount paths ignored by temporary root
+>      #ProtectSystem = "strict";
+> -    ProtectControlGroups = true;
+> +    # Broke with systemd 254
+> +    #ProtectControlGroups = true;
 
-diff --git a/pkgs/development/libraries/protobuf/24.nix b/pkgs/development/libraries/protobuf/24.nix
-index abf9096c8431..6741b8afe52e 100644
---- a/pkgs/development/libraries/protobuf/24.nix
-+++ b/pkgs/development/libraries/protobuf/24.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... } @ args:
- 
- callPackage ./generic.nix ({
--  version = "24.3";
--  hash = "sha256-wXGQW/o674DeLXX2IlyZskl5OrBcSRptOMoJqLQGm94=";
-+  version = "24.4";
-+  hash = "sha256-I+Xtq4GOs++f/RlVff9MZuolXrMLmrZ2z6mkBayqQ2s=";
- } // args)
+I think we can (as much as we can) stick with `ProtectSystem=strict` and provide the `ReadWritePaths` (or the bind equivalent) as much as possible. Not defining every path and letting systemd take care of the "system protection" (in the case of `ProtectSystem`) is likely the better way going forward. It is more upgradeable in terms of security settings than what we've done with defining e.g. `/` as `ro` etc..
