@@ -1,15 +1,15 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonraker: add useGpiod
-Date: Mon, 02 Oct 2023 02:45:16 +0000
-Message-ID: <237404.merged.1696214716@nixpkgs.nixlore.dev>
-In-Reply-To: <237404@nixpkgs.nixlore.dev>
-References: <237404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd stage 1 networking: Use KeepConfiguration
+Date: Wed, 04 Oct 2023 03:02:46 +0000
+Message-ID: <237154.c1746057268@nixpkgs.nixlore.dev>
+In-Reply-To: <237154@nixpkgs.nixlore.dev>
+References: <237154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237404
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237154#issuecomment-1746057268
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f7933059d0a9e8c8a9cb00a59c05e35c53a5be5.
+@ofborg test systemd-initrd-networkd
