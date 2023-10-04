@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xivlauncher: 1.0.4 -> 1.0.6
-Date: Wed, 04 Oct 2023 22:45:41 +0000
-Message-ID: <258794.c1747749970@nixpkgs.nixlore.dev>
-In-Reply-To: <258794@nixpkgs.nixlore.dev>
-References: <258794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/no-x-libs: fix build packages
+Date: Wed, 04 Oct 2023 23:18:56 +0000
+Message-ID: <258812.rc1346574014@nixpkgs.nixlore.dev>
+In-Reply-To: <258812.r1658629866@nixpkgs.nixlore.dev>
+References: <258812@nixpkgs.nixlore.dev> <258812.r1658629866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258794#issuecomment-1747749970
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258812#discussion_r1346574014
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+> @@ -167,6 +167,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      "-Dtracker3=${lib.boolToString trackerSupport}"
+>      "-Dbroadway_backend=${lib.boolToString broadwaySupport}"
+>      "-Dx11_backend=${lib.boolToString x11Support}"
+> +    "-Dwayland_backend=${lib.boolToString waylandSupport}"
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1142
+I think this is fine but I really don't know
