@@ -1,16 +1,15 @@
-From: "teor2345" <teor2345@users.noreply.github.com>
+From: "ic4-y" <ic4-y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zcash: 5.4.2 -> 5.7.0
-Date: Tue, 03 Oct 2023 23:44:49 +0000
-Message-ID: <229810.c1745894898@nixpkgs.nixlore.dev>
-In-Reply-To: <229810@nixpkgs.nixlore.dev>
-References: <229810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] amdgpu-pro-libs: init at 5.4.5
+Date: Wed, 04 Oct 2023 09:37:45 +0000
+Message-ID: <229886.c1746505780@nixpkgs.nixlore.dev>
+In-Reply-To: <229886@nixpkgs.nixlore.dev>
+References: <229886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229810#issuecomment-1745894898
-X-GitHub-Login: teor2345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229886#issuecomment-1746505780
+X-GitHub-Login: ic4-y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`zcashd` 5.7.0 was just released last week:
-https://github.com/zcash/zcash/releases
+I would love to see this being added soon, I am trying to set up `amdgpu-pro` right now and haven't been able to get it working.
