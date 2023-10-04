@@ -1,31 +1,17 @@
-From: "Damien Cassou" <damien@cassou.me>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] iosevka-comfy: Delete unnecessary `rec`
-Date: Wed, 04 Oct 2023 19:53:25 +0000
-Message-ID: <259054.patch.0e41cfc45105@nixpkgs.nixlore.dev>
-In-Reply-To: <259054@nixpkgs.nixlore.dev>
-References: <259054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security/wrappers: use musl rather than glibc and explicitly unset insecure env vars
+Date: Wed, 04 Oct 2023 19:55:45 +0000
+Message-ID: <259039.c1747545075@nixpkgs.nixlore.dev>
+In-Reply-To: <259039@nixpkgs.nixlore.dev>
+References: <259039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259054/commits/0e41cfc4510519f2f048c8b6d0673abb65439f0b
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259039#issuecomment-1747545075
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/iosevka/comfy.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+It looks like we also need to cover the `MALLOC_*` env vars explicitly, since those are legacy ways to set tunables relevant to memory allocation, which might affect exploitability of privileged executables.
 
-diff --git a/pkgs/data/fonts/iosevka/comfy.nix b/pkgs/data/fonts/iosevka/comfy.nix
-index 04fe020f861a..fb788b287635 100644
---- a/pkgs/data/fonts/iosevka/comfy.nix
-+++ b/pkgs/data/fonts/iosevka/comfy.nix
-@@ -30,7 +30,7 @@ let
-   privateBuildPlan = src.outPath + "/private-build-plans.toml";
-   makeIosevkaFont = set:
-     let superBuildNpmPackage = buildNpmPackage; in
--    (iosevka.override rec {
-+    (iosevka.override {
-       inherit set privateBuildPlan;
-       buildNpmPackage = args: superBuildNpmPackage
-         (args // {
+They are unset in `elf/dl-tunables.c:__tunables_init` in glibc when in secure mode.
