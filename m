@@ -1,114 +1,17 @@
-From: "Michael Brunner" <michaelbrunn3r@gmail.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] oreo-cursors-plus: init at unstable-2023-06-05
-Date: Wed, 04 Oct 2023 13:18:32 +0000
-Message-ID: <258995.patch.8343b8e59a40@nixpkgs.nixlore.dev>
-In-Reply-To: <258995@nixpkgs.nixlore.dev>
-References: <258995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pid1: init at 0.1.2
+Date: Wed, 04 Oct 2023 13:21:23 +0000
+Message-ID: <258928.r1657495723@nixpkgs.nixlore.dev>
+In-Reply-To: <258928@nixpkgs.nixlore.dev>
+References: <258928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258995/commits/8343b8e59a402122bb31fc915db21cc6b5b0a507
-X-GitHub-Login: MichaelBrunn3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258928#pullrequestreview-1657495723
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oreo-cursors-plus: init at unstable-2023-06-05
+Changes requested.
 
-oreo-cursors-plus: init at 1.0.20230604
-
-Add the oreo cursor theme.
-Original project is stale.
-Souravgoswami's fork adds features, hence "-plus".
-
-oreo-cursors-plus: init at unstable-2023-06-05
-
-oreo-cursors-plus: Change license to gpl2Only
-
-oreo-cursors-plus: Move definition to by-name
-
-oreo-cursors-plus: Applied suggested changes
-
-Apply suggestions by h7x4
-
-fix: Import writeText
----
- pkgs/by-name/or/oreo-cursors-plus/package.nix | 70 +++++++++++++++++++
- 1 file changed, 70 insertions(+)
- create mode 100644 pkgs/by-name/or/oreo-cursors-plus/package.nix
-
-diff --git a/pkgs/by-name/or/oreo-cursors-plus/package.nix b/pkgs/by-name/or/oreo-cursors-plus/package.nix
-new file mode 100644
-index 000000000000..d998718ad085
---- /dev/null
-+++ b/pkgs/by-name/or/oreo-cursors-plus/package.nix
-@@ -0,0 +1,70 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  ruby,
-+  inkscape,
-+  xorg,
-+  writeText,
-+  cursorsConf ? null, # If set to a string, overwrites contents of './cursors.conf'
-+}:
-+let
-+  newCursorsConf = writeText "oreo-cursors-plus.conf" cursorsConf;
-+in
-+stdenvNoCC.mkDerivation {
-+  pname = "oreo-cursors-plus";
-+  version = "unstable-2023-06-05";
-+  src = fetchFromGitHub {
-+    owner = "Souravgoswami";
-+    repo = "oreo-cursors";
-+    # At the time of writing, there are no version tags. The author will add them starting with the next version release.
-+    # Using the latest commit instead.
-+    rev = "9133204d60ca2c54be0df03b836968a1deac6b20";
-+    hash = "sha256-6oTyOQK7mkr+jWYbPNBlJ4BpT815lNJvsJjzdTmj+68=";
-+  };
-+
-+  nativeBuildInputs = lib.optionals (cursorsConf != null) [ ruby inkscape xorg.xcursorgen ];
-+
-+  # './cursors.conf' contains definitions of cursor variations to generate.
-+  configurePhase = ''
-+    runHook preConfigure
-+
-+    ${lib.optionalString (cursorsConf != null) ''
-+      cp ${newCursorsConf} cursors.conf
-+    ''}
-+
-+    runHook postConfigure
-+  '';
-+
-+  # The repo already contains the default cursors pre-generated in './dist'. Just copy these if './cursors.conf' is not overwritten.
-+  # Otherwise firs remove all default variations and build.
-+  buildPhase =''
-+      runHook preBuild
-+
-+      ${lib.optionalString (cursorsConf != null) ''
-+        rm -r {dist,src/oreo_*}
-+        export HOME=$TMP
-+        ruby generator/convert.rb
-+        make build
-+      ''}
-+
-+      runHook postBuild
-+    '';
-+
-+  installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out/share
-+      mv ./dist $out/share/icons
-+
-+      runHook postInstall
-+    '';
-+
-+  meta = {
-+    description = "Colored Material cursors with cute animations";
-+    homepage = "https://github.com/Souravgoswami/oreo-cursors";
-+    license = lib.licenses.gpl2Only;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [michaelBrunner];
-+  };
-+}
+Commit should be `pid1:` since the package name isn't `pid1-rs`
