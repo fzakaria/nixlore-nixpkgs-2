@@ -1,40 +1,64 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mariadb: 1.1.4 -> 1.1.7
-Date: Wed, 04 Oct 2023 18:17:15 +0000
-Message-ID: <259041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mariadb: 1.1.4 -> 1.1.7
+Date: Wed, 04 Oct 2023 18:17:16 +0000
+Message-ID: <259041.patch.686f7c95a783@nixpkgs.nixlore.dev>
+In-Reply-To: <259041@nixpkgs.nixlore.dev>
+References: <259041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259041/commits/686f7c95a78319c1adbb8d26da39310558ca06a0
 X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/mariadb-corporation/mariadb-connector-python/compare/v1.1.4...v1.1.7
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259041
-base-commit: c1a36c3baa9b0901878708c859979f43c15bd92a
+ .../python-modules/mariadb/default.nix        | 28 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mariadb/default.nix b/pkgs/development/python-modules/mariadb/default.nix
+index 54e31065a089..ef9b1361df59 100644
+--- a/pkgs/development/python-modules/mariadb/default.nix
++++ b/pkgs/development/python-modules/mariadb/default.nix
+@@ -1,19 +1,33 @@
+-{ buildPythonPackage, fetchPypi, libmysqlclient, lib, pythonOlder }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, libmysqlclient
++, pythonOlder
++, packaging
++, setuptools
++}:
+ 
+ buildPythonPackage rec {
+   pname = "mariadb";
+-  version = "1.1.4";
++  version = "1.1.7";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.8";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-c6CsvSrOOB7BvPxhztenmlGeZsAsJOEq5tJ7qgNxeHY=";
+-    extension = "zip";
++  src = fetchFromGitHub {
++    owner = "mariadb-corporation";
++    repo = "mariadb-connector-python";
++    rev = "v${version}";
++    hash = "sha256-OBtGIet7e0So5eaQFT2Q1GSfUzQVkcGxVE5ghCDqri8=";
+   };
+ 
+   nativeBuildInputs = [
+     libmysqlclient
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    packaging
+   ];
+ 
+   # Requires a running MariaDB instance
