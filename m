@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "carlthome" <carlthome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Packaging Request] nextcloud-client-nautilus
-Date: Thu, 07 Sep 2023 18:25:40 +0000
-Message-ID: <187774.closed.1694111140@nixpkgs.nixlore.dev>
-In-Reply-To: <187774@nixpkgs.nixlore.dev>
-References: <187774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firewall: add warning when firewall used with docker
+Date: Wed, 04 Oct 2023 16:24:26 +0000
+Message-ID: <187637.c1747247141@nixpkgs.nixlore.dev>
+In-Reply-To: <187637@nixpkgs.nixlore.dev>
+References: <187637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187774
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187637#issuecomment-1747247141
+X-GitHub-Login: carlthome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Think this PR should be reopened and merged. This is a big trust issue that creeped me out when checking `iptables` manually on a NixOS host.
