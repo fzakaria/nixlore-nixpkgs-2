@@ -1,37 +1,42 @@
-From: "joedevivo" <joedevivo@users.noreply.github.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jetbrains.rust-rover: fix darwin install
-Date: Wed, 04 Oct 2023 15:09:56 +0000
-Message-ID: <258814.rc1346037634@nixpkgs.nixlore.dev>
-In-Reply-To: <258814.rc1344832025@nixpkgs.nixlore.dev>
-References: <258814@nixpkgs.nixlore.dev> <258814.rc1344832025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aio-pika: 9.1.3 -> 9.3.0
+Date: Wed, 04 Oct 2023 15:12:31 +0000
+Message-ID: <259011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258814#discussion_r1346037634
-X-GitHub-Login: joedevivo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259011
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/darwin.nix b/pkgs/applications/editors/jetbrains/darwin.nix
-> @@ -27,10 +27,10 @@ stdenvNoCC.mkDerivation {
-> [...]
->      APP_DIR="$out/Applications/${product}.app"
->      mkdir -p "$APP_DIR"
-> -    cp -Tr "${product}.app" "$APP_DIR"
-> +    cp -Tr *.app "$APP_DIR"
->      mkdir -p "$out/bin"
->      cat << EOF > "$out/bin/${loname}"
-> -    open -na '$APP_DIR' --args "\$@"
-> +    open -na '$APP_DIR/Contents/MacOS/${loname}' --args "\$@"
+Diff: https://github.com/mosquito/aio-pika/compare/refs/tags/9.1.3...9.3.0
 
-I went ahead and reverted back to `$APP_DIR`, since [this doc](https://www.jetbrains.com/help/rust/working-with-the-ide-features-from-command-line.html) says is OK. I think all we lose from the `--wait` flag, described as follows: 
+Changelog: https://github.com/mosquito/aio-pika/blob/9.3.0/CHANGELOG.md
 
-> Wait for the files to be closed before returning to the command prompt.
-> 
-> For example, you can open file.txt with the following command:
->
-> rust --wait file.txt
->
-> The shell will be waiting until file.txt is closed.
+## Description of changes
 
-I'm not sure how important that is, but I would consider it an enhancement to the `jetbrains.*`, as opposed to just getting the `EAP` to work. I may consider that in a separate PR.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259011
+base-commit: fc66242d50cf5a4cc221b0a9a7bb4e03242ef58c
