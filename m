@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xorg.libX11: 1.8.6 -> 1.8.7, xorg.libXpm: 3.5.16 -> 3.5.17
+Subject: Re: [PATCH 0/5] nixos/hardware/cpu/x86/msr: init
 Date: Wed, 04 Oct 2023 13:25:21 +0000
-Message-ID: <258841.c1746875147@nixpkgs.nixlore.dev>
-In-Reply-To: <258841@nixpkgs.nixlore.dev>
-References: <258841@nixpkgs.nixlore.dev>
+Message-ID: <258994.c1746875156@nixpkgs.nixlore.dev>
+In-Reply-To: <258994@nixpkgs.nixlore.dev>
+References: <258994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258841#issuecomment-1746875147
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258994#issuecomment-1746875156
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport in https://github.com/NixOS/nixpkgs/pull/258996
+@RaitoBezarius we had a brief related conversation on Matrix. The additional context you have might make for an easy review.
