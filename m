@@ -1,17 +1,30 @@
-From: "maaslalani" <maaslalani@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] revive: 1.3.3 -> 1.3.4
-Date: Wed, 04 Oct 2023 07:40:32 +0000
-Message-ID: <258938.r1656857459@nixpkgs.nixlore.dev>
-In-Reply-To: <258938@nixpkgs.nixlore.dev>
-References: <258938@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_zeek_5.2.2_=E2=86=92_6.0.1?=
+Date: Wed, 04 Oct 2023 07:42:27 +0000
+Message-ID: <258954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258938#pullrequestreview-1656857459
-X-GitHub-Login: maaslalani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258954
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- Package name: zeek
+- Latest released version: [6.0.1](https://github.com/zeek/zeek/releases/tag/v6.0.1)
 
-Reviewed-by: maaslalani <maaslalani@users.noreply.github.com>
+- Current version on the unstable channel: 5.2.2
+- Current version on the stable/release channel: 5.2.2
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@pSub @marsam @tobim
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/258954
