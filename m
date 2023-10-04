@@ -1,17 +1,17 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-5_0: 5.0.19 -> 5.0.21
-Date: Wed, 04 Oct 2023 22:18:37 +0000
-Message-ID: <259033.r1658581226@nixpkgs.nixlore.dev>
-In-Reply-To: <259033@nixpkgs.nixlore.dev>
-References: <259033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtthost: init at 0.20.0
+Date: Wed, 04 Oct 2023 22:19:05 +0000
+Message-ID: <259017.c1747726376@nixpkgs.nixlore.dev>
+In-Reply-To: <259017@nixpkgs.nixlore.dev>
+References: <259017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259033#pullrequestreview-1658581226
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259017#issuecomment-1747726376
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: vifino <vifino@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2721
