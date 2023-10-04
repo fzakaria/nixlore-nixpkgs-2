@@ -1,25 +1,15 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xivlauncher: 1.0.4 -> 1.0.6
-Date: Wed, 04 Oct 2023 19:08:45 +0000
-Message-ID: <258794.rc1346340296@nixpkgs.nixlore.dev>
-In-Reply-To: <258794.rc1346306158@nixpkgs.nixlore.dev>
-References: <258794@nixpkgs.nixlore.dev> <258794.rc1346306158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security/wrappers: use musl rather than glibc and explicitly unset insecure env vars
+Date: Wed, 04 Oct 2023 19:13:12 +0000
+Message-ID: <259039.c1747487757@nixpkgs.nixlore.dev>
+In-Reply-To: <259039@nixpkgs.nixlore.dev>
+References: <259039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258794#discussion_r1346340296
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259039#issuecomment-1747487757
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/xivlauncher/default.nix b/pkgs/games/xivlauncher/default.nix
-> @@ -13,7 +13,7 @@ in
->        owner = "goatcorp";
->        repo = "XIVLauncher.Core";
->        inherit rev;
-> -      hash = "sha256-HbOo1aCBYnLXI2QZEBSRQNchHD2/fo50M2ZnIXkRn6Y=";
-> +      hash = "sha256-nGCaVALgx3wNLgy77dxc7Am3zZjmi10kqSEhZi/WFyA=";
-
-...argh ok I do get your hash from nix-build
-
-currently busy raiding but this feels like a problem I've hit before, so ignore me
+All wrappers now segfault on startup on my system.
