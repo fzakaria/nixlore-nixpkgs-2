@@ -1,27 +1,20 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.pytensor: 2.11.3 -> 2.17.1
-Date: Wed, 04 Oct 2023 12:15:46 +0000
-Message-ID: <255882.rc1345699988@nixpkgs.nixlore.dev>
-In-Reply-To: <255882.rc1343292916@nixpkgs.nixlore.dev>
-References: <255882@nixpkgs.nixlore.dev> <255882.rc1343292916@nixpkgs.nixlore.dev>
+Date: Wed, 04 Oct 2023 12:53:32 +0000
+Message-ID: <255882.c1746820010@nixpkgs.nixlore.dev>
+In-Reply-To: <255882@nixpkgs.nixlore.dev>
+References: <255882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255882#discussion_r1345699988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255882#issuecomment-1746820010
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytensor/default.nix b/pkgs/development/python-modules/pytensor/default.nix
-> @@ -16,21 +16,22 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "pymc-devs";
-> -    repo = pname;
-> +    repo = "pytensor";
->      rev = "refs/tags/rel-${version}";
-> -    hash = "sha256-4GDur8S19i8pZkywKHZUelmd2e0jZmC5HzF7o2esDl4=";
-> +    hash = "";
+Result of `nixpkgs-review pr 255882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ok fine, let's do that.
+  2 packages built:
+
+- python310Packages.pytensor
+- python310Packages.pytensor.dist
