@@ -1,31 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] {,nixos/}rkvm: init
-Date: Wed, 04 Oct 2023 16:36:49 +0000
-Message-ID: <250792.rc1346168576@nixpkgs.nixlore.dev>
-In-Reply-To: <250792.patch.f3ad4def37a2@nixpkgs.nixlore.dev>
-References: <250792@nixpkgs.nixlore.dev> <250792.patch.f3ad4def37a2@nixpkgs.nixlore.dev>
+Date: Wed, 04 Oct 2023 16:58:09 +0000
+Message-ID: <250792.c1747297781@nixpkgs.nixlore.dev>
+In-Reply-To: <250792@nixpkgs.nixlore.dev>
+References: <250792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250792#discussion_r1346168576
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250792#issuecomment-1747297781
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/rkvm.nix b/nixos/modules/services/misc/rkvm.nix
-> @@ -0,0 +1,167 @@
-> [...]
-> +        description = mdDoc "Structured server daemon configuration";
-> +      };
-> +    };
-> +
-> +    client = {
-> +      enable = mkEnableOption "the rkvm client daemon (input receiver)";
-> +
-> +      settings = mkOption rec {
-
-This `rec` seems unneeded.
-
-```suggestion
-      settings = mkOption {
-```
+feel free to commit your review fixes btw, I can squash before we merge if you don't want to force push, but otherwise it's unreasonably taking up hours of on-and-off nitpick fixes that do nearly nothing [functional].
