@@ -1,27 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.horizon-eda: init at 2.5.0
-Date: Wed, 04 Oct 2023 13:53:29 +0000
-Message-ID: <250633.rc1345837850@nixpkgs.nixlore.dev>
-In-Reply-To: <250633.rc1344316489@nixpkgs.nixlore.dev>
-References: <250633@nixpkgs.nixlore.dev> <250633.rc1344316489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {,nixos/}rkvm: init
+Date: Wed, 04 Oct 2023 13:54:49 +0000
+Message-ID: <250792.rc1345839982@nixpkgs.nixlore.dev>
+In-Reply-To: <250792.rc1343659191@nixpkgs.nixlore.dev>
+References: <250792@nixpkgs.nixlore.dev> <250792.rc1343659191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250633#discussion_r1345837850
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250792#discussion_r1345839982
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/horizon-eda/base.nix b/pkgs/applications/science/electronics/horizon-eda/base.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/nixos/modules/services/misc/rkvm.nix b/nixos/modules/services/misc/rkvm.nix
+> @@ -0,0 +1,168 @@
 > [...]
-> +    pkgs.libarchive
-> +    pkgs.libepoxy
-> +    pkgs.libgit2
-> +    pkgs.librsvg
-> +    pkgs.libuuid
-> +    pkgs.opencascade-occt
-> +    pkgs.podofo
-> +    pkgs.sqlite
+> +in
+> +{
+> +  meta.maintainers = with maintainers; [ ckie ];
+> +
+> +  options.services.rkvm = {
+> +    enable = mkOption {
+> +      default = cfg.server.enable || cfg.client.enable;
+> +      defaultText = literalExpression "cfg.server.enable || cfg.client.enable";
 
-see the new suggestion i added. Maybe `pkgs` is the wrong source
+that's nice! thank you (:
