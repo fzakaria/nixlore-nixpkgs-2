@@ -1,43 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pyoverkiz: 1.11.0 -> 1.12.0
-Date: Wed, 04 Oct 2023 00:55:33 +0000
-Message-ID: <258891.patch.c21f78b93a92@nixpkgs.nixlore.dev>
-In-Reply-To: <258891@nixpkgs.nixlore.dev>
-References: <258891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.35.0 -> 2.36.0
+Date: Wed, 04 Oct 2023 00:57:08 +0000
+Message-ID: <258887.c1745966620@nixpkgs.nixlore.dev>
+In-Reply-To: <258887@nixpkgs.nixlore.dev>
+References: <258887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258891/commits/c21f78b93a92862a984e66ba82af0696a802afd7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258887#issuecomment-1745966620
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/iMicknl/python-overkiz-api/compare/refs/tags/v1.11.0...v1.12.0
+It should be backported if the pr is accepted.
 
-Changelog: https://github.com/iMicknl/python-overkiz-api/releases/tag/v1.12.0
----
- pkgs/development/python-modules/pyoverkiz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyoverkiz/default.nix b/pkgs/development/python-modules/pyoverkiz/default.nix
-index 291bcee9c500..99a336f99d8b 100644
---- a/pkgs/development/python-modules/pyoverkiz/default.nix
-+++ b/pkgs/development/python-modules/pyoverkiz/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyoverkiz";
--  version = "1.11.0";
-+  version = "1.12.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "iMicknl";
-     repo = "python-overkiz-api";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ZwDqctkbF3PUu4F9s7amdBoOYQ15jJk64HK4I7rJX/A=";
-+    hash = "sha256-r2d/lc7x45usIhT09JSNnHSErJI4zrr+HuLhznoy1CM=";
-   };
- 
-   postPatch = ''
+[See changelog for stable to this version](https://github.com/cli/cli/compare/v2.29.0...v2.36.0)
