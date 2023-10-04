@@ -1,19 +1,17 @@
 From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] imhex: 1.30.1 -> unstable-2023-10-01
-Date: Wed, 04 Oct 2023 09:08:22 +0000
-Message-ID: <258964.c1746455943@nixpkgs.nixlore.dev>
+Date: Wed, 04 Oct 2023 09:11:10 +0000
+Message-ID: <258964.c1746460511@nixpkgs.nixlore.dev>
 In-Reply-To: <258964@nixpkgs.nixlore.dev>
 References: <258964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258964#issuecomment-1746455943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258964#issuecomment-1746460511
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like this relies on capstone >=5 
+Probably blocked by #252945
 
-https://github.com/WerWolv/ImHex/blob/a62ede784018f9d5aaf40587f71a1271429ab50b/lib/libimhex/include/hex/helpers/disassembler.hpp#L30
-
-https://github.com/capstone-engine/capstone/blob/1fc1011d669c893ecd7cb107d3a8e4976ff10e19/include/capstone/capstone.h#L51
+![2023-10-04_11-09](https://github.com/NixOS/nixpkgs/assets/89321978/ba388007-f550-47ba-841c-c7e6fbc13cda)
