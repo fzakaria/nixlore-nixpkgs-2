@@ -1,43 +1,26 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] rocm-related: 5.4.X -> 5.7.0
-Date: Wed, 04 Oct 2023 13:35:45 +0000
-Message-ID: <258328.c1746894029@nixpkgs.nixlore.dev>
-In-Reply-To: <258328@nixpkgs.nixlore.dev>
-References: <258328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: fix RuntimeError issue when building for armv7l and riscv64
+Date: Wed, 04 Oct 2023 13:50:36 +0000
+Message-ID: <258373.c1746921824@nixpkgs.nixlore.dev>
+In-Reply-To: <258373@nixpkgs.nixlore.dev>
+References: <258373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258328#issuecomment-1746894029
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258373#issuecomment-1746921824
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> At some point after `rocFFT` 5.5, the huge `rocfft-device-X.so` files are no longer generated, but instead we have a somewhat bigger kernel cache. If the output limit is still 3GB we should be alright.
+With this PR, `systemd` still builds on `x86_64-linux` native, and I can confirm `aarch64-linux` (cross, via `x86_64-linux`) also works.
 
-🎉 Hooray! Yeah ran into the same thing when trying to build this locally last night - makes maintenance for rocfft a lot simpler 😊
+I currently see a regression in `staging` for `aarch64-linux` native in `gnutls`, but this is unrelated to this PR:
 
-I think we still might want to keep `gpuTargets` as an option though:
+```
 
-```diff
-diff --git a/pkgs/development/rocm-modules/5/rocfft/default.nix b/pkgs/development/rocm-modules/5/rocfft/default.nix
-index 5325744540b5..ac50318622ce 100644
---- a/pkgs/development/rocm-modules/5/rocfft/default.nix
-+++ b/pkgs/development/rocm-modules/5/rocfft/default.nix
-@@ -14,6 +14,7 @@
- , gtest
- , openmp
- , rocrand
-+, gpuTargets ? [ ]
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -45,6 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DCMAKE_INSTALL_BINDIR=bin"
-     "-DCMAKE_INSTALL_LIBDIR=lib"
-     "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ] ++ lib.optionals (gpuTargets != [ ]) [
-+    "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-   ];
- 
-   passthru = {
+FAIL: test-fcntl
+================
+
+test-fcntl.c:269: assertion 'fcntl (fd, F_DUPFD_CLOEXEC, -1) == -1' failed
+FAIL test-fcntl (exit status: 134)
 ```
