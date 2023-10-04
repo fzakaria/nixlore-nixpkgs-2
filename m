@@ -1,15 +1,15 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "lodi" <lodi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmsis-pack-manager: propagate cffi properly
-Date: Wed, 04 Oct 2023 17:10:36 +0000
-Message-ID: <259032.c1747316351@nixpkgs.nixlore.dev>
-In-Reply-To: <259032@nixpkgs.nixlore.dev>
-References: <259032@nixpkgs.nixlore.dev>
+Subject: Re: borgbackup not cached and unable to build
+Date: Wed, 04 Oct 2023 17:12:13 +0000
+Message-ID: <259000.c1747320045@nixpkgs.nixlore.dev>
+In-Reply-To: <259000@nixpkgs.nixlore.dev>
+References: <259000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259032#issuecomment-1747316351
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259000#issuecomment-1747320045
+X-GitHub-Login: lodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging `pyocd` maintainers @frogamic and @sbruder
+Thank you very much!
