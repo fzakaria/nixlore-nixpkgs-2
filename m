@@ -1,27 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] php.buildComposerProject: warn about outdated vendorHash
-Date: Wed, 04 Oct 2023 13:03:42 +0000
-Message-ID: <258985.rc1345763685@nixpkgs.nixlore.dev>
-In-Reply-To: <258985.rc1345759482@nixpkgs.nixlore.dev>
-References: <258985@nixpkgs.nixlore.dev> <258985.rc1345759482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hpp-fcl: 2.3.5 -> 2.3.6
+Date: Wed, 04 Oct 2023 13:05:46 +0000
+Message-ID: <258781.c1746840944@nixpkgs.nixlore.dev>
+In-Reply-To: <258781@nixpkgs.nixlore.dev>
+References: <258781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258985#discussion_r1345763685
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258781#issuecomment-1746840944
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/php/hooks/composer-install-hook.sh b/pkgs/build-support/php/hooks/composer-install-hook.sh
-> @@ -22,12 +22,34 @@ composerInstallConfigureHook() {
-> [...]
-> +            update
-> +
-> +        mkdir -p $out
-> +        cp composer.lock $out/
-> +
-> +        echo
-> +        echo 'No composer.lock file found, consider adding one to your repository to ensure reproducible builds.'
-> +        echo 'In the meantime, a composer.lock file has been generated for you in $out/composer.lock'
+Result of `nixpkgs-review pr 258781` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Great :)
+  11 packages built:
+
+- crocoddyl
+- hpp-fcl
+- pinocchio
+- python310Packages.crocoddyl
+- python310Packages.example-robot-data
+- python310Packages.hpp-fcl
+- python310Packages.pinocchio
+- python311Packages.crocoddyl
+- python311Packages.example-robot-data
+- python311Packages.hpp-fcl
+- python311Packages.pinocchio
