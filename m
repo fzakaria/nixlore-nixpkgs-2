@@ -1,12 +1,12 @@
 From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/4]_mozillavpn:_2.16.1_=E2=86=92_2.17.1?=
-Date: Wed, 04 Oct 2023 08:16:41 +0000
-Message-ID: <258960.patch.803403d9fb58@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/4]_mozillavpn:_2.17.1_=E2=86=92_2.18.0?=
+Date: Wed, 04 Oct 2023 08:16:42 +0000
+Message-ID: <258960.patch.50379840d5e4@nixpkgs.nixlore.dev>
 In-Reply-To: <258960@nixpkgs.nixlore.dev>
 References: <258960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258960/commits/803403d9fb586892357f116d59f20b6292d12149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258960/commits/50379840d5e457e913f538e9e6d1b5b8b59b2b13
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
- pkgs/tools/networking/mozillavpn/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/tools/networking/mozillavpn/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/tools/networking/mozillavpn/default.nix b/pkgs/tools/networking/mozillavpn/default.nix
-index 6888b5aa4ab2..d07cc0197f6b 100644
+index d07cc0197f6b..7ffc0ce5e83f 100644
 --- a/pkgs/tools/networking/mozillavpn/default.nix
 +++ b/pkgs/tools/networking/mozillavpn/default.nix
 @@ -26,13 +26,13 @@
  
  let
    pname = "mozillavpn";
--  version = "2.16.1";
-+  version = "2.17.1";
+-  version = "2.17.1";
++  version = "2.18.0";
    src = fetchFromGitHub {
      owner = "mozilla-mobile";
      repo = "mozilla-vpn-client";
      rev = "v${version}";
      fetchSubmodules = true;
--    hash = "sha256-UMWBn3DoEU1fG7qh6F0GOhOqod+grPwp15wSSdP0eCo=";
-+    hash = "sha256-sxkah+tVCbw62A57ia0JnOgmdqojL7inoSStilEhoMg=";
+-    hash = "sha256-sxkah+tVCbw62A57ia0JnOgmdqojL7inoSStilEhoMg=";
++    hash = "sha256-DCYRzq5b1rzmrT5r5BgBJ6bWSxvOA6hQBU0vhhBfT1s=";
    };
    patches = [ ];
  
@@ -41,31 +41,22 @@ index 6888b5aa4ab2..d07cc0197f6b 100644
      inherit src patches;
      name = "${pname}-${version}-extension-bridge";
      preBuild = "cd extension/bridge";
--    hash = "sha256-1wYTRc+NehiHwAd/2CmsJNv/TV6wH5wXwNiUdjzEUIk=";
-+    hash = "sha256-3sncaaeUdCQd8yZHu9z54BaXEvNOqn7sqsUREIOIxDY=";
+-    hash = "sha256-3sncaaeUdCQd8yZHu9z54BaXEvNOqn7sqsUREIOIxDY=";
++    hash = "sha256-PK4Vdw9I+XJmMARHJkPsRv1MSkiHwOgCA+DWasXouV8=";
    };
    signatureDeps = rustPlatform.fetchCargoTarball {
      inherit src patches;
      name = "${pname}-${version}-signature";
      preBuild = "cd signature";
--    hash = "sha256-oaKkQWMYkAy1c2biVt+GyjHBeYb2XkuRvFrWQJJIdPw=";
-+    hash = "sha256-E/DutZai+Jq/5pq5wQ4haZUkb4Roq2Loh0epZNGxOtw=";
+-    hash = "sha256-E/DutZai+Jq/5pq5wQ4haZUkb4Roq2Loh0epZNGxOtw=";
++    hash = "sha256-PEB/O25KrGk8U79bkIISqa3TrpPM346TxvuiJ5NsFFM=";
    };
    qtgleanDeps = rustPlatform.fetchCargoTarball {
      inherit src patches;
      name = "${pname}-${version}-qtglean";
      preBuild = "cd qtglean";
--    hash = "sha256-cqfiOBS8xFC2BbYp6BJWK6NHIU0tILSgu4eo3Ik4YqY=";
-+    hash = "sha256-1uGAP/OLo/lr4PHEBS+R4odkpNJl7oSIYx9cfCQKsC4=";
+-    hash = "sha256-1uGAP/OLo/lr4PHEBS+R4odkpNJl7oSIYx9cfCQKsC4=";
++    hash = "sha256-ma2PkkvZyHEMrE6W/y9SeYOQAWKZP5hTLkgRQt4hwEQ=";
    };
  
  in
-@@ -110,7 +110,7 @@ stdenv.mkDerivation {
-   dontCargoSetupPostUnpack = true;
- 
-   postPatch = ''
--    substituteInPlace src/apps/vpn/cmake/linux.cmake \
-+    substituteInPlace src/cmake/linux.cmake \
-       --replace '/etc/xdg/autostart' "$out/etc/xdg/autostart" \
-       --replace '/usr/share/dbus-1' "$out/share/dbus-1" \
-       --replace '${"$"}{SYSTEMD_UNIT_DIR}' "$out/lib/systemd/system"
