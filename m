@@ -1,42 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "arkivm" <arkivm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] spotdl: unpin ytmusicapi
-Date: Wed, 04 Oct 2023 00:34:53 +0000
-Message-ID: <258884.patch.3bd813650483@nixpkgs.nixlore.dev>
-In-Reply-To: <258884@nixpkgs.nixlore.dev>
-References: <258884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix inkscape extensions
+Date: Wed, 04 Oct 2023 00:38:05 +0000
+Message-ID: <258885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258884/commits/3bd81365048362a5a2baa6da43f3e7d6cbcf2380
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258885
+X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/spotdl/default.nix | 13 +------------
- 1 file changed, 1 insertion(+), 12 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/audio/spotdl/default.nix b/pkgs/tools/audio/spotdl/default.nix
-index 53fdbd677f75..6b7a75bfb61e 100644
---- a/pkgs/tools/audio/spotdl/default.nix
-+++ b/pkgs/tools/audio/spotdl/default.nix
-@@ -6,18 +6,7 @@
- }:
- 
- let
--  python = python3.override {
--    packageOverrides = self: super: {
--      ytmusicapi = super.ytmusicapi.overridePythonAttrs (old: rec {
--        version = "0.25.1";
--        src = fetchPypi {
--          inherit (old) pname;
--          inherit version;
--          hash = "sha256-uc/fgDetSYaCRzff0SzfbRhs3TaKrfE2h6roWkkj8yQ=";
--        };
--      });
--    };
--  };
-+  python = python3;
- in python.pkgs.buildPythonApplication rec {
-   pname = "spotdl";
-   version = "4.2.1";
+* Fix inkscape manage extensions #197044
+* Update hexmap extension
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/258885
+base-commit: a280ee5731306413016b44591919a10ed5241378
