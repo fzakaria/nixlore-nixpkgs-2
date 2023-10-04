@@ -1,27 +1,35 @@
-From: "camillemndn" <camillemndn@users.noreply.github.com>
+From: "avh4" <avh4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/clevis: init & support for zfs, bcachefs and luks
-Date: Wed, 04 Oct 2023 00:03:08 +0000
-Message-ID: <257525.rc1344892546@nixpkgs.nixlore.dev>
-In-Reply-To: <257525.rc1342946401@nixpkgs.nixlore.dev>
-References: <257525@nixpkgs.nixlore.dev> <257525.rc1342946401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feishin: 0.3.0 -> 0.4.1
+Date: Wed, 04 Oct 2023 01:50:41 +0000
+Message-ID: <257430.c1746005150@nixpkgs.nixlore.dev>
+In-Reply-To: <257430@nixpkgs.nixlore.dev>
+References: <257430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257525#discussion_r1344892546
-X-GitHub-Login: camillemndn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257430#issuecomment-1746005150
+X-GitHub-Login: avh4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/tang.nix b/nixos/modules/services/security/tang.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +      default = false;
-> +      description = mdDoc "Whether to open ports in the firewall for the server.";
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable (mkMerge [
-> +    {
-> +      systemd.services."tangd@" = {
+I'm getting a hash mismatch on the downloaded source when I try this:
 
-I actually thought about this, also because it is easier to maintain, but is it common in nixpkgs to use pre-made unit files? Anyway we might rebase on another PR for the tang module!
+```
+❯ nix-build -A feishin
+these 2 derivations will be built:
+  /nix/store/f2avlgxvai0aqn53gglxwx9zrp5bxxs6-Feishin-0.4.0-linux-x64.tar.xz.drv
+  /nix/store/s080fbrv6nplv9sz1c7219rdif3jg98l-feishin-0.4.0.drv
+building '/nix/store/f2avlgxvai0aqn53gglxwx9zrp5bxxs6-Feishin-0.4.0-linux-x64.tar.xz.drv'...
+
+trying https://github.com/jeffvli/feishin/releases/download/v0.4.0/Feishin-0.4.0-linux-x64.tar.xz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100 68.4M  100 68.4M    0     0  8223k      0  0:00:08  0:00:08 --:--:-- 9129k
+error: hash mismatch in fixed-output derivation '/nix/store/f2avlgxvai0aqn53gglxwx9zrp5bxxs6-Feishin-0.4.0-linux-x64.tar.xz.drv':
+         specified: sha256-KA40AJ55s2HQLCJvS7ZRJcAjlCuELRm5DRcRVJles8s=
+            got:    sha256-2S2/UA9tU3wAtOwR8P82rU/wkI4neGOgAaGrEi5NstU=
+error: 1 dependencies of derivation '/nix/store/s080fbrv6nplv9sz1c7219rdif3jg98l-feishin-0.4.0.drv' failed to build
+```
+
+Is this just something weird with my environment, or maybe did feishin's 0.4.0 tag change since you created the PR?
