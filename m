@@ -1,19 +1,23 @@
-From: "aykevl" <aykevl@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tinygo: 0.26.0 -> 0.30.0
-Date: Tue, 03 Oct 2023 20:53:40 +0000
-Message-ID: <251527.r1656077340@nixpkgs.nixlore.dev>
-In-Reply-To: <251527@nixpkgs.nixlore.dev>
-References: <251527@nixpkgs.nixlore.dev>
+Date: Wed, 04 Oct 2023 07:18:52 +0000
+Message-ID: <251527.rc1345311630@nixpkgs.nixlore.dev>
+In-Reply-To: <251527.rc1343832054@nixpkgs.nixlore.dev>
+References: <251527@nixpkgs.nixlore.dev> <251527.rc1343832054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251527#pullrequestreview-1656077340
-X-GitHub-Login: aykevl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251527#discussion_r1345311630
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi all, I'm a maintainer of TinyGo :) I was working on updating the Nix package but then I discovered this PR.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17553,12 +17553,9 @@ with pkgs;
+>    tinycc = darwin.apple_sdk_11_0.callPackage ../development/compilers/tinycc { };
+>  
+>    tinygo = callPackage ../development/compilers/tinygo {
+> -    llvmPackages = llvmPackages_14;
+> +    llvmPackages = llvmPackages_15;
 
-Some review comments/questions inline.
-
-One additional comment: avrgcc is no longer needed and can be removed. The avr-gcc and avr-libc dependencies have been removed a long time ago, and have been replaced by built-in equivalents (clang, picolibc).
+fixed build with 16
