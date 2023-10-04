@@ -1,27 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.python-hl7: init at 0.4.5
-Date: Wed, 04 Oct 2023 22:35:45 +0000
-Message-ID: <259013.rc1346546974@nixpkgs.nixlore.dev>
-In-Reply-To: <259013.rc1346081940@nixpkgs.nixlore.dev>
-References: <259013@nixpkgs.nixlore.dev> <259013.rc1346081940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] u-boot: 2023.07.02 -> 2023.10
+Date: Wed, 04 Oct 2023 22:39:43 +0000
+Message-ID: <258701.c1747744727@nixpkgs.nixlore.dev>
+In-Reply-To: <258701@nixpkgs.nixlore.dev>
+References: <258701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259013#discussion_r1346546974
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258701#issuecomment-1747744727
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-hl7/default.nix b/pkgs/development/python-modules/python-hl7/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    repo = "python-hl7";
-> +    rev = "refs/tags/${version}";
-> +    hash = "sha256-9uFdyL4+9KSWXflyOMOeUudZTv4NwYPa0ADNTmuVbqo=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    setuptools
-> +    wheel
-
-Removed, thanks.
+This PR fixes the SCP build failures: https://github.com/NixOS/nixpkgs/pull/252111
