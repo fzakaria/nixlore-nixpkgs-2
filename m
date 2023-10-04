@@ -1,27 +1,17 @@
 From: "aykevl" <aykevl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tinygo: 0.26.0 -> 0.30.0
-Date: Wed, 04 Oct 2023 12:02:58 +0000
-Message-ID: <251527.rc1345683030@nixpkgs.nixlore.dev>
-In-Reply-To: <251527.rc1344703736@nixpkgs.nixlore.dev>
-References: <251527@nixpkgs.nixlore.dev> <251527.rc1344703736@nixpkgs.nixlore.dev>
+Date: Wed, 04 Oct 2023 12:17:02 +0000
+Message-ID: <251527.c1746759117@nixpkgs.nixlore.dev>
+In-Reply-To: <251527@nixpkgs.nixlore.dev>
+References: <251527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251527#discussion_r1345683030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251527#issuecomment-1746759117
 X-GitHub-Login: aykevl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/tinygo/default.nix b/pkgs/development/compilers/tinygo/default.nix
-> @@ -121,27 +122,30 @@ buildGoModule rec {
-> [...]
-> +      finalRoot=$out/share/tinygo
-> +
-> +      for target in thumbv6m-unknown-unknown-eabi-cortex-m0 thumbv6m-unknown-unknown-eabi-cortex-m0plus thumbv7em-unknown-unknown-eabi-cortex-m4; do
-> +        mkdir -p $finalRoot/pkg/$target
-> +        for lib in compiler-rt picolibc; do
-> +          ${tinygoForBuild} build-library -target=''${target#*eabi-} -o $finalRoot/pkg/$target/$lib $lib
-> +        done
->        done
+> Please feel free to open your own PR ( if this makes collaboration easier, I don't really care which PR gets merged )
 
-The whole area the comment applies to, so yeah the `build-library` calls, the surrounding loops and the `finalRoot` variable.
+I think I'd prefer if this PR was merged first just to update the package, and then I can look into simplifying some things. Because I'm not at all familiar with Nix (like, I barely know the difference between "derivation", "flake", and "package").
