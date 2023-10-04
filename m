@@ -1,15 +1,15 @@
-From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
+From: "arkivm" <arkivm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: super-slicer segmentation fault on startup
-Date: Wed, 04 Oct 2023 22:11:02 +0000
-Message-ID: <245255.closed.1696457462@nixpkgs.nixlore.dev>
-In-Reply-To: <245255@nixpkgs.nixlore.dev>
-References: <245255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] inkscape: 1.2.2 -> 1.3, lib2geom: 1.2.2 -> 1.3
+Date: Wed, 04 Oct 2023 23:41:59 +0000
+Message-ID: <245431.c1747795671@nixpkgs.nixlore.dev>
+In-Reply-To: <245431@nixpkgs.nixlore.dev>
+References: <245431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245255
-X-GitHub-Login: thorstenweber83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245431#issuecomment-1747795671
+X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+v1.3 is still broken on darwin, and v1.3.1 is not going to be a [long wait](https://gitlab.com/groups/inkscape/-/milestones/14#tab-issues) (Nov 15).
