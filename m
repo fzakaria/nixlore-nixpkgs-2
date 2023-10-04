@@ -1,27 +1,22 @@
-From: "jue89" <jue89@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.horizon-eda: init at 2.5.0
-Date: Wed, 04 Oct 2023 12:08:46 +0000
-Message-ID: <250633.rc1345690808@nixpkgs.nixlore.dev>
-In-Reply-To: <250633.rc1344316489@nixpkgs.nixlore.dev>
-References: <250633@nixpkgs.nixlore.dev> <250633.rc1344316489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {,nixos/}rkvm: init
+Date: Wed, 04 Oct 2023 13:52:11 +0000
+Message-ID: <250792.rc1345835856@nixpkgs.nixlore.dev>
+In-Reply-To: <250792.rc1343705770@nixpkgs.nixlore.dev>
+References: <250792@nixpkgs.nixlore.dev> <250792.rc1343705770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250633#discussion_r1345690808
-X-GitHub-Login: jue89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250792#discussion_r1345835856
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/horizon-eda/base.nix b/pkgs/applications/science/electronics/horizon-eda/base.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    pkgs.libarchive
-> +    pkgs.libepoxy
-> +    pkgs.libgit2
-> +    pkgs.librsvg
-> +    pkgs.libuuid
-> +    pkgs.opencascade-occt
-> +    pkgs.podofo
-> +    pkgs.sqlite
+> diff --git a/nixos/modules/services/misc/rkvm.nix b/nixos/modules/services/misc/rkvm.nix
+> @@ -0,0 +1,168 @@
+> +{ config, pkgs, lib, ... }:
+> +
+> +with lib;
 
-I realized that `pkgs.mesa` and `mesa` aren't the same when the python module is built. The `callPackage` provided by *python-packages.nix* seems to include all python packages in the top-scope and the python module of `mesa` overrides the package `mesa`. Or am I misunderstanding the concept how `callPackage` works?
+Why? ripgrep in Doom shows 23139 usages of `with lib;` in nixpkgs:
+![screenshot](https://github.com/NixOS/nixpkgs/assets/25263210/d88bb6e4-765b-44fa-b941-13902ae175c8)
