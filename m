@@ -1,27 +1,27 @@
-From: "psibi" <psibi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rucredstash: 0.9.0 -> 0.9.2
-Date: Wed, 04 Oct 2023 11:54:00 +0000
-Message-ID: <258931.rc1345670620@nixpkgs.nixlore.dev>
-In-Reply-To: <258931.rc1345400201@nixpkgs.nixlore.dev>
-References: <258931@nixpkgs.nixlore.dev> <258931.rc1345400201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catatonit: 0.1.7 -> 0.2.0
+Date: Wed, 04 Oct 2023 11:54:54 +0000
+Message-ID: <258952.rc1345671594@nixpkgs.nixlore.dev>
+In-Reply-To: <258952.patch.6a62df5a8f02@nixpkgs.nixlore.dev>
+References: <258952@nixpkgs.nixlore.dev> <258952.patch.6a62df5a8f02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258931#discussion_r1345670620
-X-GitHub-Login: psibi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258952#discussion_r1345671594
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/rucredstash/default.nix b/pkgs/tools/security/rucredstash/default.nix
-> @@ -1,35 +1,28 @@
+> diff --git a/pkgs/applications/virtualization/catatonit/default.nix b/pkgs/applications/virtualization/catatonit/default.nix
+> @@ -2,25 +2,15 @@
 > [...]
-> +    [ lib.optional stdenv.isDarwin Security ];
-> +
-> +  cargoSha256 = "sha256-TYobVjjzrK3gprZcYyY98EvdASkq4urB+WiLlbJbwmk=";
+> -    sha256 = "sha256-jX4fYC/rpfd3ro2UZ6OEu4kU5wpusOwmEVPWEjxwlW4=";
+> +    sha256 = "sha256-AqJURf4OrPHfTm5joA3oPXH4McE1k0ouvDXAF3jiwgk=";
+>    };
 >  
->    meta = with lib; {
-> -    description = "Rust port for credstash. Manages credentials securely in AWS cloud";
-> +    description =
-> +      "Rust port for credstash. Manages credentials securely in AWS cloud.";
+> -  patches = [
+> -    # Pull the fix pending upstream inclusion to support automake-1.16.5:
+> -    #  https://github.com/openSUSE/catatonit/pull/18
+> -    (fetchpatch {
 
-Addressed, thanks!
+You forgot to remove the unused fetchpatch from inputs. :)
