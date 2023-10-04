@@ -1,27 +1,26 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
-Date: Wed, 04 Oct 2023 18:04:24 +0000
-Message-ID: <259040.c1747393527@nixpkgs.nixlore.dev>
-In-Reply-To: <259040@nixpkgs.nixlore.dev>
-References: <259040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uhd: build with utils by default
+Date: Wed, 04 Oct 2023 18:04:52 +0000
+Message-ID: <258968.c1747394199@nixpkgs.nixlore.dev>
+In-Reply-To: <258968@nixpkgs.nixlore.dev>
+References: <258968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259040#issuecomment-1747393527
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258968#issuecomment-1747394199
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More pings since GitHub limits the amount of pings, please refer to the original issue for the checkboxes
+Note that the closure size difference is bigger:
 
-# Modules
+```
+$ du -sch $(nix-store -qR /nix/store/4d0zv8qliz8bwysrhm4f7wwzg4vagxry-uhd-4.4.0.0) | grep total
+652M    total
+$ du -sch $(nix-store -qR /nix/store/mbyymjcgxdbc85r79n39l92vphfs7pgp-uhd-4.4.0.0) | grep total
+771M    total
+```
 
-- ACME: [...] @emilazy @flokli @m1cr0man
+(18% increase.)
 
-# Internals
-
-- Docs: @asymmetric @ryantm
-- Marketing: @garbas @tomberek
-- Module system: @infinisil @roberth
-- Nix/nix-cli ecosystem: @edolstra @grahamc @nbp
-- NixOS tests: @tfc
+But personally I'd rather have one uhd package with enableUtils = true than to split them. Given that uhd itself is ~500 MB, adding an extra package isn't exactly free.
