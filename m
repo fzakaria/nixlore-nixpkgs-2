@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmsis-pack-manager: propagate cffi properly
-Date: Wed, 04 Oct 2023 22:19:07 +0000
-Message-ID: <259032.c1747726391@nixpkgs.nixlore.dev>
-In-Reply-To: <259032@nixpkgs.nixlore.dev>
-References: <259032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openssh*: 9.4p1 -> 9.5p1
+Date: Wed, 04 Oct 2023 22:20:46 +0000
+Message-ID: <259051.r1658583033@nixpkgs.nixlore.dev>
+In-Reply-To: <259051@nixpkgs.nixlore.dev>
+References: <259051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259032#issuecomment-1747726391
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259051#pullrequestreview-1658583033
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2721
+Thank you!
+
+Reviewed-by: wahjava <wahjava@users.noreply.github.com>
