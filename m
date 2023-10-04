@@ -1,15 +1,25 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dbaynard" <dbaynard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] minimal-bootstrap.*: rebuild packages with musl
-Date: Wed, 04 Oct 2023 19:39:09 +0000
-Message-ID: <257559.merged.1696448349@nixpkgs.nixlore.dev>
-In-Reply-To: <257559@nixpkgs.nixlore.dev>
-References: <257559@nixpkgs.nixlore.dev>
+Subject: Re: pg_selfupdate doesn't build with postgresql-16 on macos
+Date: Wed, 04 Oct 2023 20:29:53 +0000
+Message-ID: <257827.c1747593946@nixpkgs.nixlore.dev>
+In-Reply-To: <257827@nixpkgs.nixlore.dev>
+References: <257827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257559
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257827#issuecomment-1747593946
+X-GitHub-Login: dbaynard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d007e8a60c4d1d4ea02ab9912573fb839ef6c88.
+Following some digging through the postgres history, I was able to get the original to build using this.
+
+```nix
+pg_safeupdate.overrideAttrs (old: {
+  buildFlags = [ ''DLSUFFIX=".so"'' ];
+});
+```
+
+This fixes it the _other_ way, ensuring that the build script creates the `.so` file.
+
+So there are two options; I'm not sure which is preferable, but the same one should be rolled out across all the plugin definitions. I think the right option is to follow the change from postgres, and use the `hostPlatform` shared library extension.
