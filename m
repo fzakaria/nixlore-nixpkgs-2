@@ -1,10 +1,12 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiohue: 4.6.2 -> 4.7.0
-Date: Wed, 04 Oct 2023 14:57:18 +0000
-Message-ID: <259010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiohue: 4.6.2 -> 4.7.0
+Date: Wed, 04 Oct 2023 14:57:19 +0000
+Message-ID: <259010.patch.39268ca26dad@nixpkgs.nixlore.dev>
+In-Reply-To: <259010@nixpkgs.nixlore.dev>
+References: <259010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259010/commits/39268ca26dad237d4dfd442cbf9e4ceb7846b5ee
 X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,53 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/home-assistant-libs/aiohue/compare/refs/tags/4.6.2...4.7.0
 
 Changelog: https://github.com/home-assistant-libs/aiohue/releases/tag/4.7.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259010
-base-commit: fc66242d50cf5a4cc221b0a9a7bb4e03242ef58c
+ .../development/python-modules/aiohue/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiohue/default.nix b/pkgs/development/python-modules/aiohue/default.nix
+index efd590e7e827..f3de14ffa402 100644
+--- a/pkgs/development/python-modules/aiohue/default.nix
++++ b/pkgs/development/python-modules/aiohue/default.nix
+@@ -6,12 +6,15 @@
+ , fetchFromGitHub
+ , pytestCheckHook
+ , pythonOlder
++, setuptools
++, pytest-asyncio
++, pytest-aiohttp
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aiohue";
+-  version = "4.6.2";
+-  format = "setuptools";
++  version = "4.7.0";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+@@ -19,9 +22,13 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-DzslGfKwsXXWWhbTb0apJCsnNdnUe7AbvrRT8ZnPbVU=";
++    hash = "sha256-t48rUPAM0XpbDreCwHU/smoyhPtxhwrpDkb1170GkQM=";
+   };
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     awesomeversion
+     aiohttp
+@@ -30,6 +37,8 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
++    pytest-asyncio
++    pytest-aiohttp
+   ];
+ 
+   pythonImportsCheck = [
