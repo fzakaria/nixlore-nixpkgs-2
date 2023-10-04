@@ -1,44 +1,149 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xdg-desktop-portal: 1.16.0 -> 1.18.0
-Date: Wed, 04 Oct 2023 04:30:42 +0000
-Message-ID: <258924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xdg-desktop-portal: 1.16.0 -> 1.18.0
+Date: Wed, 04 Oct 2023 04:30:43 +0000
+Message-ID: <258924.patch.abe2c872fe55@nixpkgs.nixlore.dev>
+In-Reply-To: <258924@nixpkgs.nixlore.dev>
+References: <258924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258924/commits/abe2c872fe556dbbd6a3475a4f3ef5125da96de4
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Version bump. Upstream changed build system to only meson so updated derivation to use meson configurations.
-
-https://github.com/flatpak/xdg-desktop-portal/releases/tag/1.18.0
-
-EDIT: Still testing.. looks like it not be working correctly with new setup.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/258924
-base-commit: 21eae3c0fe39b8ea31b865a21fcd576c821a7b7a
+ .../libraries/xdg-desktop-portal/default.nix  | 56 ++++++++++++-------
+ 1 file changed, 37 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+index 2cadab4a6742..5a7351f1dced 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+@@ -1,33 +1,38 @@
+ { lib
+ , acl
+-, autoreconfHook
++, bubblewrap
+ , dbus
++, docbook_xml_dtd_412
++, docbook_xml_dtd_43
++, docbook_xsl
+ , fetchFromGitHub
+ , flatpak
+ , fuse3
+-, bubblewrap
+-, systemdMinimal
++, gdk-pixbuf
+ , geoclue2
+ , glib
+ , gsettings-desktop-schemas
+ , json-glib
+ , libportal
++, librsvg
+ , libxml2
++, meson
++, ninja
+ , nixosTests
+ , pipewire
+-, gdk-pixbuf
+-, librsvg
+-, python3
+ , pkg-config
+-, stdenv
++, python3
+ , runCommand
++, stdenv
++, systemdMinimal
+ , wrapGAppsHook
++, xmlto
+ , enableGeoLocation ? true
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xdg-desktop-portal";
+-  version = "1.16.0";
++  version = "1.18.0";
+ 
+   outputs = [ "out" "installedTests" ];
+ 
+@@ -35,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "flatpak";
+     repo = "xdg-desktop-portal";
+     rev = finalAttrs.version;
+-    sha256 = "sha256-5VNauinTvZrSaQzyP/quL/3p2RPcTJUDLscEQMJpvYA=";
++    hash = "sha256-zp7HBqnjHVs7y6CI1LyL65/UIdxl8VgmP6DtscWYWWg=";
+   };
+ 
+   patches = [
+@@ -49,7 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   nativeBuildInputs = [
+-    autoreconfHook
++    meson
++    ninja
+     libxml2
+     pkg-config
+     wrapGAppsHook
+@@ -57,16 +63,20 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     acl
++    bubblewrap
+     dbus
++    docbook_xml_dtd_412
++    docbook_xml_dtd_43
++    docbook_xsl
+     flatpak
+     fuse3
+-    bubblewrap
+-    systemdMinimal # libsystemd
+     glib
+     gsettings-desktop-schemas
+     json-glib
+     libportal
+     pipewire
++    systemdMinimal # libsystemd
++    xmlto
+ 
+     # For icon validator
+     gdk-pixbuf
+@@ -74,22 +84,30 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # For document-fuse installed test.
+     (python3.withPackages (pp: with pp; [
++      dbus-python
++      docutils
+       pygobject3
++      pytest
++      python-dbusmock
+     ]))
+   ] ++ lib.optionals enableGeoLocation [
+     geoclue2
+   ];
+ 
+-  configureFlags = [
+-    "--enable-installed-tests"
++  mesonFlags = [
++    "--datadir=${placeholder "out"}/share"
++    "--libexecdir=${placeholder "out"}/libexec"
++    "--localedir=${placeholder "out"}/share/locale"
++    "--sysconfdir=${placeholder "out"}/etc"
++    (lib.mesonOption "installed-tests" "true")
+   ] ++ lib.optionals (!enableGeoLocation) [
+-    "--disable-geoclue"
++    (lib.mesonOption "geoclue" "false")
+   ];
+ 
+-  makeFlags = [
+-    "installed_testdir=${placeholder "installedTests"}/libexec/installed-tests/xdg-desktop-portal"
+-    "installed_test_metadir=${placeholder "installedTests"}/share/installed-tests/xdg-desktop-portal"
+-  ];
++  postInstall = ''
++    moveToOutput "libexec/installed-tests" "$installedTests"
++    moveToOutput "share/installed-tests" "$installedTests"
++  '';
+ 
+   passthru = {
+     tests = {
