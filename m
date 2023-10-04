@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
-Date: Wed, 04 Oct 2023 21:36:52 +0000
-Message-ID: <259040.c1747677503@nixpkgs.nixlore.dev>
-In-Reply-To: <259040@nixpkgs.nixlore.dev>
-References: <259040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openxr-loader: 1.0.28 -> 1.0.30
+Date: Wed, 04 Oct 2023 21:38:44 +0000
+Message-ID: <258880.merged.1696455524@nixpkgs.nixlore.dev>
+In-Reply-To: <258880@nixpkgs.nixlore.dev>
+References: <258880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259040#issuecomment-1747677503
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258880
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No blockers for the module system
+Merged into master as 68cfbb64c5ed4a162a400b4d8d70b9e9ef1134d8.
