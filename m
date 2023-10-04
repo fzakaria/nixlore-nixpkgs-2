@@ -1,35 +1,43 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sway: add enableRealtime option
-Date: Wed, 04 Oct 2023 21:36:17 +0000
-Message-ID: <259066.c1747676812@nixpkgs.nixlore.dev>
-In-Reply-To: <259066@nixpkgs.nixlore.dev>
-References: <259066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] python3Packages.{torch,torch-bin}: 2.0.1 -> 2.1.1
+Date: Wed, 04 Oct 2023 21:38:42 +0000
+Message-ID: <259068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259066#issuecomment-1747676812
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To test:
+## Description of changes
 
-```
-ps -cTa | grep sway
-3691858 3691858 RR   41 tty7     00:00:02 sway
-3691858 3691861 TS   39 tty7     00:00:00 sway:cs0
-3691858 3691862 B    39 tty7     00:00:00 sway:disk$0
-3691858 3691863 TS   39 tty7     00:00:00 sway:sh0
-3691858 3691864 B    39 tty7     00:00:00 sway:shlo0
-3691858 3691865 TS   39 tty7     00:00:00 sway:gdrv0
-3691858 3691866 TS   39 tty7     00:00:00 sway:gl0
-3691858 3691867 TS   39 tty7     00:00:00 sway:sh1
-3691858 3691868 TS   39 tty7     00:00:00 sway:sh2
-3691858 3691869 TS   39 tty7     00:00:00 sway:sh3
-3691858 3691870 B    39 tty7     00:00:00 sway:disk$0
-3691858 3691871 TS   39 tty7     00:00:00 sway:sh0
-3691858 3691872 B    39 tty7     00:00:00 sway:shlo0
-3691879 3691879 TS   39 tty7     00:00:00 swaybg
-```
+Update `torch` and `torch-bin`.
+Changelog: https://github.com/pytorch/pytorch/releases/tag/v2.1.1
 
-You can see that the main `sway` binary is running with `RR` class for scheduling, that is for `SCHED_RR` (see: https://unix.stackexchange.com/a/407615).
+cc @teh @thoughtpolice @tscholak
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259068
+base-commit: 1d0ac6afe38fb845058525b8a0e1b2fd05e0c15a
