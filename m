@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.slack-sdk: 3.22.0 -> 3.23.0
-Date: Wed, 04 Oct 2023 18:26:28 +0000
-Message-ID: <259020.merged.1696443988@nixpkgs.nixlore.dev>
-In-Reply-To: <259020@nixpkgs.nixlore.dev>
-References: <259020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiohue: 4.6.2 -> 4.7.0
+Date: Wed, 04 Oct 2023 18:27:03 +0000
+Message-ID: <259010.c1747424557@nixpkgs.nixlore.dev>
+In-Reply-To: <259010@nixpkgs.nixlore.dev>
+References: <259010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259020
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259010#issuecomment-1747424557
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cb1bd38bcd34314edc13306779e92d8683388e0.
+Combined with #257679 and picked as 44b5dd6f3ca0bf47d39e0d135e5e3df402f2004e.
