@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cudaPackages.setupCudaHook: init
-Date: Tue, 25 Jul 2023 18:24:12 +0000
-Message-ID: <233581.merged.1690309452@nixpkgs.nixlore.dev>
-In-Reply-To: <233581@nixpkgs.nixlore.dev>
-References: <233581@nixpkgs.nixlore.dev>
+Subject: Re: librewolf: nixpkgs.config.librewolf.enablePlasmaBrowserIntegration does not work
+Date: Wed, 04 Oct 2023 02:40:24 +0000
+Message-ID: <233568.c1746041498@nixpkgs.nixlore.dev>
+In-Reply-To: <233568@nixpkgs.nixlore.dev>
+References: <233568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233581
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233568#issuecomment-1746041498
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5825210d3f9b86d377d1407577df04f669cc0528.
+My mistake, I had [`nixpkgs.pkgs`](https://search.nixos.org/options?show=nixpkgs.pkgs) set which disables `nixpkgs.config`.
