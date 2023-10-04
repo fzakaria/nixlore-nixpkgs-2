@@ -1,23 +1,29 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-stage-1: Default to full systemd build.
-Date: Wed, 04 Oct 2023 08:20:55 +0000
-Message-ID: <258920.rc1345397768@nixpkgs.nixlore.dev>
-In-Reply-To: <258920.rc1345374039@nixpkgs.nixlore.dev>
-References: <258920@nixpkgs.nixlore.dev> <258920.rc1345374039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rucredstash: 0.9.0 -> 0.9.2
+Date: Wed, 04 Oct 2023 08:21:40 +0000
+Message-ID: <258931.rc1345398749@nixpkgs.nixlore.dev>
+In-Reply-To: <258931.patch.c02efa494447@nixpkgs.nixlore.dev>
+References: <258931@nixpkgs.nixlore.dev> <258931.patch.c02efa494447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258920#discussion_r1345397768
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258931#discussion_r1345398749
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1743,6 +1743,8 @@ mapAliases ({
->    syncthing-cli = syncthing; # Added 2021-04-06
->    synology-drive = throw "synology-drive has been superseded by synology-drive-client"; # Added 2021-11-26
->    system_config_printer = throw "'system_config_printer' has been renamed to/replaced by 'system-config-printer'"; # Converted to throw 2022-02-22
-> +  systemdStage1 = systemd;
-> +  systemdStage1Network = systemd;
+> diff --git a/pkgs/tools/security/rucredstash/default.nix b/pkgs/tools/security/rucredstash/default.nix
+> @@ -1,35 +1,28 @@
+> [...]
+> -  # update Cargo.lock to work with openssl 3
+> -  postPatch = ''
+> -    ln -sf ${./Cargo.lock} Cargo.lock
+> -  '';
+> +  buildInputs =
+> +    [ lib.optional stdenv.isDarwin Security ];
+> +
+> +  cargoSha256 = "sha256-TYobVjjzrK3gprZcYyY98EvdASkq4urB+WiLlbJbwmk=";
 
-Fair enough.
+```suggestion
+  cargoHash = "sha256-TYobVjjzrK3gprZcYyY98EvdASkq4urB+WiLlbJbwmk=";
+```
