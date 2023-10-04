@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
-Date: Wed, 04 Oct 2023 21:46:28 +0000
-Message-ID: <259040.c1747687651@nixpkgs.nixlore.dev>
-In-Reply-To: <259040@nixpkgs.nixlore.dev>
-References: <259040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hpp-fcl: 2.3.5 -> 2.3.6
+Date: Wed, 04 Oct 2023 21:47:44 +0000
+Message-ID: <258781.c1747688983@nixpkgs.nixlore.dev>
+In-Reply-To: <258781@nixpkgs.nixlore.dev>
+References: <258781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259040#issuecomment-1747687651
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258781#issuecomment-1747688983
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No blockers for R.
+Hi @nim65s, @r-ryantm is a bot operated by ryantm.
