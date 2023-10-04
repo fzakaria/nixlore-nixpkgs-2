@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "gmemstr" <gmemstr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/rust-motd: allow ordering sections
-Date: Wed, 04 Oct 2023 17:25:18 +0000
-Message-ID: <256407.merged.1696440318@nixpkgs.nixlore.dev>
-In-Reply-To: <256407@nixpkgs.nixlore.dev>
-References: <256407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentofu: init at v1.6.0-alpha1
+Date: Wed, 04 Oct 2023 17:42:31 +0000
+Message-ID: <256307.c1747362817@nixpkgs.nixlore.dev>
+In-Reply-To: <256307@nixpkgs.nixlore.dev>
+References: <256307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256407
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256307#issuecomment-1747362817
+X-GitHub-Login: gmemstr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4305d167a2aa1fc8826babe435470ef298642af2.
+Dangit, of course they did <:) PR updated
