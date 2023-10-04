@@ -1,41 +1,42 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stdenvAdapters: add withDefaultHardeningFlags
-Date: Wed, 04 Oct 2023 21:49:03 +0000
-Message-ID: <259070.patch.dc2247a3b56b@nixpkgs.nixlore.dev>
-In-Reply-To: <259070@nixpkgs.nixlore.dev>
-References: <259070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] svg2pdf: 0.7.1 -> 0.8.0
+Date: Wed, 04 Oct 2023 22:07:51 +0000
+Message-ID: <259071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259070/commits/dc2247a3b56ba1bfef5bb48499eb0d36ad2e9ff3
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259071
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/adapters.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+Diff: https://github.com/typst/svg2pdf/compare/v0.7.1...v0.8.0
 
-diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-index dd2987190718..aeacf96443d0 100644
---- a/pkgs/stdenv/adapters.nix
-+++ b/pkgs/stdenv/adapters.nix
-@@ -417,4 +417,18 @@ rec {
-         "propagatedBuildInputs"
-       ]);
-     });
-+
-+  withDefaultHardeningFlags = defaultHardeningFlags: stdenv: let
-+    bintools = let
-+      bintools' = stdenv.cc.bintools;
-+    in if bintools' ? override then (bintools'.override {
-+      inherit defaultHardeningFlags;
-+    }) else bintools';
-+  in
-+    stdenv.override (old: {
-+      cc = if stdenv.cc == null then null else stdenv.cc.override {
-+        inherit bintools;
-+      };
-+      allowedRequisites = lib.mapNullable (rs: rs ++ [ bintools ]) (stdenv.allowedRequisites or null);
-+    });
- }
+Changelog: https://github.com/typst/svg2pdf/releases/tag/v0.8.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259071
+base-commit: 5363e5b1ac565d5a40bb0c5e92df47111506f9b6
