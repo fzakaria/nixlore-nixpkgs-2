@@ -1,19 +1,17 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using `gnu = true;` fails due to `services.xserver.startGnuPGAgent` no longer being an option.
-Date: Wed, 04 Oct 2023 14:16:57 +0000
-Message-ID: <258877.c1746972040@nixpkgs.nixlore.dev>
-In-Reply-To: <258877@nixpkgs.nixlore.dev>
-References: <258877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: 2.38-23 -> 2.38-27
+Date: Wed, 04 Oct 2023 14:21:13 +0000
+Message-ID: <258972.r1657667040@nixpkgs.nixlore.dev>
+In-Reply-To: <258972@nixpkgs.nixlore.dev>
+References: <258972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258877#issuecomment-1746972040
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258972#pullrequestreview-1657667040
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Having had a look at that module (https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/config/gnu.nix), IMO it should just be removed.
-> 
-> lsh? really?
+Approved.
 
-The module in general looks outdated and incomplete. I share the opinion of either dropping it or actually correcting and finishing it. 😅
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
