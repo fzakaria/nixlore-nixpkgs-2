@@ -1,17 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
-Date: Wed, 04 Oct 2023 18:42:36 +0000
-Message-ID: <259040.c1747445066@nixpkgs.nixlore.dev>
-In-Reply-To: <259040@nixpkgs.nixlore.dev>
-References: <259040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add pkg/moon-phases
+Date: Wed, 04 Oct 2023 18:44:22 +0000
+Message-ID: <259030.c1747447495@nixpkgs.nixlore.dev>
+In-Reply-To: <259030@nixpkgs.nixlore.dev>
+References: <259030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259040#issuecomment-1747445066
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259030#issuecomment-1747447495
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lisp's SBCL & CLisp are in a good place. Good timing for CLisp actually which just became available on x86_64-darwin and aarch64-darwin.
-
-I'm not involved with the lispPackages scope so I won't speak to that.
+Please follow the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) in CONTRIBUTING.md.
