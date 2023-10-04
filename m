@@ -1,71 +1,42 @@
-From: "lizelive" <lizelive@users.noreply.github.com>
+From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildEmscriptenPackage fails due to cache.lock
-Date: Wed, 04 Oct 2023 09:52:36 +0000
-Message-ID: <258966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clarity-city: init at 1.0.0
+Date: Wed, 04 Oct 2023 09:56:25 +0000
+Message-ID: <258967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258966
-X-GitHub-Login: lizelive
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258967
+X-GitHub-Login: sagikazarmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-using buildEmscriptenPackage from flake [from docs](https://github.com/NixOS/nixpkgs/blob/7239f0198ed7d22327d54af90b390aee2fbd5b27/doc/languages-frameworks/emscripten.section.md?plain=1#L23) fails due to cache.lock
+## Description of changes
 
+Clarity City is a font used by the CNCF
 
+https://github.com/vmware/clarity-city
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix run github:lizelive/minetest-nix/bug-report/emsripten-lock`
+## Things done
 
-another repro (but has different error so idk whats going on)
-1. `nix build nixpkgs#emscriptenPackages.xmlmirror`
-
-### Expected behavior
-run webserver
-
-### Screenshots
-```
-[lizelive@reese:~]$ nix run github:lizelive/minetest-nix/bug-report/emsripten-lock
-error: builder for '/nix/store/l5lhdlvagaxc98z479q1x550pdkb4aq5-xmlmirror.drv' failed with exit code 2;
-       last 10 log lines:
-       >   File "/nix/store/lszbak7w3k1jmx3cm3qb2qzillsib71v-emscripten-3.1.24/share/emscripten/tools/cache.py", line 62, in lock
-       >     self.acquire_cache_lock(reason)
-       >   File "/nix/store/lszbak7w3k1jmx3cm3qb2qzillsib71v-emscripten-3.1.24/share/emscripten/tools/cache.py", line 41, in acquire_cache_lock
-       >     self.filelock.acquire(60)
-       >   File "/nix/store/lszbak7w3k1jmx3cm3qb2qzillsib71v-emscripten-3.1.24/share/emscripten/tools/filelock.py", line 278, in acquire
-       >     self._acquire()
-       >   File "/nix/store/lszbak7w3k1jmx3cm3qb2qzillsib71v-emscripten-3.1.24/share/emscripten/tools/filelock.py", line 391, in _acquire
-       >     fd = os.open(self._lock_file, open_mode)
-       > PermissionError: [Errno 13] Permission denied: '/nix/store/lszbak7w3k1jmx3cm3qb2qzillsib71v-emscripten-3.1.24/share/emscripten/cache/cache.lock'
-       > make: *** [Makefile.emEnv:19: fastXmlLint] Error 1
-       For full logs, run 'nix log /nix/store/l5lhdlvagaxc98z479q1x550pdkb4aq5-xmlmirror.drv'.
-error: 1 dependencies of derivation '/nix/store/cfanxcqqhmqnjf6ydlwvdh6njnv3i214-hello.drv' failed to build
-```
-
-### Additional context
-on unstable, emcc always fails.
-on 23.05  emcc works.
-
-### Notify maintainers
-
-@RaitoBezarius  @qknight @matthewbauer
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[lizelive@reese:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.55, NixOS, 23.05 (Stoat), 23.05.20230927.5cfafa1`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(root): `"nixos-23.05"`
- - channels(lizelive): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/258966
+GitHub: https://github.com/NixOS/nixpkgs/pull/258967
+base-commit: 9c5014c5d11c92d73bb3597e1baffab3fd3f3b57
