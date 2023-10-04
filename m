@@ -1,23 +1,15 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] rocm-related: 5.4.X -> 5.7.0
-Date: Wed, 04 Oct 2023 18:15:34 +0000
-Message-ID: <258328.rc1346281192@nixpkgs.nixlore.dev>
-In-Reply-To: <258328.patch.a3a45bea58e9@nixpkgs.nixlore.dev>
-References: <258328@nixpkgs.nixlore.dev> <258328.patch.a3a45bea58e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixVersions.unstable: 2.17 -> 2.18"
+Date: Wed, 04 Oct 2023 19:09:42 +0000
+Message-ID: <258432.c1747483065@nixpkgs.nixlore.dev>
+In-Reply-To: <258432@nixpkgs.nixlore.dev>
+References: <258432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258328#discussion_r1346281192
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258432#issuecomment-1747483065
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/5/composable_kernel/default.nix b/pkgs/development/rocm-modules/5/composable_kernel/default.nix
-> @@ -15,7 +15,7 @@
->  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "composable_kernel";
-> -  version = "unstable-2023-01-16";
-> +  version = "unstable-2023-09-29";
-
-I think that they have started releasing stable versions for composable_kernel: https://github.com/ROCmSoftwarePlatform/composable_kernel/releases
+I am glad that we just reverted the unstable bump and not removed the entire packages. 👍🏼
