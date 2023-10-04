@@ -1,46 +1,43 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cctag: disabled alignment blocks libEigen alignment for reverse dependencies
-Date: Wed, 04 Oct 2023 07:06:46 +0000
-Message-ID: <258950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python310Packages.{jax,jaxlib,jaxlib-bin}: 0.4.16 -> 0.4.17
+Date: Wed, 04 Oct 2023 07:07:07 +0000
+Message-ID: <258951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258950
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258951
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`cctag` is currently compiled with libEigen alignment disabled, although it should be possible to enable in on modern compilers (see https://github.com/alicevision/CCTag/blob/develop/src/CMakeLists.txt#L250). When libEigen alignment are disabled in `cctag`, reverse dependencies that link to `cctag` also need to disable libEigen alignments in order to ensure binary compatibility.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. build `cctag`
-2. look into `$dev/lib/cmake/CCTag/CCTagTargets.cmake`
-3. see these exported definitions: `EIGEN_MAX_ALIGN_BYTES=0;EIGEN_MAX_STATIC_ALIGN_BYTES=0`
+Update the jax packages to 0.4.16.
+Changelog: https://jax.readthedocs.io/en/latest/changelog.html#jax-0-4-17-oct-3-2023
 
-### Expected behavior
-`cctag` does not export definitions that disable libEigen alignments (e.g. `EIGEN_MAX_ALIGN_BYTES=0;EIGEN_MAX_STATIC_ALIGN_BYTES=0`)
+cc @samuela
 
-### Additional context
-With this being fixed, AliceVision could be compiled with libEigen alignments and `cctag` support here: https://github.com/NixOS/nixpkgs/pull/256115
+## Things done
 
-### Notify maintainers
-
-@hesiod 
-
-### Metadata
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.0-84-generic, Ubuntu, 22.04.3 LTS (Jammy Jellyfish), nobuild`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.6.0`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/root/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/258950
+GitHub: https://github.com/NixOS/nixpkgs/pull/258951
+base-commit: d89aa11c894f55c268353abab71f6d7d5cd11cfb
