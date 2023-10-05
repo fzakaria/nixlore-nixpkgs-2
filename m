@@ -1,36 +1,25 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxls: mark knownVulnerabilities CVE-2023-38851 - CVE-2023-38856
-Date: Thu, 05 Oct 2023 22:26:18 +0000
-Message-ID: <259269.patch.2a8f6ebd6044@nixpkgs.nixlore.dev>
-In-Reply-To: <259269@nixpkgs.nixlore.dev>
-References: <259269@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_peazip_9.9.0_=E2=86=92_9.4.0?=
+Date: Thu, 05 Oct 2023 22:28:47 +0000
+Message-ID: <259270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259269/commits/2a8f6ebd6044c3161d553fdd648ccbb5f8d76e77
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259270
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libxls/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+- Package name: peazip
+- Latest released version: 9.4.0
+- Current version on the unstable channel: 9.9.0
+- Current version on the stable/release channel: n/a
 
-diff --git a/pkgs/development/libraries/libxls/default.nix b/pkgs/development/libraries/libxls/default.nix
-index 8ba48e15f226..4c9b77d7c387 100644
---- a/pkgs/development/libraries/libxls/default.nix
-+++ b/pkgs/development/libraries/libxls/default.nix
-@@ -30,5 +30,13 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ abbradar ];
-     mainProgram = "xls2csv";
-     platforms = platforms.unix;
-+    knownVulnerabilities = [
-+      "CVE-2023-38851"
-+      "CVE-2023-38852"
-+      "CVE-2023-38853"
-+      "CVE-2023-38854"
-+      "CVE-2023-38855"
-+      "CVE-2023-38856"
-+    ];
-   };
- }
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@auroraanna Looks like upstream released [9.9.0](https://github.com/peazip/PeaZip/tags) by mistake and the latest version is actually 9.4.0.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/259270
