@@ -1,118 +1,40 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd: Add hardening options for single units
-Date: Thu, 05 Oct 2023 16:40:15 +0000
-Message-ID: <259217.patch.a881059b8c3c@nixpkgs.nixlore.dev>
-In-Reply-To: <259217@nixpkgs.nixlore.dev>
-References: <259217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pynetdicom: unbreak tests
+Date: Thu, 05 Oct 2023 16:41:16 +0000
+Message-ID: <259218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259217/commits/a881059b8c3c8cd918f83670785cc2c2e7b6c142
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259218
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix                 |  1 +
- .../modules/system/boot/systemd/hardening.nix | 80 +++++++++++++++++++
- 2 files changed, 81 insertions(+)
- create mode 100644 nixos/modules/system/boot/systemd/hardening.nix
+## Description of changes
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 4e2275cc661d..4b7dd723758b 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1416,6 +1416,7 @@
-   ./system/boot/stage-2.nix
-   ./system/boot/systemd.nix
-   ./system/boot/systemd/coredump.nix
-+  ./system/boot/systemd/hardening.nix
-   ./system/boot/systemd/initrd-secrets.nix
-   ./system/boot/systemd/initrd.nix
-   ./system/boot/systemd/journald.nix
-diff --git a/nixos/modules/system/boot/systemd/hardening.nix b/nixos/modules/system/boot/systemd/hardening.nix
-new file mode 100644
-index 000000000000..9da2fe78fea6
---- /dev/null
-+++ b/nixos/modules/system/boot/systemd/hardening.nix
-@@ -0,0 +1,80 @@
-+{ config, lib, ... }:
-+let
-+  toplevelConfig = config;
-+  # mkDefault is 1000
-+  # assignment is 100
-+  # This ensures that service defaults are overwritten, while
-+  # giving the administrator a chance to just override by assigning.
-+  mkDefaulter = lib.mkOverride 999;
-+in {
-+  options = {
-+    systemd.services = lib.mkOption {
-+      type = lib.types.attrsOf (lib.types.submodule ({ name, config, ... }: {
-+        options.hardening = lib.mkOption {
-+          description = ''
-+            Version of systemd hardening for this particular unit.
-+            When new hardening options are introduced, a new version is added here
-+            so old services don't break. This means that new services that are added
-+            should always use the highest available version while existing services
-+            should be upgraded (and tested) service by service when a new version
-+            is introduced.
-+
-+            - 0 is no confinement at all.
-+            - 1 is the current state of confinement. Requires systemd >= 245.
-+          '';
-+          default = 0;
-+          type = lib.types.enum [ 0 1 ];
-+        };
-+
-+        config = lib.mkMerge [
-+          (lib.mkIf (config.hardening >= 2) {
-+            serviceConfig = lib.mapAttrs (_: mkDefaulter) {
-+              # Filesystem stuff
-+              ProtectSystem = "strict"; # Prevent writing to most of /
-+              ProtectHome = true; # Prevent accessing /home and /root
-+              PrivateTmp = true; # Give an own directory under /tmp
-+              PrivateDevices = true; # Deny access to most of /dev
-+              ProtectKernelTunables = true; # Protect some parts of /sys
-+              ProtectControlGroups = true; # Remount cgroups read-only
-+              RestrictSUIDSGID = true; # Prevent creating SETUID/SETGID files
-+              PrivateMounts = true; # Give an own mount namespace
-+              RemoveIPC = true;
-+              UMask = "0077";
-+
-+              # Capabilities
-+              CapabilityBoundingSet = ""; # Allow no capabilities at all
-+              NoNewPrivileges = true; # Disallow getting more capabilities. This is also implied by other options.
-+
-+              # Kernel stuff
-+              ProtectKernelModules = true; # Prevent loading of kernel modules
-+              SystemCallArchitectures = "native"; # Usually no need to disable this
-+              ProtectKernelLogs = true; # Prevent access to kernel logs
-+              ProtectClock = true; # Prevent setting the RTC
-+
-+              # Networking
-+              RestrictAddressFamilies = ""; # Example: "AF_UNIX AF_INET AF_INET6"
-+              PrivateNetwork = true; # Isolate the entire network
-+
-+              # Misc
-+              LockPersonality = true; # Prevent change of the personality
-+              ProtectHostname = true; # Give an own UTS namespace
-+              RestrictRealtime = true; # Prevent switching to RT scheduling
-+              MemoryDenyWriteExecute = true; # Maybe disable this for interpreters like python
-+              PrivateUsers = true; # If anything randomly breaks, it's mostly because of this
-+              RestrictNamespaces = true;
-+            };
-+          })
-+        ];
-+      }));
-+    };
-+  };
-+
-+  config.warnings = []
-+    ++ lib.mapAttrsToList (k: _: "${k}.service is running as implicit root, this should not be done in production.")
-+      (lib.filterAttrs (_: v: v.hardening != 0 && !(v.serviceConfig ? User) && ((v.serviceConfig ? DynamicUser) -> v.serviceConfig.DynamicUser))
-+        toplevelConfig.systemd.services)
-+    ++ lib.mapAttrsToList (k: _: "${k}.service has no system call filter.")
-+      (lib.filterAttrs (_: v: v.hardening != 0 && !(v.serviceConfig ? SystemCallFilter))
-+        toplevelConfig.systemd.services)
-+  ;
-+}
+Fetch and apply upstream's patch to fix tests with Python 3.11.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259218
+base-commit: 91ff180d1c3e3c3ed1fe153f7db607ceedbf4f91
