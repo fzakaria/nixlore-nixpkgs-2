@@ -1,24 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.{torch,torch-bin}: 2.0.1 -> 2.1.1
-Date: Thu, 05 Oct 2023 16:51:00 +0000
-Message-ID: <259068.rc1347720436@nixpkgs.nixlore.dev>
-In-Reply-To: <259068.patch.acbfdb5a96bf@nixpkgs.nixlore.dev>
-References: <259068@nixpkgs.nixlore.dev> <259068.patch.acbfdb5a96bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] imagemagick: 7.1.1-18 -> 7.1.1-19
+Date: Thu, 05 Oct 2023 16:51:43 +0000
+Message-ID: <259184.merged.1696524703@nixpkgs.nixlore.dev>
+In-Reply-To: <259184@nixpkgs.nixlore.dev>
+References: <259184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068#discussion_r1347720436
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259184
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -13923,7 +13924,9 @@ self: super: with self; {
->  
->    torchvision = callPackage ../development/python-modules/torchvision { };
->  
-> -  torchvision-bin = callPackage ../development/python-modules/torchvision/bin.nix { };
-> +  torchvision-bin = callPackage ../development/python-modules/torchvision/bin.nix {
-> +    cudaPackages = pkgs.cudaPackages_12;
-
-Does torchvision-bin not work with `pkgs.cudaPackages`?
+Merged into release-23.05 as ef8e9997fcb37d5c8372dc1349185bd0d31752a6.
