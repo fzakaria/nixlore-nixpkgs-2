@@ -1,19 +1,22 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "aorith" <aorith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {ruby,neovim}: fix build with content-addressed derivations
-Date: Thu, 05 Oct 2023 06:15:29 +0000
-Message-ID: <258705.c1748156652@nixpkgs.nixlore.dev>
-In-Reply-To: <258705@nixpkgs.nixlore.dev>
-References: <258705@nixpkgs.nixlore.dev>
+Subject: Re: Transmission service fails to start inside a container
+Date: Thu, 05 Oct 2023 06:28:05 +0000
+Message-ID: <258793.c1748168206@nixpkgs.nixlore.dev>
+In-Reply-To: <258793@nixpkgs.nixlore.dev>
+References: <258793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258705#issuecomment-1748156652
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258793#issuecomment-1748168206
+X-GitHub-Login: aorith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t think a rebase is necessary.
+For the time being and since it's inside a container anyway I'm overriding the root dir of the systemd unit:
+
 ```
-$ git rebase --onto upstream/staging... upstream/master
-Current branch fix-ca-derivations-disallowed is up to date.
+  systemd.services.transmission.serviceConfig = {
+    RootDirectoryStartOnly = lib.mkForce false;
+    RootDirectory = lib.mkForce "";
+  };
 ```
