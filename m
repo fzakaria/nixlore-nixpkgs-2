@@ -1,40 +1,15 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.huggingface-hub: 0.16.4 -> 0.17.3
-Date: Thu, 05 Oct 2023 16:01:51 +0000
-Message-ID: <259209.patch.f05b197c2fb4@nixpkgs.nixlore.dev>
-In-Reply-To: <259209@nixpkgs.nixlore.dev>
-References: <259209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ft2-clone: 1.69 -> 1.71
+Date: Thu, 05 Oct 2023 16:02:32 +0000
+Message-ID: <259155.merged.1696521752@nixpkgs.nixlore.dev>
+In-Reply-To: <259155@nixpkgs.nixlore.dev>
+References: <259155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259209/commits/f05b197c2fb4e3011d8f79124c33456a45f6540d
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259155
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/huggingface-hub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/huggingface-hub/default.nix b/pkgs/development/python-modules/huggingface-hub/default.nix
-index 9fc7e657468d..dd7c1eec6725 100644
---- a/pkgs/development/python-modules/huggingface-hub/default.nix
-+++ b/pkgs/development/python-modules/huggingface-hub/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "huggingface-hub";
--  version = "0.16.4";
-+  version = "0.17.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "huggingface";
-     repo = "huggingface_hub";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-fWvEvYiaLiVGmDdfibIHJAsu7nUX+eaE0QGolS3LHO8=";
-+    hash = "sha256-zoZIxp9+4FVPLCiikKussC34rwWBQzWMDlZx9S7NnqQ=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as bb5e76b6d493337c80c6cd11db714fa6689573fe.
