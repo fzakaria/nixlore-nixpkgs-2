@@ -1,41 +1,51 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "lelgenio" <lelgenio@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dart-sass: 1.68.0 -> 1.69.0
-Date: Thu, 05 Oct 2023 23:59:10 +0000
-Message-ID: <259277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dart-sass: 1.68.0 -> 1.69.0
+Date: Thu, 05 Oct 2023 23:59:11 +0000
+Message-ID: <259277.patch.0329cbc02a3b@nixpkgs.nixlore.dev>
+In-Reply-To: <259277@nixpkgs.nixlore.dev>
+References: <259277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259277/commits/0329cbc02a3b28c56cd5804309b4ca0c7087f1ee
 X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog: https://github.com/sass/dart-sass/blob/1.69.0/CHANGELOG.md
-Diff: https://github.com/sass/dart-sass/compare/1.68.0...1.69.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259277
-base-commit: 1b5dd66abb66e2bcf86d1a37faae05e51406f983
+ pkgs/development/tools/misc/dart-sass/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/dart-sass/default.nix b/pkgs/development/tools/misc/dart-sass/default.nix
+index f379844fa228..a137f5b21ba6 100644
+--- a/pkgs/development/tools/misc/dart-sass/default.nix
++++ b/pkgs/development/tools/misc/dart-sass/default.nix
+@@ -13,23 +13,23 @@ let
+   sass-language = fetchFromGitHub {
+     owner = "sass";
+     repo = "sass";
+-    rev = "refs/tags/embedded-protocol-2.2.0";
+-    hash = "sha256-rSjhQZnLL4UXhp8rBIcaEtQyE81utTfljJTkyhQW5wA=";
++    rev = "refs/tags/embedded-protocol-2.3.0";
++    hash = "sha256-J2heASfIwj4lxjsRs/0zRHSaF2tij9bO7IgXp0u/eiI=";
+   };
+ in
+ buildDartApplication rec {
+   pname = "dart-sass";
+-  version = "1.68.0";
++  version = "1.69.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sass";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-Q7pXYcEOqROxVMw5irB23i44PwhFz7YWBVJcftzu998=";
++    hash = "sha256-kn3cwi1k2CkzbS+Q/JaYy8Nq3Ej0GyWifG1Bq5ZEVHA=";
+   };
+ 
+   pubspecLockFile = ./pubspec.lock;
+-  vendorHash = "sha256-ypKiiLW4Zr0rhTLTXzOoRqZsFC3nGzqUhPFdKKIWDmk=";
++  vendorHash = "sha256-PQvY+qFXovSXH5wuc60wCrt5RiooKcaGKYzbjKSvqso=";
+ 
+   nativeBuildInputs = [
+     buf
