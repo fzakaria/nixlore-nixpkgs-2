@@ -1,45 +1,44 @@
-From: "chasecaleb" <chasecaleb@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Postman cannot be downloaded from nixpkgs.
-Date: Thu, 05 Oct 2023 18:26:50 +0000
-Message-ID: <259147.c1749432533@nixpkgs.nixlore.dev>
-In-Reply-To: <259147@nixpkgs.nixlore.dev>
-References: <259147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] veyon: init at 4.9.6.1
+Date: Thu, 05 Oct 2023 18:29:47 +0000
+Message-ID: <259236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259147#issuecomment-1749432533
-X-GitHub-Login: chasecaleb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259236
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is also the case for nixos-unstable as well, where postman is version 10.18.6. Based on [their release notes](https://www.postman.com/release-notes/postman-app/), the latest version as of today (10/5/2023) is 10.18.10. Downloading that works: https://dl.pstmn.io/download/version/10.18.10/linux64
+## Description of changes
+Closes https://github.com/NixOS/nixpkgs/issues/257501
 
-I tried every 10.18.x version and the only one found is 10.18.10... so unfortunately I suspect they decided to stop hosting old versions. I'm sure this has come up with other packages before, so what pattern(s) does nixpkgs use for dealing with this? I imagine postman using an unfree license makes this even more complicated.
-```
-for i in {0..10}; do echo "$i"; curl -v https://dl.pstmn.io/download/version/10.18.$i/linux64 2>&1 | grep "< HTTP/2"; done                                                                       ~/nix-config
-0
-< HTTP/2 404 
-1
-< HTTP/2 404 
-2
-< HTTP/2 404 
-3
-< HTTP/2 404 
-4
-< HTTP/2 404 
-5
-< HTTP/2 404 
-6
-< HTTP/2 404 
-7
-< HTTP/2 404 
-8
-< HTTP/2 404 
-9
-< HTTP/2 404 
-10
-grep: (standard input): binary file matches
-```
+This PR adds 1 package: `veyon`
+It also adds a `nixos` module for the systemd service provided by the package.
+
+The privileged authentication for `veyon-configurator` doesn't seem to be working properly, so you'll have to use `sudo` manually. Not sure why this is.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
-
-P.S. Should someone should reach out to Postman to point out the impact this caused, ask if it's intentional, and kindly ask if they'll reconsider? I think opening an issue on https://github.com/postmanlabs/postman-app-support is the right way.
+GitHub: https://github.com/NixOS/nixpkgs/pull/259236
+base-commit: 21c368b5735d6effa8d932f485c7882990ad4139
