@@ -1,27 +1,22 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wireshark: 4.0.8 -> 4.0.10 + refactor
-Date: Thu, 05 Oct 2023 11:18:35 +0000
-Message-ID: <259148.c1748685155@nixpkgs.nixlore.dev>
-In-Reply-To: <259148@nixpkgs.nixlore.dev>
-References: <259148@nixpkgs.nixlore.dev>
+Subject: obs-studio is vendoring libcef
+Date: Thu, 05 Oct 2023 11:22:09 +0000
+Message-ID: <259165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259148#issuecomment-1748685155
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259165
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see. The naming "refactor" instead of "formatting" implies to me that there is some functional change in addition to just moving blocks around.
-But if it's just that, this looks fine to me
+## Issue description
 
-5 Oct 2023 12:33:57 Pavel Sobolev ***@***.***>:
+libcef is [vendored into obs-studio](https://github.com/NixOS/nixpkgs/blob/275432f57622307e7d829f82fee58a71d45129ca/pkgs/applications/video/obs-studio/default.nix#L117-L127). Space-wise this is a little wasteful, and makes tracking file provenance less easy. If possible, it would be preferable to use symlinks instead.
 
-> 
-> @yu-re-ka[https://github.com/yu-re-ka] It is exactly just moving things around, in accordance to https://github.com/jtojnar/nixpkgs-hammering/blob/main/explanations/attribute-ordering.md. And the changes are in a separate commit.
-> 
-> —
-> Reply to this email directly, view it on GitHub[https://github.com/NixOS/nixpkgs/pull/259148#issuecomment-1748624947], or unsubscribe[https://github.com/notifications/unsubscribe-auth/AURNSZJYFGPXAFG5FR7VWJ3X52EJHAVCNFSM6AAAAAA5T5AZY2VHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMYTONBYGYZDIOJUG4].
-> You are receiving this because you were mentioned.
-> [Tracking image][https://github.com/notifications/beacon/AURNSZM46QCOECTWX33WM5TX52EJHA5CNFSM6AAAAAA5T5AZY2WGG33NNVSW45C7OR4XAZNMJFZXG5LFINXW23LFNZ2KUY3PNVWWK3TUL5UWJTTIHHTDG.gif]
->
+[Quoting @delroth](https://github.com/NixOS/nixpkgs/issues/258048#issuecomment-1748663865):
+
+> OTOH if this is really just vendored without any modifications it should probably be symlinked instead. Not only would that help us with security tracking in cases like this, but it's a 300MB binary duplicated for (likely?) no good reason.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/259165
