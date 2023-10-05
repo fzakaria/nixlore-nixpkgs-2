@@ -1,22 +1,26 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cp2k: enable SIRIUS planewave code and optimisations
-Date: Thu, 05 Oct 2023 09:12:52 +0000
-Message-ID: <258863.rc1347073317@nixpkgs.nixlore.dev>
-In-Reply-To: <258863.rc1346428717@nixpkgs.nixlore.dev>
-References: <258863@nixpkgs.nixlore.dev> <258863.rc1346428717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add pkg/moon-phases
+Date: Thu, 05 Oct 2023 09:13:20 +0000
+Message-ID: <259030.rc1347073989@nixpkgs.nixlore.dev>
+In-Reply-To: <259030.rc1346959027@nixpkgs.nixlore.dev>
+References: <259030@nixpkgs.nixlore.dev> <259030.rc1346959027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258863#discussion_r1347073317
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259030#discussion_r1347073989
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21056,6 +21056,8 @@ with pkgs;
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -30,6 +30,13 @@ in mkLicense lset) ({
+>      fullName = "Abstyles License";
+>    };
 >  
->    coin3d = callPackage ../development/libraries/coin3d { };
->  
-> +  costa = callPackage ../development/libraries/science/math/costa { };
+> +  acsl14 = {
+> +    fullName = "Anti-Capitalist Software License v1.4";
+> +    url = "https://anticapitalist.software/";
+> +    free = false;
+> +    redistributable = true;
 
-Ah good to know. Didn't notice at all :smile:
+Yes, I think you're right — the Hippocratic License shouldn't be marked as redistributable either.  It looks like the addition of the license wasn't closely reviewed at the time.
