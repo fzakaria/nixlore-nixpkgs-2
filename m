@@ -1,38 +1,51 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchurl: use certificate from NIX_SSL_CERT_FILE
-Date: Thu, 05 Oct 2023 13:21:30 +0000
-Message-ID: <259179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchurl: use certificate from NIX_SSL_CERT_FILE
+Date: Thu, 05 Oct 2023 13:21:31 +0000
+Message-ID: <259179.patch.7210daf05a7c@nixpkgs.nixlore.dev>
+In-Reply-To: <259179@nixpkgs.nixlore.dev>
+References: <259179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259179/commits/7210daf05a7c314f7a2a056faf3aec6799771c19
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Update pkgs/build-support/fetchurl/builder.sh
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259179
-base-commit: 2a7373d785651df3b6a18509d643f84c72f45930
+ pkgs/build-support/fetchurl/builder.sh  | 4 +++-
+ pkgs/build-support/fetchurl/default.nix | 3 +++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
+index a82728ef1025..137b962550a5 100644
+--- a/pkgs/build-support/fetchurl/builder.sh
++++ b/pkgs/build-support/fetchurl/builder.sh
+@@ -19,7 +19,9 @@ curl=(
+     --user-agent "curl/$curlVersion Nixpkgs/$nixpkgsVersion"
+ )
+ 
+-if ! [ -f "$SSL_CERT_FILE" ]; then
++if [ -n "$NIX_SSL_CERT_FILE" ]; then
++    curl+=(--cacert $NIX_SSL_CERT_FILE)
++elif ! [ -f "$SSL_CERT_FILE" ]; then
+     curl+=(--insecure)
+ fi
+ 
+diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+index a9c2c7c46d14..74e878a12c90 100644
+--- a/pkgs/build-support/fetchurl/default.nix
++++ b/pkgs/build-support/fetchurl/default.nix
+@@ -34,6 +34,9 @@ let
+     # This variable allows overriding the timeout for connecting to
+     # the hashed mirrors.
+     "NIX_CONNECT_TIMEOUT"
++
++    # This variable allows using custom certificates
++    "NIX_SSL_CERT_FILE"
+   ] ++ (map (site: "NIX_MIRRORS_${site}") sites);
+ 
+ in
