@@ -1,30 +1,15 @@
-From: "duxovni" <duxovni@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] standardnotes: 3.173.4 -> 3.173.20, stop using nixpkgs electron
-Date: Tue, 03 Oct 2023 15:01:29 +0000
-Message-ID: <247061.rc1344266118@nixpkgs.nixlore.dev>
-In-Reply-To: <247061.rc1344108382@nixpkgs.nixlore.dev>
-References: <247061@nixpkgs.nixlore.dev> <247061.rc1344108382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] installShellFiles: ensure shell completion has more than 256 bytes
+Date: Thu, 05 Oct 2023 03:19:49 +0000
+Message-ID: <247099.c1747974278@nixpkgs.nixlore.dev>
+In-Reply-To: <247099@nixpkgs.nixlore.dev>
+References: <247099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247061#discussion_r1344266118
-X-GitHub-Login: duxovni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247099#issuecomment-1747974278
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/standardnotes/default.nix b/pkgs/applications/editors/standardnotes/default.nix
-> @@ -1,45 +1,38 @@
-> [...]
->  
-> -  unpackPhase = "dpkg-deb --fsys-tarfile $src | tar -x --no-same-permissions --no-same-owner";
-> +  nativeBuildInputs = [ autoPatchelfHook desktop-file-utils ];
->  
-> -  installPhase = ''
-> -    runHook preInstall
-> +in appimageTools.wrapType2 rec {
-> +  inherit name src;
-
-And likewise here?
-```suggestion
-  inherit pname version src;
-```
+Status?
