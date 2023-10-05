@@ -1,19 +1,29 @@
-From: "crutonjohn" <crutonjohn@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] kns: init @ 86502949c31432bd95895cfb26d1c5893c533d5c
-Date: Thu, 17 Aug 2023 20:38:14 +0000
-Message-ID: <193995.c1682943873@nixpkgs.nixlore.dev>
-In-Reply-To: <193995@nixpkgs.nixlore.dev>
-References: <193995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotherside: init at 0.9.0
+Date: Thu, 05 Oct 2023 19:03:32 +0000
+Message-ID: <193979.rc1347854974@nixpkgs.nixlore.dev>
+In-Reply-To: <193979.patch.2c755a669cc7@nixpkgs.nixlore.dev>
+References: <193979@nixpkgs.nixlore.dev> <193979.patch.2c755a669cc7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193995#issuecomment-1682943873
-X-GitHub-Login: crutonjohn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193979#discussion_r1347854974
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @crutonjohn do you have the bw to apply @drupol's suggestions? If not let me know and I'll take over (alas in a separate PR).
-> 
-> yeah ive been back and forth traveling for work so im tapped out. would be incredibly grateful if you could just knock it out. 🙏
+> diff --git a/pkgs/development/libraries/dotherside/default.nix b/pkgs/development/libraries/dotherside/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  pname = "dotherside";
+> +  version = "0.9.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "filcuc";
+> +    repo = "DOtherside";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-o6RMjJz9vtfCsm+F9UYIiYPEaQn+6EU5jOTLhNHCwo4=";
 
-@mmlb will you tag me in the new PR plz
+```suggestion
+    hash = "sha256-o6RMjJz9vtfCsm+F9UYIiYPEaQn+6EU5jOTLhNHCwo4=";
+```
