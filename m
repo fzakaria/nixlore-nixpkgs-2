@@ -1,40 +1,34 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] frr: fix cross compilation
-Date: Thu, 05 Oct 2023 12:22:01 +0000
-Message-ID: <259174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] frr: fix cross compilation
+Date: Thu, 05 Oct 2023 12:22:02 +0000
+Message-ID: <259174.patch.387d9b6b3187@nixpkgs.nixlore.dev>
+In-Reply-To: <259174@nixpkgs.nixlore.dev>
+References: <259174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259174/commits/387d9b6b3187a122f06e0c1bd1cd6cb6e1995161
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-protobufc is also needed as nativeBuildInput in order for cross compilation to work. Tested for aarch64.
+protobufc is also needed as nativeBuildInput in order for
+cross compilation to work. Tested for aarch64.
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259174
-base-commit: c474f2a36608db305ee1449ae78258b195a84adf
+ pkgs/servers/frr/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/servers/frr/default.nix b/pkgs/servers/frr/default.nix
+index d6d016b5e4be..bce35e72496a 100644
+--- a/pkgs/servers/frr/default.nix
++++ b/pkgs/servers/frr/default.nix
+@@ -102,6 +102,7 @@ stdenv.mkDerivation rec {
+     pkg-config
+     python3.pkgs.sphinx
+     texinfo
++    protobufc
+   ];
+ 
+   buildInputs = [
