@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mesa: don't depend on build python
-Date: Thu, 05 Oct 2023 03:45:51 +0000
-Message-ID: <259109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesa: don't depend on build python
+Date: Thu, 05 Oct 2023 03:45:52 +0000
+Message-ID: <259109.patch.912c60564334@nixpkgs.nixlore.dev>
+In-Reply-To: <259109@nixpkgs.nixlore.dev>
+References: <259109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259109/commits/912c60564334a81af7cfd4a38f9eed44d7770fa9
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,29 @@ Content-Transfer-Encoding: 8bit
 `mesa-overlay-control.py` has build python in it's shebang
 
 `pkgsCross.aarch64-multiplatform.sway`
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259109
-base-commit: d4ed9dd5cd334726980a3f9f37651efe7b0d4cbe
+ pkgs/development/libraries/mesa/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index b7bec7e8930c..00471b52364a 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -223,6 +223,7 @@ self = stdenv.mkDerivation {
+     libffi libvdpau libelf libXvMC
+     libpthreadstubs openssl /*or another sha1 provider*/
+     zstd libunwind
++    python3Packages.python # for shebang
+   ] ++ lib.optionals haveWayland [ wayland wayland-protocols ]
+     ++ lib.optionals stdenv.isLinux [ libomxil-bellagio libva-minimal udev lm_sensors ]
+     ++ lib.optionals enableOpenCL [ libclc llvmPackages.clang llvmPackages.clang-unwrapped rustc rust-bindgen' spirv-llvm-translator' ]
+@@ -320,6 +321,9 @@ self = stdenv.mkDerivation {
+       fi
+     done
+ 
++    # Don't depend on build python
++    patchShebangs --host --update $out/bin/*
++
+     # NAR doesn't support hard links, so convert them to symlinks to save space.
+     jdupes --hard-links --link-soft --recurse "$drivers"
+ 
