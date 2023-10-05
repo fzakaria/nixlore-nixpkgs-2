@@ -1,36 +1,30 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] aubio: fix python311 build
-Date: Thu, 05 Oct 2023 20:29:18 +0000
-Message-ID: <259253.patch.6f54a1fd5cac@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] norouter: mark broken
+Date: Thu, 05 Oct 2023 20:29:19 +0000
+Message-ID: <259253.patch.0d1cf4fe6adc@nixpkgs.nixlore.dev>
 In-Reply-To: <259253@nixpkgs.nixlore.dev>
 References: <259253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259253/commits/6f54a1fd5cac13640978aaf8014595650e1ff862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259253/commits/0d1cf4fe6adca52c3ed700a28d3b5df463df2d85
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/aubio/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/tools/networking/norouter/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/aubio/default.nix b/pkgs/development/libraries/aubio/default.nix
-index 2e8bdc50ca63..89f81e26de40 100644
---- a/pkgs/development/libraries/aubio/default.nix
-+++ b/pkgs/development/libraries/aubio/default.nix
-@@ -18,6 +18,13 @@ stdenv.mkDerivation rec {
-   dontAddWafCrossFlags = true;
-   wafFlags = lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) "--disable-tests";
- 
-+  postPatch = ''
-+    # U was removed in python 3.11 because it had no effect
-+    substituteInPlace waflib/*.py \
-+      --replace "m='rU" "m='r" \
-+      --replace "'rU'" "'r'"
-+  '';
-+
-   meta = with lib; {
-     description = "Library for audio labelling";
-     homepage = "https://aubio.org/";
+diff --git a/pkgs/tools/networking/norouter/default.nix b/pkgs/tools/networking/norouter/default.nix
+index e76cc4544e32..c3fdd57a592e 100644
+--- a/pkgs/tools/networking/norouter/default.nix
++++ b/pkgs/tools/networking/norouter/default.nix
+@@ -31,5 +31,7 @@ buildGoModule rec {
+     homepage = "https://github.com/norouter/norouter";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ blaggacao ];
++    # out is empty
++    broken = true;
+   };
+ }
