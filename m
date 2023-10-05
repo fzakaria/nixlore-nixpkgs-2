@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] veyon: init at 4.9.6.1
-Date: Thu, 05 Oct 2023 22:57:35 +0000
-Message-ID: <259236.c1749767442@nixpkgs.nixlore.dev>
-In-Reply-To: <259236@nixpkgs.nixlore.dev>
-References: <259236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui-beta: 8.10.16-45.BETA -> 8.10.18-19.BETA
+Date: Thu, 05 Oct 2023 23:02:10 +0000
+Message-ID: <259247.merged.1696546930@nixpkgs.nixlore.dev>
+In-Reply-To: <259247@nixpkgs.nixlore.dev>
+References: <259247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259236#issuecomment-1749767442
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259247
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got the service working, turns out you have to specify `wantedBy` from Nix also.
+Merged into master as 1c3956d6874a8d3dd5035ec74333b046d13bec34.
