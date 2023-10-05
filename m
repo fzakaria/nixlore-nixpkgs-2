@@ -1,29 +1,44 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] elmPackages: update
-Date: Thu, 05 Oct 2023 14:57:05 +0000
-Message-ID: <259186.rc1347562302@nixpkgs.nixlore.dev>
-In-Reply-To: <259186.patch.d5b901282e31@nixpkgs.nixlore.dev>
-References: <259186@nixpkgs.nixlore.dev> <259186.patch.d5b901282e31@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/systemd-lock-handler: init with corresponding package at 2.4.2
+Date: Thu, 05 Oct 2023 15:02:06 +0000
+Message-ID: <259196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259186#discussion_r1347562302
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259196
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
-> @@ -247,11 +247,12 @@ in lib.makeScope pkgs.newScope (self: with self; {
-> [...]
->              patch $out/lib/node_modules/elm-pages/generator/src/codegen.js ${./packages/elm-pages-fix-read-only.patch}
-> +            patch $out/lib/node_modules/elm-pages/generator/src/init.js ${./packages/elm-pages-fix-init-read-only.patch}
->            '';
->  
->            postFixup = ''
->              wrapProgram $out/bin/elm-pages --prefix PATH : ${
-> -              with pkgs.elmPackages; lib.makeBinPath [ elm elm-review elm-optimize-level-2 ]
-> +              with pkgs.elmPackages; lib.makeBinPath [ elm elm-review elm-optimize-level-2 lamdera ]
+## Description of changes
 
-I'm considering reverting this one, since we're "prefixing" PATH, the user can add lamdera themselves. (context: lamdera is UNFREE).
+Adds a package and a module for [systemd-lock-handler](https://git.sr.ht/~whynothugo/systemd-lock-handler).
 
-WDYT?
+This is a possible future replacement for logind integration if swaywm/swayidle#133 moves forward.
+
+There is another PR, #228063, for this package but it has not seen any updates in a while.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259196
+base-commit: 0e5b36a10ce9dbe6843301ceb5896543af4ecb33
