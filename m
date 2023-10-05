@@ -1,15 +1,24 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lobster: 2023.11 -> 2023.12
-Date: Thu, 05 Oct 2023 13:23:09 +0000
-Message-ID: <259172.merged.1696512189@nixpkgs.nixlore.dev>
-In-Reply-To: <259172@nixpkgs.nixlore.dev>
-References: <259172@nixpkgs.nixlore.dev>
+Subject: Code server must be upgraded and drop dependency on Node.js 16
+Date: Thu, 05 Oct 2023 13:24:13 +0000
+Message-ID: <259181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259172
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259181
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3332321844c70f9023a2a57e48f56afc87d506c8.
+Currently, code-server (and openvscode-server) depends on Node.js 16 in nixpkgs, for the upcoming release of NixOS 23.11, this dependency must be dropped, and all upgrades must be performed to Node.js 18.
+
+From what I see on https://github.com/coder/code-server — Node.js 18 is supported as an engine.
+
+Otherwise, those programs are to be dropped.
+
+Please pick up the pieces @offlinehacker @henkery @code-asher.
+
+cc @figsoda
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/259181
