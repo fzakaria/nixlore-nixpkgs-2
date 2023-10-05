@@ -1,79 +1,104 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python311Packages.cirq-core: 1.1.0 -> 1.2.0
-Date: Thu, 05 Oct 2023 15:55:54 +0000
-Message-ID: <259208.patch.ba077857b1cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python311Packages.cirq-ft: init at 1.2.0
+Date: Thu, 05 Oct 2023 15:55:55 +0000
+Message-ID: <259208.patch.5c307b6bc4e8@nixpkgs.nixlore.dev>
 In-Reply-To: <259208@nixpkgs.nixlore.dev>
 References: <259208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259208/commits/ba077857b1cb62afefa17d7adcc53c287e331aa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259208/commits/5c307b6bc4e89bfd3a6fa5ebeab375032e0cf21b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cirq-core/default.nix      | 23 +++++--------------
- 1 file changed, 6 insertions(+), 17 deletions(-)
+ .../python-modules/cirq-ft/default.nix        | 36 +++++++++++++++++++
+ .../python-modules/cirq/default.nix           |  3 ++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 3 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cirq-ft/default.nix
 
-diff --git a/pkgs/development/python-modules/cirq-core/default.nix b/pkgs/development/python-modules/cirq-core/default.nix
-index ce188ce6811b..bc3a92fe4ac5 100644
---- a/pkgs/development/python-modules/cirq-core/default.nix
-+++ b/pkgs/development/python-modules/cirq-core/default.nix
-@@ -4,7 +4,6 @@
- , pythonAtLeast
- , pythonOlder
- , fetchFromGitHub
--, fetchpatch
- , duet
- , matplotlib
- , networkx
-@@ -32,35 +31,23 @@
- 
- buildPythonPackage rec {
-   pname = "cirq-core";
--  version = "1.1.0";
-+  version = "1.2.0";
-   format = "setuptools";
- 
--  # Upstream package is broken on Python 3.11 https://github.com/quantumlib/Cirq/issues/6018
--  disabled = pythonOlder "3.7" || pythonAtLeast "3.11";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "quantumlib";
-     repo = "cirq";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-5j4hbG95KRfRQTyyZgoNp/eHIcy0FphyEhbYnzyUMO4=";
-+    hash = "sha256-KEei5PJ0ammsduZVmMh2vaW3f58DYI4BCrFCl/SjUoo=";
-   };
- 
-   sourceRoot = "${src.name}/${pname}";
- 
--  patches = [
--    # https://github.com/quantumlib/Cirq/pull/5991
--    (fetchpatch {
--      url = "https://build.opensuse.org/public/source/openSUSE:Factory/python-cirq/cirq-pr5991-np1.24.patch?rev=8";
--      stripLen = 1;
--      hash = "sha256-d2FpaxM1PsPWT9ZM9v2gVrnLCy9zmvkkyAVgo85eL3U=";
--    })
--  ];
--
-   postPatch = ''
-     substituteInPlace requirements.txt \
--      --replace "matplotlib~=3.0" "matplotlib" \
--      --replace "networkx~=2.4" "networkx" \
--      --replace "numpy>=1.16,<1.24" "numpy"
-+      --replace "matplotlib~=3.0" "matplotlib"
-   '';
- 
+diff --git a/pkgs/development/python-modules/cirq-ft/default.nix b/pkgs/development/python-modules/cirq-ft/default.nix
+new file mode 100644
+index 000000000000..83a8392b9520
+--- /dev/null
++++ b/pkgs/development/python-modules/cirq-ft/default.nix
+@@ -0,0 +1,36 @@
++{ attrs
++, buildPythonPackage
++, cachetools
++, cirq-core
++, ipython
++, ipywidgets
++, nbconvert
++, nbformat
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "cirq-ft";
++  inherit (cirq-core) version src meta;
++
++  sourceRoot = "${src.name}/${pname}";
++
++  propagatedBuildInputs = [
++    attrs
++    cachetools
++    cirq-core
++    ipython
++    ipywidgets
++    nbconvert
++    nbformat
++  ];
++
++  nativeCheckInputs = [
++    ipython
++    pytestCheckHook
++  ];
++
++  # cirq's importlib hook doesn't work here
++  #pythonImportsCheck = [ "cirq_ft" ];
++
++}
+diff --git a/pkgs/development/python-modules/cirq/default.nix b/pkgs/development/python-modules/cirq/default.nix
+index f77741052447..f53613065fb3 100644
+--- a/pkgs/development/python-modules/cirq/default.nix
++++ b/pkgs/development/python-modules/cirq/default.nix
+@@ -1,6 +1,7 @@
+ { buildPythonPackage
+ , cirq-aqt
+ , cirq-core
++, cirq-ft
+ , cirq-google
+ , cirq-ionq
+ , cirq-pasqal
+@@ -16,6 +17,7 @@ buildPythonPackage rec {
    propagatedBuildInputs = [
-@@ -106,6 +93,8 @@ buildPythonPackage rec {
-     "test_json_and_repr_data"
-     # Tests for some changed error handling behavior in SymPy 1.12
-     "test_custom_value_not_implemented"
-+    # Calibration issue
-+    "test_xeb_to_calibration_layer"
-   ];
+     cirq-aqt
+     cirq-core
++    cirq-ft
+     cirq-ionq
+     cirq-google
+     cirq-rigetti
+@@ -32,6 +34,7 @@ buildPythonPackage rec {
+   disabledTestPaths = [
+     "cirq-aqt"
+     "cirq-core"
++    "cirq-ft"
+     "cirq-google"
+     "cirq-ionq"
+     "cirq-pasqal"
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 789abd0da23b..070fc3239cdf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1975,6 +1975,8 @@ self: super: with self; {
  
-   meta = with lib; {
+   cirq-core = callPackage ../development/python-modules/cirq-core { };
+ 
++  cirq-ft = callPackage ../development/python-modules/cirq-ft { };
++
+   cirq-ionq = callPackage ../development/python-modules/cirq-ionq { };
+ 
+   cirq-google = callPackage ../development/python-modules/cirq-google { };
