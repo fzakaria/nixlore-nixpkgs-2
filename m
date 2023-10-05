@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.alexapy: 1.27.1 -> 1.27.4
-Date: Thu, 05 Oct 2023 17:07:17 +0000
-Message-ID: <258611.c1749326244@nixpkgs.nixlore.dev>
-In-Reply-To: <258611@nixpkgs.nixlore.dev>
-References: <258611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Emscripten docs: reword and remove mention of `nix-env`
+Date: Thu, 05 Oct 2023 17:19:25 +0000
+Message-ID: <258595.c1749342577@nixpkgs.nixlore.dev>
+In-Reply-To: <258595@nixpkgs.nixlore.dev>
+References: <258595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258611#issuecomment-1749326244
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258595#issuecomment-1749342577
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 258611` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  9 packages built:
-
-- home-assistant-component-tests.roborock
-- python310Packages.alexapy
-- python310Packages.alexapy.dist
-- python310Packages.python-roborock
-- python310Packages.python-roborock.dist
-- python311Packages.alexapy
-- python311Packages.alexapy.dist
-- python311Packages.python-roborock
-- python311Packages.python-roborock.dist
+https://discourse.nixos.org/t/2023-10-05-documentation-team-meeting-notes-84/33877/1
