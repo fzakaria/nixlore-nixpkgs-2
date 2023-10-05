@@ -1,15 +1,36 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security/wrappers: use musl rather than glibc and explicitly unset insecure env vars
-Date: Thu, 05 Oct 2023 09:38:07 +0000
-Message-ID: <259039.c1748492783@nixpkgs.nixlore.dev>
-In-Reply-To: <259039@nixpkgs.nixlore.dev>
-References: <259039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild: run activation inside systemd-run
+Date: Thu, 05 Oct 2023 10:01:58 +0000
+Message-ID: <258571.rc1347153649@nixpkgs.nixlore.dev>
+In-Reply-To: <258571.rc1345486994@nixpkgs.nixlore.dev>
+References: <258571@nixpkgs.nixlore.dev> <258571.rc1345486994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259039#issuecomment-1748492783
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258571#discussion_r1347153649
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested this change again, and I can confirm that the wrappers work, and they are not obviously vulnerable. I would not be against this being merged any more (consider this as taking back my "request changes", not as an approval).
+> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+> @@ -653,18 +653,48 @@ fi
+> [...]
+> +    # this may break some post-switch scripts. However keep in mind that this
+> +    # may be dangerous in remote access (e.g. SSH).
+> +    if [[ -n "$NIXOS_IGNORE_SYSTEMD_RUN" ]]; then
+> +        log "warning: skipping systemd-run since NIXOS_IGNORE_SYSTEMD_RUN is set. This environment variable will be ignored in the future"
+> +        cmd=()
+> +    elif ! targetHostCmd "${cmd[@]}" true &>/dev/null; then
+> +        logVerbose "Skipping systemd-run to switch configuration since it is not working in target host."
+> +        cmd=()
+
+fwiw unless you've done `systemctl import-environment` before. For instance
+
+```
+$ export FNORD=bar
+$ sudo -E systemctl import-environment FNORD
+$ sudo systemd-run -t --wait env 2>/dev/null | grep FNORD
+FNORD=bar
+```
+
+Also, `import-environment` w/o args imports the full environment.
