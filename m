@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/22] python311Packages.matrix-nio: 0.20.1 -> 0.21.2
-Date: Thu, 05 Oct 2023 00:20:31 +0000
-Message-ID: <259083.patch.abc67d9b38e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/22] python311Packages.plexapi: 4.15.3 -> 4.15.4
+Date: Thu, 05 Oct 2023 00:20:32 +0000
+Message-ID: <259083.patch.fccf68944520@nixpkgs.nixlore.dev>
 In-Reply-To: <259083@nixpkgs.nixlore.dev>
 References: <259083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259083/commits/abc67d9b38e3b11862f401f839525326c7c43936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259083/commits/fccf689445202cfa336431fc0119efc08a2cef8b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/poljar/matrix-nio/blob/0.21.2/CHANGELOG.md
+https://github.com/pkkid/python-plexapi/releases/tag/4.15.4
 ---
- pkgs/development/python-modules/matrix-nio/default.nix | 4 ++--
+ pkgs/development/python-modules/plexapi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
-index 03bc6015843d..77f47543c52a 100644
---- a/pkgs/development/python-modules/matrix-nio/default.nix
-+++ b/pkgs/development/python-modules/matrix-nio/default.nix
-@@ -29,14 +29,14 @@
+diff --git a/pkgs/development/python-modules/plexapi/default.nix b/pkgs/development/python-modules/plexapi/default.nix
+index d2ecca94cb4d..57b4cb430b77 100644
+--- a/pkgs/development/python-modules/plexapi/default.nix
++++ b/pkgs/development/python-modules/plexapi/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "matrix-nio";
--  version = "0.20.1";
-+  version = "0.21.2";
-   format = "pyproject";
+   pname = "plexapi";
+-  version = "4.15.3";
++  version = "4.15.4";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "poljar";
-     repo = "matrix-nio";
-     rev = version;
--    hash = "sha256-6oMOfyl8yR8FMprPYD831eiXh9g/bqslvxDmVcrNK80=";
-+    hash = "sha256-eK5DPmPZ/hv3i3lzoIuS9sJXKpUNhmBv4+Nw2u/RZi0=";
+   disabled = pythonOlder "3.8";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "pkkid";
+     repo = "python-plexapi";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-3Rnwo6KpOsfrIWmJjxh1DSDFoVqBckB0uZh5PdsjRO8=";
++    hash = "sha256-NBV4jrLfU5vqQljQh28tJxgaNSo/ilph8xsjdVKCOJg=";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [
