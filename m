@@ -1,38 +1,20 @@
-From: "Dee Anzorge" <d.anzorge@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] streamlink: 6.2.0 -> 6.2.1
-Date: Thu, 05 Oct 2023 01:26:12 +0000
-Message-ID: <259094.patch.d2fe7df3c1cc@nixpkgs.nixlore.dev>
-In-Reply-To: <259094@nixpkgs.nixlore.dev>
-References: <259094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.05] python311Packages.django_3: 3.2.20 -> 3.2.22
+Date: Thu, 05 Oct 2023 01:28:05 +0000
+Message-ID: <259095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259094/commits/d2fe7df3c1cc4ba78880b6ce95a4425eed1641f3
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259095
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/streamlink/streamlink/releases/tag/6.2.1
----
- pkgs/applications/video/streamlink/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-23.05`, triggered by a label in #259029.
 
-diff --git a/pkgs/applications/video/streamlink/default.nix b/pkgs/applications/video/streamlink/default.nix
-index 3fe81cb14c6d..07c9b4bb69d3 100644
---- a/pkgs/applications/video/streamlink/default.nix
-+++ b/pkgs/applications/video/streamlink/default.nix
-@@ -6,12 +6,12 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "streamlink";
--  version = "6.2.0";
-+  version = "6.2.1";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-rq4beEhEb5CZjGIyTnEHyPQfjAgmbbxBm4HhzBs1VZo=";
-+    hash = "sha256-64Jmkva7L0oaik1UcCTQlUricL2us+O5CEc6pVsgnRI=";
-   };
- 
-   nativeCheckInputs = with python3Packages; [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259095
+base-commit: 928bfa919d209b7095510e62a3bef7221b180612
