@@ -1,40 +1,75 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] awsebcli: 3.20.9 -> 3.20.10
-Date: Thu, 05 Oct 2023 23:05:22 +0000
-Message-ID: <259273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] awsebcli: 3.20.9 -> 3.20.10
+Date: Thu, 05 Oct 2023 23:05:23 +0000
+Message-ID: <259273.patch.ceee1d1c6b60@nixpkgs.nixlore.dev>
+In-Reply-To: <259273@nixpkgs.nixlore.dev>
+References: <259273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259273/commits/ceee1d1c6b6088820c8101e3f1d3a3b52356ea87
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/aws/aws-elastic-beanstalk-cli/compare/3.20.9...3.20.10
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259273
-base-commit: e2f9e613fd790f81ee055e49403cb1db53a786ca
+ .../tools/virtualization/awsebcli/default.nix | 24 +++++++------------
+ 1 file changed, 8 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/tools/virtualization/awsebcli/default.nix b/pkgs/tools/virtualization/awsebcli/default.nix
+index 64d5022c2de8..581b7ee70ec2 100644
+--- a/pkgs/tools/virtualization/awsebcli/default.nix
++++ b/pkgs/tools/virtualization/awsebcli/default.nix
+@@ -1,9 +1,5 @@
+-{ lib, python3, fetchFromGitHub, glibcLocales, docker-compose_1, git }:
++{ lib, python3, fetchFromGitHub, glibcLocales, git }:
+ let
+-  docker_compose = changeVersion (with localPython.pkgs; docker-compose_1.override {
+-    inherit colorama pyyaml six dockerpty docker jsonschema requests websocket-client paramiko;
+-  }).overridePythonAttrs "1.25.5" "sha256-ei622Bc/30COUF5vfUl6wLd3OIcZVCvp5JoO/Ud6UMY=";
+-
+   changeVersion = overrideFunc: version: hash: overrideFunc (oldAttrs: rec {
+     inherit version;
+     src = oldAttrs.src.override {
+@@ -11,26 +7,23 @@ let
+     };
+   });
+ 
+-  localPython = python3.override
+-    {
+-      self = localPython;
+-      packageOverrides = self: super: {
+-        cement = changeVersion super.cement.overridePythonAttrs "2.8.2" "sha256-h2XtBSwGHXTk0Bia3cM9Jo3lRMohmyWdeXdB9yXkItI=";
+-        wcwidth = changeVersion super.wcwidth.overridePythonAttrs "0.1.9" "sha256-7nOGKGKhVr93/5KwkDT8SCXdOvnPgbxbNgZo1CXzxfE=";
+-        semantic-version = changeVersion super.semantic-version.overridePythonAttrs "2.8.5" "sha256-0sst4FWHYpNGebmhBOguynr0SMn0l00fPuzP9lHfilQ=";
+-      };
++  localPython = python3.override {
++    self = localPython;
++    packageOverrides = self: super: {
++      cement = changeVersion super.cement.overridePythonAttrs "2.8.2" "sha256-h2XtBSwGHXTk0Bia3cM9Jo3lRMohmyWdeXdB9yXkItI=";
+     };
++  };
+ in
+ with localPython.pkgs; buildPythonApplication rec {
+   pname = "awsebcli";
+-  version = "3.20.9";
++  version = "3.20.10";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "aws-elastic-beanstalk-cli";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-tnBDEeR+SCHb9UT3pTO7ISm4TVICvVfrV5cfz/60YQY=";
++    hash = "sha256-4JZx0iTMyrPHbuS3zlhpiWnenAQO5eSBJbPHUizLhYo=";
+   };
+ 
+   postPatch = ''
+@@ -60,7 +53,6 @@ with localPython.pkgs; buildPythonApplication rec {
+     tabulate
+     termcolor
+     websocket-client
+-    docker_compose
+   ];
+ 
+   pythonRelaxDeps = [
