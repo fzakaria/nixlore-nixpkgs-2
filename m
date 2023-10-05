@@ -1,20 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: mesa on darwin
-Date: Sat, 09 Sep 2023 22:39:16 +0000
-Message-ID: <233265.c1712655123@nixpkgs.nixlore.dev>
-In-Reply-To: <233265@nixpkgs.nixlore.dev>
-References: <233265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] infrastructure-agent: init at 1.53.0
+Date: Thu, 05 Oct 2023 08:44:13 +0000
+Message-ID: <233115.c1748395632@nixpkgs.nixlore.dev>
+In-Reply-To: <233115@nixpkgs.nixlore.dev>
+References: <233115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233265#issuecomment-1712655123
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233115#issuecomment-1748395632
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @reckenrode how can I apply your patch to my nix home-manager? I'm not too familiar with the internal workings on home-manager, but it seems i cant start nix home manager due to [this issue](https://www.reddit.com/r/NixOS/comments/16ea980/nix_home_manager_breaking_due_to_mesa_2315/)
->  https://github.com/wn/nixfiles
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I replied in the reddit thread, but I’ll also reply here. I applied the patch and copied the resulting derivation into an overlay.
-
-https://gist.github.com/reckenrode/dc4fb6bbcec0384a9dd3917e5af24e7f
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2722
