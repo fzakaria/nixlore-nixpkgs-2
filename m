@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python310Packages.schedule: 1.2.0 -> 1.2.1
-Date: Thu, 05 Oct 2023 18:01:17 +0000
-Message-ID: <259230.patch.c403f5f02d0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] plasma5Packages.kio: backport fix for crashing on save
+Date: Thu, 05 Oct 2023 18:01:18 +0000
+Message-ID: <259230.patch.91bc2e56dc37@nixpkgs.nixlore.dev>
 In-Reply-To: <259230@nixpkgs.nixlore.dev>
 References: <259230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/c403f5f02d0f4a0c426ae41dcbee4a1e43eb9fca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/91bc2e56dc3727473c0f176c9c9b32db131d8839
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Link: https://bugs.kde.org/show_bug.cgi?id=474451
 ---
- pkgs/development/python-modules/schedule/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/kde-frameworks/kio/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/schedule/default.nix b/pkgs/development/python-modules/schedule/default.nix
-index bdcb2010742a..443b0f73d2df 100644
---- a/pkgs/development/python-modules/schedule/default.nix
-+++ b/pkgs/development/python-modules/schedule/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "schedule";
--  version = "1.2.0";
-+  version = "1.2.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-tK1peq+6cYTJ62oeLrxB94FUckKs3ozq6aCiWwTAki0=";
-+    hash = "sha256-hDvAU4uZyT8CuLUOPjmIbAby0AOyT0jhqkyt+j80Enk=";
-   };
- 
-   buildInputs = [
+diff --git a/pkgs/development/libraries/kde-frameworks/kio/default.nix b/pkgs/development/libraries/kde-frameworks/kio/default.nix
+index 3b07654fb802..e0913a16a1f9 100644
+--- a/pkgs/development/libraries/kde-frameworks/kio/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/kio/default.nix
+@@ -28,5 +28,11 @@ mkDerivation {
+   outputs = [ "out" "dev" ];
+   patches = [
+     ./0001-Remove-impure-smbd-search-path.patch
++
++    # Fix a crash when saving files.
++    (fetchpatch {
++      url = "https://invent.kde.org/frameworks/kio/-/commit/48322f44323a1fc09305d66d9093fe6c3780709e.patch";
++      hash = "sha256-4NxI2mD/TdthvrzgatCAlM6VN3N38i3IJUHh0Bs8Fjk=";
++    })
+  ];
+ }
