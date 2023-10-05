@@ -1,48 +1,65 @@
-From: "Henri Menke" <henri@henrimenke.de>
+From: "Tyler Miller" <tmillr@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] unison: reduce closure size when enableX11 = false
-Date: Thu, 05 Oct 2023 18:02:31 +0000
-Message-ID: <259230.patch.1b94c25f6367@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] luaPackages.middleclass: init at 4.1.1-0
+Date: Thu, 05 Oct 2023 18:02:32 +0000
+Message-ID: <259230.patch.c02ab0ce6840@nixpkgs.nixlore.dev>
 In-Reply-To: <259230@nixpkgs.nixlore.dev>
 References: <259230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/1b94c25f63670389eab9554e608650a2da81bc8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/c02ab0ce6840dcb84b49f784982e4288fdddfa05
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before: /nix/store/ifqr2nhgrci0ixga4k7pk9l6mqdfsk5b-unison-2.53.2        354.3M
-After:  /nix/store/4cgr7fvqry0yrr8d76a5n0ykbm3wqx14-unison-2.53.2         40.9M
 ---
- pkgs/applications/networking/sync/unison/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 23 +++++++++++++++++++
+ 2 files changed, 24 insertions(+)
 
-diff --git a/pkgs/applications/networking/sync/unison/default.nix b/pkgs/applications/networking/sync/unison/default.nix
-index 3612892548fc..10bc3ca68637 100644
---- a/pkgs/applications/networking/sync/unison/default.nix
-+++ b/pkgs/applications/networking/sync/unison/default.nix
-@@ -6,7 +6,6 @@
- , copyDesktopItems
- , makeDesktopItem
- , wrapGAppsHook
--, glib
- , gsettings-desktop-schemas
- , zlib
- , enableX11 ? true
-@@ -26,10 +25,11 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 52ac8a934319..3ce3f3d73433 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -89,6 +89,7 @@ lyaml,,,,,,lblasc
+ magick,,,,,,donovanglover
+ markdown,,,,,,
+ mediator_lua,,,,,,
++middleclass,,,,,,
+ mpack,,,,,,
+ moonscript,https://github.com/leafo/moonscript.git,dev-1,,,,arobyn
+ nvim-client,https://github.com/neovim/lua-client.git,,,,,
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index e242952e691b..383ab0f665bc 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -2501,6 +2501,29 @@ buildLuarocksPackage {
+   };
+ }) {};
  
-   strictDeps = true;
- 
--  nativeBuildInputs = [ glib wrapGAppsHook ocamlPackages.ocaml ]
--    ++ lib.optional enableX11 copyDesktopItems;
--  buildInputs = [ gsettings-desktop-schemas ncurses zlib ]
--    ++ lib.optional stdenv.isDarwin Cocoa;
-+  nativeBuildInputs = [ ocamlPackages.ocaml ]
-+    ++ lib.optionals enableX11 [ copyDesktopItems wrapGAppsHook ];
-+  buildInputs = [ ncurses zlib ]
-+    ++ lib.optionals enableX11 [ gsettings-desktop-schemas ]
-+    ++ lib.optionals stdenv.isDarwin [ Cocoa ];
- 
-   preBuild = lib.optionalString enableX11 ''
-     sed -i "s|\(OCAMLOPT=.*\)$|\1 -I $(echo "${ocamlPackages.lablgtk3}"/lib/ocaml/*/site-lib/lablgtk3)|" src/Makefile.OCaml
++middleclass = callPackage({ luaOlder, buildLuarocksPackage, fetchurl, lua }:
++buildLuarocksPackage {
++  pname = "middleclass";
++  version = "4.1.1-0";
++  knownRockspec = (fetchurl {
++    url    = "mirror://luarocks/middleclass-4.1.1-0.rockspec";
++    sha256 = "10xzs48lr1dy7cx99581r956gl16px0a9gbdlfar41n19r96mhb1";
++  }).outPath;
++  src = fetchurl {
++    url    = "https://github.com/kikito/middleclass/archive/v4.1.1.tar.gz";
++    sha256 = "11ahv0b9wgqfnabv57rb7ilsvn2vcvxb1czq6faqrsqylvr5l7nh";
++  };
++
++  disabled = (luaOlder "5.1");
++  propagatedBuildInputs = [ lua ];
++
++  meta = {
++    homepage = "https://github.com/kikito/middleclass";
++    description = "A simple OOP library for Lua";
++    license.fullName = "MIT";
++  };
++}) {};
++
+ moonscript = callPackage({ lpeg, luaOlder, fetchgit, lua, buildLuarocksPackage, argparse, luafilesystem }:
+ buildLuarocksPackage {
+   pname = "moonscript";
