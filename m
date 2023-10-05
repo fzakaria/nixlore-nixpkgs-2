@@ -1,97 +1,113 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] pulsar: remove atomEnv
-Date: Thu, 05 Oct 2023 18:02:17 +0000
-Message-ID: <259230.patch.33b832bd808b@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] azuredatastudio: remove atomEnv
+Date: Thu, 05 Oct 2023 18:02:18 +0000
+Message-ID: <259230.patch.a52ccbe54520@nixpkgs.nixlore.dev>
 In-Reply-To: <259230@nixpkgs.nixlore.dev>
 References: <259230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/33b832bd808be9679e5382384b17b3662df4ca35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/a52ccbe545206a0647c494b01134fd7014d131c7
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/pulsar/default.nix | 44 +++++++++++++++++---
- 1 file changed, 38 insertions(+), 6 deletions(-)
+ .../misc/azuredatastudio/default.nix          | 72 ++++++++++++-------
+ 1 file changed, 48 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/applications/editors/pulsar/default.nix b/pkgs/applications/editors/pulsar/default.nix
-index e0b967f8043c..33dd4f2bb7a3 100644
---- a/pkgs/applications/editors/pulsar/default.nix
-+++ b/pkgs/applications/editors/pulsar/default.nix
-@@ -1,22 +1,32 @@
- { lib
- , stdenv
- , git
--, runtimeShell
- , fetchurl
- , wrapGAppsHook
+diff --git a/pkgs/applications/misc/azuredatastudio/default.nix b/pkgs/applications/misc/azuredatastudio/default.nix
+index 7e366d19d54c..f90bed6390f2 100644
+--- a/pkgs/applications/misc/azuredatastudio/default.nix
++++ b/pkgs/applications/misc/azuredatastudio/default.nix
+@@ -4,21 +4,31 @@
+ , copyDesktopItems
+ , makeDesktopItem
+ , makeWrapper
+-, libuuid
+-, libunwind
+-, libxkbcommon
+-, icu
+-, openssl
+-, zlib
+-, curl
+-, at-spi2-core
 +, alsa-lib
-+, at-spi2-atk
+ , at-spi2-atk
++, at-spi2-core
 +, cairo
 +, cups
++, curl
 +, dbus
 +, expat
 +, gdk-pixbuf
- , glib
- , gtk3
++, glib
+ , gnutar
 -, atomEnv
-+, mesa
-+, nss
+-, libkrb5
++, gtk3
++, icu
+ , libdrm
++, libunwind
++, libuuid
++, libxkbcommon
+ , mesa
 +, nspr
- , xorg
-+, libdrm
-+, libsecret
- , libxkbcommon
--, hunspell
++, nss
++, openssl
 +, pango
 +, systemd
- , hunspellDicts
- , useHunspell ? true
- , languages ? [ "en_US" ]
- , withNemoAction ? true
- , makeDesktopItem
- , copyDesktopItems
--, makeWrapper
- , asar
- , python3
+ , xorg
++, zlib
  }:
-@@ -32,13 +42,35 @@ let
-     aarch64-linux.hash = "sha256-GdPnmhMZR3Y2WB2j98JEWomdKFZuTgxN8oga/tBwA4U=";
-   }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
  
--  additionalLibs = lib.makeLibraryPath [
-+  newLibpath = lib.makeLibraryPath [
-+    alsa-lib
-+    at-spi2-atk
-+    cairo
-+    cups
-+    dbus
-+    expat
-+    gdk-pixbuf
-+    glib
-+    gtk3
-+    libsecret
-+    mesa
-+    nss
-+    nspr
-+    libdrm
-+    xorg.libX11
-+    xorg.libxcb
-+    xorg.libXcomposite
-+    xorg.libXdamage
-+    xorg.libXext
-+    xorg.libXfixes
-+    xorg.libXrandr
-     xorg.libxshmfence
-     libxkbcommon
-     xorg.libxkbfile
-+    pango
-     stdenv.cc.cc.lib
-+    systemd
+ # from justinwoo/azuredatastudio-nix
+@@ -115,20 +125,34 @@ stdenv.mkDerivation rec {
+   sqltoolsservicePath = "${targetPath}/resources/app/extensions/mssql/sqltoolsservice/Linux/4.7.1.6";
+ 
+   rpath = lib.concatStringsSep ":" [
+-    atomEnv.libPath
+-    (
+-      lib.makeLibraryPath [
+-        libuuid
+-        at-spi2-core
+-        at-spi2-atk
+-        stdenv.cc.cc.lib
+-        libkrb5
+-        libdrm
+-        libxkbcommon
+-        mesa
+-        xorg.libxshmfence
+-      ]
+-    )
++    (lib.makeLibraryPath [
++      alsa-lib
++      at-spi2-atk
++      cairo
++      cups
++      dbus
++      expat
++      gdk-pixbuf
++      glib
++      gtk3
++      mesa
++      nss
++      nspr
++      libdrm
++      xorg.libX11
++      xorg.libxcb
++      xorg.libXcomposite
++      xorg.libXdamage
++      xorg.libXext
++      xorg.libXfixes
++      xorg.libXrandr
++      xorg.libxshmfence
++      libxkbcommon
++      xorg.libxkbfile
++      pango
++      stdenv.cc.cc.lib
++      systemd
++    ])
+     targetPath
+     sqltoolsserviceRpath
    ];
--  newLibpath = "${atomEnv.libPath}:${additionalLibs}";
- 
-   # Hunspell
-   hunspellDirs = builtins.map (lang: "${hunspellDicts.${lang}}/share/hunspell") languages;
