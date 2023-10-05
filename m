@@ -1,41 +1,41 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] neatvnc: 0.6.0 -> 0.7.0
-Date: Thu, 05 Oct 2023 02:11:30 +0000
-Message-ID: <259104.patch.edb581156765@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] wayvnc: 0.6.2 -> 0.7.1
+Date: Thu, 05 Oct 2023 02:11:31 +0000
+Message-ID: <259104.patch.f4b52080b148@nixpkgs.nixlore.dev>
 In-Reply-To: <259104@nixpkgs.nixlore.dev>
 References: <259104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259104/commits/edb581156765c0cd7948bc654a45ebf98306392d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259104/commits/f4b52080b14873bfb29b784e0745a955d38961cc
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/any1/neatvnc/compare/v0.6.0...v0.7.0
+Diff: https://github.com/any1/wayvnc/compare/v0.6.2...v0.7.1
 
-Changelog: https://github.com/any1/neatvnc/releases/tag/v0.7.0
+Changelog: https://github.com/any1/wayvnc/releases/tag/v0.7.1
 ---
- pkgs/development/libraries/neatvnc/default.nix | 4 ++--
+ pkgs/applications/networking/remote/wayvnc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/neatvnc/default.nix b/pkgs/development/libraries/neatvnc/default.nix
-index 0b4426f1a2a7..4eba7cbbd8e2 100644
---- a/pkgs/development/libraries/neatvnc/default.nix
-+++ b/pkgs/development/libraries/neatvnc/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/applications/networking/remote/wayvnc/default.nix b/pkgs/applications/networking/remote/wayvnc/default.nix
+index c5095d8fd43e..77d72060c1e2 100644
+--- a/pkgs/applications/networking/remote/wayvnc/default.nix
++++ b/pkgs/applications/networking/remote/wayvnc/default.nix
+@@ -18,13 +18,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "neatvnc";
--  version = "0.6.0";
-+  version = "0.7.0";
+   pname = "wayvnc";
+-  version = "0.6.2";
++  version = "0.7.1";
  
    src = fetchFromGitHub {
      owner = "any1";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-3hNdgfAJGJkMXdB86+u3bKwrvXoMei1YCFXDG4ObkU4=";
-+    sha256 = "sha256-R+PvD7E/z+Gc7h2y0pUYaCkzfgpxzwToOr4pKSrOnxU=";
+-    sha256 = "sha256-yNWTTjlmMCMTed1SiRep3iUxchQya1GnTVoub1cpR14=";
++    sha256 = "sha256-hmlzv1WaT+KucR7RGPC3bKcIdTxPOvK2s17nDucdu7c=";
    };
  
    strictDeps = true;
