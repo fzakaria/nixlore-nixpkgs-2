@@ -1,23 +1,37 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosbox-x: init at v2023.10.06
-Date: Thu, 05 Oct 2023 08:40:19 +0000
-Message-ID: <258301.r1659230588@nixpkgs.nixlore.dev>
-In-Reply-To: <258301@nixpkgs.nixlore.dev>
-References: <258301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission: sent a warning and alias it to transmission_3
+Date: Thu, 05 Oct 2023 08:41:44 +0000
+Message-ID: <258058.c1748390068@nixpkgs.nixlore.dev>
+In-Reply-To: <258058@nixpkgs.nixlore.dev>
+References: <258058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258301#pullrequestreview-1659230588
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258058#issuecomment-1748390068
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks @ThinkChaos for the ideas. I like them overall. As for:
 
-(re-approving cus automation re-requested a review)
+> * deprecate `transmission` and push users towards `transmission_3` or `transsmission_4`, similar to Python 2/3.
 
-> Were you able to test `aarch64-darwin` ?
+Were you thinking of something like this in `aliases.nix`:
 
-I don't have apple silicon hardware so no. The version test [passes on `aarch64-darwin` OfBorg](https://github.com/NixOS/nixpkgs/pull/258301/checks?check_run_id=17407502737) though, so I assume it works.
+```nix
+transmission = throw "Please instead of attribute `transmission`, use `transmission_3` or `transmission_4`";
+```
 
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+vs:
+
+```nix
+transmission = lib.warn "The transmission attribute without version suffix is deprecated, please switch over to either transmission_4 or transmission_3. Note the release-notes mentioning upstream bugs." transmission_3;
+```
+
+Or simply (which would not make a difference for most users, unless aliases are disabled in their `nixpkgs.config`):
+
+```nix
+transmission = transmission_3;
+```
+
+I'd appreciate your vote on either of these options. Moreover, if you'd report that with 4.0.4, you don't experience the buggy behavior you observed with 4.0.3, that should affect this decision.
