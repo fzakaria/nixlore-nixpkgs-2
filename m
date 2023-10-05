@@ -1,21 +1,37 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] veyon: init at 4.9.6.1
-Date: Thu, 05 Oct 2023 20:50:30 +0000
-Message-ID: <259236.c1749622189@nixpkgs.nixlore.dev>
-In-Reply-To: <259236@nixpkgs.nixlore.dev>
-References: <259236@nixpkgs.nixlore.dev>
+Subject: syncthing fails to delete old folders
+Date: Thu, 05 Oct 2023 20:52:16 +0000
+Message-ID: <259256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259236#issuecomment-1749622189
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259256
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't whether it is an something on my end, but it still complains about the header files and doesn't compile correctly
+### Describe the bug
+if a folder is a substring of another folder, we don't delete it even if we have overrideFolders and the substring id got removed from the config.
 
-I wonder what could the problem be...
-Could you provide the build logs?
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. define a folder with id "xxx"
+2. define a folder with id "yyyzzzxxx";
+3. remove folder with id "xxx" from config
+4. it never gets removed
 
-Also, haven't yet got the `systemd` service to auto-start yet, when putting `veyon` into `systemd.packages`. I don't have much experience with `systemd` yet.
-Until then, you can just run `veyon-service` in a terminal on the client machine, and `veyon-master` on the manager machine.
+### Expected behavior
+folder "xxx" should have been removed after removing it from config
+
+### Notify maintainers
+@doronbehar
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/259256
