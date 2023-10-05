@@ -1,15 +1,29 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nPrevail" <nPrevail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meli: 0.8.1 -> 0.8.2
-Date: Thu, 05 Oct 2023 07:17:28 +0000
-Message-ID: <259099.merged.1696490248@nixpkgs.nixlore.dev>
-In-Reply-To: <259099@nixpkgs.nixlore.dev>
-References: <259099@nixpkgs.nixlore.dev>
+Subject: Package request: pixelwheels
+Date: Thu, 05 Oct 2023 07:22:38 +0000
+Message-ID: <259129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259099
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259129
+X-GitHub-Login: nPrevail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdfc61c6ad88c3f2a28a2bdf172096a66f5bb6bb.
+**Project description**
+
+Pixel Wheels is a retro top-down racing game for Linux, macOS, Windows and Android. It features multiple tracks and vehicles as well as various bonuses and weapons to help you get to the finish line first!
+
+On PC, you can play Pixel Wheels alone or with a friend.
+
+
+
+**Metadata**
+
+* homepage URL: https://github.com/agateau/pixelwheels
+* source URL: https://github.com/agateau/pixelwheels.git
+* license: GPL-3.0, Creative Commons Attribution-ShareAlike 4.0
+* platforms: linux, mac, windows, android
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/259129
