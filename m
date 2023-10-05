@@ -1,58 +1,47 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] mattermost-desktop: remove no longer used atomEnv and autoPatchelfHook
-Date: Thu, 05 Oct 2023 18:02:12 +0000
-Message-ID: <259230.patch.dfc4125c0231@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] teams: remove unused inputs
+Date: Thu, 05 Oct 2023 18:02:13 +0000
+Message-ID: <259230.patch.522cc0ad746e@nixpkgs.nixlore.dev>
 In-Reply-To: <259230@nixpkgs.nixlore.dev>
 References: <259230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/dfc4125c0231f8cadea5978fa425152095802287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/522cc0ad746ec443cc56e58deb8774b0b92422d7
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mattermost-desktop/default.nix            | 20 +------------------
- 1 file changed, 1 insertion(+), 19 deletions(-)
+ .../instant-messengers/teams/default.nix          | 15 ---------------
+ 1 file changed, 15 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-index 9ea8397e2446..7e3d8fc7a359 100644
---- a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-@@ -1,15 +1,8 @@
+diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
+index c79b6f0b03da..ce52a641124e 100644
+--- a/pkgs/applications/networking/instant-messengers/teams/default.nix
++++ b/pkgs/applications/networking/instant-messengers/teams/default.nix
+@@ -1,24 +1,9 @@
  { lib
  , stdenv
+-, runtimeShell
  , fetchurl
--, atomEnv
- , electron_26
--, systemd
--, pulseaudio
--, libxshmfence
--, libnotify
--, libappindicator-gtk3
- , makeWrapper
 -, autoPatchelfHook
+-, wrapGAppsHook
+-, dpkg
+-, atomEnv
+-, libuuid
+-, libappindicator-gtk3
+-, pulseaudio
+-, at-spi2-atk
+-, coreutils
+-, gawk
+-, xdg-utils
+-, systemd
+-, asar
+ , xar
+ , cpio
+ , makeWrapper
+-, enableRectOverlay ? false
  }:
  
  let
-@@ -38,18 +31,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl (srcs."${system}" or (throw "Unsupported system ${system}"));
- 
--  nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
--
--  buildInputs = atomEnv.packages ++ [
--    libxshmfence
--  ];
--
--  runtimeDependencies = [
--    (lib.getLib systemd)
--    pulseaudio
--    libnotify
--    libappindicator-gtk3
--  ];
-+  nativeBuildInputs = [ makeWrapper ];
- 
-   installPhase = ''
-     runHook preInstall
