@@ -1,38 +1,38 @@
-From: "Martin Wimpress" <martin@wimpress.org>
+From: "Martin Wimpress" <304639+flexiondotorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] obs-studio-plugins.obs-move-transition: 2.9.1 -> 2.9.4
-Date: Thu, 05 Oct 2023 18:02:49 +0000
-Message-ID: <259230.patch.e0c854812b2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] obs-studio-plugins.obs-shaderfilter: v1.22 -> 2.0.0 (#248980)
+Date: Thu, 05 Oct 2023 18:02:50 +0000
+Message-ID: <259230.patch.57b9568f703e@nixpkgs.nixlore.dev>
 In-Reply-To: <259230@nixpkgs.nixlore.dev>
 References: <259230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/e0c854812b2c6a9e2ef713a4e16250a061be9916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/57b9568f703e618aaf491aa22cf79e642b34a672
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/obs-studio/plugins/obs-move-transition.nix          | 4 ++--
+ .../video/obs-studio/plugins/obs-shaderfilter.nix             | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-move-transition.nix b/pkgs/applications/video/obs-studio/plugins/obs-move-transition.nix
-index 18338343abdf..9ffa56533f32 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-move-transition.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-move-transition.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-shaderfilter.nix b/pkgs/applications/video/obs-studio/plugins/obs-shaderfilter.nix
+index ea412261e0ab..195b2d6e1769 100644
+--- a/pkgs/applications/video/obs-studio/plugins/obs-shaderfilter.nix
++++ b/pkgs/applications/video/obs-studio/plugins/obs-shaderfilter.nix
+@@ -8,13 +8,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "obs-move-transition";
--  version = "2.9.1";
-+  version = "2.9.4";
+   pname = "obs-shaderfilter";
+-  version = "v1.22";
++  version = "2.0.0";
  
    src = fetchFromGitHub {
      owner = "exeldro";
-     repo = "obs-move-transition";
+     repo = "obs-shaderfilter";
      rev = version;
--    sha256 = "sha256-8c+ifFESdNgND+93pOCwkNSvvPtzvNPtvQIp8oW6CQE=";
-+    sha256 = "sha256-TY+sR7IaOlbFeeh7GL5dgM779pcpiCqzBo7VTK8Uz0E=";
+-    sha256 = "sha256-CqqYzGRhlHO8Zva+so8uo9+EIlzTfoFVl3NzZMsE7Xc=";
++    sha256 = "sha256-CEe/NUIYhVdvs7/ZvrvuwKPRNofWE+WZxN6yN8RACs8=";
    };
  
    nativeBuildInputs = [ cmake ];
