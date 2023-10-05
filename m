@@ -1,13 +1,13 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lambda-lisp: init at 2022-08-18
-Date: Thu, 05 Oct 2023 05:03:39 +0000
-Message-ID: <242101.rc1346786622@nixpkgs.nixlore.dev>
+Date: Thu, 05 Oct 2023 05:03:49 +0000
+Message-ID: <242101.rc1346786706@nixpkgs.nixlore.dev>
 In-Reply-To: <242101.rc1346780285@nixpkgs.nixlore.dev>
 References: <242101@nixpkgs.nixlore.dev> <242101.rc1346780285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242101#discussion_r1346786622
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242101#discussion_r1346786706
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    echo -e "#!/bin/sh\n( cat $out/lib/lambdalisp.blc | $out/bin/asc2bin; cat ) | $out/bin/Blc" > lambda-lisp-blc
 
-had to import it
+needs to be added to the args
