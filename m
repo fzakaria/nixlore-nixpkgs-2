@@ -1,18 +1,20 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] gnuradio: general improvements
-Date: Thu, 05 Oct 2023 08:14:23 +0000
-Message-ID: <257809.c1748346149@nixpkgs.nixlore.dev>
+Date: Thu, 05 Oct 2023 08:16:09 +0000
+Message-ID: <257809.c1748348770@nixpkgs.nixlore.dev>
 In-Reply-To: <257809@nixpkgs.nixlore.dev>
 References: <257809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257809#issuecomment-1748346149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257809#issuecomment-1748348770
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 @ofborg build gnuradio
+
+@ofborg build gnuradioMinimal
 
 @ofborg build gnuradio.pkgs.osmosdr
 
