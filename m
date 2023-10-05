@@ -1,21 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "Thomas101" <Thomas101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] reactphysics3d: init at 0.9.0
-Date: Thu, 05 Oct 2023 15:53:27 +0000
-Message-ID: <258555.rc1347648741@nixpkgs.nixlore.dev>
-In-Reply-To: <258555.rc1347645806@nixpkgs.nixlore.dev>
-References: <258555@nixpkgs.nixlore.dev> <258555.rc1347645806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wavebox: 10.114.26-2 -> 10.118.5-2
+Date: Thu, 05 Oct 2023 15:57:00 +0000
+Message-ID: <258429.c1749188928@nixpkgs.nixlore.dev>
+In-Reply-To: <258429@nixpkgs.nixlore.dev>
+References: <258429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258555#discussion_r1347648741
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258429#issuecomment-1749188928
+X-GitHub-Login: Thomas101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/reactphysics3d/default.nix b/pkgs/development/libraries/reactphysics3d/default.nix
-> @@ -0,0 +1,22 @@
-> +{ lib, stdenv, fetchFromGitHub, cmake }:
-> +
-> +stdenv.mkDerivation rec {
-
-Other than that, lgtm if it builds/works, I'll add an approval once this is fixed.
+@FliegendeWurst you can use `https://download.wavebox.app/stable/linux/latest.json` to get the latest version 👍
