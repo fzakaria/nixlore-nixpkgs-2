@@ -1,16 +1,23 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cp2k: enable SIRIUS planewave code and optimisations
-Date: Thu, 05 Oct 2023 15:21:16 +0000
-Message-ID: <258863.c1749122184@nixpkgs.nixlore.dev>
-In-Reply-To: <258863@nixpkgs.nixlore.dev>
-References: <258863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.prayer-times-calculator: 0.0.8 -> 0.0.9
+Date: Thu, 05 Oct 2023 15:28:09 +0000
+Message-ID: <258894.c1749135493@nixpkgs.nixlore.dev>
+In-Reply-To: <258894@nixpkgs.nixlore.dev>
+References: <258894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258863#issuecomment-1749122184
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258894#issuecomment-1749135493
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it is as simple `buildInputs = ... lib.optional stdenv.isDarwin llvmPackages.openmp`?
-However, were these packages ever intended to run on Darwin?
+Result of `nixpkgs-review pr 258894` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.islamic_prayer_times
+- python310Packages.prayer-times-calculator
+- python310Packages.prayer-times-calculator.dist
+- python311Packages.prayer-times-calculator
+- python311Packages.prayer-times-calculator.dist
