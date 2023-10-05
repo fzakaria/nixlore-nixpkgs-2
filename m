@@ -1,34 +1,46 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/22] home-assistant: 2023.9.3 -> 2023.10.0
-Date: Thu, 05 Oct 2023 03:20:03 +0000
-Message-ID: <259083.c1747974420@nixpkgs.nixlore.dev>
+Date: Thu, 05 Oct 2023 03:20:24 +0000
+Message-ID: <259083.c1747974656@nixpkgs.nixlore.dev>
 In-Reply-To: <259083@nixpkgs.nixlore.dev>
 References: <259083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259083#issuecomment-1747974420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259083#issuecomment-1747974656
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 259083` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 259083` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package blacklisted:
 
 - nixos-install-tools
 
-  7 packages failed to build:
+  19 packages failed to build:
 
+- home-assistant
 - home-assistant-component-tests.airzone_cloud
 - home-assistant-component-tests.bmw_connected_drive
 - home-assistant-component-tests.enphase_envoy
+- home-assistant-component-tests.matrix
+- home-assistant-component-tests.rpi_power
+- home-assistant.dist
+- pentestgpt
+- pentestgpt.dist
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python310Packages.pyinsteon
+- python310Packages.pyinsteon.dist
+- python311Packages.homeassistant-stubs
+- python311Packages.homeassistant-stubs.dist
 - python311Packages.pyenphase
 - python311Packages.pyenphase.dist
 - textual-paint
 - textual-paint.dist
 
-  877 packages built:
+  859 packages built:
 
 - browsr
 - browsr.dist
@@ -36,7 +48,6 @@ Result of `nixpkgs-review pr 259083` run on x86_64-linux [1](https://github.com/
 - dooit.dist
 - frogmouth
 - frogmouth.dist
-- home-assistant
 - home-assistant-component-tests.abode
 - home-assistant-component-tests.accuweather
 - home-assistant-component-tests.acmeda
@@ -400,7 +411,6 @@ Result of `nixpkgs-review pr 259083` run on x86_64-linux [1](https://github.com/
 - home-assistant-component-tests.mailgun
 - home-assistant-component-tests.manual
 - home-assistant-component-tests.manual_mqtt
-- home-assistant-component-tests.matrix
 - home-assistant-component-tests.maxcube
 - home-assistant-component-tests.mazda
 - home-assistant-component-tests.meater
@@ -570,7 +580,6 @@ Result of `nixpkgs-review pr 259083` run on x86_64-linux [1](https://github.com/
 - home-assistant-component-tests.roku
 - home-assistant-component-tests.roomba
 - home-assistant-component-tests.roon
-- home-assistant-component-tests.rpi_power
 - home-assistant-component-tests.rss_feed_template
 - home-assistant-component-tests.rtsp_to_webrtc
 - home-assistant-component-tests.ruckus_unleashed
@@ -795,7 +804,6 @@ Result of `nixpkgs-review pr 259083` run on x86_64-linux [1](https://github.com/
 - home-assistant-component-tests.zone
 - home-assistant-component-tests.zwave_js
 - home-assistant-component-tests.zwave_me
-- home-assistant.dist
 - matrix-commander
 - matrix-commander.dist
 - mirage-im
@@ -805,8 +813,6 @@ Result of `nixpkgs-review pr 259083` run on x86_64-linux [1](https://github.com/
 - pantalaimon-headless
 - pantalaimon-headless.dist
 - pantalaimon.dist
-- pentestgpt
-- pentestgpt.dist
 - python310Packages.aioairzone-cloud
 - python310Packages.aioairzone-cloud.dist
 - python310Packages.aiohue
@@ -817,18 +823,12 @@ Result of `nixpkgs-review pr 259083` run on x86_64-linux [1](https://github.com/
 - python310Packages.faadelays.dist
 - python310Packages.hass-nabucasa
 - python310Packages.hass-nabucasa.dist
-- python310Packages.langchain
-- python310Packages.langchain.dist
 - python310Packages.manifestoo
 - python310Packages.manifestoo.dist
 - python310Packages.matrix-nio
 - python310Packages.matrix-nio.dist
-- python310Packages.openllm
-- python310Packages.openllm.dist
 - python310Packages.plexapi
 - python310Packages.plexapi.dist
-- python310Packages.pyinsteon
-- python310Packages.pyinsteon.dist
 - python310Packages.pysensibo
 - python310Packages.pysensibo.dist
 - python310Packages.pyserial-asyncio-fast
@@ -865,14 +865,10 @@ Result of `nixpkgs-review pr 259083` run on x86_64-linux [1](https://github.com/
 - python311Packages.faadelays.dist
 - python311Packages.hass-nabucasa
 - python311Packages.hass-nabucasa.dist
-- python311Packages.homeassistant-stubs
-- python311Packages.homeassistant-stubs.dist
 - python311Packages.manifestoo
 - python311Packages.manifestoo.dist
 - python311Packages.matrix-nio
 - python311Packages.matrix-nio.dist
-- python311Packages.openllm
-- python311Packages.openllm.dist
 - python311Packages.plexapi
 - python311Packages.plexapi.dist
 - python311Packages.pyinsteon
@@ -905,5 +901,3 @@ Result of `nixpkgs-review pr 259083` run on x86_64-linux [1](https://github.com/
 - upiano
 - upiano.dist
 - weechatScripts.weechat-matrix
-- wyoming-openwakeword
-- wyoming-openwakeword.dist
