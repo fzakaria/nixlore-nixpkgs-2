@@ -1,15 +1,15 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlc: 1.21.0 -> 1.22.0
+Subject: [PATCH 045/100] Merge pull request #258718 from r-ryantm/auto-update/grpc_cli
 Date: Thu, 05 Oct 2023 18:02:00 +0000
-Message-ID: <259198.c1749399785@nixpkgs.nixlore.dev>
-In-Reply-To: <259198@nixpkgs.nixlore.dev>
-References: <259198@nixpkgs.nixlore.dev>
+Message-ID: <259230.patch.2c6112820753@nixpkgs.nixlore.dev>
+In-Reply-To: <259230@nixpkgs.nixlore.dev>
+References: <259230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259198#issuecomment-1749399785
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/2c6112820753a6f67a92ebd153270722c1892ef6
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basic testing worked as expected!
+[nixlore: commit 2c6112820753a6f67a92ebd153270722c1892ef6 is a merge and has no patch of its own.]
