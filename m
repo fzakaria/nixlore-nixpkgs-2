@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Remove inactive maintainers cstrahan and lukeadams
-Date: Thu, 05 Oct 2023 01:20:58 +0000
-Message-ID: <257954.merged.1696468858@nixpkgs.nixlore.dev>
-In-Reply-To: <257954@nixpkgs.nixlore.dev>
-References: <257954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] blender: implement multiple versions, move to fetchFromGitea
+Date: Thu, 05 Oct 2023 01:51:10 +0000
+Message-ID: <257780.rc1346676538@nixpkgs.nixlore.dev>
+In-Reply-To: <257780.rc1345827740@nixpkgs.nixlore.dev>
+References: <257780@nixpkgs.nixlore.dev> <257780.rc1345827740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257954
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#discussion_r1346676538
+X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4b04cef5197bbed1e2286d9cd0d6891738e3b65.
+> diff --git a/pkgs/applications/misc/blender/derivation.nix b/pkgs/applications/misc/blender/derivation.nix
+> @@ -0,0 +1,268 @@
+> [...]
+> +, openpgl
+> +, mesa
+> +, runCommand
+> +, version, hashes, isLTS
+> +}:
+> +
+> +let
+> +  python = python310Packages.python;
+
+Good idea.
