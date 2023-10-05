@@ -1,39 +1,97 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] vscode: remove atomEnv
-Date: Thu, 05 Oct 2023 18:02:16 +0000
-Message-ID: <259230.patch.73dca593c4cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] pulsar: remove atomEnv
+Date: Thu, 05 Oct 2023 18:02:17 +0000
+Message-ID: <259230.patch.33b832bd808b@nixpkgs.nixlore.dev>
 In-Reply-To: <259230@nixpkgs.nixlore.dev>
 References: <259230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/73dca593c4cca1b2d33f4e50a2cb30537b66913a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/33b832bd808be9679e5382384b17b3662df4ca35
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/generic.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/pulsar/default.nix | 44 +++++++++++++++++---
+ 1 file changed, 38 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index 39e4fbc966d7..e8ae861bf2fb 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, makeDesktopItem
- , unzip, libsecret, libXScrnSaver, libxshmfence, buildPackages
--, atomEnv, at-spi2-atk, autoPatchelfHook
-+, at-spi2-atk, autoPatchelfHook, alsa-lib, mesa, nss, nspr, xorg
- , systemd, fontconfig, libdbusmenu, glib, buildFHSEnv, wayland
- , libglvnd, libkrb5
+diff --git a/pkgs/applications/editors/pulsar/default.nix b/pkgs/applications/editors/pulsar/default.nix
+index e0b967f8043c..33dd4f2bb7a3 100644
+--- a/pkgs/applications/editors/pulsar/default.nix
++++ b/pkgs/applications/editors/pulsar/default.nix
+@@ -1,22 +1,32 @@
+ { lib
+ , stdenv
+ , git
+-, runtimeShell
+ , fetchurl
+ , wrapGAppsHook
++, alsa-lib
++, at-spi2-atk
++, cairo
++, cups
++, dbus
++, expat
++, gdk-pixbuf
+ , glib
+ , gtk3
+-, atomEnv
++, mesa
++, nss
++, nspr
+ , xorg
++, libdrm
++, libsecret
+ , libxkbcommon
+-, hunspell
++, pango
++, systemd
+ , hunspellDicts
+ , useHunspell ? true
+ , languages ? [ "en_US" ]
+ , withNemoAction ? true
+ , makeDesktopItem
+ , copyDesktopItems
+-, makeWrapper
+ , asar
+ , python3
+ }:
+@@ -32,13 +42,35 @@ let
+     aarch64-linux.hash = "sha256-GdPnmhMZR3Y2WB2j98JEWomdKFZuTgxN8oga/tBwA4U=";
+   }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
  
-@@ -67,7 +67,7 @@ let
-     };
+-  additionalLibs = lib.makeLibraryPath [
++  newLibpath = lib.makeLibraryPath [
++    alsa-lib
++    at-spi2-atk
++    cairo
++    cups
++    dbus
++    expat
++    gdk-pixbuf
++    glib
++    gtk3
++    libsecret
++    mesa
++    nss
++    nspr
++    libdrm
++    xorg.libX11
++    xorg.libxcb
++    xorg.libXcomposite
++    xorg.libXdamage
++    xorg.libXext
++    xorg.libXfixes
++    xorg.libXrandr
+     xorg.libxshmfence
+     libxkbcommon
+     xorg.libxkbfile
++    pango
+     stdenv.cc.cc.lib
++    systemd
+   ];
+-  newLibpath = "${atomEnv.libPath}:${additionalLibs}";
  
-     buildInputs = [ libsecret libXScrnSaver libxshmfence ]
--      ++ lib.optionals (!stdenv.isDarwin) ([ at-spi2-atk libkrb5 ] ++ atomEnv.packages);
-+      ++ lib.optionals (!stdenv.isDarwin) [ alsa-lib at-spi2-atk libkrb5 mesa nss nspr systemd xorg.libxkbfile ];
- 
-     runtimeDependencies = lib.optionals stdenv.isLinux [ (lib.getLib systemd) fontconfig.lib libdbusmenu wayland libsecret ];
- 
+   # Hunspell
+   hunspellDirs = builtins.map (lang: "${hunspellDicts.${lang}}/share/hunspell") languages;
