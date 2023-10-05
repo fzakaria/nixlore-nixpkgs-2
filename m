@@ -1,24 +1,34 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libredirect failing to build with clang 16
-Date: Thu, 05 Oct 2023 12:29:59 +0000
-Message-ID: <259156.c1748801487@nixpkgs.nixlore.dev>
-In-Reply-To: <259156@nixpkgs.nixlore.dev>
-References: <259156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: add security.really
+Date: Thu, 05 Oct 2023 12:31:06 +0000
+Message-ID: <259159.rc1347348161@nixpkgs.nixlore.dev>
+In-Reply-To: <259159.patch.b7279c226d9b@nixpkgs.nixlore.dev>
+References: <259159@nixpkgs.nixlore.dev> <259159.patch.b7279c226d9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259156#issuecomment-1748801487
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259159#discussion_r1347348161
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the comments in #243558, the SIP issue existed prior to that change. Do you see the error if you build with SIP disabled without a clang 16 stdenv? In that case, it should be using clang 13.
+> diff --git a/pkgs/by-name/re/really/package.nix b/pkgs/by-name/re/really/package.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  buildPhase = ''
+> +    gcc -o really -DREALLY_CHECK_GID=0 cprogs/{really.c,myopt.c}
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/{bin,share/man/man8}
+> +    cp really $out/bin
+> +    cp cprogs/really.8 $out/share/man/man8
 
-I disabled SIP and dug into the issue. From what I can tell, `DYLD_INSERT_LIBRARIES` is really brittle. It only “works”1 for if the architectures in `test` matches those in `libredirect.dylib`. Either I also build `test` as a fat binary, or I build libredirect as arm64.
+Didn't work.
 
----
-1 Meaning that the dyld error is gone. The install check phase still fails but in a different place.
 ```
-Assertion failed: (testfp != NULL), function main, file test.c, line 86.
-Abort trap: 6
+$ man really
+No manual entry for really
 ```
+
+Maybe it needs to be gzipped?
