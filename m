@@ -1,85 +1,67 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] wire-desktop: remove atomEnv
-Date: Thu, 05 Oct 2023 18:02:14 +0000
-Message-ID: <259230.patch.a97aff3fccbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] trilium: remove atomEnv
+Date: Thu, 05 Oct 2023 18:02:15 +0000
+Message-ID: <259230.patch.cf1ff8be6b7c@nixpkgs.nixlore.dev>
 In-Reply-To: <259230@nixpkgs.nixlore.dev>
 References: <259230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/a97aff3fccbb66f45f9aa70a488a9ed9c749dd6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/cf1ff8be6b7c76e8934d64be0ae5b4688a1a080a
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../wire-desktop/default.nix                  | 24 ++++++++++++-------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+ pkgs/applications/office/trilium/desktop.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-index 27a4a65605ed..2d1456842456 100644
---- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-@@ -1,5 +1,4 @@
--{ atomEnv
--, autoPatchelfHook
-+{ autoPatchelfHook
- , dpkg
- , fetchurl
- , makeDesktopItem
-@@ -11,7 +10,11 @@
- , cpio
- , xar
- , libdbusmenu
--, libxshmfence
-+, alsa-lib
-+, mesa
-+, nss
-+, nspr
-+, systemd
+diff --git a/pkgs/applications/office/trilium/desktop.nix b/pkgs/applications/office/trilium/desktop.nix
+index 949e7505b893..dd3f41df5230 100644
+--- a/pkgs/applications/office/trilium/desktop.nix
++++ b/pkgs/applications/office/trilium/desktop.nix
+@@ -1,6 +1,7 @@
+ { stdenv, lib, unzip, autoPatchelfHook
+-, fetchurl, atomEnv, makeWrapper
+-, makeDesktopItem, copyDesktopItems, wrapGAppsHook, libxshmfence
++, fetchurl, makeWrapper
++, alsa-lib, mesa, nss, nspr, systemd
++, makeDesktopItem, copyDesktopItems, wrapGAppsHook
+ , metaCommon
  }:
  
- let
-@@ -64,8 +67,7 @@ let
-     inherit pname version meta;
+@@ -24,6 +25,7 @@ let
  
-     src = fetchurl {
--      url = "https://wire-app.wire.com/linux/debian/pool/main/"
--        + "Wire-${version}_amd64.deb";
-+      url = "https://wire-app.wire.com/linux/debian/pool/main/Wire-${version}_amd64.deb";
-       inherit hash;
-     };
- 
-@@ -85,6 +87,7 @@ let
-     dontPatchELF = true;
-     dontWrapGApps = true;
+     src = fetchurl linuxSource;
  
 +    # TODO: migrate off autoPatchelfHook and use nixpkgs' electron
      nativeBuildInputs = [
        autoPatchelfHook
-       dpkg
-@@ -92,7 +95,13 @@ let
-       wrapGAppsHook
+       makeWrapper
+@@ -31,7 +33,14 @@ let
+       copyDesktopItems
      ];
  
--    buildInputs = [ libxshmfence ] ++ atomEnv.packages;
+-    buildInputs = atomEnv.packages ++ [ libxshmfence ];
 +    buildInputs = [
 +      alsa-lib
 +      mesa
 +      nss
 +      nspr
++      stdenv.cc.cc
 +      systemd
 +    ];
  
-     unpackPhase = ''
-       runHook preUnpack
-@@ -132,8 +141,7 @@ let
-     inherit pname version meta;
+     desktopItems = [
+       (makeDesktopItem {
+@@ -64,8 +73,9 @@ let
+     '';
  
-     src = fetchurl {
--      url = "https://github.com/wireapp/wire-desktop/releases/download/"
--        + "macos%2F${version}/Wire.pkg";
-+      url = "https://github.com/wireapp/wire-desktop/releases/download/macos%2F${version}/Wire.pkg";
-       inherit hash;
-     };
+     # LD_LIBRARY_PATH "shouldn't" be needed, remove when possible :)
++    # Error: libstdc++.so.6: cannot open shared object file: No such file or directory
+     preFixup = ''
+-      gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : ${atomEnv.libPath})
++      gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath buildInputs})
+     '';
  
+     dontStrip = true;
