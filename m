@@ -1,109 +1,78 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "Aaron Bieber" <aaron@bolddaemon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] elmPackages.elm-pages: update patch for 3.0.x
-Date: Thu, 05 Oct 2023 13:49:09 +0000
-Message-ID: <259186.patch.800399a2ce0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] elm-pages: set files/dirs as +w when copied during elm-init
+Date: Thu, 05 Oct 2023 13:49:10 +0000
+Message-ID: <259186.patch.d5b901282e31@nixpkgs.nixlore.dev>
 In-Reply-To: <259186@nixpkgs.nixlore.dev>
 References: <259186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259186/commits/800399a2ce0c5cadf91600f40746cf7387059735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259186/commits/d5b901282e31c0e692a34b8e3073f3af3e868ae3
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../packages/elm-pages-fix-read-only.patch    | 74 +++++++------------
- 1 file changed, 27 insertions(+), 47 deletions(-)
+ pkgs/development/compilers/elm/default.nix    |  1 +
+ .../elm-pages-fix-init-read-only.patch        | 40 +++++++++++++++++++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/compilers/elm/packages/elm-pages-fix-init-read-only.patch
 
-diff --git a/pkgs/development/compilers/elm/packages/elm-pages-fix-read-only.patch b/pkgs/development/compilers/elm/packages/elm-pages-fix-read-only.patch
-index ed9657f91151..547f89f86f69 100644
---- a/pkgs/development/compilers/elm/packages/elm-pages-fix-read-only.patch
-+++ b/pkgs/development/compilers/elm/packages/elm-pages-fix-read-only.patch
-@@ -1,18 +1,11 @@
- diff --git a/generator/src/codegen.js b/generator/src/codegen.js
--index a0ef8806e..fe00ac904 100644
-+index baf5368..e5edf4d 100644
- --- a/generator/src/codegen.js
- +++ b/generator/src/codegen.js
--@@ -20,33 +20,33 @@ async function generate(basePath) {
-+@@ -37,9 +37,9 @@ export async function generate(basePath) {
-+     copyToBoth("SiteConfig.elm"),
-  
--   const uiFileContent = elmPagesUiFile();
--   await Promise.all([
---    fs.promises.copyFile(
---      path.join(__dirname, `./Page.elm`),
---      `./.elm-pages/Page.elm`
--+    fs.promises.writeFile(
--+      `./.elm-pages/Page.elm`,
--+      fs.readFileSync(path.join(__dirname, `./Page.elm`))
--     ),
-+     fs.promises.writeFile("./.elm-pages/Pages.elm", uiFileContent),
- -    fs.promises.copyFile(
- -      path.join(__dirname, `./elm-application.json`),
- -      `./elm-stuff/elm-pages/elm-application.json`
-@@ -20,40 +13,27 @@ index a0ef8806e..fe00ac904 100644
- +      `./elm-stuff/elm-pages/elm-application.json`,
- +      fs.readFileSync(path.join(__dirname, `./elm-application.json`))
-      ),
---    fs.promises.copyFile(
---      path.join(__dirname, `./Page.elm`),
---      `./elm-stuff/elm-pages/.elm-pages/Page.elm`
--+    fs.promises.writeFile(
--+      `./elm-stuff/elm-pages/.elm-pages/Page.elm`,
--+      fs.readFileSync(path.join(__dirname, `./Page.elm`))
--     ),
---    fs.promises.copyFile(
---      path.join(__dirname, `./SharedTemplate.elm`),
---      `./.elm-pages/SharedTemplate.elm`
--+    fs.promises.writeFile(
--+      `./.elm-pages/SharedTemplate.elm`,
--+      fs.readFileSync(path.join(__dirname, `./SharedTemplate.elm`))
--     ),
---    fs.promises.copyFile(
---      path.join(__dirname, `./SharedTemplate.elm`),
---      `./elm-stuff/elm-pages/.elm-pages/SharedTemplate.elm`
--+    fs.promises.writeFile(
--+      `./elm-stuff/elm-pages/.elm-pages/SharedTemplate.elm`,
--+      fs.readFileSync(path.join(__dirname, `./SharedTemplate.elm`))
--     ),
---    fs.promises.copyFile(
---      path.join(__dirname, `./SiteConfig.elm`),
---      `./.elm-pages/SiteConfig.elm`
--+    fs.promises.writeFile(
--+      `./.elm-pages/SiteConfig.elm`,
--+      fs.readFileSync(path.join(__dirname, `./SiteConfig.elm`))
--     ),
---    fs.promises.copyFile(
---      path.join(__dirname, `./SiteConfig.elm`),
---      `./elm-stuff/elm-pages/.elm-pages/SiteConfig.elm`
--+    fs.promises.writeFile(
--+      `./elm-stuff/elm-pages/.elm-pages/SiteConfig.elm`,
--+      fs.readFileSync(path.join(__dirname, `./SiteConfig.elm`))
--     ),
--     fs.promises.writeFile("./.elm-pages/Pages.elm", uiFileContent),
-      // write `Pages.elm` with cli interface
-+     fs.promises.writeFile(
-+@@ -82,9 +82,9 @@ function writeFetcherModules(basePath, fetcherData) {
-+ }
+diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
+index b96bd24deddb..296c815e31f6 100644
+--- a/pkgs/development/compilers/elm/default.nix
++++ b/pkgs/development/compilers/elm/default.nix
+@@ -247,6 +247,7 @@ in lib.makeScope pkgs.newScope (self: with self; {
+           # see upstream issue https://github.com/dillonkearns/elm-pages/issues/305 for dealing with the read-only problem
+           preFixup = ''
+             patch $out/lib/node_modules/elm-pages/generator/src/codegen.js ${./packages/elm-pages-fix-read-only.patch}
++            patch $out/lib/node_modules/elm-pages/generator/src/init.js ${./packages/elm-pages-fix-init-read-only.patch}
+           '';
+ 
+           postFixup = ''
+diff --git a/pkgs/development/compilers/elm/packages/elm-pages-fix-init-read-only.patch b/pkgs/development/compilers/elm/packages/elm-pages-fix-init-read-only.patch
+new file mode 100644
+index 000000000000..0001188ad68e
+--- /dev/null
++++ b/pkgs/development/compilers/elm/packages/elm-pages-fix-init-read-only.patch
+@@ -0,0 +1,40 @@
++diff --git a/generator/src/init.js b/generator/src/init.js
++index 3d8548c..90ee20d 100644
++--- a/generator/src/init.js
+++++ b/generator/src/init.js
++@@ -3,6 +3,21 @@ const copySync = require("fs-extra").copySync;
++ const path = require("path");
++ const kleur = require("kleur");
 + 
-+ async function newCopyBoth(modulePath) {
-+-  await fs.promises.copyFile(
-+-    path.join(__dirname, modulePath),
-+-    path.join(`./elm-stuff/elm-pages/client/.elm-pages/`, modulePath)
-++  await fs.promises.writeFile(
-++    path.join(`./elm-stuff/elm-pages/client/.elm-pages/`, modulePath),
-++    fs.readFileSync(path.join(__dirname, modulePath))
-+   );
-+ }
-+ 
-+@@ -197,7 +197,7 @@ async function copyFileEnsureDir(from, to) {
-+   await fs.promises.mkdir(path.dirname(to), {
-+     recursive: true,
-+   });
-+-  await fs.promises.copyFile(from, to);
-++  await fs.promises.writeFile(to, fs.readFileSync(from));
-+ }
-+ 
+++let walknDo = function(somePath, doStuff) {
+++  doStuff(somePath, true);
+++  const dir = fs.readdirSync(somePath)
+++  dir.forEach((i) => {
+++    let p = path.join(somePath, i);
+++    const s = fs.statSync(p)
+++    if (s.isDirectory()) {
+++      walknDo(p, doStuff)
+++    } else {
+++      doStuff(p);
+++    }
+++  });
+++}
+++
+++
 + /**
++  * @param {string} name
++  */
++@@ -15,6 +30,13 @@ async function run(name) {
++   if (!fs.existsSync(name)) {
++     try {
++       copySync(template, appRoot);
+++      walknDo(appRoot, (file, isDir) => {
+++        if (isDir) {
+++          fs.chmodSync(file, 0o755);
+++        } else {
+++          fs.chmodSync(file, 0o644);
+++        }
+++      });
++       fs.renameSync(
++         path.resolve(appRoot, "gitignore"),
++         path.resolve(appRoot, ".gitignore")
