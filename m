@@ -1,27 +1,31 @@
 From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lambda-lisp: init at 2022-08-18
-Date: Thu, 05 Oct 2023 05:47:28 +0000
-Message-ID: <242101.rc1346817728@nixpkgs.nixlore.dev>
-In-Reply-To: <242101.rc1346781636@nixpkgs.nixlore.dev>
-References: <242101@nixpkgs.nixlore.dev> <242101.rc1346781636@nixpkgs.nixlore.dev>
+Date: Thu, 05 Oct 2023 06:23:32 +0000
+Message-ID: <242101.rc1346847929@nixpkgs.nixlore.dev>
+In-Reply-To: <242101.rc1346777212@nixpkgs.nixlore.dev>
+References: <242101@nixpkgs.nixlore.dev> <242101.rc1346777212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242101#discussion_r1346817728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242101#discussion_r1346847929
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/lambda-lisp/sources.nix b/pkgs/development/interpreters/lambda-lisp/sources.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/development/interpreters/lambda-lisp/default.nix b/pkgs/development/interpreters/lambda-lisp/default.nix
+> @@ -0,0 +1,71 @@
 > [...]
-> +    owner = "woodrush";
-> +    repo = "lambdalisp";
-> +    rev = "2119cffed1ab2005f08ab3cfca92028270f08725";
-> +    sha256 = "sha256-ml2xQ8s8sux+6GwTw8mID3PEOcH6hn8tyc/UI5tFaO0=";
-> +  };
-> +
-> +  uniCSrc = fetchurl {
-> +    url = "https://tromp.github.io/cl/uni.c";
+> +      encoding, and strings are encoded as a list of characters with lists expressed as
+> +      lambdas in the Mogensen-Scott encoding, so the entire computation process solely
+> +      consists of the beta-reduction of lambda terms, without introducing any
+> +      non-lambda-type object.
+> +    '';
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ cafkafk ];
+> +    platforms = platforms.unix;
 
-Oki I see, didn't know we could use archive.org, nice!
+This still fails, should I revert back to the normal `stdenv`? 
+
+https://github.com/NixOS/nixpkgs/pull/242101/checks?check_run_id=17417181852
+https://github.com/NixOS/nixpkgs/pull/242101/checks?check_run_id=17417189627
+https://github.com/NixOS/nixpkgs/pull/242101/checks?check_run_id=17417196065
