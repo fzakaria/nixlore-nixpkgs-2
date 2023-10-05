@@ -1,42 +1,83 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.faker: 17.3.0 -> 19.6.2
-Date: Thu, 05 Oct 2023 16:05:06 +0000
-Message-ID: <259210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.faker: 17.3.0 -> 19.6.2
+Date: Thu, 05 Oct 2023 16:05:07 +0000
+Message-ID: <259210.patch.5142a8cdc4cf@nixpkgs.nixlore.dev>
+In-Reply-To: <259210@nixpkgs.nixlore.dev>
+References: <259210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259210/commits/5142a8cdc4cf3c3feafd1f1b33825ca1d300f79b
 X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Diff: https://github.com/joke2k/faker/compare/v17.3.0...v19.6.2
 
 Changelog: https://github.com/joke2k/faker/blob/v19.6.2/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259210
-base-commit: bb5e76b6d493337c80c6cd11db714fa6689573fe
+ .../python-modules/faker/default.nix          | 28 +++++++------------
+ 1 file changed, 10 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/python-modules/faker/default.nix b/pkgs/development/python-modules/faker/default.nix
+index 7e26264bc3e7..1cf483d0dc5e 100644
+--- a/pkgs/development/python-modules/faker/default.nix
++++ b/pkgs/development/python-modules/faker/default.nix
+@@ -1,47 +1,39 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , freezegun
+-, pillow
+ , pytestCheckHook
+ , python-dateutil
+-, text-unidecode
+-, ukpostcodeparser
+ , validators
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "faker";
+-  version = "17.3.0";
++  version = "19.6.2";
+ 
+-  src = fetchPypi {
+-    pname = "Faker";
+-    inherit version;
+-    hash = "sha256-JrKGSlMyCU8sfzlo3uurzmm+Oe1dtNvyK0+guj0aza4=";
++  src = fetchFromGitHub {
++    owner = "joke2k";
++    repo = "faker";
++    rev = "v${version}";
++    hash = "sha256-Ex1bGztYXoysdpkXbT4P3M9smBRjcwlURvkOKHYE6ss=";
+   };
+ 
+   propagatedBuildInputs = [
+     python-dateutil
+-    text-unidecode
+   ];
+ 
+   nativeCheckInputs = [
+-    freezegun
+-    pillow
+     pytestCheckHook
+-    ukpostcodeparser
++    freezegun
+     validators
+   ];
+ 
+-  # avoid tests which import random2, an abandoned library
+-  pytestFlagsArray = [
+-    "--ignore=tests/providers/test_ssn.py"
+-  ];
+   pythonImportsCheck = [ "faker" ];
+ 
+   meta = with lib; {
+     description = "Python library for generating fake user data";
+-    homepage = "http://faker.rtfd.org";
++    homepage = "https://faker.readthedocs.io";
++    changelog = "https://github.com/joke2k/faker/blob/${src.rev}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ lovek323 ];
+   };
