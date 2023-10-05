@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.fake-useragent: 1.2.1 -> 1.3.0
-Date: Thu, 05 Oct 2023 06:56:31 +0000
-Message-ID: <259108.merged.1696488991@nixpkgs.nixlore.dev>
-In-Reply-To: <259108@nixpkgs.nixlore.dev>
-References: <259108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frugal: 3.17.0 -> 3.17.2
+Date: Thu, 05 Oct 2023 06:58:59 +0000
+Message-ID: <259119.c1748204582@nixpkgs.nixlore.dev>
+In-Reply-To: <259119@nixpkgs.nixlore.dev>
+References: <259119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259108
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259119#issuecomment-1748204582
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08e9415db80a6d4db4d00424a837070801e3da99.
+Result of `nixpkgs-review pr 259119` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- frugal
