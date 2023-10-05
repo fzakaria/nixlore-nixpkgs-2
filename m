@@ -1,15 +1,15 @@
-From: "kossLAN" <kossLAN@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: insync: sync does not work due to problem regarding /etc/mtab
-Date: Thu, 05 Oct 2023 03:59:00 +0000
-Message-ID: <258359.c1747996969@nixpkgs.nixlore.dev>
-In-Reply-To: <258359@nixpkgs.nixlore.dev>
-References: <258359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] treewide: make patch urls reproducible
+Date: Thu, 05 Oct 2023 04:41:16 +0000
+Message-ID: <258431.c1748021918@nixpkgs.nixlore.dev>
+In-Reply-To: <258431@nixpkgs.nixlore.dev>
+References: <258431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258359#issuecomment-1747996969
-X-GitHub-Login: kossLAN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258431#issuecomment-1748021918
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the behavior I'm currently observing is that a sync location on my main drive does actually sync but still shows this error, however files do not sync when using a different mounted drive. Both instances report the same error however.
+Or just target staging
