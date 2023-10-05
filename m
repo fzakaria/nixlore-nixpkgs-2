@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.tank-utility: 1.4.1 -> 1.5.0
-Date: Thu, 05 Oct 2023 18:30:43 +0000
-Message-ID: <259207.merged.1696530643@nixpkgs.nixlore.dev>
-In-Reply-To: <259207@nixpkgs.nixlore.dev>
-References: <259207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] veyon: init at 4.9.6.1
+Date: Thu, 05 Oct 2023 18:30:47 +0000
+Message-ID: <259236.c1749437787@nixpkgs.nixlore.dev>
+In-Reply-To: <259236@nixpkgs.nixlore.dev>
+References: <259236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259207
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259236#issuecomment-1749437787
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3531a07aa0add05db310da132e235e9af0298d1d.
+@ivvil could you please test whether it works as expected?
