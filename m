@@ -1,40 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DPDmancul" <DPDmancul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.pprint: 20220103 -> 20230830
-Date: Thu, 05 Oct 2023 05:46:32 +0000
-Message-ID: <259124.patch.9f9ec78209cf@nixpkgs.nixlore.dev>
-In-Reply-To: <259124@nixpkgs.nixlore.dev>
-References: <259124@nixpkgs.nixlore.dev>
+Subject: Re: wpaperd will not start, and presents no output
+Date: Thu, 05 Oct 2023 06:02:33 +0000
+Message-ID: <259086.c1748131307@nixpkgs.nixlore.dev>
+In-Reply-To: <259086@nixpkgs.nixlore.dev>
+References: <259086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259124/commits/9f9ec78209cf119393ab43156f28744f9ed588f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259086#issuecomment-1748131307
+X-GitHub-Login: DPDmancul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/pprint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/pprint/default.nix b/pkgs/development/ocaml-modules/pprint/default.nix
-index e0c5c269767b..1ffb3e4e2d66 100644
---- a/pkgs/development/ocaml-modules/pprint/default.nix
-+++ b/pkgs/development/ocaml-modules/pprint/default.nix
-@@ -2,7 +2,7 @@
- 
- buildDunePackage rec {
-   pname = "pprint";
--  version = "20220103";
-+  version = "20230830";
- 
-   useDune2 = true;
- 
-@@ -10,7 +10,7 @@ buildDunePackage rec {
-     owner = "fpottier";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256:09y6nwnjldifm47406q1r9987njlk77g4ifqg6qs54dckhr64vax";
-+    sha256 = "sha256-avf71vAgCL1MU8O7Q3FNN3wEdCDtbNZP0ipETnn8AqA=";
-   };
- 
-   meta = with lib; {
+The missing daemon is a home manager problem, so please report on its repo.
+For what concerns the config file location, in version 0.2.0 the file was named output.conf, in version 0.3.0 it's called wallpaper.toml (https://github.com/danyspin97/wpaperd/commit/a76fb565cf6193e54022c17bb96160481a8a679e#diff-42cb6807ad74b3e201c5a7ca98b911c5fa08380e942be6e4ac5807f8377f87fcR41). 
+wpaperd.conf and wpaperd.toml are the (old and new) other config files
+It could be a wpaperd bug since I don't see any attempt to open wallpaper.conf
