@@ -1,23 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.env-canada: 0.5.36 -> 0.5.37
-Date: Thu, 05 Oct 2023 08:39:26 +0000
-Message-ID: <259135.c1748386066@nixpkgs.nixlore.dev>
-In-Reply-To: <259135@nixpkgs.nixlore.dev>
-References: <259135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.pprint: 20220103 -> 20230830
+Date: Thu, 05 Oct 2023 08:45:07 +0000
+Message-ID: <259124.r1659241161@nixpkgs.nixlore.dev>
+In-Reply-To: <259124@nixpkgs.nixlore.dev>
+References: <259124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259135#issuecomment-1748386066
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259124#pullrequestreview-1659241161
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 259135` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
+This seems fine, do you have any extra things you want to test @vbgl ?
 
-- home-assistant-component-tests.environment_canada
-- python310Packages.env-canada
-- python310Packages.env-canada.dist
-- python311Packages.env-canada
-- python311Packages.env-canada.dist
+I guess we want to remove the `useDune2 = true;` but not a blocker imo
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
