@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mediawiki: add nginx option
-Date: Wed, 04 Oct 2023 21:21:59 +0000
-Message-ID: <255776.merged.1696454519@nixpkgs.nixlore.dev>
-In-Reply-To: <255776@nixpkgs.nixlore.dev>
-References: <255776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytensor: 2.11.3 -> 2.17.1
+Date: Thu, 05 Oct 2023 01:32:53 +0000
+Message-ID: <255882.merged.1696469573@nixpkgs.nixlore.dev>
+In-Reply-To: <255882@nixpkgs.nixlore.dev>
+References: <255882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255776
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255882
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07c70a41ab26b1f83596585481a737c87a5ea515.
+Merged into master as 01214215b10a3179f9d009b558db6f8063ad445e.
