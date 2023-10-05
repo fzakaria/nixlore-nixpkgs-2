@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lambda-lisp: init at 2022-08-18
-Date: Thu, 05 Oct 2023 07:46:14 +0000
-Message-ID: <242101.rc1346954429@nixpkgs.nixlore.dev>
-In-Reply-To: <242101.patch.52bdc84582b4@nixpkgs.nixlore.dev>
-References: <242101@nixpkgs.nixlore.dev> <242101.patch.52bdc84582b4@nixpkgs.nixlore.dev>
+Date: Thu, 05 Oct 2023 08:38:59 +0000
+Message-ID: <242101.rc1347026434@nixpkgs.nixlore.dev>
+In-Reply-To: <242101.rc1346954429@nixpkgs.nixlore.dev>
+References: <242101@nixpkgs.nixlore.dev> <242101.rc1346954429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242101#discussion_r1346954429
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242101#discussion_r1347026434
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +
 
-Is it possible to add some simple tests to installCheckPhase?
+I added one that covers a few arithmetic operations https://github.com/NixOS/nixpkgs/compare/14317ea8bc1b3b97fac3e577852706cf23da6f02..52bdc84582b499de50f4f4af2035d9eb9bc5ba61
