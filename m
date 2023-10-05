@@ -1,39 +1,47 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kitty: 0.30.0 -> 0.30.1
-Date: Thu, 05 Oct 2023 13:58:58 +0000
-Message-ID: <259187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kitty: 0.30.0 -> 0.30.1
+Date: Thu, 05 Oct 2023 13:58:59 +0000
+Message-ID: <259187.patch.b17c0fc96aee@nixpkgs.nixlore.dev>
+In-Reply-To: <259187@nixpkgs.nixlore.dev>
+References: <259187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259187/commits/b17c0fc96aee62110080956d00367e28d1e7b117
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Changelog: https://github.com/kovidgoyal/kitty/releases/tag/v0.30.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259187
-base-commit: 025a028c471a1c2ae88bd846bdf25f74b9c29529
+ pkgs/applications/terminal-emulators/kitty/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
+index 1c1f87e1a407..f120b5290ec1 100644
+--- a/pkgs/applications/terminal-emulators/kitty/default.nix
++++ b/pkgs/applications/terminal-emulators/kitty/default.nix
+@@ -29,20 +29,20 @@
+ with python3Packages;
+ buildPythonApplication rec {
+   pname = "kitty";
+-  version = "0.30.0";
++  version = "0.30.1";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "kovidgoyal";
+     repo = "kitty";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-M6qFkeUp2rBudO2PiLN2VSrmut68c9mjjUr07WEX9VY=";
++    hash = "sha256-zjXwiRo6Jw3K0iDf05f04MCtg1qKABah7x07CwvW0/0=";
+   };
+ 
+   goModules = (buildGoModule {
+     pname = "kitty-go-modules";
+     inherit src version;
+-    vendorHash = "sha256-53Y2S/P2fWT9STZFTdlkESxHNpoAggifZJ0+WXCzbkU=";
++    vendorHash = "sha256-KDqzcJbI2f91wlrjVWgUmut4nhXA/rO9q5q3FaDWnfc=";
+   }).goModules;
+ 
+   buildInputs = [
