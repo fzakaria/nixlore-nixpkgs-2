@@ -1,15 +1,47 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libredirect failing to build with clang 16
-Date: Thu, 05 Oct 2023 22:20:20 +0000
-Message-ID: <259156.c1749734978@nixpkgs.nixlore.dev>
-In-Reply-To: <259156@nixpkgs.nixlore.dev>
-References: <259156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxls: mark knownVulnerabilities CVE-2023-38851 - CVE-2023-38856
+Date: Thu, 05 Oct 2023 22:26:17 +0000
+Message-ID: <259269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259156#issuecomment-1749734978
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259269
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropping down to v13 makes the `libredirect` work again. (SIP still disabled) Tested with https://github.com/viraptor/nixpkgs/commit/cb6a824248a5357542c7f78c5bfcae938316cbd4
+## Description of changes
+
+https://nvd.nist.gov/vuln/detail/CVE-2023-38851
+https://nvd.nist.gov/vuln/detail/CVE-2023-38852
+https://nvd.nist.gov/vuln/detail/CVE-2023-38853
+https://nvd.nist.gov/vuln/detail/CVE-2023-38854
+https://nvd.nist.gov/vuln/detail/CVE-2023-38855
+https://nvd.nist.gov/vuln/detail/CVE-2023-38856
+
+3 months, no upstream acknowledgement.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259269
+base-commit: 35502f30abc1b59a793926212f5dfcd907cd1fe6
