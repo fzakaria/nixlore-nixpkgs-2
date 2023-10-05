@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.composer: use `fetchgit`
-Date: Thu, 05 Oct 2023 10:10:06 +0000
-Message-ID: <258281.c1748556189@nixpkgs.nixlore.dev>
-In-Reply-To: <258281@nixpkgs.nixlore.dev>
-References: <258281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk21, openjfx21: init at 21
+Date: Thu, 05 Oct 2023 13:16:20 +0000
+Message-ID: <258507.c1748879427@nixpkgs.nixlore.dev>
+In-Reply-To: <258507@nixpkgs.nixlore.dev>
+References: <258507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258281#issuecomment-1748556189
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258507#issuecomment-1748879427
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! PR is up at https://github.com/composer/composer/pull/11674
+Went ahead and split the commit apart, so the temurin commit is separate. If we want to get JDK 21 in Nixpkgs sooner, while we wait for temurin, I can move the temurin changes into a separate PR and remove them from this PR. Let me know if I should.
