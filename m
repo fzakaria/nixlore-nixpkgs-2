@@ -1,31 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "sochotnicky" <sochotnicky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gnuradio: general improvements
-Date: Thu, 05 Oct 2023 08:16:09 +0000
-Message-ID: <257809.c1748348770@nixpkgs.nixlore.dev>
-In-Reply-To: <257809@nixpkgs.nixlore.dev>
-References: <257809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supersonic: init at 0.5.2
+Date: Thu, 05 Oct 2023 08:33:08 +0000
+Message-ID: <257973.r1659216374@nixpkgs.nixlore.dev>
+In-Reply-To: <257973@nixpkgs.nixlore.dev>
+References: <257973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257809#issuecomment-1748348770
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257973#pullrequestreview-1659216374
+X-GitHub-Login: sochotnicky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gnuradio
+Approved.
 
-@ofborg build gnuradioMinimal
+This looks good to me, tested the builds, desktop items etc. Things working fine
 
-@ofborg build gnuradio.pkgs.osmosdr
+Sorry about not being responsive. In my defense I was moving :-)
 
-@ofborg build gnuradio3_9
-
-@ofborg build gnuradio3_9Minimal
-
-@ofborg build gnuradio3_9.pkgs.osmosdr
-
-@ofborg build gnuradio3_8
-
-@ofborg build gnuradio3_8Minimal
-
-@ofborg build gnuradio3_8.pkgs.osmosdr
+Reviewed-by: sochotnicky <sochotnicky@users.noreply.github.com>
