@@ -1,17 +1,22 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
-Date: Thu, 05 Oct 2023 09:07:40 +0000
-Message-ID: <259040.c1748442532@nixpkgs.nixlore.dev>
-In-Reply-To: <259040@nixpkgs.nixlore.dev>
-References: <259040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dex: fix start with latest systemd update
+Date: Thu, 05 Oct 2023 09:07:54 +0000
+Message-ID: <258853.rc1347066690@nixpkgs.nixlore.dev>
+In-Reply-To: <258853.patch.39e1727f0f01@nixpkgs.nixlore.dev>
+References: <258853@nixpkgs.nixlore.dev> <258853.patch.39e1727f0f01@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259040#issuecomment-1748442532
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258853#discussion_r1347066690
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> OCaml looks to be missing from the list. cc @ulrikstrid @vbgl
+> diff --git a/nixos/modules/services/web-apps/dex.nix b/nixos/modules/services/web-apps/dex.nix
+> @@ -121,9 +121,7 @@ in
+>          RestrictSUIDSGID = true;
+>          SystemCallArchitectures = "native";
+>          SystemCallFilter = [ "@system-service" "~@privileged @setuid @keyring" ];
+> -        TemporaryFileSystem = "/:ro";
 
-I don't have any blockers on my list for OCaml
+When we remove this we can probably enable ProtectSystem again.
