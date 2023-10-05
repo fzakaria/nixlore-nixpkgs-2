@@ -1,17 +1,27 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security/wrappers: use musl rather than glibc and explicitly unset insecure env vars
-Date: Thu, 05 Oct 2023 17:07:11 +0000
-Message-ID: <259039.c1749326147@nixpkgs.nixlore.dev>
-In-Reply-To: <259039@nixpkgs.nixlore.dev>
-References: <259039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.alexapy: 1.27.1 -> 1.27.4
+Date: Thu, 05 Oct 2023 17:07:17 +0000
+Message-ID: <258611.c1749326244@nixpkgs.nixlore.dev>
+In-Reply-To: <258611@nixpkgs.nixlore.dev>
+References: <258611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259039#issuecomment-1749326147
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258611#issuecomment-1749326244
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `MALLOC_*` env vars explicitly, since those are legacy ways to set tunables relevant to memory allocation
+Result of `nixpkgs-review pr 258611` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@edef1c Why "legacy"? On e.g. https://www.gnu.org/software/libc/manual/html_node/Malloc-Tunable-Parameters.html it mentions nothing about them being legacy.
+  9 packages built:
+
+- home-assistant-component-tests.roborock
+- python310Packages.alexapy
+- python310Packages.alexapy.dist
+- python310Packages.python-roborock
+- python310Packages.python-roborock.dist
+- python311Packages.alexapy
+- python311Packages.alexapy.dist
+- python311Packages.python-roborock
+- python311Packages.python-roborock.dist
