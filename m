@@ -1,40 +1,49 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "Rhys Davies" <rhys@memes.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] microsoft-edge: 117.0.2045.47 -> 117.0.2045.55
-Date: Thu, 05 Oct 2023 03:01:36 +0000
-Message-ID: <259107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microsoft-edge: 117.0.2045.47 -> 117.0.2045.55
+Date: Thu, 05 Oct 2023 03:01:37 +0000
+Message-ID: <259107.patch.fd1a8e267272@nixpkgs.nixlore.dev>
+In-Reply-To: <259107@nixpkgs.nixlore.dev>
+References: <259107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259107/commits/fd1a8e267272ff2073ae5e8af8c3444ac8a47df3
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259107
-base-commit: c748544b2f3bc3c7716c91ccedb2b2fef300e789
+ .../networking/browsers/microsoft-edge/default.nix   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
+index 821348794bbe..3c52ba5406a2 100644
+--- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
++++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
+@@ -1,20 +1,20 @@
+ {
+   stable = import ./browser.nix {
+     channel = "stable";
+-    version = "117.0.2045.47";
++    version = "117.0.2045.55";
+     revision = "1";
+-    sha256 = "sha256-h4iw+H8f62JEih1tWTpjxNC9+wu3hHQOM2VJid1kHNQ=";
++    sha256 = "sha256-9z+SxiM1ODTq3kalMeeV+W5QZ2VY1OB+KpiXgSxNvEM=";
+   };
+   beta = import ./browser.nix {
+     channel = "beta";
+-    version = "118.0.2088.17";
++    version = "118.0.2088.24";
+     revision = "1";
+-    sha256 = "sha256-3Z37M2ZQRJ5uA7NcinMlF1XEsYVv9A+ppPZZf34ye6Q=";
++    sha256 = "sha256-CrsFTGvD8WE4CcZ3Fw97f5yGzWYiFNuMfwC6WM5nATQ=";
+   };
+   dev = import ./browser.nix {
+     channel = "dev";
+-    version = "119.0.2116.0";
++    version = "119.0.2132.0";
+     revision = "1";
+-    sha256 = "sha256-raLRFSHZyHaxKi6EG62VIbcW29HTjTnBFw7IJFVbm5I=";
++    sha256 = "sha256-sBR1/N8k+4oaGcb2/ZLAeMGCuSuGOcSxvP3ofGfFYDU=";
+   };
+ }
