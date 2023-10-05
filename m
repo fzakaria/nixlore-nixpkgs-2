@@ -1,55 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.rcssmin: clean-up
-Date: Thu, 05 Oct 2023 02:51:10 +0000
-Message-ID: <259106.patch.c6d9d6e16732@nixpkgs.nixlore.dev>
-In-Reply-To: <259106@nixpkgs.nixlore.dev>
-References: <259106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] microsoft-edge: 117.0.2045.47 -> 117.0.2045.55
+Date: Thu, 05 Oct 2023 03:01:36 +0000
+Message-ID: <259107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259106/commits/c6d9d6e16732baa9f1f2498f5e2784975d9cd9d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259107
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/rcssmin/default.nix          | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/rcssmin/default.nix b/pkgs/development/python-modules/rcssmin/default.nix
-index 9c87883a9237..15fc1c3bfee1 100644
---- a/pkgs/development/python-modules/rcssmin/default.nix
-+++ b/pkgs/development/python-modules/rcssmin/default.nix
-@@ -1,7 +1,15 @@
--{ lib, buildPythonPackage, fetchPypi }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+}:
-+
- buildPythonPackage rec {
-   pname = "rcssmin";
-   version = "1.1.2";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -12,9 +20,14 @@ buildPythonPackage rec {
-   # tests auto-discovery
-   doCheck = false;
- 
-+  pythonImportsCheck = [
-+    "rcssmin"
-+  ];
-+
-   meta = with lib; {
-+    description = "CSS minifier written in pure python";
-     homepage = "http://opensource.perlig.de/rcssmin/";
-     license = licenses.asl20;
--    description = "CSS minifier written in pure python";
-+    maintainers = with maintainers; [ ];
-   };
- }
+Changelog: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259107
+base-commit: c748544b2f3bc3c7716c91ccedb2b2fef300e789
