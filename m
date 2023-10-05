@@ -1,92 +1,16 @@
-From: "Daniel Olsen" <daniel.olsen99@gmail.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hydrus: clean up checkPhase and doc output
-Date: Thu, 05 Oct 2023 20:14:36 +0000
-Message-ID: <259249.patch.3010b1873b87@nixpkgs.nixlore.dev>
-In-Reply-To: <259249@nixpkgs.nixlore.dev>
-References: <259249@nixpkgs.nixlore.dev>
+Subject: Package request: lapce plugins
+Date: Thu, 05 Oct 2023 20:19:29 +0000
+Message-ID: <259250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259249/commits/3010b1873b8795a4c95625118b96caac8fb8434f
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259250
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/hydrus/default.nix | 55 ++++++++++---------
- 1 file changed, 30 insertions(+), 25 deletions(-)
+nixpkgs has packaged the IDE [lapce](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/lapce/default.nix#L123), but it seems this editor also offers [plugins](https://plugins.lapce.dev/). it would be nice if those could be made reproducible as well.
 
-diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
-index 188564cd69ce..91f38633e6dd 100644
---- a/pkgs/applications/graphics/hydrus/default.nix
-+++ b/pkgs/applications/graphics/hydrus/default.nix
-@@ -70,31 +70,35 @@ python3Packages.buildPythonPackage rec {
- 
-   # most tests are failing, presumably because we are not using test.py
-   checkPhase = ''
-+    runHook preCheck
-+
-     nosetests $src/hydrus/test  \
--    -e TestClientAPI \
--    -e TestClientConstants \
--    -e TestClientDaemons \
--    -e TestClientData \
--    -e TestClientDB \
--    -e TestClientDBDuplicates \
--    -e TestClientDBTags \
--    -e TestClientImageHandling \
--    -e TestClientImportOptions \
--    -e TestClientListBoxes \
--    -e TestClientMigration \
--    -e TestClientNetworking \
--    -e TestClientTags \
--    -e TestClientThreading \
--    -e TestDialogs \
--    -e TestFunctions \
--    -e TestHydrusNetwork \
--    -e TestHydrusNATPunch \
--    -e TestHydrusSerialisable \
--    -e TestHydrusServer \
--    -e TestHydrusSessions \
--    -e TestServer \
--    -e TestClientMetadataMigration \
--    -e TestClientFileStorage \
-+      -e TestClientAPI \
-+      -e TestClientConstants \
-+      -e TestClientDaemons \
-+      -e TestClientData \
-+      -e TestClientDB \
-+      -e TestClientDBDuplicates \
-+      -e TestClientDBTags \
-+      -e TestClientImageHandling \
-+      -e TestClientImportOptions \
-+      -e TestClientListBoxes \
-+      -e TestClientMigration \
-+      -e TestClientNetworking \
-+      -e TestClientTags \
-+      -e TestClientThreading \
-+      -e TestDialogs \
-+      -e TestFunctions \
-+      -e TestHydrusNetwork \
-+      -e TestHydrusNATPunch \
-+      -e TestHydrusSerialisable \
-+      -e TestHydrusServer \
-+      -e TestHydrusSessions \
-+      -e TestServer \
-+      -e TestClientMetadataMigration \
-+      -e TestClientFileStorage \
-+
-+    runHook postCheck
-   '';
- 
-   outputs = [ "out" "doc" ];
-@@ -107,7 +111,8 @@ python3Packages.buildPythonPackage rec {
-     chmod -x $out/${python3Packages.python.sitePackages}/static/*.{png,svg,ico}
-     # Build docs
-     mkdocs build -d help
--    mv help $out/doc/
-+    mkdir -p $doc/share/doc
-+    mv help $doc/share/doc/hydrus
- 
-     # install the hydrus binaries
-     mkdir -p $out/bin
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/259250
