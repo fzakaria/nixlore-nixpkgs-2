@@ -1,15 +1,18 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "haenoe" <haenoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron: fix GSETTINGS_SCHEMAS_PATH
-Date: Thu, 05 Oct 2023 18:06:38 +0000
-Message-ID: <259157.merged.1696529198@nixpkgs.nixlore.dev>
-In-Reply-To: <259157@nixpkgs.nixlore.dev>
-References: <259157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/oci-containers: add labels option
+Date: Thu, 05 Oct 2023 18:10:11 +0000
+Message-ID: <259231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259157
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259231
+X-GitHub-Login: haenoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99515b5c5071b358062a382d8b455633e7bfc76d.
+I kind of messed this PR up - sorry.
+Here is the link to the new PR: https://github.com/NixOS/nixpkgs/pull/259240
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259231
+base-commit: 99515b5c5071b358062a382d8b455633e7bfc76d
