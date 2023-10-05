@@ -1,43 +1,76 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/22] python311Packages.aioairzone-cloud: 0.2.2 -> 0.2.4
-Date: Thu, 05 Oct 2023 00:20:25 +0000
-Message-ID: <259083.patch.71e9121562cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/22] python311Packages.aiohue: 4.6.2 -> 4.7.0
+Date: Thu, 05 Oct 2023 00:20:26 +0000
+Message-ID: <259083.patch.948573bb0bf8@nixpkgs.nixlore.dev>
 In-Reply-To: <259083@nixpkgs.nixlore.dev>
 References: <259083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259083/commits/71e9121562cff1f1ee0ff8d21c2626e5779ba67e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259083/commits/948573bb0bf81916f2a61c76212cd810c5306256
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Noltari/aioairzone-cloud/compare/refs/tags/0.2.2...0.2.4
+Diff: https://github.com/home-assistant-libs/aiohue/compare/refs/tags/4.6.2...4.7.0
 
-Changelog: https://github.com/Noltari/aioairzone-cloud/releases/tag/0.2.4
+Changelog: https://github.com/home-assistant-libs/aiohue/releases/tag/4.7.0
+
+Co-Authored-By: Maksym Balatsko <maksym.balatsko-ext@arista.com>
 ---
- pkgs/development/python-modules/aioairzone-cloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/aiohue/default.nix         | 22 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioairzone-cloud/default.nix b/pkgs/development/python-modules/aioairzone-cloud/default.nix
-index f69f45d7efd0..bdc21d70892f 100644
---- a/pkgs/development/python-modules/aioairzone-cloud/default.nix
-+++ b/pkgs/development/python-modules/aioairzone-cloud/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/aiohue/default.nix b/pkgs/development/python-modules/aiohue/default.nix
+index efd590e7e827..56b911ee4f89 100644
+--- a/pkgs/development/python-modules/aiohue/default.nix
++++ b/pkgs/development/python-modules/aiohue/default.nix
+@@ -5,23 +5,35 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pytestCheckHook
++, pytest-aiohttp
++, pytest-asyncio
+ , pythonOlder
++, setuptools
+ }:
  
  buildPythonPackage rec {
-   pname = "aioairzone-cloud";
--  version = "0.2.2";
-+  version = "0.2.4";
-   format = "pyproject";
+   pname = "aiohue";
+-  version = "4.6.2";
+-  format = "setuptools";
++  version = "4.7.0";
++  pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "Noltari";
-     repo = "aioairzone-cloud";
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.10";
+ 
+   src = fetchFromGitHub {
+     owner = "home-assistant-libs";
+     repo = pname;
      rev = "refs/tags/${version}";
--    hash = "sha256-SGHbM7D21ykFWwg4aTUUMIFpwZ0K8CQohZYtzXOPJQg=";
-+    hash = "sha256-7sjiY20jDUHtEnqAMwEHsBboK9XCH5XjE0sHR82YvEA=";
+-    hash = "sha256-DzslGfKwsXXWWhbTb0apJCsnNdnUe7AbvrRT8ZnPbVU=";
++    hash = "sha256-t48rUPAM0XpbDreCwHU/smoyhPtxhwrpDkb1170GkQM=";
    };
  
-   nativeBuildInputs = [
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace 'version = "0.0.0"' 'version = "${version}"'
++  '';
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     awesomeversion
+     aiohttp
+@@ -30,6 +42,8 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
++    pytest-asyncio
++    pytest-aiohttp
+   ];
+ 
+   pythonImportsCheck = [
