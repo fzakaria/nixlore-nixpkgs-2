@@ -1,15 +1,15 @@
 From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] Merge pull request #258692 from r-ryantm/auto-update/faudio
-Date: Thu, 05 Oct 2023 18:02:04 +0000
-Message-ID: <259230.patch.91557d3a948a@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] Merge pull request #258688 from r-ryantm/auto-update/vendir
+Date: Thu, 05 Oct 2023 18:02:05 +0000
+Message-ID: <259230.patch.fb32140f558b@nixpkgs.nixlore.dev>
 In-Reply-To: <259230@nixpkgs.nixlore.dev>
 References: <259230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/91557d3a948a2879f47f2c41b89f11b9084b4580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/fb32140f558b95302d1662a922e445133db40841
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 91557d3a948a2879f47f2c41b89f11b9084b4580 is a merge and has no patch of its own.]
+[nixlore: commit fb32140f558b95302d1662a922e445133db40841 is a merge and has no patch of its own.]
