@@ -1,96 +1,34 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python311Packages.aocd: fix build
-Date: Thu, 05 Oct 2023 20:29:15 +0000
-Message-ID: <259253.patch.1b5242abb1b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] apbs: fix py311 build
+Date: Thu, 05 Oct 2023 20:29:16 +0000
+Message-ID: <259253.patch.58deb9e37aba@nixpkgs.nixlore.dev>
 In-Reply-To: <259253@nixpkgs.nixlore.dev>
 References: <259253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259253/commits/1b5242abb1b0296e7a4a89521e051f7a737189ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259253/commits/58deb9e37aba1da72ca2bbfa6b4a69a62e6965d0
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.0.1 update has pyproject.toml
+https://github.com/Electrostatics/apbs/blob/c2e5af22c9044b2bb8f9c1114710add58ec5b007/tools/manip/inputgen.py#L314
 ---
- .../python-modules/aocd/default.nix           | 38 ++++++++++++++++++-
- 1 file changed, 37 insertions(+), 1 deletion(-)
+ pkgs/applications/science/chemistry/apbs/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/aocd/default.nix b/pkgs/development/python-modules/aocd/default.nix
-index dd0f570b31d4..f1a31ee243b8 100644
---- a/pkgs/development/python-modules/aocd/default.nix
-+++ b/pkgs/development/python-modules/aocd/default.nix
-@@ -10,6 +10,9 @@
- , pytest-raisin
- , pytest-socket
- , requests-mock
-+, pook
-+, numpy
-+, rich
- , pebble
- , python-dateutil
- , termcolor
-@@ -21,7 +24,7 @@
- buildPythonPackage rec {
-   pname = "aocd";
-   version = "2.0.1";
--  format = "setuptools";
-+  format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -40,6 +43,7 @@ buildPythonPackage rec {
-     pebble
-     tzlocal
-     setuptools
-+    rich # for example parser aoce. must either be here or checkInputs
-   ];
- 
-   # Too many failing tests
-@@ -52,6 +56,33 @@ buildPythonPackage rec {
-     "test_run_and_autosubmit"
-     "test_run_and_no_autosubmit"
-     "test_load_input_from_file"
-+    "test_examples_cache" # IndexError: list index out of range
-+    "test_example_partial" # ValueError: not enough values to unpack (expected 1, got 0)
-+    "test_run_against_examples" # AssertionError: assert '2022/25 - The Puzzle Title' in ''
-+    "test_aocd_no_examples" # SystemExit: 2
-+    "test_aocd_examples" # SystemExit: 2
-+    "test_aoce" # SystemExit: 1
+diff --git a/pkgs/applications/science/chemistry/apbs/default.nix b/pkgs/applications/science/chemistry/apbs/default.nix
+index 2a892dd56253..f4a2bab4243d 100644
+--- a/pkgs/applications/science/chemistry/apbs/default.nix
++++ b/pkgs/applications/science/chemistry/apbs/default.nix
+@@ -65,6 +65,10 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace CMakeLists.txt \
+       --replace "include(ImportFETK)" "" \
+       --replace 'import_fetk(''${FETK_VERSION})' ""
 +
-+    # TypeError: sequence item 0: expected str instance, bool found
-+    # Likely because they use `pook.get` to get a webpage
-+    "test_submit_prevents_bad_guesses_too_high"
-+    "test_submit_prevents_bad_guesses_too_low"
-+    "test_submit_prevents_bad_guesses_known_incorrect"
-+    "test_submit_correct_answer"
-+    "test_correct_submit_reopens_browser_on_answer_page"
-+    "test_server_error"
-+    "test_submit_when_already_solved"
-+    "test_submitted_too_recently_autoretry"
-+    "test_submitted_too_recently_autoretry_quiet"
-+    "test_submit_when_submitted_too_recently_no_autoretry"
-+    "test_submit_wrong_answer "
-+    "test_correct_submit_records_good_answer"
-+    "test_submits_for_partb_when_already_submitted_parta"
-+    "test_submit_when_parta_solved_but_answer_unsaved"
-+    "test_submit_saves_both_answers_if_possible"
-+    "test_submit_puts_level1_by_default"
-+    "test_cannot_submit_same_bad_answer_twice"
-+    "test_submit_float_warns"
-   ];
++    # U was removed in python 3.11 because it had no effect
++    substituteInPlace tools/manip/inputgen.py \
++      --replace '"rU"' '"r"'
+   '';
  
-   nativeCheckInputs = [
-@@ -60,6 +91,11 @@ buildPythonPackage rec {
-     pytest-freezegun
-     pytest-raisin
-     pytest-socket
-+  ];
-+
-+  checkInputs = [
-+    pook
-+    numpy
-     requests-mock
-   ];
- 
+   nativeBuildInputs = [
