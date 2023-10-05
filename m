@@ -1,15 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pytest-spec
-Date: Mon, 02 Oct 2023 11:05:09 +0000
-Message-ID: <252217.closed.1696244709@nixpkgs.nixlore.dev>
-In-Reply-To: <252217@nixpkgs.nixlore.dev>
-References: <252217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fetchers: Add `fetchDebianPatch`
+Date: Thu, 05 Oct 2023 12:10:46 +0000
+Message-ID: <252225.rc1347322119@nixpkgs.nixlore.dev>
+In-Reply-To: <252225.patch.d613fb52c927@nixpkgs.nixlore.dev>
+References: <252225@nixpkgs.nixlore.dev> <252225.patch.d613fb52c927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252217
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252225#discussion_r1347322119
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/doc/builders/fetchers.chapter.md b/doc/builders/fetchers.chapter.md
+> @@ -82,6 +82,53 @@ Note that because the checksum is computed after applying these effects, using o
+> [...]
+> +}
+> +```
+> +
+> +Patches are fetched from `sources.debian.org`, and so must come from a
+> +package version that was uploaded to the Debian archive.  Packages may
+> +be removed from there once that specific version isn't in any suite
+> +anymore (stable, testing, unstable, etc.), so maintainers should use
+> +`copy-tarballs.pl` to archive the patch if it needs to be available
+
+This is wrong, `copy-tarballs` is automatically executed on a channel bump, so there's no need to do that manually.
