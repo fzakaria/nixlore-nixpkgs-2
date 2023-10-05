@@ -1,38 +1,69 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pytest-datadir: 1.4.1 -> 1.5.0
-Date: Thu, 05 Oct 2023 18:25:01 +0000
-Message-ID: <259234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pytest-datadir: 1.4.1 -> 1.5.0
+Date: Thu, 05 Oct 2023 18:25:02 +0000
+Message-ID: <259234.patch.373b8ec642e0@nixpkgs.nixlore.dev>
+In-Reply-To: <259234@nixpkgs.nixlore.dev>
+References: <259234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259234/commits/373b8ec642e09fe42209a1635e001872b4db6bd5
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to the latest version: https://github.com/gabrielcnr/pytest-datadir/releases/tag/v1.5.0
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/gabrielcnr/pytest-datadir/blob/v1.5.0/CHANGELOG.rst#150-2023-10-02
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259234
-base-commit: b0cd63ea041313c0e2a20520a6dfa34e844c17db
+ .../python-modules/pytest-datadir/default.nix | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-datadir/default.nix b/pkgs/development/python-modules/pytest-datadir/default.nix
+index bca05a0010a5..90b7e6f55e2b 100644
+--- a/pkgs/development/python-modules/pytest-datadir/default.nix
++++ b/pkgs/development/python-modules/pytest-datadir/default.nix
+@@ -1,30 +1,41 @@
+ { lib
+ , buildPythonPackage
++, pythonOlder
+ , fetchFromGitHub
++, setuptools
+ , setuptools-scm
+ , pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pytest-datadir";
+-  version = "1.4.1";
++  version = "1.5.0";
+   format = "pyproject";
+ 
++  disabled = pythonOlder "3.8";
++
+   src = fetchFromGitHub {
+     owner = "gabrielcnr";
+     repo = "pytest-datadir";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-HyJ0rU1nHqRv8SHFS8m3GZ5409+JZIkoDgIVjy4ol54=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-sRLqL+8Jf5Kz+qscuG3hClUuPA+33PQa+ob1ht/7CJE=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+-  nativeBuildInputs = [ setuptools-scm ];
++
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
++  ];
++
+   nativeCheckInputs = [ pytestCheckHook ];
++
+   pythonImportsCheck = [ "pytest_datadir" ];
+ 
+   meta = with lib; {
+     description = "Pytest plugin for manipulating test data directories and files";
+     homepage = "https://github.com/gabrielcnr/pytest-datadir";
++    changelog = "https://github.com/gabrielcnr/pytest-datadir/blob/v${version}/CHANGELOG.rst";
+     license = licenses.mit;
+     maintainers = with maintainers; [ kira-bruneau ];
+   };
