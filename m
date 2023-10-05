@@ -1,52 +1,45 @@
-From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
+From: "chasecaleb" <chasecaleb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qcelemental: 0.25.1 -> 0.26.0
-Date: Thu, 05 Oct 2023 18:25:38 +0000
-Message-ID: <259235.patch.b68f1972fb05@nixpkgs.nixlore.dev>
-In-Reply-To: <259235@nixpkgs.nixlore.dev>
-References: <259235@nixpkgs.nixlore.dev>
+Subject: Re: Postman cannot be downloaded from nixpkgs.
+Date: Thu, 05 Oct 2023 18:26:50 +0000
+Message-ID: <259147.c1749432533@nixpkgs.nixlore.dev>
+In-Reply-To: <259147@nixpkgs.nixlore.dev>
+References: <259147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259235/commits/b68f1972fb05fa8a40746636f8cfd95dc92b8c20
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259147#issuecomment-1749432533
+X-GitHub-Login: chasecaleb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/qcelemental/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+This is also the case for nixos-unstable as well, where postman is version 10.18.6. Based on [their release notes](https://www.postman.com/release-notes/postman-app/), the latest version as of today (10/5/2023) is 10.18.10. Downloading that works: https://dl.pstmn.io/download/version/10.18.10/linux64
 
-diff --git a/pkgs/development/python-modules/qcelemental/default.nix b/pkgs/development/python-modules/qcelemental/default.nix
-index 7b12781ba160..9ac348304e5e 100644
---- a/pkgs/development/python-modules/qcelemental/default.nix
-+++ b/pkgs/development/python-modules/qcelemental/default.nix
-@@ -6,22 +6,26 @@
- , numpy
- , pint
- , pydantic
-+, poetry-core
- , pytestCheckHook
- , pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "qcelemental";
--  version = "0.25.1";
--  format = "setuptools";
-+  version = "0.26.0";
-+
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-4+DlP+BH0UdWcYRBBApdc3E18L2zPvsdY6GTW5WCGnQ=";
-+    hash = "sha256-oU6FEM2/2mRe8UYcGv0C77WZMRcz27pfg/zR1haKbd0=";
-   };
- 
-+  nativeBuildInputs = [ poetry-core ];
-+
-   propagatedBuildInputs = [
-     networkx
-     numpy
+I tried every 10.18.x version and the only one found is 10.18.10... so unfortunately I suspect they decided to stop hosting old versions. I'm sure this has come up with other packages before, so what pattern(s) does nixpkgs use for dealing with this? I imagine postman using an unfree license makes this even more complicated.
+```
+for i in {0..10}; do echo "$i"; curl -v https://dl.pstmn.io/download/version/10.18.$i/linux64 2>&1 | grep "< HTTP/2"; done                                                                       ~/nix-config
+0
+< HTTP/2 404 
+1
+< HTTP/2 404 
+2
+< HTTP/2 404 
+3
+< HTTP/2 404 
+4
+< HTTP/2 404 
+5
+< HTTP/2 404 
+6
+< HTTP/2 404 
+7
+< HTTP/2 404 
+8
+< HTTP/2 404 
+9
+< HTTP/2 404 
+10
+grep: (standard input): binary file matches
+```
+---
+
+P.S. Should someone should reach out to Postman to point out the impact this caused, ask if it's intentional, and kindly ask if they'll reconsider? I think opening an issue on https://github.com/postmanlabs/postman-app-support is the right way.
