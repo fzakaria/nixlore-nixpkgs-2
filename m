@@ -1,22 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NVMe Issues on recent kernels.
-Date: Thu, 05 Oct 2023 04:55:42 +0000
-Message-ID: <257159.c1748031329@nixpkgs.nixlore.dev>
-In-Reply-To: <257159@nixpkgs.nixlore.dev>
-References: <257159@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cargo-pretty-test
+Date: Thu, 05 Oct 2023 06:19:49 +0000
+Message-ID: <257349.c1748160626@nixpkgs.nixlore.dev>
+In-Reply-To: <257349@nixpkgs.nixlore.dev>
+References: <257349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257159#issuecomment-1748031329
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257349#issuecomment-1748160626
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like 6.5.6-rc1 fixed the issue for me, still doing some testing.
-
-Besides the revert already on nixos there are 2 commits regarding nvme:
-
-- a null pointer dereference, and
-- something around no NUMA nodes and NVMe
-
-https://lore.kernel.org/stable/20231005013330.6499-1-sj@kernel.org/T/#mb1a49d27e5143194a8dc113678be83a26918c217
+The PR can be found here  #257512, it should close this when merged.
