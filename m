@@ -1,21 +1,21 @@
-From: "sochotnicky" <sochotnicky@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supersonic: init at 0.5.2
-Date: Thu, 05 Oct 2023 08:33:08 +0000
-Message-ID: <257973.r1659216374@nixpkgs.nixlore.dev>
-In-Reply-To: <257973@nixpkgs.nixlore.dev>
-References: <257973@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_kapacitor_1.5.7_=E2=86=92_1.7.0?=
+Date: Thu, 05 Oct 2023 08:38:46 +0000
+Message-ID: <258037.c1748385015@nixpkgs.nixlore.dev>
+In-Reply-To: <258037@nixpkgs.nixlore.dev>
+References: <258037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257973#pullrequestreview-1659216374
-X-GitHub-Login: sochotnicky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258037#issuecomment-1748385015
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@MikaelFangel I think you mentioned the wrong person.
 
-This looks good to me, tested the builds, desktop items etc. Things working fine
+I'd say it's best to target a recent commit and package unstable. 1.7.0-rc2 is a while back and 1.6.6 apparently does not include some fixes to CVEs.
 
-Sorry about not being responsive. In my defense I was moving :-)
+1.7.0 is mentioned in [CHANGELOG.md](https://github.com/influxdata/kapacitor/blob/master/CHANGELOG.md), but there is no release. So I think it is best to target the commit made on the date that is mentioned for 1.7.0 in here, but still mark it as unstable in nixpkgs.
 
-Reviewed-by: sochotnicky <sochotnicky@users.noreply.github.com>
+I'll create a PR to update the package.
