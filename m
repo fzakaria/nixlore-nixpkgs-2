@@ -1,32 +1,61 @@
-From: "aykevl" <aykevl@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinygo: 0.26.0 -> 0.30.0
-Date: Wed, 04 Oct 2023 22:45:18 +0000
-Message-ID: <251527.rc1346553460@nixpkgs.nixlore.dev>
-In-Reply-To: <251527.rc1344720923@nixpkgs.nixlore.dev>
-References: <251527@nixpkgs.nixlore.dev> <251527.rc1344720923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: silence error on non-x86_64 with clang
+Date: Thu, 05 Oct 2023 14:14:09 +0000
+Message-ID: <251447.r1659982025@nixpkgs.nixlore.dev>
+In-Reply-To: <251447@nixpkgs.nixlore.dev>
+References: <251447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251527#discussion_r1346553460
-X-GitHub-Login: aykevl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251447#pullrequestreview-1659982025
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/tinygo/0002-Add-clang-header-path.patch b/pkgs/development/compilers/tinygo/0002-Add-clang-header-path.patch
-> @@ -18,38 +12,35 @@ index 121398fa..a589988b 100644
-> [...]
-> -@@ -30,7 +30,7 @@ var Picolibc = Library{
-> - 			"-D_IEEE_LIBM",
-> +@@ -32,7 +32,7 @@ var Picolibc = Library{
->   			"-D__OBSOLETE_MATH_FLOAT=1", // use old math code that doesn't expect a FPU
->   			"-D__OBSOLETE_MATH_DOUBLE=0",
-> + 			"-D_WANT_IO_C99_FORMATS",
->  -			"-nostdlibinc",
->  +			"-isystem", "@clang_include@",
+Seems like the staging commit this is based on has broken something related to Clang 16.
 
-Found a solution, `-ffreestanding` works around this problem.
-I would argue this is a bug in how Clang is packaged for Nix: Clang should not have added glibc to the include paths with `-nostdlibinc`.
+```
+-- Check for working C compiler: /nix/store/a8n2mxmb2pv5z9zmxw53v6r7zx3[21/1884]
+ng-wrapper-16.0.6/bin/clang - broken                                            
+CMake Error at /nix/store/96yvirb7vsa847xgrj8kp9x3fw4gixyi-cmake-3.26.4/share/cm
+ake-3.26/Modules/CMakeTestCCompiler.cmake:67 (message):                           The C compiler                        
+                                        
+    "/nix/store/a8n2mxmb2pv5z9zmxw53v6r7zx3nsh7y-clang-wrapper-16.0.6/bin/clang"
+                    
+  is not able to compile a simple test program.
+                    
+  It fails with the following output:                                           
+                                                                                
+    Change Dir: /tmp/nix-build-libcxxabi-16.0.6.drv-0/libcxxabi-src-16.0.6/runti
+mes/build/CMakeFiles/CMakeScratch/TryCompile-LprYEu
+         
+    Run Build Command(s):/nix/store/ypfdjxc16m3g9iqiw8sjk1mjxixgszg7-ninja-1.11.
+1/bin/ninja -v cmTC_56d1d && [1/2] /nix/store/a8n2mxmb2pv5z9zmxw53v6r7zx3nsh7y-clang-wrapper-16.0.6/bin/clang    -MD -MT CMakeFiles/cmTC_56d1d.dir/testCCompiler
+.c.o -MF CMakeFiles/cmTC_56d1d.dir/testCCompiler.c.o.d -o CMakeFiles/cmTC_56d1d.dir/testCCompiler.c.o -c /tmp/nix-build-libcxxabi-16.0.6.drv-0/libcxxabi-src-16.
+0.6/runtimes/build/CMakeFiles/CMakeScratch/TryCompile-LprYEu/testCCompiler.c        [2/2] : && /nix/store/a8n2mxmb2pv5z9zmxw53v6r7zx3nsh7y-clang-wrapper-16.0.6/
+bin/clang  -Wl,-search_paths_first -Wl,-headerpad_max_install_names -nostdlib CM
+akeFiles/cmTC_56d1d.dir/testCCompiler.c.o -o cmTC_56d1d   && :
+    FAILED: cmTC_56d1d 
+    : && /nix/store/a8n2mxmb2pv5z9zmxw53v6r7zx3nsh7y-clang-wrapper-16.0.6/bin/cl
+ang  -Wl,-search_paths_first -Wl,-headerpad_max_install_names -nostdlib CMakeFil
+es/cmTC_56d1d.dir/testCCompiler.c.o -o cmTC_56d1d   && :
+    ld: dynamic main executables must link with libSystem.dylib for architecture
+ arm64
+    clang-16: error: linker command failed with exit code 1 (use -v to see invoc
+ation)
+    ninja: build stopped: subcommand failed.
+    
+    
 
-Other oddities include that `_FORTIFY_SOURCE` is set, even with `-U_FORTIFY_SOURCE`. Not sure whether that's a bug, but it seems weird.
+  
 
-I think I'm getting close to finishing this patch, but it will require some small changes to TinyGo (like the `-ffreestanding` workaround).
+  CMake will not be able to correctly generate this project.
+Call Stack (most recent call first):
+  CMakeLists.txt:10 (project)
+                                                                                                                                                                
+-- Configuring incomplete, errors occurred!                                     
+error: builder for '/nix/store/aa6rm3h1jibcsgn2k1pv7c73i7kbf5v1-libcxxabi-16.0.6
+.drv' failed with exit code 1;
+```
+
+Hopefully rebasing on a newer staging commit fixes that?
