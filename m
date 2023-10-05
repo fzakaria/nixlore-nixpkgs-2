@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform: 1.5.7 -> 1.6.0
-Date: Thu, 05 Oct 2023 02:00:45 +0000
-Message-ID: <259101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform: 1.5.7 -> 1.6.0
+Date: Thu, 05 Oct 2023 02:00:46 +0000
+Message-ID: <259101.patch.6608f1624a8d@nixpkgs.nixlore.dev>
+In-Reply-To: <259101@nixpkgs.nixlore.dev>
+References: <259101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259101/commits/6608f1624a8dd9d001de8fc24baa9a2d929b0e82
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,47 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/hashicorp/terraform/compare/v1.5.7...v1.6.0
 
 Changelog: https://github.com/hashicorp/terraform/blob/v1.6.0/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259101
-base-commit: c748544b2f3bc3c7716c91ccedb2b2fef300e789
+ .../applications/networking/cluster/terraform/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix                           | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index a13dbfb54363..e6c122a53910 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -53,7 +53,7 @@ let
+           "Tool for building, changing, and versioning infrastructure";
+         homepage = "https://www.terraform.io/";
+         changelog = "https://github.com/hashicorp/terraform/blob/v${version}/CHANGELOG.md";
+-        license = licenses.mpl20;
++        license = licenses.bsl11;
+         maintainers = with maintainers; [
+           Chili-Man
+           babariviere
+@@ -167,9 +167,9 @@ rec {
+   mkTerraform = attrs: pluggable (generic attrs);
+ 
+   terraform_1 = mkTerraform {
+-    version = "1.5.7";
+-    hash = "sha256-pIhwJfa71/gW7lw/KRFBO4Q5Z5YMcTt3r9kD25k8cqM=";
+-    vendorHash = "sha256-lQgWNMBf+ioNxzAV7tnTQSIS840XdI9fg9duuwoK+U4=";
++    version = "1.6.0";
++    hash = "sha256-R1phgtGn9hyNqa0wR1zY9uThTJSIj7TuK5ekXx48QP0=";
++    vendorHash = "sha256-V7S+IzHfBhIHo0xCvHJ75gOmvVbJd2k8XBdvLG1dcsc=";
+     patches = [ ./provider-path-0_15.patch ];
+     passthru = {
+       inherit plugins;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fb1e6b072d3a..6831319a645c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41320,7 +41320,7 @@ with pkgs;
+ 
+   termpdfpy = python3Packages.callPackage ../applications/misc/termpdf.py { };
+ 
+-  inherit (callPackage ../applications/networking/cluster/terraform { })
++  inherit (callPackage ../applications/networking/cluster/terraform { buildGoModule = buildGo121Module; })
+     mkTerraform
+     terraform_1
+     terraform_plugins_test
