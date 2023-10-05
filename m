@@ -1,13 +1,13 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lambda-lisp: init at 2022-08-18
-Date: Thu, 05 Oct 2023 05:23:00 +0000
-Message-ID: <242101.rc1346799994@nixpkgs.nixlore.dev>
+Date: Thu, 05 Oct 2023 05:34:53 +0000
+Message-ID: <242101.rc1346808422@nixpkgs.nixlore.dev>
 In-Reply-To: <242101.rc1346781636@nixpkgs.nixlore.dev>
 References: <242101@nixpkgs.nixlore.dev> <242101.rc1346781636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242101#discussion_r1346799994
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242101#discussion_r1346808422
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,17 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  uniCSrc = fetchurl {
 > +    url = "https://tromp.github.io/cl/uni.c";
 
-Okay added that instead, what about 
-```
-  blcSrc = fetchurl {
-    url = "${justineLolMirror}Blc.S?v=${blcVersion}";
-    hash = "sha256-qt7vDtn9WvDoBaLESCyyscA0u74914e8ZKhLiUAN52A=";
-  };
+The issue is that the creator could change their contents or the website could disappear
 
-  flatSrc = fetchurl {
-    url = "${justineLolMirror}flat.lds";
-    hash = "sha256-HxX+10rV86zPv+UtF+n72obtz3DosWLMIab+uskxIjA=";
-  };
-```
-
-Are these trustworthy enough?
+Put them in to archive.org wayback machine
