@@ -1,69 +1,44 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sway: generalize wrapper
-Date: Thu, 05 Oct 2023 10:19:53 +0000
-Message-ID: <259158.patch.1515011edba7@nixpkgs.nixlore.dev>
-In-Reply-To: <259158@nixpkgs.nixlore.dev>
-References: <259158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP: add security.really
+Date: Thu, 05 Oct 2023 10:21:05 +0000
+Message-ID: <259159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259158/commits/1515011edba7d1deea83930621905a45400c6b78
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259159
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generalize the sway wrapper so it can be used by sway derivatives,
-like volare.
----
- pkgs/applications/window-managers/sway/wrapper.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/window-managers/sway/wrapper.nix b/pkgs/applications/window-managers/sway/wrapper.nix
-index 21a7daa1fa34..7510e1e9582b 100644
---- a/pkgs/applications/window-managers/sway/wrapper.nix
-+++ b/pkgs/applications/window-managers/sway/wrapper.nix
-@@ -17,22 +17,22 @@ with lib;
- 
- let
-   sway = sway-unwrapped.overrideAttrs (oa: { inherit isNixOS enableXWayland; });
--  baseWrapper = writeShellScriptBin "sway" ''
-+  baseWrapper = writeShellScriptBin sway.meta.mainProgram ''
-      set -o errexit
-      if [ ! "$_SWAY_WRAPPER_ALREADY_EXECUTED" ]; then
--       export XDG_CURRENT_DESKTOP=sway
-+       export XDG_CURRENT_DESKTOP=${sway.meta.mainProgram}
-        ${extraSessionCommands}
-        export _SWAY_WRAPPER_ALREADY_EXECUTED=1
-      fi
-      if [ "$DBUS_SESSION_BUS_ADDRESS" ]; then
-        export DBUS_SESSION_BUS_ADDRESS
--       exec ${sway}/bin/sway "$@"
-+       exec ${lib.getExe sway} "$@"
-      else
--       exec ${lib.optionalString dbusSupport "${dbus}/bin/dbus-run-session"} ${sway}/bin/sway "$@"
-+       exec ${lib.optionalString dbusSupport "${dbus}/bin/dbus-run-session"} ${lib.getExe sway} "$@"
-      fi
-    '';
- in symlinkJoin {
--  name = "sway-${sway.version}";
-+  name = "${sway.meta.mainProgram}-${sway.version}";
- 
-   paths = (optional withBaseWrapper baseWrapper)
-     ++ [ sway ];
-@@ -49,14 +49,14 @@ in symlinkJoin {
-   postBuild = ''
-     ${optionalString withGtkWrapper "gappsWrapperArgsHook"}
- 
--    wrapProgram $out/bin/sway \
-+    wrapProgram $out/bin/${sway.meta.mainProgram} \
-       ${optionalString withGtkWrapper ''"''${gappsWrapperArgs[@]}"''} \
-       ${optionalString (extraOptions != []) "${concatMapStrings (x: " --add-flags " + x) extraOptions}"}
-   '';
- 
-   passthru = {
-     inherit (sway.passthru) tests;
--    providedSessions = [ "sway" ];
-+    providedSessions = [ sway.meta.mainProgram ];
-   };
- 
-   inherit (sway) meta;
+WIP. Unfinished and untested.
+
+really is a 250 line program that describes itself as "a tool for gaining privilege (simple, realistic sudo)", packaged in Debian since 2001: https://packages.debian.org/unstable/chiark-really.
+
+Manpage: https://manpages.debian.org/bookworm/chiark-really/really.8.en.html
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259159
+base-commit: c474f2a36608db305ee1449ae78258b195a84adf
