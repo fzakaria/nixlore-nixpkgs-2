@@ -1,15 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nitrokey-app2: init at 2.1.2
-Date: Mon, 02 Oct 2023 10:25:48 +0000
-Message-ID: <243049.c1742765557@nixpkgs.nixlore.dev>
-In-Reply-To: <243049@nixpkgs.nixlore.dev>
-References: <243049@nixpkgs.nixlore.dev>
+Subject: Re: Stale mailman lock files not cleared on reboot
+Date: Thu, 05 Oct 2023 07:51:20 +0000
+Message-ID: <242650.c1748308108@nixpkgs.nixlore.dev>
+In-Reply-To: <242650@nixpkgs.nixlore.dev>
+References: <242650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243049#issuecomment-1742765557
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242650#issuecomment-1748308108
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Maybe you can have another look and maybe merge? It would be unfortunate if we wasted the work of 4 persons.
+Want to send a PR to put them in /run?  Test coverage in the Mailman test would also be appreciated.
