@@ -1,25 +1,25 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sway: add enableRealtime option
-Date: Thu, 05 Oct 2023 10:25:05 +0000
-Message-ID: <259066.rc1347193918@nixpkgs.nixlore.dev>
-In-Reply-To: <259066.rc1346669756@nixpkgs.nixlore.dev>
-References: <259066@nixpkgs.nixlore.dev> <259066.rc1346669756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.9.0 -> 0.10.0
+Date: Thu, 05 Oct 2023 10:25:54 +0000
+Message-ID: <259151.r1659491803@nixpkgs.nixlore.dev>
+In-Reply-To: <259151@nixpkgs.nixlore.dev>
+References: <259151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259066#discussion_r1347193918
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259151#pullrequestreview-1659491803
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wayland/sway.nix b/nixos/modules/programs/wayland/sway.nix
-> @@ -42,6 +42,11 @@ in {
->        <https://github.com/swaywm/sway/wiki> and
->        "man 5 sway" for more information'');
-> 
-> +    enableRealtime = mkEnableOption (lib.mdDoc ''
-> +      add CAP_SYS_NICE capability on `sway` binary for realtime scheduling
-> +      privileges. This may improve latency and reduce stuttering, specially in
-> +      high load scenarios'');
+Approved.
 
-@Emantor considering that you are the author of the PR in Sway that adds the SCHED_RR, could you give a patch to make it drop the capabilities? I can add it to the Sway and test.
+```
+❯ jj git clone git@github.com:martinvonz/jj.git
+Fetching into new repo in "/home/ces/.cache/nixpkgs-review/pr-259151/jj"
+Working copy now at: ywrtwzqu 4586d1a9 (empty) (no description set)
+Parent commit      : ksnuryps ce933507 main | release: release version 0.10.0
+Added 267 files, modified 0 files, removed 0 files
+```
+
+Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>
