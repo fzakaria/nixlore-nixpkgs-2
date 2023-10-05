@@ -1,12 +1,12 @@
 From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] reactphysics3d: init at 0.9.0
-Date: Thu, 05 Oct 2023 15:53:15 +0000
-Message-ID: <258555.rc1347648332@nixpkgs.nixlore.dev>
+Date: Thu, 05 Oct 2023 15:53:27 +0000
+Message-ID: <258555.rc1347648741@nixpkgs.nixlore.dev>
 In-Reply-To: <258555.rc1347645806@nixpkgs.nixlore.dev>
 References: <258555@nixpkgs.nixlore.dev> <258555.rc1347645806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258555#discussion_r1347648332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258555#discussion_r1347648741
 X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +stdenv.mkDerivation rec {
 
-You can use finalAttrs instead, see this for an example: https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/data/icons/google-cursor/default.nix#L45
+Other than that, lgtm if it builds/works, I'll add an approval once this is fixed.
