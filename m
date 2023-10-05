@@ -1,57 +1,66 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/22] python311Packages.aiounifi: 62 -> 63
-Date: Thu, 05 Oct 2023 00:20:27 +0000
-Message-ID: <259083.patch.ade9da151c7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/22] python3Packages.faadelays: 0.0.7 -> 2023.8.0
+Date: Thu, 05 Oct 2023 00:20:28 +0000
+Message-ID: <259083.patch.a7642023cfff@nixpkgs.nixlore.dev>
 In-Reply-To: <259083@nixpkgs.nixlore.dev>
 References: <259083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259083/commits/ade9da151c7aa7e83f8adbde6e618eeb0384ab8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259083/commits/a7642023cfff46f469517129665a5ee8b9239b4b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Kane610/aiounifi/compare/refs/tags/v62...v63
-
-Changelog: https://github.com/Kane610/aiounifi/releases/tag/v63
+(cherry picked from commit 299f3a889661dd26078ee9b007af2dd597785efb)
 ---
- pkgs/development/python-modules/aiounifi/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/faadelays/default.nix      | 21 +++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiounifi/default.nix b/pkgs/development/python-modules/aiounifi/default.nix
-index a906f8311f81..02e84b8f7e04 100644
---- a/pkgs/development/python-modules/aiounifi/default.nix
-+++ b/pkgs/development/python-modules/aiounifi/default.nix
-@@ -10,12 +10,13 @@
+diff --git a/pkgs/development/python-modules/faadelays/default.nix b/pkgs/development/python-modules/faadelays/default.nix
+index 22f764ad4ace..a4c391bf3a32 100644
+--- a/pkgs/development/python-modules/faadelays/default.nix
++++ b/pkgs/development/python-modules/faadelays/default.nix
+@@ -3,25 +3,38 @@
+ , buildPythonPackage
+ , fetchPypi
  , pythonOlder
- , segno
- , setuptools
-+, trustme
- , wheel
++, setuptools
  }:
  
  buildPythonPackage rec {
-   pname = "aiounifi";
--  version = "62";
-+  version = "63";
-   format = "pyproject";
+   pname = "faadelays";
+-  version = "0.0.7";
++  version = "2023.8.0";
++  format = "pyproject";
++
+   disabled = pythonOlder "3.6";
  
-   disabled = pythonOlder "3.11";
-@@ -24,7 +25,7 @@ buildPythonPackage rec {
-     owner = "Kane610";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-5XCF67YuelS4RDUxfImSAELfdb3rJWGprIYQeQPp+yk=";
-+    hash = "sha256-am11pFgYMRccUNaK/iKdp6mfk5NQ4QnU41xbFiGCMPs=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-osZqfSYlKPYZMelBR6YB331iRB4DTjCUlmX7pcrIiGk=";
++    hash = "sha256-VAQQI9cMRKGe7RAUxoI1bBojzRq6cRz2jpeDA+GMuUI=";
    };
  
-   postPatch = ''
-@@ -51,6 +52,7 @@ buildPythonPackage rec {
-     pytest-aiohttp
-     pytest-asyncio
-     pytestCheckHook
-+    trustme
-   ];
+-  propagatedBuildInputs = [ aiohttp ];
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    aiohttp
++  ];
  
-   pytestFlagsArray = [
+   # Project has no tests
+   doCheck = false;
+-  pythonImportsCheck = [ "faadelays" ];
++
++  pythonImportsCheck = [
++    "faadelays"
++  ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/ntilley905/faadelays/releases/tag/v${version}";
+     description = "Python package to retrieve FAA airport status";
+     homepage = "https://github.com/ntilley905/faadelays";
+     license = licenses.mit;
