@@ -1,32 +1,35 @@
-From: "Mattys Gervais" <48138387+liperium@users.noreply.github.com>
+From: "Mattys Gervais" <mattysgervais@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] godot_4: change package naming
-Date: Thu, 05 Oct 2023 21:30:29 +0000
-Message-ID: <259262.patch.8603d744a480@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add liperium
+Date: Thu, 05 Oct 2023 21:30:30 +0000
+Message-ID: <259262.patch.1824e68fc07c@nixpkgs.nixlore.dev>
 In-Reply-To: <259262@nixpkgs.nixlore.dev>
 References: <259262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259262/commits/8603d744a480083e82ea743eda73c6990fed3bc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259262/commits/1824e68fc07c083b2a883203945bb8cbbee87238
 X-GitHub-Login: liperium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change the package naming scheme to reflect the hierarchical approach from godot3 to have multiple derivatives (godot3-mono/headless).
 ---
- pkgs/development/tools/godot/4/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/tools/godot/4/default.nix b/pkgs/development/tools/godot/4/default.nix
-index 986d2d7745f3..20daf0c4f473 100644
---- a/pkgs/development/tools/godot/4/default.nix
-+++ b/pkgs/development/tools/godot/4/default.nix
-@@ -42,7 +42,7 @@ let
-     else "${k}=${builtins.toJSON v}");
- in
- stdenv.mkDerivation rec {
--  pname = "godot";
-+  pname = "godot4";
-   version = "4.1.1";
-   commitHash = "bd6af8e0ea69167dd0627f3bd54f9105bda0f8b5";
- 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 40fbec456dc9..904f28f22cab 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10187,6 +10187,12 @@
+     githubId = 591860;
+     name = "Lionello Lunesu";
+   };
++  liperium = {
++    email = "mattysgervais@gmail.com";
++    github = "liperium";
++    githubId = 48138387;
++    name = "Mattys Gervais";
++  };
+   livnev = {
+     email = "lev@liv.nev.org.uk";
+     github = "livnev";
