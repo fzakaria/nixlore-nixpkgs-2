@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ludusavi: 0.20.0 -> 0.21.0
-Date: Thu, 05 Oct 2023 09:41:55 +0000
-Message-ID: <253115.merged.1696498915@nixpkgs.nixlore.dev>
-In-Reply-To: <253115@nixpkgs.nixlore.dev>
-References: <253115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb-connector-odbc: fix build with clang 16 on Darwin
+Date: Thu, 05 Oct 2023 13:27:47 +0000
+Message-ID: <253532.r1659866583@nixpkgs.nixlore.dev>
+In-Reply-To: <253532@nixpkgs.nixlore.dev>
+References: <253532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253115
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253532#pullrequestreview-1659866583
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47d3e87245d481e916ca47cf38d22d38cde85fc4.
+LGTM
+
+The errors I get before this commit include the functions `lseek, read, write` and `close` in addition to `sleep`. I assume this is expected?
