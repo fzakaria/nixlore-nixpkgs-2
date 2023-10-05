@@ -1,44 +1,48 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libflame: 3.0 -> 4.1
-Date: Thu, 05 Oct 2023 21:57:30 +0000
-Message-ID: <259266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] aocl-utils: init at 4.1
+Date: Thu, 05 Oct 2023 21:57:31 +0000
+Message-ID: <259266.patch.e6595dc7d48e@nixpkgs.nixlore.dev>
+In-Reply-To: <259266@nixpkgs.nixlore.dev>
+References: <259266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259266/commits/e6595dc7d48ef57e695d1a1b2dce329ff30794ad
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Changelogs: https://github.com/amd/libflame/releases
-
-* add add `aocl-utils` (now required)
-* add maintainer
-* switch to cmake
-* allow for ILP64 builds
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259266
-base-commit: a2eb207f45e4a14a1e3019d9e3863d1e208e2295
+ pkgs/by-name/ao/aocl-utils/package.nix | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+ create mode 100644 pkgs/by-name/ao/aocl-utils/package.nix
+
+diff --git a/pkgs/by-name/ao/aocl-utils/package.nix b/pkgs/by-name/ao/aocl-utils/package.nix
+new file mode 100644
+index 000000000000..622c62ee96d6
+--- /dev/null
++++ b/pkgs/by-name/ao/aocl-utils/package.nix
+@@ -0,0 +1,23 @@
++{ lib, stdenv, fetchFromGitHub, cmake } :
++
++stdenv.mkDerivation rec {
++  pname = "aocl-utils";
++  version = "4.1";
++
++  src = fetchFromGitHub {
++    owner = "amd";
++    repo = "aocl-utils";
++    rev = version;
++    hash = "sha256-7Vc3kE+YfqIt6VfvSamsVQRemolzs1sNJUVUZFKk/O8=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  meta = with lib; {
++    description = "Interface to all AMD AOCL libraries to access CPU features";
++    homepage = "https://github.com/amd/aocl-utils";
++    license = licenses.bsd3;
++    platforms = [ "x86_64-linux" ];
++    maintainers = [ maintainers.markuskowa ];
++  };
++}
