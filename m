@@ -1,26 +1,24 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/security/wrappers: use musl rather than glibc and explicitly unset insecure env vars
-Date: Thu, 05 Oct 2023 21:39:28 +0000
-Message-ID: <259039.c1749687419@nixpkgs.nixlore.dev>
+Date: Thu, 05 Oct 2023 22:02:15 +0000
+Message-ID: <259039.c1749714155@nixpkgs.nixlore.dev>
 In-Reply-To: <259039@nixpkgs.nixlore.dev>
 References: <259039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259039#issuecomment-1749687419
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259039#issuecomment-1749714155
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > It's nixos-**unstable**
-> > 
-> > 
-> > This is also labelled for backporting, fwiw.
-> 
-> I didn't notice. I think that's unwise, at least not until this has had some good amount of baking time on unstable first to sniff out any potential issue. Thoughts?
-> 
-> cc @RaitoBezarius who added the backporting label
+> I think folks are (understandably) feeling a sense of urgency, given the security situation.
 
-I think folks are (understandably) feeling a sense of urgency, given the security situation. While we do generally promise regular security backports for stable, I don't think we have much prior policy on what to do with slightly more ambitious mitigations like this.
+My personal reasoning is:
+- The "proper" fix is the glibc patch, which is already merged in staging-23.05.
+- This PR has not seen a lot of testing, it does things that are unusual (`pkgsStatic` usage - I don't think we have much precedent for this in the "base system"?) and that I could imagine to break in some weird configurations like cross builds, tier 3+ platforms, etc.
+- All indications so far are that the only known exploit for this vulnerability does not impact NixOS or Nix built binaries, since we build roughly everything with an rpath (which Qualys has said they haven't found a way to make their exploit work against, since it relies on overwriting the default rpath value).
+  - It's speculation, but not ungrounded, and I've yet to see evidence against it.
+  - If there's another way to exploit this, by the time it gets found the patch will likely have made it to channels.
 
-I don't personally have a firm grasp of what our goals for stable are, so I don't know what the over/under should be. I do think "security mitigations for readily exploitable local privesc only ship on unstable" might be a slightly odd story to tell.
+But I'm not going to block this if people feel like it should be backported. To be completely fair, I don't use 23.05, and I'm not going to be the one fixing breakages :-)
