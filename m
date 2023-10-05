@@ -1,38 +1,43 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] gitea: 1.20.4 -> 1.20.5
-Date: Thu, 05 Oct 2023 18:02:36 +0000
-Message-ID: <259230.patch.80712090b193@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] syncthing: 1.24.0 -> 1.25.0
+Date: Thu, 05 Oct 2023 18:02:37 +0000
+Message-ID: <259230.patch.90ce8cab01b1@nixpkgs.nixlore.dev>
 In-Reply-To: <259230@nixpkgs.nixlore.dev>
 References: <259230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/80712090b193c4ffbabfc1738134f6e56588f7a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/90ce8cab01b1a1bbc5cb93e413c4872a079512e0
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christina Sørensen <christina@cafkafk.com>
+https://github.com/syncthing/syncthing/releases/tag/v1.25.0
 ---
- pkgs/applications/version-management/gitea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/syncthing/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index 423df13fbebb..f21e58603368 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -20,12 +20,12 @@
+diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+index cb150fb2ed4a..daa54ae05a3a 100644
+--- a/pkgs/applications/networking/syncthing/default.nix
++++ b/pkgs/applications/networking/syncthing/default.nix
+@@ -13,16 +13,16 @@ let
+   common = { stname, target, postInstall ? "" }:
+     buildGoModule rec {
+       pname = stname;
+-      version = "1.24.0";
++      version = "1.25.0";
  
- buildGoModule rec {
-   pname = "gitea";
--  version = "1.20.4";
-+  version = "1.20.5";
+       src = fetchFromGitHub {
+         owner = "syncthing";
+         repo = "syncthing";
+         rev = "v${version}";
+-        hash = "sha256-5vr9qWMHBYpu8wHpV1JZcX1kEPi+mYeZ7ZQBqXASp9I=";
++        hash = "sha256-HDzAqnWRfBlRHVf3V7+Y1IPH4QmZiRpxpEzOUgOYgUk=";
+       };
  
-   # not fetching directly from the git repo, because that lacks several vendor files for the web UI
-   src = fetchurl {
-     url = "https://dl.gitea.com/gitea/${version}/gitea-src-${version}.tar.gz";
--    hash = "sha256-96LI7/4FZy17KED2xc4UFyW4e47DZMuSnMw7loYYB8c=";
-+    hash = "sha256-cH/AHsFXOdvfSfj9AZUd3l/RlYE06o1ByZu0vvGQuXw=";
-   };
+-      vendorHash = "sha256-BZwZ6npmWFU0lvynjRZOBOhtxqic0djoSUdCOLbUwjE=";
++      vendorHash = "sha256-I/ul8ocHPlvtgbTR+/1FyqF0IbHZZSoAFe/0RFJtOYk=";
  
-   vendorHash = null;
+       nativeBuildInputs = lib.optionals stdenv.isDarwin [
+         # Recent versions of macOS seem to require binaries to be signed when
