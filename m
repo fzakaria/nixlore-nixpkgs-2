@@ -1,36 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.rcssmin: 1.1.1 -> 1.1.2
-Date: Thu, 05 Oct 2023 02:51:09 +0000
-Message-ID: <259106.patch.ff2868a48071@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.rcssmin: clean-up
+Date: Thu, 05 Oct 2023 02:51:10 +0000
+Message-ID: <259106.patch.c6d9d6e16732@nixpkgs.nixlore.dev>
 In-Reply-To: <259106@nixpkgs.nixlore.dev>
 References: <259106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259106/commits/ff2868a48071e4c3a1e9a6304f99700043204236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259106/commits/c6d9d6e16732baa9f1f2498f5e2784975d9cd9d4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rcssmin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/rcssmin/default.nix          | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/rcssmin/default.nix b/pkgs/development/python-modules/rcssmin/default.nix
-index 34070cc2d3bd..9c87883a9237 100644
+index 9c87883a9237..15fc1c3bfee1 100644
 --- a/pkgs/development/python-modules/rcssmin/default.nix
 +++ b/pkgs/development/python-modules/rcssmin/default.nix
-@@ -1,11 +1,11 @@
- { lib, buildPythonPackage, fetchPypi }:
+@@ -1,7 +1,15 @@
+-{ lib, buildPythonPackage, fetchPypi }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++}:
++
  buildPythonPackage rec {
    pname = "rcssmin";
--  version = "1.1.1";
-+  version = "1.1.2";
+   version = "1.1.2";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-T5QAtDZtKfX1RG9Y54VJr6gzjmpZdAxzEV6fasQT3GQ=";
-+    hash = "sha256-vHXrdb1tNFwMUf2A/Eh93W+f1AndeGGz/pje6FAY4ek=";
-   };
+@@ -12,9 +20,14 @@ buildPythonPackage rec {
+   # tests auto-discovery
+   doCheck = false;
  
-   # The package does not ship tests, and the setup machinary confuses
++  pythonImportsCheck = [
++    "rcssmin"
++  ];
++
+   meta = with lib; {
++    description = "CSS minifier written in pure python";
+     homepage = "http://opensource.perlig.de/rcssmin/";
+     license = licenses.asl20;
+-    description = "CSS minifier written in pure python";
++    maintainers = with maintainers; [ ];
+   };
+ }
