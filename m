@@ -1,17 +1,25 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "paulwalker-dev" <paulwalker-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnisharp-roslyn: 1.39.8 -> 1.39.10
-Date: Thu, 05 Oct 2023 19:41:32 +0000
-Message-ID: <259130.r1660589159@nixpkgs.nixlore.dev>
-In-Reply-To: <259130@nixpkgs.nixlore.dev>
-References: <259130@nixpkgs.nixlore.dev>
+Subject: Package request: redfishtool
+Date: Thu, 05 Oct 2023 19:42:19 +0000
+Message-ID: <259243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259130#pullrequestreview-1660589159
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259243
+X-GitHub-Login: paulwalker-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+Redfishtool is a cli client for managing remote hardware using the Redfish protocol
+
+**Metadata**
+
+* homepage URL: https://github.com/DMTF/Redfishtool
+* source URL: https://github.com/DMTF/Redfishtool
+* license: Proprietary
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/259243
