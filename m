@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] indent: 2.2.12 -> 2.2.13, add patches for CVE-2023-40305
-Date: Thu, 05 Oct 2023 17:49:43 +0000
-Message-ID: <256880.c1749383611@nixpkgs.nixlore.dev>
-In-Reply-To: <256880@nixpkgs.nixlore.dev>
-References: <256880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Enable cross-compilation between both Darwin platforms
+Date: Thu, 05 Oct 2023 21:10:42 +0000
+Message-ID: <256590.c1749649003@nixpkgs.nixlore.dev>
+In-Reply-To: <256590@nixpkgs.nixlore.dev>
+References: <256590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256880#issuecomment-1749383611
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256590#issuecomment-1749649003
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out that other bug is pre-existing and a fix should be coming. In the meantime this fix won't make it worse and will fix the more serious OOB write.
+@toonn I believe I’ve addressed all the feedback. I tested static and dynamic cross builds to both x86_64-darwin and aarch64-darwin. I also confirmed Wine builds with the clang 16 stdenv (it does not build with the clang 11 one currently).
