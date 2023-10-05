@@ -1,31 +1,21 @@
-From: "Steven Kou" <skykinetic@stevenkou.xyz>
+From: "spikespaz" <spikespaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.gateway: remove maintainer
-Date: Thu, 05 Oct 2023 05:34:56 +0000
-Message-ID: <259121.patch.8b1de6a0057b@nixpkgs.nixlore.dev>
-In-Reply-To: <259121@nixpkgs.nixlore.dev>
-References: <259121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] prismlauncher: add withWaylandGLFW override
+Date: Thu, 05 Oct 2023 05:36:45 +0000
+Message-ID: <259122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259121/commits/8b1de6a0057bcde0670d2a0e1f5dde3df1ae8628
-X-GitHub-Login: kouyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259122
+X-GitHub-Login: spikespaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/jetbrains/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The original PR was closed because I messed up the rebase command and accidentally pinged many people after force-pushing.
 
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 07372413b73c..a278a05fe33b 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -124,7 +124,7 @@ let
-           server with your local machine, downloads necessary components on the
-           backend, and opens your project in JetBrains Client.
-         '';
--        maintainers = with maintainers; [ kouyk ];
-+        maintainers = with maintainers; [ ];
-       };
-     });
- 
+<https://github.com/NixOS/nixpkgs/pull/253218>
+
+This PR should be complete and ready for merge, it has been rebased on latest `master`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259122
+base-commit: 8b55480483fdd723b848422ef3fa1932a426e41e
