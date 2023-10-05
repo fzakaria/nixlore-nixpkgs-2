@@ -1,15 +1,27 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cp2k: enable SIRIUS planewave code and optimisations
-Date: Thu, 05 Oct 2023 15:31:36 +0000
-Message-ID: <258863.c1749141589@nixpkgs.nixlore.dev>
-In-Reply-To: <258863@nixpkgs.nixlore.dev>
-References: <258863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.alexapy: 1.27.1 -> 1.27.4
+Date: Thu, 05 Oct 2023 15:33:32 +0000
+Message-ID: <258611.c1749145231@nixpkgs.nixlore.dev>
+In-Reply-To: <258611@nixpkgs.nixlore.dev>
+References: <258611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258863#issuecomment-1749141589
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258611#issuecomment-1749145231
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, simple enough. I'Ve pushed again with the openmp packages on Darwin. I mean I'm not intending running it on darwin myself, but who knows? :) In principle even CP2K should run on Darwin and I know that some CP2K developers do this.
+Result of `nixpkgs-review pr 258611` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  9 packages built:
+
+- home-assistant-component-tests.roborock
+- python310Packages.alexapy
+- python310Packages.alexapy.dist
+- python310Packages.python-roborock
+- python310Packages.python-roborock.dist
+- python311Packages.alexapy
+- python311Packages.alexapy.dist
+- python311Packages.python-roborock
+- python311Packages.python-roborock.dist
