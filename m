@@ -1,43 +1,30 @@
-From: "lassulus" <git@lassul.us>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/syncthing: match stale ids by subtracting in jq
-Date: Thu, 05 Oct 2023 21:08:44 +0000
-Message-ID: <259259.patch.82b59a8fb233@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/syncthing-init: Remove unused testName attribute
+Date: Thu, 05 Oct 2023 21:08:45 +0000
+Message-ID: <259259.patch.34888cd1d102@nixpkgs.nixlore.dev>
 In-Reply-To: <259259@nixpkgs.nixlore.dev>
 References: <259259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259259/commits/82b59a8fb23310b05aa570c213cf64df55db6c45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259259/commits/34888cd1d102968fa055db851354fea39e2db146
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/syncthing.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ nixos/tests/syncthing-init.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index 346b50700c79..d3f6853424c8 100644
---- a/nixos/modules/services/networking/syncthing.nix
-+++ b/nixos/modules/services/networking/syncthing.nix
-@@ -100,13 +100,13 @@ let
-       the Nix configured list of IDs
-       */
-       + lib.optionalString s.override ''
--        old_conf_${conf_type}_ids="$(curl -X GET ${s.baseAddress} | ${jq} --raw-output '.[].${s.GET_IdAttrName}')"
--        for id in ''${old_conf_${conf_type}_ids}; do
--          if echo ${lib.concatStringsSep " " s.new_conf_IDs} | grep -q $id; then
--            continue
--          else
--            curl -X DELETE ${s.baseAddress}/$id
--          fi
-+        stale_${conf_type}_ids="$(curl -X GET ${s.baseAddress} | ${jq} \
-+          --argjson new_ids ${lib.escapeShellArg (builtins.toJSON s.new_conf_IDs)} \
-+          --raw-output \
-+          '[.[].${s.GET_IdAttrName}] - $new_ids | .[]'
-+        )"
-+        for id in ''${stale_${conf_type}_ids}; do
-+          curl -X DELETE ${s.baseAddress}/$id
-         done
-       ''
-     ))
+diff --git a/nixos/tests/syncthing-init.nix b/nixos/tests/syncthing-init.nix
+index 195c157ffb6e..97fcf2ad28d1 100644
+--- a/nixos/tests/syncthing-init.nix
++++ b/nixos/tests/syncthing-init.nix
+@@ -1,7 +1,6 @@
+ import ./make-test-python.nix ({ lib, pkgs, ... }: let
+ 
+   testId = "7CFNTQM-IMTJBHJ-3UWRDIU-ZGQJFR6-VCXZ3NB-XUH3KZO-N52ITXR-LAIYUAU";
+-  testName = "testDevice foo'bar";
+ 
+ in {
+   name = "syncthing-init";
