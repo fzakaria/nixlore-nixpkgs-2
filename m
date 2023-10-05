@@ -1,41 +1,53 @@
-From: "Fryuni" <Fryuni@users.noreply.github.com>
+From: "Luiz Ferraz" <luiz@lferraz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] turso-cli: Install shell completions
-Date: Thu, 05 Oct 2023 01:01:55 +0000
-Message-ID: <259090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] turso-cli: Install shell completions
+Date: Thu, 05 Oct 2023 01:01:56 +0000
+Message-ID: <259090.patch.d8abaa6147ca@nixpkgs.nixlore.dev>
+In-Reply-To: <259090@nixpkgs.nixlore.dev>
+References: <259090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259090/commits/d8abaa6147ca60a5cb459df11f3126276009f874
 X-GitHub-Login: Fryuni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Added shell completions for `turso-cli`
-- Added myself as a maintainer
-
 ---
+ pkgs/development/tools/turso-cli/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/259090
-base-commit: c2de65438c7306cc6b8214d805ef657b8b5fcfa9
+diff --git a/pkgs/development/tools/turso-cli/default.nix b/pkgs/development/tools/turso-cli/default.nix
+index 36376e7c8579..f3b571a1281f 100644
+--- a/pkgs/development/tools/turso-cli/default.nix
++++ b/pkgs/development/tools/turso-cli/default.nix
+@@ -1,12 +1,16 @@
+ {
+   lib,
++  stdenv,
+   buildGo121Module,
+   fetchFromGitHub,
++  installShellFiles,
+ }:
+ buildGo121Module rec {
+   pname = "turso-cli";
+   version = "0.85.3";
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
+   src = fetchFromGitHub {
+     owner = "tursodatabase";
+     repo = "turso-cli";
+@@ -23,6 +27,13 @@ buildGo121Module rec {
+     echo "v${version}" > internal/cmd/version.txt
+   '';
+ 
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd turso \
++      --bash <($out/bin/turso completion bash) \
++      --fish <($out/bin/turso completion fish) \
++      --zsh <($out/bin/turso completion zsh)
++  '';
++
+   # Test_setDatabasesCache fails due to /homeless-shelter: read-only file system error.
+   doCheck = false;
+ 
