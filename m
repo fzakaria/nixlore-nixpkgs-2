@@ -1,19 +1,20 @@
 From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rot8: 0.1.5 -> 1.0.0
-Date: Thu, 05 Oct 2023 03:59:04 +0000
-Message-ID: <259081.r1658839665@nixpkgs.nixlore.dev>
-In-Reply-To: <259081@nixpkgs.nixlore.dev>
-References: <259081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmldiff: 2.4 -> 2.6.3
+Date: Thu, 05 Oct 2023 04:00:54 +0000
+Message-ID: <259089.c1747998007@nixpkgs.nixlore.dev>
+In-Reply-To: <259089@nixpkgs.nixlore.dev>
+References: <259089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259081#pullrequestreview-1658839665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259089#issuecomment-1747998007
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 259089` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-seems to build fine, but didn't get out my laptop to test rotation
+  2 packages built:
 
-Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>
+- xmldiff
+- xmldiff.dist
