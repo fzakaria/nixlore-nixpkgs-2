@@ -1,48 +1,41 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electron: fix GSETTINGS_SCHEMAS_PATH
-Date: Thu, 05 Oct 2023 09:58:24 +0000
-Message-ID: <259157.patch.6bd4b310f123@nixpkgs.nixlore.dev>
-In-Reply-To: <259157@nixpkgs.nixlore.dev>
-References: <259157@nixpkgs.nixlore.dev>
+Subject: Re: libredirect failing to build with clang 16
+Date: Thu, 05 Oct 2023 09:59:34 +0000
+Message-ID: <259156.c1748525176@nixpkgs.nixlore.dev>
+In-Reply-To: <259156@nixpkgs.nixlore.dev>
+References: <259156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259157/commits/6bd4b310f1238503e9500a50ddc6cbb4cf5314b0
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259156#issuecomment-1748525176
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/electron/wrapper.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/development/tools/electron/wrapper.nix b/pkgs/development/tools/electron/wrapper.nix
-index 38c2f3fc9066..5ecb0387b6a8 100644
---- a/pkgs/development/tools/electron/wrapper.nix
-+++ b/pkgs/development/tools/electron/wrapper.nix
-@@ -2,6 +2,10 @@
- , electron-unwrapped
- , wrapGAppsHook
- , makeWrapper
-+, gsettings-desktop-schemas
-+, glib
-+, gtk3
-+, gtk4
- }:
- 
- stdenv.mkDerivation {
-@@ -9,9 +13,14 @@ stdenv.mkDerivation {
-   inherit (electron-unwrapped) version;
- 
-   nativeBuildInputs = [ wrapGAppsHook makeWrapper ];
-+  buildInputs = [
-+    # needed for GSETTINGS_SCHEMAS_PATH
-+    gsettings-desktop-schemas glib gtk3 gtk4
-+  ];
-   dontWrapGApps = true;
- 
-   buildCommand = ''
-+    gappsWrapperArgsHook
-     mkdir -p $out/bin
-     makeWrapper "${electron-unwrapped}/libexec/electron/electron" "$out/bin/electron" \
-       "''${gappsWrapperArgs[@]}" \
+```
+$ otool -f /nix/store/lvshf2cdsip1bpcc9m702ysl9z5v8qpw-libredirect-0/lib/libredirect.dylib
+Fat headers
+fat_magic 0xcafebabe
+nfat_arch 3
+architecture 0
+    cputype 16777223
+    cpusubtype 3
+    capabilities 0x0
+    offset 4096
+    size 23104
+    align 2^12 (4096)
+architecture 1
+    cputype 16777228
+    cpusubtype 0
+    capabilities 0x0
+    offset 32768
+    size 55936
+    align 2^14 (16384)
+architecture 2
+    cputype 16777228
+    cpusubtype 2
+    capabilities 0x0
+    offset 98304
+    size 55440
+    align 2^14 (16384)
+```
