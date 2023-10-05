@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-ls: 0.31.5 -> 0.32.0
-Date: Thu, 05 Oct 2023 11:15:40 +0000
-Message-ID: <259164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-ls: 0.31.5 -> 0.32.0
+Date: Thu, 05 Oct 2023 11:15:41 +0000
+Message-ID: <259164.patch.a0ea2df99dbc@nixpkgs.nixlore.dev>
+In-Reply-To: <259164@nixpkgs.nixlore.dev>
+References: <259164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259164/commits/a0ea2df99dbc2113c9c2b0835226a754cfee7f4f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,47 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/hashicorp/terraform-ls/compare/v0.31.5...v0.32.0
 
 Changelog: https://github.com/hashicorp/terraform-ls/blob/v0.32.0/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259164
-base-commit: 275432f57622307e7d829f82fee58a71d45129ca
+ pkgs/development/tools/misc/terraform-ls/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                      | 4 +++-
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/terraform-ls/default.nix b/pkgs/development/tools/misc/terraform-ls/default.nix
+index 22f30c28770b..9e6758622082 100644
+--- a/pkgs/development/tools/misc/terraform-ls/default.nix
++++ b/pkgs/development/tools/misc/terraform-ls/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "terraform-ls";
+-  version = "0.31.5";
++  version = "0.32.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hashicorp";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-vpPvmWcmA0m2D1M67pcpJwT7oRM1IL56e7LgWWl+YFE=";
++    hash = "sha256-GZZUqTs0CXWYJs6R2Iy0TkAO1FJ/b60UTNVWq0n0bgo=";
+   };
+ 
+-  vendorHash = "sha256-jrpgMweoA/ZzSDdjc/ZvZcYArg8f6XPZCbznz6yGPfI=";
++  vendorHash = "sha256-z/7WQKoUNaugtDuvCjurUM6BgKYLt3nJMg8pnkj+Wsg=";
+ 
+   ldflags = [ "-s" "-w" ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fb1e6b072d3a..6a04e4f4776e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20417,7 +20417,9 @@ with pkgs;
+   terracognita = callPackage ../development/tools/misc/terracognita { };
+ 
+   terraform-lsp = callPackage ../development/tools/misc/terraform-lsp { };
+-  terraform-ls = callPackage ../development/tools/misc/terraform-ls { };
++  terraform-ls = callPackage ../development/tools/misc/terraform-ls {
++    buildGoModule = buildGo121Module;
++  };
+ 
+   terraformer = callPackage ../development/tools/misc/terraformer { };
+ 
