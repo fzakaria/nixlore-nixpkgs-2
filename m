@@ -1,19 +1,29 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CVE-2023-5217 (libvpx heap buffer overflow) tracking
-Date: Thu, 05 Oct 2023 07:24:45 +0000
-Message-ID: <258048.c1748240216@nixpkgs.nixlore.dev>
-In-Reply-To: <258048@nixpkgs.nixlore.dev>
-References: <258048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gnuradio: general improvements
+Date: Thu, 05 Oct 2023 08:14:23 +0000
+Message-ID: <257809.c1748346149@nixpkgs.nixlore.dev>
+In-Reply-To: <257809@nixpkgs.nixlore.dev>
+References: <257809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258048#issuecomment-1748240216
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257809#issuecomment-1748346149
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I can tell (and I have asked for clarification in the security room - but not yet received an answer), libaom does not vendor libvpx.
+@ofborg build gnuradio
 
-It is however a google media codec, and has inherited big parts of libvpx. I've tried finding similar code as what's been patched, but haven't found anything
+@ofborg build gnuradio.pkgs.osmosdr
 
-EDIT: [confirmed as false positive](https://matrix.to/#/!NBBFPbiuttRgTqbrcY:nixos.org/$u_xI5tF1De-X2gHz1zdnR6KZP3j0lMli59EVtfTWvLo?via=nixos.org&via=matrix.org&via=nixos.dev)
+@ofborg build gnuradio3_9
+
+@ofborg build gnuradio3_9Minimal
+
+@ofborg build gnuradio3_9.pkgs.osmosdr
+
+@ofborg build gnuradio3_8
+
+@ofborg build gnuradio3_8Minimal
+
+@ofborg build gnuradio3_8.pkgs.osmosdr
