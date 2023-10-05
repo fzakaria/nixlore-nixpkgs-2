@@ -1,45 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sgraf812" <sgraf812@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlc: 1.21.0 -> 1.22.0
-Date: Thu, 05 Oct 2023 15:11:01 +0000
-Message-ID: <259198.patch.d9b2b60956d3@nixpkgs.nixlore.dev>
-In-Reply-To: <259198@nixpkgs.nixlore.dev>
-References: <259198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kak-lsp: 14.1.0 -> 14.2.0
+Date: Thu, 05 Oct 2023 15:14:03 +0000
+Message-ID: <259199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259198/commits/d9b2b60956d38b018711646ff8bcb4f89ca79e36
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259199
+X-GitHub-Login: sgraf812
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/sqlc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/database/sqlc/default.nix b/pkgs/development/tools/database/sqlc/default.nix
-index b602704c928e..69fe4ee889c8 100644
---- a/pkgs/development/tools/database/sqlc/default.nix
-+++ b/pkgs/development/tools/database/sqlc/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoModule, fetchFromGitHub }:
- 
- let
--  version = "1.21.0";
-+  version = "1.22.0";
- in
- buildGoModule {
-   pname = "sqlc";
-@@ -11,11 +11,11 @@ buildGoModule {
-     owner = "sqlc-dev";
-     repo = "sqlc";
-     rev = "v${version}";
--    hash = "sha256-BJKqVSyMjTedMuao8Bz92+B64B/x3M3MXKbSF+d0kDE=";
-+    hash = "sha256-aSu+d3ti/PpR5oQwciq1Cz+vxDPunGsVaUg/o/rfmsY=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-AnPC0x5V8ce9KH0B4Ujz2MrTIJA+P/BZG+fsRJ3LM78=";
-+  vendorHash = "sha256-sjGswoIUM+UL6qJORdB3UmPh7T6JmTBI5kksgGcRtY0=";
- 
-   subPackages = [ "cmd/sqlc" ];
- 
+Changelog: https://github.com/kak-lsp/kak-lsp/releases/tag/v14.2.0
+
+In particular, this adds support for `workspace/didChangeWatchedFiles` events.
+
+I successfully tested an overlay of this, but not this particular commit to nixpkgs.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259199
+base-commit: 10da050984ccf62dd3dcb93b49fdbbf37bcd235f
