@@ -1,20 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission: sent a warning and alias it to transmission_3
-Date: Thu, 05 Oct 2023 08:52:11 +0000
-Message-ID: <258058.c1748408352@nixpkgs.nixlore.dev>
-In-Reply-To: <258058@nixpkgs.nixlore.dev>
-References: <258058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.composer: use `fetchgit`
+Date: Thu, 05 Oct 2023 10:10:06 +0000
+Message-ID: <258281.c1748556189@nixpkgs.nixlore.dev>
+In-Reply-To: <258281@nixpkgs.nixlore.dev>
+References: <258281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258058#issuecomment-1748408352
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258281#issuecomment-1748556189
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > `transmission = lib.warn` evaluate to ? null ? eg what is output when you try to build it ?
-> 
-> See: https://noogle.dev/?selected=%22lib.trivial.warn%22&term=%22warn%22
-
-@doronbehar thank you for you response
-@ThinkChaos I like your suggestion, I would be leaning towards `throw` but that's just my opinion
+Thanks! PR is up at https://github.com/composer/composer/pull/11674
