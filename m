@@ -1,19 +1,27 @@
-From: "aherrmann" <aherrmann@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] MacOS compatible mktemp in cc-wrapper
-Date: Thu, 05 Oct 2023 08:45:37 +0000
-Message-ID: <258608.c1748397798@nixpkgs.nixlore.dev>
-In-Reply-To: <258608@nixpkgs.nixlore.dev>
-References: <258608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cp2k: enable SIRIUS planewave code and optimisations
+Date: Thu, 05 Oct 2023 09:01:09 +0000
+Message-ID: <258863.rc1347057395@nixpkgs.nixlore.dev>
+In-Reply-To: <258863.rc1346424140@nixpkgs.nixlore.dev>
+References: <258863@nixpkgs.nixlore.dev> <258863.rc1346424140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258608#issuecomment-1748397798
-X-GitHub-Login: aherrmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258863#discussion_r1347057395
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> diff --git a/pkgs/development/libraries/science/math/costa/default.nix b/pkgs/development/libraries/science/math/costa/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  propagatedBuildInputs = [ mpi ];
+> +
+> +  cmakeFlags = [
+> +    "-DCOSTA_SCALAPACK=CUSTOM"
+> +    "-DSCALAPACK_ROOT=${scalapack}"
+> +    # Required due to broken CMake files
+> +    #"-DCMAKE_INSTALL_LIBDIR=lib"
+> +    #"-DCMAKE_INSTALL_INCLUDEDIR=include"
 
-> Commit name is wrong though, should be `cc-wrapper: ...`
-
-@Artturin I've fixed the commit name.
+Ha, copy and paste leftover from SPLA. :grimacing:
