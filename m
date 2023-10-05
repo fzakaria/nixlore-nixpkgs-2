@@ -1,23 +1,19 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/no-x-libs: fix build packages
-Date: Thu, 05 Oct 2023 07:36:38 +0000
-Message-ID: <258812.rc1346940815@nixpkgs.nixlore.dev>
-In-Reply-To: <258812.rc1346582198@nixpkgs.nixlore.dev>
-References: <258812@nixpkgs.nixlore.dev> <258812.rc1346582198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aio-pika: 9.1.3 -> 9.3.0
+Date: Thu, 05 Oct 2023 07:40:28 +0000
+Message-ID: <259011.r1659101425@nixpkgs.nixlore.dev>
+In-Reply-To: <259011@nixpkgs.nixlore.dev>
+References: <259011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258812#discussion_r1346940815
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259011#pullrequestreview-1659101425
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-> @@ -311,7 +311,7 @@ stdenv.mkDerivation (finalAttrs: {
->      ] ++ lib.optionals (mysqlSupport) [
->        "-L" "${libmysqlclient}/lib"
->        "-I" "${libmysqlclient}/include"
-> -    ] ++ lib.optional (qttranslations != null) [
-> +    ] ++ lib.optional (withQttranslation && (qttranslations != null)) [
+Approved.
 
-When x11 support is disabled, qtbase stops building - `qt translation` requires x11 support.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
