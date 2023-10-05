@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rtx: 2023.9.0 -> 2023.10.1
-Date: Thu, 05 Oct 2023 13:45:49 +0000
-Message-ID: <259185.patch.2f3eae38f52b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rtx: fix build on darwin
+Date: Thu, 05 Oct 2023 13:45:50 +0000
+Message-ID: <259185.patch.697fd9a8e788@nixpkgs.nixlore.dev>
 In-Reply-To: <259185@nixpkgs.nixlore.dev>
 References: <259185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259185/commits/2f3eae38f52b05c24a0a831913bd52d6da43ad68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259185/commits/697fd9a8e788e02d41bc899f1f2a4dd60f74876d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/rtx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/rtx/default.nix | 3 ++-
+ pkgs/top-level/all-packages.nix | 2 +-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/misc/rtx/default.nix b/pkgs/tools/misc/rtx/default.nix
-index c169f9f28cad..095e18e900d6 100644
+index 095e18e900d6..6e70b3b046a8 100644
 --- a/pkgs/tools/misc/rtx/default.nix
 +++ b/pkgs/tools/misc/rtx/default.nix
-@@ -14,16 +14,16 @@
+@@ -10,6 +10,7 @@
+ , openssl
+ , direnv
+ , Security
++, SystemConfiguration
+ }:
  
  rustPlatform.buildRustPackage rec {
-   pname = "rtx";
--  version = "2023.9.0";
-+  version = "2023.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "jdxcode";
-     repo = "rtx";
-     rev = "v${version}";
--    hash = "sha256-TH2JC+Cjw+ed1O33QKGq+lonIKlu6pHuY1jtrZh/FMM=";
-+    hash = "sha256-E0jBTnfp8asLC2V8TtYSCh6fTxqkFwCMZjsjjBKEN0s=";
-   };
- 
--  cargoHash = "sha256-zJVCzVgwU9lR3E61w+71eUd7Au9LmJcbHtgLvzTj7r4=";
-+  cargoHash = "sha256-n/GxC5wDfhPboynFu8S1f9+kNDVmcKoSHaT96khyi2Q=";
+@@ -26,7 +27,7 @@ rustPlatform.buildRustPackage rec {
+   cargoHash = "sha256-n/GxC5wDfhPboynFu8S1f9+kNDVmcKoSHaT96khyi2Q=";
  
    nativeBuildInputs = [ installShellFiles pkg-config ];
-   buildInputs = [ openssl  ] ++ lib.optionals stdenv.isDarwin [ Security ];
+-  buildInputs = [ openssl  ] ++ lib.optionals stdenv.isDarwin [ Security ];
++  buildInputs = [ openssl  ] ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
+ 
+   postPatch = ''
+     patchShebangs --build ./test/data/plugins/**/bin/* ./src/fake_asdf.rs ./src/cli/reshim.rs
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fb1e6b072d3a..a2fc4682858b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18452,7 +18452,7 @@ with pkgs;
+   asdf-vm = callPackage ../tools/misc/asdf-vm { };
+ 
+   rtx = callPackage ../tools/misc/rtx {
+-    inherit (darwin.apple_sdk.frameworks) Security;
++    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
+   };
+ 
+   ### DEVELOPMENT / TOOLS
