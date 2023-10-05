@@ -1,22 +1,19 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.30.0 -> 0.30.1
-Date: Thu, 05 Oct 2023 14:20:38 +0000
-Message-ID: <259187.c1749008753@nixpkgs.nixlore.dev>
-In-Reply-To: <259187@nixpkgs.nixlore.dev>
-References: <259187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ft2-clone: 1.69 -> 1.71
+Date: Thu, 05 Oct 2023 14:28:35 +0000
+Message-ID: <259155.r1660023278@nixpkgs.nixlore.dev>
+In-Reply-To: <259155@nixpkgs.nixlore.dev>
+References: <259155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259187#issuecomment-1749008753
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259155#pullrequestreview-1660023278
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 259187` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+Can't run `nixpkgs-review` on current hardware. Builds & works on aarch64-linux. Darwin CI is also happy, so LGTM. :slightly_smiling_face:
 
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
