@@ -1,17 +1,25 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.algaeff:_0.2.1_=E2=86=92_1.1.0?=
-Date: Thu, 05 Oct 2023 09:00:00 +0000
-Message-ID: <259145.r1659270128@nixpkgs.nixlore.dev>
-In-Reply-To: <259145@nixpkgs.nixlore.dev>
-References: <259145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sway: add enableRealtime option
+Date: Thu, 05 Oct 2023 09:00:54 +0000
+Message-ID: <259066.rc1347057033@nixpkgs.nixlore.dev>
+In-Reply-To: <259066.rc1346669756@nixpkgs.nixlore.dev>
+References: <259066@nixpkgs.nixlore.dev> <259066.rc1346669756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259145#pullrequestreview-1659270128
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259066#discussion_r1347057033
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/programs/wayland/sway.nix b/nixos/modules/programs/wayland/sway.nix
+> @@ -42,6 +42,11 @@ in {
+>        <https://github.com/swaywm/sway/wiki> and
+>        "man 5 sway" for more information'');
+> 
+> +    enableRealtime = mkEnableOption (lib.mdDoc ''
+> +      add CAP_SYS_NICE capability on `sway` binary for realtime scheduling
+> +      privileges. This may improve latency and reduce stuttering, specially in
+> +      high load scenarios'');
 
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+I started `steam` and run a game, no issues in my system at least.
