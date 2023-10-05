@@ -1,80 +1,109 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] simplenote: remove atomEnv
-Date: Thu, 05 Oct 2023 18:02:19 +0000
-Message-ID: <259230.patch.604649162f1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] sidequest: remove atomEnv
+Date: Thu, 05 Oct 2023 18:02:20 +0000
+Message-ID: <259230.patch.d1b31aaba645@nixpkgs.nixlore.dev>
 In-Reply-To: <259230@nixpkgs.nixlore.dev>
 References: <259230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/604649162f1a8cc7cc38b2cd7628bc491fa5b740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/d1b31aaba645fb95857a264c53f3cf386ddf4f3a
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/simplenote/default.nix | 25 ++++++++++++++-----
- 1 file changed, 19 insertions(+), 6 deletions(-)
+ pkgs/applications/misc/sidequest/default.nix | 69 +++++++++++++++++---
+ 1 file changed, 61 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/misc/simplenote/default.nix b/pkgs/applications/misc/simplenote/default.nix
-index 35f153393518..82008de9576b 100644
---- a/pkgs/applications/misc/simplenote/default.nix
-+++ b/pkgs/applications/misc/simplenote/default.nix
-@@ -1,5 +1,4 @@
--{ atomEnv
--, autoPatchelfHook
-+{ autoPatchelfHook
- , dpkg
- , fetchurl
- , makeDesktopItem
-@@ -7,7 +6,13 @@
- , lib
- , stdenv
- , udev
+diff --git a/pkgs/applications/misc/sidequest/default.nix b/pkgs/applications/misc/sidequest/default.nix
+index 7c6f9249a2dc..b5898c48cd90 100644
+--- a/pkgs/applications/misc/sidequest/default.nix
++++ b/pkgs/applications/misc/sidequest/default.nix
+@@ -1,4 +1,31 @@
+-{ stdenv, lib, fetchurl, buildFHSEnv, makeDesktopItem, makeWrapper, atomEnv, libuuid, libxkbcommon, libxshmfence, at-spi2-atk, icu, openssl, zlib }:
++{ stdenv
++, lib
++, fetchurl
++, buildFHSEnv
++, makeDesktopItem
++, makeWrapper
 +, alsa-lib
++, at-spi2-atk
++, cairo
++, cups
++, dbus
++, expat
++, gdk-pixbuf
++, glib
++, gtk3
 +, mesa
 +, nss
 +, nspr
-+, systemd
- , wrapGAppsHook
++, libdrm
 +, xorg
- }:
++, libxkbcommon
++, libxshmfence
++, pango
++, systemd
++, icu
++, openssl
++, zlib
++}:
+   let
+     pname = "sidequest";
+     version = "0.10.33";
+@@ -21,20 +48,46 @@
  
- let
-@@ -40,9 +45,7 @@ let
-     inherit pname version meta;
+       nativeBuildInputs = [ makeWrapper ];
  
-     src = fetchurl {
--      url =
--        "https://github.com/Automattic/simplenote-electron/releases/download/"
--        + "v${version}/Simplenote-linux-${version}-amd64.deb";
-+      url = "https://github.com/Automattic/simplenote-electron/releases/download/v${version}/Simplenote-linux-${version}-amd64.deb";
-       inherit sha256;
+-      buildCommand = ''
++      installPhase = ''
+         mkdir -p "$out/lib/SideQuest" "$out/bin"
+         tar -xJf "$src" -C "$out/lib/SideQuest" --strip-components 1
+ 
+         ln -s "$out/lib/SideQuest/sidequest" "$out/bin"
++      '';
+ 
+-        fixupPhase
+-
+-        # mkdir -p "$out/share/applications"
+-        # ln -s "${desktopItem}/share/applications/*" "$out/share/applications"
+-
++      postFixup = let
++        libPath = lib.makeLibraryPath [
++          alsa-lib
++          at-spi2-atk
++          cairo
++          cups
++          dbus
++          expat
++          gdk-pixbuf
++          glib
++          gtk3
++          mesa
++          nss
++          nspr
++          libdrm
++          xorg.libX11
++          xorg.libxcb
++          xorg.libXcomposite
++          xorg.libXdamage
++          xorg.libXext
++          xorg.libXfixes
++          xorg.libXrandr
++          xorg.libxshmfence
++          libxkbcommon
++          xorg.libxkbfile
++          pango
++          stdenv.cc.cc.lib
++          systemd
++        ];
++      in ''
+         patchelf \
+           --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-          --set-rpath "${atomEnv.libPath}/lib:${lib.makeLibraryPath [libuuid at-spi2-atk]}:$out/lib/SideQuest" \
++          --set-rpath "${libPath}:$out/lib/SideQuest" \
+           "$out/lib/SideQuest/sidequest"
+       '';
      };
- 
-@@ -61,6 +64,7 @@ let
-     dontPatchELF = true;
-     dontWrapGApps = true;
- 
-+    # TODO: migrate off autoPatchelfHook and use nixpkgs' electron
-     nativeBuildInputs = [
-       autoPatchelfHook
-       dpkg
-@@ -68,7 +72,16 @@ let
-       wrapGAppsHook
-     ];
- 
--    buildInputs = atomEnv.packages;
-+    buildInputs = [
-+      alsa-lib
-+      mesa
-+      xorg.libXScrnSaver
-+      xorg.libXtst
-+      nss
-+      nspr
-+      stdenv.cc.cc
-+      systemd
-+    ];
- 
-     unpackPhase = "dpkg-deb -x $src .";
- 
