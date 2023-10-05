@@ -1,17 +1,33 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zutty: init at 0.14
-Date: Thu, 05 Oct 2023 16:42:49 +0000
-Message-ID: <257156.c1749290963@nixpkgs.nixlore.dev>
-In-Reply-To: <257156@nixpkgs.nixlore.dev>
-References: <257156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] babashka: use upstream version of Clojure tools
+Date: Thu, 05 Oct 2023 18:01:13 +0000
+Message-ID: <257473.rc1347796686@nixpkgs.nixlore.dev>
+In-Reply-To: <257473.patch.9e2ee4c84610@nixpkgs.nixlore.dev>
+References: <257473@nixpkgs.nixlore.dev> <257473.patch.9e2ee4c84610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257156#issuecomment-1749290963
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257473#discussion_r1347796686
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/interpreters/babashka/default.nix b/pkgs/development/interpreters/babashka/default.nix
+> @@ -6,94 +6,109 @@
+> [...]
+> +      "--native-image-info"
+> +      "--enable-preview"
+>      ];
+> +
+> +    doInstallCheck = true;
+> +
+> +    installCheckPhase = ''
+> +      $out/bin/bb --version | grep '${version}'
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2724
+```suggestion
+    installCheckPhase = ''
+      export CLJ_CONFIG="$TMP/.clojure"
+      $out/bin/bb --version | grep '${version}'
+```
+
+That should fix the darwin issue
