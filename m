@@ -1,27 +1,27 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lambda-lisp: init at 2022-08-18
-Date: Thu, 05 Oct 2023 05:06:09 +0000
-Message-ID: <242101.rc1346788371@nixpkgs.nixlore.dev>
-In-Reply-To: <242101.rc1346781636@nixpkgs.nixlore.dev>
-References: <242101@nixpkgs.nixlore.dev> <242101.rc1346781636@nixpkgs.nixlore.dev>
+Date: Thu, 05 Oct 2023 05:09:37 +0000
+Message-ID: <242101.rc1346790525@nixpkgs.nixlore.dev>
+In-Reply-To: <242101.patch.52bdc84582b4@nixpkgs.nixlore.dev>
+References: <242101@nixpkgs.nixlore.dev> <242101.patch.52bdc84582b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242101#discussion_r1346788371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242101#discussion_r1346790525
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/lambda-lisp/sources.nix b/pkgs/development/interpreters/lambda-lisp/sources.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/development/interpreters/lambda-lisp/default.nix b/pkgs/development/interpreters/lambda-lisp/default.nix
+> @@ -0,0 +1,72 @@
 > [...]
-> +    owner = "woodrush";
-> +    repo = "lambdalisp";
-> +    rev = "2119cffed1ab2005f08ab3cfca92028270f08725";
-> +    sha256 = "sha256-ml2xQ8s8sux+6GwTw8mID3PEOcH6hn8tyc/UI5tFaO0=";
-> +  };
+> +  version = s.lambdaLispVersion;
+> +  src = s.src;
+> +  flatSrc = s.flatSrc;
+> +  blcSrc = s.blcSrc;
 > +
-> +  uniCSrc = fetchurl {
-> +    url = "https://tromp.github.io/cl/uni.c";
+> +  installPhase = ''
+> +    runHook preInstall
+> +    make -j $NIX_BUILD_CORES $makeFlags
 
-https://github.com/tromp/tromp.github.io/blob/master/cl/uni.c
+Are you sure this needs to be in `installPhase` and manually done instead of letting `buildPhase` do it's normal thing
