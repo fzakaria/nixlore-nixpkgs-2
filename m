@@ -1,47 +1,85 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] teams: remove unused inputs
-Date: Thu, 05 Oct 2023 18:02:13 +0000
-Message-ID: <259230.patch.522cc0ad746e@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] wire-desktop: remove atomEnv
+Date: Thu, 05 Oct 2023 18:02:14 +0000
+Message-ID: <259230.patch.a97aff3fccbb@nixpkgs.nixlore.dev>
 In-Reply-To: <259230@nixpkgs.nixlore.dev>
 References: <259230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/522cc0ad746ec443cc56e58deb8774b0b92422d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/a97aff3fccbb66f45f9aa70a488a9ed9c749dd6c
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/teams/default.nix          | 15 ---------------
- 1 file changed, 15 deletions(-)
+ .../wire-desktop/default.nix                  | 24 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
-index c79b6f0b03da..ce52a641124e 100644
---- a/pkgs/applications/networking/instant-messengers/teams/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/teams/default.nix
-@@ -1,24 +1,9 @@
- { lib
- , stdenv
--, runtimeShell
- , fetchurl
+diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+index 27a4a65605ed..2d1456842456 100644
+--- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+@@ -1,5 +1,4 @@
+-{ atomEnv
 -, autoPatchelfHook
--, wrapGAppsHook
--, dpkg
--, atomEnv
--, libuuid
--, libappindicator-gtk3
--, pulseaudio
--, at-spi2-atk
--, coreutils
--, gawk
--, xdg-utils
--, systemd
--, asar
- , xar
++{ autoPatchelfHook
+ , dpkg
+ , fetchurl
+ , makeDesktopItem
+@@ -11,7 +10,11 @@
  , cpio
- , makeWrapper
--, enableRectOverlay ? false
+ , xar
+ , libdbusmenu
+-, libxshmfence
++, alsa-lib
++, mesa
++, nss
++, nspr
++, systemd
  }:
  
  let
+@@ -64,8 +67,7 @@ let
+     inherit pname version meta;
+ 
+     src = fetchurl {
+-      url = "https://wire-app.wire.com/linux/debian/pool/main/"
+-        + "Wire-${version}_amd64.deb";
++      url = "https://wire-app.wire.com/linux/debian/pool/main/Wire-${version}_amd64.deb";
+       inherit hash;
+     };
+ 
+@@ -85,6 +87,7 @@ let
+     dontPatchELF = true;
+     dontWrapGApps = true;
+ 
++    # TODO: migrate off autoPatchelfHook and use nixpkgs' electron
+     nativeBuildInputs = [
+       autoPatchelfHook
+       dpkg
+@@ -92,7 +95,13 @@ let
+       wrapGAppsHook
+     ];
+ 
+-    buildInputs = [ libxshmfence ] ++ atomEnv.packages;
++    buildInputs = [
++      alsa-lib
++      mesa
++      nss
++      nspr
++      systemd
++    ];
+ 
+     unpackPhase = ''
+       runHook preUnpack
+@@ -132,8 +141,7 @@ let
+     inherit pname version meta;
+ 
+     src = fetchurl {
+-      url = "https://github.com/wireapp/wire-desktop/releases/download/"
+-        + "macos%2F${version}/Wire.pkg";
++      url = "https://github.com/wireapp/wire-desktop/releases/download/macos%2F${version}/Wire.pkg";
+       inherit hash;
+     };
+ 
