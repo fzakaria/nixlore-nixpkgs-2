@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "simonkampe" <simonkampe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.stanza: 1.5.1 -> 1.6.0
-Date: Thu, 05 Oct 2023 03:49:39 +0000
-Message-ID: <259110.patch.52088482d33f@nixpkgs.nixlore.dev>
-In-Reply-To: <259110@nixpkgs.nixlore.dev>
-References: <259110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] snapmaker-luban: 4.8.0 -> 4.9.1
+Date: Thu, 05 Oct 2023 03:52:00 +0000
+Message-ID: <259111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259110/commits/52088482d33ffad2148242bd821eaa84bd057391
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259111
+X-GitHub-Login: simonkampe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/stanza/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/stanza/default.nix b/pkgs/development/python-modules/stanza/default.nix
-index 0300f9c559d8..d7c9972f049e 100644
---- a/pkgs/development/python-modules/stanza/default.nix
-+++ b/pkgs/development/python-modules/stanza/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "stanza";
--  version = "1.5.1";
-+  version = "1.6.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "stanfordnlp";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-c7FaqI/8h6loLJJ9xOaJCyepWp+bc6IcqQlpGlW7u6g=";
-+    hash = "sha256-AyO/BC5JpkxaXXjj8pAVa4WGnK/GTw4xrmUvGLbLt3U=";
-   };
- 
-   propagatedBuildInputs = [
+Update package to 4.9.1
+Mark as insecure due to #258048 (Needs to be fixed upstream:  [#2370](https://github.com/Snapmaker/Luban/issues/2370))
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259111
+base-commit: 45f2fb90eba6ae42fcd5a9395d3e95693079811f
