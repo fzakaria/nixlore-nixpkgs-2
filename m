@@ -1,40 +1,62 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.astropy: 5.3.3 -> 5.3.4
-Date: Thu, 05 Oct 2023 09:35:15 +0000
-Message-ID: <259154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.astropy: 5.3.3 -> 5.3.4
+Date: Thu, 05 Oct 2023 09:35:16 +0000
+Message-ID: <259154.patch.d6ac2df61db7@nixpkgs.nixlore.dev>
+In-Reply-To: <259154@nixpkgs.nixlore.dev>
+References: <259154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259154/commits/d6ac2df61db7d814513b58132a8c1c4c297a0125
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259154
-base-commit: 49dda70dbc8ddbaf10657857758975316143afda
+ .../python-modules/astropy/default.nix        | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/astropy/default.nix b/pkgs/development/python-modules/astropy/default.nix
+index 8ee70bf64044..0a70e40e9e8a 100644
+--- a/pkgs/development/python-modules/astropy/default.nix
++++ b/pkgs/development/python-modules/astropy/default.nix
+@@ -26,25 +26,15 @@
+ 
+ buildPythonPackage rec {
+   pname = "astropy";
+-  version = "5.3.3";
++  version = "5.3.4";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8"; # according to setup.cfg
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-AzDfn116IlQ2fpuM9EJVuhBwsGEjGIxqcu3BgEk/k7s=";
++    hash = "sha256-1JD34vqsLMwBySRCAtYpFUJZr4qXkQTO2J3ErOTm8dg=";
+   };
+-  patches = [
+-    # Fixes running tests in parallel issue
+-    # https://github.com/astropy/astropy/issues/15316. Fix from
+-    # https://github.com/astropy/astropy/pull/15327
+-    (fetchpatch {
+-      url = "https://github.com/astropy/astropy/commit/1042c0fb06a992f683bdc1eea2beda0b846ed356.patch";
+-      hash = "sha256-bApAcGBRrJ94thhByoYvdqw2e6v77+FmTfgmGcE6MMk=";
+-    })
+-  ];
+-
+   # Relax cython dependency to allow this to build, upstream only doesn't
+   # support cython 3 as of writing. See:
+   # https://github.com/astropy/astropy/issues/15315
+@@ -85,6 +75,11 @@ buildPythonPackage rec {
+   pythonImportsCheck = [
+     "astropy"
+   ];
++  disabledTests = [
++    # May fail due to parallelism, see:
++    # https://github.com/astropy/astropy/issues/15441
++    "TestUnifiedOutputRegistry"
++  ];
+ 
+   meta = {
+     description = "Astronomy/Astrophysics library for Python";
