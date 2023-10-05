@@ -1,15 +1,18 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-23.05] python311Packages.django_3: 3.2.20 -> 3.2.22
-Date: Thu, 05 Oct 2023 03:07:28 +0000
-Message-ID: <259095.merged.1696475248@nixpkgs.nixlore.dev>
-In-Reply-To: <259095@nixpkgs.nixlore.dev>
-References: <259095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] home-assistant: 2023.9.3 -> 2023.10.0
+Date: Thu, 05 Oct 2023 03:11:56 +0000
+Message-ID: <259083.c1747969730@nixpkgs.nixlore.dev>
+In-Reply-To: <259083@nixpkgs.nixlore.dev>
+References: <259083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259083#issuecomment-1747969730
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-23.05 as 2f8f5c730cdd899476163622be54068d45c9cb45.
+- pyenphase fails due to syrupy update, which I picked from staging-next, so it will break either way.
+- airzone_cloud and matrix component tests were missing undeclared test dependencies
+- rpi_power component tests just flaky
+- bmw_connected_drive component tests fail snapshot tests
