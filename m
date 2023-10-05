@@ -1,36 +1,27 @@
 From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: zoom screen sharing on Gnome wayland
-Date: Thu, 05 Oct 2023 19:10:01 +0000
-Message-ID: <107233.c1749493388@nixpkgs.nixlore.dev>
+Date: Thu, 05 Oct 2023 20:44:42 +0000
+Message-ID: <107233.c1749615453@nixpkgs.nixlore.dev>
 In-Reply-To: <107233@nixpkgs.nixlore.dev>
 References: <107233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107233#issuecomment-1749493388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107233#issuecomment-1749615453
 X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I couldn't get it to work under sway. There is a long delay and then it gives you a message about only supporting certain systems.
-
-I switched from pulse to pipewire in hopes that that might help, but it didn't.
-
-I did verify that it works under KDE running in wayland mode though. So at least it seems to be okay with NixOS.
-
-I am wondering if it has something to do with the fact that my user systemd seems to have the kde xdg portal service running and not the wlr roots one that is mentioned in this blog
-
-https://soyuka.me/make-screen-sharing-wayland-sway-work/
-
+Discovered a couple of issues with the sway one in NixOS 23.05 (looks like there were some commits that may have addressed this in master). First the systemd user environment is missing key info it needs
 ```
-systemctl --user
+systemctl --user import-environment XDG_CURRENT_DESKTOP WAYLAND_DISPLAY
 ```
+and the `sway` module in nixpkgs should be setting
 ```
-  ...
-  plasma-xdg-desktop-portal-kde.service
-  wireplumber.service
-  xdg-desktop-portal.service
-  xdg-document-portal.service
-  xdg-permission-store.service
-  ...
+xdg.portal.wlr.enable = true
 ```
+and you need to enable it
+```
+xdg.portal.enable = true;
+```
+With all this, I get the option, and I can select a window or desktop to share. The share is all line noise though.
