@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-tools: 34.0.1 -> 34.0.4
-Date: Wed, 04 Oct 2023 22:13:59 +0000
-Message-ID: <256092.c1747721351@nixpkgs.nixlore.dev>
-In-Reply-To: <256092@nixpkgs.nixlore.dev>
-References: <256092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] web-ext: build with NODE_ENV=production
+Date: Thu, 05 Oct 2023 23:05:10 +0000
+Message-ID: <256175.c1749773230@nixpkgs.nixlore.dev>
+In-Reply-To: <256175@nixpkgs.nixlore.dev>
+References: <256175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256092#issuecomment-1747721351
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256175#issuecomment-1749773230
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2719
+I wonder if we should instead be using `--omit=dev` on the `npmBuildHook` so that way the build script is always run with `NODE_ENV=production` implicitly? (edit: perhaps that's too unintuitive... maybe just doing `export NODE_ENV=production` explicitly at the end of the configure hook is as better idea)
