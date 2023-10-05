@@ -1,20 +1,36 @@
-From: "corps-fini" <corps-fini@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: zoom screen sharing on Gnome wayland
-Date: Thu, 05 Oct 2023 15:55:08 +0000
-Message-ID: <107233.c1749185727@nixpkgs.nixlore.dev>
+Date: Thu, 05 Oct 2023 19:10:01 +0000
+Message-ID: <107233.c1749493388@nixpkgs.nixlore.dev>
 In-Reply-To: <107233@nixpkgs.nixlore.dev>
 References: <107233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107233#issuecomment-1749185727
-X-GitHub-Login: corps-fini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107233#issuecomment-1749493388
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @godelized I believe you are starting zoom in X11 mode by unsetting `XDG_SESSION_TYPE=wayland`.
-> 
-> It will let you share X11 windows that are being handled by Xwayland but not native wayland ones.
+I couldn't get it to work under sway. There is a long delay and then it gives you a message about only supporting certain systems.
 
-You're most probably right. I think it was the only "fix" I found months ago on this repo issue board to be able to share windows.
-Did you test zoom under sway? Did you manage to share X11 windows **and** native ones? I didn't test again since I've set this configuration, I'll give it a try.
+I switched from pulse to pipewire in hopes that that might help, but it didn't.
+
+I did verify that it works under KDE running in wayland mode though. So at least it seems to be okay with NixOS.
+
+I am wondering if it has something to do with the fact that my user systemd seems to have the kde xdg portal service running and not the wlr roots one that is mentioned in this blog
+
+https://soyuka.me/make-screen-sharing-wayland-sway-work/
+
+```
+systemctl --user
+```
+```
+  ...
+  plasma-xdg-desktop-portal-kde.service
+  wireplumber.service
+  xdg-desktop-portal.service
+  xdg-document-portal.service
+  xdg-permission-store.service
+  ...
+```
