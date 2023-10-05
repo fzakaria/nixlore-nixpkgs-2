@@ -1,41 +1,36 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llhttp: 9.1.2 -> 9.1.3
-Date: Thu, 05 Oct 2023 07:52:20 +0000
-Message-ID: <259133.patch.fcda1b71b60a@nixpkgs.nixlore.dev>
-In-Reply-To: <259133@nixpkgs.nixlore.dev>
-References: <259133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.pprint: 20220103 -> 20230830
+Date: Thu, 05 Oct 2023 07:54:00 +0000
+Message-ID: <259124.c1748312684@nixpkgs.nixlore.dev>
+In-Reply-To: <259124@nixpkgs.nixlore.dev>
+References: <259124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259133/commits/fcda1b71b60ab0ecad6153a8cf46f9b2aad18b87
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259124#issuecomment-1748312684
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nodejs/llhttp/compare/release/v9.1.2...release/v9.1.3
+Result of `nixpkgs-review pr 259124` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/nodejs/llhttp/releases/tag/release/v9.1.3
----
- pkgs/development/libraries/llhttp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  18 packages built:
 
-diff --git a/pkgs/development/libraries/llhttp/default.nix b/pkgs/development/libraries/llhttp/default.nix
-index 39b1e0bf260e..fbf7198f1d55 100644
---- a/pkgs/development/libraries/llhttp/default.nix
-+++ b/pkgs/development/libraries/llhttp/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "llhttp";
--  version = "9.1.2";
-+  version = "9.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "nodejs";
-     repo = "llhttp";
-     rev = "release/v${finalAttrs.version}";
--    hash = "sha256-kW6u9ETZJcJBh150chfE3SEwFpT7evZ0cqz8caM7fbQ=";
-+    hash = "sha256-QacjukWkRCuQA4qzUq45521YOBLPuOSKNR1pVxgxe9o=";
-   };
- 
-   outputs = [ "out" "dev" ];
+- comby
+- dune-release
+- framac
+- fstar
+- gradescope-submit
+- jackline
+- libbap
+- ligo
+- liquidsoap
+- opam-publish
+- python310Packages.bap
+- python310Packages.bap.dist
+- python311Packages.bap
+- python311Packages.bap.dist
+- sail-riscv-rv32
+- sail-riscv-rv64
+- soupault
+- wayland-proxy-virtwl
