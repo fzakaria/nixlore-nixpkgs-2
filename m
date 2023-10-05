@@ -1,38 +1,19 @@
-From: "networkException" <git@nwex.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] chromedriver: 117.0.5938.92 -> 117.0.5938.149
-Date: Thu, 05 Oct 2023 11:43:00 +0000
-Message-ID: <259169.patch.c35db7c5d01e@nixpkgs.nixlore.dev>
-In-Reply-To: <259169@nixpkgs.nixlore.dev>
-References: <259169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnisharp-roslyn: 1.39.8 -> 1.39.10
+Date: Thu, 05 Oct 2023 11:44:31 +0000
+Message-ID: <259130.c1748721563@nixpkgs.nixlore.dev>
+In-Reply-To: <259130@nixpkgs.nixlore.dev>
+References: <259130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259169/commits/c35db7c5d01e02552d8efae20cfe364830dbe672
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259130#issuecomment-1748721563
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 259130` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 09a1395710a7..604b64548d64 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -27,11 +27,11 @@
-   };
-   stable = {
-     chromedriver = {
--      sha256_darwin = "138mw5p6r0n0531fs6322yxsjgj9hia5plw4mj0b3mclykzy5l37";
-+      sha256_darwin = "06yhmapflj5m40952zcrq97qlj3crbbffaspiz87w0syxnw9avq1";
-       sha256_darwin_aarch64 =
--        "1cym94av2gw2zwj3rdqbjcqkigpzf0zk2bam2hw9n2hiabb4rm0p";
--      sha256_linux = "1q1vyhmcx6b5criz5bn1c3x3z2dzqdgsmwcvlb0rzqlzpla9q26m";
--      version = "117.0.5938.92";
-+        "07dkpaqildzsrwbgjgxw5imbbz2pjvyq3n1wiw94lfjqbd9jrkbz";
-+      sha256_linux = "0lqng6g722apxa9k596f42f6bw323q4b29vrkcs1lh86skgikdgj";
-+      version = "117.0.5938.149";
-     };
-     deps = {
-       gn = {
+  1 package built:
+
+- omnisharp-roslyn
