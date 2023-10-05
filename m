@@ -1,15 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "Seldaek" <Seldaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] homepage-dashboard: 0.6.35 -> 0.7.0
-Date: Thu, 05 Oct 2023 08:05:11 +0000
-Message-ID: <258106.closed.1696493111@nixpkgs.nixlore.dev>
-In-Reply-To: <258106@nixpkgs.nixlore.dev>
-References: <258106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.composer: use `fetchgit`
+Date: Thu, 05 Oct 2023 08:19:34 +0000
+Message-ID: <258281.c1748353688@nixpkgs.nixlore.dev>
+In-Reply-To: <258281@nixpkgs.nixlore.dev>
+References: <258281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258106
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258281#issuecomment-1748353688
+X-GitHub-Login: Seldaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sure, I don't really mind either way
