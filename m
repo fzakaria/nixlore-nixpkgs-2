@@ -1,42 +1,25 @@
-From: "Sebastian Graf" <sebastian.graf@kit.edu>
+From: "FavoritoHJS" <FavoritoHJS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kak-lsp: 14.1.0 -> 14.2.0
-Date: Thu, 05 Oct 2023 15:14:04 +0000
-Message-ID: <259199.patch.fd3c39bf32dc@nixpkgs.nixlore.dev>
-In-Reply-To: <259199@nixpkgs.nixlore.dev>
-References: <259199@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_furnace_0.6pre18_=E2=86=92_0.6?=
+Date: Thu, 05 Oct 2023 15:18:06 +0000
+Message-ID: <259093.c1749116219@nixpkgs.nixlore.dev>
+In-Reply-To: <259093@nixpkgs.nixlore.dev>
+References: <259093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259199/commits/fd3c39bf32dc4fcd9c265950496276aedf20dfd4
-X-GitHub-Login: sgraf812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259093#issuecomment-1749116219
+X-GitHub-Login: FavoritoHJS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/kak-lsp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > what with repeated false bans, including _some of our members_, that are so strong they are more-or-less **removed from history**
+>
+> Sounds interesting, link?
 
-diff --git a/pkgs/tools/misc/kak-lsp/default.nix b/pkgs/tools/misc/kak-lsp/default.nix
-index 4b40b6131453..7ef363f75aa0 100644
---- a/pkgs/tools/misc/kak-lsp/default.nix
-+++ b/pkgs/tools/misc/kak-lsp/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "kak-lsp";
--  version = "14.1.0";
-+  version = "14.2.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-5eGp11qPLT1fen39bZmICReK2Ly8Kg9Y3g30ZV0gk04=";
-+    sha256 = "sha256-U4eqIzvYzUfwprVpPHV/OFPKiBXK4/5z2p8kknX2iME=";
-   };
- 
--  cargoSha256 = "sha256-+Sj+QSSXJAgGulMLRCWLgddVG8sIiHaB1xWPojVCgas=";
-+  cargoSha256 = "sha256-g63Kfi4xJZO/+fq6eK2iB1dUGoSGWIIRaJr8BWO/txM=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
- 
+@cafkafk iirc joepie91 got this sledgehammer treatment. Here's a link to someone else who got dragged through hell: https://nrk.neocities.org/articles/miserable-state-of-github-moderation
+
+<hr/>
+
+> [...] If upstream doesn't do the same year-long, feature-packed pre-release hell again then I'd be fine with backporting patch releases with fixes onto 23.11.
+
+@OPNA2608 don't worry, from what i hear 0.7 is going to be mostly minor patches and work for hardware export, so i doubt tildearrow will machine-gun prereleases for a while.
