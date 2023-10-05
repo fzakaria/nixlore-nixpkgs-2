@@ -1,22 +1,15 @@
-From: "f2k1de" <f2k1de@users.noreply.github.com>
+From: "prtzl" <prtzl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-5_0: 5.0.19 -> 5.0.21
-Date: Thu, 05 Oct 2023 18:56:27 +0000
-Message-ID: <259033.c1749472923@nixpkgs.nixlore.dev>
-In-Reply-To: <259033@nixpkgs.nixlore.dev>
-References: <259033@nixpkgs.nixlore.dev>
+Subject: Re: mkDerivation version from VERSION file appends a dash (-) to derivation path
+Date: Thu, 05 Oct 2023 18:57:19 +0000
+Message-ID: <258969.c1749474225@nixpkgs.nixlore.dev>
+In-Reply-To: <258969@nixpkgs.nixlore.dev>
+References: <258969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259033#issuecomment-1749472923
-X-GitHub-Login: f2k1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258969#issuecomment-1749474225
+X-GitHub-Login: prtzl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1 package built:
-mongodb-5_0
-
-Result of `nixpkgs-review pr 259033` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- mongodb-5_0
+Thanks for the info, looks like `lib.fileContents` is just the function I was looking for (interesting that the example matches as well). Therefore the `readFile` works as intended. I will be closing this issue.
