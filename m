@@ -1,24 +1,26 @@
-From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission: sent a warning and alias it to transmission_3
-Date: Thu, 05 Oct 2023 23:01:10 +0000
-Message-ID: <258058.c1749770046@nixpkgs.nixlore.dev>
-In-Reply-To: <258058@nixpkgs.nixlore.dev>
-References: <258058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildNpmPackage: support makeWrapperArgs
+Date: Thu, 05 Oct 2023 23:24:44 +0000
+Message-ID: <258384.rc1348098954@nixpkgs.nixlore.dev>
+In-Reply-To: <258384.patch.fc96f6d0fdac@nixpkgs.nixlore.dev>
+References: <258384@nixpkgs.nixlore.dev> <258384.patch.fc96f6d0fdac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258058#issuecomment-1749770046
-X-GitHub-Login: ThinkChaos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258384#discussion_r1348098954
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would personally lean more towards `warn` for backward-compatibility reasons, and since it's similar to the established patern for module options (for instance `mkRenamedOptionModule`).  
-That would also allow you to backport the change and reach people using stable.
+> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+> @@ -191,6 +193,8 @@ buildNpmPackage rec {
+>  }
+>  ```
+>  
+> +In the default `installPhase` set by `buildNpmPackage`, it uses `npm pack --json --dry-run` to decide what files to install in `$out/lib/node_modules/$name/`, where `$name` is the `name` string defined in the package's `package.json`. Additionally, the  `bin` and `man` keys in `${src}`'s `package.json`, are used to decide what binaries and manpages are supposed to be installed. If these are not defined, `npm pack` may miss some files, and no binaries will be produced.
 
-> I do not think many people running unstable read release notes
+```suggestion
+In the default `installPhase` set by `buildNpmPackage`, it uses `npm pack --json --dry-run` to decide what files to install in `$out/lib/node_modules/$name/`, where `$name` is the `name` string defined in the package's `package.json`. Additionally, the  `bin` and `man` keys in the source's `package.json` are used to decide what binaries and manpages are supposed to be installed. If these are not defined, `npm pack` may miss some files, and no binaries will be produced.
+```
 
-I think you're right, personally I've started diffing the next release notes md file when updating my flake, works great :)
-
-> I would not consider a mention in release notes to be a sufficient precaution for bumping the transmission attribute to a version that eats data.
-
-I agree, I meant just as a way to say "`_4` exists, use it if you want".
+Maybe don't use `${src}` since if `sourceRoot` or `npmRoot` are set, the actual `package.json` location may be different
