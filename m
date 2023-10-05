@@ -1,40 +1,79 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/22] python310Packages.screenlogicpy: 0.8.2 -> 0.9.1
-Date: Thu, 05 Oct 2023 00:20:36 +0000
-Message-ID: <259083.patch.e465a0933ab7@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/22] python310Packages.twitchapi: 3.11.0 -> 4.0.1
+Date: Thu, 05 Oct 2023 00:20:37 +0000
+Message-ID: <259083.patch.e891c2423fb7@nixpkgs.nixlore.dev>
 In-Reply-To: <259083@nixpkgs.nixlore.dev>
 References: <259083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259083/commits/e465a0933ab795d79960c16ee09f55981e14f00e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259083/commits/e891c2423fb7bb16f061331ec116b390ebeefc66
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/Teekeks/pyTwitchAPI/blob/v4.0.1/docs/changelog.rst
 ---
- pkgs/development/python-modules/screenlogicpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/twitchapi/default.nix      | 26 ++++++++++++-------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/screenlogicpy/default.nix b/pkgs/development/python-modules/screenlogicpy/default.nix
-index 7ed829df1679..fef2b05f9e8c 100644
---- a/pkgs/development/python-modules/screenlogicpy/default.nix
-+++ b/pkgs/development/python-modules/screenlogicpy/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/twitchapi/default.nix b/pkgs/development/python-modules/twitchapi/default.nix
+index 7df76ab5dfc9..f9db5fa4ecc8 100644
+--- a/pkgs/development/python-modules/twitchapi/default.nix
++++ b/pkgs/development/python-modules/twitchapi/default.nix
+@@ -1,7 +1,9 @@
+ { lib
+ , buildPythonPackage
+ , pythonOlder
+-, fetchPypi
++, fetchFromGitHub
++, setuptools
++, wheel
+ , aiohttp
+ , python-dateutil
+ , typing-extensions
+@@ -9,18 +11,24 @@
  
  buildPythonPackage rec {
-   pname = "screenlogicpy";
--  version = "0.8.2";
-+  version = "0.9.1";
-   format = "setuptools";
+   pname = "twitchapi";
+-  version = "3.11.0";
++  version = "4.0.1";
  
-   disabled = pythonOlder "3.6";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "dieselrabbit";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7w2cg+LfL3w2Xxf8s7lFxE/HkqZ6RBYp8LkZTOwgK+I=";
-+    hash = "sha256-bBdOaAr9VH7UeY/UdeKS9oOevJwW2HChJiTGCNbbikM=";
+   disabled = pythonOlder "3.7";
+ 
+-  format = "setuptools";
++  format = "pyproject";
+ 
+-  src = fetchPypi {
+-    pname = "twitchAPI";
+-    inherit version;
+-    hash = "sha256-TkQzF32nt89uBvC6aj/b5f2DQkOVDz7UyeUXRyVYumM=";
++  src = fetchFromGitHub {
++    owner = "Teekeks";
++    repo = "pyTwitchAPI";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-WrZb734K51NYqlcMCRr8HO8E7XByioltd4vanTN8HUg=";
    };
  
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ];
++
    propagatedBuildInputs = [
+     aiohttp
+     python-dateutil
+@@ -35,11 +43,11 @@ buildPythonPackage rec {
+     "twitchAPI.oauth"
+     "twitchAPI.pubsub"
+     "twitchAPI.twitch"
+-    "twitchAPI.types"
++    "twitchAPI.type"
+   ];
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/Teekeks/pyTwitchAPI/blob/v${version}/docs/changelog.rst";
++    changelog = "https://github.com/Teekeks/pyTwitchAPI/blob/${src.rev}/docs/changelog.rst";
+     description = "Python implementation of the Twitch Helix API, its Webhook, PubSub and EventSub";
+     homepage = "https://github.com/Teekeks/pyTwitchAPI";
+     license = licenses.mit;
