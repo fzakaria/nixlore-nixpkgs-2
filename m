@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backport release-23.05: helix: fix UB in diff gutter
-Date: Thu, 05 Oct 2023 01:50:12 +0000
-Message-ID: <249414.merged.1696470612@nixpkgs.nixlore.dev>
-In-Reply-To: <249414@nixpkgs.nixlore.dev>
-References: <249414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kikit and kicad package set
+Date: Thu, 05 Oct 2023 06:44:58 +0000
+Message-ID: <249464.r1658988253@nixpkgs.nixlore.dev>
+In-Reply-To: <249464@nixpkgs.nixlore.dev>
+References: <249464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249414
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249464#pullrequestreview-1658988253
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 1e9c7c0203be59651050ab20d624c578f0d3d3f7.
+Approved.
+
+I'm part of the mob that produced this PR.
+
+Reviewed-by: mightyiam <mightyiam@users.noreply.github.com>
