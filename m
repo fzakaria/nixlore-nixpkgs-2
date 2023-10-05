@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] symfony-cli: 5.5.9 -> 5.5.10
-Date: Thu, 05 Oct 2023 18:02:28 +0000
-Message-ID: <259230.patch.deeb07725fb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] ugrep: 4.1.0 -> 4.2.0
+Date: Thu, 05 Oct 2023 18:02:29 +0000
+Message-ID: <259230.patch.c42eb947e62c@nixpkgs.nixlore.dev>
 In-Reply-To: <259230@nixpkgs.nixlore.dev>
 References: <259230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/deeb07725fb8ecefdccc30c8cb66d5489a67e0e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259230/commits/c42eb947e62c96c8832c2ec37a4ce1fdf13e144d
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/symfony-cli/default.nix | 4 ++--
+ pkgs/tools/text/ugrep/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/symfony-cli/default.nix b/pkgs/development/tools/symfony-cli/default.nix
-index 2a1bbbeed512..d626027ee186 100644
---- a/pkgs/development/tools/symfony-cli/default.nix
-+++ b/pkgs/development/tools/symfony-cli/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/tools/text/ugrep/default.nix b/pkgs/tools/text/ugrep/default.nix
+index edfc8cce6d08..878f342101ca 100644
+--- a/pkgs/tools/text/ugrep/default.nix
++++ b/pkgs/tools/text/ugrep/default.nix
+@@ -12,13 +12,13 @@
  
- buildGoModule rec {
-   pname = "symfony-cli";
--  version = "5.5.9";
-+  version = "5.5.10";
-   vendorHash = "sha256-eeVi/O4p7bF4CPqJBCpLfx1Yc5vZZ3b8RV5ERcIL8H4=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ugrep";
+-  version = "4.1.0";
++  version = "4.2.0";
  
    src = fetchFromGitHub {
-     owner = "symfony-cli";
-     repo = "symfony-cli";
-     rev = "v${version}";
--    hash = "sha256-dQ7ImNSnWD2u9cY9VEBlum45YqlhHgczAkD70QJFr68=";
-+    hash = "sha256-n0R+J41lJYxswMnknYAAEKwwIqOremZF73cRBYfD3CE=";
+     owner = "Genivia";
+     repo = "ugrep";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-FZGZ60+SGCFOfdUOlUXMZee4Il0UmT8zRmsAVX6bGYY=";
++    hash = "sha256-wK952anodjsYvJQhM3V6SXZnt1+jbRTfgN+GfuuhPr8=";
    };
  
-   ldflags = [
+   buildInputs = [
