@@ -1,15 +1,19 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.{torch,torch-bin}: 2.0.1 -> 2.1.1
-Date: Thu, 05 Oct 2023 02:04:24 +0000
-Message-ID: <259068.c1747926997@nixpkgs.nixlore.dev>
-In-Reply-To: <259068@nixpkgs.nixlore.dev>
-References: <259068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytensor: fix src hash
+Date: Thu, 05 Oct 2023 02:06:34 +0000
+Message-ID: <259102.r1658772250@nixpkgs.nixlore.dev>
+In-Reply-To: <259102@nixpkgs.nixlore.dev>
+References: <259102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068#issuecomment-1747926997
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259102#pullrequestreview-1658772250
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for putting this together so quickly @GaetanLepage !
+Approved.
+
+This is the correct hash.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
