@@ -1,40 +1,30 @@
-From: "Arthur Gautier" <arthur.gautier@arista.com>
+From: "nifoc" <nifoc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dpdk: fixup shared compilation
-Date: Thu, 05 Oct 2023 19:44:47 +0000
-Message-ID: <259244.patch.78f8d9783f22@nixpkgs.nixlore.dev>
-In-Reply-To: <259244@nixpkgs.nixlore.dev>
-References: <259244@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_fedifetcher_5.0.1_=E2=86=92_7.0.0?=
+Date: Thu, 05 Oct 2023 19:54:26 +0000
+Message-ID: <259245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259244/commits/78f8d9783f22a9f4f52dc94f36e0271a0513c037
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259245
+X-GitHub-Login: nifoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dpdk build will default to static linking of its libraries if
-`default_library` option is not specified. When shared is expected, we
-should explicitely set the `default_library` option to `shared`.
+- Package name: `fedifetcher`
+- Latest released version: `7.0.0`
 
-This saves 586MB on the derivation output size:
-```
-95M	/nix/store/qydxxmcnh1w8yz58n36345kg3siimqip-dpdk-22.11.1
-681M	/nix/store/pxvc5r3jvba1i96cma36akr7cnvnac3w-dpdk-22.11.1
-```
+- Current version on the unstable channel: `5.0.1`
+- Current version on the stable/release channel: _none_
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@delroth
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
 ---
- pkgs/os-specific/linux/dpdk/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
-index 78acb45bb3c7..c3bd0c64a4ba 100644
---- a/pkgs/os-specific/linux/dpdk/default.nix
-+++ b/pkgs/os-specific/linux/dpdk/default.nix
-@@ -68,7 +68,7 @@ in stdenv.mkDerivation rec {
-   ]
-   # kni kernel driver is currently not compatble with 5.11
-   ++ lib.optional (mod && kernel.kernelOlder "5.11") "-Ddisable_drivers=kni"
--  ++ lib.optional (!shared) "-Ddefault_library=static"
-+  ++ [(if shared then "-Ddefault_library=shared" else "-Ddefault_library=static")]
-   ++ lib.optional (machine != null) "-Dmachine=${machine}"
-   ++ lib.optional mod "-Dkernel_dir=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-   ++ lib.optional (withExamples != []) "-Dexamples=${builtins.concatStringsSep "," withExamples}";
+GitHub: https://github.com/NixOS/nixpkgs/issues/259245
