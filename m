@@ -1,13 +1,13 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] transformers: 4.33.2 -> 4.34.0
-Date: Thu, 05 Oct 2023 22:46:37 +0000
-Message-ID: <259248.rc1348076793@nixpkgs.nixlore.dev>
+Date: Thu, 05 Oct 2023 22:52:58 +0000
+Message-ID: <259248.rc1348079932@nixpkgs.nixlore.dev>
 In-Reply-To: <259248.rc1348050991@nixpkgs.nixlore.dev>
 References: <259248@nixpkgs.nixlore.dev> <259248.rc1348050991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259248#discussion_r1348076793
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259248#discussion_r1348079932
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,5 @@ Content-Transfer-Encoding: 8bit
 > -  postPatch = ''
 > -    ln -s ${./Cargo.lock} Cargo.lock
 
-importCargoLock uses it:
-
-```
-  cargoDeps = rustPlatform.importCargoLock {
-    lockFile = ./Cargo.lock;
-  };
-```
+Missed this, thank you.
+If you can just change the commit descriptions then, we wait for ofborg confirmation and this should be good to go.
