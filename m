@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python311Packages.webrtc-noise-gain: 1.2.2 -> 1.2.3
-Date: Wed, 04 Oct 2023 23:54:38 +0000
-Message-ID: <258898.merged.1696463678@nixpkgs.nixlore.dev>
-In-Reply-To: <258898@nixpkgs.nixlore.dev>
-References: <258898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtthost: init at 0.20.0
+Date: Thu, 05 Oct 2023 00:07:26 +0000
+Message-ID: <259017.r1658671951@nixpkgs.nixlore.dev>
+In-Reply-To: <259017@nixpkgs.nixlore.dev>
+References: <259017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258898
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259017#pullrequestreview-1658671951
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as .
+Approved.
+
+Builds and runs on `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`.
+
+Reviewed-by: newAM <newAM@users.noreply.github.com>
