@@ -1,12 +1,12 @@
 From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/sway: add enableRealtime option
-Date: Thu, 05 Oct 2023 14:05:47 +0000
-Message-ID: <259066.rc1347481976@nixpkgs.nixlore.dev>
+Date: Thu, 05 Oct 2023 14:06:51 +0000
+Message-ID: <259066.rc1347483571@nixpkgs.nixlore.dev>
 In-Reply-To: <259066.rc1346669756@nixpkgs.nixlore.dev>
 References: <259066@nixpkgs.nixlore.dev> <259066.rc1346669756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259066#discussion_r1347481976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259066#discussion_r1347483571
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,8 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +      privileges. This may improve latency and reduce stuttering, specially in
 > +      high load scenarios'');
 
-> > I think it's still not a good idea to give SYS_CAP_NICE to every process spawned by sway
-> 
-> Isn't raising `rtprio` even worse then?
+> @Emantor considering that you are the author of the PR in Sway that adds the SCHED_RR, could you give a patch to make it drop the capabilities? I can add it to the Sway and test.
 
-Depends. raising rtprio to one only allows the lowest priority value for any process requesting real-time scheduling, while `CAP_SYS_NICE` allows any priority and scheduling class AFAICS.
+Sure: https://gist.github.com/Emantor/5af76992f4e66befa3401bf96cf7fe97
