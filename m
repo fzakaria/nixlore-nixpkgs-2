@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vimPlugins.wtf-nvim: init at 2023-09-07
-Date: Thu, 05 Oct 2023 13:27:36 +0000
-Message-ID: <258406.c1748899943@nixpkgs.nixlore.dev>
-In-Reply-To: <258406@nixpkgs.nixlore.dev>
-References: <258406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.1-18 -> 7.1.1-19
+Date: Thu, 05 Oct 2023 13:44:23 +0000
+Message-ID: <258532.merged.1696513463@nixpkgs.nixlore.dev>
+In-Reply-To: <258532@nixpkgs.nixlore.dev>
+References: <258532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258406#issuecomment-1748899943
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258532
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2723
+Merged into master as 8c72f651b51d761ad38d56fdac920946e46dffb9.
