@@ -1,27 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] transformers: 4.33.2 -> 4.34.0
-Date: Thu, 05 Oct 2023 22:16:16 +0000
-Message-ID: <259248.rc1348050991@nixpkgs.nixlore.dev>
-In-Reply-To: <259248.patch.fa806ed721ac@nixpkgs.nixlore.dev>
-References: <259248@nixpkgs.nixlore.dev> <259248.patch.fa806ed721ac@nixpkgs.nixlore.dev>
+Subject: Re: libredirect failing to build with clang 16
+Date: Thu, 05 Oct 2023 22:20:20 +0000
+Message-ID: <259156.c1749734978@nixpkgs.nixlore.dev>
+In-Reply-To: <259156@nixpkgs.nixlore.dev>
+References: <259156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259248#discussion_r1348050991
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259156#issuecomment-1749734978
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tokenizers/default.nix b/pkgs/development/python-modules/tokenizers/default.nix
-> @@ -60,21 +60,18 @@ let
-> [...]
-> -    rev = "python-v${version}";
-> -    hash = "sha256-QZG5jmr3vbyQs4mVBjwVDR31O66dUM+p39R0htJ1umk=";
-> +    rev = "v${version}";
-> +    hash = "sha256-zCpKNMzIdQ0lLWdn4cENtBEMTA7+fg+N6wQGvio9llE=";
->    };
->  
-> -  postPatch = ''
-> -    ln -s ${./Cargo.lock} Cargo.lock
-
-if we don't need then cargo.lock anymore, should we remove the file completely from the filesystem ?
+Dropping down to v13 makes the `libredirect` work again. (SIP still disabled) Tested with https://github.com/viraptor/nixpkgs/commit/cb6a824248a5357542c7f78c5bfcae938316cbd4
