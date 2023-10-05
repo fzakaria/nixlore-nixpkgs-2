@@ -1,47 +1,48 @@
-From: "haenoe" <haenoe@users.noreply.github.com>
+From: "HaeNoe" <programmierhaenoe@outlook.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/oci-containers: add labels option
-Date: Thu, 05 Oct 2023 18:47:46 +0000
-Message-ID: <259240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/oci-containers: add labels option
+Date: Thu, 05 Oct 2023 18:47:47 +0000
+Message-ID: <259240.patch.2f021def6e0a@nixpkgs.nixlore.dev>
+In-Reply-To: <259240@nixpkgs.nixlore.dev>
+References: <259240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259240/commits/2f021def6e0a58e159e34b27b7796b2b5d0d0560
 X-GitHub-Login: haenoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disclaimer: This is my first contribution to anything open-source related! I love using Nix and NixOS - It's an amazing project, thank you to everyone investing their time!
-I'm open and very grateful for any advice, criticism or general concern!
-
-## Description of changes
-
-Some container images (especially [traefik](https://traefik.io)) use container labels for dynamic configuration. This addition is a quality-of-life improvement allowing users to specify these labels directly. Right now you have to use the `extraOptions` option (as seen in [this test](https://github.com/NixOS/nixpkgs/blob/7fdd1421774a52277fb56d64b26aaf7765e1b3fa/nixos/tests/traefik.nix#L17C1-L24C13)).
-
-Fixes #175132
-
-Should there be the need to add new tests for this behavior I'm 100% open to do that. Just let me know!
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259240
-base-commit: 4f69c3fe2c1aa9432ab8df1518024ddf963dc02f
+ nixos/modules/virtualisation/oci-containers.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
+index a9f4ab77f866..71f5d7a752c8 100644
+--- a/nixos/modules/virtualisation/oci-containers.nix
++++ b/nixos/modules/virtualisation/oci-containers.nix
+@@ -66,6 +66,17 @@ let
+           '';
+         };
+ 
++        labels = mkOption {
++          type = with types; attrsOf str;
++          default = {};
++          description = lib.mdDoc "Labels to attach to the container at runtime.";
++          example = literalExpression ''
++            {
++              "traefik.https.routers.example.rule" = "Host(`example.container`)";
++            }
++          '';
++        };
++
+         entrypoint = mkOption {
+           type = with types; nullOr str;
+           description = lib.mdDoc "Override the default entrypoint of the image.";
+@@ -277,6 +288,7 @@ let
+       ++ map (p: "-p ${escapeShellArg p}") container.ports
+       ++ optional (container.user != null) "-u ${escapeShellArg container.user}"
+       ++ map (v: "-v ${escapeShellArg v}") container.volumes
++      ++ (mapAttrsToList (k: v: "-l ${escapeShellArg k}=${escapeShellArg v}") container.labels)
+       ++ optional (container.workdir != null) "-w ${escapeShellArg container.workdir}"
+       ++ map escapeShellArg container.extraOptions
+       ++ [container.image]
