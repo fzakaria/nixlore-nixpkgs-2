@@ -1,19 +1,15 @@
-From: "matusf" <matusf@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kikit and kicad package set
-Date: Wed, 04 Oct 2023 07:22:54 +0000
-Message-ID: <249464.rc1345316210@nixpkgs.nixlore.dev>
-In-Reply-To: <249464.rc1332985747@nixpkgs.nixlore.dev>
-References: <249464@nixpkgs.nixlore.dev> <249464.rc1332985747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backport release-23.05: helix: fix UB in diff gutter
+Date: Thu, 05 Oct 2023 01:50:12 +0000
+Message-ID: <249414.merged.1696470612@nixpkgs.nixlore.dev>
+In-Reply-To: <249414@nixpkgs.nixlore.dev>
+References: <249414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249464#discussion_r1345316210
-X-GitHub-Login: matusf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249414
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
-> @@ -1,4 +1,6 @@
->  { lib, stdenv
-
-Marking this as resolved. We have not touched this part of code, so we think it should not be part of this PR. We are happy to resolve it in a following PR.
+Merged into release-23.05 as 1e9c7c0203be59651050ab20d624c578f0d3d3f7.
