@@ -1,107 +1,42 @@
-From: "Tobias Stenzel" <ts@flyingcircus.io>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] matomo-beta: 4.14.3-b6 -> 5.0.0-rc3
-Date: Thu, 05 Oct 2023 08:14:44 +0000
-Message-ID: <259143.patch.d5fc54291fd5@nixpkgs.nixlore.dev>
-In-Reply-To: <259143@nixpkgs.nixlore.dev>
-References: <259143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] homepage-dashboard: 0.6.35 -> 0.7.2
+Date: Thu, 05 Oct 2023 08:15:18 +0000
+Message-ID: <259144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259143/commits/d5fc54291fd5040e567c251f8e11ebecebc15be0
-X-GitHub-Login: dpausp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259144
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://matomo.org/changelog/matomo-5-0-0-rc/
----
- .../web-apps/matomo/change-path-geoip2-4.x.patch      | 10 ++++++++++
- .../web-apps/matomo/change-path-geoip2-5.x.patch      | 10 ++++++++++
- pkgs/servers/web-apps/matomo/change-path-geoip2.patch | 11 -----------
- pkgs/servers/web-apps/matomo/default.nix              | 11 ++++++-----
- 4 files changed, 26 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/servers/web-apps/matomo/change-path-geoip2-4.x.patch
- create mode 100644 pkgs/servers/web-apps/matomo/change-path-geoip2-5.x.patch
- delete mode 100644 pkgs/servers/web-apps/matomo/change-path-geoip2.patch
+## Description of changes
 
-diff --git a/pkgs/servers/web-apps/matomo/change-path-geoip2-4.x.patch b/pkgs/servers/web-apps/matomo/change-path-geoip2-4.x.patch
-new file mode 100644
-index 000000000000..5e3b32f2ef8c
---- /dev/null
-+++ b/pkgs/servers/web-apps/matomo/change-path-geoip2-4.x.patch
-@@ -0,0 +1,10 @@
-+--- a/plugins/GeoIp2/config/config.php
-++++ b/plugins/GeoIp2/config/config.php
-+@@ -1,6 +1,6 @@
-+ <?php
-+ 
-+ return [
-+-    'path.geoip2' => DI\string('{path.root}/misc/'),
-++    'path.geoip2' => PIWIK_USER_PATH . '/misc/',
-+     'geopip2.ispEnabled' => true
-+ ];
-diff --git a/pkgs/servers/web-apps/matomo/change-path-geoip2-5.x.patch b/pkgs/servers/web-apps/matomo/change-path-geoip2-5.x.patch
-new file mode 100644
-index 000000000000..601e0815cb6e
---- /dev/null
-+++ b/pkgs/servers/web-apps/matomo/change-path-geoip2-5.x.patch
-@@ -0,0 +1,10 @@
-+--- a/plugins/GeoIp2/config/config.php
-++++ b/plugins/GeoIp2/config/config.php
-+@@ -1,6 +1,6 @@
-+ <?php
-+ 
-+ return [
-+-    'path.geoip2' => Piwik\DI::string('{path.root}/misc/'),
-++    'path.geoip2' => PIWIK_USER_PATH . '/misc/',
-+     'geopip2.ispEnabled' => true
-+ ];
-diff --git a/pkgs/servers/web-apps/matomo/change-path-geoip2.patch b/pkgs/servers/web-apps/matomo/change-path-geoip2.patch
-deleted file mode 100644
-index 0731e64fefd0..000000000000
---- a/pkgs/servers/web-apps/matomo/change-path-geoip2.patch
-+++ /dev/null
-@@ -1,11 +0,0 @@
----- a/plugins/GeoIp2/config/config.php
--+++ b/plugins/GeoIp2/config/config.php
--@@ -1,6 +1,6 @@
-- <?php
-- 
-- return [
---    'path.geoip2' => DI\string('{path.root}/misc/'),
--+    'path.geoip2' => PIWIK_USER_PATH . '/misc/',
--     'geopip2.ispEnabled' => true
-- ];
--\ Pas de fin de ligne à la fin du fichier
-diff --git a/pkgs/servers/web-apps/matomo/default.nix b/pkgs/servers/web-apps/matomo/default.nix
-index 43ba042eb37a..4f0d02b67005 100644
---- a/pkgs/servers/web-apps/matomo/default.nix
-+++ b/pkgs/servers/web-apps/matomo/default.nix
-@@ -7,11 +7,11 @@ let
-       hash = "sha256-XnfiprGLqFQqPk30gcAVLdBZ3pYMSdBPfnicm7V1PSc=";
-     };
-     matomo-beta = {
--      version = "4.14.3";
-+      version = "5.0.0";
-       # `beta` examples: "b1", "rc1", null
-       # when updating: use null if stable version is >= latest beta or release candidate
--      beta = "b6";
--      hash = "sha256-WGyGoTugxHgB2by1F57PQhyqQRjoKBCvwFBZvpsHwZg=";
-+      beta = "rc3";
-+      hash = "sha256-Q5GB4i0ew6+tr8Bsm9PYkzJ8U6DmVPwG2QCi8CTge5E=";
-     };
-   };
-   common = pname: { version, hash, beta ? null }:
-@@ -39,10 +39,11 @@ let
-           # TODO: is upstream interested in this?
-           # -> discussion at https://github.com/matomo-org/matomo/issues/12646
-           ./make-localhost-default-database-host.patch
--
-           # This changes the default config for path.geoip2 so that it doesn't point
-           # to the nix store.
--          ./change-path-geoip2.patch
-+          (if lib.versionOlder version "5.0"
-+           then ./change-path-geoip2-4.x.patch
-+           else ./change-path-geoip2-5.x.patch)
-         ];
- 
-         # this bootstrap.php adds support for getting PIWIK_USER_PATH
+Version update, and the project has moved to a Github org named  `gethomepage`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@drupol @RaitoBezarius
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259144
+base-commit: 025a028c471a1c2ae88bd846bdf25f74b9c29529
