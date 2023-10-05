@@ -1,57 +1,40 @@
-From: "Tom Hubrecht" <tom@hubrecht.ovh>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] outline: 0.71.0 -> 0.72.0
-Date: Thu, 05 Oct 2023 20:26:43 +0000
-Message-ID: <259252.patch.91f7a2efa7fe@nixpkgs.nixlore.dev>
-In-Reply-To: <259252@nixpkgs.nixlore.dev>
-References: <259252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] staging-next fixes
+Date: Thu, 05 Oct 2023 20:29:10 +0000
+Message-ID: <259253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259252/commits/91f7a2efa7fec34900701e7fad4e49a1a9f3f180
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259253
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/outline/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+https://hydra.nixos.org/eval/1800057?filter=x86_64-linux&compare=1800043&full=#tabs-now-fail
 
-diff --git a/pkgs/servers/web-apps/outline/default.nix b/pkgs/servers/web-apps/outline/default.nix
-index d879bc589c3a..36dc670a1fcf 100644
---- a/pkgs/servers/web-apps/outline/default.nix
-+++ b/pkgs/servers/web-apps/outline/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "outline";
--  version = "0.71.0";
-+  version = "0.72.0";
- 
-   src = fetchFromGitHub {
-     owner = "outline";
-     repo = "outline";
-     rev = "v${version}";
--    hash = "sha256-vwYq5b+cMYf/gnpCwLEpErYKqYw/RwcvyBjhp+5+bTY=";
-+    hash = "sha256-Hcc/1+whRTl5ity4FgyDhNKhHED7EUU5jHUrFlmqC/k=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper yarn2nix-moretea.fixup_yarn_lock ];
-@@ -25,11 +25,17 @@ stdenv.mkDerivation rec {
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${src}/yarn.lock";
--    hash = "sha256-j9iaxXfMlG9dT6fvYgPQg6Y0QvCRiBU1peO0YgsGHOY=";
-+    hash = "sha256-UBP7IwBpmrzmiGCmS3TFuhou6RzbBTYlPIfHY4D5cb8=";
-   };
- 
-   configurePhase = ''
-     export HOME=$(mktemp -d)/yarn_home
-+
-+    substituteInPlace server/migrations/20230815063834-migrate-emoji-in-document-title.js \
-+      --replace "node " "${nodejs}/bin/node "
-+
-+    substituteInPlace server/migrations/20230827234031-migrate-emoji-in-revision-title.js \
-+      --replace "node " "${nodejs}/bin/node "
-   '';
- 
-   buildPhase = ''
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259253
+base-commit: 5f7be31bec1648818b98a23c66e96263350ec005
