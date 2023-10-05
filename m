@@ -1,40 +1,47 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.ujson: 5.7.0 -> 5.8.0
-Date: Thu, 05 Oct 2023 16:21:58 +0000
-Message-ID: <259214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ujson: 5.7.0 -> 5.8.0
+Date: Thu, 05 Oct 2023 16:21:59 +0000
+Message-ID: <259214.patch.98871c69357c@nixpkgs.nixlore.dev>
+In-Reply-To: <259214@nixpkgs.nixlore.dev>
+References: <259214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259214/commits/98871c69357c92bbec8062fd0c4ee6c2df34e95e
 X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Changelog: https://github.com/ultrajson/ultrajson/releases/tag/5.8.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259214
-base-commit: bb5e76b6d493337c80c6cd11db714fa6689573fe
+ pkgs/development/python-modules/ujson/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ujson/default.nix b/pkgs/development/python-modules/ujson/default.nix
+index 02376023260d..a1f097951c24 100644
+--- a/pkgs/development/python-modules/ujson/default.nix
++++ b/pkgs/development/python-modules/ujson/default.nix
+@@ -8,12 +8,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "ujson";
+-  version = "5.7.0";
+-  disabled = pythonOlder "3.7";
++  version = "5.8.0";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-54jl1dyuj2EYrJtF0LiRoNVfesSA7dy38HJj8rzzeyM=";
++    hash = "sha256-eOMY3vSt6JikYbPZKnn5RB5+Dk0q1UGavtQzbXAsdCU=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -29,6 +29,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Ultra fast JSON encoder and decoder";
+     homepage = "https://github.com/ultrajson/ultrajson";
++    changelog = "https://github.com/ultrajson/ultrajson/releases/tag/${version}";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ ];
+   };
