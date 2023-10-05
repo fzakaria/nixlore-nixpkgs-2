@@ -1,23 +1,19 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/no-x-libs: fix build packages
-Date: Thu, 05 Oct 2023 07:44:43 +0000
-Message-ID: <258812.rc1346951321@nixpkgs.nixlore.dev>
-In-Reply-To: <258812.rc1346588295@nixpkgs.nixlore.dev>
-References: <258812@nixpkgs.nixlore.dev> <258812.rc1346588295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pygithub: 1.59.1 -> 2.1.1
+Date: Thu, 05 Oct 2023 07:45:17 +0000
+Message-ID: <258791.r1659111947@nixpkgs.nixlore.dev>
+In-Reply-To: <258791@nixpkgs.nixlore.dev>
+References: <258791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258812#discussion_r1346951321
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258791#pullrequestreview-1659111947
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
-> @@ -71,7 +72,7 @@ with lib;
->        qemu = super.qemu.override { gtkSupport = false; spiceSupport = false; sdlSupport = false; };
->        qrencode = super.qrencode.overrideAttrs (_: { doCheck = false; });
->        qt5 = super.qt5.overrideScope (const (super': {
-> -        qtbase = super'.qtbase.override { withGtk3 = false; };
-> +        qtbase = super'.qtbase.override { withGtk3 = false; withQttranslation = false; };
+Approved.
 
-At least with these changes my system updated normally.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
