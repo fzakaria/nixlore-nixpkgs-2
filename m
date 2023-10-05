@@ -1,43 +1,17 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] passky-desktop: 7.1.0 -> 8.1.1
-Date: Thu, 05 Oct 2023 22:13:38 +0000
-Message-ID: <207730.c1749726992@nixpkgs.nixlore.dev>
+Date: Thu, 05 Oct 2023 22:13:41 +0000
+Message-ID: <207730.r1660833628@nixpkgs.nixlore.dev>
 In-Reply-To: <207730@nixpkgs.nixlore.dev>
 References: <207730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207730#issuecomment-1749726992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207730#pullrequestreview-1660833628
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Approved.
 
-@ofborg build passky-desktop
-
----
-
-Result of `nixpkgs-review pr 207730` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- passky-desktop
-
----
-
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_64-linux
-- [x] executables tested on x86_64-linux
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.platforms` is set
-- [x] `meta.maintainers` is set
-- [x] build time only dependencies are declared in `nativeBuildInputs`
-- [x] source is fetched using the appropriate function
-- [x] the list of `phases` is not overridden
-- [x] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
-- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
-- [x] patches that are remotely available are fetched rather than vendored
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>
