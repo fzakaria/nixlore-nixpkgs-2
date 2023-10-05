@@ -1,31 +1,27 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsmi: fix missing declaration for new clang
-Date: Thu, 05 Oct 2023 23:13:34 +0000
-Message-ID: <259274.patch.55384de7da9c@nixpkgs.nixlore.dev>
-In-Reply-To: <259274@nixpkgs.nixlore.dev>
-References: <259274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] staging-next fixes
+Date: Thu, 05 Oct 2023 23:32:41 +0000
+Message-ID: <259253.rc1348102889@nixpkgs.nixlore.dev>
+In-Reply-To: <259253.patch.6f54a1fd5cac@nixpkgs.nixlore.dev>
+References: <259253@nixpkgs.nixlore.dev> <259253.patch.6f54a1fd5cac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259274/commits/55384de7da9c3840fa9c2bc2bc8e61034777d02b
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259253#discussion_r1348102889
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libsmi/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/libraries/aubio/default.nix b/pkgs/development/libraries/aubio/default.nix
+> @@ -18,6 +18,13 @@ stdenv.mkDerivation rec {
+> [...]
+>    wafFlags = lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) "--disable-tests";
+>  
+> +  postPatch = ''
+> +    # U was removed in python 3.11 because it had no effect
+> +    substituteInPlace waflib/*.py \
+> +      --replace "m='rU" "m='r" \
+> +      --replace "'rU'" "'r'"
+> +  '';
 
-diff --git a/pkgs/development/libraries/libsmi/default.nix b/pkgs/development/libraries/libsmi/default.nix
-index 9b71a91efed2..14139d849dc7 100644
---- a/pkgs/development/libraries/libsmi/default.nix
-+++ b/pkgs/development/libraries/libsmi/default.nix
-@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
-     sha256 = "1lslaxr2qcj6hf4naq5n5mparfhmswsgq4wa7zm2icqvvgdcq6pj";
-   };
- 
-+  env.NIX_CFLAGS_COMPILE = "-std=gnu90";
-+
-   meta = with lib; {
-     description = "A Library to Access SMI MIB Information";
-     homepage = "https://www.ibr.cs.tu-bs.de/projects/libsmi/index.html";
+@AndersonTorres @vrthra There's failures related to this in many waf packages because they vendor waflib
