@@ -1,35 +1,40 @@
-From: "nixdrin" <146267602+nixdrin@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gtimelog: install desktop entry
-Date: Fri, 06 Oct 2023 15:05:54 +0000
-Message-ID: <259395.patch.2157862aeab7@nixpkgs.nixlore.dev>
-In-Reply-To: <259395@nixpkgs.nixlore.dev>
-References: <259395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rtthost: 0.20.0 -> 0.21.0
+Date: Fri, 06 Oct 2023 15:10:11 +0000
+Message-ID: <259396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259395/commits/2157862aeab7d904d4f303669694a14857c1a510
-X-GitHub-Login: nixdrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259396
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gt/gtimelog/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/by-name/gt/gtimelog/package.nix b/pkgs/by-name/gt/gtimelog/package.nix
-index ddcdff2e08a2..05a0c7e3dd99 100644
---- a/pkgs/by-name/gt/gtimelog/package.nix
-+++ b/pkgs/by-name/gt/gtimelog/package.nix
-@@ -37,6 +37,12 @@ python3Packages.buildPythonApplication rec {
-     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-   '';
- 
-+  postInstall = ''
-+    install -Dm644 gtimelog.desktop $out/share/applications/gtimelog.desktop
-+    install -Dm644 src/gtimelog/gtimelog.png $out/share/icons/hicolor/48x48/apps/gtimelog.png
-+    install -Dm644 src/gtimelog/gtimelog-large.png $out/share/icons/hicolor/256x256/apps/gtimelog.png
-+  '';
-+
-   meta = with lib; {
-     description = "A time tracking app";
-     longDescription = ''
+[Release notes](https://github.com/probe-rs/probe-rs/releases/tag/v0.21.0)
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259396
+base-commit: 944e26dc6098cfbdbbc86af7cef4bd66b1786c73
