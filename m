@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-eval-jobs: propagate nix in passthru
-Date: Fri, 06 Oct 2023 17:37:13 +0000
-Message-ID: <259411.merged.1696613833@nixpkgs.nixlore.dev>
-In-Reply-To: <259411@nixpkgs.nixlore.dev>
-References: <259411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] candy-icons: init at unstable-2023-12-31
+Date: Fri, 06 Oct 2023 17:38:54 +0000
+Message-ID: <259294.r1662400266@nixpkgs.nixlore.dev>
+In-Reply-To: <259294@nixpkgs.nixlore.dev>
+References: <259294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259411
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259294#pullrequestreview-1662400266
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e276d0c597fab7da3f60592e779f47bd5f232aab.
+Thanks for contributing to nixpkgs!
