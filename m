@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Craftzman7" <Craftzman7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2023-09-25 -> 2023-10-02
-Date: Fri, 06 Oct 2023 14:38:47 +0000
-Message-ID: <259370.merged.1696603127@nixpkgs.nixlore.dev>
-In-Reply-To: <259370@nixpkgs.nixlore.dev>
-References: <259370@nixpkgs.nixlore.dev>
+Subject: Re: Postman cannot be downloaded from nixpkgs.
+Date: Fri, 06 Oct 2023 14:39:07 +0000
+Message-ID: <259147.c1750794082@nixpkgs.nixlore.dev>
+In-Reply-To: <259147@nixpkgs.nixlore.dev>
+References: <259147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259370
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259147#issuecomment-1750794082
+X-GitHub-Login: Craftzman7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fe2d5f8fc0505d3e3c34abdb2cbb8dcb67a17d5.
+Not sure we have to remove it. If there's a rule saying we have to then cite it. (I couldn't find one)
