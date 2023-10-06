@@ -1,25 +1,19 @@
-From: "JonBoyleCoding" <JonBoyleCoding@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: kenku-fm
-Date: Fri, 06 Oct 2023 22:39:29 +0000
-Message-ID: <259472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calamares-nixos-extensions: Revert LUKS exposure fix; upgrade to improved fix
+Date: Fri, 06 Oct 2023 22:41:21 +0000
+Message-ID: <259470.r1662882323@nixpkgs.nixlore.dev>
+In-Reply-To: <259470@nixpkgs.nixlore.dev>
+References: <259470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259472
-X-GitHub-Login: JonBoyleCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259470#pullrequestreview-1662882323
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Kenku FM is a desktop application designed to be the easiest way to share music in a Discord voice call.
+LGTM, we discussed this, and it makes sense that GRUB Cryptodisk is actually securing the BIOS users, but not the UEFI users.
 
-**Metadata**
-
-* homepage URL: https://www.kenku.fm/
-* source URL: https://github.com/owlbear-rodeo/kenku-fm/
-* license: gpl3
-* platforms: linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/259472
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
