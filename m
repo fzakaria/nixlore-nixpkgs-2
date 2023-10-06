@@ -1,26 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.camel-converter: 3.0.2 -> 3.0.3
-Date: Fri, 06 Oct 2023 07:47:18 +0000
-Message-ID: <259331.c1750137207@nixpkgs.nixlore.dev>
-In-Reply-To: <259331@nixpkgs.nixlore.dev>
-References: <259331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dnsmasq: enable nftset support
+Date: Fri, 06 Oct 2023 07:55:07 +0000
+Message-ID: <259344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259331#issuecomment-1750137207
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259344
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 259331` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  8 packages built:
+Enable nftset feature of dnsmasq. dnsmasq supports adding to nftsets in addition to ipsets since 2.87.
 
-- python310Packages.camel-converter
-- python310Packages.camel-converter.dist
-- python310Packages.meilisearch
-- python310Packages.meilisearch.dist
-- python311Packages.camel-converter
-- python311Packages.camel-converter.dist
-- python311Packages.meilisearch
-- python311Packages.meilisearch.dist
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+I didn't do test compilations on all dependent packages because there're 700+ of them, but I use nixpkgs with this PR for my own system and it all builds fine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259344
+base-commit: d79729746c41692fbfa737d3030c9bda80b6e8c6
