@@ -1,30 +1,20 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.wf-nvim: init at 2023-09-07
-Date: Fri, 06 Oct 2023 13:17:02 +0000
-Message-ID: <259378.patch.8d422b9335c8@nixpkgs.nixlore.dev>
-In-Reply-To: <259378@nixpkgs.nixlore.dev>
-References: <259378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud27: 27.1.1 -> 27.1.2
+Date: Fri, 06 Oct 2023 13:17:07 +0000
+Message-ID: <259348.c1750667696@nixpkgs.nixlore.dev>
+In-Reply-To: <259348@nixpkgs.nixlore.dev>
+References: <259348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259378/commits/8d422b9335c888fefb9672cd17385d6bf3e86f6b
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259348#issuecomment-1750667696
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/vim-plugin-names | 1 +
- 1 file changed, 1 insertion(+)
+Sucessfully deployed and it's working. But I get the following warning in the admin overview page:
 
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 0a92f46e741b..5357ce2e42b9 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -1315,6 +1315,7 @@ https://github.com/navicore/vissort.vim/,,
- https://github.com/liuchengxu/vista.vim/,,
- https://github.com/dylanaraps/wal.vim/,,
- https://github.com/mattn/webapi-vim/,,
-+https://github.com/Cassin01/wf.nvim/,HEAD,
- https://github.com/DingDean/wgsl.vim/,HEAD,
- https://github.com/folke/which-key.nvim/,,
- https://github.com/johnfrankmorgan/whitespace.nvim/,HEAD,
+
+> Your web server is not properly set up to resolve "/ocm-provider/". This is most likely related to a web server configuration that was not updated to deliver this folder directly. Please compare your configuration against the shipped rewrite rules in ".htaccess" for Apache or the provided one in the documentation for Nginx at it's [documentation page ↗](https://docs.nextcloud.com/server/27/go.php?to=admin-nginx). On Nginx those are typically the lines starting with "location ~" that need an update.
+
+Maybe a change to the nginx config is necessary in the module
