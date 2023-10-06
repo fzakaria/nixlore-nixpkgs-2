@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord-vencord: override electron to use electron_24
-Date: Fri, 06 Oct 2023 14:56:27 +0000
-Message-ID: <255802.c1750826122@nixpkgs.nixlore.dev>
-In-Reply-To: <255802@nixpkgs.nixlore.dev>
-References: <255802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yunfaavatar: init at 0.2.0
+Date: Fri, 06 Oct 2023 15:22:00 +0000
+Message-ID: <255688.rc1348868654@nixpkgs.nixlore.dev>
+In-Reply-To: <255688.patch.70f36277f975@nixpkgs.nixlore.dev>
+References: <255688@nixpkgs.nixlore.dev> <255688.patch.70f36277f975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255802#issuecomment-1750826122
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/255688#discussion_r1348868654
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/yu/yunfaavatar/package.nix b/pkgs/by-name/yu/yunfaavatar/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    owner = "yunfachi";
+> +    repo = "yunfaAvatar";
+> +    rev = version;
+> +    hash = "sha256-s381fD+Zr4CdeHCz8glvC+0wnDiFzn32/iFSrc5p05U=";
+> +  };
+> +
+> +  strictDeps = true;
+> +  buildInputs = [bash imagemagick];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2725
+These still aren't necessary, bash is part of stdenv, and you're referring to imagemagick in your `postInstall` directly.
