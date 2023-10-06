@@ -1,24 +1,22 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] imhex: 1.30.1 -> unstable-2023-10-01
-Date: Fri, 06 Oct 2023 17:21:37 +0000
-Message-ID: <258964.rc1349077874@nixpkgs.nixlore.dev>
-In-Reply-To: <258964.rc1347710028@nixpkgs.nixlore.dev>
-References: <258964@nixpkgs.nixlore.dev> <258964.rc1347710028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imgtool: init at 1.10.0
+Date: Fri, 06 Oct 2023 17:38:08 +0000
+Message-ID: <258858.c1751172325@nixpkgs.nixlore.dev>
+In-Reply-To: <258858@nixpkgs.nixlore.dev>
+References: <258858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258964#discussion_r1349077874
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258858#issuecomment-1751172325
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/imhex/default.nix b/pkgs/applications/editors/imhex/default.nix
-> @@ -22,12 +22,15 @@
->  }:
->  
->  let
-> -  version = "1.30.1";
-> +  # FIXME: https://github.com/NixOS/nixpkgs/pull/258964
-> +  # Currently unstable, because
+Result of `nixpkgs-review pr 258858` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Looks much better 😀
+  4 packages built:
+
+- python310Packages.imgtool
+- python310Packages.imgtool.dist
+- python311Packages.imgtool
+- python311Packages.imgtool.dist
