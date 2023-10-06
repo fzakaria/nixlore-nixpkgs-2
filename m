@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilt: 0.33.5 -> 0.33.6
-Date: Fri, 06 Oct 2023 23:29:33 +0000
-Message-ID: <258621.r1662906057@nixpkgs.nixlore.dev>
-In-Reply-To: <258621@nixpkgs.nixlore.dev>
-References: <258621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.82.2 -> 1.82.3
+Date: Fri, 06 Oct 2023 23:34:40 +0000
+Message-ID: <258693.c1751501145@nixpkgs.nixlore.dev>
+In-Reply-To: <258693@nixpkgs.nixlore.dev>
+References: <258693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258621#pullrequestreview-1662906057
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258693#issuecomment-1751501145
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 258621 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- tilt
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Closing as superseded by 1.83 bump.
