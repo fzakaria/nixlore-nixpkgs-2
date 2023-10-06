@@ -1,17 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "sreichel" <sreichel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [NVIDIA] Missing hardware acceleration libraries (Wayland)?
-Date: Sun, 01 Oct 2023 15:32:48 +0000
-Message-ID: <224332.c1742116614@nixpkgs.nixlore.dev>
-In-Reply-To: <224332@nixpkgs.nixlore.dev>
-References: <224332@nixpkgs.nixlore.dev>
+Subject: Re: PHP 8.0 removal
+Date: Fri, 06 Oct 2023 10:46:29 +0000
+Message-ID: <224505.c1750395818@nixpkgs.nixlore.dev>
+In-Reply-To: <224505@nixpkgs.nixlore.dev>
+References: <224505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224332#issuecomment-1742116614
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224505#issuecomment-1750395818
+X-GitHub-Login: sreichel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> MESA-LOADER: failed to retrieve device information
-
-Pretty sure this happens while loading the NVIDIA GBM backend, but I wouldn't be able to say what the specific error is.
+@LeSuisse  magerun is nearly ready. There is a v3 dev-release for php81, that just need some improvments.
