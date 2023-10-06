@@ -1,21 +1,19 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syncthing fails to delete old folders
-Date: Fri, 06 Oct 2023 09:34:13 +0000
-Message-ID: <259256.c1750286031@nixpkgs.nixlore.dev>
-In-Reply-To: <259256@nixpkgs.nixlore.dev>
-References: <259256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.esig: init at 0.9.8.3, python3Packages.iisignature: init at 0.24
+Date: Fri, 06 Oct 2023 09:46:27 +0000
+Message-ID: <259132.r1661500731@nixpkgs.nixlore.dev>
+In-Reply-To: <259132@nixpkgs.nixlore.dev>
+References: <259132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259256#issuecomment-1750286031
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259132#pullrequestreview-1661500731
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-well it works in the webinterface. so it seems supported? also the default value for the id in our nixos module is the key, which also is the path. I usually do something like
+Approved.
 
-```
-settings.folders."/home/lass/sync".devices = [ "laptop" "desktop" ];
-```
+LGTM
 
-so all those ids are broken. as a workaround we could replace all / in the id, but that would break interaction with non nixos setups. PUTing the config seems to not have that issue. Were there any problems with PUTing the config if we want to override folders and devices anyway?
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
