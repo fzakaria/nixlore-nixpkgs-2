@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spectrwm: SPECTRWM_3_4_1 -> 06e3733
-Date: Wed, 04 Oct 2023 18:50:25 +0000
-Message-ID: <222433.merged.1696445425@nixpkgs.nixlore.dev>
-In-Reply-To: <222433@nixpkgs.nixlore.dev>
-References: <222433@nixpkgs.nixlore.dev>
+Subject: Re: FileNotFoundError: [Errno 2] No such file or directory: '/boot/efi/nixos'
+Date: Fri, 06 Oct 2023 07:47:38 +0000
+Message-ID: <222116.c1750137611@nixpkgs.nixlore.dev>
+In-Reply-To: <222116@nixpkgs.nixlore.dev>
+References: <222116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222433
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/222116#issuecomment-1750137611
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1486c62d2c0b3b06e9d9778bca88769e5ac11131.
+On my system (using an Arm board's BSP kernel), this option got added without me doing anything. Either way, the problem should be easily fixable by switching from using `efi` to `EFI`
