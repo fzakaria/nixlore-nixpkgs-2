@@ -1,17 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_17: init
-Date: Fri, 06 Oct 2023 19:31:02 +0000
-Message-ID: <258614.c1751310646@nixpkgs.nixlore.dev>
+Date: Fri, 06 Oct 2023 19:35:55 +0000
+Message-ID: <258614.c1751315686@nixpkgs.nixlore.dev>
 In-Reply-To: <258614@nixpkgs.nixlore.dev>
 References: <258614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258614#issuecomment-1751310646
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258614#issuecomment-1751315686
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Otherwise, a pre-test script that just removes the files would stop them running. LLVM's testing infrastructure just runs any test it finds in the correct folders so removing them from the source wouldn't make it complain about missing tests it would just make it skip them
+> How do I disable those tests? Could just skip all on armv7l /s.
 
-This is what we classically do.
+Adding an `rm` here should do the trick: https://github.com/NixOS/nixpkgs/blob/67ed3b384e45802cc1760a45a3ea287f685b2b29/pkgs/development/compilers/llvm/17/llvm/default.nix#L203-L211
+
+Though they could fail on i686-linux too
