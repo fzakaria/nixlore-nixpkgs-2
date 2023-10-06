@@ -1,37 +1,38 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] go_1_21: 1.21.1 -> 1.21.3
-Date: Fri, 06 Oct 2023 06:19:19 +0000
-Message-ID: <259329.patch.b392079f5fd0@nixpkgs.nixlore.dev>
-In-Reply-To: <259329@nixpkgs.nixlore.dev>
-References: <259329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python311Packages.msldap: 0.5.6 -> 0.5.7, python311Packages.aiosmb: 0.4.7 -> 0.4.8
+Date: Fri, 06 Oct 2023 06:20:53 +0000
+Message-ID: <259330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259329/commits/b392079f5fd051926a834c878d27ceec4f139dce
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259330
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://go.dev/doc/devel/release#go1.21
----
- pkgs/development/compilers/go/1.21.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/go/1.21.nix b/pkgs/development/compilers/go/1.21.nix
-index e0562ad32b98..7806cf074438 100644
---- a/pkgs/development/compilers/go/1.21.nix
-+++ b/pkgs/development/compilers/go/1.21.nix
-@@ -46,11 +46,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "go";
--  version = "1.21.1";
-+  version = "1.21.3";
- 
-   src = fetchurl {
-     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-v6Nr916aHpy725q8+dFwfkeb06B4gKiuNWTK7lcRy5k=";
-+    hash = "sha256-GG8rb4yLcE5paCGwmrIEGlwe4T3LwxVqE63PdZMe5Ig=";
-   };
- 
-   strictDeps = true;
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259330
+base-commit: 546637df9d1832176640b959b9f5562ea4b474c2
