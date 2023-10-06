@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.traceValSeq: Don't depSeq
-Date: Fri, 06 Oct 2023 01:34:19 +0000
-Message-ID: <254422.c1749869386@nixpkgs.nixlore.dev>
-In-Reply-To: <254422@nixpkgs.nixlore.dev>
-References: <254422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitoxide: fix build issues with cargo-auditable #253911
+Date: Fri, 06 Oct 2023 07:10:08 +0000
+Message-ID: <254087.closed.1696576208@nixpkgs.nixlore.dev>
+In-Reply-To: <254087@nixpkgs.nixlore.dev>
+References: <254087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254422#issuecomment-1749869386
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254087
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also the docs for these functions need to be updated, they currently mention `builtins.deepSeq`
+Closed without merging.
