@@ -1,15 +1,19 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: set meta.mainProgram
-Date: Fri, 06 Oct 2023 16:23:16 +0000
-Message-ID: <259295.merged.1696609396@nixpkgs.nixlore.dev>
-In-Reply-To: <259295@nixpkgs.nixlore.dev>
-References: <259295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: 6.0.26 -> 6.0.27
+Date: Fri, 06 Oct 2023 16:29:19 +0000
+Message-ID: <259401.c1751061655@nixpkgs.nixlore.dev>
+In-Reply-To: <259401@nixpkgs.nixlore.dev>
+References: <259401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259295
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259401#issuecomment-1751061655
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fea7f3fb2c7eb0fb5eae5b91c3a590ae31fc1141.
+Result of `nixpkgs-review pr 259401` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zotero
