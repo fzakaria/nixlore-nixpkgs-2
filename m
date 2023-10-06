@@ -1,15 +1,15 @@
-From: "cjbayliss" <cjbayliss@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenMW not launching
-Date: Thu, 05 Oct 2023 22:49:17 +0000
-Message-ID: <252760.c1749758197@nixpkgs.nixlore.dev>
-In-Reply-To: <252760@nixpkgs.nixlore.dev>
-References: <252760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supersonic: init at 0.5.2
+Date: Fri, 06 Oct 2023 14:00:45 +0000
+Message-ID: <252989.closed.1696600845@nixpkgs.nixlore.dev>
+In-Reply-To: <252989@nixpkgs.nixlore.dev>
+References: <252989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252760#issuecomment-1749758197
-X-GitHub-Login: cjbayliss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252989
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sadly, while the luncher launches with the above changes, the game won't load. I can't even open the options menu.
+Closed without merging.
