@@ -1,17 +1,19 @@
-From: "i077" <i077@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CVE-2023-5217 (libvpx heap buffer overflow) tracking
-Date: Fri, 06 Oct 2023 16:59:49 +0000
-Message-ID: <258048.c1751112672@nixpkgs.nixlore.dev>
-In-Reply-To: <258048@nixpkgs.nixlore.dev>
-References: <258048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerc: 0.15.2 -> 0.16.0
+Date: Fri, 06 Oct 2023 18:43:12 +0000
+Message-ID: <257771.c1751244841@nixpkgs.nixlore.dev>
+In-Reply-To: <257771@nixpkgs.nixlore.dev>
+References: <257771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258048#issuecomment-1751112672
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257771#issuecomment-1751244841
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it is based on XUL, but I think the version of Firefox that comes from is very old. In the JS console in version 6.0.26, `Services.appinfo.platformVersion` evaluates to `"60.9.0"`, but running the same in the browser console of the most recent release of Firefox evaluates to `"118.0.1"`. Firefox 60.9.0 was [released](https://www.mozilla.org/en-US/firefox/60.9.0/releasenotes/) in September 2019. I don't know exactly how the scan was done, as the link to the scan results in the OP is broken.
+Result of `nixpkgs-review pr 257771` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I can contact their security email or post in the forums about this, but I'm not really sure what the best course of action here is in the meantime. There is Zotero 7 in beta, which patched this vulnerability in a recent build.
+  1 package built:
+
+- aerc
