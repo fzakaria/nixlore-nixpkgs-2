@@ -1,182 +1,94 @@
 From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] jetbrains.jdk-no-jcef: init at 17.0.8-b1000.8
-Date: Fri, 06 Oct 2023 12:47:15 +0000
-Message-ID: <259373.patch.17bc746f1f99@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] jetbrains.*: overhaul, add source builds for pycharm and idea
+Date: Fri, 06 Oct 2023 12:47:16 +0000
+Message-ID: <259373.patch.3b53d2b1378e@nixpkgs.nixlore.dev>
 In-Reply-To: <259373@nixpkgs.nixlore.dev>
 References: <259373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259373/commits/17bc746f1f992e6f8043f152e9b3d094c8f18236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259373/commits/3b53d2b1378e9c9a6aea1b9137f51bc69bc45184
 X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/jetbrains-jdk/default.nix       | 16 ++---
- .../compilers/jetbrains-jdk/jcef.nix          | 58 ++++++++++---------
- pkgs/top-level/all-packages.nix               |  1 +
- 3 files changed, 40 insertions(+), 35 deletions(-)
+ .../jetbrains/JetbrainsRemoteDev.patch        |   17 -
+ .../editors/jetbrains/bin/darwin.nix          |   40 +
+ .../editors/jetbrains/bin/ides.json           |  172 +
+ .../editors/jetbrains/bin/linux.nix           |  128 +
+ .../editors/jetbrains/bin/update_bin.py       |  131 +
+ .../editors/jetbrains/bin/versions.json       |  494 ++
+ .../applications/editors/jetbrains/darwin.nix |   40 -
+ .../editors/jetbrains/default.nix             |  704 +-
+ pkgs/applications/editors/jetbrains/linux.nix |  144 -
+ .../patches/jetbrains-remote-dev.patch        |   17 +
+ .../jetbrains/patches/kotlinc-path.patch      |   23 +
+ .../jetbrains/patches/libdbm-headers.patch    |   52 +
+ .../jetbrains/patches/no-download.patch       |  128 +
+ .../jetbrains/patches/pycharm-build-fix.patch |   41 +
+ .../editors/jetbrains/plugins/default.nix     |    2 +-
+ .../editors/jetbrains/plugins/tests.nix       |    2 +
+ .../jetbrains/plugins/update_plugins.py       |    2 +-
+ pkgs/applications/editors/jetbrains/readme.md |   65 +
+ .../jetbrains/source/brokenPlugins.json       |    1 +
+ .../editors/jetbrains/source/build.nix        |  264 +
+ .../editors/jetbrains/source/build_maven.py   |   94 +
+ .../editors/jetbrains/source/default.nix      |   21 +
+ .../source/idea_maven_artefacts.json          | 7107 +++++++++++++++++
+ .../editors/jetbrains/update_ides.py          |  131 -
+ .../editors/jetbrains/versions.json           |  494 --
+ .../compilers/jetbrains-jdk/default.nix       |    2 -
+ 26 files changed, 8959 insertions(+), 1357 deletions(-)
+ delete mode 100644 pkgs/applications/editors/jetbrains/JetbrainsRemoteDev.patch
+ create mode 100644 pkgs/applications/editors/jetbrains/bin/darwin.nix
+ create mode 100644 pkgs/applications/editors/jetbrains/bin/ides.json
+ create mode 100644 pkgs/applications/editors/jetbrains/bin/linux.nix
+ create mode 100755 pkgs/applications/editors/jetbrains/bin/update_bin.py
+ create mode 100644 pkgs/applications/editors/jetbrains/bin/versions.json
+ delete mode 100644 pkgs/applications/editors/jetbrains/darwin.nix
+ delete mode 100644 pkgs/applications/editors/jetbrains/linux.nix
+ create mode 100644 pkgs/applications/editors/jetbrains/patches/jetbrains-remote-dev.patch
+ create mode 100644 pkgs/applications/editors/jetbrains/patches/kotlinc-path.patch
+ create mode 100644 pkgs/applications/editors/jetbrains/patches/libdbm-headers.patch
+ create mode 100644 pkgs/applications/editors/jetbrains/patches/no-download.patch
+ create mode 100644 pkgs/applications/editors/jetbrains/patches/pycharm-build-fix.patch
+ create mode 100644 pkgs/applications/editors/jetbrains/readme.md
+ create mode 100644 pkgs/applications/editors/jetbrains/source/brokenPlugins.json
+ create mode 100644 pkgs/applications/editors/jetbrains/source/build.nix
+ create mode 100755 pkgs/applications/editors/jetbrains/source/build_maven.py
+ create mode 100644 pkgs/applications/editors/jetbrains/source/default.nix
+ create mode 100644 pkgs/applications/editors/jetbrains/source/idea_maven_artefacts.json
+ delete mode 100755 pkgs/applications/editors/jetbrains/update_ides.py
+ delete mode 100644 pkgs/applications/editors/jetbrains/versions.json
 
+[nixlore: this patch is 2264102 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/editors/jetbrains/JetbrainsRemoteDev.patch b/pkgs/applications/editors/jetbrains/JetbrainsRemoteDev.patch
+diff --git a/pkgs/applications/editors/jetbrains/bin/darwin.nix b/pkgs/applications/editors/jetbrains/bin/darwin.nix
+diff --git a/pkgs/applications/editors/jetbrains/bin/ides.json b/pkgs/applications/editors/jetbrains/bin/ides.json
+diff --git a/pkgs/applications/editors/jetbrains/bin/linux.nix b/pkgs/applications/editors/jetbrains/bin/linux.nix
+diff --git a/pkgs/applications/editors/jetbrains/bin/update_bin.py b/pkgs/applications/editors/jetbrains/bin/update_bin.py
+diff --git a/pkgs/applications/editors/jetbrains/bin/versions.json b/pkgs/applications/editors/jetbrains/bin/versions.json
+diff --git a/pkgs/applications/editors/jetbrains/darwin.nix b/pkgs/applications/editors/jetbrains/darwin.nix
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+diff --git a/pkgs/applications/editors/jetbrains/linux.nix b/pkgs/applications/editors/jetbrains/linux.nix
+diff --git a/pkgs/applications/editors/jetbrains/patches/jetbrains-remote-dev.patch b/pkgs/applications/editors/jetbrains/patches/jetbrains-remote-dev.patch
+diff --git a/pkgs/applications/editors/jetbrains/patches/kotlinc-path.patch b/pkgs/applications/editors/jetbrains/patches/kotlinc-path.patch
+diff --git a/pkgs/applications/editors/jetbrains/patches/libdbm-headers.patch b/pkgs/applications/editors/jetbrains/patches/libdbm-headers.patch
+diff --git a/pkgs/applications/editors/jetbrains/patches/no-download.patch b/pkgs/applications/editors/jetbrains/patches/no-download.patch
+diff --git a/pkgs/applications/editors/jetbrains/patches/pycharm-build-fix.patch b/pkgs/applications/editors/jetbrains/patches/pycharm-build-fix.patch
+diff --git a/pkgs/applications/editors/jetbrains/plugins/default.nix b/pkgs/applications/editors/jetbrains/plugins/default.nix
+diff --git a/pkgs/applications/editors/jetbrains/plugins/tests.nix b/pkgs/applications/editors/jetbrains/plugins/tests.nix
+diff --git a/pkgs/applications/editors/jetbrains/plugins/update_plugins.py b/pkgs/applications/editors/jetbrains/plugins/update_plugins.py
+diff --git a/pkgs/applications/editors/jetbrains/readme.md b/pkgs/applications/editors/jetbrains/readme.md
+diff --git a/pkgs/applications/editors/jetbrains/source/brokenPlugins.json b/pkgs/applications/editors/jetbrains/source/brokenPlugins.json
+diff --git a/pkgs/applications/editors/jetbrains/source/build.nix b/pkgs/applications/editors/jetbrains/source/build.nix
+diff --git a/pkgs/applications/editors/jetbrains/source/build_maven.py b/pkgs/applications/editors/jetbrains/source/build_maven.py
+diff --git a/pkgs/applications/editors/jetbrains/source/default.nix b/pkgs/applications/editors/jetbrains/source/default.nix
+diff --git a/pkgs/applications/editors/jetbrains/source/idea_maven_artefacts.json b/pkgs/applications/editors/jetbrains/source/idea_maven_artefacts.json
+diff --git a/pkgs/applications/editors/jetbrains/update_ides.py b/pkgs/applications/editors/jetbrains/update_ides.py
+diff --git a/pkgs/applications/editors/jetbrains/versions.json b/pkgs/applications/editors/jetbrains/versions.json
 diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
-index 5a77429741b3..0c7f088a5f2f 100644
---- a/pkgs/development/compilers/jetbrains-jdk/default.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
-@@ -9,6 +9,7 @@
- , unzip
- , rsync
- , debugBuild ? false
-+, withJcef ? true
- 
- , libXdamage
- , libXxf86vm
-@@ -29,6 +30,8 @@
- 
- # TODO respect $NIX_BUILD_CORES
- 
-+assert debugBuild -> withJcef;
-+
- let
-   arch = {
-     "aarch64-linux" = "aarch64";
-@@ -37,7 +40,7 @@ let
-   cpu = stdenv.hostPlatform.parsed.cpu.name;
- in
- openjdk17.overrideAttrs (oldAttrs: rec {
--  pname = "jetbrains-jdk-jcef";
-+  pname = "jetbrains-jdk" + lib.optionalString withJcef "-jcef";
-   javaVersion = "17.0.8";
-   build = "1000.8";
-   # To get the new tag:
-@@ -61,13 +64,12 @@ openjdk17.overrideAttrs (oldAttrs: rec {
- 
-   patches = [ ];
- 
--  # Configure is done in build phase
--  configurePhase = "true";
-+  dontConfigure = true;
- 
-   buildPhase = ''
-     runHook preBuild
- 
--    cp -r ${jetbrains.jcef} jcef_linux_${arch}
-+    ${lib.optionalString withJcef "cp -r ${jetbrains.jcef} jcef_linux_${arch}"}
- 
-     sed \
-         -e "s/OPENJDK_TAG=.*/OPENJDK_TAG=${openjdkTag}/" \
-@@ -81,7 +83,7 @@ openjdk17.overrideAttrs (oldAttrs: rec {
-         -i jb/project/tools/linux/scripts/mkimages_${arch}.sh
- 
-     patchShebangs .
--    ./jb/project/tools/linux/scripts/mkimages_${arch}.sh ${build} ${if debugBuild then "fd" else "jcef"}
-+    ./jb/project/tools/linux/scripts/mkimages_${arch}.sh ${build} ${if debugBuild then "fd" else (if withJcef then "jcef" else "nomod")}
- 
-     runHook postBuild
-   '';
-@@ -90,7 +92,7 @@ openjdk17.overrideAttrs (oldAttrs: rec {
-     let
-       buildType = if debugBuild then "fastdebug" else "release";
-       debugSuffix = if debugBuild then "-fastdebug" else "";
--      jcefSuffix = if debugBuild then "" else "_jcef";
-+      jcefSuffix = if debugBuild || !withJcef then "" else "_jcef";
-       jbrsdkDir = "jbrsdk${jcefSuffix}-${javaVersion}-linux-${arch}${debugSuffix}-b${build}";
-     in
-     ''
-@@ -100,7 +102,7 @@ openjdk17.overrideAttrs (oldAttrs: rec {
-       mv build/linux-${cpu}-server-${buildType}/images/${jbrsdkDir} build/linux-${cpu}-server-${buildType}/images/jdk
-     '' + oldAttrs.installPhase + "runHook postInstall";
- 
--  postInstall = ''
-+  postInstall = lib.optionalString withJcef ''
-     chmod +x $out/lib/openjdk/lib/chrome-sandbox
-   '';
- 
-diff --git a/pkgs/development/compilers/jetbrains-jdk/jcef.nix b/pkgs/development/compilers/jetbrains-jdk/jcef.nix
-index 893f43f7ec8e..6b688e32ba50 100644
---- a/pkgs/development/compilers/jetbrains-jdk/jcef.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/jcef.nix
-@@ -74,23 +74,23 @@ let
-   ];
- 
-   buildType = if debugBuild then "Debug" else "Release";
--platform = {
--  "aarch64-linux" = "linuxarm64";
--  "x86_64-linux" = "linux64";
--}.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
--arches = {
--  "linuxarm64" = {
--    depsArch = "arm64";
--    projectArch = "arm64";
--    targetArch = "arm64";
--  };
--  "linux64" = {
--    depsArch = "amd64";
--    projectArch = "x86_64";
--    targetArch = "x86_64";
--  };
--}.${platform};
--inherit (arches) depsArch projectArch targetArch;
-+  platform = {
-+    "aarch64-linux" = "linuxarm64";
-+    "x86_64-linux" = "linux64";
-+  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+  arches = {
-+    "linuxarm64" = {
-+      depsArch = "arm64";
-+      projectArch = "arm64";
-+      targetArch = "arm64";
-+    };
-+    "linux64" = {
-+      depsArch = "amd64";
-+      projectArch = "x86_64";
-+      targetArch = "x86_64";
-+    };
-+  }.${platform};
-+  inherit (arches) depsArch projectArch targetArch;
- 
- in
- stdenv.mkDerivation rec {
-@@ -110,18 +110,20 @@ stdenv.mkDerivation rec {
-     inherit rev;
-     hash = "sha256-8zsgcWl0lZtC1oud5IlkUdeXxJUlHoRfw8t0FrZUQec=";
-   };
--  cef-bin = let
-+  cef-bin =
-+    let
-       # `cef_binary_${CEF_VERSION}_linux64_minimal`, where CEF_VERSION is from $src/CMakeLists.txt
--    name = "cef_binary_111.2.1+g870da30+chromium-111.0.5563.64_${platform}_minimal";
--    hash = {
--      "linuxarm64" = "sha256-gCDIfWsysXE8lHn7H+YM3Jag+mdbWwTQpJf0GKdXEVs=";
--      "linux64" = "sha256-r+zXTmDN5s/bYLvbCnHufYdXIqQmCDlbWgs5pdOpLTw=";
--    }.${platform};
--    urlName = builtins.replaceStrings ["+"] ["%2B"] name;
--  in fetchzip {
--    url = "https://cef-builds.spotifycdn.com/${urlName}.tar.bz2";
--    inherit name hash;
--  };
-+      name = "cef_binary_111.2.1+g870da30+chromium-111.0.5563.64_${platform}_minimal";
-+      hash = {
-+        "linuxarm64" = "sha256-gCDIfWsysXE8lHn7H+YM3Jag+mdbWwTQpJf0GKdXEVs=";
-+        "linux64" = "sha256-r+zXTmDN5s/bYLvbCnHufYdXIqQmCDlbWgs5pdOpLTw=";
-+      }.${platform};
-+      urlName = builtins.replaceStrings [ "+" ] [ "%2B" ] name;
-+    in
-+    fetchzip {
-+      url = "https://cef-builds.spotifycdn.com/${urlName}.tar.bz2";
-+      inherit name hash;
-+    };
-   clang-fmt = fetchurl {
-     url = "https://storage.googleapis.com/chromium-clang-format/dd736afb28430c9782750fc0fd5f0ed497399263";
-     hash = "sha256-4H6FVO9jdZtxH40CSfS+4VESAHgYgYxfCBFSMHdT0hE=";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bb9b72a8e559..f088ad4bb91b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32131,6 +32131,7 @@ with pkgs;
-     vmopts = config.jetbrains.vmopts or null;
-     jdk = jetbrains.jdk;
-   }) // {
-+    jdk-no-jcef = callPackage ../development/compilers/jetbrains-jdk { withJcef = false; };
-     jdk = callPackage ../development/compilers/jetbrains-jdk {  };
-     jcef = callPackage ../development/compilers/jetbrains-jdk/jcef.nix { };
-   });
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/3b53d2b1378e9c9a6aea1b9137f51bc69bc45184.patch
