@@ -1,39 +1,33 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python311Packages.rjsmin: add format
-Date: Fri, 06 Oct 2023 19:54:38 +0000
-Message-ID: <259442.patch.3abfb32bbd17@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python311Packages.rjsmin: add pythonImportsCheck
+Date: Fri, 06 Oct 2023 19:54:39 +0000
+Message-ID: <259442.patch.326967995062@nixpkgs.nixlore.dev>
 In-Reply-To: <259442@nixpkgs.nixlore.dev>
 References: <259442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259442/commits/3abfb32bbd1748760fca9f5722d99253be7017ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259442/commits/3269679950620d5ab9e548728ced5586ec3eede8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on unsupported Python releases
 ---
  pkgs/development/python-modules/rjsmin/default.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/rjsmin/default.nix b/pkgs/development/python-modules/rjsmin/default.nix
-index a5efd48ebf76..1499299e98b5 100644
+index 1499299e98b5..f2a7a7874e6f 100644
 --- a/pkgs/development/python-modules/rjsmin/default.nix
 +++ b/pkgs/development/python-modules/rjsmin/default.nix
-@@ -1,11 +1,15 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, pythonOlder
- }:
+@@ -20,6 +20,10 @@ buildPythonPackage rec {
+   # tests auto-discovery
+   doCheck = false;
  
- buildPythonPackage rec {
-   pname = "rjsmin";
-   version = "1.2.2";
-+  format = "setuptools";
++  pythonImportsCheck = [
++    "rjsmin"
++  ];
 +
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
+   meta = with lib; {
+     description = "Module to minify Javascript";
+     homepage = "http://opensource.perlig.de/rjsmin/";
