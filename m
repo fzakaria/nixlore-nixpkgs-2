@@ -1,8 +1,8 @@
 From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: missing `sysusr-usr.mount` depenency for `/usr` mounted from ZFS during `systemd-boot`
-Date: Fri, 06 Oct 2023 07:00:58 +0000
-Message-ID: <259335.closed.1696575658@nixpkgs.nixlore.dev>
+Date: Fri, 06 Oct 2023 07:01:05 +0000
+Message-ID: <259335.reopened.1696575665@nixpkgs.nixlore.dev>
 In-Reply-To: <259335@nixpkgs.nixlore.dev>
 References: <259335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
