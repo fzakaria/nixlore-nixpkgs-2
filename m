@@ -1,41 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sslscan: add changelog to meta
-Date: Fri, 06 Oct 2023 04:45:22 +0000
-Message-ID: <259309.patch.192ff93aee3d@nixpkgs.nixlore.dev>
-In-Reply-To: <259309@nixpkgs.nixlore.dev>
-References: <259309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruff-lsp: fix deps
+Date: Fri, 06 Oct 2023 04:47:03 +0000
+Message-ID: <259310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259309/commits/192ff93aee3df69abbb6a62a56fe2c8d328a0eb0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259310
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/sslscan/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/security/sslscan/default.nix b/pkgs/tools/security/sslscan/default.nix
-index eaac51595ad9..55207b1231f4 100644
---- a/pkgs/tools/security/sslscan/default.nix
-+++ b/pkgs/tools/security/sslscan/default.nix
-@@ -11,8 +11,8 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "rbsec";
-     repo = "sslscan";
--    rev = version;
--    sha256 = "sha256-AsOuNJ5adI7/8A6siK4MzLtpBstsU7JxX1d6WWVJHAY=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-AsOuNJ5adI7/8A6siK4MzLtpBstsU7JxX1d6WWVJHAY=";
-   };
- 
-   buildInputs = [ openssl ];
-@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Tests SSL/TLS services and discover supported cipher suites";
-     homepage = "https://github.com/rbsec/sslscan";
-+    changelog = "https://github.com/rbsec/sslscan/blob/${version}/Changelog";
-     license = licenses.gpl3Only;
-     maintainers = with maintainers; [ fpletz globin ];
-   };
+Add packaging to deps
+
+https://github.com/astral-sh/ruff-lsp/blob/7705228c3accbe0a61d8bc7099f132999d3ef476/pyproject.toml#L38
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259310
+base-commit: b3e14b9045a7805ddde2790652744b731caebaaf
