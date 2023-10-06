@@ -1,30 +1,15 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "DavidTruby" <DavidTruby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] c2FmZQ: init at 0.4.8
-Date: Fri, 06 Oct 2023 13:52:09 +0000
-Message-ID: <258558.rc1348751723@nixpkgs.nixlore.dev>
-In-Reply-To: <258558.r1661900718@nixpkgs.nixlore.dev>
-References: <258558@nixpkgs.nixlore.dev> <258558.r1661900718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_17: init
+Date: Fri, 06 Oct 2023 13:53:30 +0000
+Message-ID: <258614.c1750720625@nixpkgs.nixlore.dev>
+In-Reply-To: <258614@nixpkgs.nixlore.dev>
+References: <258614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258558#discussion_r1348751723
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258614#issuecomment-1750720625
+X-GitHub-Login: DavidTruby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/c2FmZQ-server.nix b/nixos/modules/services/web-apps/c2FmZQ-server.nix
-> @@ -0,0 +1,214 @@
-> [...]
-> +      default = "${cfg.bindIP}:${toString cfg.port}";
-> +    };
-> +
-> +    package = mkOption {
-> +      internal = true;
-> +      type = types.package;
-> +      default = pkgs.c2FmZQ;
-> +    };
-
-Why not make this user-facing? If you do, consider using `mkPackageOption`:
-```suggestion
-    package = mkPackageOption pkgs "c2FmZQ" { };
-```
+From the trace this looks like it ran out of RAM building those two files
