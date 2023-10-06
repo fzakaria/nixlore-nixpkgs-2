@@ -1,36 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fig2dev: 3.2.8b -> 3.2.9
-Date: Fri, 06 Oct 2023 15:21:21 +0000
-Message-ID: <259399.patch.1dbb5485aa36@nixpkgs.nixlore.dev>
-In-Reply-To: <259399@nixpkgs.nixlore.dev>
-References: <259399@nixpkgs.nixlore.dev>
+Subject: Build failure: systemd >=254-rc1 (cross-compiling to armv7l-linux)
+Date: Fri, 06 Oct 2023 15:22:16 +0000
+Message-ID: <259400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259399/commits/1dbb5485aa3661241c1856d2204ff2e148096fcf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259400
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/fig2dev/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/graphics/fig2dev/default.nix b/pkgs/applications/graphics/fig2dev/default.nix
-index 80e13fda9222..1a2175294981 100644
---- a/pkgs/applications/graphics/fig2dev/default.nix
-+++ b/pkgs/applications/graphics/fig2dev/default.nix
-@@ -13,11 +13,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fig2dev";
--  version = "3.2.8b";
-+  version = "3.2.9";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/mcj/fig2dev-${version}.tar.xz";
--    sha256 = "1jv8rg71dsy00lpg434r5zqs5qrg8mxqvv2gpcjjvmzsm551d2j1";
-+    hash = "sha256-FeJGyNE8xy3iXggxQDitUM59Le+pzxr8Fy/X9ZMgkLE=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Steps to reproduce the behavior:
+1. build *pkgsCross.armv7l-hf-multiplatform.systemd*
+
+### Build log
+```
+[649/1779] Generating src/boot/efi/addonarm.efi.stub with a custom command
+FAILED: src/boot/efi/addonarm.efi.stub 
+/build/source/tools/elf2efi.py --version-major=254 --version-minor=0 --efi-major=1 --efi-minor=1 --subsystem=10 --minimum-sections=7 src/boot/efi/addonarm.elf.stub src/boot/efi/addonarm.efi.stub
+Traceback (most recent call last):
+  File "/build/source/tools/elf2efi.py", line 593, in <module>
+    main()
+  File "/build/source/tools/elf2efi.py", line 589, in main
+    elf2efi(parser.parse_args())
+  File "/build/source/tools/elf2efi.py", line 493, in elf2efi
+    pe_reloc_s = convert_elf_relocations(elf, opt, sections)
+  File "/build/source/tools/elf2efi.py", line 384, in convert_elf_relocations
+    raise RuntimeError("ELF .dynamic section is missing.")
+RuntimeError: ELF .dynamic section is missing.
+```
+Full log: https://gist.github.com/2xsaiko/8543deb0e54d467ef71d177e0079a173
+
+### Additional context
+
+Bisected to fe6e29938174d1548bdcf02e0100824b272442ed.
+
+### Notify maintainers
+
+@flokli @Kloenk @Mic92
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.54, NixOS, 23.11 (Tapir), 23.11.20231005.9aae4ea`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/259400
