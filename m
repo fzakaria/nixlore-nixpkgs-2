@@ -1,37 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] go_1_19: 1.19.12 -> 1.19.13
-Date: Fri, 06 Oct 2023 11:18:01 +0000
-Message-ID: <259364.c1750447607@nixpkgs.nixlore.dev>
-In-Reply-To: <259364@nixpkgs.nixlore.dev>
-References: <259364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gnome.gnome-flashback: Fix x-d-p-gnome launch
+Date: Fri, 06 Oct 2023 11:23:54 +0000
+Message-ID: <259363.c1750456242@nixpkgs.nixlore.dev>
+In-Reply-To: <259363@nixpkgs.nixlore.dev>
+References: <259363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259364#issuecomment-1750447607
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259363#issuecomment-1750456242
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 259364` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I expect this branch to be usable.
 
-  19 packages built:
-
-- boulder
-- doggo
-- ent-go
-- go_1_19
-- gost
-- gsctl
-- kube-router
-- ligolo-ng
-- mgmt
-- ooniprobe-cli
-- qsyncthingtray
-- routedns
-- syncthing
-- syncthing-discovery
-- syncthing-relay
-- thanos
-- tinygo
-- unifiedpush-common-proxies
-- unparam
+![](https://github.com/NixOS/nixpkgs/assets/20080233/336826d3-58b5-49f8-8b51-e213f87b649c)
