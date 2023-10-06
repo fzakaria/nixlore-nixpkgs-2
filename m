@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uhd: pill upstream fix for gcc-13
-Date: Fri, 06 Oct 2023 09:49:17 +0000
-Message-ID: <259354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uhd: pill upstream fix for gcc-13
+Date: Fri, 06 Oct 2023 09:49:18 +0000
+Message-ID: <259354.patch.4e648d2fd3d8@nixpkgs.nixlore.dev>
+In-Reply-To: <259354@nixpkgs.nixlore.dev>
+References: <259354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259354/commits/4e648d2fd3d82d78cd5e1aeae93334eaa9235543
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,30 +20,34 @@ Without the change `uhd` build fails as:
     uhd> /build/source/host/lib/include/uhdlib/utils/compat_check.hpp:67:40: error: 'uint8_t' was not declared in this scope
     uhd>    67 | class compat_num16 : public compat_num<uint8_t, uint8_t>
     uhd>       |                                        ^~~~~~~
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259354
-base-commit: 5b1c1674cafd8ba51d08562cd681ff8a948ddb09
+ pkgs/applications/radio/uhd/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/applications/radio/uhd/default.nix b/pkgs/applications/radio/uhd/default.nix
+index 23c0a7285868..f7810dc26524 100644
+--- a/pkgs/applications/radio/uhd/default.nix
++++ b/pkgs/applications/radio/uhd/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , fetchurl
+ , fetchFromGitHub
++, fetchpatch
+ , cmake
+ , pkg-config
+ # See https://files.ettus.com/manual_archive/v3.15.0.0/html/page_build_guide.html for dependencies explanations
+@@ -120,6 +121,14 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     # Disable tests that fail in the sandbox
+     ./no-adapter-tests.patch
++
++    # Upstream for for gcc-13 support
++    # TODO: drop when update to 4.5.0.0 release.
++    (fetchpatch {
++      name = "gcc-13.patch";
++      url = "https://github.com/EttusResearch/uhd/commit/1a6b554c0e1905f238a8d7f6a13f2c90318cd8cf.patch";
++      hash = "sha256-BEuasep7pegxWFVZ/nhYTEv5POG6Kycs0NIXVxm03JM=";
++    })
+   ];
+ 
+   postPhases = [ "installFirmware" "removeInstalledTests" ]
