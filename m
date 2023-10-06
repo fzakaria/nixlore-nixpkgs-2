@@ -1,28 +1,17 @@
-From: "yannham" <yannham@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] cudaPackages: support multiple platforms
-Date: Thu, 05 Oct 2023 08:43:52 +0000
-Message-ID: <256324.rc1347033108@nixpkgs.nixlore.dev>
-In-Reply-To: <256324@nixpkgs.nixlore.dev>
-References: <256324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentofu: init at v1.6.0-alpha1
+Date: Fri, 06 Oct 2023 00:29:20 +0000
+Message-ID: <256307.r1660952839@nixpkgs.nixlore.dev>
+In-Reply-To: <256307@nixpkgs.nixlore.dev>
+References: <256307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256324#discussion_r1347033108
-X-GitHub-Login: yannham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/256307#pullrequestreview-1660952839
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/cudnn/extension.nix b/pkgs/development/cuda-modules/cudnn/extension.nix
-> @@ -32,9 +35,16 @@ final: prev: let
->    # buildCuDnnPackage :: Release -> Derivation
->    buildCuDnnPackage = callPackage ./generic.nix {inherit useCudatoolkitRunfile;};
->  
-> +  # cudnnReleaseAttrs :: ReleaseAttrs
-> +  cudnnReleaseAttrs = builtins.import ./releases.nix;
-> +
-> +  # cudaRedistPlatform :: String
-> +  cudaRedistPlatfrom = final.cudaPackages.redistArchToNixSystem.
+Approved.
 
-```suggestion
-  cudaRedistPlatform = final.cudaPackages.redistArchToNixSystem.
-```
+Reviewed-by: marsam <marsam@users.noreply.github.com>
