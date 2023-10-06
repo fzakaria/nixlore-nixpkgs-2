@@ -1,15 +1,15 @@
-From: "sylvesterroos" <sylvesterroos@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Morewaita
-Date: Wed, 04 Oct 2023 09:07:41 +0000
-Message-ID: <239550.c1746454806@nixpkgs.nixlore.dev>
-In-Reply-To: <239550@nixpkgs.nixlore.dev>
-References: <239550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fallout-ce: init at 1.0.0
+Date: Fri, 06 Oct 2023 16:04:01 +0000
+Message-ID: <239450.merged.1696608241@nixpkgs.nixlore.dev>
+In-Reply-To: <239450@nixpkgs.nixlore.dev>
+References: <239450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239550#issuecomment-1746454806
-X-GitHub-Login: sylvesterroos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239450
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be the associated PR: https://github.com/NixOS/nixpkgs/pull/214057
+Merged into master as 3374d2af40c2928350c07af13a8ae3e8f8cf732d.
