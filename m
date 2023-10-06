@@ -1,29 +1,40 @@
-From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskellPackages.kewar: Jailbreak
-Date: Fri, 06 Oct 2023 16:44:13 +0000
-Message-ID: <259414.patch.12a6c13b8e49@nixpkgs.nixlore.dev>
-In-Reply-To: <259414@nixpkgs.nixlore.dev>
-References: <259414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fig2dev: 3.2.8b -> 3.2.9
+Date: Fri, 06 Oct 2023 16:46:35 +0000
+Message-ID: <259399.c1751097026@nixpkgs.nixlore.dev>
+In-Reply-To: <259399@nixpkgs.nixlore.dev>
+References: <259399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259414/commits/12a6c13b8e4961970bf658ee88f20c792b1c3cbb
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259399#issuecomment-1751097026
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 259399` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8cc18aba7f1f..076239934624 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2723,4 +2723,6 @@ self: super: {
-   # https://github.com/kowainik/typerep-map/pull/128
-   typerep-map = doJailbreak super.typerep-map;
- 
-+  # Too strict bounds on base
-+  kewar = doJailbreak super.kewar;
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+  2 packages marked as broken and skipped:
+
+- spring
+- springLobby
+
+  17 packages built:
+
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- chemtool
+- clevis
+- clevis.man
+- dblatexFull
+- disorderfs
+- fig2dev
+- fped
+- kakounePlugins.rep
+- luksmeta
+- skribilo
+- tang
+- tang.man
+- xfig
