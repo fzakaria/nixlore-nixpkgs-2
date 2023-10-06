@@ -1,27 +1,20 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libflame: 3.0 -> 4.1
-Date: Fri, 06 Oct 2023 10:54:59 +0000
-Message-ID: <259266.rc1348569284@nixpkgs.nixlore.dev>
-In-Reply-To: <259266.rc1348202667@nixpkgs.nixlore.dev>
-References: <259266@nixpkgs.nixlore.dev> <259266.rc1348202667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] go_1_19: 1.19.12 -> 1.19.13
+Date: Fri, 06 Oct 2023 10:59:31 +0000
+Message-ID: <259364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259266#discussion_r1348569284
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259364
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ao/aocl-utils/package.nix b/pkgs/by-name/ao/aocl-utils/package.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  meta = with lib; {
-> +    description = "Interface to all AMD AOCL libraries to access CPU features";
-> +    homepage = "https://github.com/amd/aocl-utils";
-> +    license = licenses.bsd3;
-> +    maintainers = [ maintainers.markuskowa ];
+Bot-based backport to `release-23.05`, triggered by a label in #253736.
 
-Should look good now.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259364
+base-commit: ef8e9997fcb37d5c8372dc1349185bd0d31752a6
