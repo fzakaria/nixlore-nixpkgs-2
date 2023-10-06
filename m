@@ -1,15 +1,23 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blast-bin: 2.13.0 -> 2.14.1
-Date: Fri, 06 Oct 2023 20:25:57 +0000
-Message-ID: <259418.c1751365842@nixpkgs.nixlore.dev>
-In-Reply-To: <259418@nixpkgs.nixlore.dev>
-References: <259418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pywaze: 0.5.0 -> 0.5.1
+Date: Fri, 06 Oct 2023 20:26:31 +0000
+Message-ID: <259447.c1751366471@nixpkgs.nixlore.dev>
+In-Reply-To: <259447@nixpkgs.nixlore.dev>
+References: <259447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259418#issuecomment-1751365842
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259447#issuecomment-1751366471
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add `sourceProvenance = with sourceTypes; [ binaryNativeCode ];` to `meta` for this package.
+Result of `nixpkgs-review pr 259447` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.waze_travel_time
+- python310Packages.pywaze
+- python310Packages.pywaze.dist
+- python311Packages.pywaze
+- python311Packages.pywaze.dist
