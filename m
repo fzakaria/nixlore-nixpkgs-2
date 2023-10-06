@@ -1,17 +1,17 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "DavidTruby" <DavidTruby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.imgtool: init at 1.10.0
-Date: Fri, 06 Oct 2023 17:41:39 +0000
-Message-ID: <258858.r1662525913@nixpkgs.nixlore.dev>
-In-Reply-To: <258858@nixpkgs.nixlore.dev>
-References: <258858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_17: init
+Date: Fri, 06 Oct 2023 19:13:37 +0000
+Message-ID: <258614.c1751292565@nixpkgs.nixlore.dev>
+In-Reply-To: <258614@nixpkgs.nixlore.dev>
+References: <258614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258858#pullrequestreview-1662525913
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258614#issuecomment-1751292565
+X-GitHub-Login: DavidTruby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Right sorry I didn't mean specifically that the system had ran out of RAM, just that the binary had. Which isn't that surprising on a 32 bit architecture where I assume it can only access 4GB ram tops.
 
-Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>
+For disabling them; those tests are only run when RISCV is built as a target, perhaps we could just disable the RISCV target on AArch32?
