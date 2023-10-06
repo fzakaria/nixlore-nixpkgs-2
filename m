@@ -1,32 +1,36 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delly: 1.1.6 -> 1.1.7
-Date: Fri, 06 Oct 2023 04:18:47 +0000
-Message-ID: <259302.r1661090383@nixpkgs.nixlore.dev>
-In-Reply-To: <259302@nixpkgs.nixlore.dev>
-References: <259302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mold: 2.1.0 -> 2.2.0
+Date: Fri, 06 Oct 2023 04:20:21 +0000
+Message-ID: <259306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259302#pullrequestreview-1661090383
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259306
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Things done
 
-```
-delly call -g example/ref.fa example/sr.bam > sr.vcf
-[2023-Oct-06 06:18:21] delly call -g example/ref.fa example/sr.bam 
-[2023-Oct-06 06:18:21] Paired-end and split-read scanning
-[2023-Oct-06 06:18:21] Split-read clustering
-[2023-Oct-06 06:18:21] Paired-end clustering
-[2023-Oct-06 06:18:21] Split-read assembly
-[2023-Oct-06 06:18:21] Generate REF and ALT probes
-[2023-Oct-06 06:18:21] SV annotation
-[2023-Oct-06 06:18:21] Genotyping
-[2023-Oct-06 06:18:21] Sample statistics
-Sample:sr,ReadSize=150,Median=501,MAD=33,UniqueDiscordantPairs=9
-[2023-Oct-06 06:18:21] Done.
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259306
+base-commit: b3e14b9045a7805ddde2790652744b731caebaaf
