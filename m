@@ -1,17 +1,27 @@
-From: "SayantanRC" <SayantanRC@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Postman cannot be downloaded from nixpkgs.
-Date: Fri, 06 Oct 2023 10:50:31 +0000
-Message-ID: <259147.c1750400903@nixpkgs.nixlore.dev>
-In-Reply-To: <259147@nixpkgs.nixlore.dev>
-References: <259147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] transmission_4: fix darwin build
+Date: Fri, 06 Oct 2023 10:51:10 +0000
+Message-ID: <259361.rc1348565857@nixpkgs.nixlore.dev>
+In-Reply-To: <259361.patch.f5cd0b91dc43@nixpkgs.nixlore.dev>
+References: <259361@nixpkgs.nixlore.dev> <259361.patch.f5cd0b91dc43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259147#issuecomment-1750400903
-X-GitHub-Login: SayantanRC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259361#discussion_r1348565857
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As confirmed [here](https://github.com/postmanlabs/postman-app-support/issues/12383#issuecomment-1750338961), there are no plans for them to re-upload older versions.
+> diff --git a/pkgs/applications/networking/p2p/transmission/4.nix b/pkgs/applications/networking/p2p/transmission/4.nix
+> @@ -37,14 +37,17 @@
+>  , apparmorRulesFromClosure
+>  }:
+>  
+> -stdenv.mkDerivation rec {
+> +let
+> +  # Needs macOS >= 10.14.6
+> +  stdenv' = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
 
-In case we have no way to cache the packages from NixOS, we will have to remove Postman from nixpkgs. Users will need to use flatpak.
+why not just use `darwin.apple_sdk_11_0.callPackage` in `all-packages.nix`?
+
+iirc it's a noop on linux etc, anyways and that way, it can be more easily removed, once it becomes the default.
