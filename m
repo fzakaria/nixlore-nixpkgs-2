@@ -1,26 +1,19 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildNpmPackage: support makeWrapperArgs
-Date: Fri, 06 Oct 2023 18:58:42 +0000
-Message-ID: <258384.rc1349210765@nixpkgs.nixlore.dev>
-In-Reply-To: <258384.patch.fc96f6d0fdac@nixpkgs.nixlore.dev>
-References: <258384@nixpkgs.nixlore.dev> <258384.patch.fc96f6d0fdac@nixpkgs.nixlore.dev>
+Date: Fri, 06 Oct 2023 19:00:36 +0000
+Message-ID: <258384.r1662634713@nixpkgs.nixlore.dev>
+In-Reply-To: <258384@nixpkgs.nixlore.dev>
+References: <258384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258384#discussion_r1349210765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258384#pullrequestreview-1662634713
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-> @@ -191,6 +193,8 @@ buildNpmPackage rec {
->  }
->  ```
->  
-> +In the default `installPhase` set by `buildNpmPackage`, it uses `npm pack --json --dry-run` to decide what files to install in `$out/lib/node_modules/$name/`, where `$name` is the `name` string defined in the package's `package.json`. Additionally, the  `bin` and `man` keys in the source's `package.json` are used to decide what binaries and manpages are supposed to be installed. If these are not defined, `npm pack` may miss some files, and no binaries will be produced.
+Approved.
 
-```suggestion
-In the default `installPhase` set by `buildNpmPackage`, it uses `npm pack --json --dry-run` to decide what files to install in `$out/lib/node_modules/$name/`, where `$name` is the `name` string defined in the package's `package.json`. Additionally, the `bin` and `man` keys in the source's `package.json` are used to decide what binaries and manpages are supposed to be installed. If these are not defined, `npm pack` may miss some files, and no binaries will be produced.
-```
+Wrap stuff looks good to me! I left one document nit below, but it's pretty minor and doesn't need to be blocking
 
-Okay I feel bad sending this back for another round, but there is an erroneous double space here...
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
