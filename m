@@ -1,37 +1,23 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] candy-icons: init at unstable-2023-12-31
-Date: Fri, 06 Oct 2023 17:25:34 +0000
-Message-ID: <259294.rc1349106897@nixpkgs.nixlore.dev>
-In-Reply-To: <259294.r1662400266@nixpkgs.nixlore.dev>
-References: <259294@nixpkgs.nixlore.dev> <259294.r1662400266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpdk: fixup shared compilation
+Date: Fri, 06 Oct 2023 17:27:38 +0000
+Message-ID: <259244.rc1349120905@nixpkgs.nixlore.dev>
+In-Reply-To: <259244.rc1348467383@nixpkgs.nixlore.dev>
+References: <259244@nixpkgs.nixlore.dev> <259244.rc1348467383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259294#discussion_r1349106897
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259244#discussion_r1349120905
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/candy-icons/default.nix b/pkgs/data/icons/candy-icons/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    rev = "bcf24f3308cc5e39f3e7d1bb43cb26f627f9ba8f";
-> +    sha256 = "sha256-NCXxH04GvrPE5mQO7JrU6SkjA+BaZokhyjKsm8m9p3g=";
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/share/icons/candy-icons
-> +    cp -r . $out/share/icons/candy-icons
-> +  '';
+> diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
+> @@ -68,7 +68,7 @@ in stdenv.mkDerivation rec {
+>    ]
+>    # kni kernel driver is currently not compatble with 5.11
+>    ++ lib.optional (mod && kernel.kernelOlder "5.11") "-Ddisable_drivers=kni"
+> -  ++ lib.optional (!shared) "-Ddefault_library=static"
+> +  ++ [(if shared then "-Ddefault_library=shared" else "-Ddefault_library=static")]
 
-```suggestion
-  installPhase = ''
-    runHook preInstall
-    
-    mkdir -p $out/share/icons/candy-icons
-    cp -r . $out/share/icons/candy-icons
-    
-    runHook postInstall
-  '';
-```
-See: https://nixos.org/manual/nixpkgs/unstable/#sec-stdenv-phases
+Dpdk's intention seems to be development related (https://github.com/dpdK/dpdk/commit/93b1f90ae17425c496257bacb21d9699dd072cf3). I'd say we should be able to default to shared.
