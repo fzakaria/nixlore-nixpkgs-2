@@ -1,20 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] nixos/binfmt: use PE magic to detect Wine executables
-Date: Fri, 06 Oct 2023 15:49:13 +0000
-Message-ID: <259409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/binfmt: use PE magic to detect Wine executables
+Date: Fri, 06 Oct 2023 15:49:14 +0000
+Message-ID: <259409.patch.af937aa45902@nixpkgs.nixlore.dev>
+In-Reply-To: <259409@nixpkgs.nixlore.dev>
+References: <259409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259409/commits/af937aa45902420196075cbdfae2db68305f8ac5
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #250974.
+Otherwise we break every Meson build because it creates native executables named foo.exe
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit c6cf85b0d5db3d4b617ba299bb2a1e09c60a1fef)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259409
-base-commit: f7274c77bf3138c4115276513c6521b0540b5d2e
+ nixos/modules/system/boot/binfmt.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/system/boot/binfmt.nix b/nixos/modules/system/boot/binfmt.nix
+index b003d983d2be..2c6a2d781549 100644
+--- a/nixos/modules/system/boot/binfmt.nix
++++ b/nixos/modules/system/boot/binfmt.nix
+@@ -137,14 +137,8 @@ let
+       magicOrExtension = ''\x00asm'';
+       mask = ''\xff\xff\xff\xff'';
+     };
+-    x86_64-windows = {
+-      magicOrExtension = "exe";
+-      recognitionType = "extension";
+-    };
+-    i686-windows = {
+-      magicOrExtension = "exe";
+-      recognitionType = "extension";
+-    };
++    x86_64-windows.magicOrExtension = "MZ";
++    i686-windows.magicOrExtension = "MZ";
+   };
+ 
+ in {
