@@ -1,40 +1,55 @@
-From: "jcgruenhage" <jcgruenhage@users.noreply.github.com>
+From: =?utf-8?q?Jan_Christian_Gr=C3=BCnhage?= <jan.christian@gruenhage.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openssh: enable ldns
-Date: Fri, 06 Oct 2023 20:50:17 +0000
-Message-ID: <259459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssh: enable ldns
+Date: Fri, 06 Oct 2023 20:50:18 +0000
+Message-ID: <259459.patch.2342298229c8@nixpkgs.nixlore.dev>
+In-Reply-To: <259459@nixpkgs.nixlore.dev>
+References: <259459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259459/commits/2342298229c864082f38580ae7a5b54525095f5d
 X-GitHub-Login: jcgruenhage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-ldns is used for validating DNSSEC responses. With ldns enabled, using SSHFP records on DNSSEC signed zones allows connecting to ssh servers with host keys being automatically validated.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+ldns is used for validating DNSSEC responses. With ldns enabled, using
+SSHFP records on DNSSEC signed zones allows connecting to ssh servers
+with host keys being automatically validated.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259459
-base-commit: efbbd73736b4222d1fd1a4e6a63c093c5d0af80e
+ pkgs/tools/networking/openssh/common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+index 2b6ea743fec1..27661ae58fe7 100644
+--- a/pkgs/tools/networking/openssh/common.nix
++++ b/pkgs/tools/networking/openssh/common.nix
+@@ -18,11 +18,13 @@
+ , zlib
+ , openssl
+ , libedit
++, ldns
+ , pkg-config
+ , pam
+ , libredirect
+ , etcDir ? null
+ , withKerberos ? true
++, withLdns ? true
+ , libkrb5
+ , libfido2
+ , hostname
+@@ -72,6 +74,7 @@ stdenv.mkDerivation {
+   buildInputs = [ zlib openssl libedit ]
+     ++ lib.optional withFIDO libfido2
+     ++ lib.optional withKerberos libkrb5
++    ++ lib.optional withLdns ldns
+     ++ lib.optional withPAM pam;
+ 
+   preConfigure = ''
+@@ -95,6 +98,7 @@ stdenv.mkDerivation {
+     ++ lib.optional withKerberos (assert libkrb5 != null; "--with-kerberos5=${libkrb5}")
+     ++ lib.optional stdenv.isDarwin "--disable-libutil"
+     ++ lib.optional (!linkOpenssl) "--without-openssl"
++    ++ lib.optional withLdns "--with-ldns"
+     ++ extraConfigureFlags;
+ 
+   ${if stdenv.hostPlatform.isStatic then "NIX_LDFLAGS" else null}= [ "-laudit" ] ++ lib.optionals withKerberos [ "-lkeyutils" ];
