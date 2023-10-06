@@ -1,34 +1,29 @@
 From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskellPackages.essence-of-live-code-warp: Remove unnecessary jailbreak
-Date: Fri, 06 Oct 2023 16:44:12 +0000
-Message-ID: <259414.patch.523cafe5126b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages.kewar: Jailbreak
+Date: Fri, 06 Oct 2023 16:44:13 +0000
+Message-ID: <259414.patch.12a6c13b8e49@nixpkgs.nixlore.dev>
 In-Reply-To: <259414@nixpkgs.nixlore.dev>
 References: <259414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259414/commits/523cafe5126b35a711628d40aa7bb74bcfb0466f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259414/commits/12a6c13b8e4961970bf658ee88f20c792b1c3cbb
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 5a222fa1e685..8cc18aba7f1f 100644
+index 8cc18aba7f1f..076239934624 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1794,11 +1794,6 @@ self: super: {
-   # compatible with Cabal 3. No upstream repository found so far
-   readline = appendPatch ./patches/readline-fix-for-cabal-3.patch super.readline;
+@@ -2723,4 +2723,6 @@ self: super: {
+   # https://github.com/kowainik/typerep-map/pull/128
+   typerep-map = doJailbreak super.typerep-map;
  
--  # 2020-12-05: this package requires a newer version of http-client,
--  # but it still compiles with older version:
--  # https://github.com/turion/essence-of-live-coding/pull/86
--  essence-of-live-coding-warp = doJailbreak super.essence-of-live-coding-warp;
--
-   # 2020-12-06: Restrictive upper bounds w.r.t. pandoc-types (https://github.com/owickstrom/pandoc-include-code/issues/27)
-   pandoc-include-code = doJailbreak super.pandoc-include-code;
- 
++  # Too strict bounds on base
++  kewar = doJailbreak super.kewar;
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
