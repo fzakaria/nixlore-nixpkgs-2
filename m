@@ -1,19 +1,25 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "TheOddler" <TheOddler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: cdemu: missing Dbus service (regression)
-Date: Fri, 06 Oct 2023 18:05:29 +0000
-Message-ID: <154613.c1751203256@nixpkgs.nixlore.dev>
+Date: Fri, 06 Oct 2023 21:37:18 +0000
+Message-ID: <154613.c1751429672@nixpkgs.nixlore.dev>
 In-Reply-To: <154613@nixpkgs.nixlore.dev>
 References: <154613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154613#issuecomment-1751203256
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154613#issuecomment-1751429672
+X-GitHub-Login: TheOddler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TheOddler that looks like you don't have the cdemu kernel module loaded.
+Hey! Yes, I have `programs.cdemu.enable = true` and `users.users.pablo.extraGroups = [... "cdrom" ...]`
 
-Do you have [`programs.cdemu.enable = true`](https://search.nixos.org/options?channel=unstable&show=programs.cdemu.enable&from=0&size=50&sort=relevance&type=packages&query=cdemu) and added yourself to the `cdrom` group?
+And:
 
-Also check `lsmod | grep vhba`
+```
+❯ lsmod | grep vhba
+vhba                   32768  1
+scsi_mod              274432  3 vhba,libata,sr_mod
+```
+
+Not sure what this tells me though? Does that look OK?
