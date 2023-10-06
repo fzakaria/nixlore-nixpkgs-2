@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/coredns: add extraArgs option
-Date: Fri, 06 Oct 2023 17:38:38 +0000
-Message-ID: <254573.merged.1696613918@nixpkgs.nixlore.dev>
-In-Reply-To: <254573@nixpkgs.nixlore.dev>
-References: <254573@nixpkgs.nixlore.dev>
+Subject: Re: Please restore versioned ArangoDB package(s)
+Date: Fri, 06 Oct 2023 20:55:16 +0000
+Message-ID: <254866.c1751393303@nixpkgs.nixlore.dev>
+In-Reply-To: <254866@nixpkgs.nixlore.dev>
+References: <254866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/254573
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/254866#issuecomment-1751393303
+X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5b8b12ac9ae24890368ff3e66bf0b6096fdfe78.
+Just an update - I've been very busy but I hope to look at it this weekend. Thank you for your patience.
