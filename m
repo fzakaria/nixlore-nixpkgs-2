@@ -1,35 +1,44 @@
-From: "clr-cera" <93736542+clr-cera@users.noreply.github.com>
+From: "clr-cera" <clrcera05@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Update maintainer-list.nix
-Date: Fri, 06 Oct 2023 02:47:19 +0000
-Message-ID: <259293.patch.de32dddacac0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fix dir mistake
+Date: Fri, 06 Oct 2023 02:47:20 +0000
+Message-ID: <259293.patch.a8ee2804ee6a@nixpkgs.nixlore.dev>
 In-Reply-To: <259293@nixpkgs.nixlore.dev>
 References: <259293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259293/commits/de32dddacac090ce2335f8c713f37138884ffab5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259293/commits/a8ee2804ee6a8794338c33c8b6264f7fd0cab897
 X-GitHub-Login: clr-cera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/data/icons/candy-icons/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3af583dd4df9..f492195d2f9d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3314,6 +3314,12 @@
-     githubId = 46303707;
-     name = "Christian Lütke-Stetzkamp";
+diff --git a/pkgs/data/icons/candy-icons/default.nix b/pkgs/data/icons/candy-icons/default.nix
+index e37d7326925e..ade415dd867a 100644
+--- a/pkgs/data/icons/candy-icons/default.nix
++++ b/pkgs/data/icons/candy-icons/default.nix
+@@ -3,7 +3,6 @@
+   lib,
+   fetchFromGitHub,
+ }:
+-
+ stdenv.mkDerivation {
+   pname = "candy-icons";
+   version = "2023-10-03";
+@@ -14,10 +13,10 @@ stdenv.mkDerivation {
+     rev = "bcf24f3308cc5e39f3e7d1bb43cb26f627f9ba8f";
+     sha256 = "sha256-NCXxH04GvrPE5mQO7JrU6SkjA+BaZokhyjKsm8m9p3g=";
    };
-+  clr-cera = {
-+    email = "clrcera05@gmail.com";
-+    github = "clr-cera";
-+    githubId = 93736542;
-+    name = "Clr";
-+  };
-   cmacrae = {
-     email = "hi@cmacr.ae";
-     github = "cmacrae";
+-
++  
+   installPhase = ''
+-    mkdir -p $out/share/icons
+-    cp -r . $out/share/icons
++    mkdir -p $out/share/icons/candy-icons
++    cp -r . $out/share/icons/candy-icons
+   '';
+ 
+   meta = with lib; {
