@@ -1,19 +1,28 @@
-From: "futu2" <futu2@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: callCabal2Nix
-Date: Wed, 04 Oct 2023 15:16:09 +0000
-Message-ID: <251884.c1747103356@nixpkgs.nixlore.dev>
-In-Reply-To: <251884@nixpkgs.nixlore.dev>
-References: <251884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vinegar: init at 1.5.4
+Date: Fri, 06 Oct 2023 10:58:57 +0000
+Message-ID: <251795.rc1348572689@nixpkgs.nixlore.dev>
+In-Reply-To: <251795.rc1344333750@nixpkgs.nixlore.dev>
+References: <251795@nixpkgs.nixlore.dev> <251795.rc1344333750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251884#issuecomment-1747103356
-X-GitHub-Login: futu2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251795#discussion_r1348572689
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-True. Suffered a lot.
-A few of tutorials but each only mentioned some part of usage, likes, 
-https://bytes.zone/posts/callcabal2nix/
+> diff --git a/pkgs/games/vinegar/default.nix b/pkgs/games/vinegar/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +      hash = "sha256-FQ7ldW7cvAhHEcKLP5+IybGsRQdhM21/nTIoTKeU2Gs=";
+> +    };
+> +
+> +    vendorHash = "sha256-eRgmyl3y/E9InYD0q3q1jFhWpLFFBowS8WleeLKGWjM=";
+> +
+> +    makeFlags = [
+> +      "PREFIX=$(out)"
+> +      "VERSION=${version}"
 
-btw, where can I find the source code of callCabal2nix?
+Thanks for the pointer.
+Dropping `VERSION` from flags.
