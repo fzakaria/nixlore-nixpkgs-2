@@ -1,25 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] release.nix: generate bootstrap tools for musl
-Date: Fri, 06 Oct 2023 16:36:10 +0000
-Message-ID: <258564.rc1348960643@nixpkgs.nixlore.dev>
-In-Reply-To: <258564.rc1344229566@nixpkgs.nixlore.dev>
-References: <258564@nixpkgs.nixlore.dev> <258564.rc1344229566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netdata: fix build without cloud support
+Date: Fri, 06 Oct 2023 16:46:13 +0000
+Message-ID: <258801.rc1348970137@nixpkgs.nixlore.dev>
+In-Reply-To: <258801.patch.4b3012c59fcf@nixpkgs.nixlore.dev>
+References: <258801@nixpkgs.nixlore.dev> <258801.patch.4b3012c59fcf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258564#discussion_r1348960643
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258801#discussion_r1348970137
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-> @@ -11,8 +11,8 @@
->  { nixpkgs ? { outPath = (import ../../lib).cleanSource ../..; revCount = 1234; shortRev = "abcdef"; revision = "0000000000000000000000000000000000000000"; }
->  , officialRelease ? false
->    # The platforms for which we build Nixpkgs.
-> -, supportedSystems ? [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ]
-> -, limitedSupportedSystems ? [ "i686-linux" ]
-> +, supportedSystems ? [ "x86_64-unknown-linux-gnu" "x86_64-apple-darwin" "aarch64-unknown-linux-gnu" "aarch64-apple-darwin" ]
-> +, limitedSupportedSystems ? [ "aarch64-unknown-linux-musl" "i686-unknown-linux-gnu" "x86_64-unknown-linux-musl" ]
+> diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+> @@ -2,13 +2,13 @@
+> [...]
+> +, bash, curl, jemalloc, json_c, libuv, zlib, libyaml
+>  , libcap, libuuid, lm_sensors, protobuf
+>  , withCups ? false, cups
+>  , withDBengine ? true, lz4
+>  , withIpmi ? (!stdenv.isDarwin), freeipmi
+>  , withNetfilter ? (!stdenv.isDarwin), libmnl, libnetfilter_acct
+> -, withCloud ? (!stdenv.isDarwin), json_c
+> +, withCloud ? false && (!stdenv.isDarwin)
 
-Ah right, renaming jobs would be unpleasant.
+this is always… false?
