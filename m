@@ -1,21 +1,25 @@
-From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uhd: build with utils by default
-Date: Fri, 06 Oct 2023 16:18:36 +0000
-Message-ID: <258968.c1751036448@nixpkgs.nixlore.dev>
-In-Reply-To: <258968@nixpkgs.nixlore.dev>
-References: <258968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] release.nix: generate bootstrap tools for musl
+Date: Fri, 06 Oct 2023 16:27:35 +0000
+Message-ID: <258564.rc1348947876@nixpkgs.nixlore.dev>
+In-Reply-To: <258564.rc1344229566@nixpkgs.nixlore.dev>
+References: <258564@nixpkgs.nixlore.dev> <258564.rc1344229566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258968#issuecomment-1751036448
-X-GitHub-Login: hexagonal-sun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258564#discussion_r1348947876
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> OK so now I observe compilation errors in ofborg due to dpdk support enabled.
+> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+> @@ -11,8 +11,8 @@
+>  { nixpkgs ? { outPath = (import ../../lib).cleanSource ../..; revCount = 1234; shortRev = "abcdef"; revision = "0000000000000000000000000000000000000000"; }
+>  , officialRelease ? false
+>    # The platforms for which we build Nixpkgs.
+> -, supportedSystems ? [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ]
+> -, limitedSupportedSystems ? [ "i686-linux" ]
+> +, supportedSystems ? [ "x86_64-unknown-linux-gnu" "x86_64-apple-darwin" "aarch64-unknown-linux-gnu" "aarch64-apple-darwin" ]
+> +, limitedSupportedSystems ? [ "aarch64-unknown-linux-musl" "i686-unknown-linux-gnu" "x86_64-unknown-linux-musl" ]
 
-Interesting.  Where do you see the status of ofborg builds? I can't seem to see anything in the `Checks` section.
-
-> It might be possible to fix it via an update, but let's not deal with that here, and add a comment near `enableDpdk ? false` stating that there are compilation errors when this feature is enabled.
-
-Agreed.  I've now pushed changes that disabled the Dpdk feature for now.
+I've had a go at the first one, but it's too much work.  Maybe one day.  It would also have some other drawbacks, like renaming every single Hydra job.  I'll see how feasible the second one is.
