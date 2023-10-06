@@ -1,19 +1,19 @@
 From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: 6.0.26 -> 6.0.27
-Date: Fri, 06 Oct 2023 16:30:24 +0000
-Message-ID: <259401.r1662268076@nixpkgs.nixlore.dev>
-In-Reply-To: <259401@nixpkgs.nixlore.dev>
-References: <259401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dafny: 4.2.0 -> 4.3.0
+Date: Fri, 06 Oct 2023 16:34:04 +0000
+Message-ID: <259398.c1751073943@nixpkgs.nixlore.dev>
+In-Reply-To: <259398@nixpkgs.nixlore.dev>
+References: <259398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259401#pullrequestreview-1662268076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259398#issuecomment-1751073943
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 259398` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-![2023-10-06_18-29](https://github.com/NixOS/nixpkgs/assets/89321978/697d4aef-9977-4f06-8385-cdf2d896fc6b)
+  1 package built:
 
-Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>
+- dafny
