@@ -1,29 +1,31 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] transmission_4: fix darwin build
-Date: Fri, 06 Oct 2023 11:00:02 +0000
-Message-ID: <259361.rc1348573628@nixpkgs.nixlore.dev>
-In-Reply-To: <259361.rc1348565857@nixpkgs.nixlore.dev>
-References: <259361@nixpkgs.nixlore.dev> <259361.rc1348565857@nixpkgs.nixlore.dev>
+Subject: Re: syncthing fails to delete old folders
+Date: Fri, 06 Oct 2023 11:01:46 +0000
+Message-ID: <259256.c1750413965@nixpkgs.nixlore.dev>
+In-Reply-To: <259256@nixpkgs.nixlore.dev>
+References: <259256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259361#discussion_r1348573628
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259256#issuecomment-1750413965
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/transmission/4.nix b/pkgs/applications/networking/p2p/transmission/4.nix
-> @@ -37,14 +37,17 @@
->  , apparmorRulesFromClosure
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +let
-> +  # Needs macOS >= 10.14.6
-> +  stdenv' = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
+yeah the PR sadly isn't complete, I just used it as a test for my local systems where I just override everything. I guess we need to handle individual overrides better, but not sure how.
 
-> why not just use `darwin.apple_sdk_11_0.callPackage` in `all-packages.nix`?
-> 
-> iirc it's a noop on linux etc, anyways and that way, it can be more easily removed, once it becomes the default.
+setting
+```
+settings.folders."/home/lass/sync".devices = [ "laptop" "desktop" ];
+```
 
-Sounds good, let's try that.
+wold result in a nixos configuration of
+```
+settings.folders."/home/lass/sync" = {
+  path = "/home/lass/sync";
+  id = "/home/lass/sync";
+  devices = [ "laptop" "desktop" ];
+};
+```
+
+when I initially wrote this module this seemed unique enough and like a sane default. I thought about hashing the key for the id, but this would have ended in unnecessary long keys.
