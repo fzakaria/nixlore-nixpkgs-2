@@ -1,24 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bayazidbh" <bayazidbh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.{torch,torch-bin}: 2.0.1 -> 2.1.1
-Date: Fri, 06 Oct 2023 06:53:33 +0000
-Message-ID: <259068.rc1348314833@nixpkgs.nixlore.dev>
-In-Reply-To: <259068.rc1347720436@nixpkgs.nixlore.dev>
-References: <259068@nixpkgs.nixlore.dev> <259068.rc1347720436@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_soundconverter_4.0.3_=E2=86=92_4.0.4?=
+Date: Fri, 06 Oct 2023 06:56:00 +0000
+Message-ID: <259338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259068#discussion_r1348314833
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259338
+X-GitHub-Login: bayazidbh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -13923,7 +13924,9 @@ self: super: with self; {
->  
->    torchvision = callPackage ../development/python-modules/torchvision { };
->  
-> -  torchvision-bin = callPackage ../development/python-modules/torchvision/bin.nix { };
-> +  torchvision-bin = callPackage ../development/python-modules/torchvision/bin.nix {
-> +    cudaPackages = pkgs.cudaPackages_12;
+- Package name: soundconverter
+- Latest released version: [4.0.4](https://github.com/kassoulet/soundconverter/releases/latest)
 
-No, torchvision now needs cudart 12. This is why I have added this line.
+- Current version on the unstable channel: [4.0.3](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=soundconverter)
+- Current version on the stable/release channel: [4.0.3](https://search.nixos.org/packages?channel=23.05&from=0&size=50&sort=relevance&type=packages&query=soundconverter)
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@jakubgs 
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/259338
