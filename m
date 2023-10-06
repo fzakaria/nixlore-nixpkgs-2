@@ -1,12 +1,12 @@
 From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] reactphysics3d: init at 0.9.0
-Date: Fri, 06 Oct 2023 06:56:23 +0000
-Message-ID: <258555.rc1348317012@nixpkgs.nixlore.dev>
-In-Reply-To: <258555@nixpkgs.nixlore.dev>
-References: <258555@nixpkgs.nixlore.dev>
+Date: Fri, 06 Oct 2023 06:59:21 +0000
+Message-ID: <258555.rc1348319460@nixpkgs.nixlore.dev>
+In-Reply-To: <258555.rc1348317012@nixpkgs.nixlore.dev>
+References: <258555@nixpkgs.nixlore.dev> <258555.rc1348317012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258555#discussion_r1348317012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258555#discussion_r1348319460
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "reactphysics3d";
 > +    rev = "v${finalAttrs.version}";
 
-I am generally not a friend of this.
+In the latter case, there would be *some* error reporting, on overrding the version rather than just substituting the old sources (as it would happen now).
 
-This does not help overriding the version of a package, just confuse users.
-
-Either move the version into a `let`, hardcode it in both locations or make it part of the `src`-drvs `name` (which is sadly discouraged).
+At the end, whatever you do, an explicit override of the `src` will always be required, and therefore using `finalAttrs` in the definition of `src` doesn't make sense.
