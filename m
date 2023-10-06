@@ -1,15 +1,21 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rimgo: init at 1.2.0 & module
-Date: Fri, 06 Oct 2023 15:52:34 +0000
-Message-ID: <253548.c1750970489@nixpkgs.nixlore.dev>
-In-Reply-To: <253548@nixpkgs.nixlore.dev>
-References: <253548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc: work around clang limitations
+Date: Fri, 06 Oct 2023 19:32:55 +0000
+Message-ID: <253530.r1662680413@nixpkgs.nixlore.dev>
+In-Reply-To: <253530@nixpkgs.nixlore.dev>
+References: <253530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253548#issuecomment-1750970489
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253530#pullrequestreview-1662680413
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks finally
+Approved.
+
+Couldn't work out the proper override so I just merged in the LLVM bump. Reproduced both failure and success with that. So looks good to me.
+
+I fixed a couple typos in the commit.
+
+Reviewed-by: toonn <toonn@users.noreply.github.com>
