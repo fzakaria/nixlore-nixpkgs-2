@@ -1,15 +1,15 @@
-From: "Craftzman7" <Craftzman7@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Postman cannot be downloaded from nixpkgs.
-Date: Fri, 06 Oct 2023 14:39:07 +0000
-Message-ID: <259147.c1750794082@nixpkgs.nixlore.dev>
-In-Reply-To: <259147@nixpkgs.nixlore.dev>
-References: <259147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] go_1_19: 1.19.12 -> 1.19.13
+Date: Fri, 06 Oct 2023 14:39:24 +0000
+Message-ID: <259364.merged.1696603164@nixpkgs.nixlore.dev>
+In-Reply-To: <259364@nixpkgs.nixlore.dev>
+References: <259364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259147#issuecomment-1750794082
-X-GitHub-Login: Craftzman7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259364
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure we have to remove it. If there's a rule saying we have to then cite it. (I couldn't find one)
+Merged into release-23.05 as f7274c77bf3138c4115276513c6521b0540b5d2e.
