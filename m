@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerc: 0.15.2 -> 0.16.0
-Date: Fri, 06 Oct 2023 19:17:34 +0000
-Message-ID: <257771.merged.1696619854@nixpkgs.nixlore.dev>
-In-Reply-To: <257771@nixpkgs.nixlore.dev>
-References: <257771@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2023-5217 (libvpx heap buffer overflow) tracking
+Date: Fri, 06 Oct 2023 19:36:45 +0000
+Message-ID: <258048.c1751316523@nixpkgs.nixlore.dev>
+In-Reply-To: <258048@nixpkgs.nixlore.dev>
+References: <258048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257771
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258048#issuecomment-1751316523
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db71e08dcbc012e631336687794de0dd31ccc7bf.
+`qtwebengine` uses system libvpx thus should not be affected.
