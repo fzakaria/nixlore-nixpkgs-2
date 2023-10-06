@@ -1,17 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [23.05] woodpecker-*: 0.15.8 -> 0.15.11, mark knownVulnerabilities CVE-2023-40034
-Date: Fri, 06 Oct 2023 08:38:23 +0000
-Message-ID: <259258.r1661386510@nixpkgs.nixlore.dev>
-In-Reply-To: <259258@nixpkgs.nixlore.dev>
-References: <259258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsmasq: enable nftset support
+Date: Fri, 06 Oct 2023 08:45:00 +0000
+Message-ID: <259344.r1661397478@nixpkgs.nixlore.dev>
+In-Reply-To: <259344@nixpkgs.nixlore.dev>
+References: <259344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259258#pullrequestreview-1661386510
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259344#pullrequestreview-1661397478
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
