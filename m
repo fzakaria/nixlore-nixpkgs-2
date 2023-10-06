@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lefthook: 1.4.8 -> 1.5.1
-Date: Fri, 06 Oct 2023 13:37:03 +0000
-Message-ID: <259381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lefthook: 1.4.8 -> 1.5.1
+Date: Fri, 06 Oct 2023 13:37:04 +0000
+Message-ID: <259381.patch.31ebf905e883@nixpkgs.nixlore.dev>
+In-Reply-To: <259381@nixpkgs.nixlore.dev>
+References: <259381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259381/commits/31ebf905e8830af5960459389b4d886f2df6ee63
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,45 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/evilmartians/lefthook/compare/v1.4.8...v1.5.1
 
 Changelog: https://github.com/evilmartians/lefthook/raw/v1.5.1/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259381
-base-commit: e1ee359d16a1886f0771cc433a00827da98d861c
+ pkgs/applications/version-management/lefthook/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                           | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/lefthook/default.nix b/pkgs/applications/version-management/lefthook/default.nix
+index b5cb93e71ea6..1fb7c165571c 100644
+--- a/pkgs/applications/version-management/lefthook/default.nix
++++ b/pkgs/applications/version-management/lefthook/default.nix
+@@ -6,7 +6,7 @@
+ 
+ let
+   pname = "lefthook";
+-  version = "1.4.8";
++  version = "1.5.1";
+ in
+ buildGoModule rec {
+   inherit pname version;
+@@ -15,7 +15,7 @@ buildGoModule rec {
+     owner = "evilmartians";
+     repo = "lefthook";
+     rev = "v${version}";
+-    hash = "sha256-lK2JGENCqfNXXzZBHirEoOB5+ktea38ypb2VD7GWxhg=";
++    hash = "sha256-v6COZt4ylhpPfPNQLSN0XDpjVk8E2ZUDIP4TU+Uzk5A=";
+   };
+ 
+   vendorHash = "sha256-/VLS7+nPERjIU7V2CzqXH69Z3/y+GKZbAFn+KcRKRuA=";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c04f16cfb5de..67f56c5d7567 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2495,7 +2495,9 @@ with pkgs;
+ 
+   labctl = callPackage ../tools/networking/labctl { };
+ 
+-  lefthook = callPackage ../applications/version-management/lefthook { };
++  lefthook = callPackage ../applications/version-management/lefthook {
++    buildGoModule = buildGo121Module;
++  };
+ 
+   legit = callPackage ../applications/version-management/legit { };
+ 
