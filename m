@@ -1,60 +1,47 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] xfce.xfce4-taskmanager: 1.5.5 -> 1.5.6
-Date: Fri, 06 Oct 2023 13:51:55 +0000
-Message-ID: <259382.patch.26189ecc33c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] xfce.thunar: Fix log spam with new GLib
+Date: Fri, 06 Oct 2023 13:51:56 +0000
+Message-ID: <259382.patch.0b31c97a0096@nixpkgs.nixlore.dev>
 In-Reply-To: <259382@nixpkgs.nixlore.dev>
 References: <259382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259382/commits/26189ecc33c76ddcb6e81a3d5d881836c0366a41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259382/commits/0b31c97a009650af47bfbd627e92c611413e53f1
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/apps/xfce4-taskmanager/-/compare/xfce4-taskmanager-1.5.5...xfce4-taskmanager-1.5.6
----
- .../xfce/applications/xfce4-taskmanager/default.nix       | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+https://gitlab.xfce.org/xfce/thunar/-/issues/1204
 
-diff --git a/pkgs/desktops/xfce/applications/xfce4-taskmanager/default.nix b/pkgs/desktops/xfce/applications/xfce4-taskmanager/default.nix
-index 4eb6786ffddc..dc2412b329c8 100644
---- a/pkgs/desktops/xfce/applications/xfce4-taskmanager/default.nix
-+++ b/pkgs/desktops/xfce/applications/xfce4-taskmanager/default.nix
-@@ -1,30 +1,34 @@
- { lib
- , mkXfceDerivation
+This is previously in 2.76.0 and is now back.
+---
+ pkgs/desktops/xfce/core/thunar/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/desktops/xfce/core/thunar/default.nix b/pkgs/desktops/xfce/core/thunar/default.nix
+index b0f8a02f6d7e..473757ae20a3 100644
+--- a/pkgs/desktops/xfce/core/thunar/default.nix
++++ b/pkgs/desktops/xfce/core/thunar/default.nix
+@@ -1,4 +1,5 @@
+ { mkXfceDerivation
++, fetchpatch
+ , lib
+ , docbook_xsl
  , exo
-+, glib
- , gtk3
- , libxfce4ui
- , xfconf
- , libwnck
-+, libX11
- , libXmu
- }:
+@@ -25,6 +26,15 @@ let unwrapped = mkXfceDerivation {
  
- mkXfceDerivation {
-   category = "apps";
-   pname = "xfce4-taskmanager";
--  version = "1.5.5";
-+  version = "1.5.6";
-   odd-unstable = false;
+   sha256 = "sha256-pxIblhC40X0wdE6+uvmV5ypp4sOZtzn/evcS33PlNpU=";
  
--  sha256 = "sha256-worHYB9qibRxMaCYQ0+nHA9CSTColewgahyrXiPOnQA=";
-+  sha256 = "sha256-2NkjaK6xXsrMimriO2/gTOZowt9KTX4MrWJpPXM0w68=";
- 
++  patches = [
++    # Fix log spam with new GLib
++    # https://gitlab.xfce.org/xfce/thunar/-/issues/1204
++    (fetchpatch {
++      url = "https://gitlab.xfce.org/xfce/thunar/-/commit/2f06fcdbedbc59d9f90ccd3df07fce417cea391d.patch";
++      sha256 = "sha256-nvYakT4GJkQYmubgZF8GJIA/m7+6ZPbmD0HSgMcCh10=";
++    })
++  ];
++
    nativeBuildInputs = [
-     exo
-   ];
- 
-   buildInputs = [
-+    glib
-     gtk3
-     libxfce4ui
-     xfconf
-     libwnck
-+    libX11
-     libXmu
-   ];
- 
+     docbook_xsl
+     gobject-introspection
