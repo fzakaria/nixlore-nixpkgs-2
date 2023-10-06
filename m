@@ -1,15 +1,20 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: systemd >=254-rc1 (cross-compiling to armv7l-linux)
-Date: Fri, 06 Oct 2023 17:46:59 +0000
-Message-ID: <259400.closed.1696614419@nixpkgs.nixlore.dev>
-In-Reply-To: <259400@nixpkgs.nixlore.dev>
-References: <259400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orcania: 2.3.2 -> 2.3.3
+Date: Fri, 06 Oct 2023 17:47:21 +0000
+Message-ID: <259407.c1751182029@nixpkgs.nixlore.dev>
+In-Reply-To: <259407@nixpkgs.nixlore.dev>
+References: <259407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259400
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259407#issuecomment-1751182029
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 259407` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- orcania
+- yder
