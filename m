@@ -1,25 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Create a CI workflow which checks if a PR conflicts on select branches
-Date: Fri, 06 Oct 2023 08:09:27 +0000
-Message-ID: <259345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fq: 0.7.0 -> 0.8.0
+Date: Fri, 06 Oct 2023 08:14:02 +0000
+Message-ID: <259298.r1661344861@nixpkgs.nixlore.dev>
+In-Reply-To: <259298@nixpkgs.nixlore.dev>
+References: <259298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/259345
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259298#pullrequestreview-1661344861
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sometimes a PR which targets master already has a conflicting change on either staging-next or staging.
+Approved.
 
-This workflow would lessen the merge conflicts from the periodic `master -> staging-next -> staging` merges
+Result of `nixpkgs-review pr 259298` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-No need to check staging PRs because master is merged to staging periodically therefore GitHub can show the merge conflict.
+  1 package built:
 
-The workflow should do something like this
+- fq
 
-Merge commits from a PR targeting master to the staging branches.
-Run `git diff` if the merge failed.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/259345
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
