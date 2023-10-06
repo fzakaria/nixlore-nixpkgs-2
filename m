@@ -1,27 +1,24 @@
-From: "DerGuteMoritz" <DerGuteMoritz@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] babashka: use upstream version of Clojure tools
-Date: Fri, 06 Oct 2023 10:27:19 +0000
-Message-ID: <257473.rc1348541750@nixpkgs.nixlore.dev>
-In-Reply-To: <257473.rc1347796686@nixpkgs.nixlore.dev>
-References: <257473@nixpkgs.nixlore.dev> <257473.rc1347796686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.pythonImportsCheckHook: restrict to propagated build inputs
+Date: Fri, 06 Oct 2023 13:15:56 +0000
+Message-ID: <257527.c1750665983@nixpkgs.nixlore.dev>
+In-Reply-To: <257527@nixpkgs.nixlore.dev>
+References: <257527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257473#discussion_r1348541750
-X-GitHub-Login: DerGuteMoritz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257527#issuecomment-1750665983
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/babashka/default.nix b/pkgs/development/interpreters/babashka/default.nix
-> @@ -6,94 +6,109 @@
-> [...]
-> +      "--native-image-info"
-> +      "--enable-preview"
->      ];
-> +
-> +    doInstallCheck = true;
-> +
-> +    installCheckPhase = ''
-> +      $out/bin/bb --version | grep '${version}'
+@FRidh @mweinelt @jonringer @tjni sorry for the ping, i'd like to get this in before the ZHF feature freeze in 10 days.
 
-(unfortunately, I don't have access to a macOS to poke at it myself ...)
+I've now built all packages that grep for `"pythonImportsCheck"`, made a touchup change to the import hook, and rebased onto `staging...master`. I don't have merge conflicts with master, only staging. 
+
+Should we
+
+1. strip the `FIXME`s, rebase on top of staging, merge this into staging, then deal with any packages i might have missed there,
+2. or do a design change (see [comment](https://github.com/NixOS/nixpkgs/pull/257527#issuecomment-1743147830)) and maybe setup a hydra job for this PR?
+
+btw, i'll be afk until Monday, but will answer here by mobile
