@@ -1,40 +1,67 @@
-From: "aldoborrero" <aldoborrero@users.noreply.github.com>
+From: "Aldo Borrero" <82811+aldoborrero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lndinit: init at 0.1.5-beta
-Date: Fri, 06 Oct 2023 15:34:43 +0000
-Message-ID: <259404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lndinit: init at 0.1.5-beta
+Date: Fri, 06 Oct 2023 15:34:44 +0000
+Message-ID: <259404.patch.aa934c226b1f@nixpkgs.nixlore.dev>
+In-Reply-To: <259404@nixpkgs.nixlore.dev>
+References: <259404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259404/commits/aa934c226b1f5650b0fe3223a1273a7de9a027cd
 X-GitHub-Login: aldoborrero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Introduction of `[lndinit](https://github.com/lightninglabs/lndinit)`: A wallet initializer for lightning networks.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259404
-base-commit: fea7f3fb2c7eb0fb5eae5b91c3a590ae31fc1141
+ .../blockchains/lndinit/default.nix           | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/blockchains/lndinit/default.nix
+
+diff --git a/pkgs/applications/blockchains/lndinit/default.nix b/pkgs/applications/blockchains/lndinit/default.nix
+new file mode 100644
+index 000000000000..4d982183a36c
+--- /dev/null
++++ b/pkgs/applications/blockchains/lndinit/default.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++buildGoModule rec {
++  pname = "lndinit";
++  version = "0.1.5-beta";
++
++  src = fetchFromGitHub {
++    owner = "lightninglabs";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-7ibjDIDKP1ASvCWiF03aLCR6RXqLxmdkR5UZoU3dneA=";
++  };
++
++  vendorHash = "sha256-2AHU5/XSDJAEvAg7LmGxCmrJ/oS84fNF3mXigKFDsb4=";
++
++  subPackages = ["."];
++
++  meta = with lib; {
++    description = "Wallet initializer utility for lnd";
++    homepage = "https://github.com/lightninglabs/lndinit";
++    mainProgram = pname;
++    license = licenses.mit;
++    maintainers = with maintainers; [aldoborrero];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index faa6d3e35a8c..5d969e4d0463 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37299,6 +37299,8 @@ with pkgs;
+ 
+   lndconnect = callPackage ../applications/blockchains/lndconnect { };
+ 
++  lndinit = callPackage ../applications/blockchains/lndinit { };
++
+   lndhub-go = callPackage ../applications/blockchains/lndhub-go { };
+ 
+   lndmanage = callPackage ../applications/blockchains/lndmanage { };
