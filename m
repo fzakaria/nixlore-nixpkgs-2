@@ -1,15 +1,15 @@
-From: "mbey-mw" <mbey-mw@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nginx proxy suddenly fails with 'No such file or directory' on large POST
-Date: Fri, 06 Oct 2023 13:30:05 +0000
-Message-ID: <257812.closed.1696599005@nixpkgs.nixlore.dev>
-In-Reply-To: <257812@nixpkgs.nixlore.dev>
-References: <257812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inih: 56 -> 57
+Date: Fri, 06 Oct 2023 13:55:00 +0000
+Message-ID: <257690.merged.1696600500@nixpkgs.nixlore.dev>
+In-Reply-To: <257690@nixpkgs.nixlore.dev>
+References: <257690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257812
-X-GitHub-Login: mbey-mw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257690
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 20f41f97a6345a3b625b91a2729ddb32c8bd73b1.
