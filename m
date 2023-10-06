@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zprint: 1.2.7 -> 1.2.8
-Date: Fri, 06 Oct 2023 22:51:52 +0000
-Message-ID: <258868.r1662887568@nixpkgs.nixlore.dev>
-In-Reply-To: <258868@nixpkgs.nixlore.dev>
-References: <258868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] juju: 3.2.2 -> 3.2.3
+Date: Fri, 06 Oct 2023 22:52:35 +0000
+Message-ID: <258795.r1662887927@nixpkgs.nixlore.dev>
+In-Reply-To: <258795@nixpkgs.nixlore.dev>
+References: <258795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258868#pullrequestreview-1662887568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258795#pullrequestreview-1662887927
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 258868 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 258795 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- zprint
+- juju
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
