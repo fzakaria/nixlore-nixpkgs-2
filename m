@@ -1,47 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memray: 1.9.1 -> 1.10.0
-Date: Fri, 06 Oct 2023 06:09:58 +0000
-Message-ID: <259325.patch.61a4911e6886@nixpkgs.nixlore.dev>
-In-Reply-To: <259325@nixpkgs.nixlore.dev>
-References: <259325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] checkov: 2.5.4 -> 2.5.6
+Date: Fri, 06 Oct 2023 06:10:08 +0000
+Message-ID: <259326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259325/commits/61a4911e6886884dc1ec80b80ccb615bfe5dd93f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259326
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/bloomberg/memray/releases/tag/1.10.0
----
- pkgs/development/tools/memray/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/2.5.4...2.5.6
 
-diff --git a/pkgs/development/tools/memray/default.nix b/pkgs/development/tools/memray/default.nix
-index 438383ef8633..1a7fb2a91dcc 100644
---- a/pkgs/development/tools/memray/default.nix
-+++ b/pkgs/development/tools/memray/default.nix
-@@ -8,13 +8,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "memray";
--  version = "1.9.1";
-+  version = "1.10.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "bloomberg";
-     repo = pname;
--    rev = "refs/tags/v${version}";
-+    rev = "refs/tags/${version}";
-     hash = "sha256-DaJ1Hhg7q4ckA5feUx0twOsmy28v5aBBCTUAkn43xAo=";
-   };
- 
-@@ -66,6 +66,6 @@ python3.pkgs.buildPythonApplication rec {
-     license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-     platforms = platforms.linux;
--    changelog = "https://github.com/bloomberg/memray/releases/tag/v${version}";
-+    changelog = "https://github.com/bloomberg/memray/releases/tag/${version}";
-   };
- }
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/2.5.6
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/259326
+base-commit: b3e14b9045a7805ddde2790652744b731caebaaf
