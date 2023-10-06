@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "i077" <i077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supersonic: init at 0.5.2
-Date: Fri, 06 Oct 2023 14:00:41 +0000
-Message-ID: <257973.merged.1696600841@nixpkgs.nixlore.dev>
-In-Reply-To: <257973@nixpkgs.nixlore.dev>
-References: <257973@nixpkgs.nixlore.dev>
+Subject: Re: CVE-2023-5217 (libvpx heap buffer overflow) tracking
+Date: Fri, 06 Oct 2023 16:15:44 +0000
+Message-ID: <258048.c1751027514@nixpkgs.nixlore.dev>
+In-Reply-To: <258048@nixpkgs.nixlore.dev>
+References: <258048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257973
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/258048#issuecomment-1751027514
+X-GitHub-Login: i077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca95b373cda1757f3b41dfe16430b1e7db30c9cf.
+Zotero 6 is not affected by this according to the [dev mailing list](https://groups.google.com/g/zotero-dev/c/VWlqSLYyUEc/m/n7nJ_rAsAgAJ).
