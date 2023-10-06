@@ -1,28 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "aykevl" <aykevl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add aws-encryption-sdk Python Package
-Date: Sun, 17 Sep 2023 14:14:28 +0000
-Message-ID: <178541.rc1328099447@nixpkgs.nixlore.dev>
-In-Reply-To: <178541.patch.02cc880a0ccc@nixpkgs.nixlore.dev>
-References: <178541@nixpkgs.nixlore.dev> <178541.patch.02cc880a0ccc@nixpkgs.nixlore.dev>
+Subject: Re: darwin stdenv's ld `-no_uuid` linker flag breaks normal symbolication for debugging + profiling
+Date: Fri, 06 Oct 2023 13:49:44 +0000
+Message-ID: <178366.c1750715148@nixpkgs.nixlore.dev>
+In-Reply-To: <178366@nixpkgs.nixlore.dev>
+References: <178366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178541#discussion_r1328099447
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178366#issuecomment-1750715148
+X-GitHub-Login: aykevl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aws-encryption-sdk/default.nix b/pkgs/development/python-modules/aws-encryption-sdk/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +
-> +  disabledTests = [
-> +    # touches network
-> +    "KMS key provider"
-> +    # requires AWS credentials
-> +    "Simple JS encrypt"
-> +   ];
-> +
+This bug required an ugly workaround for the tinygo package on Darwin: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/tinygo/0003-Use-out-path-as-build-id-on-darwin.patch
 
-Could you please add `pythonImportsCheck`?
-This check will be useful in the future, as it provides a simple check even if the check phase is skipped.
+If `-no_uuid` produces a non-reproducible build then that's a bug in the linker or the build system. It is _supposed_ to be reproducible.
+
+CC @muscaln
