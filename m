@@ -1,17 +1,17 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NVMe Issues on recent kernels.
-Date: Fri, 06 Oct 2023 22:46:23 +0000
-Message-ID: <257159.c1751476866@nixpkgs.nixlore.dev>
+Date: Fri, 06 Oct 2023 22:49:36 +0000
+Message-ID: <257159.c1751478600@nixpkgs.nixlore.dev>
 In-Reply-To: <257159@nixpkgs.nixlore.dev>
 References: <257159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257159#issuecomment-1751476866
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/257159#issuecomment-1751478600
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we revert the patch mentioned here or wait for a new upstream kernel release? https://lkml.org/lkml/2023/8/16/1363
+hw-probe: https://linux-hardware.org/?probe=007bb33fbf
 
-Hey they fixed this one already. I believe y'all have a different bug. What machine is this on?
+6.5.6 does seem like it did fix it.
