@@ -1,65 +1,64 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] python311Packages.sphinxcontrib-jquery: 3.0.0 -> 4.1
-Date: Fri, 06 Oct 2023 08:58:38 +0000
-Message-ID: <259350.patch.99ed775e819c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] python311Packages.sphinxcontrib-qthelp: 1.0.3 -> 1.0.6
+Date: Fri, 06 Oct 2023 08:58:39 +0000
+Message-ID: <259350.patch.f43529adac88@nixpkgs.nixlore.dev>
 In-Reply-To: <259350@nixpkgs.nixlore.dev>
 References: <259350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259350/commits/99ed775e819c7dc4d43522206cf66e20d814cea3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259350/commits/f43529adac88c070d786189fcb6aa61c067d5213
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sphinx-contrib/jquery/compare/refs/tags/v3.0.0...v4.1
-
-Changelog: https://github.com/sphinx-contrib/jquery/blob/v4.1/CHANGES.rst
 ---
- .../sphinxcontrib-jquery/default.nix           | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ .../sphinxcontrib-qthelp/default.nix          | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-jquery/default.nix b/pkgs/development/python-modules/sphinxcontrib-jquery/default.nix
-index 2d433044f71c..16c57f5886b7 100644
---- a/pkgs/development/python-modules/sphinxcontrib-jquery/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-jquery/default.nix
-@@ -1,6 +1,7 @@
+diff --git a/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix b/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix
+index 43c8737afb5c..d526f8aad8ee 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix
+@@ -1,19 +1,27 @@
  { lib
  , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , flit-core
- , pytestCheckHook
- , sphinx
-@@ -8,16 +9,29 @@
+ , fetchPypi
+-, isPy27
++, pythonOlder
++, flit-core
+ }:
  
  buildPythonPackage rec {
-   pname = "sphinxcontrib-jquery";
--  version = "3.0.0";
-+  version = "4.1";
-   format = "pyproject";
+   pname = "sphinxcontrib-qthelp";
+-  version = "1.0.3";
+-  disabled = isPy27;
++  version = "1.0.6";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
  
-   src = fetchFromGitHub {
-     owner = "sphinx-contrib";
-     repo = "jquery";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-argG+jMUqLiWo4lKWAmHmUxotHl+ddJuJZ/zcUl9u5Q=";
-+    hash = "sha256-ZQGQcVmhWREFa2KyaOKdTz5W2AS2ur7pFp8qZ2IkxSE=";
+   src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "4c33767ee058b70dba89a6fc5c1892c0d57a54be67ddd3e7875a18d14cba5a72";
++    pname = "sphinxcontrib_qthelp";
++    inherit version;
++    hash = "sha256-YrnRoYarf17jNW2Qb2SMrLemvblNIB7nrfJttVCSmC0=";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-tests-with-sphinx7.1.patch";
-+      url = "https://github.com/sphinx-contrib/jquery/commit/ac97ce5202b05ddb6bf4e5b77151a8964b6bf632.patch";
-+      hash = "sha256-dc9bhr/af3NmrIfoVabM1lNpXbGVsJoj7jq0E1BAtHw=";
-+    })
-+    (fetchpatch {
-+      name = "fix-tests-with-sphinx7.2.patch";
-+      url = "https://github.com/sphinx-contrib/jquery/commit/03f1595b3793e087a407933fbcb757bdd3f558fc.patch";
-+      hash = "sha256-4gNG1DL/63N2FwXDy5fMApZpf/AGOGBruwPuVqgnVkc=";
-+    })
++  nativeBuildInputs = [
++    flit-core
 +  ];
 +
-   nativeBuildInputs = [
-     flit-core
-   ];
+   # Check is disabled due to circular dependency of sphinx
+   doCheck = false;
+ 
+@@ -22,7 +30,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "sphinxcontrib-qthelp is a sphinx extension which outputs QtHelp document.";
+     homepage = "https://github.com/sphinx-doc/sphinxcontrib-qthelp";
+-    license = licenses.bsd0;
++    license = licenses.bsd2;
+     maintainers = teams.sphinx.members;
+   };
+ }
