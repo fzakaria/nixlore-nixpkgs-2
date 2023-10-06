@@ -1,19 +1,15 @@
-From: "jalil-salame" <jalil-salame@users.noreply.github.com>
+From: "qhquanghuy" <qhquanghuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitoxide: 0.29.0 -> 0.30.0
-Date: Fri, 06 Oct 2023 05:00:19 +0000
-Message-ID: <257259.r1661116657@nixpkgs.nixlore.dev>
-In-Reply-To: <257259@nixpkgs.nixlore.dev>
-References: <257259@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_postman:_10.15.0_=E2=86=92_10.18.6?=
+Date: Fri, 06 Oct 2023 07:08:44 +0000
+Message-ID: <257173.c1750091324@nixpkgs.nixlore.dev>
+In-Reply-To: <257173@nixpkgs.nixlore.dev>
+References: <257173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257259#pullrequestreview-1661116657
-X-GitHub-Login: jalil-salame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257173#issuecomment-1750091324
+X-GitHub-Login: qhquanghuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me
-
-Reviewed-by: jalil-salame <jalil-salame@users.noreply.github.com>
+look like 10.18.6 download link is broken
