@@ -1,89 +1,70 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] gnome.gnome-flashback: Add mkGnomeSession
-Date: Fri, 06 Oct 2023 10:43:47 +0000
-Message-ID: <259363.patch.ba82dd7148e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] gnome.gnome-flashback: Drop --builtin
+Date: Fri, 06 Oct 2023 10:43:48 +0000
+Message-ID: <259363.patch.ad65c25dfb3a@nixpkgs.nixlore.dev>
 In-Reply-To: <259363@nixpkgs.nixlore.dev>
 References: <259363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259363/commits/ba82dd7148e0decc2d972600cce35e2d2176a499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259363/commits/ad65c25dfb3acfe9526d05e5c66a15ee9cec5524
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having this in environment.systemPackages shouldn't be worse than
-adding as XDG_DATA_DIRS in gnome-session.
+We should be able to find the session and desktop files now.
 ---
- .../services/x11/desktop-managers/gnome.nix   |  6 +++--
- .../gnome/misc/gnome-flashback/default.nix    | 25 ++++++++++---------
- 2 files changed, 17 insertions(+), 14 deletions(-)
+ .../gnome/misc/gnome-flashback/default.nix    | 26 +------------------
+ 1 file changed, 1 insertion(+), 25 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
-index 2f9c75bbfb3e..8b5daf83de1d 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
-@@ -294,7 +294,7 @@ in
-           map
-             (wm:
-               pkgs.gnome.gnome-flashback.mkSessionForWm {
--                inherit (wm) wmName wmLabel wmCommand enableGnomePanel;
-+                inherit (wm) wmName wmLabel wmCommand;
-               }
-             ) flashbackWms;
- 
-@@ -313,7 +313,9 @@ in
-         })
-       ]
-       # For /share/applications/${wmName}.desktop
--      ++ (map (wm: gnome-flashback.mkWmApplication { inherit (wm) wmName wmLabel wmCommand; }) flashbackWms);
-+      ++ (map (wm: gnome-flashback.mkWmApplication { inherit (wm) wmName wmLabel wmCommand; }) flashbackWms)
-+      # For /share/gnome-session/sessions/gnome-flashback-${wmName}.session
-+      ++ (map (wm: gnome-flashback.mkGnomeSession { inherit (wm) wmName wmLabel enableGnomePanel; }) flashbackWms);
-     })
- 
-     (mkIf serviceCfg.core-os-services.enable {
 diff --git a/pkgs/desktops/gnome/misc/gnome-flashback/default.nix b/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
-index 8e769cc6a3af..c908dca0540b 100644
+index c908dca0540b..ceb7d8d59a3d 100644
 --- a/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
 +++ b/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
-@@ -146,18 +146,19 @@ let
-           '';
+@@ -23,7 +23,6 @@
+ , upower
+ , pam
+ , wrapGAppsHook
+-, makeWrapper
+ , writeTextFile
+ , xkeyboard_config
+ , xorg
+@@ -158,29 +157,6 @@ let
          };
  
--      mkSessionForWm = { wmName, wmLabel, wmCommand, enableGnomePanel }:
+       mkSessionForWm = { wmName, wmLabel, wmCommand }:
 -        let
--          gnomeSession = writeTextFile {
--            name = "gnome-flashback-${wmName}-gnome-session";
--            destination = "/share/gnome-session/sessions/gnome-flashback-${wmName}.session";
--            text = ''
--              [GNOME Session]
--              Name=GNOME Flashback (${wmLabel})
--              ${requiredComponents wmName enableGnomePanel}
+-          executable = stdenv.mkDerivation {
+-            name = "gnome-flashback-${wmName}";
+-
+-            nativeBuildInputs = [ makeWrapper ];
+-
+-            dontUnpack = true;
+-            dontConfigure = true;
+-            dontBuild = true;
+-            dontInstall = true;
+-
+-            # gnome-flashback and gnome-panel need to be added to XDG_DATA_DIRS so that their .desktop files can be found by gnome-session.
+-            # We need to pass the --builtin flag so that gnome-session invokes gnome-session-binary instead of systemd.
+-            # If systemd is used, it doesn't use the environment we set up here and so it can't find the .desktop files.
+-            preFixup = ''
+-              makeWrapper ${gnome-session}/bin/gnome-session $out \
+-                --add-flags "--session=gnome-flashback-${wmName} --builtin" \
+-                --set-default XDG_CURRENT_DESKTOP 'GNOME-Flashback:GNOME' \
+-                --prefix XDG_DATA_DIRS : '${lib.makeSearchPath "share" [ gnome-flashback ]}'
 -            '';
 -          };
-+      mkGnomeSession = { wmName, wmLabel, enableGnomePanel }:
-+        writeTextFile {
-+          name = "gnome-flashback-${wmName}-gnome-session";
-+          destination = "/share/gnome-session/sessions/gnome-flashback-${wmName}.session";
-+          text = ''
-+            [GNOME Session]
-+            Name=GNOME Flashback (${wmLabel})
-+            ${requiredComponents wmName enableGnomePanel}
-+          '';
-+        };
- 
-+      mkSessionForWm = { wmName, wmLabel, wmCommand }:
-+        let
-           executable = stdenv.mkDerivation {
-             name = "gnome-flashback-${wmName}";
- 
-@@ -175,7 +176,7 @@ let
-               makeWrapper ${gnome-session}/bin/gnome-session $out \
-                 --add-flags "--session=gnome-flashback-${wmName} --builtin" \
-                 --set-default XDG_CURRENT_DESKTOP 'GNOME-Flashback:GNOME' \
--                --prefix XDG_DATA_DIRS : '${lib.makeSearchPath "share" [ gnomeSession gnome-flashback ]}'
-+                --prefix XDG_DATA_DIRS : '${lib.makeSearchPath "share" [ gnome-flashback ]}'
-             '';
-           };
- 
+-
+-        in
+         writeTextFile
+           {
+             name = "gnome-flashback-${wmName}-xsession";
+@@ -189,7 +165,7 @@ let
+               [Desktop Entry]
+               Name=GNOME Flashback (${wmLabel})
+               Comment=This session logs you into GNOME Flashback with ${wmLabel}
+-              Exec=${executable}
++              Exec=${gnome-session}/bin/gnome-session --session=gnome-flashback-${wmName}
+               TryExec=${wmCommand}
+               Type=Application
+               DesktopNames=GNOME-Flashback;GNOME;
