@@ -1,40 +1,56 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_ocamlPackages.lwt:_5.6.1_=E2=86=92_5.7.0?=
-Date: Fri, 06 Oct 2023 06:13:16 +0000
-Message-ID: <259327@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_ocamlPackages.kafka=5Flwt:_disable_for_OCaml_?= =?utf-8?q?=E2=89=A5_5.0?=
+Date: Fri, 06 Oct 2023 06:13:17 +0000
+Message-ID: <259327.patch.ff910956e9ff@nixpkgs.nixlore.dev>
+In-Reply-To: <259327@nixpkgs.nixlore.dev>
+References: <259327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259327/commits/ff910956e9ff28596537c604453c12c4bef5fd44
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/ocsigen/lwt/releases/tag/5.7.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/259327
-base-commit: f4355671370e9df7b2f9bf4d72fcea4bc60c53e8
+ pkgs/development/ocaml-modules/kafka/default.nix | 2 --
+ pkgs/development/ocaml-modules/kafka/lwt.nix     | 7 ++++++-
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/kafka/default.nix b/pkgs/development/ocaml-modules/kafka/default.nix
+index 7636942033a9..28c380a4616d 100644
+--- a/pkgs/development/ocaml-modules/kafka/default.nix
++++ b/pkgs/development/ocaml-modules/kafka/default.nix
+@@ -5,8 +5,6 @@ buildDunePackage rec {
+   pname = "kafka";
+   version = "0.5";
+ 
+-  useDune2 = true;
+-
+   src = fetchurl {
+     url = "https://github.com/didier-wenzek/ocaml-kafka/releases/download/${version}/kafka-${version}.tbz";
+     sha256 = "0m9212yap0a00hd0f61i4y4fna3141p77qj3mm7jl1h4q60jdhvy";
+diff --git a/pkgs/development/ocaml-modules/kafka/lwt.nix b/pkgs/development/ocaml-modules/kafka/lwt.nix
+index a6cef66b2761..da931d6e8bff 100644
+--- a/pkgs/development/ocaml-modules/kafka/lwt.nix
++++ b/pkgs/development/ocaml-modules/kafka/lwt.nix
+@@ -1,13 +1,18 @@
+ { buildDunePackage
++, ocaml
++, lib
+ , kafka
+ , lwt
+ , cmdliner
+ }:
+ 
++lib.throwIf (lib.versionAtLeast ocaml.version "5.0")
++  "kafka_lwt is not available for OCaml ${ocaml.version}"
++
+ buildDunePackage rec {
+   pname = "kafka_lwt";
+ 
+-  inherit (kafka) version useDune2 src;
++  inherit (kafka) version src;
+ 
+   buildInputs = [ cmdliner ];
+ 
