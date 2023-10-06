@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eunomia-cc: init at 1.0.11
-Date: Fri, 06 Oct 2023 08:54:25 +0000
-Message-ID: <212119.rc1348438176@nixpkgs.nixlore.dev>
-In-Reply-To: <212119.r1661411179@nixpkgs.nixlore.dev>
-References: <212119@nixpkgs.nixlore.dev> <212119.r1661411179@nixpkgs.nixlore.dev>
+Date: Fri, 06 Oct 2023 08:55:18 +0000
+Message-ID: <212119.rc1348439179@nixpkgs.nixlore.dev>
+In-Reply-To: <212119.rc1348436742@nixpkgs.nixlore.dev>
+References: <212119@nixpkgs.nixlore.dev> <212119.rc1348436742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212119#discussion_r1348438176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212119#discussion_r1348439179
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/compilers/eunomia-bpf/eunomia-cc/default.nix b/pkgs/development/compilers/eunomia-bpf/eunomia-cc/default.nix
 > @@ -0,0 +1,114 @@
 > [...]
-> +    export HOME=$NIX_BUILD_TOP
-> +  '';
+> +    buildInputs = [ llvmPackages_16.clang llvmPackages_16.libllvm.dev elfutils zlib ];
 > +
-> +  checkFlags = [
-> +    # requires network access
-> +    "--skip=bpf_compiler::tests::test_generate_custom_btf"
+> +    buildPhase = ''
+> +      make -C src
+> +    '';
 > +
-> +    # FIXME: requires dynamic link `libclang` or clang binary which are not found in check env
+> +    installPhase = ''
+> +      # dir structure compatible with `build.rs` from upstream
 
-Interesting. What if you set `LIBCLANG_PATH` and `PATH`, in `preCheck`? like you do in `postFixup`?
+Perhaps this comment should even be above `buildPhase`, as it is overridden first.
