@@ -1,15 +1,25 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: add systemd-tmpfiles exclusion of temporary directories
-Date: Fri, 06 Oct 2023 12:38:50 +0000
-Message-ID: <257828.c1750591361@nixpkgs.nixlore.dev>
-In-Reply-To: <257828@nixpkgs.nixlore.dev>
-References: <257828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] blender: implement multiple versions, move to fetchFromGitea
+Date: Fri, 06 Oct 2023 12:39:28 +0000
+Message-ID: <257780.rc1348667923@nixpkgs.nixlore.dev>
+In-Reply-To: <257780.rc1348666508@nixpkgs.nixlore.dev>
+References: <257780@nixpkgs.nixlore.dev> <257780.rc1348666508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257828#issuecomment-1750591361
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/257780#discussion_r1348667923
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, thank you for the test!
+> diff --git a/pkgs/applications/misc/blender/wrapper.nix b/pkgs/applications/misc/blender/wrapper.nix
+> @@ -2,7 +2,7 @@
+>  , lib
+>  , blender
+>  , makeWrapper
+> -, python3Packages
+> +, pythonPackages
+
+`pythonPackages ? blender.pythonPackages`
+
+Just check if it gets the default values right.
